@@ -136,6 +136,7 @@ private:
 
 private:
     bool m_trayTriggered : 1 = false;
+    bool m_driverFiltering : 1 = false;
     bool m_alerted : 1 = false;
     bool m_animatedAlert : 1 = false;
 

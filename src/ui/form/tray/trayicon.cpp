@@ -894,6 +894,8 @@ void TrayIcon::removeAlertTimer()
 
 void TrayIcon::updateTrayIconShape()
 {
+    m_driverFiltering = conf().filterEnabled() && driverManager()->isDeviceOpened();
+
     bool isDefault = false;
     setIconPath(trayIconPath(isDefault));
 
@@ -906,6 +908,10 @@ void TrayIcon::updateTrayIconShape()
 
 QIcon TrayIcon::getTrayIcon() const
 {
+    if (!m_driverFiltering) {
+        return GuiUtil::overlayIcon(iconPath(), ":/icons/cancel.png");
+    }
+
     if (m_alerted) {
         const QString alertIconPath = ":/icons/error.png";
 
@@ -918,7 +924,7 @@ QIcon TrayIcon::getTrayIcon() const
 
 QString TrayIcon::trayIconPath(bool &isDefault) const
 {
-    if (!conf().filterEnabled() || !driverManager()->isDeviceOpened()) {
+    if (!m_driverFiltering) {
         return ":/icons/fort_gray.png";
     }
 
