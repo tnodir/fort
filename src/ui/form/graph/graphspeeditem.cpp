@@ -8,7 +8,7 @@ namespace {
 
 inline constexpr int speedBgAlpha = 130;
 inline constexpr int speedArrowSpacing = 2;
-inline constexpr char speedSampleText[] = "888.88 MiB/s"; // the widest speed text
+inline constexpr char speedSampleText[] = "8888 MiB/s"; // the widest speed text by default
 inline constexpr double speedArrowTop = 0.18; // of the text's height
 inline constexpr double speedArrowWidth = 0.55; // of the text's height
 inline constexpr double speedArrowHeight = 0.66; // of the text's height
@@ -89,10 +89,20 @@ GraphSpeedItem::GraphSpeedItem(QGraphicsItem *parent) :
     setPen(Qt::NoPen);
 }
 
-void GraphSpeedItem::setText(const QString &inText, const QString &outText)
+bool GraphSpeedItem::setText(const QString &inText, const QString &outText)
 {
     m_inText->setText(inText);
     m_outText->setText(outText);
+
+    const qreal textWidth =
+            qMax(m_inText->boundingRect().width(), m_outText->boundingRect().width());
+
+    if (textWidth <= m_textWidth)
+        return false;
+
+    m_textWidth = textWidth;
+
+    return true;
 }
 
 void GraphSpeedItem::setColors(const QColor &bgColor, const QColor &inColor, const QColor &outColor,
@@ -125,6 +135,7 @@ void GraphSpeedItem::setTextFont(const QFont &font)
     m_outText->setFont(font);
 
     m_spacing = QFontMetricsF(font).horizontalAdvance(QLatin1String("  "));
+    m_textWidth = 0;
 
     setupArrows(font);
 }
@@ -133,8 +144,9 @@ qreal GraphSpeedItem::rowsWidth() const
 {
     const QFontMetricsF metrics(m_inText->font());
 
-    return m_inArrow->boundingRect().right() + speedArrowSpacing
-            + metrics.horizontalAdvance(QLatin1String(speedSampleText));
+    const qreal sampleWidth = metrics.horizontalAdvance(QLatin1String(speedSampleText));
+
+    return m_inArrow->boundingRect().right() + speedArrowSpacing + qMax(sampleWidth, m_textWidth);
 }
 
 qreal GraphSpeedItem::textHeight() const

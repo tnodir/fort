@@ -259,7 +259,9 @@ void GraphPlot::setSpeedSwapped(bool v)
 
 void GraphPlot::setSpeedText(const QString &inText, const QString &outText)
 {
-    m_speedBox->setText(inText, outText);
+    if (m_speedBox->setText(inText, outText)) {
+        m_axesChanged = true; // the speed column may be widened
+    }
 }
 
 GraphPoint GraphPlot::pointAt(qint64 unixTime) const

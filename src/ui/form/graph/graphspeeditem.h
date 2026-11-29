@@ -15,7 +15,8 @@ class GraphSpeedItem : public QGraphicsRectItem
 public:
     explicit GraphSpeedItem(QGraphicsItem *parent = nullptr);
 
-    void setText(const QString &inText, const QString &outText);
+    // Returns true if the widest text shown is widened
+    bool setText(const QString &inText, const QString &outText);
 
     // The arrows are colored by their bars
     void setColors(const QColor &bgColor, const QColor &inColor, const QColor &outColor,
@@ -28,7 +29,8 @@ public:
 
     void setSwapped(bool v) { m_swapped = v; }
 
-    // By the widest speed text: the graph doesn't move with the speed
+    // By the widest speed text of the default precision, or the widest one shown if wider:
+    // the graph moves only when the shown text is widened
     qreal rowsWidth() const;
 
     // By the font: the empty text has no height
@@ -59,6 +61,7 @@ private:
     bool m_backgroundVisible = true;
 
     qreal m_spacing = 0; // between the in and out texts
+    qreal m_textWidth = 0; // of the widest text shown since the font's change
 
     QGraphicsPathItem *m_inArrow = nullptr;
     QGraphicsSimpleTextItem *m_inText = nullptr;
