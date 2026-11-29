@@ -115,13 +115,15 @@ QString FormatUtil::formatSpeedUnit(int power, SizeFormat format)
     return formatPowerUnit(power, format) + "/s";
 }
 
-QString FormatUtil::formatSpeed(qint64 bitsPerSecond, SizeFormat format)
+QString FormatUtil::formatSpeed(qint64 bitsPerSecond, SizeFormat format, int power, int precision)
 {
     const qint64 value = speedSize(bitsPerSecond, format);
-    const int power = getPower(value, format);
 
-    return formatSize(value, power, /*precision=*/-1, format) + ' '
-            + formatSpeedUnit(power, format);
+    if (power < 0) {
+        power = getPower(value, format);
+    }
+
+    return formatSize(value, power, precision, format) + ' ' + formatSpeedUnit(power, format);
 }
 
 QStringList FormatUtil::graphUnitNames()

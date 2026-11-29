@@ -316,10 +316,9 @@ void GraphPopup::fillAppRow(const Row &row, const ActivityAppSpeed &appSpeed, bo
 
 void GraphPopup::setRowSpeeds(const Row &row, qint64 inBits, qint64 outBits)
 {
-    const auto unitFormat = m_graphWindow->plot()->unitFormat();
+    const auto plot = m_graphWindow->plot();
 
-    setRowValues(row, FormatUtil::formatSpeed(inBits, unitFormat),
-            FormatUtil::formatSpeed(outBits, unitFormat));
+    setRowValues(row, plot->formatSpeed(inBits), plot->formatSpeed(outBits));
 }
 
 void GraphPopup::updateOtherSpeed()

@@ -48,7 +48,9 @@ public:
 
     static QString formatSpeedUnit(int power, SizeFormat format = SpeedTraditionalFormat);
 
-    static QString formatSpeed(qint64 bitsPerSecond, SizeFormat format = SpeedTraditionalFormat);
+    // The power and precision of -1 are chosen by the value
+    static QString formatSpeed(qint64 bitsPerSecond, SizeFormat format = SpeedTraditionalFormat,
+            int power = -1, int precision = -1);
 
     static QStringList graphUnitNames();
     static FormatUtil::SizeFormat graphUnitFormat(int index);

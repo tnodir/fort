@@ -1,0 +1,117 @@
+#ifndef GRAPHAXES_H
+#define GRAPHAXES_H
+
+#include <QColor>
+#include <QFont>
+#include <QMargins>
+#include <QRect>
+
+#include "axistickerspeed.h"
+#include "graph_types.h"
+
+class QGraphicsPathItem;
+class QGraphicsRectItem;
+class QGraphicsScene;
+class QGraphicsSimpleTextItem;
+
+// The view's geometry the axes are laid out in
+struct GraphAxesView
+{
+    int borderWidth = 0; // pixels
+    int borderPixels = 0; // device pixels
+    qreal dpr = 1;
+    QRect rect;
+};
+
+// The axes' lines and ticks, the grid and the Y axis' labels around the plot area
+class GraphAxes
+{
+public:
+    static constexpr int axisPadding = 2;
+
+    int axisLines() const { return m_axisLines; }
+    void setAxisLines(int v) { m_axisLines = v; }
+
+    bool hasAxisLine(GraphSide side) const
+    {
+        return (m_axisLines & GraphTypes::axisLineMask(side)) != 0;
+    }
+
+    bool axisTicksVisible() const { return m_axisTicksVisible; }
+    void setAxisTicksVisible(bool v) { m_axisTicksVisible = v; }
+
+    bool gridVisible() const { return m_gridVisible; }
+    void setGridVisible(bool v);
+
+    bool yAxisLabelsVisible() const { return m_yAxisLabelsVisible; }
+    void setYAxisLabelsVisible(bool v);
+
+    FormatUtil::SizeFormat unitFormat() const { return m_ticker.unitFormat(); }
+    void setUnitFormat(FormatUtil::SizeFormat v) { m_ticker.setUnitFormat(v); }
+
+    // As laid out
+    const QRect &axisRect() const { return m_axisRect; }
+
+    void setVisible(bool v);
+
+    void setColors(const QColor &gridColor, const QColor &axisColor, const QColor &tickLabelColor);
+    void setTickLabelFont(const QFont &font);
+
+    // The grid is below the graphs, the axes are above them
+    void setupGrid(QGraphicsScene *scene);
+    void setupAxes(QGraphicsScene *scene);
+
+    void layout(const GraphAxesView &view, const QMargins &speedMargins, double valueUpper);
+
+    // In device pixels
+    int barsBottom(const GraphAxesView &view) const;
+
+private:
+    void updateItemsVisible();
+
+    void setupTickLabelStyle(QGraphicsSimpleTextItem *label) const;
+    void updateTickLabelsStyle();
+
+    int setupTickLabels(const QStringList &labels);
+    QRect axisRect(const GraphAxesView &view, int tickLabelsWidth) const;
+    double minTickStep(const GraphAxesView &view, double valueUpper) const;
+    int axisLineWidth(GraphSide side, int marginWidth) const;
+    int bottomMargin() const;
+    int axisTickLength() const;
+    int unitLabelWidth() const;
+    int yAxisLabelsWidth(int tickLabelsWidth) const;
+
+    void updateGrid(const QVector<int> &tickYs);
+    void updateLines(
+            const GraphAxesView &view, const QVector<int> &tickYs, const QVector<int> &subTickYs);
+    void updateTickLabels(const GraphAxesView &view, const QVector<int> &tickYs);
+    void updateUnitLabel(const GraphAxesView &view);
+
+    int valueToPixel(double value, double valueUpper) const;
+    QVector<int> valuesToPixels(const QVector<double> &values, double valueUpper) const;
+
+private:
+    bool m_visible : 1 = true;
+    bool m_axisTicksVisible : 1 = false;
+    bool m_gridVisible : 1 = true;
+    bool m_yAxisLabelsVisible : 1 = true;
+
+    quint8 m_axisLines = GraphTypes::axisLineMask(GraphSideLeft);
+
+    QGraphicsPathItem *m_grid = nullptr;
+    QGraphicsPathItem *m_lines = nullptr;
+    QGraphicsRectItem *m_yAxisLabels = nullptr;
+    QGraphicsSimpleTextItem *m_unitLabel = nullptr;
+
+    QRect m_axisRect;
+    QMargins m_speedMargins; // of the axis rectangle: as laid out
+
+    QColor m_tickLabelColor;
+    QFont m_tickLabelFont;
+
+    AxisTickerSpeed m_ticker;
+
+    QList<QGraphicsSimpleTextItem *> m_tickLabels;
+};
+
+#endif // GRAPHAXES_H

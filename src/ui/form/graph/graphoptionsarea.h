@@ -54,7 +54,9 @@ private:
     void retranslateGraphAxisLines();
     void retranslateGraphColors();
     void retranslateGraphTypeCombo();
+    void retranslateSpeedFixedUnitCombo();
     void retranslateSpeedPositionCombo();
+    void retranslateSpeedPrecisionCombo();
     void retranslateThemeCombo();
 
     void setupUi();
@@ -90,6 +92,8 @@ private:
     void setupSpeedBox();
     QLayout *setupSpeedPositionLayout();
     QLayout *setupTrafUnitsLayout();
+    QLayout *setupSpeedFixedUnitLayout();
+    QLayout *setupSpeedPrecisionLayout();
     void setupColorsBox();
     QLayout *setupThemeLayout();
     void setupGraphColors();
@@ -152,6 +156,10 @@ private:
     QCheckBox *m_cbGraphSpeedSwapped = nullptr;
     QLabel *m_labelTrafUnits = nullptr;
     QComboBox *m_comboTrafUnit = nullptr;
+    QLabel *m_labelSpeedFixedUnit = nullptr;
+    QComboBox *m_comboSpeedFixedUnit = nullptr;
+    QLabel *m_labelSpeedPrecision = nullptr;
+    QComboBox *m_comboSpeedPrecision = nullptr;
 
     QLabel *m_labelTheme = nullptr;
     QComboBox *m_comboTheme = nullptr;

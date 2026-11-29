@@ -142,6 +142,8 @@ void GraphView::updateFormat(const IniGraph &ini)
     m_plot->setGridVisible(ini.gridLines());
     m_plot->setYAxisLabelsVisible(ini.yAxisLabels());
     m_plot->setUnitFormat(FormatUtil::graphUnitFormat(ini.trafUnit()));
+    m_plot->setSpeedPower(ini.speedFixedUnit() - 1);
+    m_plot->setSpeedPrecision(ini.speedPrecision() - 1);
     m_plot->setFixedValueMax(ini.fixedSpeed() * 1024LL);
     m_plot->setAnimated(ini.animation());
 }
@@ -215,10 +217,9 @@ void GraphView::updateGraph()
 void GraphView::updateSpeed(qint64 unixTime)
 {
     const GraphPoint point = m_plot->pointAt(unixTime);
-    const auto unitFormat = m_plot->unitFormat();
 
-    const QString inText = FormatUtil::formatSpeed(qint64(point.inBits), unitFormat);
-    const QString outText = FormatUtil::formatSpeed(qint64(point.outBits), unitFormat);
+    const QString inText = m_plot->formatSpeed(qint64(point.inBits));
+    const QString outText = m_plot->formatSpeed(qint64(point.outBits));
 
     if (m_plot->speedVisible()) {
         m_plot->setSpeedText(inText, outText);

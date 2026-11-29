@@ -5,24 +5,16 @@
 #include <QTimer>
 #include <QVarLengthArray>
 
-#include "axistickerspeed.h"
 #include "graph_types.h"
 #include "graphanimation.h"
+#include "graphaxes.h"
+#include "graphpoints.h"
 
 class GraphBarsItem;
 class GraphLineItem;
 class GraphSpeedItem;
 
-class QGraphicsPathItem;
 class QGraphicsRectItem;
-class QGraphicsSimpleTextItem;
-
-struct GraphPoint
-{
-    qint64 unixTime = 0;
-    quint64 inBits = 0;
-    quint64 outBits = 0;
-};
 
 // A second's bits of the visible graphs, else 0
 struct GraphBits
@@ -105,28 +97,33 @@ public:
     bool animated() const { return m_animated; }
     void setAnimated(bool v);
 
-    int axisLines() const { return m_axisLines; }
+    int axisLines() const { return m_axes.axisLines(); }
     void setAxisLines(int v);
 
-    bool hasAxisLine(GraphSide side) const
-    {
-        return (m_axisLines & GraphTypes::axisLineMask(side)) != 0;
-    }
-
-    bool axisTicksVisible() const { return m_axisTicksVisible; }
+    bool axisTicksVisible() const { return m_axes.axisTicksVisible(); }
     void setAxisTicksVisible(bool v);
 
-    bool gridVisible() const { return m_gridVisible; }
+    bool gridVisible() const { return m_axes.gridVisible(); }
     void setGridVisible(bool v);
 
-    bool yAxisLabelsVisible() const { return m_yAxisLabelsVisible; }
+    bool yAxisLabelsVisible() const { return m_axes.yAxisLabelsVisible(); }
     void setYAxisLabelsVisible(bool v);
 
     int borderWidth() const { return m_borderWidth; }
     void setBorderWidth(int v);
 
-    FormatUtil::SizeFormat unitFormat() const { return m_ticker.unitFormat(); }
+    FormatUtil::SizeFormat unitFormat() const { return m_axes.unitFormat(); }
     void setUnitFormat(FormatUtil::SizeFormat v);
+
+    // -1: chosen by the speed
+    int speedPower() const { return m_speedPower; }
+    void setSpeedPower(int v) { m_speedPower = v; }
+
+    // -1: chosen by the speed
+    int speedPrecision() const { return m_speedPrecision; }
+    void setSpeedPrecision(int v) { m_speedPrecision = v; }
+
+    QString formatSpeed(qint64 bitsPerSecond) const;
 
     bool speedVisible() const;
     void setSpeedVisible(bool v);
@@ -186,13 +183,6 @@ private:
     void updateItemsVisible();
     void updateLinesVisible();
 
-    int pointIndex(qint64 unixTime) const;
-    bool isPointAt(int index, qint64 unixTime) const;
-
-    void removeOldPoints(qint64 unixTime);
-    void mergePoint(const GraphPoint &point);
-
-    qint64 lastUnixTime() const;
     int secondPixels() const;
     int keyRangeSize() const;
     qint64 keyLower() const;
@@ -211,19 +201,11 @@ private:
     void layoutAxes();
     void layoutText();
 
-    void setupTickLabelStyle(QGraphicsSimpleTextItem *label) const;
-    void updateTickLabelsStyle();
-
-    int setupTickLabels(const QStringList &labels);
-    void updateAxisRect(int tickLabelsWidth);
-    QRect axisRect(int tickLabelsWidth) const;
-    double minTickStep() const;
-    int axisTickLength() const;
+    const QRect &axisRect() const { return m_axes.axisRect(); }
+    void updatePlotArea();
+    GraphAxesView axesView() const;
     int borderPixels() const;
-    int unitLabelWidth() const;
-    int yAxisLabelsWidth(int tickLabelsWidth) const;
 
-    void updateGrid(const QVector<int> &tickYs);
     void startRising(qint64 unixTime);
     void updateBars();
     void updateBarsOutline();
@@ -237,18 +219,10 @@ private:
     bool isSpeedRows() const;
     bool isSpeedOutside() const;
     QMargins speedMargins() const;
-    int axisLineWidth(GraphSide side, int marginWidth) const;
-    int bottomMargin() const;
     QPointF speedBoxPos(const QSizeF &size) const;
-    void updateAxes(const QVector<int> &tickYs, const QVector<int> &subTickYs);
-    void updateTickLabels(const QVector<int> &tickYs);
-    void updateUnitLabel();
     void updateBorder();
 
-    int valueToPixel(double value) const;
-    QVector<int> valuesToPixels(const QVector<double> &values) const;
     int barsBottom() const;
-    qreal xAxisY() const;
     int barHeight(quint64 bits) const;
     QVector<GraphColumn> visibleColumns(qint64 keyLower) const;
     GraphColumn columnAt(qreal x, qreal width, const GraphPoint &point) const;
@@ -262,9 +236,6 @@ private:
     bool m_mouseDragging : 1 = false;
     bool m_mouseHasMoved : 1 = false;
     bool m_animated : 1 = false;
-    bool m_axisTicksVisible : 1 = false;
-    bool m_gridVisible : 1 = true;
-    bool m_yAxisLabelsVisible : 1 = true;
     bool m_axesChanged : 1 = true;
     bool m_barsEmpty : 1 = true;
     bool m_totalVisible : 1 = false;
@@ -275,7 +246,8 @@ private:
     GraphType m_graphType = GraphTypeColumn;
     GraphSide m_speedPosition = GraphSideTop;
 
-    quint8 m_axisLines = GraphTypes::axisLineMask(GraphSideLeft);
+    qint8 m_speedPower = -1;
+    qint8 m_speedPrecision = -1;
 
     int m_maxSeconds = 500;
     int m_barWidth = 5; // pixels per second
@@ -287,7 +259,6 @@ private:
     qint64 m_fixedValueMax = 0;
     qint64 m_risingTime = 0;
 
-    QGraphicsPathItem *m_grid = nullptr;
     QGraphicsRectItem *m_plotArea = nullptr;
     QGraphicsRectItem *m_bars = nullptr;
     GraphBarsItem *m_barsIn = nullptr;
@@ -302,29 +273,19 @@ private:
     GraphLineItem *m_lineIn = nullptr;
     GraphLineItem *m_lineOut = nullptr;
     GraphSpeedItem *m_speedBox = nullptr;
-    QGraphicsPathItem *m_axes = nullptr;
-    QGraphicsRectItem *m_yAxisLabels = nullptr;
-    QGraphicsSimpleTextItem *m_unitLabel = nullptr;
     GraphBarsItem *m_border = nullptr;
 
     QPoint m_mousePressPos;
-    QRect m_axisRect;
-    QMargins m_speedMargins; // of the axis rectangle: as laid out
 
     GraphColumn m_risingColumn;
     GraphBarsRects m_risingNeighbors;
-
-    QColor m_tickLabelColor;
-    QFont m_tickLabelFont;
-
-    AxisTickerSpeed m_ticker;
 
     QTimer m_scrollTimer;
     GraphAnimation m_risingAnimation;
     GraphAnimation m_scaleAnimation;
 
-    QList<QGraphicsSimpleTextItem *> m_tickLabels;
-    QList<GraphPoint> m_points;
+    GraphAxes m_axes;
+    GraphPoints m_points;
 };
 
 #endif // GRAPHPLOT_H

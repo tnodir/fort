@@ -116,6 +116,16 @@ public:
     int trafUnit() const { return valueInt("trafUnit", trafUnitDefault()); }
     void setTrafUnit(int v) { setValue("trafUnit", v); }
 
+    // 0: adaptive, else the unit's power + 1
+    static constexpr int speedFixedUnitDefault() { return 0; }
+    int speedFixedUnit() const { return valueInt("speedFixedUnit", speedFixedUnitDefault()); }
+    void setSpeedFixedUnit(int v) { setValue("speedFixedUnit", v); }
+
+    // 0: automatic, else the digits after the decimal point + 1
+    static constexpr int speedPrecisionDefault() { return 0; }
+    int speedPrecision() const { return valueInt("speedPrecision", speedPrecisionDefault()); }
+    void setSpeedPrecision(int v) { setValue("speedPrecision", v); }
+
     static constexpr int themeDefault() { return 0; }
     int theme() const { return valueInt("theme", themeDefault()); }
     void setTheme(int v) { setValue("theme", v); }

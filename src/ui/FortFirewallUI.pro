@@ -149,6 +149,7 @@ SOURCES += \
     form/graph/axistickerspeed.cpp \
     form/graph/graph_types.cpp \
     form/graph/graphanimation.cpp \
+    form/graph/graphaxes.cpp \
     form/graph/graphbasewindow.cpp \
     form/graph/graphbarsitem.cpp \
     form/graph/graphcacheditem.cpp \
@@ -156,6 +157,7 @@ SOURCES += \
     form/graph/graphlineitem.cpp \
     form/graph/graphoptionsarea.cpp \
     form/graph/graphplot.cpp \
+    form/graph/graphpoints.cpp \
     form/graph/graphpopup.cpp \
     form/graph/graphscontroller.cpp \
     form/graph/graphspeeditem.cpp \
@@ -540,6 +542,7 @@ HEADERS += \
     form/graph/axistickerspeed.h \
     form/graph/graph_types.h \
     form/graph/graphanimation.h \
+    form/graph/graphaxes.h \
     form/graph/graphbasewindow.h \
     form/graph/graphbarsitem.h \
     form/graph/graphcacheditem.h \
@@ -547,6 +550,7 @@ HEADERS += \
     form/graph/graphlineitem.h \
     form/graph/graphoptionsarea.h \
     form/graph/graphplot.h \
+    form/graph/graphpoints.h \
     form/graph/graphpopup.h \
     form/graph/graphscontroller.h \
     form/graph/graphspeeditem.h \

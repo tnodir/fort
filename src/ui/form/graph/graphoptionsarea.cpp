@@ -27,6 +27,9 @@ using namespace Fort;
 
 namespace {
 
+inline constexpr int speedFixedUnitPowerMax = 3; // Gb/s
+inline constexpr int speedPrecisionMax = 3;
+
 QLayout *createColumnLayout(const QList<QWidget *> &boxes)
 {
     auto layout = ControlUtil::createVLayoutByWidgets(boxes);
@@ -80,6 +83,8 @@ void GraphOptionsArea::resetToDefault()
     m_cbGraphSpeedInside->setChecked(IniGraph::speedInsideDefault());
     m_cbGraphSpeedSwapped->setChecked(IniGraph::speedSwappedDefault());
     ControlUtil::activateComboBox(m_comboTrafUnit, IniGraph::trafUnitDefault());
+    ControlUtil::activateComboBox(m_comboSpeedFixedUnit, IniGraph::speedFixedUnitDefault());
+    ControlUtil::activateComboBox(m_comboSpeedPrecision, IniGraph::speedPrecisionDefault());
 
     ControlUtil::activateComboBox(m_comboTheme, IniGraph::themeDefault());
 
@@ -151,6 +156,11 @@ void GraphOptionsArea::retranslateUi()
     m_cbGraphSpeedSwapped->setText(tr("Swap order"));
     m_cbGraphSpeedSwapped->setToolTip(tr("Show the upload speed before the download one"));
     m_labelTrafUnits->setText(tr("Units:"));
+    m_labelSpeedFixedUnit->setText(tr("Fixed unit:"));
+    retranslateSpeedFixedUnitCombo();
+    m_labelSpeedPrecision->setText(tr("Precision:"));
+    m_labelSpeedPrecision->setToolTip(tr("Digits after the decimal point"));
+    retranslateSpeedPrecisionCombo();
 
     m_labelTheme->setText(tr("Theme:"));
     retranslateThemeCombo();
@@ -193,10 +203,32 @@ void GraphOptionsArea::retranslateGraphTypeCombo()
             m_comboGraphType, GraphTypes::graphTypeNames(), iniGraph().graphType());
 }
 
+void GraphOptionsArea::retranslateSpeedFixedUnitCombo()
+{
+    const auto unitFormat = FormatUtil::graphUnitFormat(iniGraph().trafUnit());
+
+    QStringList names = { tr("Adaptive") };
+    for (int power = 0; power <= speedFixedUnitPowerMax; ++power) {
+        names.append(FormatUtil::formatSpeedUnit(power, unitFormat));
+    }
+
+    ControlUtil::setComboBoxTexts(m_comboSpeedFixedUnit, names, iniGraph().speedFixedUnit());
+}
+
 void GraphOptionsArea::retranslateSpeedPositionCombo()
 {
     ControlUtil::setComboBoxTexts(
             m_comboSpeedPosition, GraphTypes::sideNames(), iniGraph().speedPosition());
+}
+
+void GraphOptionsArea::retranslateSpeedPrecisionCombo()
+{
+    QStringList names = { tr("Auto") };
+    for (int precision = 0; precision <= speedPrecisionMax; ++precision) {
+        names.append(QLocale().toString(0.0, 'f', precision));
+    }
+
+    ControlUtil::setComboBoxTexts(m_comboSpeedPrecision, names, iniGraph().speedPrecision());
 }
 
 void GraphOptionsArea::retranslateThemeCombo()
@@ -644,6 +676,12 @@ void GraphOptionsArea::setupSpeedBox()
     // Traffic Units
     auto trafUnitsLayout = setupTrafUnitsLayout();
 
+    // Fixed Unit
+    auto speedFixedUnitLayout = setupSpeedFixedUnitLayout();
+
+    // Precision
+    auto speedPrecisionLayout = setupSpeedPrecisionLayout();
+
     auto layout = ControlUtil::createVLayoutByWidgets({ m_cbGraphShowSpeed });
     layout->addLayout(ControlUtil::createRowLayout(
             m_labelSpeedLabelFont, m_graphSpeedLabelFont, /*stretch1=*/0));
@@ -651,6 +689,8 @@ void GraphOptionsArea::setupSpeedBox()
     layout->addWidget(m_cbGraphSpeedInside);
     layout->addWidget(m_cbGraphSpeedSwapped);
     layout->addLayout(trafUnitsLayout);
+    layout->addLayout(speedFixedUnitLayout);
+    layout->addLayout(speedPrecisionLayout);
 
     m_gbSpeed = new QGroupBox();
     m_gbSpeed->setLayout(layout);
@@ -669,14 +709,39 @@ QLayout *GraphOptionsArea::setupSpeedPositionLayout()
 
 QLayout *GraphOptionsArea::setupTrafUnitsLayout()
 {
-    const QStringList list = { "b/s", "B/s", "ib/s", "iB/s" };
-
     m_labelTrafUnits = ControlUtil::createLabel();
 
-    m_comboTrafUnit = createIniGraphComboBox(list, &IniGraph::trafUnit, &IniGraph::setTrafUnit);
+    m_comboTrafUnit = createIniGraphComboBox(
+            FormatUtil::graphUnitNames(), &IniGraph::trafUnit, &IniGraph::setTrafUnit);
     m_comboTrafUnit->setObjectName("comboTrafUnit");
 
+    // The fixed units' names are of the units' format
+    connect(m_comboTrafUnit, QOverload<int>::of(&QComboBox::activated), this,
+            &GraphOptionsArea::retranslateSpeedFixedUnitCombo);
+
     return ControlUtil::createRowLayout(m_labelTrafUnits, m_comboTrafUnit);
+}
+
+QLayout *GraphOptionsArea::setupSpeedFixedUnitLayout()
+{
+    m_labelSpeedFixedUnit = ControlUtil::createLabel();
+
+    m_comboSpeedFixedUnit =
+            createIniGraphComboBox({}, &IniGraph::speedFixedUnit, &IniGraph::setSpeedFixedUnit);
+    m_comboSpeedFixedUnit->setObjectName("comboSpeedFixedUnit");
+
+    return ControlUtil::createRowLayout(m_labelSpeedFixedUnit, m_comboSpeedFixedUnit);
+}
+
+QLayout *GraphOptionsArea::setupSpeedPrecisionLayout()
+{
+    m_labelSpeedPrecision = ControlUtil::createLabel();
+
+    m_comboSpeedPrecision =
+            createIniGraphComboBox({}, &IniGraph::speedPrecision, &IniGraph::setSpeedPrecision);
+    m_comboSpeedPrecision->setObjectName("comboSpeedPrecision");
+
+    return ControlUtil::createRowLayout(m_labelSpeedPrecision, m_comboSpeedPrecision);
 }
 
 void GraphOptionsArea::setupColorsBox()
