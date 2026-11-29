@@ -285,7 +285,7 @@ void PendingConnManager::deleteTimedOutConns()
 
 void PendingConnManager::blockTimedOutConns(const QVector<quint64> &flowIds)
 {
-    updateDriverFlows(flowIds, DriverCommon::ioctlBlockPending());
+    updateDriverFlows(flowIds, DriverCommon::ioctlTimeoutPending());
 
     emitConnChanged();
 }

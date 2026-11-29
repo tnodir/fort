@@ -243,6 +243,11 @@ quint32 ioctlBlockPending()
     return FORT_IOCTL_BLOCKPENDING;
 }
 
+quint32 ioctlTimeoutPending()
+{
+    return FORT_IOCTL_TIMEOUTPENDING;
+}
+
 quint32 ioctlReauthPending()
 {
     return FORT_IOCTL_REAUTHPENDING;
