@@ -99,6 +99,9 @@ void AppPendingConnsWindow::setupUi()
     // The paused connections are decided, not cleared
     hideClearAll();
 
+    // The pending connections are blocked and not terminated yet
+    hideFilter();
+
     // The pending connections are listed regardless of the log flags
     hideLogConnIcons();
 

@@ -10,6 +10,7 @@
 QT_FORWARD_DECLARE_CLASS(QHBoxLayout)
 
 class AppInfoRow;
+class ConnFilterButton;
 class ConnSearchModel;
 class ConnectionsController;
 class HeaderButtons;
@@ -51,6 +52,7 @@ protected:
 
     void hideEditing();
     void hideClearAll();
+    void hideFilter();
     void hideAutoScroll();
     void hideLogConnIcons();
 
@@ -82,6 +84,7 @@ private:
     void setupConnRowAction(
             QAction *action, const std::function<void(const ConnRow &connRow)> &func);
     void setupEditSearch();
+    void setupFilter();
     void setupListOptions();
     void setupAutoScroll();
     void setupLogConnIcons();
@@ -127,6 +130,7 @@ private:
     QAction *m_actFind = nullptr;
     QToolButton *m_btClearAll = nullptr;
     QLineEdit *m_editSearch = nullptr;
+    ConnFilterButton *m_btFilter = nullptr;
     QPushButton *m_btListOptions = nullptr;
     QCheckBox *m_cbAutoScroll = nullptr;
     QWidget *m_logConnIcons = nullptr;

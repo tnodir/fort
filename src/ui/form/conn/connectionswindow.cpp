@@ -31,6 +31,7 @@
 #include <util/window/widgetwindowstatewatcher.h>
 
 #include "connectionscontroller.h"
+#include "connfilterbutton.h"
 
 using namespace Fort;
 
@@ -133,6 +134,11 @@ void ConnectionsWindow::hideClearAll()
     m_actClearAll->setVisible(false);
 }
 
+void ConnectionsWindow::hideFilter()
+{
+    m_btFilter->hide();
+}
+
 void ConnectionsWindow::hideAutoScroll()
 {
     m_cbAutoScroll->hide();
@@ -194,6 +200,7 @@ void ConnectionsWindow::retranslateUi()
     m_btClearAll->setText(tr("Clear All"));
 
     m_editSearch->setPlaceholderText(tr("Search") + " /");
+    m_btFilter->retranslateUi();
 
     m_btListOptions->setToolTip(tr("List Options"));
     m_cbAutoScroll->setText(tr("Auto scroll"));
@@ -299,6 +306,9 @@ QLayout *ConnectionsWindow::setupHeader()
     // Search
     setupEditSearch();
 
+    // Filter
+    setupFilter();
+
     // List Options
     setupListOptions();
 
@@ -320,6 +330,7 @@ QLayout *ConnectionsWindow::setupHeader()
     layout->addWidget(m_btClearAll);
     layout->addWidget(clearAllSeparator);
     layout->addWidget(m_editSearch);
+    layout->addWidget(m_btFilter);
     layout->addStretch();
     layout->addWidget(m_btListOptions);
     layout->addWidget(m_logConnIcons);
@@ -376,6 +387,15 @@ void ConnectionsWindow::setupEditSearch()
 {
     m_editSearch = ControlUtil::createSearchEdit(
             [&](const QString &text) { connListModel()->setTextFilter(text); });
+}
+
+void ConnectionsWindow::setupFilter()
+{
+    m_btFilter = new ConnFilterButton();
+    m_btFilter->setObjectName("btFilter");
+
+    connect(m_btFilter, &ConnFilterButton::filterChanged, this,
+            [&] { connListModel()->setConnFilter(m_btFilter->filter()); });
 }
 
 void ConnectionsWindow::setupListOptions()
