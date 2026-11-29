@@ -2,6 +2,8 @@
 
 #include <QSignalSpy>
 
+#include <iterator>
+
 #include <googletest.h>
 
 #include <driver/drivercommon.h>
@@ -34,6 +36,69 @@ ip_addr_t makeIp6(int v)
 int compareIp6(ip_addr_t lhs, ip_addr_t rhs)
 {
     return memcmp(lhs.v6.data, rhs.v6.data, sizeof(ip6_addr_t));
+}
+
+struct ConnFlag
+{
+    bool (*get)(const LogEntryConn &entry);
+    void (*set)(LogEntryConn &entry, bool v);
+};
+
+inline constexpr ConnFlag connFlags[] = {
+    { [](const LogEntryConn &e) { return e.blocked(); },
+            [](LogEntryConn &e, bool v) { e.setBlocked(v); } },
+    { [](const LogEntryConn &e) { return e.alerted(); },
+            [](LogEntryConn &e, bool v) { e.setAlerted(v); } },
+    { [](const LogEntryConn &e) { return e.dropped(); },
+            [](LogEntryConn &e, bool v) { e.setDropped(v); } },
+    { [](const LogEntryConn &e) { return e.terminated(); },
+            [](LogEntryConn &e, bool v) { e.setTerminated(v); } },
+    { [](const LogEntryConn &e) { return e.inbound(); },
+            [](LogEntryConn &e, bool v) { e.setInbound(v); } },
+    { [](const LogEntryConn &e) { return e.loopback(); },
+            [](LogEntryConn &e, bool v) { e.setLoopback(v); } },
+    { [](const LogEntryConn &e) { return e.localNet(); },
+            [](LogEntryConn &e, bool v) { e.setLocalNet(v); } },
+    { [](const LogEntryConn &e) { return e.injected(); },
+            [](LogEntryConn &e, bool v) { e.setInjected(v); } },
+    { [](const LogEntryConn &e) { return e.appAsked(); },
+            [](LogEntryConn &e, bool v) { e.setAppAsked(v); } },
+    { [](const LogEntryConn &e) { return e.procLogged(); },
+            [](LogEntryConn &e, bool v) { e.setProcLogged(v); } },
+    { [](const LogEntryConn &e) { return e.flowLogging(); },
+            [](LogEntryConn &e, bool v) { e.setFlowLogging(v); } },
+    { [](const LogEntryConn &e) { return e.activityOnly(); },
+            [](LogEntryConn &e, bool v) { e.setActivityOnly(v); } },
+};
+
+inline constexpr int connFlagsCount = int(std::size(connFlags));
+
+// Each flag is a bit of its own: none of them, each one alone and all of them
+inline constexpr int connFlagsTestCount = connFlagsCount + 2;
+
+quint32 connFlagsMask(int testIndex)
+{
+    if (testIndex == 0)
+        return 0;
+
+    if (testIndex > connFlagsCount)
+        return (1u << connFlagsCount) - 1;
+
+    return 1u << (testIndex - 1);
+}
+
+void setConnFlags(LogEntryConn &entry, quint32 mask)
+{
+    for (int i = 0; i < connFlagsCount; ++i) {
+        connFlags[i].set(entry, (mask & (1u << i)) != 0);
+    }
+}
+
+void checkConnFlags(const LogEntryConn &entry, quint32 mask)
+{
+    for (int i = 0; i < connFlagsCount; ++i) {
+        EXPECT_EQ(connFlags[i].get(entry), (mask & (1u << i)) != 0) << "flag #" << i;
+    }
 }
 
 }
@@ -94,7 +159,7 @@ TEST_F(LogBufferTest, blockedIp4WriteRead)
 
     const int entrySize = DriverCommon::logConnHeaderSize() + pathSize * sizeof(wchar_t);
 
-    const int testCount = 2048; // all the flags' combinations
+    const int testCount = connFlagsTestCount;
 
     LogBuffer buf(entrySize * testCount);
 
@@ -104,18 +169,7 @@ TEST_F(LogBufferTest, blockedIp4WriteRead)
     // Write
     for (int i = 0; i < testCount; ++i) {
         int v = i;
-        entry.setInbound((v & 1) != 0);
-        entry.setBlocked((v & 2) != 0);
-        entry.setDropped((v & 4) != 0);
-        entry.setAlerted((v & 8) != 0);
-        entry.setTerminated((v & 16) != 0);
-        entry.setAppAsked((v & 32) != 0);
-        entry.setProcLogged((v & 64) != 0);
-        entry.setFlowLogging((v & 128) != 0);
-        entry.setActivityOnly((v & 256) != 0);
-        entry.setLocalNet((v & 512) != 0);
-        entry.setInjected((v & 1024) != 0);
-        v &= 0x7F; // the numbers fit into quint8
+        setConnFlags(entry, connFlagsMask(v));
         entry.setReason(++v);
         entry.setIpProto(++v);
         entry.setLocalPort(++v);
@@ -136,18 +190,7 @@ TEST_F(LogBufferTest, blockedIp4WriteRead)
         int v = index++;
         ASSERT_EQ(entry.type(), FORT_LOG_TYPE_CONN);
         ASSERT_FALSE(entry.isIPv6());
-        ASSERT_EQ(entry.inbound(), (v & 1) != 0);
-        ASSERT_EQ(entry.blocked(), (v & 2) != 0);
-        ASSERT_EQ(entry.dropped(), (v & 4) != 0);
-        ASSERT_EQ(entry.alerted(), (v & 8) != 0);
-        ASSERT_EQ(entry.terminated(), (v & 16) != 0);
-        ASSERT_EQ(entry.appAsked(), (v & 32) != 0);
-        ASSERT_EQ(entry.procLogged(), (v & 64) != 0);
-        ASSERT_EQ(entry.flowLogging(), (v & 128) != 0);
-        ASSERT_EQ(entry.activityOnly(), (v & 256) != 0);
-        ASSERT_EQ(entry.localNet(), (v & 512) != 0);
-        ASSERT_EQ(entry.injected(), (v & 1024) != 0);
-        v &= 0x7F; // the numbers fit into quint8
+        checkConnFlags(entry, connFlagsMask(v));
         ASSERT_EQ(entry.reason(), ++v);
         ASSERT_EQ(entry.ipProto(), ++v);
         ASSERT_EQ(entry.localPort(), ++v);
@@ -171,7 +214,7 @@ TEST_F(LogBufferTest, blockedIp6WriteRead)
     constexpr bool isIPv6 = true;
     const int entrySize = DriverCommon::logConnHeaderSize(isIPv6) + pathSize * sizeof(wchar_t);
 
-    const int testCount = 16; // all the flags' combinations
+    const int testCount = connFlagsTestCount;
 
     LogBuffer buf(entrySize * testCount);
 
@@ -182,10 +225,7 @@ TEST_F(LogBufferTest, blockedIp6WriteRead)
     // Write
     for (int i = 0; i < testCount; ++i) {
         int v = i;
-        entry.setInbound((v & 1) != 0);
-        entry.setBlocked((v & 2) != 0);
-        entry.setDropped((v & 4) != 0);
-        entry.setAlerted((v & 8) != 0);
+        setConnFlags(entry, connFlagsMask(v));
         entry.setReason(++v);
         entry.setIpProto(++v);
         entry.setLocalPort(++v);
@@ -205,10 +245,7 @@ TEST_F(LogBufferTest, blockedIp6WriteRead)
         int v = index++;
         ASSERT_EQ(entry.type(), FORT_LOG_TYPE_CONN);
         ASSERT_TRUE(entry.isIPv6());
-        ASSERT_EQ(entry.inbound(), (v & 1) != 0);
-        ASSERT_EQ(entry.blocked(), (v & 2) != 0);
-        ASSERT_EQ(entry.dropped(), (v & 4) != 0);
-        ASSERT_EQ(entry.alerted(), (v & 8) != 0);
+        checkConnFlags(entry, connFlagsMask(v));
         ASSERT_EQ(entry.reason(), ++v);
         ASSERT_EQ(entry.ipProto(), ++v);
         ASSERT_EQ(entry.localPort(), ++v);
