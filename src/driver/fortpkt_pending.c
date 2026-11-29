@@ -341,11 +341,11 @@ static void fort_pending_packets_complete(PFORT_PENDING_PACKET pkt, BOOL inject)
     }
 }
 
-/* The decided connections and the injected ones are found by their reauthorization */
+/* The decided connections and the ones sent by a process are found by their reauthorization */
 inline static BOOL fort_pending_packet_decided_kept(
         PCFORT_PENDING_WALK walk, PCFORT_PENDING_PACKET pkt)
 {
-    return walk->reason != FORT_CONN_REASON_UNKNOWN || pkt->injected;
+    return walk->reason != FORT_CONN_REASON_UNKNOWN || pkt->sent_by_proc;
 }
 
 static UINT32 fort_pending_decided_kept_count(PCFORT_PENDING_WALK walk)
@@ -376,7 +376,7 @@ static void fort_pending_decided_flows_add(PFORT_PENDING_DECIDED_CTX dc, PCFORT_
         const FORT_PENDING_DECIDED_FLOW flow = {
             .flow_id = pkt->flow_id,
             .reason = walk->reason,
-            .process_id = pkt->injected ? pkt->process_id : 0,
+            .process_id = pkt->sent_by_proc ? pkt->process_id : 0,
             .expire_time = expire_time,
         };
 
@@ -638,7 +638,7 @@ static UCHAR fort_pending_flow_take_reason_locked(PFORT_PENDING pending, UINT64 
 
     const UCHAR reason = flow->reason;
 
-    /* The injected connection's next reauthorizations find its process till the expiration */
+    /* The process's connection's next reauthorizations find its process till the expiration */
     if (flow->process_id != 0) {
         flow->reason = FORT_CONN_REASON_UNKNOWN;
     } else {
@@ -665,7 +665,7 @@ FORT_API UCHAR fort_pending_flow_take_reason(PFORT_PENDING pending, UINT64 flow_
     return reason;
 }
 
-FORT_API UINT32 fort_pending_flow_injected_proc_id(PFORT_PENDING pending, UINT64 flow_id)
+FORT_API UINT32 fort_pending_flow_sender_proc_id(PFORT_PENDING pending, UINT64 flow_id)
 {
     if (pending->decided_flow_count == 0)
         return 0;
@@ -808,7 +808,7 @@ FORT_API NTSTATUS fort_pending_add_packet(
 
     pkt->app_asked = (UCHAR) conn->app_asked;
     pkt->inbound = (UCHAR) conn->inbound;
-    pkt->injected = (UCHAR) conn->injected;
+    pkt->sent_by_proc = (UCHAR) conn->sent_by_proc;
     pkt->process_id = conn->process_id;
     pkt->flow_id = conn->flow_id;
 

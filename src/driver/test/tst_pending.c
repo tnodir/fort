@@ -75,15 +75,15 @@ static void test_pending_alloc_watch(void (*func)(void))
 }
 
 /* The pended connection's packet */
-static void test_pending_add(PFORT_PENDING pending, UINT64 flow_id, UINT32 injected_proc_id)
+static void test_pending_add(PFORT_PENDING pending, UINT64 flow_id, UINT32 sender_proc_id)
 {
     PFORT_PENDING_PACKET pkt = fort_mem_alloc(sizeof(FORT_PENDING_PACKET), FORT_PACKET_POOL_TAG);
     assert(pkt != NULL);
 
     RtlZeroMemory(pkt, sizeof(FORT_PENDING_PACKET));
 
-    pkt->injected = (injected_proc_id != 0);
-    pkt->process_id = injected_proc_id;
+    pkt->sent_by_proc = (sender_proc_id != 0);
+    pkt->process_id = sender_proc_id;
     pkt->flow_id = flow_id;
 
     pkt->next = pending->packets_head;
@@ -138,7 +138,7 @@ static void test_pending_merge(void)
     test_pending_add(pending, 10, 0);
     test_pending_add(pending, 20, 0);
     test_pending_add(pending, 30, 0);
-    test_pending_add(pending, 40, /*injected_proc_id=*/77);
+    test_pending_add(pending, 40, /*sender_proc_id=*/77);
 
     const UINT64 blocked_ids[] = { 30 };
     assert(fort_pending_block_flows(pending, blocked_ids, 1) == STATUS_SUCCESS);
@@ -146,7 +146,7 @@ static void test_pending_merge(void)
     const UINT64 allowed_ids[] = { 10, 20 };
     assert(fort_pending_allow_flows(pending, allowed_ids, 2) == STATUS_SUCCESS);
 
-    /* The injected connection is kept without a decision */
+    /* The connection sent by a process is kept without a decision */
     const UINT64 reauth_ids[] = { 40 };
     assert(fort_pending_reauth_flows(pending, reauth_ids, 1) == STATUS_SUCCESS);
 
@@ -162,10 +162,10 @@ static void test_pending_merge(void)
     assert(fort_pending_flow_take_reason(pending, 20) == FORT_CONN_REASON_UNKNOWN);
     assert(pending->decided_flow_count == 3);
 
-    /* The injected connection's process is found till the expiration */
+    /* The connection's sending process is found till the expiration */
     assert(fort_pending_flow_take_reason(pending, 40) == FORT_CONN_REASON_UNKNOWN);
-    assert(fort_pending_flow_injected_proc_id(pending, 40) == 77);
-    assert(fort_pending_flow_injected_proc_id(pending, 10) == 0);
+    assert(fort_pending_flow_sender_proc_id(pending, 40) == 77);
+    assert(fort_pending_flow_sender_proc_id(pending, 10) == 0);
     assert(pending->decided_flow_count == 3);
 
     test_pending_close(pending);
@@ -187,7 +187,7 @@ static void test_pending_expire(void)
     assert(fort_pending_timeout_flows(pending, timed_out_ids, 1) == STATUS_SUCCESS);
 
     um_set_interrupt_time((5 + FORT_PENDING_DECIDED_FLOW_SECONDS) * TEST_PENDING_SECOND - 1);
-    assert(fort_pending_flow_injected_proc_id(pending, 10) == 0);
+    assert(fort_pending_flow_sender_proc_id(pending, 10) == 0);
     assert(pending->decided_flow_count == 1);
 
     um_set_interrupt_time((5 + FORT_PENDING_DECIDED_FLOW_SECONDS) * TEST_PENDING_SECOND);

@@ -379,7 +379,7 @@ inline static void fort_flow_opt_set(PCFORT_FLOW_ADD_ARG faa, UINT16 old_flags)
     flow->opt.flags = speed_limit | (conn->ip_proto == IPPROTO_TCP ? FORT_FLOW_TCP : 0)
             | (conn->isIPv6 ? FORT_FLOW_IP6 : 0) | (conn->inbound ? FORT_FLOW_INBOUND : 0)
             | (conn->reason == FORT_CONN_REASON_ASK_ALLOWED ? FORT_FLOW_ASK_ALLOWED : 0)
-            | (conn->injected ? FORT_FLOW_INJECTED : 0)
+            | (conn->sent_by_proc ? FORT_FLOW_SENT_BY_PROC : 0)
             | (old_flags & FORT_FLOW_ASK_ALLOWED) /* till its blocked reauthorization */
             | (old_flags & FORT_FLOW_TRAF_PENDING) /* in the active list */
             | FORT_FLOW_CONN_LOGGED;
@@ -658,7 +658,7 @@ FORT_API BOOL fort_flow_ask_allowed(PFORT_STAT stat, UINT64 flow_id)
     return (flow_flags & FORT_FLOW_ASK_ALLOWED) != 0;
 }
 
-static UINT32 fort_flow_injected_proc_id_locked(PFORT_STAT stat, UINT64 flow_id)
+static UINT32 fort_flow_sender_proc_id_locked(PFORT_STAT stat, UINT64 flow_id)
 {
     const tommy_key_t flow_hash = fort_flow_hash(flow_id);
 
@@ -666,7 +666,7 @@ static UINT32 fort_flow_injected_proc_id_locked(PFORT_STAT stat, UINT64 flow_id)
     if (flow == NULL)
         return 0;
 
-    if ((fort_flow_flags(flow) & FORT_FLOW_INJECTED) == 0)
+    if ((fort_flow_flags(flow) & FORT_FLOW_SENT_BY_PROC) == 0)
         return 0;
 
     const FORT_STAT_PROC *proc = tommy_arrayof_ref(&stat->procs, flow->opt.proc_index);
@@ -674,14 +674,14 @@ static UINT32 fort_flow_injected_proc_id_locked(PFORT_STAT stat, UINT64 flow_id)
     return proc->process_id;
 }
 
-FORT_API UINT32 fort_flow_injected_proc_id(PFORT_STAT stat, UINT64 flow_id)
+FORT_API UINT32 fort_flow_sender_proc_id(PFORT_STAT stat, UINT64 flow_id)
 {
     UINT32 process_id;
 
     KLOCK_QUEUE_HANDLE lock_queue;
     KeAcquireInStackQueuedSpinLock(&stat->lock, &lock_queue);
     {
-        process_id = fort_flow_injected_proc_id_locked(stat, flow_id);
+        process_id = fort_flow_sender_proc_id_locked(stat, flow_id);
     }
     KeReleaseInStackQueuedSpinLock(&lock_queue);
 

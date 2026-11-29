@@ -516,6 +516,7 @@ typedef struct fort_conf_meta_conn
     UINT16 is_local_net : 1;
     UINT16 is_fort_service : 1; /* the device's client: Fort Firewall's Service */
     UINT16 inherited : 1;
+    UINT16 sent_by_proc : 1; /* the System's packet sent by the process of process_id */
     UINT16 injected : 1; /* the System's packet injected by the process of process_id */
     UINT16 ignore : 1;
     UINT16 ask_to_connect : 1;

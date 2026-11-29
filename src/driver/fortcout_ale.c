@@ -174,7 +174,7 @@ inline static BOOL fort_callout_ale_in_sender_context(PCFORT_CALLOUT_ARG ca)
 #endif
 
 /* The packet is injected by another driver in a user process's thread (e.g. by WinDivert) */
-inline static BOOL fort_callout_ale_injected_by_proc(PCFORT_CALLOUT_ARG ca)
+inline static BOOL fort_callout_ale_sent_by_proc(PCFORT_CALLOUT_ARG ca)
 {
     if (!fort_packet_injected_by_other(ca))
         return FALSE;
@@ -182,7 +182,7 @@ inline static BOOL fort_callout_ale_injected_by_proc(PCFORT_CALLOUT_ARG ca)
     return fort_callout_ale_in_sender_context(ca) && !PsIsSystemThread(PsGetCurrentThread());
 }
 
-static void fort_callout_ale_set_injected(PFORT_CONF_META_CONN conn, UINT32 process_id)
+static void fort_callout_ale_set_sender(PFORT_CONF_META_CONN conn, UINT32 process_id)
 {
     conn->image_name = fort_pstree_get_proc_image_name(&fort_device()->ps_tree, process_id);
 
@@ -190,18 +190,18 @@ static void fort_callout_ale_set_injected(PFORT_CONF_META_CONN conn, UINT32 proc
         return; /* the System's packet */
 
     conn->process_id = process_id;
+    conn->sent_by_proc = TRUE;
     conn->injected = TRUE;
 }
 
-static void fort_callout_ale_fill_meta_injected_new(
-        PCFORT_CALLOUT_ARG ca, PFORT_CONF_META_CONN conn)
+static void fort_callout_ale_fill_meta_sender_new(PCFORT_CALLOUT_ARG ca, PFORT_CONF_META_CONN conn)
 {
-    if (!fort_callout_ale_injected_by_proc(ca))
+    if (!fort_callout_ale_sent_by_proc(ca))
         return;
 
     const UINT32 process_id = (UINT32) (ptrdiff_t) PsGetCurrentProcessId();
 
-    fort_callout_ale_set_injected(conn, process_id);
+    fort_callout_ale_set_sender(conn, process_id);
 }
 
 /* The reauthorization or the re-injected packet of the completed pending connection */
@@ -210,37 +210,37 @@ inline static BOOL fort_callout_ale_is_reauth(PCFORT_CALLOUT_ARG ca, PCFORT_CONF
     return conn->is_reauth || fort_packet_injected_by_self(ca);
 }
 
-/* The flow's injecting process, else the decided pending connection's one: no flow context yet */
-static UINT32 fort_callout_ale_flow_injected_proc_id(PCFORT_CONF_META_CONN conn)
+/* The flow's sending process, else the decided pending connection's one: no flow context yet */
+static UINT32 fort_callout_ale_flow_sender_proc_id(PCFORT_CONF_META_CONN conn)
 {
-    const UINT32 process_id = fort_flow_injected_proc_id(&fort_device()->stat, conn->flow_id);
+    const UINT32 process_id = fort_flow_sender_proc_id(&fort_device()->stat, conn->flow_id);
     if (process_id != 0)
         return process_id;
 
-    return fort_pending_flow_injected_proc_id(&fort_device()->pending, conn->flow_id);
+    return fort_pending_flow_sender_proc_id(&fort_device()->pending, conn->flow_id);
 }
 
 /* The reauthorized flow keeps its process */
-static void fort_callout_ale_fill_meta_injected_reauth(PFORT_CONF_META_CONN conn)
+static void fort_callout_ale_fill_meta_sender_reauth(PFORT_CONF_META_CONN conn)
 {
-    const UINT32 process_id = fort_callout_ale_flow_injected_proc_id(conn);
+    const UINT32 process_id = fort_callout_ale_flow_sender_proc_id(conn);
     if (process_id == 0)
         return;
 
-    fort_callout_ale_set_injected(conn, process_id);
+    fort_callout_ale_set_sender(conn, process_id);
 }
 
-/* The System's packet, injected by another driver, is of the injecting process */
-inline static void fort_callout_ale_fill_meta_injected(
+/* The System's packet, injected by another driver, is of the sending process */
+inline static void fort_callout_ale_fill_meta_sender(
         PCFORT_CALLOUT_ARG ca, PFORT_CONF_META_CONN conn)
 {
     if (conn->process_id != FORT_SYSTEM_PROCESS_ID)
         return;
 
     if (fort_callout_ale_is_reauth(ca, conn)) {
-        fort_callout_ale_fill_meta_injected_reauth(conn);
+        fort_callout_ale_fill_meta_sender_reauth(conn);
     } else {
-        fort_callout_ale_fill_meta_injected_new(ca, conn);
+        fort_callout_ale_fill_meta_sender_new(ca, conn);
     }
 }
 
@@ -673,7 +673,7 @@ inline static void fort_callout_ale_check_conf(PCFORT_CALLOUT_ARG ca, PFORT_CALL
 
     fort_callout_ale_fill_meta_conn_proc(ca, conn);
     fort_callout_ale_fill_meta_conn(ca, conn);
-    fort_callout_ale_fill_meta_injected(ca, conn);
+    fort_callout_ale_fill_meta_sender(ca, conn);
 
     PFORT_HOST_IPS host_ips = &fort_device()->host_ips;
 
