@@ -1,4 +1,5 @@
 #include "tst_dns.h"
+#include "tst_dnslocalnames.h"
 
 #include <QCoreApplication>
 

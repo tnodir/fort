@@ -6,6 +6,7 @@
 
 #include <ares.h>
 
+#include "aresdomains.h"
 #include "dnsutil.h"
 
 struct DnsResolveContext
@@ -61,6 +62,20 @@ bool DnsPlainResolver::isOwnQuery(const DnsQuery &query) const
     const DnsResolveContext *context = m_pendingQueries.value(query.id());
 
     return context && DnsUtil::isSameQuestion(context->request.query.record(), query.record());
+}
+
+QStringList DnsPlainResolver::searchDomains() const
+{
+    QStringList domains;
+
+    ares_channel_domains(
+            m_channel,
+            [](const char *domain, void *arg) {
+                static_cast<QStringList *>(arg)->append(QString::fromLatin1(domain));
+            },
+            &domains);
+
+    return domains;
 }
 
 void DnsPlainResolver::resolve(const DnsRequest &request)

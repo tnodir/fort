@@ -70,6 +70,7 @@ SOURCES += \
     control/controlworker.cpp \
     dns/dnsclientmanager.cpp \
     dns/dnshostsfile.cpp \
+    dns/dnslocalnames.cpp \
     dns/dnsmanager.cpp \
     dns/dnsnrptcheck.cpp \
     dns/dnsprovider.cpp \
@@ -465,6 +466,7 @@ HEADERS += \
     control/controlworker.h \
     dns/dnsclientmanager.h \
     dns/dnshostsfile.h \
+    dns/dnslocalnames.h \
     dns/dnsmanager.h \
     dns/dnsnrptcheck.h \
     dns/dnsprovider.h \

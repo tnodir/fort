@@ -6,6 +6,7 @@
 #include <memory>
 
 #include <dns/dnslistener.h>
+#include <dns/dnsplainresolver.h>
 #include <dns/dnsresolver.h>
 #include <dns/dnsserverstest.h>
 #include <util/classhelpers.h>
@@ -13,6 +14,7 @@
 #include <util/net/hostmatcher.h>
 #include <util/triggertimer.h>
 
+#include "dnslocalnames.h"
 #include "dnsnrptcheck.h"
 #include "hostzonesdb.h"
 #include "hostzonesfill.h"
@@ -48,7 +50,8 @@ struct DnsForwarderStatus
 
 // The DNS forwarder of the service: resolves the names but the Block Zones' ones, adding the
 // addresses of the referenced Hosts Zones' and host() filters' names to them in the driver before
-// answering; an answer's CNAME targets and SVCB/HTTPS TargetNames are matched as its name
+// answering; an answer's CNAME targets and SVCB/HTTPS TargetNames are matched as its name. The
+// local names are resolved by the adapters' DNS servers, the others by the upstream ones
 class DnsManager : public QObject, public IocService
 {
     Q_OBJECT
@@ -109,6 +112,7 @@ private:
     void updateBlockZonesState(const HostZonesSource &source);
 
     DnsForwarderStatus::Status openResolver(const QStringList &servers);
+    bool openLocalResolver();
     void closeResolver();
 
     void loadHosts();
@@ -138,9 +142,11 @@ private:
     void processQuery(const DnsClient &client, const QByteArray &data);
     void processAnswer(const DnsRequest &request, const DnsAnswer &answer);
 
+    DnsResolver *queryResolver(const DnsQuery &query);
+
     quint8 checkQuery(const DnsRequest &request);
     bool checkLoopQuery(const DnsRequest &request);
-    void logLoop();
+    void logLoop(const QStringList &servers);
 
     bool writeHostIps(const QString &name, const HostMatch &match, const DnsAddresses &addresses);
     void addConnHostName(const QString &name, const DnsAddresses &addresses);
@@ -167,6 +173,10 @@ private:
     quint32 m_blockZonesMask = 0;
 
     std::unique_ptr<DnsResolver> m_resolver;
+
+    // Of the adapters' DNS servers for the local names, while the upstream servers are set
+    std::unique_ptr<DnsPlainResolver> m_localResolver;
+
     std::unique_ptr<HostZonesSync> m_hostZonesSync;
 
     DnsForwarderStatus m_status;
@@ -181,6 +191,7 @@ private:
     HostZonesDb m_hostZonesDb;
     HostZonesFill m_hostZonesFill { m_hostZonesDb };
     DnsNrptCheck m_nrptCheck;
+    DnsLocalNames m_localNames;
     HostMatcher m_hostFiltersMatcher;
 
     DnsListener m_listener;

@@ -9,6 +9,7 @@ TARGET = FortFirewallDnsLib
 TEMPLATE = lib
 
 SOURCES += \
+    dns/aresdomains.c \
     dns/dnsanswer.cpp \
     dns/dnsclientanswer.cpp \
     dns/dnsetwlistener.cpp \
@@ -22,6 +23,7 @@ SOURCES += \
     dns/dnsutil.cpp
 
 HEADERS += \
+    dns/aresdomains.h \
     dns/dnsaddresses.h \
     dns/dnsanswer.h \
     dns/dnsclientanswer.h \

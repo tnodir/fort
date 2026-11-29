@@ -27,6 +27,10 @@ public:
 
     bool isOwnQuery(const DnsQuery &query) const override;
 
+    // The channel's search domains: of the adapters' servers, as c-ares reads them from the system
+    // and re-reads on the network's changes
+    QStringList searchDomains() const;
+
     void resolve(const DnsRequest &request) override;
 
 private:

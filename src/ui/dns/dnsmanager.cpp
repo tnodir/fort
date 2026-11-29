@@ -373,11 +373,34 @@ DnsForwarderStatus::Status DnsManager::openResolver(const QStringList &servers)
 
     m_resolver = std::move(resolver);
 
+    // The local names aren't sent to the upstream servers
+    if (!servers.isEmpty() && !openLocalResolver()) {
+        closeResolver();
+        return DnsForwarderStatus::StatusInvalidServers;
+    }
+
     return DnsForwarderStatus::StatusStarted;
+}
+
+bool DnsManager::openLocalResolver()
+{
+    auto resolver = std::make_unique<DnsPlainResolver>();
+
+    if (!resolver->open({})) {
+        qCWarning(LC) << "Local names' resolver error";
+        return false;
+    }
+
+    connect(resolver.get(), &DnsResolver::resolved, this, &DnsManager::processAnswer);
+
+    m_localResolver = std::move(resolver);
+
+    return true;
 }
 
 void DnsManager::closeResolver()
 {
+    m_localResolver.reset();
     m_resolver.reset();
 }
 
@@ -646,7 +669,7 @@ void DnsManager::processQuery(const DnsClient &client, const QByteArray &data)
         return;
     }
 
-    m_resolver->resolve(request);
+    queryResolver(request.query)->resolve(request);
 }
 
 void DnsManager::processAnswer(const DnsRequest &request, const DnsAnswer &answer)
@@ -677,6 +700,23 @@ void DnsManager::processAnswer(const DnsRequest &request, const DnsAnswer &answe
     m_listener.sendResponse(request.client, answer.response());
 }
 
+// The routers know the local network's names, which the upstream servers answer NXDOMAIN
+DnsResolver *DnsManager::queryResolver(const DnsQuery &query)
+{
+    if (!m_localResolver) {
+        return m_resolver.get();
+    }
+
+    // The adapters' search domains may change with the network
+    m_localNames.setSearchDomains(m_localResolver->searchDomains());
+
+    if (m_localNames.isLocal(query.name())) {
+        return m_localResolver.get();
+    }
+
+    return m_resolver.get();
+}
+
 quint8 DnsManager::checkQuery(const DnsRequest &request)
 {
     const DnsQuery &query = request.query;
@@ -701,13 +741,18 @@ quint8 DnsManager::checkQuery(const DnsRequest &request)
     return ARES_RCODE_NOERROR;
 }
 
-// The upstream servers of the resolver or of a servers' test include the listener
+// The upstream servers of the resolvers or of a servers' test include the listener
 bool DnsManager::checkLoopQuery(const DnsRequest &request)
 {
     const DnsQuery &query = request.query;
 
     if (m_resolver->isOwnQuery(query)) {
-        logLoop();
+        logLoop(m_servers);
+        return true;
+    }
+
+    if (m_localResolver && m_localResolver->isOwnQuery(query)) {
+        logLoop({});
         return true;
     }
 
@@ -715,15 +760,19 @@ bool DnsManager::checkLoopQuery(const DnsRequest &request)
             [&](DnsServersTest *test) { return test->checkLoopQuery(query); });
 }
 
-// Once per the forwarder's start: each query loops
-void DnsManager::logLoop()
+// Once per the forwarder's start: each query loops. The empty servers are the adapters' ones
+void DnsManager::logLoop(const QStringList &servers)
 {
     if (m_loopLogged)
         return;
 
     m_loopLogged = true;
 
-    qCWarning(LC) << "Loop: the upstream servers include the forwarder:" << m_servers;
+    if (servers.isEmpty()) {
+        qCWarning(LC) << "Loop: the adapters' DNS servers include the forwarder";
+    } else {
+        qCWarning(LC) << "Loop: the upstream servers include the forwarder:" << servers;
+    }
 }
 
 // The match is empty for the answer without addresses
