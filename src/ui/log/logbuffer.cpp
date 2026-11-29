@@ -173,6 +173,7 @@ void LogBuffer::writeEntryConn(const LogEntryConn *logEntry)
         .is_loopback = logEntry->loopback(),
         .is_local_net = logEntry->localNet(),
         .inherited = logEntry->inherited(),
+        .injected = logEntry->injected(),
         .app_asked = logEntry->appAsked(),
         .proc_logged = logEntry->procLogged(),
         .flow_logging = logEntry->flowLogging(),
@@ -229,6 +230,7 @@ void LogBuffer::readEntryConn(LogEntryConn *logEntry)
     logEntry->setLoopback(conn.is_loopback);
     logEntry->setLocalNet(conn.is_local_net);
     logEntry->setInherited(conn.inherited);
+    logEntry->setInjected(conn.injected);
     logEntry->setAppAsked(conn.app_asked);
     logEntry->setProcLogged(conn.proc_logged);
     logEntry->setFlowLogging(conn.flow_logging);

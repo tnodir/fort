@@ -47,6 +47,7 @@ public:
     static QString reasonDetailsText(const Conn &conn);
     static QString terminatedText();
     static QString inheritedText(const Conn &conn);
+    static QString injectedText();
 
     static QString directionText(bool inbound);
     static QString directionIconPath(bool inbound);

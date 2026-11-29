@@ -31,6 +31,7 @@ protected:
         ConnAlerted,
         ConnTerminated,
         ConnInherited,
+        ConnInjected,
         ConnInbound,
         ConnIpProto,
         ConnLocalPort,

@@ -164,6 +164,7 @@ void LogConnJob::bindConn(
     stmt->bindBool(ConnAlerted, entry.alerted());
     stmt->bindBool(ConnTerminated, entry.terminated());
     stmt->bindBool(ConnInherited, entry.inherited());
+    stmt->bindBool(ConnInjected, entry.injected());
     stmt->bindBool(ConnInbound, entry.inbound());
     stmt->bindInt(ConnIpProto, entry.ipProto());
     stmt->bindInt(ConnLocalPort, entry.localPort());

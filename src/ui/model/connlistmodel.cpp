@@ -479,27 +479,28 @@ void ConnListModel::fillConnRow(ConnRow &connRow, const SqliteStmt &stmt)
     connRow.alerted = stmt.columnBool(7);
     connRow.terminated = stmt.columnBool(8);
     connRow.inherited = stmt.columnBool(9);
-    connRow.inbound = stmt.columnBool(10);
-    connRow.ipProto = stmt.columnInt(11);
-    connRow.localPort = stmt.columnInt(12);
-    connRow.remotePort = stmt.columnInt(13);
+    connRow.injected = stmt.columnBool(10);
+    connRow.inbound = stmt.columnBool(11);
+    connRow.ipProto = stmt.columnInt(12);
+    connRow.localPort = stmt.columnInt(13);
+    connRow.remotePort = stmt.columnInt(14);
 
-    const bool isIPv6 = NetDbUtil::columnIsIPv6(stmt, 14);
+    const bool isIPv6 = NetDbUtil::columnIsIPv6(stmt, 15);
 
     connRow.isIPv6 = isIPv6;
-    connRow.localIp = NetDbUtil::columnIp(stmt, 14, 16, isIPv6);
-    connRow.remoteIp = NetDbUtil::columnIp(stmt, 15, 17, isIPv6);
+    connRow.localIp = NetDbUtil::columnIp(stmt, 15, 17, isIPv6);
+    connRow.remoteIp = NetDbUtil::columnIp(stmt, 16, 18, isIPv6);
 
-    connRow.remoteHost = stmt.columnText(18);
+    connRow.remoteHost = stmt.columnText(19);
 
-    connRow.zoneId = stmt.columnInt(19);
-    connRow.ruleId = stmt.columnInt(20);
+    connRow.zoneId = stmt.columnInt(20);
+    connRow.ruleId = stmt.columnInt(21);
 
-    connRow.loopback = stmt.columnBool(21);
+    connRow.loopback = stmt.columnBool(22);
 
-    connRow.confAppId = stmt.columnInt64(22);
-    connRow.appPath = stmt.columnText(23);
-    connRow.inheritAppPath = stmt.columnText(24);
+    connRow.confAppId = stmt.columnInt64(23);
+    connRow.appPath = stmt.columnText(24);
+    connRow.inheritAppPath = stmt.columnText(25);
 }
 
 StatConnManager *ConnListModel::connManager() const
@@ -559,6 +560,7 @@ QString ConnListModel::sqlBase() const
            "    t.alerted,"
            "    t.terminated,"
            "    t.inherited,"
+           "    t.injected,"
            "    t.inbound,"
            "    t.ip_proto,"
            "    t.local_port,"
@@ -744,6 +746,10 @@ QString ConnListModel::reasonDetailsText(const Conn &conn)
         list << inheritedText(conn);
     }
 
+    if (conn.injected) {
+        list << injectedText();
+    }
+
     return list.join('\n');
 }
 
@@ -762,6 +768,11 @@ QString ConnListModel::inheritedText(const Conn &conn)
     }
 
     return tr("Inherited from: %1").arg(inheritAppPath);
+}
+
+QString ConnListModel::injectedText()
+{
+    return tr("Injected Packets");
 }
 
 QString ConnListModel::directionText(bool inbound)

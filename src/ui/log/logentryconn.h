@@ -34,6 +34,9 @@ public:
     bool inherited() const { return m_inherited; }
     void setInherited(bool inherited) { m_inherited = inherited; }
 
+    bool injected() const { return m_injected; }
+    void setInjected(bool v) { m_injected = v; }
+
     bool appAsked() const { return m_appAsked; }
     void setAppAsked(bool v) { m_appAsked = v; }
 
@@ -121,6 +124,7 @@ private:
     bool m_loopback : 1 = false;
     bool m_localNet : 1 = false;
     bool m_inherited : 1 = false;
+    bool m_injected : 1 = false;
     bool m_appAsked : 1 = false;
     bool m_procLogged : 1 = false;
     bool m_flowLogging : 1 = false;
