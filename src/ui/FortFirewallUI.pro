@@ -330,6 +330,7 @@ SOURCES += \
     util/conf/confdata.cpp \
     util/conf/confrodata.cpp \
     util/conf/confutil.cpp \
+    util/conf/connlistfilter.cpp \
     util/conf/filterline.cpp \
     util/conf/filterlinetext.cpp \
     util/conf/hostrefs.cpp \
@@ -743,6 +744,7 @@ HEADERS += \
     util/conf/confspeedlimitswalker.h \
     util/conf/confutil.h \
     util/conf/conn.h \
+    util/conf/connlistfilter.h \
     util/conf/filterline.h \
     util/conf/filterlinetext.h \
     util/conf/hostrefs.h \

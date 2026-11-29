@@ -4,6 +4,7 @@
 #include <QHash>
 #include <QVector>
 
+#include <util/conf/connlistfilter.h>
 #include <util/textmatcher.h>
 #include <util/triggertimer.h>
 
@@ -19,8 +20,11 @@ public:
     const QString &textFilter() const { return m_textFilter; }
     void setTextFilter(const QString &filter);
 
-    /* The search is applied */
-    bool isFiltering() const { return !m_textMatcher.isEmpty(); }
+    const ConnListFilter &connFilter() const { return m_connFilter; }
+    void setConnFilter(const ConnListFilter &filter);
+
+    /* The search or the filter is applied */
+    bool isFiltering() const { return !m_textMatcher.isEmpty() || !m_appliedConnFilter.isEmpty(); }
 
     /* The first of the last connections to search */
     qint64 searchConnIdMin(int count = searchConnsMax);
@@ -68,9 +72,9 @@ protected:
     virtual QString sqlSearchWhere() const;
     virtual void fillSearchVars(QVariantList & /*vars*/) const { }
 
-    void applyTextFilter();
+    void applyFilters();
 
-    /* The rows matched by the text filter */
+    /* The rows matched by the text filter and the filter */
     QVector<ConnRow> matchedConnRows(const QVector<ConnRow> &connRows) const;
 
     void setConnRows(const QVector<ConnRow> &connRows);
@@ -85,6 +89,9 @@ private:
     void removeConnRowsBefore(qint64 idMin);
 
 private:
+    ConnListFilter m_connFilter;
+    ConnListFilter m_appliedConnFilter;
+
     qint64 m_lastConnId = 0; // the last loaded conn_id
 
     QString m_textFilter;

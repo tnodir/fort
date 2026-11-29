@@ -72,6 +72,16 @@ void ConnSearchModel::setTextFilter(const QString &filter)
     updateSearchLater();
 }
 
+void ConnSearchModel::setConnFilter(const ConnListFilter &filter)
+{
+    if (m_connFilter == filter)
+        return;
+
+    m_connFilter = filter;
+
+    updateSearchLater();
+}
+
 void ConnSearchModel::updateSearchLater()
 {
     m_searchTimer.startTrigger();
@@ -150,7 +160,7 @@ int ConnSearchModel::doSqlCount() const
 
 void ConnSearchModel::updateSearch()
 {
-    applyTextFilter();
+    applyFilters();
 
     reloadConnRows();
 }
@@ -185,21 +195,23 @@ bool ConnSearchModel::isConnMatched(
     return textMatcher.isMatched(connSearchText(conn, appText));
 }
 
-void ConnSearchModel::applyTextFilter()
+void ConnSearchModel::applyFilters()
 {
     m_textMatcher.setFilter(m_textFilter);
+    m_appliedConnFilter = m_connFilter;
 }
 
 QVector<ConnRow> ConnSearchModel::matchedConnRows(const QVector<ConnRow> &connRows) const
 {
-    if (m_textMatcher.isEmpty())
+    if (!isFiltering())
         return connRows;
 
     QVector<ConnRow> matchedRows;
     AppTextHash appTexts;
 
     for (const auto &connRow : connRows) {
-        if (isConnMatched(m_textMatcher, connRow, appTexts)) {
+        if (m_appliedConnFilter.isMatched(connRow)
+                && isConnMatched(m_textMatcher, connRow, appTexts)) {
             matchedRows.append(connRow);
         }
     }

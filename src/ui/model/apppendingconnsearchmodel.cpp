@@ -90,7 +90,7 @@ void AppPendingConnSearchModel::updateSearch()
         return;
     }
 
-    applyTextFilter();
+    applyFilters();
 
     setConnRows(matchedConnRows(m_listedRows));
 
