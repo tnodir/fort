@@ -1,7 +1,18 @@
 Fort Firewall ChangeLog
 
+v3.21.4, 2026-11-29:
+- UI: Tray: Overlay the Cancel icon when the filtering is off (#818).
+- UI: Activity: Add the Expand All check box (#820).
+- UI: Connections: Add the Filter button (by the connections' flags), the "Last N connections" option and the sort by any column; Add the logging toggle.
+- UI: Graph: Options: Add the speed's Fixed unit and Precision.
+- UI: Graph: Improve the popup.
+- UI: DNS Forwarder: Resolve the local names by the adapters' DNS servers.
+- Driver: The System's packets injected by other drivers and its ICMP echo requests are attributed to the sending process.
+- Driver: Ask to Connect: Log the blocked timed out pending connection.
+
+Attention: Driver: The packets injected by a program's driver (e.g. WinDivert: zapret, GoodbyeDPI) are now filtered as the program's own, not the System's. Allow such programs (e.g. winws.exe) in the Programs, the System's rule no longer covers them!
+
 v3.21.3, 2026-11-27:
-- Attention: Driver: The packets injected by a program's driver (e.g. WinDivert: zapret, GoodbyeDPI) are now filtered as the program's own, not the System's. Allow such programs (e.g. winws.exe) in the Programs, the System's rule no longer covers them.
 - UI: Graph: Show a popup on hover: today's and month's traffic and the fastest Programs.
 - UI: Graph: Add the Theme option; Add the speed's "Swap order" option.
 - UI: Graph: Fix the taskbar graphs moving to the Start button or over the notification area.
