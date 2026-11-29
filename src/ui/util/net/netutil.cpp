@@ -355,7 +355,7 @@ bool NetUtil::isLoopbackIp(const ip_addr_t &ip, bool isIPv6)
     if (isIPv6) {
         static const ip6_addr_t loopbackIp6 = NetFormatUtil::textToIp6("::1");
 
-        return memcmp(&ip.v6, &loopbackIp6, sizeof(ip6_addr_t)) == 0;
+        return fort_mem_eql(&ip.v6, &loopbackIp6, sizeof(ip6_addr_t));
     }
 
     return (ip.v4 >> 24) == 127; // 127.0.0.0/8
