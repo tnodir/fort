@@ -55,6 +55,7 @@ enum FortConnReason {
     FORT_CONN_REASON_DNS_FORWARDER,
     FORT_CONN_REASON_BLOCK_DNS,
     FORT_CONN_REASON_BLOCK_DOT,
+    FORT_CONN_REASON_ASK_TIMEOUT, /* the pending connection is timed out */
     FORT_CONN_REASON_COUNT,
 };
 
