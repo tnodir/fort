@@ -41,7 +41,10 @@ private:
     void setupUi();
     QLayout *setupHeader();
     void setupEditSearch();
+    void setupExpandAll();
     void setupTreeActivity();
+    void setupTreeActivityExpand();
+    void updateTreeActivityExpanded();
     void setupTreeActivityMenu();
     void setupTreeActivityMenuConnections();
     void setupFlowAction(QAction *action, const std::function<void(const Conn &conn)> &func);
@@ -53,6 +56,7 @@ private:
     ActivityController *m_ctrl = nullptr;
 
     QLineEdit *m_editSearch = nullptr;
+    QCheckBox *m_cbExpandAll = nullptr;
     HeaderButtons *m_headerButtons = nullptr;
     QAction *m_actCopyAsFilter = nullptr;
     QAction *m_actLookupIp = nullptr;

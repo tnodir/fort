@@ -386,6 +386,9 @@ public:
     QByteArray activityHeader() const { return valueByteArray("activityWindow/header"); }
     void setActivityHeader(const QByteArray &v) { setValue("activityWindow/header", v); }
 
+    bool activityExpandAll() const { return valueBool("activityWindow/expandAll"); }
+    void setActivityExpandAll(bool v) { setValue("activityWindow/expandAll", v); }
+
 public:
     void saveDefaultIni();
 

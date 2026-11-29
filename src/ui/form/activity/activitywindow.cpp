@@ -1,5 +1,6 @@
 #include "activitywindow.h"
 
+#include <QCheckBox>
 #include <QHeaderView>
 #include <QLineEdit>
 #include <QMenu>
@@ -94,6 +95,7 @@ void ActivityWindow::retranslateUi()
     this->unsetLocale();
 
     m_editSearch->setPlaceholderText(tr("Search") + " /");
+    m_cbExpandAll->setText(tr("Expand All"));
 
     m_actCopyAsFilter->setText(tr("Copy as Filter"));
     m_actLookupIp->setText(tr("Lookup IP"));
@@ -112,6 +114,7 @@ void ActivityWindow::setupUi()
 
     // Tree
     setupTreeActivity();
+    setupTreeActivityExpand();
     setupTreeActivityMenu();
     setupTreeActivityHeader();
 
@@ -136,11 +139,14 @@ QLayout *ActivityWindow::setupHeader()
     // Search
     setupEditSearch();
 
+    // Expand All
+    setupExpandAll();
+
     // Header buttons
     m_headerButtons = new HeaderButtons(OptMainPage::TabStatistics);
 
     return ControlUtil::createHLayoutByWidgets(
-            { m_editSearch, /*stretch*/ nullptr, m_headerButtons });
+            { m_editSearch, m_cbExpandAll, /*stretch*/ nullptr, m_headerButtons });
 }
 
 void ActivityWindow::setupEditSearch()
@@ -149,6 +155,17 @@ void ActivityWindow::setupEditSearch()
             [&](const QString &text) { m_model->setTextFilter(text); });
 
     connect(this, &ActivityWindow::aboutToShow, m_editSearch, qOverload<>(&QWidget::setFocus));
+}
+
+void ActivityWindow::setupExpandAll()
+{
+    m_cbExpandAll = ControlUtil::createCheckBox(iniUser().activityExpandAll(), [&](bool checked) {
+        iniUser().setActivityExpandAll(checked);
+        confManager()->saveIniUser();
+
+        updateTreeActivityExpanded();
+    });
+    m_cbExpandAll->setObjectName("cbExpandAll");
 }
 
 void ActivityWindow::setupTreeActivity()
@@ -164,6 +181,39 @@ void ActivityWindow::setupTreeActivity()
     // The rows are sorted on the header's click only
     m_treeView->header()->setSortIndicator(int(ActivityColumn::Program), Qt::AscendingOrder);
     m_treeView->setSortingEnabled(true);
+}
+
+void ActivityWindow::setupTreeActivityExpand()
+{
+    // The rows are inserted one by one: a new Program is expanded before its processes come
+    connect(m_model, &QAbstractItemModel::rowsInserted, this,
+            [&](const QModelIndex &parent, int first, int last) {
+                if (!m_cbExpandAll->isChecked())
+                    return;
+
+                for (int row = first; row <= last; ++row) {
+                    const QModelIndex index = m_model->index(row, 0, parent);
+
+                    if (!ActivityTreeModel::isFlowIndex(index)) {
+                        m_treeView->expand(index);
+                    }
+                }
+            });
+
+    connect(m_model, &QAbstractItemModel::modelReset, this, [&] {
+        if (m_cbExpandAll->isChecked()) {
+            m_treeView->expandAll();
+        }
+    });
+}
+
+void ActivityWindow::updateTreeActivityExpanded()
+{
+    if (m_cbExpandAll->isChecked()) {
+        m_treeView->expandAll();
+    } else {
+        m_treeView->collapseAll();
+    }
 }
 
 void ActivityWindow::setupTreeActivityMenu()
