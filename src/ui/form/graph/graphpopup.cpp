@@ -94,6 +94,17 @@ QLabel *createValueLabel()
     return c;
 }
 
+QWidget *createHeaderLabel(const QString &iconPath, const QString &text)
+{
+    auto iconLabel = ControlUtil::createIconLabel(iconPath, QSize(appIconSize, appIconSize));
+    auto textLabel = ControlUtil::createLabel(text);
+
+    auto layout = ControlUtil::createHLayoutByWidgets({ iconLabel, textLabel }, /*margin=*/0);
+    layout->setSpacing(2);
+
+    return ControlUtil::wrapToWidget(layout);
+}
+
 qint64 otherBits(quint64 totalBits, qint64 topBits)
 {
     return qMax(qint64(totalBits) - topBits, qint64(0));
@@ -188,12 +199,10 @@ void GraphPopup::setupUi()
 
 void GraphPopup::setupHeader(QGridLayout *layout)
 {
-    const QSize iconSize(appIconSize, appIconSize);
-
-    layout->addWidget(ControlUtil::createIconLabel(":/icons/bullet_green_down.png", iconSize), 0,
-            ColumnIn, Qt::AlignRight);
-    layout->addWidget(ControlUtil::createIconLabel(":/icons/bullet_blue_up.png", iconSize), 0,
-            ColumnOut, Qt::AlignRight);
+    layout->addWidget(createHeaderLabel(":/icons/bullet_green_down.png", tr("In")), 0, ColumnIn,
+            Qt::AlignRight);
+    layout->addWidget(createHeaderLabel(":/icons/bullet_blue_up.png", tr("Out")), 0, ColumnOut,
+            Qt::AlignRight);
 }
 
 void GraphPopup::setupRows(QGridLayout *layout)
