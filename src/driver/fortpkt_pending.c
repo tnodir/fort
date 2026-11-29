@@ -16,8 +16,8 @@ typedef struct fort_pending_walk
 {
     UCHAR reauth : 1; /* reauthorize the done packets' connections, else block them */
 
-    /* The decision kept for their reauthorization: FORT_CONN_REASON_ASK_ALLOWED (allow once) or
-     * FORT_CONN_REASON_ASK_BLOCKED, else 0 */
+    /* The decision kept for their reauthorization: FORT_CONN_REASON_ASK_ALLOWED (allow once),
+     * FORT_CONN_REASON_ASK_BLOCKED or FORT_CONN_REASON_ASK_TIMEOUT, else 0 */
     UCHAR reason;
 
     fort_pending_packet_done_func *done_func;
@@ -612,6 +612,16 @@ FORT_API NTSTATUS fort_pending_allow_flows(
     const FORT_PENDING_WALK walk = {
         .reauth = TRUE,
         .reason = FORT_CONN_REASON_ASK_ALLOWED,
+    };
+
+    return fort_pending_complete_listed(pending, walk, flow_ids, count);
+}
+
+FORT_API NTSTATUS fort_pending_timeout_flows(
+        PFORT_PENDING pending, const UINT64 *flow_ids, UINT16 count)
+{
+    const FORT_PENDING_WALK walk = {
+        .reason = FORT_CONN_REASON_ASK_TIMEOUT,
     };
 
     return fort_pending_complete_listed(pending, walk, flow_ids, count);

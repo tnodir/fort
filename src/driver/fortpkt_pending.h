@@ -38,13 +38,13 @@ typedef const FORT_PENDING_PACKET *PCFORT_PENDING_PACKET;
  * one (e.g. closed meanwhile) expires after the seconds, dropped by the next decision */
 #define FORT_PENDING_DECIDED_FLOW_SECONDS 10
 
-/* The reauthorized connection decided by the user or injected by a process */
+/* The completed connection decided by the user or the timeout, or injected by a process */
 typedef struct fort_pending_decided_flow
 {
     UINT64 flow_id; /* must be first: the binary search by it */
 
     /* The decision for its first reauthorization: FORT_CONN_REASON_ASK_ALLOWED (allowed once by
-     * the user) or FORT_CONN_REASON_ASK_BLOCKED, else 0 */
+     * the user), FORT_CONN_REASON_ASK_BLOCKED or FORT_CONN_REASON_ASK_TIMEOUT, else 0 */
     UCHAR reason;
 
     UINT32 process_id; /* the injecting process of the System's connection, else 0 */
@@ -99,6 +99,10 @@ FORT_API NTSTATUS fort_pending_complete_proc(PFORT_PENDING pending, UINT32 proce
 
 /* The flow ids are sorted by the master */
 FORT_API NTSTATUS fort_pending_allow_flows(
+        PFORT_PENDING pending, const UINT64 *flow_ids, UINT16 count);
+
+/* The flow ids are sorted by the master */
+FORT_API NTSTATUS fort_pending_timeout_flows(
         PFORT_PENDING pending, const UINT64 *flow_ids, UINT16 count);
 
 /* The decided connection's first reauthorization takes its reason, else 0: then the allowed one's

@@ -492,6 +492,14 @@ FORT_API LARGE_INTEGER KeQueryPerformanceCounter(PLARGE_INTEGER performanceFrequ
 
 FORT_API ULONGLONG KeQueryInterruptTime(void);
 
+/* The tests' control of the emulated kernel */
+FORT_API void um_set_interrupt_time(ULONGLONG time);
+
+/* The hook returning FALSE fails the allocation */
+typedef BOOL um_mem_alloc_hook_func(void *ctx, SIZE_T size);
+
+FORT_API void um_set_mem_alloc_hook(um_mem_alloc_hook_func *hook, void *ctx);
+
 FORT_API void KeQuerySystemTime(PLARGE_INTEGER time);
 FORT_API void ExSystemTimeToLocalTime(PLARGE_INTEGER systemTime, PLARGE_INTEGER localTime);
 FORT_API void RtlTimeToTimeFields(PLARGE_INTEGER time, PTIME_FIELDS timeFields);

@@ -464,6 +464,11 @@ static NTSTATUS fort_device_control_blockpending(PFORT_DEVICE_CONTROL_ARG dca)
     return fort_device_control_pending(dca, &fort_pending_block_flows);
 }
 
+static NTSTATUS fort_device_control_timeoutpending(PFORT_DEVICE_CONTROL_ARG dca)
+{
+    return fort_device_control_pending(dca, &fort_pending_timeout_flows);
+}
+
 static NTSTATUS fort_device_control_reauthpending(PFORT_DEVICE_CONTROL_ARG dca)
 {
     return fort_device_control_pending(dca, &fort_pending_reauth_flows);
@@ -523,6 +528,7 @@ static const FORT_DEVICE_CONTROL_PROCESS fortDeviceControlProcess_list[] = {
     [FORT_IOCTL_INDEX_GETSPEEDLIMITSTATUS] = { 0, &fort_device_control_getspeedlimitstatus },
     [FORT_IOCTL_INDEX_SETPERIODS] = { sizeof(FORT_CONF_PERIODS), &fort_device_control_setperiods },
     [FORT_IOCTL_INDEX_BLOCKPENDING] = { 0, &fort_device_control_blockpending },
+    [FORT_IOCTL_INDEX_TIMEOUTPENDING] = { 0, &fort_device_control_timeoutpending },
     [FORT_IOCTL_INDEX_REAUTHPENDING] = { 0, &fort_device_control_reauthpending },
     [FORT_IOCTL_INDEX_ALLOWPENDING] = { 0, &fort_device_control_allowpending },
     [FORT_IOCTL_INDEX_ALLOWPROC] = { sizeof(FORT_PROC_ALLOW), &fort_device_control_allowproc },

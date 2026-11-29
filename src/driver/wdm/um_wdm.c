@@ -18,11 +18,28 @@ PETHREAD PsGetCurrentThread(void)
     return NULL;
 }
 
+static um_mem_alloc_hook_func *g_mem_alloc_hook = NULL;
+static void *g_mem_alloc_hook_ctx = NULL;
+
+void um_set_mem_alloc_hook(um_mem_alloc_hook_func *hook, void *ctx)
+{
+    g_mem_alloc_hook = hook;
+    g_mem_alloc_hook_ctx = ctx;
+}
+
+static PVOID um_mem_alloc(SIZE_T size)
+{
+    if (g_mem_alloc_hook != NULL && !g_mem_alloc_hook(g_mem_alloc_hook_ctx, size))
+        return NULL;
+
+    return HeapAlloc(GetProcessHeap(), 0, size);
+}
+
 PVOID ExAllocatePoolWithTag(DWORD type, SIZE_T size, ULONG tag)
 {
     UNUSED(type);
     UNUSED(tag);
-    return HeapAlloc(GetProcessHeap(), 0, size);
+    return um_mem_alloc(size);
 }
 
 void ExFreePoolWithTag(PVOID p, ULONG tag)
@@ -46,7 +63,7 @@ PVOID ExAllocatePool2(POOL_FLAGS flags, SIZE_T size, ULONG tag)
 {
     UNUSED(flags);
     UNUSED(tag);
-    return HeapAlloc(GetProcessHeap(), 0, size);
+    return um_mem_alloc(size);
 }
 
 PIO_STACK_LOCATION IoGetCurrentIrpStackLocation(PIRP irp)
@@ -402,9 +419,16 @@ LARGE_INTEGER KeQueryPerformanceCounter(PLARGE_INTEGER performanceFrequency)
     return res;
 }
 
+static ULONGLONG g_interrupt_time = 0;
+
+void um_set_interrupt_time(ULONGLONG time)
+{
+    g_interrupt_time = time;
+}
+
 ULONGLONG KeQueryInterruptTime(void)
 {
-    return 0;
+    return g_interrupt_time;
 }
 
 void KeQuerySystemTime(PLARGE_INTEGER time)
