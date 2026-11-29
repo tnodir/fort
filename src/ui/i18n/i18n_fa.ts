@@ -102,6 +102,10 @@
         <translation>جستجو</translation>
     </message>
     <message>
+        <source>Expand All</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Copy as Filter</source>
         <translation>کپی به‌عنوان فیلتر</translation>
     </message>
@@ -441,6 +445,33 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Cannot load Settings</source>
         <translation>بارگذاری تنظیمات ممکن نیست</translation>
+    </message>
+</context>
+<context>
+    <name>ConnFilterButton</name>
+    <message>
+        <source>Filters</source>
+        <translation>فیلترها</translation>
+    </message>
+    <message>
+        <source>Last connections:</source>
+        <translation>آخرین اتصال‌ها:</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>همه</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>سفارشی</translation>
+    </message>
+    <message>
+        <source>Alerted</source>
+        <translation>دارای هشدار</translation>
+    </message>
+    <message>
+        <source>Clear Filters</source>
+        <translation>پاک کردن فیلترها</translation>
     </message>
 </context>
 <context>
@@ -1620,6 +1651,18 @@ Make sure that you have a fresh backup.</source>
         <translation>واحدها:</translation>
     </message>
     <message>
+        <source>Fixed unit:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Precision:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Digits after the decimal point</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Custom</source>
         <translation>سفارشی</translation>
     </message>
@@ -1663,9 +1706,25 @@ Make sure that you have a fresh backup.</source>
         <source>Grid:</source>
         <translation>شبکه‌بندی:</translation>
     </message>
+    <message>
+        <source>Adaptive</source>
+        <translation>تطبیقی</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>GraphPopup</name>
+    <message>
+        <source>In</source>
+        <translation>ورودی</translation>
+    </message>
+    <message>
+        <source>Out</source>
+        <translation>خروجی</translation>
+    </message>
     <message>
         <source>Today</source>
         <translation>امروز</translation>

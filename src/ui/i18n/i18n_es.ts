@@ -102,6 +102,10 @@
         <translation>Buscar</translation>
     </message>
     <message>
+        <source>Expand All</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Copy as Filter</source>
         <translation>Copiar como Filtro</translation>
     </message>
@@ -441,6 +445,33 @@ Asegúrese de tener una copia de seguridad reciente.</translation>
     <message>
         <source>Cannot load Settings</source>
         <translation>No se puede cargar la configuración</translation>
+    </message>
+</context>
+<context>
+    <name>ConnFilterButton</name>
+    <message>
+        <source>Filters</source>
+        <translation>Filtros</translation>
+    </message>
+    <message>
+        <source>Last connections:</source>
+        <translation>Últimas conexiones:</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Todos</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Personalizado</translation>
+    </message>
+    <message>
+        <source>Alerted</source>
+        <translation>Con alerta</translation>
+    </message>
+    <message>
+        <source>Clear Filters</source>
+        <translation>Borrar filtros</translation>
     </message>
 </context>
 <context>
@@ -1620,6 +1651,18 @@ Asegúrese de tener una copia de seguridad reciente.</translation>
         <translation>Unidades:</translation>
     </message>
     <message>
+        <source>Fixed unit:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Precision:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Digits after the decimal point</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Custom</source>
         <translation>Personalizado</translation>
     </message>
@@ -1663,9 +1706,25 @@ Asegúrese de tener una copia de seguridad reciente.</translation>
         <source>Grid:</source>
         <translation>Cuadrícula:</translation>
     </message>
+    <message>
+        <source>Adaptive</source>
+        <translation>Adaptativo</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>GraphPopup</name>
+    <message>
+        <source>In</source>
+        <translation>Entrante</translation>
+    </message>
+    <message>
+        <source>Out</source>
+        <translation>Saliente</translation>
+    </message>
     <message>
         <source>Today</source>
         <translation>Hoy</translation>

@@ -102,6 +102,10 @@
         <translation></translation>
     </message>
     <message>
+        <source>Expand All</source>
+        <translation></translation>
+    </message>
+    <message>
         <source>Copy as Filter</source>
         <translation></translation>
     </message>
@@ -438,6 +442,33 @@ Make sure that you have a fresh backup.</source>
     </message>
     <message>
         <source>Cannot load Settings</source>
+        <translation></translation>
+    </message>
+</context>
+<context>
+    <name>ConnFilterButton</name>
+    <message>
+        <source>Filters</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Last connections:</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Alerted</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Clear Filters</source>
         <translation></translation>
     </message>
 </context>
@@ -1618,6 +1649,18 @@ Make sure that you have a fresh backup.</source>
         <translation></translation>
     </message>
     <message>
+        <source>Fixed unit:</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Precision:</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Digits after the decimal point</source>
+        <translation></translation>
+    </message>
+    <message>
         <source>Custom</source>
         <translation></translation>
     </message>
@@ -1661,9 +1704,25 @@ Make sure that you have a fresh backup.</source>
         <source>Grid:</source>
         <translation></translation>
     </message>
+    <message>
+        <source>Adaptive</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation></translation>
+    </message>
 </context>
 <context>
     <name>GraphPopup</name>
+    <message>
+        <source>In</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Out</source>
+        <translation></translation>
+    </message>
     <message>
         <source>Today</source>
         <translation></translation>

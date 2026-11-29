@@ -102,6 +102,10 @@
         <translation>Поиск</translation>
     </message>
     <message>
+        <source>Expand All</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Copy as Filter</source>
         <translation>Копировать как фильтр</translation>
     </message>
@@ -441,6 +445,33 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Cannot load Settings</source>
         <translation>Невозможно загрузить Настройки</translation>
+    </message>
+</context>
+<context>
+    <name>ConnFilterButton</name>
+    <message>
+        <source>Filters</source>
+        <translation>Фильтры</translation>
+    </message>
+    <message>
+        <source>Last connections:</source>
+        <translation>Последние соединения:</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Все</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Другое</translation>
+    </message>
+    <message>
+        <source>Alerted</source>
+        <translation>С оповещением</translation>
+    </message>
+    <message>
+        <source>Clear Filters</source>
+        <translation>Очистить фильтры</translation>
     </message>
 </context>
 <context>
@@ -1620,6 +1651,18 @@ Make sure that you have a fresh backup.</source>
         <translation>Единицы:</translation>
     </message>
     <message>
+        <source>Fixed unit:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Precision:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Digits after the decimal point</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Custom</source>
         <translation>Другое</translation>
     </message>
@@ -1663,9 +1706,25 @@ Make sure that you have a fresh backup.</source>
         <source>Grid:</source>
         <translation>Сетка:</translation>
     </message>
+    <message>
+        <source>Adaptive</source>
+        <translation>Адаптивный</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>GraphPopup</name>
+    <message>
+        <source>In</source>
+        <translation>Вх.</translation>
+    </message>
+    <message>
+        <source>Out</source>
+        <translation>Исх.</translation>
+    </message>
     <message>
         <source>Today</source>
         <translation>Сегодня</translation>

@@ -102,6 +102,10 @@
         <translation>Poišči</translation>
     </message>
     <message>
+        <source>Expand All</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Copy as Filter</source>
         <translation>Kopiraj kot filter</translation>
     </message>
@@ -441,6 +445,33 @@ Prepričajte se, da imate svežo varnostno kopijo.</translation>
     <message>
         <source>Cannot load Settings</source>
         <translation>Nastavitev ni mogoče naložiti</translation>
+    </message>
+</context>
+<context>
+    <name>ConnFilterButton</name>
+    <message>
+        <source>Filters</source>
+        <translation>Filtri</translation>
+    </message>
+    <message>
+        <source>Last connections:</source>
+        <translation>Zadnje povezave:</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Vse</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Po meri</translation>
+    </message>
+    <message>
+        <source>Alerted</source>
+        <translation>Z opozorilom</translation>
+    </message>
+    <message>
+        <source>Clear Filters</source>
+        <translation>Počisti filtre</translation>
     </message>
 </context>
 <context>
@@ -1620,6 +1651,18 @@ Prepričajte se, da imate svežo varnostno kopijo.</translation>
         <translation>Enote:</translation>
     </message>
     <message>
+        <source>Fixed unit:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Precision:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Digits after the decimal point</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Custom</source>
         <translation>Po meri</translation>
     </message>
@@ -1663,9 +1706,25 @@ Prepričajte se, da imate svežo varnostno kopijo.</translation>
         <source>Grid:</source>
         <translation>Mreža:</translation>
     </message>
+    <message>
+        <source>Adaptive</source>
+        <translation>Prilagodljivo</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>GraphPopup</name>
+    <message>
+        <source>In</source>
+        <translation>V</translation>
+    </message>
+    <message>
+        <source>Out</source>
+        <translation>Ven</translation>
+    </message>
     <message>
         <source>Today</source>
         <translation>Danes</translation>

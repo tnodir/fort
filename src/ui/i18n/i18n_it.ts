@@ -102,6 +102,10 @@
         <translation>Cerca</translation>
     </message>
     <message>
+        <source>Expand All</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Copy as Filter</source>
         <translation>Copia come filtro</translation>
     </message>
@@ -441,6 +445,33 @@ Assicurati di avere un nuovo backup.</translation>
     <message>
         <source>Cannot load Settings</source>
         <translation>Impossibile caricare impostazioni</translation>
+    </message>
+</context>
+<context>
+    <name>ConnFilterButton</name>
+    <message>
+        <source>Filters</source>
+        <translation>Filtri</translation>
+    </message>
+    <message>
+        <source>Last connections:</source>
+        <translation>Ultime connessioni:</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Tutti</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Alerted</source>
+        <translation>Con avviso</translation>
+    </message>
+    <message>
+        <source>Clear Filters</source>
+        <translation>Cancella Filtri</translation>
     </message>
 </context>
 <context>
@@ -1620,6 +1651,18 @@ Assicurati di avere un nuovo backup.</translation>
         <translation>Unità:</translation>
     </message>
     <message>
+        <source>Fixed unit:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Precision:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Digits after the decimal point</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Custom</source>
         <translation>Personalizzato</translation>
     </message>
@@ -1663,9 +1706,25 @@ Assicurati di avere un nuovo backup.</translation>
         <source>Grid:</source>
         <translation>Griglia:</translation>
     </message>
+    <message>
+        <source>Adaptive</source>
+        <translation>Adattivo</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>GraphPopup</name>
+    <message>
+        <source>In</source>
+        <translation>Entr</translation>
+    </message>
+    <message>
+        <source>Out</source>
+        <translation>Usc</translation>
+    </message>
     <message>
         <source>Today</source>
         <translation>Oggi</translation>

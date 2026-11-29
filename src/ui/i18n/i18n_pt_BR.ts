@@ -102,6 +102,10 @@
         <translation>Buscar</translation>
     </message>
     <message>
+        <source>Expand All</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Copy as Filter</source>
         <translation>Copiar como filtro</translation>
     </message>
@@ -440,6 +444,33 @@ Certifique-se de que possui um backup recente.</translation>
     <message>
         <source>Cannot load Settings</source>
         <translation>Não é possível carregar configurações</translation>
+    </message>
+</context>
+<context>
+    <name>ConnFilterButton</name>
+    <message>
+        <source>Filters</source>
+        <translation>Filtros</translation>
+    </message>
+    <message>
+        <source>Last connections:</source>
+        <translation>Últimas conexões:</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Todos</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Personalizar</translation>
+    </message>
+    <message>
+        <source>Alerted</source>
+        <translation>Com alerta</translation>
+    </message>
+    <message>
+        <source>Clear Filters</source>
+        <translation>Limpar Filtros</translation>
     </message>
 </context>
 <context>
@@ -1619,6 +1650,18 @@ Certifique-se de que possui um backup recente.</translation>
         <translation>Unidades:</translation>
     </message>
     <message>
+        <source>Fixed unit:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Precision:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Digits after the decimal point</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Custom</source>
         <translation>Personalizar</translation>
     </message>
@@ -1662,9 +1705,25 @@ Certifique-se de que possui um backup recente.</translation>
         <source>Grid:</source>
         <translation>Grade:</translation>
     </message>
+    <message>
+        <source>Adaptive</source>
+        <translation>Adaptativo</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>GraphPopup</name>
+    <message>
+        <source>In</source>
+        <translation>Entrada</translation>
+    </message>
+    <message>
+        <source>Out</source>
+        <translation>Saída</translation>
+    </message>
     <message>
         <source>Today</source>
         <translation>Hoje</translation>

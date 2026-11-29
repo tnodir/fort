@@ -102,6 +102,10 @@
         <translation>Szukaj</translation>
     </message>
     <message>
+        <source>Expand All</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Copy as Filter</source>
         <translation>Kopiuj jako filtr</translation>
     </message>
@@ -441,6 +445,33 @@ Upewnij się, że masz świeżą kopię zapasową.</translation>
     <message>
         <source>Cannot load Settings</source>
         <translation>Nie można wczytać ustawień</translation>
+    </message>
+</context>
+<context>
+    <name>ConnFilterButton</name>
+    <message>
+        <source>Filters</source>
+        <translation>Filtry</translation>
+    </message>
+    <message>
+        <source>Last connections:</source>
+        <translation>Ostatnie połączenia:</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Wszystkie</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Własne</translation>
+    </message>
+    <message>
+        <source>Alerted</source>
+        <translation>Z alertem</translation>
+    </message>
+    <message>
+        <source>Clear Filters</source>
+        <translation>Wyczyść filtry</translation>
     </message>
 </context>
 <context>
@@ -1620,6 +1651,18 @@ Upewnij się, że masz świeżą kopię zapasową.</translation>
         <translation>Jednostki:</translation>
     </message>
     <message>
+        <source>Fixed unit:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Precision:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Digits after the decimal point</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Custom</source>
         <translation>Własne</translation>
     </message>
@@ -1663,9 +1706,25 @@ Upewnij się, że masz świeżą kopię zapasową.</translation>
         <source>Grid:</source>
         <translation>Siatka:</translation>
     </message>
+    <message>
+        <source>Adaptive</source>
+        <translation>Adaptacyjne</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>GraphPopup</name>
+    <message>
+        <source>In</source>
+        <translation>Do</translation>
+    </message>
+    <message>
+        <source>Out</source>
+        <translation>Od</translation>
+    </message>
     <message>
         <source>Today</source>
         <translation>Dzisiaj</translation>

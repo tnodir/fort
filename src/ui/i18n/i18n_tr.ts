@@ -102,6 +102,10 @@
         <translation>Ara</translation>
     </message>
     <message>
+        <source>Expand All</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Copy as Filter</source>
         <translation>Filtre Olarak Kopyala</translation>
     </message>
@@ -441,6 +445,33 @@ Yeni bir yedeğin olduğundan emin ol.</translation>
     <message>
         <source>Cannot load Settings</source>
         <translation>Ayarlar Yüklenemiyor </translation>
+    </message>
+</context>
+<context>
+    <name>ConnFilterButton</name>
+    <message>
+        <source>Filters</source>
+        <translation>Filtreler</translation>
+    </message>
+    <message>
+        <source>Last connections:</source>
+        <translation>Son bağlantılar:</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Tümü</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Özel</translation>
+    </message>
+    <message>
+        <source>Alerted</source>
+        <translation>Uyarılı</translation>
+    </message>
+    <message>
+        <source>Clear Filters</source>
+        <translation>Filtreleri Temizle</translation>
     </message>
 </context>
 <context>
@@ -1620,6 +1651,18 @@ Yeni bir yedeğin olduğundan emin ol.</translation>
         <translation>Birimler:</translation>
     </message>
     <message>
+        <source>Fixed unit:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Precision:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Digits after the decimal point</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Custom</source>
         <translation>Özel</translation>
     </message>
@@ -1663,9 +1706,25 @@ Yeni bir yedeğin olduğundan emin ol.</translation>
         <source>Grid:</source>
         <translation>Izgara:</translation>
     </message>
+    <message>
+        <source>Adaptive</source>
+        <translation>Uyarlanabilir</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>GraphPopup</name>
+    <message>
+        <source>In</source>
+        <translation>Gelen</translation>
+    </message>
+    <message>
+        <source>Out</source>
+        <translation>Giden</translation>
+    </message>
     <message>
         <source>Today</source>
         <translation>Bugün</translation>

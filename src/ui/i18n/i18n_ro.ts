@@ -102,6 +102,10 @@
         <translation>Căutare</translation>
     </message>
     <message>
+        <source>Expand All</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Copy as Filter</source>
         <translation>Copiază ca filtru</translation>
     </message>
@@ -441,6 +445,33 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
     <message>
         <source>Cannot load Settings</source>
         <translation>Setările nu pot fi încărcate</translation>
+    </message>
+</context>
+<context>
+    <name>ConnFilterButton</name>
+    <message>
+        <source>Filters</source>
+        <translation>Filtre</translation>
+    </message>
+    <message>
+        <source>Last connections:</source>
+        <translation>Ultimele conexiuni:</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Toate</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Personalizat</translation>
+    </message>
+    <message>
+        <source>Alerted</source>
+        <translation>Cu alertă</translation>
+    </message>
+    <message>
+        <source>Clear Filters</source>
+        <translation>Golește filtrele</translation>
     </message>
 </context>
 <context>
@@ -1620,6 +1651,18 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
         <translation>Unități:</translation>
     </message>
     <message>
+        <source>Fixed unit:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Precision:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Digits after the decimal point</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Custom</source>
         <translation>Personalizat</translation>
     </message>
@@ -1663,9 +1706,25 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
         <source>Grid:</source>
         <translation>Grilă:</translation>
     </message>
+    <message>
+        <source>Adaptive</source>
+        <translation>Adaptiv</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>GraphPopup</name>
+    <message>
+        <source>In</source>
+        <translation>Intrare</translation>
+    </message>
+    <message>
+        <source>Out</source>
+        <translation>Ieșire</translation>
+    </message>
     <message>
         <source>Today</source>
         <translation>Astăzi</translation>

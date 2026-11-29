@@ -102,6 +102,10 @@
         <translation>Tìm kiếm</translation>
     </message>
     <message>
+        <source>Expand All</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Copy as Filter</source>
         <translation>Sao chép thành bộ lọc</translation>
     </message>
@@ -441,6 +445,33 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
     <message>
         <source>Cannot load Settings</source>
         <translation>Không thể tải Cài đặt</translation>
+    </message>
+</context>
+<context>
+    <name>ConnFilterButton</name>
+    <message>
+        <source>Filters</source>
+        <translation>Bộ lọc</translation>
+    </message>
+    <message>
+        <source>Last connections:</source>
+        <translation>Kết nối gần nhất:</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Tất cả</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Tùy chỉnh</translation>
+    </message>
+    <message>
+        <source>Alerted</source>
+        <translation>Có cảnh báo</translation>
+    </message>
+    <message>
+        <source>Clear Filters</source>
+        <translation>Xóa bộ lọc</translation>
     </message>
 </context>
 <context>
@@ -1620,6 +1651,18 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
         <translation>Đơn vị:</translation>
     </message>
     <message>
+        <source>Fixed unit:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Precision:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Digits after the decimal point</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Custom</source>
         <translation>Tùy chỉnh</translation>
     </message>
@@ -1663,9 +1706,25 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
         <source>Grid:</source>
         <translation>Lưới:</translation>
     </message>
+    <message>
+        <source>Adaptive</source>
+        <translation>Thích ứng</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>GraphPopup</name>
+    <message>
+        <source>In</source>
+        <translation>Đến</translation>
+    </message>
+    <message>
+        <source>Out</source>
+        <translation>Đi</translation>
+    </message>
     <message>
         <source>Today</source>
         <translation>Hôm nay</translation>

@@ -102,6 +102,10 @@
         <translation>البحث</translation>
     </message>
     <message>
+        <source>Expand All</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Copy as Filter</source>
         <translation>نسخ كمرشّح</translation>
     </message>
@@ -441,6 +445,33 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Cannot load Settings</source>
         <translation>فشل قراءة الإعدادات :(</translation>
+    </message>
+</context>
+<context>
+    <name>ConnFilterButton</name>
+    <message>
+        <source>Filters</source>
+        <translation>المرشحات</translation>
+    </message>
+    <message>
+        <source>Last connections:</source>
+        <translation>آخر الاتصالات:</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>الكل</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>مخصص</translation>
+    </message>
+    <message>
+        <source>Alerted</source>
+        <translation>مع تنبيه</translation>
+    </message>
+    <message>
+        <source>Clear Filters</source>
+        <translation>مسح المرشحات</translation>
     </message>
 </context>
 <context>
@@ -1620,6 +1651,18 @@ Make sure that you have a fresh backup.</source>
         <translation>الوحدات:</translation>
     </message>
     <message>
+        <source>Fixed unit:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Precision:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Digits after the decimal point</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Custom</source>
         <translation>مخصص</translation>
     </message>
@@ -1663,9 +1706,25 @@ Make sure that you have a fresh backup.</source>
         <source>Grid:</source>
         <translation>الشبكة:</translation>
     </message>
+    <message>
+        <source>Adaptive</source>
+        <translation>تلقائي</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>GraphPopup</name>
+    <message>
+        <source>In</source>
+        <translation>استقبال</translation>
+    </message>
+    <message>
+        <source>Out</source>
+        <translation>إرسال</translation>
+    </message>
     <message>
         <source>Today</source>
         <translation>اليوم</translation>

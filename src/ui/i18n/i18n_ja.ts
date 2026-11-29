@@ -102,6 +102,10 @@
         <translation>検索</translation>
     </message>
     <message>
+        <source>Expand All</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Copy as Filter</source>
         <translation>フィルターとしてコピー</translation>
     </message>
@@ -441,6 +445,33 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Cannot load Settings</source>
         <translation>設定を読み込めません</translation>
+    </message>
+</context>
+<context>
+    <name>ConnFilterButton</name>
+    <message>
+        <source>Filters</source>
+        <translation>フィルター</translation>
+    </message>
+    <message>
+        <source>Last connections:</source>
+        <translation>最近の接続:</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>すべて</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>カスタム</translation>
+    </message>
+    <message>
+        <source>Alerted</source>
+        <translation>警告あり</translation>
+    </message>
+    <message>
+        <source>Clear Filters</source>
+        <translation>フィルターを消去</translation>
     </message>
 </context>
 <context>
@@ -1620,6 +1651,18 @@ Make sure that you have a fresh backup.</source>
         <translation>単位 :</translation>
     </message>
     <message>
+        <source>Fixed unit:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Precision:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Digits after the decimal point</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Custom</source>
         <translation>カスタム</translation>
     </message>
@@ -1663,9 +1706,25 @@ Make sure that you have a fresh backup.</source>
         <source>Grid:</source>
         <translation>グリッド :</translation>
     </message>
+    <message>
+        <source>Adaptive</source>
+        <translation>適応型</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>GraphPopup</name>
+    <message>
+        <source>In</source>
+        <translation>受信</translation>
+    </message>
+    <message>
+        <source>Out</source>
+        <translation>送信</translation>
+    </message>
     <message>
         <source>Today</source>
         <translation>今日</translation>

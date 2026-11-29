@@ -102,6 +102,10 @@
         <translation>Rechercher</translation>
     </message>
     <message>
+        <source>Expand All</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Copy as Filter</source>
         <translation>Copier comme filtre</translation>
     </message>
@@ -441,6 +445,33 @@ Assurez-vous que vous avez une nouvelle sauvegarde.</translation>
     <message>
         <source>Cannot load Settings</source>
         <translation>Impossible de charger les paramètres</translation>
+    </message>
+</context>
+<context>
+    <name>ConnFilterButton</name>
+    <message>
+        <source>Filters</source>
+        <translation>Filtres</translation>
+    </message>
+    <message>
+        <source>Last connections:</source>
+        <translation>Dernières connexions :</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Tout</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Alerted</source>
+        <translation>Avec alerte</translation>
+    </message>
+    <message>
+        <source>Clear Filters</source>
+        <translation>Effacer les filtres</translation>
     </message>
 </context>
 <context>
@@ -1620,6 +1651,18 @@ Assurez-vous que vous avez une nouvelle sauvegarde.</translation>
         <translation>Unités :</translation>
     </message>
     <message>
+        <source>Fixed unit:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Precision:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Digits after the decimal point</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Custom</source>
         <translation>Personnalisé</translation>
     </message>
@@ -1663,9 +1706,25 @@ Assurez-vous que vous avez une nouvelle sauvegarde.</translation>
         <source>Grid:</source>
         <translation>Grille:</translation>
     </message>
+    <message>
+        <source>Adaptive</source>
+        <translation>Adaptative</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>GraphPopup</name>
+    <message>
+        <source>In</source>
+        <translation>Dans</translation>
+    </message>
+    <message>
+        <source>Out</source>
+        <translation type="unfinished"></translation>
+    </message>
     <message>
         <source>Today</source>
         <translation>Aujourd&apos;hui</translation>
