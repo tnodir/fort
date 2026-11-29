@@ -9,6 +9,7 @@
 #include <fortglobal.h>
 #include <manager/windowmanager.h>
 #include <user/iniuser.h>
+#include <util/window/nativewindowutil.h>
 
 using namespace Fort;
 
@@ -79,6 +80,18 @@ void TaskbarGraphWindow::recreate()
     const int graphId = this->graphId();
 
     QTimer::singleShot(0, windowManager(), [=] { windowManager()->recreateGraphWindow(graphId); });
+}
+
+bool TaskbarGraphWindow::event(QEvent *event)
+{
+    // The embedded window is destroyed with the old taskbar: not repainted till its recreation on
+    // the TaskbarCreated message, else QWindowsBackingStore::flush() warns on each update
+    if (event->type() == QEvent::UpdateRequest && !IsWindow(NativeWindowUtil::windowHwnd(this))) {
+        setUpdatesEnabled(false);
+        return true;
+    }
+
+    return GraphBaseWindow::event(event);
 }
 
 void TaskbarGraphWindow::showEvent(QShowEvent *event)
