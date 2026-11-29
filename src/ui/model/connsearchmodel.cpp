@@ -82,6 +82,16 @@ void ConnSearchModel::setConnFilter(const ConnListFilter &filter)
     updateSearchLater();
 }
 
+void ConnSearchModel::setConnsLimit(int v)
+{
+    if (m_connsLimit == v)
+        return;
+
+    m_connsLimit = v;
+
+    updateSearchLater();
+}
+
 void ConnSearchModel::updateSearchLater()
 {
     m_searchTimer.startTrigger();
@@ -199,6 +209,7 @@ void ConnSearchModel::applyFilters()
 {
     m_textMatcher.setFilter(m_textFilter);
     m_appliedConnFilter = m_connFilter;
+    m_appliedConnsLimit = m_connsLimit;
 }
 
 QVector<ConnRow> ConnSearchModel::matchedConnRows(const QVector<ConnRow> &connRows) const
@@ -269,6 +280,16 @@ void ConnSearchModel::appendMatchedConnRows(const QVector<ConnRow> &connRows)
     m_connRows.append(matchedRows);
     invalidateRowCache();
     endInsertRows();
+
+    removeConnRowsOverLimit();
+}
+
+void ConnSearchModel::removeConnRowsOverLimit()
+{
+    if (m_appliedConnsLimit <= 0)
+        return;
+
+    removeConnRowsAt(0, m_connRows.size() - m_appliedConnsLimit);
 }
 
 void ConnSearchModel::loadConnHosts(QVector<ConnRow> &connRows, qint64 connIdMin) const

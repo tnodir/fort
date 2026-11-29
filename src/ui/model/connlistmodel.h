@@ -71,6 +71,9 @@ protected:
 
     virtual void fillConnIdRange(qint64 &idMin, qint64 &idMax);
 
+    /* The count of the last connections to show, 0: all */
+    virtual int shownConnsLimit() const { return 0; }
+
     virtual bool isConnIdRangeOut(
             qint64 oldIdMin, qint64 oldIdMax, qint64 idMin, qint64 idMax) const;
 
@@ -89,6 +92,8 @@ private:
 
     qint64 connIdMax() const { return m_connIdMax; }
     void setConnIdMax(qint64 v) { m_connIdMax = v; }
+
+    void fillShownConnIdRange(qint64 &idMin, qint64 &idMax);
 
     int connIdCount() const;
 

@@ -316,7 +316,7 @@ void ConnListModel::updateConnIdRange()
     const qint64 oldIdMax = connIdMax();
 
     qint64 idMin = 0, idMax = 0;
-    fillConnIdRange(idMin, idMax);
+    fillShownConnIdRange(idMin, idMax);
 
     updateConnRows(oldIdMin, oldIdMax, idMin, idMax);
 }
@@ -329,7 +329,7 @@ void ConnListModel::clearConnRows()
 void ConnListModel::reloadConnRows()
 {
     qint64 idMin = 0, idMax = 0;
-    fillConnIdRange(idMin, idMax);
+    fillShownConnIdRange(idMin, idMax);
 
     resetConnRows(idMin, idMax);
 }
@@ -409,6 +409,16 @@ bool ConnListModel::isConnIdRangeOut(
 qint64 ConnListModel::connIdByIndex(int row) const
 {
     return isAscendingOrder() ? (connIdMin() + row) : (connIdMax() - row);
+}
+
+void ConnListModel::fillShownConnIdRange(qint64 &idMin, qint64 &idMax)
+{
+    fillConnIdRange(idMin, idMax);
+
+    const int limit = shownConnsLimit();
+    if (limit > 0) {
+        idMin = qMax(idMin, idMax - limit + 1);
+    }
 }
 
 int ConnListModel::connIdCount() const

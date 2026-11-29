@@ -394,6 +394,8 @@ void ConnectionsWindow::setupFilter()
     m_btFilter = new ConnFilterButton();
     m_btFilter->setObjectName("btFilter");
 
+    connect(m_btFilter, &ConnFilterButton::connsLimitChanged, this,
+            [&] { connListModel()->setConnsLimit(m_btFilter->connsLimit()); });
     connect(m_btFilter, &ConnFilterButton::filterChanged, this,
             [&] { connListModel()->setConnFilter(m_btFilter->filter()); });
 }

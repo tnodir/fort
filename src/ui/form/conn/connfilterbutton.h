@@ -7,6 +7,8 @@
 QT_FORWARD_DECLARE_CLASS(QCheckBox)
 QT_FORWARD_DECLARE_CLASS(QToolButton)
 
+class LabelSpinCombo;
+
 class ConnFilterButton : public PushButton
 {
     Q_OBJECT
@@ -14,15 +16,19 @@ class ConnFilterButton : public PushButton
 public:
     explicit ConnFilterButton(QWidget *parent = nullptr);
 
+    int connsLimit() const;
+
     const ConnListFilter &filter() const { return m_filter; }
 
     void retranslateUi();
 
 signals:
+    void connsLimitChanged(); // by the user's edits only
     void filterChanged(); // by the user's edits only
 
 private:
     void setupUi();
+    void setupConnsLimit();
     void setupCheckBoxes();
     void setupClearFilter();
 
@@ -34,6 +40,7 @@ private:
 private:
     ConnListFilter m_filter;
 
+    LabelSpinCombo *m_lscConnsLimit = nullptr;
     QCheckBox *m_cbBlocked = nullptr;
     QCheckBox *m_cbInbound = nullptr;
     QCheckBox *m_cbAlerted = nullptr;

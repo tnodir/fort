@@ -23,6 +23,10 @@ public:
     const ConnListFilter &connFilter() const { return m_connFilter; }
     void setConnFilter(const ConnListFilter &filter);
 
+    /* The count of the last (matched) connections to show, 0: all */
+    int connsLimit() const { return m_connsLimit; }
+    void setConnsLimit(int v);
+
     /* The search or the filter is applied */
     bool isFiltering() const { return !m_textMatcher.isEmpty() || !m_appliedConnFilter.isEmpty(); }
 
@@ -63,6 +67,8 @@ protected:
 
     int doSqlCount() const override;
 
+    int shownConnsLimit() const override { return m_appliedConnsLimit; }
+
     /* The rows are searched and loaded */
     virtual bool isSearching() const { return isFiltering(); }
 
@@ -82,6 +88,9 @@ protected:
     void appendConnRows(qint64 connIdFrom);
     void appendMatchedConnRows(const QVector<ConnRow> &connRows);
 
+    /* The oldest rows beyond the shown connections' limit */
+    void removeConnRowsOverLimit();
+
     /* The host names of the loaded rows after the id, set after their loading */
     void loadConnHosts(QVector<ConnRow> &connRows, qint64 connIdMin) const;
 
@@ -91,6 +100,9 @@ private:
 private:
     ConnListFilter m_connFilter;
     ConnListFilter m_appliedConnFilter;
+
+    int m_connsLimit = 0;
+    int m_appliedConnsLimit = 0;
 
     qint64 m_lastConnId = 0; // the last loaded conn_id
 

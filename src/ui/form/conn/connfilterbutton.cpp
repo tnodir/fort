@@ -1,12 +1,18 @@
 #include "connfilterbutton.h"
 
 #include <QCheckBox>
+#include <QComboBox>
 #include <QFrame>
+#include <QLabel>
 #include <QMenu>
+#include <QSpinBox>
 #include <QToolButton>
 #include <QVBoxLayout>
 
+#include <array>
+
 #include <form/controls/controlutil.h>
+#include <form/controls/labelspincombo.h>
 #include <model/connlistmodel.h>
 #include <util/guiutil.h>
 #include <util/iconcache.h>
@@ -16,6 +22,10 @@ namespace {
 
 inline constexpr auto filterIconPath = ":/icons/table_tab_search.png";
 
+inline constexpr int connsLimitMax = 9999;
+
+inline constexpr std::array connsLimitValues = { 50, 0, 100, 500, 1000, 5000 };
+
 }
 
 ConnFilterButton::ConnFilterButton(QWidget *parent) : PushButton(parent)
@@ -23,9 +33,19 @@ ConnFilterButton::ConnFilterButton(QWidget *parent) : PushButton(parent)
     setupUi();
 }
 
+int ConnFilterButton::connsLimit() const
+{
+    return m_lscConnsLimit->spinBox()->value();
+}
+
 void ConnFilterButton::retranslateUi()
 {
     this->setToolTip(tr("Filters"));
+
+    m_lscConnsLimit->label()->setText(tr("Last connections:"));
+    const QString allText = tr("All");
+    m_lscConnsLimit->spinBox()->setSpecialValueText(allText);
+    m_lscConnsLimit->setNames({ tr("Custom"), allText, "100", "500", "1K", "5K" });
 
     m_cbBlocked->setText(ConnListModel::actionText(/*blocked=*/true));
     m_cbInbound->setText(ConnListModel::directionText(/*inbound=*/true));
@@ -37,11 +57,13 @@ void ConnFilterButton::retranslateUi()
 
 void ConnFilterButton::setupUi()
 {
+    setupConnsLimit();
     setupCheckBoxes();
     setupClearFilter();
 
-    auto layout = ControlUtil::createVLayoutByWidgets(
-            { m_cbBlocked, m_cbInbound, m_cbAlerted, m_cbTerminated });
+    auto layout =
+            ControlUtil::createVLayoutByWidgets({ m_lscConnsLimit, ControlUtil::createHSeparator(),
+                    m_cbBlocked, m_cbInbound, m_cbAlerted, m_cbTerminated });
     layout->addWidget(ControlUtil::createHSeparator());
     layout->addWidget(m_btClearFilter, 0, Qt::AlignCenter);
 
@@ -50,6 +72,16 @@ void ConnFilterButton::setupUi()
     this->setMenu(menu);
 
     updateIcon();
+}
+
+void ConnFilterButton::setupConnsLimit()
+{
+    const auto connsLimitList = SpinCombo::makeValuesList(connsLimitValues);
+    m_lscConnsLimit = ControlUtil::createSpinCombo({ /*all*/ 0, 0, connsLimitMax }, connsLimitList,
+            {}, [&](int /*value*/) { emit connsLimitChanged(); });
+    m_lscConnsLimit->setObjectName("lscConnsLimit");
+    m_lscConnsLimit->spinBox()->setFixedWidth(60);
+    m_lscConnsLimit->comboBox()->setFixedWidth(60);
 }
 
 void ConnFilterButton::setupCheckBoxes()
