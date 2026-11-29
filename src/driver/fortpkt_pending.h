@@ -13,6 +13,7 @@ typedef struct fort_pending_packet
     UCHAR inbound : 1;
     UCHAR app_asked : 1; /* asked by the App's data, else by a Rule: decided by the user only */
     UCHAR unlogged : 1; /* not shown to the user: blocked by the worker */
+    UCHAR injected : 1; /* the System's connection injected by the process of process_id */
 
     UINT32 process_id; /* to reauthorize the connections of the process allowed by the user */
 
@@ -33,19 +34,25 @@ typedef const FORT_PENDING_PACKET *PCFORT_PENDING_PACKET;
 
 #define FORT_PENDING_FLOW_COUNT_MAX 0xFFFF /* the flows' lists by the 16-bit count */
 
-/* The allowed connection's reauthorization follows its completion in milliseconds: the not taken
- * one (e.g. closed meanwhile) is dropped after the seconds by the next allowing */
-#define FORT_PENDING_ALLOWED_FLOW_SECONDS 10
+/* The decided connection's reauthorization follows its completion in milliseconds: the not taken
+ * one (e.g. closed meanwhile) expires after the seconds, dropped by the next decision */
+#define FORT_PENDING_DECIDED_FLOW_SECONDS 10
 
-/* The connection allowed once by the user */
-typedef struct fort_pending_allowed_flow
+/* The reauthorized connection decided by the user or injected by a process */
+typedef struct fort_pending_decided_flow
 {
     UINT64 flow_id; /* must be first: the binary search by it */
 
-    INT64 expire_time; /* the interrupt time */
-} FORT_PENDING_ALLOWED_FLOW, *PFORT_PENDING_ALLOWED_FLOW;
+    /* The decision for its first reauthorization: FORT_CONN_REASON_ASK_ALLOWED (allowed once by
+     * the user) or FORT_CONN_REASON_ASK_BLOCKED, else 0 */
+    UCHAR reason;
 
-typedef const FORT_PENDING_ALLOWED_FLOW *PCFORT_PENDING_ALLOWED_FLOW;
+    UINT32 process_id; /* the injecting process of the System's connection, else 0 */
+
+    INT64 expire_time; /* the interrupt time */
+} FORT_PENDING_DECIDED_FLOW, *PFORT_PENDING_DECIDED_FLOW;
+
+typedef const FORT_PENDING_DECIDED_FLOW *PCFORT_PENDING_DECIDED_FLOW;
 
 typedef struct fort_pending
 {
@@ -58,10 +65,10 @@ typedef struct fort_pending
 
     UINT16 packet_count;
 
-    UINT16 volatile allowed_flow_count; /* checked without the lock: usually empty */
+    UINT16 volatile decided_flow_count; /* checked without the lock: usually empty */
 
-    /* The connections allowed once by the user: sorted, till their reauthorization */
-    PFORT_PENDING_ALLOWED_FLOW allowed_flows;
+    /* The reauthorized connections to be found by their reauthorization: sorted */
+    PFORT_PENDING_DECIDED_FLOW decided_flows;
 
     PFORT_PENDING_PACKET packets_head;
 
@@ -81,17 +88,25 @@ FORT_API void fort_pending_close(PFORT_PENDING pending);
 FORT_API void fort_pending_clear(PFORT_PENDING pending);
 
 /* The flow ids are sorted by the master */
-FORT_API void fort_pending_complete_flows(
-        PFORT_PENDING pending, const UINT64 *flow_ids, UINT16 count, BOOL reauth);
+FORT_API NTSTATUS fort_pending_block_flows(
+        PFORT_PENDING pending, const UINT64 *flow_ids, UINT16 count);
 
-FORT_API void fort_pending_complete_proc(PFORT_PENDING pending, UINT32 process_id);
+/* The flow ids are sorted by the master */
+FORT_API NTSTATUS fort_pending_reauth_flows(
+        PFORT_PENDING pending, const UINT64 *flow_ids, UINT16 count);
+
+FORT_API NTSTATUS fort_pending_complete_proc(PFORT_PENDING pending, UINT32 process_id);
 
 /* The flow ids are sorted by the master */
 FORT_API NTSTATUS fort_pending_allow_flows(
         PFORT_PENDING pending, const UINT64 *flow_ids, UINT16 count);
 
-/* The allowed connection's first reauthorization takes it: then its associated flow keeps it */
-FORT_API BOOL fort_pending_flow_take_allowed(PFORT_PENDING pending, UINT64 flow_id);
+/* The decided connection's first reauthorization takes its reason, else 0: then the allowed one's
+ * associated flow keeps it */
+FORT_API UCHAR fort_pending_flow_take_reason(PFORT_PENDING pending, UINT64 flow_id);
+
+/* The reauthorized connection's injecting process: its flow has no context yet */
+FORT_API UINT32 fort_pending_flow_injected_proc_id(PFORT_PENDING pending, UINT64 flow_id);
 
 FORT_API BOOL fort_pending_conn_pended(PFORT_PENDING pending, PCFORT_CONF_META_CONN conn);
 

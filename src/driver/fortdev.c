@@ -444,7 +444,11 @@ static BOOL fort_device_control_flow_ids(
     return TRUE;
 }
 
-static NTSTATUS fort_device_control_pending(PFORT_DEVICE_CONTROL_ARG dca, BOOL reauth)
+typedef NTSTATUS fort_device_pending_flows_func(
+        PFORT_PENDING pending, const UINT64 *flow_ids, UINT16 count);
+
+static NTSTATUS fort_device_control_pending(
+        PFORT_DEVICE_CONTROL_ARG dca, fort_device_pending_flows_func *flows_func)
 {
     const UINT64 *flow_ids;
     UINT16 count;
@@ -452,30 +456,22 @@ static NTSTATUS fort_device_control_pending(PFORT_DEVICE_CONTROL_ARG dca, BOOL r
     if (!fort_device_control_flow_ids(dca, &flow_ids, &count))
         return STATUS_UNSUCCESSFUL;
 
-    fort_pending_complete_flows(&fort_device()->pending, flow_ids, count, reauth);
-
-    return STATUS_SUCCESS;
+    return flows_func(&fort_device()->pending, flow_ids, count);
 }
 
 static NTSTATUS fort_device_control_blockpending(PFORT_DEVICE_CONTROL_ARG dca)
 {
-    return fort_device_control_pending(dca, /*reauth=*/FALSE);
+    return fort_device_control_pending(dca, &fort_pending_block_flows);
 }
 
 static NTSTATUS fort_device_control_reauthpending(PFORT_DEVICE_CONTROL_ARG dca)
 {
-    return fort_device_control_pending(dca, /*reauth=*/TRUE);
+    return fort_device_control_pending(dca, &fort_pending_reauth_flows);
 }
 
 static NTSTATUS fort_device_control_allowpending(PFORT_DEVICE_CONTROL_ARG dca)
 {
-    const UINT64 *flow_ids;
-    UINT16 count;
-
-    if (!fort_device_control_flow_ids(dca, &flow_ids, &count))
-        return STATUS_UNSUCCESSFUL;
-
-    return fort_pending_allow_flows(&fort_device()->pending, flow_ids, count);
+    return fort_device_control_pending(dca, &fort_pending_allow_flows);
 }
 
 static NTSTATUS fort_device_control_allowproc(PFORT_DEVICE_CONTROL_ARG dca)
@@ -486,9 +482,7 @@ static NTSTATUS fort_device_control_allowproc(PFORT_DEVICE_CONTROL_ARG dca)
         return STATUS_NOT_FOUND;
 
     /* Reauthorize the process's pending connections */
-    fort_pending_complete_proc(&fort_device()->pending, proc_allow->process_id);
-
-    return STATUS_SUCCESS;
+    return fort_pending_complete_proc(&fort_device()->pending, proc_allow->process_id);
 }
 
 static_assert(FORT_CTL_INDEX_FROM_CODE(FORT_IOCTL_SETRULEFLAG) == FORT_IOCTL_INDEX_SETRULEFLAG,

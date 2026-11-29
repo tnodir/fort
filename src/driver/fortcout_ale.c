@@ -182,14 +182,8 @@ inline static BOOL fort_callout_ale_injected_by_proc(PCFORT_CALLOUT_ARG ca)
     return fort_callout_ale_in_sender_context(ca) && !PsIsSystemThread(PsGetCurrentThread());
 }
 
-static void fort_callout_ale_fill_meta_injected_new(
-        PCFORT_CALLOUT_ARG ca, PFORT_CONF_META_CONN conn)
+static void fort_callout_ale_set_injected(PFORT_CONF_META_CONN conn, UINT32 process_id)
 {
-    if (!fort_callout_ale_injected_by_proc(ca))
-        return;
-
-    const UINT32 process_id = (UINT32) (ptrdiff_t) PsGetCurrentProcessId();
-
     conn->image_name = fort_pstree_get_proc_image_name(&fort_device()->ps_tree, process_id);
 
     if (conn->image_name == NULL)
@@ -199,29 +193,53 @@ static void fort_callout_ale_fill_meta_injected_new(
     conn->injected = TRUE;
 }
 
-/* The reauthorized flow keeps its process, regardless of the option */
-static void fort_callout_ale_fill_meta_injected_reauth(PFORT_CONF_META_CONN conn)
+static void fort_callout_ale_fill_meta_injected_new(
+        PCFORT_CALLOUT_ARG ca, PFORT_CONF_META_CONN conn)
+{
+    if (!fort_callout_ale_injected_by_proc(ca))
+        return;
+
+    const UINT32 process_id = (UINT32) (ptrdiff_t) PsGetCurrentProcessId();
+
+    fort_callout_ale_set_injected(conn, process_id);
+}
+
+/* The reauthorization or the re-injected packet of the completed pending connection */
+inline static BOOL fort_callout_ale_is_reauth(PCFORT_CALLOUT_ARG ca, PCFORT_CONF_META_CONN conn)
+{
+    return conn->is_reauth || fort_packet_injected_by_self(ca);
+}
+
+/* The flow's injecting process, else the decided pending connection's one: no flow context yet */
+static UINT32 fort_callout_ale_flow_injected_proc_id(PCFORT_CONF_META_CONN conn)
 {
     const UINT32 process_id = fort_flow_injected_proc_id(&fort_device()->stat, conn->flow_id);
+    if (process_id != 0)
+        return process_id;
+
+    return fort_pending_flow_injected_proc_id(&fort_device()->pending, conn->flow_id);
+}
+
+/* The reauthorized flow keeps its process */
+static void fort_callout_ale_fill_meta_injected_reauth(PFORT_CONF_META_CONN conn)
+{
+    const UINT32 process_id = fort_callout_ale_flow_injected_proc_id(conn);
     if (process_id == 0)
         return;
 
-    conn->process_id = process_id;
-    conn->injected = TRUE;
-
-    conn->image_name = fort_pstree_get_proc_image_name(&fort_device()->ps_tree, process_id);
+    fort_callout_ale_set_injected(conn, process_id);
 }
 
 /* The System's packet, injected by another driver, is of the injecting process */
 inline static void fort_callout_ale_fill_meta_injected(
-        PCFORT_CALLOUT_ARG ca, PFORT_CONF_META_CONN conn, const FORT_CONF_FLAGS conf_flags)
+        PCFORT_CALLOUT_ARG ca, PFORT_CONF_META_CONN conn)
 {
     if (conn->process_id != FORT_SYSTEM_PROCESS_ID)
         return;
 
-    if (conn->is_reauth) {
+    if (fort_callout_ale_is_reauth(ca, conn)) {
         fort_callout_ale_fill_meta_injected_reauth(conn);
-    } else if (conf_flags.injected_proc) {
+    } else {
         fort_callout_ale_fill_meta_injected_new(ca, conn);
     }
 }
@@ -432,33 +450,30 @@ inline static BOOL fort_callout_ale_process_flow(
     return fort_callout_ale_associate_flow(cx, &cx->conn);
 }
 
-/* Allowed by the user: till its first reauthorization, then by its associated flow */
-inline static BOOL fort_callout_ale_ask_allowed(PCFORT_CONF_META_CONN conn)
+/* By the user or the timeout: till its first reauthorization, then the allowed one by its
+ * associated flow */
+inline static UCHAR fort_callout_ale_ask_decision(PCFORT_CONF_META_CONN conn)
 {
-    return fort_pending_flow_take_allowed(&fort_device()->pending, conn->flow_id)
-            || fort_flow_ask_allowed(&fort_device()->stat, conn->flow_id);
+    const UCHAR reason = fort_pending_flow_take_reason(&fort_device()->pending, conn->flow_id);
+    if (reason != FORT_CONN_REASON_UNKNOWN)
+        return reason;
+
+    return fort_flow_ask_allowed(&fort_device()->stat, conn->flow_id)
+            ? FORT_CONN_REASON_ASK_ALLOWED
+            : FORT_CONN_REASON_ASK_BLOCKED;
 }
 
 inline static void fort_callout_ale_ask_decided(PFORT_CALLOUT_ALE_EXTRA cx)
 {
     PFORT_CONF_META_CONN conn = &cx->conn;
 
-    if (!fort_callout_ale_ask_allowed(conn)) {
-        conn->reason = FORT_CONN_REASON_ASK_BLOCKED;
-        return; /* block (by the user or the timeout) */
-    }
+    conn->reason = fort_callout_ale_ask_decision(conn);
 
-    conn->reason = FORT_CONN_REASON_ASK_ALLOWED;
+    if (conn->reason != FORT_CONN_REASON_ASK_ALLOWED)
+        return; /* block (by the user or the timeout) */
 
     /* The associated flow keeps the user's decision */
     conn->act.blocked = (UCHAR) fort_callout_ale_associate_flow(cx, conn); /* allow once */
-}
-
-inline static BOOL fort_callout_ale_ask_decided_check(
-        PCFORT_CALLOUT_ARG ca, PCFORT_CONF_META_CONN conn)
-{
-    /* The reauthorization of the completed pending connection or its re-injected packet */
-    return conn->is_reauth || fort_packet_injected_by_self(ca);
 }
 
 inline static void fort_callout_ale_ask_proc_allowed(
@@ -483,7 +498,7 @@ inline static void fort_callout_ale_ask(
     }
 
     /* Decided by the user */
-    if (fort_callout_ale_ask_decided_check(ca, conn)) {
+    if (fort_callout_ale_is_reauth(ca, conn)) {
         fort_callout_ale_ask_decided(cx);
         return;
     }
@@ -658,7 +673,7 @@ inline static void fort_callout_ale_check_conf(PCFORT_CALLOUT_ARG ca, PFORT_CALL
 
     fort_callout_ale_fill_meta_conn_proc(ca, conn);
     fort_callout_ale_fill_meta_conn(ca, conn);
-    fort_callout_ale_fill_meta_injected(ca, conn, conf_flags);
+    fort_callout_ale_fill_meta_injected(ca, conn);
 
     PFORT_HOST_IPS host_ips = &fort_device()->host_ips;
 

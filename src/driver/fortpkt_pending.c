@@ -14,11 +14,19 @@ typedef BOOL fort_pending_packet_done_func(void *ctx, PCFORT_PENDING_PACKET pkt)
 
 typedef struct fort_pending_walk
 {
+    UCHAR reauth : 1; /* reauthorize the done packets' connections, else block them */
+
+    /* The decision kept for their reauthorization: FORT_CONN_REASON_ASK_ALLOWED (allow once) or
+     * FORT_CONN_REASON_ASK_BLOCKED, else 0 */
+    UCHAR reason;
+
     fort_pending_packet_done_func *done_func;
     void *ctx; /* the done_func's context */
 
     PFORT_PENDING_PACKET packets; /* the done packets */
 } FORT_PENDING_WALK, *PFORT_PENDING_WALK;
+
+typedef const FORT_PENDING_WALK *PCFORT_PENDING_WALK;
 
 typedef struct fort_pending_reauth_ctx
 {
@@ -39,14 +47,21 @@ typedef struct fort_pending_app_state
 typedef struct fort_pending_flows_ctx
 {
     UINT16 count;
-    UINT16 allowed_count;
-    UINT16 allowed_size; /* the allowed flows' new array's size */
-
-    INT64 now; /* the interrupt time of the allowing */
 
     const UINT64 *flow_ids;
-    PFORT_PENDING_ALLOWED_FLOW allowed_flows; /* the new array, NULL - not allowing */
 } FORT_PENDING_FLOWS_CTX, *PFORT_PENDING_FLOWS_CTX;
+
+typedef const FORT_PENDING_FLOWS_CTX *PCFORT_PENDING_FLOWS_CTX;
+
+typedef struct fort_pending_decided_ctx
+{
+    UINT16 count;
+    UINT16 size; /* the decided flows' new array's size */
+
+    INT64 now; /* the interrupt time of the decision */
+
+    PFORT_PENDING_DECIDED_FLOW flows; /* the new array */
+} FORT_PENDING_DECIDED_CTX, *PFORT_PENDING_DECIDED_CTX;
 
 static PFORT_PENDING_PACKET fort_pending_packet_new(PCFORT_CONF_META_CONN conn)
 {
@@ -161,8 +176,8 @@ static UINT32 fort_pending_flow_index(
 }
 
 /* Sorted insertion into the array with the room for it */
-static UINT16 fort_pending_allowed_flow_insert(
-        PFORT_PENDING_ALLOWED_FLOW flows, UINT16 count, const FORT_PENDING_ALLOWED_FLOW flow)
+static UINT16 fort_pending_decided_flow_insert(
+        PFORT_PENDING_DECIDED_FLOW flows, UINT16 count, const FORT_PENDING_DECIDED_FLOW flow)
 {
     UINT16 i = count;
 
@@ -177,8 +192,8 @@ static UINT16 fort_pending_allowed_flow_insert(
 }
 
 /* Copy the not expired ones */
-static UINT16 fort_pending_allowed_flows_copy(PFORT_PENDING_ALLOWED_FLOW flows,
-        PCFORT_PENDING_ALLOWED_FLOW old_flows, UINT16 old_count, INT64 now)
+static UINT16 fort_pending_decided_flows_copy(PFORT_PENDING_DECIDED_FLOW flows,
+        PCFORT_PENDING_DECIDED_FLOW old_flows, UINT16 old_count, INT64 now)
 {
     UINT16 count = 0;
 
@@ -191,22 +206,34 @@ static UINT16 fort_pending_allowed_flows_copy(PFORT_PENDING_ALLOWED_FLOW flows,
     return count;
 }
 
-static BOOL fort_pending_allowed_flow_remove_locked(PFORT_PENDING pending, UINT64 flow_id)
+inline static UINT32 fort_pending_decided_flow_index_locked(PFORT_PENDING pending, UINT64 flow_id)
 {
-    PFORT_PENDING_ALLOWED_FLOW flows = pending->allowed_flows;
-    const UINT32 count = pending->allowed_flow_count;
+    return fort_pending_flow_index(pending->decided_flows, pending->decided_flow_count,
+            sizeof(FORT_PENDING_DECIDED_FLOW), flow_id);
+}
 
-    const UINT32 index =
-            fort_pending_flow_index(flows, count, sizeof(FORT_PENDING_ALLOWED_FLOW), flow_id);
-    if (index >= count)
-        return FALSE;
+/* The not expired decided flow, else NULL */
+static PFORT_PENDING_DECIDED_FLOW fort_pending_decided_flow_get_locked(
+        PFORT_PENDING pending, UINT64 flow_id, UINT32 *index)
+{
+    *index = fort_pending_decided_flow_index_locked(pending, flow_id);
+    if (*index >= pending->decided_flow_count)
+        return NULL;
+
+    PFORT_PENDING_DECIDED_FLOW flow = &pending->decided_flows[*index];
+
+    return (flow->expire_time > (INT64) KeQueryInterruptTime()) ? flow : NULL;
+}
+
+static void fort_pending_decided_flow_remove_locked(PFORT_PENDING pending, UINT32 index)
+{
+    PFORT_PENDING_DECIDED_FLOW flows = pending->decided_flows;
+    const UINT32 count = pending->decided_flow_count;
 
     RtlMoveMemory(flows + index, flows + index + 1,
-            (count - index - 1) * sizeof(FORT_PENDING_ALLOWED_FLOW));
+            (count - index - 1) * sizeof(FORT_PENDING_DECIDED_FLOW));
 
-    pending->allowed_flow_count = (UINT16) (count - 1);
-
-    return TRUE;
+    pending->decided_flow_count = (UINT16) (count - 1);
 }
 
 static NTSTATUS fort_pending_add_packet_locked(PFORT_PENDING pending, PCFORT_CALLOUT_ARG ca,
@@ -234,8 +261,11 @@ static NTSTATUS fort_pending_add_packet_locked(PFORT_PENDING pending, PCFORT_CAL
     pkt->next = pending->packets_head;
     pending->packets_head = pkt;
 
-    /* The closed allowed flow's id may be reused by the new flow */
-    fort_pending_allowed_flow_remove_locked(pending, pkt->flow_id);
+    /* The closed decided flow's id may be reused by the new flow */
+    const UINT32 index = fort_pending_decided_flow_index_locked(pending, pkt->flow_id);
+    if (index < pending->decided_flow_count) {
+        fort_pending_decided_flow_remove_locked(pending, index);
+    }
 
     return STATUS_SUCCESS;
 }
@@ -311,12 +341,129 @@ static void fort_pending_packets_complete(PFORT_PENDING_PACKET pkt, BOOL inject)
     }
 }
 
-static void fort_pending_complete_walk(PFORT_PENDING pending, PFORT_PENDING_WALK walk, BOOL reauth)
+/* The decided connections and the injected ones are found by their reauthorization */
+inline static BOOL fort_pending_packet_decided_kept(
+        PCFORT_PENDING_WALK walk, PCFORT_PENDING_PACKET pkt)
+{
+    return walk->reason != FORT_CONN_REASON_UNKNOWN || pkt->injected;
+}
+
+static UINT32 fort_pending_decided_kept_count(PCFORT_PENDING_WALK walk)
+{
+    UINT32 count = 0;
+
+    PCFORT_PENDING_PACKET pkt = walk->packets;
+
+    for (; pkt != NULL; pkt = pkt->next) {
+        if (fort_pending_packet_decided_kept(walk, pkt)) {
+            ++count;
+        }
+    }
+
+    return count;
+}
+
+static void fort_pending_decided_flows_add(PFORT_PENDING_DECIDED_CTX dc, PCFORT_PENDING_WALK walk)
+{
+    const INT64 expire_time = dc->now + (INT64) FORT_PENDING_DECIDED_FLOW_SECONDS * 10000000;
+
+    PCFORT_PENDING_PACKET pkt = walk->packets;
+
+    for (; pkt != NULL; pkt = pkt->next) {
+        if (!fort_pending_packet_decided_kept(walk, pkt))
+            continue;
+
+        const FORT_PENDING_DECIDED_FLOW flow = {
+            .flow_id = pkt->flow_id,
+            .reason = walk->reason,
+            .process_id = pkt->injected ? pkt->process_id : 0,
+            .expire_time = expire_time,
+        };
+
+        dc->count = fort_pending_decided_flow_insert(dc->flows, dc->count, flow);
+    }
+}
+
+/* Returns the array to free: the old decided flows' one, else the new one without the room */
+static PFORT_PENDING_DECIDED_FLOW fort_pending_decided_flows_merge_locked(PFORT_PENDING pending,
+        PCFORT_PENDING_WALK walk, PFORT_PENDING_DECIDED_CTX dc, UINT32 added_count)
+{
+    PFORT_PENDING_DECIDED_FLOW old_flows = pending->decided_flows;
+    const UINT16 old_count = pending->decided_flow_count;
+
+    /* The decided flows are added meanwhile */
+    if (old_count + added_count > dc->size) {
+        return dc->flows;
+    }
+
+    /* The not taken ones are dropped by their expiration */
+    dc->count = fort_pending_decided_flows_copy(dc->flows, old_flows, old_count, dc->now);
+
+    fort_pending_decided_flows_add(dc, walk);
+
+    pending->decided_flows = dc->flows;
+    pending->decided_flow_count = dc->count;
+
+    return old_flows;
+}
+
+/* Returns the new array's use: else it's freed without the room */
+static BOOL fort_pending_decided_flows_merge(PFORT_PENDING pending, PCFORT_PENDING_WALK walk,
+        PFORT_PENDING_DECIDED_CTX dc, UINT32 added_count)
+{
+    PFORT_PENDING_DECIDED_FLOW free_flows;
+
+    KLOCK_QUEUE_HANDLE lock_queue;
+    KeAcquireInStackQueuedSpinLock(&pending->lock, &lock_queue);
+    {
+        free_flows = fort_pending_decided_flows_merge_locked(pending, walk, dc, added_count);
+    }
+    KeReleaseInStackQueuedSpinLock(&lock_queue);
+
+    if (free_flows != NULL) {
+        fort_mem_free(free_flows, FORT_PACKET_POOL_TAG);
+    }
+
+    return free_flows != dc->flows;
+}
+
+static NTSTATUS fort_pending_decided_flows_add_walk(PFORT_PENDING pending, PCFORT_PENDING_WALK walk)
+{
+    const UINT32 added_count = fort_pending_decided_kept_count(walk);
+    if (added_count == 0)
+        return STATUS_SUCCESS;
+
+    for (;;) {
+        /* The room for the decided flows and the done packets' ones */
+        const UINT32 size = pending->decided_flow_count + added_count;
+        if (size > FORT_PENDING_FLOW_COUNT_MAX)
+            return STATUS_INSUFFICIENT_RESOURCES;
+
+        FORT_PENDING_DECIDED_CTX dc = {
+            .size = (UINT16) size,
+            .now = (INT64) KeQueryInterruptTime(),
+            .flows = fort_mem_alloc(size * sizeof(FORT_PENDING_DECIDED_FLOW), FORT_PACKET_POOL_TAG),
+        };
+
+        if (dc.flows == NULL)
+            return STATUS_INSUFFICIENT_RESOURCES;
+
+        if (fort_pending_decided_flows_merge(pending, walk, &dc, added_count))
+            return STATUS_SUCCESS;
+    }
+}
+
+static NTSTATUS fort_pending_complete_walk(PFORT_PENDING pending, PFORT_PENDING_WALK walk)
 {
     fort_pending_walk(pending, walk);
 
+    /* Without the memory they're completed without their kept decision */
+    const NTSTATUS status = fort_pending_decided_flows_add_walk(pending, walk);
+
     /* Re-inject the reauthorized ones' packets, block the others (e.g. timed out) */
-    fort_pending_packets_complete(walk->packets, /*inject=*/reauth);
+    fort_pending_packets_complete(walk->packets, /*inject=*/walk->reauth);
+
+    return status;
 }
 
 FORT_API void fort_pending_open(PFORT_PENDING pending)
@@ -367,17 +514,17 @@ static BOOL fort_pending_packet_any(void *ctx, PCFORT_PENDING_PACKET pkt)
     return TRUE;
 }
 
-static void fort_pending_allowed_flows_clear(PFORT_PENDING pending)
+static void fort_pending_decided_flows_clear(PFORT_PENDING pending)
 {
-    PFORT_PENDING_ALLOWED_FLOW flows;
+    PFORT_PENDING_DECIDED_FLOW flows;
 
     KLOCK_QUEUE_HANDLE lock_queue;
     KeAcquireInStackQueuedSpinLock(&pending->lock, &lock_queue);
 
-    flows = pending->allowed_flows;
+    flows = pending->decided_flows;
 
-    pending->allowed_flows = NULL;
-    pending->allowed_flow_count = 0;
+    pending->decided_flows = NULL;
+    pending->decided_flow_count = 0;
 
     KeReleaseInStackQueuedSpinLock(&lock_queue);
 
@@ -393,47 +540,52 @@ FORT_API void fort_pending_clear(PFORT_PENDING pending)
     };
 
     /* Complete the connections without re-injecting their packets */
-    fort_pending_complete_walk(pending, &walk, /*reauth=*/FALSE);
+    fort_pending_complete_walk(pending, &walk);
 
-    /* The closed master's allowed connections */
-    fort_pending_allowed_flows_clear(pending);
+    /* The closed master's decided connections */
+    fort_pending_decided_flows_clear(pending);
 }
 
 static BOOL fort_pending_packet_listed(void *ctx, PCFORT_PENDING_PACKET pkt)
 {
-    PFORT_PENDING_FLOWS_CTX fc = ctx;
+    PCFORT_PENDING_FLOWS_CTX fc = ctx;
 
-    if (fort_pending_flow_index(fc->flow_ids, fc->count, sizeof(UINT64), pkt->flow_id) >= fc->count)
-        return FALSE;
-
-    /* The allowed connection's reauthorization finds it */
-    if (fc->allowed_flows != NULL) {
-        const FORT_PENDING_ALLOWED_FLOW flow = {
-            .flow_id = pkt->flow_id,
-            .expire_time = fc->now + (INT64) FORT_PENDING_ALLOWED_FLOW_SECONDS * 10000000,
-        };
-
-        fc->allowed_count =
-                fort_pending_allowed_flow_insert(fc->allowed_flows, fc->allowed_count, flow);
-    }
-
-    return TRUE;
+    return fort_pending_flow_index(fc->flow_ids, fc->count, sizeof(UINT64), pkt->flow_id)
+            < fc->count;
 }
 
-FORT_API void fort_pending_complete_flows(
-        PFORT_PENDING pending, const UINT64 *flow_ids, UINT16 count, BOOL reauth)
+static NTSTATUS fort_pending_complete_listed(
+        PFORT_PENDING pending, FORT_PENDING_WALK walk, const UINT64 *flow_ids, UINT16 count)
 {
     FORT_PENDING_FLOWS_CTX fc = {
         .count = count,
         .flow_ids = flow_ids,
     };
 
-    FORT_PENDING_WALK walk = {
-        .done_func = &fort_pending_packet_listed,
-        .ctx = &fc,
+    walk.done_func = &fort_pending_packet_listed;
+    walk.ctx = &fc;
+
+    return fort_pending_complete_walk(pending, &walk);
+}
+
+FORT_API NTSTATUS fort_pending_block_flows(
+        PFORT_PENDING pending, const UINT64 *flow_ids, UINT16 count)
+{
+    const FORT_PENDING_WALK walk = {
+        .reason = FORT_CONN_REASON_ASK_BLOCKED,
     };
 
-    fort_pending_complete_walk(pending, &walk, reauth);
+    return fort_pending_complete_listed(pending, walk, flow_ids, count);
+}
+
+FORT_API NTSTATUS fort_pending_reauth_flows(
+        PFORT_PENDING pending, const UINT64 *flow_ids, UINT16 count)
+{
+    const FORT_PENDING_WALK walk = {
+        .reauth = TRUE,
+    };
+
+    return fort_pending_complete_listed(pending, walk, flow_ids, count);
 }
 
 static BOOL fort_pending_packet_proc(void *ctx, PCFORT_PENDING_PACKET pkt)
@@ -443,104 +595,85 @@ static BOOL fort_pending_packet_proc(void *ctx, PCFORT_PENDING_PACKET pkt)
     return pkt->process_id == *process_id;
 }
 
-FORT_API void fort_pending_complete_proc(PFORT_PENDING pending, UINT32 process_id)
+FORT_API NTSTATUS fort_pending_complete_proc(PFORT_PENDING pending, UINT32 process_id)
 {
     FORT_PENDING_WALK walk = {
+        .reauth = TRUE,
         .done_func = &fort_pending_packet_proc,
         .ctx = &process_id,
     };
 
-    fort_pending_complete_walk(pending, &walk, /*reauth=*/TRUE);
-}
-
-/* Returns the array to free: the old allowed flows' one, else the new one without the room */
-static PFORT_PENDING_ALLOWED_FLOW fort_pending_allow_walk_locked(
-        PFORT_PENDING pending, PFORT_PENDING_WALK walk)
-{
-    PFORT_PENDING_FLOWS_CTX fc = walk->ctx;
-
-    PFORT_PENDING_ALLOWED_FLOW old_flows = pending->allowed_flows;
-    const UINT16 old_count = pending->allowed_flow_count;
-
-    /* The allowed flows are added meanwhile */
-    if (old_count + fc->count > fc->allowed_size) {
-        return fc->allowed_flows;
-    }
-
-    /* The not taken ones are dropped by their expiration */
-    fc->allowed_count =
-            fort_pending_allowed_flows_copy(fc->allowed_flows, old_flows, old_count, fc->now);
-
-    fort_pending_walk_locked(pending, walk);
-
-    pending->allowed_flows = fc->allowed_flows;
-    pending->allowed_flow_count = fc->allowed_count;
-
-    return old_flows;
+    return fort_pending_complete_walk(pending, &walk);
 }
 
 FORT_API NTSTATUS fort_pending_allow_flows(
         PFORT_PENDING pending, const UINT64 *flow_ids, UINT16 count)
 {
-    const UINT32 size = pending->allowed_flow_count + count;
-    if (size > FORT_PENDING_FLOW_COUNT_MAX)
-        return STATUS_INSUFFICIENT_RESOURCES;
-
-    FORT_PENDING_FLOWS_CTX fc = {
-        .count = count,
-        .allowed_size = (UINT16) size,
-        .now = (INT64) KeQueryInterruptTime(),
-        .flow_ids = flow_ids,
-        .allowed_flows =
-                fort_mem_alloc(size * sizeof(FORT_PENDING_ALLOWED_FLOW), FORT_PACKET_POOL_TAG),
+    const FORT_PENDING_WALK walk = {
+        .reauth = TRUE,
+        .reason = FORT_CONN_REASON_ASK_ALLOWED,
     };
 
-    if (fc.allowed_flows == NULL)
-        return STATUS_INSUFFICIENT_RESOURCES;
+    return fort_pending_complete_listed(pending, walk, flow_ids, count);
+}
 
-    FORT_PENDING_WALK walk = {
-        .done_func = &fort_pending_packet_listed,
-        .ctx = &fc,
-    };
+static UCHAR fort_pending_flow_take_reason_locked(PFORT_PENDING pending, UINT64 flow_id)
+{
+    UINT32 index;
+    PFORT_PENDING_DECIDED_FLOW flow =
+            fort_pending_decided_flow_get_locked(pending, flow_id, &index);
 
-    PFORT_PENDING_ALLOWED_FLOW free_flows;
+    if (flow == NULL)
+        return FORT_CONN_REASON_UNKNOWN;
+
+    const UCHAR reason = flow->reason;
+
+    /* The injected connection's next reauthorizations find its process till the expiration */
+    if (flow->process_id != 0) {
+        flow->reason = FORT_CONN_REASON_UNKNOWN;
+    } else {
+        fort_pending_decided_flow_remove_locked(pending, index);
+    }
+
+    return reason;
+}
+
+FORT_API UCHAR fort_pending_flow_take_reason(PFORT_PENDING pending, UINT64 flow_id)
+{
+    if (pending->decided_flow_count == 0)
+        return FORT_CONN_REASON_UNKNOWN;
+
+    UCHAR reason;
+
+    KLOCK_QUEUE_HANDLE lock_queue;
+    KeAcquireInStackQueuedSpinLock(&pending->lock, &lock_queue);
+
+    reason = fort_pending_flow_take_reason_locked(pending, flow_id);
+
+    KeReleaseInStackQueuedSpinLock(&lock_queue);
+
+    return reason;
+}
+
+FORT_API UINT32 fort_pending_flow_injected_proc_id(PFORT_PENDING pending, UINT64 flow_id)
+{
+    if (pending->decided_flow_count == 0)
+        return 0;
+
+    UINT32 process_id;
 
     KLOCK_QUEUE_HANDLE lock_queue;
     KeAcquireInStackQueuedSpinLock(&pending->lock, &lock_queue);
     {
-        free_flows = fort_pending_allow_walk_locked(pending, &walk);
+        UINT32 index;
+        PCFORT_PENDING_DECIDED_FLOW flow =
+                fort_pending_decided_flow_get_locked(pending, flow_id, &index);
+
+        process_id = (flow != NULL) ? flow->process_id : 0;
     }
     KeReleaseInStackQueuedSpinLock(&lock_queue);
 
-    /* Reauthorize the allowed connections, re-inject their packets */
-    fort_pending_packets_complete(walk.packets, /*inject=*/TRUE);
-
-    /* The new array without the room isn't used */
-    const NTSTATUS status =
-            (free_flows == fc.allowed_flows) ? STATUS_INSUFFICIENT_RESOURCES : STATUS_SUCCESS;
-
-    if (free_flows != NULL) {
-        fort_mem_free(free_flows, FORT_PACKET_POOL_TAG);
-    }
-
-    return status;
-}
-
-FORT_API BOOL fort_pending_flow_take_allowed(PFORT_PENDING pending, UINT64 flow_id)
-{
-    if (pending->allowed_flow_count == 0)
-        return FALSE;
-
-    BOOL allowed;
-
-    KLOCK_QUEUE_HANDLE lock_queue;
-    KeAcquireInStackQueuedSpinLock(&pending->lock, &lock_queue);
-
-    allowed = fort_pending_allowed_flow_remove_locked(pending, flow_id);
-
-    KeReleaseInStackQueuedSpinLock(&lock_queue);
-
-    return allowed;
+    return process_id;
 }
 
 FORT_API BOOL fort_pending_conn_pended(PFORT_PENDING pending, PCFORT_CONF_META_CONN conn)
@@ -593,12 +726,13 @@ FORT_API void fort_pending_reauth(PFORT_PENDING pending)
     };
 
     FORT_PENDING_WALK walk = {
+        .reauth = TRUE,
         .done_func = &fort_pending_packet_decided,
         .ctx = &rc,
     };
 
     /* Reauthorize the decided connections */
-    fort_pending_complete_walk(pending, &walk, /*reauth=*/TRUE);
+    fort_pending_complete_walk(pending, &walk);
 
     if (rc.conf_ref != NULL) {
         fort_conf_ref_put(device_conf, rc.conf_ref);
@@ -642,10 +776,11 @@ static BOOL fort_pending_packet_unlogged(void *ctx, PCFORT_PENDING_PACKET pkt)
 FORT_API void fort_pending_block_unlogged(PFORT_PENDING pending)
 {
     FORT_PENDING_WALK walk = {
+        .reason = FORT_CONN_REASON_ASK_BLOCKED,
         .done_func = &fort_pending_packet_unlogged,
     };
 
-    fort_pending_complete_walk(pending, &walk, /*reauth=*/FALSE);
+    fort_pending_complete_walk(pending, &walk);
 }
 
 FORT_API NTSTATUS fort_pending_add_packet(
@@ -663,6 +798,7 @@ FORT_API NTSTATUS fort_pending_add_packet(
 
     pkt->app_asked = (UCHAR) conn->app_asked;
     pkt->inbound = (UCHAR) conn->inbound;
+    pkt->injected = (UCHAR) conn->injected;
     pkt->process_id = conn->process_id;
     pkt->flow_id = conn->flow_id;
 
