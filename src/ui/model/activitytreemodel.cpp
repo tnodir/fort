@@ -3,7 +3,6 @@
 #include <QIcon>
 
 #include <algorithm>
-#include <cstring>
 
 #include <ws2tcpip.h>
 
@@ -239,14 +238,7 @@ int compareIps(const ActivityFlowRow &a, const ActivityFlowRow &b)
         return compareValues(a.isIPv6, b.isIPv6);
     }
 
-    const ip_addr_t &ipA = a.*field;
-    const ip_addr_t &ipB = b.*field;
-
-    if (!a.isIPv6) {
-        return compareValues(ipA.v4, ipB.v4);
-    }
-
-    return std::memcmp(ipA.v6.data, ipB.v6.data, sizeof(ip6_addr_t));
+    return NetUtil::compareIps(a.*field, b.*field, a.isIPv6);
 }
 
 int compareAppKeys(const ActivityAppKey &a, const ActivityAppKey &b)
