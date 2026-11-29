@@ -1050,24 +1050,36 @@ FORT_API void fort_pstree_enum_processes(PFORT_PSTREE ps_tree, BOOL log_start)
     fort_mem_free(buffer, FORT_PSTREE_POOL_TAG);
 }
 
-static PFORT_PSNAME_NODE fort_pstree_get_proc_name_locked(
-        PFORT_PSTREE ps_tree, DWORD processId, PFORT_APP_PATH path, PFORT_PS_OPT ps_opt)
-{
-    PFORT_PSNODE proc = fort_pstree_find_proc(ps_tree, processId);
-    if (proc == NULL)
-        return NULL;
+typedef PFORT_PSNAME_NODE fort_pstree_proc_psname_func(PFORT_PSNODE proc, PFORT_PS_OPT ps_opt);
 
+static PFORT_PSNAME_NODE fort_pstree_proc_name(PFORT_PSNODE proc, PFORT_PS_OPT ps_opt)
+{
     *ps_opt = proc->ps_opt;
 
     if ((ps_opt->flags & (FORT_PSNODE_NAME_INHERIT | FORT_PSNODE_NAME_CUSTOM))
             == FORT_PSNODE_NAME_INHERIT)
         return NULL;
 
-    PFORT_PSNAME_NODE ps_name = proc->ps_name;
-    if (ps_name == NULL)
+    return proc->ps_name;
+}
+
+static PFORT_PSNAME_NODE fort_pstree_proc_image_name(PFORT_PSNODE proc, PFORT_PS_OPT ps_opt)
+{
+    UNUSED(ps_opt);
+
+    return proc->image_name;
+}
+
+static PFORT_PSNAME_NODE fort_pstree_get_proc_psname_locked(PFORT_PSTREE ps_tree, DWORD processId,
+        fort_pstree_proc_psname_func *psname_func, PFORT_PS_OPT ps_opt)
+{
+    PFORT_PSNODE proc = fort_pstree_find_proc(ps_tree, processId);
+    if (proc == NULL)
         return NULL;
 
-    *path = fort_psname_path(ps_name);
+    PFORT_PSNAME_NODE ps_name = psname_func(proc, ps_opt);
+    if (ps_name == NULL)
+        return NULL;
 
     /* The process may be deleted, while its name is used */
     fort_psname_ref(ps_name);
@@ -1075,48 +1087,39 @@ static PFORT_PSNAME_NODE fort_pstree_get_proc_name_locked(
     return ps_name;
 }
 
-FORT_API PFORT_PSNAME_NODE fort_pstree_get_proc_name(
-        PFORT_PSTREE ps_tree, DWORD processId, PFORT_APP_PATH path, PFORT_PS_OPT ps_opt)
+static PFORT_PSNAME_NODE fort_pstree_get_proc_psname(PFORT_PSTREE ps_tree, DWORD processId,
+        fort_pstree_proc_psname_func *psname_func, PFORT_PS_OPT ps_opt)
 {
     PFORT_PSNAME_NODE ps_name;
 
     KLOCK_QUEUE_HANDLE lock_queue;
     KeAcquireInStackQueuedSpinLock(&ps_tree->lock, &lock_queue);
     {
-        ps_name = fort_pstree_get_proc_name_locked(ps_tree, processId, path, ps_opt);
+        ps_name = fort_pstree_get_proc_psname_locked(ps_tree, processId, psname_func, ps_opt);
     }
     KeReleaseInStackQueuedSpinLock(&lock_queue);
 
     return ps_name;
 }
 
-static PFORT_PSNAME_NODE fort_pstree_get_proc_image_name_locked(
-        PFORT_PSTREE ps_tree, DWORD processId)
+FORT_API PFORT_PSNAME_NODE fort_pstree_get_proc_name(
+        PFORT_PSTREE ps_tree, DWORD processId, PFORT_APP_PATH path, PFORT_PS_OPT ps_opt)
 {
-    PFORT_PSNODE proc = fort_pstree_find_proc(ps_tree, processId);
-    if (proc == NULL)
-        return NULL;
+    PFORT_PSNAME_NODE ps_name =
+            fort_pstree_get_proc_psname(ps_tree, processId, &fort_pstree_proc_name, ps_opt);
 
-    PFORT_PSNAME_NODE image_name = proc->image_name;
-    if (image_name != NULL) {
-        fort_psname_ref(image_name);
+    if (ps_name != NULL) {
+        *path = fort_psname_path(ps_name);
     }
 
-    return image_name;
+    return ps_name;
 }
 
 FORT_API PFORT_PSNAME_NODE fort_pstree_get_proc_image_name(PFORT_PSTREE ps_tree, DWORD processId)
 {
-    PFORT_PSNAME_NODE image_name;
+    FORT_PS_OPT ps_opt;
 
-    KLOCK_QUEUE_HANDLE lock_queue;
-    KeAcquireInStackQueuedSpinLock(&ps_tree->lock, &lock_queue);
-    {
-        image_name = fort_pstree_get_proc_image_name_locked(ps_tree, processId);
-    }
-    KeReleaseInStackQueuedSpinLock(&lock_queue);
-
-    return image_name;
+    return fort_pstree_get_proc_psname(ps_tree, processId, &fort_pstree_proc_image_name, &ps_opt);
 }
 
 inline static INT64 fort_pstree_allowed_time(UINT32 seconds)
