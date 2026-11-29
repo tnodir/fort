@@ -258,7 +258,7 @@ void GraphPopup::updateStatRows()
 
 void GraphPopup::fillAppRow(const Row &row, const ActivityAppSpeed &appSpeed)
 {
-    const qint64 appId = appSpeed.appKey.appId;
+    const qint64 appId = appSpeed.appId;
     const App app = (appId != 0) ? confAppManager()->appById(appId) : App();
 
     const QString name = AppListModelData::appNameOf(app, appSpeed.procPath);

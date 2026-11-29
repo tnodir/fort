@@ -21,10 +21,10 @@ inline size_t qHash(const ActivityAppKey &key, size_t seed = 0)
 // A Program's sums of its processes' flows' speeds
 struct ActivityAppSpeed
 {
+    qint64 appId = 0; // 0: the processes without a Program, of one path
     qint64 inSpeed = 0; // bytes per second
     qint64 outSpeed = 0;
     QString procPath; // of one of its processes: a deleted Program is shown by it
-    ActivityAppKey appKey;
 
     bool operator==(const ActivityAppSpeed &o) const = default;
 };

@@ -780,9 +780,9 @@ TEST_F(ActivityTest, topAppsSumProgramsSpeeds)
 
     // The Programs have their processes' paths too: to show the deleted ones
     const QList<ActivityAppSpeed> expected = {
-        { .inSpeed = 400, .procPath = fastPath, .appKey = { .appId = testAppId + 1 } },
-        { .inSpeed = 300, .outSpeed = 20, .procPath = appPath, .appKey = { .appId = testAppId } },
-        { .outSpeed = 150, .procPath = unknownPath, .appKey = { .path = unknownPath } },
+        { .appId = testAppId + 1, .inSpeed = 400, .procPath = fastPath },
+        { .appId = testAppId, .inSpeed = 300, .outSpeed = 20, .procPath = appPath },
+        { .outSpeed = 150, .procPath = unknownPath },
     };
 
     ASSERT_EQ(m_manager.topApps(3), expected);
@@ -792,5 +792,5 @@ TEST_F(ActivityTest, topAppsSumProgramsSpeeds)
     ASSERT_EQ(all.size(), 4);
     ASSERT_EQ(all.mid(0, 3), expected);
     ASSERT_EQ(all[3].inSpeed, 20);
-    ASSERT_EQ(all[3].appKey.path, procRow(120).value(2).toString());
+    ASSERT_EQ(all[3].procPath, procRow(120).value(2).toString());
 }
