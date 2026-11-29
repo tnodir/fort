@@ -239,9 +239,9 @@ void GraphWindow::enterEvent(QEnterEvent *event)
     setWindowOpacityPercent(iniGraph().hoverOpacity());
 }
 
-void GraphWindow::leaveEvent(QEvent *event)
+void GraphWindow::hideEvent(QHideEvent *event)
 {
-    GraphBaseWindow::leaveEvent(event);
+    GraphBaseWindow::hideEvent(event);
 
     setWindowOpacityPercent(iniGraph().opacity());
 }
@@ -268,6 +268,8 @@ void GraphWindow::onCursorLeft()
         show(); // hidden on hover
         return;
     }
+
+    setWindowOpacityPercent(iniGraph().opacity());
 
     GraphBaseWindow::onCursorLeft();
 }

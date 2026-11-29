@@ -67,14 +67,17 @@ void GraphBaseWindow::leaveEvent(QEvent *event)
 {
     FormWindow::leaveEvent(event);
 
+    if (!m_popup)
+        return; // the watch of a window hidden on hover goes on
+
     // A layered window's transparent pixel doesn't take the mouse: the graph scrolled under a still
     // cursor leaves it. No other leave follows, so the cursor is polled
-    if (m_popup && isCursorInFrame()) {
+    if (isCursorInFrame()) {
         startCursorLeaveWatch();
         return;
     }
 
-    closePopup();
+    onCursorLeft();
 }
 
 void GraphBaseWindow::hideEvent(QHideEvent *event)
