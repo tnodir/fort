@@ -60,6 +60,9 @@ public:
     TrafBytes getTrafficDay();
     TrafBytes getTrafficMonth();
 
+    // Whether the time is in the statistics' Active Period
+    bool isActivePeriod() const;
+
     bool exportBackup(const QString &path);
     virtual bool exportMasterBackup(const QString &path);
 
@@ -87,8 +90,6 @@ private:
     bool setupDb();
 
     void setupTrafDate();
-
-    bool isActivePeriod() const;
 
     void clearQuotas(bool isNewDay, bool isNewMonth);
     void checkQuotas(quint64 inBytes);

@@ -9,6 +9,7 @@
 
 #include <activity/activitymanager.h>
 #include <conf/confappmanager.h>
+#include <conf/firewallconf.h>
 #include <form/controls/controlutil.h>
 #include <form/graph/graphbasewindow.h>
 #include <fortglobal.h>
@@ -128,7 +129,14 @@ void GraphPopup::setupUi()
 {
     // The tooltip's look
     QPalette palette = QToolTip::palette();
-    palette.setColor(QPalette::WindowText, palette.color(QPalette::ToolTipText));
+    const QColor textColor = palette.color(QPalette::ToolTipText);
+    palette.setColor(QPalette::WindowText, textColor);
+
+    // The rows of the traffic not collected now
+    QColor disabledTextColor = textColor;
+    disabledTextColor.setAlphaF(0.5);
+    palette.setColor(QPalette::Disabled, QPalette::WindowText, disabledTextColor);
+
     setPalette(palette);
     setFont(QToolTip::font());
 
@@ -173,7 +181,8 @@ void GraphPopup::setupRows(QGridLayout *layout)
     m_monthRow = createRow(layout, rowIndex++, /*withIcon=*/false);
     m_monthRow.nameLabel->setText(tr("Month"));
 
-    layout->addWidget(ControlUtil::createHSeparator(), rowIndex++, 0, 1, ColumnCount);
+    m_statSeparator = ControlUtil::createHSeparator();
+    layout->addWidget(m_statSeparator, rowIndex++, 0, 1, ColumnCount);
 
     for (int i = 0; i < topAppsCount; ++i) {
         m_appRows.append(createRow(layout, rowIndex++, /*withIcon=*/true));
@@ -197,11 +206,7 @@ void GraphPopup::setupRefresh()
 
 void GraphPopup::updateTraffic()
 {
-    auto statManager = Fort::statManager();
-
-    setRowBytes(m_todayRow, statManager->getTrafficDay());
-    setRowBytes(m_monthRow, statManager->getTrafficMonth());
-
+    updateStatRows();
     updateOtherSpeed();
     updateSize();
 }
@@ -226,6 +231,29 @@ void GraphPopup::updateTopApps()
 
     updateOtherSpeed();
     updateSize();
+}
+
+// Hidden without the statistics, dimmed out of its Active Period
+void GraphPopup::updateStatRows()
+{
+    const bool logStat = conf().logStat();
+
+    setRowVisible(m_todayRow, logStat);
+    setRowVisible(m_monthRow, logStat);
+    m_statSeparator->setVisible(logStat);
+
+    if (!logStat)
+        return;
+
+    auto statManager = Fort::statManager();
+
+    const bool isActivePeriod = statManager->isActivePeriod();
+
+    setRowEnabled(m_todayRow, isActivePeriod);
+    setRowEnabled(m_monthRow, isActivePeriod);
+
+    setRowBytes(m_todayRow, statManager->getTrafficDay());
+    setRowBytes(m_monthRow, statManager->getTrafficMonth());
 }
 
 void GraphPopup::fillAppRow(const Row &row, const ActivityAppSpeed &appSpeed)
@@ -327,8 +355,17 @@ void GraphPopup::setRowBytes(const Row &row, const TrafBytes &bytes)
 
 void GraphPopup::setRowVisible(const Row &row, bool visible)
 {
-    row.iconLabel->setVisible(visible);
+    if (row.iconLabel) {
+        row.iconLabel->setVisible(visible);
+    }
     row.nameLabel->setVisible(visible);
     row.inLabel->setVisible(visible);
     row.outLabel->setVisible(visible);
+}
+
+void GraphPopup::setRowEnabled(const Row &row, bool enabled)
+{
+    row.nameLabel->setEnabled(enabled);
+    row.inLabel->setEnabled(enabled);
+    row.outLabel->setEnabled(enabled);
 }

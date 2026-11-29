@@ -3,6 +3,7 @@
 
 #include <QWidget>
 
+QT_FORWARD_DECLARE_CLASS(QFrame)
 QT_FORWARD_DECLARE_CLASS(QGridLayout)
 QT_FORWARD_DECLARE_CLASS(QLabel)
 
@@ -44,6 +45,8 @@ private:
     void setupRows(QGridLayout *layout);
     void setupRefresh();
 
+    void updateStatRows();
+
     void fillAppRow(const Row &row, const ActivityAppSpeed &appSpeed);
     void setRowSpeeds(const Row &row, qint64 inBits, qint64 outBits);
     void updateOtherSpeed();
@@ -54,6 +57,7 @@ private:
     static Row createRow(QGridLayout *layout, int rowIndex, bool withIcon);
     static void setRowBytes(const Row &row, const TrafBytes &bytes);
     static void setRowVisible(const Row &row, bool visible);
+    static void setRowEnabled(const Row &row, bool enabled);
 
 private:
     qint64 m_topInBits = 0; // the sum of the top Programs' speeds
@@ -63,6 +67,7 @@ private:
 
     Row m_todayRow;
     Row m_monthRow;
+    QFrame *m_statSeparator = nullptr;
     QList<Row> m_appRows;
     Row m_otherRow;
 };
