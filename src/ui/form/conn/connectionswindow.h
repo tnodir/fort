@@ -95,7 +95,6 @@ private:
 
     void showTableConnHeaderMenu(const QPoint &pos);
 
-    void onTableConnSortClicked(int section, Qt::SortOrder order);
     void doAutoScroll();
 
     void saveTopRow();

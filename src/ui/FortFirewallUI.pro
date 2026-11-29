@@ -350,6 +350,7 @@ SOURCES += \
     util/json/jsonutil.cpp \
     util/json/mapwrapper.cpp \
     util/model/ftstablesqlmodel.cpp \
+    util/model/sortedindexes.cpp \
     util/model/stringlistmodel.cpp \
     util/model/tableitemmodel.cpp \
     util/model/tablesqlmodel.cpp \
@@ -768,6 +769,7 @@ HEADERS += \
     util/json/jsonutil.h \
     util/json/mapwrapper.h \
     util/model/ftstablesqlmodel.h \
+    util/model/sortedindexes.h \
     util/model/stringlistmodel.h \
     util/model/tableitemmodel.h \
     util/model/tablesqlmodel.h \

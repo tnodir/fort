@@ -5,6 +5,7 @@
 #define WIN32_LEAN_AND_MEAN
 #include <ws2tcpip.h>
 
+#include <common/fortcmnutl.h>
 #include <util/bitutil.h>
 
 #include "netformatutil.h"
@@ -338,6 +339,15 @@ const ip6_addr_t &NetUtil::arrayViewToIp6(const QByteArrayView &buf)
         return zeroIp6;
 
     return *reinterpret_cast<const ip6_addr_t *>(buf.data());
+}
+
+int NetUtil::compareIps(const ip_addr_t &a, const ip_addr_t &b, bool isIPv6)
+{
+    if (isIPv6) {
+        return fort_ip6_cmp(&a.v6, &b.v6);
+    }
+
+    return (a.v4 < b.v4) ? -1 : (a.v4 > b.v4 ? 1 : 0);
 }
 
 bool NetUtil::isLoopbackIp(const ip_addr_t &ip, bool isIPv6)

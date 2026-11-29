@@ -15,6 +15,7 @@ HEADERS += \
     tst_ioccontainer.h \
     tst_netutil.h \
     tst_ruletextparser.h \
+    tst_sortedindexes.h \
     tst_stringutil.h \
     tst_timeperiod.h \
     tst_uitestutil.h \

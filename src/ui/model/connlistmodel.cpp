@@ -153,9 +153,127 @@ static const dataDisplay_func dataDisplay_funcList[] = {
     &dataDisplayTime,
 };
 
+template<typename T>
+int compareValues(const T &a, const T &b)
+{
+    if (a < b)
+        return -1;
+
+    return (b < a) ? 1 : 0;
 }
 
-ConnListModel::ConnListModel(QObject *parent) : TableSqlModel(parent) { }
+int compareDisplayTexts(dataDisplay_func func, const ConnRow &a, const ConnRow &b)
+{
+    return QString::compare(func(a, Qt::DisplayRole).toString(),
+            func(b, Qt::DisplayRole).toString(), Qt::CaseInsensitive);
+}
+
+int compareIps(const ConnRow &a, const ConnRow &b, ip_addr_t Conn::*ip)
+{
+    // IPv4 first
+    if (a.isIPv6 != b.isIPv6) {
+        return compareValues(a.isIPv6, b.isIPv6);
+    }
+
+    return NetUtil::compareIps(a.*ip, b.*ip, a.isIPv6);
+}
+
+int compareAppNames(const ConnRow &a, const ConnRow &b)
+{
+    return compareDisplayTexts(&dataDisplayAppName, a, b);
+}
+
+int compareProcessIds(const ConnRow &a, const ConnRow &b)
+{
+    return compareValues(a.pid, b.pid);
+}
+
+int compareProtocolNames(const ConnRow &a, const ConnRow &b)
+{
+    return compareDisplayTexts(&dataDisplayProtocolName, a, b);
+}
+
+int compareLocalHostNames(const ConnRow &a, const ConnRow &b)
+{
+    return compareDisplayTexts(&dataDisplayLocalHostName, a, b);
+}
+
+int compareLocalIps(const ConnRow &a, const ConnRow &b)
+{
+    return compareIps(a, b, &Conn::localIp);
+}
+
+int compareLocalPorts(const ConnRow &a, const ConnRow &b)
+{
+    return compareValues(a.localPort, b.localPort);
+}
+
+int compareRemoteHostNames(const ConnRow &a, const ConnRow &b)
+{
+    return compareDisplayTexts(&dataDisplayRemoteHostName, a, b);
+}
+
+int compareRemoteIps(const ConnRow &a, const ConnRow &b)
+{
+    return compareIps(a, b, &Conn::remoteIp);
+}
+
+int compareRemotePorts(const ConnRow &a, const ConnRow &b)
+{
+    return compareValues(a.remotePort, b.remotePort);
+}
+
+int compareDirections(const ConnRow &a, const ConnRow &b)
+{
+    return compareValues(a.inbound, b.inbound);
+}
+
+int compareActions(const ConnRow &a, const ConnRow &b)
+{
+    // Allowed, Blocked, Dropped
+    if (a.blocked != b.blocked) {
+        return compareValues(a.blocked, b.blocked);
+    }
+
+    return compareValues(a.dropped, b.dropped);
+}
+
+int compareReasons(const ConnRow &a, const ConnRow &b)
+{
+    return compareValues(a.reason, b.reason);
+}
+
+int compareTimes(const ConnRow &a, const ConnRow &b)
+{
+    return compareValues(a.connId, b.connId);
+}
+
+using compareConnRows_func = int (*)(const ConnRow &a, const ConnRow &b);
+
+static const compareConnRows_func compareConnRows_funcList[] = {
+    &compareAppNames,
+    &compareProcessIds,
+    &compareProtocolNames,
+    &compareLocalHostNames,
+    &compareLocalIps,
+    &compareLocalPorts,
+    &compareRemoteHostNames,
+    &compareRemoteIps,
+    &compareRemotePorts,
+    &compareDirections,
+    &compareActions,
+    &compareReasons,
+    &compareTimes,
+};
+static_assert(std::size(compareConnRows_funcList) == int(ConnListColumn::Count));
+
+}
+
+ConnListModel::ConnListModel(QObject *parent) : TableSqlModel(parent)
+{
+    setSortColumn(int(ConnListColumn::Time));
+    setSortOrder(Qt::DescendingOrder);
+}
 
 SqliteDb *ConnListModel::sqliteDb() const
 {
@@ -164,11 +282,9 @@ SqliteDb *ConnListModel::sqliteDb() const
 
 void ConnListModel::initialize()
 {
-    setSortColumn(int(ConnListColumn::Time));
-    setSortOrder(Qt::DescendingOrder);
-
-    connect(appInfoCache(), &AppInfoCache::cacheChanged, this, &ConnListModel::refresh);
-    connect(hostInfoCache(), &HostInfoCache::cacheChanged, this, &ConnListModel::refresh);
+    connect(appInfoCache(), &AppInfoCache::cacheChanged, this, &ConnListModel::refreshCachedTexts);
+    connect(hostInfoCache(), &HostInfoCache::cacheChanged, this,
+            &ConnListModel::refreshCachedTexts);
     connect(connManager(), &StatConnManager::connChanged, this, &ConnListModel::updateConnIdRange);
     connect(connManager(), &StatConnManager::connCleared, this, &ConnListModel::clearConnRows);
     connect(connManager(), &StatConnManager::connIdsShifted, this, &ConnListModel::reloadConnRows);
@@ -304,6 +420,13 @@ const ConnRow &ConnListModel::connRowAt(int row) const
     return m_connRow;
 }
 
+int ConnListModel::compareConnRows(const ConnRow &a, const ConnRow &b, ConnListColumn column)
+{
+    const compareConnRows_func func = compareConnRows_funcList[int(column)];
+
+    return func(a, b);
+}
+
 QString ConnListModel::rowsAsFilter(const QVector<int> &rows) const
 {
     return FilterLineText::connsAddressesText(
@@ -335,6 +458,11 @@ void ConnListModel::reloadConnRows()
 }
 
 void ConnListModel::updateConnHosts(qint64 /*connIdMin*/)
+{
+    refreshCachedTexts();
+}
+
+void ConnListModel::refreshCachedTexts()
 {
     refresh();
 }

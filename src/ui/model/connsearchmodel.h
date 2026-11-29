@@ -5,6 +5,7 @@
 #include <QVector>
 
 #include <util/conf/connlistfilter.h>
+#include <util/model/sortedindexes.h>
 #include <util/textmatcher.h>
 #include <util/triggertimer.h>
 
@@ -30,6 +31,11 @@ public:
     /* The search or the filter is applied */
     bool isFiltering() const { return !m_textMatcher.isEmpty() || !m_appliedConnFilter.isEmpty(); }
 
+    /* The rows are sorted by another column than the time */
+    bool isSorting() const { return sortColumn() != int(ConnListColumn::Time); }
+
+    void sort(int column, Qt::SortOrder order = Qt::AscendingOrder) override;
+
     /* The first of the last connections to search */
     qint64 searchConnIdMin(int count = searchConnsMax);
 
@@ -53,6 +59,7 @@ protected slots:
     void clearConnRows() override;
     void reloadConnRows() override;
     void updateConnHosts(qint64 connIdMin) override;
+    void refreshCachedTexts() override;
 
     virtual void updateSearch();
 
@@ -69,8 +76,8 @@ protected:
 
     int shownConnsLimit() const override { return m_appliedConnsLimit; }
 
-    /* The rows are searched and loaded */
-    virtual bool isSearching() const { return isFiltering(); }
+    /* The rows are searched or sorted, and loaded */
+    virtual bool isSearching() const { return isFiltering() || isSorting(); }
 
     /* The first of the last connections to search */
     virtual qint64 lastConnsIdMin(qint64 idMax, int count) const;
@@ -97,6 +104,26 @@ protected:
 private:
     void removeConnRowsBefore(qint64 idMin);
 
+    void insertConnRowsByTime(const QVector<ConnRow> &connRows);
+    void insertConnRowsSorted(const QVector<ConnRow> &connRows);
+    void insertConnRowSorted(const ConnRow &connRow);
+
+    void removeConnRowsSorted(int index, int count);
+    int removeSortedRowsRun(int lastRow, int index, int count);
+
+    /* The shown rows' count */
+    int shownConnRowsCount() const;
+
+    /* The row's index in m_connRows */
+    int connRowIndex(int row) const;
+    QVector<int> connRowIndexes() const;
+
+    bool isConnRowLess(int index, int otherIndex) const;
+
+    void sortConnRows();
+    void resortConnRows(const QVector<int> &oldIndexes);
+    void changePersistentRows(const QVector<int> &oldIndexes);
+
 private:
     ConnListFilter m_connFilter;
     ConnListFilter m_appliedConnFilter;
@@ -111,6 +138,7 @@ private:
     TextMatcher m_textMatcher;
 
     QVector<ConnRow> m_connRows; // matched, ascending by conn_id
+    SortedIndexes m_sortedIndexes; // of m_connRows by the rows, when sorted by another column
 
     TriggerTimer m_searchTimer;
 };

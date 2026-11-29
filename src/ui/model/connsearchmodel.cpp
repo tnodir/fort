@@ -54,6 +54,18 @@ QString connSearchText(const Conn &conn, const QString &appText)
     return list.join('\n');
 }
 
+bool isCachedTextColumn(ConnListColumn column)
+{
+    switch (column) {
+    case ConnListColumn::Program:
+    case ConnListColumn::LocalHostName:
+    case ConnListColumn::RemoteHostName:
+        return true;
+    default:
+        return false;
+    }
+}
+
 }
 
 ConnSearchModel::ConnSearchModel(QObject *parent) :
@@ -92,6 +104,26 @@ void ConnSearchModel::setConnsLimit(int v)
     updateSearchLater();
 }
 
+void ConnSearchModel::sort(int column, Qt::SortOrder order)
+{
+    if (column == sortColumn() && order == sortOrder())
+        return;
+
+    const bool wasSearching = isSearching();
+    const QVector<int> oldIndexes = wasSearching ? connRowIndexes() : QVector<int>();
+
+    setSortColumn(column);
+    setSortOrder(order);
+
+    if (isSearching() != wasSearching) {
+        reloadConnRows();
+    } else if (wasSearching) {
+        resortConnRows(oldIndexes);
+    } else {
+        reset();
+    }
+}
+
 void ConnSearchModel::updateSearchLater()
 {
     m_searchTimer.startTrigger();
@@ -126,6 +158,7 @@ void ConnSearchModel::clearConnRows()
 void ConnSearchModel::reloadConnRows()
 {
     m_connRows.clear();
+    m_sortedIndexes.clear();
     m_lastConnId = 0;
 
     if (!isSearching()) {
@@ -146,26 +179,34 @@ void ConnSearchModel::updateConnHosts(qint64 connIdMin)
     ConnListModel::updateConnHosts(connIdMin);
 }
 
+void ConnSearchModel::refreshCachedTexts()
+{
+    // The rows' order by the names may change
+    if (isSorting() && isCachedTextColumn(ConnListColumn(sortColumn()))) {
+        const QVector<int> oldIndexes = m_sortedIndexes.indexes();
+        resortConnRows(oldIndexes);
+        return;
+    }
+
+    ConnListModel::refreshCachedTexts();
+}
+
 bool ConnSearchModel::updateTableRow(const QVariantHash &vars, int row) const
 {
     if (!isSearching())
         return ConnListModel::updateTableRow(vars, row);
 
-    if (!isAscendingOrder()) {
-        row = m_connRows.size() - row - 1;
-    }
-
-    if (row < 0 || row >= m_connRows.size())
+    if (row < 0 || row >= shownConnRowsCount())
         return false;
 
-    connRow() = m_connRows[row];
+    connRow() = m_connRows[connRowIndex(row)];
 
     return true;
 }
 
 int ConnSearchModel::doSqlCount() const
 {
-    return isSearching() ? m_connRows.size() : ConnListModel::doSqlCount();
+    return isSearching() ? shownConnRowsCount() : ConnListModel::doSqlCount();
 }
 
 void ConnSearchModel::updateSearch()
@@ -233,6 +274,7 @@ QVector<ConnRow> ConnSearchModel::matchedConnRows(const QVector<ConnRow> &connRo
 void ConnSearchModel::setConnRows(const QVector<ConnRow> &connRows)
 {
     m_connRows = connRows;
+    sortConnRows();
 
     reset();
 }
@@ -249,6 +291,11 @@ void ConnSearchModel::removeConnRowsAt(int index, int count)
 {
     if (count <= 0)
         return;
+
+    if (isSorting()) {
+        removeConnRowsSorted(index, count);
+        return;
+    }
 
     const int first = isAscendingOrder() ? index : (m_connRows.size() - index - count);
 
@@ -270,16 +317,14 @@ void ConnSearchModel::appendMatchedConnRows(const QVector<ConnRow> &connRows)
 {
     const QVector<ConnRow> matchedRows = matchedConnRows(connRows);
 
-    const int count = matchedRows.size();
-    if (count == 0)
+    if (matchedRows.isEmpty())
         return;
 
-    const int first = isAscendingOrder() ? m_connRows.size() : 0;
-
-    beginInsertRows({}, first, first + count - 1);
-    m_connRows.append(matchedRows);
-    invalidateRowCache();
-    endInsertRows();
+    if (isSorting()) {
+        insertConnRowsSorted(matchedRows);
+    } else {
+        insertConnRowsByTime(matchedRows);
+    }
 
     removeConnRowsOverLimit();
 }
@@ -338,6 +383,155 @@ void ConnSearchModel::loadConnRows(qint64 connIdFrom, QVector<ConnRow> &connRows
 
         connRows.append(connRow);
     }
+}
+
+void ConnSearchModel::insertConnRowsByTime(const QVector<ConnRow> &connRows)
+{
+    const int count = connRows.size();
+    const int first = isAscendingOrder() ? m_connRows.size() : 0;
+
+    beginInsertRows({}, first, first + count - 1);
+    m_connRows.append(connRows);
+    invalidateRowCache();
+    endInsertRows();
+}
+
+void ConnSearchModel::insertConnRowsSorted(const QVector<ConnRow> &connRows)
+{
+    if (!m_connRows.isEmpty()) {
+        for (const auto &connRow : connRows) {
+            insertConnRowSorted(connRow);
+        }
+        return;
+    }
+
+    // The loaded rows are sorted at once
+    beginInsertRows({}, 0, connRows.size() - 1);
+    m_connRows = connRows;
+    sortConnRows();
+    invalidateRowCache();
+    endInsertRows();
+}
+
+void ConnSearchModel::insertConnRowSorted(const ConnRow &connRow)
+{
+    const int index = m_connRows.size();
+    m_connRows.append(connRow);
+
+    const int row =
+            m_sortedIndexes.insertRow(index, [&](int i, int j) { return isConnRowLess(i, j); });
+
+    beginInsertRows({}, row, row);
+    m_sortedIndexes.insert(row, index);
+    invalidateRowCache();
+    endInsertRows();
+}
+
+void ConnSearchModel::removeConnRowsSorted(int index, int count)
+{
+    // The removed rows are scattered: remove them by the runs of adjacent ones
+    for (int row = m_sortedIndexes.size() - 1; row >= 0; --row) {
+        if (m_sortedIndexes.isRowIn(row, index, count)) {
+            row = removeSortedRowsRun(row, index, count);
+        }
+    }
+
+    m_connRows.remove(index, count);
+    m_sortedIndexes.shiftRemoved(index, count);
+
+    invalidateRowCache();
+}
+
+int ConnSearchModel::removeSortedRowsRun(int lastRow, int index, int count)
+{
+    const int firstRow = m_sortedIndexes.runFirstRow(lastRow, index, count);
+
+    beginRemoveRows({}, firstRow, lastRow);
+    m_sortedIndexes.removeRows(firstRow, lastRow);
+    invalidateRowCache();
+    endRemoveRows();
+
+    return firstRow;
+}
+
+int ConnSearchModel::shownConnRowsCount() const
+{
+    return isSorting() ? m_sortedIndexes.size() : m_connRows.size();
+}
+
+int ConnSearchModel::connRowIndex(int row) const
+{
+    if (isSorting()) {
+        return m_sortedIndexes.at(row);
+    }
+
+    return isAscendingOrder() ? row : (m_connRows.size() - row - 1);
+}
+
+QVector<int> ConnSearchModel::connRowIndexes() const
+{
+    const int count = shownConnRowsCount();
+
+    QVector<int> indexes(count);
+    for (int row = 0; row < count; ++row) {
+        indexes[row] = connRowIndex(row);
+    }
+
+    return indexes;
+}
+
+bool ConnSearchModel::isConnRowLess(int index, int otherIndex) const
+{
+    const int cmp = compareConnRows(
+            m_connRows[index], m_connRows[otherIndex], ConnListColumn(sortColumn()));
+
+    // The equal ones by the time
+    const int order = (cmp != 0) ? cmp : (index - otherIndex);
+
+    return isAscendingOrder() ? (order < 0) : (order > 0);
+}
+
+void ConnSearchModel::sortConnRows()
+{
+    m_sortedIndexes.clear();
+
+    if (!isSorting())
+        return;
+
+    m_sortedIndexes.sort(m_connRows.size(), [&](int i, int j) { return isConnRowLess(i, j); });
+}
+
+void ConnSearchModel::resortConnRows(const QVector<int> &oldIndexes)
+{
+    emit layoutAboutToBeChanged({}, QAbstractItemModel::VerticalSortHint);
+
+    sortConnRows();
+    changePersistentRows(oldIndexes);
+    invalidateRowCache();
+
+    emit layoutChanged({}, QAbstractItemModel::VerticalSortHint);
+}
+
+void ConnSearchModel::changePersistentRows(const QVector<int> &oldIndexes)
+{
+    const QModelIndexList oldList = persistentIndexList();
+    if (oldList.isEmpty())
+        return;
+
+    QVector<int> rows(m_connRows.size());
+    for (int row = 0; row < rows.size(); ++row) {
+        rows[connRowIndex(row)] = row;
+    }
+
+    QModelIndexList newList;
+    newList.reserve(oldList.size());
+
+    for (const auto &oldIndex : oldList) {
+        const int row = rows[oldIndexes[oldIndex.row()]];
+        newList.append(index(row, oldIndex.column()));
+    }
+
+    changePersistentIndexList(oldList, newList);
 }
 
 QVector<qint64> ConnSearchModel::connIds() const

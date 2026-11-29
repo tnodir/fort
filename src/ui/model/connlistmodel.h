@@ -37,6 +37,9 @@ public:
 
     const ConnRow &connRowAt(int row) const;
 
+    /* The rows' order by the column's values: negative, 0 or positive */
+    static int compareConnRows(const ConnRow &a, const ConnRow &b, ConnListColumn column);
+
     QString rowsAsFilter(const QVector<int> &rows) const;
 
     static QString reasonText(FortConnReason reason);
@@ -57,6 +60,9 @@ protected slots:
     virtual void clearConnRows();
     virtual void reloadConnRows();
     virtual void updateConnHosts(qint64 connIdMin);
+
+    /* The programs' and hosts' names are changed */
+    virtual void refreshCachedTexts();
 
 protected:
     bool updateTableRow(const QVariantHash &vars, int row) const override;

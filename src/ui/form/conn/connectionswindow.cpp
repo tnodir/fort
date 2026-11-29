@@ -498,8 +498,7 @@ void ConnectionsWindow::setupTableConnListHeader()
     header->setSortIndicatorShown(true);
     header->setSortIndicator(int(ConnListColumn::Time), Qt::DescendingOrder);
 
-    connect(header, &QHeaderView::sortIndicatorChanged, this,
-            &ConnectionsWindow::onTableConnSortClicked);
+    connect(header, &QHeaderView::sortIndicatorChanged, connListModel(), &ConnSearchModel::sort);
 
     header->setContextMenuPolicy(Qt::CustomContextMenu);
     connect(header, &QHeaderView::customContextMenuRequested, this,
@@ -537,8 +536,11 @@ void ConnectionsWindow::setupTableConnsChanged()
         m_actLookupIp->setEnabled(connSelected);
         m_actFilterSim->setEnabled(connSelected);
 
-        /* Removing till the row would remove the filtered out connections too */
-        m_actRemoveConn->setEnabled(connSelected && !connListModel()->isFiltering());
+        /* Removing till the row would remove the filtered out or other sorted connections too */
+        const bool canRemoveTill =
+                !(connListModel()->isFiltering() || connListModel()->isSorting());
+
+        m_actRemoveConn->setEnabled(connSelected && canRemoveTill);
         m_appInfoRow->setVisible(connSelected);
     };
 
@@ -563,18 +565,6 @@ void ConnectionsWindow::showTableConnHeaderMenu(const QPoint &pos)
             m_connListView->horizontalHeader(), pos,
             [](int column) { return ConnListModel::columnName(ConnListColumn(column)); },
             tr("Stretch last column"));
-}
-
-void ConnectionsWindow::onTableConnSortClicked(int section, Qt::SortOrder order)
-{
-    if (section != int(ConnListColumn::Time)) {
-        order = connListModel()->sortOrder();
-    }
-
-    auto header = m_connListView->horizontalHeader();
-    header->setSortIndicator(int(ConnListColumn::Time), order);
-
-    connListModel()->sort(int(ConnListColumn::Time), order);
 }
 
 void ConnectionsWindow::doAutoScroll()
