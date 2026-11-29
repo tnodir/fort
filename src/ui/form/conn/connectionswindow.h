@@ -55,6 +55,8 @@ protected:
     void hideFilter();
     void hideAutoScroll();
     void hideLogConnIcons();
+    /* The Collected Connections' buttons show the flags only */
+    void disableLogConnButtons();
 
     /* Whether the shown connections are collected by the conf's flags */
     virtual bool logAllowedConn() const;
@@ -74,6 +76,8 @@ protected slots:
     virtual void retranslateWindowTitle();
 
 private:
+    void saveLogConnFlags();
+
     void setupController();
 
     void retranslateUi();
@@ -133,8 +137,8 @@ private:
     QPushButton *m_btListOptions = nullptr;
     QCheckBox *m_cbAutoScroll = nullptr;
     QWidget *m_logConnIcons = nullptr;
-    QLabel *m_iconLogAllowedConn = nullptr;
-    QLabel *m_iconLogBlockedConn = nullptr;
+    QToolButton *m_btLogAllowedConn = nullptr;
+    QToolButton *m_btLogBlockedConn = nullptr;
     QLabel *m_iconLogAlertedConn = nullptr;
     HeaderButtons *m_headerButtons = nullptr;
     TableView *m_connListView = nullptr;

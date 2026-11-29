@@ -39,13 +39,24 @@ namespace {
 
 inline constexpr auto iconSize = QSize(16, 16);
 
-// The disabled icon is grayed
-void updateLogConnIcon(QLabel *icon, bool enabled, const QString &onText, const QString &offText)
+// The unchecked button's icon is grayed
+void updateLogConnButton(
+        QToolButton *c, bool enabled, const QString &onText, const QString &offText)
 {
-    icon->setEnabled(enabled);
-    icon->setToolTip(enabled ? onText : offText);
+    c->setChecked(enabled);
+    c->setToolTip(enabled ? onText : offText);
 }
 
+QToolButton *createLogConnButton(quint8 actionTypeId, const std::function<void()> &onClicked)
+{
+    const auto iconPath = ActionRange::actionTypeIconPath(actionTypeId);
+
+    auto c = ControlUtil::createIconToolButton(QString(), onClicked);
+    c->setCheckable(true);
+    c->setIcon(ControlUtil::grayUncheckedIcon(iconPath, iconSize));
+
+    return c;
+}
 }
 
 ConnectionsWindow::ConnectionsWindow(QWidget *parent) :
@@ -149,6 +160,12 @@ void ConnectionsWindow::hideLogConnIcons()
     m_logConnIcons->hide();
 }
 
+void ConnectionsWindow::disableLogConnButtons()
+{
+    m_btLogAllowedConn->setEnabled(false);
+    m_btLogBlockedConn->setEnabled(false);
+}
+
 bool ConnectionsWindow::logAllowedConn() const
 {
     return conf().logAllowedConn();
@@ -161,9 +178,9 @@ bool ConnectionsWindow::logBlockedConn() const
 
 void ConnectionsWindow::updateLogConnIcons()
 {
-    updateLogConnIcon(m_iconLogAllowedConn, logAllowedConn(),
+    updateLogConnButton(m_btLogAllowedConn, logAllowedConn(),
             tr("Allowed connections are collected"), tr("Allowed connections are not collected"));
-    updateLogConnIcon(m_iconLogBlockedConn, logBlockedConn(),
+    updateLogConnButton(m_btLogBlockedConn, logBlockedConn(),
             tr("Blocked connections are collected"), tr("Blocked connections are not collected"));
 
     m_iconLogAlertedConn->setVisible(conf().logAlertedConn());
@@ -172,6 +189,14 @@ void ConnectionsWindow::updateLogConnIcons()
 void ConnectionsWindow::retranslateWindowTitle()
 {
     this->setWindowTitle(tr("Connections"));
+}
+
+void ConnectionsWindow::saveLogConnFlags()
+{
+    conf().setLogAllowedConn(m_btLogAllowedConn->isChecked());
+    conf().setLogBlockedConn(m_btLogBlockedConn->isChecked());
+
+    confManager()->saveFlags();
 }
 
 void ConnectionsWindow::setupController()
@@ -427,15 +452,19 @@ void ConnectionsWindow::setupAutoScroll()
 
 void ConnectionsWindow::setupLogConnIcons()
 {
-    m_iconLogAllowedConn = ControlUtil::createIconLabel(
-            ActionRange::actionTypeIconPath(FORT_RULE_FILTER_ACTION_ALLOW), iconSize);
-    m_iconLogBlockedConn = ControlUtil::createIconLabel(
-            ActionRange::actionTypeIconPath(FORT_RULE_FILTER_ACTION_BLOCK), iconSize);
+    m_btLogAllowedConn =
+            createLogConnButton(FORT_RULE_FILTER_ACTION_ALLOW, [&] { saveLogConnFlags(); });
+    m_btLogAllowedConn->setObjectName("btLogAllowedConn");
+
+    m_btLogBlockedConn =
+            createLogConnButton(FORT_RULE_FILTER_ACTION_BLOCK, [&] { saveLogConnFlags(); });
+    m_btLogBlockedConn->setObjectName("btLogBlockedConn");
+
     m_iconLogAlertedConn = ControlUtil::createIconLabel(":/icons/error.png", iconSize);
 
     // The separator from the List Options is hidden with the icons
     auto layout = ControlUtil::createHLayoutByWidgets(
-            { ControlUtil::createVSeparator(), m_iconLogAllowedConn, m_iconLogBlockedConn,
+            { ControlUtil::createVSeparator(), m_btLogAllowedConn, m_btLogBlockedConn,
                     m_iconLogAlertedConn },
             /*margin=*/0);
 

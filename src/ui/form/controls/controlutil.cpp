@@ -313,6 +313,19 @@ QIcon ControlUtil::checkableIcon(const QString &iconPath, const QString &checked
     return icon;
 }
 
+QIcon ControlUtil::grayUncheckedIcon(const QString &iconPath, const QSize &size)
+{
+    // A disabled button shows its checked state too: in colors when checked, grayed when not
+    const QPixmap grayPixmap = IconCache::icon(iconPath).pixmap(size, QIcon::Disabled);
+
+    QIcon icon;
+    icon.addPixmap(grayPixmap, QIcon::Normal, QIcon::Off);
+    icon.addPixmap(grayPixmap, QIcon::Disabled, QIcon::Off);
+    icon.addFile(iconPath, {}, QIcon::Normal, QIcon::On);
+    icon.addFile(iconPath, {}, QIcon::Disabled, QIcon::On);
+    return icon;
+}
+
 QToolButton *ControlUtil::createClearButton(const std::function<void()> &onClicked)
 {
     auto c = createIconToolButton(QString(), onClicked);

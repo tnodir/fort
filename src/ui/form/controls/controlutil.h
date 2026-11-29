@@ -82,6 +82,7 @@ public:
     static QToolButton *createCheckableIconToolButton(
             const QString &iconPath, const QString &checkedIconPath);
     static QIcon checkableIcon(const QString &iconPath, const QString &checkedIconPath);
+    static QIcon grayUncheckedIcon(const QString &iconPath, const QSize &size);
 
     // As the line edits' Clear button
     static QToolButton *createClearButton(const std::function<void()> &onClicked);

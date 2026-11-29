@@ -108,6 +108,9 @@ void AppConnsWindow::setupUi()
     // The program's name instead of the editing
     hideEditing();
 
+    // The collected connections depend on the program's flags too
+    disableLogConnButtons();
+
     // Program Name
     setupEditAppName();
 
