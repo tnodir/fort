@@ -7,6 +7,7 @@
 
 #include <common/fortcmnutl.h>
 #include <util/bitutil.h>
+#include <util/compareutil.h>
 
 #include "netformatutil.h"
 
@@ -341,13 +342,17 @@ const ip6_addr_t &NetUtil::arrayViewToIp6(const QByteArrayView &buf)
     return *reinterpret_cast<const ip6_addr_t *>(buf.data());
 }
 
-int NetUtil::compareIps(const ip_addr_t &a, const ip_addr_t &b, bool isIPv6)
+int NetUtil::compareIps(const ip_addr_t &a, bool aIsIPv6, const ip_addr_t &b, bool bIsIPv6)
 {
-    if (isIPv6) {
+    if (aIsIPv6 != bIsIPv6) {
+        return CompareUtil::compareValues(aIsIPv6, bIsIPv6);
+    }
+
+    if (aIsIPv6) {
         return fort_ip6_cmp(&a.v6, &b.v6);
     }
 
-    return (a.v4 < b.v4) ? -1 : (a.v4 > b.v4 ? 1 : 0);
+    return CompareUtil::compareValues(a.v4, b.v4);
 }
 
 bool NetUtil::isLoopbackIp(const ip_addr_t &ip, bool isIPv6)

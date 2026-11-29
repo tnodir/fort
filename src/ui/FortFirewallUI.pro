@@ -735,6 +735,7 @@ HEADERS += \
     user/usersettings.h \
     util/bitutil.h \
     util/classhelpers.h \
+    util/compareutil.h \
     util/conf/addressrange.h \
     util/conf/appparseoptions.h \
     util/conf/conf_types.h \

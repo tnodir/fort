@@ -13,6 +13,7 @@
 #include <hostinfo/hostinfocache.h>
 #include <model/applistmodeldata.h>
 #include <model/connlistmodel.h>
+#include <util/compareutil.h>
 #include <util/conf/filterlinetext.h>
 #include <util/dateutil.h>
 #include <util/fileutil.h>
@@ -220,12 +221,6 @@ QString bytesText(qint64 bytes)
 
 // Sort
 
-template<class T>
-int compareValues(const T &a, const T &b)
-{
-    return (a < b) ? -1 : (b < a ? 1 : 0);
-}
-
 int compareTexts(const QString &a, const QString &b)
 {
     return QString::compare(a, b, Qt::CaseInsensitive);
@@ -234,16 +229,12 @@ int compareTexts(const QString &a, const QString &b)
 template<ip_addr_t Conn::*field>
 int compareIps(const ActivityFlowRow &a, const ActivityFlowRow &b)
 {
-    if (a.isIPv6 != b.isIPv6) {
-        return compareValues(a.isIPv6, b.isIPv6);
-    }
-
-    return NetUtil::compareIps(a.*field, b.*field, a.isIPv6);
+    return NetUtil::compareIps(a.*field, a.isIPv6, b.*field, b.isIPv6);
 }
 
 int compareAppKeys(const ActivityAppKey &a, const ActivityAppKey &b)
 {
-    const int res = compareValues(a.appId, b.appId);
+    const int res = CompareUtil::compareValues(a.appId, b.appId);
 
     return (res != 0) ? res : compareTexts(a.path, b.path);
 }
@@ -255,9 +246,9 @@ int compareNodeIds(const ActivityNode *a, const ActivityNode *b)
     case ActivityNodeType::App:
         return compareAppKeys(appNodeOf(a).key, appNodeOf(b).key);
     case ActivityNodeType::Proc:
-        return compareValues(procNodeOf(a).row.pid, procNodeOf(b).row.pid);
+        return CompareUtil::compareValues(procNodeOf(a).row.pid, procNodeOf(b).row.pid);
     case ActivityNodeType::Flow:
-        return compareValues(flowRowOf(a).flowId, flowRowOf(b).flowId);
+        return CompareUtil::compareValues(flowRowOf(a).flowId, flowRowOf(b).flowId);
     default:
         return 0;
     }
@@ -313,7 +304,7 @@ QVariant trafDisplay(const T &v)
 template<qint64 ActivityTraf::*field, class T>
 int trafCompare(const T &a, const T &b)
 {
-    return compareValues(trafOf(a).*field, trafOf(b).*field);
+    return CompareUtil::compareValues(trafOf(a).*field, trafOf(b).*field);
 }
 
 // A traffic's column of all the levels
@@ -339,7 +330,7 @@ QVariant flowCountDisplay(const T &n)
 template<class T>
 int flowCountCompare(const T &a, const T &b)
 {
-    return compareValues(a.totals.flowCount, b.totals.flowCount);
+    return CompareUtil::compareValues(a.totals.flowCount, b.totals.flowCount);
 }
 
 const ActivityColumnFuncs columnFuncsList[] = {
@@ -362,7 +353,8 @@ const ActivityColumnFuncs columnFuncsList[] = {
                         const int res = compareTexts(remoteText(a, /*cachedOnly=*/true),
                                 remoteText(b, /*cachedOnly=*/true));
 
-                        return (res != 0) ? res : compareValues(a.remotePort, b.remotePort);
+                        return (res != 0) ? res
+                                          : CompareUtil::compareValues(a.remotePort, b.remotePort);
                     },
     },
     // ProcessId
@@ -370,7 +362,7 @@ const ActivityColumnFuncs columnFuncsList[] = {
             .procDisplay = [](const ActivityProcNode &n) -> QVariant { return n.row.pid; },
             .procCompare =
                     [](const ActivityProcNode &a, const ActivityProcNode &b) {
-                        return compareValues(a.row.pid, b.row.pid);
+                        return CompareUtil::compareValues(a.row.pid, b.row.pid);
                     },
     },
     // Parent
@@ -388,7 +380,7 @@ const ActivityColumnFuncs columnFuncsList[] = {
             },
             .flowCompare =
                     [](const ActivityFlowRow &a, const ActivityFlowRow &b) {
-                        return compareValues(a.ipProto, b.ipProto);
+                        return CompareUtil::compareValues(a.ipProto, b.ipProto);
                     },
     },
     // LocalAddress
@@ -403,7 +395,7 @@ const ActivityColumnFuncs columnFuncsList[] = {
             .flowDisplay = [](const ActivityFlowRow &f) -> QVariant { return f.localPort; },
             .flowCompare =
                     [](const ActivityFlowRow &a, const ActivityFlowRow &b) {
-                        return compareValues(a.localPort, b.localPort);
+                        return CompareUtil::compareValues(a.localPort, b.localPort);
                     },
     },
     // RemoteAddress
@@ -418,7 +410,7 @@ const ActivityColumnFuncs columnFuncsList[] = {
             .flowDisplay = [](const ActivityFlowRow &f) -> QVariant { return f.remotePort; },
             .flowCompare =
                     [](const ActivityFlowRow &a, const ActivityFlowRow &b) {
-                        return compareValues(a.remotePort, b.remotePort);
+                        return CompareUtil::compareValues(a.remotePort, b.remotePort);
                     },
     },
     // HostName
@@ -434,7 +426,7 @@ const ActivityColumnFuncs columnFuncsList[] = {
     {
             .flowCompare =
                     [](const ActivityFlowRow &a, const ActivityFlowRow &b) {
-                        return compareValues(a.inbound, b.inbound);
+                        return CompareUtil::compareValues(a.inbound, b.inbound);
                     },
     },
     // Reason
@@ -462,7 +454,7 @@ const ActivityColumnFuncs columnFuncsList[] = {
             },
             .flowCompare =
                     [](const ActivityFlowRow &a, const ActivityFlowRow &b) {
-                        return compareValues(a.connTime, b.connTime);
+                        return CompareUtil::compareValues(a.connTime, b.connTime);
                     },
     },
 };

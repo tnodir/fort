@@ -27,7 +27,8 @@ public:
     static QByteArrayView ip6ToArrayView(const ip6_addr_t &ip);
     static const ip6_addr_t &arrayViewToIp6(const QByteArrayView &buf);
 
-    static int compareIps(const ip_addr_t &a, const ip_addr_t &b, bool isIPv6);
+    // IPv4 first
+    static int compareIps(const ip_addr_t &a, bool aIsIPv6, const ip_addr_t &b, bool bIsIPv6);
 
     static bool isLoopbackIp(const ip_addr_t &ip, bool isIPv6);
 

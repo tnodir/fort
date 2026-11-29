@@ -14,6 +14,7 @@
 #include <hostinfo/hostinfocache.h>
 #include <manager/translationmanager.h>
 #include <stat/statconnmanager.h>
+#include <util/compareutil.h>
 #include <util/conf/filterlinetext.h>
 #include <util/dateutil.h>
 #include <util/guiutil.h>
@@ -153,15 +154,6 @@ static const dataDisplay_func dataDisplay_funcList[] = {
     &dataDisplayTime,
 };
 
-template<typename T>
-int compareValues(const T &a, const T &b)
-{
-    if (a < b)
-        return -1;
-
-    return (b < a) ? 1 : 0;
-}
-
 int compareDisplayTexts(dataDisplay_func func, const ConnRow &a, const ConnRow &b)
 {
     return QString::compare(func(a, Qt::DisplayRole).toString(),
@@ -170,12 +162,7 @@ int compareDisplayTexts(dataDisplay_func func, const ConnRow &a, const ConnRow &
 
 int compareIps(const ConnRow &a, const ConnRow &b, ip_addr_t Conn::*ip)
 {
-    // IPv4 first
-    if (a.isIPv6 != b.isIPv6) {
-        return compareValues(a.isIPv6, b.isIPv6);
-    }
-
-    return NetUtil::compareIps(a.*ip, b.*ip, a.isIPv6);
+    return NetUtil::compareIps(a.*ip, a.isIPv6, b.*ip, b.isIPv6);
 }
 
 int compareAppNames(const ConnRow &a, const ConnRow &b)
@@ -185,7 +172,7 @@ int compareAppNames(const ConnRow &a, const ConnRow &b)
 
 int compareProcessIds(const ConnRow &a, const ConnRow &b)
 {
-    return compareValues(a.pid, b.pid);
+    return CompareUtil::compareValues(a.pid, b.pid);
 }
 
 int compareProtocolNames(const ConnRow &a, const ConnRow &b)
@@ -205,7 +192,7 @@ int compareLocalIps(const ConnRow &a, const ConnRow &b)
 
 int compareLocalPorts(const ConnRow &a, const ConnRow &b)
 {
-    return compareValues(a.localPort, b.localPort);
+    return CompareUtil::compareValues(a.localPort, b.localPort);
 }
 
 int compareRemoteHostNames(const ConnRow &a, const ConnRow &b)
@@ -220,32 +207,32 @@ int compareRemoteIps(const ConnRow &a, const ConnRow &b)
 
 int compareRemotePorts(const ConnRow &a, const ConnRow &b)
 {
-    return compareValues(a.remotePort, b.remotePort);
+    return CompareUtil::compareValues(a.remotePort, b.remotePort);
 }
 
 int compareDirections(const ConnRow &a, const ConnRow &b)
 {
-    return compareValues(a.inbound, b.inbound);
+    return CompareUtil::compareValues(a.inbound, b.inbound);
 }
 
 int compareActions(const ConnRow &a, const ConnRow &b)
 {
     // Allowed, Blocked, Dropped
     if (a.blocked != b.blocked) {
-        return compareValues(a.blocked, b.blocked);
+        return CompareUtil::compareValues(a.blocked, b.blocked);
     }
 
-    return compareValues(a.dropped, b.dropped);
+    return CompareUtil::compareValues(a.dropped, b.dropped);
 }
 
 int compareReasons(const ConnRow &a, const ConnRow &b)
 {
-    return compareValues(a.reason, b.reason);
+    return CompareUtil::compareValues(a.reason, b.reason);
 }
 
 int compareTimes(const ConnRow &a, const ConnRow &b)
 {
-    return compareValues(a.connId, b.connId);
+    return CompareUtil::compareValues(a.connId, b.connId);
 }
 
 using compareConnRows_func = int (*)(const ConnRow &a, const ConnRow &b);
