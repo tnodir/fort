@@ -122,7 +122,7 @@ void GraphBaseWindow::showPopup()
     stopCursorLeaveWatch();
 
     if (!m_popup) {
-        m_popup = new GraphPopup(this);
+        m_popup = new GraphPopup(this, m_popupApps);
     }
 
     m_popup->showPopup();
@@ -134,6 +134,8 @@ void GraphBaseWindow::closePopup()
         return; // the watch of a window hidden on hover goes on
 
     stopCursorLeaveWatch();
+
+    m_popupApps = m_popup->apps(); // the next popup starts with their rows
 
     delete m_popup;
     m_popup = nullptr;

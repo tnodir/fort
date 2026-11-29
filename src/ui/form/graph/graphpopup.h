@@ -3,13 +3,14 @@
 
 #include <QWidget>
 
+#include <activity/activity_types.h>
+
 QT_FORWARD_DECLARE_CLASS(QFrame)
 QT_FORWARD_DECLARE_CLASS(QGridLayout)
 QT_FORWARD_DECLARE_CLASS(QLabel)
 
 class GraphBaseWindow;
 
-struct ActivityAppSpeed;
 struct TrafBytes;
 
 // The traffic of today and of the month and the fastest Programs, shown on hover over the graph
@@ -18,7 +19,10 @@ class GraphPopup : public QWidget
     Q_OBJECT
 
 public:
-    explicit GraphPopup(GraphBaseWindow *graphWindow);
+    explicit GraphPopup(GraphBaseWindow *graphWindow, const QList<ActivityAppSpeed> &apps);
+
+    // The shown Programs: the top, then the ones gone from it
+    const QList<ActivityAppSpeed> &apps() const { return m_apps; }
 
     void showPopup();
 
@@ -47,7 +51,7 @@ private:
 
     void updateStatRows();
 
-    void fillAppRow(const Row &row, const ActivityAppSpeed &appSpeed);
+    void fillAppRow(const Row &row, const ActivityAppSpeed &appSpeed, bool active);
     void setRowSpeeds(const Row &row, qint64 inBits, qint64 outBits);
     void updateOtherSpeed();
 
@@ -56,6 +60,7 @@ private:
 
     static Row createRow(QGridLayout *layout, int rowIndex, bool withIcon);
     static void setRowBytes(const Row &row, const TrafBytes &bytes);
+    static void setRowValues(const Row &row, const QString &inText, const QString &outText);
     static void setRowVisible(const Row &row, bool visible);
     static void setRowEnabled(const Row &row, bool enabled);
 
@@ -64,6 +69,8 @@ private:
     qint64 m_topOutBits = 0;
 
     GraphBaseWindow *m_graphWindow = nullptr;
+
+    QList<ActivityAppSpeed> m_apps;
 
     Row m_todayRow;
     Row m_monthRow;

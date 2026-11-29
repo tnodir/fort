@@ -3,6 +3,7 @@
 
 #include <QTimer>
 
+#include <activity/activity_types.h>
 #include <form/controls/formwindow.h>
 #include <form/graph/graph_types.h>
 #include <form/graph/graphview.h>
@@ -72,6 +73,8 @@ private:
 private:
     GraphView *m_view = nullptr;
     GraphPopup *m_popup = nullptr;
+
+    QList<ActivityAppSpeed> m_popupApps;
 
     QTimer m_cursorLeaveTimer;
 };

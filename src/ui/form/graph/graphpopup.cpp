@@ -7,6 +7,8 @@
 #include <QStylePainter>
 #include <QToolTip>
 
+#include <algorithm>
+
 #include <activity/activitymanager.h>
 #include <conf/confappmanager.h>
 #include <conf/firewallconf.h>
@@ -97,9 +99,32 @@ qint64 otherBits(quint64 totalBits, qint64 topBits)
     return qMax(qint64(totalBits) - topBits, qint64(0));
 }
 
+// The top, then the shown Programs gone from it, without speeds, up to the rows' count
+QList<ActivityAppSpeed> withGoneApps(
+        const QList<ActivityAppSpeed> &topApps, const QList<ActivityAppSpeed> &shownApps)
+{
+    QList<ActivityAppSpeed> apps = topApps;
+
+    for (const ActivityAppSpeed &shown : shownApps) {
+        if (apps.size() >= topAppsCount)
+            break;
+
+        const ActivityAppKey key = shown.appKey();
+        const bool inTop = std::any_of(topApps.cbegin(), topApps.cend(),
+                [&](const ActivityAppSpeed &app) { return app.appKey() == key; });
+        if (inTop)
+            continue;
+
+        apps.append({ .appId = shown.appId, .procPath = shown.procPath });
+    }
+
+    return apps;
 }
 
-GraphPopup::GraphPopup(GraphBaseWindow *graphWindow) : m_graphWindow(graphWindow)
+}
+
+GraphPopup::GraphPopup(GraphBaseWindow *graphWindow, const QList<ActivityAppSpeed> &apps) :
+    m_graphWindow(graphWindow), m_apps(apps)
 {
     setupUi();
     setupRefresh();
@@ -213,17 +238,19 @@ void GraphPopup::updateTraffic()
 
 void GraphPopup::updateTopApps()
 {
-    const QList<ActivityAppSpeed> appSpeeds = activityManager()->topApps(topAppsCount);
+    const QList<ActivityAppSpeed> topApps = activityManager()->topApps(topAppsCount);
+
+    m_apps = withGoneApps(topApps, m_apps);
 
     m_topInBits = 0;
     m_topOutBits = 0;
 
     for (int i = 0; i < topAppsCount; ++i) {
         const Row &row = m_appRows[i];
-        const bool visible = (i < appSpeeds.size());
+        const bool visible = (i < m_apps.size());
 
         if (visible) {
-            fillAppRow(row, appSpeeds[i]);
+            fillAppRow(row, m_apps[i], /*active=*/i < topApps.size());
         }
 
         setRowVisible(row, visible);
@@ -256,7 +283,8 @@ void GraphPopup::updateStatRows()
     setRowBytes(m_monthRow, statManager->getTrafficMonth());
 }
 
-void GraphPopup::fillAppRow(const Row &row, const ActivityAppSpeed &appSpeed)
+// A Program gone from the top is dimmed, without speeds
+void GraphPopup::fillAppRow(const Row &row, const ActivityAppSpeed &appSpeed, bool active)
 {
     const qint64 appId = appSpeed.appId;
     const App app = (appId != 0) ? confAppManager()->appById(appId) : App();
@@ -269,6 +297,13 @@ void GraphPopup::fillAppRow(const Row &row, const ActivityAppSpeed &appSpeed)
     row.iconLabel->setPixmap(icon.pixmap(appIconSize));
     row.nameLabel->setText(
             row.nameLabel->fontMetrics().elidedText(name, Qt::ElideRight, maxNameWidth));
+
+    setRowEnabled(row, active);
+
+    if (!active) {
+        setRowValues(row, {}, {});
+        return;
+    }
 
     const qint64 inBits = appSpeed.inSpeed * 8;
     const qint64 outBits = appSpeed.outSpeed * 8;
@@ -283,8 +318,8 @@ void GraphPopup::setRowSpeeds(const Row &row, qint64 inBits, qint64 outBits)
 {
     const auto unitFormat = m_graphWindow->plot()->unitFormat();
 
-    row.inLabel->setText(FormatUtil::formatSpeed(inBits, unitFormat));
-    row.outLabel->setText(FormatUtil::formatSpeed(outBits, unitFormat));
+    setRowValues(row, FormatUtil::formatSpeed(inBits, unitFormat),
+            FormatUtil::formatSpeed(outBits, unitFormat));
 }
 
 void GraphPopup::updateOtherSpeed()
@@ -349,8 +384,14 @@ GraphPopup::Row GraphPopup::createRow(QGridLayout *layout, int rowIndex, bool wi
 
 void GraphPopup::setRowBytes(const Row &row, const TrafBytes &bytes)
 {
-    row.inLabel->setText(FormatUtil::formatDataSize(bytes.inBytes));
-    row.outLabel->setText(FormatUtil::formatDataSize(bytes.outBytes));
+    setRowValues(row, FormatUtil::formatDataSize(bytes.inBytes),
+            FormatUtil::formatDataSize(bytes.outBytes));
+}
+
+void GraphPopup::setRowValues(const Row &row, const QString &inText, const QString &outText)
+{
+    row.inLabel->setText(inText);
+    row.outLabel->setText(outText);
 }
 
 void GraphPopup::setRowVisible(const Row &row, bool visible)
@@ -365,6 +406,9 @@ void GraphPopup::setRowVisible(const Row &row, bool visible)
 
 void GraphPopup::setRowEnabled(const Row &row, bool enabled)
 {
+    if (row.iconLabel) {
+        row.iconLabel->setEnabled(enabled);
+    }
     row.nameLabel->setEnabled(enabled);
     row.inLabel->setEnabled(enabled);
     row.outLabel->setEnabled(enabled);
