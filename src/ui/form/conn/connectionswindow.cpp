@@ -57,6 +57,7 @@ QToolButton *createLogConnButton(quint8 actionTypeId, const std::function<void()
 
     return c;
 }
+
 }
 
 ConnectionsWindow::ConnectionsWindow(QWidget *parent) :

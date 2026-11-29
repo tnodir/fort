@@ -939,8 +939,9 @@ QPointF GraphPlot::speedBoxPos(const QSizeF &size) const
 
     // Inside at the axis rectangle's side, else at the view's side
     const int edge = borderWidth() + GraphAxes::axisPadding;
-    const QRectF area = m_speedInside ? QRectF(axisRect()).adjusted(GraphAxes::axisPadding, 0, -GraphAxes::axisPadding, 0)
-                                      : viewRect.adjusted(edge, edge, -edge, -edge);
+    const QRectF area = m_speedInside
+            ? QRectF(axisRect()).adjusted(GraphAxes::axisPadding, 0, -GraphAxes::axisPadding, 0)
+            : viewRect.adjusted(edge, edge, -edge, -edge);
 
     // Centered on the graph
     const QPointF pos = speedSidePos(m_speedPosition, area, QRectF(axisRect()).center(), size);

@@ -207,15 +207,6 @@ void ActivityWindow::setupTreeActivityExpand()
     });
 }
 
-void ActivityWindow::updateTreeActivityExpanded()
-{
-    if (m_cbExpandAll->isChecked()) {
-        m_treeView->expandAll();
-    } else {
-        m_treeView->collapseAll();
-    }
-}
-
 void ActivityWindow::setupTreeActivityMenu()
 {
     auto menu = ControlUtil::createMenu(this);
@@ -322,6 +313,15 @@ void ActivityWindow::setupTreeActivityChanged()
     refreshTreeActivityChanged();
 
     connect(m_treeView, &TreeView::currentIndexChanged, this, refreshTreeActivityChanged);
+}
+
+void ActivityWindow::updateTreeActivityExpanded()
+{
+    if (m_cbExpandAll->isChecked()) {
+        m_treeView->expandAll();
+    } else {
+        m_treeView->collapseAll();
+    }
 }
 
 void ActivityWindow::showTreeActivityHeaderMenu(const QPoint &pos)

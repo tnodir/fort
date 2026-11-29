@@ -44,12 +44,12 @@ private:
     void setupExpandAll();
     void setupTreeActivity();
     void setupTreeActivityExpand();
-    void updateTreeActivityExpanded();
     void setupTreeActivityMenu();
     void setupTreeActivityMenuConnections();
     void setupFlowAction(QAction *action, const std::function<void(const Conn &conn)> &func);
     void setupTreeActivityHeader();
     void setupTreeActivityChanged();
+    void updateTreeActivityExpanded();
     void showTreeActivityHeaderMenu(const QPoint &pos);
 
 private:
