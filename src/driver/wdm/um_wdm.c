@@ -13,6 +13,11 @@ PEPROCESS IoGetCurrentProcess(void)
     return NULL;
 }
 
+PETHREAD PsGetCurrentThread(void)
+{
+    return NULL;
+}
+
 PVOID ExAllocatePoolWithTag(DWORD type, SIZE_T size, ULONG tag)
 {
     UNUSED(type);
@@ -222,6 +227,11 @@ void ExReleaseSpinLockExclusive(PEX_SPIN_LOCK lock, KIRQL oldIrql)
 KIRQL KeGetCurrentIrql(void)
 {
     return 0;
+}
+
+LOGICAL KeIsExecutingDpc(void)
+{
+    return FALSE;
 }
 
 void IoCompleteRequest(PIRP irp, CCHAR priorityBoost)

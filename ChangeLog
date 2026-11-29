@@ -1,6 +1,7 @@
 Fort Firewall ChangeLog
 
 v3.21.3, 2026-11-27:
+- Attention: Driver: The packets injected by a program's driver (e.g. WinDivert: zapret, GoodbyeDPI) are now filtered as the program's own, not the System's. Allow such programs (e.g. winws.exe) in the Programs, the System's rule no longer covers them.
 - UI: Graph: Show a popup on hover: today's and month's traffic and the fastest Programs.
 - UI: Graph: Add the Theme option; Add the speed's "Swap order" option.
 - UI: Graph: Fix the taskbar graphs moving to the Start button or over the notification area.

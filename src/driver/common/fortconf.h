@@ -516,6 +516,7 @@ typedef struct fort_conf_meta_conn
     UINT16 is_local_net : 1;
     UINT16 is_fort_service : 1; /* the device's client: Fort Firewall's Service */
     UINT16 inherited : 1;
+    UINT16 injected : 1; /* the System's packet injected by the process of process_id */
     UINT16 ignore : 1;
     UINT16 ask_to_connect : 1;
     UINT16 app_asked : 1; /* asked by the App's data, else by a Rule */
@@ -556,6 +557,7 @@ typedef struct fort_conf_meta_conn
     FORT_PATH_BUFFER path_buf;
 
     PVOID ps_name; /* referenced process's name */
+    PVOID image_name; /* referenced image's path of the process injecting the packet */
 
     fort_conf_host_ip_included_func *host_ip_included; /* NULL - no host() filters' IPs */
     void *host_ip_ctx; /* of host_ip_included */

@@ -31,6 +31,8 @@ typedef struct fort_psnode
     UINT32 process_id;
 
     FORT_PS_OPT ps_opt;
+
+    PFORT_PSNAME_NODE image_name; /* the image's path, as the WFP's process paths */
 } FORT_PSNODE, *PFORT_PSNODE;
 
 typedef struct _SYSTEM_PROCESSES
@@ -83,7 +85,6 @@ typedef struct fort_psinfo_hash
     BOOL log_start; /* log the process's PROC_START */
 
     tommy_key_t pid_hash;
-    HANDLE processHandle;
     DWORD processId;
     DWORD parentProcessId;
 
@@ -92,6 +93,7 @@ typedef struct fort_psinfo_hash
     PFILE_OBJECT fileObject;
 
     PCFORT_APP_PATH path;
+    PFORT_PSNAME_NODE image_name;
     PCUNICODE_STRING commandLine;
     PCUNICODE_STRING serviceName;
 } FORT_PSINFO_HASH, *PFORT_PSINFO_HASH;
@@ -115,7 +117,8 @@ typedef const FORT_PSTREE_NOTIFY_ARG *PCFORT_PSTREE_NOTIFY_ARG;
 inline static BOOL fort_is_system_process(DWORD processId, DWORD parentProcessId)
 {
     /* System (sub)processes */
-    return (processId == 0 || processId == 4 || parentProcessId == 4);
+    return (processId == 0 || processId == FORT_SYSTEM_PROCESS_ID
+            || parentProcessId == FORT_SYSTEM_PROCESS_ID);
 }
 
 static NTSTATUS GetFileDosDeviceName(PFILE_OBJECT fileObject, PFORT_PATH_BUFFER pb)
@@ -229,13 +232,13 @@ static NTSTATUS GetProcessImageName(HANDLE processHandle, PFORT_PATH_BUFFER pb)
     return STATUS_SUCCESS;
 }
 
-static NTSTATUS GetProcessDosDeviceName(HANDLE processHandle, PFORT_PATH_BUFFER pb)
+/* The DOS path of the image's NT path, which GetProcessImageName() returned with imageStatus */
+static NTSTATUS GetImagePathDosDeviceName(PFORT_PATH_BUFFER pb, NTSTATUS imageStatus)
 {
     NTSTATUS status;
 
-    status = GetProcessImageName(processHandle, pb);
-    if (!NT_SUCCESS(status))
-        return status;
+    if (!NT_SUCCESS(imageStatus))
+        return imageStatus;
 
     PFILE_OBJECT fileObject = NULL;
     status = GetImageNameFileObject(&pb->path, &fileObject);
@@ -386,8 +389,10 @@ static void fort_pstree_proc_del(PFORT_PSTREE ps_tree, PFORT_PSNODE proc)
 
     /* Release the name */
     fort_psname_put(ps_tree->ps_names, proc->ps_name);
+    fort_psname_put(ps_tree->ps_names, proc->image_name);
 
     proc->ps_name = NULL;
+    proc->image_name = NULL;
     proc->allowed_time = 0;
     proc->process_id = 0;
 
@@ -587,6 +592,15 @@ inline static void fort_pstree_handle_existing_proc(
     }
 }
 
+inline static void fort_pstree_proc_set_image_name(PFORT_PSNODE proc, PFORT_PSNAME_NODE image_name)
+{
+    if (image_name == NULL || proc->image_name != NULL)
+        return;
+
+    fort_psname_ref(image_name);
+    proc->image_name = image_name;
+}
+
 inline static FORT_PS_FLAGS fort_pstree_handle_opened_proc_locked(
         PFORT_PSTREE ps_tree, PFORT_PSINFO_HASH psi)
 {
@@ -599,6 +613,8 @@ inline static FORT_PS_FLAGS fort_pstree_handle_opened_proc_locked(
     } else {
         fort_pstree_handle_existing_proc(ps_tree, psi, proc);
     }
+
+    fort_pstree_proc_set_image_name(proc, psi->image_name);
 
     fort_pstree_check_proc_inheritance(ps_tree, psi, proc);
 
@@ -625,11 +641,11 @@ inline static void fort_pstree_svchost_name_copy(
 }
 
 inline static FORT_PS_FLAGS fort_pstree_handle_opened_proc(
-        PFORT_PSTREE ps_tree, PFORT_PSINFO_HASH psi, PFORT_PATH_BUFFER pb)
+        PFORT_PSTREE ps_tree, PFORT_PSINFO_HASH psi, PFORT_PATH_BUFFER pb, NTSTATUS imageStatus)
 {
     const BOOL hasFileObject = (psi->fileObject != NULL);
     const NTSTATUS status = hasFileObject ? GetFileDosDeviceName(psi->fileObject, pb)
-                                          : GetProcessDosDeviceName(psi->processHandle, pb);
+                                          : GetImagePathDosDeviceName(pb, imageStatus);
 
     if (NT_SUCCESS(status)) {
         psi->path = &pb->path;
@@ -708,6 +724,42 @@ inline static BOOL fort_pstree_create_time_changed(INT64 oldTime, INT64 newTime)
     return oldTime != newTime;
 }
 
+/* The image's NT path is kept as is for the DOS path, so its copy is lowered */
+static PFORT_PSNAME_NODE fort_pstree_image_name_get(PFORT_PSTREE ps_tree, PCFORT_APP_PATH path)
+{
+    const UINT16 path_len = path->len;
+
+    FORT_PATH_BUFFER lb;
+    fort_path_buffer_init(&lb);
+
+    PWSTR buffer = lb.data;
+    if (path_len > FORT_PATH_BUFFER_DATA_MIN_SIZE) {
+        if (!fort_path_buffer_alloc(&lb, path_len))
+            return NULL;
+
+        buffer = lb.buffer;
+    }
+
+    RtlCopyMemory(buffer, path->buffer, path_len);
+
+    UNICODE_STRING pathString = {
+        .Length = path_len,
+        .MaximumLength = path_len,
+        .Buffer = buffer,
+    };
+
+    /* As the WFP's process paths */
+    RtlDowncaseUnicodeString(&pathString, &pathString, FALSE);
+
+    const FORT_APP_PATH lowerPath = { .len = path_len, .buffer = buffer };
+
+    PFORT_PSNAME_NODE image_name = fort_psname_get(ps_tree->ps_names, &lowerPath);
+
+    fort_path_buffer_free(&lb);
+
+    return image_name;
+}
+
 static FORT_PS_FLAGS fort_pstree_handle_created_proc(PFORT_PSTREE ps_tree, PFORT_PSINFO_HASH psi)
 {
     const HANDLE processHandle = OpenProcessById(psi->processId);
@@ -721,18 +773,24 @@ static FORT_PS_FLAGS fort_pstree_handle_created_proc(PFORT_PSTREE ps_tree, PFORT
         return 0;
     }
 
-    psi->processHandle = processHandle;
     psi->createTime = createTime;
 
     FORT_PATH_BUFFER pb;
     fort_path_buffer_init(&pb);
 
+    const NTSTATUS imageStatus = GetProcessImageName(processHandle, &pb);
+
+    psi->image_name =
+            NT_SUCCESS(imageStatus) ? fort_pstree_image_name_get(ps_tree, &pb.path) : NULL;
+
     /* Must be called in PASSIVE level only! */
-    const FORT_PS_FLAGS ps_flags = fort_pstree_handle_opened_proc(ps_tree, psi, &pb);
+    const FORT_PS_FLAGS ps_flags = fort_pstree_handle_opened_proc(ps_tree, psi, &pb, imageStatus);
 
     fort_pstree_log_proc_start(psi, ps_flags);
 
     fort_path_buffer_free(&pb);
+
+    fort_psname_put(ps_tree->ps_names, psi->image_name);
 
     ZwClose(processHandle);
 
@@ -1030,6 +1088,35 @@ FORT_API PFORT_PSNAME_NODE fort_pstree_get_proc_name(
     KeReleaseInStackQueuedSpinLock(&lock_queue);
 
     return ps_name;
+}
+
+static PFORT_PSNAME_NODE fort_pstree_get_proc_image_name_locked(
+        PFORT_PSTREE ps_tree, DWORD processId)
+{
+    PFORT_PSNODE proc = fort_pstree_find_proc(ps_tree, processId);
+    if (proc == NULL)
+        return NULL;
+
+    PFORT_PSNAME_NODE image_name = proc->image_name;
+    if (image_name != NULL) {
+        fort_psname_ref(image_name);
+    }
+
+    return image_name;
+}
+
+FORT_API PFORT_PSNAME_NODE fort_pstree_get_proc_image_name(PFORT_PSTREE ps_tree, DWORD processId)
+{
+    PFORT_PSNAME_NODE image_name;
+
+    KLOCK_QUEUE_HANDLE lock_queue;
+    KeAcquireInStackQueuedSpinLock(&ps_tree->lock, &lock_queue);
+    {
+        image_name = fort_pstree_get_proc_image_name_locked(ps_tree, processId);
+    }
+    KeReleaseInStackQueuedSpinLock(&lock_queue);
+
+    return image_name;
 }
 
 inline static INT64 fort_pstree_allowed_time(UINT32 seconds)

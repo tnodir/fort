@@ -81,6 +81,8 @@ typedef LONG KDPC, *PKDPC, *PRKDPC;
 #define DO_DEVICE_TO_BE_RESET    0x04000000
 #define DO_DAX_VOLUME            0x10000000
 
+typedef ULONG LOGICAL;
+
 typedef CCHAR KPROCESSOR_MODE;
 typedef enum { KernelMode, UserMode, MaximumMode } MODE;
 
@@ -165,6 +167,7 @@ typedef struct
 
 typedef struct _ACCESS_STATE *PACCESS_STATE;
 typedef struct _KPROCESS *PKPROCESS, *PRKPROCESS, *PEPROCESS;
+typedef struct _KTHREAD *PKTHREAD, *PRKTHREAD, *PETHREAD;
 typedef struct _OBJECT_TYPE *POBJECT_TYPE;
 
 typedef struct _OBJECT_HANDLE_INFORMATION
@@ -372,6 +375,8 @@ FORT_API ULONG DbgPrintEx(ULONG componentId, ULONG level, PCSTR format, ...);
 
 FORT_API PEPROCESS IoGetCurrentProcess(void);
 
+FORT_API PETHREAD PsGetCurrentThread(void);
+
 #define NonPagedPool        0
 #define NonPagedPoolExecute NonPagedPool
 #define NonPagedPoolNx      512
@@ -440,6 +445,7 @@ FORT_API void ExReleaseSpinLockShared(PEX_SPIN_LOCK lock, KIRQL oldIrql);
 FORT_API void ExReleaseSpinLockExclusive(PEX_SPIN_LOCK lock, KIRQL oldIrql);
 
 FORT_API KIRQL KeGetCurrentIrql(void);
+FORT_API LOGICAL KeIsExecutingDpc(void);
 
 #define IO_NO_INCREMENT 0
 FORT_API void IoCompleteRequest(PIRP irp, CCHAR priorityBoost);

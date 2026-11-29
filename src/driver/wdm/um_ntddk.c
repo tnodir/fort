@@ -7,6 +7,17 @@ NTSTATUS IoQueryFullDriverPath(PDRIVER_OBJECT driverObject, PUNICODE_STRING full
     return STATUS_SUCCESS;
 }
 
+HANDLE PsGetCurrentProcessId(void)
+{
+    return NULL;
+}
+
+BOOLEAN PsIsSystemThread(PETHREAD thread)
+{
+    UNUSED(thread);
+    return TRUE;
+}
+
 NTSTATUS PsSetCreateProcessNotifyRoutineEx(
         PCREATE_PROCESS_NOTIFY_ROUTINE_EX notifyRoutine, BOOLEAN remove)
 {

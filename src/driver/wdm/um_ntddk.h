@@ -48,6 +48,10 @@ extern "C" {
 
 FORT_API NTSTATUS IoQueryFullDriverPath(PDRIVER_OBJECT driverObject, PUNICODE_STRING fullPath);
 
+FORT_API HANDLE PsGetCurrentProcessId(void);
+
+FORT_API BOOLEAN PsIsSystemThread(PETHREAD thread);
+
 FORT_API NTSTATUS PsSetCreateProcessNotifyRoutineEx(
         PCREATE_PROCESS_NOTIFY_ROUTINE_EX notifyRoutine, BOOLEAN remove);
 

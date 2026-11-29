@@ -22,13 +22,14 @@ enum FortLogConnFlag {
     FORT_LOG_CONN_INBOUND = (1 << 1),
     FORT_LOG_CONN_LOOPBACK = (1 << 2),
     FORT_LOG_CONN_INHERITED = (1 << 3),
-    FORT_LOG_CONN_ALERTED = (1 << 4),
-    FORT_LOG_CONN_TERMINATED = (1 << 5),
-    FORT_LOG_CONN_APP_ASKED = (1 << 6),
-    FORT_LOG_CONN_PROC_PATH = (1 << 7), /* the paths are of the process's PROC_NEW */
-    FORT_LOG_CONN_ACTIVITY = (1 << 8), /* for the Activity only, not for the connections' DB */
-    FORT_LOG_CONN_FLOW_LOGGING = (1 << 9), /* the flow's bytes and FLOW_CLOSED follow */
-    FORT_LOG_CONN_LOCAL_NET = (1 << 10), /* the remote address is of the LAN addresses */
+    FORT_LOG_CONN_INJECTED = (1 << 4), /* the System's packet injected by the process */
+    FORT_LOG_CONN_ALERTED = (1 << 5),
+    FORT_LOG_CONN_TERMINATED = (1 << 6),
+    FORT_LOG_CONN_APP_ASKED = (1 << 7),
+    FORT_LOG_CONN_PROC_PATH = (1 << 8), /* the paths are of the process's PROC_NEW */
+    FORT_LOG_CONN_ACTIVITY = (1 << 9), /* for the Activity only, not for the connections' DB */
+    FORT_LOG_CONN_FLOW_LOGGING = (1 << 10), /* the flow's bytes and FLOW_CLOSED follow */
+    FORT_LOG_CONN_LOCAL_NET = (1 << 11), /* the remote address is of the LAN addresses */
 };
 
 enum FortConnReason {

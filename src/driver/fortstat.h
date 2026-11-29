@@ -56,6 +56,7 @@ typedef struct fort_stat_proc
 #define FORT_FLOW_DELETED           0x80 /* removed from the flows' map */
 #define FORT_FLOW_CONN_LOGGED       0x0100 /* the flow's CONN is logged */
 #define FORT_FLOW_TRAF_PENDING      0x0200 /* in the stat's list of the flows to flush */
+#define FORT_FLOW_INJECTED          0x0400 /* the System's flow of the process injecting packets */
 
 typedef struct fort_flow_opt
 {
@@ -189,6 +190,9 @@ FORT_API NTSTATUS fort_flow_associate(
 
 /* The flow allowed once by the user */
 FORT_API BOOL fort_flow_ask_allowed(PFORT_STAT stat, UINT64 flow_id);
+
+/* The ID of the process injecting packets into the flow, 0 for another flow */
+FORT_API UINT32 fort_flow_injected_proc_id(PFORT_STAT stat, UINT64 flow_id);
 
 FORT_API void fort_flow_proc_written(PFORT_STAT stat, PCFORT_CONF_META_CONN conn);
 

@@ -9,6 +9,8 @@
 
 #define FORT_PSTREE_ACTIVE 0x0001
 
+#define FORT_SYSTEM_PROCESS_ID 4
+
 typedef struct fort_pstree
 {
     UCHAR volatile flags;
@@ -61,6 +63,10 @@ FORT_API void fort_pstree_enum_processes(PFORT_PSTREE ps_tree, BOOL log_start);
 /* Returns the process's name, which is referenced until fort_psname_put() */
 FORT_API PFORT_PSNAME_NODE fort_pstree_get_proc_name(
         PFORT_PSTREE ps_tree, DWORD processId, PFORT_APP_PATH path, PFORT_PS_OPT ps_opt);
+
+/* Returns the process's image path, as the WFP's process paths, which is referenced until
+ * fort_psname_put() */
+FORT_API PFORT_PSNAME_NODE fort_pstree_get_proc_image_name(PFORT_PSTREE ps_tree, DWORD processId);
 
 /* The process's Ask to Connect is replaced by the user's allowance */
 FORT_API BOOL fort_pstree_proc_allow(PFORT_PSTREE ps_tree, PCFORT_PROC_ALLOW proc_allow);

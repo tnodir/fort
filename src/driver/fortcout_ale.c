@@ -14,6 +14,7 @@
 #include "fortcoutarg.h"
 #include "fortdbg.h"
 #include "fortdev.h"
+#include "fortpkt.h"
 #include "fortps.h"
 #include "forttrace.h"
 #include "fortutl.h"
@@ -67,9 +68,27 @@ inline static FWP_BYTE_BLOB fort_callout_meta_process_path(
     return emptyPath;
 }
 
+inline static FWP_BYTE_BLOB fort_callout_ale_process_path(
+        PCFORT_CALLOUT_ARG ca, PCFORT_CONF_META_CONN conn)
+{
+    if (conn->image_name == NULL) {
+        return fort_callout_meta_process_path(ca->inMetaValues);
+    }
+
+    const FORT_APP_PATH image_path = fort_psname_path(conn->image_name);
+
+    /* With terminating zero */
+    const FWP_BYTE_BLOB imagePath = {
+        .size = image_path.len + sizeof(WCHAR),
+        .data = (UINT8 *) image_path.buffer,
+    };
+
+    return imagePath;
+}
+
 static void fort_callout_ale_fill_meta_path(PCFORT_CALLOUT_ARG ca, PFORT_CONF_META_CONN conn)
 {
-    const FWP_BYTE_BLOB processPath = fort_callout_meta_process_path(ca->inMetaValues);
+    const FWP_BYTE_BLOB processPath = fort_callout_ale_process_path(ca, conn);
 
     PFORT_APP_PATH path = &conn->path;
 
@@ -132,6 +151,79 @@ inline static void fort_callout_ale_fill_meta_conn_proc(
     const UINT32 client_process_id = fort_device()->client_process_id;
 
     conn->is_fort_service = (client_process_id != 0 && conn->process_id == client_process_id);
+}
+
+#if defined(FORT_WIN7_COMPAT)
+
+/* KeIsExecutingDpc() exists since Windows 10 1803: only the outbound packet is sent from the
+ * injector's thread, the inbound one is processed in an arbitrary (DPC) context */
+inline static BOOL fort_callout_ale_in_sender_context(PCFORT_CALLOUT_ARG ca)
+{
+    return !ca->inbound;
+}
+
+#else
+
+inline static BOOL fort_callout_ale_in_sender_context(PCFORT_CALLOUT_ARG ca)
+{
+    UNUSED(ca);
+
+    return !KeIsExecutingDpc();
+}
+
+#endif
+
+/* The packet is injected by another driver in a user process's thread (e.g. by WinDivert) */
+inline static BOOL fort_callout_ale_injected_by_proc(PCFORT_CALLOUT_ARG ca)
+{
+    if (!fort_packet_injected_by_other(ca))
+        return FALSE;
+
+    return fort_callout_ale_in_sender_context(ca) && !PsIsSystemThread(PsGetCurrentThread());
+}
+
+static void fort_callout_ale_fill_meta_injected_new(
+        PCFORT_CALLOUT_ARG ca, PFORT_CONF_META_CONN conn)
+{
+    if (!fort_callout_ale_injected_by_proc(ca))
+        return;
+
+    const UINT32 process_id = (UINT32) (ptrdiff_t) PsGetCurrentProcessId();
+
+    conn->image_name = fort_pstree_get_proc_image_name(&fort_device()->ps_tree, process_id);
+
+    if (conn->image_name == NULL)
+        return; /* the System's packet */
+
+    conn->process_id = process_id;
+    conn->injected = TRUE;
+}
+
+/* The reauthorized flow keeps its process, regardless of the option */
+static void fort_callout_ale_fill_meta_injected_reauth(PFORT_CONF_META_CONN conn)
+{
+    const UINT32 process_id = fort_flow_injected_proc_id(&fort_device()->stat, conn->flow_id);
+    if (process_id == 0)
+        return;
+
+    conn->process_id = process_id;
+    conn->injected = TRUE;
+
+    conn->image_name = fort_pstree_get_proc_image_name(&fort_device()->ps_tree, process_id);
+}
+
+/* The System's packet, injected by another driver, is of the injecting process */
+inline static void fort_callout_ale_fill_meta_injected(
+        PCFORT_CALLOUT_ARG ca, PFORT_CONF_META_CONN conn, const FORT_CONF_FLAGS conf_flags)
+{
+    if (conn->process_id != FORT_SYSTEM_PROCESS_ID)
+        return;
+
+    if (conn->is_reauth) {
+        fort_callout_ale_fill_meta_injected_reauth(conn);
+    } else if (conf_flags.injected_proc) {
+        fort_callout_ale_fill_meta_injected_new(ca, conn);
+    }
 }
 
 static void fort_callout_ale_fill_meta_conn(PCFORT_CALLOUT_ARG ca, PFORT_CONF_META_CONN conn)
@@ -566,6 +658,7 @@ inline static void fort_callout_ale_check_conf(PCFORT_CALLOUT_ARG ca, PFORT_CALL
 
     fort_callout_ale_fill_meta_conn_proc(ca, conn);
     fort_callout_ale_fill_meta_conn(ca, conn);
+    fort_callout_ale_fill_meta_injected(ca, conn, conf_flags);
 
     PFORT_HOST_IPS host_ips = &fort_device()->host_ips;
 
@@ -601,8 +694,9 @@ inline static void fort_callout_ale_check_conf(PCFORT_CALLOUT_ARG ca, PFORT_CALL
     /* Free the allocated path */
     fort_path_buffer_free(&conn->path_buf);
 
-    /* Release the process's name */
+    /* Release the process's names */
     fort_psname_put(&fort_device()->ps_names, conn->ps_name);
+    fort_psname_put(&fort_device()->ps_names, conn->image_name);
 }
 
 inline static void fort_callout_ale_by_conf(PCFORT_CALLOUT_ARG ca, PFORT_CALLOUT_ALE_EXTRA cx,
