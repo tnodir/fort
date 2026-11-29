@@ -609,6 +609,10 @@ Upewnij się, że masz świeżą kopię zapasową.</translation>
         <translation>Blokuj port DNS over TLS</translation>
     </message>
     <message>
+        <source>Blocked by &quot;Ask to Connect&quot; timeout</source>
+        <translation>Zablokowane po upływie limitu czasu &quot;Poproś o połączenie&quot;</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>Nieznany</translation>
     </message>
@@ -631,6 +635,10 @@ Upewnij się, że masz świeżą kopię zapasową.</translation>
     <message>
         <source>Inherited from: %1</source>
         <translation>Odziedziczone z: %1</translation>
+    </message>
+    <message>
+        <source>Injected Packets</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Dropped</source>

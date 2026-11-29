@@ -609,6 +609,10 @@ Yeni bir yedeğin olduğundan emin ol.</translation>
         <translation>DNS over TLS Portunu Engelle</translation>
     </message>
     <message>
+        <source>Blocked by &quot;Ask to Connect&quot; timeout</source>
+        <translation>&quot;Bağlantı Kurmayı İste&quot; zaman aşımı ile engellendi</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>Bilinmeyen</translation>
     </message>
@@ -631,6 +635,10 @@ Yeni bir yedeğin olduğundan emin ol.</translation>
     <message>
         <source>Inherited from: %1</source>
         <translation>Devralınan: %1</translation>
+    </message>
+    <message>
+        <source>Injected Packets</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Dropped</source>

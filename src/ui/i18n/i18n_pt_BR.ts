@@ -608,6 +608,10 @@ Certifique-se de que possui um backup recente.</translation>
         <translation>Bloquear Porta DNS over TLS</translation>
     </message>
     <message>
+        <source>Blocked by &quot;Ask to Connect&quot; timeout</source>
+        <translation>Bloqueada pelo tempo limite de &quot;Pedir para conectar&quot;</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>Desconhecido</translation>
     </message>
@@ -630,6 +634,10 @@ Certifique-se de que possui um backup recente.</translation>
     <message>
         <source>Inherited from: %1</source>
         <translation>Herdado de: %1</translation>
+    </message>
+    <message>
+        <source>Injected Packets</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Dropped</source>

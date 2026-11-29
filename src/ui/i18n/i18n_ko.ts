@@ -609,6 +609,10 @@ Make sure that you have a fresh backup.</source>
         <translation>DNS over TLS 포트 차단</translation>
     </message>
     <message>
+        <source>Blocked by &quot;Ask to Connect&quot; timeout</source>
+        <translation>&quot;연결 요청&quot; 시간 초과로 차단됨</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>알 수 없음</translation>
     </message>
@@ -631,6 +635,10 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Inherited from: %1</source>
         <translation>상속받은 항목: %1</translation>
+    </message>
+    <message>
+        <source>Injected Packets</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Dropped</source>

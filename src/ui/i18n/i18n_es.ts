@@ -609,6 +609,10 @@ Asegúrese de tener una copia de seguridad reciente.</translation>
         <translation>Bloquear puerto DNS over TLS</translation>
     </message>
     <message>
+        <source>Blocked by &quot;Ask to Connect&quot; timeout</source>
+        <translation>Bloqueado por tiempo de espera de &quot;Solicitar conexión&quot;</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>Desconocido</translation>
     </message>
@@ -631,6 +635,10 @@ Asegúrese de tener una copia de seguridad reciente.</translation>
     <message>
         <source>Inherited from: %1</source>
         <translation>Heredado de: %1</translation>
+    </message>
+    <message>
+        <source>Injected Packets</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Dropped</source>

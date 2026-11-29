@@ -609,6 +609,10 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
         <translation>Chặn cổng DNS over TLS</translation>
     </message>
     <message>
+        <source>Blocked by &quot;Ask to Connect&quot; timeout</source>
+        <translation>Bị chặn do hết thời gian chờ của &quot;Hỏi khi kết nối&quot;</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>Không rõ</translation>
     </message>
@@ -631,6 +635,10 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
     <message>
         <source>Inherited from: %1</source>
         <translation>Kế thừa từ: %1</translation>
+    </message>
+    <message>
+        <source>Injected Packets</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Dropped</source>

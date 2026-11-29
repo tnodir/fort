@@ -607,6 +607,10 @@ Make sure that you have a fresh backup.</source>
         <translation></translation>
     </message>
     <message>
+        <source>Blocked by &quot;Ask to Connect&quot; timeout</source>
+        <translation></translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation></translation>
     </message>
@@ -628,6 +632,10 @@ Make sure that you have a fresh backup.</source>
     </message>
     <message>
         <source>Inherited from: %1</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Injected Packets</source>
         <translation></translation>
     </message>
     <message>

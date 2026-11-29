@@ -609,6 +609,10 @@ Prepričajte se, da imate svežo varnostno kopijo.</translation>
         <translation>Blokiraj vrata DNS over TLS</translation>
     </message>
     <message>
+        <source>Blocked by &quot;Ask to Connect&quot; timeout</source>
+        <translation>Blokirano zaradi časovne omejitve &quot;Vprašaj za povezavo&quot;</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>Neznano</translation>
     </message>
@@ -631,6 +635,10 @@ Prepričajte se, da imate svežo varnostno kopijo.</translation>
     <message>
         <source>Inherited from: %1</source>
         <translation>Podedovano od: %1</translation>
+    </message>
+    <message>
+        <source>Injected Packets</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Dropped</source>

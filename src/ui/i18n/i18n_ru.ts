@@ -609,6 +609,10 @@ Make sure that you have a fresh backup.</source>
         <translation>Блокировка порта DNS over TLS</translation>
     </message>
     <message>
+        <source>Blocked by &quot;Ask to Connect&quot; timeout</source>
+        <translation>Заблокировано по тайм-ауту функции &quot;Запрос на соединение&quot;</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>Неизвестно</translation>
     </message>
@@ -631,6 +635,10 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Inherited from: %1</source>
         <translation>Унаследовано от: %1</translation>
+    </message>
+    <message>
+        <source>Injected Packets</source>
+        <translation>Внедрённые пакеты</translation>
     </message>
     <message>
         <source>Dropped</source>

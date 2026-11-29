@@ -609,6 +609,10 @@ Make sure that you have a fresh backup.</source>
         <translation>DNS over TLS ポートをブロック</translation>
     </message>
     <message>
+        <source>Blocked by &quot;Ask to Connect&quot; timeout</source>
+        <translation>「接続を確認する」のタイムアウトによりブロック</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>不明</translation>
     </message>
@@ -631,6 +635,10 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Inherited from: %1</source>
         <translation>継承元 : %1</translation>
+    </message>
+    <message>
+        <source>Injected Packets</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Dropped</source>

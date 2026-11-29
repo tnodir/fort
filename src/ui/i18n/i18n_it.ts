@@ -609,6 +609,10 @@ Assicurati di avere un nuovo backup.</translation>
         <translation>Blocca porta DNS over TLS</translation>
     </message>
     <message>
+        <source>Blocked by &quot;Ask to Connect&quot; timeout</source>
+        <translation>Bloccata dal timeout di &quot;Chiedi connessione&quot;</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>Sconosciuto</translation>
     </message>
@@ -631,6 +635,10 @@ Assicurati di avere un nuovo backup.</translation>
     <message>
         <source>Inherited from: %1</source>
         <translation>Ereditato da: %1</translation>
+    </message>
+    <message>
+        <source>Injected Packets</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Dropped</source>

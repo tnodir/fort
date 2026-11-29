@@ -609,6 +609,10 @@ Make sure that you have a fresh backup.</source>
         <translation>حظر منفذ DNS over TLS</translation>
     </message>
     <message>
+        <source>Blocked by &quot;Ask to Connect&quot; timeout</source>
+        <translation>محظور بسبب انتهاء مهلة &quot;نبهني عند محاولة الاتصال&quot;</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>مجهول</translation>
     </message>
@@ -631,6 +635,10 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Inherited from: %1</source>
         <translation>موروث من: %1</translation>
+    </message>
+    <message>
+        <source>Injected Packets</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Dropped</source>

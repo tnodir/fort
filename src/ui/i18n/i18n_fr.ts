@@ -609,6 +609,10 @@ Assurez-vous que vous avez une nouvelle sauvegarde.</translation>
         <translation>Bloquer le port DNS over TLS</translation>
     </message>
     <message>
+        <source>Blocked by &quot;Ask to Connect&quot; timeout</source>
+        <translation>Bloqué par le délai de &quot;demandes de connexion&quot;</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>Inconnu</translation>
     </message>
@@ -631,6 +635,10 @@ Assurez-vous que vous avez une nouvelle sauvegarde.</translation>
     <message>
         <source>Inherited from: %1</source>
         <translation>Hérité de : %1</translation>
+    </message>
+    <message>
+        <source>Injected Packets</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Dropped</source>

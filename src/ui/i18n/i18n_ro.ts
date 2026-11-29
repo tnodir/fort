@@ -609,6 +609,10 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
         <translation>Blochează portul DNS over TLS</translation>
     </message>
     <message>
+        <source>Blocked by &quot;Ask to Connect&quot; timeout</source>
+        <translation>Blocată la expirarea timpului de așteptare pentru „Întreabă la conectare”</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>Necunoscut</translation>
     </message>
@@ -631,6 +635,10 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
     <message>
         <source>Inherited from: %1</source>
         <translation>Moștenită de la: %1</translation>
+    </message>
+    <message>
+        <source>Injected Packets</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Dropped</source>

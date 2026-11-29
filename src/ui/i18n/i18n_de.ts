@@ -609,6 +609,10 @@ Stellen Sie sicher, dass Sie eine neue Sicherung haben.</translation>
         <translation>DNS-over-TLS-Port blockieren</translation>
     </message>
     <message>
+        <source>Blocked by &quot;Ask to Connect&quot; timeout</source>
+        <translation>Blockiert durch Zeitlimit von &quot;Nach Verbindung fragen&quot;</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>Unbekannt</translation>
     </message>
@@ -631,6 +635,10 @@ Stellen Sie sicher, dass Sie eine neue Sicherung haben.</translation>
     <message>
         <source>Inherited from: %1</source>
         <translation>Geerbt von: %1</translation>
+    </message>
+    <message>
+        <source>Injected Packets</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Dropped</source>

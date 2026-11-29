@@ -609,6 +609,10 @@ Make sure that you have a fresh backup.</source>
         <translation>مسدود کردن پورت DNS over TLS</translation>
     </message>
     <message>
+        <source>Blocked by &quot;Ask to Connect&quot; timeout</source>
+        <translation>مسدودشده با پایان مهلت «پرسش برای اتصال»</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>ناشناخته</translation>
     </message>
@@ -631,6 +635,10 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Inherited from: %1</source>
         <translation>به ارث رسیده از: %1</translation>
+    </message>
+    <message>
+        <source>Injected Packets</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Dropped</source>
