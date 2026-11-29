@@ -27,13 +27,15 @@ inline static void fort_callout_ale_set_app_flags(
 }
 
 inline static void fort_callout_ale_fill_meta_path_real(PFORT_CONF_META_CONN conn,
-        const FWP_BYTE_BLOB processPath, const FORT_APP_PATH_DRIVE ps_drive)
+        const FORT_APP_PATH processPath, const FORT_APP_PATH_DRIVE ps_drive)
 {
     PFORT_PATH_BUFFER pb = &conn->path_buf;
     PFORT_APP_PATH path = &pb->path;
 
-    if (processPath.size > FORT_PATH_BUFFER_DATA_MIN_SIZE) {
-        if (!fort_path_buffer_alloc(pb, processPath.size))
+    const DWORD size = processPath.len + sizeof(WCHAR); /* with terminating zero */
+
+    if (size > FORT_PATH_BUFFER_DATA_MIN_SIZE) {
+        if (!fort_path_buffer_alloc(pb, size))
             return;
 
         path->buffer = pb->buffer;
@@ -41,59 +43,57 @@ inline static void fort_callout_ale_fill_meta_path_real(PFORT_CONF_META_CONN con
         path->buffer = pb->data;
     }
 
-    path->len = (UINT16) (processPath.size - sizeof(WCHAR)); /* chop terminating zero */
+    path->len = processPath.len;
 
-    RtlCopyMemory((PVOID) path->buffer, processPath.data, processPath.size);
+    RtlCopyMemory((PVOID) path->buffer, processPath.buffer, size);
 
     fort_path_drive_adjust(path, ps_drive);
 
     conn->real_path = *path;
 }
 
-inline static FWP_BYTE_BLOB fort_callout_meta_process_path(
+/* The path is followed by its terminating zero */
+inline static FORT_APP_PATH fort_callout_meta_process_path(
         const FWPS_INCOMING_METADATA_VALUES0 *inMetaValues)
 {
     if (FWPS_IS_METADATA_FIELD_PRESENT(inMetaValues, FWPS_METADATA_FIELD_PROCESS_PATH)
             && inMetaValues->processPath->size >= sizeof(WCHAR)) {
 
-        return *inMetaValues->processPath;
+        const FWP_BYTE_BLOB *processPath = inMetaValues->processPath;
+
+        const FORT_APP_PATH path = {
+            .len = (UINT16) (processPath->size - sizeof(WCHAR)), /* chop terminating zero */
+            .buffer = processPath->data,
+        };
+
+        return path;
     }
 
-    /* The empty path with terminating zero */
-    const FWP_BYTE_BLOB emptyPath = {
-        .size = sizeof(WCHAR),
-        .data = (UINT8 *) L"",
+    const FORT_APP_PATH emptyPath = {
+        .len = 0,
+        .buffer = L"",
     };
 
     return emptyPath;
 }
 
-inline static FWP_BYTE_BLOB fort_callout_ale_process_path(
+/* The path is followed by its terminating zero */
+inline static FORT_APP_PATH fort_callout_ale_process_path(
         PCFORT_CALLOUT_ARG ca, PCFORT_CONF_META_CONN conn)
 {
     if (conn->image_name == NULL) {
         return fort_callout_meta_process_path(ca->inMetaValues);
     }
 
-    const FORT_APP_PATH image_path = fort_psname_path(conn->image_name);
-
-    /* With terminating zero */
-    const FWP_BYTE_BLOB imagePath = {
-        .size = image_path.len + sizeof(WCHAR),
-        .data = (UINT8 *) image_path.buffer,
-    };
-
-    return imagePath;
+    return fort_psname_path(conn->image_name);
 }
 
 static void fort_callout_ale_fill_meta_path(PCFORT_CALLOUT_ARG ca, PFORT_CONF_META_CONN conn)
 {
-    const FWP_BYTE_BLOB processPath = fort_callout_ale_process_path(ca, conn);
+    const FORT_APP_PATH processPath = fort_callout_ale_process_path(ca, conn);
 
     PFORT_APP_PATH path = &conn->path;
-
-    path->len = (UINT16) (processPath.size - sizeof(WCHAR)); /* chop terminating zero */
-    path->buffer = (PCWSTR) processPath.data;
+    *path = processPath;
 
     PFORT_APP_PATH real_path = &conn->real_path;
     *real_path = *path;
