@@ -1,6 +1,8 @@
 #ifndef CONNFILTERBUTTON_H
 #define CONNFILTERBUTTON_H
 
+#include <QList>
+
 #include <form/controls/pushbutton.h>
 #include <util/conf/connlistfilter.h>
 
@@ -41,11 +43,9 @@ private:
     ConnListFilter m_filter;
 
     LabelSpinCombo *m_lscConnsLimit = nullptr;
-    QCheckBox *m_cbBlocked = nullptr;
-    QCheckBox *m_cbInbound = nullptr;
-    QCheckBox *m_cbAlerted = nullptr;
-    QCheckBox *m_cbTerminated = nullptr;
     QToolButton *m_btClearFilter = nullptr;
+
+    QList<QCheckBox *> m_cbFilters; // by the filter flags' bits
 };
 
 #endif // CONNFILTERBUTTON_H

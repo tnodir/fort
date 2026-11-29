@@ -10,6 +10,7 @@
 #include <QVBoxLayout>
 
 #include <array>
+#include <utility>
 
 #include <form/controls/controlutil.h>
 #include <form/controls/labelspincombo.h>
@@ -47,10 +48,12 @@ void ConnFilterButton::retranslateUi()
     m_lscConnsLimit->spinBox()->setSpecialValueText(allText);
     m_lscConnsLimit->setNames({ tr("Custom"), allText, "100", "500", "1K", "5K" });
 
-    m_cbBlocked->setText(ConnListModel::actionText(/*blocked=*/true));
-    m_cbInbound->setText(ConnListModel::directionText(/*inbound=*/true));
-    m_cbAlerted->setText(tr("Alerted"));
-    m_cbTerminated->setText(ConnListModel::terminatedText());
+    const QStringList filterTexts = { ConnListModel::actionText(/*blocked=*/true),
+        ConnListModel::directionText(/*inbound=*/true), tr("Alerted"),
+        ConnListModel::terminatedText() };
+    for (int i = 0; i < m_cbFilters.size(); ++i) {
+        m_cbFilters[i]->setText(filterTexts[i]);
+    }
 
     m_btClearFilter->setText(tr("Clear Filters"));
 }
@@ -61,9 +64,11 @@ void ConnFilterButton::setupUi()
     setupCheckBoxes();
     setupClearFilter();
 
-    auto layout =
-            ControlUtil::createVLayoutByWidgets({ m_lscConnsLimit, ControlUtil::createHSeparator(),
-                    m_cbBlocked, m_cbInbound, m_cbAlerted, m_cbTerminated });
+    auto layout = ControlUtil::createVLayoutByWidgets(
+            { m_lscConnsLimit, ControlUtil::createHSeparator() });
+    for (auto cb : std::as_const(m_cbFilters)) {
+        layout->addWidget(cb);
+    }
     layout->addWidget(ControlUtil::createHSeparator());
     layout->addWidget(m_btClearFilter, 0, Qt::AlignCenter);
 
@@ -86,24 +91,26 @@ void ConnFilterButton::setupConnsLimit()
 
 void ConnFilterButton::setupCheckBoxes()
 {
+    // In the order of the filter flags' bits
+    const struct
+    {
+        QString iconPath;
+        const char *objectName;
+    } filterBoxes[] = {
+        { ActionRange::actionTypeIconPath(FORT_RULE_FILTER_ACTION_BLOCK), "cbBlocked" },
+        { ConnListModel::directionIconPath(/*inbound=*/true), "cbInbound" },
+        { ":/icons/error.png", "cbAlerted" },
+        { ":/icons/script.png", "cbTerminated" },
+    };
+
     const auto onClicked = [&] { onFilterEdited(); };
 
-    m_cbBlocked = ControlUtil::createCheckStateBox(
-            ActionRange::actionTypeIconPath(FORT_RULE_FILTER_ACTION_BLOCK), Qt::PartiallyChecked,
-            onClicked);
-    m_cbBlocked->setObjectName("cbBlocked");
+    for (const auto &box : filterBoxes) {
+        auto cb = ControlUtil::createCheckStateBox(box.iconPath, Qt::PartiallyChecked, onClicked);
+        cb->setObjectName(box.objectName);
 
-    m_cbInbound = ControlUtil::createCheckStateBox(
-            ConnListModel::directionIconPath(/*inbound=*/true), Qt::PartiallyChecked, onClicked);
-    m_cbInbound->setObjectName("cbInbound");
-
-    m_cbAlerted =
-            ControlUtil::createCheckStateBox(":/icons/error.png", Qt::PartiallyChecked, onClicked);
-    m_cbAlerted->setObjectName("cbAlerted");
-
-    m_cbTerminated =
-            ControlUtil::createCheckStateBox(":/icons/script.png", Qt::PartiallyChecked, onClicked);
-    m_cbTerminated->setObjectName("cbTerminated");
+        m_cbFilters.append(cb);
+    }
 }
 
 void ConnFilterButton::setupClearFilter()
@@ -116,10 +123,10 @@ void ConnFilterButton::setupClearFilter()
 void ConnFilterButton::onFilterEdited()
 {
     ConnListFilter filter;
-    filter.setFilterValue(ConnListFilter::FilterBlocked, m_cbBlocked->checkState());
-    filter.setFilterValue(ConnListFilter::FilterInbound, m_cbInbound->checkState());
-    filter.setFilterValue(ConnListFilter::FilterAlerted, m_cbAlerted->checkState());
-    filter.setFilterValue(ConnListFilter::FilterTerminated, m_cbTerminated->checkState());
+    for (int i = 0; i < m_cbFilters.size(); ++i) {
+        const auto flag = ConnListFilter::FilterFlag(1 << i);
+        filter.setFilterValue(flag, m_cbFilters[i]->checkState());
+    }
 
     if (m_filter == filter)
         return;
@@ -133,10 +140,9 @@ void ConnFilterButton::onFilterEdited()
 
 void ConnFilterButton::clearFilter()
 {
-    m_cbBlocked->setCheckState(Qt::PartiallyChecked);
-    m_cbInbound->setCheckState(Qt::PartiallyChecked);
-    m_cbAlerted->setCheckState(Qt::PartiallyChecked);
-    m_cbTerminated->setCheckState(Qt::PartiallyChecked);
+    for (auto cb : std::as_const(m_cbFilters)) {
+        cb->setCheckState(Qt::PartiallyChecked);
+    }
 
     onFilterEdited();
 }
