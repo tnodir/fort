@@ -116,7 +116,7 @@ No Qt SQL: `SqliteDb`/`SqliteStmt`/`DbQuery` (`src/ui/3rdparty/sqlite/`), a DB p
 
 ### Driver internals (`src/driver/`)
 
-The driver's files and the ALE callout's decision of a connection (`fort_callout_ale_check_conf()`: `fort_conf_conn_flags_filtered()`, then the App's check by `fort_conf_conn_app_allowed()`; `common/fortconf_conn.c`, shared with the UI's Filter Simulator; the Zones callback's spin lock; the System's packets injected by a program, given to it): read `docs/agents/driver-internals.md` before changing the driver.
+The driver's files and the ALE callout's decision of a connection (`fort_callout_ale_check_conf()`: `fort_conf_conn_flags_filtered()`, then the App's check by `fort_conf_conn_app_allowed()`; `common/fortconf_conn.c`, shared with the UI's Filter Simulator; the Zones callback's spin lock; the System's packets sent by a program (injected, ICMP echo requests), given to it): read `docs/agents/driver-internals.md` before changing the driver.
 
 Traffic accounting and the WFP provider (`log_stat` and the flows' contexts, Fort's sublayer and the packets re-injected by other drivers, the reauth transaction and `FORT_DEVICE_PROV_MASK`, `fort_prov_reregister()` and the Windows Insider builds' bug, the sublayers' weights) and the flows' log (a CONN per flow by `FORT_FLOW_CONN_LOGGED`, `FORT_LOG_CONN_ACTIVITY`, the flows' bytes by FLOW_TRAF, FLOW_CLOSED with the last ones): read `docs/agents/driver.md` before changing them.
 

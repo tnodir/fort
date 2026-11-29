@@ -173,10 +173,31 @@ inline static BOOL fort_callout_ale_in_sender_context(PCFORT_CALLOUT_ARG ca)
 
 #endif
 
-/* The packet is injected by another driver in a user process's thread (e.g. by WinDivert) */
-inline static BOOL fort_callout_ale_sent_by_proc(PCFORT_CALLOUT_ARG ca)
+#define FORT_ICMP_ECHO_REQUEST   8
+#define FORT_ICMPV6_ECHO_REQUEST 128
+
+/* The outbound ICMP echo request, sent by the stack on a process's request (IcmpSendEcho()) */
+inline static BOOL fort_callout_ale_is_icmp_echo_request(PCFORT_CONF_META_CONN conn)
 {
-    if (!fort_packet_injected_by_other(ca))
+    if (conn->inbound)
+        return FALSE;
+
+    /* The ICMP type is in the local port's field */
+    switch (conn->ip_proto) {
+    case IpProto_ICMP:
+        return conn->local_port == FORT_ICMP_ECHO_REQUEST;
+    case IpProto_ICMPV6:
+        return conn->local_port == FORT_ICMPV6_ECHO_REQUEST;
+    default:
+        return FALSE;
+    }
+}
+
+/* The packet is sent in a user process's thread: injected by another driver (e.g. by WinDivert)
+ * or the ICMP echo request */
+inline static BOOL fort_callout_ale_sent_by_proc(PCFORT_CALLOUT_ARG ca, PCFORT_CONF_META_CONN conn)
+{
+    if (!fort_packet_injected_by_other(ca) && !fort_callout_ale_is_icmp_echo_request(conn))
         return FALSE;
 
     return fort_callout_ale_in_sender_context(ca) && !PsIsSystemThread(PsGetCurrentThread());
@@ -191,12 +212,12 @@ static void fort_callout_ale_set_sender(PFORT_CONF_META_CONN conn, UINT32 proces
 
     conn->process_id = process_id;
     conn->sent_by_proc = TRUE;
-    conn->injected = TRUE;
+    conn->injected = !fort_callout_ale_is_icmp_echo_request(conn);
 }
 
 static void fort_callout_ale_fill_meta_sender_new(PCFORT_CALLOUT_ARG ca, PFORT_CONF_META_CONN conn)
 {
-    if (!fort_callout_ale_sent_by_proc(ca))
+    if (!fort_callout_ale_sent_by_proc(ca, conn))
         return;
 
     const UINT32 process_id = (UINT32) (ptrdiff_t) PsGetCurrentProcessId();
@@ -230,7 +251,7 @@ static void fort_callout_ale_fill_meta_sender_reauth(PFORT_CONF_META_CONN conn)
     fort_callout_ale_set_sender(conn, process_id);
 }
 
-/* The System's packet, injected by another driver, is of the sending process */
+/* The System's packet, sent in a process's thread, is of the sending process */
 inline static void fort_callout_ale_fill_meta_sender(
         PCFORT_CALLOUT_ARG ca, PFORT_CONF_META_CONN conn)
 {
