@@ -155,6 +155,7 @@ private:
 
 private:
     bool m_loopLogged = false;
+    bool m_nrptChecked = false; // the forwarder's first check finished
 
     // An enabled Block Zone's names failed to be loaded: the queries fail
     bool m_blockZonesFailed = false;

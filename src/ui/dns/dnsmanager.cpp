@@ -215,6 +215,7 @@ DnsForwarderStatus DnsManager::openForwarder(const QStringList &servers)
 
     m_servers = servers;
     m_loopLogged = false;
+    m_nrptChecked = false;
 
     const bool nrptAdded = addNrptRule();
     if (!nrptAdded) {
@@ -244,13 +245,14 @@ void DnsManager::closeForwarder()
     unloadHosts();
 }
 
-// Its query would wait in the paused listener
+// Its query would wait in the paused listener. Only the forwarder's first check is retried: the
+// rechecks' rule is applied already
 void DnsManager::startNrptCheck()
 {
     if (m_status.status != DnsForwarderStatus::StatusChecking || m_listener.isPaused())
         return;
 
-    m_nrptCheck.start();
+    m_nrptCheck.start(!m_nrptChecked);
 }
 
 // The system's queries may be blocked or sent to it since the last check
@@ -279,6 +281,8 @@ void DnsManager::recheckNrptIgnored()
 
 void DnsManager::onNrptChecked(bool received)
 {
+    m_nrptChecked = true;
+
     const bool wasIgnored = (m_status.status == DnsForwarderStatus::StatusNrptIgnored);
 
     if (received) {

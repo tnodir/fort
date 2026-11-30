@@ -3,6 +3,7 @@
 
 #include <QElapsedTimer>
 #include <QObject>
+#include <QTimer>
 
 #include <util/classhelpers.h>
 
@@ -20,7 +21,8 @@ public:
     explicit DnsNrptCheck(QObject *parent = nullptr);
     CLASS_DELETE_COPY_MOVE(DnsNrptCheck)
 
-    bool isRunning() const { return m_lookupId >= 0; }
+    // Looking up or waiting for a retry
+    bool isRunning() const { return isLookingUp() || m_retryTimer.isActive(); }
 
     // The last check was started within the time
     bool isStartedWithin(qint64 msecs) const
@@ -28,8 +30,9 @@ public:
         return m_startTimer.isValid() && !m_startTimer.hasExpired(msecs);
     }
 
-    // Resolves a unique name by the system resolver
-    void start();
+    // Resolves a unique name by the system resolver; to retry: again a few times while it isn't
+    // received
+    void start(bool retry = false);
     void abort();
 
     // Whether the query is of the check's name, received by the listener
@@ -40,14 +43,22 @@ signals:
     void finished(bool received);
 
 private:
+    bool isLookingUp() const { return m_lookupId >= 0; }
+
+    void lookup();
+    void endLookup();
+
     void onLookedUp(const QHostInfo &info);
 
 private:
     bool m_received = false;
 
+    quint8 m_retriesLeft = 0;
+
     int m_lookupId = -1;
 
     QElapsedTimer m_startTimer;
+    QTimer m_retryTimer;
 
     QString m_name;
 };

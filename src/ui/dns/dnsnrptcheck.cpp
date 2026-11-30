@@ -10,6 +10,11 @@ namespace {
 // Never exists (RFC 2606): the upstream servers answer NXDOMAIN, if the query bypasses the listener
 inline constexpr char checkNameSuffix[] = ".fort-nrpt-check.invalid";
 
+// The Dnscache applies the rule a bit later and the network may be not connected yet, e.g. at the
+// system's start
+inline constexpr int retryCount = 3;
+inline constexpr int retryInterval = 5 * 1000; // msecs
+
 QString uniqueCheckName()
 {
     // Not cached by the system resolver
@@ -20,29 +25,35 @@ QString uniqueCheckName()
 
 }
 
-DnsNrptCheck::DnsNrptCheck(QObject *parent) : QObject(parent) { }
+DnsNrptCheck::DnsNrptCheck(QObject *parent) : QObject(parent)
+{
+    m_retryTimer.setSingleShot(true);
+    m_retryTimer.setInterval(retryInterval);
 
-void DnsNrptCheck::start()
+    connect(&m_retryTimer, &QTimer::timeout, this, &DnsNrptCheck::lookup);
+}
+
+void DnsNrptCheck::start(bool retry)
 {
     abort();
 
-    m_received = false;
-    m_name = uniqueCheckName();
+    m_retriesLeft = retry ? retryCount : 0;
 
     m_startTimer.start();
 
-    m_lookupId = QHostInfo::lookupHost(m_name, this, &DnsNrptCheck::onLookedUp);
+    lookup();
 }
 
 void DnsNrptCheck::abort()
 {
-    if (!isRunning())
+    m_retryTimer.stop();
+
+    if (!isLookingUp())
         return;
 
     QHostInfo::abortHostLookup(m_lookupId);
 
-    m_lookupId = -1;
-    m_name.clear();
+    endLookup();
 }
 
 bool DnsNrptCheck::checkQuery(const DnsQuery &query)
@@ -55,14 +66,33 @@ bool DnsNrptCheck::checkQuery(const DnsQuery &query)
     return true;
 }
 
+void DnsNrptCheck::lookup()
+{
+    m_received = false;
+    m_name = uniqueCheckName();
+
+    m_lookupId = QHostInfo::lookupHost(m_name, this, &DnsNrptCheck::onLookedUp);
+}
+
+void DnsNrptCheck::endLookup()
+{
+    m_lookupId = -1;
+    m_name.clear();
+}
+
 void DnsNrptCheck::onLookedUp(const QHostInfo &info)
 {
     // Of an aborted lookup
     if (info.lookupId() != m_lookupId)
         return;
 
-    m_lookupId = -1;
-    m_name.clear();
+    endLookup();
+
+    if (!m_received && m_retriesLeft > 0) {
+        --m_retriesLeft;
+        m_retryTimer.start();
+        return;
+    }
 
     emit finished(m_received);
 }
