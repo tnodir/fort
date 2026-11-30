@@ -842,8 +842,9 @@ HEADERS += \
     util/worker/workermanager.h \
     util/worker/workerobject.h
 
-# Icons, README.*
+# Icons, flags, README.*
 RESOURCES += \
+    fort_flags.qrc \
     fort_icons.qrc \
     fort_readme.qrc \
     fort_scripts.qrc
