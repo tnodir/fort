@@ -9,9 +9,11 @@ FORT_API PFORT_CONF_RULES fort_conf_rules_new(PCFORT_CONF_RULES rules, ULONG len
 
 FORT_API void fort_conf_rules_set(PFORT_DEVICE_CONF device_conf, PFORT_CONF_RULES rules)
 {
+    PFORT_CONF_RULES old_rules;
+
     KIRQL oldIrql = ExAcquireSpinLockExclusive(&device_conf->lock);
     {
-        fort_conf_mem_free(device_conf->rules);
+        old_rules = device_conf->rules;
         device_conf->rules = rules;
 
         if (rules != NULL) {
@@ -22,6 +24,8 @@ FORT_API void fort_conf_rules_set(PFORT_DEVICE_CONF device_conf, PFORT_CONF_RULE
         }
     }
     ExReleaseSpinLockExclusive(&device_conf->lock, oldIrql);
+
+    fort_conf_mem_free(old_rules);
 }
 
 inline static void fort_conf_rule_flag_set_locked(

@@ -11,12 +11,16 @@ FORT_API PFORT_CONF_GROUPS fort_conf_groups_new(PCFORT_CONF_GROUPS groups, ULONG
 
 FORT_API void fort_conf_groups_set(PFORT_DEVICE_CONF device_conf, PFORT_CONF_GROUPS groups)
 {
+    PFORT_CONF_GROUPS old_groups;
+
     KIRQL oldIrql = ExAcquireSpinLockExclusive(&device_conf->lock);
     {
-        fort_conf_mem_free(device_conf->groups);
+        old_groups = device_conf->groups;
         device_conf->groups = groups;
     }
     ExReleaseSpinLockExclusive(&device_conf->lock, oldIrql);
+
+    fort_conf_mem_free(old_groups);
 }
 
 FORT_API void fort_conf_group_flags_set(
