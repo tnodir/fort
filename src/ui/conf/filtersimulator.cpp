@@ -1,11 +1,15 @@
 #include "filtersimulator.h"
 
+#include <common/fortcountry.h>
+
 #include <dns/dnsmanager.h>
 #include <fortglobal.h>
+#include <fortsettings.h>
 #include <manager/envmanager.h>
 #include <task/taskinfozonedownloader.h>
 #include <task/taskmanager.h>
 #include <util/bitutil.h>
+#include <util/fileutil.h>
 
 #include "confappmanager.h"
 #include "confgroupmanager.h"
@@ -99,6 +103,8 @@ bool FilterSimulator::writeConf()
         return false;
     }
 
+    readCountryTable();
+
     const auto zones = taskManager()->taskInfoZoneDownloader()->loadZonesData();
 
     m_zonesBuf.writeZones(zones.dataZonesMask, zones.enabledMask, zones.dataSize, zones.zonesData);
@@ -114,6 +120,19 @@ bool FilterSimulator::writeConf()
     m_groupsBuf.writeGroups(*confGroupManager(), confGroupManager()->activeGroupsMask());
 
     return true;
+}
+
+void FilterSimulator::readCountryTable()
+{
+    m_countryTable = FileUtil::readFileData(settings()->countryTableFilePath());
+    if (m_countryTable.isEmpty())
+        return;
+
+    const auto table = PCFORT_COUNTRY_TABLE(m_countryTable.constData());
+
+    if (!fort_country_table_valid(table, quint32(m_countryTable.size()))) {
+        m_countryTable.clear(); // the driver doesn't load it
+    }
 }
 
 bool FilterSimulator::writeRules()
@@ -134,6 +153,8 @@ void FilterSimulator::simulate(FilterSimConn &simConn) const
 
     const DriverCommon::ConnFilterConf cf = connFilterConf();
     const FORT_CONF_APP_FIND_RESULT app = DriverCommon::confAppFind(drvConf, simConn.appPath);
+
+    simConn.conn.country = connCountry(simConn.conn);
 
     if (!simConn.hostName.isEmpty()) {
         simulateConnHostName(cf, simConn, app);
@@ -159,6 +180,16 @@ bool FilterSimulator::isConnHostDependent(DriverCommon::ConnFilterConf cf,
     const DriverCommon::ConnFilterResult result = DriverCommon::confConnFilter(cf, &conn, app);
 
     return result != simConn.result || connDecisionChanged(conn, simConn.conn);
+}
+
+quint16 FilterSimulator::connCountry(const FORT_CONF_META_CONN &conn) const
+{
+    if (m_countryTable.isEmpty())
+        return 0;
+
+    const auto table = PCFORT_COUNTRY_TABLE(m_countryTable.constData());
+
+    return fort_country_find(table, &conn.remote_ip, conn.isIPv6);
 }
 
 DriverCommon::ConnFilterConf FilterSimulator::connFilterConf() const

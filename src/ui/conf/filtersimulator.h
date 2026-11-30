@@ -1,6 +1,7 @@
 #ifndef FILTERSIMULATOR_H
 #define FILTERSIMULATOR_H
 
+#include <QByteArray>
 #include <QString>
 
 #include <driver/drivercommon.h>
@@ -25,12 +26,19 @@ public:
             const FORT_CONF_APP_FIND_RESULT &app, const HostMatch &allHostMatch);
 
 private:
+    void readCountryTable();
+
     bool writeRules();
+
+    // The remote IP's country as the driver finds it: 0 without the countries' table
+    quint16 connCountry(const FORT_CONF_META_CONN &conn) const;
 
     DriverCommon::ConnFilterConf connFilterConf() const;
 
 private:
     QString m_errorMessage;
+
+    QByteArray m_countryTable; // empty: not loaded
 
     // The names and the Hosts Zones, which the driver adds the IPs to; empty while the DNS
     // Forwarder doesn't receive the system's queries
