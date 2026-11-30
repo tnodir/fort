@@ -23,6 +23,7 @@
 #include <manager/windowmanager.h>
 #include <model/grouplistmodel.h>
 #include <stat/pendingconnmanager.h>
+#include <theme/iniicon.h>
 #include <user/inigraph.h>
 #include <user/iniuser.h>
 #include <util/guiutil.h>
@@ -47,6 +48,26 @@ const QList<const char *> blockTrafficIniKeys = {
     HotKey::blockInetLanTraffic,
     HotKey::blockTraffic,
 };
+
+struct TrayIconInfo
+{
+    const char *iniKey;
+    const char *iconPath;
+};
+
+// Indexed by FirewallConf::BlockTrafficType, the last one is for the disabled filtering
+inline constexpr TrayIconInfo trayIconInfos[] = {
+    { "tray/normal", ":/icons/fort.png" },
+    { "tray/block_inet", ":/icons/fort_orange.png" },
+    { "tray/block_lan", ":/icons/fort_orange.png" },
+    { "tray/block_inet_lan", ":/icons/fort_red.png" },
+    { "tray/block_all", ":/icons/fort_deny.png" },
+    { "tray/disabled", ":/icons/fort_gray.png" },
+};
+
+inline constexpr int trayIconDisabledIndex = int(std::size(trayIconInfos)) - 1;
+
+static_assert(FirewallConf::BlockTrafficAll + 1 == trayIconDisabledIndex);
 
 const QList<const char *> filterModeIniKeys = {
     HotKey::filterModeAutoLearn,
@@ -307,11 +328,11 @@ TrayIcon::TrayIcon(QObject *parent) : QSystemTrayIcon(parent), m_ctrl(new TrayCo
             &TrayIcon::updateTrayIconShape);
 }
 
-void TrayIcon::setIconPath(const QString &v)
+void TrayIcon::setStateIconPath(const QString &v)
 {
-    if (m_iconPath != v) {
-        m_iconPath = v;
-        emit iconPathChanged(v);
+    if (m_stateIconPath != v) {
+        m_stateIconPath = v;
+        emit stateIconPathChanged(v);
     }
 }
 
@@ -868,12 +889,18 @@ void TrayIcon::updateTrayIconShape()
 {
     m_driverFiltering = conf().filterEnabled() && driverManager()->isDeviceOpened();
 
-    bool isDefault = false;
-    setIconPath(trayIconPath(isDefault));
+    const int iconIndex = m_driverFiltering ? conf().blockTrafficIndex() : trayIconDisabledIndex;
+    const TrayIconInfo &iconInfo = trayIconInfos[iconIndex];
+
+    setStateIconPath(iconInfo.iconPath);
+
+    m_trayIconPath = iniIcon().iconPath(iconInfo.iniKey, iconInfo.iconPath);
 
     const QIcon icon = getTrayIcon();
 
     this->setIcon(icon);
+
+    const bool isDefault = (iconIndex == FirewallConf::BlockTrafficNone);
 
     windowManager()->taskbarButton().setApplicationBadge(isDefault ? QIcon() : icon);
 }
@@ -881,42 +908,17 @@ void TrayIcon::updateTrayIconShape()
 QIcon TrayIcon::getTrayIcon() const
 {
     if (!m_driverFiltering) {
-        return GuiUtil::overlayIcon(iconPath(), ":/icons/cancel.png");
+        return GuiUtil::overlayIcon(m_trayIconPath, ":/icons/cancel.png");
     }
 
     if (m_alerted) {
         const QString alertIconPath = ":/icons/error.png";
 
         return m_animatedAlert ? IconCache::icon(alertIconPath)
-                               : GuiUtil::overlayIcon(iconPath(), alertIconPath);
+                               : GuiUtil::overlayIcon(m_trayIconPath, alertIconPath);
     }
 
-    return IconCache::icon(iconPath());
-}
-
-QString TrayIcon::trayIconPath(bool &isDefault) const
-{
-    if (!m_driverFiltering) {
-        return ":/icons/fort_gray.png";
-    }
-
-    return trayIconBlockPath(conf().blockTrafficIndex(), isDefault);
-}
-
-QString TrayIcon::trayIconBlockPath(int blockType, bool &isDefault) const
-{
-    switch (blockType) {
-    case FirewallConf::BlockTrafficAll:
-        return ":/icons/fort_deny.png";
-    case FirewallConf::BlockTrafficInetLan:
-        return ":/icons/fort_red.png";
-    case FirewallConf::BlockTrafficInet:
-    case FirewallConf::BlockTrafficLan:
-        return ":/icons/fort_orange.png";
-    default:
-        isDefault = true;
-        return ":/icons/fort.png";
-    }
+    return IconCache::icon(m_trayIconPath);
 }
 
 void TrayIcon::saveTrayFlags()

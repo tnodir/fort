@@ -20,7 +20,7 @@ class TrayIcon : public QSystemTrayIcon
 public:
     explicit TrayIcon(QObject *parent = nullptr);
 
-    QString iconPath() const { return m_iconPath; }
+    QString stateIconPath() const { return m_stateIconPath; }
 
     QMenu *menu() const { return m_menu; }
     QMenu *optionsMenu() const { return m_optionsMenu; }
@@ -39,7 +39,7 @@ public:
     static void resetClickEventActionType(IniUser &iniUser, tray::ClickType clickType);
 
 signals:
-    void iconPathChanged(const QString &iconPath);
+    void stateIconPathChanged(const QString &iconPath);
 
 public slots:
     void updateTrayIcon(bool alerted = false);
@@ -74,7 +74,7 @@ protected slots:
     void switchTrayRuleFlag(bool checked);
 
 private:
-    void setIconPath(const QString &v);
+    void setStateIconPath(const QString &v);
 
     void setupController();
 
@@ -113,9 +113,6 @@ private:
 
     QIcon getTrayIcon() const;
 
-    QString trayIconPath(bool &isDefault) const;
-    QString trayIconBlockPath(int blockType, bool &isDefault) const;
-
     void updateActionHotKeys();
 
     void addHotKey(QAction *action, const char *iniKey);
@@ -144,7 +141,8 @@ private:
 
     qint64 m_lastPendingConnId = 0;
 
-    QString m_iconPath;
+    QString m_stateIconPath;
+    QString m_trayIconPath;
 
     TrayController *m_ctrl = nullptr;
 

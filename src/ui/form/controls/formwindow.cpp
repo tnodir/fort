@@ -132,9 +132,9 @@ void FormWindow::setupWindowIcon(IniUser &iniUser)
     if (iniUser.updateWindowIcons()) {
         auto trayIcon = windowManager()->trayIcon();
 
-        iconPath = trayIcon->iconPath();
+        iconPath = trayIcon->stateIconPath();
 
-        connect(trayIcon, &TrayIcon::iconPathChanged, this, refreshWindowIcon);
+        connect(trayIcon, &TrayIcon::stateIconPathChanged, this, refreshWindowIcon);
     } else {
         iconPath = ":/icons/fort.png";
     }

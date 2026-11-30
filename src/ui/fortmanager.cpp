@@ -53,6 +53,7 @@
 #include <rpc/windowmanagerfake.h>
 #include <sqlite/sqlitedb.h>
 #include <task/taskinfozonedownloader.h>
+#include <theme/iconsettings.h>
 #include <user/iniuser.h>
 #include <user/usersettings.h>
 #include <util/dateutil.h>
@@ -166,6 +167,7 @@ inline void setupServices(IocContainer *ioc, const FortSettings *settings)
         // For UI only
         ioc->setService(new HotKeyManager());
         ioc->setService(new UserSettings());
+        ioc->setService(new IconSettings());
         ioc->setService(new TranslationManager());
     }
 

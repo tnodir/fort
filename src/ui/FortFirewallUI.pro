@@ -323,6 +323,8 @@ SOURCES += \
     task/taskupdatechecker.cpp \
     task/taskworker.cpp \
     task/taskzonedownloader.cpp \
+    theme/iconsettings.cpp \
+    theme/iniicon.cpp \
     user/inigraph.cpp \
     user/iniuser.cpp \
     user/usersettings.cpp \
@@ -734,6 +736,8 @@ HEADERS += \
     task/taskupdatechecker.h \
     task/taskworker.h \
     task/taskzonedownloader.h \
+    theme/iconsettings.h \
+    theme/iniicon.h \
     user/inigraph.h \
     user/iniuser.h \
     user/usersettings.h \

@@ -37,6 +37,7 @@
 #include <stat/statconnmanager.h>
 #include <stat/statmanager.h>
 #include <task/taskmanager.h>
+#include <theme/iconsettings.h>
 #include <user/usersettings.h>
 
 namespace Fort {
@@ -154,6 +155,16 @@ HostInfoCache *hostInfoCache()
 HotKeyManager *hotKeyManager()
 {
     return IoC<HotKeyManager>();
+}
+
+IconSettings *iconSettings()
+{
+    return IoC<IconSettings>();
+}
+
+IniIcon &iniIcon()
+{
+    return iconSettings()->iniIcon();
 }
 
 IniOptions &ini()
