@@ -2,7 +2,6 @@
 
 #include <QCryptographicHash>
 #include <QLoggingCategory>
-#include <QThread>
 
 #include <util/conf/confbuffer.h>
 #include <util/fileutil.h>
@@ -32,24 +31,6 @@ QByteArray emptyZoneData()
 }
 
 TaskZoneDownloader::TaskZoneDownloader(QObject *parent) : TaskDownloader(parent) { }
-
-TaskZoneDownloader::~TaskZoneDownloader()
-{
-    if (m_storeThread) {
-        waitStore();
-    }
-}
-
-void TaskZoneDownloader::finish(bool success)
-{
-    // On abort too: the cache file may be written already
-    if (m_storeThread) {
-        waitStore();
-        success = m_stored;
-    }
-
-    TaskDownloader::finish(success);
-}
 
 bool TaskZoneDownloader::setupDownloader()
 {
@@ -88,25 +69,7 @@ void TaskZoneDownloader::downloadFinished(const QByteArray &data, bool success)
     startStore(data);
 }
 
-// A large list is parsed for seconds: the service's thread answers the DNS queries meanwhile
-void TaskZoneDownloader::startStore(const QByteArray &data)
-{
-    m_storeThread = QThread::create([=, this] { m_stored = storeChangedAddresses(data); });
-
-    connect(m_storeThread, &QThread::finished, this, [this] { finish(); });
-
-    m_storeThread->start();
-}
-
-void TaskZoneDownloader::waitStore()
-{
-    m_storeThread->wait();
-
-    delete m_storeThread;
-    m_storeThread = nullptr;
-}
-
-bool TaskZoneDownloader::storeChangedAddresses(const QByteArray &data)
+bool TaskZoneDownloader::storeData(const QByteArray &data)
 {
     QString newChecksum;
     const auto text = QString::fromLatin1(data);

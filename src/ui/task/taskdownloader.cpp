@@ -1,7 +1,9 @@
 #include "taskdownloader.h"
 
+#include <QThread>
 #include <QUrl>
 
+#include <util/fileutil.h>
 #include <util/net/netdownloader.h>
 
 namespace {
@@ -15,6 +17,13 @@ bool isFinalReply(int statusCode)
 }
 
 TaskDownloader::TaskDownloader(QObject *parent) : TaskWorker(parent) { }
+
+TaskDownloader::~TaskDownloader()
+{
+    if (m_storeThread) {
+        waitStore();
+    }
+}
 
 bool TaskDownloader::isLocalFileUrl(const QString &url)
 {
@@ -37,8 +46,44 @@ void TaskDownloader::run()
     }
 }
 
+void TaskDownloader::startStore(const QByteArray &data)
+{
+    startStoreThread([=, this] { return storeData(data); });
+}
+
+void TaskDownloader::startStoreFile(const QString &filePath)
+{
+    startStoreThread([=, this] { return storeFile(filePath); });
+}
+
+bool TaskDownloader::storeData(const QByteArray & /*data*/)
+{
+    return false;
+}
+
+bool TaskDownloader::storeFile(const QString &filePath)
+{
+    return storeData(FileUtil::readFileData(filePath));
+}
+
+// A large data is processed for seconds: the service's thread answers the DNS queries meanwhile
+void TaskDownloader::startStoreThread(const std::function<bool()> &store)
+{
+    m_storeThread = QThread::create([=, this] { m_stored = store(); });
+
+    connect(m_storeThread, &QThread::finished, this, [this] { finish(); });
+
+    m_storeThread->start();
+}
+
 void TaskDownloader::finish(bool success)
 {
+    // On abort too: the data may be stored already
+    if (m_storeThread) {
+        waitStore();
+        success = m_stored;
+    }
+
     if (!m_downloader)
         return;
 
@@ -68,6 +113,14 @@ void TaskDownloader::deleteDownloader()
 
     m_downloader->deleteLater();
     m_downloader = nullptr;
+}
+
+void TaskDownloader::waitStore()
+{
+    m_storeThread->wait();
+
+    delete m_storeThread;
+    m_storeThread = nullptr;
 }
 
 void TaskDownloader::startDownloader()
