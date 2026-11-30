@@ -11,6 +11,7 @@
 class ConfManager;
 class TaskInfo;
 class TaskInfoAppPurger;
+class TaskInfoCountryDownloader;
 class TaskInfoUpdateChecker;
 class TaskInfoZoneDownloader;
 
@@ -24,6 +25,7 @@ public:
     TaskInfoUpdateChecker *taskInfoUpdateChecker() const;
     TaskInfoZoneDownloader *taskInfoZoneDownloader() const;
     TaskInfoAppPurger *taskInfoAppPurger() const;
+    TaskInfoCountryDownloader *taskInfoCountryDownloader() const;
 
     const QList<TaskInfo *> &taskInfoList() const { return m_taskInfoList; }
     TaskInfo *taskInfoAt(int row) const;

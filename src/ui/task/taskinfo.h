@@ -21,6 +21,7 @@ public:
         UpdateChecker = 0,
         ZoneDownloader,
         AppPurger,
+        CountryDownloader,
     };
     Q_ENUM(TaskType)
 
@@ -72,6 +73,9 @@ public:
 
     virtual QByteArray data() const { return QByteArray(); }
     virtual void setData(const QByteArray &data) { Q_UNUSED(data); }
+
+    // Of the last run: empty on its success
+    virtual QString lastErrorText() const { return {}; }
 
     TaskWorker *taskWorker() const { return m_taskWorker; }
     void setTaskWorker(TaskWorker *v) { m_taskWorker = v; }

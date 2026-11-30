@@ -84,6 +84,11 @@ QString FortSettings::confFilePath() const
     return profilePath() + APP_BASE + ".config";
 }
 
+QString FortSettings::countryTableFilePath() const
+{
+    return profilePath() + "country.bin";
+}
+
 QString FortSettings::statFilePath() const
 {
     return statPath() + APP_BASE + ".stat";

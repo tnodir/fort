@@ -7,6 +7,7 @@
 #include <util/dateutil.h>
 
 #include "taskinfoapppurger.h"
+#include "taskinfocountrydownloader.h"
 #include "taskinfoupdatechecker.h"
 #include "taskinfozonedownloader.h"
 
@@ -41,6 +42,11 @@ TaskInfoZoneDownloader *TaskManager::taskInfoZoneDownloader() const
 TaskInfoAppPurger *TaskManager::taskInfoAppPurger() const
 {
     return static_cast<TaskInfoAppPurger *>(taskInfoAt(TaskInfo::AppPurger));
+}
+
+TaskInfoCountryDownloader *TaskManager::taskInfoCountryDownloader() const
+{
+    return static_cast<TaskInfoCountryDownloader *>(taskInfoAt(TaskInfo::CountryDownloader));
 }
 
 TaskInfo *TaskManager::taskInfoAt(int row) const
@@ -110,6 +116,7 @@ void TaskManager::setupTasks()
     appendTaskInfo(new TaskInfoUpdateChecker(*this));
     appendTaskInfo(new TaskInfoZoneDownloader(*this));
     appendTaskInfo(new TaskInfoAppPurger(*this));
+    appendTaskInfo(new TaskInfoCountryDownloader(*this));
 }
 
 void TaskManager::appendTaskInfo(TaskInfo *taskInfo)
@@ -232,6 +239,8 @@ TaskInfo *TaskManager::taskInfoByType(qint8 taskType) const
         return taskInfoZoneDownloader();
     case TaskInfo::AppPurger:
         return taskInfoAppPurger();
+    case TaskInfo::CountryDownloader:
+        return taskInfoCountryDownloader();
     default:
         Q_UNREACHABLE();
         return nullptr;

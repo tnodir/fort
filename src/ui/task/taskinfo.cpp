@@ -4,6 +4,7 @@
 
 #include <util/dateutil.h>
 
+#include "taskcountrydownloader.h"
 #include "taskeditinfo.h"
 #include "taskmanager.h"
 #include "taskupdatechecker.h"
@@ -36,6 +37,8 @@ QString TaskInfo::title(TaskType type)
         return tr("Zones Downloader");
     case AppPurger:
         return tr("Purge Obsolete Programs");
+    case CountryDownloader:
+        return tr("Countries Downloader");
     default:
         Q_UNREACHABLE();
         return QString();
@@ -172,6 +175,8 @@ TaskWorker *TaskInfo::createWorker()
         return new TaskUpdateChecker(this);
     case ZoneDownloader:
         return new TaskZoneDownloader(this);
+    case CountryDownloader:
+        return new TaskCountryDownloader(this);
     default:
         Q_UNREACHABLE();
         return nullptr;

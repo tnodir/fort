@@ -48,9 +48,18 @@ QVariant dataDisplayRetry(const TaskInfo * /*taskInfo*/, const TaskEditInfo &tas
     return text;
 }
 
-QVariant dataDisplayLastRun(const TaskInfo *taskInfo, const TaskEditInfo & /*task*/, int /*role*/)
+QVariant dataDisplayLastRun(const TaskInfo *taskInfo, const TaskEditInfo & /*task*/, int role)
 {
-    return taskInfo->lastRun();
+    const auto lastRun = taskInfo->lastRun();
+
+    if (role != Qt::ToolTipRole)
+        return lastRun;
+
+    const auto errorText = taskInfo->lastErrorText();
+    if (errorText.isEmpty())
+        return lastRun;
+
+    return DateUtil::localeDateTime(lastRun) + '\n' + errorText;
 }
 
 QVariant dataDisplayLastSuccess(

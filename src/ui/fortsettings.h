@@ -63,6 +63,7 @@ public:
     QString profilePath() const { return m_profilePath; }
 
     QString confFilePath() const;
+    QString countryTableFilePath() const;
 
     QString statPath() const { return m_statPath; }
     QString statFilePath() const;

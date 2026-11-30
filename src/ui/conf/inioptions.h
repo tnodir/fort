@@ -11,6 +11,8 @@
 #define DEFAULT_TRAF_DAY_KEEP_DAYS     365 // ~1 year
 #define DEFAULT_TRAF_MONTH_KEEP_MONTHS 36 // ~3 years
 #define DEFAULT_LOG_CONN_KEEP_COUNT    10000
+#define DEFAULT_COUNTRY_DB_URL                                                                     \
+    "https://download.db-ip.com/free/dbip-country-lite-{YYYY}-{MM}.csv.gz"
 
 class IniOptions : public MapSettings
 {
@@ -139,6 +141,10 @@ public:
     // Empty for the adapters' DNS servers
     QStringList dnsServers() const { return valueList("dns/servers"); }
     void setDnsServers(const QStringList &v) { setValue("dns/servers", v); }
+
+    // "{YYYY}" and "{MM}" are of the current month by UTC; a local file's path too
+    QString countryDbUrl() const { return valueText("country/dbUrl", DEFAULT_COUNTRY_DB_URL); }
+    void setCountryDbUrl(const QString &v) { setValue("country/dbUrl", v); }
 };
 
 #endif // INIOPTIONS_H
