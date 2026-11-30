@@ -58,6 +58,14 @@ bool g_isArgStyleSheet = false;
 bool g_isDarkTheme = false;
 #endif
 
+inline constexpr char dbIpUrl[] = "https://db-ip.com";
+inline constexpr char ccBy4Url[] = "https://creativecommons.org/licenses/by/4.0/";
+
+QString linkText(const QString &url, const QString &text)
+{
+    return QString("<a href=\"%1\">%2</a>").arg(url, text);
+}
+
 QFont &defaultFontRef()
 {
     static QFont g_font(
@@ -589,8 +597,12 @@ bool WindowManager::exposeMainWindow()
 void WindowManager::showAboutBox()
 {
     const QString appName = QApplication::applicationDisplayName();
-    const QString text = QString("<b>%1</b><br>%2<br><br><a href=\"%3\">%3</a>")
-                                 .arg(appName, APP_LEGALCOPYRIGHT, APP_URL);
+    const QString dbIpText =
+            tr("IP to Country Lite database by %1, licensed under %2.")
+                    .arg(linkText(dbIpUrl, "DB-IP"), linkText(ccBy4Url, "CC BY 4.0"));
+    const QString text =
+            QString("<b>%1</b><br>%2<br><br>%3<br><br>%4")
+                    .arg(appName, APP_LEGALCOPYRIGHT, linkText(APP_URL, APP_URL), dbIpText);
 
     auto box = DialogUtil::createMessageBox({
             .icon = QMessageBox::NoIcon,
