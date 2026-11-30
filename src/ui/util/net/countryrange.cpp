@@ -132,6 +132,14 @@ QString CountryRange::countryName(quint16 code)
     return countryNameByCode(code);
 }
 
+QString CountryRange::countryIconPath(quint16 code)
+{
+    if (code == 0)
+        return {};
+
+    return ":/flags/" + codeText(code).toLower() + ".png";
+}
+
 TextRange::ParseError CountryRange::parseText(const QString &text)
 {
     const quint16 code = CountryTableBuilder::parseCode(text.toLatin1());

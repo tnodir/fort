@@ -389,6 +389,8 @@ QVariant ConnListModel::dataDecoration(const QModelIndex &index) const
     switch (ConnListColumn(column)) {
     case ConnListColumn::Program:
         return appInfoCache()->appIcon(connRow.appPath);
+    case ConnListColumn::Country:
+        return IconCache::icon(CountryRange::countryIconPath(connRow.country));
     case ConnListColumn::Direction:
         return IconCache::icon(directionIconPath(connRow.inbound));
     case ConnListColumn::Action:

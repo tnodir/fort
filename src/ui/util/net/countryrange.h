@@ -29,6 +29,8 @@ public:
     // The FORT_COUNTRY_CODE()'s text, empty for 0
     static QString codeText(quint16 code);
     static QString countryName(quint16 code);
+    // The flag icon's path, empty for 0
+    static QString countryIconPath(quint16 code);
 
 protected:
     TextRange::ParseError parseText(const QString &text) override;
