@@ -212,6 +212,11 @@ void FilterEditDialog::retranslateUi()
     m_cbAreaLan->setToolTip(tr("LAN: by the \"Local Area Network\" addresses in Options"));
     m_cbAreaInet->setText(tr("Internet"));
 
+    m_labelCountries->setText(tr("Country:"));
+    m_editCountries->setPlaceholderText(anyText + ": FR, KZ");
+    m_editCountries->setToolTip(tr("Two-letter codes of the remote addresses' countries"
+                                   " (ISO 3166-1 alpha-2); XL: local network, ZZ: unknown"));
+
     m_labelHosts->setText(tr("Host:"));
     m_btHostsClear->setToolTip(tr("Clear"));
     m_editHosts->setPlaceholderText(anyText + ":\n# " + tr("The name only") + "\nexample.com\n# "
@@ -258,9 +263,9 @@ void FilterEditDialog::retranslateNotButtons()
 {
     const QString toolTip = tr("All, except these");
 
-    for (QToolButton *bt : { m_btDirectionNot, m_btProtocolsNot, m_btAreasNot, m_btHostsNot,
-                 m_btRemoteIpsNot, m_btRemotePortsNot, m_btLocalIpsNot, m_btLocalPortsNot,
-                 m_btIcmpTypesNot, m_btIcmpCodesNot }) {
+    for (QToolButton *bt : { m_btDirectionNot, m_btProtocolsNot, m_btAreasNot, m_btCountriesNot,
+                 m_btHostsNot, m_btRemoteIpsNot, m_btRemotePortsNot, m_btLocalIpsNot,
+                 m_btLocalPortsNot, m_btIcmpTypesNot, m_btIcmpCodesNot }) {
         bt->setToolTip(toolTip);
     }
 }
@@ -412,6 +417,14 @@ void FilterEditDialog::setupRemoteRows(QFormLayout *layout)
 
     m_labelAreas = addWidgetsRow(layout, "Area:",
             { m_btAreasNot, m_cbAreaLocalhost, m_cbAreaLan, m_cbAreaInet, /*stretch*/ nullptr });
+
+    // Country
+    m_btCountriesNot = createNotButton();
+    m_btCountriesNot->setObjectName("btCountriesNot");
+    m_editCountries = createValuesEdit();
+    m_editCountries->setObjectName("editCountries");
+
+    m_labelCountries = addWidgetsRow(layout, "Country:", { m_btCountriesNot, m_editCountries });
 
     // Host
     m_btHostsNot = createNotButton();
@@ -744,6 +757,7 @@ QString FilterEditDialog::filterText() const
     line.addFilter(FORT_RULE_FILTER_TYPE_PROTOCOL, protocolValues(), m_btProtocolsNot->isChecked());
     line.addFilter(FORT_RULE_FILTER_TYPE_AREA, checkedNames(areasCheckBoxes(), areaNames),
             m_btAreasNot->isChecked());
+    addEditFilter(line, FORT_RULE_FILTER_TYPE_COUNTRY, m_btCountriesNot, m_editCountries);
     addAreaFilter(line, FORT_RULE_FILTER_TYPE_HOST, m_btHostsNot, m_editHosts);
     addAreaFilter(line, FORT_RULE_FILTER_TYPE_ADDRESS, m_btRemoteIpsNot, m_editRemoteIps);
 
@@ -816,6 +830,7 @@ void FilterEditDialog::setFilterLine(const FilterLineText &lineText)
     setDirectionFilter(line.filter(FORT_RULE_FILTER_TYPE_DIRECTION));
     setProtocolFilter(line.filter(FORT_RULE_FILTER_TYPE_PROTOCOL));
     setAreasFilter(line.filter(FORT_RULE_FILTER_TYPE_AREA));
+    setEditFilter(m_btCountriesNot, m_editCountries, line.filter(FORT_RULE_FILTER_TYPE_COUNTRY));
     setAreaFilter(m_btHostsNot, m_editHosts, line.filter(FORT_RULE_FILTER_TYPE_HOST));
     setAreaFilter(m_btRemoteIpsNot, m_editRemoteIps, line.filter(FORT_RULE_FILTER_TYPE_ADDRESS));
 

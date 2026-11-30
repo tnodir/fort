@@ -122,6 +122,9 @@ private:
     QCheckBox *m_cbAreaLocalhost = nullptr;
     QCheckBox *m_cbAreaLan = nullptr;
     QCheckBox *m_cbAreaInet = nullptr;
+    QLabel *m_labelCountries = nullptr;
+    QToolButton *m_btCountriesNot = nullptr;
+    LineEdit *m_editCountries = nullptr;
     QLabel *m_labelHosts = nullptr;
     QToolButton *m_btHostsNot = nullptr;
     QToolButton *m_btHostsClear = nullptr;
