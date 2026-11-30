@@ -79,6 +79,10 @@ public:
     quint16 remotePort() const { return m_remotePort; }
     void setRemotePort(quint16 port) { m_remotePort = port; }
 
+    // The remote IP's country, 0 - no countries' table
+    quint16 country() const { return m_country; }
+    void setCountry(quint16 v) { m_country = v; }
+
     quint32 appId() const { return m_appId; }
     void setAppId(quint32 v) { m_appId = v; }
 
@@ -136,6 +140,7 @@ private:
     quint16 m_ruleId = 0;
     quint16 m_localPort = 0;
     quint16 m_remotePort = 0;
+    quint16 m_country = 0;
     quint32 m_appId = 0;
     qint64 m_connTime = 0;
     quint64 m_flowId = 0;

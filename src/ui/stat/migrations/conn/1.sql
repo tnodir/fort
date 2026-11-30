@@ -32,6 +32,7 @@ CREATE TABLE conn(
   local_ip6 BLOB,
   remote_ip6 BLOB,
   remote_host TEXT,
+  country INTEGER,
   zone_id INTEGER,
   rule_id INTEGER
 );

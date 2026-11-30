@@ -183,6 +183,7 @@ void LogConnJob::bindConn(
     }
 
     stmt->bindVar(ConnRemoteHost, DbVar::nullable(entry.remoteHost()));
+    stmt->bindVar(ConnCountry, DbVar::nullable(entry.country()));
     stmt->bindInt(ConnZoneId, entry.zoneId());
     stmt->bindInt(ConnRuleId, entry.ruleId());
     stmt->bindBool(ConnLoopback, entry.loopback());

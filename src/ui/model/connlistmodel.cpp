@@ -493,14 +493,16 @@ void ConnListModel::fillConnRow(ConnRow &connRow, const SqliteStmt &stmt)
 
     connRow.remoteHost = stmt.columnText(19);
 
-    connRow.zoneId = stmt.columnInt(20);
-    connRow.ruleId = stmt.columnInt(21);
+    connRow.country = stmt.columnInt(20);
 
-    connRow.loopback = stmt.columnBool(22);
+    connRow.zoneId = stmt.columnInt(21);
+    connRow.ruleId = stmt.columnInt(22);
 
-    connRow.confAppId = stmt.columnInt64(23);
-    connRow.appPath = stmt.columnText(24);
-    connRow.inheritAppPath = stmt.columnText(25);
+    connRow.loopback = stmt.columnBool(23);
+
+    connRow.confAppId = stmt.columnInt64(24);
+    connRow.appPath = stmt.columnText(25);
+    connRow.inheritAppPath = stmt.columnText(26);
 }
 
 StatConnManager *ConnListModel::connManager() const
@@ -570,6 +572,7 @@ QString ConnListModel::sqlBase() const
            "    t.local_ip6,"
            "    t.remote_ip6,"
            "    t.remote_host,"
+           "    t.country,"
            "    t.zone_id,"
            "    t.rule_id,"
            "    t.loopback,"

@@ -174,6 +174,7 @@ TEST_F(LogBufferTest, blockedIp4WriteRead)
         entry.setIpProto(++v);
         entry.setLocalPort(++v);
         entry.setRemotePort(++v);
+        entry.setCountry(++v);
         entry.setLocalIp4(++v);
         entry.setRemoteIp4(++v);
         entry.setPid(++v);
@@ -195,6 +196,7 @@ TEST_F(LogBufferTest, blockedIp4WriteRead)
         ASSERT_EQ(entry.ipProto(), ++v);
         ASSERT_EQ(entry.localPort(), ++v);
         ASSERT_EQ(entry.remotePort(), ++v);
+        ASSERT_EQ(entry.country(), ++v);
         ASSERT_EQ(entry.localIp4(), ++v);
         ASSERT_EQ(entry.remoteIp4(), ++v);
         ASSERT_EQ(entry.pid(), ++v);
@@ -230,6 +232,7 @@ TEST_F(LogBufferTest, blockedIp6WriteRead)
         entry.setIpProto(++v);
         entry.setLocalPort(++v);
         entry.setRemotePort(++v);
+        entry.setCountry(++v);
         entry.setLocalIp(makeIp6(++v));
         entry.setRemoteIp(makeIp6(++v));
         entry.setPid(++v);
@@ -250,6 +253,7 @@ TEST_F(LogBufferTest, blockedIp6WriteRead)
         ASSERT_EQ(entry.ipProto(), ++v);
         ASSERT_EQ(entry.localPort(), ++v);
         ASSERT_EQ(entry.remotePort(), ++v);
+        ASSERT_EQ(entry.country(), ++v);
         ASSERT_EQ(compareIp6(entry.localIp(), makeIp6(++v)), 0);
         ASSERT_EQ(compareIp6(entry.remoteIp(), makeIp6(++v)), 0);
         ASSERT_EQ(entry.pid(), ++v);

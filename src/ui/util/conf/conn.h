@@ -27,6 +27,7 @@ public:
     quint16 ruleId = 0;
     quint16 localPort = 0;
     quint16 remotePort = 0;
+    quint16 country = 0; // 0 - no countries' table
 
     quint32 pid = 0;
 

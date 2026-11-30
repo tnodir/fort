@@ -41,6 +41,7 @@ protected:
         ConnLocalIp6,
         ConnRemoteIp6,
         ConnRemoteHost,
+        ConnCountry,
         ConnZoneId,
         ConnRuleId,
         ConnLoopback,

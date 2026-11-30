@@ -190,6 +190,7 @@ void LogBuffer::writeEntryConn(const LogEntryConn *logEntry)
         .rule_id = logEntry->ruleId(),
         .local_port = logEntry->localPort(),
         .remote_port = logEntry->remotePort(),
+        .country = logEntry->country(),
         .process_id = logEntry->pid(),
         .flow_id = logEntry->flowId(),
         .local_ip = logEntry->localIp(),
@@ -242,6 +243,7 @@ void LogBuffer::readEntryConn(LogEntryConn *logEntry)
     logEntry->setRuleId(conn.rule_id);
     logEntry->setLocalPort(conn.local_port);
     logEntry->setRemotePort(conn.remote_port);
+    logEntry->setCountry(conn.country);
     logEntry->setLocalIp(conn.local_ip);
     logEntry->setRemoteIp(conn.remote_ip);
     logEntry->setAppId(conn.app.data.app_id);
