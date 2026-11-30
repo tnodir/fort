@@ -1872,6 +1872,25 @@ TEST_F(ConfUtilTest, rulesValid)
     }
 }
 
+TEST_F(ConfUtilTest, rulesCountryFilter)
+{
+    ConfBuffer confBuf;
+
+    ASSERT_TRUE(confBuf.writeRules(TestRulesWalker(
+            { { .ruleId = 1, .ruleText = "1.1.1.1:{ tcp(80)\ncountry(FR) }" } }, 1)));
+    ASSERT_TRUE(DriverCommon::confRulesValid(confBuf.buffer().data(), confBuf.buffer().size()));
+
+    // Lower case codes
+    ASSERT_TRUE(confBuf.writeRules(
+            TestRulesWalker({ { .ruleId = 1, .ruleText = "country(fr, Kz)" } }, 1)));
+
+    // Bad codes
+    for (const char *text : { "country(RUS)", "country(R)", "country(R1)" }) {
+        ASSERT_FALSE(confBuf.writeRules(TestRulesWalker({ { .ruleId = 1, .ruleText = text } }, 1)))
+                << text;
+    }
+}
+
 TEST_F(ConfUtilTest, ruleSetsLoop)
 {
     const QList<Rule> rules = {

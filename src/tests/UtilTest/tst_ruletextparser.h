@@ -18,6 +18,7 @@ protected:
 protected:
     void checkStringList(const StringViewList &l1, const QStringList &l2);
     void checkRuleFilters(const QString &text1, const QString &text2);
+    void checkNotFilterAndPort(const QString &text, qint8 type, const QStringList &values);
 };
 
 void RuleTextParserTest::SetUp() { }
@@ -54,6 +55,34 @@ void RuleTextParserTest::checkRuleFilters(const QString &text1, const QString &t
     for (int i = 0; i < ruleFilters1.size(); ++i) {
         ASSERT_EQ(ruleFilters1[i].type, ruleFilters2[i].type);
         ASSERT_EQ(ruleFilters1[i].values, ruleFilters2[i].values);
+    }
+}
+
+void RuleTextParserTest::checkNotFilterAndPort(
+        const QString &text, qint8 type, const QStringList &values)
+{
+    RuleTextParser p(text);
+
+    ASSERT_TRUE(p.parse());
+
+    const auto &ruleFilters = p.ruleFilters();
+
+    ASSERT_EQ(ruleFilters.size(), 4);
+
+    // Check the negated filter
+    {
+        const RuleFilter &rf = ruleFilters[2];
+        ASSERT_TRUE(rf.isNot);
+        ASSERT_EQ(rf.type, type);
+        checkStringList(rf.values, values);
+    }
+
+    // Check Port
+    {
+        const RuleFilter &rf = ruleFilters[3];
+        ASSERT_FALSE(rf.isNot);
+        ASSERT_EQ(rf.type, FORT_RULE_FILTER_TYPE_PORT);
+        checkStringList(rf.values, { "443" });
     }
 }
 
@@ -642,29 +671,13 @@ TEST_F(RuleTextParserTest, lineHostDomain)
 
 TEST_F(RuleTextParserTest, lineHost)
 {
-    RuleTextParser p("!host(example.com, *.cdn.net):443");
+    checkNotFilterAndPort("!host(example.com, *.cdn.net):443", FORT_RULE_FILTER_TYPE_HOST,
+            { "example.com", "*.cdn.net" });
+}
 
-    ASSERT_TRUE(p.parse());
-
-    const auto &ruleFilters = p.ruleFilters();
-
-    ASSERT_EQ(ruleFilters.size(), 4);
-
-    // Check Host
-    {
-        const RuleFilter &rf = ruleFilters[2];
-        ASSERT_TRUE(rf.isNot);
-        ASSERT_EQ(rf.type, FORT_RULE_FILTER_TYPE_HOST);
-        checkStringList(rf.values, { "example.com", "*.cdn.net" });
-    }
-
-    // Check Port
-    {
-        const RuleFilter &rf = ruleFilters[3];
-        ASSERT_FALSE(rf.isNot);
-        ASSERT_EQ(rf.type, FORT_RULE_FILTER_TYPE_PORT);
-        checkStringList(rf.values, { "443" });
-    }
+TEST_F(RuleTextParserTest, lineCountry)
+{
+    checkNotFilterAndPort("!country(FR, kz):443", FORT_RULE_FILTER_TYPE_COUNTRY, { "FR", "kz" });
 }
 
 TEST_F(RuleTextParserTest, lineVerticalLine)
