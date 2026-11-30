@@ -94,7 +94,7 @@ FORT_API void fort_log_conn_header_write(
     *up++ = fort_log_flag_type(FORT_LOG_TYPE_CONN)
             | (conn->act.blocked ? FORT_LOG_FLAG_OPT_BLOCKED : 0)
             | (conn->act.drop_blocked ? FORT_LOG_FLAG_OPT_DROPPED : 0) | fort_log_conn_flags(conn);
-    *up++ = conn->reason | ((UINT32) conn->ip_proto << 8);
+    *up++ = conn->reason | ((UINT32) conn->ip_proto << 8) | ((UINT32) conn->country << 16);
     *up++ = ((UINT32) conn->rule_id) | ((UINT32) conn->act.zone_id << 16);
     *up++ = conn->local_port | ((UINT32) conn->remote_port << 16);
     *up++ = conn->app.data.app_id;
@@ -149,6 +149,7 @@ FORT_API void fort_log_conn_header_read(
     v = *up++;
     conn->reason = (UCHAR) v;
     conn->ip_proto = (UCHAR) (v >> 8);
+    conn->country = (UINT16) (v >> 16);
 
     v = *up++;
     conn->act.zone_id = (UCHAR) (v >> 16);
