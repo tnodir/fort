@@ -77,7 +77,8 @@ RuleCharType getCharType(RuleCharType prevCharType, const QChar c, const char *e
 bool RuleFilter::isTypeAddress() const
 {
     return type == FORT_RULE_FILTER_TYPE_ADDRESS || type == FORT_RULE_FILTER_TYPE_ZONES
-            || type == FORT_RULE_FILTER_TYPE_AREA || type == FORT_RULE_FILTER_TYPE_HOST;
+            || type == FORT_RULE_FILTER_TYPE_AREA || type == FORT_RULE_FILTER_TYPE_HOST
+            || type == FORT_RULE_FILTER_TYPE_COUNTRY;
 }
 
 bool RuleFilter::isTypeList() const
@@ -346,6 +347,7 @@ bool RuleTextParser::parseName()
         { "action", FORT_RULE_FILTER_TYPE_ACTION },
         { "opt", FORT_RULE_FILTER_TYPE_OPTION },
         { "option", FORT_RULE_FILTER_TYPE_OPTION },
+        { "country", FORT_RULE_FILTER_TYPE_COUNTRY },
         { "tcp", FORT_RULE_FILTER_TYPE_PORT_TCP },
         { "udp", FORT_RULE_FILTER_TYPE_PORT_UDP },
         { "icmp_type", FORT_RULE_FILTER_TYPE_LOCAL_PORT },
