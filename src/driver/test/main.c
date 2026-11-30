@@ -4,6 +4,7 @@
 
 #include "tst_buf.c"
 #include "tst_conf.c"
+#include "tst_country.c"
 #include "tst_host.c"
 #include "tst_pcb.c"
 #include "tst_pending.c"
@@ -19,6 +20,7 @@ int main(int argc, char *argv[])
     tst_utl_main();
     tst_buf_main();
     tst_conf_main();
+    tst_country_main();
     tst_host_main();
     tst_stat_main();
     tst_pending_main();

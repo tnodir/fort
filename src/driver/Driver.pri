@@ -5,6 +5,7 @@ SOURCES += \
     $$PWD/common/fortconf.c \
     $$PWD/common/fortconf_conn.c \
     $$PWD/common/fortconf_valid.c \
+    $$PWD/common/fortcountry.c \
     $$PWD/common/fortlog.c \
     $$PWD/common/fortprov.c \
     $$PWD/common/fort_wildmatch.c
@@ -16,6 +17,7 @@ HEADERS += \
     $$PWD/common/fortconf.h \
     $$PWD/common/fortconf_conn.h \
     $$PWD/common/fortconf_valid.h \
+    $$PWD/common/fortcountry.h \
     $$PWD/common/fortdef.h \
     $$PWD/common/fortguid.h \
     $$PWD/common/fortioctl.h \
