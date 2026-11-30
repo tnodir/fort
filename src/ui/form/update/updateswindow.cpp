@@ -19,6 +19,7 @@
 #include <user/iniuser.h>
 #include <util/dateutil.h>
 #include <util/iconcache.h>
+#include <util/osutil.h>
 
 using namespace Fort;
 
@@ -54,6 +55,7 @@ void UpdatesWindow::retranslateUi()
 {
     this->unsetLocale();
 
+    m_btOpenFolder->setToolTip(tr("Open Folder"));
     m_btDownload->setText(tr("Download"));
     m_btInstall->setText(tr("Install"));
     m_btCheckUpdate->setText(tr("Check for Updates"));
@@ -82,8 +84,7 @@ void UpdatesWindow::setupUi()
     setupAutoUpdate();
 
     auto layout = new QVBoxLayout();
-    layout->addWidget(m_gbNewVersion);
-    layout->addStretch();
+    layout->addWidget(m_gbNewVersion, 1);
 
     this->setLayout(layout);
 
@@ -103,11 +104,12 @@ void UpdatesWindow::setupNewVersionBox()
     m_labelRelease->setOpenExternalLinks(true);
 
     m_labelArea = ControlUtil::wrapToScrollArea(m_labelRelease);
-    m_labelArea->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::MinimumExpanding);
+    QSizePolicy labelAreaPolicy(QSizePolicy::Preferred, QSizePolicy::MinimumExpanding);
+    labelAreaPolicy.setRetainSizeWhenHidden(true);
+    m_labelArea->setSizePolicy(labelAreaPolicy);
 
     // Progress Bar
-    m_progressBar = new QProgressBar();
-    m_progressBar->setObjectName("progressBar");
+    auto progressLayout = setupProgressLayout();
 
     // Buttons
     auto buttonsLayout = setupButtonsLayout();
@@ -116,12 +118,31 @@ void UpdatesWindow::setupNewVersionBox()
     layout->setSpacing(10);
 
     layout->addWidget(m_labelArea);
-    layout->addWidget(m_progressBar);
+    layout->addLayout(progressLayout);
     layout->addLayout(buttonsLayout);
 
     m_gbNewVersion = new QGroupBox();
     m_gbNewVersion->setMinimumWidth(380);
     m_gbNewVersion->setLayout(layout);
+}
+
+QLayout *UpdatesWindow::setupProgressLayout()
+{
+    // Progress Bar
+    m_progressBar = new QProgressBar();
+    m_progressBar->setObjectName("progressBar");
+
+    // Open Folder
+    m_btOpenFolder = ControlUtil::createIconToolButton(":/icons/folder.png",
+            [&] { OsUtil::openFolder(autoUpdateManager()->installerPath()); });
+    m_btOpenFolder->setObjectName("btOpenFolder");
+
+    m_btOpenFolder->setVisible(false);
+
+    auto layout = ControlUtil::createHLayoutByWidgets({ m_progressBar, m_btOpenFolder });
+    layout->setSpacing(6);
+
+    return layout;
 }
 
 QLayout *UpdatesWindow::setupButtonsLayout()
@@ -205,6 +226,7 @@ void UpdatesWindow::refreshAutoUpdate()
 
     refreshDownloadProgress(isDownloading, isDownloaded);
     m_progressBar->setVisible(hasUpdate && isDownloadActive);
+    m_btOpenFolder->setVisible(hasUpdate && isDownloaded);
 
     m_btDownload->setVisible(hasUpdate && !isDownloadActive);
     m_btInstall->setVisible(hasUpdate && isDownloaded);

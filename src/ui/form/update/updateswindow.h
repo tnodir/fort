@@ -29,6 +29,7 @@ private:
 
     void setupUi();
     void setupNewVersionBox();
+    QLayout *setupProgressLayout();
     QLayout *setupButtonsLayout();
     void setupNewVersionUpdate();
     void setupAutoUpdate();
@@ -45,6 +46,7 @@ private:
     QLabel *m_labelRelease = nullptr;
     QWidget *m_labelArea = nullptr;
     QProgressBar *m_progressBar = nullptr;
+    QToolButton *m_btOpenFolder = nullptr;
     QToolButton *m_btDownload = nullptr;
     QToolButton *m_btInstall = nullptr;
     QToolButton *m_btCheckUpdate = nullptr;
