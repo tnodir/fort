@@ -3,7 +3,6 @@
 #include <QCryptographicHash>
 #include <QLoggingCategory>
 #include <QThread>
-#include <QUrl>
 
 #include <util/conf/confbuffer.h>
 #include <util/fileutil.h>
@@ -77,11 +76,6 @@ bool TaskZoneDownloader::setupDownloader()
 bool TaskZoneDownloader::isLocalUrl(const QString &url)
 {
     return url.isEmpty() || isLocalFileUrl(url);
-}
-
-bool TaskZoneDownloader::isLocalFileUrl(const QString &url)
-{
-    return QUrl::fromUserInput(url).isLocalFile();
 }
 
 void TaskZoneDownloader::downloadFinished(const QByteArray &data, bool success)

@@ -100,8 +100,6 @@ protected slots:
     void downloadFinished(const QByteArray &data, bool success) override;
 
 private:
-    static bool isLocalFileUrl(const QString &url);
-
     void loadTextInline();
     void loadLocalFile();
 

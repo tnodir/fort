@@ -1,8 +1,15 @@
 #include "taskdownloader.h"
 
+#include <QUrl>
+
 #include <util/net/netdownloader.h>
 
 TaskDownloader::TaskDownloader(QObject *parent) : TaskWorker(parent) { }
+
+bool TaskDownloader::isLocalFileUrl(const QString &url)
+{
+    return QUrl::fromUserInput(url).isLocalFile();
+}
 
 bool TaskDownloader::setupDownloader()
 {
