@@ -346,6 +346,7 @@ SOURCES += \
     util/dirinfo.cpp \
     util/fileutil.cpp \
     util/formatutil.cpp \
+    util/gziputil.cpp \
     util/guiutil.cpp \
     util/iconcache.cpp \
     util/ini/mapsettings.cpp \
@@ -768,6 +769,7 @@ HEADERS += \
     util/expiringhash.h \
     util/fileutil.h \
     util/formatutil.h \
+    util/gziputil.h \
     util/guiutil.h \
     util/iconcache.h \
     util/ini/inisetter.h \
