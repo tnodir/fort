@@ -8,6 +8,17 @@ QString GraphTypes::graphName(const IniGraph &ini)
     return (ini.graphId() == 0) ? tr("Traffic Graph") : ini.name();
 }
 
+QStringList GraphTypes::defaultsNames()
+{
+    QStringList list;
+
+    for (const GraphDefaults &d : IniGraph::defaultsList()) {
+        list.append(tr(d.name));
+    }
+
+    return list;
+}
+
 QStringList GraphTypes::graphTypeNames()
 {
     // Sync with GraphType

@@ -32,7 +32,7 @@ signals:
     void edited();
 
 public slots:
-    void resetToDefault();
+    void resetToDefaults(const GraphDefaults &d);
 
     void retranslateUi();
 
@@ -84,7 +84,7 @@ private:
     void setupGraphViewOptions();
     QLayout *setupGraphAxisLinesLayout();
     QCheckBox *createGraphAxisLine(GraphSide side);
-    void resetGraphAxisLines();
+    void resetGraphAxisLines(int lines);
     void setGraphAxisLine(GraphSide side, bool on);
     FontSelector *createGraphFont(GraphFontType type);
     void resetGraphFont(FontSelector *c, GraphFontType type);

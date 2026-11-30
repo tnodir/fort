@@ -47,52 +47,52 @@ GraphOptionsArea::GraphOptionsArea(const IniGraph &iniGraph, QWidget *parent) :
     setupUi();
 }
 
-void GraphOptionsArea::resetToDefault()
+void GraphOptionsArea::resetToDefaults(const GraphDefaults &d)
 {
-    m_cbGraphHideOnClose->setChecked(IniGraph::hideOnCloseDefault());
+    m_cbGraphHideOnClose->setChecked(d.hideOnClose);
 
-    m_cbGraphAlwaysOnTop->setChecked(IniGraph::alwaysOnTopDefault());
-    m_cbGraphFrameless->setChecked(IniGraph::framelessDefault());
-    m_cbGraphClickThrough->setChecked(IniGraph::clickThroughDefault());
-    m_cbGraphHideOnHover->setChecked(IniGraph::hideOnHoverDefault());
-    m_graphOpacity->spinBox()->setValue(IniGraph::opacityDefault());
-    m_graphHoverOpacity->spinBox()->setValue(IniGraph::hoverOpacityDefault());
-    m_graphBorderWidth->spinBox()->setValue(IniGraph::borderWidthDefault());
+    m_cbGraphAlwaysOnTop->setChecked(d.alwaysOnTop);
+    m_cbGraphFrameless->setChecked(d.frameless);
+    m_cbGraphClickThrough->setChecked(d.clickThrough);
+    m_cbGraphHideOnHover->setChecked(d.hideOnHover);
+    m_graphOpacity->spinBox()->setValue(d.opacity);
+    m_graphHoverOpacity->spinBox()->setValue(d.hoverOpacity);
+    m_graphBorderWidth->spinBox()->setValue(d.borderWidth);
 
-    m_cbGraphShowInTaskbar->setChecked(IniGraph::showInTaskbarDefault());
-    m_graphTaskbarWidth->spinBox()->setValue(IniGraph::taskbarWidthDefault());
+    m_cbGraphShowInTaskbar->setChecked(d.showInTaskbar);
+    m_graphTaskbarWidth->spinBox()->setValue(d.taskbarWidth);
 
-    m_cbGraphShowGraph->setChecked(IniGraph::showGraphDefault());
-    ControlUtil::activateComboBox(m_comboGraphType, IniGraph::graphTypeDefault());
-    m_cbGraphShowTotal->setChecked(IniGraph::showTotalDefault());
-    m_cbGraphShowIn->setChecked(IniGraph::showInDefault());
-    m_cbGraphShowOut->setChecked(IniGraph::showOutDefault());
-    m_graphBarWidth->spinBox()->setValue(IniGraph::barWidthDefault());
-    m_graphMaxSeconds->spinBox()->setValue(IniGraph::maxSecondsDefault());
-    m_graphFixedSpeed->spinBox()->setValue(IniGraph::fixedSpeedDefault());
-    m_cbGraphAnimation->setChecked(IniGraph::animationDefault());
-    resetGraphAxisLines();
-    m_cbGraphAxisTicks->setChecked(IniGraph::axisTicksDefault());
-    m_cbGraphGridLines->setChecked(IniGraph::gridLinesDefault());
-    m_cbGraphYAxisLabels->setChecked(IniGraph::yAxisLabelsDefault());
+    m_cbGraphShowGraph->setChecked(d.showGraph);
+    ControlUtil::activateComboBox(m_comboGraphType, d.graphType);
+    m_cbGraphShowTotal->setChecked(d.showTotal);
+    m_cbGraphShowIn->setChecked(d.showIn);
+    m_cbGraphShowOut->setChecked(d.showOut);
+    m_graphBarWidth->spinBox()->setValue(d.barWidth);
+    m_graphMaxSeconds->spinBox()->setValue(d.maxSeconds);
+    m_graphFixedSpeed->spinBox()->setValue(d.fixedSpeed);
+    m_cbGraphAnimation->setChecked(d.animation);
+    resetGraphAxisLines(d.axisLines);
+    m_cbGraphAxisTicks->setChecked(d.axisTicks);
+    m_cbGraphGridLines->setChecked(d.gridLines);
+    m_cbGraphYAxisLabels->setChecked(d.yAxisLabels);
     resetGraphFont(m_graphTickLabelFont, GraphFontTickLabel);
 
-    m_cbGraphShowSpeed->setChecked(IniGraph::showSpeedDefault());
+    m_cbGraphShowSpeed->setChecked(d.showSpeed);
     resetGraphFont(m_graphSpeedLabelFont, GraphFontSpeedLabel);
-    ControlUtil::activateComboBox(m_comboSpeedPosition, IniGraph::speedPositionDefault());
-    m_cbGraphSpeedInside->setChecked(IniGraph::speedInsideDefault());
-    m_cbGraphSpeedSwapped->setChecked(IniGraph::speedSwappedDefault());
-    ControlUtil::activateComboBox(m_comboTrafUnit, IniGraph::trafUnitDefault());
-    ControlUtil::activateComboBox(m_comboSpeedFixedUnit, IniGraph::speedFixedUnitDefault());
-    ControlUtil::activateComboBox(m_comboSpeedPrecision, IniGraph::speedPrecisionDefault());
+    ControlUtil::activateComboBox(m_comboSpeedPosition, d.speedPosition);
+    m_cbGraphSpeedInside->setChecked(d.speedInside);
+    m_cbGraphSpeedSwapped->setChecked(d.speedSwapped);
+    ControlUtil::activateComboBox(m_comboTrafUnit, d.trafUnit);
+    ControlUtil::activateComboBox(m_comboSpeedFixedUnit, d.speedFixedUnit);
+    ControlUtil::activateComboBox(m_comboSpeedPrecision, d.speedPrecision);
 
-    ControlUtil::activateComboBox(m_comboTheme, IniGraph::themeDefault());
+    ControlUtil::activateComboBox(m_comboTheme, d.theme);
 
     for (int i = 0; i < GraphColorCount; ++i) {
         const auto type = GraphColorType(i);
 
-        m_graphColors[i]->setColor(IniGraph::colorDefault(type, /*dark=*/false));
-        m_graphColors[i]->setDarkColor(IniGraph::colorDefault(type, /*dark=*/true));
+        m_graphColors[i]->setColor(d.colors[type][/*dark=*/false]);
+        m_graphColors[i]->setDarkColor(d.colors[type][/*dark=*/true]);
     }
 }
 
@@ -596,10 +596,8 @@ QCheckBox *GraphOptionsArea::createGraphAxisLine(GraphSide side)
     return c;
 }
 
-void GraphOptionsArea::resetGraphAxisLines()
+void GraphOptionsArea::resetGraphAxisLines(int lines)
 {
-    const int lines = IniGraph::axisLinesDefault();
-
     for (int i = 0; i < GraphSideCount; ++i) {
         const int mask = GraphTypes::axisLineMask(GraphSide(i));
         m_cbGraphAxisLines[i]->setChecked((lines & mask) != 0);

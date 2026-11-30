@@ -34,6 +34,7 @@ private:
     void setupUi(int graphId);
     QLayout *setupNameLayout();
     QLayout *setupButtons();
+    void setupDefaultsButton();
 
     void setEdited(bool edited = true);
 
@@ -45,7 +46,7 @@ private:
     QLabel *m_labelName = nullptr;
     LineEdit *m_editName = nullptr;
     GraphOptionsArea *m_graphOptions = nullptr;
-    QPushButton *m_btDefault = nullptr;
+    QPushButton *m_btDefaults = nullptr;
     QPushButton *m_btOk = nullptr;
     QPushButton *m_btApply = nullptr;
     QPushButton *m_btCancel = nullptr;

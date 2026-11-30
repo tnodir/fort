@@ -2,6 +2,7 @@
 
 #include <QFormLayout>
 #include <QLabel>
+#include <QMenu>
 #include <QPushButton>
 #include <QVBoxLayout>
 
@@ -50,7 +51,8 @@ void GraphEditDialog::retranslateUi()
 
     m_graphOptions->retranslateUi();
 
-    m_btDefault->setText(tr("Default"));
+    m_btDefaults->setText(tr("Defaults"));
+    ControlUtil::setActionTexts(m_btDefaults->menu()->actions(), GraphTypes::defaultsNames());
     m_btOk->setText(tr("OK"));
     m_btApply->setText(tr("Apply"));
     m_btApply->setShortcut(QKeySequence::Save); // setText() resets it by the text's mnemonic
@@ -74,7 +76,7 @@ void GraphEditDialog::setupUi(int graphId)
 
     connect(m_graphOptions, &GraphOptionsArea::edited, this, [&] { setEdited(); });
 
-    // Default/OK/Cancel
+    // Defaults/OK/Cancel
     auto buttonsLayout = setupButtons();
 
     auto layout = new QVBoxLayout();
@@ -123,9 +125,8 @@ QLayout *GraphEditDialog::setupNameLayout()
 
 QLayout *GraphEditDialog::setupButtons()
 {
-    // Default
-    m_btDefault = ControlUtil::createButton(QString(), [&] { m_graphOptions->resetToDefault(); });
-    m_btDefault->setObjectName("btDefault");
+    // Defaults
+    setupDefaultsButton();
 
     // OK
     m_btOk = ControlUtil::createButton(QString(), [&] {
@@ -151,12 +152,29 @@ QLayout *GraphEditDialog::setupButtons()
     connect(m_btCancel, &QAbstractButton::clicked, this, &QWidget::close);
 
     auto layout = new QHBoxLayout();
-    layout->addWidget(m_btDefault);
+    layout->addWidget(m_btDefaults);
     layout->addWidget(m_btOk, 1, Qt::AlignRight);
     layout->addWidget(m_btApply);
     layout->addWidget(m_btCancel);
 
     return layout;
+}
+
+void GraphEditDialog::setupDefaultsButton()
+{
+    auto menu = ControlUtil::createMenu(this);
+
+    for (int i = 0; i < GraphDefaultsCount; ++i) {
+        auto a = menu->addAction(QString());
+
+        connect(a, &QAction::triggered, this, [this, i] {
+            m_graphOptions->resetToDefaults(IniGraph::defaults(GraphDefaultsType(i)));
+        });
+    }
+
+    m_btDefaults = ControlUtil::createButton(QString());
+    m_btDefaults->setObjectName("btDefaults");
+    m_btDefaults->setMenu(menu);
 }
 
 void GraphEditDialog::setEdited(bool edited)

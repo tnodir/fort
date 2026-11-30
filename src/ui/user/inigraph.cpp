@@ -4,27 +4,21 @@
 
 namespace {
 
-struct GraphColorInfo
-{
-    const char *keys[2]; // light, dark
-    QColor colors[2];
+// Sync with GraphColorType: light, dark
+inline constexpr const char *graphColorKeys[][2] = {
+    { "color", "darkColor" },
+    { "borderColor", "darkBorderColor" },
+    { "colorIn", "darkColorIn" },
+    { "colorOut", "darkColorOut" },
+    { "totalColor", "darkTotalColor" },
+    { "axisColor", "darkAxisColor" },
+    { "tickLabelColor", "darkTickLabelColor" },
+    { "labelColor", "darkLabelColor" },
+    { "gridColor", "darkGridColor" },
 };
 
-// Sync with GraphColorType
-inline constexpr GraphColorInfo graphColorInfos[] = {
-    { { "color", "darkColor" }, { QColor(255, 255, 255), QColor(56, 56, 56) } },
-    { { "borderColor", "darkBorderColor" }, { QColor(108, 108, 108), QColor(141, 141, 141) } },
-    { { "colorIn", "darkColorIn" }, { QColor(52, 196, 84), QColor(52, 196, 84) } },
-    { { "colorOut", "darkColorOut" }, { QColor(235, 71, 63), QColor(235, 71, 63) } },
-    { { "totalColor", "darkTotalColor" }, { QColor(245, 184, 0), QColor(245, 184, 0) } },
-    { { "axisColor", "darkAxisColor" }, { QColor(108, 108, 108), QColor(141, 141, 141) } },
-    { { "tickLabelColor", "darkTickLabelColor" }, { QColor(0, 0, 0), QColor(248, 248, 248) } },
-    { { "labelColor", "darkLabelColor" }, { QColor(33, 33, 33), QColor(248, 248, 248) } },
-    { { "gridColor", "darkGridColor" }, { QColor(141, 141, 141), QColor(108, 108, 108) } },
-};
-
-static_assert(std::size(graphColorInfos) == GraphColorCount,
-        "Missing a GraphColorType in graphColorInfos[]");
+static_assert(std::size(graphColorKeys) == GraphColorCount,
+        "Missing a GraphColorType in graphColorKeys[]");
 
 struct GraphFontInfo
 {
@@ -41,6 +35,25 @@ inline constexpr GraphFontInfo graphFontInfos[] = {
 static_assert(
         std::size(graphFontInfos) == GraphFontCount, "Missing a GraphFontType in graphFontInfos[]");
 
+GraphDefaults taskbarDefaults()
+{
+    GraphDefaults d;
+    d.yAxisLabels = false;
+    d.showSpeed = true;
+    d.showInTaskbar = true;
+    d.speedInside = false;
+    d.axisLines = 0;
+    d.speedPosition = GraphSideLeft;
+    d.graphType = GraphTypeLine;
+    d.name = QT_TRANSLATE_NOOP("GraphTypes", "Taskbar");
+
+    for (QColor &color : d.colors[GraphColorBg]) {
+        color = Qt::transparent;
+    }
+
+    return d;
+}
+
 }
 
 IniGraph::IniGraph(MapSettings &ini, int graphId) :
@@ -55,6 +68,62 @@ QString IniGraph::groupName(int graphId)
     return (graphId == 0) ? name : name + QString::number(graphId);
 }
 
+const std::array<GraphDefaults, GraphDefaultsCount> &IniGraph::defaultsList()
+{
+    static const auto list = std::to_array<GraphDefaults>({
+            GraphDefaults(),
+            taskbarDefaults(),
+    });
+
+    static_assert(std::tuple_size_v<decltype(list)> == GraphDefaultsCount,
+            "Missing a GraphDefaultsType in defaultsList()");
+
+    return list;
+}
+
+void IniGraph::setDefaults(const GraphDefaults &d)
+{
+    setHideOnClose(d.hideOnClose);
+    setAlwaysOnTop(d.alwaysOnTop);
+    setFrameless(d.frameless);
+    setClickThrough(d.clickThrough);
+    setHideOnHover(d.hideOnHover);
+    setYAxisLabels(d.yAxisLabels);
+    setShowSpeed(d.showSpeed);
+    setAnimation(d.animation);
+    setAxisTicks(d.axisTicks);
+    setGridLines(d.gridLines);
+    setShowInTaskbar(d.showInTaskbar);
+    setSpeedInside(d.speedInside);
+    setSpeedSwapped(d.speedSwapped);
+    setShowGraph(d.showGraph);
+    setShowTotal(d.showTotal);
+    setShowIn(d.showIn);
+    setShowOut(d.showOut);
+
+    setTheme(d.theme);
+    setSpeedPosition(d.speedPosition);
+    setGraphType(d.graphType);
+
+    setAxisLines(d.axisLines);
+    setOpacity(d.opacity);
+    setHoverOpacity(d.hoverOpacity);
+    setBorderWidth(d.borderWidth);
+    setTaskbarWidth(d.taskbarWidth);
+    setMaxSeconds(d.maxSeconds);
+    setFixedSpeed(d.fixedSpeed);
+    setTrafUnit(d.trafUnit);
+    setSpeedFixedUnit(d.speedFixedUnit);
+    setSpeedPrecision(d.speedPrecision);
+    setBarWidth(d.barWidth);
+
+    for (int type = 0; type < GraphColorCount; ++type) {
+        for (const bool dark : { false, true }) {
+            setColor(GraphColorType(type), dark, d.colors[type][dark]);
+        }
+    }
+}
+
 void IniGraph::remove()
 {
     m_ini.removeGroup(m_group);
@@ -62,17 +131,12 @@ void IniGraph::remove()
 
 const char *IniGraph::colorKey(GraphColorType type, bool dark)
 {
-    return graphColorInfos[type].keys[dark];
-}
-
-QColor IniGraph::colorDefault(GraphColorType type, bool dark)
-{
-    return graphColorInfos[type].colors[dark];
+    return graphColorKeys[type][dark];
 }
 
 QColor IniGraph::color(GraphColorType type, bool dark) const
 {
-    return valueColor(colorKey(type, dark), colorDefault(type, dark));
+    return valueColor(colorKey(type, dark), defaults().colors[type][dark]);
 }
 
 void IniGraph::setColor(GraphColorType type, bool dark, const QColor &v)

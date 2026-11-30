@@ -143,17 +143,11 @@ void IniUser::saveDefaultIni()
 void IniUser::addDefaultTaskbarGraph()
 {
     const int graphId = newGraphWindowId();
+    const GraphDefaults &d = IniGraph::defaults(GraphDefaultsTaskbar);
 
     IniGraph ini(*this, graphId);
-    ini.setName("Taskbar");
-    ini.setShowInTaskbar(true);
-    ini.setGraphType(GraphTypeLine);
-    ini.setYAxisLabels(false);
-    ini.setShowSpeed(true);
-    ini.setSpeedPosition(GraphSideLeft);
-    ini.setSpeedInside(false);
-    ini.setColor(GraphColorBg, /*dark=*/false, Qt::transparent);
-    ini.setColor(GraphColorBg, /*dark=*/true, Qt::transparent);
+    ini.setDefaults(d);
+    ini.setName(d.name);
 
     addGraphWindowId(graphId);
 }

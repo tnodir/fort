@@ -37,6 +37,13 @@ enum GraphSide : qint8 {
     GraphSideCount
 };
 
+// The default options of a graph: IniGraph::defaultsList()
+enum GraphDefaultsType : qint8 {
+    GraphDefaultsWindow = 0,
+    GraphDefaultsTaskbar,
+    GraphDefaultsCount
+};
+
 // The colors of a graph: the light or the dark ones
 enum GraphTheme : qint8 {
     GraphThemeSystem = 0,
@@ -55,6 +62,8 @@ public:
     }
 
     static QString graphName(const IniGraph &ini);
+
+    static QStringList defaultsNames();
 
     static QStringList graphTypeNames();
 
