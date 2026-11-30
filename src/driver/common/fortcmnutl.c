@@ -8,6 +8,27 @@ FORT_API int fort_bit_scan_forward(ULONG mask)
     return _BitScanForward(&index, mask) ? index : -1;
 }
 
+FORT_API int fort_value_floor_index(const void *arr, UINT64 value, UINT32 count, UCHAR value_size)
+{
+    int low = 0;
+    int high = count - 1;
+
+    while (low <= high) {
+        const int mid = (low + high) / 2;
+        const UINT64 mid_value = fort_value_at(arr, mid, value_size);
+
+        if (value < mid_value) {
+            high = mid - 1;
+        } else if (value > mid_value) {
+            low = mid + 1;
+        } else {
+            return mid;
+        }
+    }
+
+    return high;
+}
+
 FORT_API int fort_mem_cmp(const void *p1, const void *p2, UINT32 len)
 {
     const size_t n = RtlCompareMemory(p1, p2, len);

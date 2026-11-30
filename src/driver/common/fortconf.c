@@ -28,54 +28,19 @@ static_assert(sizeof(FORT_CONF_GROUPS) == 3 * sizeof(UINT32) + FORT_CONF_GROUP_M
 static_assert(
         sizeof(FORT_CONF_CONN_ACTIONS) == sizeof(UINT16), "FORT_CONF_CONN_ACTIONS size mismatch");
 
-/* The value of the UINT8, UINT16 or UINT32 array by its size */
-inline static UINT32 fort_conf_value_at(const void *arr, int index, UCHAR value_size)
-{
-    switch (value_size) {
-    case sizeof(UINT8):
-        return ((const UINT8 *) arr)[index];
-    case sizeof(UINT16):
-        return ((const UINT16 *) arr)[index];
-    default:
-        return ((const UINT32 *) arr)[index];
-    }
-}
-
-/* The index of the sorted array's greatest value not greater than the value, -1 if none */
-static int fort_conf_value_floor_index(
-        const void *arr, UINT32 value, UINT32 count, UCHAR value_size)
-{
-    int low = 0;
-    int high = count - 1;
-
-    while (low <= high) {
-        const int mid = (low + high) / 2;
-        const UINT32 mid_value = fort_conf_value_at(arr, mid, value_size);
-
-        if (value < mid_value)
-            high = mid - 1;
-        else if (value > mid_value)
-            low = mid + 1;
-        else
-            return mid;
-    }
-
-    return high;
-}
-
 static BOOL fort_conf_value_inarr(const void *arr, UINT32 value, UINT32 count, UCHAR value_size)
 {
-    const int index = fort_conf_value_floor_index(arr, value, count, value_size);
+    const int index = fort_value_floor_index(arr, value, count, value_size);
 
-    return index >= 0 && fort_conf_value_at(arr, index, value_size) == value;
+    return index >= 0 && fort_value_at(arr, index, value_size) == value;
 }
 
 /* The ranges' "from" values are followed by their "to" values */
 static BOOL fort_conf_value_inrange(const void *range, UINT32 value, UINT32 count, UCHAR value_size)
 {
-    const int index = fort_conf_value_floor_index(range, value, count, value_size);
+    const int index = fort_value_floor_index(range, value, count, value_size);
 
-    return index >= 0 && value <= fort_conf_value_at(range, count + index, value_size);
+    return index >= 0 && value <= fort_value_at(range, count + index, value_size);
 }
 
 static BOOL fort_conf_ip6_find(
