@@ -8,9 +8,11 @@
 
 #include <form/controls/controlutil.h>
 #include <form/controls/lineedit.h>
+#include <form/dialog/dialogsizekeeper.h>
 #include <fortglobal.h>
 #include <manager/windowmanager.h>
 #include <user/inigraph.h>
+#include <user/iniuser.h>
 #include <user/usersettings.h>
 #include <util/guiutil.h>
 
@@ -105,6 +107,7 @@ void GraphEditDialog::setupUi(int graphId)
 
     // Size
     this->resize(800, 660);
+    new DialogSizeKeeper(this, IniUser::graphEditDialogGroup());
 }
 
 QLayout *GraphEditDialog::setupNameLayout()

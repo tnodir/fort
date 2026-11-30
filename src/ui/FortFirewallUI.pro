@@ -142,6 +142,7 @@ SOURCES += \
     form/controls/treeitemdelegate.cpp \
     form/controls/treeview.cpp \
     form/controls/windowmenubutton.cpp \
+    form/dialog/dialogsizekeeper.cpp \
     form/dialog/dialogutil.cpp \
     form/dialog/passworddialog.cpp \
     form/dialog/splashscreen.cpp \
@@ -538,6 +539,7 @@ HEADERS += \
     form/controls/treeitemdelegate.h \
     form/controls/treeview.h \
     form/controls/windowmenubutton.h \
+    form/dialog/dialogsizekeeper.h \
     form/dialog/dialogutil.h \
     form/dialog/passworddialog.h \
     form/dialog/splashscreen.h \

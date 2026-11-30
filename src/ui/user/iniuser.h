@@ -158,6 +158,7 @@ public:
     static QString installationWindowGroup() { return "installationWindow"; }
 
     static QString progWindowGroup() { return "progWindow"; }
+    static QString progEditDialogGroup() { return "progEditDialog"; }
 
     bool progAppsSortDesc() const { return valueBool("progWindow/appsSortDesc"); }
     void setProgSortDesc(bool v) { setValue("progWindow/appsSortDesc", v); }
@@ -196,6 +197,10 @@ public:
 
     bool windowMaximized(const QString &group) const { return valueBool(group + "/maximized"); }
     void setWindowMaximized(const QString &group, bool on) { setValue(group + "/maximized", on); }
+
+    // A dialog's size by its group
+    QSize dialogSize(const QString &group) const { return value(group + "/size").toSize(); }
+    void setDialogSize(const QString &group, const QSize &v) { setValue(group + "/size", v); }
 
     // The Activity window is docked by default
     bool windowDocked(const QString &group) const
@@ -262,6 +267,8 @@ public:
     void setOptWindowAddrSplit(const QByteArray &v) { setValue("optWindow/addrSplit", v); }
 
     static QString ruleWindowGroup() { return "ruleWindow"; }
+    static QString ruleEditDialogGroup() { return "ruleEditDialog"; }
+    static QString filterEditDialogGroup() { return "filterEditDialog"; }
 
     int rulesHeaderVersion() const { return valueInt("ruleWindow/rulesHeaderVersion"); }
     void setRulesHeaderVersion(int v) { setValue("ruleWindow/rulesHeaderVersion", v); }
@@ -273,6 +280,7 @@ public:
     void setRulesExpanded(int v) { setValue("ruleWindow/rulesExpanded", v); }
 
     static QString groupWindowGroup() { return "groupWindow"; }
+    static QString groupEditDialogGroup() { return "groupEditDialog"; }
 
     int groupsHeaderVersion() const { return valueInt("groupWindow/groupsHeaderVersion"); }
     void setGroupsHeaderVersion(int v) { setValue("groupWindow/groupsHeaderVersion", v); }
@@ -281,6 +289,7 @@ public:
     void setGroupsHeader(const QByteArray &v) { setValue("groupWindow/groupsHeader", v); }
 
     static QString speedLimitWindowGroup() { return "speedLimitWindow"; }
+    static QString speedLimitEditDialogGroup() { return "speedLimitEditDialog"; }
 
     int speedLimitsHeaderVersion() const
     {
@@ -301,6 +310,7 @@ public:
     }
 
     static QString timePeriodWindowGroup() { return "timePeriodWindow"; }
+    static QString timePeriodEditDialogGroup() { return "timePeriodEditDialog"; }
 
     int timePeriodsHeaderVersion() const
     {
@@ -329,6 +339,7 @@ public:
     void setServicesHeader(const QByteArray &v) { setValue("serviceWindow/servicesHeader", v); }
 
     static QString zoneWindowGroup() { return "zoneWindow"; }
+    static QString zoneEditDialogGroup() { return "zoneEditDialog"; }
 
     int zonesHeaderVersion() const { return valueInt("zoneWindow/zonesHeaderVersion"); }
     void setZonesHeaderVersion(int v) { setValue("zoneWindow/zonesHeaderVersion", v); }
@@ -339,6 +350,7 @@ public:
     static QString filterSimWindowGroup() { return "filterSimWindow"; }
 
     static QString graphsWindowGroup() { return "graphsWindow"; }
+    static QString graphEditDialogGroup() { return "graphEditDialog"; }
 
     // The graphs' ids: the main graph's one (0) is always present
     QVector<int> graphWindowIds() const;

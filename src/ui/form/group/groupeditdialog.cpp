@@ -12,9 +12,11 @@
 #include <form/controls/plaintextedit.h>
 #include <form/controls/selector/ruleselector.h>
 #include <form/controls/selector/timeperiodselector.h>
+#include <form/dialog/dialogsizekeeper.h>
 #include <fortglobal.h>
 #include <manager/windowmanager.h>
 #include <model/grouplistmodel.h>
+#include <user/iniuser.h>
 #include <util/guiutil.h>
 
 #include "groupscontroller.h"
@@ -107,6 +109,7 @@ void GroupEditDialog::setupUi()
 
     // Size
     this->setMinimumWidth(500);
+    new DialogSizeKeeper(this, IniUser::groupEditDialogGroup());
 }
 
 QLayout *GroupEditDialog::setupMainLayout()

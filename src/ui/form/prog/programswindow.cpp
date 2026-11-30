@@ -23,6 +23,7 @@
 #include <form/controls/pushbutton.h>
 #include <form/controls/selector/groupsselector.h>
 #include <form/controls/tableview.h>
+#include <form/dialog/dialogsizekeeper.h>
 #include <fortglobal.h>
 #include <fortsettings.h>
 #include <manager/windowmanager.h>
@@ -882,6 +883,8 @@ void ProgramsWindow::openAppEditDialog(const OpenAppEditDialogArgs &a)
 
         a.dialog->setExcludeFromCapture(
                 a.parentForm ? a.parentForm->excludeFromCapture() : iniUser().excludeFromCapture());
+
+        new DialogSizeKeeper(a.dialog, IniUser::progEditDialogGroup(), Qt::Horizontal);
     }
 
     a.dialog->initialize(a.app, a.appIdList);

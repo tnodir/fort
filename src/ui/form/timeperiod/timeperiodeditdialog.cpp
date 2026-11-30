@@ -10,7 +10,9 @@
 #include <form/controls/controlutil.h>
 #include <form/controls/lineedit.h>
 #include <form/controls/plaintextedit.h>
+#include <form/dialog/dialogsizekeeper.h>
 #include <manager/windowmanager.h>
+#include <user/iniuser.h>
 #include <util/guiutil.h>
 
 #include "timeperiodintervaledit.h"
@@ -110,6 +112,7 @@ void TimePeriodEditDialog::setupUi()
 
     // Size
     this->setMinimumSize(500, 400);
+    new DialogSizeKeeper(this, IniUser::timePeriodEditDialogGroup());
 }
 
 QLayout *TimePeriodEditDialog::setupMainLayout()

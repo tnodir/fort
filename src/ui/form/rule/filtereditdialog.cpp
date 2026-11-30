@@ -17,9 +17,11 @@
 #include <form/controls/lineedit.h>
 #include <form/controls/plaintextedit.h>
 #include <form/controls/selector/icmpselector.h>
+#include <form/dialog/dialogsizekeeper.h>
 #include <fortglobal.h>
 #include <manager/windowmanager.h>
 #include <model/connlistmodel.h>
+#include <user/iniuser.h>
 #include <util/conf/confbuffer.h>
 #include <util/conf/confutil.h>
 #include <util/conf/filterline.h>
@@ -286,6 +288,7 @@ void FilterEditDialog::setupUi()
 
     // Size
     this->setMinimumWidth(450);
+    new DialogSizeKeeper(this, IniUser::filterEditDialogGroup());
 }
 
 QLayout *FilterEditDialog::setupMainLayout()

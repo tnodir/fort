@@ -14,7 +14,9 @@
 #include <form/controls/plaintextedit.h>
 #include <form/controls/selector/timeperiodselector.h>
 #include <form/controls/spincombo.h>
+#include <form/dialog/dialogsizekeeper.h>
 #include <manager/windowmanager.h>
+#include <user/iniuser.h>
 #include <util/formatutil.h>
 #include <util/guiutil.h>
 #include <util/iconcache.h>
@@ -147,6 +149,7 @@ void SpeedLimitEditDialog::setupUi()
 
     // Size
     this->setMinimumWidth(500);
+    new DialogSizeKeeper(this, IniUser::speedLimitEditDialogGroup());
 }
 
 QLayout *SpeedLimitEditDialog::setupMainLayout()

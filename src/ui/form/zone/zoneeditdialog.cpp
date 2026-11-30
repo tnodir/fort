@@ -13,11 +13,13 @@
 #include <form/controls/controlutil.h>
 #include <form/controls/lineedit.h>
 #include <form/controls/plaintextedit.h>
+#include <form/dialog/dialogsizekeeper.h>
 #include <form/usage/usagesview.h>
 #include <fortglobal.h>
 #include <manager/windowmanager.h>
 #include <model/zonelistmodel.h>
 #include <model/zonesourcewrapper.h>
+#include <user/iniuser.h>
 #include <util/guiutil.h>
 
 #include "zonescontroller.h"
@@ -168,6 +170,7 @@ void ZoneEditDialog::setupUi()
 
     // Size
     this->setMinimumWidth(500);
+    new DialogSizeKeeper(this, IniUser::zoneEditDialogGroup());
 }
 
 QLayout *ZoneEditDialog::setupMainLayout()

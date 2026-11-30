@@ -19,11 +19,13 @@
 #include <form/controls/selector/terminatingruleselector.h>
 #include <form/controls/selector/timeperiodselector.h>
 #include <form/controls/selector/zonesselector.h>
+#include <form/dialog/dialogsizekeeper.h>
 #include <form/dialog/dialogutil.h>
 #include <form/usage/usagesview.h>
 #include <fortglobal.h>
 #include <manager/windowmanager.h>
 #include <model/rulesetmodel.h>
+#include <user/iniuser.h>
 #include <util/conf/confbuffer.h>
 #include <util/guiutil.h>
 #include <util/iconcache.h>
@@ -256,6 +258,7 @@ void RuleEditDialog::setupUi()
 
     // Size
     this->setMinimumWidth(400);
+    new DialogSizeKeeper(this, IniUser::ruleEditDialogGroup());
 }
 
 QLayout *RuleEditDialog::setupMainLayout()
