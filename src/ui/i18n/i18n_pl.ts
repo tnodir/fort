@@ -448,7 +448,7 @@ Upewnij się, że masz świeżą kopię zapasową.</translation>
     </message>
 </context>
 <context>
-    <name>ConnFilterButton</name>
+    <name>ConnFilterArea</name>
     <message>
         <source>Filters</source>
         <translation>Filtry</translation>

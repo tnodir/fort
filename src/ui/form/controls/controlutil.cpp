@@ -430,8 +430,11 @@ int ControlUtil::selectedActionIndex(QMenu *menu)
 
 void ControlUtil::selectMenuAction(QMenu *menu, int index)
 {
-    const auto a = menu->actions().at(index);
+    selectMenuAction(menu, menu->actions().at(index));
+}
 
+void ControlUtil::selectMenuAction(QMenu *menu, QAction *a)
+{
     menu->setDefaultAction(a);
 
     menu->setIcon(a->icon());
@@ -446,6 +449,19 @@ void ControlUtil::setSelectMenuTexts(QMenu *menu, const QString &title, const QS
 
     setActionTexts(menu->actions(), texts);
     updateMenuToolTip(menu);
+}
+
+QToolButton *ControlUtil::createMenuToolButton(QMenu *menu)
+{
+    auto c = new QToolButton();
+    setToolButtonFlat(c);
+
+    c->setDefaultAction(menu->menuAction());
+
+    // After setDefaultAction(), which sets the MenuButtonPopup mode
+    c->setPopupMode(QToolButton::InstantPopup);
+
+    return c;
 }
 
 namespace {

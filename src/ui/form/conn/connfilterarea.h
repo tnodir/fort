@@ -1,22 +1,23 @@
-#ifndef CONNFILTERBUTTON_H
-#define CONNFILTERBUTTON_H
+#ifndef CONNFILTERAREA_H
+#define CONNFILTERAREA_H
 
-#include <QList>
+#include <QWidget>
 
-#include <form/controls/pushbutton.h>
 #include <util/conf/connlistfilter.h>
 
 QT_FORWARD_DECLARE_CLASS(QCheckBox)
+QT_FORWARD_DECLARE_CLASS(QMenu)
+QT_FORWARD_DECLARE_CLASS(QPushButton)
 QT_FORWARD_DECLARE_CLASS(QToolButton)
 
 class LabelSpinCombo;
 
-class ConnFilterButton : public PushButton
+class ConnFilterArea : public QWidget
 {
     Q_OBJECT
 
 public:
-    explicit ConnFilterButton(QWidget *parent = nullptr);
+    explicit ConnFilterArea(QWidget *parent = nullptr);
 
     int connsLimit() const;
 
@@ -30,22 +31,29 @@ signals:
 
 private:
     void setupUi();
+    void setupFilterButton();
     void setupConnsLimit();
     void setupCheckBoxes();
     void setupClearFilter();
+    void setupFlagMenus();
+
+    QMenu *createFlagMenu(const QStringList &iconPaths);
 
     void onFilterEdited();
     void clearFilter();
 
-    void updateIcon();
+    void updateFilterIcon();
 
 private:
     ConnListFilter m_filter;
 
+    QPushButton *m_btFilter = nullptr;
     LabelSpinCombo *m_lscConnsLimit = nullptr;
+    QCheckBox *m_cbAlerted = nullptr;
+    QCheckBox *m_cbTerminated = nullptr;
     QToolButton *m_btClearFilter = nullptr;
-
-    QList<QCheckBox *> m_cbFilters; // by the filter flags' bits
+    QMenu *m_actionMenu = nullptr;
+    QMenu *m_directionMenu = nullptr;
 };
 
-#endif // CONNFILTERBUTTON_H
+#endif // CONNFILTERAREA_H

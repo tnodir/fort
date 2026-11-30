@@ -108,7 +108,9 @@ public:
     // "<title>: <action's tool tip>"
     static int selectedActionIndex(QMenu *menu);
     static void selectMenuAction(QMenu *menu, int index);
+    static void selectMenuAction(QMenu *menu, QAction *a);
     static void setSelectMenuTexts(QMenu *menu, const QString &title, const QStringList &texts);
+    static QToolButton *createMenuToolButton(QMenu *menu);
 
     // The header's context menu: the columns' visibility and the last section's stretch
     static void showHeaderMenu(QHeaderView *header, const QPoint &pos,

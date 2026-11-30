@@ -448,7 +448,7 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
     </message>
 </context>
 <context>
-    <name>ConnFilterButton</name>
+    <name>ConnFilterArea</name>
     <message>
         <source>Filters</source>
         <translation>Bộ lọc</translation>

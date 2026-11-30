@@ -448,7 +448,7 @@ Stellen Sie sicher, dass Sie eine neue Sicherung haben.</translation>
     </message>
 </context>
 <context>
-    <name>ConnFilterButton</name>
+    <name>ConnFilterArea</name>
     <message>
         <source>Filters</source>
         <translation>Filter</translation>

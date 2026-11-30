@@ -31,7 +31,7 @@
 #include <util/window/widgetwindowstatewatcher.h>
 
 #include "connectionscontroller.h"
-#include "connfilterbutton.h"
+#include "connfilterarea.h"
 
 using namespace Fort;
 
@@ -148,7 +148,7 @@ void ConnectionsWindow::hideClearAll()
 
 void ConnectionsWindow::hideFilter()
 {
-    m_btFilter->hide();
+    m_filterArea->hide();
 }
 
 void ConnectionsWindow::hideAutoScroll()
@@ -226,7 +226,7 @@ void ConnectionsWindow::retranslateUi()
     m_btClearAll->setText(tr("Clear All"));
 
     m_editSearch->setPlaceholderText(tr("Search") + " /");
-    m_btFilter->retranslateUi();
+    m_filterArea->retranslateUi();
 
     m_btListOptions->setToolTip(tr("List Options"));
     m_cbAutoScroll->setText(tr("Auto scroll"));
@@ -356,7 +356,7 @@ QLayout *ConnectionsWindow::setupHeader()
     layout->addWidget(m_btClearAll);
     layout->addWidget(clearAllSeparator);
     layout->addWidget(m_editSearch);
-    layout->addWidget(m_btFilter);
+    layout->addWidget(m_filterArea);
     layout->addStretch();
     layout->addWidget(m_btListOptions);
     layout->addWidget(m_logConnIcons);
@@ -417,13 +417,13 @@ void ConnectionsWindow::setupEditSearch()
 
 void ConnectionsWindow::setupFilter()
 {
-    m_btFilter = new ConnFilterButton();
-    m_btFilter->setObjectName("btFilter");
+    m_filterArea = new ConnFilterArea();
+    m_filterArea->setObjectName("filterArea");
 
-    connect(m_btFilter, &ConnFilterButton::connsLimitChanged, this,
-            [&] { connListModel()->setConnsLimit(m_btFilter->connsLimit()); });
-    connect(m_btFilter, &ConnFilterButton::filterChanged, this,
-            [&] { connListModel()->setConnFilter(m_btFilter->filter()); });
+    connect(m_filterArea, &ConnFilterArea::connsLimitChanged, this,
+            [&] { connListModel()->setConnsLimit(m_filterArea->connsLimit()); });
+    connect(m_filterArea, &ConnFilterArea::filterChanged, this,
+            [&] { connListModel()->setConnFilter(m_filterArea->filter()); });
 }
 
 void ConnectionsWindow::setupListOptions()

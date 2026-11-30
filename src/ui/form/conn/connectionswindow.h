@@ -10,7 +10,7 @@
 QT_FORWARD_DECLARE_CLASS(QHBoxLayout)
 
 class AppInfoRow;
-class ConnFilterButton;
+class ConnFilterArea;
 class ConnSearchModel;
 class ConnectionsController;
 class HeaderButtons;
@@ -133,7 +133,7 @@ private:
     QAction *m_actFind = nullptr;
     QToolButton *m_btClearAll = nullptr;
     QLineEdit *m_editSearch = nullptr;
-    ConnFilterButton *m_btFilter = nullptr;
+    ConnFilterArea *m_filterArea = nullptr;
     QPushButton *m_btListOptions = nullptr;
     QCheckBox *m_cbAutoScroll = nullptr;
     QWidget *m_logConnIcons = nullptr;

@@ -448,7 +448,7 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
     </message>
 </context>
 <context>
-    <name>ConnFilterButton</name>
+    <name>ConnFilterArea</name>
     <message>
         <source>Filters</source>
         <translation>Filtre</translation>

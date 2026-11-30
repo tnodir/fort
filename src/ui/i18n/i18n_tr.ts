@@ -448,7 +448,7 @@ Yeni bir yedeğin olduğundan emin ol.</translation>
     </message>
 </context>
 <context>
-    <name>ConnFilterButton</name>
+    <name>ConnFilterArea</name>
     <message>
         <source>Filters</source>
         <translation>Filtreler</translation>

@@ -90,7 +90,7 @@ SOURCES += \
     form/activity/activitywindow.cpp \
     form/conn/connectionscontroller.cpp \
     form/conn/connectionswindow.cpp \
-    form/conn/connfilterbutton.cpp \
+    form/conn/connfilterarea.cpp \
     form/controls/actioncheckbox.cpp \
     form/controls/appinforow.cpp \
     form/controls/applinks.cpp \
@@ -486,7 +486,7 @@ HEADERS += \
     form/activity/activitywindow.h \
     form/conn/connectionscontroller.h \
     form/conn/connectionswindow.h \
-    form/conn/connfilterbutton.h \
+    form/conn/connfilterarea.h \
     form/controls/actioncheckbox.h \
     form/controls/appinforow.h \
     form/controls/applinks.h \

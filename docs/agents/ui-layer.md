@@ -20,6 +20,6 @@ The Options window keeps a working copy of the conf, and only three of its optio
 
 ## Connections window
 
-`ConnectionsWindow` shows `ConnListModel`'s rows by conn_id; any filter (`ConnFilterButton`'s `ConnListFilter` flags), a search or a sort other than by Time makes `ConnSearchModel` load the last `searchConnsMax` (5000) connections into memory and show them filtered and ordered by `m_sortedIndexes`. The "Last connections" N only limits how many are shown (the last N of those matching); the filters, N and the sort aren't saved. The Allowed/Blocked logging buttons save `logAllowedConn`/`logBlockedConn` by `ConfManager::saveFlags()`; in `AppConnsWindow` they are indicators only.
+`ConnectionsWindow` shows `ConnListModel`'s rows by conn_id; any filter (`ConnFilterArea`'s `ConnListFilter` flags), a search or a sort other than by Time makes `ConnSearchModel` load the last `searchConnsMax` (5000) connections into memory and show them filtered and ordered by `m_sortedIndexes`. The "Last connections" N only limits how many are shown (the last N of those matching); the filters, N and the sort aren't saved. The Allowed/Blocked logging buttons save `logAllowedConn`/`logBlockedConn` by `ConfManager::saveFlags()`; in `AppConnsWindow` they are indicators only.
 
 The Main window: `main-window.md`; the Activity window: `activity.md`; the traffic graphs: `traffic-graph.md`.
