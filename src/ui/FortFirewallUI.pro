@@ -361,6 +361,7 @@ SOURCES += \
     util/model/tablesqlmodel.cpp \
     util/net/actionrange.cpp \
     util/net/arearange.cpp \
+    util/net/countrytablebuilder.cpp \
     util/net/dirrange.cpp \
     util/net/hostmatcher.cpp \
     util/net/hostpattern.cpp \
@@ -786,6 +787,7 @@ HEADERS += \
     util/model/tablesqlmodel.h \
     util/net/actionrange.h \
     util/net/arearange.h \
+    util/net/countrytablebuilder.h \
     util/net/dirrange.h \
     util/net/hostmatcher.h \
     util/net/hostpattern.h \
