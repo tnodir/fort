@@ -7,7 +7,7 @@ namespace {
 
 const QLoggingCategory LC("util.net.downloader");
 
-inline constexpr int DownloadTimeout = 60 * 1000; // 1 minute
+inline constexpr int DownloadIdleTimeout = 60 * 1000; // 1 minute
 inline constexpr int DownloadMaxSize = 32 * 1024 * 1024;
 
 }
@@ -15,10 +15,10 @@ inline constexpr int DownloadMaxSize = 32 * 1024 * 1024;
 NetDownloader::NetDownloader(QObject *parent) :
     QObject(parent), m_manager(new QNetworkAccessManager(this))
 {
-    m_downloadTimer.setInterval(DownloadTimeout);
+    m_idleTimer.setInterval(DownloadIdleTimeout);
 
-    connect(&m_downloadTimer, &QTimer::timeout, this, [&] {
-        qCDebug(LC) << "Error: Download timed out";
+    connect(&m_idleTimer, &QTimer::timeout, this, [&] {
+        qCDebug(LC) << "Error: Download idle timed out";
 
         finish();
     });
@@ -48,7 +48,7 @@ void NetDownloader::start()
 
     m_buffer.clear();
 
-    m_downloadTimer.start();
+    m_idleTimer.start();
 
     QNetworkRequest request(url());
 
@@ -73,7 +73,7 @@ void NetDownloader::finish(bool success)
     setStarted(false);
     setAborted(true);
 
-    m_downloadTimer.stop();
+    m_idleTimer.stop();
 
     if (m_reply) {
         m_reply->abort();
@@ -88,7 +88,12 @@ void NetDownloader::finish(bool success)
 
 void NetDownloader::onDownloadProgress(qint64 bytesReceived, qint64 /*bytesTotal*/)
 {
-    if (m_aborted || bytesReceived == 0)
+    if (m_aborted)
+        return;
+
+    m_idleTimer.start();
+
+    if (bytesReceived == 0)
         return;
 
     const QByteArray data = m_reply->read(DownloadMaxSize - m_buffer.size());

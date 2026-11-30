@@ -56,7 +56,7 @@ private:
 
     QByteArray m_buffer;
 
-    QTimer m_downloadTimer;
+    QTimer m_idleTimer;
 
     QNetworkAccessManager *m_manager = nullptr;
     QNetworkReply *m_reply = nullptr;
