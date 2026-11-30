@@ -174,6 +174,7 @@ enum FORT_RULE_FILTER_TYPE {
     FORT_RULE_FILTER_TYPE_PROFILE,
     FORT_RULE_FILTER_TYPE_ACTION,
     FORT_RULE_FILTER_TYPE_OPTION,
+    FORT_RULE_FILTER_TYPE_COUNTRY,
     // Complex types
     FORT_RULE_FILTER_TYPE_PORT_TCP,
     FORT_RULE_FILTER_TYPE_PORT_UDP,
@@ -237,6 +238,15 @@ typedef struct fort_conf_rule_filter_host
 } FORT_CONF_RULE_FILTER_HOST, *PFORT_CONF_RULE_FILTER_HOST;
 
 typedef const FORT_CONF_RULE_FILTER_HOST *PCFORT_CONF_RULE_FILTER_HOST;
+
+typedef struct fort_conf_rule_filter_country
+{
+    UINT16 country_n;
+
+    UINT16 codes[1]; /* sorted FORT_COUNTRY_CODE()s */
+} FORT_CONF_RULE_FILTER_COUNTRY, *PFORT_CONF_RULE_FILTER_COUNTRY;
+
+typedef const FORT_CONF_RULE_FILTER_COUNTRY *PCFORT_CONF_RULE_FILTER_COUNTRY;
 
 typedef struct fort_conf_rule
 {
@@ -726,6 +736,11 @@ typedef struct fort_conf_zones_conn_filtered_opt
 
 #define FORT_CONF_RULE_FILTER_HOST_SIZE(name_n)                                                    \
     (FORT_CONF_RULE_FILTER_HOST_OFF + FORT_CONF_HOST_NAME_IDS_SIZE(name_n))
+
+#define FORT_CONF_RULE_FILTER_COUNTRY_OFF offsetof(FORT_CONF_RULE_FILTER_COUNTRY, codes)
+
+#define FORT_CONF_RULE_FILTER_COUNTRY_SIZE(country_n)                                              \
+    (FORT_CONF_RULE_FILTER_COUNTRY_OFF + (country_n) * sizeof(UINT16))
 
 #define FORT_CONF_HOST_IPS_SIZE(name_n, ip4_n, ip6_n)                                              \
     (FORT_CONF_HOST_IPS_DATA_OFF + FORT_CONF_HOST_NAME_IDS_SIZE(name_n)                            \

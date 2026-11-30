@@ -4,6 +4,7 @@
 
 #include "actionrange.h"
 #include "arearange.h"
+#include "countryrange.h"
 #include "dirrange.h"
 #include "hostrange.h"
 #include "iprange.h"
@@ -28,6 +29,7 @@ enum RangeType : qint8 {
     RangeTypeAction,
     RangeTypeOption,
     RangeTypeHost,
+    RangeTypeCountry,
 };
 
 // Sync with FORT_RULE_FILTER_TYPE enum
@@ -45,6 +47,7 @@ RangeType g_filterRangeTypes[] = {
     RangeTypeProfile, // FORT_RULE_FILTER_TYPE_PROFILE,
     RangeTypeAction, // FORT_RULE_FILTER_TYPE_ACTION,
     RangeTypeOption, // FORT_RULE_FILTER_TYPE_OPTION,
+    RangeTypeCountry, // FORT_RULE_FILTER_TYPE_COUNTRY,
     // Complex types
     RangeTypePort, // FORT_RULE_FILTER_TYPE_PORT_TCP,
     RangeTypePort, // FORT_RULE_FILTER_TYPE_PORT_UDP,
@@ -70,6 +73,7 @@ static const createRange_func createRange_funcList[] = {
     &createRange<ActionRange>, // RangeTypeAction
     &createRange<OptionRange>, // RangeTypeOption
     &createRange<HostRange>, // RangeTypeHost
+    &createRange<CountryRange>, // RangeTypeCountry
 };
 
 }

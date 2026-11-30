@@ -11,6 +11,7 @@
 
 class ActionRange;
 class AreaRange;
+class CountryRange;
 class DirRange;
 class FirewallConf;
 class HostRange;
@@ -74,6 +75,7 @@ public:
     void writeActionRange(const ActionRange &actionRange);
     void writeOptionRange(const OptionRange &optionRange);
     void writeHostRange(const HostRange &hostRange);
+    void writeCountryRange(const CountryRange &countryRange);
 
     void writeApps(const appdata_map_t &appsMap, bool useHeader = false);
 

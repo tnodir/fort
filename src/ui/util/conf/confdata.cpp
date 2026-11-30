@@ -4,6 +4,7 @@
 #include <qtcompat.h>
 #include <util/net/actionrange.h>
 #include <util/net/arearange.h>
+#include <util/net/countryrange.h>
 #include <util/net/dirrange.h>
 #include <util/net/hostrange.h>
 #include <util/net/iprange.h>
@@ -256,6 +257,19 @@ void ConfData::writeHostRange(const HostRange &hostRange)
     m_data += FORT_CONF_RULE_FILTER_HOST_OFF;
 
     writeLongLongs(nameIds);
+}
+
+void ConfData::writeCountryRange(const CountryRange &countryRange)
+{
+    const shorts_arr_t &codes = countryRange.codes();
+
+    PFORT_CONF_RULE_FILTER_COUNTRY filter = PFORT_CONF_RULE_FILTER_COUNTRY(m_data);
+
+    filter->country_n = quint16(codes.size());
+
+    m_data += FORT_CONF_RULE_FILTER_COUNTRY_OFF;
+
+    writeShorts(codes);
 }
 
 void ConfData::writeApps(const appdata_map_t &appsMap, bool useHeader)

@@ -802,6 +802,16 @@ static FORT_CONN_FILTER_RESULT fort_conf_rule_filter_check_host(
                                                                  : FORT_CONN_FILTER_RESULT_FALSE;
 }
 
+static FORT_CONN_FILTER_RESULT fort_conf_rule_filter_check_country(
+        PFORT_CONF_META_CONN conn, const void *data)
+{
+    PCFORT_CONF_RULE_FILTER_COUNTRY country = data;
+
+    return fort_conf_value_inarr(country->codes, conn->country, country->country_n, sizeof(UINT16))
+            ? FORT_CONN_FILTER_RESULT_TRUE
+            : FORT_CONN_FILTER_RESULT_FALSE;
+}
+
 typedef FORT_CONN_FILTER_RESULT (*FORT_CONF_RULE_FILTER_CHECK_FUNC)(
         PFORT_CONF_META_CONN conn, const void *data);
 
@@ -819,6 +829,7 @@ static const FORT_CONF_RULE_FILTER_CHECK_FUNC fort_conf_rule_filter_check_funcLi
     &fort_conf_rule_filter_check_profile, // FORT_RULE_FILTER_TYPE_PROFILE,
     &fort_conf_rule_filter_check_action, // FORT_RULE_FILTER_TYPE_ACTION,
     &fort_conf_rule_filter_check_option, // FORT_RULE_FILTER_TYPE_OPTION,
+    &fort_conf_rule_filter_check_country, // FORT_RULE_FILTER_TYPE_COUNTRY,
     // Complex types
     &fort_conf_rule_filter_check_port_tcp, // FORT_RULE_FILTER_TYPE_PORT_TCP,
     &fort_conf_rule_filter_check_port_udp, // FORT_RULE_FILTER_TYPE_PORT_UDP,
@@ -884,6 +895,7 @@ static const FORT_CONF_RULE_FILTER_EQUAL_FUNC fort_conf_rule_filter_equal_funcLi
     NULL, // FORT_RULE_FILTER_TYPE_PROFILE,
     NULL, // FORT_RULE_FILTER_TYPE_ACTION,
     NULL, // FORT_RULE_FILTER_TYPE_OPTION,
+    NULL, // FORT_RULE_FILTER_TYPE_COUNTRY,
     // Complex types
     &fort_conf_rule_filter_equal_port, // FORT_RULE_FILTER_TYPE_PORT_TCP,
     &fort_conf_rule_filter_equal_port, // FORT_RULE_FILTER_TYPE_PORT_UDP,

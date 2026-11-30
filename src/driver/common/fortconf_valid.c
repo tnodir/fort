@@ -246,6 +246,14 @@ static BOOL fort_conf_rule_filter_host_valid(const char *data, UINT32 len)
     return host->name_n <= (len - FORT_CONF_RULE_FILTER_HOST_OFF) / sizeof(UINT64);
 }
 
+static BOOL fort_conf_rule_filter_country_valid(const char *data, UINT32 len)
+{
+    PCFORT_CONF_RULE_FILTER_COUNTRY country = (PCFORT_CONF_RULE_FILTER_COUNTRY) data;
+
+    return len >= FORT_CONF_RULE_FILTER_COUNTRY_OFF
+            && FORT_CONF_RULE_FILTER_COUNTRY_SIZE(country->country_n) <= len;
+}
+
 typedef BOOL (*FORT_CONF_RULE_FILTER_VALID_FUNC)(const char *data, UINT32 len);
 
 static const FORT_CONF_RULE_FILTER_VALID_FUNC fort_conf_rule_filter_valid_funcList[] = {
@@ -262,6 +270,7 @@ static const FORT_CONF_RULE_FILTER_VALID_FUNC fort_conf_rule_filter_valid_funcLi
     &fort_conf_rule_filter_flags_valid, // FORT_RULE_FILTER_TYPE_PROFILE,
     &fort_conf_rule_filter_flags_valid, // FORT_RULE_FILTER_TYPE_ACTION,
     &fort_conf_rule_filter_flags_valid, // FORT_RULE_FILTER_TYPE_OPTION,
+    &fort_conf_rule_filter_country_valid, // FORT_RULE_FILTER_TYPE_COUNTRY,
     // Complex types
     &fort_conf_rule_filter_port_valid, // FORT_RULE_FILTER_TYPE_PORT_TCP,
     &fort_conf_rule_filter_port_valid, // FORT_RULE_FILTER_TYPE_PORT_UDP,
