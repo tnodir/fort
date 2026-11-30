@@ -6,6 +6,11 @@
 				"${ROOT}/src/ui/i18n | *.qm |"
 			]
 		},
+		"${TARGET}/licenses/flag-icons": {
+			"flags": [
+				"${ROOT}/src/ui/flags/LICENSE"
+			]
+		},
 		"${TARGET}/driver": {
 			"scripts": [
 				"${ROOT}/src/driver/scripts | *.bat *.lnk |"
