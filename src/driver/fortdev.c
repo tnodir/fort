@@ -7,6 +7,7 @@
 #include "common/fortprov.h"
 
 #include "fortcnf_conf.h"
+#include "fortcnf_country.h"
 #include "fortcnf_group.h"
 #include "fortcnf_host.h"
 #include "fortcnf_rule.h"
@@ -122,6 +123,7 @@ FORT_API NTSTATUS fort_device_cleanup(PDEVICE_OBJECT device, PIRP irp)
         fort_conf_zones_set(&fort_device()->conf, NULL);
         fort_conf_rules_set(&fort_device()->conf, NULL);
         fort_conf_groups_set(&fort_device()->conf, NULL);
+        fort_conf_countries_set(&fort_device()->conf, NULL);
 
         fort_shaper_speed_limits_set(&fort_device()->shaper, NULL);
         fort_shaper_conf_flags_update(&fort_device()->shaper, conf_flags);
@@ -325,6 +327,24 @@ static NTSTATUS fort_device_control_addhostips(PFORT_DEVICE_CONTROL_ARG dca)
         return STATUS_UNSUCCESSFUL;
 
     return fort_host_ips_add(&fort_device()->host_ips, host_ips);
+}
+
+static NTSTATUS fort_device_control_setcountries(PFORT_DEVICE_CONTROL_ARG dca)
+{
+    PCFORT_COUNTRY_TABLE countries = dca->buffer;
+    const ULONG len = dca->in_len;
+
+    if (!fort_country_table_valid(countries, len))
+        return STATUS_UNSUCCESSFUL;
+
+    PFORT_COUNTRY_TABLE conf_countries = fort_conf_countries_new(countries, len);
+
+    if (conf_countries == NULL)
+        return STATUS_INSUFFICIENT_RESOURCES;
+
+    fort_conf_countries_set(&fort_device()->conf, conf_countries);
+
+    return fort_device_control_conf_changed();
 }
 
 static NTSTATUS fort_device_control_setrules(PFORT_DEVICE_CONTROL_ARG dca)
@@ -533,6 +553,7 @@ static const FORT_DEVICE_CONTROL_PROCESS fortDeviceControlProcess_list[] = {
     [FORT_IOCTL_INDEX_ALLOWPENDING] = { 0, &fort_device_control_allowpending },
     [FORT_IOCTL_INDEX_ALLOWPROC] = { sizeof(FORT_PROC_ALLOW), &fort_device_control_allowproc },
     [FORT_IOCTL_INDEX_ADDHOSTIPS] = { 0, &fort_device_control_addhostips },
+    [FORT_IOCTL_INDEX_SETCOUNTRIES] = { 0, &fort_device_control_setcountries },
 };
 
 static_assert(FORT_ARRAY_SIZE(fortDeviceControlProcess_list) == FORT_IOCTL_INDEX_COUNT,

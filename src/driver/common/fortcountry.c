@@ -16,6 +16,20 @@ static UINT64 fort_country_ip6_start(const ip6_addr_t *ip)
     return _byteswap_uint64(ip->lo64);
 }
 
+FORT_API BOOL fort_country_table_valid(PCFORT_COUNTRY_TABLE table, UINT32 len)
+{
+    if (len < FORT_COUNTRY_TABLE_DATA_OFF)
+        return FALSE;
+
+    const UINT32 ip4_n = table->ip4_n;
+    const UINT32 ip6_n = table->ip6_n;
+
+    if (ip4_n > FORT_COUNTRY_RANGE_MAX || ip6_n > FORT_COUNTRY_RANGE_MAX)
+        return FALSE;
+
+    return len == FORT_COUNTRY_TABLE_SIZE(ip4_n, ip6_n);
+}
+
 FORT_API void fort_country_table_arrays(PCFORT_COUNTRY_TABLE table, PFORT_COUNTRY_ARRAYS arrays)
 {
     arrays->ip6_starts = (UINT64 *) table->data;

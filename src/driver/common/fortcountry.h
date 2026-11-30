@@ -42,6 +42,8 @@ typedef struct fort_country_arrays
 extern "C" {
 #endif
 
+FORT_API BOOL fort_country_table_valid(PCFORT_COUNTRY_TABLE table, UINT32 len);
+
 /* The data's arrays by the table's counts: writable for the table's builder */
 FORT_API void fort_country_table_arrays(PCFORT_COUNTRY_TABLE table, PFORT_COUNTRY_ARRAYS arrays);
 

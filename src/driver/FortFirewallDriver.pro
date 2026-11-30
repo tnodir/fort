@@ -9,6 +9,7 @@ SOURCES += \
     fortcb.c \
     fortcnf.c \
     fortcnf_conf.c \
+    fortcnf_country.c \
     fortcnf_group.c \
     fortcnf_host.c \
     fortcnf_rule.c \
@@ -57,6 +58,7 @@ HEADERS += \
     fortcb.h \
     fortcnf.h \
     fortcnf_conf.h \
+    fortcnf_country.h \
     fortcnf_group.h \
     fortcnf_host.h \
     fortcnf_rule.h \
