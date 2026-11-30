@@ -26,6 +26,10 @@ public:
 
     void write(ConfData &confData) const override;
 
+    // The FORT_COUNTRY_CODE()'s text, empty for 0
+    static QString codeText(quint16 code);
+    static QString countryName(quint16 code);
+
 protected:
     TextRange::ParseError parseText(const QString &text) override;
 

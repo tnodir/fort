@@ -20,6 +20,7 @@
 #include <util/guiutil.h>
 #include <util/iconcache.h>
 #include <util/net/actionrange.h>
+#include <util/net/countryrange.h>
 #include <util/net/netdbutil.h>
 #include <util/net/netformatutil.h>
 #include <util/net/netutil.h>
@@ -107,6 +108,20 @@ QVariant dataDisplayRemotePort(const ConnRow &connRow, int role)
     return formatPort(connRow.remotePort, role);
 }
 
+QVariant dataDisplayCountry(const ConnRow &connRow, int role)
+{
+    const QString code = CountryRange::codeText(connRow.country);
+
+    if (role != Qt::ToolTipRole)
+        return code;
+
+    const QString name = CountryRange::countryName(connRow.country);
+    if (name.isEmpty())
+        return code;
+
+    return code + ' ' + QChar(0x2014) + ' ' + name;
+}
+
 QVariant dataDisplayDirection(const ConnRow &connRow, int role)
 {
     if (role != Qt::ToolTipRole)
@@ -148,6 +163,7 @@ static const dataDisplay_func dataDisplay_funcList[] = {
     &dataDisplayRemoteHostName,
     &dataDisplayRemoteIp,
     &dataDisplayRemotePort,
+    &dataDisplayCountry,
     &dataDisplayDirection,
     &dataDisplayAction,
     &dataDisplayReason,
@@ -210,6 +226,11 @@ int compareRemotePorts(const ConnRow &a, const ConnRow &b)
     return CompareUtil::compareValues(a.remotePort, b.remotePort);
 }
 
+int compareCountries(const ConnRow &a, const ConnRow &b)
+{
+    return CompareUtil::compareValues(a.country, b.country);
+}
+
 int compareDirections(const ConnRow &a, const ConnRow &b)
 {
     return CompareUtil::compareValues(a.inbound, b.inbound);
@@ -247,6 +268,7 @@ static const compareConnRows_func compareConnRows_funcList[] = {
     &compareRemoteHostNames,
     &compareRemoteIps,
     &compareRemotePorts,
+    &compareCountries,
     &compareDirections,
     &compareActions,
     &compareReasons,
@@ -821,6 +843,7 @@ QString ConnListModel::columnName(const ConnListColumn column, int role)
             tr("Remote Host Name"),
             tr("Remote IP"),
             tr("Remote Port"),
+            tr("Country"),
             tr("Direction"),
             tr("Action"),
             tr("Reason"),

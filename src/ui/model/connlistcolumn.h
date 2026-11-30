@@ -11,6 +11,7 @@ enum class ConnListColumn : qint8 {
     RemoteHostName,
     RemoteIp,
     RemotePort,
+    Country,
     Direction,
     Action,
     Reason,

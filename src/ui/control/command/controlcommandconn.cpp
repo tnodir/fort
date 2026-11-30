@@ -3,6 +3,7 @@
 #include <conf/confappmanager.h>
 #include <fortglobal.h>
 #include <model/appconnsearchmodel.h>
+#include <util/net/countryrange.h>
 #include <util/net/dirrange.h>
 #include <util/net/netformatutil.h>
 
@@ -36,6 +37,7 @@ QVariantMap connFields(const ConnRow &connRow)
                 NetFormatUtil::ipPortToAddressText(
                         connRow.remoteIp, connRow.remotePort, connRow.isIPv6) },
         { "host", connRow.remoteHost },
+        { "country", CountryRange::codeText(connRow.country) },
         { "pid", connRow.pid },
         { "path", connRow.appPath },
         { "time", connRow.connTime.toSecsSinceEpoch() },

@@ -11,6 +11,7 @@
 #include <fortglobal.h>
 #include <stat/statsql.h>
 #include <util/fileutil.h>
+#include <util/net/countryrange.h>
 #include <util/net/netformatutil.h>
 #include <util/net/netutil.h>
 
@@ -46,6 +47,8 @@ QString connSearchText(const Conn &conn, const QString &appText)
         conn.remoteHost,
         NetUtil::serviceName(conn.remotePort),
         QString::number(conn.remotePort),
+        CountryRange::codeText(conn.country),
+        CountryRange::countryName(conn.country),
         ConnListModel::directionText(conn.inbound),
         ConnListModel::actionText(conn.blocked),
         ConnListModel::reasonDetailsText(conn),
