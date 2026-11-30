@@ -27,6 +27,14 @@ public:
     QByteArray data() const { return m_data; }
     void setData(const QByteArray &data) { m_data = data; }
 
+    QList<QNetworkReply::RawHeaderPair> requestHeaders() const { return m_requestHeaders; }
+    void setRequestHeaders(const QList<QNetworkReply::RawHeaderPair> &v) { m_requestHeaders = v; }
+
+    int statusCode() const { return m_statusCode; }
+
+    QList<QNetworkReply::RawHeaderPair> replyHeaders() const { return m_replyHeaders; }
+    QByteArray replyHeader(const QByteArray &name) const;
+
     QByteArray buffer() const { return m_buffer; }
     void setBuffer(const QByteArray &buffer) { m_buffer = buffer; }
 
@@ -48,11 +56,21 @@ private slots:
     void onSslErrors(const QList<QSslError> &errors);
 
 private:
+    void setupRequest(QNetworkRequest &request) const;
+
+    void readReplyStatus();
+
+private:
     bool m_started : 1 = false;
     bool m_aborted : 1 = false;
 
+    int m_statusCode = 0;
+
     QString m_url;
     QByteArray m_data;
+
+    QList<QNetworkReply::RawHeaderPair> m_requestHeaders;
+    QList<QNetworkReply::RawHeaderPair> m_replyHeaders;
 
     QByteArray m_buffer;
 

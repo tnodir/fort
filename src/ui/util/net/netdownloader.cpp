@@ -32,6 +32,16 @@ void NetDownloader::setStarted(bool v)
     }
 }
 
+QByteArray NetDownloader::replyHeader(const QByteArray &name) const
+{
+    for (const auto &[headerName, value] : m_replyHeaders) {
+        if (headerName.compare(name, Qt::CaseInsensitive) == 0)
+            return value;
+    }
+
+    return {};
+}
+
 QByteArray NetDownloader::takeBuffer()
 {
     QByteArray buf;
@@ -46,11 +56,14 @@ void NetDownloader::start()
     setStarted(true);
     setAborted(false);
 
+    m_statusCode = 0;
+    m_replyHeaders.clear();
     m_buffer.clear();
 
     m_idleTimer.start();
 
     QNetworkRequest request(url());
+    setupRequest(request);
 
     if (!m_data.isEmpty()) {
         request.setHeader(QNetworkRequest::ContentTypeHeader, "application/x-www-form-urlencoded");
@@ -76,6 +89,8 @@ void NetDownloader::finish(bool success)
     m_idleTimer.stop();
 
     if (m_reply) {
+        readReplyStatus();
+
         m_reply->abort();
         m_reply->close();
 
@@ -84,6 +99,19 @@ void NetDownloader::finish(bool success)
     }
 
     emit finished(takeBuffer(), success);
+}
+
+void NetDownloader::setupRequest(QNetworkRequest &request) const
+{
+    for (const auto &[name, value] : m_requestHeaders) {
+        request.setRawHeader(name, value);
+    }
+}
+
+void NetDownloader::readReplyStatus()
+{
+    m_statusCode = m_reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+    m_replyHeaders = m_reply->rawHeaderPairs();
 }
 
 void NetDownloader::onDownloadProgress(qint64 bytesReceived, qint64 /*bytesTotal*/)
