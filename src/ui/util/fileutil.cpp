@@ -352,9 +352,11 @@ bool removeFile(const QString &filePath)
 
 bool renameFile(const QString &oldFilePath, const QString &newFilePath)
 {
-    removeFile(newFilePath);
+    const QString oldPath = toNativeSeparators(oldFilePath);
+    const QString newPath = toNativeSeparators(newFilePath);
 
-    return QFile::rename(oldFilePath, newFilePath);
+    return MoveFileExW(
+            (LPCWSTR) oldPath.utf16(), (LPCWSTR) newPath.utf16(), MOVEFILE_REPLACE_EXISTING);
 }
 
 bool copyFile(const QString &filePath, const QString &newFilePath)
