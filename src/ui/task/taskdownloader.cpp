@@ -4,6 +4,16 @@
 
 #include <util/net/netdownloader.h>
 
+namespace {
+
+// A redirect or a client error is the server's final answer: a retry doesn't change it
+bool isFinalReply(int statusCode)
+{
+    return statusCode >= 300 && statusCode < 500;
+}
+
+}
+
 TaskDownloader::TaskDownloader(QObject *parent) : TaskWorker(parent) { }
 
 bool TaskDownloader::isLocalFileUrl(const QString &url)
@@ -69,7 +79,7 @@ void TaskDownloader::startDownloader()
 
 void TaskDownloader::onFinished(const QByteArray &data, bool success)
 {
-    if (!success) {
+    if (!success && !isFinalReply(m_downloader->statusCode())) {
         if (++m_downloadTryCount < m_downloadMaxTryCount) {
             startDownloader();
             return;
