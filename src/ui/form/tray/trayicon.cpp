@@ -254,30 +254,6 @@ void updateActionsEnabled(const QList<QAction *> &actions, bool editEnabled)
     }
 }
 
-int selectedActionIndex(QMenu *menu)
-{
-    return menu->actions().indexOf(menu->defaultAction());
-}
-
-void updateMenuToolTip(QMenu *menu)
-{
-    const auto a = menu->defaultAction();
-    if (!a)
-        return;
-
-    menu->menuAction()->setToolTip(a->toolTip());
-}
-
-void selectMenuAction(QMenu *menu, const QStringList &iconPaths, int index)
-{
-    menu->setDefaultAction(menu->actions().at(index));
-
-    menu->setIcon(IconCache::icon(iconPaths.at(index)));
-
-    // The Main window's tool bar shows it on the menu's button
-    updateMenuToolTip(menu);
-}
-
 bool checkAlertFilterMode(const FirewallConf &conf, const IniUser &iniUser)
 {
     switch (conf.filterMode()) {
@@ -490,13 +466,10 @@ void TrayIcon::retranslateUi()
     m_filterEnabledAction->setText(tr("Filter Enabled"));
     m_snoozeAlertsAction->setText(tr("Snooze Alerts"));
 
-    m_blockTrafficMenu->setTitle(tr("Block Traffic"));
-    ControlUtil::setActionTexts(m_blockTrafficMenu->actions(), FirewallConf::blockTrafficNames());
-    updateMenuToolTip(m_blockTrafficMenu);
-
-    m_filterModeMenu->setTitle(tr("Filter Mode"));
-    ControlUtil::setActionTexts(m_filterModeMenu->actions(), FirewallConf::filterModeNames());
-    updateMenuToolTip(m_filterModeMenu);
+    ControlUtil::setSelectMenuTexts(
+            m_blockTrafficMenu, tr("Block Traffic"), FirewallConf::blockTrafficNames());
+    ControlUtil::setSelectMenuTexts(
+            m_filterModeMenu, tr("Filter Mode"), FirewallConf::filterModeNames());
 
     m_quitAction->setText(tr("Quit"));
 }
@@ -769,11 +742,10 @@ void TrayIcon::updateTrayMenuFlags()
     m_snoozeAlertsAction->setChecked(iniUser().progSnoozeAlerts());
 
     m_blockTrafficMenu->setEnabled(editEnabled);
-    selectMenuAction(
-            m_blockTrafficMenu, FirewallConf::blockTrafficIconPaths(), conf().blockTrafficIndex());
+    ControlUtil::selectMenuAction(m_blockTrafficMenu, conf().blockTrafficIndex());
 
     m_filterModeMenu->setEnabled(editEnabled);
-    selectMenuAction(m_filterModeMenu, FirewallConf::filterModeIconPaths(), conf().filterMode());
+    ControlUtil::selectMenuAction(m_filterModeMenu, conf().filterMode());
 
     updateActionsEnabled(m_groupFlagActions, editEnabled);
     updateActionsEnabled(m_ruleActions, editEnabled);
@@ -952,8 +924,9 @@ void TrayIcon::saveTrayFlags()
     conf().setFilterEnabled(m_filterEnabledAction->isChecked());
     iniUser().setProgSnoozeAlerts(m_snoozeAlertsAction->isChecked());
 
-    conf().setBlockTrafficIndex(selectedActionIndex(m_blockTrafficMenu));
-    conf().setFilterMode(FirewallConf::FilterMode(selectedActionIndex(m_filterModeMenu)));
+    conf().setBlockTrafficIndex(ControlUtil::selectedActionIndex(m_blockTrafficMenu));
+    conf().setFilterMode(
+            FirewallConf::FilterMode(ControlUtil::selectedActionIndex(m_filterModeMenu)));
 
     confManager()->saveFlags();
 

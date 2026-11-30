@@ -87,6 +87,15 @@ bool isVisibleTarget(QWidget *w, QPropertyAnimation *anim)
     return !w->isHidden();
 }
 
+void updateMenuToolTip(QMenu *menu)
+{
+    const auto a = menu->defaultAction();
+    if (!a)
+        return;
+
+    menu->menuAction()->setToolTip(menu->title() + ": " + a->toolTip());
+}
+
 }
 
 QCheckBox *ControlUtil::createCheckBox(const QString &iconPath)
@@ -412,6 +421,31 @@ QMenu *ControlUtil::createMenu(QWidget *parent)
     menu->setAttribute(Qt::WA_WindowPropagation); // to inherit default font
 
     return menu;
+}
+
+int ControlUtil::selectedActionIndex(QMenu *menu)
+{
+    return menu->actions().indexOf(menu->defaultAction());
+}
+
+void ControlUtil::selectMenuAction(QMenu *menu, int index)
+{
+    const auto a = menu->actions().at(index);
+
+    menu->setDefaultAction(a);
+
+    menu->setIcon(a->icon());
+
+    // A tool bar shows it on the menu's button
+    updateMenuToolTip(menu);
+}
+
+void ControlUtil::setSelectMenuTexts(QMenu *menu, const QString &title, const QStringList &texts)
+{
+    menu->setTitle(title);
+
+    setActionTexts(menu->actions(), texts);
+    updateMenuToolTip(menu);
 }
 
 namespace {

@@ -104,6 +104,12 @@ public:
     static QMenu *createMenu(QWidget *parent = nullptr);
     static QMenu *createMenuByLayout(QBoxLayout *layout, QWidget *parent);
 
+    // A select menu's default action is its selected one, the menu's icon is of it, its tool tip is
+    // "<title>: <action's tool tip>"
+    static int selectedActionIndex(QMenu *menu);
+    static void selectMenuAction(QMenu *menu, int index);
+    static void setSelectMenuTexts(QMenu *menu, const QString &title, const QStringList &texts);
+
     // The header's context menu: the columns' visibility and the last section's stretch
     static void showHeaderMenu(QHeaderView *header, const QPoint &pos,
             const std::function<QString(int column)> &columnName, const QString &stretchLastText);

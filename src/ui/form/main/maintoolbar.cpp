@@ -59,7 +59,6 @@ void MainToolBar::addCheckBox(QAction *action)
 
 void MainToolBar::addMenu(QMenu *menu)
 {
-    // The menu's icon and tool tip are of its selected action
     const auto a = menu->menuAction();
 
     addAction(a);
