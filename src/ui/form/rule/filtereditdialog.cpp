@@ -520,7 +520,7 @@ QLayout *FilterEditDialog::setupActionsLayout()
 
     auto layout = ControlUtil::createHLayoutByWidgets(
             { m_rbRuleAction, m_rbAllow, m_rbBlock, m_rbAsk, m_rbDrop, /*stretch*/ nullptr });
-    layout->setSpacing(20);
+    layout->setSpacing(12);
 
     return layout;
 }

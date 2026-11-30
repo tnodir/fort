@@ -225,7 +225,7 @@ QLayout *SpeedLimitEditDialog::setupDirectionLayout()
 
     auto layout = ControlUtil::createHLayoutByWidgets(
             { /*stretch*/ nullptr, m_rbDownload, m_rbUpload, /*stretch*/ nullptr });
-    layout->setSpacing(20);
+    layout->setSpacing(12);
 
     return layout;
 }

@@ -521,7 +521,7 @@ QLayout *ProgGeneralPage::setupActionsLayout()
     auto layout = ControlUtil::createHLayoutByWidgets(
             { /*stretch*/ nullptr, m_rbAllow, m_rbBlock, m_rbAsk, m_rbKillProcess,
                     /*stretch*/ nullptr });
-    layout->setSpacing(20);
+    layout->setSpacing(12);
 
     return layout;
 }

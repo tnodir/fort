@@ -445,7 +445,7 @@ QLayout *RuleEditDialog::setupActionsLayout()
 
     auto layout = ControlUtil::createHLayoutByWidgets(
             { /*stretch*/ nullptr, m_rbAllow, m_rbBlock, m_rbAsk, /*stretch*/ nullptr });
-    layout->setSpacing(20);
+    layout->setSpacing(12);
 
     return layout;
 }
