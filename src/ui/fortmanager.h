@@ -83,6 +83,7 @@ private:
     void loadConf();
 
     bool setupDriverConf();
+    void updateDriverCountries();
     void updateDriverZones(const ZonesData &zones);
     void updateDriverConf(bool onlyFlags = false);
 

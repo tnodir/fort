@@ -45,6 +45,8 @@ signals:
             const QList<QByteArray> &zonesData);
     void zonesDownloaded(const QStringList &zoneNames);
 
+    void countriesUpdated();
+
 public slots:
     void loadSettings();
     bool saveSettings();

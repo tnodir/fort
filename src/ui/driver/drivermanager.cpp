@@ -153,6 +153,11 @@ bool DriverManager::writeHostIps(QByteArray &buf)
     return writeData(DriverCommon::ioctlAddHostIps(), buf);
 }
 
+bool DriverManager::writeCountries(QByteArray &buf)
+{
+    return writeData(DriverCommon::ioctlSetCountries(), buf);
+}
+
 bool DriverManager::writeRules(QByteArray &buf, bool onlyFlags)
 {
     const auto code = onlyFlags ? DriverCommon::ioctlSetRuleFlag() : DriverCommon::ioctlSetRules();

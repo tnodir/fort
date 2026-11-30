@@ -705,6 +705,9 @@ void FortManager::setupTaskManager()
     connect(taskManager, &TaskManager::zonesUpdated, confZoneManager(),
             &ConfZoneManager::updateDriverZones);
 
+    connect(taskManager, &TaskManager::countriesUpdated, this,
+            &FortManager::updateDriverCountries);
+
     connect(taskManager, &TaskManager::taskDoubleClicked, this, [&](qint8 taskType) {
         auto windowManager = Fort::windowManager();
 
@@ -772,6 +775,9 @@ bool FortManager::setupDriverConf()
     // Services
     confManager->updateServices();
 
+    // Countries
+    updateDriverCountries();
+
     // Zones
     updateDriverZones(taskManager()->taskInfoZoneDownloader()->zones());
 
@@ -785,6 +791,19 @@ bool FortManager::setupDriverConf()
     confSpeedLimitManager()->updateDriverSpeedLimits();
 
     return true;
+}
+
+void FortManager::updateDriverCountries()
+{
+    QByteArray buf = FileUtil::readFileData(settings()->countryTableFilePath());
+    if (buf.isEmpty())
+        return;
+
+    auto driverManager = Fort::driverManager();
+
+    if (!driverManager->writeCountries(buf)) {
+        qCWarning(LC) << "Update driver countries error:" << driverManager->errorMessage();
+    }
 }
 
 void FortManager::updateDriverZones(const ZonesData &zones)

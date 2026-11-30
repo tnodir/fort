@@ -7,6 +7,8 @@
 #include <fortglobal.h>
 #include <fortsettings.h>
 
+#include "taskmanager.h"
+
 using namespace Fort;
 
 namespace {
@@ -96,6 +98,8 @@ bool TaskInfoCountryDownloader::processResult(bool success)
         return false;
 
     m_info = worker->info();
+
+    emit taskManager()->countriesUpdated();
 
     return true;
 }

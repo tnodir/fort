@@ -198,6 +198,11 @@ quint32 ioctlAddHostIps()
     return FORT_IOCTL_ADDHOSTIPS;
 }
 
+quint32 ioctlSetCountries()
+{
+    return FORT_IOCTL_SETCOUNTRIES;
+}
+
 quint32 ioctlSetRules()
 {
     return FORT_IOCTL_SETRULES;
