@@ -842,7 +842,7 @@ QString ConnListModel::columnIconPath(const ConnListColumn column)
     case ConnListColumn::Direction:
         return ":/icons/bullet_up_down.png";
     case ConnListColumn::Action:
-        return ":/icons/accept.png";
+        return ":/icons/help.png";
     case ConnListColumn::Reason:
         return ":/icons/information.png";
     }
