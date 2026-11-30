@@ -105,18 +105,16 @@ void TaskZoneDownloader::loadTextInline()
 
 void TaskZoneDownloader::loadLocalFile()
 {
-    QByteArray data;
-    bool success = false;
-
     const auto fileModTime = FileUtil::fileModTime(url());
 
-    if (sourceModTime() != fileModTime || !hasCache()) {
-        data = FileUtil::readFileData(url());
-        setSourceModTime(fileModTime);
-        success = true;
+    if (sourceModTime() == fileModTime && hasCache()) {
+        finish();
+        return;
     }
 
-    downloadFinished(data, success);
+    setSourceModTime(fileModTime);
+
+    startStoreFile(url());
 }
 
 StringViewList TaskZoneDownloader::parseAddresses(const QString &text, QString &checksum) const
