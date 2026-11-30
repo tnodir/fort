@@ -541,6 +541,8 @@ typedef struct fort_conf_meta_conn
     UINT16 local_port;
     UINT16 remote_port;
 
+    UINT16 country; /* the remote IP's country, 0 - no countries' table */
+
     UINT32 process_id;
 
     UINT32 host_zones_mask; /* the Zones of the remote IP added at runtime */

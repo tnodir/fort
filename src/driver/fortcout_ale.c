@@ -6,6 +6,7 @@
 #include "common/fortdef.h"
 
 #include "fortcnf_conf.h"
+#include "fortcnf_country.h"
 #include "fortcnf_group.h"
 #include "fortcnf_host.h"
 #include "fortcnf_rule.h"
@@ -701,6 +702,8 @@ inline static void fort_callout_ale_check_conf(PCFORT_CALLOUT_ARG ca, PFORT_CALL
     conn->host_zones_mask = fort_host_ips_zones_mask(host_ips, conn);
     conn->host_ip_included = &fort_callout_ale_host_ip_included;
     conn->host_ip_ctx = host_ips;
+
+    conn->country = fort_devconf_country_find(&fort_device()->conf, conn);
 
     const FORT_CONF_CONN_FILTER filter = {
         .conf_flags = conf_flags,
