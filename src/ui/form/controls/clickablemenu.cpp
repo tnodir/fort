@@ -9,7 +9,8 @@ ClickableMenu::ClickableMenu(QWidget *parent) : QMenu(parent)
 
 void ClickableMenu::mousePressEvent(QMouseEvent *event)
 {
-    m_pressed = true;
+    // A click outside comes here too and closes the menu: its release goes elsewhere
+    m_pressed = rect().contains(event->position().toPoint());
 
     QMenu::mousePressEvent(event);
 }
