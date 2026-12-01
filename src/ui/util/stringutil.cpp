@@ -117,6 +117,11 @@ QString StringUtil::textWithCount(const QString &text, int count)
     return textWithDetails(text, (count != 0) ? QString::number(count) : QString());
 }
 
+QString StringUtil::linkText(const QString &url, const QString &text)
+{
+    return QString("<a href=\"%1\">%2</a>").arg(url, text);
+}
+
 QRegularExpressionMatch StringUtil::match(const QRegularExpression &re, const QStringView text)
 {
 #if QT_VERSION >= QT_VERSION_CHECK(6, 6, 0)

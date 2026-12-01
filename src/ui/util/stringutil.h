@@ -34,6 +34,9 @@ public:
     static QString textWithDetails(const QString &text, const QString &details);
     static QString textWithCount(const QString &text, int count);
 
+    // The HTML link to the URL
+    static QString linkText(const QString &url, const QString &text);
+
     static QRegularExpressionMatch match(const QRegularExpression &re, const QStringView text);
     static QRegularExpressionMatchIterator globalMatch(
             const QRegularExpression &re, const QStringView text);

@@ -43,6 +43,7 @@
 #include <util/guiutil.h>
 #include <util/iconcache.h>
 #include <util/osutil.h>
+#include <util/stringutil.h>
 
 #include "nativeeventfilter.h"
 
@@ -60,11 +61,6 @@ bool g_isDarkTheme = false;
 
 inline constexpr char dbIpUrl[] = "https://db-ip.com";
 inline constexpr char ccBy4Url[] = "https://creativecommons.org/licenses/by/4.0/";
-
-QString linkText(const QString &url, const QString &text)
-{
-    return QString("<a href=\"%1\">%2</a>").arg(url, text);
-}
 
 QFont &defaultFontRef()
 {
@@ -597,12 +593,12 @@ bool WindowManager::exposeMainWindow()
 void WindowManager::showAboutBox()
 {
     const QString appName = QApplication::applicationDisplayName();
-    const QString dbIpText =
-            tr("IP to Country Lite database by %1, licensed under %2.")
-                    .arg(linkText(dbIpUrl, "DB-IP"), linkText(ccBy4Url, "CC BY 4.0"));
-    const QString text =
-            QString("<b>%1</b><br>%2<br><br>%3<br><br>%4")
-                    .arg(appName, APP_LEGALCOPYRIGHT, linkText(APP_URL, APP_URL), dbIpText);
+    const QString dbIpText = tr("IP to Country Lite database by %1, licensed under %2.")
+                                     .arg(StringUtil::linkText(dbIpUrl, "DB-IP"),
+                                             StringUtil::linkText(ccBy4Url, "CC BY 4.0"));
+    const QString text = QString("<b>%1</b><br>%2<br><br>%3<br><br>%4")
+                                 .arg(appName, APP_LEGALCOPYRIGHT,
+                                         StringUtil::linkText(APP_URL, APP_URL), dbIpText);
 
     auto box = DialogUtil::createMessageBox({
             .icon = QMessageBox::NoIcon,

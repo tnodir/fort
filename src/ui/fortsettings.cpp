@@ -56,9 +56,9 @@ void showHelp(QCommandLineParser &parser)
         parser.showHelp();
     }
 
+    const QString wikiUrl = APP_WIKI_URL "/Fort-Firewall-User-Guide#command-line";
     const QString text = "<pre>" + parser.helpText().toHtmlEscaped() + "</pre>"
-            + QString("<a href=\"%1\">%1</a>")
-                      .arg(APP_WIKI_URL "/Fort-Firewall-User-Guide#command-line");
+            + StringUtil::linkText(wikiUrl, wikiUrl);
 
     auto box = DialogUtil::createMessageBox({
             .icon = QMessageBox::Information,
