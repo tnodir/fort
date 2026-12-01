@@ -22,6 +22,9 @@ public:
     // Of the monitor nearest to the window
     static QRect monitorRect(HWND hwnd);
 
+    // A point of the screen in the device-independent pixels
+    static QPoint toLogicalPos(const QPoint &pos);
+
     // The widget's geometry follows the native one at once (exact in the device-independent
     // pixels): else the native show after its show event applies the widget's own geometry
     static void syncWidgetGeometry(QWidget *window);

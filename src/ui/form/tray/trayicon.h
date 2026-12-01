@@ -1,19 +1,19 @@
 #ifndef TRAYICON_H
 #define TRAYICON_H
 
-#include <QSystemTrayIcon>
-
 #include <form/form_types.h>
+#include <util/notifyicon.h>
 
 #include "trayicon_types.h"
 
 QT_FORWARD_DECLARE_CLASS(QAction)
+QT_FORWARD_DECLARE_CLASS(QMenu)
 QT_FORWARD_DECLARE_CLASS(QTimer)
 
 class IniUser;
 class TrayController;
 
-class TrayIcon : public QSystemTrayIcon
+class TrayIcon : public NotifyIcon
 {
     Q_OBJECT
 
@@ -54,7 +54,7 @@ public slots:
     void processMouseClick(Qt::MouseButton button, Qt::KeyboardModifiers modifiers);
 
 protected slots:
-    void onTrayActivated(QSystemTrayIcon::ActivationReason reason);
+    void onTrayActivated(NotifyIcon::ActivationReason reason, const QPoint &pos);
 
     void onTrayMessageClicked();
 
@@ -124,8 +124,7 @@ private:
     QAction *clickActionFromIni(tray::ClickType clickType) const;
     QAction *clickActionByType(tray::ActionType actionType) const;
 
-    void onMouseClicked(
-            tray::ClickType clickType, tray::ClickType menuClickType = tray::RightClick);
+    void onMouseClicked(tray::ClickType clickType, bool menuShown = false);
     void onTrayActivatedByTrigger();
     void onTrayActivatedByClick(tray::ClickType clickType);
 
@@ -140,6 +139,8 @@ private:
     tray::MessageType m_lastTrayMessageType = tray::MessageOptions;
 
     qint64 m_lastPendingConnId = 0;
+
+    QPoint m_menuPos; // of the menus' popup by a click
 
     QString m_stateIconPath;
     QString m_trayIconPath;

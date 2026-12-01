@@ -37,6 +37,9 @@ using namespace Fort;
 
 namespace {
 
+inline constexpr QUuid trayIconBaseGuid(
+        0x5a94ef15, 0x3c96, 0x4938, 0xad, 0xc6, 0x85, 0x81, 0x96, 0x96, 0xf4, 0xc6);
+
 inline constexpr int MAX_FKEY_COUNT = 12;
 inline constexpr int MAX_GROUP_FLAG_ACTIONS_COUNT = 16;
 inline constexpr int MAX_RULE_ACTIONS_COUNT = 8;
@@ -291,16 +294,25 @@ bool checkAlertFilterMode(const FirewallConf &conf, const IniUser &iniUser)
     }
 }
 
+void popupMenu(QMenu *menu, const QPoint &pos)
+{
+    menu->popup(pos);
+
+    // Activated to get the keyboard and to close on a click outside while the app is inactive
+    menu->activateWindow();
 }
 
-TrayIcon::TrayIcon(QObject *parent) : QSystemTrayIcon(parent), m_ctrl(new TrayController(this))
+}
+
+TrayIcon::TrayIcon(QObject *parent) :
+    NotifyIcon(trayIconBaseGuid, parent), m_ctrl(new TrayController(this))
 {
     setupUi();
     setupController();
 
-    connect(this, &QSystemTrayIcon::activated, this, &TrayIcon::onTrayActivated);
+    connect(this, &NotifyIcon::activated, this, &TrayIcon::onTrayActivated);
 
-    connect(this, &QSystemTrayIcon::messageClicked, this, &TrayIcon::onTrayMessageClicked,
+    connect(this, &NotifyIcon::messageClicked, this, &TrayIcon::onTrayMessageClicked,
             Qt::QueuedConnection);
 
     connect(confManager(), &ConfManager::confChanged, this, &TrayIcon::updateTrayMenu);
@@ -336,26 +348,26 @@ void TrayIcon::setStateIconPath(const QString &v)
     }
 }
 
-void TrayIcon::onTrayActivated(QSystemTrayIcon::ActivationReason reason)
+void TrayIcon::onTrayActivated(NotifyIcon::ActivationReason reason, const QPoint &pos)
 {
     if (WindowManager::activateModalWidget())
         return;
 
+    m_menuPos = pos;
+
     switch (reason) {
-    case QSystemTrayIcon::Trigger: {
+    case NotifyIcon::Trigger: {
         onTrayActivatedByTrigger();
     } break;
-    case QSystemTrayIcon::DoubleClick: {
+    case NotifyIcon::DoubleClick: {
         onTrayActivatedByClick(tray::DoubleClick);
     } break;
-    case QSystemTrayIcon::MiddleClick: {
+    case NotifyIcon::MiddleClick: {
         onTrayActivatedByClick(tray::MiddleClick);
     } break;
-    case QSystemTrayIcon::Context: {
+    case NotifyIcon::Context: {
         onTrayActivatedByClick(tray::RightClick);
     } break;
-    default:
-        break;
     }
 }
 
@@ -427,7 +439,7 @@ void TrayIcon::showTrayMessage(const QString &message, tray::MessageType type)
 
 void TrayIcon::showTrayMenu(const QPoint &pos)
 {
-    m_menu->popup(pos);
+    popupMenu(m_menu, pos);
 }
 
 void TrayIcon::hideTrayMenuLater()
@@ -500,7 +512,6 @@ void TrayIcon::setupUi()
     setupTrayMenu();
     updateTrayMenu();
 
-    this->setContextMenu(m_menu);
     this->setToolTip(QApplication::applicationDisplayName());
 }
 
@@ -697,7 +708,7 @@ QAction *TrayIcon::addMenuPopupAction(QMenu *menu, tray::ActionType actionType)
             m_menu, { /*iconPath=*/ {}, /*receiver=*/nullptr, /*member=*/nullptr, actionType });
     a->setVisible(false);
 
-    connect(a, &QAction::triggered, menu, [menu] { menu->popup(QCursor::pos()); });
+    connect(a, &QAction::triggered, menu, [this, menu] { popupMenu(menu, m_menuPos); });
 
     return a;
 }
@@ -1136,22 +1147,24 @@ void TrayIcon::processMouseClick(Qt::MouseButton button, Qt::KeyboardModifiers m
 {
     const auto clickType = clickTypeByMouse(button, modifiers);
 
-    onMouseClicked(clickType, /*menuClickType=*/tray::SingleClick);
+    m_menuPos = QCursor::pos();
+
+    onMouseClicked(clickType, /*menuShown=*/(clickType == tray::SingleClick));
 }
 
-void TrayIcon::onMouseClicked(tray::ClickType clickType, tray::ClickType menuClickType)
+void TrayIcon::onMouseClicked(tray::ClickType clickType, bool menuShown)
 {
     QAction *action = clickAction(clickType);
 
     if (action) {
-        if (clickType == menuClickType && action->data().toInt() == tray::ActionShowTrayMenu) {
-            return; // already handled by context-menu logic
+        if (menuShown && action->data().toInt() == tray::ActionShowTrayMenu) {
+            return; // already shown
         }
 
         QMetaObject::invokeMethod(action, &QAction::trigger, Qt::QueuedConnection);
     }
 
-    if (clickType == menuClickType) {
+    if (menuShown) {
         // revert the default action: close context-menu
         hideTrayMenuLater();
     }

@@ -383,6 +383,7 @@ SOURCES += \
     util/net/valuerange.cpp \
     util/net/valuerangeutil.cpp \
     util/net/zonesrange.cpp \
+    util/notifyicon.cpp \
     util/osutil.cpp \
     util/processinfo.cpp \
     util/regkey.cpp \
@@ -813,6 +814,7 @@ HEADERS += \
     util/net/valuerange.h \
     util/net/valuerangeutil.h \
     util/net/zonesrange.h \
+    util/notifyicon.h \
     util/osutil.h \
     util/processinfo.h \
     util/regkey.h \

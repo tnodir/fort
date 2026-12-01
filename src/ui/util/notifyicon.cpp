@@ -1,0 +1,260 @@
+#include "notifyicon.h"
+
+#include <QCoreApplication>
+#include <QIcon>
+#include <QLoggingCategory>
+
+#include <qt_windows.h>
+#include <shellapi.h>
+#include <windowsx.h>
+
+#include <util/window/nativewindowutil.h>
+
+namespace {
+
+const QLoggingCategory LC("util.notifyIcon");
+
+inline constexpr wchar_t messageWindowClass[] = L"FortFirewallNotifyIcon";
+
+inline constexpr UINT iconMessage = WM_APP + 1;
+
+template<int N>
+void copyText(const QString &text, wchar_t (&target)[N])
+{
+    const int length = qMin(text.size(), N - 1);
+
+    text.left(length).toWCharArray(target);
+    target[length] = L'\0';
+}
+
+HICON createIcon(const QIcon &icon)
+{
+    if (icon.isNull())
+        return nullptr;
+
+    const QSize size(GetSystemMetrics(SM_CXSMICON), GetSystemMetrics(SM_CYSMICON));
+
+    return icon.pixmap(size, /*devicePixelRatio=*/1).toImage().toHICON();
+}
+
+}
+
+struct NotifyIconNative
+{
+    static LRESULT CALLBACK messageWindowProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
+    {
+        auto icon = reinterpret_cast<NotifyIcon *>(GetWindowLongPtrW(hwnd, GWLP_USERDATA));
+        if (icon) {
+            if (msg == iconMessage) {
+                icon->onIconMessage(
+                        LOWORD(lParam), QPoint(GET_X_LPARAM(wParam), GET_Y_LPARAM(wParam)));
+                return 0;
+            }
+
+            if (msg == NativeWindowUtil::taskbarCreatedMessage()) {
+                icon->onTaskbarCreated();
+                return 0;
+            }
+        }
+
+        return DefWindowProcW(hwnd, msg, wParam, lParam);
+    }
+
+    static NOTIFYICONDATAW iconData(const NotifyIcon *icon, UINT flags)
+    {
+        NOTIFYICONDATAW nid = {};
+        nid.cbSize = sizeof(nid);
+        nid.hWnd = icon->m_messageWindow;
+        nid.uFlags = flags | NIF_GUID | NIF_SHOWTIP;
+        nid.uCallbackMessage = iconMessage;
+        nid.hIcon = icon->m_icon;
+        nid.guidItem = icon->m_guid;
+
+        copyText(icon->m_toolTip, nid.szTip);
+
+        return nid;
+    }
+};
+
+NotifyIcon::NotifyIcon(const QUuid &baseGuid, QObject *parent) :
+    QObject(parent),
+    // Windows binds an icon's GUID to the executable's path
+    m_guid(QUuid::createUuidV5(baseGuid, QCoreApplication::applicationFilePath().toLower()))
+{
+    setupMessageWindow();
+}
+
+NotifyIcon::~NotifyIcon()
+{
+    hide();
+
+    closeMessageWindow();
+
+    if (m_icon) {
+        DestroyIcon(m_icon);
+    }
+}
+
+void NotifyIcon::setIcon(const QIcon &icon)
+{
+    const HICON oldIcon = m_icon;
+
+    m_icon = createIcon(icon);
+
+    if (m_visible) {
+        modifyIcon(NIF_ICON);
+    }
+
+    if (oldIcon) {
+        DestroyIcon(oldIcon);
+    }
+}
+
+void NotifyIcon::setToolTip(const QString &toolTip)
+{
+    m_toolTip = toolTip;
+
+    if (m_visible) {
+        modifyIcon(NIF_TIP);
+    }
+}
+
+void NotifyIcon::showMessage(const QString &title, const QString &message)
+{
+    if (!m_visible)
+        return;
+
+    NOTIFYICONDATAW nid = NotifyIconNative::iconData(this, NIF_INFO);
+    nid.dwInfoFlags = NIIF_INFO;
+
+    copyText(title, nid.szInfoTitle);
+    // An empty text removes the balloon
+    copyText(message.isEmpty() ? QStringLiteral(" ") : message, nid.szInfo);
+
+    Shell_NotifyIconW(NIM_MODIFY, &nid);
+}
+
+void NotifyIcon::show()
+{
+    if (m_visible)
+        return;
+
+    m_visible = true;
+
+    addIcon();
+}
+
+void NotifyIcon::hide()
+{
+    if (!m_visible)
+        return;
+
+    m_visible = false;
+
+    deleteIcon();
+}
+
+void NotifyIcon::setupMessageWindow()
+{
+    m_messageWindow = NativeWindowUtil::createMessageWindow(
+            messageWindowClass, NotifyIconNative::messageWindowProc);
+
+    if (!m_messageWindow) {
+        qCWarning(LC) << "Message window error:" << GetLastError();
+        return;
+    }
+
+    SetWindowLongPtrW(m_messageWindow, GWLP_USERDATA, LONG_PTR(this));
+
+    if (!NativeWindowUtil::allowTaskbarCreatedMessage(m_messageWindow)) {
+        qCWarning(LC) << "TaskbarCreated message error:" << GetLastError();
+    }
+}
+
+void NotifyIcon::closeMessageWindow()
+{
+    if (m_messageWindow) {
+        DestroyWindow(m_messageWindow);
+        m_messageWindow = nullptr;
+    }
+}
+
+void NotifyIcon::addIcon()
+{
+    NOTIFYICONDATAW nid = NotifyIconNative::iconData(this, NIF_MESSAGE | NIF_ICON | NIF_TIP);
+
+    if (!Shell_NotifyIconW(NIM_ADD, &nid)) {
+        // A killed process's icon of the same GUID stays till the mouse moves over it
+        deleteIcon();
+
+        // Fails till the Explorer's start: added again by its TaskbarCreated message
+        if (!Shell_NotifyIconW(NIM_ADD, &nid)) {
+            qCWarning(LC) << "Add error";
+            return;
+        }
+    }
+
+    nid.uVersion = NOTIFYICON_VERSION_4;
+
+    Shell_NotifyIconW(NIM_SETVERSION, &nid);
+}
+
+void NotifyIcon::deleteIcon()
+{
+    NOTIFYICONDATAW nid = NotifyIconNative::iconData(this, 0);
+
+    Shell_NotifyIconW(NIM_DELETE, &nid);
+}
+
+void NotifyIcon::modifyIcon(quint32 flags)
+{
+    NOTIFYICONDATAW nid = NotifyIconNative::iconData(this, flags);
+
+    Shell_NotifyIconW(NIM_MODIFY, &nid);
+}
+
+void NotifyIcon::onIconMessage(quint32 event, const QPoint &nativePos)
+{
+    switch (event) {
+    case NIN_SELECT:
+    case NIN_KEYSELECT: {
+        onIconSelected(nativePos);
+    } break;
+    case WM_LBUTTONDBLCLK: {
+        // Its button's release selects the icon again
+        m_ignoreNextSelect = true;
+        emitActivated(DoubleClick, nativePos);
+    } break;
+    case WM_MBUTTONUP: {
+        emitActivated(MiddleClick, nativePos);
+    } break;
+    case WM_CONTEXTMENU: {
+        emitActivated(Context, nativePos);
+    } break;
+    case NIN_BALLOONUSERCLICK: {
+        emit messageClicked();
+    } break;
+    }
+}
+
+void NotifyIcon::onIconSelected(const QPoint &nativePos)
+{
+    if (m_ignoreNextSelect) {
+        m_ignoreNextSelect = false;
+        return;
+    }
+
+    emitActivated(Trigger, nativePos);
+}
+
+void NotifyIcon::emitActivated(NotifyIcon::ActivationReason reason, const QPoint &nativePos)
+{
+    emit activated(reason, NativeWindowUtil::toLogicalPos(nativePos));
+}
+
+void NotifyIcon::onTaskbarCreated()
+{
+    if (m_visible) {
+        addIcon();
+    }
+}

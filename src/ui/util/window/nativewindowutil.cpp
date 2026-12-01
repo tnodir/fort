@@ -1,5 +1,7 @@
 #include "nativewindowutil.h"
 
+#include <QGuiApplication>
+#include <QScreen>
 #include <QWidget>
 #include <QWindow>
 
@@ -47,6 +49,22 @@ QRect NativeWindowUtil::monitorRect(HWND hwnd)
         return {};
 
     return toQRect(mi.rcMonitor);
+}
+
+QPoint NativeWindowUtil::toLogicalPos(const QPoint &pos)
+{
+    // Qt keeps a screen's top left in the device pixels and scales the rest from it
+    const auto screens = QGuiApplication::screens();
+    for (const QScreen *screen : screens) {
+        const QRect rect = screen->geometry();
+        const qreal dpr = screen->devicePixelRatio();
+
+        if (QRect(rect.topLeft(), rect.size() * dpr).contains(pos)) {
+            return rect.topLeft() + (pos - rect.topLeft()) / dpr;
+        }
+    }
+
+    return pos;
 }
 
 void NativeWindowUtil::syncWidgetGeometry(QWidget *window)
