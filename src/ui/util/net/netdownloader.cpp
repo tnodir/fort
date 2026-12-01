@@ -149,9 +149,8 @@ void NetDownloader::onErrorOccurred(QNetworkReply::NetworkError error)
     if (m_aborted)
         return;
 
+    // The finished() signal follows: aborting the reply here would set its error again
     qCWarning(LC) << "Error:" << error << m_reply->errorString();
-
-    finish();
 }
 
 void NetDownloader::onSslErrors(const QList<QSslError> &errors)
