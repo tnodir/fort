@@ -65,7 +65,7 @@ struct NotifyIconNative
         NOTIFYICONDATAW nid = {};
         nid.cbSize = sizeof(nid);
         nid.hWnd = icon->m_messageWindow;
-        nid.uFlags = flags | NIF_GUID | NIF_SHOWTIP;
+        nid.uFlags = flags | NIF_GUID | (icon->m_showToolTip ? NIF_SHOWTIP : 0);
         nid.uCallbackMessage = iconMessage;
         nid.hIcon = icon->m_icon;
         nid.guidItem = icon->m_guid;
@@ -95,6 +95,20 @@ NotifyIcon::~NotifyIcon()
     }
 }
 
+QRect NotifyIcon::geometry() const
+{
+    NOTIFYICONIDENTIFIER nii = {};
+    nii.cbSize = sizeof(nii);
+    nii.guidItem = m_guid;
+
+    RECT rect;
+    if (FAILED(Shell_NotifyIconGetRect(&nii, &rect)))
+        return {};
+
+    return NativeWindowUtil::toLogicalRect(
+            QRect(rect.left, rect.top, rect.right - rect.left, rect.bottom - rect.top));
+}
+
 void NotifyIcon::setIcon(const QIcon &icon)
 {
     const HICON oldIcon = m_icon;
@@ -113,6 +127,18 @@ void NotifyIcon::setIcon(const QIcon &icon)
 void NotifyIcon::setToolTip(const QString &toolTip)
 {
     m_toolTip = toolTip;
+
+    if (m_visible) {
+        modifyIcon(NIF_TIP);
+    }
+}
+
+void NotifyIcon::setShowToolTip(bool v)
+{
+    if (m_showToolTip == v)
+        return;
+
+    m_showToolTip = v;
 
     if (m_visible) {
         modifyIcon(NIF_TIP);
@@ -231,8 +257,23 @@ void NotifyIcon::onIconMessage(quint32 event, const QPoint &nativePos)
     case WM_CONTEXTMENU: {
         emitActivated(Context, nativePos);
     } break;
+    default: {
+        onIconNotification(event);
+    } break;
+    }
+}
+
+void NotifyIcon::onIconNotification(quint32 event)
+{
+    switch (event) {
     case NIN_BALLOONUSERCLICK: {
         emit messageClicked();
+    } break;
+    case NIN_POPUPOPEN: {
+        emit popupOpened();
+    } break;
+    case NIN_POPUPCLOSE: {
+        emit popupClosed();
     } break;
     }
 }

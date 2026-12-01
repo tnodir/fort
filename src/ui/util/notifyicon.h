@@ -2,7 +2,7 @@
 #define NOTIFYICON_H
 
 #include <QObject>
-#include <QPoint>
+#include <QRect>
 #include <QUuid>
 
 #include <qwindowdefs.h>
@@ -26,8 +26,14 @@ public:
 
     bool isVisible() const { return m_visible; }
 
+    // In the device-independent pixels: null when the icon isn't shown
+    QRect geometry() const;
+
     void setIcon(const QIcon &icon);
     void setToolTip(const QString &toolTip);
+
+    // Without the tooltip the popup's signals are emitted to show an own window instead
+    void setShowToolTip(bool v);
 
     void showMessage(const QString &title, const QString &message);
 
@@ -35,6 +41,9 @@ signals:
     // At the icon's point in the device-independent pixels: its anchor on a keyboard's activation
     void activated(NotifyIcon::ActivationReason reason, const QPoint &pos);
     void messageClicked();
+
+    void popupOpened();
+    void popupClosed();
 
 public slots:
     void show();
@@ -49,6 +58,7 @@ private:
     void modifyIcon(quint32 flags);
 
     void onIconMessage(quint32 event, const QPoint &nativePos);
+    void onIconNotification(quint32 event);
     void onIconSelected(const QPoint &nativePos);
     void emitActivated(NotifyIcon::ActivationReason reason, const QPoint &nativePos);
     void onTaskbarCreated();
@@ -58,6 +68,7 @@ private:
 private:
     bool m_visible : 1 = false;
     bool m_ignoreNextSelect : 1 = false;
+    bool m_showToolTip : 1 = true;
 
     HWND m_messageWindow = nullptr;
     HICON m_icon = nullptr;

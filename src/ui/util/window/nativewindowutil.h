@@ -24,6 +24,7 @@ public:
 
     // A point of the screen in the device-independent pixels
     static QPoint toLogicalPos(const QPoint &pos);
+    static QRect toLogicalRect(const QRect &rect);
 
     // The widget's geometry follows the native one at once (exact in the device-independent
     // pixels): else the native show after its show event applies the widget's own geometry

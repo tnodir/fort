@@ -67,6 +67,11 @@ QPoint NativeWindowUtil::toLogicalPos(const QPoint &pos)
     return pos;
 }
 
+QRect NativeWindowUtil::toLogicalRect(const QRect &rect)
+{
+    return QRect(toLogicalPos(rect.topLeft()), toLogicalPos(rect.bottomRight()));
+}
+
 void NativeWindowUtil::syncWidgetGeometry(QWidget *window)
 {
     window->setGeometry(window->windowHandle()->geometry());
