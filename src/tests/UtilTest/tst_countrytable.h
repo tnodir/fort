@@ -4,6 +4,7 @@
 
 #include <common/fortcountry.h>
 #include <util/gziputil.h>
+#include <util/net/countryrange.h>
 #include <util/net/countrytablebuilder.h>
 #include <util/net/netformatutil.h>
 #include <util/net/netutil.h>
@@ -56,15 +57,15 @@ quint16 findCountry(const QByteArray &table, const QString &ipText)
 
 TEST_F(CountryTableTest, parseCode)
 {
-    ASSERT_EQ(CountryTableBuilder::parseCode("US"), CC_US);
-    ASSERT_EQ(CountryTableBuilder::parseCode("us"), CC_US);
-    ASSERT_EQ(CountryTableBuilder::parseCode("uS"), CC_US);
+    ASSERT_EQ(CountryRange::parseCode("US"), CC_US);
+    ASSERT_EQ(CountryRange::parseCode("us"), CC_US);
+    ASSERT_EQ(CountryRange::parseCode("uS"), CC_US);
 
-    ASSERT_EQ(CountryTableBuilder::parseCode(""), 0);
-    ASSERT_EQ(CountryTableBuilder::parseCode("U"), 0);
-    ASSERT_EQ(CountryTableBuilder::parseCode("USA"), 0);
-    ASSERT_EQ(CountryTableBuilder::parseCode("U1"), 0);
-    ASSERT_EQ(CountryTableBuilder::parseCode("U "), 0);
+    ASSERT_EQ(CountryRange::parseCode(""), 0);
+    ASSERT_EQ(CountryRange::parseCode("U"), 0);
+    ASSERT_EQ(CountryRange::parseCode("USA"), 0);
+    ASSERT_EQ(CountryRange::parseCode("U1"), 0);
+    ASSERT_EQ(CountryRange::parseCode("U "), 0);
 }
 
 TEST_F(CountryTableTest, gzip)

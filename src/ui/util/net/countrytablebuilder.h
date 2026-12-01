@@ -42,9 +42,6 @@ public:
     // The FORT_COUNTRY_TABLE
     QByteArray table() const;
 
-    // A country's code by "US" or "us": 0 if it isn't two letters
-    static quint16 parseCode(QByteArrayView text);
-
 private:
     // An IPv4 address is in the lower half
     struct IpValue

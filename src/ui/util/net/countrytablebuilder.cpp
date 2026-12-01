@@ -9,6 +9,7 @@
 
 #include <util/gziputil.h>
 
+#include "countryrange.h"
 #include "netformatutil.h"
 
 namespace {
@@ -26,16 +27,6 @@ inline constexpr const char *errorTexts[] = {
 };
 
 static_assert(std::size(errorTexts) == CountryTableBuilder::ErrorEmpty);
-
-// An upper case letter, 0 if it isn't a letter
-char upperLetter(char c)
-{
-    if (c >= 'a' && c <= 'z') {
-        return char(c - 'a' + 'A');
-    }
-
-    return (c >= 'A' && c <= 'Z') ? c : 0;
-}
 
 bool splitFields(QByteArrayView line, QByteArrayView (&fields)[3])
 {
@@ -122,17 +113,6 @@ QByteArray CountryTableBuilder::table() const
     return buf;
 }
 
-quint16 CountryTableBuilder::parseCode(QByteArrayView text)
-{
-    if (text.size() != 2)
-        return 0;
-
-    const char c1 = upperLetter(text[0]);
-    const char c2 = upperLetter(text[1]);
-
-    return (c1 != 0 && c2 != 0) ? FORT_COUNTRY_CODE(c1, c2) : 0;
-}
-
 void CountryTableBuilder::clear()
 {
     m_errorCode = ErrorOk;
@@ -214,7 +194,7 @@ bool CountryTableBuilder::parseLine(QByteArrayView line, int lineNo, Ranges &ran
         return setError(ErrorIpRange, lineNo);
     }
 
-    range.code = parseCode(fields[2]);
+    range.code = CountryRange::parseCode(fields[2]);
     if (range.code == 0) {
         return setError(ErrorCountry, lineNo);
     }

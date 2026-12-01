@@ -15,9 +15,17 @@
 
 #include <util/conf/confdata.h>
 
-#include "countrytablebuilder.h"
-
 namespace {
+
+// An upper case letter, 0 if it isn't a letter
+char upperLetter(char c)
+{
+    if (c >= 'a' && c <= 'z') {
+        return char(c - 'a' + 'A');
+    }
+
+    return (c >= 'A' && c <= 'Z') ? c : 0;
+}
 
 #if QT_VERSION < QT_VERSION_CHECK(6, 2, 0)
 using GeoIdHash = QHash<quint16, GEOID>;
@@ -110,6 +118,17 @@ void CountryRange::write(ConfData &confData) const
     confData.writeCountryRange(*this);
 }
 
+quint16 CountryRange::parseCode(QByteArrayView text)
+{
+    if (text.size() != 2)
+        return 0;
+
+    const char c1 = upperLetter(text[0]);
+    const char c2 = upperLetter(text[1]);
+
+    return (c1 != 0 && c2 != 0) ? FORT_COUNTRY_CODE(c1, c2) : 0;
+}
+
 QString CountryRange::codeText(quint16 code)
 {
     if (code == 0)
@@ -142,7 +161,7 @@ QString CountryRange::countryIconPath(quint16 code)
 
 TextRange::ParseError CountryRange::parseText(const QString &text)
 {
-    const quint16 code = CountryTableBuilder::parseCode(text.toLatin1());
+    const quint16 code = parseCode(text.toLatin1());
     if (code == 0)
         return ErrorBadText;
 
