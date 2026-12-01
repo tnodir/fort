@@ -3,9 +3,6 @@
 #include <QGridLayout>
 #include <QLabel>
 #include <QScreen>
-#include <QStyleOptionFrame>
-#include <QStylePainter>
-#include <QToolTip>
 
 #include <algorithm>
 
@@ -37,54 +34,25 @@ enum PopupColumn : qint8 {
     ColumnCount,
 };
 
-// Next to the anchor on the side, centered along it
-QRect sideRect(const QRect &anchor, const QSize &size, GraphSide side)
+QList<Qt::Edge> sideEdges(const QList<GraphSide> &sides)
 {
-    const QPoint center = anchor.center();
-    const int x = center.x() - size.width() / 2;
-    const int y = center.y() - size.height() / 2;
+    // Sync with GraphSide
+    constexpr Qt::Edge edges[] = {
+        Qt::TopEdge,
+        Qt::BottomEdge,
+        Qt::LeftEdge,
+        Qt::RightEdge,
+    };
+    static_assert(std::size(edges) == GraphSideCount);
 
-    switch (side) {
-    case GraphSideTop:
-        return QRect(QPoint(x, anchor.top() - size.height()), size);
-    case GraphSideBottom:
-        return QRect(QPoint(x, anchor.bottom() + 1), size);
-    case GraphSideLeft:
-        return QRect(QPoint(anchor.left() - size.width(), y), size);
-    case GraphSideRight:
-        return QRect(QPoint(anchor.right() + 1, y), size);
-    default:
-        Q_UNREACHABLE();
-        return {};
-    }
-}
+    QList<Qt::Edge> list;
+    list.reserve(sides.size());
 
-// The start of [start, start + length) moved inside [boundsStart, boundsEnd), else to boundsStart
-int boundedStart(int start, int length, int boundsStart, int boundsEnd)
-{
-    return qMax(boundsStart, qMin(start, boundsEnd - length));
-}
-
-QRect boundedRect(const QRect &rect, const QRect &bounds)
-{
-    const int x = boundedStart(rect.x(), rect.width(), bounds.x(), bounds.x() + bounds.width());
-    const int y = boundedStart(rect.y(), rect.height(), bounds.y(), bounds.y() + bounds.height());
-
-    return QRect(QPoint(x, y), rect.size());
-}
-
-// Inside the bounds, next to the anchor on the first side where it doesn't cover the anchor, else
-// on the first side
-QRect popupRect(
-        const QRect &anchor, const QSize &size, const QList<GraphSide> &sides, const QRect &bounds)
-{
     for (const GraphSide side : sides) {
-        const QRect rect = boundedRect(sideRect(anchor, size, side), bounds);
-        if (!rect.intersects(anchor))
-            return rect;
+        list.append(edges[side]);
     }
 
-    return boundedRect(sideRect(anchor, size, sides.first()), bounds);
+    return list;
 }
 
 QLabel *createValueLabel()
@@ -151,31 +119,8 @@ void GraphPopup::showPopup()
     show();
 }
 
-void GraphPopup::paintEvent(QPaintEvent *event)
-{
-    Q_UNUSED(event);
-
-    QStylePainter p(this);
-    QStyleOptionFrame opt;
-    opt.initFrom(this);
-    p.drawPrimitive(QStyle::PE_PanelTipLabel, opt);
-}
-
 void GraphPopup::setupUi()
 {
-    // The tooltip's look
-    QPalette palette = QToolTip::palette();
-    const QColor textColor = palette.color(QPalette::ToolTipText);
-    palette.setColor(QPalette::WindowText, textColor);
-
-    // The rows of the traffic not collected now
-    QColor disabledTextColor = textColor;
-    disabledTextColor.setAlphaF(0.5);
-    palette.setColor(QPalette::Disabled, QPalette::WindowText, disabledTextColor);
-
-    setPalette(palette);
-    setFont(QToolTip::font());
-
     auto layout = new QGridLayout();
     layout->setContentsMargins(6, 4, 6, 4);
     layout->setHorizontalSpacing(10);
@@ -186,8 +131,6 @@ void GraphPopup::setupUi()
     setupRows(layout);
 
     setLayout(layout);
-
-    setAttribute(Qt::WA_ShowWithoutActivating);
 
     setWindowFlags(Qt::Tool | Qt::FramelessWindowHint | Qt::WindowDoesNotAcceptFocus
             | Qt::WindowTransparentForInput
@@ -360,7 +303,9 @@ void GraphPopup::updatePlacement()
     const QRect anchor = m_graphWindow->globalFrameGeometry();
     const QRect workRect = m_graphWindow->screen()->availableGeometry();
 
-    move(popupRect(anchor, size(), m_graphWindow->popupSides(), workRect).topLeft());
+    const QList<Qt::Edge> edges = sideEdges(m_graphWindow->popupSides());
+
+    move(popupRect(anchor, size(), edges, workRect).topLeft());
 }
 
 GraphPopup::Row GraphPopup::createRow(QGridLayout *layout, int rowIndex, bool withIcon)

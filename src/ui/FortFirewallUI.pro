@@ -139,6 +139,7 @@ SOURCES += \
     form/controls/textarea2splitter.cpp \
     form/controls/textarea2splitterhandle.cpp \
     form/controls/toolbutton.cpp \
+    form/controls/tooltipwidget.cpp \
     form/controls/treeitemdelegate.cpp \
     form/controls/treeview.cpp \
     form/controls/windowmenubutton.cpp \
@@ -544,6 +545,7 @@ HEADERS += \
     form/controls/textarea2splitter.h \
     form/controls/textarea2splitterhandle.h \
     form/controls/toolbutton.h \
+    form/controls/tooltipwidget.h \
     form/controls/treeitemdelegate.h \
     form/controls/treeview.h \
     form/controls/windowmenubutton.h \

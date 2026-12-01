@@ -1,9 +1,8 @@
 #ifndef GRAPHPOPUP_H
 #define GRAPHPOPUP_H
 
-#include <QWidget>
-
 #include <activity/activity_types.h>
+#include <form/controls/tooltipwidget.h>
 
 QT_FORWARD_DECLARE_CLASS(QFrame)
 QT_FORWARD_DECLARE_CLASS(QGridLayout)
@@ -14,7 +13,7 @@ class GraphBaseWindow;
 struct TrafBytes;
 
 // The traffic of today and of the month and the fastest Programs, shown on hover over the graph
-class GraphPopup : public QWidget
+class GraphPopup : public ToolTipWidget
 {
     Q_OBJECT
 
@@ -25,9 +24,6 @@ public:
     const QList<ActivityAppSpeed> &apps() const { return m_apps; }
 
     void showPopup();
-
-protected:
-    void paintEvent(QPaintEvent *event) override;
 
 private slots:
     void updateTraffic();
