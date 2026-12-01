@@ -85,10 +85,11 @@ Name: "{app}\Data"; Flags: uninsneveruninstall; Permissions: users-modify; Tasks
 [Icons]
 ; Start menu shortcut
 Name: "{group}\{#APP_NAME}"; Filename: "{#APP_EXE}"; WorkingDir: "{app}"; \
-  Parameters: "--lang {code:LanguageName}"; Tasks: not portable
+  Parameters: "--lang {code:LanguageName}"; Tasks: not portable; Check: not WizardNoIcons
 
 ; Uninstaller shortcut
-Name: "{group}\{cm:UninstallProgram,{#APP_NAME}}"; Filename: "{uninstallexe}"; Tasks: not portable
+Name: "{group}\{cm:UninstallProgram,{#APP_NAME}}"; Filename: "{uninstallexe}"; Tasks: not portable; \
+  Check: not WizardNoIcons
 
 ; Desktop shortcut
 Name: "{commondesktop}\{#APP_NAME}"; Filename: "{#APP_EXE}"; WorkingDir: "{app}"; \
