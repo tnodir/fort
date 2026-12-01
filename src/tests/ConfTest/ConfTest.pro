@@ -1,7 +1,8 @@
 include(../Common/Common.pri)
 
 HEADERS += \
-    tst_confappmanager.h
+    tst_confappmanager.h \
+    tst_confrulemanager.h
 
 SOURCES += \
     tst_main.cpp

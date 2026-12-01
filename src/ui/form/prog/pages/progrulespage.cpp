@@ -49,6 +49,7 @@ void ProgRulesPage::onPageInitialize(const App &app)
 {
     Rule rule;
     ConfUtil::parseAppFiltersText(app.filtersText, rule);
+    rule.ruleType = Rule::RuleNone; // the Program's set, not a Rule's
     rule.ruleSet = app.ruleSet;
 
     m_ruleSetArea->initialize(rule, confRuleManager()->ruleNamesByIds(rule.ruleSet));

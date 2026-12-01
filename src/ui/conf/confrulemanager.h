@@ -36,7 +36,7 @@ public:
 
     // The Global rules of the type are of the max count: no new one
     bool isGlobalRulesCountExceeded(Rule::RuleType ruleType);
-    bool checkRuleSetValid(quint16 ruleId, quint16 subRuleId, int extraDepth = 0);
+    bool checkRuleSetValid(quint16 ruleId, quint16 subRuleId, int edgeDepth);
 
     bool syncPresetRules(PresetRulesManager::SyncMode mode);
 

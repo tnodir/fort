@@ -55,8 +55,13 @@ void RuleSetModel::addRule(const RuleRow &ruleRow)
         return;
     }
 
-    const int extraDepth = (m_ruleType == Rule::PresetRule ? 1 : 0);
-    if (!confRuleManager()->checkRuleSetValid(m_ruleId, subRuleId, extraDepth)) {
+    // A Program's set adds no edge: its Rules are the top ones
+    int edgeDepth = (m_ruleType == Rule::RuleNone ? 0 : 1);
+    if (m_ruleType == Rule::PresetRule) {
+        ++edgeDepth; // reserved for its parent Rule
+    }
+
+    if (!confRuleManager()->checkRuleSetValid(m_ruleId, subRuleId, edgeDepth)) {
         qCDebug(LC) << "Rule Set is invalid: loop detected or depth exceeded";
         return;
     }

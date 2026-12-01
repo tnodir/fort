@@ -341,7 +341,7 @@ bool ConfRuleManager::isGlobalRulesCountExceeded(Rule::RuleType ruleType)
     return isGlobal && rulesCountByType(ruleType) >= ConfUtil::ruleGlobalMaxCount();
 }
 
-bool ConfRuleManager::checkRuleSetValid(quint16 ruleId, quint16 subRuleId, int extraDepth)
+bool ConfRuleManager::checkRuleSetValid(quint16 ruleId, quint16 subRuleId, int edgeDepth)
 {
     const auto list = DbQuery(sqliteDb())
                               .sql(sqlSelectRuleSetLoop)
@@ -352,7 +352,7 @@ bool ConfRuleManager::checkRuleSetValid(quint16 ruleId, quint16 subRuleId, int e
     const int loopId = list[0].toInt();
     const int depth = list[1].toInt();
 
-    return loopId == 0 && (depth + extraDepth) <= ConfUtil::ruleSetDepthMaxCount();
+    return loopId == 0 && (depth + edgeDepth) <= ConfUtil::ruleSetDepthMaxCount();
 }
 
 bool ConfRuleManager::syncPresetRules(PresetRulesManager::SyncMode mode)
