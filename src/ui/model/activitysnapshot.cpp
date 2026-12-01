@@ -23,7 +23,7 @@ inline constexpr const char *sqlSelectProcs =
 inline constexpr const char *sqlSelectFlows =
         "SELECT flow_id, pid, terminated, inherited, injected, inbound, loopback, reason,"
         "    ip_proto, zone_id, rule_id, local_port, remote_port, local_ip, remote_ip,"
-        "    local_ip6, remote_ip6, remote_host, inherit_path, conn_time,"
+        "    local_ip6, remote_ip6, remote_host, country, inherit_path, conn_time,"
         "    in_bytes, out_bytes, in_speed, out_speed"
         "  FROM flow;";
 
@@ -62,12 +62,13 @@ ActivityFlowRow readFlowRow(const SqliteStmt &stmt)
     row.remoteIp = NetDbUtil::columnIp(stmt, 14, 16, isIPv6);
 
     row.remoteHost = stmt.columnText(17);
-    row.inheritAppPath = stmt.columnText(18);
-    row.connTime = stmt.columnUnixTime(19);
-    row.traf.inBytes = stmt.columnInt64(20);
-    row.traf.outBytes = stmt.columnInt64(21);
-    row.traf.inSpeed = stmt.columnInt64(22);
-    row.traf.outSpeed = stmt.columnInt64(23);
+    row.country = quint16(stmt.columnInt(18));
+    row.inheritAppPath = stmt.columnText(19);
+    row.connTime = stmt.columnUnixTime(20);
+    row.traf.inBytes = stmt.columnInt64(21);
+    row.traf.outBytes = stmt.columnInt64(22);
+    row.traf.inSpeed = stmt.columnInt64(23);
+    row.traf.outSpeed = stmt.columnInt64(24);
     return row;
 }
 

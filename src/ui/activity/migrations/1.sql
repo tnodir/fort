@@ -28,6 +28,7 @@ CREATE TABLE flow(
   local_ip6 BLOB,
   remote_ip6 BLOB,
   remote_host TEXT,
+  country INTEGER, -- the remote address's FORT_COUNTRY_CODE(), NULL when unknown
   inherit_path TEXT, -- the path of the process's inherited Program, NULL when unknown
   conn_time INTEGER NOT NULL,
   in_bytes INTEGER NOT NULL DEFAULT 0,

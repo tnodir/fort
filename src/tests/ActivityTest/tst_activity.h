@@ -8,6 +8,7 @@
 #include <sqlite/sqlitestmt.h>
 
 #include <activity/activitymanager.h>
+#include <common/fortcountry.h>
 #include <common/fortlog.h>
 #include <driver/drivercommon.h>
 #include <log/logentryconn.h>
@@ -126,6 +127,7 @@ protected:
         FlowLocalIp6,
         FlowRemoteIp6,
         FlowRemoteHost,
+        FlowCountry,
         FlowConnTime,
         FlowInBytes,
         FlowOutBytes,
@@ -187,11 +189,9 @@ int ActivityTest::count(const char *table) const
 QVariantList ActivityTest::flowRow(quint64 flowId) const
 {
     return DbQuery(m_manager.sqliteDb())
-            .sql("SELECT pid, inbound, local_net, ip_proto, local_port, remote_port, local_ip, "
-                 "remote_ip,"
-                 "    local_ip6 IS NOT NULL, remote_ip6 IS NOT NULL, remote_host, conn_time, "
-                 "in_bytes, out_bytes,"
-                 "    in_speed, out_speed"
+            .sql("SELECT pid, inbound, local_net, ip_proto, local_port, remote_port, local_ip,"
+                 "    remote_ip, local_ip6 IS NOT NULL, remote_ip6 IS NOT NULL, remote_host,"
+                 "    country, conn_time, in_bytes, out_bytes, in_speed, out_speed"
                  "  FROM flow WHERE flow_id = ?1;")
             .vars({ qint64(flowId) })
             .execute(FlowColumnCount)
@@ -233,6 +233,7 @@ TEST_F(ActivityTest, connAddsFlowAndProcess)
     LogEntryConn conn = makeConn(1);
     conn.setAppId(testAppId);
     conn.setLocalNet(true);
+    conn.setCountry(FORT_COUNTRY_CODE('U', 'S'));
 
     m_manager.logConn(conn);
 
@@ -254,6 +255,7 @@ TEST_F(ActivityTest, connAddsFlowAndProcess)
     ASSERT_EQ(quint32(flow[FlowRemoteIp].toInt()), 0x08080808u);
     ASSERT_FALSE(flow[FlowLocalIp6].toBool());
     ASSERT_EQ(flow[FlowRemoteHost].toString(), "example.com");
+    ASSERT_EQ(flow[FlowCountry].toInt(), FORT_COUNTRY_CODE('U', 'S'));
     ASSERT_EQ(flow[FlowConnTime].toLongLong(), 1000);
     ASSERT_EQ(flow[FlowInBytes].toLongLong(), 0);
     ASSERT_EQ(flow[FlowInSpeed].toLongLong(), 0);

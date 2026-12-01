@@ -26,16 +26,17 @@ namespace {
 
 const QLoggingCategory LC("activity");
 
-inline constexpr int DATABASE_USER_VERSION = 2;
+inline constexpr int DATABASE_USER_VERSION = 3;
 
 inline constexpr qint64 hostWaitMsecs = 5 * 1000;
 
 const char *const sqlInsertFlow =
         "INSERT OR IGNORE INTO flow(flow_id, pid, terminated, inherited, injected, inbound,"
         "    loopback, local_net, reason, ip_proto, zone_id, rule_id, local_port, remote_port,"
-        "    local_ip, remote_ip, local_ip6, remote_ip6, remote_host, inherit_path, conn_time)"
+        "    local_ip, remote_ip, local_ip6, remote_ip6, remote_host, country, inherit_path,"
+        "    conn_time)"
         "  VALUES(?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17,"
-        "    ?18, ?19, ?20, ?21);";
+        "    ?18, ?19, ?20, ?21, ?22);";
 
 // The parent's path is valid only by the creation times' order, an unknown time is trusted: the
 // ids are reused. The enumerated process may be logged again: kept. The row added by the process's
@@ -131,6 +132,7 @@ QVariantList flowVars(const LogEntryConn &entry)
         NetDbUtil::ip6Var(entry.localIp(), isIPv6),
         NetDbUtil::ip6Var(entry.remoteIp(), isIPv6),
         DbVar::nullable(entry.remoteHost()),
+        DbVar::nullable(entry.country()),
         DbVar::nullable(entry.inheritPath()),
         entry.connTime(),
     };
