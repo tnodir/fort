@@ -6,6 +6,7 @@
 #include <memory>
 
 #include <dns/dnslistener.h>
+#include <dns/dnsmulticastresolver.h>
 #include <dns/dnsplainresolver.h>
 #include <dns/dnsresolver.h>
 #include <dns/dnsserverstest.h>
@@ -51,7 +52,8 @@ struct DnsForwarderStatus
 // The DNS forwarder of the service: resolves the names but the Block Zones' ones, adding the
 // addresses of the referenced Hosts Zones' and host() filters' names to them in the driver before
 // answering; an answer's CNAME targets and SVCB/HTTPS TargetNames are matched as its name. The
-// local names are resolved by the adapters' DNS servers, the others by the upstream ones
+// local names are resolved by the adapters' DNS servers, the others by the upstream ones; the local
+// names they fail are resolved by LLMNR and mDNS
 class DnsManager : public QObject, public IocService
 {
     Q_OBJECT
@@ -60,7 +62,7 @@ public:
     explicit DnsManager(QObject *parent = nullptr);
     CLASS_DELETE_COPY_MOVE(DnsManager)
 
-    bool isStarted() const { return m_resolver != nullptr; }
+    bool isStarted() const { return m_adaptersResolver != nullptr; }
 
     // Of the forwarder by the options, set by the service
     const DnsForwarderStatus &status() const { return m_status; }
@@ -112,7 +114,8 @@ private:
     void updateBlockZonesState(const HostZonesSource &source);
 
     DnsForwarderStatus::Status openResolver(const QStringList &servers);
-    bool openLocalResolver();
+    DnsForwarderStatus::Status openUpstreamResolver(const QStringList &servers);
+    bool openAdaptersResolver();
     void closeResolver();
 
     void loadHosts();
@@ -141,6 +144,8 @@ private:
 
     void processQuery(const DnsClient &client, const QByteArray &data);
     void processAnswer(const DnsRequest &request, const DnsAnswer &answer);
+    bool resolveMulticast(const DnsRequest &request, const DnsAnswer &answer);
+    void sendAnswer(const DnsRequest &request, const DnsAnswer &answer);
 
     DnsResolver *queryResolver(const DnsQuery &query);
 
@@ -173,10 +178,13 @@ private:
 
     quint32 m_blockZonesMask = 0;
 
-    std::unique_ptr<DnsResolver> m_resolver;
+    // Of the upstream servers, when they are set
+    std::unique_ptr<DnsResolver> m_upstreamResolver;
 
-    // Of the adapters' DNS servers for the local names, while the upstream servers are set
-    std::unique_ptr<DnsPlainResolver> m_localResolver;
+    // Of the adapters' DNS servers for the local names, else for all names
+    std::unique_ptr<DnsPlainResolver> m_adaptersResolver;
+
+    std::unique_ptr<DnsMulticastResolver> m_multicastResolver;
 
     std::unique_ptr<HostZonesSync> m_hostZonesSync;
 

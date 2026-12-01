@@ -21,6 +21,7 @@
 #include <dns/dnshostsfile.h>
 #include <dns/dnshttpsresolver.h>
 #include <dns/dnslistener.h>
+#include <dns/dnsmulticastresolver.h>
 #include <dns/dnsplainresolver.h>
 #include <dns/dnsprovider.h>
 #include <dns/dnsquery.h>
@@ -49,11 +50,12 @@ void DnsTest::TearDown() { }
 
 namespace {
 
-DnsRecordPtr createRecord(quint16 id, quint16 flags, const char *name)
+DnsRecordPtr createRecord(
+        quint16 id, quint16 flags, const char *name, ares_dns_rec_type_t type = ARES_REC_TYPE_A)
 {
     ares_dns_record_t *record = nullptr;
     ares_dns_record_create(&record, id, flags, ARES_OPCODE_QUERY, ARES_RCODE_NOERROR);
-    ares_dns_record_query_add(record, name, ARES_REC_TYPE_A, ARES_CLASS_IN);
+    ares_dns_record_query_add(record, name, type, ARES_CLASS_IN);
 
     return DnsRecordPtr(record, &ares_dns_record_destroy);
 }
@@ -406,6 +408,18 @@ TEST_F(DnsTest, addressesAnswer)
         ASSERT_NE(ares_dns_record_get_flags(record.get()) & ARES_FLAG_TC, 0);
         ASSERT_EQ(ares_dns_record_rr_cnt(record.get(), ARES_SECTION_ANSWER), 0);
     }
+}
+
+TEST_F(DnsTest, multicastResolverTypes)
+{
+    const DnsRecordPtr record = createRecord(1, ARES_FLAG_RD, "nas", ARES_REC_TYPE_MX);
+
+    DnsRequest request;
+    ASSERT_TRUE(request.query.parse(DnsUtil::writeRecord(record.get())));
+
+    // Only the A and AAAA queries are resolved
+    DnsMulticastResolver resolver;
+    ASSERT_FALSE(resolver.resolve(request, "nas", DnsAnswer()));
 }
 
 TEST_F(DnsTest, dataAnswer)

@@ -364,6 +364,30 @@ void DnsManager::updateBlockZonesState(const HostZonesSource &source)
 
 DnsForwarderStatus::Status DnsManager::openResolver(const QStringList &servers)
 {
+    const DnsForwarderStatus::Status status = openUpstreamResolver(servers);
+    if (status != DnsForwarderStatus::StatusStarted)
+        return status;
+
+    // The local names aren't sent to the upstream servers
+    if (!openAdaptersResolver()) {
+        closeResolver();
+        return DnsForwarderStatus::StatusInvalidServers;
+    }
+
+    m_multicastResolver = std::make_unique<DnsMulticastResolver>();
+
+    connect(m_multicastResolver.get(), &DnsMulticastResolver::resolved, this,
+            &DnsManager::sendAnswer);
+
+    return DnsForwarderStatus::StatusStarted;
+}
+
+// Without the servers the adapters' ones resolve all names
+DnsForwarderStatus::Status DnsManager::openUpstreamResolver(const QStringList &servers)
+{
+    if (servers.isEmpty())
+        return DnsForwarderStatus::StatusStarted;
+
     auto resolver = DnsResolver::create(servers);
     if (!resolver) {
         qCWarning(LC) << "Mixed plain and DNS over HTTPS servers:" << servers;
@@ -375,37 +399,32 @@ DnsForwarderStatus::Status DnsManager::openResolver(const QStringList &servers)
 
     connect(resolver.get(), &DnsResolver::resolved, this, &DnsManager::processAnswer);
 
-    m_resolver = std::move(resolver);
-
-    // The local names aren't sent to the upstream servers
-    if (!servers.isEmpty() && !openLocalResolver()) {
-        closeResolver();
-        return DnsForwarderStatus::StatusInvalidServers;
-    }
+    m_upstreamResolver = std::move(resolver);
 
     return DnsForwarderStatus::StatusStarted;
 }
 
-bool DnsManager::openLocalResolver()
+bool DnsManager::openAdaptersResolver()
 {
     auto resolver = std::make_unique<DnsPlainResolver>();
 
     if (!resolver->open({})) {
-        qCWarning(LC) << "Local names' resolver error";
+        qCWarning(LC) << "Adapters' resolver error";
         return false;
     }
 
     connect(resolver.get(), &DnsResolver::resolved, this, &DnsManager::processAnswer);
 
-    m_localResolver = std::move(resolver);
+    m_adaptersResolver = std::move(resolver);
 
     return true;
 }
 
 void DnsManager::closeResolver()
 {
-    m_localResolver.reset();
-    m_resolver.reset();
+    m_multicastResolver.reset();
+    m_adaptersResolver.reset();
+    m_upstreamResolver.reset();
 }
 
 void DnsManager::loadHosts()
@@ -678,6 +697,27 @@ void DnsManager::processQuery(const DnsClient &client, const QByteArray &data)
 
 void DnsManager::processAnswer(const DnsRequest &request, const DnsAnswer &answer)
 {
+    if (m_blockZonesFailed || !resolveMulticast(request, answer)) {
+        sendAnswer(request, answer);
+    }
+}
+
+// The system doesn't fall back to LLMNR and mDNS for the names of the forwarder's NRPT rule
+bool DnsManager::resolveMulticast(const DnsRequest &request, const DnsAnswer &answer)
+{
+    const quint8 rcode = answer.rcode();
+    if (rcode != ARES_RCODE_NXDOMAIN && rcode != ARES_RCODE_SERVFAIL)
+        return false;
+
+    const QByteArray name = m_localNames.multicastName(request.query.name());
+    if (name.isEmpty())
+        return false;
+
+    return m_multicastResolver->resolve(request, QString::fromLatin1(name), answer);
+}
+
+void DnsManager::sendAnswer(const DnsRequest &request, const DnsAnswer &answer)
+{
     if (m_blockZonesFailed) {
         sendRcode(request, ARES_RCODE_SERVFAIL);
         return;
@@ -707,18 +747,14 @@ void DnsManager::processAnswer(const DnsRequest &request, const DnsAnswer &answe
 // The routers know the local network's names, which the upstream servers answer NXDOMAIN
 DnsResolver *DnsManager::queryResolver(const DnsQuery &query)
 {
-    if (!m_localResolver) {
-        return m_resolver.get();
-    }
-
     // The adapters' search domains may change with the network
-    m_localNames.setSearchDomains(m_localResolver->searchDomains());
+    m_localNames.setSearchDomains(m_adaptersResolver->searchDomains());
 
-    if (m_localNames.isLocal(query.name())) {
-        return m_localResolver.get();
+    if (!m_upstreamResolver || m_localNames.isLocal(query.name())) {
+        return m_adaptersResolver.get();
     }
 
-    return m_resolver.get();
+    return m_upstreamResolver.get();
 }
 
 quint8 DnsManager::checkQuery(const DnsRequest &request)
@@ -750,12 +786,12 @@ bool DnsManager::checkLoopQuery(const DnsRequest &request)
 {
     const DnsQuery &query = request.query;
 
-    if (m_resolver->isOwnQuery(query)) {
+    if (m_upstreamResolver && m_upstreamResolver->isOwnQuery(query)) {
         logLoop(m_servers);
         return true;
     }
 
-    if (m_localResolver && m_localResolver->isOwnQuery(query)) {
+    if (m_adaptersResolver->isOwnQuery(query)) {
         logLoop({});
         return true;
     }

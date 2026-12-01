@@ -16,6 +16,7 @@ SOURCES += \
     dns/dnshttpsresolver.cpp \
     dns/dnshttpsserver.cpp \
     dns/dnslistener.cpp \
+    dns/dnsmulticastresolver.cpp \
     dns/dnsplainresolver.cpp \
     dns/dnsquery.cpp \
     dns/dnsresolver.cpp \
@@ -31,6 +32,7 @@ HEADERS += \
     dns/dnshttpsresolver.h \
     dns/dnshttpsserver.h \
     dns/dnslistener.h \
+    dns/dnsmulticastresolver.h \
     dns/dnsplainresolver.h \
     dns/dnsquery.h \
     dns/dnsrequest.h \
