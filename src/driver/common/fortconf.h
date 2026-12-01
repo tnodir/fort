@@ -20,6 +20,7 @@
 #define FORT_CONF_RULE_SET_MAX          32
 #define FORT_CONF_RULE_FILTER_DEPTH_MAX 7
 #define FORT_CONF_RULE_SET_DEPTH_MAX    8
+#define FORT_CONF_SUB_RULE_IDS_MAX      FORT_CONF_RULE_SET_DEPTH_MAX
 #define FORT_CONF_ZONE_MAX              32
 #define FORT_CONF_GROUP_MAX             32
 #define FORT_CONF_SPEED_LIMIT_MAX       32
@@ -546,7 +547,9 @@ typedef struct fort_conf_meta_conn
 
     UCHAR ip_proto;
 
-    UINT16 rule_id;
+    UCHAR sub_rule_ids_count;
+
+    UINT16 rule_id; /* the top filtered rule: of the Program's Rules, a Group's or Global one */
 
     UINT16 local_port;
     UINT16 remote_port;
@@ -561,6 +564,8 @@ typedef struct fort_conf_meta_conn
 
     ip_addr_t local_ip;
     ip_addr_t remote_ip;
+
+    UINT16 sub_rule_ids[FORT_CONF_SUB_RULE_IDS_MAX]; /* the rule_id's filtered sub-rules */
 
     FORT_CONF_APP_FIND_RESULT app;
 
@@ -799,7 +804,7 @@ FORT_API BOOL fort_conf_zones_conn_filtered(PCFORT_CONF_ZONES zones, PCFORT_CONF
 
 FORT_API BOOL fort_conf_groups_mask_blocked(PCFORT_CONF_GROUPS groups, UINT32 groups_mask);
 
-FORT_API UINT16 fort_conf_groups_rules_conn_filtered(PCFORT_CONF_GROUPS groups,
+FORT_API BOOL fort_conf_groups_rules_conn_filtered(PCFORT_CONF_GROUPS groups,
         PCFORT_CONF_RULES_RT rules_rt, PFORT_CONF_META_CONN conn, UINT32 groups_mask);
 
 FORT_API BOOL fort_conf_app_exe_equal(PCFORT_APP_ENTRY app_entry, PCFORT_APP_PATH path);
@@ -822,8 +827,7 @@ FORT_API BOOL fort_conf_app_rule_conn_filtered(
 #define fort_conf_rules_glob_rule_id(glob, is_post)                                                \
     ((is_post) ? (glob).post_rule_id : (glob).pre_rule_id)
 
-/* Returns the filtered Global Rule's id or 0 */
-FORT_API UINT16 fort_conf_rules_glob_conn_filtered(
+FORT_API BOOL fort_conf_rules_glob_conn_filtered(
         PCFORT_CONF_RULES_RT rules_rt, PFORT_CONF_META_CONN conn, BOOL is_post);
 
 #define fort_conf_rules_rt_rule(rt, rule_id)                                                       \

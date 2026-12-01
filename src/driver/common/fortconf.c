@@ -331,7 +331,7 @@ FORT_API BOOL fort_conf_groups_mask_blocked(PCFORT_CONF_GROUPS groups, UINT32 gr
     return enabled_mask == 0;
 }
 
-FORT_API UINT16 fort_conf_groups_rules_conn_filtered(PCFORT_CONF_GROUPS groups,
+FORT_API BOOL fort_conf_groups_rules_conn_filtered(PCFORT_CONF_GROUPS groups,
         PCFORT_CONF_RULES_RT rules_rt, PFORT_CONF_META_CONN conn, UINT32 groups_mask)
 {
     /* Only the App's existing and enabled Groups */
@@ -346,10 +346,10 @@ FORT_API UINT16 fort_conf_groups_rules_conn_filtered(PCFORT_CONF_GROUPS groups,
 
         const UINT16 rule_id = groups->rule_ids[group_index];
         if (rule_id != 0 && fort_conf_rules_rt_conn_filtered(rules_rt, conn, rule_id))
-            return rule_id; /* filtered by the Group's Rule */
+            return TRUE; /* filtered by the Group's Rule */
     }
 
-    return 0;
+    return FALSE;
 }
 
 FORT_API BOOL fort_conf_app_exe_equal(PCFORT_APP_ENTRY app_entry, PCFORT_APP_PATH path)
@@ -1007,13 +1007,8 @@ inline static BOOL fort_conf_rules_rt_conn_filtered_sets(
     for (int i = 0; i < set_count; ++i) {
         const UINT16 rule_id = rule_ids[i];
 
-        if (fort_conf_rules_rt_conn_filtered_depth(rules_rt, conn, rule_id, depth + 1)) {
-            /* Keep the deepest filtered rule's id */
-            if (conn->rule_id == 0) {
-                conn->rule_id = rule_id;
-            }
+        if (fort_conf_rules_rt_conn_filtered_depth(rules_rt, conn, rule_id, depth + 1))
             return TRUE;
-        }
     }
 
     return FALSE;
@@ -1084,6 +1079,27 @@ static BOOL fort_conf_rules_rt_rule_conn_filtered(
     return TRUE;
 }
 
+inline static void fort_conf_rules_rt_conn_add_rule_id(
+        PFORT_CONF_META_CONN conn, UINT16 rule_id, int depth)
+{
+    if (depth == 0) {
+        conn->rule_id = rule_id; /* the top filtered rule */
+        return;
+    }
+
+    /* The deepest filtered sub-rule is added first, then its parents */
+    const int index = depth - 1;
+
+    if (conn->sub_rule_ids_count == 0) {
+        conn->sub_rule_ids_count =
+                (UCHAR) (index < FORT_CONF_SUB_RULE_IDS_MAX ? depth : FORT_CONF_SUB_RULE_IDS_MAX);
+    }
+
+    if (index < FORT_CONF_SUB_RULE_IDS_MAX) {
+        conn->sub_rule_ids[index] = rule_id;
+    }
+}
+
 static BOOL fort_conf_rules_rt_conn_filtered_depth(
         PCFORT_CONF_RULES_RT rules_rt, PFORT_CONF_META_CONN conn, UINT16 rule_id, int depth)
 {
@@ -1098,7 +1114,12 @@ static BOOL fort_conf_rules_rt_conn_filtered_depth(
     if (!fort_conf_rules_rt_rule_active(rules_rt, rule))
         return FALSE;
 
-    return fort_conf_rules_rt_rule_conn_filtered(rules_rt, conn, rule, depth);
+    if (!fort_conf_rules_rt_rule_conn_filtered(rules_rt, conn, rule, depth))
+        return FALSE;
+
+    fort_conf_rules_rt_conn_add_rule_id(conn, rule_id, depth);
+
+    return TRUE;
 }
 
 FORT_API BOOL fort_conf_rules_rt_conn_filtered(
@@ -1110,16 +1131,16 @@ FORT_API BOOL fort_conf_rules_rt_conn_filtered(
 FORT_API BOOL fort_conf_app_rule_conn_filtered(
         PCFORT_CONF_RULES_RT rules_rt, PFORT_CONF_META_CONN conn, PCFORT_CONF_RULE rule)
 {
-    /* The Program's rule has no zones and Time Period: the Rules are of its set */
-    return fort_conf_rules_rt_rule_conn_filtered(rules_rt, conn, rule, /*depth=*/0);
+    /* The Program's rule has no zones and Time Period: the Rules are of its set, the top ones */
+    return fort_conf_rules_rt_rule_conn_filtered(rules_rt, conn, rule, /*depth=*/-1);
 }
 
-FORT_API UINT16 fort_conf_rules_glob_conn_filtered(
+FORT_API BOOL fort_conf_rules_glob_conn_filtered(
         PCFORT_CONF_RULES_RT rules_rt, PFORT_CONF_META_CONN conn, BOOL is_post)
 {
     const UINT16 rule_id = fort_conf_rules_glob_rule_id(rules_rt->glob, is_post);
 
-    return fort_conf_rules_rt_conn_filtered(rules_rt, conn, rule_id) ? rule_id : 0;
+    return fort_conf_rules_rt_conn_filtered(rules_rt, conn, rule_id);
 }
 
 FORT_API FORT_CONF_RULES_RT fort_conf_rules_rt_make(

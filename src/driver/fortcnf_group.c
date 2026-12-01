@@ -51,13 +51,13 @@ FORT_API BOOL fort_devconf_groups_mask_blocked(PFORT_DEVICE_CONF device_conf, UI
     return res;
 }
 
-FORT_API UINT16 fort_devconf_groups_rules_conn_filtered(
+FORT_API BOOL fort_devconf_groups_rules_conn_filtered(
         PFORT_DEVICE_CONF device_conf, PFORT_CONF_META_CONN conn, UINT32 groups_mask)
 {
     if (groups_mask == 0)
-        return 0; /* the App is not in any Group: don't lock */
+        return FALSE; /* the App is not in any Group: don't lock */
 
-    UINT16 rule_id = 0;
+    BOOL res = FALSE;
 
     /* The Groups and Rules are under the same lock */
     KIRQL oldIrql = ExAcquireSpinLockShared(&device_conf->lock);
@@ -66,9 +66,9 @@ FORT_API UINT16 fort_devconf_groups_rules_conn_filtered(
     if (groups != NULL && rules != NULL) {
         const FORT_CONF_RULES_RT rules_rt = fort_devconf_rules_rt_make(device_conf, rules);
 
-        rule_id = fort_conf_groups_rules_conn_filtered(groups, &rules_rt, conn, groups_mask);
+        res = fort_conf_groups_rules_conn_filtered(groups, &rules_rt, conn, groups_mask);
     }
     ExReleaseSpinLockShared(&device_conf->lock, oldIrql);
 
-    return rule_id;
+    return res;
 }

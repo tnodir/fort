@@ -9,12 +9,12 @@ typedef BOOL fort_conf_zones_conn_filtered_func(
 typedef BOOL fort_conf_app_rule_conn_filtered_func(
         void *ctx, PFORT_CONF_META_CONN conn, PCFORT_CONF_RULE rule);
 
-typedef UINT16 fort_conf_rules_glob_conn_filtered_func(
+typedef BOOL fort_conf_rules_glob_conn_filtered_func(
         void *ctx, PFORT_CONF_META_CONN conn, BOOL is_post);
 
 typedef BOOL fort_conf_groups_mask_blocked_func(void *ctx, UINT32 groups_mask);
 
-typedef UINT16 fort_conf_groups_rules_conn_filtered_func(
+typedef BOOL fort_conf_groups_rules_conn_filtered_func(
         void *ctx, PFORT_CONF_META_CONN conn, UINT32 groups_mask);
 
 /* Access to the Zones, Rules and Groups: the driver locks them on each call */

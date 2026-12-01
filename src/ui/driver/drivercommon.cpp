@@ -72,11 +72,11 @@ BOOL connAppRuleConnFiltered(void *ctx, PFORT_CONF_META_CONN conn, PCFORT_CONF_R
     return fort_conf_app_rule_conn_filtered(&rules_rt, conn, rule);
 }
 
-UINT16 connRulesGlobConnFiltered(void *ctx, PFORT_CONF_META_CONN conn, BOOL is_post)
+BOOL connRulesGlobConnFiltered(void *ctx, PFORT_CONF_META_CONN conn, BOOL is_post)
 {
     const ConnFilterConf *cf = connFilterConf(ctx);
     if (cf->drvRules == nullptr)
-        return 0;
+        return FALSE;
 
     const FORT_CONF_RULES_RT rules_rt = connFilterRulesRt(*cf);
 
@@ -88,7 +88,7 @@ BOOL connGroupsMaskBlocked(void *ctx, UINT32 groups_mask)
     return DriverCommon::confGroupsMaskBlocked(connFilterConf(ctx)->drvGroups, groups_mask);
 }
 
-UINT16 connGroupsRulesConnFiltered(void *ctx, PFORT_CONF_META_CONN conn, UINT32 groups_mask)
+BOOL connGroupsRulesConnFiltered(void *ctx, PFORT_CONF_META_CONN conn, UINT32 groups_mask)
 {
     return DriverCommon::confGroupsRulesConnFiltered(*connFilterConf(ctx), conn, groups_mask);
 }
@@ -618,12 +618,12 @@ bool confGroupsMaskBlocked(const void *drvGroups, quint32 groupsMask)
     return fort_conf_groups_mask_blocked(groups, groupsMask);
 }
 
-quint16 confGroupsRulesConnFiltered(
+bool confGroupsRulesConnFiltered(
         const ConnFilterConf &cf, PFORT_CONF_META_CONN conn, quint32 groupsMask)
 {
     PCFORT_CONF_GROUPS groups = static_cast<PCFORT_CONF_GROUPS>(cf.drvGroups);
     if (groups == nullptr || cf.drvRules == nullptr)
-        return 0;
+        return false;
 
     const FORT_CONF_RULES_RT rules_rt = connFilterRulesRt(cf);
 

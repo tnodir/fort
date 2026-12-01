@@ -913,6 +913,9 @@ TEST_F(ConnFilterTest, appRule)
     ASSERT_EQ(conn.reason, FORT_CONN_REASON_RULE);
     ASSERT_EQ(conn.rule_id, 2);
 
+    // The Program's Rule is the top one, without sub-Rules
+    ASSERT_EQ(conn.sub_rule_ids_count, 0);
+
     // The reused conn's Rule id is reset
     conn.remote_ip.v4 = NetFormatUtil::textToIp4("1.1.1.1");
     ASSERT_TRUE(connAllowed("C:\\App\\rule.exe", conn));

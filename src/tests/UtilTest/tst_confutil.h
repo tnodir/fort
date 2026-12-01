@@ -386,7 +386,7 @@ TEST_F(ConfUtilTest, groupsRulesConnFiltered)
             .drvGroups = groupsBuf.data(),
         };
 
-        return DriverCommon::confGroupsRulesConnFiltered(cf, &conn, groupsMask);
+        return DriverCommon::confGroupsRulesConnFiltered(cf, &conn, groupsMask) ? conn.rule_id : 0;
     };
 
     ASSERT_EQ(filtered("1.1.1.1", 0), 0); // not in any Group
@@ -2199,8 +2199,44 @@ TEST_F(ConfUtilTest, ruleSetsNestedRuleId)
 
     ASSERT_TRUE(DriverCommon::confRulesConnFiltered(buf.data(), &conn, /*ruleId=*/1));
 
-    // The deepest filtered rule
-    ASSERT_EQ(conn.rule_id, 3);
+    // The top filtered rule
+    ASSERT_EQ(conn.rule_id, 1);
+
+    // Its filtered sub-rules: down to the deepest
+    ASSERT_EQ(conn.sub_rule_ids_count, 2);
+    ASSERT_EQ(conn.sub_rule_ids[0], 2);
+    ASSERT_EQ(conn.sub_rule_ids[1], 3);
+}
+
+TEST_F(ConfUtilTest, ruleSetsDeepestRuleId)
+{
+    // The deepest chain of Rules allowed by ConfRuleManager::checkRuleSetValid()
+    constexpr quint16 rulesCount = FORT_CONF_RULE_SET_DEPTH_MAX + 1;
+
+    QList<Rule> rules;
+    for (quint16 ruleId = 1; ruleId < rulesCount; ++ruleId) {
+        rules.append({ .ruleId = ruleId });
+    }
+    rules.append({ .blocked = true, .ruleId = rulesCount, .ruleText = "port(80)" });
+
+    TestRulesWalker testRules(rules, /*maxRuleId=*/rulesCount);
+    for (quint16 ruleId = 1; ruleId < rulesCount; ++ruleId) {
+        testRules.addRuleSet(ruleId, { quint16(ruleId + 1) });
+    }
+
+    const QByteArray buf = writeTestRules(testRules);
+
+    FORT_CONF_META_CONN conn = {
+        .remote_port = 80,
+    };
+
+    ASSERT_TRUE(DriverCommon::confRulesConnFiltered(buf.data(), &conn, /*ruleId=*/1));
+    ASSERT_EQ(conn.rule_id, 1);
+
+    // All the sub-rules are kept
+    ASSERT_EQ(conn.sub_rule_ids_count, rulesCount - 1);
+    ASSERT_EQ(conn.sub_rule_ids[0], 2);
+    ASSERT_EQ(conn.sub_rule_ids[rulesCount - 2], rulesCount);
 }
 
 TEST_F(ConfUtilTest, defaultPresetRules)

@@ -579,7 +579,7 @@ static BOOL fort_callout_ale_app_rule_conn_filtered(
     return fort_devconf_app_rule_conn_filtered(ctx, conn, rule);
 }
 
-static UINT16 fort_callout_ale_rules_glob_conn_filtered(
+static BOOL fort_callout_ale_rules_glob_conn_filtered(
         void *ctx, PFORT_CONF_META_CONN conn, BOOL is_post)
 {
     return fort_devconf_rules_glob_conn_filtered(ctx, conn, is_post);
@@ -590,7 +590,7 @@ static BOOL fort_callout_ale_groups_mask_blocked(void *ctx, UINT32 groups_mask)
     return fort_devconf_groups_mask_blocked(ctx, groups_mask);
 }
 
-static UINT16 fort_callout_ale_groups_rules_conn_filtered(
+static BOOL fort_callout_ale_groups_rules_conn_filtered(
         void *ctx, PFORT_CONF_META_CONN conn, UINT32 groups_mask)
 {
     return fort_devconf_groups_rules_conn_filtered(ctx, conn, groups_mask);

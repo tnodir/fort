@@ -103,26 +103,14 @@ inline static BOOL fort_conf_conn_zone_filtered(
     return FALSE;
 }
 
-inline static BOOL fort_conf_conn_rule_id_filtered(
-        PFORT_CONF_META_CONN conn, UINT16 rule_id, UCHAR reason)
-{
-    if (rule_id == 0)
-        return FALSE;
-
-    if (conn->rule_id == 0) {
-        conn->rule_id = rule_id;
-    }
-    conn->reason = reason;
-
-    return TRUE;
-}
-
 inline static BOOL fort_conf_conn_glob_rule_filtered(
         PCFORT_CONF_CONN_FILTER filter, PFORT_CONF_META_CONN conn, BOOL is_post, UCHAR reason)
 {
-    const UINT16 rule_id = filter->funcs->rules_glob_conn_filtered(filter->ctx, conn, is_post);
+    if (!filter->funcs->rules_glob_conn_filtered(filter->ctx, conn, is_post))
+        return FALSE;
 
-    return fort_conf_conn_rule_id_filtered(conn, rule_id, reason);
+    conn->reason = reason;
+    return TRUE;
 }
 
 inline static BOOL fort_conf_conn_app_rule_filtered(
@@ -186,10 +174,11 @@ inline static BOOL fort_conf_conn_app_flags_blocked(
 inline static BOOL fort_conf_conn_groups_rule_filtered(
         PCFORT_CONF_CONN_FILTER filter, PFORT_CONF_META_CONN conn, UINT32 groups_mask)
 {
-    const UINT16 rule_id =
-            filter->funcs->groups_rules_conn_filtered(filter->ctx, conn, groups_mask);
+    if (!filter->funcs->groups_rules_conn_filtered(filter->ctx, conn, groups_mask))
+        return FALSE;
 
-    return fort_conf_conn_rule_id_filtered(conn, rule_id, FORT_CONN_REASON_RULE);
+    conn->reason = FORT_CONN_REASON_RULE;
+    return TRUE;
 }
 
 static BOOL fort_conf_conn_app_filtered(
