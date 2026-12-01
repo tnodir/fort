@@ -3,8 +3,6 @@
 #include <QWidget>
 #include <QWindow>
 
-#include <qt_windows.h>
-
 namespace {
 
 QRect toQRect(const RECT &r)
@@ -54,4 +52,35 @@ QRect NativeWindowUtil::monitorRect(HWND hwnd)
 void NativeWindowUtil::syncWidgetGeometry(QWidget *window)
 {
     window->setGeometry(window->windowHandle()->geometry());
+}
+
+HWND NativeWindowUtil::createMessageWindow(const wchar_t *className, WNDPROC windowProc)
+{
+    const HINSTANCE instance = GetModuleHandleW(nullptr);
+
+    WNDCLASSW wc = {};
+    if (!GetClassInfoW(instance, className, &wc)) {
+        wc.lpfnWndProc = windowProc;
+        wc.hInstance = instance;
+        wc.lpszClassName = className;
+
+        if (!RegisterClassW(&wc))
+            return nullptr;
+    }
+
+    return CreateWindowExW(
+            0, className, nullptr, WS_POPUP, 0, 0, 0, 0, nullptr, nullptr, instance, nullptr);
+}
+
+UINT NativeWindowUtil::taskbarCreatedMessage()
+{
+    static const UINT msg = RegisterWindowMessageW(L"TaskbarCreated");
+
+    return msg;
+}
+
+bool NativeWindowUtil::allowTaskbarCreatedMessage(HWND hwnd)
+{
+    // From the Explorer to the elevated process
+    return ChangeWindowMessageFilterEx(hwnd, taskbarCreatedMessage(), MSGFLT_ALLOW, nullptr);
 }

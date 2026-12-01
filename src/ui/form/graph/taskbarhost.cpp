@@ -24,8 +24,6 @@ inline constexpr int maxZOrderSteps = 1000;
 // The task list is laid out this long after the Explorer's last change of the taskbar
 inline constexpr int taskListLayoutDelay = 200; // ms
 
-UINT g_taskbarCreatedMsg = 0;
-
 TaskbarHost *g_taskbarHost = nullptr; // for the static callbacks
 
 // The layered child windows are since Windows 8
@@ -203,7 +201,7 @@ struct TaskbarHostEvents
 {
     static LRESULT CALLBACK messageWindowProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
     {
-        if (msg == g_taskbarCreatedMsg) {
+        if (msg == NativeWindowUtil::taskbarCreatedMessage()) {
             // The message window is destroyed by the handler
             auto host = g_taskbarHost;
             QMetaObject::invokeMethod(
@@ -229,25 +227,6 @@ struct TaskbarHostEvents
             return;
 
         g_taskbarHost->onTaskbarWindowChanged(WId(hwnd));
-    }
-
-    static HWND createMessageWindow()
-    {
-        static const ATOM atom = [] {
-            WNDCLASSW wc = {};
-            wc.lpfnWndProc = messageWindowProc;
-            wc.hInstance = GetModuleHandleW(nullptr);
-            wc.lpszClassName = messageWindowClass;
-
-            return RegisterClassW(&wc);
-        }();
-
-        if (!atom)
-            return nullptr;
-
-        // Not a message-only window: it gets the broadcast messages
-        return CreateWindowExW(0, messageWindowClass, nullptr, WS_POPUP, 0, 0, 0, 0, nullptr,
-                nullptr, GetModuleHandleW(nullptr), nullptr);
     }
 
     static void *setWinEventHook(DWORD event, DWORD processId, DWORD threadId)
@@ -453,17 +432,11 @@ WId TaskbarHost::parentHandle() const
 
 void TaskbarHost::startEvents()
 {
-    if (!g_taskbarCreatedMsg) {
-        g_taskbarCreatedMsg = RegisterWindowMessageW(L"TaskbarCreated");
-    }
-
-    const HWND messageWindow = TaskbarHostEvents::createMessageWindow();
+    const HWND messageWindow = NativeWindowUtil::createMessageWindow(
+            messageWindowClass, TaskbarHostEvents::messageWindowProc);
     m_messageWindow = WId(messageWindow);
 
-    // From the Explorer to the elevated process
-    if (!messageWindow
-            || !ChangeWindowMessageFilterEx(
-                    messageWindow, g_taskbarCreatedMsg, MSGFLT_ALLOW, nullptr)) {
+    if (!messageWindow || !NativeWindowUtil::allowTaskbarCreatedMessage(messageWindow)) {
         qCWarning(LC) << "TaskbarCreated message error:" << GetLastError();
     }
 

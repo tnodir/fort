@@ -4,6 +4,8 @@
 #include <QRect>
 #include <qwindowdefs.h>
 
+#include <qt_windows.h>
+
 QT_FORWARD_DECLARE_CLASS(QWidget)
 
 // The windows' native handles and geometry, in the device pixels
@@ -23,6 +25,13 @@ public:
     // The widget's geometry follows the native one at once (exact in the device-independent
     // pixels): else the native show after its show event applies the widget's own geometry
     static void syncWidgetGeometry(QWidget *window);
+
+    // A hidden top-level window: unlike a message-only one, it gets the broadcast messages
+    static HWND createMessageWindow(const wchar_t *className, WNDPROC windowProc);
+
+    // The Explorer's broadcast of its taskbar's creation
+    static UINT taskbarCreatedMessage();
+    static bool allowTaskbarCreatedMessage(HWND hwnd);
 };
 
 #endif // NATIVEWINDOWUTIL_H
