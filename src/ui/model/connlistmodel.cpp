@@ -110,17 +110,11 @@ QVariant dataDisplayRemotePort(const ConnRow &connRow, int role)
 
 QVariant dataDisplayCountry(const ConnRow &connRow, int role)
 {
-    const QString code = CountryRange::codeText(connRow.country);
-
     if (role != Qt::ToolTipRole) {
-        return CountryRange::countryIconPath(connRow.country).isEmpty() ? code : QString();
+        return ConnListModel::countryText(connRow.country);
     }
 
-    const QString name = CountryRange::countryName(connRow.country);
-    if (name.isEmpty())
-        return code;
-
-    return code + ' ' + QChar(0x2014) + ' ' + name;
+    return ConnListModel::countryToolTip(connRow.country);
 }
 
 QVariant dataDisplayDirection(const ConnRow &connRow, int role)
@@ -801,6 +795,25 @@ QString ConnListModel::inheritedText(const Conn &conn)
 QString ConnListModel::injectedText()
 {
     return tr("Injected Packets");
+}
+
+QString ConnListModel::countryText(quint16 country)
+{
+    if (!CountryRange::countryIconPath(country).isEmpty())
+        return {};
+
+    return CountryRange::codeText(country);
+}
+
+QString ConnListModel::countryToolTip(quint16 country)
+{
+    const QString code = CountryRange::codeText(country);
+
+    const QString name = CountryRange::countryName(country);
+    if (name.isEmpty())
+        return code;
+
+    return code + ' ' + QChar(0x2014) + ' ' + name;
 }
 
 QString ConnListModel::directionText(bool inbound)

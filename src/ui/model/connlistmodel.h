@@ -49,6 +49,10 @@ public:
     static QString inheritedText(const Conn &conn);
     static QString injectedText();
 
+    // The country's code is shown only for a country without a flag
+    static QString countryText(quint16 country);
+    static QString countryToolTip(quint16 country);
+
     static QString directionText(bool inbound);
     static QString directionIconPath(bool inbound);
     static QString actionText(bool blocked, bool dropped = false);
