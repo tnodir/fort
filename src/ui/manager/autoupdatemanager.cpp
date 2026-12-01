@@ -157,7 +157,8 @@ void AutoUpdateManager::downloadFinished(const QByteArray &data, bool success)
         setIsDownloaded(success);
 
         if (autoInstall()) {
-            QMetaObject::invokeMethod(this, &AutoUpdateManager::runInstaller, Qt::QueuedConnection);
+            QMetaObject::invokeMethod(
+                    this, [this] { runInstaller(/*silent=*/true); }, Qt::QueuedConnection);
         }
     }
 
@@ -244,12 +245,12 @@ void AutoUpdateManager::setupByConfIni()
     setAutoInstall(ini.updateAutoInstall());
 }
 
-bool AutoUpdateManager::runInstaller()
+bool AutoUpdateManager::runInstaller(bool silent)
 {
     auto settings = Fort::settings();
 
     const QString installerPath = this->installerPath();
-    const QStringList args = installerArgs(settings);
+    const QStringList args = installerArgs(settings, silent);
 
     if (!QProcess::startDetached(installerPath, args)) {
         qCWarning(LC) << "Run Installer error:" << installerPath << args;
@@ -258,6 +259,18 @@ bool AutoUpdateManager::runInstaller()
 
     qCDebug(LC) << "Run Installer:" << installerPath << args;
 
+    if (silent) {
+        quitBySilentInstaller(settings);
+    } else if (!settings->hasService()) {
+        // The Installer replaces the running executable
+        OsUtil::quit("new version install");
+    }
+
+    return true;
+}
+
+void AutoUpdateManager::quitBySilentInstaller(FortSettings *settings)
+{
     if (settings->isService()) {
         onRestartClientsRequested(/*restarting=*/true);
     }
@@ -265,13 +278,15 @@ bool AutoUpdateManager::runInstaller()
     QTimer::singleShot(100, this, [&] { // Let clients to restart
         OsUtil::quit("new version install");
     });
-
-    return true;
 }
 
-QStringList AutoUpdateManager::installerArgs(FortSettings *settings)
+QStringList AutoUpdateManager::installerArgs(FortSettings *settings, bool silent)
 {
-    QStringList args = { "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NOCANCEL" };
+    QStringList args;
+
+    if (silent) {
+        args << "/VERYSILENT" << "/SUPPRESSMSGBOXES" << "/NOCANCEL";
+    }
 
     // Log
     {
@@ -290,8 +305,8 @@ QStringList AutoUpdateManager::installerArgs(FortSettings *settings)
         args << installerPortableTasks(settings);
     }
 
-    // Launch
-    if (!settings->hasService()) {
+    // Launch: the interactive Installer offers it itself
+    if (silent && !settings->hasService()) {
         args << "/LAUNCH";
     }
 

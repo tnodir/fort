@@ -41,7 +41,7 @@ bool processAutoUpdateManager_startDownload(AutoUpdateManager *autoUpdateManager
 bool processAutoUpdateManager_runInstaller(AutoUpdateManager *autoUpdateManager,
         const ProcessCommandArgs & /*p*/, ProcessCommandResult & /*r*/)
 {
-    return autoUpdateManager->runInstaller();
+    return autoUpdateManager->runInstaller(/*silent=*/true);
 }
 
 using processAutoUpdateManager_func = bool (*)(
@@ -146,8 +146,13 @@ bool AutoUpdateManagerRpc::startDownload()
     return rpcManager()->doOnServer(Control::Rpc_AutoUpdateManager_startDownload);
 }
 
-bool AutoUpdateManagerRpc::runInstaller()
+bool AutoUpdateManagerRpc::runInstaller(bool silent)
 {
+    // The Installer's wizard runs in the user's session
+    if (!silent) {
+        return AutoUpdateManager::runInstaller(/*silent=*/false);
+    }
+
     return rpcManager()->doOnServer(Control::Rpc_AutoUpdateManager_runInstaller);
 }
 

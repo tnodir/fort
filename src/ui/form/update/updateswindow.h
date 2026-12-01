@@ -49,6 +49,7 @@ private:
     QToolButton *m_btOpenFolder = nullptr;
     QToolButton *m_btDownload = nullptr;
     QToolButton *m_btInstall = nullptr;
+    QToolButton *m_btInstallSilent = nullptr;
     QToolButton *m_btCheckUpdate = nullptr;
 };
 

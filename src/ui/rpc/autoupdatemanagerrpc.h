@@ -29,7 +29,7 @@ public:
 public slots:
     bool startDownload() override;
 
-    bool runInstaller() override;
+    bool runInstaller(bool silent) override;
 
 protected:
     void setupManager() override;

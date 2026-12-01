@@ -57,7 +57,7 @@ public:
 public slots:
     virtual bool startDownload();
 
-    virtual bool runInstaller();
+    virtual bool runInstaller(bool silent);
 
     void onRestartClient(bool restarting);
 
@@ -101,7 +101,9 @@ private:
 
     void setupByConfIni();
 
-    static QStringList installerArgs(FortSettings *settings);
+    void quitBySilentInstaller(FortSettings *settings);
+
+    static QStringList installerArgs(FortSettings *settings, bool silent);
     static QString installerPortableTasks(FortSettings *settings);
 
 private:

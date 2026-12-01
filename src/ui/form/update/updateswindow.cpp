@@ -58,6 +58,9 @@ void UpdatesWindow::retranslateUi()
     m_btOpenFolder->setToolTip(tr("Open Folder"));
     m_btDownload->setText(tr("Download"));
     m_btInstall->setText(tr("Install"));
+    m_btInstall->setToolTip(tr("Run the installer's wizard"));
+    m_btInstallSilent->setText(tr("Install Silently"));
+    m_btInstallSilent->setToolTip(tr("Install the new version without questions and restart"));
     m_btCheckUpdate->setText(tr("Check for Updates"));
 
     retranslateNewVersionBox();
@@ -154,10 +157,17 @@ QLayout *UpdatesWindow::setupButtonsLayout()
 
     // Install
     m_btInstall = ControlUtil::createFlatToolButton(
-            ":/icons/tick.png", [&] { autoUpdateManager()->runInstaller(); });
+            ":/icons/tick.png", [&] { autoUpdateManager()->runInstaller(/*silent=*/false); });
     m_btInstall->setObjectName("btInstall");
 
     m_btInstall->setVisible(false);
+
+    // Install Silently
+    m_btInstallSilent = ControlUtil::createFlatToolButton(":/icons/arrow_rotate_clockwise.png",
+            [&] { autoUpdateManager()->runInstaller(/*silent=*/true); });
+    m_btInstallSilent->setObjectName("btInstallSilent");
+
+    m_btInstallSilent->setVisible(false);
 
     // Check Update
     m_btCheckUpdate = ControlUtil::createFlatToolButton(
@@ -165,7 +175,7 @@ QLayout *UpdatesWindow::setupButtonsLayout()
     m_btCheckUpdate->setObjectName("btCheckUpdate");
 
     auto layout = ControlUtil::createHLayoutByWidgets({ /*stretch*/ nullptr, m_btDownload,
-            m_btInstall, m_btCheckUpdate, /*stretch*/ nullptr });
+            m_btInstall, m_btInstallSilent, m_btCheckUpdate, /*stretch*/ nullptr });
     layout->setSpacing(6);
 
     return layout;
@@ -230,8 +240,7 @@ void UpdatesWindow::refreshAutoUpdate()
 
     m_btDownload->setVisible(hasUpdate && !isDownloadActive);
     m_btInstall->setVisible(hasUpdate && isDownloaded);
-
-    m_btInstall->setToolTip(isDownloaded ? manager->installerPath() : QString());
+    m_btInstallSilent->setVisible(hasUpdate && isDownloaded);
 
     m_btCheckUpdate->setVisible(!isDownloading);
 }
