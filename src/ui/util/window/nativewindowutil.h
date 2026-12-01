@@ -32,6 +32,7 @@ public:
 
     // At the window's DPI; at the system one in the Windows 7 build
     static QSize smallIconSize(HWND hwnd);
+    static QSize largeIconSize(HWND hwnd);
 
     // The primary taskbar
     static HWND taskbarHwnd();

@@ -12,6 +12,21 @@ QRect toQRect(const RECT &r)
     return QRect(r.left, r.top, r.right - r.left, r.bottom - r.top);
 }
 
+QSize iconSize(HWND hwnd, int cxIndex, int cyIndex)
+{
+#if defined(FORT_WIN7_COMPAT)
+    // Windows 7 hasn't GetDpiForWindow() and GetSystemMetricsForDpi()
+    Q_UNUSED(hwnd);
+#else
+    const UINT dpi = hwnd ? GetDpiForWindow(hwnd) : 0;
+    if (dpi != 0) {
+        return QSize(GetSystemMetricsForDpi(cxIndex, dpi), GetSystemMetricsForDpi(cyIndex, dpi));
+    }
+#endif
+
+    return QSize(GetSystemMetrics(cxIndex), GetSystemMetrics(cyIndex));
+}
+
 }
 
 HWND NativeWindowUtil::windowHwnd(QWidget *window)
@@ -79,18 +94,12 @@ void NativeWindowUtil::syncWidgetGeometry(QWidget *window)
 
 QSize NativeWindowUtil::smallIconSize(HWND hwnd)
 {
-#if defined(FORT_WIN7_COMPAT)
-    // Windows 7 hasn't GetDpiForWindow() and GetSystemMetricsForDpi()
-    Q_UNUSED(hwnd);
-#else
-    const UINT dpi = hwnd ? GetDpiForWindow(hwnd) : 0;
-    if (dpi != 0) {
-        return QSize(
-                GetSystemMetricsForDpi(SM_CXSMICON, dpi), GetSystemMetricsForDpi(SM_CYSMICON, dpi));
-    }
-#endif
+    return iconSize(hwnd, SM_CXSMICON, SM_CYSMICON);
+}
 
-    return QSize(GetSystemMetrics(SM_CXSMICON), GetSystemMetrics(SM_CYSMICON));
+QSize NativeWindowUtil::largeIconSize(HWND hwnd)
+{
+    return iconSize(hwnd, SM_CXICON, SM_CYICON);
 }
 
 HWND NativeWindowUtil::taskbarHwnd()

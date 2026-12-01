@@ -162,19 +162,29 @@ void NotifyIcon::setShowToolTip(bool v)
     }
 }
 
-void NotifyIcon::showMessage(const QString &title, const QString &message)
+void NotifyIcon::showMessage(const QString &title, const QString &message, const QIcon &icon)
 {
     if (!m_visible || isUserBusy())
         return;
 
+    const HICON balloonIcon =
+            createIcon(icon, NativeWindowUtil::largeIconSize(NativeWindowUtil::taskbarHwnd()));
+
     NOTIFYICONDATAW nid = NotifyIconNative::iconData(this, NIF_INFO);
-    nid.dwInfoFlags = NIIF_INFO | NIIF_RESPECT_QUIET_TIME;
+    nid.dwInfoFlags =
+            (balloonIcon ? (NIIF_USER | NIIF_LARGE_ICON) : NIIF_INFO) | NIIF_RESPECT_QUIET_TIME;
+    nid.hBalloonIcon = balloonIcon;
 
     copyText(title, nid.szInfoTitle);
     // An empty text removes the balloon
     copyText(message.isEmpty() ? QStringLiteral(" ") : message, nid.szInfo);
 
     Shell_NotifyIconW(NIM_MODIFY, &nid);
+
+    // The shell keeps its own copy
+    if (balloonIcon) {
+        DestroyIcon(balloonIcon);
+    }
 }
 
 void NotifyIcon::show()

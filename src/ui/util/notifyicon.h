@@ -34,7 +34,8 @@ public:
     // Without the tooltip the popup's signals are emitted to show an own window instead
     void setShowToolTip(bool v);
 
-    void showMessage(const QString &title, const QString &message);
+    // Without the icon the message shows the information icon
+    void showMessage(const QString &title, const QString &message, const QIcon &icon = {});
 
 signals:
     // At the icon's point in the device-independent pixels: its anchor on a keyboard's activation
