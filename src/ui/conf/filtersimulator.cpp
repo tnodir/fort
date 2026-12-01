@@ -1,5 +1,7 @@
 #include "filtersimulator.h"
 
+#include <algorithm>
+
 #include <common/fortcountry.h>
 
 #include <dns/dnsmanager.h>
@@ -20,9 +22,20 @@ using namespace Fort;
 
 namespace {
 
+bool subRuleIdsEqual(const FORT_CONF_META_CONN &conn, const FORT_CONF_META_CONN &other)
+{
+    const UINT16 *subRuleIds = conn.sub_rule_ids;
+
+    return conn.sub_rule_ids_count == other.sub_rule_ids_count
+            && std::equal(subRuleIds, subRuleIds + conn.sub_rule_ids_count, other.sub_rule_ids);
+}
+
 bool connDecisionChanged(const FORT_CONF_META_CONN &conn, const FORT_CONF_META_CONN &other)
 {
     if (conn.reason != other.reason || conn.rule_id != other.rule_id)
+        return true;
+
+    if (!subRuleIdsEqual(conn, other))
         return true;
 
     return conn.act.zone_id != other.act.zone_id || conn.act.terminated != other.act.terminated;

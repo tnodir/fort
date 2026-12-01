@@ -122,9 +122,17 @@ QString reasonText(const FilterSimConn &simConn)
             reason, conn.act.terminated ? ConnListModel::terminatedText() : QString());
 }
 
-QString ruleText(quint16 ruleId)
+// E.g. "Top Rule → Sub-Rule → Filtered Rule"
+QString ruleText(const FilterSimConn &simConn)
 {
-    return (ruleId != 0) ? confRuleManager()->ruleNameById(ruleId) : QString();
+    const quint16 ruleId = simConn.conn.rule_id;
+    if (ruleId == 0)
+        return {};
+
+    const QStringList names =
+            confRuleManager()->ruleNamesByIds(RuleSetList { ruleId } + simConn.subRuleIds());
+
+    return names.join(QString(" %1 ").arg(QChar(0x2192)));
 }
 
 QString zoneText(quint8 zoneId)
@@ -601,7 +609,7 @@ void FilterSimWindow::updateResult()
     m_iconAction->setPixmap(IconCache::pixmap(resultIconPath(m_simConn.result), resultIconSize));
     m_resultAction->setText(resultText(m_simConn.result));
     m_resultReason->setText(reasonText(m_simConn));
-    m_resultRule->setText(ruleText(conn.rule_id));
+    m_resultRule->setText(ruleText(m_simConn));
     m_resultZone->setText(zoneText(conn.act.zone_id));
     m_resultProgram->setText(appText(conn.app.data));
 

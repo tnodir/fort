@@ -7,6 +7,7 @@
 #include <util/net/dirrange.h>
 #include <util/net/netutil.h>
 #include <util/net/profilerange.h>
+#include <util/variantutil.h>
 
 #include "controlcommandutil.h"
 
@@ -131,6 +132,9 @@ QVariantMap simConnFields(const FilterSimConn &simConn)
     const FORT_CONF_META_CONN &conn = simConn.conn;
     const FORT_APP_DATA &appData = conn.app.data;
 
+    QVariantList subRuleIdsList;
+    VariantUtil::vectorToList(simConn.subRuleIds(), subRuleIdsList);
+
     return {
         { "result", resultNames().value(simConn.result) },
         { "hostName", hostNameResultNames().value(simConn.hostNameResult) },
@@ -138,6 +142,7 @@ QVariantMap simConnFields(const FilterSimConn &simConn)
         { "reason", int(conn.reason) },
         { "terminated", bool(conn.act.terminated) },
         { "rule", int(conn.rule_id) },
+        { "subRules", subRuleIdsList },
         { "zone", int(conn.act.zone_id) },
         { "app", appData.flags.found ? qint64(appData.app_id) : 0 },
     };

@@ -5,6 +5,8 @@
 
 #include <driver/drivercommon.h>
 
+#include "rule.h"
+
 class Conn;
 
 struct FilterSimConn
@@ -28,6 +30,10 @@ struct FilterSimConn
     // Set the host name, which the program resolved to the remote IP, by its text; empty for none
     bool setHostName(const QString &text);
 
+    // The filtered sub-rules' ids of the rule_id's one: down to the deepest
+    RuleSetList subRuleIds() const;
+    void setSubRuleIds(const RuleSetList &v);
+
     DriverCommon::ConnFilterResult result = DriverCommon::ConnFilterAllowed;
     HostNameResult hostNameResult = HostNameNone;
 
@@ -37,7 +43,7 @@ struct FilterSimConn
 
     // The input: direction, IP version, profile, loopback, the Service's, protocol, addresses and
     // ports.
-    // The results: reason, rule_id, act.zone_id (of the Block Zone too) and app.data.
+    // The results: reason, rule_id, sub_rule_ids, act.zone_id (of the Block Zone too) and app.data.
     FORT_CONF_META_CONN conn {};
 
     QString appPath;

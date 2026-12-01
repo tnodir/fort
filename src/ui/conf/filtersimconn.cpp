@@ -2,6 +2,8 @@
 
 #include <QUrl>
 
+#include <algorithm>
+
 #include <common/fortdef.h>
 
 #include <util/conf/conn.h>
@@ -60,4 +62,17 @@ bool FilterSimConn::setHostName(const QString &text)
     hostName = QString::fromLatin1(QUrl::toAce(name));
 
     return !hostName.isEmpty();
+}
+
+RuleSetList FilterSimConn::subRuleIds() const
+{
+    return RuleSetList(conn.sub_rule_ids, conn.sub_rule_ids + conn.sub_rule_ids_count);
+}
+
+void FilterSimConn::setSubRuleIds(const RuleSetList &v)
+{
+    const auto count = qMin(v.size(), qsizetype(FORT_CONF_SUB_RULE_IDS_MAX));
+
+    std::copy_n(v.constData(), count, conn.sub_rule_ids);
+    conn.sub_rule_ids_count = UCHAR(count);
 }
