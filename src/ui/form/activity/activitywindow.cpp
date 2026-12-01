@@ -28,7 +28,7 @@ using namespace Fort;
 
 namespace {
 
-inline constexpr int ACTIVITY_HEADER_VERSION = 4;
+inline constexpr int ACTIVITY_HEADER_VERSION = 5;
 
 }
 
@@ -267,14 +267,15 @@ void ActivityWindow::setupTreeActivityHeader()
     header->setSectionResizeMode(QHeaderView::Interactive);
     header->setStretchLastSection(true);
 
-    constexpr int columnWidths[] = { 360, 50, 50, 40, 100, 60, 120, 60, 160, 30, 30, 90, 90, 90, 90,
-        40, 140 };
+    constexpr int columnWidths[] = { 360, 50, 50, 40, 100, 60, 120, 60, 160, 30, 30, 30, 90, 90, 90,
+        90, 40, 140 };
     static_assert(std::size(columnWidths) == int(ActivityColumn::Count));
 
     for (int i = 0; i < int(ActivityColumn::Count); ++i) {
         header->resizeSection(i, columnWidths[i]);
     }
 
+    header->setSectionResizeMode(int(ActivityColumn::Country), QHeaderView::Fixed);
     header->setSectionResizeMode(int(ActivityColumn::Direction), QHeaderView::Fixed);
     header->setSectionResizeMode(int(ActivityColumn::Reason), QHeaderView::Fixed);
 

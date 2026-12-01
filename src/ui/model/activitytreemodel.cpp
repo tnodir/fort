@@ -20,6 +20,7 @@
 #include <util/formatutil.h>
 #include <util/guiutil.h>
 #include <util/iconcache.h>
+#include <util/net/countryrange.h>
 #include <util/net/netformatutil.h>
 #include <util/net/netutil.h>
 
@@ -158,6 +159,8 @@ QVariant flowDecoration(const ActivityFlowRow &f, int column)
     case ActivityColumn::Program:
     case ActivityColumn::Direction:
         return IconCache::icon(ConnListModel::directionIconPath(f.inbound));
+    case ActivityColumn::Country:
+        return IconCache::icon(CountryRange::countryIconPath(f.country));
     case ActivityColumn::Reason:
         return IconCache::icon(ConnListModel::reasonIconPath(FortConnReason(f.reason)));
     default:
@@ -194,6 +197,8 @@ QString flowReasonToolTip(const ActivityNode *node)
 QVariant flowToolTip(const ActivityNode *node, int column)
 {
     switch (ActivityColumn(column)) {
+    case ActivityColumn::Country:
+        return ConnListModel::countryToolTip(flowRowOf(node).country);
     case ActivityColumn::Direction:
         return ConnListModel::directionText(flowRowOf(node).inbound);
     case ActivityColumn::Reason:
@@ -206,7 +211,14 @@ QVariant flowToolTip(const ActivityNode *node, int column)
 // The columns shown by the icons only, as in the Connections
 bool isIconColumn(int column)
 {
-    return column == int(ActivityColumn::Direction) || column == int(ActivityColumn::Reason);
+    switch (ActivityColumn(column)) {
+    case ActivityColumn::Country:
+    case ActivityColumn::Direction:
+    case ActivityColumn::Reason:
+        return true;
+    default:
+        return false;
+    }
 }
 
 QString speedText(qint64 bytesPerSecond)
@@ -422,6 +434,16 @@ const ActivityColumnFuncs columnFuncsList[] = {
                                 hostNameOf(b, /*cachedOnly=*/true));
                     },
     },
+    // Country
+    {
+            .flowDisplay = [](const ActivityFlowRow &f) -> QVariant {
+                return ConnListModel::countryText(f.country);
+            },
+            .flowCompare =
+                    [](const ActivityFlowRow &a, const ActivityFlowRow &b) {
+                        return CompareUtil::compareValues(a.country, b.country);
+                    },
+    },
     // Direction
     {
             .flowCompare =
@@ -594,6 +616,7 @@ QString ActivityTreeModel::columnName(const ActivityColumn column)
         tr("Remote Address"),
         tr("Remote Port"),
         tr("Host Name"),
+        tr("Country"),
         tr("Direction"),
         tr("Reason"),
         tr("DL Speed"),
@@ -652,6 +675,8 @@ QVariant ActivityTreeModel::headerDataDecoration(int section) const
     case ActivityColumn::UploadSpeed:
     case ActivityColumn::UploadTotal:
         return IconCache::icon(":/icons/bullet_blue_up.png");
+    case ActivityColumn::Country:
+        return IconCache::icon(ConnListModel::columnIconPath(ConnListColumn::Country));
     case ActivityColumn::Direction:
         return IconCache::icon(ConnListModel::columnIconPath(ConnListColumn::Direction));
     case ActivityColumn::Reason:

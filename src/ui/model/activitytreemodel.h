@@ -23,6 +23,7 @@ enum class ActivityColumn : qint8 {
     RemoteAddress,
     RemotePort,
     HostName,
+    Country,
     Direction,
     Reason,
     DownloadSpeed,
