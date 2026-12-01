@@ -35,6 +35,23 @@ HICON createIcon(const QIcon &icon, const QSize &size)
     return icon.pixmap(size, /*devicePixelRatio=*/1).toImage().toHICON();
 }
 
+bool isUserBusy()
+{
+    QUERY_USER_NOTIFICATION_STATE state;
+    if (FAILED(SHQueryUserNotificationState(&state)))
+        return false;
+
+    switch (state) {
+    case QUNS_NOT_PRESENT:
+    case QUNS_BUSY:
+    case QUNS_RUNNING_D3D_FULL_SCREEN:
+    case QUNS_PRESENTATION_MODE:
+        return true;
+    default:
+        return false;
+    }
+}
+
 }
 
 struct NotifyIconNative
@@ -147,11 +164,11 @@ void NotifyIcon::setShowToolTip(bool v)
 
 void NotifyIcon::showMessage(const QString &title, const QString &message)
 {
-    if (!m_visible)
+    if (!m_visible || isUserBusy())
         return;
 
     NOTIFYICONDATAW nid = NotifyIconNative::iconData(this, NIF_INFO);
-    nid.dwInfoFlags = NIIF_INFO;
+    nid.dwInfoFlags = NIIF_INFO | NIIF_RESPECT_QUIET_TIME;
 
     copyText(title, nid.szInfoTitle);
     // An empty text removes the balloon
