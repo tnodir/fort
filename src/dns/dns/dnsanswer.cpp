@@ -2,6 +2,8 @@
 
 #include <QtEndian>
 
+#include <cstring>
+
 #include <ares.h>
 
 #include "dnsquery.h"
@@ -55,7 +57,7 @@ void addOpt(ares_dns_record_t *record)
     ares_dns_rr_set_u16(rr, ARES_RR_OPT_FLAGS, 0);
 }
 
-QByteArray createResponse(const DnsQuery &query, quint8 rcode, quint16 flags)
+DnsRecordPtr createRecord(const DnsQuery &query, quint8 rcode, quint16 flags)
 {
     const ares_dns_record_t *queryRecord = query.record();
 
@@ -66,10 +68,11 @@ QByteArray createResponse(const DnsQuery &query, quint8 rcode, quint16 flags)
 
     if (ares_dns_record_create(&record, query.id(), flags, ares_dns_record_get_opcode(queryRecord),
                 ares_dns_rcode_t(rcode))
-            != ARES_SUCCESS)
-        return {};
+            != ARES_SUCCESS) {
+        return { nullptr, &ares_dns_record_destroy };
+    }
 
-    const DnsRecordPtr recordPtr(record, &ares_dns_record_destroy);
+    DnsRecordPtr recordPtr(record, &ares_dns_record_destroy);
 
     copyQuestions(queryRecord, record);
 
@@ -81,7 +84,71 @@ QByteArray createResponse(const DnsQuery &query, quint8 rcode, quint16 flags)
         addOpt(record);
     }
 
-    return DnsUtil::writeRecord(record);
+    return recordPtr;
+}
+
+QByteArray createResponse(const DnsQuery &query, quint8 rcode, quint16 flags)
+{
+    const DnsRecordPtr record = createRecord(query, rcode, flags);
+    if (!record)
+        return {};
+
+    return DnsUtil::writeRecord(record.get());
+}
+
+ares_dns_rr_t *addAnswer(ares_dns_record_t *record, const char *name, ares_dns_rec_type_t type,
+        const DnsAddresses &addresses)
+{
+    ares_dns_rr_t *rr = nullptr;
+
+    if (ares_dns_record_rr_add(
+                &rr, record, ARES_SECTION_ANSWER, name, type, ARES_CLASS_IN, addresses.ttl())
+            != ARES_SUCCESS)
+        return nullptr;
+
+    return rr;
+}
+
+void addIp4Answers(ares_dns_record_t *record, const char *name, const DnsAddresses &addresses)
+{
+    for (const quint32 ip : addresses.ip4Array()) {
+        ares_dns_rr_t *rr = addAnswer(record, name, ARES_REC_TYPE_A, addresses);
+        if (!rr)
+            return;
+
+        in_addr addr;
+        addr.s_addr = qToBigEndian(ip);
+
+        ares_dns_rr_set_addr(rr, ARES_RR_A_ADDR, &addr);
+    }
+}
+
+void addIp6Answers(ares_dns_record_t *record, const char *name, const DnsAddresses &addresses)
+{
+    for (const ip6_addr_t &ip : addresses.ip6Array()) {
+        ares_dns_rr_t *rr = addAnswer(record, name, ARES_REC_TYPE_AAAA, addresses);
+        if (!rr)
+            return;
+
+        ares_in6_addr addr;
+        std::memcpy(addr._S6_un._S6_u8, ip.data, sizeof(addr._S6_un._S6_u8));
+
+        ares_dns_rr_set_addr6(rr, ARES_RR_AAAA_ADDR, &addr);
+    }
+}
+
+QByteArray createAddressesResponse(const DnsQuery &query, const DnsAddresses &addresses)
+{
+    const DnsRecordPtr record = createRecord(query, ARES_RCODE_NOERROR, 0);
+    if (!record)
+        return {};
+
+    const QByteArray name = query.name().toLatin1();
+
+    addIp4Answers(record.get(), name.constData(), addresses);
+    addIp6Answers(record.get(), name.constData(), addresses);
+
+    return DnsUtil::writeRecord(record.get());
 }
 
 // The upstream's EDNS isn't the client's one: its flags and options stay, but the cookies
@@ -176,13 +243,8 @@ void DnsAnswer::setRecord(const DnsQuery &query, const ares_dns_record *record, 
     readAnswers(record);
 
     m_rcode = quint8(ares_dns_record_get_rcode(record));
-    m_response = forwardResponse(query, record);
 
-    if (m_response.isEmpty()) {
-        setRcode(query, ARES_RCODE_SERVFAIL);
-    } else if (m_response.size() > sizeMax) {
-        setRcode(query, ARES_RCODE_NOERROR, ARES_FLAG_TC);
-    }
+    setResponse(query, forwardResponse(query, record), sizeMax);
 }
 
 bool DnsAnswer::setData(const DnsQuery &query, const QByteArray &data, int sizeMax)
@@ -198,6 +260,15 @@ bool DnsAnswer::setData(const DnsQuery &query, const QByteArray &data, int sizeM
     return true;
 }
 
+void DnsAnswer::setAddresses(const DnsQuery &query, const DnsAddresses &addresses, int sizeMax)
+{
+    m_addresses = addresses;
+
+    m_rcode = ARES_RCODE_NOERROR;
+
+    setResponse(query, createAddressesResponse(query, addresses), sizeMax);
+}
+
 void DnsAnswer::setRcode(const DnsQuery &query, quint8 rcode, quint16 flags)
 {
     m_rcode = rcode;
@@ -209,6 +280,17 @@ void DnsAnswer::setError(const DnsQuery &query, const QString &error)
     setRcode(query, ARES_RCODE_SERVFAIL);
 
     m_error = error;
+}
+
+void DnsAnswer::setResponse(const DnsQuery &query, const QByteArray &response, int sizeMax)
+{
+    m_response = response;
+
+    if (m_response.isEmpty()) {
+        setRcode(query, ARES_RCODE_SERVFAIL);
+    } else if (m_response.size() > sizeMax) {
+        setRcode(query, ARES_RCODE_NOERROR, ARES_FLAG_TC);
+    }
 }
 
 void DnsAnswer::readAnswers(const ares_dns_record *record)

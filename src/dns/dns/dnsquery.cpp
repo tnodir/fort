@@ -34,7 +34,7 @@ bool DnsQuery::parse(const QByteArray &data)
     m_errorRcode = checkErrorRcode(record);
 
     parseOpt();
-    parseName();
+    parseQuestion();
 
     return true;
 }
@@ -63,13 +63,16 @@ void DnsQuery::parseOpt()
     }
 }
 
-void DnsQuery::parseName()
+void DnsQuery::parseQuestion()
 {
     const char *name = nullptr;
+    ares_dns_rec_type_t type;
 
-    if (ares_dns_record_query_get(record(), 0, &name, nullptr, nullptr) == ARES_SUCCESS) {
+    if (ares_dns_record_query_get(record(), 0, &name, &type, nullptr) == ARES_SUCCESS) {
+        m_type = quint16(type);
         m_name = QString::fromLatin1(name);
     } else {
+        m_type = 0;
         m_name.clear();
     }
 }

@@ -36,6 +36,9 @@ public:
     // another question's answer
     bool setData(const DnsQuery &query, const QByteArray &data, int sizeMax);
 
+    // The own answer to the query with the addresses' records of its name, of the query's type
+    void setAddresses(const DnsQuery &query, const DnsAddresses &addresses, int sizeMax);
+
     // The own answer to the query, without records
     void setRcode(const DnsQuery &query, quint8 rcode, quint16 flags = 0);
 
@@ -43,6 +46,8 @@ public:
     void setError(const DnsQuery &query, const QString &error);
 
 private:
+    void setResponse(const DnsQuery &query, const QByteArray &response, int sizeMax);
+
     void readAnswers(const ares_dns_record *record);
     void readTargetName(const ares_dns_rr *rr);
     bool readAddress(const ares_dns_rr *rr);

@@ -351,6 +351,63 @@ TEST_F(DnsTest, recordAnswer)
     }
 }
 
+TEST_F(DnsTest, addressesAnswer)
+{
+    DnsQuery query;
+    ASSERT_TRUE(query.parse(writeQuery(0x5555, "nas.fritz.box", /*withOpt=*/true)));
+    ASSERT_EQ(query.type(), ARES_REC_TYPE_A);
+
+    DnsAddresses addresses;
+    addresses.addIp4(NetFormatUtil::textToIp4("192.168.1.5"));
+    addresses.addTtl(60);
+
+    DnsAnswer answer;
+    answer.setAddresses(query, addresses, query.udpSizeMax());
+
+    ASSERT_EQ(answer.rcode(), ARES_RCODE_NOERROR);
+    ASSERT_EQ(answer.addresses().ip4Array(), addresses.ip4Array());
+
+    // Of the question's name, as an upstream server's answer
+    {
+        DnsAnswer readAnswer;
+        ASSERT_TRUE(readAnswer.setData(query, answer.response(), query.udpSizeMax()));
+
+        ASSERT_EQ(readAnswer.rcode(), ARES_RCODE_NOERROR);
+        ASSERT_EQ(readAnswer.addresses().ttl(), 60);
+        ASSERT_EQ(readAnswer.addresses().ip4Array(), addresses.ip4Array());
+
+        const DnsRecordPtr record = DnsUtil::parseRecord(answer.response());
+        ASSERT_EQ(ares_dns_record_get_id(record.get()), 0x5555);
+        ASSERT_GE(DnsUtil::optIndex(record.get()), 0);
+
+        const ares_dns_rr_t *rr =
+                ares_dns_record_rr_get_const(record.get(), ARES_SECTION_ANSWER, 0);
+        ASSERT_STREQ(ares_dns_rr_get_name(rr), "nas.fritz.box");
+    }
+
+    // The name without addresses of the type
+    {
+        DnsAnswer emptyAnswer;
+        emptyAnswer.setAddresses(query, {}, query.udpSizeMax());
+
+        const DnsRecordPtr record = DnsUtil::parseRecord(emptyAnswer.response());
+        ASSERT_NE(record, nullptr);
+        ASSERT_EQ(ares_dns_record_get_rcode(record.get()), ARES_RCODE_NOERROR);
+        ASSERT_EQ(ares_dns_record_rr_cnt(record.get(), ARES_SECTION_ANSWER), 0);
+    }
+
+    // Truncated
+    {
+        DnsAnswer truncatedAnswer;
+        truncatedAnswer.setAddresses(query, addresses, /*sizeMax=*/32);
+
+        const DnsRecordPtr record = DnsUtil::parseRecord(truncatedAnswer.response());
+        ASSERT_NE(record, nullptr);
+        ASSERT_NE(ares_dns_record_get_flags(record.get()) & ARES_FLAG_TC, 0);
+        ASSERT_EQ(ares_dns_record_rr_cnt(record.get(), ARES_SECTION_ANSWER), 0);
+    }
+}
+
 TEST_F(DnsTest, dataAnswer)
 {
     DnsQuery query;
