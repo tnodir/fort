@@ -1,6 +1,7 @@
 #include "graphpopup.h"
 
 #include <QGridLayout>
+#include <QIcon>
 #include <QLabel>
 #include <QScreen>
 
