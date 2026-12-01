@@ -90,6 +90,7 @@ void IfacePage::onResetToDefault()
     m_cbSnoozeAlerts->setChecked(false);
 
     m_cbTrayShowIcon->setChecked(true);
+    m_cbTrayShowDisabled->setChecked(true);
     m_cbTrayShowAlert->setChecked(true);
     m_cbTrayAnimateAlert->setChecked(true);
 
@@ -204,6 +205,7 @@ void IfacePage::onRetranslateUi()
                "switch back"));
 
     m_cbTrayShowIcon->setText(tr("Show Icon"));
+    m_cbTrayShowDisabled->setText(tr("Show Disabled Icon"));
     m_cbTrayShowAlert->setText(tr("Show Alert Icon"));
     m_cbTrayAnimateAlert->setText(tr("Animate Alert Icon"));
     m_labelTrayMaxGroups->setText(tr("Maximum count of Groups in menu:"));
@@ -807,6 +809,10 @@ void IfacePage::setupTrayBox()
             &IniUser::trayShowIcon, &IniUser::setTrayShowIcon, /*flagsChanged=*/true);
     m_cbTrayShowIcon->setObjectName("cbTrayShowIcon");
 
+    m_cbTrayShowDisabled =
+            createIniUserCheckBox(&IniUser::trayShowDisabled, &IniUser::setTrayShowDisabled);
+    m_cbTrayShowDisabled->setObjectName("cbTrayShowDisabled");
+
     m_cbTrayShowAlert = createIniUserCheckBox(&IniUser::trayShowAlert, &IniUser::setTrayShowAlert);
     m_cbTrayShowAlert->setObjectName("cbTrayShowAlert");
 
@@ -827,6 +833,7 @@ void IfacePage::setupTrayBox()
 
     auto layout = new QVBoxLayout();
     layout->addWidget(m_cbTrayShowIcon);
+    layout->addWidget(m_cbTrayShowDisabled);
     layout->addWidget(m_cbTrayShowAlert);
     layout->addWidget(m_cbTrayAnimateAlert);
     layout->addLayout(maxGroupsLayout);

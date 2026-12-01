@@ -120,6 +120,9 @@ public:
     bool trayShowIcon() const { return valueBool("tray/showIcon", true); }
     void setTrayShowIcon(bool v) { setValue("tray/showIcon", v, true); }
 
+    bool trayShowDisabled() const { return valueBool("tray/showDisabled", true); }
+    void setTrayShowDisabled(bool v) { setValue("tray/showDisabled", v, true); }
+
     bool trayShowAlert() const { return valueBool("tray/showAlert", true); }
     void setTrayShowAlert(bool v) { setValue("tray/showAlert", v, true); }
 

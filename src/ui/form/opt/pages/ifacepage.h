@@ -140,6 +140,7 @@ private:
     QCheckBox *m_cbSnoozeAlerts = nullptr;
 
     QCheckBox *m_cbTrayShowIcon = nullptr;
+    QCheckBox *m_cbTrayShowDisabled = nullptr;
     QCheckBox *m_cbTrayShowAlert = nullptr;
     QCheckBox *m_cbTrayAnimateAlert = nullptr;
     QLabel *m_labelTrayMaxGroups = nullptr;

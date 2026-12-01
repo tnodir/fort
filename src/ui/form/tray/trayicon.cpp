@@ -942,7 +942,7 @@ void TrayIcon::updateTrayIconShape()
 
 QIcon TrayIcon::getTrayIcon() const
 {
-    if (!m_driverFiltering) {
+    if (!m_driverFiltering && iniUser().trayShowDisabled()) {
         return GuiUtil::overlayIcon(m_trayIconPath, ":/icons/cancel.png");
     }
 
