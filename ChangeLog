@@ -1,5 +1,16 @@
 Fort Firewall ChangeLog
 
+v3.21.5, 2026-12-01:
+- UI: Rules: Add the country() filter: the connection's remote country by DB-IP's IP to Country Lite database.
+- UI: Add the Countries Downloader task: the countries' table is downloaded monthly and sent to the driver.
+- UI: Connections: Add the Country column with the countries' flags.
+- UI: Connections: Move the Action (All, Allowed, Blocked) and Direction (All, Out, In) filters to the header.
+- UI: Graph: Add the Defaults menu: Window, Taskbar.
+- UI: Edit dialogs: Keep their sizes.
+- UI: Tray: Load the tray icons from icons/icons.ini.
+- UI: Updates: Run the Installer's wizard by Install; Add the Install Silently and Open Folder buttons.
+- Driver: Add the country() rule filter; Log the connection's country.
+
 v3.21.4, 2026-11-29:
 - UI: Tray: Overlay the Cancel icon when the filtering is off (#818).
 - UI: Activity: Add the Expand All check box (#820).
