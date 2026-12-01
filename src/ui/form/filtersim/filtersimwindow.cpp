@@ -323,7 +323,7 @@ void FilterSimWindow::setupUi()
     this->setFont(WindowManager::defaultFont());
 
     // Size
-    this->setMinimumSize(500, 400);
+    this->setMinimumWidth(500);
 }
 
 QLayout *FilterSimWindow::setupConnLayout()
