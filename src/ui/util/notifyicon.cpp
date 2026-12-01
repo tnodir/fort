@@ -122,16 +122,11 @@ NotifyIcon::~NotifyIcon()
 
 QRect NotifyIcon::geometry() const
 {
-    NOTIFYICONIDENTIFIER nii = {};
-    nii.cbSize = sizeof(nii);
-    nii.guidItem = m_guid;
-
-    RECT rect;
-    if (FAILED(Shell_NotifyIconGetRect(&nii, &rect)))
+    const QRect rect = nativeGeometry();
+    if (rect.isNull())
         return {};
 
-    return NativeWindowUtil::toLogicalRect(
-            QRect(rect.left, rect.top, rect.right - rect.left, rect.bottom - rect.top));
+    return NativeWindowUtil::toLogicalRect(rect);
 }
 
 void NotifyIcon::setIcon(const QIcon &icon)
@@ -343,7 +338,27 @@ void NotifyIcon::onIconSelected(const QPoint &nativePos)
 
 void NotifyIcon::emitActivated(NotifyIcon::ActivationReason reason, const QPoint &nativePos)
 {
-    emit activated(reason, NativeWindowUtil::toLogicalPos(nativePos));
+    // The event's point is the icon's anchor, not the cursor's one
+    POINT cursorPos;
+    const bool isCursorOnIcon =
+            GetCursorPos(&cursorPos) && nativeGeometry().contains(QPoint(cursorPos.x, cursorPos.y));
+
+    const QPoint pos = isCursorOnIcon ? QPoint(cursorPos.x, cursorPos.y) : nativePos;
+
+    emit activated(reason, NativeWindowUtil::toLogicalPos(pos));
+}
+
+QRect NotifyIcon::nativeGeometry() const
+{
+    NOTIFYICONIDENTIFIER nii = {};
+    nii.cbSize = sizeof(nii);
+    nii.guidItem = m_guid;
+
+    RECT rect;
+    if (FAILED(Shell_NotifyIconGetRect(&nii, &rect)))
+        return {};
+
+    return QRect(rect.left, rect.top, rect.right - rect.left, rect.bottom - rect.top);
 }
 
 void NotifyIcon::onTaskbarCreated()

@@ -38,7 +38,8 @@ public:
     void showMessage(const QString &title, const QString &message, const QIcon &icon = {});
 
 signals:
-    // At the icon's point in the device-independent pixels: its anchor on a keyboard's activation
+    // At the cursor on the icon in the device-independent pixels, else at the icon's anchor (a
+    // keyboard's activation)
     void activated(NotifyIcon::ActivationReason reason, const QPoint &pos);
     void messageClicked();
 
@@ -65,6 +66,9 @@ private:
     void onIconNotification(quint32 event);
     void onIconSelected(const QPoint &nativePos);
     void emitActivated(NotifyIcon::ActivationReason reason, const QPoint &nativePos);
+
+    // In the device pixels: null when the icon isn't shown
+    QRect nativeGeometry() const;
     void onTaskbarCreated();
 
     friend struct NotifyIconNative;

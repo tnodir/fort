@@ -2,6 +2,7 @@
 
 #include <QApplication>
 #include <QMenu>
+#include <QScreen>
 #include <QTimer>
 
 #include <algorithm>
@@ -16,6 +17,7 @@
 #include <form/controls/clickablemenu.h>
 #include <form/controls/controlutil.h>
 #include <form/controls/nativewindow.h>
+#include <form/controls/tooltipwidget.h>
 #include <form/form_types.h>
 #include <fortglobal.h>
 #include <fortsettings.h>
@@ -295,9 +297,28 @@ bool checkAlertFilterMode(const FirewallConf &conf, const IniUser &iniUser)
     }
 }
 
+// Above the point, else below it, inside the screen, as a native menu: Qt moves a menu down to the
+// screen's bottom, over the taskbar, when the point isn't at the cursor
+QPoint menuPopupPos(QMenu *menu, const QPoint &pos)
+{
+    const QScreen *screen = QGuiApplication::screenAt(pos);
+    if (!screen)
+        return pos;
+
+    const QRect screenRect = screen->geometry();
+    const QSize size = menu->sizeHint();
+
+    QRect rect(QPoint(pos.x(), pos.y() - size.height()), size);
+    if (rect.top() < screenRect.top()) {
+        rect.moveTop(pos.y() + 1);
+    }
+
+    return ToolTipWidget::boundedRect(rect, screenRect).topLeft();
+}
+
 void popupMenu(QMenu *menu, const QPoint &pos)
 {
-    menu->popup(pos);
+    menu->popup(menuPopupPos(menu, pos));
 
     // Activated to get the keyboard and to close on a click outside while the app is inactive
     menu->activateWindow();
