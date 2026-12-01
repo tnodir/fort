@@ -92,3 +92,25 @@ TEST_F(DnsLocalNamesTest, searchDomains)
 
     ASSERT_FALSE(localNames.isLocal(u"nas.fritz.box"));
 }
+
+TEST_F(DnsLocalNamesTest, multicastName)
+{
+    DnsLocalNames localNames;
+
+    ASSERT_EQ(localNames.multicastName(u"NAS."), "nas");
+    ASSERT_EQ(localNames.multicastName(u"Printer.Local."), "printer.local");
+    ASSERT_EQ(localNames.multicastName(u"a.b.local"), "a.b.local");
+
+    ASSERT_EQ(localNames.multicastName(u"nas.fritz.box"), "");
+
+    localNames.setSearchDomains({ "Fritz.Box." });
+
+    ASSERT_EQ(localNames.multicastName(u"NAS.fritz.box"), "nas");
+
+    ASSERT_EQ(localNames.multicastName(u""), "");
+    ASSERT_EQ(localNames.multicastName(u"fritz.box"), "");
+    ASSERT_EQ(localNames.multicastName(u"a.nas.fritz.box"), "");
+    ASSERT_EQ(localNames.multicastName(u"nas.myfritz.box"), "");
+    ASSERT_EQ(localNames.multicastName(u"nas.lan"), "");
+    ASSERT_EQ(localNames.multicastName(u"local.example.com"), "");
+}

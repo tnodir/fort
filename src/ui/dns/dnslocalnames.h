@@ -18,11 +18,17 @@ public:
 
     bool isLocal(QStringView name) const;
 
+    // The local name to resolve by LLMNR and mDNS, else empty: a single-label name, the single
+    // label of a search domain's name, or a .local name
+    QByteArray multicastName(QStringView name) const;
+
 private:
     void buildDomains();
 
 private:
     QStringList m_searchDomains;
+
+    QList<QByteArray> m_searchDomainKeys; // normalized
 
     QSet<QByteArray> m_domains; // normalized keys
 };

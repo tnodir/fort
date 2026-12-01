@@ -84,9 +84,24 @@ bool DnsLocalNames::isLocal(QStringView name) const
     return found;
 }
 
+QByteArray DnsLocalNames::multicastName(QStringView name) const
+{
+    const QByteArray key = HostRange::normalizedKey(name);
+    if (key.isEmpty())
+        return {};
+
+    const int dot = key.indexOf('.');
+    if (dot < 0 || key.endsWith(".local"))
+        return key;
+
+    // The single label of a search domain's name
+    return m_searchDomainKeys.contains(key.mid(dot + 1)) ? key.left(dot) : QByteArray();
+}
+
 void DnsLocalNames::buildDomains()
 {
     m_domains.clear();
+    m_searchDomainKeys.clear();
 
     for (const char *domain : localDomains) {
         m_domains.insert(domain);
@@ -100,6 +115,7 @@ void DnsLocalNames::buildDomains()
         const QByteArray key = HostRange::normalizedKey(domain);
         if (!key.isEmpty()) {
             m_domains.insert(key);
+            m_searchDomainKeys.append(key);
         }
     }
 }
