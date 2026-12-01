@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://github.com/tnodir/fort">
-    <img src="https://github.com/tnodir/fort/blob/master/src/ui/icons/fort-96.png" alt="Icon" height="96">
+    <img src="https://github.com/tnodir/fort/blob/master/src/assets/icons/fort-96.png" alt="Icon" height="96">
   </a>
   <h1 align="center">Fort Firewall</h1>
 </p>

@@ -8,7 +8,7 @@
 		},
 		"${TARGET}/licenses/flag-icons": {
 			"flags": [
-				"${ROOT}/src/ui/flags/LICENSE"
+				"${ROOT}/src/assets/flags/LICENSE"
 			]
 		},
 		"${TARGET}/driver": {
