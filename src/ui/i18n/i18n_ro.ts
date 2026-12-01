@@ -103,7 +103,7 @@
     </message>
     <message>
         <source>Expand All</source>
-        <translation type="unfinished"></translation>
+        <translation>Extinde tot</translation>
     </message>
     <message>
         <source>Copy as Filter</source>
@@ -549,6 +549,10 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
         <translation>Blochează internetul</translation>
     </message>
     <message>
+        <source>Country</source>
+        <translation>Țară</translation>
+    </message>
+    <message>
         <source>Direction</source>
         <translation>Direcție</translation>
     </message>
@@ -638,7 +642,7 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
     </message>
     <message>
         <source>Injected Packets</source>
-        <translation type="unfinished"></translation>
+        <translation>Pachete injectate</translation>
     </message>
     <message>
         <source>Dropped</source>
@@ -766,6 +770,13 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
     <message>
         <source>Connections</source>
         <translation>Conexiuni</translation>
+    </message>
+</context>
+<context>
+    <name>CountryRange</name>
+    <message>
+        <source>Unknown</source>
+        <translation>Necunoscut</translation>
     </message>
 </context>
 <context>
@@ -1002,6 +1013,14 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
     <message>
         <source>Internet</source>
         <translation>Internet</translation>
+    </message>
+    <message>
+        <source>Country:</source>
+        <translation>Țară:</translation>
+    </message>
+    <message>
+        <source>Two-letter codes of the remote addresses&apos; countries (ISO 3166-1 alpha-2); XL: local network, ZZ: unknown</source>
+        <translation>Codurile din două litere ale țărilor adreselor la distanță (ISO 3166-1 alpha-2); XL: rețea locală, ZZ: necunoscut</translation>
     </message>
     <message>
         <source>Host:</source>
@@ -1445,8 +1464,8 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
         <translation>Nume:</translation>
     </message>
     <message>
-        <source>Default</source>
-        <translation>Implicit</translation>
+        <source>Defaults</source>
+        <translation>Valori implicite</translation>
     </message>
     <message>
         <source>OK</source>
@@ -1660,15 +1679,15 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
     </message>
     <message>
         <source>Fixed unit:</source>
-        <translation type="unfinished"></translation>
+        <translation>Unitate fixă:</translation>
     </message>
     <message>
         <source>Precision:</source>
-        <translation type="unfinished"></translation>
+        <translation>Precizie:</translation>
     </message>
     <message>
         <source>Digits after the decimal point</source>
-        <translation type="unfinished"></translation>
+        <translation>Cifre după separatorul zecimal</translation>
     </message>
     <message>
         <source>Custom</source>
@@ -1720,7 +1739,7 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
     </message>
     <message>
         <source>Auto</source>
-        <translation type="unfinished"></translation>
+        <translation>Auto</translation>
     </message>
 </context>
 <context>
@@ -1787,6 +1806,14 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
     <message>
         <source>Dark</source>
         <translation>Întunecat</translation>
+    </message>
+    <message>
+        <source>Taskbar</source>
+        <translation>Bara de activități</translation>
+    </message>
+    <message>
+        <source>Window</source>
+        <translation>Fereastră</translation>
     </message>
 </context>
 <context>
@@ -4346,6 +4373,10 @@ Pierdere de pachete: %2</translation>
         <source>Purge Obsolete Programs</source>
         <translation>Curăță programele învechite</translation>
     </message>
+    <message>
+        <source>Countries Downloader</source>
+        <translation>Descărcătorul de țări</translation>
+    </message>
 </context>
 <context>
     <name>TaskListModel</name>
@@ -4742,6 +4773,22 @@ Pierdere de pachete: %2</translation>
         <translation>Descarcă</translation>
     </message>
     <message>
+        <source>Open Folder</source>
+        <translation>Deschide dosarul</translation>
+    </message>
+    <message>
+        <source>Run the installer&apos;s wizard</source>
+        <translation>Rulează asistentul de instalare</translation>
+    </message>
+    <message>
+        <source>Install Silently</source>
+        <translation>Instalează silențios</translation>
+    </message>
+    <message>
+        <source>Install the new version without questions and restart</source>
+        <translation>Instalează noua versiune fără întrebări și repornește</translation>
+    </message>
+    <message>
         <source>Updates</source>
         <translation>Actualizări</translation>
     </message>
@@ -4801,6 +4848,10 @@ Pierdere de pachete: %2</translation>
 </context>
 <context>
     <name>WindowManager</name>
+    <message>
+        <source>IP to Country Lite database by %1, licensed under %2.</source>
+        <translation>Baza de date IP to Country Lite de la %1, licențiată sub %2.</translation>
+    </message>
     <message>
         <source>About</source>
         <translation>Despre</translation>

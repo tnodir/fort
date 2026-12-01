@@ -103,7 +103,7 @@
     </message>
     <message>
         <source>Expand All</source>
-        <translation type="unfinished"></translation>
+        <translation>Mở rộng tất cả</translation>
     </message>
     <message>
         <source>Copy as Filter</source>
@@ -549,6 +549,10 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
         <translation>Chặn Internet</translation>
     </message>
     <message>
+        <source>Country</source>
+        <translation>Quốc gia</translation>
+    </message>
+    <message>
         <source>Direction</source>
         <translation>Hướng</translation>
     </message>
@@ -638,7 +642,7 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
     </message>
     <message>
         <source>Injected Packets</source>
-        <translation type="unfinished"></translation>
+        <translation>Gói tin được chèn</translation>
     </message>
     <message>
         <source>Dropped</source>
@@ -766,6 +770,13 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
     <message>
         <source>Connections</source>
         <translation>Kết nối</translation>
+    </message>
+</context>
+<context>
+    <name>CountryRange</name>
+    <message>
+        <source>Unknown</source>
+        <translation>Không rõ</translation>
     </message>
 </context>
 <context>
@@ -1002,6 +1013,14 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
     <message>
         <source>Internet</source>
         <translation>Internet</translation>
+    </message>
+    <message>
+        <source>Country:</source>
+        <translation>Quốc gia:</translation>
+    </message>
+    <message>
+        <source>Two-letter codes of the remote addresses&apos; countries (ISO 3166-1 alpha-2); XL: local network, ZZ: unknown</source>
+        <translation>Mã hai chữ cái của quốc gia của các địa chỉ từ xa (ISO 3166-1 alpha-2); XL: mạng cục bộ, ZZ: không rõ</translation>
     </message>
     <message>
         <source>Host:</source>
@@ -1445,7 +1464,7 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
         <translation>Tên:</translation>
     </message>
     <message>
-        <source>Default</source>
+        <source>Defaults</source>
         <translation>Mặc định</translation>
     </message>
     <message>
@@ -1660,15 +1679,15 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
     </message>
     <message>
         <source>Fixed unit:</source>
-        <translation type="unfinished"></translation>
+        <translation>Đơn vị cố định:</translation>
     </message>
     <message>
         <source>Precision:</source>
-        <translation type="unfinished"></translation>
+        <translation>Độ chính xác:</translation>
     </message>
     <message>
         <source>Digits after the decimal point</source>
-        <translation type="unfinished"></translation>
+        <translation>Số chữ số sau dấu thập phân</translation>
     </message>
     <message>
         <source>Custom</source>
@@ -1720,7 +1739,7 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
     </message>
     <message>
         <source>Auto</source>
-        <translation type="unfinished"></translation>
+        <translation>Tự động</translation>
     </message>
 </context>
 <context>
@@ -1787,6 +1806,14 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
     <message>
         <source>Dark</source>
         <translation>Tối</translation>
+    </message>
+    <message>
+        <source>Taskbar</source>
+        <translation>Thanh tác vụ</translation>
+    </message>
+    <message>
+        <source>Window</source>
+        <translation>Cửa sổ</translation>
     </message>
 </context>
 <context>
@@ -4346,6 +4373,10 @@ Mất gói tin: %2</translation>
         <source>Purge Obsolete Programs</source>
         <translation>Dọn dẹp các chương trình cũ</translation>
     </message>
+    <message>
+        <source>Countries Downloader</source>
+        <translation>Trình tải xuống quốc gia</translation>
+    </message>
 </context>
 <context>
     <name>TaskListModel</name>
@@ -4742,6 +4773,22 @@ Mất gói tin: %2</translation>
         <translation>Tải xuống</translation>
     </message>
     <message>
+        <source>Open Folder</source>
+        <translation>Mở thư mục</translation>
+    </message>
+    <message>
+        <source>Run the installer&apos;s wizard</source>
+        <translation>Chạy trình hướng dẫn cài đặt</translation>
+    </message>
+    <message>
+        <source>Install Silently</source>
+        <translation>Cài đặt im lặng</translation>
+    </message>
+    <message>
+        <source>Install the new version without questions and restart</source>
+        <translation>Cài đặt phiên bản mới mà không hỏi và khởi động lại</translation>
+    </message>
+    <message>
         <source>Updates</source>
         <translation>Cập nhật</translation>
     </message>
@@ -4801,6 +4848,10 @@ Mất gói tin: %2</translation>
 </context>
 <context>
     <name>WindowManager</name>
+    <message>
+        <source>IP to Country Lite database by %1, licensed under %2.</source>
+        <translation>Cơ sở dữ liệu IP to Country Lite của %1, theo giấy phép %2.</translation>
+    </message>
     <message>
         <source>About</source>
         <translation>Giới thiệu</translation>

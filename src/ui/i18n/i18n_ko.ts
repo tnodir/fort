@@ -103,7 +103,7 @@
     </message>
     <message>
         <source>Expand All</source>
-        <translation type="unfinished"></translation>
+        <translation>모두 펼치기</translation>
     </message>
     <message>
         <source>Copy as Filter</source>
@@ -549,6 +549,10 @@ Make sure that you have a fresh backup.</source>
         <translation>인터넷 차단</translation>
     </message>
     <message>
+        <source>Country</source>
+        <translation>국가</translation>
+    </message>
+    <message>
         <source>Direction</source>
         <translation>방향</translation>
     </message>
@@ -638,7 +642,7 @@ Make sure that you have a fresh backup.</source>
     </message>
     <message>
         <source>Injected Packets</source>
-        <translation type="unfinished"></translation>
+        <translation>주입된 패킷</translation>
     </message>
     <message>
         <source>Dropped</source>
@@ -766,6 +770,13 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Connections</source>
         <translation>연결</translation>
+    </message>
+</context>
+<context>
+    <name>CountryRange</name>
+    <message>
+        <source>Unknown</source>
+        <translation>알 수 없음</translation>
     </message>
 </context>
 <context>
@@ -1002,6 +1013,14 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Internet</source>
         <translation>인터넷</translation>
+    </message>
+    <message>
+        <source>Country:</source>
+        <translation>국가:</translation>
+    </message>
+    <message>
+        <source>Two-letter codes of the remote addresses&apos; countries (ISO 3166-1 alpha-2); XL: local network, ZZ: unknown</source>
+        <translation>원격 주소 국가의 두 글자 코드(ISO 3166-1 alpha-2); XL: 로컬 네트워크, ZZ: 알 수 없음</translation>
     </message>
     <message>
         <source>Host:</source>
@@ -1445,7 +1464,7 @@ Make sure that you have a fresh backup.</source>
         <translation>이름:</translation>
     </message>
     <message>
-        <source>Default</source>
+        <source>Defaults</source>
         <translation>기본값</translation>
     </message>
     <message>
@@ -1660,15 +1679,15 @@ Make sure that you have a fresh backup.</source>
     </message>
     <message>
         <source>Fixed unit:</source>
-        <translation type="unfinished"></translation>
+        <translation>고정 단위:</translation>
     </message>
     <message>
         <source>Precision:</source>
-        <translation type="unfinished"></translation>
+        <translation>정밀도:</translation>
     </message>
     <message>
         <source>Digits after the decimal point</source>
-        <translation type="unfinished"></translation>
+        <translation>소수점 이하 자릿수</translation>
     </message>
     <message>
         <source>Custom</source>
@@ -1720,7 +1739,7 @@ Make sure that you have a fresh backup.</source>
     </message>
     <message>
         <source>Auto</source>
-        <translation type="unfinished"></translation>
+        <translation>자동</translation>
     </message>
 </context>
 <context>
@@ -1787,6 +1806,14 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Dark</source>
         <translation>어두운</translation>
+    </message>
+    <message>
+        <source>Taskbar</source>
+        <translation>작업 표시줄</translation>
+    </message>
+    <message>
+        <source>Window</source>
+        <translation>창</translation>
     </message>
 </context>
 <context>
@@ -4346,6 +4373,10 @@ Packet loss: %2</source>
         <source>Purge Obsolete Programs</source>
         <translation>오래된 프로그램 정리</translation>
     </message>
+    <message>
+        <source>Countries Downloader</source>
+        <translation>국가 다운로더</translation>
+    </message>
 </context>
 <context>
     <name>TaskListModel</name>
@@ -4742,6 +4773,22 @@ Packet loss: %2</source>
         <translation>다운로드</translation>
     </message>
     <message>
+        <source>Open Folder</source>
+        <translation>폴더 열기</translation>
+    </message>
+    <message>
+        <source>Run the installer&apos;s wizard</source>
+        <translation>설치 프로그램 마법사 실행</translation>
+    </message>
+    <message>
+        <source>Install Silently</source>
+        <translation>조용히 설치</translation>
+    </message>
+    <message>
+        <source>Install the new version without questions and restart</source>
+        <translation>묻지 않고 새 버전을 설치한 후 다시 시작</translation>
+    </message>
+    <message>
         <source>Updates</source>
         <translation>업데이트</translation>
     </message>
@@ -4801,6 +4848,10 @@ Packet loss: %2</source>
 </context>
 <context>
     <name>WindowManager</name>
+    <message>
+        <source>IP to Country Lite database by %1, licensed under %2.</source>
+        <translation>%1의 IP to Country Lite 데이터베이스, %2 라이선스.</translation>
+    </message>
     <message>
         <source>About</source>
         <translation>정보</translation>

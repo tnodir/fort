@@ -103,7 +103,7 @@
     </message>
     <message>
         <source>Expand All</source>
-        <translation type="unfinished"></translation>
+        <translation>Alle ausklappen</translation>
     </message>
     <message>
         <source>Copy as Filter</source>
@@ -549,6 +549,10 @@ Stellen Sie sicher, dass Sie eine neue Sicherung haben.</translation>
         <translation>Internet blockieren</translation>
     </message>
     <message>
+        <source>Country</source>
+        <translation>Land</translation>
+    </message>
+    <message>
         <source>Direction</source>
         <translation>Richtung</translation>
     </message>
@@ -638,7 +642,7 @@ Stellen Sie sicher, dass Sie eine neue Sicherung haben.</translation>
     </message>
     <message>
         <source>Injected Packets</source>
-        <translation type="unfinished"></translation>
+        <translation>Injizierte Pakete</translation>
     </message>
     <message>
         <source>Dropped</source>
@@ -766,6 +770,13 @@ Stellen Sie sicher, dass Sie eine neue Sicherung haben.</translation>
     <message>
         <source>Connections</source>
         <translation>Verbindungen</translation>
+    </message>
+</context>
+<context>
+    <name>CountryRange</name>
+    <message>
+        <source>Unknown</source>
+        <translation>Unbekannt</translation>
     </message>
 </context>
 <context>
@@ -1002,6 +1013,14 @@ Stellen Sie sicher, dass Sie eine neue Sicherung haben.</translation>
     <message>
         <source>Internet</source>
         <translation>Internet</translation>
+    </message>
+    <message>
+        <source>Country:</source>
+        <translation>Land:</translation>
+    </message>
+    <message>
+        <source>Two-letter codes of the remote addresses&apos; countries (ISO 3166-1 alpha-2); XL: local network, ZZ: unknown</source>
+        <translation>Zweibuchstabige Ländercodes der entfernten Adressen (ISO 3166-1 alpha-2); XL: lokales Netzwerk, ZZ: unbekannt</translation>
     </message>
     <message>
         <source>Host:</source>
@@ -1445,8 +1464,8 @@ Stellen Sie sicher, dass Sie eine neue Sicherung haben.</translation>
         <translation>Name:</translation>
     </message>
     <message>
-        <source>Default</source>
-        <translation>Standard</translation>
+        <source>Defaults</source>
+        <translation>Standardwerte</translation>
     </message>
     <message>
         <source>OK</source>
@@ -1660,15 +1679,15 @@ Stellen Sie sicher, dass Sie eine neue Sicherung haben.</translation>
     </message>
     <message>
         <source>Fixed unit:</source>
-        <translation type="unfinished"></translation>
+        <translation>Feste Einheit:</translation>
     </message>
     <message>
         <source>Precision:</source>
-        <translation type="unfinished"></translation>
+        <translation>Genauigkeit:</translation>
     </message>
     <message>
         <source>Digits after the decimal point</source>
-        <translation type="unfinished"></translation>
+        <translation>Nachkommastellen</translation>
     </message>
     <message>
         <source>Custom</source>
@@ -1720,7 +1739,7 @@ Stellen Sie sicher, dass Sie eine neue Sicherung haben.</translation>
     </message>
     <message>
         <source>Auto</source>
-        <translation type="unfinished"></translation>
+        <translation>Auto</translation>
     </message>
 </context>
 <context>
@@ -1787,6 +1806,14 @@ Stellen Sie sicher, dass Sie eine neue Sicherung haben.</translation>
     <message>
         <source>Dark</source>
         <translation>Dunkel</translation>
+    </message>
+    <message>
+        <source>Taskbar</source>
+        <translation>Taskleiste</translation>
+    </message>
+    <message>
+        <source>Window</source>
+        <translation>Fenster</translation>
     </message>
 </context>
 <context>
@@ -4346,6 +4373,10 @@ Paketverlust: %2</translation>
         <source>Purge Obsolete Programs</source>
         <translation>Veraltete Programme löschen</translation>
     </message>
+    <message>
+        <source>Countries Downloader</source>
+        <translation>Länder-Downloader</translation>
+    </message>
 </context>
 <context>
     <name>TaskListModel</name>
@@ -4742,6 +4773,22 @@ Paketverlust: %2</translation>
         <translation>Download</translation>
     </message>
     <message>
+        <source>Open Folder</source>
+        <translation>Ordner öffnen</translation>
+    </message>
+    <message>
+        <source>Run the installer&apos;s wizard</source>
+        <translation>Den Installationsassistenten ausführen</translation>
+    </message>
+    <message>
+        <source>Install Silently</source>
+        <translation>Still installieren</translation>
+    </message>
+    <message>
+        <source>Install the new version without questions and restart</source>
+        <translation>Die neue Version ohne Rückfragen installieren und neu starten</translation>
+    </message>
+    <message>
         <source>Updates</source>
         <translation>Updates</translation>
     </message>
@@ -4801,6 +4848,10 @@ Paketverlust: %2</translation>
 </context>
 <context>
     <name>WindowManager</name>
+    <message>
+        <source>IP to Country Lite database by %1, licensed under %2.</source>
+        <translation>Datenbank IP to Country Lite von %1, lizenziert unter %2.</translation>
+    </message>
     <message>
         <source>About</source>
         <translation>Über</translation>

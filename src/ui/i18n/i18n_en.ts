@@ -547,6 +547,10 @@ Make sure that you have a fresh backup.</source>
         <translation></translation>
     </message>
     <message>
+        <source>Country</source>
+        <translation></translation>
+    </message>
+    <message>
         <source>Direction</source>
         <translation></translation>
     </message>
@@ -763,6 +767,13 @@ Make sure that you have a fresh backup.</source>
     </message>
     <message>
         <source>Connections</source>
+        <translation></translation>
+    </message>
+</context>
+<context>
+    <name>CountryRange</name>
+    <message>
+        <source>Unknown</source>
         <translation></translation>
     </message>
 </context>
@@ -999,6 +1010,14 @@ Make sure that you have a fresh backup.</source>
     </message>
     <message>
         <source>Internet</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Country:</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Two-letter codes of the remote addresses&apos; countries (ISO 3166-1 alpha-2); XL: local network, ZZ: unknown</source>
         <translation></translation>
     </message>
     <message>
@@ -1443,7 +1462,7 @@ Make sure that you have a fresh backup.</source>
         <translation></translation>
     </message>
     <message>
-        <source>Default</source>
+        <source>Defaults</source>
         <translation></translation>
     </message>
     <message>
@@ -1784,6 +1803,14 @@ Make sure that you have a fresh backup.</source>
     </message>
     <message>
         <source>Dark</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Taskbar</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Window</source>
         <translation></translation>
     </message>
 </context>
@@ -4333,6 +4360,10 @@ Packet loss: %2</source>
         <source>Purge Obsolete Programs</source>
         <translation></translation>
     </message>
+    <message>
+        <source>Countries Downloader</source>
+        <translation></translation>
+    </message>
 </context>
 <context>
     <name>TaskListModel</name>
@@ -4729,6 +4760,22 @@ Packet loss: %2</source>
         <translation></translation>
     </message>
     <message>
+        <source>Open Folder</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Run the installer&apos;s wizard</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Install Silently</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Install the new version without questions and restart</source>
+        <translation></translation>
+    </message>
+    <message>
         <source>Updates</source>
         <translation></translation>
     </message>
@@ -4788,6 +4835,10 @@ Packet loss: %2</source>
 </context>
 <context>
     <name>WindowManager</name>
+    <message>
+        <source>IP to Country Lite database by %1, licensed under %2.</source>
+        <translation></translation>
+    </message>
     <message>
         <source>About</source>
         <translation></translation>

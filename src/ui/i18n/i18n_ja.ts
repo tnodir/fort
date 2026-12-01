@@ -103,7 +103,7 @@
     </message>
     <message>
         <source>Expand All</source>
-        <translation type="unfinished"></translation>
+        <translation>すべて展開</translation>
     </message>
     <message>
         <source>Copy as Filter</source>
@@ -549,6 +549,10 @@ Make sure that you have a fresh backup.</source>
         <translation>インターネットをブロック</translation>
     </message>
     <message>
+        <source>Country</source>
+        <translation>国</translation>
+    </message>
+    <message>
         <source>Direction</source>
         <translation>方向</translation>
     </message>
@@ -638,7 +642,7 @@ Make sure that you have a fresh backup.</source>
     </message>
     <message>
         <source>Injected Packets</source>
-        <translation type="unfinished"></translation>
+        <translation>挿入されたパケット</translation>
     </message>
     <message>
         <source>Dropped</source>
@@ -766,6 +770,13 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Connections</source>
         <translation>接続</translation>
+    </message>
+</context>
+<context>
+    <name>CountryRange</name>
+    <message>
+        <source>Unknown</source>
+        <translation>不明</translation>
     </message>
 </context>
 <context>
@@ -1002,6 +1013,14 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Internet</source>
         <translation>インターネット</translation>
+    </message>
+    <message>
+        <source>Country:</source>
+        <translation>国:</translation>
+    </message>
+    <message>
+        <source>Two-letter codes of the remote addresses&apos; countries (ISO 3166-1 alpha-2); XL: local network, ZZ: unknown</source>
+        <translation>リモート アドレスの国の 2 文字コード (ISO 3166-1 alpha-2)。XL: ローカル ネットワーク、ZZ: 不明</translation>
     </message>
     <message>
         <source>Host:</source>
@@ -1445,8 +1464,8 @@ Make sure that you have a fresh backup.</source>
         <translation>名前 :</translation>
     </message>
     <message>
-        <source>Default</source>
-        <translation>デフォルト</translation>
+        <source>Defaults</source>
+        <translation>デフォルト値</translation>
     </message>
     <message>
         <source>OK</source>
@@ -1660,15 +1679,15 @@ Make sure that you have a fresh backup.</source>
     </message>
     <message>
         <source>Fixed unit:</source>
-        <translation type="unfinished"></translation>
+        <translation>固定単位:</translation>
     </message>
     <message>
         <source>Precision:</source>
-        <translation type="unfinished"></translation>
+        <translation>精度:</translation>
     </message>
     <message>
         <source>Digits after the decimal point</source>
-        <translation type="unfinished"></translation>
+        <translation>小数点以下の桁数</translation>
     </message>
     <message>
         <source>Custom</source>
@@ -1720,7 +1739,7 @@ Make sure that you have a fresh backup.</source>
     </message>
     <message>
         <source>Auto</source>
-        <translation type="unfinished"></translation>
+        <translation>自動</translation>
     </message>
 </context>
 <context>
@@ -1787,6 +1806,14 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Dark</source>
         <translation>ダーク</translation>
+    </message>
+    <message>
+        <source>Taskbar</source>
+        <translation>タスクバー</translation>
+    </message>
+    <message>
+        <source>Window</source>
+        <translation>ウィンドウ</translation>
     </message>
 </context>
 <context>
@@ -4346,6 +4373,10 @@ Packet loss: %2</source>
         <source>Purge Obsolete Programs</source>
         <translation>廃止されたプログラムの削除</translation>
     </message>
+    <message>
+        <source>Countries Downloader</source>
+        <translation>国 ダウンローダー</translation>
+    </message>
 </context>
 <context>
     <name>TaskListModel</name>
@@ -4742,6 +4773,22 @@ Packet loss: %2</source>
         <translation>ダウンロード</translation>
     </message>
     <message>
+        <source>Open Folder</source>
+        <translation>フォルダーを開く</translation>
+    </message>
+    <message>
+        <source>Run the installer&apos;s wizard</source>
+        <translation>インストーラーのウィザードを実行</translation>
+    </message>
+    <message>
+        <source>Install Silently</source>
+        <translation>サイレント インストール</translation>
+    </message>
+    <message>
+        <source>Install the new version without questions and restart</source>
+        <translation>確認なしで新しいバージョンをインストールして再起動</translation>
+    </message>
+    <message>
         <source>Updates</source>
         <translation>更新</translation>
     </message>
@@ -4801,6 +4848,10 @@ Packet loss: %2</source>
 </context>
 <context>
     <name>WindowManager</name>
+    <message>
+        <source>IP to Country Lite database by %1, licensed under %2.</source>
+        <translation>IP to Country Lite データベース (提供: %1、ライセンス: %2)。</translation>
+    </message>
     <message>
         <source>About</source>
         <translation>バージョン情報</translation>

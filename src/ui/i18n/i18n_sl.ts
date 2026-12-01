@@ -103,7 +103,7 @@
     </message>
     <message>
         <source>Expand All</source>
-        <translation type="unfinished"></translation>
+        <translation>Razširi vse</translation>
     </message>
     <message>
         <source>Copy as Filter</source>
@@ -549,6 +549,10 @@ Prepričajte se, da imate svežo varnostno kopijo.</translation>
         <translation>Blokiraj internet</translation>
     </message>
     <message>
+        <source>Country</source>
+        <translation>Država</translation>
+    </message>
+    <message>
         <source>Direction</source>
         <translation>Smer</translation>
     </message>
@@ -638,7 +642,7 @@ Prepričajte se, da imate svežo varnostno kopijo.</translation>
     </message>
     <message>
         <source>Injected Packets</source>
-        <translation type="unfinished"></translation>
+        <translation>Vstavljeni paketi</translation>
     </message>
     <message>
         <source>Dropped</source>
@@ -766,6 +770,13 @@ Prepričajte se, da imate svežo varnostno kopijo.</translation>
     <message>
         <source>Connections</source>
         <translation>Povezave</translation>
+    </message>
+</context>
+<context>
+    <name>CountryRange</name>
+    <message>
+        <source>Unknown</source>
+        <translation>Neznano</translation>
     </message>
 </context>
 <context>
@@ -1002,6 +1013,14 @@ Prepričajte se, da imate svežo varnostno kopijo.</translation>
     <message>
         <source>Internet</source>
         <translation>Internet</translation>
+    </message>
+    <message>
+        <source>Country:</source>
+        <translation>Država:</translation>
+    </message>
+    <message>
+        <source>Two-letter codes of the remote addresses&apos; countries (ISO 3166-1 alpha-2); XL: local network, ZZ: unknown</source>
+        <translation>Dvočrkovne kode držav oddaljenih naslovov (ISO 3166-1 alpha-2); XL: lokalno omrežje, ZZ: neznano</translation>
     </message>
     <message>
         <source>Host:</source>
@@ -1445,8 +1464,8 @@ Prepričajte se, da imate svežo varnostno kopijo.</translation>
         <translation>Ime:</translation>
     </message>
     <message>
-        <source>Default</source>
-        <translation>Privzeto</translation>
+        <source>Defaults</source>
+        <translation>Privzete vrednosti</translation>
     </message>
     <message>
         <source>OK</source>
@@ -1660,15 +1679,15 @@ Prepričajte se, da imate svežo varnostno kopijo.</translation>
     </message>
     <message>
         <source>Fixed unit:</source>
-        <translation type="unfinished"></translation>
+        <translation>Fiksna enota:</translation>
     </message>
     <message>
         <source>Precision:</source>
-        <translation type="unfinished"></translation>
+        <translation>Natančnost:</translation>
     </message>
     <message>
         <source>Digits after the decimal point</source>
-        <translation type="unfinished"></translation>
+        <translation>Števke za decimalno vejico</translation>
     </message>
     <message>
         <source>Custom</source>
@@ -1720,7 +1739,7 @@ Prepričajte se, da imate svežo varnostno kopijo.</translation>
     </message>
     <message>
         <source>Auto</source>
-        <translation type="unfinished"></translation>
+        <translation>Samodejno</translation>
     </message>
 </context>
 <context>
@@ -1787,6 +1806,14 @@ Prepričajte se, da imate svežo varnostno kopijo.</translation>
     <message>
         <source>Dark</source>
         <translation>Temna</translation>
+    </message>
+    <message>
+        <source>Taskbar</source>
+        <translation>Programska vrstica</translation>
+    </message>
+    <message>
+        <source>Window</source>
+        <translation>Okno</translation>
     </message>
 </context>
 <context>
@@ -4346,6 +4373,10 @@ Izguba paketov: %2</translation>
         <source>Purge Obsolete Programs</source>
         <translation>Očistite zastarele programe</translation>
     </message>
+    <message>
+        <source>Countries Downloader</source>
+        <translation>Prenašalnik držav</translation>
+    </message>
 </context>
 <context>
     <name>TaskListModel</name>
@@ -4742,6 +4773,22 @@ Izguba paketov: %2</translation>
         <translation>Prenesi</translation>
     </message>
     <message>
+        <source>Open Folder</source>
+        <translation>Odpri mapo</translation>
+    </message>
+    <message>
+        <source>Run the installer&apos;s wizard</source>
+        <translation>Zaženi čarovnika za namestitev</translation>
+    </message>
+    <message>
+        <source>Install Silently</source>
+        <translation>Namesti tiho</translation>
+    </message>
+    <message>
+        <source>Install the new version without questions and restart</source>
+        <translation>Namesti novo različico brez vprašanj in znova zaženi</translation>
+    </message>
+    <message>
         <source>Updates</source>
         <translation>Posodobitve</translation>
     </message>
@@ -4801,6 +4848,10 @@ Izguba paketov: %2</translation>
 </context>
 <context>
     <name>WindowManager</name>
+    <message>
+        <source>IP to Country Lite database by %1, licensed under %2.</source>
+        <translation>Zbirka podatkov IP to Country Lite avtorja %1, z licenco %2.</translation>
+    </message>
     <message>
         <source>About</source>
         <translation>O programu</translation>

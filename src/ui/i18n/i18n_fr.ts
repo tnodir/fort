@@ -103,7 +103,7 @@
     </message>
     <message>
         <source>Expand All</source>
-        <translation type="unfinished"></translation>
+        <translation>Tout développer</translation>
     </message>
     <message>
         <source>Copy as Filter</source>
@@ -463,7 +463,7 @@ Assurez-vous que vous avez une nouvelle sauvegarde.</translation>
     </message>
     <message>
         <source>Custom</source>
-        <translation type="unfinished"></translation>
+        <translation>Personnalisé</translation>
     </message>
     <message>
         <source>Alerted</source>
@@ -547,6 +547,10 @@ Assurez-vous que vous avez une nouvelle sauvegarde.</translation>
     <message>
         <source>Block Internet</source>
         <translation>Bloquer Internet</translation>
+    </message>
+    <message>
+        <source>Country</source>
+        <translation>Pays</translation>
     </message>
     <message>
         <source>Direction</source>
@@ -638,7 +642,7 @@ Assurez-vous que vous avez une nouvelle sauvegarde.</translation>
     </message>
     <message>
         <source>Injected Packets</source>
-        <translation type="unfinished"></translation>
+        <translation>Paquets injectés</translation>
     </message>
     <message>
         <source>Dropped</source>
@@ -766,6 +770,13 @@ Assurez-vous que vous avez une nouvelle sauvegarde.</translation>
     <message>
         <source>Connections</source>
         <translation>Connexions</translation>
+    </message>
+</context>
+<context>
+    <name>CountryRange</name>
+    <message>
+        <source>Unknown</source>
+        <translation>Inconnu</translation>
     </message>
 </context>
 <context>
@@ -1002,6 +1013,14 @@ Assurez-vous que vous avez une nouvelle sauvegarde.</translation>
     <message>
         <source>Internet</source>
         <translation>Internet</translation>
+    </message>
+    <message>
+        <source>Country:</source>
+        <translation>Pays :</translation>
+    </message>
+    <message>
+        <source>Two-letter codes of the remote addresses&apos; countries (ISO 3166-1 alpha-2); XL: local network, ZZ: unknown</source>
+        <translation>Codes à deux lettres des pays des adresses distantes (ISO 3166-1 alpha-2) ; XL : réseau local, ZZ : inconnu</translation>
     </message>
     <message>
         <source>Host:</source>
@@ -1445,8 +1464,8 @@ Assurez-vous que vous avez une nouvelle sauvegarde.</translation>
         <translation>Nom:</translation>
     </message>
     <message>
-        <source>Default</source>
-        <translation>Par défaut</translation>
+        <source>Defaults</source>
+        <translation>Valeurs par défaut</translation>
     </message>
     <message>
         <source>OK</source>
@@ -1660,15 +1679,15 @@ Assurez-vous que vous avez une nouvelle sauvegarde.</translation>
     </message>
     <message>
         <source>Fixed unit:</source>
-        <translation type="unfinished"></translation>
+        <translation>Unité fixe :</translation>
     </message>
     <message>
         <source>Precision:</source>
-        <translation type="unfinished"></translation>
+        <translation>Précision :</translation>
     </message>
     <message>
         <source>Digits after the decimal point</source>
-        <translation type="unfinished"></translation>
+        <translation>Chiffres après la virgule</translation>
     </message>
     <message>
         <source>Custom</source>
@@ -1720,18 +1739,18 @@ Assurez-vous que vous avez une nouvelle sauvegarde.</translation>
     </message>
     <message>
         <source>Auto</source>
-        <translation type="unfinished"></translation>
+        <translation>Auto</translation>
     </message>
 </context>
 <context>
     <name>GraphPopup</name>
     <message>
         <source>In</source>
-        <translation>Dans</translation>
+        <translation>Entrée</translation>
     </message>
     <message>
         <source>Out</source>
-        <translation type="unfinished"></translation>
+        <translation>Sortie</translation>
     </message>
     <message>
         <source>Today</source>
@@ -1787,6 +1806,14 @@ Assurez-vous que vous avez une nouvelle sauvegarde.</translation>
     <message>
         <source>Dark</source>
         <translation>Sombre</translation>
+    </message>
+    <message>
+        <source>Taskbar</source>
+        <translation>Barre des tâches</translation>
+    </message>
+    <message>
+        <source>Window</source>
+        <translation>Fenêtre</translation>
     </message>
 </context>
 <context>
@@ -4346,6 +4373,10 @@ Perte de paquets : %2</translation>
         <source>Purge Obsolete Programs</source>
         <translation>Purger les programmes obsolètes</translation>
     </message>
+    <message>
+        <source>Countries Downloader</source>
+        <translation>Téléchargeur de pays</translation>
+    </message>
 </context>
 <context>
     <name>TaskListModel</name>
@@ -4742,6 +4773,22 @@ Perte de paquets : %2</translation>
         <translation>Télécharger</translation>
     </message>
     <message>
+        <source>Open Folder</source>
+        <translation>Ouvrir dossier</translation>
+    </message>
+    <message>
+        <source>Run the installer&apos;s wizard</source>
+        <translation>Lancer l&apos;assistant d&apos;installation</translation>
+    </message>
+    <message>
+        <source>Install Silently</source>
+        <translation>Installer silencieusement</translation>
+    </message>
+    <message>
+        <source>Install the new version without questions and restart</source>
+        <translation>Installer la nouvelle version sans questions et redémarrer</translation>
+    </message>
+    <message>
         <source>Updates</source>
         <translation>Mises à jour</translation>
     </message>
@@ -4801,6 +4848,10 @@ Perte de paquets : %2</translation>
 </context>
 <context>
     <name>WindowManager</name>
+    <message>
+        <source>IP to Country Lite database by %1, licensed under %2.</source>
+        <translation>Base de données IP to Country Lite par %1, sous licence %2.</translation>
+    </message>
     <message>
         <source>About</source>
         <translation>À propos</translation>

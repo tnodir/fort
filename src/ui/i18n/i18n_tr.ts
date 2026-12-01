@@ -103,7 +103,7 @@
     </message>
     <message>
         <source>Expand All</source>
-        <translation type="unfinished"></translation>
+        <translation>Tümünü genişlet</translation>
     </message>
     <message>
         <source>Copy as Filter</source>
@@ -549,6 +549,10 @@ Yeni bir yedeğin olduğundan emin ol.</translation>
         <translation>İnterneti Engelle</translation>
     </message>
     <message>
+        <source>Country</source>
+        <translation>Ülke</translation>
+    </message>
+    <message>
         <source>Direction</source>
         <translation>Yön</translation>
     </message>
@@ -638,7 +642,7 @@ Yeni bir yedeğin olduğundan emin ol.</translation>
     </message>
     <message>
         <source>Injected Packets</source>
-        <translation type="unfinished"></translation>
+        <translation>Enjekte edilen paketler</translation>
     </message>
     <message>
         <source>Dropped</source>
@@ -766,6 +770,13 @@ Yeni bir yedeğin olduğundan emin ol.</translation>
     <message>
         <source>Connections</source>
         <translation>Bağlantılar</translation>
+    </message>
+</context>
+<context>
+    <name>CountryRange</name>
+    <message>
+        <source>Unknown</source>
+        <translation>Bilinmeyen</translation>
     </message>
 </context>
 <context>
@@ -1002,6 +1013,14 @@ Yeni bir yedeğin olduğundan emin ol.</translation>
     <message>
         <source>Internet</source>
         <translation>İnternet</translation>
+    </message>
+    <message>
+        <source>Country:</source>
+        <translation>Ülke:</translation>
+    </message>
+    <message>
+        <source>Two-letter codes of the remote addresses&apos; countries (ISO 3166-1 alpha-2); XL: local network, ZZ: unknown</source>
+        <translation>Uzak adreslerin ülkelerinin iki harfli kodları (ISO 3166-1 alpha-2); XL: yerel ağ, ZZ: bilinmeyen</translation>
     </message>
     <message>
         <source>Host:</source>
@@ -1445,8 +1464,8 @@ Yeni bir yedeğin olduğundan emin ol.</translation>
         <translation>Ad:</translation>
     </message>
     <message>
-        <source>Default</source>
-        <translation>Varsayılan</translation>
+        <source>Defaults</source>
+        <translation>Varsayılanlar</translation>
     </message>
     <message>
         <source>OK</source>
@@ -1660,15 +1679,15 @@ Yeni bir yedeğin olduğundan emin ol.</translation>
     </message>
     <message>
         <source>Fixed unit:</source>
-        <translation type="unfinished"></translation>
+        <translation>Sabit birim:</translation>
     </message>
     <message>
         <source>Precision:</source>
-        <translation type="unfinished"></translation>
+        <translation>Hassasiyet:</translation>
     </message>
     <message>
         <source>Digits after the decimal point</source>
-        <translation type="unfinished"></translation>
+        <translation>Ondalık ayırıcıdan sonraki basamaklar</translation>
     </message>
     <message>
         <source>Custom</source>
@@ -1720,7 +1739,7 @@ Yeni bir yedeğin olduğundan emin ol.</translation>
     </message>
     <message>
         <source>Auto</source>
-        <translation type="unfinished"></translation>
+        <translation>Otomatik</translation>
     </message>
 </context>
 <context>
@@ -1787,6 +1806,14 @@ Yeni bir yedeğin olduğundan emin ol.</translation>
     <message>
         <source>Dark</source>
         <translation>Karanlık</translation>
+    </message>
+    <message>
+        <source>Taskbar</source>
+        <translation>Görev Çubuğu</translation>
+    </message>
+    <message>
+        <source>Window</source>
+        <translation>Pencere</translation>
     </message>
 </context>
 <context>
@@ -4345,6 +4372,10 @@ Paket kaybı: %2</translation>
         <source>Purge Obsolete Programs</source>
         <translation>Eski Programları Temizle</translation>
     </message>
+    <message>
+        <source>Countries Downloader</source>
+        <translation>Ülke İndirici</translation>
+    </message>
 </context>
 <context>
     <name>TaskListModel</name>
@@ -4741,6 +4772,22 @@ Paket kaybı: %2</translation>
         <translation>İndir</translation>
     </message>
     <message>
+        <source>Open Folder</source>
+        <translation>Klasörü Aç</translation>
+    </message>
+    <message>
+        <source>Run the installer&apos;s wizard</source>
+        <translation>Yükleyici sihirbazını çalıştır</translation>
+    </message>
+    <message>
+        <source>Install Silently</source>
+        <translation>Sessizce yükle</translation>
+    </message>
+    <message>
+        <source>Install the new version without questions and restart</source>
+        <translation>Yeni sürümü soru sormadan yükle ve yeniden başlat</translation>
+    </message>
+    <message>
         <source>Updates</source>
         <translation>Güncellemeler</translation>
     </message>
@@ -4800,6 +4847,10 @@ Paket kaybı: %2</translation>
 </context>
 <context>
     <name>WindowManager</name>
+    <message>
+        <source>IP to Country Lite database by %1, licensed under %2.</source>
+        <translation>%1 tarafından sağlanan IP to Country Lite veritabanı, %2 lisansı altında.</translation>
+    </message>
     <message>
         <source>About</source>
         <translation>Hakkında</translation>

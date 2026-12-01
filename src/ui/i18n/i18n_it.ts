@@ -103,7 +103,7 @@
     </message>
     <message>
         <source>Expand All</source>
-        <translation type="unfinished"></translation>
+        <translation>Espandi tutto</translation>
     </message>
     <message>
         <source>Copy as Filter</source>
@@ -463,7 +463,7 @@ Assicurati di avere un nuovo backup.</translation>
     </message>
     <message>
         <source>Custom</source>
-        <translation type="unfinished"></translation>
+        <translation>Personalizzato</translation>
     </message>
     <message>
         <source>Alerted</source>
@@ -547,6 +547,10 @@ Assicurati di avere un nuovo backup.</translation>
     <message>
         <source>Block Internet</source>
         <translation>Blocca Internet</translation>
+    </message>
+    <message>
+        <source>Country</source>
+        <translation>Paese</translation>
     </message>
     <message>
         <source>Direction</source>
@@ -638,7 +642,7 @@ Assicurati di avere un nuovo backup.</translation>
     </message>
     <message>
         <source>Injected Packets</source>
-        <translation type="unfinished"></translation>
+        <translation>Pacchetti iniettati</translation>
     </message>
     <message>
         <source>Dropped</source>
@@ -766,6 +770,13 @@ Assicurati di avere un nuovo backup.</translation>
     <message>
         <source>Connections</source>
         <translation>Collegamenti</translation>
+    </message>
+</context>
+<context>
+    <name>CountryRange</name>
+    <message>
+        <source>Unknown</source>
+        <translation>Sconosciuto</translation>
     </message>
 </context>
 <context>
@@ -1002,6 +1013,14 @@ Assicurati di avere un nuovo backup.</translation>
     <message>
         <source>Internet</source>
         <translation>Internet</translation>
+    </message>
+    <message>
+        <source>Country:</source>
+        <translation>Paese:</translation>
+    </message>
+    <message>
+        <source>Two-letter codes of the remote addresses&apos; countries (ISO 3166-1 alpha-2); XL: local network, ZZ: unknown</source>
+        <translation>Codici di due lettere dei paesi degli indirizzi remoti (ISO 3166-1 alpha-2); XL: rete locale, ZZ: sconosciuto</translation>
     </message>
     <message>
         <source>Host:</source>
@@ -1445,8 +1464,8 @@ Assicurati di avere un nuovo backup.</translation>
         <translation>Nome:</translation>
     </message>
     <message>
-        <source>Default</source>
-        <translation>Predefinito</translation>
+        <source>Defaults</source>
+        <translation>Predefiniti</translation>
     </message>
     <message>
         <source>OK</source>
@@ -1660,15 +1679,15 @@ Assicurati di avere un nuovo backup.</translation>
     </message>
     <message>
         <source>Fixed unit:</source>
-        <translation type="unfinished"></translation>
+        <translation>Unità fissa:</translation>
     </message>
     <message>
         <source>Precision:</source>
-        <translation type="unfinished"></translation>
+        <translation>Precisione:</translation>
     </message>
     <message>
         <source>Digits after the decimal point</source>
-        <translation type="unfinished"></translation>
+        <translation>Cifre dopo il separatore decimale</translation>
     </message>
     <message>
         <source>Custom</source>
@@ -1720,7 +1739,7 @@ Assicurati di avere un nuovo backup.</translation>
     </message>
     <message>
         <source>Auto</source>
-        <translation type="unfinished"></translation>
+        <translation>Auto</translation>
     </message>
 </context>
 <context>
@@ -1787,6 +1806,14 @@ Assicurati di avere un nuovo backup.</translation>
     <message>
         <source>Dark</source>
         <translation>Scuro</translation>
+    </message>
+    <message>
+        <source>Taskbar</source>
+        <translation>Barra delle applicazioni</translation>
+    </message>
+    <message>
+        <source>Window</source>
+        <translation>Finestra</translation>
     </message>
 </context>
 <context>
@@ -4346,6 +4373,10 @@ Perdita pacchetti: %2</translation>
         <source>Purge Obsolete Programs</source>
         <translation>Elimina programmi obsoleti</translation>
     </message>
+    <message>
+        <source>Countries Downloader</source>
+        <translation>Downloader paesi</translation>
+    </message>
 </context>
 <context>
     <name>TaskListModel</name>
@@ -4742,6 +4773,22 @@ Perdita pacchetti: %2</translation>
         <translation>Scarica</translation>
     </message>
     <message>
+        <source>Open Folder</source>
+        <translation>Apri cartella</translation>
+    </message>
+    <message>
+        <source>Run the installer&apos;s wizard</source>
+        <translation>Esegui la procedura guidata di installazione</translation>
+    </message>
+    <message>
+        <source>Install Silently</source>
+        <translation>Installa in modo silenzioso</translation>
+    </message>
+    <message>
+        <source>Install the new version without questions and restart</source>
+        <translation>Installa la nuova versione senza domande e riavvia</translation>
+    </message>
+    <message>
         <source>Updates</source>
         <translation>Aggiornamenti</translation>
     </message>
@@ -4801,6 +4848,10 @@ Perdita pacchetti: %2</translation>
 </context>
 <context>
     <name>WindowManager</name>
+    <message>
+        <source>IP to Country Lite database by %1, licensed under %2.</source>
+        <translation>Database IP to Country Lite di %1, con licenza %2.</translation>
+    </message>
     <message>
         <source>About</source>
         <translation>Informazioni</translation>

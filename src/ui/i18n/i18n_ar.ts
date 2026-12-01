@@ -103,7 +103,7 @@
     </message>
     <message>
         <source>Expand All</source>
-        <translation type="unfinished"></translation>
+        <translation>توسيع الكل</translation>
     </message>
     <message>
         <source>Copy as Filter</source>
@@ -549,6 +549,10 @@ Make sure that you have a fresh backup.</source>
         <translation>حظر الإنترنت</translation>
     </message>
     <message>
+        <source>Country</source>
+        <translation>الدولة</translation>
+    </message>
+    <message>
         <source>Direction</source>
         <translation>الاتجاه</translation>
     </message>
@@ -638,7 +642,7 @@ Make sure that you have a fresh backup.</source>
     </message>
     <message>
         <source>Injected Packets</source>
-        <translation type="unfinished"></translation>
+        <translation>الحزم المحقونة</translation>
     </message>
     <message>
         <source>Dropped</source>
@@ -766,6 +770,13 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Connections</source>
         <translation>الاتصالات</translation>
+    </message>
+</context>
+<context>
+    <name>CountryRange</name>
+    <message>
+        <source>Unknown</source>
+        <translation>مجهول</translation>
     </message>
 </context>
 <context>
@@ -1002,6 +1013,14 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Internet</source>
         <translation>الإنترنت</translation>
+    </message>
+    <message>
+        <source>Country:</source>
+        <translation>الدولة:</translation>
+    </message>
+    <message>
+        <source>Two-letter codes of the remote addresses&apos; countries (ISO 3166-1 alpha-2); XL: local network, ZZ: unknown</source>
+        <translation>رموز من حرفين لدول العناوين البعيدة (ISO 3166-1 alpha-2)؛ XL: الشبكة المحلية، ZZ: مجهول</translation>
     </message>
     <message>
         <source>Host:</source>
@@ -1445,8 +1464,8 @@ Make sure that you have a fresh backup.</source>
         <translation>الاسم:</translation>
     </message>
     <message>
-        <source>Default</source>
-        <translation>الافتراضي</translation>
+        <source>Defaults</source>
+        <translation>القيم الافتراضية</translation>
     </message>
     <message>
         <source>OK</source>
@@ -1660,15 +1679,15 @@ Make sure that you have a fresh backup.</source>
     </message>
     <message>
         <source>Fixed unit:</source>
-        <translation type="unfinished"></translation>
+        <translation>وحدة ثابتة:</translation>
     </message>
     <message>
         <source>Precision:</source>
-        <translation type="unfinished"></translation>
+        <translation>الدقة:</translation>
     </message>
     <message>
         <source>Digits after the decimal point</source>
-        <translation type="unfinished"></translation>
+        <translation>عدد الأرقام بعد الفاصلة العشرية</translation>
     </message>
     <message>
         <source>Custom</source>
@@ -1720,7 +1739,7 @@ Make sure that you have a fresh backup.</source>
     </message>
     <message>
         <source>Auto</source>
-        <translation type="unfinished"></translation>
+        <translation>تلقائي</translation>
     </message>
 </context>
 <context>
@@ -1787,6 +1806,14 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Dark</source>
         <translation>داكن</translation>
+    </message>
+    <message>
+        <source>Taskbar</source>
+        <translation>شريط المهام</translation>
+    </message>
+    <message>
+        <source>Window</source>
+        <translation>النافذة</translation>
     </message>
 </context>
 <context>
@@ -4346,6 +4373,10 @@ Packet loss: %2</source>
         <source>Purge Obsolete Programs</source>
         <translation>التخلص من البرامج المفقودة</translation>
     </message>
+    <message>
+        <source>Countries Downloader</source>
+        <translation>منزّل الدول</translation>
+    </message>
 </context>
 <context>
     <name>TaskListModel</name>
@@ -4742,6 +4773,22 @@ Packet loss: %2</source>
         <translation>تنزيل</translation>
     </message>
     <message>
+        <source>Open Folder</source>
+        <translation>فتح المجلد</translation>
+    </message>
+    <message>
+        <source>Run the installer&apos;s wizard</source>
+        <translation>تشغيل معالج المثبّت</translation>
+    </message>
+    <message>
+        <source>Install Silently</source>
+        <translation>تثبيت صامت</translation>
+    </message>
+    <message>
+        <source>Install the new version without questions and restart</source>
+        <translation>تثبيت الإصدار الجديد دون أسئلة وإعادة التشغيل</translation>
+    </message>
+    <message>
         <source>Updates</source>
         <translation>التحديثات</translation>
     </message>
@@ -4801,6 +4848,10 @@ Packet loss: %2</source>
 </context>
 <context>
     <name>WindowManager</name>
+    <message>
+        <source>IP to Country Lite database by %1, licensed under %2.</source>
+        <translation>قاعدة بيانات IP to Country Lite من %1، مرخّصة بموجب %2.</translation>
+    </message>
     <message>
         <source>About</source>
         <translation>حول</translation>

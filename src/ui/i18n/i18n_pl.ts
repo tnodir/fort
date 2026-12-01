@@ -103,7 +103,7 @@
     </message>
     <message>
         <source>Expand All</source>
-        <translation type="unfinished"></translation>
+        <translation>Rozwiń wszystko</translation>
     </message>
     <message>
         <source>Copy as Filter</source>
@@ -549,6 +549,10 @@ Upewnij się, że masz świeżą kopię zapasową.</translation>
         <translation>Blokuj Internet</translation>
     </message>
     <message>
+        <source>Country</source>
+        <translation>Kraj</translation>
+    </message>
+    <message>
         <source>Direction</source>
         <translation>Kierunek</translation>
     </message>
@@ -638,7 +642,7 @@ Upewnij się, że masz świeżą kopię zapasową.</translation>
     </message>
     <message>
         <source>Injected Packets</source>
-        <translation type="unfinished"></translation>
+        <translation>Wstrzyknięte pakiety</translation>
     </message>
     <message>
         <source>Dropped</source>
@@ -766,6 +770,13 @@ Upewnij się, że masz świeżą kopię zapasową.</translation>
     <message>
         <source>Connections</source>
         <translation>Połączenia</translation>
+    </message>
+</context>
+<context>
+    <name>CountryRange</name>
+    <message>
+        <source>Unknown</source>
+        <translation>Nieznany</translation>
     </message>
 </context>
 <context>
@@ -1002,6 +1013,14 @@ Upewnij się, że masz świeżą kopię zapasową.</translation>
     <message>
         <source>Internet</source>
         <translation>Internet</translation>
+    </message>
+    <message>
+        <source>Country:</source>
+        <translation>Kraj:</translation>
+    </message>
+    <message>
+        <source>Two-letter codes of the remote addresses&apos; countries (ISO 3166-1 alpha-2); XL: local network, ZZ: unknown</source>
+        <translation>Dwuliterowe kody krajów adresów zdalnych (ISO 3166-1 alpha-2); XL: sieć lokalna, ZZ: nieznany</translation>
     </message>
     <message>
         <source>Host:</source>
@@ -1445,7 +1464,7 @@ Upewnij się, że masz świeżą kopię zapasową.</translation>
         <translation>Nazwa:</translation>
     </message>
     <message>
-        <source>Default</source>
+        <source>Defaults</source>
         <translation>Domyślne</translation>
     </message>
     <message>
@@ -1660,15 +1679,15 @@ Upewnij się, że masz świeżą kopię zapasową.</translation>
     </message>
     <message>
         <source>Fixed unit:</source>
-        <translation type="unfinished"></translation>
+        <translation>Stała jednostka:</translation>
     </message>
     <message>
         <source>Precision:</source>
-        <translation type="unfinished"></translation>
+        <translation>Precyzja:</translation>
     </message>
     <message>
         <source>Digits after the decimal point</source>
-        <translation type="unfinished"></translation>
+        <translation>Liczba cyfr po przecinku</translation>
     </message>
     <message>
         <source>Custom</source>
@@ -1720,7 +1739,7 @@ Upewnij się, że masz świeżą kopię zapasową.</translation>
     </message>
     <message>
         <source>Auto</source>
-        <translation type="unfinished"></translation>
+        <translation>Auto</translation>
     </message>
 </context>
 <context>
@@ -1787,6 +1806,14 @@ Upewnij się, że masz świeżą kopię zapasową.</translation>
     <message>
         <source>Dark</source>
         <translation>Ciemny</translation>
+    </message>
+    <message>
+        <source>Taskbar</source>
+        <translation>Pasek zadań</translation>
+    </message>
+    <message>
+        <source>Window</source>
+        <translation>Okno</translation>
     </message>
 </context>
 <context>
@@ -4346,6 +4373,10 @@ Utrata pakietów: %2</translation>
         <source>Purge Obsolete Programs</source>
         <translation>Usuwanie przestarzałych programów</translation>
     </message>
+    <message>
+        <source>Countries Downloader</source>
+        <translation>Pobieranie krajów</translation>
+    </message>
 </context>
 <context>
     <name>TaskListModel</name>
@@ -4742,6 +4773,22 @@ Utrata pakietów: %2</translation>
         <translation>Pobierz</translation>
     </message>
     <message>
+        <source>Open Folder</source>
+        <translation>Otwórz folder</translation>
+    </message>
+    <message>
+        <source>Run the installer&apos;s wizard</source>
+        <translation>Uruchom kreator instalatora</translation>
+    </message>
+    <message>
+        <source>Install Silently</source>
+        <translation>Zainstaluj po cichu</translation>
+    </message>
+    <message>
+        <source>Install the new version without questions and restart</source>
+        <translation>Zainstaluj nową wersję bez pytań i uruchom ponownie</translation>
+    </message>
+    <message>
         <source>Updates</source>
         <translation>Aktualizacje</translation>
     </message>
@@ -4801,6 +4848,10 @@ Utrata pakietów: %2</translation>
 </context>
 <context>
     <name>WindowManager</name>
+    <message>
+        <source>IP to Country Lite database by %1, licensed under %2.</source>
+        <translation>Baza danych IP to Country Lite od %1, na licencji %2.</translation>
+    </message>
     <message>
         <source>About</source>
         <translation>O programie</translation>

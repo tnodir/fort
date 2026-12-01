@@ -103,7 +103,7 @@
     </message>
     <message>
         <source>Expand All</source>
-        <translation type="unfinished"></translation>
+        <translation>گسترش همه</translation>
     </message>
     <message>
         <source>Copy as Filter</source>
@@ -549,6 +549,10 @@ Make sure that you have a fresh backup.</source>
         <translation>مسدود کردن اینترنت</translation>
     </message>
     <message>
+        <source>Country</source>
+        <translation>کشور</translation>
+    </message>
+    <message>
         <source>Direction</source>
         <translation>جهت</translation>
     </message>
@@ -638,7 +642,7 @@ Make sure that you have a fresh backup.</source>
     </message>
     <message>
         <source>Injected Packets</source>
-        <translation type="unfinished"></translation>
+        <translation>بسته‌های تزریق‌شده</translation>
     </message>
     <message>
         <source>Dropped</source>
@@ -766,6 +770,13 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Connections</source>
         <translation>اتصال‌ها</translation>
+    </message>
+</context>
+<context>
+    <name>CountryRange</name>
+    <message>
+        <source>Unknown</source>
+        <translation>ناشناخته</translation>
     </message>
 </context>
 <context>
@@ -1002,6 +1013,14 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Internet</source>
         <translation>اینترنت</translation>
+    </message>
+    <message>
+        <source>Country:</source>
+        <translation>کشور:</translation>
+    </message>
+    <message>
+        <source>Two-letter codes of the remote addresses&apos; countries (ISO 3166-1 alpha-2); XL: local network, ZZ: unknown</source>
+        <translation>کدهای دوحرفی کشورهای نشانی‌های راه دور (ISO 3166-1 alpha-2)؛ XL: شبکه محلی، ZZ: ناشناخته</translation>
     </message>
     <message>
         <source>Host:</source>
@@ -1445,8 +1464,8 @@ Make sure that you have a fresh backup.</source>
         <translation>نام:</translation>
     </message>
     <message>
-        <source>Default</source>
-        <translation>پیش‌فرض</translation>
+        <source>Defaults</source>
+        <translation>پیش‌فرض‌ها</translation>
     </message>
     <message>
         <source>OK</source>
@@ -1660,15 +1679,15 @@ Make sure that you have a fresh backup.</source>
     </message>
     <message>
         <source>Fixed unit:</source>
-        <translation type="unfinished"></translation>
+        <translation>واحد ثابت:</translation>
     </message>
     <message>
         <source>Precision:</source>
-        <translation type="unfinished"></translation>
+        <translation>دقت:</translation>
     </message>
     <message>
         <source>Digits after the decimal point</source>
-        <translation type="unfinished"></translation>
+        <translation>تعداد ارقام پس از ممیز</translation>
     </message>
     <message>
         <source>Custom</source>
@@ -1720,7 +1739,7 @@ Make sure that you have a fresh backup.</source>
     </message>
     <message>
         <source>Auto</source>
-        <translation type="unfinished"></translation>
+        <translation>خودکار</translation>
     </message>
 </context>
 <context>
@@ -1787,6 +1806,14 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Dark</source>
         <translation>تیره</translation>
+    </message>
+    <message>
+        <source>Taskbar</source>
+        <translation>نوار وظیفه</translation>
+    </message>
+    <message>
+        <source>Window</source>
+        <translation>پنجره</translation>
     </message>
 </context>
 <context>
@@ -4346,6 +4373,10 @@ Packet loss: %2</source>
         <source>Purge Obsolete Programs</source>
         <translation>پاک‌سازی برنامه‌های منسوخ</translation>
     </message>
+    <message>
+        <source>Countries Downloader</source>
+        <translation>دانلودکننده کشورها</translation>
+    </message>
 </context>
 <context>
     <name>TaskListModel</name>
@@ -4742,6 +4773,22 @@ Packet loss: %2</source>
         <translation>دانلود</translation>
     </message>
     <message>
+        <source>Open Folder</source>
+        <translation>باز کردن پوشه</translation>
+    </message>
+    <message>
+        <source>Run the installer&apos;s wizard</source>
+        <translation>اجرای راهنمای نصب</translation>
+    </message>
+    <message>
+        <source>Install Silently</source>
+        <translation>نصب بی‌صدا</translation>
+    </message>
+    <message>
+        <source>Install the new version without questions and restart</source>
+        <translation>نصب نسخه جدید بدون پرسش و راه‌اندازی مجدد</translation>
+    </message>
+    <message>
         <source>Updates</source>
         <translation>به‌روزرسانی‌ها</translation>
     </message>
@@ -4801,6 +4848,10 @@ Packet loss: %2</source>
 </context>
 <context>
     <name>WindowManager</name>
+    <message>
+        <source>IP to Country Lite database by %1, licensed under %2.</source>
+        <translation>پایگاه داده IP to Country Lite از %1، با مجوز %2.</translation>
+    </message>
     <message>
         <source>About</source>
         <translation>درباره</translation>

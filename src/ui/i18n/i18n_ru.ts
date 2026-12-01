@@ -103,7 +103,7 @@
     </message>
     <message>
         <source>Expand All</source>
-        <translation type="unfinished"></translation>
+        <translation>Развернуть все</translation>
     </message>
     <message>
         <source>Copy as Filter</source>
@@ -549,6 +549,10 @@ Make sure that you have a fresh backup.</source>
         <translation>Блокировка интернета</translation>
     </message>
     <message>
+        <source>Country</source>
+        <translation>Страна</translation>
+    </message>
+    <message>
         <source>Direction</source>
         <translation>Направление</translation>
     </message>
@@ -766,6 +770,13 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Connections</source>
         <translation>Соединения</translation>
+    </message>
+</context>
+<context>
+    <name>CountryRange</name>
+    <message>
+        <source>Unknown</source>
+        <translation>Неизвестно</translation>
     </message>
 </context>
 <context>
@@ -1002,6 +1013,14 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Internet</source>
         <translation>Интернет</translation>
+    </message>
+    <message>
+        <source>Country:</source>
+        <translation>Страна:</translation>
+    </message>
+    <message>
+        <source>Two-letter codes of the remote addresses&apos; countries (ISO 3166-1 alpha-2); XL: local network, ZZ: unknown</source>
+        <translation>Двухбуквенные коды стран удалённых адресов (ISO 3166-1 alpha-2); XL: локальная сеть, ZZ: неизвестно</translation>
     </message>
     <message>
         <source>Host:</source>
@@ -1445,7 +1464,7 @@ Make sure that you have a fresh backup.</source>
         <translation>Наименование:</translation>
     </message>
     <message>
-        <source>Default</source>
+        <source>Defaults</source>
         <translation>По умолчанию</translation>
     </message>
     <message>
@@ -1660,15 +1679,15 @@ Make sure that you have a fresh backup.</source>
     </message>
     <message>
         <source>Fixed unit:</source>
-        <translation type="unfinished"></translation>
+        <translation>Фиксированная единица:</translation>
     </message>
     <message>
         <source>Precision:</source>
-        <translation type="unfinished"></translation>
+        <translation>Точность:</translation>
     </message>
     <message>
         <source>Digits after the decimal point</source>
-        <translation type="unfinished"></translation>
+        <translation>Число знаков после запятой</translation>
     </message>
     <message>
         <source>Custom</source>
@@ -1720,7 +1739,7 @@ Make sure that you have a fresh backup.</source>
     </message>
     <message>
         <source>Auto</source>
-        <translation type="unfinished"></translation>
+        <translation>Авто</translation>
     </message>
 </context>
 <context>
@@ -1787,6 +1806,14 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Dark</source>
         <translation>Тёмная</translation>
+    </message>
+    <message>
+        <source>Taskbar</source>
+        <translation>Панель задач</translation>
+    </message>
+    <message>
+        <source>Window</source>
+        <translation>Окно</translation>
     </message>
 </context>
 <context>
@@ -4346,6 +4373,10 @@ Packet loss: %2</source>
         <source>Purge Obsolete Programs</source>
         <translation>Удалить устаревшие программы</translation>
     </message>
+    <message>
+        <source>Countries Downloader</source>
+        <translation>Загрузка стран</translation>
+    </message>
 </context>
 <context>
     <name>TaskListModel</name>
@@ -4742,6 +4773,22 @@ Packet loss: %2</source>
         <translation>Загрузка</translation>
     </message>
     <message>
+        <source>Open Folder</source>
+        <translation>Открыть папку</translation>
+    </message>
+    <message>
+        <source>Run the installer&apos;s wizard</source>
+        <translation>Запустить мастер установки</translation>
+    </message>
+    <message>
+        <source>Install Silently</source>
+        <translation>Тихая установка</translation>
+    </message>
+    <message>
+        <source>Install the new version without questions and restart</source>
+        <translation>Установить новую версию без вопросов и перезапустить</translation>
+    </message>
+    <message>
         <source>Updates</source>
         <translation>Обновления</translation>
     </message>
@@ -4801,6 +4848,10 @@ Packet loss: %2</source>
 </context>
 <context>
     <name>WindowManager</name>
+    <message>
+        <source>IP to Country Lite database by %1, licensed under %2.</source>
+        <translation>База данных IP to Country Lite от %1, лицензия %2.</translation>
+    </message>
     <message>
         <source>About</source>
         <translation>О программе</translation>
