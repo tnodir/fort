@@ -112,8 +112,9 @@ QVariant dataDisplayCountry(const ConnRow &connRow, int role)
 {
     const QString code = CountryRange::codeText(connRow.country);
 
-    if (role != Qt::ToolTipRole)
-        return code;
+    if (role != Qt::ToolTipRole) {
+        return CountryRange::countryIconPath(connRow.country).isEmpty() ? code : QString();
+    }
 
     const QString name = CountryRange::countryName(connRow.country);
     if (name.isEmpty())
@@ -353,7 +354,7 @@ QVariant ConnListModel::data(const QModelIndex &index, int role) const
 QVariant ConnListModel::headerDataDisplay(int section, int role) const
 {
     if (role == Qt::DisplayRole) {
-        if (section >= int(ConnListColumn::Direction) && section <= int(ConnListColumn::Reason))
+        if (section >= int(ConnListColumn::Country) && section <= int(ConnListColumn::Reason))
             return {};
     }
 
@@ -867,6 +868,8 @@ QString ConnListModel::columnName(const ConnListColumn column, int role)
 QString ConnListModel::columnIconPath(const ConnListColumn column)
 {
     switch (column) {
+    case ConnListColumn::Country:
+        return ":/flags/zz.png";
     case ConnListColumn::Direction:
         return ":/icons/bullet_up_down.png";
     case ConnListColumn::Action:

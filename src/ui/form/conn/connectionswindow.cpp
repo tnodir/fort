@@ -499,7 +499,7 @@ void ConnectionsWindow::setupTableConnListHeader()
     header->setSectionResizeMode(int(ConnListColumn::RemoteHostName), QHeaderView::Interactive);
     header->setSectionResizeMode(int(ConnListColumn::RemoteIp), QHeaderView::Interactive);
     header->setSectionResizeMode(int(ConnListColumn::RemotePort), QHeaderView::Interactive);
-    header->setSectionResizeMode(int(ConnListColumn::Country), QHeaderView::Interactive);
+    header->setSectionResizeMode(int(ConnListColumn::Country), QHeaderView::Fixed);
     header->setSectionResizeMode(int(ConnListColumn::Direction), QHeaderView::Fixed);
     header->setSectionResizeMode(int(ConnListColumn::Action), QHeaderView::Fixed);
     header->setSectionResizeMode(int(ConnListColumn::Reason), QHeaderView::Fixed);
@@ -515,7 +515,7 @@ void ConnectionsWindow::setupTableConnListHeader()
     header->resizeSection(int(ConnListColumn::RemoteHostName), 140);
     header->resizeSection(int(ConnListColumn::RemoteIp), 100);
     header->resizeSection(int(ConnListColumn::RemotePort), 80);
-    header->resizeSection(int(ConnListColumn::Country), 60);
+    header->resizeSection(int(ConnListColumn::Country), 30);
     header->resizeSection(int(ConnListColumn::Direction), 30);
     header->resizeSection(int(ConnListColumn::Action), 30);
     header->resizeSection(int(ConnListColumn::Reason), 30);
