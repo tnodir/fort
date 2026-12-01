@@ -48,7 +48,6 @@ QString connSearchText(const Conn &conn, const QString &appText)
         NetUtil::serviceName(conn.remotePort),
         QString::number(conn.remotePort),
         CountryRange::codeText(conn.country),
-        CountryRange::countryName(conn.country),
         ConnListModel::directionText(conn.inbound),
         ConnListModel::actionText(conn.blocked),
         ConnListModel::reasonDetailsText(conn),
