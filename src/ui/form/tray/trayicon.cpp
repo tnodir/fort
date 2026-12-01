@@ -32,6 +32,7 @@
 #include <util/window/widgetwindow.h>
 
 #include "traycontroller.h"
+#include "traystatuswindow.h"
 
 using namespace Fort;
 
@@ -513,6 +514,8 @@ void TrayIcon::setupUi()
     updateTrayMenu();
 
     this->setToolTip(QApplication::applicationDisplayName());
+
+    new TrayStatusWindow(this, windowManager()->nativeWindow());
 }
 
 void TrayIcon::setupTrayMenu()

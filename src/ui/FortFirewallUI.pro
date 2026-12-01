@@ -219,6 +219,7 @@ SOURCES += \
     form/traf/trafficwindow.cpp \
     form/tray/traycontroller.cpp \
     form/tray/trayicon.cpp \
+    form/tray/traystatuswindow.cpp \
     form/update/updateswindow.cpp \
     form/usage/usagesview.cpp \
     form/zone/zoneeditdialog.cpp \
@@ -627,6 +628,7 @@ HEADERS += \
     form/tray/traycontroller.h \
     form/tray/trayicon.h \
     form/tray/trayicon_types.h \
+    form/tray/traystatuswindow.h \
     form/update/updateswindow.h \
     form/usage/usagesview.h \
     form/zone/zoneeditdialog.h \
