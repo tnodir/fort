@@ -352,7 +352,7 @@ void TaskbarHost::detach()
 
 TaskbarHost::TaskbarWindows TaskbarHost::findTaskbar()
 {
-    const HWND taskbar = FindWindowW(L"Shell_TrayWnd", nullptr);
+    const HWND taskbar = NativeWindowUtil::taskbarHwnd();
     if (!taskbar)
         return {};
 

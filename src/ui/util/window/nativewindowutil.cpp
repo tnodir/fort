@@ -77,6 +77,27 @@ void NativeWindowUtil::syncWidgetGeometry(QWidget *window)
     window->setGeometry(window->windowHandle()->geometry());
 }
 
+QSize NativeWindowUtil::smallIconSize(HWND hwnd)
+{
+#if defined(FORT_WIN7_COMPAT)
+    // Windows 7 hasn't GetDpiForWindow() and GetSystemMetricsForDpi()
+    Q_UNUSED(hwnd);
+#else
+    const UINT dpi = hwnd ? GetDpiForWindow(hwnd) : 0;
+    if (dpi != 0) {
+        return QSize(
+                GetSystemMetricsForDpi(SM_CXSMICON, dpi), GetSystemMetricsForDpi(SM_CYSMICON, dpi));
+    }
+#endif
+
+    return QSize(GetSystemMetrics(SM_CXSMICON), GetSystemMetrics(SM_CYSMICON));
+}
+
+HWND NativeWindowUtil::taskbarHwnd()
+{
+    return FindWindowW(L"Shell_TrayWnd", nullptr);
+}
+
 HWND NativeWindowUtil::createMessageWindow(const wchar_t *className, WNDPROC windowProc)
 {
     const HINSTANCE instance = GetModuleHandleW(nullptr);

@@ -1,6 +1,7 @@
 #ifndef NOTIFYICON_H
 #define NOTIFYICON_H
 
+#include <QIcon>
 #include <QObject>
 #include <QRect>
 #include <QUuid>
@@ -8,8 +9,6 @@
 #include <qwindowdefs.h>
 
 #include <util/classhelpers.h>
-
-QT_FORWARD_DECLARE_CLASS(QIcon)
 
 // The notification area's icon, identified by a GUID
 class NotifyIcon : public QObject
@@ -53,6 +52,10 @@ private:
     void setupMessageWindow();
     void closeMessageWindow();
 
+    // At the taskbar's DPI
+    void updateIconSize();
+    void updateNativeIcon();
+
     void addIcon();
     void deleteIcon();
     void modifyIcon(quint32 flags);
@@ -71,9 +74,11 @@ private:
     bool m_showToolTip : 1 = true;
 
     HWND m_messageWindow = nullptr;
-    HICON m_icon = nullptr;
+    HICON m_hicon = nullptr;
 
+    QSize m_iconSize;
     QUuid m_guid;
+    QIcon m_icon;
     QString m_toolTip;
 };
 

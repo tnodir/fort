@@ -30,6 +30,12 @@ public:
     // pixels): else the native show after its show event applies the widget's own geometry
     static void syncWidgetGeometry(QWidget *window);
 
+    // At the window's DPI; at the system one in the Windows 7 build
+    static QSize smallIconSize(HWND hwnd);
+
+    // The primary taskbar
+    static HWND taskbarHwnd();
+
     // A hidden top-level window: unlike a message-only one, it gets the broadcast messages
     static HWND createMessageWindow(const wchar_t *className, WNDPROC windowProc);
 

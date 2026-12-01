@@ -10,6 +10,6 @@
 
 @set "BUILD_NAME=win7"
 @set "QMAKE=%QT_STATIC_WIN7%\bin\qmake.exe"
-@set QMAKE_ARGS=-spec win32-msvc "CONFIG-=qml_debug"
+@set QMAKE_ARGS=-spec win32-msvc "CONFIG-=qml_debug" "CONFIG+=win7"
 
 @call "%~dp0build-ui.bat" %*

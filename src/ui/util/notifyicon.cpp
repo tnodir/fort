@@ -27,12 +27,10 @@ void copyText(const QString &text, wchar_t (&target)[N])
     target[length] = L'\0';
 }
 
-HICON createIcon(const QIcon &icon)
+HICON createIcon(const QIcon &icon, const QSize &size)
 {
     if (icon.isNull())
         return nullptr;
-
-    const QSize size(GetSystemMetrics(SM_CXSMICON), GetSystemMetrics(SM_CYSMICON));
 
     return icon.pixmap(size, /*devicePixelRatio=*/1).toImage().toHICON();
 }
@@ -55,6 +53,14 @@ struct NotifyIconNative
                 icon->onTaskbarCreated();
                 return 0;
             }
+
+            switch (msg) {
+            case WM_DPICHANGED:
+            case WM_DISPLAYCHANGE: {
+                icon->updateIconSize();
+                return 0;
+            }
+            }
         }
 
         return DefWindowProcW(hwnd, msg, wParam, lParam);
@@ -67,7 +73,7 @@ struct NotifyIconNative
         nid.hWnd = icon->m_messageWindow;
         nid.uFlags = flags | NIF_GUID | (icon->m_showToolTip ? NIF_SHOWTIP : 0);
         nid.uCallbackMessage = iconMessage;
-        nid.hIcon = icon->m_icon;
+        nid.hIcon = icon->m_hicon;
         nid.guidItem = icon->m_guid;
 
         copyText(icon->m_toolTip, nid.szTip);
@@ -82,6 +88,8 @@ NotifyIcon::NotifyIcon(const QUuid &baseGuid, QObject *parent) :
     m_guid(QUuid::createUuidV5(baseGuid, QCoreApplication::applicationFilePath().toLower()))
 {
     setupMessageWindow();
+
+    m_iconSize = NativeWindowUtil::smallIconSize(NativeWindowUtil::taskbarHwnd());
 }
 
 NotifyIcon::~NotifyIcon()
@@ -90,8 +98,8 @@ NotifyIcon::~NotifyIcon()
 
     closeMessageWindow();
 
-    if (m_icon) {
-        DestroyIcon(m_icon);
+    if (m_hicon) {
+        DestroyIcon(m_hicon);
     }
 }
 
@@ -111,17 +119,9 @@ QRect NotifyIcon::geometry() const
 
 void NotifyIcon::setIcon(const QIcon &icon)
 {
-    const HICON oldIcon = m_icon;
+    m_icon = icon;
 
-    m_icon = createIcon(icon);
-
-    if (m_visible) {
-        modifyIcon(NIF_ICON);
-    }
-
-    if (oldIcon) {
-        DestroyIcon(oldIcon);
-    }
+    updateNativeIcon();
 }
 
 void NotifyIcon::setToolTip(const QString &toolTip)
@@ -202,6 +202,32 @@ void NotifyIcon::closeMessageWindow()
     if (m_messageWindow) {
         DestroyWindow(m_messageWindow);
         m_messageWindow = nullptr;
+    }
+}
+
+void NotifyIcon::updateIconSize()
+{
+    const QSize size = NativeWindowUtil::smallIconSize(NativeWindowUtil::taskbarHwnd());
+    if (m_iconSize == size)
+        return;
+
+    m_iconSize = size;
+
+    updateNativeIcon();
+}
+
+void NotifyIcon::updateNativeIcon()
+{
+    const HICON oldIcon = m_hicon;
+
+    m_hicon = createIcon(m_icon, m_iconSize);
+
+    if (m_visible) {
+        modifyIcon(NIF_ICON);
+    }
+
+    if (oldIcon) {
+        DestroyIcon(oldIcon);
     }
 }
 
@@ -295,6 +321,9 @@ void NotifyIcon::emitActivated(NotifyIcon::ActivationReason reason, const QPoint
 
 void NotifyIcon::onTaskbarCreated()
 {
+    // The new taskbar may have another DPI
+    updateIconSize();
+
     if (m_visible) {
         addIcon();
     }
