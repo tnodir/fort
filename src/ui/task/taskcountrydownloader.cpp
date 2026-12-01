@@ -9,16 +9,6 @@ namespace {
 
 const QLoggingCategory LC("task.countryDownloader");
 
-QString monthNumberText(const QDate &month)
-{
-    return QString("%1").arg(month.month(), 2, 10, QLatin1Char('0'));
-}
-
-QString monthText(const QDate &month)
-{
-    return QString::number(month.year()) + '-' + monthNumberText(month);
-}
-
 }
 
 QString CountryDbError::text() const
@@ -149,7 +139,7 @@ bool TaskCountryDownloader::setupMonthlyDownload()
 
     m_month = QDate(today.year(), today.month(), 1);
 
-    if (m_info.month == monthText(m_month) && hasTableOfUrl()) {
+    if (m_info.month == m_month.toString("yyyy-MM") && hasTableOfUrl()) {
         finish(/*success=*/true);
         return false;
     }
@@ -181,8 +171,8 @@ void TaskCountryDownloader::setupConditionalDownload()
 void TaskCountryDownloader::setMonthUrl()
 {
     QString url = m_url;
-    url.replace("{YYYY}", QString::number(m_month.year()));
-    url.replace("{MM}", monthNumberText(m_month));
+    url.replace("{YYYY}", m_month.toString("yyyy"));
+    url.replace("{MM}", m_month.toString("MM"));
 
     downloader()->setUrl(url);
 }
@@ -222,7 +212,7 @@ void TaskCountryDownloader::startStoreDownloaded(const QByteArray &data)
     m_info = {};
 
     if (isMonthlyUrl(m_url)) {
-        m_info.month = monthText(m_month);
+        m_info.month = m_month.toString("yyyy-MM");
     }
 
     m_info.eTag = QString::fromLatin1(downloader()->replyHeader("ETag"));
