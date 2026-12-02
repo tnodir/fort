@@ -77,6 +77,8 @@ void StatConnManager::setUp()
 
     if (setupDb()) {
         m_lastConnId = lastConnId();
+
+        setupDbTemporary();
     }
 }
 
@@ -309,17 +311,29 @@ void StatConnManager::setupByConfIni()
 {
     const auto &ini = Fort::ini();
 
+    const bool wasDbTemporary = isDbTemporary();
+
     m_clearOnExit = ini.connClearOnExit();
     m_keepCount = ini.connKeepCount();
 
-    sqliteDb()->setSynchronous(m_clearOnExit ? SqliteDb::SyncOff : SqliteDb::SyncNormal);
+    if (isDbTemporary() != wasDbTemporary) {
+        setupDbTemporary();
+    }
+}
+
+void StatConnManager::setupDbTemporary()
+{
+    if (sqliteDb()->isReadOnly())
+        return;
+
+    setDbTemporary(isDbTemporary());
 }
 
 void StatConnManager::checkClearConnOnStartup()
 {
     m_clearOnExit = ini().connClearOnExit();
 
-    if (!m_clearOnExit)
+    if (!isDbTemporary())
         return;
 
     removeDbFilesToCleanOpen();
@@ -327,7 +341,7 @@ void StatConnManager::checkClearConnOnStartup()
 
 void StatConnManager::checkClearConnOnExit()
 {
-    if (!m_clearOnExit)
+    if (!isDbTemporary())
         return;
 
     deleteConn();

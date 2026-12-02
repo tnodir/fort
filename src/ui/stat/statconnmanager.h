@@ -87,6 +87,8 @@ protected:
 
     virtual const char *migrationsSqlDir() const;
 
+    virtual bool isDbTemporary() const { return m_clearOnExit; }
+
     virtual void checkClearConnOnStartup();
     virtual void checkClearConnOnExit();
 
@@ -95,6 +97,8 @@ private:
 
     void setupByConf();
     void setupByConfIni();
+
+    void setupDbTemporary();
 
 private:
     bool m_logAllowedConn = false;

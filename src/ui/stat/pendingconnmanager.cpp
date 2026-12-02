@@ -77,16 +77,6 @@ PendingConnManager::PendingConnManager(
 {
 }
 
-void PendingConnManager::setUp()
-{
-    StatConnManager::setUp();
-
-    // The pending connections don't survive the restart: don't wait for the disk writes
-    if (!sqliteDb()->isReadOnly()) {
-        sqliteDb()->setSynchronous(SqliteDb::SyncOff);
-    }
-}
-
 bool PendingConnManager::logConn(const LogEntryConn &entry, bool urgent)
 {
     if (!StatConnManager::logConn(entry, urgent))
@@ -209,13 +199,6 @@ void PendingConnManager::checkClearConnOnStartup()
 {
     /* The pending connections don't survive the restart: recreate the DB by the current schema */
     FileUtil::removeFilesByPrefix(sqliteDb()->filePath());
-}
-
-void PendingConnManager::checkClearConnOnExit()
-{
-    deleteConn();
-
-    runQueuedJobs();
 }
 
 void PendingConnManager::reauthApps(const QVector<qint64> &appIdList)

@@ -397,13 +397,6 @@ bool forEachFileByPrefix(const QString &filePath, Func func)
     return true;
 }
 
-bool setFileTemporary(const QString &filePath)
-{
-    const QString path = toNativeSeparators(filePath);
-
-    return SetFileAttributesW((LPCWSTR) path.utf16(), FILE_ATTRIBUTE_TEMPORARY);
-}
-
 }
 
 bool removeFilesByPrefix(const QString &filePath)
@@ -411,9 +404,13 @@ bool removeFilesByPrefix(const QString &filePath)
     return forEachFileByPrefix(filePath, removeFile);
 }
 
-bool setFilesTemporaryByPrefix(const QString &filePath)
+bool setFilesTemporaryByPrefix(const QString &filePath, bool temporary)
 {
-    return forEachFileByPrefix(filePath, setFileTemporary);
+    const DWORD attributes = temporary ? FILE_ATTRIBUTE_TEMPORARY : FILE_ATTRIBUTE_NORMAL;
+
+    return forEachFileByPrefix(filePath, [=](const QString &path) {
+        return SetFileAttributesW((LPCWSTR) toNativeSeparators(path).utf16(), attributes);
+    });
 }
 
 bool readFile(const QString &filePath, QString &text)

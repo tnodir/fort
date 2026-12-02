@@ -67,7 +67,7 @@ bool linkFile(const QString &filePath, const QString &linkPath);
 bool removeFilesByPrefix(const QString &filePath);
 
 // The temporary files are written to the disk only on the memory's shortage
-bool setFilesTemporaryByPrefix(const QString &filePath);
+bool setFilesTemporaryByPrefix(const QString &filePath, bool temporary);
 
 bool readFile(const QString &filePath, QString &text);
 QByteArray readFileData(const QString &filePath, qint64 maxSize = -1);

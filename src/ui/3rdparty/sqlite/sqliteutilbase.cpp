@@ -1,9 +1,18 @@
 #include "sqliteutilbase.h"
 
+#include <QLoggingCategory>
+
 #include <util/fileutil.h>
+#include <util/osutil.h>
 
 #include "dbquery.h"
 #include "sqlitedb.h"
+
+namespace {
+
+const QLoggingCategory LC("db");
+
+}
 
 void SqliteUtilBase::removeDbFilesToCleanOpen() const
 {
@@ -13,6 +22,17 @@ void SqliteUtilBase::removeDbFilesToCleanOpen() const
         return;
 
     FileUtil::removeFilesByPrefix(filePath);
+}
+
+void SqliteUtilBase::setDbTemporary(bool temporary) const
+{
+    sqliteDb()->setSynchronous(temporary ? SqliteDb::SyncOff : SqliteDb::SyncNormal);
+
+    const auto filePath = sqliteDb()->filePath();
+
+    if (!FileUtil::setFilesTemporaryByPrefix(filePath, temporary)) {
+        qCWarning(LC) << "Set temporary files error:" << filePath << OsUtil::errorMessage();
+    }
 }
 
 bool SqliteUtilBase::backupDbFile(const QString &path) const

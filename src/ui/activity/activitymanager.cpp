@@ -195,16 +195,11 @@ void ActivityManager::setUp()
         return;
 
     if (!sqliteDb()->isReadOnly()) {
-        sqliteDb()->setSynchronous(SqliteDb::SyncOff);
-
         // The old file may stay opened by a client: not removed
         clear();
 
-        // Rewritten by every log tick: kept in the OS cache, with the WAL's and SHM's files
-        // created by the clear()
-        if (!FileUtil::setFilesTemporaryByPrefix(sqliteDb()->filePath())) {
-            qCWarning(LC) << "Set temporary files error:" << OsUtil::errorMessage();
-        }
+        // Rewritten by every log tick, with the WAL's and SHM's files created by the clear()
+        setDbTemporary();
     }
 }
 

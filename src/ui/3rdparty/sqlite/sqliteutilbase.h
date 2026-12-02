@@ -12,6 +12,10 @@ public:
 
     void removeDbFilesToCleanOpen() const;
 
+    /* The temporary DB's data doesn't survive the restart: no waits for the disk writes, the
+     * files are kept in the OS cache. Call it after the WAL's and SHM's files are created. */
+    void setDbTemporary(bool temporary = true) const;
+
     bool backupDbFile(const QString &path) const;
 
 protected:

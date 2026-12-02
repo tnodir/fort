@@ -30,8 +30,6 @@ public:
         QString appPath; // empty - no pending connections
     };
 
-    void setUp() override;
-
     /* The decided connections are no longer pending: the others keep their ids, the Alert
      * Program window and the pending commands refer to them */
     bool isConnIdsContiguous() const override { return false; }
@@ -65,8 +63,10 @@ protected:
 
     const char *migrationsSqlDir() const override;
 
+    /* The pending connections don't survive the restart */
+    bool isDbTemporary() const override { return true; }
+
     void checkClearConnOnStartup() override;
-    void checkClearConnOnExit() override;
 
 private:
     /* Reauthorize the not asked programs' pending connections by the driver's updated conf */
