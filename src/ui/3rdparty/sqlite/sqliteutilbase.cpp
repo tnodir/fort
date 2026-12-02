@@ -14,14 +14,17 @@ const QLoggingCategory LC("db");
 
 }
 
+void SqliteUtilBase::removeDbFiles() const
+{
+    FileUtil::removeFilesByPrefix(sqliteDb()->filePath());
+}
+
 void SqliteUtilBase::removeDbFilesToCleanOpen() const
 {
-    const auto filePath = sqliteDb()->filePath();
-
-    if (!FileUtil::fileExists(filePath + "-wal"))
+    if (!FileUtil::fileExists(sqliteDb()->filePath() + "-wal"))
         return;
 
-    FileUtil::removeFilesByPrefix(filePath);
+    removeDbFiles();
 }
 
 void SqliteUtilBase::setDbTemporary(bool temporary) const

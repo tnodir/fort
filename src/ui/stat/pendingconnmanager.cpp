@@ -17,7 +17,6 @@
 #include <log/logentryconn.h>
 #include <util/conf/confbuffer.h>
 #include <util/dateutil.h>
-#include <util/fileutil.h>
 
 #include "deletetimedoutconnsjob.h"
 #include "logpendingconnjob.h"
@@ -198,7 +197,7 @@ const char *PendingConnManager::migrationsSqlDir() const
 void PendingConnManager::checkClearConnOnStartup()
 {
     /* The pending connections don't survive the restart: recreate the DB by the current schema */
-    FileUtil::removeFilesByPrefix(sqliteDb()->filePath());
+    removeDbFiles();
 }
 
 void PendingConnManager::reauthApps(const QVector<qint64> &appIdList)

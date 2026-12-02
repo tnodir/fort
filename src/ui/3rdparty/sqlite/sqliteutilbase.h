@@ -10,6 +10,7 @@ class SqliteUtilBase
 public:
     virtual SqliteDb *sqliteDb() const = 0;
 
+    void removeDbFiles() const;
     void removeDbFilesToCleanOpen() const;
 
     /* The temporary DB's data doesn't survive the restart: no waits for the disk writes, the

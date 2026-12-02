@@ -188,7 +188,7 @@ void ActivityManager::setUp()
     if (!sqliteDb()->isReadOnly()) {
         restoreFlowHosts();
 
-        FileUtil::removeFilesByPrefix(sqliteDb()->filePath());
+        removeDbFiles();
     }
 
     if (!setupDb())
