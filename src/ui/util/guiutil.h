@@ -21,7 +21,7 @@ public:
     /* The base icon inside the progress arc, clockwise from 12 o'clock */
     static QIcon progressIcon(const QString &basePath, int percent, const QColor &color);
 
-    static QFont fontBold();
+    static QFont fontBold(QFont::Weight weight = QFont::Bold);
     static QFont fontItalic();
     static QFont fontStrikeOut();
     static bool isSameFont(const QFont &f1, const QFont &f2);

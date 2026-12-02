@@ -601,8 +601,8 @@ void TrayIcon::setupTrayMenuTopActions()
             { QString(), this, SLOT(switchTrayFlag(bool)), tray::ActionSwitchSnoozeAlerts,
                     /*checkable=*/true });
     m_snoozeAlertsAction->setObjectName("snoozeAlertsAction");
-    m_snoozeAlertsAction->setIcon(
-            ControlUtil::checkableIcon(":/icons/do_disturb.png", ":/icons/do_not_disturb.png"));
+    m_snoozeAlertsAction->setIcon(ControlUtil::checkableIcon(
+            snoozeAlertsIconPath(/*snoozed=*/false), snoozeAlertsIconPath(/*snoozed=*/true)));
     addHotKey(m_snoozeAlertsAction, HotKey::snoozeAlerts);
 
     m_blockTrafficMenu = addSelectMenu(blockTrafficIniKeys, FirewallConf::blockTrafficIconPaths());
@@ -1121,6 +1121,11 @@ void TrayIcon::resetClickEventActionType(IniUser &iniUser, tray::ClickType click
     const tray::ActionType actionType = defaultActionTypeByClick(clickType);
 
     setClickEventActionType(iniUser, clickType, actionType);
+}
+
+QString TrayIcon::snoozeAlertsIconPath(bool snoozed)
+{
+    return snoozed ? ":/icons/do_not_disturb.png" : ":/icons/do_disturb.png";
 }
 
 void TrayIcon::updateClickActions()

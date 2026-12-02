@@ -92,6 +92,7 @@ public:
             const QString &iconPath, const std::function<void()> &onClicked);
 
     static QLabel *createLabel(const QString &text = {});
+    static QLabel *createIconLabel(const QSize &size);
     static QLabel *createIconLabel(const QString &iconPath, const QSize &size);
     static QLineEdit *createLineLabel();
     static QLineEdit *createLineEdit(

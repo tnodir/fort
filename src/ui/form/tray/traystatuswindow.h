@@ -49,13 +49,14 @@ private:
     void updateState();
     void updatePlacement();
 
-    void setRowTexts(StatusRow row, const QString &name, const QString &value);
+    void setRow(StatusRow row, const QString &name, const QString &value, const QString &iconPath);
 
 private:
     NotifyIcon *m_notifyIcon = nullptr;
 
     QLabel *m_labelTitle = nullptr;
     QLabel *m_nameLabels[RowCount] = { nullptr };
+    QLabel *m_iconLabels[RowCount] = { nullptr };
     QLabel *m_valueLabels[RowCount] = { nullptr };
 
     QTimer m_showTimer;

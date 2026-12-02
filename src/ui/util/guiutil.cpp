@@ -151,10 +151,10 @@ QIcon GuiUtil::progressIcon(const QString &basePath, int percent, const QColor &
     return QIcon(pixmap);
 }
 
-QFont GuiUtil::fontBold()
+QFont GuiUtil::fontBold(QFont::Weight weight)
 {
     QFont font;
-    font.setBold(true);
+    font.setWeight(weight);
     return font;
 }
 

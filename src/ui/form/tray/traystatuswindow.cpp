@@ -13,14 +13,19 @@
 #include <fortglobal.h>
 #include <user/iniuser.h>
 #include <util/guiutil.h>
+#include <util/iconcache.h>
 #include <util/notifyicon.h>
+
+#include "trayicon.h"
 
 using namespace Fort;
 
 namespace {
 
-inline constexpr int popupShowDelayMsec = 1000;
+inline constexpr int popupShowDelayMsec = 150;
 inline constexpr int popupHideDelayMsec = 350;
+
+inline constexpr QSize iconSize(16, 16);
 
 // Windows 11 22H2 sends NIN_POPUPOPEN at once, without the hover time
 bool isPopupOpenedAtOnce()
@@ -101,7 +106,7 @@ void TrayStatusWindow::setupUi()
     m_labelTitle = ControlUtil::createLabel();
     m_labelTitle->setFont(GuiUtil::fontBold());
 
-    layout->addWidget(m_labelTitle, 0, 0, 1, 2);
+    layout->addWidget(m_labelTitle, 0, 0, 1, 3);
 
     setupRows(layout);
 
@@ -112,12 +117,25 @@ void TrayStatusWindow::setupUi()
 
 void TrayStatusWindow::setupRows(QGridLayout *layout)
 {
-    for (int i = 0; i < RowCount; ++i) {
-        m_nameLabels[i] = ControlUtil::createLabel();
-        m_valueLabels[i] = ControlUtil::createLabel();
+    const auto boldFont = GuiUtil::fontBold(QFont::DemiBold);
 
-        layout->addWidget(m_nameLabels[i], i + 1, 0);
-        layout->addWidget(m_valueLabels[i], i + 1, 1);
+    for (int i = 0; i < RowCount; ++i) {
+        auto nameLabel = ControlUtil::createLabel();
+        nameLabel->setFont(boldFont);
+
+        auto iconLabel = ControlUtil::createIconLabel(iconSize);
+
+        auto valueLabel = ControlUtil::createLabel();
+        valueLabel->setFont(boldFont);
+
+        const int row = i + 1;
+        layout->addWidget(nameLabel, row, 0);
+        layout->addWidget(iconLabel, row, 1);
+        layout->addWidget(valueLabel, row, 2);
+
+        m_nameLabels[i] = nameLabel;
+        m_iconLabels[i] = iconLabel;
+        m_valueLabels[i] = valueLabel;
     }
 }
 
@@ -149,14 +167,27 @@ void TrayStatusWindow::updateState()
 
     m_labelTitle->setText(QApplication::applicationDisplayName());
 
-    setRowTexts(RowFilter, tr("Filter"), enabledText(conf.filterEnabled()));
-    setRowTexts(RowDriver, tr("Driver"),
-            driverManager()->isDeviceOpened() ? tr("Installed") : tr("Not Installed"));
-    setRowTexts(RowFilterMode, tr("Filter Mode"),
-            FirewallConf::filterModeNames().value(conf.filterMode()));
-    setRowTexts(RowBlockTraffic, tr("Block Traffic"),
-            FirewallConf::blockTrafficNames().value(conf.blockTrafficIndex()));
-    setRowTexts(RowSnoozeAlerts, tr("Snooze Alerts"), enabledText(iniUser().progSnoozeAlerts()));
+    const bool filterEnabled = conf.filterEnabled();
+    setRow(RowFilter, tr("Filter"), enabledText(filterEnabled),
+            filterEnabled ? ":/icons/tick.png" : ":/icons/cancel.png");
+
+    const bool driverInstalled = driverManager()->isDeviceOpened();
+    setRow(RowDriver, tr("Driver"), driverInstalled ? tr("Installed") : tr("Not Installed"),
+            ":/icons/server_components.png");
+    m_iconLabels[RowDriver]->setEnabled(driverInstalled);
+
+    const int filterMode = conf.filterMode();
+    setRow(RowFilterMode, tr("Filter Mode"), FirewallConf::filterModeNames().value(filterMode),
+            FirewallConf::filterModeIconPaths().value(filterMode));
+
+    const int blockTrafficIndex = conf.blockTrafficIndex();
+    setRow(RowBlockTraffic, tr("Block Traffic"),
+            FirewallConf::blockTrafficNames().value(blockTrafficIndex),
+            FirewallConf::blockTrafficIconPaths().value(blockTrafficIndex));
+
+    const bool snoozeAlerts = iniUser().progSnoozeAlerts();
+    setRow(RowSnoozeAlerts, tr("Snooze Alerts"), enabledText(snoozeAlerts),
+            TrayIcon::snoozeAlertsIconPath(snoozeAlerts));
 }
 
 // Next to the icon, not covering it (an auto-hidden taskbar and the hidden icons' flyout are in
@@ -186,8 +217,10 @@ void TrayStatusWindow::updatePlacement()
     move(popupRect(anchor, size(), edges, screen->availableGeometry()).topLeft());
 }
 
-void TrayStatusWindow::setRowTexts(StatusRow row, const QString &name, const QString &value)
+void TrayStatusWindow::setRow(
+        StatusRow row, const QString &name, const QString &value, const QString &iconPath)
 {
     m_nameLabels[row]->setText(name);
+    m_iconLabels[row]->setPixmap(IconCache::pixmap(iconPath, iconSize));
     m_valueLabels[row]->setText(value);
 }

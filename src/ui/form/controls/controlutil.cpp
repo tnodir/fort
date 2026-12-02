@@ -362,11 +362,17 @@ QLabel *ControlUtil::createLabel(const QString &text)
     return c;
 }
 
-QLabel *ControlUtil::createIconLabel(const QString &iconPath, const QSize &size)
+QLabel *ControlUtil::createIconLabel(const QSize &size)
 {
     auto c = createLabel();
     c->setScaledContents(true);
     c->setFixedSize(size);
+    return c;
+}
+
+QLabel *ControlUtil::createIconLabel(const QString &iconPath, const QSize &size)
+{
+    auto c = createIconLabel(size);
     c->setPixmap(IconCache::pixmap(iconPath, size));
     return c;
 }

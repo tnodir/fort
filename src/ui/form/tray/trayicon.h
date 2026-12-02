@@ -38,6 +38,8 @@ public:
             IniUser &iniUser, tray::ClickType clickType, tray::ActionType actionType);
     static void resetClickEventActionType(IniUser &iniUser, tray::ClickType clickType);
 
+    static QString snoozeAlertsIconPath(bool snoozed);
+
 signals:
     void stateIconPathChanged(const QString &iconPath);
 
