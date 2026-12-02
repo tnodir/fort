@@ -1,5 +1,17 @@
 Fort Firewall ChangeLog
 
+v3.21.6, 2026-12-02:
+- UI: Tray: Rework the tray icon.
+- UI: Tray: Show the Status window on hover instead of the tooltip: the rows' icons, My IP (by ip-api.com).
+- UI: Options: Interface: Add the "Show Disabled Icon" flag.
+- UI: DNS Forwarder: Resolve the failed local names by LLMNR and mDNS.
+- UI: Filter Simulator: Show the filtered Rules' chain.
+- UI: Filter Edit: Wrap the form into a scroll area.
+- UI: Activity: Add the Country column.
+- UI: Activity: Keep the DB's files in the OS cache.
+- Driver: Log the Program's (Group's, Global) Rule of a connection, not its deepest sub-Rule (e.g. a Preset one).
+- Installer: Respect "Don't create a Start Menu folder" (#823).
+
 v3.21.5, 2026-12-01:
 - UI: Rules: Add the country() filter: the connection's remote country by DB-IP's IP to Country Lite database.
 - UI: Add the Countries Downloader task: the countries' table is downloaded monthly and sent to the driver.
