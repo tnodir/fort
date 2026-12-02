@@ -157,7 +157,11 @@ QFont IniGraph::font(GraphFontType type, const QFont &baseFont) const
 {
     QFont font = fontDefault(type, baseFont);
 
-    const QString text = value(graphFontInfos[type].key).toString();
+    QString text = value(graphFontInfos[type].key).toString();
+#if QT_VERSION < QT_VERSION_CHECK(6, 7, 0)
+    // Qt 6.7+ appends the features' and variable axes' counts, rejected by the older Qt
+    text = text.section(',', 0, 16);
+#endif
     if (!text.isEmpty()) {
         font.fromString(text);
     }
