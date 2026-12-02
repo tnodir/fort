@@ -21,6 +21,7 @@
 #include <util/conf/confbuffer.h>
 #include <util/net/hostrange.h>
 #include <util/regkey.h>
+#include <util/regvaluebackup.h>
 
 using namespace Fort;
 
@@ -37,6 +38,24 @@ inline constexpr int nrptRecheckInterval = 60 * 1000; // msecs
 inline constexpr char nrptPolicyKey[] =
         R"(SYSTEM\CurrentControlSet\Services\Dnscache\Parameters\DnsPolicyConfig)";
 inline constexpr char nrptRuleKey[] = "{B6CDD146-F253-408C-B158-F8D0C0874B12}";
+
+// Without an adapter's DNS suffix the Dnscache sends the single-label names to the NRPT rule's
+// server only with this value, not documented by Microsoft
+inline constexpr char dnscacheParamsKey[] =
+        R"(SYSTEM\CurrentControlSet\Services\Dnscache\Parameters)";
+inline constexpr char unqualifiedQueryKey[] = "AllowUnqualifiedQuery";
+inline constexpr char unqualifiedQueryOldKey[] = "_Fort_AllowUnqualifiedQuery";
+inline constexpr int unqualifiedQueryAllowed = 1;
+
+bool setUnqualifiedQueryValue(bool allowed)
+{
+    RegKey reg(RegKey::HKLM, dnscacheParamsKey, RegKey::DefaultReadWrite);
+
+    RegValueBackup backup(
+            reg, unqualifiedQueryKey, unqualifiedQueryOldKey, unqualifiedQueryAllowed);
+
+    return allowed ? backup.track() : backup.revert();
+}
 
 quint32 hostIpsTtl(quint32 ttl)
 {
@@ -77,6 +96,11 @@ bool DnsManager::removeNrptRule()
         return true;
 
     return policyReg.removeKey(nrptRuleKey);
+}
+
+bool DnsManager::revertUnqualifiedQuery()
+{
+    return setUnqualifiedQueryValue(/*allowed=*/false);
 }
 
 void DnsManager::setUp()
@@ -155,6 +179,7 @@ void DnsManager::setupByConf()
 void DnsManager::setupByConfIni()
 {
     setupBlockZones(Fort::ini().dnsBlockZones());
+    setupUnqualifiedQuery(Fort::ini().dnsAllowUnqualifiedQuery());
 
     setupByConf();
 }
@@ -173,6 +198,19 @@ void DnsManager::setupBlockZones(quint32 zonesMask)
 
     // The names' cached answers, found or not, bypass the forwarder
     flushResolverCache();
+}
+
+void DnsManager::setupUnqualifiedQuery(bool allowed)
+{
+    if (m_unqualifiedQueryAllowed == allowed)
+        return;
+
+    m_unqualifiedQueryAllowed = allowed;
+
+    if (!m_nrptAdded)
+        return;
+
+    updateUnqualifiedQuery(allowed);
 }
 
 // The failed start is retried on the options' change
@@ -217,14 +255,16 @@ DnsForwarderStatus DnsManager::openForwarder(const QStringList &servers)
     m_loopLogged = false;
     m_nrptChecked = false;
 
-    const bool nrptAdded = addNrptRule();
-    if (!nrptAdded) {
+    m_nrptAdded = addNrptRule();
+    if (m_nrptAdded) {
+        updateUnqualifiedQuery(m_unqualifiedQueryAllowed);
+    } else {
         qCWarning(LC) << "NRPT rule error";
     }
 
     loadHosts();
 
-    if (!nrptAdded) {
+    if (!m_nrptAdded) {
         return { .status = DnsForwarderStatus::StatusNrptError };
     }
 
@@ -233,9 +273,13 @@ DnsForwarderStatus DnsManager::openForwarder(const QStringList &servers)
 
 void DnsManager::closeForwarder()
 {
+    updateUnqualifiedQuery(/*allowed=*/false);
+
     if (!removeNrptRule()) {
         qCWarning(LC) << "NRPT rule removal error";
     }
+
+    m_nrptAdded = false;
 
     m_nrptCheck.abort();
 
@@ -243,6 +287,14 @@ void DnsManager::closeForwarder()
     closeResolver();
 
     unloadHosts();
+}
+
+// The rule's server gets the single-label names
+void DnsManager::updateUnqualifiedQuery(bool allowed)
+{
+    if (!setUnqualifiedQueryValue(allowed)) {
+        qCWarning(LC) << "AllowUnqualifiedQuery error:" << allowed;
+    }
 }
 
 // Its query would wait in the paused listener. Only the forwarder's first check is retried: the

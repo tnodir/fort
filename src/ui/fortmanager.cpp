@@ -355,6 +355,7 @@ void FortManager::uninstall(const char *arg)
     StartupUtil::stopService(ServiceControlStopUninstall); // Quit clients & Stop service
     StartupUtil::setServiceInstalled(false); // Uninstall service
 
+    DnsManager::revertUnqualifiedQuery(); // Revert the DNS value of a crashed service
     DnsManager::removeNrptRule(); // Remove the DNS forwarding of a crashed service
 
     if (!arg) { // !"most"

@@ -33,6 +33,7 @@ void DnsPage::onResetToDefault()
 {
     m_cbDnsFilterEnabled->setChecked(false);
     m_editServers->clear();
+    m_cbAllowUnqualifiedQuery->setChecked(true);
     m_cbBlockPorts->setChecked(false);
 
     m_btBlockZones->setMask(0);
@@ -64,6 +65,13 @@ void DnsPage::onRetranslateUi()
                "server's address, e.g. \"https://dns.example/dns-query?ip=192.0.2.1\""));
     m_labelMixedServers->setText(mixedServersText());
     updateTestResults();
+    m_cbAllowUnqualifiedQuery->setText(tr("Resolve the single-label names without a DNS suffix"));
+    m_cbAllowUnqualifiedQuery->setToolTip(
+            tr("Send the names without a dot, e.g. \"nas\", to the DNS Forwarder even if no "
+               "network adapter has a DNS suffix: it finds them by the upstream DNS servers, "
+               "LLMNR and mDNS. Fort Firewall's Service sets the DNS Client's "
+               "\"AllowUnqualifiedQuery\" registry value while DNS is filtered and then restores "
+               "the previous one"));
     m_cbBlockPorts->setText(tr("Block ports 53 and 853 for other programs"));
     m_cbBlockPorts->setToolTip(
             tr("Block the connections of the programs other than Fort Firewall's Service to the "
@@ -126,6 +134,13 @@ void DnsPage::setupForwarderBox()
     // Servers Row
     auto serversLayout = setupServersLayout();
 
+    m_cbAllowUnqualifiedQuery =
+            ControlUtil::createCheckBox(ini().dnsAllowUnqualifiedQuery(), [&](bool checked) {
+                ini().setDnsAllowUnqualifiedQuery(checked);
+                ctrl()->setIniEdited();
+            });
+    m_cbAllowUnqualifiedQuery->setObjectName("cbAllowUnqualifiedQuery");
+
     m_cbBlockPorts = ControlUtil::createCheckBox(conf().blockDnsPorts(), [&](bool checked) {
         conf().setBlockDnsPorts(checked);
         ctrl()->setFlagsEdited();
@@ -139,6 +154,7 @@ void DnsPage::setupForwarderBox()
     layout->addWidget(m_cbDnsFilterEnabled);
     layout->addLayout(serversLayout);
     layout->addWidget(ControlUtil::createHSeparator());
+    layout->addWidget(m_cbAllowUnqualifiedQuery);
     layout->addWidget(m_cbBlockPorts);
     layout->addLayout(blockZonesLayout);
 

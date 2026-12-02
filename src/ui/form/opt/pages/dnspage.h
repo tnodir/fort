@@ -71,6 +71,7 @@ private:
     QLabel *m_labelMixedServers = nullptr;
     QWidget *m_mixedServersWarning = nullptr;
     PlainTextEdit *m_editTestResults = nullptr;
+    QCheckBox *m_cbAllowUnqualifiedQuery = nullptr;
     QCheckBox *m_cbBlockPorts = nullptr;
     QLabel *m_labelBlockZones = nullptr;
     HostZonesSelector *m_btBlockZones = nullptr;

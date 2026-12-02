@@ -138,6 +138,10 @@ public:
     quint32 dnsBlockZones() const { return valueUInt("dns/blockZones"); }
     void setDnsBlockZones(quint32 v) { setValue("dns/blockZones", v); }
 
+    // The single-label names are sent to the forwarder without an adapter's DNS suffix
+    bool dnsAllowUnqualifiedQuery() const { return valueBool("dns/allowUnqualifiedQuery", true); }
+    void setDnsAllowUnqualifiedQuery(bool v) { setValue("dns/allowUnqualifiedQuery", v); }
+
     // Empty for the adapters' DNS servers
     QStringList dnsServers() const { return valueList("dns/servers"); }
     void setDnsServers(const QStringList &v) { setValue("dns/servers", v); }

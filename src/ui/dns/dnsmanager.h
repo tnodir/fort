@@ -70,6 +70,9 @@ public:
     // The rule of a crashed service is removed by the uninstall
     static bool removeNrptRule();
 
+    // The value of a crashed service is reverted by the uninstall
+    static bool revertUnqualifiedQuery();
+
     void setUp() override;
     void tearDown() override;
 
@@ -96,12 +99,15 @@ private:
     void setupByConf();
     void setupByConfIni();
     void setupBlockZones(quint32 zonesMask);
+    void setupUnqualifiedQuery(bool allowed);
 
     void start(const QStringList &servers);
     void stop();
 
     DnsForwarderStatus openForwarder(const QStringList &servers);
     void closeForwarder();
+
+    void updateUnqualifiedQuery(bool allowed);
 
     void startNrptCheck();
     void recheckNrpt();
@@ -160,6 +166,7 @@ private:
 
 private:
     bool m_loopLogged = false;
+    bool m_nrptAdded = false;
     bool m_nrptChecked = false; // the forwarder's first check finished
 
     // An enabled Block Zone's names failed to be loaded: the queries fail
@@ -171,6 +178,8 @@ private:
     bool m_zonesSyncing = false;
     bool m_zonesSyncPending = false;
     bool m_zonesChanged = false; // the names to match, till the syncs' end
+
+    bool m_unqualifiedQueryAllowed = false;
 
     // The host() filters' names added and the Hosts Zones referenced, as loaded
     quint32 m_addedNamesCount = 0;
