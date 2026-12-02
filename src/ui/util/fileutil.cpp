@@ -381,17 +381,39 @@ bool linkFile(const QString &filePath, const QString &linkPath)
     return QFile::link(filePath, linkPath);
 }
 
-bool removeFilesByPrefix(const QString &filePath)
+namespace {
+
+template<typename Func>
+bool forEachFileByPrefix(const QString &filePath, Func func)
 {
     const QFileInfo fi(filePath);
-    QDir dir = fi.dir();
+    const QDir dir = fi.dir();
 
     const auto fileNames = dir.entryList({ fi.fileName() + '*' }, QDir::Files);
     for (const auto &fileName : fileNames) {
-        if (!dir.remove(fileName))
+        if (!func(dir.filePath(fileName)))
             return false;
     }
     return true;
+}
+
+bool setFileTemporary(const QString &filePath)
+{
+    const QString path = toNativeSeparators(filePath);
+
+    return SetFileAttributesW((LPCWSTR) path.utf16(), FILE_ATTRIBUTE_TEMPORARY);
+}
+
+}
+
+bool removeFilesByPrefix(const QString &filePath)
+{
+    return forEachFileByPrefix(filePath, removeFile);
+}
+
+bool setFilesTemporaryByPrefix(const QString &filePath)
+{
+    return forEachFileByPrefix(filePath, setFileTemporary);
 }
 
 bool readFile(const QString &filePath, QString &text)
