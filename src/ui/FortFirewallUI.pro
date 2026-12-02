@@ -758,6 +758,7 @@ HEADERS += \
     user/iniuser.h \
     user/usersettings.h \
     util/bitutil.h \
+    util/byteskey.h \
     util/classhelpers.h \
     util/compareutil.h \
     util/conf/addressrange.h \
