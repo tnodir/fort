@@ -10,4 +10,4 @@ PRE_TARGETDEPS *= $$builddir/ui/FortFirewallUILib.lib
 include($$PWD/../dns/FortFirewallDns.pri)
 
 # Windows
-LIBS *= -lntdll -lwinmm
+LIBS *= -liphlpapi -lntdll -lwinmm

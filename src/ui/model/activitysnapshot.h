@@ -40,11 +40,30 @@ struct ActivityTraf
     }
 };
 
-// An allowed flow: its process's path is of the process's row, not in appPath
+// The ids of the flows and of the listening sockets are of different counters
+struct ActivityFlowKey
+{
+    bool listen = false;
+    quint64 id = 0;
+
+    bool operator==(const ActivityFlowKey &o) const = default;
+};
+
+inline size_t qHash(const ActivityFlowKey &key, size_t seed = 0)
+{
+    return qHashMulti(seed, key.listen, key.id);
+}
+
+// An allowed flow or a listening TCP socket: its process's path is of the process's row, not in
+// appPath
 struct ActivityFlowRow : Conn
 {
-    quint64 flowId = 0;
+    bool listen = false; // the TCP socket listens: no remote address and traffic
+
+    quint64 id = 0; // of the flow or of the listening socket
     ActivityTraf traf;
+
+    ActivityFlowKey key() const { return { .listen = listen, .id = id }; }
 };
 
 // The sums of the flows
@@ -67,7 +86,7 @@ struct ActivityTotals
 struct ActivitySnapshot
 {
     QHash<quint32, ActivityProcRow> procs;
-    QHash<quint64, ActivityFlowRow> flows;
+    QHash<ActivityFlowKey, ActivityFlowRow> flows;
 
     bool read();
 

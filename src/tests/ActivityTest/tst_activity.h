@@ -4,9 +4,11 @@
 
 #include <googletest.h>
 
+#include <sqlite.h>
 #include <sqlite/dbquery.h>
 #include <sqlite/sqlitestmt.h>
 
+#include <activity/activitylistens.h>
 #include <activity/activitymanager.h>
 #include <common/fortcountry.h>
 #include <common/fortlog.h>
@@ -19,6 +21,7 @@
 #include <log/logentryprocstart.h>
 #include <log/logentrystattraf.h>
 #include <util/net/processipkey.h>
+#include <util/net/tcplistener.h>
 #include <util/processinfo.h>
 
 namespace {
@@ -47,6 +50,33 @@ LogEntryConn makeConn(quint64 flowId, quint32 pid = testPid)
     entry.setFlowId(flowId);
     entry.setRemoteHost("example.com");
     return entry;
+}
+
+TcpListener makeListener(quint16 port, quint32 pid = testPid, bool isIPv6 = false)
+{
+    TcpListener listener;
+    listener.isIPv6 = isIPv6;
+    listener.port = port;
+    listener.pid = pid;
+    if (isIPv6) {
+        listener.ip.v6.addr16[7] = 0x100; // ::1
+    } else {
+        listener.ip.v4 = 0x7F000001;
+    }
+    return listener;
+}
+
+// The new sockets, their rows' ids are of the poll's
+QList<TcpListener> newListenersOf(const ActivityListensChanges &changes)
+{
+    QList<TcpListener> listeners;
+
+    for (const auto &[listener, id] : changes.newListens) {
+        EXPECT_EQ(id, changes.listens.value(listener));
+        listeners.append(listener);
+    }
+
+    return listeners;
 }
 
 LogEntryProcStart makeProcStart(
@@ -144,6 +174,15 @@ protected:
 
     int flowCount() const { return count("flow"); }
     int procCount() const { return count("proc"); }
+    int listenCount() const { return count("listen"); }
+
+    // 0 when none
+    qint64 listenId(quint16 port, bool isIPv6 = false) const;
+
+    void execSql(const char *sql);
+
+    // The commit hook turns the commits into rollbacks
+    void setCommitFails(bool fails);
 
     qint64 inSpeed(quint64 flowId) const { return flowRow(flowId).value(FlowInSpeed).toLongLong(); }
 
@@ -209,6 +248,31 @@ QByteArray ActivityTest::flowIp6(quint64 flowId, const char *column) const
         return {};
 
     return stmt.columnBlob(0);
+}
+
+qint64 ActivityTest::listenId(quint16 port, bool isIPv6) const
+{
+    return DbQuery(m_manager.sqliteDb())
+            .sql("SELECT listen_id FROM listen"
+                 "  WHERE local_port = ?1 AND (local_ip6 IS NOT NULL) = ?2;")
+            .vars({ port, isIPv6 })
+            .execute()
+            .toLongLong();
+}
+
+void ActivityTest::execSql(const char *sql)
+{
+    ASSERT_TRUE(DbQuery(m_manager.sqliteDb()).sql(sql).executeOk()) << sql;
+}
+
+void ActivityTest::setCommitFails(bool fails)
+{
+    int (*hook)(void *) = nullptr;
+    if (fails) {
+        hook = [](void *) { return 1; };
+    }
+
+    sqlite3_commit_hook(m_manager.sqliteDb()->db(), hook, nullptr);
 }
 
 QVariantList ActivityTest::procRow(quint32 pid) const
@@ -673,6 +737,262 @@ TEST_F(ActivityTest, closedProcessRemovesFlows)
     ASSERT_TRUE(flowRow(1).isEmpty());
     ASSERT_FALSE(flowRow(2).isEmpty());
     ASSERT_EQ(procCount(), 2);
+}
+
+TEST(ActivityListensTest, comparesPolls)
+{
+    const TcpListener listener4 = makeListener(80);
+    const TcpListener listener6 = makeListener(80, testPid, /*isIPv6=*/true);
+    const TcpListener otherListener = makeListener(81, testParentPid);
+
+    ActivityListens listens;
+
+    auto changes = listens.compare({ listener4, listener4 });
+    ASSERT_TRUE(changes.closedIds.isEmpty());
+    ASSERT_EQ(newListenersOf(changes), QList<TcpListener> { listener4 });
+    ASSERT_EQ(changes.listens.size(), 1);
+
+    const quint64 unwrittenId = changes.listens.value(listener4);
+    ASSERT_NE(unwrittenId, 0);
+
+    // Not written: new again
+    changes = listens.compare({ listener4 });
+    ASSERT_EQ(newListenersOf(changes), QList<TcpListener> { listener4 });
+
+    const quint64 id4 = changes.listens.value(listener4);
+    ASSERT_NE(id4, unwrittenId);
+
+    listens.setListens(changes.listens);
+
+    ASSERT_TRUE(listens.compare({ listener4 }).isEmpty());
+
+    changes = listens.compare({ listener6, listener4, otherListener });
+    ASSERT_TRUE(changes.closedIds.isEmpty());
+    ASSERT_EQ(newListenersOf(changes), (QList<TcpListener> { listener6, otherListener }));
+    ASSERT_EQ(changes.listens.value(listener4), id4);
+
+    const quint64 id6 = changes.listens.value(listener6);
+    const quint64 otherId = changes.listens.value(otherListener);
+
+    listens.setListens(changes.listens);
+
+    changes = listens.compare({ listener6 });
+    ASSERT_THAT(changes.closedIds, testing::UnorderedElementsAre(id4, otherId));
+    ASSERT_TRUE(changes.newListens.isEmpty());
+
+    // Not written: closed again
+    ASSERT_EQ(listens.compare({ listener6 }).closedIds.size(), 2);
+
+    listens.setListens(changes.listens);
+
+    ASSERT_TRUE(listens.compare({ listener6 }).isEmpty());
+
+    // Not committed: the process's sockets are kept
+    listens.removeProc(testPid);
+    listens.rollbackRemovedProcs();
+    listens.commitRemovedProcs();
+
+    ASSERT_TRUE(listens.compare({ listener6 }).isEmpty());
+
+    // The process's sockets are forgotten: a reused PID's one is new
+    listens.removeProc(testPid);
+    listens.commitRemovedProcs();
+
+    changes = listens.compare({ listener6 });
+    ASSERT_TRUE(changes.closedIds.isEmpty());
+    ASSERT_EQ(newListenersOf(changes), QList<TcpListener> { listener6 });
+
+    listens.setListens(changes.listens);
+    listens.clear();
+
+    changes = listens.compare({ listener6 });
+    ASSERT_EQ(newListenersOf(changes), QList<TcpListener> { listener6 });
+    ASSERT_GT(changes.listens.value(listener6), id6);
+}
+
+TEST_F(ActivityTest, listensPollAddsAndRemoves)
+{
+    logProcStarts(m_manager);
+    endBuffer();
+
+    const int changedCount = m_changedCount;
+
+    m_manager.updateListens({ makeListener(80) });
+
+    ASSERT_EQ(listenCount(), 1);
+    ASSERT_EQ(m_changedCount, changedCount + 1);
+
+    const qint64 id = listenId(80);
+    ASSERT_NE(id, 0);
+
+    // Unchanged: nothing is written
+    m_manager.updateListens({ makeListener(80) });
+
+    ASSERT_EQ(m_changedCount, changedCount + 1);
+
+    m_manager.updateListens({ makeListener(80), makeListener(80, testPid, /*isIPv6=*/true) });
+
+    ASSERT_EQ(listenCount(), 2);
+    ASSERT_EQ(listenId(80), id);
+    ASSERT_NE(listenId(80, /*isIPv6=*/true), 0);
+
+    m_manager.updateListens({ makeListener(80, testPid, /*isIPv6=*/true) });
+
+    ASSERT_EQ(listenId(80), 0);
+    ASSERT_EQ(listenCount(), 1);
+
+    m_manager.updateListens({});
+
+    ASSERT_EQ(listenCount(), 0);
+    ASSERT_EQ(m_changedCount, changedCount + 4);
+}
+
+TEST_F(ActivityTest, listenListedTwiceKept)
+{
+    m_manager.updateListens({ makeListener(80), makeListener(80) });
+
+    ASSERT_EQ(listenCount(), 1);
+
+    const qint64 id = listenId(80);
+
+    m_manager.updateListens({ makeListener(80), makeListener(80) });
+
+    ASSERT_EQ(listenCount(), 1);
+    ASSERT_EQ(listenId(80), id);
+}
+
+TEST_F(ActivityTest, listensFailedCommitRetried)
+{
+    setCommitFails(true);
+    m_manager.updateListens({ makeListener(80) });
+
+    ASSERT_EQ(listenCount(), 0);
+
+    setCommitFails(false);
+    m_manager.updateListens({ makeListener(80) });
+
+    ASSERT_EQ(listenCount(), 1);
+
+    setCommitFails(true);
+    m_manager.updateListens({});
+
+    ASSERT_EQ(listenCount(), 1);
+
+    setCommitFails(false);
+    m_manager.updateListens({});
+
+    ASSERT_EQ(listenCount(), 0);
+}
+
+TEST_F(ActivityTest, listensFailedInsertRolledBack)
+{
+    execSql("CREATE TRIGGER fail_listen_81 BEFORE INSERT ON listen"
+            "  WHEN NEW.local_port = 81 BEGIN SELECT RAISE(ABORT, 'test'); END;");
+
+    m_manager.updateListens({ makeListener(80), makeListener(81) });
+
+    ASSERT_EQ(listenCount(), 0);
+    ASSERT_TRUE(m_manager.sqliteDb()->isAutoCommit());
+
+    execSql("DROP TRIGGER fail_listen_81;");
+
+    // The written one isn't inserted twice
+    m_manager.updateListens({ makeListener(80), makeListener(81) });
+
+    ASSERT_EQ(listenCount(), 2);
+}
+
+TEST_F(ActivityTest, listenAddsUnknownProcess)
+{
+    logProcStarts(m_manager);
+    endBuffer();
+
+    const quint32 currentPid = ProcessInfo::currentPid();
+
+    m_manager.updateListens(
+            { makeListener(80), makeListener(81, currentPid), makeListener(445, PROC_SYSTEM_PID) });
+
+    ASSERT_EQ(listenCount(), 3);
+    ASSERT_EQ(procCount(), 4);
+
+    // The logged process is kept
+    ASSERT_EQ(procRow(testPid).value(2).toString(), testPath);
+
+    const QString currentPath = procRow(currentPid).value(2).toString();
+    ASSERT_FALSE(currentPath.isEmpty());
+    ASSERT_EQ(currentPath, ProcessInfo(currentPid).path());
+
+    ASSERT_EQ(procRow(PROC_SYSTEM_PID).value(2).toString(), "System");
+}
+
+TEST_F(ActivityTest, procExitRemovesListens)
+{
+    logProcStarts(m_manager);
+    endBuffer();
+
+    m_manager.updateListens({ makeListener(80), makeListener(81, testParentPid) });
+
+    const qint64 id = listenId(80);
+
+    m_manager.logProcExit(LogEntryProcExit(testPid));
+    endBuffer();
+
+    ASSERT_EQ(listenId(80), 0);
+    ASSERT_NE(listenId(81), 0);
+
+    // The PID is reused before the next poll
+    m_manager.updateListens({ makeListener(80), makeListener(81, testParentPid) });
+
+    ASSERT_NE(listenId(80), 0);
+    ASSERT_NE(listenId(80), id);
+    ASSERT_EQ(listenCount(), 2);
+}
+
+TEST_F(ActivityTest, procExitFailedCommitKeepsListens)
+{
+    logProcStarts(m_manager);
+    endBuffer();
+
+    m_manager.updateListens({ makeListener(80) });
+
+    setCommitFails(true);
+    m_manager.logProcExit(LogEntryProcExit(testPid));
+    endBuffer();
+    setCommitFails(false);
+
+    ASSERT_NE(listenId(80), 0);
+
+    // The exited process's socket is closed by the next poll
+    m_manager.updateListens({});
+
+    ASSERT_EQ(listenCount(), 0);
+}
+
+TEST_F(ActivityTest, inactiveProcessKeepsListens)
+{
+    m_manager.logConn(makeConn(1));
+    endBuffer();
+
+    m_manager.updateListens({ makeListener(80) });
+
+    logProcInactive(m_manager, testPid);
+    endBuffer();
+
+    ASSERT_TRUE(flowRow(1).isEmpty());
+    ASSERT_EQ(listenCount(), 1);
+}
+
+TEST_F(ActivityTest, clearRemovesListens)
+{
+    m_manager.updateListens({ makeListener(80) });
+    m_manager.clear();
+
+    ASSERT_EQ(listenCount(), 0);
+
+    // Added again
+    m_manager.updateListens({ makeListener(80) });
+
+    ASSERT_EQ(listenCount(), 1);
 }
 
 TEST_F(ActivityTest, clearRemovesAll)

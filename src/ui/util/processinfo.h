@@ -6,6 +6,7 @@
 using ProcessHandle = void *;
 
 #define PROC_INVALID_PID    quint32(-1)
+#define PROC_SYSTEM_PID     quint32(4)
 #define PROC_INVALID_HANDLE nullptr
 
 class ProcessInfo final

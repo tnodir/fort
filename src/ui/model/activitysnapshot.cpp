@@ -10,15 +10,17 @@
 #include <fortglobal.h>
 #include <model/connsearchmodel.h>
 #include <util/net/netdbutil.h>
+#include <util/net/netutil.h>
 
 using namespace Fort;
 
 namespace {
 
-// Only the processes with flows are shown
+// Only the processes with flows or listening sockets are shown
 inline constexpr const char *sqlSelectProcs =
         "SELECT pid, app_id, parent_pid, path, parent_path FROM proc"
-        "  WHERE EXISTS (SELECT 1 FROM flow WHERE flow.pid = proc.pid);";
+        "  WHERE EXISTS (SELECT 1 FROM flow WHERE flow.pid = proc.pid)"
+        "    OR EXISTS (SELECT 1 FROM listen WHERE listen.pid = proc.pid);";
 
 inline constexpr const char *sqlSelectFlows =
         "SELECT flow_id, pid, terminated, inherited, injected, inbound, loopback, reason,"
@@ -26,6 +28,9 @@ inline constexpr const char *sqlSelectFlows =
         "    local_ip6, remote_ip6, remote_host, country, inherit_path, conn_time,"
         "    in_bytes, out_bytes, in_speed, out_speed"
         "  FROM flow;";
+
+inline constexpr const char *sqlSelectListens =
+        "SELECT listen_id, pid, local_port, local_ip, local_ip6, listen_time FROM listen;";
 
 ActivityProcRow readProcRow(const SqliteStmt &stmt)
 {
@@ -41,7 +46,7 @@ ActivityProcRow readProcRow(const SqliteStmt &stmt)
 ActivityFlowRow readFlowRow(const SqliteStmt &stmt)
 {
     ActivityFlowRow row;
-    row.flowId = stmt.columnUInt64(0);
+    row.id = stmt.columnUInt64(0);
     row.pid = stmt.columnUInt(1);
     row.terminated = stmt.columnBool(2);
     row.inherited = stmt.columnBool(3);
@@ -69,6 +74,26 @@ ActivityFlowRow readFlowRow(const SqliteStmt &stmt)
     row.traf.outBytes = stmt.columnInt64(22);
     row.traf.inSpeed = stmt.columnInt64(23);
     row.traf.outSpeed = stmt.columnInt64(24);
+    return row;
+}
+
+// Its connections are inbound
+ActivityFlowRow readListenRow(const SqliteStmt &stmt)
+{
+    ActivityFlowRow row;
+    row.listen = true;
+    row.inbound = true;
+    row.id = stmt.columnUInt64(0);
+    row.pid = stmt.columnUInt(1);
+    row.ipProto = NetUtil::ProtoTcp;
+    row.localPort = quint16(stmt.columnInt(2));
+
+    const bool isIPv6 = NetDbUtil::columnIsIPv6(stmt, 3);
+
+    row.isIPv6 = isIPv6;
+    row.localIp = NetDbUtil::columnIp(stmt, 3, 4, isIPv6);
+
+    row.connTime = stmt.columnUnixTime(5);
     return row;
 }
 
@@ -117,7 +142,7 @@ bool ActivitySnapshot::read()
 {
     SqliteDb *db = activityManager()->sqliteDb();
 
-    // Both tables of one commit: a client reads while the master writes
+    // The tables of one commit: a client reads while the master writes
     const bool inTransaction = db->beginTransaction();
 
     bool ok = readRows(db, sqlSelectProcs, [&](const SqliteStmt &stmt) {
@@ -127,7 +152,12 @@ bool ActivitySnapshot::read()
 
     ok = ok && readRows(db, sqlSelectFlows, [&](const SqliteStmt &stmt) {
         const auto row = readFlowRow(stmt);
-        flows.insert(row.flowId, row);
+        flows.insert(row.key(), row);
+    });
+
+    ok = ok && readRows(db, sqlSelectListens, [&](const SqliteStmt &stmt) {
+        const auto row = readListenRow(stmt);
+        flows.insert(row.key(), row);
     });
 
     if (inTransaction) {

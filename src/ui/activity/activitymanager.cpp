@@ -16,9 +16,11 @@
 #include <log/logentryprocnew.h>
 #include <log/logentryprocstart.h>
 #include <log/logentrystattraf.h>
+#include <util/dateutil.h>
 #include <util/fileutil.h>
 #include <util/net/netdbutil.h>
 #include <util/net/processipkey.h>
+#include <util/net/tcplistenertable.h>
 #include <util/osutil.h>
 #include <util/processinfo.h>
 
@@ -26,9 +28,11 @@ namespace {
 
 const QLoggingCategory LC("activity");
 
-inline constexpr int DATABASE_USER_VERSION = 3;
+inline constexpr int DATABASE_USER_VERSION = 4;
 
 inline constexpr qint64 hostWaitMsecs = 5 * 1000;
+
+inline constexpr int listensPollMsecs = 1000;
 
 const char *const sqlInsertFlow =
         "INSERT OR IGNORE INTO flow(flow_id, pid, terminated, inherited, injected, inbound,"
@@ -37,6 +41,10 @@ const char *const sqlInsertFlow =
         "    conn_time)"
         "  VALUES(?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17,"
         "    ?18, ?19, ?20, ?21, ?22);";
+
+const char *const sqlInsertListen =
+        "INSERT INTO listen(listen_id, pid, local_port, local_ip, local_ip6, listen_time)"
+        "  VALUES(?1, ?2, ?3, ?4, ?5, ?6);";
 
 // The parent's path is valid only by the creation times' order, an unknown time is trusted: the
 // ids are reused. The enumerated process may be logged again: kept. The row added by the process's
@@ -55,6 +63,11 @@ const char *const sqlUpsertProcStart =
 const char *const sqlUpsertConnProc = "INSERT INTO proc(pid, app_id, path) VALUES(?1, ?2, ?3)"
                                       "  ON CONFLICT(pid) DO UPDATE SET app_id = ?2, path = ?3"
                                       "  WHERE app_id IS NOT ?2 OR path IS NOT ?3;";
+
+// The process of a listening socket isn't logged by PROC_START yet or is the System's
+const char *const sqlInsertListenProc = "INSERT OR IGNORE INTO proc(pid, path) VALUES(?1, ?2);";
+
+const char *const sqlSelectProcExists = "SELECT 1 FROM proc WHERE pid = ?1;";
 
 const char *const sqlUpdateProcPath =
         "UPDATE proc SET path = ?2 WHERE pid = ?1 AND path IS NOT ?2;";
@@ -95,6 +108,10 @@ const char *const sqlSelectTopApps =
 const char *const sqlDeleteFlow = "DELETE FROM flow WHERE flow_id = ?1;";
 
 const char *const sqlDeleteProcFlows = "DELETE FROM flow WHERE pid = ?1;";
+
+const char *const sqlDeleteListen = "DELETE FROM listen WHERE listen_id = ?1;";
+
+const char *const sqlDeleteProcListens = "DELETE FROM listen WHERE pid = ?1;";
 
 const char *const sqlDeleteProc = "DELETE FROM proc WHERE pid = ?1;";
 
@@ -161,6 +178,26 @@ QString serviceCommandLine(const LogEntryProcStart &entry, const QString &path)
     return pi.commandLine();
 }
 
+// The System has no image's path
+QString listenProcPath(quint32 pid)
+{
+    return (pid == PROC_SYSTEM_PID) ? FileUtil::systemApp() : OsUtil::pidToPath(pid);
+}
+
+QVariantList listenVars(quint64 listenId, const TcpListener &listener)
+{
+    const bool isIPv6 = (listener.isIPv6 != 0);
+
+    return {
+        qint64(listenId),
+        listener.pid,
+        listener.port,
+        NetDbUtil::ip4Var(listener.ip, isIPv6),
+        NetDbUtil::ip6Var(listener.ip, isIPv6),
+        DateUtil::getUnixTime(),
+    };
+}
+
 // The reason with its details
 QVariantList flowReasonVars(const LogEntryConn &entry)
 {
@@ -200,6 +237,8 @@ void ActivityManager::setUp()
 
         // Rewritten by every log tick, with the WAL's and SHM's files created by the clear()
         setDbTemporary();
+
+        startListensPolling();
     }
 }
 
@@ -235,6 +274,24 @@ bool ActivityManager::setupDb()
     };
 
     return sqliteDb()->openAndMigrate(opt);
+}
+
+// The system's table is polled: the driver's callouts don't report the listening sockets' closures
+void ActivityManager::startListensPolling()
+{
+    connect(&m_listensTimer, &QTimer::timeout, this, &ActivityManager::pollListens);
+
+    m_listensTimer.start(listensPollMsecs);
+}
+
+void ActivityManager::pollListens()
+{
+    QList<TcpListener> listeners;
+
+    // A failed read would close all the sockets
+    if (TcpListenerTable::read(listeners)) {
+        updateListens(listeners);
+    }
 }
 
 bool ActivityManager::beginChanges()
@@ -337,6 +394,7 @@ void ActivityManager::logProcExit(const LogEntryProcExit &entry)
 {
     // The process's flows are closed after its exit: removed with it
     deleteById(sqlDeleteProcFlows, entry.pid());
+    removeProcListens(entry.pid());
     deleteById(sqlDeleteProc, entry.pid());
 }
 
@@ -394,12 +452,71 @@ void ActivityManager::logStatTraf(const LogEntryStatTraf &entry)
     }
 }
 
-void ActivityManager::deleteById(const char *sql, quint64 id)
+bool ActivityManager::deleteById(const char *sql, quint64 id)
 {
+    return beginChanges() && doneChange(sql, { qint64(id) });
+}
+
+void ActivityManager::updateListens(const QList<TcpListener> &listeners)
+{
+    const ActivityListensChanges changes = m_listens.compare(listeners);
+    if (changes.isEmpty())
+        return;
+
+    // The changes are written by the next poll
     if (!beginChanges())
         return;
 
-    doneChange(sql, { qint64(id) });
+    // Not partly: the next poll would insert the written sockets again
+    if (!deleteListens(changes.closedIds) || !insertListens(changes.newListens)) {
+        rollbackChanges();
+        return;
+    }
+
+    if (commitChanges()) {
+        m_listens.setListens(changes.listens);
+    }
+}
+
+bool ActivityManager::insertListens(const QList<ActivityListen> &newListens)
+{
+    for (const auto &[listener, listenId] : newListens) {
+        insertListenProc(listener.pid);
+
+        if (!doneChange(sqlInsertListen, listenVars(listenId, listener)))
+            return false;
+    }
+
+    return true;
+}
+
+// The row is added as by a CONN: without the creation time, kept by the process's PROC_START
+void ActivityManager::insertListenProc(quint32 pid)
+{
+    // The path isn't read for a known process
+    const bool exists =
+            DbQuery(sqliteDb()).sql(sqlSelectProcExists).vars({ pid }).execute().toBool();
+    if (exists)
+        return;
+
+    doneChange(sqlInsertListenProc, { pid, listenProcPath(pid) });
+}
+
+bool ActivityManager::deleteListens(const QList<quint64> &listenIds)
+{
+    for (const quint64 listenId : listenIds) {
+        if (!doneChange(sqlDeleteListen, { qint64(listenId) }))
+            return false;
+    }
+
+    return true;
+}
+
+void ActivityManager::removeProcListens(quint32 pid)
+{
+    if (deleteById(sqlDeleteProcListens, pid)) {
+        m_listens.removeProc(pid);
+    }
 }
 
 void ActivityManager::updateConnHost(const ProcessIpKey &key, const QString &name)
@@ -431,27 +548,41 @@ void ActivityManager::logTime()
     ++m_tick;
 }
 
-void ActivityManager::commitChanges()
+bool ActivityManager::commitChanges()
 {
     if (!m_inChanges)
-        return;
+        return true;
+
+    // A failed commit leaves the transaction opened: the next ones couldn't begin
+    if (!sqliteDb()->commitTransaction()) {
+        qCWarning(LC) << "Commit transaction error:" << sqliteDb()->errorMessage();
+
+        rollbackChanges();
+        return false;
+    }
 
     const bool changed = m_changed;
 
     m_inChanges = false;
     m_changed = false;
 
-    // A failed commit leaves the transaction opened: the next ones couldn't begin
-    if (!sqliteDb()->commitTransaction()) {
-        qCWarning(LC) << "Commit transaction error:" << sqliteDb()->errorMessage();
-
-        sqliteDb()->rollbackTransaction();
-        return;
-    }
+    m_listens.commitRemovedProcs();
 
     if (changed) {
         emit activityChanged();
     }
+
+    return true;
+}
+
+void ActivityManager::rollbackChanges()
+{
+    m_inChanges = false;
+    m_changed = false;
+
+    m_listens.rollbackRemovedProcs();
+
+    sqliteDb()->rollbackTransaction();
 }
 
 void ActivityManager::clearIdleSpeeds()
@@ -478,7 +609,10 @@ void ActivityManager::clear()
         return;
 
     DbQuery(sqliteDb()).sql("DELETE FROM flow;").executeOk();
+    DbQuery(sqliteDb()).sql("DELETE FROM listen;").executeOk();
     DbQuery(sqliteDb()).sql("DELETE FROM proc;").executeOk();
+
+    m_listens.clear();
 
     m_changed = true;
 

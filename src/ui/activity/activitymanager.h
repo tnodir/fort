@@ -4,16 +4,19 @@
 #include <QHash>
 #include <QList>
 #include <QObject>
+#include <QTimer>
 
 #include <sqlite/sqlite_types.h>
 #include <sqlite/sqlitedb.h>
 #include <sqlite/sqliteutilbase.h>
 
 #include <activity/activity_types.h>
+#include <activity/activitylistens.h>
 #include <util/classhelpers.h>
 #include <util/expiringhash.h>
 #include <util/ioc/iocservice.h>
 #include <util/net/processipkey.h>
+#include <util/net/tcplistener.h>
 
 class LogEntryConn;
 class LogEntryFlowClosed;
@@ -23,8 +26,9 @@ class LogEntryProcNew;
 class LogEntryProcStart;
 class LogEntryStatTraf;
 
-// The live processes and their allowed flows, for the Activity window: the master keeps them in
-// the DB (the `proc` and `flow` tables), a client opens it read-only
+// The live processes with their allowed flows and listening TCP sockets, for the Activity window:
+// the master keeps them in the DB (the `proc`, `flow` and `listen` tables), a client opens it
+// read-only
 class ActivityManager : public QObject, public IocService, public SqliteUtilBase
 {
     Q_OBJECT
@@ -47,8 +51,11 @@ public:
     void logStatTraf(const LogEntryStatTraf &entry);
     void logTime();
 
-    // The processed log buffer's changes
-    void commitChanges();
+    // The polled listening sockets: their changes are committed at once
+    void updateListens(const QList<TcpListener> &listeners);
+
+    // The processed log buffer's changes, false when lost by a failed commit
+    bool commitChanges();
 
     // The host name resolved after the flows' CONN
     void updateConnHost(const ProcessIpKey &key, const QString &name);
@@ -70,7 +77,11 @@ private:
     void restoreFlowHosts();
     bool setupDb();
 
+    void startListensPolling();
+    void pollListens();
+
     bool beginChanges();
+    void rollbackChanges();
     bool doneChange(SqliteStmt *stmt);
     bool doneChange(const char *sql, const QVariantList &vars);
 
@@ -81,7 +92,12 @@ private:
 
     void updateFlowsTraf(const LogEntryFlowTraf &entry);
 
-    void deleteById(const char *sql, quint64 id);
+    bool deleteById(const char *sql, quint64 id);
+
+    bool insertListens(const QList<ActivityListen> &newListens);
+    void insertListenProc(quint32 pid);
+    bool deleteListens(const QList<quint64> &listenIds);
+    void removeProcListens(quint32 pid);
 
     void updateFlowsHost(const ProcessIpKey &key, const QString &name);
 
@@ -97,7 +113,11 @@ private:
 
     SqliteDbPtr m_sqliteDb;
 
+    QTimer m_listensTimer;
+
     ExpiringHash<ProcessIpKey, bool> m_hostWaits; // the flows logged without the host name
+
+    ActivityListens m_listens;
 };
 
 #endif // ACTIVITYMANAGER_H

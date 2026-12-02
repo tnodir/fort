@@ -39,3 +39,15 @@ CREATE TABLE flow(
 );
 
 CREATE INDEX flow_pid_idx ON flow(pid);
+
+-- The listening TCP sockets by the polls of the system's table
+CREATE TABLE listen(
+  listen_id INTEGER PRIMARY KEY, -- of the master's own counter, not of the flows' one
+  pid INTEGER NOT NULL,
+  local_port INTEGER NOT NULL,
+  local_ip INTEGER,
+  local_ip6 BLOB,
+  listen_time INTEGER NOT NULL -- when found by a poll
+);
+
+CREATE INDEX listen_pid_idx ON listen(pid);

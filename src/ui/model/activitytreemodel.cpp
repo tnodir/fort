@@ -121,6 +121,10 @@ QString parentText(const ActivityProcRow &row)
 // the shown rows do
 QString hostNameOf(const ActivityFlowRow &f, bool cachedOnly = false)
 {
+    // A listening socket has no remote address
+    if (f.listen)
+        return {};
+
     return hostInfoCache()->remoteHostName(f, cachedOnly);
 }
 
@@ -139,18 +143,68 @@ QString remoteText(const ActivityFlowRow &f, bool cachedOnly = false)
     return NetFormatUtil::ipToAddressText(f.remoteIp, f.isIPv6);
 }
 
+// The remote host's name or address; the listening socket's local address
+QString flowAddressText(const ActivityFlowRow &f, bool cachedOnly = false)
+{
+    if (f.listen) {
+        return NetFormatUtil::ipToAddressText(f.localIp, f.isIPv6);
+    }
+
+    return remoteText(f, cachedOnly);
+}
+
+quint16 flowPort(const ActivityFlowRow &f)
+{
+    return f.listen ? f.localPort : f.remotePort;
+}
+
 QString flowNameOf(const ActivityFlowRow &f)
 {
-    const QString name = remoteText(f) + ':' + QString::number(f.remotePort);
+    const QString name = flowAddressText(f) + ':' + QString::number(flowPort(f));
     if (f.ipProto == IPPROTO_TCP)
         return name;
 
     return name + " (" + NetUtil::protocolName(f.ipProto) + ')';
 }
 
+// A listening socket has no reason
 QString reasonTextOf(const ActivityFlowRow &f)
 {
+    if (f.listen)
+        return {};
+
     return ConnListModel::reasonText(FortConnReason(f.reason));
+}
+
+QVariant reasonIconOf(const ActivityFlowRow &f)
+{
+    if (f.listen)
+        return {};
+
+    return IconCache::icon(ConnListModel::reasonIconPath(FortConnReason(f.reason)));
+}
+
+QString flowDirectionText(const ActivityFlowRow &f)
+{
+    if (f.listen) {
+        return ActivityTreeModel::tr("Listen");
+    }
+
+    return ConnListModel::directionText(f.inbound);
+}
+
+QString flowDirectionIconPath(const ActivityFlowRow &f)
+{
+    if (f.listen)
+        return ":/icons/bullet_green.png";
+
+    return ConnListModel::directionIconPath(f.inbound);
+}
+
+// The listening sockets follow the inbound flows
+int flowDirectionOrder(const ActivityFlowRow &f)
+{
+    return f.listen ? 2 : int(f.inbound);
 }
 
 QVariant flowDecoration(const ActivityFlowRow &f, int column)
@@ -158,11 +212,11 @@ QVariant flowDecoration(const ActivityFlowRow &f, int column)
     switch (ActivityColumn(column)) {
     case ActivityColumn::Program:
     case ActivityColumn::Direction:
-        return IconCache::icon(ConnListModel::directionIconPath(f.inbound));
+        return IconCache::icon(flowDirectionIconPath(f));
     case ActivityColumn::Country:
         return IconCache::icon(CountryRange::countryIconPath(f.country));
     case ActivityColumn::Reason:
-        return IconCache::icon(ConnListModel::reasonIconPath(FortConnReason(f.reason)));
+        return reasonIconOf(f);
     default:
         return {};
     }
@@ -190,6 +244,9 @@ Conn flowConnOf(const ActivityNode *node)
 
 QString flowReasonToolTip(const ActivityNode *node)
 {
+    if (flowRowOf(node).listen)
+        return {};
+
     // The inherited Program is compared with the process's path
     return ConnListModel::reasonDetailsText(flowConnOf(node));
 }
@@ -200,7 +257,7 @@ QVariant flowToolTip(const ActivityNode *node, int column)
     case ActivityColumn::Country:
         return ConnListModel::countryToolTip(flowRowOf(node).country);
     case ActivityColumn::Direction:
-        return ConnListModel::directionText(flowRowOf(node).inbound);
+        return flowDirectionText(flowRowOf(node));
     case ActivityColumn::Reason:
         return flowReasonToolTip(node);
     default:
@@ -260,7 +317,7 @@ int compareNodeIds(const ActivityNode *a, const ActivityNode *b)
     case ActivityNodeType::Proc:
         return CompareUtil::compareValues(procNodeOf(a).row.pid, procNodeOf(b).row.pid);
     case ActivityNodeType::Flow:
-        return CompareUtil::compareValues(flowRowOf(a).flowId, flowRowOf(b).flowId);
+        return CompareUtil::compareValues(flowRowOf(a).id, flowRowOf(b).id);
     default:
         return 0;
     }
@@ -362,11 +419,11 @@ const ActivityColumnFuncs columnFuncsList[] = {
                     },
             .flowCompare =
                     [](const ActivityFlowRow &a, const ActivityFlowRow &b) {
-                        const int res = compareTexts(remoteText(a, /*cachedOnly=*/true),
-                                remoteText(b, /*cachedOnly=*/true));
+                        const int res = compareTexts(flowAddressText(a, /*cachedOnly=*/true),
+                                flowAddressText(b, /*cachedOnly=*/true));
 
                         return (res != 0) ? res
-                                          : CompareUtil::compareValues(a.remotePort, b.remotePort);
+                                          : CompareUtil::compareValues(flowPort(a), flowPort(b));
                     },
     },
     // ProcessId
@@ -448,7 +505,8 @@ const ActivityColumnFuncs columnFuncsList[] = {
     {
             .flowCompare =
                     [](const ActivityFlowRow &a, const ActivityFlowRow &b) {
-                        return CompareUtil::compareValues(a.inbound, b.inbound);
+                        return CompareUtil::compareValues(
+                                flowDirectionOrder(a), flowDirectionOrder(b));
                     },
     },
     // Reason
@@ -635,6 +693,11 @@ bool ActivityTreeModel::isFlowIndex(const QModelIndex &index)
     return index.isValid() && nodeOf(index)->type == ActivityNodeType::Flow;
 }
 
+bool ActivityTreeModel::isConnIndex(const QModelIndex &index)
+{
+    return isFlowIndex(index) && !flowRowOf(nodeOf(index)).listen;
+}
+
 Conn ActivityTreeModel::flowConnAt(const QModelIndex &index)
 {
     return flowConnOf(nodeOf(index));
@@ -642,11 +705,11 @@ Conn ActivityTreeModel::flowConnAt(const QModelIndex &index)
 
 QString ActivityTreeModel::flowsAsFilter(const QModelIndexList &indexes)
 {
-    QModelIndexList flowIndexes;
-    std::copy_if(indexes.cbegin(), indexes.cend(), std::back_inserter(flowIndexes), isFlowIndex);
+    QModelIndexList connIndexes;
+    std::copy_if(indexes.cbegin(), indexes.cend(), std::back_inserter(connIndexes), isConnIndex);
 
     return FilterLineText::connsAddressesText(
-            flowIndexes.size(), [&](int index) { return flowConnAt(flowIndexes[index]); });
+            connIndexes.size(), [&](int index) { return flowConnAt(connIndexes[index]); });
 }
 
 QVariant ActivityTreeModel::headerData(int section, Qt::Orientation orientation, int role) const
@@ -1023,7 +1086,7 @@ void ActivityTreeModel::resetFromSnapshot(
 
     for (const auto &flow : snapshot.flows) {
         auto *node = newFlowNode(flow);
-        m_flows.insert(flow.flowId, node);
+        m_flows.insert(flow.key(), node);
         appendNode(m_procs.value(flow.pid), node);
     }
 
@@ -1131,7 +1194,7 @@ void ActivityTreeModel::updateTotals(ActivityGroupNode *node, const ActivityTota
 void ActivityTreeModel::syncFlows(const ActivitySnapshot &snapshot)
 {
     for (const auto &flow : snapshot.flows) {
-        if (auto *node = m_flows.value(flow.flowId)) {
+        if (auto *node = m_flows.value(flow.key())) {
             updateFlow(node, flow);
         } else {
             addFlow(flow);
@@ -1154,7 +1217,7 @@ void ActivityTreeModel::addFlow(const ActivityFlowRow &row)
 {
     auto *node = newFlowNode(row);
 
-    m_flows.insert(row.flowId, node);
+    m_flows.insert(row.key(), node);
 
     insertNode(m_procs.value(row.pid), node);
 }

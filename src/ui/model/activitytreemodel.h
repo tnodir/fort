@@ -122,10 +122,13 @@ public:
 
     static bool isFlowIndex(const QModelIndex &index);
 
+    // A flow's index, not a listening socket's
+    static bool isConnIndex(const QModelIndex &index);
+
     // The flow's connection with its process's path
     static Conn flowConnAt(const QModelIndex &index);
 
-    // The flows' lines in the indexes' order; the other rows are skipped
+    // The flows' lines in the indexes' order; the other rows and the listening sockets are skipped
     static QString flowsAsFilter(const QModelIndexList &indexes);
 
 public slots:
@@ -194,7 +197,7 @@ private:
 
     QHash<ActivityAppKey, ActivityAppNode *> m_apps;
     QHash<quint32, ActivityProcNode *> m_procs;
-    QHash<quint64, ActivityFlowNode *> m_flows;
+    QHash<ActivityFlowKey, ActivityFlowNode *> m_flows;
 };
 
 #endif // ACTIVITYTREEMODEL_H

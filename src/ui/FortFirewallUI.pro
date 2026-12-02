@@ -9,6 +9,7 @@ TARGET = FortFirewallUILib
 TEMPLATE = lib
 
 SOURCES += \
+    activity/activitylistens.cpp \
     activity/activitymanager.cpp \
     appinfo/appbasejob.cpp \
     appinfo/appiconjob.cpp \
@@ -382,6 +383,7 @@ SOURCES += \
     util/net/portrange.cpp \
     util/net/profilerange.cpp \
     util/net/protorange.cpp \
+    util/net/tcplistenertable.cpp \
     util/net/textrange.cpp \
     util/net/valuerange.cpp \
     util/net/valuerangeutil.cpp \
@@ -415,6 +417,7 @@ SOURCES += \
 
 HEADERS += \
     activity/activity_types.h \
+    activity/activitylistens.h \
     activity/activitymanager.h \
     appinfo/appbasejob.h \
     appinfo/appiconjob.h \
@@ -816,6 +819,8 @@ HEADERS += \
     util/net/processipkey.h \
     util/net/profilerange.h \
     util/net/protorange.h \
+    util/net/tcplistener.h \
+    util/net/tcplistenertable.h \
     util/net/textrange.h \
     util/net/valuerange.h \
     util/net/valuerangeutil.h \

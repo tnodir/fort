@@ -254,7 +254,7 @@ void ActivityWindow::setupFlowAction(
     connect(action, &QAction::triggered, this, [this, func] {
         const QModelIndex index = m_treeView->currentIndex();
 
-        if (ActivityTreeModel::isFlowIndex(index)) {
+        if (ActivityTreeModel::isConnIndex(index)) {
             func(ActivityTreeModel::flowConnAt(index));
         }
     });
@@ -304,11 +304,11 @@ void ActivityWindow::setupTreeActivityHeader()
 void ActivityWindow::setupTreeActivityChanged()
 {
     const auto refreshTreeActivityChanged = [&] {
-        const bool flowSelected = ActivityTreeModel::isFlowIndex(m_treeView->currentIndex());
+        const bool connSelected = ActivityTreeModel::isConnIndex(m_treeView->currentIndex());
 
-        m_actCopyAsFilter->setEnabled(flowSelected);
-        m_actLookupIp->setEnabled(flowSelected);
-        m_actFilterSim->setEnabled(flowSelected);
+        m_actCopyAsFilter->setEnabled(connSelected);
+        m_actLookupIp->setEnabled(connSelected);
+        m_actFilterSim->setEnabled(connSelected);
     };
 
     refreshTreeActivityChanged();
