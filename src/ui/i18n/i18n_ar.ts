@@ -63,6 +63,10 @@
         <translation>اسم المضيف</translation>
     </message>
     <message>
+        <source>Country</source>
+        <translation>الدولة</translation>
+    </message>
+    <message>
         <source>Direction</source>
         <translation>الاتجاه</translation>
     </message>
@@ -2216,6 +2220,10 @@ A program is enabled only if ANY of its exclusive groups is enabled, or, without
         <translation>عرض أيقونة الدُرج (بجانب الساعة)</translation>
     </message>
     <message>
+        <source>Show Disabled Icon</source>
+        <translation>إظهار أيقونة التعطيل</translation>
+    </message>
+    <message>
         <source>Animate Alert Icon</source>
         <translation>تفعيل الحركة في أيقونة الدُرج</translation>
     </message>
@@ -2230,6 +2238,14 @@ A program is enabled only if ANY of its exclusive groups is enabled, or, without
     <message>
         <source>Action:</source>
         <translation>الإجراء:</translation>
+    </message>
+    <message>
+        <source>Show My IP</source>
+        <translation>إظهار عنوان IP الخاص بي</translation>
+    </message>
+    <message>
+        <source>Request the public IP address from ip-api.com on showing the tray icon&apos;s popup</source>
+        <translation>طلب عنوان IP العام من ip-api.com عند إظهار النافذة المنبثقة لأيقونة الدُرج</translation>
     </message>
     <message>
         <source>Quit</source>
@@ -2645,6 +2661,13 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
     <message>
         <source>Menu</source>
         <translation>القائمة</translation>
+    </message>
+</context>
+<context>
+    <name>MyIpFetcher</name>
+    <message>
+        <source>Request failed</source>
+        <translation>فشل الطلب</translation>
     </message>
 </context>
 <context>
@@ -4760,6 +4783,49 @@ Packet loss: %2</source>
     <message>
         <source>Connections</source>
         <translation>الاتصالات</translation>
+    </message>
+</context>
+<context>
+    <name>TrayStatusWindow</name>
+    <message>
+        <source>Enabled</source>
+        <translation>مفعّل</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>معطّل</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>المرشّح</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>برنامج التشغيل</translation>
+    </message>
+    <message>
+        <source>Installed</source>
+        <translation>مثبّت</translation>
+    </message>
+    <message>
+        <source>Not Installed</source>
+        <translation>غير مثبّت</translation>
+    </message>
+    <message>
+        <source>Filter Mode</source>
+        <translation>نمط المرشّح</translation>
+    </message>
+    <message>
+        <source>Block Traffic</source>
+        <translation>حظر حركة المرور</translation>
+    </message>
+    <message>
+        <source>Snooze Alerts</source>
+        <translation>تأجيل التنبيهات</translation>
+    </message>
+    <message>
+        <source>My IP</source>
+        <translation>عنوان IP الخاص بي</translation>
     </message>
 </context>
 <context>

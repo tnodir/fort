@@ -63,6 +63,10 @@
         <translation>Nazwa hosta</translation>
     </message>
     <message>
+        <source>Country</source>
+        <translation>Kraj</translation>
+    </message>
+    <message>
         <source>Direction</source>
         <translation>Kierunek</translation>
     </message>
@@ -2216,6 +2220,10 @@ Program jest włączony tylko wtedy, gdy DOWOLNA z jego grup wyłącznych jest w
         <translation>Pokaż ikonę</translation>
     </message>
     <message>
+        <source>Show Disabled Icon</source>
+        <translation>Pokaż ikonę wyłączenia</translation>
+    </message>
+    <message>
         <source>Animate Alert Icon</source>
         <translation>Animowana ikona alertu</translation>
     </message>
@@ -2230,6 +2238,14 @@ Program jest włączony tylko wtedy, gdy DOWOLNA z jego grup wyłącznych jest w
     <message>
         <source>Action:</source>
         <translation>Działanie:</translation>
+    </message>
+    <message>
+        <source>Show My IP</source>
+        <translation>Pokaż mój adres IP</translation>
+    </message>
+    <message>
+        <source>Request the public IP address from ip-api.com on showing the tray icon&apos;s popup</source>
+        <translation>Pobieraj publiczny adres IP z ip-api.com przy wyświetlaniu okienka ikony w zasobniku systemowym</translation>
     </message>
     <message>
         <source>Quit</source>
@@ -2645,6 +2661,13 @@ Lub przenieś tu okno pozycją &quot;Zadokuj w Moim Forcie&quot; jego menu.</tra
     <message>
         <source>Menu</source>
         <translation>Menu</translation>
+    </message>
+</context>
+<context>
+    <name>MyIpFetcher</name>
+    <message>
+        <source>Request failed</source>
+        <translation>Żądanie nie powiodło się</translation>
     </message>
 </context>
 <context>
@@ -4760,6 +4783,49 @@ Utrata pakietów: %2</translation>
     <message>
         <source>Connections</source>
         <translation>Połączenia</translation>
+    </message>
+</context>
+<context>
+    <name>TrayStatusWindow</name>
+    <message>
+        <source>Enabled</source>
+        <translation>Włączone</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>Wyłączone</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Filtr</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Sterownik</translation>
+    </message>
+    <message>
+        <source>Installed</source>
+        <translation>Zainstalowany</translation>
+    </message>
+    <message>
+        <source>Not Installed</source>
+        <translation>Niezainstalowany</translation>
+    </message>
+    <message>
+        <source>Filter Mode</source>
+        <translation>Tryb filtrowania</translation>
+    </message>
+    <message>
+        <source>Block Traffic</source>
+        <translation>Blokuj ruch</translation>
+    </message>
+    <message>
+        <source>Snooze Alerts</source>
+        <translation>Drzemka alertów</translation>
+    </message>
+    <message>
+        <source>My IP</source>
+        <translation>Mój adres IP</translation>
     </message>
 </context>
 <context>

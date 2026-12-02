@@ -63,6 +63,10 @@
         <translation>Ime gostitelja</translation>
     </message>
     <message>
+        <source>Country</source>
+        <translation>Država</translation>
+    </message>
+    <message>
         <source>Direction</source>
         <translation>Smer</translation>
     </message>
@@ -2216,6 +2220,10 @@ Program je omogočen samo, če je omogočena KATERAKOLI od njegovih ekskluzivnih
         <translation>Prikaži ikono</translation>
     </message>
     <message>
+        <source>Show Disabled Icon</source>
+        <translation>Prikaži ikono onemogočenja</translation>
+    </message>
+    <message>
         <source>Animate Alert Icon</source>
         <translation>Ikona animirane ure</translation>
     </message>
@@ -2230,6 +2238,14 @@ Program je omogočen samo, če je omogočena KATERAKOLI od njegovih ekskluzivnih
     <message>
         <source>Action:</source>
         <translation>Akcija:</translation>
+    </message>
+    <message>
+        <source>Show My IP</source>
+        <translation>Prikaži moj IP</translation>
+    </message>
+    <message>
+        <source>Request the public IP address from ip-api.com on showing the tray icon&apos;s popup</source>
+        <translation>Ob prikazu pojavnega okna ikone v sistemski vrstici zahtevaj javni naslov IP od ip-api.com</translation>
     </message>
     <message>
         <source>Quit</source>
@@ -2645,6 +2661,13 @@ Ali premaknite okno sem z elementom &quot;Zasidraj v Mojo trdnjavo&quot; njegove
     <message>
         <source>Menu</source>
         <translation>Meni</translation>
+    </message>
+</context>
+<context>
+    <name>MyIpFetcher</name>
+    <message>
+        <source>Request failed</source>
+        <translation>Zahteva ni uspela</translation>
     </message>
 </context>
 <context>
@@ -4760,6 +4783,49 @@ Izguba paketov: %2</translation>
     <message>
         <source>Connections</source>
         <translation>Povezave</translation>
+    </message>
+</context>
+<context>
+    <name>TrayStatusWindow</name>
+    <message>
+        <source>Enabled</source>
+        <translation>Omogočeno</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>Onemogočeno</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Filter</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Gonilnik</translation>
+    </message>
+    <message>
+        <source>Installed</source>
+        <translation>Nameščen</translation>
+    </message>
+    <message>
+        <source>Not Installed</source>
+        <translation>Ni nameščen</translation>
+    </message>
+    <message>
+        <source>Filter Mode</source>
+        <translation>Način filtra</translation>
+    </message>
+    <message>
+        <source>Block Traffic</source>
+        <translation>Blokiraj promet</translation>
+    </message>
+    <message>
+        <source>Snooze Alerts</source>
+        <translation>Dremež opozoril</translation>
+    </message>
+    <message>
+        <source>My IP</source>
+        <translation>Moj IP</translation>
     </message>
 </context>
 <context>

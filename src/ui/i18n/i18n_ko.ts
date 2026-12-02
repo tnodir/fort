@@ -63,6 +63,10 @@
         <translation>호스트 이름</translation>
     </message>
     <message>
+        <source>Country</source>
+        <translation>국가</translation>
+    </message>
+    <message>
         <source>Direction</source>
         <translation>방향</translation>
     </message>
@@ -2216,6 +2220,10 @@ A program is enabled only if ANY of its exclusive groups is enabled, or, without
         <translation>아이콘 표시</translation>
     </message>
     <message>
+        <source>Show Disabled Icon</source>
+        <translation>비활성화 아이콘 표시</translation>
+    </message>
+    <message>
         <source>Animate Alert Icon</source>
         <translation>애니메이션 알림 아이콘</translation>
     </message>
@@ -2230,6 +2238,14 @@ A program is enabled only if ANY of its exclusive groups is enabled, or, without
     <message>
         <source>Action:</source>
         <translation>처리:</translation>
+    </message>
+    <message>
+        <source>Show My IP</source>
+        <translation>내 IP 표시</translation>
+    </message>
+    <message>
+        <source>Request the public IP address from ip-api.com on showing the tray icon&apos;s popup</source>
+        <translation>트레이 아이콘의 팝업을 표시할 때 ip-api.com에서 공용 IP 주소를 요청</translation>
     </message>
     <message>
         <source>Quit</source>
@@ -2645,6 +2661,13 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
     <message>
         <source>Menu</source>
         <translation>메뉴</translation>
+    </message>
+</context>
+<context>
+    <name>MyIpFetcher</name>
+    <message>
+        <source>Request failed</source>
+        <translation>요청 실패</translation>
     </message>
 </context>
 <context>
@@ -4760,6 +4783,49 @@ Packet loss: %2</source>
     <message>
         <source>Connections</source>
         <translation>연결</translation>
+    </message>
+</context>
+<context>
+    <name>TrayStatusWindow</name>
+    <message>
+        <source>Enabled</source>
+        <translation>활성화됨</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>비활성화됨</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>필터링</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>드라이버</translation>
+    </message>
+    <message>
+        <source>Installed</source>
+        <translation>설치됨</translation>
+    </message>
+    <message>
+        <source>Not Installed</source>
+        <translation>설치 안됨</translation>
+    </message>
+    <message>
+        <source>Filter Mode</source>
+        <translation>필터 모드</translation>
+    </message>
+    <message>
+        <source>Block Traffic</source>
+        <translation>트래픽 차단</translation>
+    </message>
+    <message>
+        <source>Snooze Alerts</source>
+        <translation>스누즈 알림</translation>
+    </message>
+    <message>
+        <source>My IP</source>
+        <translation>내 IP</translation>
     </message>
 </context>
 <context>

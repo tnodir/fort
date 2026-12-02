@@ -63,6 +63,10 @@
         <translation>主机名称</translation>
     </message>
     <message>
+        <source>Country</source>
+        <translation>国家</translation>
+    </message>
+    <message>
         <source>Direction</source>
         <translation>排序顺序</translation>
     </message>
@@ -2216,6 +2220,10 @@ A program is enabled only if ANY of its exclusive groups is enabled, or, without
         <translation>显示图标</translation>
     </message>
     <message>
+        <source>Show Disabled Icon</source>
+        <translation>显示禁用图标</translation>
+    </message>
+    <message>
         <source>Animate Alert Icon</source>
         <translation>动画提示图标</translation>
     </message>
@@ -2230,6 +2238,14 @@ A program is enabled only if ANY of its exclusive groups is enabled, or, without
     <message>
         <source>Action:</source>
         <translation>操作：</translation>
+    </message>
+    <message>
+        <source>Show My IP</source>
+        <translation>显示我的 IP</translation>
+    </message>
+    <message>
+        <source>Request the public IP address from ip-api.com on showing the tray icon&apos;s popup</source>
+        <translation>显示托盘图标弹窗时从 ip-api.com 请求公网 IP 地址</translation>
     </message>
     <message>
         <source>Quit</source>
@@ -2645,6 +2661,13 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
     <message>
         <source>Menu</source>
         <translation>菜单</translation>
+    </message>
+</context>
+<context>
+    <name>MyIpFetcher</name>
+    <message>
+        <source>Request failed</source>
+        <translation>请求失败</translation>
     </message>
 </context>
 <context>
@@ -4760,6 +4783,49 @@ Packet loss: %2</source>
     <message>
         <source>Connections</source>
         <translation>连接</translation>
+    </message>
+</context>
+<context>
+    <name>TrayStatusWindow</name>
+    <message>
+        <source>Enabled</source>
+        <translation>已启用</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>已禁用</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>过滤器</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>驱动</translation>
+    </message>
+    <message>
+        <source>Installed</source>
+        <translation>已安装</translation>
+    </message>
+    <message>
+        <source>Not Installed</source>
+        <translation>未安装</translation>
+    </message>
+    <message>
+        <source>Filter Mode</source>
+        <translation>过滤模式</translation>
+    </message>
+    <message>
+        <source>Block Traffic</source>
+        <translation>阻止流量</translation>
+    </message>
+    <message>
+        <source>Snooze Alerts</source>
+        <translation>稍后提醒</translation>
+    </message>
+    <message>
+        <source>My IP</source>
+        <translation>我的 IP</translation>
     </message>
 </context>
 <context>

@@ -63,6 +63,10 @@
         <translation></translation>
     </message>
     <message>
+        <source>Country</source>
+        <translation></translation>
+    </message>
+    <message>
         <source>Direction</source>
         <translation></translation>
     </message>
@@ -2213,6 +2217,10 @@ A program is enabled only if ANY of its exclusive groups is enabled, or, without
         <translation></translation>
     </message>
     <message>
+        <source>Show Disabled Icon</source>
+        <translation></translation>
+    </message>
+    <message>
         <source>Animate Alert Icon</source>
         <translation></translation>
     </message>
@@ -2226,6 +2234,14 @@ A program is enabled only if ANY of its exclusive groups is enabled, or, without
     </message>
     <message>
         <source>Action:</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Show My IP</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Request the public IP address from ip-api.com on showing the tray icon&apos;s popup</source>
         <translation></translation>
     </message>
     <message>
@@ -2640,6 +2656,13 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
     <name>MenuButton</name>
     <message>
         <source>Menu</source>
+        <translation></translation>
+    </message>
+</context>
+<context>
+    <name>MyIpFetcher</name>
+    <message>
+        <source>Request failed</source>
         <translation></translation>
     </message>
 </context>
@@ -4746,6 +4769,49 @@ Packet loss: %2</source>
     </message>
     <message>
         <source>Connections</source>
+        <translation></translation>
+    </message>
+</context>
+<context>
+    <name>TrayStatusWindow</name>
+    <message>
+        <source>Enabled</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Installed</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Not Installed</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Filter Mode</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Block Traffic</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Snooze Alerts</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>My IP</source>
         <translation></translation>
     </message>
 </context>

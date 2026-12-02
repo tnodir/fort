@@ -63,6 +63,10 @@
         <translation>Nom d&apos;hôte</translation>
     </message>
     <message>
+        <source>Country</source>
+        <translation>Pays</translation>
+    </message>
+    <message>
         <source>Direction</source>
         <translation>Direction</translation>
     </message>
@@ -2216,6 +2220,10 @@ Un programme n&apos;est activé que si l&apos;un de ses groupes exclusifs est ac
         <translation>Afficher l&apos;icône</translation>
     </message>
     <message>
+        <source>Show Disabled Icon</source>
+        <translation>Afficher l&apos;icône désactivée</translation>
+    </message>
+    <message>
         <source>Animate Alert Icon</source>
         <translation>Icône d&apos;alerte animée</translation>
     </message>
@@ -2230,6 +2238,14 @@ Un programme n&apos;est activé que si l&apos;un de ses groupes exclusifs est ac
     <message>
         <source>Action:</source>
         <translation>Action :</translation>
+    </message>
+    <message>
+        <source>Show My IP</source>
+        <translation>Afficher mon IP</translation>
+    </message>
+    <message>
+        <source>Request the public IP address from ip-api.com on showing the tray icon&apos;s popup</source>
+        <translation>Demander l&apos;adresse IP publique à ip-api.com lors de l&apos;affichage de la fenêtre contextuelle de l&apos;icône de la zone de notification</translation>
     </message>
     <message>
         <source>Quit</source>
@@ -2645,6 +2661,13 @@ Ou déplacez une fenêtre ici avec l&apos;élément &quot;Ancrer dans Mon Fort&q
     <message>
         <source>Menu</source>
         <translation>Menu</translation>
+    </message>
+</context>
+<context>
+    <name>MyIpFetcher</name>
+    <message>
+        <source>Request failed</source>
+        <translation>Échec de la requête</translation>
     </message>
 </context>
 <context>
@@ -4760,6 +4783,49 @@ Perte de paquets : %2</translation>
     <message>
         <source>Connections</source>
         <translation>Connexions</translation>
+    </message>
+</context>
+<context>
+    <name>TrayStatusWindow</name>
+    <message>
+        <source>Enabled</source>
+        <translation>Activé</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>Désactivé</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Filtre</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Pilote</translation>
+    </message>
+    <message>
+        <source>Installed</source>
+        <translation>Installé</translation>
+    </message>
+    <message>
+        <source>Not Installed</source>
+        <translation>Non installé</translation>
+    </message>
+    <message>
+        <source>Filter Mode</source>
+        <translation>Mode de filtrage</translation>
+    </message>
+    <message>
+        <source>Block Traffic</source>
+        <translation>Bloquer le trafic</translation>
+    </message>
+    <message>
+        <source>Snooze Alerts</source>
+        <translation>Alertes de répétition</translation>
+    </message>
+    <message>
+        <source>My IP</source>
+        <translation>Mon IP</translation>
     </message>
 </context>
 <context>

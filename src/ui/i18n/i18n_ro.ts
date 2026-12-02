@@ -63,6 +63,10 @@
         <translation>Nume gazdă</translation>
     </message>
     <message>
+        <source>Country</source>
+        <translation>Țară</translation>
+    </message>
+    <message>
         <source>Direction</source>
         <translation>Direcție</translation>
     </message>
@@ -2216,6 +2220,10 @@ Un program este activat doar dacă ORICARE dintre grupurile sale exclusive este 
         <translation>Afișează pictograma</translation>
     </message>
     <message>
+        <source>Show Disabled Icon</source>
+        <translation>Afișează pictograma de dezactivare</translation>
+    </message>
+    <message>
         <source>Animate Alert Icon</source>
         <translation>Animează pictograma de alertă</translation>
     </message>
@@ -2230,6 +2238,14 @@ Un program este activat doar dacă ORICARE dintre grupurile sale exclusive este 
     <message>
         <source>Action:</source>
         <translation>Acțiune:</translation>
+    </message>
+    <message>
+        <source>Show My IP</source>
+        <translation>Afișează IP-ul meu</translation>
+    </message>
+    <message>
+        <source>Request the public IP address from ip-api.com on showing the tray icon&apos;s popup</source>
+        <translation>Solicită adresa IP publică de la ip-api.com la afișarea ferestrei pop-up a pictogramei din bara de sistem</translation>
     </message>
     <message>
         <source>Quit</source>
@@ -2645,6 +2661,13 @@ Sau mutați aici o fereastră cu elementul &quot;Andochează în Fortul meu&quot
     <message>
         <source>Menu</source>
         <translation>Meniu</translation>
+    </message>
+</context>
+<context>
+    <name>MyIpFetcher</name>
+    <message>
+        <source>Request failed</source>
+        <translation>Cererea a eșuat</translation>
     </message>
 </context>
 <context>
@@ -4760,6 +4783,49 @@ Pierdere de pachete: %2</translation>
     <message>
         <source>Connections</source>
         <translation>Conexiuni</translation>
+    </message>
+</context>
+<context>
+    <name>TrayStatusWindow</name>
+    <message>
+        <source>Enabled</source>
+        <translation>Activat</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>Dezactivat</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Filtru</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Driver</translation>
+    </message>
+    <message>
+        <source>Installed</source>
+        <translation>Instalat</translation>
+    </message>
+    <message>
+        <source>Not Installed</source>
+        <translation>Neinstalat</translation>
+    </message>
+    <message>
+        <source>Filter Mode</source>
+        <translation>Mod de filtrare</translation>
+    </message>
+    <message>
+        <source>Block Traffic</source>
+        <translation>Blocare trafic</translation>
+    </message>
+    <message>
+        <source>Snooze Alerts</source>
+        <translation>Amână alertele</translation>
+    </message>
+    <message>
+        <source>My IP</source>
+        <translation>IP-ul meu</translation>
     </message>
 </context>
 <context>

@@ -63,6 +63,10 @@
         <translation>Имя хоста</translation>
     </message>
     <message>
+        <source>Country</source>
+        <translation>Страна</translation>
+    </message>
+    <message>
         <source>Direction</source>
         <translation>Направление</translation>
     </message>
@@ -2216,6 +2220,10 @@ A program is enabled only if ANY of its exclusive groups is enabled, or, without
         <translation>Показать значок</translation>
     </message>
     <message>
+        <source>Show Disabled Icon</source>
+        <translation>Показать значок отключения</translation>
+    </message>
+    <message>
         <source>Animate Alert Icon</source>
         <translation>Анимировать значок оповещения</translation>
     </message>
@@ -2230,6 +2238,14 @@ A program is enabled only if ANY of its exclusive groups is enabled, or, without
     <message>
         <source>Action:</source>
         <translation>Действие:</translation>
+    </message>
+    <message>
+        <source>Show My IP</source>
+        <translation>Показать мой IP</translation>
+    </message>
+    <message>
+        <source>Request the public IP address from ip-api.com on showing the tray icon&apos;s popup</source>
+        <translation>Запрашивать публичный IP-адрес у ip-api.com при показе всплывающего окна значка в трее</translation>
     </message>
     <message>
         <source>Quit</source>
@@ -2645,6 +2661,13 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
     <message>
         <source>Menu</source>
         <translation>Меню</translation>
+    </message>
+</context>
+<context>
+    <name>MyIpFetcher</name>
+    <message>
+        <source>Request failed</source>
+        <translation>Ошибка запроса</translation>
     </message>
 </context>
 <context>
@@ -4760,6 +4783,49 @@ Packet loss: %2</source>
     <message>
         <source>Connections</source>
         <translation>Соединения</translation>
+    </message>
+</context>
+<context>
+    <name>TrayStatusWindow</name>
+    <message>
+        <source>Enabled</source>
+        <translation>Включено</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>Отключено</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Фильтр</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Драйвер</translation>
+    </message>
+    <message>
+        <source>Installed</source>
+        <translation>Установлен</translation>
+    </message>
+    <message>
+        <source>Not Installed</source>
+        <translation>Не установлен</translation>
+    </message>
+    <message>
+        <source>Filter Mode</source>
+        <translation>Режим фильтра</translation>
+    </message>
+    <message>
+        <source>Block Traffic</source>
+        <translation>Блокировка трафика</translation>
+    </message>
+    <message>
+        <source>Snooze Alerts</source>
+        <translation>Отложить оповещения</translation>
+    </message>
+    <message>
+        <source>My IP</source>
+        <translation>Мой IP</translation>
     </message>
 </context>
 <context>

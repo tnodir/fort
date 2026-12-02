@@ -63,6 +63,10 @@
         <translation>Nombre de host</translation>
     </message>
     <message>
+        <source>Country</source>
+        <translation>País</translation>
+    </message>
+    <message>
         <source>Direction</source>
         <translation>Dirección</translation>
     </message>
@@ -2216,6 +2220,10 @@ Un programa está activado solo si CUALQUIERA de sus grupos exclusivos está act
         <translation>Mostrar icono</translation>
     </message>
     <message>
+        <source>Show Disabled Icon</source>
+        <translation>Mostrar icono de desactivado</translation>
+    </message>
+    <message>
         <source>Animate Alert Icon</source>
         <translation>Animar icono de alerta</translation>
     </message>
@@ -2230,6 +2238,14 @@ Un programa está activado solo si CUALQUIERA de sus grupos exclusivos está act
     <message>
         <source>Action:</source>
         <translation>Acción:</translation>
+    </message>
+    <message>
+        <source>Show My IP</source>
+        <translation>Mostrar mi IP</translation>
+    </message>
+    <message>
+        <source>Request the public IP address from ip-api.com on showing the tray icon&apos;s popup</source>
+        <translation>Solicitar la dirección IP pública a ip-api.com al mostrar la ventana emergente del icono de la bandeja</translation>
     </message>
     <message>
         <source>Quit</source>
@@ -2645,6 +2661,13 @@ O mueva aquí una ventana con el elemento &quot;Acoplar a My Fort&quot; de su me
     <message>
         <source>Menu</source>
         <translation>Menú</translation>
+    </message>
+</context>
+<context>
+    <name>MyIpFetcher</name>
+    <message>
+        <source>Request failed</source>
+        <translation>Error en la solicitud</translation>
     </message>
 </context>
 <context>
@@ -4763,6 +4786,49 @@ Paquetes perdidos: %2</translation>
     <message>
         <source>Connections</source>
         <translation>Conexiones</translation>
+    </message>
+</context>
+<context>
+    <name>TrayStatusWindow</name>
+    <message>
+        <source>Enabled</source>
+        <translation>Activado</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>Desactivado</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Filtro</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Controlador</translation>
+    </message>
+    <message>
+        <source>Installed</source>
+        <translation>Instalado</translation>
+    </message>
+    <message>
+        <source>Not Installed</source>
+        <translation>No instalado</translation>
+    </message>
+    <message>
+        <source>Filter Mode</source>
+        <translation>Modo de filtrado</translation>
+    </message>
+    <message>
+        <source>Block Traffic</source>
+        <translation>Bloquear tráfico</translation>
+    </message>
+    <message>
+        <source>Snooze Alerts</source>
+        <translation>Posponer alertas</translation>
+    </message>
+    <message>
+        <source>My IP</source>
+        <translation>Mi IP</translation>
     </message>
 </context>
 <context>

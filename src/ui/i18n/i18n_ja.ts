@@ -63,6 +63,10 @@
         <translation>ホスト名</translation>
     </message>
     <message>
+        <source>Country</source>
+        <translation>国</translation>
+    </message>
+    <message>
         <source>Direction</source>
         <translation>方向</translation>
     </message>
@@ -2216,6 +2220,10 @@ A program is enabled only if ANY of its exclusive groups is enabled, or, without
         <translation>アイコンを表示</translation>
     </message>
     <message>
+        <source>Show Disabled Icon</source>
+        <translation>無効アイコンを表示</translation>
+    </message>
+    <message>
         <source>Animate Alert Icon</source>
         <translation>アニメーション警告アイコン</translation>
     </message>
@@ -2230,6 +2238,14 @@ A program is enabled only if ANY of its exclusive groups is enabled, or, without
     <message>
         <source>Action:</source>
         <translation>操作 :</translation>
+    </message>
+    <message>
+        <source>Show My IP</source>
+        <translation>自分の IP を表示</translation>
+    </message>
+    <message>
+        <source>Request the public IP address from ip-api.com on showing the tray icon&apos;s popup</source>
+        <translation>トレイ アイコンのポップアップ表示時に ip-api.com からパブリック IP アドレスを要求する</translation>
     </message>
     <message>
         <source>Quit</source>
@@ -2645,6 +2661,13 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
     <message>
         <source>Menu</source>
         <translation>メニュー</translation>
+    </message>
+</context>
+<context>
+    <name>MyIpFetcher</name>
+    <message>
+        <source>Request failed</source>
+        <translation>要求に失敗しました</translation>
     </message>
 </context>
 <context>
@@ -4760,6 +4783,49 @@ Packet loss: %2</source>
     <message>
         <source>Connections</source>
         <translation>接続</translation>
+    </message>
+</context>
+<context>
+    <name>TrayStatusWindow</name>
+    <message>
+        <source>Enabled</source>
+        <translation>有効</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>無効</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>フィルター</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>ドライバー</translation>
+    </message>
+    <message>
+        <source>Installed</source>
+        <translation>インストール済み</translation>
+    </message>
+    <message>
+        <source>Not Installed</source>
+        <translation>インストールされていません</translation>
+    </message>
+    <message>
+        <source>Filter Mode</source>
+        <translation>フィルターモード</translation>
+    </message>
+    <message>
+        <source>Block Traffic</source>
+        <translation>トラフィックのブロック</translation>
+    </message>
+    <message>
+        <source>Snooze Alerts</source>
+        <translation>スヌーズ通知</translation>
+    </message>
+    <message>
+        <source>My IP</source>
+        <translation>自分の IP</translation>
     </message>
 </context>
 <context>

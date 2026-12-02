@@ -63,6 +63,10 @@
         <translation>Tên máy</translation>
     </message>
     <message>
+        <source>Country</source>
+        <translation>Quốc gia</translation>
+    </message>
+    <message>
         <source>Direction</source>
         <translation>Hướng</translation>
     </message>
@@ -2216,6 +2220,10 @@ Một chương trình chỉ được bật nếu BẤT KỲ nhóm độc quyền
         <translation>Hiển thị biểu tượng</translation>
     </message>
     <message>
+        <source>Show Disabled Icon</source>
+        <translation>Hiển thị biểu tượng đã tắt</translation>
+    </message>
+    <message>
         <source>Animate Alert Icon</source>
         <translation>Hiệu ứng động cho biểu tượng cảnh báo</translation>
     </message>
@@ -2230,6 +2238,14 @@ Một chương trình chỉ được bật nếu BẤT KỲ nhóm độc quyền
     <message>
         <source>Action:</source>
         <translation>Hành động:</translation>
+    </message>
+    <message>
+        <source>Show My IP</source>
+        <translation>Hiển thị IP của tôi</translation>
+    </message>
+    <message>
+        <source>Request the public IP address from ip-api.com on showing the tray icon&apos;s popup</source>
+        <translation>Yêu cầu địa chỉ IP công khai từ ip-api.com khi hiển thị cửa sổ bật lên của biểu tượng khay</translation>
     </message>
     <message>
         <source>Quit</source>
@@ -2645,6 +2661,13 @@ Hoặc chuyển một cửa sổ vào đây bằng mục &quot;Gắn vào Fort c
     <message>
         <source>Menu</source>
         <translation>Menu</translation>
+    </message>
+</context>
+<context>
+    <name>MyIpFetcher</name>
+    <message>
+        <source>Request failed</source>
+        <translation>Yêu cầu thất bại</translation>
     </message>
 </context>
 <context>
@@ -4760,6 +4783,49 @@ Mất gói tin: %2</translation>
     <message>
         <source>Connections</source>
         <translation>Kết nối</translation>
+    </message>
+</context>
+<context>
+    <name>TrayStatusWindow</name>
+    <message>
+        <source>Enabled</source>
+        <translation>Đã bật</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>Đã tắt</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Bộ lọc</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Trình điều khiển</translation>
+    </message>
+    <message>
+        <source>Installed</source>
+        <translation>Đã cài đặt</translation>
+    </message>
+    <message>
+        <source>Not Installed</source>
+        <translation>Chưa cài đặt</translation>
+    </message>
+    <message>
+        <source>Filter Mode</source>
+        <translation>Chế độ lọc</translation>
+    </message>
+    <message>
+        <source>Block Traffic</source>
+        <translation>Chặn lưu lượng</translation>
+    </message>
+    <message>
+        <source>Snooze Alerts</source>
+        <translation>Tạm hoãn cảnh báo</translation>
+    </message>
+    <message>
+        <source>My IP</source>
+        <translation>IP của tôi</translation>
     </message>
 </context>
 <context>

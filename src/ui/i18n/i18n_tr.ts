@@ -63,6 +63,10 @@
         <translation>Sunucu Adı</translation>
     </message>
     <message>
+        <source>Country</source>
+        <translation>Ülke</translation>
+    </message>
+    <message>
         <source>Direction</source>
         <translation>Yön</translation>
     </message>
@@ -2216,6 +2220,10 @@ Bir program yalnızca özel gruplarından HERHANGİ BİRİ etkinse veya özel gr
         <translation>Simgeyi Göster</translation>
     </message>
     <message>
+        <source>Show Disabled Icon</source>
+        <translation>Devre Dışı Simgesini Göster</translation>
+    </message>
+    <message>
         <source>Animate Alert Icon</source>
         <translation>Uyarı Simgesini Canlandır</translation>
     </message>
@@ -2230,6 +2238,14 @@ Bir program yalnızca özel gruplarından HERHANGİ BİRİ etkinse veya özel gr
     <message>
         <source>Action:</source>
         <translation>Eylem:</translation>
+    </message>
+    <message>
+        <source>Show My IP</source>
+        <translation>IP Adresimi Göster</translation>
+    </message>
+    <message>
+        <source>Request the public IP address from ip-api.com on showing the tray icon&apos;s popup</source>
+        <translation>Tepsi simgesinin açılır penceresi gösterilirken genel IP adresini ip-api.com adresinden iste</translation>
     </message>
     <message>
         <source>Quit</source>
@@ -2645,6 +2661,13 @@ Veya bir pencereyi menüsündeki &quot;Fort&apos;a Yerleştir&quot; öğesiyle b
     <message>
         <source>Menu</source>
         <translation>Menü</translation>
+    </message>
+</context>
+<context>
+    <name>MyIpFetcher</name>
+    <message>
+        <source>Request failed</source>
+        <translation>İstek başarısız oldu</translation>
     </message>
 </context>
 <context>
@@ -4759,6 +4782,49 @@ Paket kaybı: %2</translation>
     <message>
         <source>Connections</source>
         <translation>Bağlantılar</translation>
+    </message>
+</context>
+<context>
+    <name>TrayStatusWindow</name>
+    <message>
+        <source>Enabled</source>
+        <translation>Etkin</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>Devre Dışı</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Filtreleme</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Sürücü</translation>
+    </message>
+    <message>
+        <source>Installed</source>
+        <translation>Yüklü</translation>
+    </message>
+    <message>
+        <source>Not Installed</source>
+        <translation>Yüklü Değil</translation>
+    </message>
+    <message>
+        <source>Filter Mode</source>
+        <translation>Filtreleme Modu</translation>
+    </message>
+    <message>
+        <source>Block Traffic</source>
+        <translation>Trafiği Engelle</translation>
+    </message>
+    <message>
+        <source>Snooze Alerts</source>
+        <translation>Uyarıları Ertele</translation>
+    </message>
+    <message>
+        <source>My IP</source>
+        <translation>IP Adresim</translation>
     </message>
 </context>
 <context>

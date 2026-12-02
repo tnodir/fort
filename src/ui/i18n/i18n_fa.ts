@@ -63,6 +63,10 @@
         <translation>نام میزبان</translation>
     </message>
     <message>
+        <source>Country</source>
+        <translation>کشور</translation>
+    </message>
+    <message>
         <source>Direction</source>
         <translation>جهت</translation>
     </message>
@@ -2216,6 +2220,10 @@ A program is enabled only if ANY of its exclusive groups is enabled, or, without
         <translation>نمایش آیکون</translation>
     </message>
     <message>
+        <source>Show Disabled Icon</source>
+        <translation>نمایش آیکون غیرفعال</translation>
+    </message>
+    <message>
         <source>Animate Alert Icon</source>
         <translation>متحرک‌سازی آیکون هشدار</translation>
     </message>
@@ -2230,6 +2238,14 @@ A program is enabled only if ANY of its exclusive groups is enabled, or, without
     <message>
         <source>Action:</source>
         <translation>اقدام:</translation>
+    </message>
+    <message>
+        <source>Show My IP</source>
+        <translation>نمایش IP من</translation>
+    </message>
+    <message>
+        <source>Request the public IP address from ip-api.com on showing the tray icon&apos;s popup</source>
+        <translation>درخواست آدرس IP عمومی از ip-api.com هنگام نمایش پنجره بازشوی آیکون سینی سیستم</translation>
     </message>
     <message>
         <source>Quit</source>
@@ -2645,6 +2661,13 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
     <message>
         <source>Menu</source>
         <translation>منو</translation>
+    </message>
+</context>
+<context>
+    <name>MyIpFetcher</name>
+    <message>
+        <source>Request failed</source>
+        <translation>درخواست ناموفق بود</translation>
     </message>
 </context>
 <context>
@@ -4760,6 +4783,49 @@ Packet loss: %2</source>
     <message>
         <source>Connections</source>
         <translation>اتصال‌ها</translation>
+    </message>
+</context>
+<context>
+    <name>TrayStatusWindow</name>
+    <message>
+        <source>Enabled</source>
+        <translation>فعال</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>غیرفعال</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>فیلتر</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>درایور</translation>
+    </message>
+    <message>
+        <source>Installed</source>
+        <translation>نصب شده</translation>
+    </message>
+    <message>
+        <source>Not Installed</source>
+        <translation>نصب نشده</translation>
+    </message>
+    <message>
+        <source>Filter Mode</source>
+        <translation>حالت فیلتر</translation>
+    </message>
+    <message>
+        <source>Block Traffic</source>
+        <translation>مسدودسازی ترافیک</translation>
+    </message>
+    <message>
+        <source>Snooze Alerts</source>
+        <translation>تعویق هشدارها</translation>
+    </message>
+    <message>
+        <source>My IP</source>
+        <translation>IP من</translation>
     </message>
 </context>
 <context>
