@@ -293,6 +293,7 @@ void FilterEditDialog::setupUi()
 
     // Size
     this->setMinimumWidth(450);
+    this->resize(500, 600);
     new DialogSizeKeeper(this, IniUser::filterEditDialogGroup());
 }
 
@@ -308,7 +309,7 @@ QLayout *FilterEditDialog::setupMainLayout()
     auto buttonsLayout = setupButtons();
 
     auto layout = new QVBoxLayout();
-    layout->addLayout(formLayout, 1);
+    layout->addLayout(ControlUtil::createScrollLayout(formLayout), 1);
     layout->addWidget(m_gbText);
     layout->addLayout(buttonsLayout);
 
