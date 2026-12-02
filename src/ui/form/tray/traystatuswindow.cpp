@@ -14,6 +14,8 @@
 #include <user/iniuser.h>
 #include <util/guiutil.h>
 #include <util/iconcache.h>
+#include <util/net/countryrange.h>
+#include <util/net/myipfetcher.h>
 #include <util/notifyicon.h>
 
 #include "trayicon.h"
@@ -37,6 +39,25 @@ bool isPopupOpenedAtOnce()
 QString enabledText(bool enabled)
 {
     return enabled ? TrayStatusWindow::tr("Enabled") : TrayStatusWindow::tr("Disabled");
+}
+
+QString myIpText(const MyIpInfo &info)
+{
+    if (!info.errorText.isEmpty()) {
+        return info.errorText;
+    }
+
+    if (info.ip.isEmpty())
+        return "...";
+
+    QStringList names = { info.countryName, info.city };
+    names.removeAll(QString());
+
+    if (names.isEmpty()) {
+        return info.ip;
+    }
+
+    return names.join(", ") + '\n' + info.ip;
 }
 
 }
@@ -120,6 +141,11 @@ void TrayStatusWindow::setupRows(QGridLayout *layout)
     const auto boldFont = GuiUtil::fontBold(QFont::DemiBold);
 
     for (int i = 0; i < RowCount; ++i) {
+        if (i == RowMyIp) {
+            m_separatorMyIp = ControlUtil::createSeparator();
+            layout->addWidget(m_separatorMyIp, layout->rowCount(), 0, 1, 3);
+        }
+
         auto nameLabel = ControlUtil::createLabel();
         nameLabel->setFont(boldFont);
 
@@ -128,9 +154,9 @@ void TrayStatusWindow::setupRows(QGridLayout *layout)
         auto valueLabel = ControlUtil::createLabel();
         valueLabel->setFont(boldFont);
 
-        const int row = i + 1;
-        layout->addWidget(nameLabel, row, 0);
-        layout->addWidget(iconLabel, row, 1);
+        const int row = layout->rowCount();
+        layout->addWidget(nameLabel, row, 0, Qt::AlignTop);
+        layout->addWidget(iconLabel, row, 1, Qt::AlignTop);
         layout->addWidget(valueLabel, row, 2);
 
         m_nameLabels[i] = nameLabel;
@@ -188,6 +214,35 @@ void TrayStatusWindow::updateState()
     const bool snoozeAlerts = iniUser().progSnoozeAlerts();
     setRow(RowSnoozeAlerts, tr("Snooze Alerts"), enabledText(snoozeAlerts),
             TrayIcon::snoozeAlertsIconPath(snoozeAlerts));
+
+    updateMyIp();
+}
+
+void TrayStatusWindow::updateMyIp()
+{
+    const bool showMyIp = iniUser().trayShowMyIp();
+
+    m_separatorMyIp->setVisible(showMyIp);
+    setRowVisible(RowMyIp, showMyIp);
+
+    if (!showMyIp)
+        return;
+
+    if (!m_myIpFetcher) {
+        m_myIpFetcher = new MyIpFetcher(this);
+
+        connect(m_myIpFetcher, &MyIpFetcher::fetched, this, [&] {
+            setMyIpRow();
+
+            if (isVisible()) {
+                updatePlacement();
+            }
+        });
+    }
+
+    m_myIpFetcher->fetchIfExpired();
+
+    setMyIpRow();
 }
 
 // Next to the icon, not covering it (an auto-hidden taskbar and the hidden icons' flyout are in
@@ -217,10 +272,24 @@ void TrayStatusWindow::updatePlacement()
     move(popupRect(anchor, size(), edges, screen->availableGeometry()).topLeft());
 }
 
+void TrayStatusWindow::setRowVisible(StatusRow row, bool visible)
+{
+    m_nameLabels[row]->setVisible(visible);
+    m_iconLabels[row]->setVisible(visible);
+    m_valueLabels[row]->setVisible(visible);
+}
+
 void TrayStatusWindow::setRow(
         StatusRow row, const QString &name, const QString &value, const QString &iconPath)
 {
     m_nameLabels[row]->setText(name);
     m_iconLabels[row]->setPixmap(IconCache::pixmap(iconPath, iconSize));
     m_valueLabels[row]->setText(value);
+}
+
+void TrayStatusWindow::setMyIpRow()
+{
+    const MyIpInfo &info = m_myIpFetcher->info();
+
+    setRow(RowMyIp, tr("My IP"), myIpText(info), CountryRange::countryIconPath(info.country));
 }

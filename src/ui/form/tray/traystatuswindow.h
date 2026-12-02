@@ -5,9 +5,11 @@
 
 #include <form/controls/tooltipwidget.h>
 
+QT_FORWARD_DECLARE_CLASS(QFrame)
 QT_FORWARD_DECLARE_CLASS(QGridLayout)
 QT_FORWARD_DECLARE_CLASS(QLabel)
 
+class MyIpFetcher;
 class NotifyIcon;
 
 // The firewall's state, shown on hover over the tray icon instead of its tooltip
@@ -38,6 +40,7 @@ private:
         RowFilterMode,
         RowBlockTraffic,
         RowSnoozeAlerts,
+        RowMyIp,
         RowCount,
     };
 
@@ -47,14 +50,19 @@ private:
     void setupNotifyIcon();
 
     void updateState();
+    void updateMyIp();
     void updatePlacement();
 
+    void setRowVisible(StatusRow row, bool visible);
     void setRow(StatusRow row, const QString &name, const QString &value, const QString &iconPath);
+    void setMyIpRow();
 
 private:
     NotifyIcon *m_notifyIcon = nullptr;
+    MyIpFetcher *m_myIpFetcher = nullptr;
 
     QLabel *m_labelTitle = nullptr;
+    QFrame *m_separatorMyIp = nullptr;
     QLabel *m_nameLabels[RowCount] = { nullptr };
     QLabel *m_iconLabels[RowCount] = { nullptr };
     QLabel *m_valueLabels[RowCount] = { nullptr };

@@ -103,6 +103,7 @@ void IfacePage::onResetToDefault()
     refreshComboTrayAction();
 
     m_cbTraySwitchWindow->setChecked(false);
+    m_cbTrayShowMyIp->setChecked(false);
 
     m_cbConfirmTrayFlags->setChecked(false);
     m_cbConfirmQuit->setChecked(true);
@@ -216,6 +217,9 @@ void IfacePage::onRetranslateUi()
     refreshComboTrayAction();
 
     m_cbTraySwitchWindow->setText(tr("Switch Window visibility"));
+    m_cbTrayShowMyIp->setText(tr("Show My IP"));
+    m_cbTrayShowMyIp->setToolTip(
+            tr("Request the public IP address from ip-api.com on showing the tray icon's popup"));
 
     m_cbConfirmTrayFlags->setText(tr("Operations from Tray Menu"));
     m_cbConfirmQuit->setText(tr("Quit"));
@@ -831,6 +835,9 @@ void IfacePage::setupTrayBox()
             createIniUserCheckBox(&IniUser::traySwitchWindow, &IniUser::setTraySwitchWindow);
     m_cbTraySwitchWindow->setObjectName("cbTraySwitchWindow");
 
+    m_cbTrayShowMyIp = createIniUserCheckBox(&IniUser::trayShowMyIp, &IniUser::setTrayShowMyIp);
+    m_cbTrayShowMyIp->setObjectName("cbTrayShowMyIp");
+
     auto layout = new QVBoxLayout();
     layout->addWidget(m_cbTrayShowIcon);
     layout->addWidget(m_cbTrayShowDisabled);
@@ -841,6 +848,8 @@ void IfacePage::setupTrayBox()
     layout->addLayout(eventLayout);
     layout->addLayout(actionLayout);
     layout->addWidget(m_cbTraySwitchWindow);
+    layout->addWidget(ControlUtil::createSeparator());
+    layout->addWidget(m_cbTrayShowMyIp);
 
     m_gbTray = new QGroupBox();
     m_gbTray->setLayout(layout);

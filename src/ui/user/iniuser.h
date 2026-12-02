@@ -138,6 +138,9 @@ public:
     bool traySwitchWindow() const { return valueBool("tray/switchWindow"); }
     void setTraySwitchWindow(bool v) { setValue("tray/switchWindow", v); }
 
+    bool trayShowMyIp() const { return valueBool("tray/showMyIp"); }
+    void setTrayShowMyIp(bool v) { setValue("tray/showMyIp", v); }
+
     bool confirmTrayFlags() const { return valueBool("confirm/trayFlags"); }
     void setConfirmTrayFlags(bool v) { setValue("confirm/trayFlags", v); }
 
