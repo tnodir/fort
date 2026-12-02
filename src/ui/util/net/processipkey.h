@@ -10,13 +10,9 @@
 // A process's remote address, compared and hashed by the bytes: the unused ones are zeroes
 struct ProcessIpKey
 {
-    ProcessIpKey(quint32 processId, const ip_addr_t &remoteIp, bool isRemoteIPv6)
+    ProcessIpKey(quint32 processId, const ip_addr_t &remoteIp, bool isRemoteIPv6) :
+        pid(processId), isIPv6(isRemoteIPv6)
     {
-        std::memset(this, 0, sizeof(ProcessIpKey));
-
-        pid = processId;
-        isIPv6 = isRemoteIPv6;
-
         if (isIPv6) {
             ip.v6 = remoteIp.v6;
         } else {
@@ -34,9 +30,11 @@ struct ProcessIpKey
         return qHashBits(&key, sizeof(ProcessIpKey), seed);
     }
 
-    quint32 pid;
-    quint32 isIPv6;
-    ip_addr_t ip;
+    quint32 pid = 0;
+    quint32 isIPv6 = 0;
+    ip_addr_t ip { .data = {} };
 };
+
+static_assert(sizeof(ProcessIpKey) == 8 + sizeof(ip_addr_t), "ProcessIpKey has padding");
 
 #endif // PROCESSIPKEY_H
