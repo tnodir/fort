@@ -12,6 +12,7 @@
 #include "tst_formatutil.h"
 #include "tst_ioccontainer.h"
 #include "tst_netutil.h"
+#include "tst_regvaluebackup.h"
 #include "tst_ruletextparser.h"
 #include "tst_sortedindexes.h"
 #include "tst_stringutil.h"

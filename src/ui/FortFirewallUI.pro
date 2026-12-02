@@ -392,6 +392,7 @@ SOURCES += \
     util/osutil.cpp \
     util/processinfo.cpp \
     util/regkey.cpp \
+    util/regvaluebackup.cpp \
     util/service/servicehandle.cpp \
     util/service/serviceinfo.cpp \
     util/service/servicelistmonitor.cpp \
@@ -830,6 +831,7 @@ HEADERS += \
     util/osutil.h \
     util/processinfo.h \
     util/regkey.h \
+    util/regvaluebackup.h \
     util/service/service_types.h \
     util/service/servicehandle.h \
     util/service/serviceinfo.h \

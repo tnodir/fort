@@ -16,6 +16,7 @@ HEADERS += \
     tst_formatutil.h \
     tst_ioccontainer.h \
     tst_netutil.h \
+    tst_regvaluebackup.h \
     tst_ruletextparser.h \
     tst_sortedindexes.h \
     tst_stringutil.h \
