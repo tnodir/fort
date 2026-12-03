@@ -85,6 +85,7 @@ public:
     QString initialCurrentPath() const { return m_initialCurrentPath; }
 
     QString profileLogsPath() const { return profilePath() + "logs/"; }
+    bool hasServiceLogsPath() const { return hasService() && profileLogsPath() != logsPath(); }
 
     QString updatePath() const { return m_updatePath; }
 

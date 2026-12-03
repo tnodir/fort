@@ -66,9 +66,7 @@ bool AppLinks::isVisible(Link link)
     if (link != LinkServiceLogs)
         return true;
 
-    const auto settings = Fort::settings();
-
-    return settings->hasService() && settings->profileLogsPath() != settings->logsPath();
+    return Fort::settings()->hasServiceLogsPath();
 }
 
 void AppLinks::open(Link link)
