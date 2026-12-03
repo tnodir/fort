@@ -128,6 +128,7 @@ bool ControlManager::processCommandClient(ProcessCommandResult &r)
         { "pending", Control::CommandPending },
         { "window", Control::CommandWindow },
         { "ui", Control::CommandUi },
+        { "report", Control::CommandReport },
     };
 
     const auto settings = Fort::settings();

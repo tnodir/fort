@@ -16,3 +16,7 @@ The master's `ReportManager` builds the report in a thread into `<profile>/repor
 - A client resets its pending save on the service's disconnect.
 
 The Main window's Help > "Create Report Archive": the UI's saving state is in `ReportManager` (`saveReport()`, `isSaving()`, `savingChanged()`), not in the Main window: `ReportController` only asks for the path, `MainMenuBar` disables the action while saving and while the password is required.
+
+## Control command
+
+`ControlCommandReport` of `report <file-path>`: the service creates the report (by the action password) and sends the result when it's done, with the report's id as the result's text; the control process copies it itself, so the service doesn't write to the user's path. Without the running service (installed but stopped, or no service at all) the control process creates the report itself in the user's path by `ReportManager::createLocalReport()`, the service's profile logs as the ServiceLogs, by its own rights, past the password and the disabled command line.

@@ -31,6 +31,7 @@ enum Command : quint8 {
     CommandPending,
     CommandWindow,
     CommandUi,
+    CommandReport,
 
     Rpc_Result_Ok,
     Rpc_Result_Error,

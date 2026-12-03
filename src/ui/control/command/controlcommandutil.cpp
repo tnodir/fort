@@ -22,12 +22,9 @@ namespace {
 // The <file-path> argument's index, after the action and its object
 inline constexpr int clientFileArgIndex = 2;
 
-QString clientFilePath(const QVariantList &args)
+QString clientFileArgPath(const QVariantList &args)
 {
-    // The working directory is changed to the program's one on startup
-    const QDir currentDir(settings()->initialCurrentPath());
-
-    return currentDir.absoluteFilePath(args.value(clientFileArgIndex).toString());
+    return ControlCommandUtil::clientFilePath(args.value(clientFileArgIndex).toString());
 }
 
 bool writeClientFile(const QString &filePath, const QString &text, bool isBase64Data)
@@ -252,9 +249,17 @@ QString ControlCommandUtil::fieldsToTextWithId(QVariantMap fields, const QVarian
     return fieldsToText(fields);
 }
 
+QString ControlCommandUtil::clientFilePath(const QString &path)
+{
+    // The working directory is changed to the program's one on startup
+    const QDir currentDir(settings()->initialCurrentPath());
+
+    return currentDir.absoluteFilePath(path);
+}
+
 bool ControlCommandUtil::readClientFileArg(QVariantList &args, ProcessCommandResult &r)
 {
-    const QString filePath = clientFilePath(args);
+    const QString filePath = clientFileArgPath(args);
 
     if (!FileUtil::fileExists(filePath)) {
         r.errorMessage = "File not found";
@@ -280,7 +285,7 @@ bool ControlCommandUtil::writeClientFileArg(
     if (r.commandResult == Control::CommandResultError)
         return true;
 
-    if (!writeClientFile(clientFilePath(args), r.errorMessage, isBase64Data)) {
+    if (!writeClientFile(clientFileArgPath(args), r.errorMessage, isBase64Data)) {
         r.errorMessage = "Cannot write the file";
         return false;
     }

@@ -20,6 +20,7 @@
 #include "controlcommandpending.h"
 #include "controlcommandperiod.h"
 #include "controlcommandprog.h"
+#include "controlcommandreport.h"
 #include "controlcommandrpc.h"
 #include "controlcommandrule.h"
 #include "controlcommandsimulate.h"
@@ -51,6 +52,7 @@ inline constexpr ControlCommandTraffic commandTraffic;
 inline constexpr ControlCommandPending commandPending;
 inline constexpr ControlCommandWindow commandWindow;
 inline constexpr ControlCommandUi commandUi;
+inline constexpr ControlCommandReport commandReport;
 
 inline constexpr ControlCommandRpc commandRpc;
 
@@ -75,12 +77,13 @@ inline constexpr const ControlCommandBase *commandList[] = {
     &commandPending, // Control::CommandPending,
     &commandWindow, // Control::CommandWindow,
     &commandUi, // Control::CommandUi,
+    &commandReport, // Control::CommandReport,
 };
 
 const ControlCommandBase *commandByType(Control::Command command)
 {
     return RpcManager::getProcessFunc<const ControlCommandBase>(
-            command, commandList, Control::CommandMain, Control::CommandUi, &commandRpc);
+            command, commandList, Control::CommandMain, Control::CommandReport, &commandRpc);
 }
 
 bool checkCommandWindows(
@@ -98,12 +101,7 @@ bool checkCommandWindows(
 bool ControlCommandManager::processCommandClient(
         Control::Command command, QVariantList &args, ProcessCommandResult &r)
 {
-    const ControlCommandBase *controlCommand = commandByType(command);
-
-    return controlCommand->prepareClientArgs(args, r)
-            && Fort::controlManager()->postCommand(
-                    command, args, &r, controlCommand->resultWaitMsecs(args))
-            && controlCommand->processClientResult(args, r);
+    return commandByType(command)->processCommandClient(command, args, r);
 }
 
 bool ControlCommandManager::processCommand(const ProcessCommandArgs &p, ProcessCommandResult &r)

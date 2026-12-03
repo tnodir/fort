@@ -13,9 +13,9 @@ public:
         ClientFileWriteData, // the result's text is the file's data in Base64
     };
 
-    // Client: Read or write the files of the user
-    bool prepareClientArgs(QVariantList &args, ProcessCommandResult &r) const;
-    bool processClientResult(const QVariantList &args, ProcessCommandResult &r) const;
+    // Client: Prepare the arguments, post the command and process its result
+    virtual bool processCommandClient(
+            Control::Command command, QVariantList &args, ProcessCommandResult &r) const;
 
     virtual bool processCommand(const ProcessCommandArgs &p, ProcessCommandResult &r) const = 0;
 
@@ -26,6 +26,10 @@ public:
     virtual int resultWaitMsecs(const QVariantList &args) const;
 
 protected:
+    // Client: Read or write the files of the user
+    bool prepareClientArgs(QVariantList &args, ProcessCommandResult &r) const;
+    virtual bool processClientResult(const QVariantList &args, ProcessCommandResult &r) const;
+
     // Client: The <file-path> argument's file to send its text instead of the path,
     // or to write the result's text to
     virtual ClientFileArg clientFileArg(const QVariantList & /*args*/) const

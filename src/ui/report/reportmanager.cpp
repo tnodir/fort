@@ -26,6 +26,7 @@ struct MasterReport
     QString filePath;
     QString logsPath;
     QString logsFolderName;
+    QString userLogsPath;
     QStringList permissionPaths;
 };
 
@@ -64,12 +65,29 @@ bool buildMasterReport(const MasterReport &report, ReportCancel *cancel = nullpt
 
     builder.addLogs(report.logsPath, report.logsFolderName);
 
+    if (!report.userLogsPath.isEmpty()) {
+        builder.addLogs(report.userLogsPath, "UserLogs");
+    }
+
     builder.addDriverEvents();
     builder.addWfpState();
     builder.addSystemInfo();
     builder.addPermissions(report.permissionPaths);
 
     return builder.close();
+}
+
+MasterReport localReport(const QString &filePath)
+{
+    const auto settings = Fort::settings();
+
+    MasterReport report = masterReport(filePath);
+
+    if (settings->hasServiceLogsPath()) {
+        report.userLogsPath = settings->logsPath();
+    }
+
+    return report;
 }
 
 ClientReport clientReport(const QString &reportFilePath, const QString &filePath)
@@ -163,6 +181,20 @@ bool ReportManager::copyReport(int reportId, const QString &filePath)
 {
     if (!copyClientReport(clientReport(reportFilePath(reportId), filePath))) {
         qCWarning(LC) << "Cannot copy the report to:" << filePath;
+        return false;
+    }
+
+    return true;
+}
+
+bool ReportManager::createLocalReport(const QString &filePath)
+{
+    const bool ok = writeByTempFile(filePath, [](const QString &tempFilePath) {
+        return buildMasterReport(localReport(tempFilePath));
+    });
+
+    if (!ok) {
+        qCWarning(LC) << "Cannot create the report:" << filePath;
         return false;
     }
 

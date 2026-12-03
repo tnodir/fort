@@ -29,6 +29,9 @@ public:
     // Copies the master's report to the file and adds the user's files to it
     static bool copyReport(int reportId, const QString &filePath);
 
+    // A control client's report, created by itself without the service's
+    static bool createLocalReport(const QString &filePath);
+
 signals:
     void reportCreated(int reportId, bool ok);
 

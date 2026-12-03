@@ -31,6 +31,7 @@ static const QHash<Command, const char *> g_commandNames = {
     CASE_STRING(CommandPending),
     CASE_STRING(CommandWindow),
     CASE_STRING(CommandUi),
+    CASE_STRING(CommandReport),
 
     CASE_STRING(Rpc_Result_Ok),
     CASE_STRING(Rpc_Result_Error),
@@ -222,6 +223,7 @@ static const RpcManager g_commandManagers[] = {
     Rpc_NoneManager, // CommandPending,
     Rpc_NoneManager, // CommandWindow,
     Rpc_NoneManager, // CommandUi,
+    Rpc_NoneManager, // CommandReport,
 
     Rpc_NoneManager, // Rpc_Result_Ok,
     Rpc_NoneManager, // Rpc_Result_Error,
@@ -388,6 +390,7 @@ static const qint8 g_commandValidations[] = {
     0, // CommandPending,
     0, // CommandWindow,
     0, // CommandUi,
+    0, // CommandReport,
 
     0, // Rpc_Result_Ok,
     0, // Rpc_Result_Error,
