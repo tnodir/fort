@@ -414,7 +414,8 @@ SOURCES += \
     util/window/windowstatewatcher.cpp \
     util/worker/workerjob.cpp \
     util/worker/workermanager.cpp \
-    util/worker/workerobject.cpp
+    util/worker/workerobject.cpp \
+    util/zipwriter.cpp
 
 HEADERS += \
     activity/activity_types.h \
@@ -856,7 +857,8 @@ HEADERS += \
     util/worker/worker_types.h \
     util/worker/workerjob.h \
     util/worker/workermanager.h \
-    util/worker/workerobject.h
+    util/worker/workerobject.h \
+    util/zipwriter.h
 
 # Icons, flags
 include(../assets/fort_assets.pri)
