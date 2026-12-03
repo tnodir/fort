@@ -3,9 +3,26 @@
 
 #include "fortdrv.h"
 
+#include "common/fortconf_conn.h"
+
+#include "fortcnf.h"
+#include "fortcoutarg.h"
+
 #if defined(__cplusplus)
 extern "C" {
 #endif
+
+FORT_API void fort_callout_ale_fill_meta_conn_proc(
+        PCFORT_CALLOUT_ARG ca, PFORT_CONF_META_CONN conn);
+
+FORT_API FORT_APP_DATA fort_callout_ale_conf_app_data(
+        PCFORT_CALLOUT_ARG ca, PFORT_CONF_META_CONN conn, PFORT_CONF_REF conf_ref);
+
+FORT_API FORT_CONF_CONN_FILTER fort_callout_ale_conn_filter(
+        PFORT_CONF_REF conf_ref, const FORT_CONF_FLAGS conf_flags);
+
+/* Frees the connection's path and releases its process's names */
+FORT_API void fort_callout_ale_conn_free(PFORT_CONF_META_CONN conn);
 
 FORT_API void NTAPI fort_callout_ale_classify(const FWPS_INCOMING_VALUES0 *inFixedValues,
         const FWPS_INCOMING_METADATA_VALUES0 *inMetaValues, PVOID layerData,

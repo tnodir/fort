@@ -127,6 +127,8 @@ typedef struct fort_flow_assoc
 /* The flow's data kept from its first classify for its reauthorizations */
 typedef struct fort_flow_origin
 {
+    UCHAR data_filled : 1; /* reauth lookup done (cx only) */
+
     UCHAR proxied : 1; /* the program's connection to the proxy's relay */
     UCHAR proxy_relay : 1; /* the relay's connection to the proxy for the sender's process */
     UCHAR remote_ip6 : 1; /* the original remote is IPv6 */

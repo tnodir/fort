@@ -506,6 +506,9 @@ FORT_API void RtlTimeToTimeFields(PLARGE_INTEGER time, PTIME_FIELDS timeFields);
 
 FORT_API NTSTATUS RtlGetVersion(PRTL_OSVERSIONINFOW versionInformation);
 
+FORT_API USHORT RtlUshortByteSwap(USHORT source);
+FORT_API ULONG RtlUlongByteSwap(ULONG source);
+
 FORT_API NTSTATUS ZwOpenKey(
         PHANDLE keyHandle, ACCESS_MASK desiredAccess, POBJECT_ATTRIBUTES objectAttributes);
 FORT_API NTSTATUS ZwClose(HANDLE handle);
