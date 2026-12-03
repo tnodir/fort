@@ -201,7 +201,7 @@ void StartupUtil::setServiceInstalled(bool install)
 
 bool StartupUtil::isServiceRunning()
 {
-    ServiceHandle svc(serviceNameStr, SC_MANAGER_CONNECT, SERVICE_INTERROGATE);
+    ServiceHandle svc(serviceNameStr, SC_MANAGER_CONNECT, SERVICE_QUERY_STATUS);
     if (svc.isServiceOpened()) {
         return svc.queryIsRunning();
     }
