@@ -1,5 +1,6 @@
 #include "servicehandle.h"
 
+#include <QDeadlineTimer>
 #include <QThread>
 
 #define WIN32_LEAN_AND_MEAN
@@ -7,6 +8,13 @@
 
 #include "service_types.h"
 #include "servicemanageriface.h"
+
+namespace {
+
+inline constexpr int stopWaitTimeoutMsecs = 30000;
+inline constexpr int stopWaitPollMsecs = 100;
+
+}
 
 ServiceHandle::ServiceHandle(
         const wchar_t *serviceName, quint32 managerAccess, quint32 serviceAccess)
@@ -47,17 +55,23 @@ bool ServiceHandle::stopService(ServiceControlCode controlCode)
 
 bool ServiceHandle::stopServiceWait(ServiceControlCode controlCode)
 {
-    int n = 3; /* count of attempts to stop the service */
-    do {
-        if (queryIsStopped())
+    const QDeadlineTimer deadline(stopWaitTimeoutMsecs);
+
+    for (;;) {
+        const quint32 state = queryState();
+        if (state == SERVICE_STOPPED)
             return true;
 
-        stopService(controlCode);
+        if (state == 0 || deadline.hasExpired())
+            return false;
 
-        QThread::msleep(100);
-    } while (--n > 0);
+        // A pending service doesn't accept the control yet: repeat it
+        if (state != SERVICE_STOP_PENDING) {
+            stopService(controlCode);
+        }
 
-    return false;
+        QThread::msleep(stopWaitPollMsecs);
+    }
 }
 
 bool ServiceHandle::changeServiceConfig(quint32 serviceType, const wchar_t *binaryPath)
