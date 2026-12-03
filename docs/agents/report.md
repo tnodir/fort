@@ -1,0 +1,15 @@
+# Report archive
+
+`ReportManager` (`src/ui/report/`) creates a ZIP of the diagnostic files for a bug report.
+
+## Builder
+
+`ReportBuilder` (on `util/zipwriter`) adds: the ServiceLogs or UserLogs (`log_fort_*`, `crash_fort_*`), the driver's events of the System log (`wevtutil` as `fortfw-events.xml`, recoded from the ANSI code page), `netsh wfp show state` (`wfpstate.xml`, by a temporary file), `system.txt` (the version, `ver`, `sc query`/`sc qc` of the driver and the service), the folders' `icacls` (`permissions.txt`) and `errors.txt` of the failed steps. A failed step is recorded in the errors and skipped: only a failed archive itself fails the report. Each command is killed after a minute; `ReportCancel` kills the running one from another thread, and a cancelled or failed archive is removed by `close()`.
+
+## Master and clients
+
+The master's `ReportManager` builds the report in a thread into `<profile>/report/FortReport-<id>.zip`, one at a time (`createReport()` returns the id, `ReportBusy` or `ReportFailed`), and signals `reportCreated(id, ok)`, to the clients too (`ReportManagerRpc`).
+
+- The `report` folder keeps the profile's inherited permissions: the users read the service's reports. The archive isn't sent over the IPC: its messages are limited to 1 MB. `ZipWriter::create()` fails on an existing file, so a file planted under a report's name isn't written by the service; `netsh`'s file is a `QTemporaryFile` in the process's temp folder.
+- The client copies the report to the user's path and appends its own UserLogs and folders' permissions with the `-user` suffix (`ReportManager::copyReport()`, in a thread for the UI), by a temporary file of a random name in the path's folder, renamed over the path when done: an existing file stays on a failure. The paths are taken in the main thread (`ClientReport`): the IoC container is per thread. Then the client asks the master to remove the report (`Rpc_ReportManager_removeReport`, validated like `createReport`); the master ignores a client's `reportCreated`. The master removes the reports older than 10 minutes before a new build and all of them at its start.
+- The service's stop cancels the build.

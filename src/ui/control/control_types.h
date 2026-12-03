@@ -162,6 +162,10 @@ enum Command : quint8 {
     Rpc_TaskManager_appVersionDownloaded,
     Rpc_TaskManager_zonesDownloaded,
 
+    Rpc_ReportManager_createReport,
+    Rpc_ReportManager_removeReport,
+    Rpc_ReportManager_reportCreated,
+
     CommandCount
 };
 
@@ -191,6 +195,7 @@ enum RpcManager : qint8 {
     Rpc_PendingConnManager,
     Rpc_ServiceInfoManager,
     Rpc_TaskManager,
+    Rpc_ReportManager,
 };
 
 }

@@ -276,6 +276,8 @@ SOURCES += \
     model/zonelistmodel.cpp \
     model/zonesourcewrapper.cpp \
     model/zonetypewrapper.cpp \
+    report/reportbuilder.cpp \
+    report/reportmanager.cpp \
     rpc/activitymanagerrpc.cpp \
     rpc/appinfomanagerrpc.cpp \
     rpc/autoupdatemanagerrpc.cpp \
@@ -292,6 +294,7 @@ SOURCES += \
     rpc/logmanagerrpc.cpp \
     rpc/pendingconnmanagerrpc.cpp \
     rpc/quotamanagerrpc.cpp \
+    rpc/reportmanagerrpc.cpp \
     rpc/rpcmanager.cpp \
     rpc/serviceinfomanagerrpc.cpp \
     rpc/statconnmanagerrpc.cpp \
@@ -701,6 +704,8 @@ HEADERS += \
     model/zonesourcewrapper.h \
     model/zonetypewrapper.h \
     qtcompat.h \
+    report/reportbuilder.h \
+    report/reportmanager.h \
     rpc/activitymanagerrpc.h \
     rpc/appinfomanagerrpc.h \
     rpc/autoupdatemanagerrpc.h \
@@ -717,6 +722,7 @@ HEADERS += \
     rpc/logmanagerrpc.h \
     rpc/pendingconnmanagerrpc.h \
     rpc/quotamanagerrpc.h \
+    rpc/reportmanagerrpc.h \
     rpc/rpcmanager.h \
     rpc/serviceinfomanagerrpc.h \
     rpc/statconnmanagerrpc.h \

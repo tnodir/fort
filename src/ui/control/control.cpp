@@ -160,6 +160,10 @@ static const QHash<Command, const char *> g_commandNames = {
     CASE_STRING(Rpc_TaskManager_appVersionUpdated),
     CASE_STRING(Rpc_TaskManager_appVersionDownloaded),
     CASE_STRING(Rpc_TaskManager_zonesDownloaded),
+
+    CASE_STRING(Rpc_ReportManager_createReport),
+    CASE_STRING(Rpc_ReportManager_removeReport),
+    CASE_STRING(Rpc_ReportManager_reportCreated),
 };
 
 const char *const commandString(Command cmd)
@@ -187,6 +191,7 @@ static const QHash<RpcManager, const char *> g_managerNames = {
     CASE_STRING(Rpc_PendingConnManager),
     CASE_STRING(Rpc_ServiceInfoManager),
     CASE_STRING(Rpc_TaskManager),
+    CASE_STRING(Rpc_ReportManager),
 };
 
 const char *const rpcManagerString(RpcManager rpcManager)
@@ -347,6 +352,10 @@ static const RpcManager g_commandManagers[] = {
     Rpc_TaskManager, // Rpc_TaskManager_appVersionUpdated,
     Rpc_TaskManager, // Rpc_TaskManager_appVersionDownloaded,
     Rpc_TaskManager, // Rpc_TaskManager_zonesDownloaded,
+
+    Rpc_ReportManager, // Rpc_ReportManager_createReport,
+    Rpc_ReportManager, // Rpc_ReportManager_removeReport,
+    Rpc_ReportManager, // Rpc_ReportManager_reportCreated,
 };
 
 static_assert(std::size(g_commandManagers) == CommandCount);
@@ -509,6 +518,10 @@ static const qint8 g_commandValidations[] = {
     0, // Rpc_TaskManager_appVersionUpdated,
     0, // Rpc_TaskManager_appVersionDownloaded,
     0, // Rpc_TaskManager_zonesDownloaded,
+
+    true, // Rpc_ReportManager_createReport,
+    true, // Rpc_ReportManager_removeReport,
+    0, // Rpc_ReportManager_reportCreated,
 };
 
 static_assert(std::size(g_commandValidations) == CommandCount);

@@ -45,6 +45,7 @@
 #include <rpc/logmanagerrpc.h>
 #include <rpc/pendingconnmanagerrpc.h>
 #include <rpc/quotamanagerrpc.h>
+#include <rpc/reportmanagerrpc.h>
 #include <rpc/rpcmanager.h>
 #include <rpc/serviceinfomanagerrpc.h>
 #include <rpc/statconnmanagerrpc.h>
@@ -116,6 +117,7 @@ inline void setupMasterServices(IocContainer *ioc, const FortSettings *settings)
     ioc->setService(new LogManager());
     ioc->setService(new ServiceInfoManager());
     ioc->setService(new TaskManager());
+    ioc->setService(new ReportManager());
     ioc->setService(new DbErrorManager());
 }
 
@@ -140,6 +142,7 @@ inline void setupClientServices(IocContainer *ioc, const FortSettings *settings)
     ioc->setService<LogManager>(new LogManagerRpc());
     ioc->setService<ServiceInfoManager>(new ServiceInfoManagerRpc());
     ioc->setService<TaskManager>(new TaskManagerRpc());
+    ioc->setService<ReportManager>(new ReportManagerRpc());
     ioc->setService<DbErrorManager>(new DbErrorManagerRpc());
     ioc->setService<DnsManager>(new DnsManagerRpc());
 }

@@ -162,6 +162,11 @@ const wchar_t *StartupUtil::serviceName()
     return serviceNameStr;
 }
 
+const wchar_t *StartupUtil::driverServiceName()
+{
+    return driverServiceNameStr;
+}
+
 bool StartupUtil::isServiceInstalled()
 {
     ServiceHandle svc(serviceNameStr, SC_MANAGER_CONNECT, SERVICE_INTERROGATE);

@@ -24,6 +24,7 @@
 #include <rpc/drivermanagerrpc.h>
 #include <rpc/pendingconnmanagerrpc.h>
 #include <rpc/quotamanagerrpc.h>
+#include <rpc/reportmanagerrpc.h>
 #include <rpc/serviceinfomanagerrpc.h>
 #include <rpc/statconnmanagerrpc.h>
 #include <rpc/statmanagerrpc.h>
@@ -104,6 +105,7 @@ void RpcManager::setupServerSignals()
     StatConnManagerRpc::setupServerSignals(this);
     PendingConnManagerRpc::setupServerSignals(this);
     TaskManagerRpc::setupServerSignals(this);
+    ReportManagerRpc::setupServerSignals(this);
 }
 
 void RpcManager::setupClient()
@@ -246,6 +248,7 @@ static const processCommand_func processManager_funcList[] = {
     &PendingConnManagerRpc::processServerCommand, // Control::Rpc_PendingConnManager,
     &ServiceInfoManagerRpc::processServerCommand, // Control::Rpc_ServiceInfoManager,
     &TaskManagerRpc::processServerCommand, // Control::Rpc_TaskManager,
+    &ReportManagerRpc::processServerCommand, // Control::Rpc_ReportManager,
 };
 
 bool RpcManager::processManagerRpc(const ProcessCommandArgs &p, ProcessCommandResult &r)
@@ -258,7 +261,7 @@ bool RpcManager::processManagerRpc(const ProcessCommandArgs &p, ProcessCommandRe
 
     const Control::RpcManager rpcManager = Control::managerByCommand(p.command);
 
-    if (rpcManager < Control::Rpc_ActivityManager || rpcManager > Control::Rpc_TaskManager) {
+    if (rpcManager < Control::Rpc_ActivityManager || rpcManager > Control::Rpc_ReportManager) {
         r.errorMessage = "Unknown command";
         return false;
     }

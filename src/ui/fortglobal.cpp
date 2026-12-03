@@ -31,6 +31,7 @@
 #include <model/speedlimitlistmodel.h>
 #include <model/timeperiodlistmodel.h>
 #include <model/zonelistmodel.h>
+#include <report/reportmanager.h>
 #include <rpc/rpcmanager.h>
 #include <stat/pendingconnmanager.h>
 #include <stat/quotamanager.h>
@@ -195,6 +196,11 @@ PendingConnManager *pendingConnManager()
 QuotaManager *quotaManager()
 {
     return IoC<QuotaManager>();
+}
+
+ReportManager *reportManager()
+{
+    return IoC<ReportManager>();
 }
 
 RpcManager *rpcManager()

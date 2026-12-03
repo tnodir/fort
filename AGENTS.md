@@ -85,6 +85,8 @@ The Activity window (`form/activity/`, `ActivityTreeModel` on `ActivityManager`'
 
 The traffic graphs (`form/graph/`, `GraphPlot` on a `QGraphicsView`; the taskbar's graphs, `TaskbarHost`): read `docs/agents/traffic-graph.md` before changing them.
 
+The report archive (`report/`, `ReportBuilder`, `ReportManager`): read `docs/agents/report.md` before changing it.
+
 ## Conventions
 
 - Format with `src/_clang-format` (WebKit-based Qt style, 100 columns, `PointerBindsToType: false`, braces on their own line after functions/classes only).
