@@ -1,0 +1,249 @@
+#include "fakeproxy.h"
+
+namespace {
+
+inline constexpr DWORD timeoutMsec = 10 * 1000;
+inline constexpr int httpHeadersMaxSize = 8 * 1024;
+
+QByteArray bytes(std::initializer_list<char> list)
+{
+    return QByteArray(list.begin(), qsizetype(list.size()));
+}
+
+}
+
+SOCKET TestSocket::connectTo(quint16 port)
+{
+    SOCKET socket = ::socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
+
+    SOCKADDR_STORAGE sa;
+    const int saLen = ProxyRelayUtil::toSockAddr(QHostAddress::LocalHost, port, sa);
+
+    if (connect(socket, reinterpret_cast<const SOCKADDR *>(&sa), saLen) != 0) {
+        ProxyRelayUtil::closeSocket(socket);
+        return INVALID_SOCKET;
+    }
+
+    setTimeout(socket);
+
+    return socket;
+}
+
+void TestSocket::setTimeout(SOCKET socket)
+{
+    setsockopt(socket, SOL_SOCKET, SO_RCVTIMEO, reinterpret_cast<const char *>(&timeoutMsec),
+            sizeof(timeoutMsec));
+}
+
+bool TestSocket::sendAll(SOCKET socket, const QByteArray &data)
+{
+    int sent = 0;
+
+    while (sent < data.size()) {
+        const int n = send(socket, data.constData() + sent, int(data.size() - sent), 0);
+        if (n <= 0)
+            return false;
+
+        sent += n;
+    }
+
+    return true;
+}
+
+QByteArray TestSocket::recvExact(SOCKET socket, int size)
+{
+    QByteArray data(size, Qt::Uninitialized);
+    int received = 0;
+
+    while (received < size) {
+        const int n = recv(socket, data.data() + received, size - received, 0);
+        if (n <= 0)
+            return {};
+
+        received += n;
+    }
+
+    return data;
+}
+
+QByteArray TestSocket::recvAll(SOCKET socket, int &error)
+{
+    QByteArray data;
+    char buf[64 * 1024];
+
+    error = 0;
+
+    for (;;) {
+        const int n = recv(socket, buf, sizeof(buf), 0);
+        if (n == 0)
+            break;
+
+        if (n < 0) {
+            error = WSAGetLastError();
+            break;
+        }
+
+        data.append(buf, n);
+    }
+
+    return data;
+}
+
+FakeProxy::FakeProxy(const Options &options) : m_options(options) { }
+
+FakeProxy::~FakeProxy()
+{
+    wait();
+
+    ProxyRelayUtil::closeSocket(m_socket);
+}
+
+bool FakeProxy::start()
+{
+    m_socket = ::socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
+
+    if (!ProxyRelayUtil::bindAddress(m_socket, QHostAddress::LocalHost) || listen(m_socket, 1) != 0)
+        return false;
+
+    m_port = ProxyRelayUtil::localPort(m_socket);
+
+    m_thread = std::thread([this] { serve(); });
+
+    return true;
+}
+
+void FakeProxy::wait()
+{
+    if (m_thread.joinable()) {
+        m_thread.join();
+    }
+}
+
+void FakeProxy::serve()
+{
+    // Don't hang without a connection
+    fd_set readSet;
+    FD_ZERO(&readSet);
+    FD_SET(m_socket, &readSet);
+
+    const timeval timeout = { .tv_sec = timeoutMsec / 1000, .tv_usec = 0 };
+    if (select(0, &readSet, nullptr, nullptr, &timeout) != 1)
+        return;
+
+    SOCKET socket = accept(m_socket, nullptr, nullptr);
+    if (socket == INVALID_SOCKET)
+        return;
+
+    TestSocket::setTimeout(socket);
+
+    if (m_options.silent) {
+        waitClose(socket);
+    } else if (handshake(socket)) {
+        if (m_options.resetAfterHandshake) {
+            ProxyRelayUtil::resetSocket(socket);
+            return;
+        }
+
+        echo(socket);
+    }
+
+    ProxyRelayUtil::closeSocket(socket);
+}
+
+bool FakeProxy::handshake(SOCKET socket)
+{
+    return (m_options.type == ProxyTypeHttp) ? httpHandshake(socket)
+                                                     : socks5Handshake(socket);
+}
+
+void FakeProxy::waitClose(SOCKET socket)
+{
+    int error = 0;
+    TestSocket::recvAll(socket, error);
+}
+
+bool FakeProxy::socks5Handshake(SOCKET socket)
+{
+    const QByteArray hello = TestSocket::recvExact(socket, 2);
+    if (hello.isEmpty())
+        return false;
+
+    TestSocket::recvExact(socket, quint8(hello.at(1)));
+
+    const bool isAuth = !m_options.userName.isEmpty();
+
+    TestSocket::sendAll(socket, bytes({ 0x05, char(isAuth ? 0x02 : 0x00) }));
+
+    if (isAuth && !socks5Auth(socket))
+        return false;
+
+    return socks5Connect(socket);
+}
+
+bool FakeProxy::socks5Auth(SOCKET socket)
+{
+    const QByteArray userSize = TestSocket::recvExact(socket, 2);
+    const QByteArray userName = TestSocket::recvExact(socket, quint8(userSize.at(1)));
+    const QByteArray passwordSize = TestSocket::recvExact(socket, 1);
+    const QByteArray password = TestSocket::recvExact(socket, quint8(passwordSize.at(0)));
+
+    const bool ok = (userName == m_options.userName && password == m_options.password);
+
+    TestSocket::sendAll(socket, bytes({ 0x01, char(ok ? 0x00 : 0x01) }));
+
+    return ok;
+}
+
+bool FakeProxy::socks5Connect(SOCKET socket)
+{
+    const QByteArray header = TestSocket::recvExact(socket, 4);
+    if (header.isEmpty())
+        return false;
+
+    const char addressType = header.at(3);
+    const int addressSize = (addressType == 0x01) ? 4 : 16;
+
+    m_request = TestSocket::recvExact(socket, addressSize + 2);
+
+    return TestSocket::sendAll(
+            socket, bytes({ 0x05, 0x00, 0x00, 0x01, 0, 0, 0, 0, 0, 0 }) + m_options.greeting);
+}
+
+bool FakeProxy::httpHandshake(SOCKET socket)
+{
+    while (!m_request.endsWith("\r\n\r\n")) {
+        const QByteArray c = TestSocket::recvExact(socket, 1);
+        if (c.isEmpty() || m_request.size() > httpHeadersMaxSize)
+            return false;
+
+        m_request += c;
+    }
+
+    const QByteArray credentials = m_options.userName + ':' + m_options.password;
+    const bool ok = m_options.userName.isEmpty()
+            || m_request.contains("Proxy-Authorization: Basic " + credentials.toBase64() + "\r\n");
+
+    if (!ok) {
+        TestSocket::sendAll(socket, "HTTP/1.1 407 Proxy Authentication Required\r\n\r\n");
+        return false;
+    }
+
+    return TestSocket::sendAll(
+            socket, "HTTP/1.1 200 Connection established\r\n\r\n" + m_options.greeting);
+}
+
+void FakeProxy::echo(SOCKET socket)
+{
+    char buf[64 * 1024];
+
+    for (;;) {
+        const int n = recv(socket, buf, sizeof(buf), 0);
+        if (n <= 0)
+            break;
+
+        if (!TestSocket::sendAll(socket, QByteArray(buf, n)))
+            return;
+    }
+
+    shutdown(socket, SD_SEND);
+}
