@@ -102,6 +102,14 @@ static void test_pending_decided_flow_check(
     assert(flow->reason == reason);
 }
 
+static UINT32 test_pending_sender_proc_id(PFORT_PENDING pending, UINT64 flow_id)
+{
+    FORT_FLOW_ORIGIN origin = { 0 };
+    fort_pending_flow_origin(pending, flow_id, &origin);
+
+    return origin.sender_process_id;
+}
+
 /* The reauthorization without a kept decision allocates nothing */
 static void test_pending_nothing_kept(void)
 {
@@ -164,8 +172,8 @@ static void test_pending_merge(void)
 
     /* The connection's sending process is found till the expiration */
     assert(fort_pending_flow_take_reason(pending, 40) == FORT_CONN_REASON_UNKNOWN);
-    assert(fort_pending_flow_sender_proc_id(pending, 40) == 77);
-    assert(fort_pending_flow_sender_proc_id(pending, 10) == 0);
+    assert(test_pending_sender_proc_id(pending, 40) == 77);
+    assert(test_pending_sender_proc_id(pending, 10) == 0);
     assert(pending->decided_flow_count == 3);
 
     test_pending_close(pending);
@@ -187,7 +195,7 @@ static void test_pending_expire(void)
     assert(fort_pending_timeout_flows(pending, timed_out_ids, 1) == STATUS_SUCCESS);
 
     um_set_interrupt_time((5 + FORT_PENDING_DECIDED_FLOW_SECONDS) * TEST_PENDING_SECOND - 1);
-    assert(fort_pending_flow_sender_proc_id(pending, 10) == 0);
+    assert(test_pending_sender_proc_id(pending, 10) == 0);
     assert(pending->decided_flow_count == 1);
 
     um_set_interrupt_time((5 + FORT_PENDING_DECIDED_FLOW_SECONDS) * TEST_PENDING_SECOND);

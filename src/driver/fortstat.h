@@ -116,6 +116,19 @@ typedef struct fort_flow_assoc
     FORT_FLOW_PROC_LOG_TYPE proc_log;
 } FORT_FLOW_ASSOC, *PFORT_FLOW_ASSOC;
 
+/* The flow's data kept from its first classify for its reauthorizations */
+typedef struct fort_flow_origin
+{
+    UINT32 sender_process_id; /* the process sending the System's packets of the flow, else 0 */
+} FORT_FLOW_ORIGIN, *PFORT_FLOW_ORIGIN;
+
+typedef const FORT_FLOW_ORIGIN *PCFORT_FLOW_ORIGIN;
+
+inline static BOOL fort_flow_origin_kept(PCFORT_FLOW_ORIGIN origin)
+{
+    return origin->sender_process_id != 0;
+}
+
 #define FORT_STAT_LOG                 0x01
 #define FORT_STAT_SYSTEM_TIME_CHANGED 0x02
 #define FORT_STAT_CLOSED              0x10 /* used on driver unloading */
@@ -191,8 +204,8 @@ FORT_API NTSTATUS fort_flow_associate(
 /* The flow allowed once by the user */
 FORT_API BOOL fort_flow_ask_allowed(PFORT_STAT stat, UINT64 flow_id);
 
-/* The ID of the process sending the System's packets of the flow, 0 for another flow */
-FORT_API UINT32 fort_flow_sender_proc_id(PFORT_STAT stat, UINT64 flow_id);
+/* The associated flow's kept origin: FALSE when it has none */
+FORT_API BOOL fort_flow_origin(PFORT_STAT stat, UINT64 flow_id, PFORT_FLOW_ORIGIN origin);
 
 FORT_API void fort_flow_proc_written(PFORT_STAT stat, PCFORT_CONF_META_CONN conn);
 

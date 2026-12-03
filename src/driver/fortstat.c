@@ -658,34 +658,35 @@ FORT_API BOOL fort_flow_ask_allowed(PFORT_STAT stat, UINT64 flow_id)
     return (flow_flags & FORT_FLOW_ASK_ALLOWED) != 0;
 }
 
-static UINT32 fort_flow_sender_proc_id_locked(PFORT_STAT stat, UINT64 flow_id)
+static BOOL fort_flow_origin_locked(PFORT_STAT stat, UINT64 flow_id, PFORT_FLOW_ORIGIN origin)
 {
     const tommy_key_t flow_hash = fort_flow_hash(flow_id);
 
     PFORT_FLOW flow = fort_flow_get(stat, flow_id, flow_hash);
     if (flow == NULL)
-        return 0;
+        return FALSE;
 
-    if ((fort_flow_flags(flow) & FORT_FLOW_SENT_BY_PROC) == 0)
-        return 0;
+    if ((fort_flow_flags(flow) & FORT_FLOW_SENT_BY_PROC) != 0) {
+        const FORT_STAT_PROC *proc = tommy_arrayof_ref(&stat->procs, flow->opt.proc_index);
 
-    const FORT_STAT_PROC *proc = tommy_arrayof_ref(&stat->procs, flow->opt.proc_index);
+        origin->sender_process_id = proc->process_id;
+    }
 
-    return proc->process_id;
+    return fort_flow_origin_kept(origin);
 }
 
-FORT_API UINT32 fort_flow_sender_proc_id(PFORT_STAT stat, UINT64 flow_id)
+FORT_API BOOL fort_flow_origin(PFORT_STAT stat, UINT64 flow_id, PFORT_FLOW_ORIGIN origin)
 {
-    UINT32 process_id;
+    BOOL kept;
 
     KLOCK_QUEUE_HANDLE lock_queue;
     KeAcquireInStackQueuedSpinLock(&stat->lock, &lock_queue);
     {
-        process_id = fort_flow_sender_proc_id_locked(stat, flow_id);
+        kept = fort_flow_origin_locked(stat, flow_id, origin);
     }
     KeReleaseInStackQueuedSpinLock(&lock_queue);
 
-    return process_id;
+    return kept;
 }
 
 static void fort_flow_proc_update(

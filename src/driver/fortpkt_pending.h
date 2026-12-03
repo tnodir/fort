@@ -3,6 +3,7 @@
 
 #include "fortpkt.h"
 #include "fortpsname.h"
+#include "fortstat.h"
 
 typedef struct fort_pending_packet
 {
@@ -47,7 +48,7 @@ typedef struct fort_pending_decided_flow
      * the user), FORT_CONN_REASON_ASK_BLOCKED or FORT_CONN_REASON_ASK_TIMEOUT, else 0 */
     UCHAR reason;
 
-    UINT32 process_id; /* the sending process of the System's connection, else 0 */
+    FORT_FLOW_ORIGIN origin; /* for the connection's reauthorizations till the expiration */
 
     INT64 expire_time; /* the interrupt time */
 } FORT_PENDING_DECIDED_FLOW, *PFORT_PENDING_DECIDED_FLOW;
@@ -109,8 +110,9 @@ FORT_API NTSTATUS fort_pending_timeout_flows(
  * associated flow keeps it */
 FORT_API UCHAR fort_pending_flow_take_reason(PFORT_PENDING pending, UINT64 flow_id);
 
-/* The reauthorized connection's sending process: its flow has no context yet */
-FORT_API UINT32 fort_pending_flow_sender_proc_id(PFORT_PENDING pending, UINT64 flow_id);
+/* The reauthorized connection's kept origin: its flow has no context yet; FALSE when it has none */
+FORT_API BOOL fort_pending_flow_origin(
+        PFORT_PENDING pending, UINT64 flow_id, PFORT_FLOW_ORIGIN origin);
 
 FORT_API BOOL fort_pending_conn_pended(PFORT_PENDING pending, PCFORT_CONF_META_CONN conn);
 
