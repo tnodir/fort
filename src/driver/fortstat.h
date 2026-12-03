@@ -57,6 +57,10 @@ typedef struct fort_stat_proc
 #define FORT_FLOW_CONN_LOGGED       0x0100 /* the flow's CONN is logged */
 #define FORT_FLOW_TRAF_PENDING      0x0200 /* in the stat's list of the flows to flush */
 #define FORT_FLOW_SENT_BY_PROC      0x0400 /* the System's flow of the process sending it */
+#define FORT_FLOW_PROXIED           0x0800 /* the program's flow to the relay: not counted */
+#define FORT_FLOW_PROXY_RELAY       0x1000 /* the relay's flow to the proxy of the process */
+#define FORT_FLOW_ORIGIN_IP6        0x2000 /* the proxied or relay's flow's origin is IPv6 */
+#define FORT_FLOW_PROXY_FLAGS       (FORT_FLOW_PROXIED | FORT_FLOW_PROXY_RELAY)
 
 typedef struct fort_flow_opt
 {
@@ -97,9 +101,13 @@ typedef struct fort_flow
     FORT_SPEED_LIMIT_IDS speed_limits;
     FORT_SPEED_LIMIT_IDS old_speed_limits; /* the previous queues may have the flow's packets */
 
+    UINT16 origin_port; /* the proxied or relay's flow's original remote port */
+
     FORT_TRAF traf; /* since the last flush, regardless of the process's stat */
 
     struct fort_flow *next_active;
+
+    ip_addr_t origin_ip; /* the proxied or relay's flow's original remote address */
 } FORT_FLOW, *PFORT_FLOW;
 
 typedef const FORT_FLOW *PCFORT_FLOW;
@@ -119,14 +127,23 @@ typedef struct fort_flow_assoc
 /* The flow's data kept from its first classify for its reauthorizations */
 typedef struct fort_flow_origin
 {
-    UINT32 sender_process_id; /* the process sending the System's packets of the flow, else 0 */
+    UCHAR proxied : 1; /* the program's connection to the proxy's relay */
+    UCHAR proxy_relay : 1; /* the relay's connection to the proxy for the sender's process */
+    UCHAR remote_ip6 : 1; /* the original remote is IPv6 */
+
+    UINT16 remote_port; /* the proxied or relay's connection's original remote port */
+
+    /* The process sending the System's packets of the flow or the relay's client, else 0 */
+    UINT32 sender_process_id;
+
+    ip_addr_t remote_ip; /* the proxied or relay's connection's original remote address */
 } FORT_FLOW_ORIGIN, *PFORT_FLOW_ORIGIN;
 
 typedef const FORT_FLOW_ORIGIN *PCFORT_FLOW_ORIGIN;
 
 inline static BOOL fort_flow_origin_kept(PCFORT_FLOW_ORIGIN origin)
 {
-    return origin->sender_process_id != 0;
+    return origin->sender_process_id != 0 || origin->proxied;
 }
 
 #define FORT_STAT_LOG                 0x01
@@ -159,6 +176,8 @@ typedef struct fort_stat
 
     UINT32 flow_active_count; /* the live flows of the active list */
 
+    UINT32 volatile flow_proxy_count; /* the proxied and relay's ones: checked without the lock */
+
     UINT32 callout_ids[FORT_STAT_CALLOUT_IDS_COUNT];
 
     PFORT_STAT_PROC proc_free;
@@ -177,6 +196,14 @@ typedef struct fort_stat
 
     KSPIN_LOCK lock;
 } FORT_STAT, *PFORT_STAT;
+
+typedef const FORT_STAT *PCFORT_STAT;
+
+/* The reauthorized connections look up the flows' origins only while the proxied flows live */
+inline static BOOL fort_stat_has_proxy_flows(PCFORT_STAT stat)
+{
+    return stat->flow_proxy_count != 0;
+}
 
 #if defined(__cplusplus)
 extern "C" {
