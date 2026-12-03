@@ -556,6 +556,18 @@ inline static void fort_callout_ale_check_app(PCFORT_CALLOUT_ARG ca, PFORT_CALLO
     fort_callout_ale_log_app_path(cx, conf_ref, conf_flags, app_data);
 }
 
+/* The LAN connection allowed by the flags is blocked, when its App's proxy takes the LAN */
+inline static void fort_callout_ale_check_lan_proxy(PCFORT_CALLOUT_ARG ca,
+        PFORT_CONF_META_CONN conn, PFORT_CONF_REF conf_ref, PCFORT_CONF_CONN_FILTER filter)
+{
+    if (!fort_conf_conn_lan_proxied(filter, conn))
+        return;
+
+    const FORT_APP_DATA app_data = fort_callout_ale_conf_app_data(ca, conn, conf_ref);
+
+    fort_conf_conn_proxy_blocked(filter, conn, app_data);
+}
+
 static BOOL fort_callout_ale_host_ip_included(
         void *ctx, PCFORT_CONF_META_CONN conn, PCFORT_CONF_RULE_FILTER_HOST host)
 {
@@ -715,6 +727,8 @@ inline static void fort_callout_ale_check_conf(PCFORT_CALLOUT_ARG ca, PFORT_CALL
 
     if (!fort_conf_conn_flags_filtered(&filter, conn)) {
         fort_callout_ale_check_app(ca, cx, conf_ref, &filter);
+    } else {
+        fort_callout_ale_check_lan_proxy(ca, conn, conf_ref, &filter);
     }
 
     fort_callout_ale_reauth_blocked(conn);
@@ -772,7 +786,9 @@ inline static BOOL fort_callout_ale_is_local_address(
     fort_callout_fill_meta_port(ca, ca->fi->remotePort, &conn->remote_port);
     fort_callout_fill_meta_ip(ca, ca->fi->remoteIp, &conn->remote_ip);
 
-    return fort_conf_conn_local_allowed(conn, conf_flags);
+    const FORT_CONF_RELAY_PORTS relay_ports = fort_device_relay_ports(&fort_device()->conf);
+
+    return fort_conf_conn_local_allowed(conn, conf_flags, relay_ports);
 }
 
 static void fort_callout_ale_classify_conn(PFORT_CALLOUT_ARG ca)

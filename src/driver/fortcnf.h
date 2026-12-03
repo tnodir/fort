@@ -56,6 +56,7 @@ typedef struct fort_device_conf
     FORT_CONF_RULES_GLOB volatile rules_glob; /* the unlocked hint of the rules->glob */
 
     FORT_CONF_FLAGS volatile conf_flags;
+    FORT_CONF_RELAY_PORTS volatile relay_ports; /* the conf's ones for the loopback check */
     PFORT_CONF_REF volatile ref;
     KSPIN_LOCK ref_lock;
 
@@ -92,6 +93,11 @@ FORT_API void fort_device_prov_flags_set(PFORT_DEVICE_CONF device_conf, UINT16 p
 FORT_API FORT_CONF_FLAGS fort_device_conf_flags(PFORT_DEVICE_CONF device_conf);
 
 FORT_API void fort_device_conf_flags_set(PFORT_DEVICE_CONF device_conf, FORT_CONF_FLAGS conf_flags);
+
+FORT_API FORT_CONF_RELAY_PORTS fort_device_relay_ports(PFORT_DEVICE_CONF device_conf);
+
+FORT_API void fort_device_relay_ports_set(
+        PFORT_DEVICE_CONF device_conf, FORT_CONF_RELAY_PORTS relay_ports);
 
 #ifdef __cplusplus
 } // extern "C"

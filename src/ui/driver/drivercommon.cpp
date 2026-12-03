@@ -119,6 +119,10 @@ FORT_CONF_META_CONN connFilterInput(PCFORT_CONF_META_CONN conn)
         .profile_id = conn->profile_id,
         .is_loopback = conn->is_loopback,
         .is_fort_service = conn->is_fort_service,
+        .proxied = conn->proxied,
+        .proxy_relay = conn->proxy_relay,
+        .relay_unknown = conn->relay_unknown,
+        .relay_reauth = conn->relay_reauth,
         .ip_proto = conn->ip_proto,
         .local_port = conn->local_port,
         .remote_port = conn->remote_port,
@@ -648,7 +652,7 @@ ConnFilterResult confConnFilter(
 
     PCFORT_CONF conf = &PCFORT_CONF_IO(cf.drvConfIo)->conf;
 
-    if (fort_conf_conn_local_allowed(conn, conf->flags))
+    if (fort_conf_conn_local_allowed(conn, conf->flags, conf->proxies.relay_ports))
         return ConnFilterAllowed;
 
     const FORT_CONF_CONN_FILTER filter = {
@@ -660,7 +664,11 @@ ConnFilterResult confConnFilter(
 
     if (!fort_conf_conn_flags_filtered(&filter, conn)) {
         fort_conf_conn_app_allowed(&filter, conn, app.data);
+    } else if (fort_conf_conn_lan_proxied(&filter, conn)) {
+        fort_conf_conn_proxy_blocked(&filter, conn, app.data);
     }
+
+    fort_conf_conn_relay_kept(conn);
 
     return connFilterResult(conn);
 }
