@@ -5,6 +5,14 @@
 
 #include "hostinfomanager.h"
 
+namespace {
+
+// The PTR names change too (by the hosts file, the DNS records): an address shown longer is looked
+// up again, keeping its old name till the answer
+inline constexpr qint64 lookupIntervalMsecs = 10 * 60 * 1000;
+
+}
+
 HostInfoCache::HostInfoCache(QObject *parent) :
     QObject(parent), m_manager(new HostInfoManager(this)), m_cache(1000)
 {
@@ -48,18 +56,20 @@ QString HostInfoCache::hostName(const QString &address)
 {
     HostInfo *hostInfo = m_cache.object(address);
 
-    if (hostInfo) {
-        return hostInfo->hostName;
+    if (!hostInfo) {
+        hostInfo = new HostInfo();
+
+        if (!m_cache.insert(address, hostInfo, 1))
+            return {}; /* hostInfo is deleted */
     }
 
-    hostInfo = new HostInfo();
+    if (hostInfo->lookupDeadline.hasExpired()) {
+        hostInfo->lookupDeadline.setRemainingTime(lookupIntervalMsecs);
 
-    m_cache.insert(address, hostInfo, 1);
-    /* hostInfo may be deleted */
+        m_manager->lookupHost(address);
+    }
 
-    m_manager->lookupHost(address);
-
-    return {};
+    return hostInfo->hostName;
 }
 
 void HostInfoCache::clear()
@@ -79,6 +89,9 @@ void HostInfoCache::handleFinishedLookup(const QString &address, const QString &
 {
     HostInfo *hostInfo = m_cache.object(address);
     if (!hostInfo)
+        return;
+
+    if (hostInfo->hostName == hostName)
         return;
 
     hostInfo->hostName = hostName;

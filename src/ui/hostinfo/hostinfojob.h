@@ -19,6 +19,8 @@ private:
     void emitFinished(HostInfoManager *manager);
 
 private:
+    bool m_succeeded = false;
+
     QString m_hostName;
 };
 

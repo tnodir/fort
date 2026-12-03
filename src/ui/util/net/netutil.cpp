@@ -366,7 +366,7 @@ bool NetUtil::isLoopbackIp(const ip_addr_t &ip, bool isIPv6)
     return (ip.v4 >> 24) == 127; // 127.0.0.0/8
 }
 
-QString NetUtil::getHostName(const QString &address)
+bool NetUtil::getHostName(const QString &address, QString &hostName)
 {
     /* Parse the IPv4 or IPv6 address */
     const ADDRINFOW hints = {
@@ -376,17 +376,24 @@ QString NetUtil::getHostName(const QString &address)
 
     PADDRINFOW addrInfo = nullptr;
     if (GetAddrInfoW((PCWSTR) address.utf16(), nullptr, &hints, &addrInfo) != 0)
-        return QString();
+        return false;
 
-    WCHAR hostName[NI_MAXHOST];
+    WCHAR name[NI_MAXHOST];
 
     /* Without NI_NAMEREQD an address without a PTR record is returned as its numeric text */
-    const int res = GetNameInfoW(addrInfo->ai_addr, int(addrInfo->ai_addrlen), hostName, NI_MAXHOST,
+    const int res = GetNameInfoW(addrInfo->ai_addr, int(addrInfo->ai_addrlen), name, NI_MAXHOST,
             nullptr, 0, NI_NAMEREQD);
 
     FreeAddrInfoW(addrInfo);
 
-    return (res != 0) ? QString() : QString::fromWCharArray(hostName);
+    if (res == 0) {
+        hostName = QString::fromWCharArray(name);
+        return true;
+    }
+
+    hostName.clear();
+
+    return res == WSAHOST_NOT_FOUND || res == WSANO_DATA; // no PTR record
 }
 
 QStringList NetUtil::localIpNetworks()

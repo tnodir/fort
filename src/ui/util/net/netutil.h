@@ -32,7 +32,8 @@ public:
 
     static bool isLoopbackIp(const ip_addr_t &ip, bool isIPv6);
 
-    static QString getHostName(const QString &address);
+    // False on a failed lookup; an address without a PTR record gets the empty name
+    static bool getHostName(const QString &address, QString &hostName);
 
     static QStringList localIpNetworks();
     static QString localIpNetworksText(int count = -1);
