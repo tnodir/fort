@@ -9,6 +9,15 @@ using namespace Fort;
 
 ReportManagerRpc::ReportManagerRpc(QObject *parent) : ReportManager(parent) { }
 
+void ReportManagerRpc::setUp()
+{
+    // The service's report won't come
+    auto rpcManager = Fort::dependency<RpcManager>();
+
+    connect(rpcManager->client(), &ControlWorker::disconnected, this,
+            &ReportManagerRpc::resetSaving);
+}
+
 int ReportManagerRpc::createReport()
 {
     QVariantList resArgs;

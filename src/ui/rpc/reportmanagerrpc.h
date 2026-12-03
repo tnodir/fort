@@ -13,6 +13,8 @@ class ReportManagerRpc : public ReportManager
 public:
     explicit ReportManagerRpc(QObject *parent = nullptr);
 
+    void setUp() override;
+
     static bool processServerCommand(const ProcessCommandArgs &p, ProcessCommandResult &r);
 
     static void setupServerSignals(RpcManager *rpcManager);

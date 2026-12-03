@@ -5,10 +5,12 @@
 #include <fortglobal.h>
 #include <manager/translationmanager.h>
 #include <manager/windowmanager.h>
+#include <report/reportmanager.h>
 #include <util/iconcache.h>
 
 #include "backupcontroller.h"
 #include "mainwindow.h"
+#include "reportcontroller.h"
 
 using namespace Fort;
 
@@ -42,13 +44,22 @@ void MainMenuBar::retranslateUi()
     for (int i = 0; i < m_linkActions.size(); ++i) {
         m_linkActions[i]->setText(AppLinks::text(AppLinks::Link(i)));
     }
+    m_actCreateReport->setText(tr("Create Report Archive"));
     m_actCheckUpdates->setText(tr("Check for Updates"));
     m_actAbout->setText(tr("About"));
 }
 
 void MainMenuBar::setLocked(bool locked)
 {
+    m_locked = locked;
+
     m_backupMenu->setEnabled(!locked);
+    updateCreateReportEnabled();
+}
+
+void MainMenuBar::updateCreateReportEnabled()
+{
+    m_actCreateReport->setEnabled(!m_locked && !reportManager()->isSaving());
 }
 
 void MainMenuBar::setupUi()
@@ -150,6 +161,15 @@ void MainMenuBar::setupHelpMenu()
     }
 
     m_helpMenu->addSeparator();
+
+    m_actCreateReport = m_helpMenu->addAction(IconCache::icon(":/icons/action_log.png"), QString());
+    m_actCreateReport->setObjectName("actCreateReport");
+
+    auto reportCtrl = new ReportController(this);
+
+    connect(m_actCreateReport, &QAction::triggered, reportCtrl, &ReportController::createReport);
+    connect(reportManager(), &ReportManager::savingChanged, this,
+            &MainMenuBar::updateCreateReportEnabled);
 
     m_actCheckUpdates = m_helpMenu->addAction(IconCache::icon(":/icons/download.png"), QString());
     m_actCheckUpdates->setObjectName("actCheckUpdates");

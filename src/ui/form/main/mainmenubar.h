@@ -12,11 +12,13 @@ class MainMenuBar : public QMenuBar
 public:
     explicit MainMenuBar(MainWindow *mainWindow);
 
-    // The Backup is disabled while the password is required
+    // The Backup and Create Report Archive are disabled while the password is required
     void setLocked(bool locked);
 
 private:
     void retranslateUi();
+
+    void updateCreateReportEnabled();
 
     void setupUi();
     void setupFileMenu();
@@ -26,6 +28,8 @@ private:
     void setupHelpMenu();
 
 private:
+    bool m_locked = false;
+
     MainWindow *m_mainWindow = nullptr;
 
     QMenu *m_fileMenu = nullptr;
@@ -41,6 +45,7 @@ private:
     QMenu *m_helpMenu = nullptr;
     QAction *m_actHelp = nullptr;
     QList<QAction *> m_linkActions;
+    QAction *m_actCreateReport = nullptr;
     QAction *m_actCheckUpdates = nullptr;
     QAction *m_actAbout = nullptr;
 };

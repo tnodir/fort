@@ -21,6 +21,8 @@ public:
 
     explicit ReportManager(QObject *parent = nullptr);
 
+    bool isSaving() const { return !m_saveFilePath.isEmpty(); }
+
     void setUp() override;
     void tearDown() override;
 
@@ -30,14 +32,30 @@ public:
 signals:
     void reportCreated(int reportId, bool ok);
 
+    void savingChanged();
+
 public slots:
     // Returns the report's id or a ReportResult
     virtual int createReport();
     virtual void removeReport(int reportId);
 
+    // The UI's report: creates the master's one, then copies it to the file
+    void saveReport(const QString &filePath);
+
+protected:
+    void resetSaving();
+
 private:
     void waitReportThread();
     void finishReport();
+
+    void onReportCreated(int reportId, bool ok);
+
+    void startCopy();
+    void finishCopy();
+
+    void setSaveFilePath(const QString &filePath);
+    void finishSave(bool ok);
 
     static QString reportsPath();
     static QString reportFilePath(int reportId);
@@ -46,11 +64,15 @@ private:
 
 private:
     bool m_reportOk = false;
+    bool m_copyOk = false;
 
     int m_lastReportId = 0;
+    int m_saveReportId = 0;
 
     QThread *m_reportThread = nullptr;
+    QThread *m_copyThread = nullptr;
 
+    QString m_saveFilePath;
 
     ReportCancel m_cancel;
 };

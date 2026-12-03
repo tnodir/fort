@@ -8,7 +8,9 @@
 
 #include <fortglobal.h>
 #include <fortsettings.h>
+#include <manager/windowmanager.h>
 #include <util/fileutil.h>
+#include <util/osutil.h>
 
 using namespace Fort;
 
@@ -137,7 +139,12 @@ void waitThread(QThread *&thread)
 
 }
 
-ReportManager::ReportManager(QObject *parent) : QObject(parent) { }
+ReportManager::ReportManager(QObject *parent) : QObject(parent)
+{
+    // The RPC client gets the notification while waiting for the id of createReport()
+    connect(this, &ReportManager::reportCreated, this, &ReportManager::onReportCreated,
+            Qt::QueuedConnection);
+}
 
 void ReportManager::setUp()
 {
@@ -149,6 +156,7 @@ void ReportManager::tearDown()
     m_cancel.cancel();
 
     waitReportThread();
+    waitThread(m_copyThread);
 }
 
 bool ReportManager::copyReport(int reportId, const QString &filePath)
@@ -194,6 +202,38 @@ void ReportManager::removeReport(int reportId)
     FileUtil::removeFile(reportFilePath(reportId));
 }
 
+void ReportManager::saveReport(const QString &filePath)
+{
+    if (isSaving())
+        return;
+
+    setSaveFilePath(filePath);
+
+    const int reportId = createReport();
+
+    if (reportId == ReportBusy) {
+        setSaveFilePath({});
+        windowManager()->showErrorBox(tr("Another report archive is being created"));
+        return;
+    }
+
+    if (reportId == ReportFailed) {
+        finishSave(/*ok=*/false);
+        return;
+    }
+
+    m_saveReportId = reportId;
+}
+
+void ReportManager::resetSaving()
+{
+    // The copying of the created report goes on
+    if (!isSaving() || m_copyThread)
+        return;
+
+    finishSave(/*ok=*/false);
+}
+
 void ReportManager::waitReportThread()
 {
     waitThread(m_reportThread);
@@ -215,6 +255,68 @@ void ReportManager::finishReport()
     }
 
     emit reportCreated(reportId, m_reportOk);
+}
+
+void ReportManager::onReportCreated(int reportId, bool ok)
+{
+    if (reportId != m_saveReportId || m_copyThread)
+        return;
+
+    if (!ok) {
+        finishSave(/*ok=*/false);
+        return;
+    }
+
+    startCopy();
+}
+
+void ReportManager::startCopy()
+{
+    const ClientReport report = clientReport(reportFilePath(m_saveReportId), m_saveFilePath);
+
+    m_copyThread = QThread::create([=, this] { m_copyOk = copyClientReport(report); });
+
+    connect(m_copyThread, &QThread::finished, this, &ReportManager::finishCopy);
+
+    m_copyThread->start();
+}
+
+void ReportManager::finishCopy()
+{
+    // Waited by tearDown()
+    if (!m_copyThread)
+        return;
+
+    waitThread(m_copyThread);
+
+    if (!m_copyOk) {
+        qCWarning(LC) << "Cannot copy the report to:" << m_saveFilePath;
+    }
+
+    removeReport(m_saveReportId);
+
+    finishSave(m_copyOk);
+}
+
+void ReportManager::setSaveFilePath(const QString &filePath)
+{
+    m_saveFilePath = filePath;
+
+    emit savingChanged();
+}
+
+void ReportManager::finishSave(bool ok)
+{
+    const QString filePath = m_saveFilePath;
+
+    m_saveReportId = ReportBusy;
+    setSaveFilePath({});
+
+    if (ok) {
+        OsUtil::openFolder(filePath);
+    } else {
+        windowManager()->showErrorBox(tr("Cannot create the report archive"));
+    }
 }
 
 QString ReportManager::reportsPath()
