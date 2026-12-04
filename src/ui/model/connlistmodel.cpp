@@ -733,7 +733,7 @@ QString ConnListModel::reasonIconPath(FortConnReason reason)
         ":/icons/dns.png",
         ":/icons/lock.png",
         ":/icons/help.png",
-        ":/icons/connect.png",
+        ":/icons/link.png",
         ":/icons/disconnect.png",
         ":/icons/error.png",
     };
