@@ -157,6 +157,8 @@ static const QHash<Command, const char *> g_commandNames = {
     CASE_STRING(Rpc_PendingConnManager_connCleared),
     CASE_STRING(Rpc_PendingConnManager_connHostsChanged),
 
+    CASE_STRING(Rpc_ProxyManager_updateState),
+
     CASE_STRING(Rpc_ServiceInfoManager_trackService),
     CASE_STRING(Rpc_ServiceInfoManager_revertService),
     CASE_STRING(Rpc_ServiceInfoManager_restartService),
@@ -199,6 +201,7 @@ static const QHash<RpcManager, const char *> g_managerNames = {
     CASE_STRING(Rpc_StatManager),
     CASE_STRING(Rpc_StatConnManager),
     CASE_STRING(Rpc_PendingConnManager),
+    CASE_STRING(Rpc_ProxyManager),
     CASE_STRING(Rpc_ServiceInfoManager),
     CASE_STRING(Rpc_TaskManager),
     CASE_STRING(Rpc_ReportManager),
@@ -358,6 +361,8 @@ static const RpcManager g_commandManagers[] = {
     Rpc_PendingConnManager, // Rpc_PendingConnManager_connChanged,
     Rpc_PendingConnManager, // Rpc_PendingConnManager_connCleared,
     Rpc_PendingConnManager, // Rpc_PendingConnManager_connHostsChanged,
+
+    Rpc_ProxyManager, // Rpc_ProxyManager_updateState,
 
     Rpc_ServiceInfoManager, // Rpc_ServiceInfoManager_trackService,
     Rpc_ServiceInfoManager, // Rpc_ServiceInfoManager_revertService,
@@ -533,6 +538,8 @@ static const qint8 g_commandValidations[] = {
     0, // Rpc_PendingConnManager_connChanged,
     0, // Rpc_PendingConnManager_connCleared,
     0, // Rpc_PendingConnManager_connHostsChanged,
+
+    0, // Rpc_ProxyManager_updateState,
 
     true, // Rpc_ServiceInfoManager_trackService,
     true, // Rpc_ServiceInfoManager_revertService,

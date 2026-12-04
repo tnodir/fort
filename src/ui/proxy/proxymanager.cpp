@@ -38,6 +38,16 @@ ProxyServer toProxyServer(const Proxy &proxy)
     return server;
 }
 
+void appendError(QString &errorMessage, const QString &error)
+{
+    qCWarning(LC) << error;
+
+    if (!errorMessage.isEmpty()) {
+        errorMessage += '\n';
+    }
+    errorMessage += error;
+}
+
 int proxyIndexById(const QList<ProxyServer> &proxies, quint8 proxyId)
 {
     const int count = proxies.size();
@@ -85,32 +95,63 @@ void ProxyManager::tearDown()
     stopRelay();
 }
 
-bool ProxyManager::startRelay()
+void ProxyManager::startRelay()
 {
     if (m_relay.isRunning())
-        return false;
+        return;
+
+    QString errorMessage;
 
     // A listener's error leaves its IP version's proxied connections blocked
-    if (!m_relay.listen(/*isIPv6=*/false)) {
-        qCWarning(LC) << "IPv4 relay error:" << m_relay.errorString();
-    }
-
-    if (!m_relay.listen(/*isIPv6=*/true)) {
-        qCWarning(LC) << "IPv6 relay error:" << m_relay.errorString();
-    }
+    listenRelay(/*isIPv6=*/false, errorMessage);
+    listenRelay(/*isIPv6=*/true, errorMessage);
 
     if (!m_relay.start()) {
-        qCWarning(LC) << "Relay start error:" << m_relay.errorString();
+        appendError(errorMessage, "Relay start error: " + m_relay.errorString());
         m_relay.stop(); // close the listeners to retry on the next driver's conf
-        return false;
     }
 
-    return true;
+    updateStatus(errorMessage);
 }
 
 void ProxyManager::stopRelay()
 {
     m_relay.stop();
+
+    updateStatus();
+}
+
+void ProxyManager::setStatus(const ProxyRelayStatus &status)
+{
+    if (m_status == status)
+        return;
+
+    m_status = status;
+
+    emit statusChanged();
+}
+
+bool ProxyManager::listenRelay(bool isIPv6, QString &errorMessage)
+{
+    if (m_relay.listen(isIPv6))
+        return true;
+
+    appendError(errorMessage,
+            QString("%1 relay error: %2").arg(isIPv6 ? "IPv6" : "IPv4", m_relay.errorString()));
+
+    return false;
+}
+
+void ProxyManager::updateStatus(const QString &errorMessage)
+{
+    const FORT_CONF_RELAY_PORTS ports = relayPorts();
+
+    setStatus({
+            .running = m_relay.isRunning(),
+            .listening4 = (ports.port4 != 0),
+            .listening6 = (ports.port6 != 0),
+            .errorMessage = errorMessage,
+    });
 }
 
 void ProxyManager::setupConfManagers()
