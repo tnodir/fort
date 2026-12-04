@@ -15,6 +15,7 @@
 #include <form/dialog/dialogutil.h>
 #include <form/rule/filtereditdialog.h>
 #include <fortglobal.h>
+#include <model/proxylistmodel.h>
 #include <model/speedlimitlistmodel.h>
 #include <util/conf/confutil.h>
 #include <util/model/stringlistmodel.h>
@@ -23,11 +24,11 @@ using namespace Fort;
 
 namespace {
 
-void selectComboSpeedLimit(QComboBox *combo, quint8 limitId)
+void selectComboId(QComboBox *combo, quint8 id)
 {
-    const int index = combo->findData(int(limitId));
+    const int index = combo->findData(int(id));
 
-    combo->setCurrentIndex(index < 0 ? 0 : index); // the deleted Speed Limit is "No Limit"
+    combo->setCurrentIndex(index < 0 ? 0 : index); // the deleted one is "No Limit", "No Proxy"
 }
 
 QComboBox *createComboSpeedLimit(QCheckBox *cb)
@@ -58,6 +59,7 @@ void ProgNetworkPage::onPageInitialize(const App &app)
     m_btZones->setUncheckedMask(app.zones.reject_mask);
 
     initializeSpeedLimitFields();
+    selectComboId(m_comboProxy, app.proxyId);
     initializeFilters(isSingleSelection());
 }
 
@@ -77,6 +79,9 @@ void ProgNetworkPage::onRetranslateUi()
 
     retranslateSpeedLimitFields();
 
+    m_labelProxy->setText(tr("Proxy:"));
+    retranslateProxyFields();
+
     retranslateFilters();
 }
 
@@ -88,8 +93,8 @@ void ProgNetworkPage::initializeSpeedLimitFields()
     m_cbSpeedLimitIn->setChecked(app.inLimitEnabled);
     m_cbSpeedLimitOut->setChecked(app.outLimitEnabled);
 
-    selectComboSpeedLimit(m_comboSpeedLimitIn, speedLimits.in_limit_id);
-    selectComboSpeedLimit(m_comboSpeedLimitOut, speedLimits.out_limit_id);
+    selectComboId(m_comboSpeedLimitIn, speedLimits.in_limit_id);
+    selectComboId(m_comboSpeedLimitOut, speedLimits.out_limit_id);
 }
 
 void ProgNetworkPage::initializeFilters(bool isSingleSelection)
@@ -111,6 +116,11 @@ void ProgNetworkPage::retranslateSpeedLimitFields()
     m_comboSpeedLimitOut->setItemText(0, noLimitText);
 }
 
+void ProgNetworkPage::retranslateProxyFields()
+{
+    m_comboProxy->setItemText(0, tr("No Proxy"));
+}
+
 void ProgNetworkPage::retranslateFilters()
 {
     m_btAddFilter->setText(tr("Add Filter"));
@@ -124,6 +134,9 @@ void ProgNetworkPage::setupUi()
 {
     // Speed Limits
     auto speedLimitsLayout = setupSpeedLimitsLayout();
+
+    // Proxy
+    auto proxyLayout = setupProxyLayout();
 
     // Zones
     auto zonesLayout = setupZonesLayout();
@@ -140,6 +153,7 @@ void ProgNetworkPage::setupUi()
     // Main Layout
     auto layout = new QVBoxLayout();
     layout->addLayout(speedLimitsLayout);
+    layout->addLayout(proxyLayout);
     layout->addWidget(ControlUtil::createSeparator());
     layout->addLayout(zonesLayout);
     layout->addWidget(ControlUtil::createSeparator());
@@ -220,6 +234,32 @@ void ProgNetworkPage::setupSpeedLimitsChanged()
                     updateSpeedLimitCombos();
                 }
             });
+}
+
+QLayout *ProgNetworkPage::setupProxyLayout()
+{
+    m_labelProxy = ControlUtil::createLabel();
+
+    m_comboProxy = ControlUtil::createComboBox();
+    m_comboProxy->setObjectName("comboProxy");
+    m_comboProxy->setMinimumWidth(150);
+
+    setupProxyChanged();
+
+    auto layout = ControlUtil::createHLayoutByWidgets(
+            { m_labelProxy, m_comboProxy, /*stretch*/ nullptr });
+
+    return layout;
+}
+
+void ProgNetworkPage::setupProxyChanged()
+{
+    updateProxyCombo();
+
+    auto proxyListModel = Fort::proxyListModel();
+
+    connect(proxyListModel, &ProxyListModel::modelReset, this, &ProgNetworkPage::updateProxyCombo);
+    connect(proxyListModel, &ProxyListModel::dataChanged, this, &ProgNetworkPage::updateProxyCombo);
 }
 
 QLayout *ProgNetworkPage::setupFiltersHeaderLayout()
@@ -306,8 +346,29 @@ void ProgNetworkPage::updateSpeedLimitCombos()
 
     retranslateSpeedLimitFields();
 
-    selectComboSpeedLimit(m_comboSpeedLimitIn, inLimitId);
-    selectComboSpeedLimit(m_comboSpeedLimitOut, outLimitId);
+    selectComboId(m_comboSpeedLimitIn, inLimitId);
+    selectComboId(m_comboSpeedLimitOut, outLimitId);
+}
+
+void ProgNetworkPage::updateProxyCombo()
+{
+    const quint8 proxyId = m_comboProxy->currentData().toUInt();
+
+    m_comboProxy->clear();
+    m_comboProxy->addItem(QString(), 0);
+
+    const auto proxyListModel = Fort::proxyListModel();
+
+    const int proxiesCount = proxyListModel->rowCount();
+    for (int row = 0; row < proxiesCount; ++row) {
+        const auto &proxyRow = proxyListModel->proxyRowAt(row);
+
+        m_comboProxy->addItem(proxyRow.name, int(proxyRow.proxyId));
+    }
+
+    retranslateProxyFields();
+
+    selectComboId(m_comboProxy, proxyId);
 }
 
 void ProgNetworkPage::fillApp(App &app) const
@@ -324,6 +385,8 @@ void ProgNetworkPage::fillApp(App &app) const
 
     app.speedLimits.in_limit_id = m_comboSpeedLimitIn->currentData().toUInt();
     app.speedLimits.out_limit_id = m_comboSpeedLimitOut->currentData().toUInt();
+
+    app.proxyId = m_comboProxy->currentData().toUInt();
 
     // The filters' lines of the Network Filters' text
     Rule rule;

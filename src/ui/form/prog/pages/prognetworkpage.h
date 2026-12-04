@@ -38,17 +38,21 @@ private:
     void initializeFilters(bool isSingleSelection);
 
     void retranslateSpeedLimitFields();
+    void retranslateProxyFields();
     void retranslateFilters();
 
     void setupUi();
     QLayout *setupZonesLayout();
     QLayout *setupSpeedLimitsLayout();
     void setupSpeedLimitsChanged();
+    QLayout *setupProxyLayout();
+    void setupProxyChanged();
     QLayout *setupFiltersHeaderLayout();
     void setupFilterListView();
     void setupFilterListViewChanged();
 
     void updateSpeedLimitCombos();
+    void updateProxyCombo();
 
     int filterListCurrentIndex() const;
 
@@ -69,6 +73,8 @@ private:
     QComboBox *m_comboSpeedLimitIn = nullptr;
     QCheckBox *m_cbSpeedLimitOut = nullptr;
     QComboBox *m_comboSpeedLimitOut = nullptr;
+    QLabel *m_labelProxy = nullptr;
+    QComboBox *m_comboProxy = nullptr;
     QToolButton *m_btAddFilter = nullptr;
     QToolButton *m_btRemoveFilter = nullptr;
     QToolButton *m_btEditFilter = nullptr;
