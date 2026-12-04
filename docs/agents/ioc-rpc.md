@@ -4,7 +4,7 @@ Moved out of `AGENTS.md`: read it when working on this area.
 
 ## IoC container
 
-`IocContainer` (`src/ui/util/ioc/ioccontainer.h`) is a thread-pinned, type-id-indexed service locator (max 32 services). Services derive from `IocService` and get `setUp()`/`tearDown()` lifecycle. The `setUp()`s run in the order of the registration (`setupServices()`): a service using another's state in its `setUp()` takes it by `Fort::dependency<T>()`, which sets that one up first (cf. `TaskManager::setUp()` and the Zones' types of `ZoneListModel`). Typed accessors live in `Fort::` namespace helpers (`src/ui/fortglobal.h`, e.g. `Fort::confManager()`, `IoC<T>()`).
+`IocContainer` (`src/ui/util/ioc/ioccontainer.h`) is a thread-pinned, type-id-indexed service locator (max `IOC_MAX_SIZE` = 48 types; their ids are given on the first use, so all the types of all the roles count, and its `Q_ASSERT` isn't compiled in the release builds). Services derive from `IocService` and get `setUp()`/`tearDown()` lifecycle. The `setUp()`s run in the order of the registration (`setupServices()`): a service using another's state in its `setUp()` takes it by `Fort::dependency<T>()`, which sets that one up first (cf. `TaskManager::setUp()` and the Zones' types of `ZoneListModel`). Typed accessors live in `Fort::` namespace helpers (`src/ui/fortglobal.h`, e.g. `Fort::confManager()`, `IoC<T>()`).
 
 ## Services' registration: master and client
 
