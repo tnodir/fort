@@ -507,6 +507,7 @@ void TrayIcon::retranslateUi()
     m_zonesAction->setText(tr("Zones"));
     m_groupsAction->setText(tr("Groups"));
     m_speedLimitsAction->setText(tr("Speed Limits"));
+    m_proxiesAction->setText(tr("Proxies"));
     m_timePeriodsAction->setText(tr("Time Periods"));
     m_servicesAction->setText(tr("Services"));
     m_statisticsMenu->setTitle(tr("Statistics"));
@@ -646,6 +647,11 @@ void TrayIcon::setupTrayMenuOptions()
             { ":/icons/speedometer.png", this, SLOT(onShowWindowAction()), WindowSpeedLimits });
     m_speedLimitsAction->setObjectName("speedLimitsAction");
     addHotKey(m_speedLimitsAction, HotKey::speedLimits);
+
+    m_proxiesAction = addAction(m_optionsMenu,
+            { ":/icons/link.png", this, SLOT(onShowWindowAction()), WindowProxies });
+    m_proxiesAction->setObjectName("proxiesAction");
+    addHotKey(m_proxiesAction, HotKey::proxies);
 
     m_timePeriodsAction = addAction(m_optionsMenu,
             { ":/icons/clock.png", this, SLOT(onShowWindowAction()), WindowTimePeriods });

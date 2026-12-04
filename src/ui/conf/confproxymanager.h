@@ -26,6 +26,7 @@ public:
     void setUp() override;
 
     QString proxyNameById(quint8 proxyId);
+    QString proxyPasswordById(quint8 proxyId) const;
 
     virtual bool addOrUpdateProxy(Proxy &proxy);
     virtual bool deleteProxy(quint8 proxyId);

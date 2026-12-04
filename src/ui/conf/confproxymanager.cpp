@@ -48,6 +48,8 @@ const char *const sqlUpdateProxy = "UPDATE proxy"
 
 const char *const sqlSelectProxyNameById = "SELECT name FROM proxy WHERE proxy_id = ?1;";
 
+const char *const sqlSelectProxyPasswordById = "SELECT password FROM proxy WHERE proxy_id = ?1;";
+
 const char *const sqlSelectProxyIds = "SELECT proxy_id FROM proxy"
                                       "  WHERE proxy_id <= ?1 ORDER BY proxy_id;";
 
@@ -122,6 +124,15 @@ QString ConfProxyManager::proxyNameById(quint8 proxyId)
     }
 
     return name;
+}
+
+QString ConfProxyManager::proxyPasswordById(quint8 proxyId) const
+{
+    SqliteStmt stmt;
+    if (!DbQuery(sqliteDb()).sql(sqlSelectProxyPasswordById).vars({ proxyId }).prepareRow(stmt))
+        return {};
+
+    return decryptPassword(stmt.columnBlob(0));
 }
 
 bool ConfProxyManager::addOrUpdateProxy(Proxy &proxy)

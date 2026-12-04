@@ -12,6 +12,7 @@ const char *const rules = "rules";
 const char *const zones = "zones";
 const char *const groups = "groups";
 const char *const speedLimits = "speedLimits";
+const char *const proxies = "proxies";
 const char *const timePeriods = "timePeriods";
 const char *const services = "services";
 const char *const traffic = "traffic";
@@ -314,6 +315,15 @@ public:
     {
         setValue("speedLimitWindow/speedLimitsHeader", v);
     }
+
+    static QString proxyWindowGroup() { return "proxyWindow"; }
+    static QString proxyEditDialogGroup() { return "proxyEditDialog"; }
+
+    int proxiesHeaderVersion() const { return valueInt("proxyWindow/proxiesHeaderVersion"); }
+    void setProxiesHeaderVersion(int v) { setValue("proxyWindow/proxiesHeaderVersion", v); }
+
+    QByteArray proxiesHeader() const { return valueByteArray("proxyWindow/proxiesHeader"); }
+    void setProxiesHeader(const QByteArray &v) { setValue("proxyWindow/proxiesHeader", v); }
 
     static QString timePeriodWindowGroup() { return "timePeriodWindow"; }
     static QString timePeriodEditDialogGroup() { return "timePeriodEditDialog"; }

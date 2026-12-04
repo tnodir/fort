@@ -159,6 +159,7 @@ private:
     QAction *m_zonesAction = nullptr;
     QAction *m_groupsAction = nullptr;
     QAction *m_speedLimitsAction = nullptr;
+    QAction *m_proxiesAction = nullptr;
     QAction *m_timePeriodsAction = nullptr;
     QAction *m_servicesAction = nullptr;
     QMenu *m_statisticsMenu = nullptr;
