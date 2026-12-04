@@ -351,6 +351,7 @@ SOURCES += \
     util/conf/hostrefs.cpp \
     util/conf/ruletextparser.cpp \
     util/consoleoutput.cpp \
+    util/cryptutil.cpp \
     util/dateutil.cpp \
     util/device.cpp \
     util/dirinfo.cpp \
@@ -773,6 +774,7 @@ HEADERS += \
     util/byteskey.h \
     util/classhelpers.h \
     util/compareutil.h \
+    util/cryptutil.h \
     util/conf/addressrange.h \
     util/conf/appparseoptions.h \
     util/conf/conf_types.h \

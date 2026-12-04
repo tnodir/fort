@@ -9,6 +9,7 @@ HEADERS += \
     tst_connlistfilter.h \
     tst_controlcommandutil.h \
     tst_countrytable.h \
+    tst_cryptutil.h \
     tst_dateutil.h \
     tst_expiringhash.h \
     tst_fileutil.h \
