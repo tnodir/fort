@@ -13,6 +13,7 @@
 #include <manager/envmanager.h>
 #include <manager/serviceinfomanager.h>
 #include <manager/windowmanager.h>
+#include <proxy/proxymanager.h>
 #include <task/taskinfo.h>
 #include <task/taskmanager.h>
 #include <user/usersettings.h>
@@ -99,6 +100,13 @@ bool loadAddressGroups(SqliteDb *db, const QList<AddressGroup *> &addressGroups,
     }
 
     return true;
+}
+
+FORT_CONF_RELAY_PORTS proxyRelayPorts()
+{
+    const auto proxyManager = Fort::proxyManager(); // of a master, but on Windows 7
+
+    return proxyManager ? proxyManager->relayPorts() : FORT_CONF_RELAY_PORTS {};
 }
 
 bool saveAddressGroup(SqliteDb *db, AddressGroup *addrGroup)
@@ -632,7 +640,8 @@ ConfDriverState ConfManager::driverConfState() const
     return {
         .isService = settings()->isService(),
         .proxyEnabled = confAppManager()->isProxyEnabled(),
-        .proxies = { .locals_mask = confProxyManager()->proxyLocalsMask() },
+        .proxies = { .relay_ports = proxyRelayPorts(),
+                .locals_mask = confProxyManager()->proxyLocalsMask() },
         .activePeriodsMask = confTimePeriodManager()->activePeriodsMask(),
     };
 }

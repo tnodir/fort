@@ -29,6 +29,7 @@
 #include <model/speedlimitlistmodel.h>
 #include <model/timeperiodlistmodel.h>
 #include <model/zonelistmodel.h>
+#include <proxy/proxymanager.h>
 #include <rpc/activitymanagerrpc.h>
 #include <rpc/appinfomanagerrpc.h>
 #include <rpc/autoupdatemanagerrpc.h>
@@ -115,6 +116,9 @@ inline void setupMasterServices(IocContainer *ioc, const FortSettings *settings)
     ioc->setService(new DriverManager());
     ioc->setService(new AppInfoManager(settings->cacheFilePath()));
     ioc->setService(new DnsClientManager(settings->dnsHostsFilePath()));
+#if !defined(FORT_WIN7_COMPAT)
+    ioc->setService(new ProxyManager());
+#endif
     ioc->setService(new ActivityManager(settings->activityFilePath()));
     ioc->setService(new LogManager());
     ioc->setService(new ServiceInfoManager());
