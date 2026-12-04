@@ -44,10 +44,12 @@ public:
     void setUp() override;
     void tearDown() override;
 
+    // Returns true when the relay is started now: its ports are new
+    bool startRelay();
+    void stopRelay();
+
 private:
     void setupConfManagers();
-
-    void startRelay();
 
     void loadProxies();
     void addProxy(const Proxy &proxy, const QList<ProxyServer> &oldProxies,

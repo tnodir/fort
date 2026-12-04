@@ -81,7 +81,11 @@ void ConfData::writeConfFlags(const FirewallConf &conf, const ConfDriverState &s
     confFlags->group_blocked = conf.groupBlocked();
     confFlags->speed_limiter_enabled = conf.speedLimiterEnabled();
     confFlags->dns_forwarder_enabled = conf.dnsForwarderEnabled() && state.isService;
-    confFlags->proxy_enabled = state.proxyEnabled;
+#if defined(FORT_WIN7_COMPAT)
+    confFlags->proxy_enabled = false; // no Proxy relay
+#else
+    confFlags->proxy_enabled = conf.proxyEnabled();
+#endif
 
     confFlags->app_block_all = conf.appBlockAll();
     confFlags->app_allow_all = conf.appAllowAll();

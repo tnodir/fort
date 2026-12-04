@@ -74,11 +74,41 @@ void ProxyManager::setUp()
     setupConfManagers();
 
     loadProxies();
-
-    startRelay();
 }
 
 void ProxyManager::tearDown()
+{
+    ++m_proxiesGeneration; // drop the pending lookups
+
+    m_hostsLookupTimer.stop();
+
+    stopRelay();
+}
+
+bool ProxyManager::startRelay()
+{
+    if (m_relay.isRunning())
+        return false;
+
+    // A listener's error leaves its IP version's proxied connections blocked
+    if (!m_relay.listen(/*isIPv6=*/false)) {
+        qCWarning(LC) << "IPv4 relay error:" << m_relay.errorString();
+    }
+
+    if (!m_relay.listen(/*isIPv6=*/true)) {
+        qCWarning(LC) << "IPv6 relay error:" << m_relay.errorString();
+    }
+
+    if (!m_relay.start()) {
+        qCWarning(LC) << "Relay start error:" << m_relay.errorString();
+        m_relay.stop(); // close the listeners to retry on the next driver's conf
+        return false;
+    }
+
+    return true;
+}
+
+void ProxyManager::stopRelay()
 {
     m_relay.stop();
 }
@@ -93,22 +123,6 @@ void ProxyManager::setupConfManagers()
     connect(confProxyManager, &ConfProxyManager::proxyAdded, this, &ProxyManager::loadProxies);
     connect(confProxyManager, &ConfProxyManager::proxyRemoved, this, &ProxyManager::loadProxies);
     connect(confProxyManager, &ConfProxyManager::proxyUpdated, this, &ProxyManager::loadProxies);
-}
-
-void ProxyManager::startRelay()
-{
-    // A listener's error leaves its IP version's proxied connections blocked
-    if (!m_relay.listen(/*isIPv6=*/false)) {
-        qCWarning(LC) << "IPv4 relay error:" << m_relay.errorString();
-    }
-
-    if (!m_relay.listen(/*isIPv6=*/true)) {
-        qCWarning(LC) << "IPv6 relay error:" << m_relay.errorString();
-    }
-
-    if (!m_relay.start()) {
-        qCWarning(LC) << "Relay start error:" << m_relay.errorString();
-    }
 }
 
 void ProxyManager::loadProxies()

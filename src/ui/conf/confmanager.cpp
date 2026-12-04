@@ -639,7 +639,6 @@ ConfDriverState ConfManager::driverConfState() const
 {
     return {
         .isService = settings()->isService(),
-        .proxyEnabled = confAppManager()->isProxyEnabled(),
         .proxies = { .relay_ports = proxyRelayPorts(),
                 .locals_mask = confProxyManager()->proxyLocalsMask() },
         .activePeriodsMask = confTimePeriodManager()->activePeriodsMask(),

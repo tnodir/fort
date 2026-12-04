@@ -6,7 +6,6 @@
 
 #include <sqlite/dbquery.h>
 
-#include <conf/confappmanager.h>
 #include <conf/confmanager.h>
 #include <conf/confproxymanager.h>
 #include <conf/proxy.h>
@@ -107,11 +106,9 @@ TEST_F(ConfProxyManagerTest, deleteProxy)
     ioc.pinToThread();
 
     ConfManager confManager(":memory:");
-    ConfAppManager confAppManager;
     ConfProxyManager confProxyManager;
 
     ioc.set<ConfManager>(confManager);
-    ioc.set<ConfAppManager>(confAppManager);
     ioc.set<ConfProxyManager>(confProxyManager);
 
     confManager.setUp();
@@ -129,10 +126,6 @@ TEST_F(ConfProxyManagerTest, deleteProxy)
                     .vars({ proxy.proxyId })
                     .executeOk());
 
-#if !defined(FORT_WIN7_COMPAT)
-    ASSERT_TRUE(confAppManager.isProxyEnabled());
-#endif
-
     QSignalSpy removedSpy(&confProxyManager, &ConfProxyManager::proxyRemoved);
 
     ASSERT_TRUE(confProxyManager.deleteProxy(proxy.proxyId));
@@ -141,6 +134,4 @@ TEST_F(ConfProxyManagerTest, deleteProxy)
     // The Program has no Proxy
     ASSERT_TRUE(
             DbQuery(confManager.sqliteDb()).sql("SELECT proxy_id FROM app;").execute().isNull());
-
-    ASSERT_FALSE(confAppManager.isProxyEnabled());
 }

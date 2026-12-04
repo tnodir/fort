@@ -49,8 +49,6 @@ public:
 
     QVector<qint64> collectObsoleteApps(bool withParked = false);
 
-    bool isProxyEnabled() const;
-
     virtual bool importAppsBackup(const QString &path);
 
     virtual bool canUpdateDriverConf() const { return true; }
@@ -105,11 +103,11 @@ private:
     bool updateDriverUpdateAppConf(const App &app);
     void updateDriverUpdateAppOrConf(const App &app, bool &isWildcard);
     void updateDriverApps(const QVector<qint64> &appIdList);
-    void updateDriverProxyEnabled();
 
 private:
     bool m_alerted = false;
-    bool m_driverProxyEnabled = false; // last written to the driver
+
+    quint32 m_driverRelayPorts = 0; // the Proxies' relay ports, last written to the driver
 
     TriggerTimer m_appAlertedTimer;
     TriggerTimer m_appsChangedTimer;

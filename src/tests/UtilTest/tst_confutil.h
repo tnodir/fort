@@ -128,9 +128,9 @@ TEST_F(ConfUtilTest, proxiesWrite)
     const TestApps testApps(QList<App> {});
 
     conf.resetEdited(FirewallConf::AllEdited);
+    conf.setProxyEnabled(true);
 
     const ConfDriverState state = {
-        .proxyEnabled = true,
         .proxies = { .relay_ports = { .port4 = 1080, .port6 = 1081 }, .locals_mask = 0x5 },
     };
 
@@ -139,7 +139,9 @@ TEST_F(ConfUtilTest, proxiesWrite)
 
     const auto drvConf = PCFORT_CONF(confBuf.data() + DriverCommon::confIoConfOff());
 
+#if !defined(FORT_WIN7_COMPAT)
     ASSERT_TRUE(drvConf->flags.proxy_enabled);
+#endif
     ASSERT_EQ(drvConf->proxies.relay_ports.port4, 1080);
     ASSERT_EQ(drvConf->proxies.relay_ports.port6, 1081);
     ASSERT_EQ(drvConf->proxies.locals_mask, 0x5u);
@@ -148,9 +150,12 @@ TEST_F(ConfUtilTest, proxiesWrite)
     ConfBuffer flagsBuf;
     flagsBuf.writeFlags(conf, state);
 
+#if !defined(FORT_WIN7_COMPAT)
     ASSERT_TRUE(PCFORT_CONF_FLAGS(flagsBuf.data())->proxy_enabled);
+#endif
 
-    flagsBuf.writeFlags(conf, {});
+    conf.setProxyEnabled(false);
+    flagsBuf.writeFlags(conf, state);
 
     ASSERT_FALSE(PCFORT_CONF_FLAGS(flagsBuf.data())->proxy_enabled);
 }

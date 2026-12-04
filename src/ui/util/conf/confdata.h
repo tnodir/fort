@@ -33,7 +33,6 @@ struct ParseAddressGroupsArgs
 struct ConfDriverState
 {
     bool isService = false; // the driver's client is the Service
-    bool proxyEnabled = false; // a Program has a Proxy
 
     FORT_CONF_PROXIES proxies = {};
 
