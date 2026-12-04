@@ -12,6 +12,10 @@ public:
     bool isOptionsEqual(const Proxy &o) const;
     bool isNameEqual(const Proxy &o) const;
 
+    QString hostPort() const;
+
+    static QStringList typeNames();
+
 public:
     bool proxyLocals : 1 = false; // proxy the local addresses too
     bool remoteDns : 1 = false;

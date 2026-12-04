@@ -269,6 +269,7 @@ SOURCES += \
     model/graphlistmodel.cpp \
     model/grouplistmodel.cpp \
     model/pendingconnsearchmodel.cpp \
+    model/proxylistmodel.cpp \
     model/rulelistmodel.cpp \
     model/rulesetmodel.cpp \
     model/servicelistmodel.cpp \
@@ -702,6 +703,7 @@ HEADERS += \
     model/graphlistmodel.h \
     model/grouplistmodel.h \
     model/pendingconnsearchmodel.h \
+    model/proxylistmodel.h \
     model/rulelistmodel.h \
     model/rulesetmodel.h \
     model/servicelistmodel.h \

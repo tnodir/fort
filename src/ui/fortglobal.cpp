@@ -29,6 +29,7 @@
 #include <manager/translationmanager.h>
 #include <manager/windowmanager.h>
 #include <model/grouplistmodel.h>
+#include <model/proxylistmodel.h>
 #include <model/speedlimitlistmodel.h>
 #include <model/timeperiodlistmodel.h>
 #include <model/zonelistmodel.h>
@@ -198,6 +199,11 @@ NativeEventFilter *nativeEventFilter()
 PendingConnManager *pendingConnManager()
 {
     return IoC<PendingConnManager>();
+}
+
+ProxyListModel *proxyListModel()
+{
+    return IoC<ProxyListModel>();
 }
 
 ProxyManager *proxyManager()
