@@ -118,6 +118,8 @@ const char *const sqlSelectEndedApps = "SELECT" SELECT_APP_FIELDS "  FROM app t"
 
 const char *const sqlSelectAppIdByPath = "SELECT app_id FROM app WHERE path = ?1;";
 
+const char *const sqlSelectAppProxyExists = "SELECT 1 FROM app WHERE proxy_id IS NOT NULL LIMIT 1;";
+
 const char *const sqlUpsertApp = "INSERT INTO app(origin_path, path,"
                                  "    icon_path, name, notes, is_wildcard,"
                                  "    apply_parent, apply_child, apply_spec_child, kill_child,"
@@ -719,6 +721,15 @@ QVector<qint64> ConfAppManager::collectObsoleteApps(bool withParked)
     return appIdList;
 }
 
+bool ConfAppManager::isProxyEnabled() const
+{
+#if defined(FORT_WIN7_COMPAT)
+    return false; // no Proxy relay
+#else
+    return DbQuery(sqliteDb()).sql(sqlSelectAppProxyExists).execute().toBool();
+#endif
+}
+
 bool ConfAppManager::walkApps(const std::function<walkAppsCallback> &func) const
 {
     SqliteStmt stmt;
@@ -899,6 +910,8 @@ bool ConfAppManager::updateDriverConf(bool onlyFlags)
         return false;
     }
 
+    m_driverProxyEnabled = state.proxyEnabled;
+
     return true;
 }
 
@@ -980,6 +993,8 @@ bool ConfAppManager::updateDriverUpdateApp(const App &app, bool remove)
         return false;
     }
 
+    updateDriverProxyEnabled(); // the first or last Program with a Proxy
+
     return true;
 }
 
@@ -1014,5 +1029,12 @@ void ConfAppManager::updateDriverApps(const QVector<qint64> &appIdList)
 
     if (isWildcard) {
         updateDriverConf();
+    }
+}
+
+void ConfAppManager::updateDriverProxyEnabled()
+{
+    if (isProxyEnabled() != m_driverProxyEnabled) {
+        updateDriverConf(/*onlyFlags=*/true);
     }
 }

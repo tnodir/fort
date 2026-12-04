@@ -23,6 +23,7 @@
 #include "confappmanager.h"
 #include "confgroupmanager.h"
 #include "confmigration.h"
+#include "confproxymanager.h"
 #include "confrulemanager.h"
 #include "conftimeperiodmanager.h"
 #include "filtersimulator.h"
@@ -630,6 +631,8 @@ ConfDriverState ConfManager::driverConfState() const
 {
     return {
         .isService = settings()->isService(),
+        .proxyEnabled = confAppManager()->isProxyEnabled(),
+        .proxies = { .locals_mask = confProxyManager()->proxyLocalsMask() },
         .activePeriodsMask = confTimePeriodManager()->activePeriodsMask(),
     };
 }

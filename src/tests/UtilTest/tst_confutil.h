@@ -120,6 +120,41 @@ TEST_F(ConfUtilTest, confWriteRead)
     ASSERT_EQ(firefoxData.data.groups, 0u); // in no Group
 }
 
+TEST_F(ConfUtilTest, proxiesWrite)
+{
+    EnvManager envManager;
+    FirewallConf conf;
+
+    const TestApps testApps(QList<App> {});
+
+    conf.resetEdited(FirewallConf::AllEdited);
+
+    const ConfDriverState state = {
+        .proxyEnabled = true,
+        .proxies = { .relay_ports = { .port4 = 1080, .port6 = 1081 }, .locals_mask = 0x5 },
+    };
+
+    ConfBuffer confBuf;
+    ASSERT_TRUE(confBuf.writeConf(conf, &testApps, &envManager, state));
+
+    const auto drvConf = PCFORT_CONF(confBuf.data() + DriverCommon::confIoConfOff());
+
+    ASSERT_TRUE(drvConf->flags.proxy_enabled);
+    ASSERT_EQ(drvConf->proxies.relay_ports.port4, 1080);
+    ASSERT_EQ(drvConf->proxies.relay_ports.port6, 1081);
+    ASSERT_EQ(drvConf->proxies.locals_mask, 0x5u);
+
+    // Flags only
+    ConfBuffer flagsBuf;
+    flagsBuf.writeFlags(conf, state);
+
+    ASSERT_TRUE(PCFORT_CONF_FLAGS(flagsBuf.data())->proxy_enabled);
+
+    flagsBuf.writeFlags(conf, {});
+
+    ASSERT_FALSE(PCFORT_CONF_FLAGS(flagsBuf.data())->proxy_enabled);
+}
+
 TEST_F(ConfUtilTest, stringCmp)
 {
     const auto stringCmp = [](const wchar_t *s1, int n1, const wchar_t *s2, int n2,
