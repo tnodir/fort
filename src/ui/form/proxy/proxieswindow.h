@@ -3,11 +3,14 @@
 
 #include <form/controls/formwindow.h>
 
+class QLabel;
+
 class HeaderButtons;
 class ProxiesController;
 class ProxyEditDialog;
 class TableView;
 
+struct ProxyRelayStatus;
 struct ProxyRow;
 
 class ProxiesWindow : public FormWindow
@@ -34,6 +37,7 @@ private:
 
     void setupUi();
     QLayout *setupHeader();
+    void setupRelayStatus();
     void setupTableProxies();
     void setupTableProxiesHeader();
     void setupTableProxiesChanged();
@@ -49,6 +53,10 @@ private:
 
     int proxyListCurrentIndex() const;
 
+    void updateRelayStatus();
+
+    static QString relayStatusText(const ProxyRelayStatus &status);
+
 private:
     ProxiesController *m_ctrl = nullptr;
 
@@ -56,6 +64,8 @@ private:
     QAction *m_actAddProxy = nullptr;
     QAction *m_actEditProxy = nullptr;
     QAction *m_actRemoveProxy = nullptr;
+    QLabel *m_iconRelayError = nullptr;
+    QLabel *m_labelRelayStatus = nullptr;
     HeaderButtons *m_headerButtons = nullptr;
     TableView *m_proxyListView = nullptr;
 

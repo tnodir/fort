@@ -1,6 +1,7 @@
 #include "proxieswindow.h"
 
 #include <QHeaderView>
+#include <QLabel>
 #include <QMenu>
 #include <QPushButton>
 #include <QVBoxLayout>
@@ -12,6 +13,7 @@
 #include <fortglobal.h>
 #include <manager/windowmanager.h>
 #include <model/proxylistmodel.h>
+#include <proxy/proxymanager.h>
 #include <user/iniuser.h>
 #include <util/conf/confutil.h>
 #include <util/iconcache.h>
@@ -82,6 +84,8 @@ void ProxiesWindow::retranslateUi()
     m_actEditProxy->setText(tr("Edit"));
     m_actRemoveProxy->setText(tr("Remove"));
 
+    updateRelayStatus();
+
     proxyListModel()->refreshTexts();
 
     this->setWindowTitle(tr("Proxies"));
@@ -143,13 +147,33 @@ QLayout *ProxiesWindow::setupHeader()
     m_btEdit->setObjectName("btEdit");
     m_btEdit->setMenu(editMenu);
 
+    // Relay Status
+    setupRelayStatus();
+
     // Header buttons
     m_headerButtons = new HeaderButtons();
 
-    auto layout =
-            ControlUtil::createHLayoutByWidgets({ m_btEdit, /*stretch*/ nullptr, m_headerButtons });
+    auto layout = ControlUtil::createHLayoutByWidgets({ m_btEdit, m_iconRelayError,
+            m_labelRelayStatus, /*stretch*/ nullptr, m_headerButtons });
 
     return layout;
+}
+
+void ProxiesWindow::setupRelayStatus()
+{
+    m_iconRelayError = ControlUtil::createIconLabel(":/icons/error.png", QSize(16, 16));
+    m_iconRelayError->setVisible(false);
+
+    m_labelRelayStatus = ControlUtil::createLabel();
+    m_labelRelayStatus->setObjectName("labelRelayStatus");
+
+    auto proxyManager = Fort::proxyManager();
+    if (!proxyManager) {
+        m_labelRelayStatus->setVisible(false); // no Proxy relay on Windows 7
+        return;
+    }
+
+    connect(proxyManager, &ProxyManager::statusChanged, this, &ProxiesWindow::updateRelayStatus);
 }
 
 void ProxiesWindow::setupTableProxies()
@@ -252,4 +276,35 @@ void ProxiesWindow::deleteSelectedProxy()
 int ProxiesWindow::proxyListCurrentIndex() const
 {
     return m_proxyListView->currentRow();
+}
+
+void ProxiesWindow::updateRelayStatus()
+{
+    auto proxyManager = Fort::proxyManager();
+    if (!proxyManager)
+        return;
+
+    const ProxyRelayStatus &status = proxyManager->status();
+
+    m_labelRelayStatus->setText(relayStatusText(status));
+    m_labelRelayStatus->setToolTip(status.errorMessage);
+
+    m_iconRelayError->setVisible(!status.errorMessage.isEmpty());
+}
+
+QString ProxiesWindow::relayStatusText(const ProxyRelayStatus &status)
+{
+    if (status.listening4 && status.listening6) {
+        return tr("Relay is running");
+    }
+
+    if (status.listening4) {
+        return tr("Relay is running for IPv4 only");
+    }
+
+    if (status.listening6) {
+        return tr("Relay is running for IPv6 only");
+    }
+
+    return status.errorMessage.isEmpty() ? tr("Relay is stopped") : tr("Relay error");
 }
