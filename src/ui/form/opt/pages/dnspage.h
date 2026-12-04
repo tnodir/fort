@@ -52,6 +52,7 @@ private:
     static QString zonesErrorText(const DnsForwarderStatus &status);
     static QString blockZonesErrorText(const QString &errorMessage);
     static QString nrptErrorText(const QString &cause);
+    static QString nrptIgnoredCause();
     static QString serverResultText(const DnsServerResult &result);
     static QString serverStatusText(const DnsServerResult &result);
     static QString serverAnsweredText(const DnsServerResult &result);

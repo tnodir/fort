@@ -5,6 +5,7 @@
 #include <QGroupBox>
 #include <QHBoxLayout>
 #include <QLabel>
+#include <QOperatingSystemVersion>
 #include <QPushButton>
 #include <QVBoxLayout>
 
@@ -375,10 +376,7 @@ QString DnsPage::forwarderErrorText(const DnsForwarderStatus &status)
     case DnsForwarderStatus::StatusNrptError:
         return nrptErrorText(tr("the rule of the Name Resolution Policy Table can't be added"));
     case DnsForwarderStatus::StatusNrptIgnored:
-        return nrptErrorText(
-                tr("the rule of the Name Resolution Policy Table is overridden, e.g. "
-                   "by the Group Policy's rules, or the connections to the port 53 "
-                   "of the loopback are blocked, e.g. by a VPN's DNS leak protection"));
+        return nrptErrorText(nrptIgnoredCause());
     case DnsForwarderStatus::StatusMixedServers:
         return tr("The DNS Forwarder isn't started: the saved upstream DNS servers mix plain and "
                   "DNS over HTTPS ones");
@@ -424,6 +422,19 @@ QString DnsPage::blockZonesErrorText(const QString &errorMessage)
 QString DnsPage::nrptErrorText(const QString &cause)
 {
     return tr("The system's DNS queries aren't sent to the DNS Forwarder: %1").arg(cause);
+}
+
+// Windows 7's Dnscache doesn't apply the rule: the adapters' DNS servers are set to the listener
+QString DnsPage::nrptIgnoredCause()
+{
+    if (QOperatingSystemVersion::current() < QOperatingSystemVersion::Windows8) {
+        return tr("Windows 7 ignores the rule of the Name Resolution Policy Table, so set the "
+                  "network adapters' DNS servers to 127.0.0.1");
+    }
+
+    return tr("the rule of the Name Resolution Policy Table is overridden, e.g. by the Group "
+              "Policy's rules, or the connections to the port 53 of the loopback are blocked, "
+              "e.g. by a VPN's DNS leak protection");
 }
 
 QString DnsPage::serverResultText(const DnsServerResult &result)
