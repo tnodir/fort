@@ -24,6 +24,7 @@ QVariantMap connFields(const ConnRow &connRow)
         { "terminated", connRow.terminated },
         { "inherited", connRow.inherited },
         { "injected", connRow.injected },
+        { "proxied", connRow.proxied },
         { "dir", DirRange::directionName(connRow.inbound).toLower() },
         { "loopback", connRow.loopback },
         { "reason", int(connRow.reason) },

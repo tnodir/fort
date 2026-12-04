@@ -178,6 +178,7 @@ void LogBuffer::writeEntryConn(const LogEntryConn *logEntry)
         .proc_logged = logEntry->procLogged(),
         .flow_logging = logEntry->flowLogging(),
         .activity_only = logEntry->activityOnly(),
+        .proxied = logEntry->proxied(),
         .act = {
             .blocked = logEntry->blocked(),
             .drop_blocked = logEntry->dropped(),
@@ -232,6 +233,7 @@ void LogBuffer::readEntryConn(LogEntryConn *logEntry)
     logEntry->setLocalNet(conn.is_local_net);
     logEntry->setInherited(conn.inherited);
     logEntry->setInjected(conn.injected);
+    logEntry->setProxied(conn.proxied);
     logEntry->setAppAsked(conn.app_asked);
     logEntry->setProcLogged(conn.proc_logged);
     logEntry->setFlowLogging(conn.flow_logging);
