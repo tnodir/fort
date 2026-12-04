@@ -76,6 +76,8 @@ public:
 
     qint8 scheduleAction : 4 = ActionBlock;
 
+    quint8 proxyId = 0;
+
     FORT_SPEED_LIMIT_IDS speedLimits = {};
 
     quint32 groups = 0;

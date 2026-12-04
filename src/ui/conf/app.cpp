@@ -51,8 +51,9 @@ bool App::isTextsEqual(const App &o) const
 
 bool App::isOptionsEqual(const App &o) const
 {
-    return isFlagsEqual(o) && isZonesEqual(o) && isSpeedLimitsEqual(o) && groups == o.groups
-            && isTextsEqual(o) && ruleSet == o.ruleSet && isPathsEqual(o) && isScheduleEqual(o);
+    return isFlagsEqual(o) && isZonesEqual(o) && isSpeedLimitsEqual(o) && proxyId == o.proxyId
+            && groups == o.groups && isTextsEqual(o) && ruleSet == o.ruleSet && isPathsEqual(o)
+            && isScheduleEqual(o);
 }
 
 bool App::isNameEqual(const App &o) const

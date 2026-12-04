@@ -124,6 +124,7 @@ QVariantMap appFields(const App &app)
         { "outLimitEnabled", app.outLimitEnabled },
         { "inLimit", QVariant::fromValue(app.speedLimits.in_limit_id) },
         { "outLimit", QVariant::fromValue(app.speedLimits.out_limit_id) },
+        { "proxy", QVariant::fromValue(app.proxyId) },
         { "groups", ControlCommandUtil::maskIds(app.groups) },
         { "acceptZones", ControlCommandUtil::maskIds(app.zones.accept_mask) },
         { "rejectZones", ControlCommandUtil::maskIds(app.zones.reject_mask) },
@@ -151,6 +152,7 @@ void fillAppIds(App &app, const QVariantMap &fields)
 {
     app.speedLimits.in_limit_id = fields["inLimit"].toUInt();
     app.speedLimits.out_limit_id = fields["outLimit"].toUInt();
+    app.proxyId = fields["proxy"].toUInt();
     app.groups = ControlCommandUtil::idsMask(fields["groups"]);
     app.zones.accept_mask = ControlCommandUtil::idsMask(fields["acceptZones"]);
     app.zones.reject_mask = ControlCommandUtil::idsMask(fields["rejectZones"]);
