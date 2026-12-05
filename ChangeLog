@@ -1,5 +1,13 @@
 Fort Firewall ChangeLog
 
+v3.21.7, 2026-12-05:
+- UI: Help: Add "Create Report Archive": a zip of the logs, the system's info, the driver's events, the WFP state and the files' permissions.
+- UI: Control: Add the "-c report <file-path>" command.
+- UI: Activity: Show the listening TCP sockets.
+- UI: DNS Forwarder: Forward the single-label names too (Windows' AllowUnqualifiedQuery).
+- UI: Options: DNS: Warn that Windows 7 ignores the NRPT rule.
+- UI: Update: Wait up to 30 s for the service's stop before reinstalling the driver (#825).
+
 v3.21.6, 2026-12-02:
 - UI: Tray: Rework the tray icon.
 - UI: Tray: Show the Status window on hover instead of the tooltip: the rows' icons, My IP (by ip-api.com).
