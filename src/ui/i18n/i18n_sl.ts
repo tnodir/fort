@@ -27,6 +27,10 @@
         <translation>Proces %1</translation>
     </message>
     <message>
+        <source>Listen</source>
+        <translation>Poslušanje</translation>
+    </message>
+    <message>
         <source>Program</source>
         <translation>Program</translation>
     </message>
@@ -880,6 +884,14 @@ Prepričajte se, da imate svežo varnostno kopijo.</translation>
         <translation>En strežnik na vrstico: naslovi, npr. &quot;1.1.1.1&quot;, ali URL-ji DNS over HTTPS z naslovom strežnika, npr. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;</translation>
     </message>
     <message>
+        <source>Resolve the single-label names without a DNS suffix</source>
+        <translation>Razreši enodelna imena brez pripone DNS</translation>
+    </message>
+    <message>
+        <source>Send the names without a dot, e.g. &quot;nas&quot;, to the DNS Forwarder even if no network adapter has a DNS suffix: it finds them by the upstream DNS servers, LLMNR and mDNS. Fort Firewall&apos;s Service sets the DNS Client&apos;s &quot;AllowUnqualifiedQuery&quot; registry value while DNS is filtered and then restores the previous one</source>
+        <translation>Pošlji imena brez pike, npr. &quot;nas&quot;, Posredovalniku DNS, tudi če noben omrežni vmesnik nima pripone DNS: najde jih prek nadrejenih strežnikov DNS, LLMNR in mDNS. Storitev Fort Firewall nastavi vrednost registra &quot;AllowUnqualifiedQuery&quot; Odjemalca DNS, medtem ko je DNS filtriran, nato pa obnovi prejšnjo</translation>
+    </message>
+    <message>
         <source>System&apos;s DNS queries</source>
         <translation>Sistemske poizvedbe DNS</translation>
     </message>
@@ -922,6 +934,10 @@ Prepričajte se, da imate svežo varnostno kopijo.</translation>
     <message>
         <source>The DNS Forwarder doesn&apos;t resolve the names: the names of the enabled Block Zones aren&apos;t loaded</source>
         <translation>Posredovalnik DNS ne razrešuje imen: imena omogočenih Področij blokiranja niso naložena</translation>
+    </message>
+    <message>
+        <source>Windows 7 ignores the rule of the Name Resolution Policy Table, so set the network adapters&apos; DNS servers to 127.0.0.1</source>
+        <translation>Windows 7 prezre pravilo tabele pravilnika za razreševanje imen, zato nastavite 127.0.0.1 kot strežnik DNS omrežnih vmesnikov</translation>
     </message>
     <message>
         <source>Error: %1</source>
@@ -2627,6 +2643,10 @@ Program je omogočen samo, če je omogočena KATERAKOLI od njegovih ekskluzivnih
         <translation>Pomoč</translation>
     </message>
     <message>
+        <source>Create Report Archive</source>
+        <translation>Ustvari arhiv poročila</translation>
+    </message>
+    <message>
         <source>Check for Updates</source>
         <translation>Preveri obstoj posodobitev</translation>
     </message>
@@ -3587,6 +3607,28 @@ Preverite drug program z isto potjo.</translation>
     <message>
         <source>Month traffic quota exceeded!</source>
         <translation>Mesečna prometna kvota je presežena!</translation>
+    </message>
+</context>
+<context>
+    <name>ReportController</name>
+    <message>
+        <source>Create Report Archive</source>
+        <translation>Ustvari arhiv poročila</translation>
+    </message>
+    <message>
+        <source>ZIP archives (*.zip)</source>
+        <translation>Arhivi ZIP (*.zip)</translation>
+    </message>
+</context>
+<context>
+    <name>ReportManager</name>
+    <message>
+        <source>Another report archive is being created</source>
+        <translation>Drug arhiv poročila se že ustvarja</translation>
+    </message>
+    <message>
+        <source>Cannot create the report archive</source>
+        <translation>Arhiva poročila ni mogoče ustvariti</translation>
     </message>
 </context>
 <context>

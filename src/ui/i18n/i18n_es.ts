@@ -27,6 +27,10 @@
         <translation>Proceso %1</translation>
     </message>
     <message>
+        <source>Listen</source>
+        <translation>Escucha</translation>
+    </message>
+    <message>
         <source>Program</source>
         <translation>Programa</translation>
     </message>
@@ -880,6 +884,14 @@ Asegúrese de tener una copia de seguridad reciente.</translation>
         <translation>Un servidor por línea: direcciones, p. ej. &quot;1.1.1.1&quot;, o URL de DNS over HTTPS con la dirección del servidor, p. ej. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;</translation>
     </message>
     <message>
+        <source>Resolve the single-label names without a DNS suffix</source>
+        <translation>Resolver los nombres de una sola etiqueta sin sufijo DNS</translation>
+    </message>
+    <message>
+        <source>Send the names without a dot, e.g. &quot;nas&quot;, to the DNS Forwarder even if no network adapter has a DNS suffix: it finds them by the upstream DNS servers, LLMNR and mDNS. Fort Firewall&apos;s Service sets the DNS Client&apos;s &quot;AllowUnqualifiedQuery&quot; registry value while DNS is filtered and then restores the previous one</source>
+        <translation>Enviar los nombres sin punto, p. ej. &quot;nas&quot;, al Reenviador DNS aunque ningún adaptador de red tenga un sufijo DNS: los encuentra mediante los servidores DNS superiores, LLMNR y mDNS. El Servicio de Fort Firewall establece el valor del registro &quot;AllowUnqualifiedQuery&quot; del Cliente DNS mientras se filtra el DNS y después restaura el anterior</translation>
+    </message>
+    <message>
         <source>System&apos;s DNS queries</source>
         <translation>Consultas DNS del sistema</translation>
     </message>
@@ -922,6 +934,10 @@ Asegúrese de tener una copia de seguridad reciente.</translation>
     <message>
         <source>The DNS Forwarder doesn&apos;t resolve the names: the names of the enabled Block Zones aren&apos;t loaded</source>
         <translation>El Reenviador DNS no resuelve los nombres: los nombres de las Zonas de bloqueo activadas no están cargados</translation>
+    </message>
+    <message>
+        <source>Windows 7 ignores the rule of the Name Resolution Policy Table, so set the network adapters&apos; DNS servers to 127.0.0.1</source>
+        <translation>Windows 7 ignora la regla de la tabla de directivas de resolución de nombres, así que configure 127.0.0.1 como servidor DNS de los adaptadores de red</translation>
     </message>
     <message>
         <source>Error: %1</source>
@@ -2627,6 +2643,10 @@ Un programa está activado solo si CUALQUIERA de sus grupos exclusivos está act
         <translation>Ayuda</translation>
     </message>
     <message>
+        <source>Create Report Archive</source>
+        <translation>Crear archivo comprimido del informe</translation>
+    </message>
+    <message>
         <source>Check for Updates</source>
         <translation>Comprobar actualizaciones</translation>
     </message>
@@ -3590,6 +3610,28 @@ Por favor, verifica si hay otro programa con la misma ruta.</translation>
     <message>
         <source>Month traffic quota exceeded!</source>
         <translation>¡Se ha superado la cuota de tráfico mensual!</translation>
+    </message>
+</context>
+<context>
+    <name>ReportController</name>
+    <message>
+        <source>Create Report Archive</source>
+        <translation>Crear archivo comprimido del informe</translation>
+    </message>
+    <message>
+        <source>ZIP archives (*.zip)</source>
+        <translation>Archivos ZIP (*.zip)</translation>
+    </message>
+</context>
+<context>
+    <name>ReportManager</name>
+    <message>
+        <source>Another report archive is being created</source>
+        <translation>Ya se está creando otro archivo comprimido del informe</translation>
+    </message>
+    <message>
+        <source>Cannot create the report archive</source>
+        <translation>No se puede crear el archivo comprimido del informe</translation>
     </message>
 </context>
 <context>

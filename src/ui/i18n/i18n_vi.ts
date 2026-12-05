@@ -27,6 +27,10 @@
         <translation>Tiến trình %1</translation>
     </message>
     <message>
+        <source>Listen</source>
+        <translation>Lắng nghe</translation>
+    </message>
+    <message>
         <source>Program</source>
         <translation>Chương trình</translation>
     </message>
@@ -880,6 +884,14 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
         <translation>Mỗi dòng một máy chủ: địa chỉ, ví dụ &quot;1.1.1.1&quot;, hoặc URL DNS over HTTPS kèm địa chỉ máy chủ, ví dụ &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;</translation>
     </message>
     <message>
+        <source>Resolve the single-label names without a DNS suffix</source>
+        <translation>Phân giải các tên đơn nhãn không có hậu tố DNS</translation>
+    </message>
+    <message>
+        <source>Send the names without a dot, e.g. &quot;nas&quot;, to the DNS Forwarder even if no network adapter has a DNS suffix: it finds them by the upstream DNS servers, LLMNR and mDNS. Fort Firewall&apos;s Service sets the DNS Client&apos;s &quot;AllowUnqualifiedQuery&quot; registry value while DNS is filtered and then restores the previous one</source>
+        <translation>Gửi các tên không có dấu chấm, ví dụ &quot;nas&quot;, đến Bộ chuyển tiếp DNS ngay cả khi không bộ điều hợp mạng nào có hậu tố DNS: nó tìm chúng qua các máy chủ DNS thượng nguồn, LLMNR và mDNS. Dịch vụ Fort Firewall đặt giá trị sổ đăng ký &quot;AllowUnqualifiedQuery&quot; của Máy khách DNS trong khi DNS được lọc rồi khôi phục giá trị trước đó</translation>
+    </message>
+    <message>
         <source>System&apos;s DNS queries</source>
         <translation>Truy vấn DNS của hệ thống</translation>
     </message>
@@ -922,6 +934,10 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
     <message>
         <source>The DNS Forwarder doesn&apos;t resolve the names: the names of the enabled Block Zones aren&apos;t loaded</source>
         <translation>Bộ chuyển tiếp DNS không phân giải tên: tên của các Vùng chặn đã bật chưa được tải</translation>
+    </message>
+    <message>
+        <source>Windows 7 ignores the rule of the Name Resolution Policy Table, so set the network adapters&apos; DNS servers to 127.0.0.1</source>
+        <translation>Windows 7 bỏ qua quy tắc của bảng chính sách phân giải tên, vì vậy hãy đặt máy chủ DNS của các bộ điều hợp mạng là 127.0.0.1</translation>
     </message>
     <message>
         <source>Error: %1</source>
@@ -2627,6 +2643,10 @@ Một chương trình chỉ được bật nếu BẤT KỲ nhóm độc quyền
         <translation>Trợ giúp</translation>
     </message>
     <message>
+        <source>Create Report Archive</source>
+        <translation>Tạo tệp lưu trữ báo cáo</translation>
+    </message>
+    <message>
         <source>Check for Updates</source>
         <translation>Kiểm tra bản cập nhật</translation>
     </message>
@@ -3587,6 +3607,28 @@ Vui lòng kiểm tra chương trình khác có cùng đường dẫn.</translati
     <message>
         <source>Month traffic quota exceeded!</source>
         <translation>Đã vượt quá hạn mức lưu lượng trong tháng!</translation>
+    </message>
+</context>
+<context>
+    <name>ReportController</name>
+    <message>
+        <source>Create Report Archive</source>
+        <translation>Tạo tệp lưu trữ báo cáo</translation>
+    </message>
+    <message>
+        <source>ZIP archives (*.zip)</source>
+        <translation>Tệp lưu trữ ZIP (*.zip)</translation>
+    </message>
+</context>
+<context>
+    <name>ReportManager</name>
+    <message>
+        <source>Another report archive is being created</source>
+        <translation>Một tệp lưu trữ báo cáo khác đang được tạo</translation>
+    </message>
+    <message>
+        <source>Cannot create the report archive</source>
+        <translation>Không thể tạo tệp lưu trữ báo cáo</translation>
     </message>
 </context>
 <context>

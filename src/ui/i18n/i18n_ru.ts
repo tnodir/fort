@@ -27,6 +27,10 @@
         <translation>Процесс %1</translation>
     </message>
     <message>
+        <source>Listen</source>
+        <translation>Прослуш.</translation>
+    </message>
+    <message>
         <source>Program</source>
         <translation>Программа</translation>
     </message>
@@ -880,6 +884,14 @@ Make sure that you have a fresh backup.</source>
         <translation>По серверу на строку: адреса, например &quot;1.1.1.1&quot;, или URL DNS over HTTPS с адресом сервера, например &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;</translation>
     </message>
     <message>
+        <source>Resolve the single-label names without a DNS suffix</source>
+        <translation>Разрешать одноуровневые имена без DNS-суффикса</translation>
+    </message>
+    <message>
+        <source>Send the names without a dot, e.g. &quot;nas&quot;, to the DNS Forwarder even if no network adapter has a DNS suffix: it finds them by the upstream DNS servers, LLMNR and mDNS. Fort Firewall&apos;s Service sets the DNS Client&apos;s &quot;AllowUnqualifiedQuery&quot; registry value while DNS is filtered and then restores the previous one</source>
+        <translation>Отправлять имена без точки, например &quot;nas&quot;, DNS-ретранслятору, даже если ни у одного сетевого адаптера нет DNS-суффикса: он находит их через вышестоящие DNS-серверы, LLMNR и mDNS. Служба Fort Firewall задаёт параметр реестра &quot;AllowUnqualifiedQuery&quot; DNS-клиента, пока DNS фильтруется, а затем восстанавливает прежнее значение</translation>
+    </message>
+    <message>
         <source>System&apos;s DNS queries</source>
         <translation>Системные DNS-запросы</translation>
     </message>
@@ -922,6 +934,10 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>The DNS Forwarder doesn&apos;t resolve the names: the names of the enabled Block Zones aren&apos;t loaded</source>
         <translation>DNS-ретранслятор не разрешает имена: имена включённых Зон блокировки не загружены</translation>
+    </message>
+    <message>
+        <source>Windows 7 ignores the rule of the Name Resolution Policy Table, so set the network adapters&apos; DNS servers to 127.0.0.1</source>
+        <translation>Windows 7 игнорирует правило таблицы политик разрешения имён, поэтому укажите 127.0.0.1 как DNS-сервер сетевых адаптеров</translation>
     </message>
     <message>
         <source>Error: %1</source>
@@ -2627,6 +2643,10 @@ A program is enabled only if ANY of its exclusive groups is enabled, or, without
         <translation>Справка</translation>
     </message>
     <message>
+        <source>Create Report Archive</source>
+        <translation>Создать архив отчёта</translation>
+    </message>
+    <message>
         <source>Check for Updates</source>
         <translation>Проверить обновления</translation>
     </message>
@@ -3587,6 +3607,28 @@ Please check other program with the same path.</source>
     <message>
         <source>Month traffic quota exceeded!</source>
         <translation>Квота трафика на месяц исчерпана!</translation>
+    </message>
+</context>
+<context>
+    <name>ReportController</name>
+    <message>
+        <source>Create Report Archive</source>
+        <translation>Создать архив отчёта</translation>
+    </message>
+    <message>
+        <source>ZIP archives (*.zip)</source>
+        <translation>ZIP-архивы (*.zip)</translation>
+    </message>
+</context>
+<context>
+    <name>ReportManager</name>
+    <message>
+        <source>Another report archive is being created</source>
+        <translation>Другой архив отчёта уже создаётся</translation>
+    </message>
+    <message>
+        <source>Cannot create the report archive</source>
+        <translation>Не удаётся создать архив отчёта</translation>
     </message>
 </context>
 <context>

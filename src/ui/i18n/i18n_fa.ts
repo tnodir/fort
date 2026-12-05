@@ -27,6 +27,10 @@
         <translation>فرایند %1</translation>
     </message>
     <message>
+        <source>Listen</source>
+        <translation>گوش‌دادن</translation>
+    </message>
+    <message>
         <source>Program</source>
         <translation>برنامه</translation>
     </message>
@@ -880,6 +884,14 @@ Make sure that you have a fresh backup.</source>
         <translation>یک سرور در هر خط: آدرس‌ها، مثلاً «1.1.1.1»، یا URLهای DNS over HTTPS با آدرس سرور، مثلاً «https://dns.example/dns-query?ip=192.0.2.1»</translation>
     </message>
     <message>
+        <source>Resolve the single-label names without a DNS suffix</source>
+        <translation>تفکیک نام‌های تک‌برچسبی بدون پسوند DNS</translation>
+    </message>
+    <message>
+        <source>Send the names without a dot, e.g. &quot;nas&quot;, to the DNS Forwarder even if no network adapter has a DNS suffix: it finds them by the upstream DNS servers, LLMNR and mDNS. Fort Firewall&apos;s Service sets the DNS Client&apos;s &quot;AllowUnqualifiedQuery&quot; registry value while DNS is filtered and then restores the previous one</source>
+        <translation>ارسال نام‌های بدون نقطه، مانند «nas»، به بازارسال‌کننده DNS حتی اگر هیچ آداپتور شبکه‌ای پسوند DNS نداشته باشد: آن‌ها را از طریق سرورهای DNS بالادستی، LLMNR و mDNS پیدا می‌کند. سرویس Fort Firewall هنگام فیلتر شدن DNS مقدار رجیستری «AllowUnqualifiedQuery» کلاینت DNS را تنظیم می‌کند و سپس مقدار قبلی را بازمی‌گرداند</translation>
+    </message>
+    <message>
         <source>System&apos;s DNS queries</source>
         <translation>پرس‌وجوهای DNS سیستم</translation>
     </message>
@@ -922,6 +934,10 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>The DNS Forwarder doesn&apos;t resolve the names: the names of the enabled Block Zones aren&apos;t loaded</source>
         <translation>بازارسال‌کننده DNS نام‌ها را تفکیک نمی‌کند: نام‌های مناطق مسدودسازی فعال بارگذاری نشده‌اند</translation>
+    </message>
+    <message>
+        <source>Windows 7 ignores the rule of the Name Resolution Policy Table, so set the network adapters&apos; DNS servers to 127.0.0.1</source>
+        <translation>Windows 7 قانون جدول خط‌مشی تفکیک نام را نادیده می‌گیرد، پس سرورهای DNS آداپتورهای شبکه را روی 127.0.0.1 تنظیم کنید</translation>
     </message>
     <message>
         <source>Error: %1</source>
@@ -2627,6 +2643,10 @@ A program is enabled only if ANY of its exclusive groups is enabled, or, without
         <translation>راهنما</translation>
     </message>
     <message>
+        <source>Create Report Archive</source>
+        <translation>ایجاد بایگانی گزارش</translation>
+    </message>
+    <message>
         <source>Check for Updates</source>
         <translation>بررسی به‌روزرسانی‌ها</translation>
     </message>
@@ -3587,6 +3607,28 @@ Please check other program with the same path.</source>
     <message>
         <source>Month traffic quota exceeded!</source>
         <translation>سهمیه ترافیک ماهانه تمام شد!</translation>
+    </message>
+</context>
+<context>
+    <name>ReportController</name>
+    <message>
+        <source>Create Report Archive</source>
+        <translation>ایجاد بایگانی گزارش</translation>
+    </message>
+    <message>
+        <source>ZIP archives (*.zip)</source>
+        <translation>بایگانی‌های ZIP (*.zip)</translation>
+    </message>
+</context>
+<context>
+    <name>ReportManager</name>
+    <message>
+        <source>Another report archive is being created</source>
+        <translation>بایگانی گزارش دیگری در حال ایجاد است</translation>
+    </message>
+    <message>
+        <source>Cannot create the report archive</source>
+        <translation>نمی‌توان بایگانی گزارش را ایجاد کرد</translation>
     </message>
 </context>
 <context>

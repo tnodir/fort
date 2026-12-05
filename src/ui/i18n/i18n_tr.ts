@@ -27,6 +27,10 @@
         <translation>İşlem %1</translation>
     </message>
     <message>
+        <source>Listen</source>
+        <translation>Dinleme</translation>
+    </message>
+    <message>
         <source>Program</source>
         <translation>Program</translation>
     </message>
@@ -880,6 +884,14 @@ Yeni bir yedeğin olduğundan emin ol.</translation>
         <translation>Satır başına bir sunucu: adresler, ör. &quot;1.1.1.1&quot; veya sunucunun adresini içeren DNS over HTTPS URL&apos;leri, ör. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;</translation>
     </message>
     <message>
+        <source>Resolve the single-label names without a DNS suffix</source>
+        <translation>DNS Soneki Olmayan Tek Etiketli Adları Çözümle</translation>
+    </message>
+    <message>
+        <source>Send the names without a dot, e.g. &quot;nas&quot;, to the DNS Forwarder even if no network adapter has a DNS suffix: it finds them by the upstream DNS servers, LLMNR and mDNS. Fort Firewall&apos;s Service sets the DNS Client&apos;s &quot;AllowUnqualifiedQuery&quot; registry value while DNS is filtered and then restores the previous one</source>
+        <translation>Noktasız adları, örn. &quot;nas&quot;, hiçbir ağ bağdaştırıcısının DNS soneki olmasa bile DNS Yönlendiriciye gönder: onları üst DNS sunucuları, LLMNR ve mDNS üzerinden bulur. Fort Firewall Hizmeti, DNS filtrelenirken DNS İstemcisinin &quot;AllowUnqualifiedQuery&quot; kayıt defteri değerini ayarlar ve ardından önceki değeri geri yükler</translation>
+    </message>
+    <message>
         <source>System&apos;s DNS queries</source>
         <translation>Sistemin DNS Sorguları</translation>
     </message>
@@ -922,6 +934,10 @@ Yeni bir yedeğin olduğundan emin ol.</translation>
     <message>
         <source>The DNS Forwarder doesn&apos;t resolve the names: the names of the enabled Block Zones aren&apos;t loaded</source>
         <translation>DNS Yönlendirici adları çözümlemiyor: etkin Engelleme Bölgelerinin adları yüklenmedi</translation>
+    </message>
+    <message>
+        <source>Windows 7 ignores the rule of the Name Resolution Policy Table, so set the network adapters&apos; DNS servers to 127.0.0.1</source>
+        <translation>Windows 7, Ad Çözümleme İlkesi Tablosu&apos;nun kuralını yok sayar; bu nedenle ağ bağdaştırıcılarının DNS sunucularını 127.0.0.1 olarak ayarlayın</translation>
     </message>
     <message>
         <source>Error: %1</source>
@@ -2627,6 +2643,10 @@ Bir program yalnızca özel gruplarından HERHANGİ BİRİ etkinse veya özel gr
         <translation>Yardım</translation>
     </message>
     <message>
+        <source>Create Report Archive</source>
+        <translation>Rapor Arşivi Oluştur</translation>
+    </message>
+    <message>
         <source>Check for Updates</source>
         <translation>Güncellemeleri Kontrol Et</translation>
     </message>
@@ -3586,6 +3606,28 @@ Lütfen aynı yolu kullanan başka bir programı dene.</translation>
     <message>
         <source>Month traffic quota exceeded!</source>
         <translation>Aylık Trafik Kotası Aşıldı! </translation>
+    </message>
+</context>
+<context>
+    <name>ReportController</name>
+    <message>
+        <source>Create Report Archive</source>
+        <translation>Rapor Arşivi Oluştur</translation>
+    </message>
+    <message>
+        <source>ZIP archives (*.zip)</source>
+        <translation>ZIP Arşivleri (*.zip)</translation>
+    </message>
+</context>
+<context>
+    <name>ReportManager</name>
+    <message>
+        <source>Another report archive is being created</source>
+        <translation>Başka bir rapor arşivi oluşturuluyor</translation>
+    </message>
+    <message>
+        <source>Cannot create the report archive</source>
+        <translation>Rapor arşivi oluşturulamıyor</translation>
     </message>
 </context>
 <context>

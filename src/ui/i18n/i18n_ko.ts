@@ -27,6 +27,10 @@
         <translation>프로세스 %1</translation>
     </message>
     <message>
+        <source>Listen</source>
+        <translation>수신 대기</translation>
+    </message>
+    <message>
         <source>Program</source>
         <translation>프로그램</translation>
     </message>
@@ -880,6 +884,14 @@ Make sure that you have a fresh backup.</source>
         <translation>한 줄에 서버 하나: 주소(예: &quot;1.1.1.1&quot;) 또는 서버 주소가 포함된 DNS over HTTPS URL(예: &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;)</translation>
     </message>
     <message>
+        <source>Resolve the single-label names without a DNS suffix</source>
+        <translation>DNS 접미사가 없는 단일 레이블 이름 확인</translation>
+    </message>
+    <message>
+        <source>Send the names without a dot, e.g. &quot;nas&quot;, to the DNS Forwarder even if no network adapter has a DNS suffix: it finds them by the upstream DNS servers, LLMNR and mDNS. Fort Firewall&apos;s Service sets the DNS Client&apos;s &quot;AllowUnqualifiedQuery&quot; registry value while DNS is filtered and then restores the previous one</source>
+        <translation>네트워크 어댑터에 DNS 접미사가 없어도 점이 없는 이름(예: &quot;nas&quot;)을 DNS 전달자로 보냅니다. DNS 전달자는 업스트림 DNS 서버, LLMNR 및 mDNS로 이름을 찾습니다. Fort Firewall 서비스는 DNS를 필터링하는 동안 DNS 클라이언트의 &quot;AllowUnqualifiedQuery&quot; 레지스트리 값을 설정하고 이후 이전 값으로 복원합니다</translation>
+    </message>
+    <message>
         <source>System&apos;s DNS queries</source>
         <translation>시스템의 DNS 쿼리</translation>
     </message>
@@ -922,6 +934,10 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>The DNS Forwarder doesn&apos;t resolve the names: the names of the enabled Block Zones aren&apos;t loaded</source>
         <translation>DNS 전달자가 이름을 확인하지 않습니다: 사용하는 차단 영역의 이름이 로드되지 않았습니다</translation>
+    </message>
+    <message>
+        <source>Windows 7 ignores the rule of the Name Resolution Policy Table, so set the network adapters&apos; DNS servers to 127.0.0.1</source>
+        <translation>Windows 7은 이름 확인 정책 테이블의 규칙을 무시하므로 네트워크 어댑터의 DNS 서버를 127.0.0.1로 설정하세요</translation>
     </message>
     <message>
         <source>Error: %1</source>
@@ -2627,6 +2643,10 @@ A program is enabled only if ANY of its exclusive groups is enabled, or, without
         <translation>도움말</translation>
     </message>
     <message>
+        <source>Create Report Archive</source>
+        <translation>보고서 아카이브 만들기</translation>
+    </message>
+    <message>
         <source>Check for Updates</source>
         <translation>업데이트 확인</translation>
     </message>
@@ -3587,6 +3607,28 @@ Please check other program with the same path.</source>
     <message>
         <source>Month traffic quota exceeded!</source>
         <translation>월간 트래픽 할당량을 초과했습니다!</translation>
+    </message>
+</context>
+<context>
+    <name>ReportController</name>
+    <message>
+        <source>Create Report Archive</source>
+        <translation>보고서 아카이브 만들기</translation>
+    </message>
+    <message>
+        <source>ZIP archives (*.zip)</source>
+        <translation>ZIP 아카이브 (*.zip)</translation>
+    </message>
+</context>
+<context>
+    <name>ReportManager</name>
+    <message>
+        <source>Another report archive is being created</source>
+        <translation>다른 보고서 아카이브를 만드는 중입니다</translation>
+    </message>
+    <message>
+        <source>Cannot create the report archive</source>
+        <translation>보고서 아카이브를 만들 수 없습니다</translation>
     </message>
 </context>
 <context>

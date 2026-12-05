@@ -27,6 +27,10 @@
         <translation>プロセス %1</translation>
     </message>
     <message>
+        <source>Listen</source>
+        <translation>待ち受け</translation>
+    </message>
+    <message>
         <source>Program</source>
         <translation>プログラム</translation>
     </message>
@@ -880,6 +884,14 @@ Make sure that you have a fresh backup.</source>
         <translation>1 行に 1 サーバー: アドレス (例:「1.1.1.1」) またはサーバーのアドレス付きの DNS over HTTPS の URL (例:「https://dns.example/dns-query?ip=192.0.2.1」)</translation>
     </message>
     <message>
+        <source>Resolve the single-label names without a DNS suffix</source>
+        <translation>DNS サフィックスのない単一ラベル名を解決</translation>
+    </message>
+    <message>
+        <source>Send the names without a dot, e.g. &quot;nas&quot;, to the DNS Forwarder even if no network adapter has a DNS suffix: it finds them by the upstream DNS servers, LLMNR and mDNS. Fort Firewall&apos;s Service sets the DNS Client&apos;s &quot;AllowUnqualifiedQuery&quot; registry value while DNS is filtered and then restores the previous one</source>
+        <translation>どのネットワークアダプターにも DNS サフィックスがない場合でも、ドットのない名前 (例:「nas」) を DNS フォワーダーに送信します。DNS フォワーダーは上位 DNS サーバー、LLMNR、mDNS でそれらを見つけます。Fort Firewall のサービスは DNS のフィルター中に DNS クライアントのレジストリ値「AllowUnqualifiedQuery」を設定し、その後以前の値に戻します</translation>
+    </message>
+    <message>
         <source>System&apos;s DNS queries</source>
         <translation>システムの DNS クエリ</translation>
     </message>
@@ -922,6 +934,10 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>The DNS Forwarder doesn&apos;t resolve the names: the names of the enabled Block Zones aren&apos;t loaded</source>
         <translation>DNS フォワーダーは名前を解決しません: 有効なブロックゾーンの名前が読み込まれていません</translation>
+    </message>
+    <message>
+        <source>Windows 7 ignores the rule of the Name Resolution Policy Table, so set the network adapters&apos; DNS servers to 127.0.0.1</source>
+        <translation>Windows 7 は名前解決ポリシーテーブルのルールを無視するため、ネットワークアダプターの DNS サーバーを 127.0.0.1 に設定してください</translation>
     </message>
     <message>
         <source>Error: %1</source>
@@ -2627,6 +2643,10 @@ A program is enabled only if ANY of its exclusive groups is enabled, or, without
         <translation>ヘルプ</translation>
     </message>
     <message>
+        <source>Create Report Archive</source>
+        <translation>レポートアーカイブを作成</translation>
+    </message>
+    <message>
         <source>Check for Updates</source>
         <translation>更新の確認</translation>
     </message>
@@ -3587,6 +3607,28 @@ Please check other program with the same path.</source>
     <message>
         <source>Month traffic quota exceeded!</source>
         <translation>一ヶ月のトラフィックの割り当てを超えました!</translation>
+    </message>
+</context>
+<context>
+    <name>ReportController</name>
+    <message>
+        <source>Create Report Archive</source>
+        <translation>レポートアーカイブを作成</translation>
+    </message>
+    <message>
+        <source>ZIP archives (*.zip)</source>
+        <translation>ZIP アーカイブ (*.zip)</translation>
+    </message>
+</context>
+<context>
+    <name>ReportManager</name>
+    <message>
+        <source>Another report archive is being created</source>
+        <translation>別のレポートアーカイブを作成中です</translation>
+    </message>
+    <message>
+        <source>Cannot create the report archive</source>
+        <translation>レポートアーカイブを作成できません</translation>
     </message>
 </context>
 <context>

@@ -27,6 +27,10 @@
         <translation>Proces %1</translation>
     </message>
     <message>
+        <source>Listen</source>
+        <translation>Ascultare</translation>
+    </message>
+    <message>
         <source>Program</source>
         <translation>Program</translation>
     </message>
@@ -880,6 +884,14 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
         <translation>Un server pe rând: adrese, de ex. „1.1.1.1”, sau URL-uri DNS over HTTPS cu adresa serverului, de ex. „https://dns.example/dns-query?ip=192.0.2.1”</translation>
     </message>
     <message>
+        <source>Resolve the single-label names without a DNS suffix</source>
+        <translation>Rezolvă numele cu o singură etichetă fără sufix DNS</translation>
+    </message>
+    <message>
+        <source>Send the names without a dot, e.g. &quot;nas&quot;, to the DNS Forwarder even if no network adapter has a DNS suffix: it finds them by the upstream DNS servers, LLMNR and mDNS. Fort Firewall&apos;s Service sets the DNS Client&apos;s &quot;AllowUnqualifiedQuery&quot; registry value while DNS is filtered and then restores the previous one</source>
+        <translation>Trimite numele fără punct, de ex. „nas”, la Redirecționarea DNS chiar dacă niciun adaptor de rețea nu are un sufix DNS: aceasta le găsește prin serverele DNS din amonte, LLMNR și mDNS. Serviciul Fort Firewall setează valoarea de registru „AllowUnqualifiedQuery” a Clientului DNS cât timp DNS este filtrat, apoi o restabilește pe cea anterioară</translation>
+    </message>
+    <message>
         <source>System&apos;s DNS queries</source>
         <translation>Interogările DNS ale sistemului</translation>
     </message>
@@ -922,6 +934,10 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
     <message>
         <source>The DNS Forwarder doesn&apos;t resolve the names: the names of the enabled Block Zones aren&apos;t loaded</source>
         <translation>Redirecționarea DNS nu rezolvă numele: numele Zonelor de blocare activate nu sunt încărcate</translation>
+    </message>
+    <message>
+        <source>Windows 7 ignores the rule of the Name Resolution Policy Table, so set the network adapters&apos; DNS servers to 127.0.0.1</source>
+        <translation>Windows 7 ignoră regula tabelului de politici de rezolvare a numelor, deci setați 127.0.0.1 ca server DNS al adaptoarelor de rețea</translation>
     </message>
     <message>
         <source>Error: %1</source>
@@ -2627,6 +2643,10 @@ Un program este activat doar dacă ORICARE dintre grupurile sale exclusive este 
         <translation>Ajutor</translation>
     </message>
     <message>
+        <source>Create Report Archive</source>
+        <translation>Creează arhiva raportului</translation>
+    </message>
+    <message>
         <source>Check for Updates</source>
         <translation>Verifică actualizările</translation>
     </message>
@@ -3587,6 +3607,28 @@ Verificați dacă există alt program cu aceeași cale.</translation>
     <message>
         <source>Month traffic quota exceeded!</source>
         <translation>Cota de trafic lunară a fost depășită!</translation>
+    </message>
+</context>
+<context>
+    <name>ReportController</name>
+    <message>
+        <source>Create Report Archive</source>
+        <translation>Creează arhiva raportului</translation>
+    </message>
+    <message>
+        <source>ZIP archives (*.zip)</source>
+        <translation>Arhive ZIP (*.zip)</translation>
+    </message>
+</context>
+<context>
+    <name>ReportManager</name>
+    <message>
+        <source>Another report archive is being created</source>
+        <translation>O altă arhivă a raportului este în curs de creare</translation>
+    </message>
+    <message>
+        <source>Cannot create the report archive</source>
+        <translation>Nu se poate crea arhiva raportului</translation>
     </message>
 </context>
 <context>

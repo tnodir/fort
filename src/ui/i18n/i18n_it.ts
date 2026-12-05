@@ -27,6 +27,10 @@
         <translation>Processo %1</translation>
     </message>
     <message>
+        <source>Listen</source>
+        <translation>Ascolto</translation>
+    </message>
+    <message>
         <source>Program</source>
         <translation>Programma</translation>
     </message>
@@ -880,6 +884,14 @@ Assicurati di avere un nuovo backup.</translation>
         <translation>Un server per riga: indirizzi, ad es. &quot;1.1.1.1&quot;, o URL DNS over HTTPS con l&apos;indirizzo del server, ad es. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;</translation>
     </message>
     <message>
+        <source>Resolve the single-label names without a DNS suffix</source>
+        <translation>Risolvi i nomi a etichetta singola senza suffisso DNS</translation>
+    </message>
+    <message>
+        <source>Send the names without a dot, e.g. &quot;nas&quot;, to the DNS Forwarder even if no network adapter has a DNS suffix: it finds them by the upstream DNS servers, LLMNR and mDNS. Fort Firewall&apos;s Service sets the DNS Client&apos;s &quot;AllowUnqualifiedQuery&quot; registry value while DNS is filtered and then restores the previous one</source>
+        <translation>Invia i nomi senza punto, ad es. &quot;nas&quot;, all&apos;Inoltro DNS anche se nessuna scheda di rete ha un suffisso DNS: li trova tramite i server DNS upstream, LLMNR e mDNS. Il Servizio di Fort Firewall imposta il valore di registro &quot;AllowUnqualifiedQuery&quot; del Client DNS mentre il DNS è filtrato e poi ripristina quello precedente</translation>
+    </message>
+    <message>
         <source>System&apos;s DNS queries</source>
         <translation>Query DNS del sistema</translation>
     </message>
@@ -922,6 +934,10 @@ Assicurati di avere un nuovo backup.</translation>
     <message>
         <source>The DNS Forwarder doesn&apos;t resolve the names: the names of the enabled Block Zones aren&apos;t loaded</source>
         <translation>L&apos;Inoltro DNS non risolve i nomi: i nomi delle Zone di blocco abilitate non sono caricati</translation>
+    </message>
+    <message>
+        <source>Windows 7 ignores the rule of the Name Resolution Policy Table, so set the network adapters&apos; DNS servers to 127.0.0.1</source>
+        <translation>Windows 7 ignora la regola della tabella dei criteri di risoluzione dei nomi, quindi imposta 127.0.0.1 come server DNS delle schede di rete</translation>
     </message>
     <message>
         <source>Error: %1</source>
@@ -2627,6 +2643,10 @@ Un programma è abilitato solo se QUALSIASI suo gruppo esclusivo è abilitato op
         <translation>Aiuto</translation>
     </message>
     <message>
+        <source>Create Report Archive</source>
+        <translation>Crea archivio del report</translation>
+    </message>
+    <message>
         <source>Check for Updates</source>
         <translation>Controlla aggiornamenti</translation>
     </message>
@@ -3587,6 +3607,28 @@ Controllare un altro programma con lo stesso percorso.</translation>
     <message>
         <source>Month traffic quota exceeded!</source>
         <translation>Quota di traffico mensile superata!</translation>
+    </message>
+</context>
+<context>
+    <name>ReportController</name>
+    <message>
+        <source>Create Report Archive</source>
+        <translation>Crea archivio del report</translation>
+    </message>
+    <message>
+        <source>ZIP archives (*.zip)</source>
+        <translation>Archivi ZIP (*.zip)</translation>
+    </message>
+</context>
+<context>
+    <name>ReportManager</name>
+    <message>
+        <source>Another report archive is being created</source>
+        <translation>Un altro archivio del report è in fase di creazione</translation>
+    </message>
+    <message>
+        <source>Cannot create the report archive</source>
+        <translation>Impossibile creare l&apos;archivio del report</translation>
     </message>
 </context>
 <context>
