@@ -32,5 +32,19 @@
             "https://cloudflare-dns.com/dns-query?ip=1.1.1.1",
             "https://cloudflare-dns.com/dns-query?ip=1.0.0.1"
         ]
+    },
+    {
+        "title": "Control D (with Malware Filter)",
+        "servers": [
+            "https://freedns.controld.com/p1?ip=76.76.2.1",
+            "https://freedns.controld.com/p1?ip=76.76.10.1"
+        ]
+    },
+    {
+        "title": "Control D",
+        "servers": [
+            "https://freedns.controld.com/p0?ip=76.76.2.0",
+            "https://freedns.controld.com/p0?ip=76.76.10.0"
+        ]
     }
 ]
