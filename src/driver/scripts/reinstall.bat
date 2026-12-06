@@ -5,4 +5,10 @@
 
 %ComSpec% /C "%~dp0uninstall.bat"
 
-"%~dp0install.bat" %*
+if not ERRORLEVEL 1 call "%~dp0install.bat" /SILENT
+
+set RCODE=%ERRORLEVEL%
+if %RCODE% neq 0 if not "%1" == "/SILENT" (
+    pause
+)
+exit /b %RCODE%

@@ -30,4 +30,7 @@
 
 @set "FORTSVC=FortFirewallSvc"
 
+@rem Seconds to wait for a service to stop or to be deleted
+@set "WAIT_SECONDS=30"
+
 :EXIT
