@@ -49,16 +49,20 @@ bool DnsHttpsServer::parse(const QString &text)
     return true;
 }
 
-bool DnsHttpsServer::isHttpsServer(const QString &text)
+DnsHttpsServer::Protocol DnsHttpsServer::serverProtocol(const QString &text)
 {
-    return text.startsWith(QLatin1String("https://"), Qt::CaseInsensitive);
+    if (text.startsWith(QLatin1String("https://"), Qt::CaseInsensitive))
+        return ProtocolHttps;
+
+    return ProtocolPlain;
 }
 
 bool DnsHttpsServer::isMixedServers(const QStringList &servers)
 {
-    const auto httpsCount = std::count_if(servers.begin(), servers.end(), &isHttpsServer);
+    const Protocol protocol = serverProtocol(servers.value(0));
 
-    return httpsCount != 0 && httpsCount != servers.size();
+    return std::any_of(servers.begin(), servers.end(),
+            [=](const QString &text) { return serverProtocol(text) != protocol; });
 }
 
 QList<DnsHttpsServer> DnsHttpsServer::parseServers(const QStringList &servers)

@@ -874,9 +874,10 @@ TEST_F(DnsTest, httpsServers)
             QStringList({ "https://1.1.1.1/dns-query", "9.9.9.9", "1.0.0.1", "1.1.1.1" }));
     ASSERT_TRUE(DnsUtil::splitServers(" ,\n").isEmpty());
 
-    ASSERT_TRUE(DnsHttpsServer::isHttpsServer("HTTPS://1.1.1.1/dns-query"));
-    ASSERT_FALSE(DnsHttpsServer::isHttpsServer("1.1.1.1"));
-    ASSERT_FALSE(DnsHttpsServer::isHttpsServer({}));
+    ASSERT_EQ(DnsHttpsServer::serverProtocol("HTTPS://1.1.1.1/dns-query"),
+            DnsHttpsServer::ProtocolHttps);
+    ASSERT_EQ(DnsHttpsServer::serverProtocol("1.1.1.1"), DnsHttpsServer::ProtocolPlain);
+    ASSERT_EQ(DnsHttpsServer::serverProtocol({}), DnsHttpsServer::ProtocolPlain);
 
     // The mixed protocols in any order
     ASSERT_TRUE(DnsHttpsServer::isMixedServers({ "https://1.1.1.1/dns-query", "9.9.9.9" }));

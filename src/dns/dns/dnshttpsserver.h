@@ -9,6 +9,11 @@
 class DnsHttpsServer
 {
 public:
+    enum Protocol : qint8 {
+        ProtocolPlain = 0, // an address of a plain DNS server
+        ProtocolHttps,
+    };
+
     DnsHttpsServer() = default;
     explicit DnsHttpsServer(const QUrl &url, const QString &verifyName = {});
 
@@ -20,10 +25,10 @@ public:
 
     bool parse(const QString &text);
 
-    // Whether the server's text is of a DNS over HTTPS one, valid or not
-    static bool isHttpsServer(const QString &text);
+    // The protocol of the server's text, valid or not
+    static Protocol serverProtocol(const QString &text);
 
-    // Whether the list has both the DNS over HTTPS and plain servers: a resolver is of one protocol
+    // Whether the list has the servers of several protocols: a resolver is of one protocol
     static bool isMixedServers(const QStringList &servers);
 
     // Empty with a wrong server
