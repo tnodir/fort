@@ -13,6 +13,7 @@ SOURCES += \
     dns/dnsanswer.cpp \
     dns/dnsclientanswer.cpp \
     dns/dnsetwlistener.cpp \
+    dns/dnshttpsbaseresolver.cpp \
     dns/dnshttpsresolver.cpp \
     dns/dnshttpsserver.cpp \
     dns/dnslistener.cpp \
@@ -29,6 +30,7 @@ HEADERS += \
     dns/dnsanswer.h \
     dns/dnsclientanswer.h \
     dns/dnsetwlistener.h \
+    dns/dnshttpsbaseresolver.h \
     dns/dnshttpsresolver.h \
     dns/dnshttpsserver.h \
     dns/dnslistener.h \
