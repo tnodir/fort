@@ -522,12 +522,15 @@ QString FortSettings::defaultProfilePath(bool isService)
 
     // Is service?
     if (isService) {
-        const QString servicePath =
-                FileUtil::expandPath(QLatin1String("%ProgramData%\\") + APP_NAME);
-        return pathSlash(servicePath);
+        return programDataPath();
     }
 
     return pathSlash(FileUtil::appConfigLocation());
+}
+
+QString FortSettings::programDataPath()
+{
+    return pathSlash(FileUtil::expandPath(QLatin1String("%ProgramData%\\") + APP_NAME));
 }
 
 void FortSettings::readConfIni(FirewallConf &conf) const

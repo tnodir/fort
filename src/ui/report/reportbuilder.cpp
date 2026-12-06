@@ -157,14 +157,12 @@ bool ReportBuilder::close()
 
 void ReportBuilder::addLogs(const QString &logsPath, const QString &folderName)
 {
-    const QDir dir(logsPath);
+    addFiles(logsPath, { "log_fort_*.txt", "crash_fort_*" }, folderName);
+}
 
-    const QFileInfoList fileInfos =
-            dir.entryInfoList({ "log_fort_*", "crash_fort_*" }, QDir::Files, QDir::Name);
-
-    for (const QFileInfo &fi : fileInfos) {
-        addFileByPath(folderName + '/' + fi.fileName(), fi.filePath(), FileUtil::fileModTime(fi));
-    }
+void ReportBuilder::addDriverLogs(const QString &logsPath)
+{
+    addFiles(logsPath, { "log_fort_driver*" }, "DriverLogs");
 }
 
 void ReportBuilder::addSystemInfo()
@@ -247,6 +245,18 @@ void ReportBuilder::addPermissions(const QStringList &paths)
     }
 
     addTextFile("permissions" + m_nameSuffix + ".txt", text);
+}
+
+void ReportBuilder::addFiles(
+        const QString &dirPath, const QStringList &nameFilters, const QString &folderName)
+{
+    const QDir dir(dirPath);
+
+    const QFileInfoList fileInfos = dir.entryInfoList(nameFilters, QDir::Files, QDir::Name);
+
+    for (const QFileInfo &fi : fileInfos) {
+        addFileByPath(folderName + '/' + fi.fileName(), fi.filePath(), FileUtil::fileModTime(fi));
+    }
 }
 
 bool ReportBuilder::writeErrors()

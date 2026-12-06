@@ -26,6 +26,7 @@ struct MasterReport
     QString filePath;
     QString logsPath;
     QString logsFolderName;
+    QString driverLogsPath;
     QString userLogsPath;
     QStringList permissionPaths;
 };
@@ -50,6 +51,9 @@ MasterReport masterReport(const QString &filePath)
         .filePath = filePath,
         .logsPath = settings->isMaster() ? settings->logsPath() : settings->profileLogsPath(),
         .logsFolderName = hasService ? "ServiceLogs" : "UserLogs",
+        // The driver scripts write their log into the installed service's default logs folder,
+        // also for the portable version
+        .driverLogsPath = FortSettings::programDataPath() + "logs/",
         .permissionPaths = { FileUtil::appBinLocation(), settings->profilePath(),
                 settings->statPath(), settings->cachePath(), settings->userPath(),
                 settings->logsPath(), settings->updatePath() },
@@ -64,6 +68,8 @@ bool buildMasterReport(const MasterReport &report, ReportCancel *cancel = nullpt
         return false;
 
     builder.addLogs(report.logsPath, report.logsFolderName);
+
+    builder.addDriverLogs(report.driverLogsPath);
 
     if (!report.userLogsPath.isEmpty()) {
         builder.addLogs(report.userLogsPath, "UserLogs");

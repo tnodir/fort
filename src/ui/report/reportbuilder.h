@@ -42,12 +42,17 @@ public:
     bool close();
 
     void addLogs(const QString &logsPath, const QString &folderName);
+    // The driver scripts' logs
+    void addDriverLogs(const QString &logsPath);
     void addSystemInfo();
     void addDriverEvents();
     void addWfpState();
     void addPermissions(const QStringList &paths);
 
 private:
+    void addFiles(
+            const QString &dirPath, const QStringList &nameFilters, const QString &folderName);
+
     // A failure to write them fails the archive
     bool writeErrors();
 

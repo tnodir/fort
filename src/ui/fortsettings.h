@@ -120,6 +120,8 @@ public:
 
     static bool isPortable();
     static QString defaultProfilePath(bool isService);
+    // The installed service's default profile folder
+    static QString programDataPath();
 
     static QStringList unlockTypeStrings();
     static int unlockTypeMinutes(UnlockType unlockType);
