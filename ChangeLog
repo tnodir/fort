@@ -1,5 +1,8 @@
 Fort Firewall ChangeLog
 
+v3.21.8-test01, 2026-12-06:
+- Installer: Write driver scripts' output into the logs folder.
+
 v3.21.7, 2026-12-05:
 - UI: Help: Add "Create Report Archive": a zip of the logs, the system's info, the driver's events, the WFP state and the files' permissions.
 - UI: Control: Add the "-c report <file-path>" command.
