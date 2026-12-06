@@ -8,6 +8,9 @@ INCLUDEPATH *= $$PWD
 # ETW and the Dnscache
 LIBS *= -ladvapi32 -ldnsapi -ltdh
 
+# DNS over HTTP/3
+!win7: LIBS *= -lwinhttp
+
 # Driver integration
 include($$PWD/../driver/Driver-include.pri)
 

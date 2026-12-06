@@ -49,6 +49,7 @@ private:
     static QString systemQueriesText(const DnsForwarderStatus &status);
     static QString forwarderWarningText(const DnsForwarderStatus &status);
     static QString forwarderErrorText(const DnsForwarderStatus &status);
+    static QString notStartedErrorText(const DnsForwarderStatus &status);
     static QString zonesErrorText(const DnsForwarderStatus &status);
     static QString blockZonesErrorText(const QString &errorMessage);
     static QString nrptErrorText(const QString &cause);

@@ -33,6 +33,7 @@ inline constexpr const char *statusNames[] = {
     "zones-error",
     "block-zones-error",
     "block-zones-not-updated",
+    "unsupported-servers",
 };
 
 bool reportStatus(ProcessCommandResult &r)

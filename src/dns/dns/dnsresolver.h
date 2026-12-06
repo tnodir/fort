@@ -16,6 +16,9 @@ class DnsResolver : public QObject
 public:
     explicit DnsResolver(QObject *parent = nullptr);
 
+    // Whether the system supports the resolver's protocol
+    virtual bool isSupported() const { return true; }
+
     // The servers as of DnsUtil::splitServers()
     virtual bool open(const QStringList &servers) = 0;
 

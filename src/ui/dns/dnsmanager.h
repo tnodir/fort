@@ -23,6 +23,7 @@
 
 struct DnsForwarderStatus
 {
+    // The exit codes of the "dns report" command: a new value goes last
     enum Status : qint8 {
         StatusOff = 0,
         StatusStarted,
@@ -32,16 +33,22 @@ struct DnsForwarderStatus
         StatusMixedServers, // not started: the plain and DNS over HTTPS servers are mixed
         StatusInvalidServers, // not started: the resolver can't take the servers
         StatusListenError, // not started: the port 53 can't be listened, e.g. it's busy
-        // The errors of the forwarder receiving the system's queries go last
+        // The errors of the forwarder receiving the system's queries
         StatusZonesError, // started, but the Hosts Zones' names can't be opened or written
         StatusBlockZonesError, // started, but no name is resolved: a Block Zone isn't loaded
         StatusBlockZonesNotUpdated, // started, but a Block Zone isn't updated: its names resolved
+        StatusUnsupportedServers, // not started: the system doesn't support the servers' protocol
     };
 
     bool isError() const { return status >= StatusNrptError; }
 
     // The system's queries are sent to it
-    bool isReceiving() const { return status == StatusStarted || status >= StatusZonesError; }
+    bool isReceiving() const { return status == StatusStarted || isReceivingError(); }
+
+    bool isReceivingError() const
+    {
+        return status >= StatusZonesError && status <= StatusBlockZonesNotUpdated;
+    }
 
     bool operator==(const DnsForwarderStatus &o) const = default;
 

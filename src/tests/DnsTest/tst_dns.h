@@ -36,6 +36,10 @@
 #include <util/net/netformatutil.h>
 #include <util/osutil.h>
 
+#if !defined(FORT_WIN7_COMPAT)
+#    include <dns/dnshttp3resolver.h>
+#endif
+
 class DnsTest : public Test
 {
     // Test interface
@@ -860,6 +864,13 @@ TEST_F(DnsTest, httpsServers)
     ASSERT_EQ(server.url(), QUrl("https://[2001:db8::1]:8443/query?a=1"));
     ASSERT_EQ(server.verifyName(), "dns.example");
 
+#if !defined(FORT_WIN7_COMPAT)
+    // By HTTP/3
+    ASSERT_TRUE(server.parse("h3://dns.example/dns-query?ip=192.0.2.1"));
+    ASSERT_EQ(server.url(), QUrl("h3://192.0.2.1/dns-query"));
+    ASSERT_EQ(server.verifyName(), "dns.example");
+#endif
+
     // Without the address
     ASSERT_FALSE(server.parse("https://dns.example/dns-query"));
     ASSERT_FALSE(server.parse("https://dns.example/dns-query?ip=dns2.example"));
@@ -876,18 +887,31 @@ TEST_F(DnsTest, httpsServers)
 
     ASSERT_EQ(DnsHttpsServer::serverProtocol("HTTPS://1.1.1.1/dns-query"),
             DnsHttpsServer::ProtocolHttps);
+#if !defined(FORT_WIN7_COMPAT)
+    ASSERT_EQ(DnsHttpsServer::serverProtocol("H3://1.1.1.1/dns-query"),
+            DnsHttpsServer::ProtocolHttp3);
+#endif
     ASSERT_EQ(DnsHttpsServer::serverProtocol("1.1.1.1"), DnsHttpsServer::ProtocolPlain);
     ASSERT_EQ(DnsHttpsServer::serverProtocol({}), DnsHttpsServer::ProtocolPlain);
 
     // The mixed protocols in any order
     ASSERT_TRUE(DnsHttpsServer::isMixedServers({ "https://1.1.1.1/dns-query", "9.9.9.9" }));
     ASSERT_TRUE(DnsHttpsServer::isMixedServers({ "9.9.9.9", "https://1.1.1.1/dns-query" }));
+    ASSERT_TRUE(DnsHttpsServer::isMixedServers(
+            { "https://1.1.1.1/dns-query", "h3://1.1.1.1/dns-query" }));
     ASSERT_FALSE(DnsHttpsServer::isMixedServers({ "1.1.1.1", "9.9.9.9" }));
     ASSERT_FALSE(DnsHttpsServer::isMixedServers(
             { "https://1.1.1.1/dns-query", "https://9.9.9.9/dns-query" }));
     ASSERT_FALSE(DnsHttpsServer::isMixedServers({}));
 
     ASSERT_EQ(DnsResolver::create({ "9.9.9.9", "https://1.1.1.1/dns-query" }), nullptr);
+
+#if !defined(FORT_WIN7_COMPAT)
+    {
+        const auto resolver = DnsResolver::create({ "h3://1.1.1.1/dns-query" });
+        ASSERT_NE(qobject_cast<DnsHttp3Resolver *>(resolver.get()), nullptr);
+    }
+#endif
 
     const auto servers = DnsHttpsServer::parseServers(
             { "https://1.1.1.1/dns-query", "https://dns.example/dns-query?ip=192.0.2.1" });
@@ -1202,6 +1226,58 @@ TEST_F(DnsTest, DISABLED_providersServers)
             ASSERT_EQ(ares_dns_record_get_rcode(record.get()), ARES_RCODE_NOERROR);
             ASSERT_FALSE(resolvedAnswer.addresses().isEmpty());
         }
+    }
+}
+
+namespace {
+
+DnsAnswer resolveHttp3(const QStringList &servers, const DnsRequest &request)
+{
+    DnsHttp3Resolver resolver;
+    if (!resolver.open(servers)) {
+        ADD_FAILURE() << "Servers error: " << servers.join(' ').toStdString();
+        return {};
+    }
+
+    QEventLoop loop;
+    DnsAnswer resolvedAnswer;
+    QObject::connect(&resolver, &DnsHttp3Resolver::resolved, &loop,
+            [&](const DnsRequest & /*request*/, const DnsAnswer &answer) {
+                resolvedAnswer = answer;
+                loop.quit();
+            });
+
+    resolver.resolve(request);
+    loop.exec();
+
+    return resolvedAnswer;
+}
+
+}
+
+TEST_F(DnsTest, DISABLED_http3Resolver)
+{
+    DnsRequest request;
+    ASSERT_TRUE(request.query.parse(writeQuery(0x4444, "example.com", /*withOpt=*/false)));
+
+    // The next server is asked after the unreachable one's handshake timeout
+    {
+        const DnsAnswer answer = resolveHttp3(
+                { "h3://192.0.2.1/dns-query", "h3://dns.quad9.net/dns-query?ip=9.9.9.9" }, request);
+        ASSERT_TRUE(answer.error().isEmpty()) << qPrintable(answer.error());
+
+        const DnsRecordPtr record = DnsUtil::parseRecord(answer.response());
+        ASSERT_NE(record, nullptr);
+        ASSERT_EQ(ares_dns_record_get_id(record.get()), 0x4444);
+        ASSERT_EQ(ares_dns_record_get_rcode(record.get()), ARES_RCODE_NOERROR);
+        ASSERT_FALSE(answer.addresses().isEmpty());
+    }
+
+    // A server without HTTP/3 fails
+    {
+        const DnsAnswer answer =
+                resolveHttp3({ "h3://doh.opendns.com/dns-query?ip=208.67.222.222" }, request);
+        ASSERT_FALSE(answer.error().isEmpty());
     }
 }
 

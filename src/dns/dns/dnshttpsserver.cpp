@@ -23,8 +23,10 @@ DnsHttpsServer::DnsHttpsServer(const QUrl &url, const QString &verifyName) :
 
 bool DnsHttpsServer::parse(const QString &text)
 {
-    QUrl url(text.trimmed(), QUrl::StrictMode);
-    if (!url.isValid() || url.scheme() != QLatin1String("https"))
+    const QString urlText = text.trimmed();
+
+    QUrl url(urlText, QUrl::StrictMode);
+    if (!url.isValid() || serverProtocol(urlText) == ProtocolPlain)
         return false;
 
     QUrlQuery query(url);
@@ -53,6 +55,11 @@ DnsHttpsServer::Protocol DnsHttpsServer::serverProtocol(const QString &text)
 {
     if (text.startsWith(QLatin1String("https://"), Qt::CaseInsensitive))
         return ProtocolHttps;
+
+#if !defined(FORT_WIN7_COMPAT)
+    if (text.startsWith(QLatin1String("h3://"), Qt::CaseInsensitive))
+        return ProtocolHttp3;
+#endif
 
     return ProtocolPlain;
 }

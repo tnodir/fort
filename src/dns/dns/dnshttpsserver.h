@@ -5,13 +5,15 @@
 #include <QUrl>
 
 // A DNS over HTTPS server (RFC 8484) of the URL with the server's address: as its host, or as the
-// host name's "ip" parameter, e.g. "https://dns.example/dns-query?ip=192.0.2.1"
+// host name's "ip" parameter, e.g. "https://dns.example/dns-query?ip=192.0.2.1"; by HTTP/3 only of
+// the "h3" scheme, e.g. "h3://dns.example/dns-query?ip=192.0.2.1"
 class DnsHttpsServer
 {
 public:
     enum Protocol : qint8 {
         ProtocolPlain = 0, // an address of a plain DNS server
         ProtocolHttps,
+        ProtocolHttp3, // not in the Windows 7 build
     };
 
     DnsHttpsServer() = default;

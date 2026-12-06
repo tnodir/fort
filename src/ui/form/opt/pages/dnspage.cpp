@@ -377,11 +377,23 @@ QString DnsPage::forwarderErrorText(const DnsForwarderStatus &status)
         return nrptErrorText(tr("the rule of the Name Resolution Policy Table can't be added"));
     case DnsForwarderStatus::StatusNrptIgnored:
         return nrptErrorText(nrptIgnoredCause());
+    default:
+        return notStartedErrorText(status);
+    }
+}
+
+// The errors of the forwarder not started
+QString DnsPage::notStartedErrorText(const DnsForwarderStatus &status)
+{
+    switch (status.status) {
     case DnsForwarderStatus::StatusMixedServers:
         return tr("The DNS Forwarder isn't started: the saved upstream DNS servers mix plain and "
                   "DNS over HTTPS ones");
     case DnsForwarderStatus::StatusInvalidServers:
         return tr("The DNS Forwarder isn't started: the saved upstream DNS servers are invalid");
+    case DnsForwarderStatus::StatusUnsupportedServers:
+        return tr("The DNS Forwarder isn't started: this Windows version doesn't support DNS over "
+                  "HTTP/3 of the saved upstream DNS servers");
     case DnsForwarderStatus::StatusListenError:
         return tr("The DNS Forwarder isn't started: can't listen on the port 53: %1")
                 .arg(status.errorMessage);

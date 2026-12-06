@@ -446,6 +446,11 @@ DnsForwarderStatus::Status DnsManager::openUpstreamResolver(const QStringList &s
         return DnsForwarderStatus::StatusMixedServers;
     }
 
+    if (!resolver->isSupported()) {
+        qCWarning(LC) << "Unsupported protocol of the servers:" << servers;
+        return DnsForwarderStatus::StatusUnsupportedServers;
+    }
+
     if (!resolver->open(servers))
         return DnsForwarderStatus::StatusInvalidServers;
 

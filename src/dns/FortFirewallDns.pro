@@ -42,5 +42,11 @@ HEADERS += \
     dns/dnsserverstest.h \
     dns/dnsutil.h
 
+# DNS over HTTP/3
+!win7 {
+    SOURCES += dns/dnshttp3resolver.cpp
+    HEADERS += dns/dnshttp3resolver.h
+}
+
 # 3rd party integrations
 include(3rdparty/c-ares.pri)
