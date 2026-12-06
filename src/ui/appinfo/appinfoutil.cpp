@@ -218,12 +218,8 @@ bool getInfo(const QString &appPath, AppInfo &appInfo)
 
 QImage getIcon(const QString &appPath)
 {
-    if (appPath.isEmpty())
+    if (appPath.isEmpty() || FileUtil::isSystemApp(appPath))
         return {};
-
-    if (FileUtil::isSystemApp(appPath)) {
-        return QImage(":/icons/windows-48.png");
-    }
 
     const auto wow64FsRedir = disableWow64FsRedirection();
 

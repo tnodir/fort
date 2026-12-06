@@ -318,7 +318,7 @@ QIcon ControlUtil::checkableIcon(const QString &iconPath, const QString &checked
 {
     // A button or menu draws the icon's On state, when it's checked
     QIcon icon = IconCache::icon(iconPath);
-    icon.addFile(checkedIconPath, {}, QIcon::Normal, QIcon::On);
+    IconCache::addFile(icon, checkedIconPath, QIcon::Normal, QIcon::On);
     return icon;
 }
 
@@ -330,8 +330,8 @@ QIcon ControlUtil::grayUncheckedIcon(const QString &iconPath, const QSize &size)
     QIcon icon;
     icon.addPixmap(grayPixmap, QIcon::Normal, QIcon::Off);
     icon.addPixmap(grayPixmap, QIcon::Disabled, QIcon::Off);
-    icon.addFile(iconPath, {}, QIcon::Normal, QIcon::On);
-    icon.addFile(iconPath, {}, QIcon::Disabled, QIcon::On);
+    IconCache::addFile(icon, iconPath, QIcon::Normal, QIcon::On);
+    IconCache::addFile(icon, iconPath, QIcon::Disabled, QIcon::On);
     return icon;
 }
 

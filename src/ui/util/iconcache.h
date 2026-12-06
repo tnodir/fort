@@ -17,6 +17,8 @@ public:
     static QIcon *iconObject(const QString &filePath);
     static QIcon icon(const QString &filePath);
 
+    static void addFile(QIcon &icon, const QString &filePath, QIcon::Mode mode, QIcon::State state);
+
     static QPixmap pixmap(const QString &filePath, const QSize &size);
     static QPixmap pixmap(const QString &filePath, int extent = 32);
 };

@@ -104,6 +104,11 @@ QIcon IconCache::icon(const QString &filePath)
     return iconObj ? *iconObj : QIcon();
 }
 
+void IconCache::addFile(QIcon &icon, const QString &filePath, QIcon::Mode mode, QIcon::State state)
+{
+    icon.addFile(adjustFilePath(filePath), {}, mode, state);
+}
+
 QPixmap IconCache::pixmap(const QString &filePath, const QSize &size)
 {
     return icon(filePath).pixmap(size);

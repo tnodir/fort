@@ -42,6 +42,10 @@ QString AppInfoCache::appName(const QString &appPath)
 
 QIcon AppInfoCache::appIcon(const QString &appPath, const QString &nullIconPath)
 {
+    if (FileUtil::isSystemApp(appPath)) {
+        return IconCache::icon(":/icons/windows-48.png");
+    }
+
     QIcon icon;
     if (IconCache::find(appPath, icon))
         return icon;
