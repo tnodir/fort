@@ -46,12 +46,15 @@ public:
     void addDriverLogs(const QString &logsPath);
     void addSystemInfo();
     void addDriverEvents();
+    // The Service Control Manager's events of the driver's and Fort's services
+    void addServiceEvents();
     void addWfpState();
     void addPermissions(const QStringList &paths);
 
 private:
     void addFiles(
             const QString &dirPath, const QStringList &nameFilters, const QString &folderName);
+    void addEvents(const QString &fileName, const QString &query);
 
     // A failure to write them fails the archive
     bool writeErrors();

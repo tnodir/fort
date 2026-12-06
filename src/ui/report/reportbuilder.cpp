@@ -184,17 +184,22 @@ void ReportBuilder::addSystemInfo()
 
 void ReportBuilder::addDriverEvents()
 {
-    QProcess process;
-    process.setProgram("wevtutil.exe");
-    process.setArguments({ "qe", "System", "/q:*[System[Provider[@Name='fortfw']]]",
-            "/f:RenderedXml", "/e:Events", "/rd:true", "/c:100" });
+    addEvents("fortfw-events.xml", "*[System[Provider[@Name='fortfw']]]");
+}
 
-    QByteArray data;
-    if (!runCommand(process, &data))
-        return;
+void ReportBuilder::addServiceEvents()
+{
+    // Its events name a service by the name or by the display name
+    QStringList dataConditions;
+    for (const wchar_t *name :
+            { StartupUtil::driverServiceName(), StartupUtil::driverServiceDisplayName(),
+                    StartupUtil::serviceName(), StartupUtil::serviceDisplayName() }) {
+        dataConditions.append("Data='" + QString::fromWCharArray(name) + "'");
+    }
 
-    // It writes to a pipe in the ANSI code page, without the XML's encoding declaration
-    addFile("fortfw-events.xml", QString::fromLocal8Bit(data).toUtf8());
+    addEvents("scm-events.xml",
+            "*[System[Provider[@Name='Service Control Manager']] and EventData["
+                    + dataConditions.join(" or ") + "]]");
 }
 
 void ReportBuilder::addWfpState()
@@ -257,6 +262,21 @@ void ReportBuilder::addFiles(
     for (const QFileInfo &fi : fileInfos) {
         addFileByPath(folderName + '/' + fi.fileName(), fi.filePath(), FileUtil::fileModTime(fi));
     }
+}
+
+void ReportBuilder::addEvents(const QString &fileName, const QString &query)
+{
+    QProcess process;
+    process.setProgram("wevtutil.exe");
+    process.setArguments(
+            { "qe", "System", "/q:" + query, "/f:RenderedXml", "/e:Events", "/rd:true", "/c:100" });
+
+    QByteArray data;
+    if (!runCommand(process, &data))
+        return;
+
+    // It writes to a pipe in the ANSI code page, without the XML's encoding declaration
+    addFile(fileName, QString::fromLocal8Bit(data).toUtf8());
 }
 
 bool ReportBuilder::writeErrors()

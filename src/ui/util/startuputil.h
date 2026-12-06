@@ -11,7 +11,9 @@ public:
     enum AutoRunMode : qint8 { StartupDisabled = 0, StartupCurrentUser, StartupAllUsers };
 
     static const wchar_t *serviceName();
+    static const wchar_t *serviceDisplayName();
     static const wchar_t *driverServiceName();
+    static const wchar_t *driverServiceDisplayName();
 
     static bool isServiceInstalled();
     static void setServiceInstalled(bool install = true);

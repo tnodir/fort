@@ -38,6 +38,8 @@ const wchar_t *const serviceGroupStr = L"NetworkProvider"; // Group of "BFE" ser
 const wchar_t *const serviceDependenciesStr = L"BFE\0\0";
 
 const wchar_t *const driverServiceNameStr = L"fortfw";
+// The driver scripts' DISPNAME
+const wchar_t *const driverServiceDisplayStr = L"" APP_NAME_L L" Driver";
 
 QString startupShortcutPath()
 {
@@ -162,9 +164,19 @@ const wchar_t *StartupUtil::serviceName()
     return serviceNameStr;
 }
 
+const wchar_t *StartupUtil::serviceDisplayName()
+{
+    return serviceDisplayStr;
+}
+
 const wchar_t *StartupUtil::driverServiceName()
 {
     return driverServiceNameStr;
+}
+
+const wchar_t *StartupUtil::driverServiceDisplayName()
+{
+    return driverServiceDisplayStr;
 }
 
 bool StartupUtil::isServiceInstalled()

@@ -76,6 +76,7 @@ bool buildMasterReport(const MasterReport &report, ReportCancel *cancel = nullpt
     }
 
     builder.addDriverEvents();
+    builder.addServiceEvents();
     builder.addWfpState();
     builder.addSystemInfo();
     builder.addPermissions(report.permissionPaths);
