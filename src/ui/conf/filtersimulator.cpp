@@ -168,6 +168,7 @@ void FilterSimulator::simulate(FilterSimConn &simConn) const
     const FORT_CONF_APP_FIND_RESULT app = DriverCommon::confAppFind(drvConf, simConn.appPath);
 
     simConn.conn.country = connCountry(simConn.conn);
+    simConn.conn.process_id = FileUtil::isSystemApp(simConn.appPath) ? FORT_SYSTEM_PROCESS_ID : 0;
 
     if (!simConn.hostName.isEmpty()) {
         simulateConnHostName(cf, simConn, app);

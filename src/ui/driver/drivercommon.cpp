@@ -123,6 +123,7 @@ FORT_CONF_META_CONN connFilterInput(PCFORT_CONF_META_CONN conn)
         .local_port = conn->local_port,
         .remote_port = conn->remote_port,
         .country = conn->country,
+        .process_id = conn->process_id,
         .host_zones_mask = conn->host_zones_mask,
         .local_ip = conn->local_ip,
         .remote_ip = conn->remote_ip,
