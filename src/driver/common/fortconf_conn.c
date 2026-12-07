@@ -4,8 +4,9 @@
 
 #include "fortdef.h"
 
-#define FORT_CONF_DNS_PORT 53
-#define FORT_CONF_DOT_PORT 853 /* DNS over TLS (TCP) and over QUIC (UDP) */
+#define FORT_CONF_DNS_PORT   53
+#define FORT_CONF_DOT_PORT   853 /* DNS over TLS (TCP) and over QUIC (UDP) */
+#define FORT_CONF_HTTPS_PORT 443 /* DNS over HTTP/3 (UDP) */
 
 #define FORT_CONF_LOOPBACK_IP4      0x7F000001 /* 127.0.0.1 */
 #define FORT_CONF_LOOPBACK_IP6_HI64 0x0100000000000000ULL /* [::1]: its last byte */
@@ -295,10 +296,29 @@ inline static BOOL fort_conf_conn_asked_by_app(PCFORT_CONF_META_CONN conn)
     return conn->reason == FORT_CONN_REASON_FILTER_MODE || conn->reason == FORT_CONN_REASON_PROGRAM;
 }
 
+/* WinHTTP's HTTP/3 is sent by the System's thread (the kernel's QUIC), not by the Service's */
+inline static BOOL fort_conf_conn_dns_http3_allowed(
+        PCFORT_CONF_CONN_FILTER filter, PCFORT_CONF_META_CONN conn)
+{
+    if (conn->process_id != FORT_SYSTEM_PROCESS_ID || conn->inbound)
+        return FALSE;
+
+    if (conn->ip_proto != IpProto_UDP || conn->remote_port != FORT_CONF_HTTPS_PORT)
+        return FALSE;
+
+    PCFORT_CONF conf = filter->conf;
+    PCFORT_CONF_ADDR_LIST addr_list =
+            (PCFORT_CONF_ADDR_LIST) (conf->data + conf->dns_http3_addrs_off);
+
+    return fort_conf_ip_inlist(addr_list, conn->remote_ip, conn->isIPv6);
+}
+
 inline static BOOL fort_conf_conn_fort_service_allowed(
         PCFORT_CONF_CONN_FILTER filter, PFORT_CONF_META_CONN conn)
 {
-    if (!(conn->is_fort_service && filter->conf_flags.dns_forwarder_enabled))
+    const BOOL allowed = conn->is_fort_service ? filter->conf_flags.dns_forwarder_enabled
+                                               : fort_conf_conn_dns_http3_allowed(filter, conn);
+    if (!allowed)
         return FALSE;
 
     conn->act.blocked = FALSE;

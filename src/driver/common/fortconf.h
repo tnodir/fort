@@ -510,6 +510,8 @@ typedef struct fort_conf_conn_actions
     UCHAR zone_id;
 } FORT_CONF_CONN_ACTIONS;
 
+#define FORT_SYSTEM_PROCESS_ID 4
+
 /* Is the connection's remote IP added to a name of the host() filter */
 typedef BOOL fort_conf_host_ip_included_func(
         void *ctx, const struct fort_conf_meta_conn *conn, PCFORT_CONF_RULE_FILTER_HOST host);
@@ -653,6 +655,7 @@ typedef struct fort_conf
     UINT16 exe_apps_n;
 
     UINT32 addr_groups_off;
+    UINT32 dns_http3_addrs_off; /* the DNS Forwarder's HTTP/3 servers, the System's QUIC */
 
     UINT32 wild_apps_off;
     UINT32 prefix_apps_off;

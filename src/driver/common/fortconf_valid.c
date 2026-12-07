@@ -162,10 +162,13 @@ static BOOL fort_conf_prefix_app_entries_valid(const char *data, UINT32 len, UIN
     return TRUE;
 }
 
-/* The data are ordered: address groups, wildcard, prefix and exe apps */
+/* The data are ordered: address groups, DNS HTTP/3 addresses, wildcard, prefix and exe apps */
 static BOOL fort_conf_data_offsets_valid(PCFORT_CONF conf, UINT32 data_len)
 {
-    if (conf->addr_groups_off > conf->wild_apps_off)
+    if (conf->addr_groups_off > conf->dns_http3_addrs_off)
+        return FALSE;
+
+    if (conf->dns_http3_addrs_off > conf->wild_apps_off)
         return FALSE;
 
     if (conf->wild_apps_off > conf->prefix_apps_off)
@@ -182,11 +185,15 @@ static BOOL fort_conf_data_valid(PCFORT_CONF conf, UINT32 data_len)
     const char *data = conf->data;
 
     const UINT32 addr_groups_off = conf->addr_groups_off;
+    const UINT32 dns_http3_addrs_off = conf->dns_http3_addrs_off;
     const UINT32 wild_apps_off = conf->wild_apps_off;
     const UINT32 prefix_apps_off = conf->prefix_apps_off;
     const UINT32 exe_apps_off = conf->exe_apps_off;
 
-    return fort_conf_addr_groups_valid(data + addr_groups_off, wild_apps_off - addr_groups_off)
+    return fort_conf_addr_groups_valid(
+                   data + addr_groups_off, dns_http3_addrs_off - addr_groups_off)
+            && fort_conf_addr_list_valid((PCFORT_CONF_ADDR_LIST) (data + dns_http3_addrs_off),
+                    wild_apps_off - dns_http3_addrs_off)
             && fort_conf_app_entries_valid(
                     data + wild_apps_off, prefix_apps_off - wild_apps_off, conf->wild_apps_n)
             && fort_conf_prefix_app_entries_valid(

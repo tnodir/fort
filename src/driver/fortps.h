@@ -9,8 +9,6 @@
 
 #define FORT_PSTREE_ACTIVE 0x0001
 
-#define FORT_SYSTEM_PROCESS_ID 4
-
 typedef struct fort_pstree
 {
     UCHAR volatile flags;
