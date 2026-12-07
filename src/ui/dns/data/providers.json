@@ -7,6 +7,13 @@
         ]
     },
     {
+        "title": "Cloudflare (with Malware Filter, HTTP/3)",
+        "servers": [
+            "h3://security.cloudflare-dns.com/dns-query?ip=1.1.1.2",
+            "h3://security.cloudflare-dns.com/dns-query?ip=1.0.0.2"
+        ]
+    },
+    {
         "title": "Quad9",
         "servers": [
             "https://dns.quad9.net/dns-query?ip=9.9.9.9",
@@ -14,10 +21,24 @@
         ]
     },
     {
+        "title": "Quad9 (HTTP/3)",
+        "servers": [
+            "h3://dns.quad9.net/dns-query?ip=9.9.9.9",
+            "h3://dns.quad9.net/dns-query?ip=149.112.112.112"
+        ]
+    },
+    {
         "title": "AdGuard",
         "servers": [
             "https://dns.adguard-dns.com/dns-query?ip=94.140.14.14",
             "https://dns.adguard-dns.com/dns-query?ip=94.140.15.15"
+        ]
+    },
+    {
+        "title": "AdGuard (HTTP/3)",
+        "servers": [
+            "h3://dns.adguard-dns.com/dns-query?ip=94.140.14.14",
+            "h3://dns.adguard-dns.com/dns-query?ip=94.140.15.15"
         ]
     },
     {
@@ -34,6 +55,13 @@
         ]
     },
     {
+        "title": "Cloudflare (HTTP/3)",
+        "servers": [
+            "h3://cloudflare-dns.com/dns-query?ip=1.1.1.1",
+            "h3://cloudflare-dns.com/dns-query?ip=1.0.0.1"
+        ]
+    },
+    {
         "title": "Control D (with Malware Filter)",
         "servers": [
             "https://freedns.controld.com/p1?ip=76.76.2.1",
@@ -41,10 +69,22 @@
         ]
     },
     {
+        "title": "Control D (with Malware Filter, HTTP/3)",
+        "servers": [
+            "h3://freedns.controld.com/p1?ip=76.76.2.11"
+        ]
+    },
+    {
         "title": "Control D",
         "servers": [
             "https://freedns.controld.com/p0?ip=76.76.2.0",
             "https://freedns.controld.com/p0?ip=76.76.10.0"
+        ]
+    },
+    {
+        "title": "Control D (HTTP/3)",
+        "servers": [
+            "h3://freedns.controld.com/p0?ip=76.76.2.11"
         ]
     }
 ]

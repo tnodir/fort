@@ -442,7 +442,7 @@ DnsForwarderStatus::Status DnsManager::openUpstreamResolver(const QStringList &s
 
     auto resolver = DnsResolver::create(servers);
     if (!resolver) {
-        qCWarning(LC) << "Mixed plain and DNS over HTTPS servers:" << servers;
+        qCWarning(LC) << "Mixed protocols of the servers:" << servers;
         return DnsForwarderStatus::StatusMixedServers;
     }
 

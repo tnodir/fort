@@ -1172,10 +1172,11 @@ TEST_F(DnsTest, serversTestInvalid)
 
 TEST_F(DnsTest, serversTestMixed)
 {
-    // The plain and DNS over HTTPS servers in any order: no server is asked
+    // The servers of different protocols in any order: no server is asked
     const QList<QStringList> serversList = {
         { "https://1.1.1.1/dns-query", "9.9.9.9" },
         { "9.9.9.9", "https://1.1.1.1/dns-query" },
+        { "https://1.1.1.1/dns-query", "h3://1.1.1.1/dns-query" },
     };
 
     for (const QStringList &servers : serversList) {
@@ -1187,6 +1188,32 @@ TEST_F(DnsTest, serversTestMixed)
             ASSERT_EQ(result.status, DnsServerResult::StatusMixed);
         }
     }
+}
+
+namespace {
+
+DnsAnswer resolveServers(const QStringList &servers, const DnsRequest &request)
+{
+    const auto resolver = DnsResolver::create(servers);
+    if (!resolver || !resolver->open(servers)) {
+        ADD_FAILURE() << "Servers error: " << servers.join(' ').toStdString();
+        return {};
+    }
+
+    QEventLoop loop;
+    DnsAnswer resolvedAnswer;
+    QObject::connect(resolver.get(), &DnsResolver::resolved, &loop,
+            [&](const DnsRequest & /*request*/, const DnsAnswer &answer) {
+                resolvedAnswer = answer;
+                loop.quit();
+            });
+
+    resolver->resolve(request);
+    loop.exec();
+
+    return resolvedAnswer;
+}
+
 }
 
 // Asks each server of the DNS providers: run it manually, with the network
@@ -1201,60 +1228,20 @@ TEST_F(DnsTest, DISABLED_providersServers)
     ASSERT_TRUE(request.query.parse(writeQuery(0x3333, "example.com", /*withOpt=*/false)));
 
     for (const DnsProvider &provider : providers) {
-        const auto servers = DnsHttpsServer::parseServers(provider.servers);
-        ASSERT_FALSE(servers.isEmpty()) << qPrintable(provider.title);
+        for (const QString &server : provider.servers) {
+            SCOPED_TRACE(qPrintable(provider.title + ": " + server));
 
-        for (const DnsHttpsServer &server : servers) {
-            SCOPED_TRACE(qPrintable(provider.title + ": " + server.url().toString()));
+            const DnsAnswer answer = resolveServers({ server }, request);
 
-            DnsHttpsResolver resolver;
-            resolver.setServers({ server });
-
-            QEventLoop loop;
-            DnsAnswer resolvedAnswer;
-            QObject::connect(&resolver, &DnsHttpsResolver::resolved, &loop,
-                    [&](const DnsRequest & /*request*/, const DnsAnswer &answer) {
-                        resolvedAnswer = answer;
-                        loop.quit();
-                    });
-
-            resolver.resolve(request);
-            loop.exec();
-
-            const DnsRecordPtr record = DnsUtil::parseRecord(resolvedAnswer.response());
+            const DnsRecordPtr record = DnsUtil::parseRecord(answer.response());
             ASSERT_NE(record, nullptr);
             ASSERT_EQ(ares_dns_record_get_rcode(record.get()), ARES_RCODE_NOERROR);
-            ASSERT_FALSE(resolvedAnswer.addresses().isEmpty());
+            ASSERT_FALSE(answer.addresses().isEmpty());
         }
     }
 }
 
-namespace {
-
-DnsAnswer resolveHttp3(const QStringList &servers, const DnsRequest &request)
-{
-    DnsHttp3Resolver resolver;
-    if (!resolver.open(servers)) {
-        ADD_FAILURE() << "Servers error: " << servers.join(' ').toStdString();
-        return {};
-    }
-
-    QEventLoop loop;
-    DnsAnswer resolvedAnswer;
-    QObject::connect(&resolver, &DnsHttp3Resolver::resolved, &loop,
-            [&](const DnsRequest & /*request*/, const DnsAnswer &answer) {
-                resolvedAnswer = answer;
-                loop.quit();
-            });
-
-    resolver.resolve(request);
-    loop.exec();
-
-    return resolvedAnswer;
-}
-
-}
-
+#if !defined(FORT_WIN7_COMPAT)
 TEST_F(DnsTest, DISABLED_http3Resolver)
 {
     DnsRequest request;
@@ -1262,7 +1249,7 @@ TEST_F(DnsTest, DISABLED_http3Resolver)
 
     // The next server is asked after the unreachable one's handshake timeout
     {
-        const DnsAnswer answer = resolveHttp3(
+        const DnsAnswer answer = resolveServers(
                 { "h3://192.0.2.1/dns-query", "h3://dns.quad9.net/dns-query?ip=9.9.9.9" }, request);
         ASSERT_TRUE(answer.error().isEmpty()) << qPrintable(answer.error());
 
@@ -1276,10 +1263,11 @@ TEST_F(DnsTest, DISABLED_http3Resolver)
     // A server without HTTP/3 fails
     {
         const DnsAnswer answer =
-                resolveHttp3({ "h3://doh.opendns.com/dns-query?ip=208.67.222.222" }, request);
+                resolveServers({ "h3://doh.opendns.com/dns-query?ip=208.67.222.222" }, request);
         ASSERT_FALSE(answer.error().isEmpty());
     }
 }
+#endif
 
 TEST_F(DnsTest, clientAnswerQueryResults)
 {

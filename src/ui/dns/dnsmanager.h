@@ -30,7 +30,7 @@ struct DnsForwarderStatus
         StatusChecking, // started, the system's queries aren't known to be sent to it yet
         StatusNrptError, // started, but the system's queries aren't sent to it
         StatusNrptIgnored, // started, but its NRPT rule is overridden or its port is blocked
-        StatusMixedServers, // not started: the plain and DNS over HTTPS servers are mixed
+        StatusMixedServers, // not started: the servers of different protocols are mixed
         StatusInvalidServers, // not started: the resolver can't take the servers
         StatusListenError, // not started: the port 53 can't be listened, e.g. it's busy
         // The errors of the forwarder receiving the system's queries

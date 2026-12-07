@@ -3,6 +3,7 @@
 #include <QLoggingCategory>
 #include <QVariant>
 
+#include <dns/dnshttpsserver.h>
 #include <util/json/jsonutil.h>
 
 namespace {
@@ -23,10 +24,16 @@ QList<DnsProvider> DnsProvider::readList()
 
     for (const auto &itemVar : items) {
         const QVariantMap map = itemVar.toMap();
+        const QStringList servers = map["servers"].toStringList();
+
+        // The providers' servers are URLs: of a protocol the build doesn't have (e.g. HTTP/3 in the
+        // Windows 7 one) they are taken for plain addresses
+        if (DnsHttpsServer::serverProtocol(servers.value(0)) == DnsHttpsServer::ProtocolPlain)
+            continue;
 
         list.append(DnsProvider {
                 .title = map["title"].toString(),
-                .servers = map["servers"].toStringList(),
+                .servers = servers,
         });
     }
 

@@ -61,9 +61,17 @@ void DnsPage::onRetranslateUi()
     m_btTest->setToolTip(tr("Ask each server for \"example.com\" and check that the system's DNS "
                             "queries are sent to the DNS Forwarder (only with the Service)"));
     m_editServers->setPlaceholderText(adaptersServersText());
+#if defined(FORT_WIN7_COMPAT)
     m_editServers->setToolTip(
             tr("A server per line: addresses, e.g. \"1.1.1.1\", or DNS over HTTPS URLs with the "
                "server's address, e.g. \"https://dns.example/dns-query?ip=192.0.2.1\""));
+#else
+    m_editServers->setToolTip(
+            tr("A server per line, all of one protocol: addresses, e.g. \"1.1.1.1\", DNS over "
+               "HTTPS URLs with the server's address, e.g. "
+               "\"https://dns.example/dns-query?ip=192.0.2.1\", or DNS over HTTP/3 ones, e.g. "
+               "\"h3://dns.example/dns-query?ip=192.0.2.1\""));
+#endif
     m_labelMixedServers->setText(mixedServersText());
     updateTestResults();
     m_cbAllowUnqualifiedQuery->setText(tr("Resolve the single-label names without a DNS suffix"));
@@ -387,8 +395,7 @@ QString DnsPage::notStartedErrorText(const DnsForwarderStatus &status)
 {
     switch (status.status) {
     case DnsForwarderStatus::StatusMixedServers:
-        return tr("The DNS Forwarder isn't started: the saved upstream DNS servers mix plain and "
-                  "DNS over HTTPS ones");
+        return tr("The DNS Forwarder isn't started: the saved upstream DNS servers mix protocols");
     case DnsForwarderStatus::StatusInvalidServers:
         return tr("The DNS Forwarder isn't started: the saved upstream DNS servers are invalid");
     case DnsForwarderStatus::StatusUnsupportedServers:
@@ -493,5 +500,5 @@ QString DnsPage::adaptersServersText()
 
 QString DnsPage::mixedServersText()
 {
-    return tr("Plain and DNS over HTTPS servers can't be mixed");
+    return tr("Servers of different protocols can't be mixed");
 }
