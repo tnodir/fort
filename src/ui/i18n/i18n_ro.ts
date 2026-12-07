@@ -884,6 +884,10 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
         <translation>Un server pe rând: adrese, de ex. „1.1.1.1”, sau URL-uri DNS over HTTPS cu adresa serverului, de ex. „https://dns.example/dns-query?ip=192.0.2.1”</translation>
     </message>
     <message>
+        <source>A server per line, all of one protocol: addresses, e.g. &quot;1.1.1.1&quot;, DNS over HTTPS URLs with the server&apos;s address, e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;, or DNS over HTTP/3 ones, e.g. &quot;h3://dns.example/dns-query?ip=192.0.2.1&quot;</source>
+        <translation>Un server pe rând, toate cu același protocol: adrese, de ex. „1.1.1.1”, URL-uri DNS over HTTPS cu adresa serverului, de ex. „https://dns.example/dns-query?ip=192.0.2.1”, sau URL-uri DNS over HTTP/3, de ex. „h3://dns.example/dns-query?ip=192.0.2.1”</translation>
+    </message>
+    <message>
         <source>Resolve the single-label names without a DNS suffix</source>
         <translation>Rezolvă numele cu o singură etichetă fără sufix DNS</translation>
     </message>
@@ -912,12 +916,16 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
         <translation>regula tabelului de politici de rezolvare a numelor nu poate fi adăugată</translation>
     </message>
     <message>
-        <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers mix plain and DNS over HTTPS ones</source>
-        <translation>Redirecționarea DNS nu este pornită: serverele DNS din amonte salvate amestecă servere obișnuite și DNS over HTTPS</translation>
+        <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers mix protocols</source>
+        <translation>Redirecționarea DNS nu este pornită: serverele DNS din amonte salvate amestecă protocoale</translation>
     </message>
     <message>
         <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers are invalid</source>
         <translation>Redirecționarea DNS nu este pornită: serverele DNS din amonte salvate nu sunt valide</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder isn&apos;t started: this Windows version doesn&apos;t support DNS over HTTP/3 of the saved upstream DNS servers</source>
+        <translation>Redirecționarea DNS nu este pornită: această versiune de Windows nu acceptă DNS over HTTP/3 al serverelor DNS din amonte salvate</translation>
     </message>
     <message>
         <source>The DNS Forwarder isn&apos;t started: can&apos;t listen on the port 53: %1</source>
@@ -960,12 +968,16 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
         <translation>Server invalid</translation>
     </message>
     <message>
+        <source>This Windows version doesn&apos;t support DNS over HTTP/3</source>
+        <translation>Această versiune de Windows nu acceptă DNS over HTTP/3</translation>
+    </message>
+    <message>
         <source>%1 ms</source>
         <translation>%1 ms</translation>
     </message>
     <message>
-        <source>Plain and DNS over HTTPS servers can&apos;t be mixed</source>
-        <translation>Serverele DNS simple și cele DNS over HTTPS nu pot fi amestecate</translation>
+        <source>Servers of different protocols can&apos;t be mixed</source>
+        <translation>Serverele cu protocoale diferite nu pot fi amestecate</translation>
     </message>
 </context>
 <context>

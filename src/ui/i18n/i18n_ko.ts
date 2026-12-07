@@ -884,6 +884,10 @@ Make sure that you have a fresh backup.</source>
         <translation>한 줄에 서버 하나: 주소(예: &quot;1.1.1.1&quot;) 또는 서버 주소가 포함된 DNS over HTTPS URL(예: &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;)</translation>
     </message>
     <message>
+        <source>A server per line, all of one protocol: addresses, e.g. &quot;1.1.1.1&quot;, DNS over HTTPS URLs with the server&apos;s address, e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;, or DNS over HTTP/3 ones, e.g. &quot;h3://dns.example/dns-query?ip=192.0.2.1&quot;</source>
+        <translation>한 줄에 서버 하나, 모두 같은 프로토콜: 주소(예: &quot;1.1.1.1&quot;), 서버 주소가 포함된 DNS over HTTPS URL(예: &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;) 또는 DNS over HTTP/3 URL(예: &quot;h3://dns.example/dns-query?ip=192.0.2.1&quot;)</translation>
+    </message>
+    <message>
         <source>Resolve the single-label names without a DNS suffix</source>
         <translation>DNS 접미사가 없는 단일 레이블 이름 확인</translation>
     </message>
@@ -912,12 +916,16 @@ Make sure that you have a fresh backup.</source>
         <translation>이름 확인 정책 테이블의 규칙을 추가할 수 없음</translation>
     </message>
     <message>
-        <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers mix plain and DNS over HTTPS ones</source>
-        <translation>DNS 전달자가 시작되지 않았습니다: 저장된 업스트림 DNS 서버에 일반 서버와 DNS over HTTPS 서버가 섞여 있습니다</translation>
+        <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers mix protocols</source>
+        <translation>DNS 전달자가 시작되지 않았습니다: 저장된 업스트림 DNS 서버에 서로 다른 프로토콜이 섞여 있습니다</translation>
     </message>
     <message>
         <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers are invalid</source>
         <translation>DNS 전달자가 시작되지 않았습니다: 저장된 업스트림 DNS 서버가 잘못되었습니다</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder isn&apos;t started: this Windows version doesn&apos;t support DNS over HTTP/3 of the saved upstream DNS servers</source>
+        <translation>DNS 전달자가 시작되지 않았습니다: 이 Windows 버전은 저장된 업스트림 DNS 서버의 DNS over HTTP/3을 지원하지 않습니다</translation>
     </message>
     <message>
         <source>The DNS Forwarder isn&apos;t started: can&apos;t listen on the port 53: %1</source>
@@ -960,12 +968,16 @@ Make sure that you have a fresh backup.</source>
         <translation>잘못된 서버</translation>
     </message>
     <message>
+        <source>This Windows version doesn&apos;t support DNS over HTTP/3</source>
+        <translation>이 Windows 버전은 DNS over HTTP/3을 지원하지 않습니다</translation>
+    </message>
+    <message>
         <source>%1 ms</source>
         <translation>%1ms</translation>
     </message>
     <message>
-        <source>Plain and DNS over HTTPS servers can&apos;t be mixed</source>
-        <translation>일반 DNS 서버와 DNS over HTTPS 서버는 함께 사용할 수 없습니다</translation>
+        <source>Servers of different protocols can&apos;t be mixed</source>
+        <translation>서로 다른 프로토콜의 서버는 함께 사용할 수 없습니다</translation>
     </message>
 </context>
 <context>

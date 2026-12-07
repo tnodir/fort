@@ -884,6 +884,10 @@ Make sure that you have a fresh backup.</source>
         <translation>یک سرور در هر خط: آدرس‌ها، مثلاً «1.1.1.1»، یا URLهای DNS over HTTPS با آدرس سرور، مثلاً «https://dns.example/dns-query?ip=192.0.2.1»</translation>
     </message>
     <message>
+        <source>A server per line, all of one protocol: addresses, e.g. &quot;1.1.1.1&quot;, DNS over HTTPS URLs with the server&apos;s address, e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;, or DNS over HTTP/3 ones, e.g. &quot;h3://dns.example/dns-query?ip=192.0.2.1&quot;</source>
+        <translation>یک سرور در هر خط، همه با یک پروتکل: آدرس‌ها، مثلاً «1.1.1.1»، URLهای DNS over HTTPS با آدرس سرور، مثلاً «https://dns.example/dns-query?ip=192.0.2.1»، یا URLهای DNS over HTTP/3، مثلاً «h3://dns.example/dns-query?ip=192.0.2.1»</translation>
+    </message>
+    <message>
         <source>Resolve the single-label names without a DNS suffix</source>
         <translation>تفکیک نام‌های تک‌برچسبی بدون پسوند DNS</translation>
     </message>
@@ -912,12 +916,16 @@ Make sure that you have a fresh backup.</source>
         <translation>قانون جدول خط‌مشی تفکیک نام را نمی‌توان افزود</translation>
     </message>
     <message>
-        <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers mix plain and DNS over HTTPS ones</source>
-        <translation>بازارسال‌کننده DNS آغاز نشده است: سرورهای DNS بالادستی ذخیره‌شده، سرورهای معمولی و DNS over HTTPS را با هم دارند</translation>
+        <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers mix protocols</source>
+        <translation>بازارسال‌کننده DNS آغاز نشده است: سرورهای DNS بالادستی ذخیره‌شده، پروتکل‌های مختلف را با هم دارند</translation>
     </message>
     <message>
         <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers are invalid</source>
         <translation>بازارسال‌کننده DNS آغاز نشده است: سرورهای DNS بالادستی ذخیره‌شده نامعتبرند</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder isn&apos;t started: this Windows version doesn&apos;t support DNS over HTTP/3 of the saved upstream DNS servers</source>
+        <translation>بازارسال‌کننده DNS آغاز نشده است: این نسخه از Windows از DNS over HTTP/3 سرورهای DNS بالادستی ذخیره‌شده پشتیبانی نمی‌کند</translation>
     </message>
     <message>
         <source>The DNS Forwarder isn&apos;t started: can&apos;t listen on the port 53: %1</source>
@@ -960,12 +968,16 @@ Make sure that you have a fresh backup.</source>
         <translation>سرور نامعتبر</translation>
     </message>
     <message>
+        <source>This Windows version doesn&apos;t support DNS over HTTP/3</source>
+        <translation>این نسخه از Windows از DNS over HTTP/3 پشتیبانی نمی‌کند</translation>
+    </message>
+    <message>
         <source>%1 ms</source>
         <translation>%1 میلی‌ثانیه</translation>
     </message>
     <message>
-        <source>Plain and DNS over HTTPS servers can&apos;t be mixed</source>
-        <translation>سرورهای DNS ساده و DNS over HTTPS را نمی‌توان با هم ترکیب کرد</translation>
+        <source>Servers of different protocols can&apos;t be mixed</source>
+        <translation>سرورهای پروتکل‌های مختلف را نمی‌توان با هم ترکیب کرد</translation>
     </message>
 </context>
 <context>

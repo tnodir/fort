@@ -884,6 +884,10 @@ Make sure that you have a fresh backup.</source>
         <translation>1 行に 1 サーバー: アドレス (例:「1.1.1.1」) またはサーバーのアドレス付きの DNS over HTTPS の URL (例:「https://dns.example/dns-query?ip=192.0.2.1」)</translation>
     </message>
     <message>
+        <source>A server per line, all of one protocol: addresses, e.g. &quot;1.1.1.1&quot;, DNS over HTTPS URLs with the server&apos;s address, e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;, or DNS over HTTP/3 ones, e.g. &quot;h3://dns.example/dns-query?ip=192.0.2.1&quot;</source>
+        <translation>1 行に 1 サーバー (すべて同じプロトコル): アドレス (例:「1.1.1.1」)、サーバーのアドレス付きの DNS over HTTPS の URL (例:「https://dns.example/dns-query?ip=192.0.2.1」)、または DNS over HTTP/3 の URL (例:「h3://dns.example/dns-query?ip=192.0.2.1」)</translation>
+    </message>
+    <message>
         <source>Resolve the single-label names without a DNS suffix</source>
         <translation>DNS サフィックスのない単一ラベル名を解決</translation>
     </message>
@@ -912,12 +916,16 @@ Make sure that you have a fresh backup.</source>
         <translation>名前解決ポリシーテーブルのルールを追加できません</translation>
     </message>
     <message>
-        <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers mix plain and DNS over HTTPS ones</source>
-        <translation>DNS フォワーダーは開始されていません: 保存された上位 DNS サーバーに通常のサーバーと DNS over HTTPS のサーバーが混在しています</translation>
+        <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers mix protocols</source>
+        <translation>DNS フォワーダーは開始されていません: 保存された上位 DNS サーバーに異なるプロトコルが混在しています</translation>
     </message>
     <message>
         <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers are invalid</source>
         <translation>DNS フォワーダーは開始されていません: 保存された上位 DNS サーバーが無効です</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder isn&apos;t started: this Windows version doesn&apos;t support DNS over HTTP/3 of the saved upstream DNS servers</source>
+        <translation>DNS フォワーダーは開始されていません: この Windows バージョンは保存された上位 DNS サーバーの DNS over HTTP/3 をサポートしていません</translation>
     </message>
     <message>
         <source>The DNS Forwarder isn&apos;t started: can&apos;t listen on the port 53: %1</source>
@@ -960,12 +968,16 @@ Make sure that you have a fresh backup.</source>
         <translation>無効なサーバー</translation>
     </message>
     <message>
+        <source>This Windows version doesn&apos;t support DNS over HTTP/3</source>
+        <translation>この Windows バージョンは DNS over HTTP/3 をサポートしていません</translation>
+    </message>
+    <message>
         <source>%1 ms</source>
         <translation>%1 ms</translation>
     </message>
     <message>
-        <source>Plain and DNS over HTTPS servers can&apos;t be mixed</source>
-        <translation>通常の DNS サーバーと DNS over HTTPS サーバーは混在できません</translation>
+        <source>Servers of different protocols can&apos;t be mixed</source>
+        <translation>異なるプロトコルのサーバーは混在できません</translation>
     </message>
 </context>
 <context>

@@ -884,6 +884,10 @@ Asegúrese de tener una copia de seguridad reciente.</translation>
         <translation>Un servidor por línea: direcciones, p. ej. &quot;1.1.1.1&quot;, o URL de DNS over HTTPS con la dirección del servidor, p. ej. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;</translation>
     </message>
     <message>
+        <source>A server per line, all of one protocol: addresses, e.g. &quot;1.1.1.1&quot;, DNS over HTTPS URLs with the server&apos;s address, e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;, or DNS over HTTP/3 ones, e.g. &quot;h3://dns.example/dns-query?ip=192.0.2.1&quot;</source>
+        <translation>Un servidor por línea, todos del mismo protocolo: direcciones, p. ej. &quot;1.1.1.1&quot;, URL de DNS over HTTPS con la dirección del servidor, p. ej. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;, o URL de DNS over HTTP/3, p. ej. &quot;h3://dns.example/dns-query?ip=192.0.2.1&quot;</translation>
+    </message>
+    <message>
         <source>Resolve the single-label names without a DNS suffix</source>
         <translation>Resolver los nombres de una sola etiqueta sin sufijo DNS</translation>
     </message>
@@ -912,12 +916,16 @@ Asegúrese de tener una copia de seguridad reciente.</translation>
         <translation>no se puede añadir la regla de la tabla de directivas de resolución de nombres</translation>
     </message>
     <message>
-        <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers mix plain and DNS over HTTPS ones</source>
-        <translation>El Reenviador DNS no se ha iniciado: los servidores DNS superiores guardados mezclan servidores normales y de DNS over HTTPS</translation>
+        <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers mix protocols</source>
+        <translation>El Reenviador DNS no se ha iniciado: los servidores DNS superiores guardados mezclan protocolos</translation>
     </message>
     <message>
         <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers are invalid</source>
         <translation>El Reenviador DNS no se ha iniciado: los servidores DNS superiores guardados no son válidos</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder isn&apos;t started: this Windows version doesn&apos;t support DNS over HTTP/3 of the saved upstream DNS servers</source>
+        <translation>El Reenviador DNS no se ha iniciado: esta versión de Windows no admite DNS over HTTP/3 de los servidores DNS superiores guardados</translation>
     </message>
     <message>
         <source>The DNS Forwarder isn&apos;t started: can&apos;t listen on the port 53: %1</source>
@@ -960,12 +968,16 @@ Asegúrese de tener una copia de seguridad reciente.</translation>
         <translation>Servidor no válido</translation>
     </message>
     <message>
+        <source>This Windows version doesn&apos;t support DNS over HTTP/3</source>
+        <translation>Esta versión de Windows no admite DNS over HTTP/3</translation>
+    </message>
+    <message>
         <source>%1 ms</source>
         <translation>%1 ms</translation>
     </message>
     <message>
-        <source>Plain and DNS over HTTPS servers can&apos;t be mixed</source>
-        <translation>No se pueden mezclar servidores DNS simples y DNS over HTTPS</translation>
+        <source>Servers of different protocols can&apos;t be mixed</source>
+        <translation>No se pueden mezclar servidores de distintos protocolos</translation>
     </message>
 </context>
 <context>

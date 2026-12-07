@@ -884,6 +884,10 @@ Assicurati di avere un nuovo backup.</translation>
         <translation>Un server per riga: indirizzi, ad es. &quot;1.1.1.1&quot;, o URL DNS over HTTPS con l&apos;indirizzo del server, ad es. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;</translation>
     </message>
     <message>
+        <source>A server per line, all of one protocol: addresses, e.g. &quot;1.1.1.1&quot;, DNS over HTTPS URLs with the server&apos;s address, e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;, or DNS over HTTP/3 ones, e.g. &quot;h3://dns.example/dns-query?ip=192.0.2.1&quot;</source>
+        <translation>Un server per riga, tutti dello stesso protocollo: indirizzi, ad es. &quot;1.1.1.1&quot;, URL DNS over HTTPS con l&apos;indirizzo del server, ad es. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;, o URL DNS over HTTP/3, ad es. &quot;h3://dns.example/dns-query?ip=192.0.2.1&quot;</translation>
+    </message>
+    <message>
         <source>Resolve the single-label names without a DNS suffix</source>
         <translation>Risolvi i nomi a etichetta singola senza suffisso DNS</translation>
     </message>
@@ -912,12 +916,16 @@ Assicurati di avere un nuovo backup.</translation>
         <translation>la regola della tabella dei criteri di risoluzione dei nomi non può essere aggiunta</translation>
     </message>
     <message>
-        <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers mix plain and DNS over HTTPS ones</source>
-        <translation>L&apos;Inoltro DNS non è avviato: i server DNS upstream salvati mescolano server normali e DNS over HTTPS</translation>
+        <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers mix protocols</source>
+        <translation>L&apos;Inoltro DNS non è avviato: i server DNS upstream salvati mescolano protocolli diversi</translation>
     </message>
     <message>
         <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers are invalid</source>
         <translation>L&apos;Inoltro DNS non è avviato: i server DNS upstream salvati non sono validi</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder isn&apos;t started: this Windows version doesn&apos;t support DNS over HTTP/3 of the saved upstream DNS servers</source>
+        <translation>L&apos;Inoltro DNS non è avviato: questa versione di Windows non supporta DNS over HTTP/3 dei server DNS upstream salvati</translation>
     </message>
     <message>
         <source>The DNS Forwarder isn&apos;t started: can&apos;t listen on the port 53: %1</source>
@@ -960,12 +968,16 @@ Assicurati di avere un nuovo backup.</translation>
         <translation>Server non valido</translation>
     </message>
     <message>
+        <source>This Windows version doesn&apos;t support DNS over HTTP/3</source>
+        <translation>Questa versione di Windows non supporta DNS over HTTP/3</translation>
+    </message>
+    <message>
         <source>%1 ms</source>
         <translation>%1 ms</translation>
     </message>
     <message>
-        <source>Plain and DNS over HTTPS servers can&apos;t be mixed</source>
-        <translation>Non è possibile mescolare server DNS semplici e DNS over HTTPS</translation>
+        <source>Servers of different protocols can&apos;t be mixed</source>
+        <translation>Non è possibile mescolare server di protocolli diversi</translation>
     </message>
 </context>
 <context>

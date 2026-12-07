@@ -884,6 +884,10 @@ Make sure that you have a fresh backup.</source>
         <translation>По серверу на строку: адреса, например &quot;1.1.1.1&quot;, или URL DNS over HTTPS с адресом сервера, например &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;</translation>
     </message>
     <message>
+        <source>A server per line, all of one protocol: addresses, e.g. &quot;1.1.1.1&quot;, DNS over HTTPS URLs with the server&apos;s address, e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;, or DNS over HTTP/3 ones, e.g. &quot;h3://dns.example/dns-query?ip=192.0.2.1&quot;</source>
+        <translation>По серверу на строку, все одного протокола: адреса, например &quot;1.1.1.1&quot;, URL DNS over HTTPS с адресом сервера, например &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;, или URL DNS over HTTP/3, например &quot;h3://dns.example/dns-query?ip=192.0.2.1&quot;</translation>
+    </message>
+    <message>
         <source>Resolve the single-label names without a DNS suffix</source>
         <translation>Разрешать одноуровневые имена без DNS-суффикса</translation>
     </message>
@@ -912,12 +916,16 @@ Make sure that you have a fresh backup.</source>
         <translation>правило таблицы политик разрешения имён не удаётся добавить</translation>
     </message>
     <message>
-        <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers mix plain and DNS over HTTPS ones</source>
-        <translation>DNS-ретранслятор не запущен: сохранённые вышестоящие DNS-серверы смешивают обычные серверы и серверы DNS over HTTPS</translation>
+        <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers mix protocols</source>
+        <translation>DNS-ретранслятор не запущен: сохранённые вышестоящие DNS-серверы смешивают протоколы</translation>
     </message>
     <message>
         <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers are invalid</source>
         <translation>DNS-ретранслятор не запущен: сохранённые вышестоящие DNS-серверы некорректны</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder isn&apos;t started: this Windows version doesn&apos;t support DNS over HTTP/3 of the saved upstream DNS servers</source>
+        <translation>DNS-ретранслятор не запущен: эта версия Windows не поддерживает DNS over HTTP/3 сохранённых вышестоящих DNS-серверов</translation>
     </message>
     <message>
         <source>The DNS Forwarder isn&apos;t started: can&apos;t listen on the port 53: %1</source>
@@ -960,12 +968,16 @@ Make sure that you have a fresh backup.</source>
         <translation>Некорректный сервер</translation>
     </message>
     <message>
+        <source>This Windows version doesn&apos;t support DNS over HTTP/3</source>
+        <translation>Эта версия Windows не поддерживает DNS over HTTP/3</translation>
+    </message>
+    <message>
         <source>%1 ms</source>
         <translation>%1 мс</translation>
     </message>
     <message>
-        <source>Plain and DNS over HTTPS servers can&apos;t be mixed</source>
-        <translation>Обычные серверы и серверы DNS over HTTPS нельзя смешивать</translation>
+        <source>Servers of different protocols can&apos;t be mixed</source>
+        <translation>Нельзя смешивать серверы разных протоколов</translation>
     </message>
 </context>
 <context>

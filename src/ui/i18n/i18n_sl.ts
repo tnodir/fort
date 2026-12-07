@@ -884,6 +884,10 @@ Prepričajte se, da imate svežo varnostno kopijo.</translation>
         <translation>En strežnik na vrstico: naslovi, npr. &quot;1.1.1.1&quot;, ali URL-ji DNS over HTTPS z naslovom strežnika, npr. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;</translation>
     </message>
     <message>
+        <source>A server per line, all of one protocol: addresses, e.g. &quot;1.1.1.1&quot;, DNS over HTTPS URLs with the server&apos;s address, e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;, or DNS over HTTP/3 ones, e.g. &quot;h3://dns.example/dns-query?ip=192.0.2.1&quot;</source>
+        <translation>En strežnik na vrstico, vsi istega protokola: naslovi, npr. &quot;1.1.1.1&quot;, URL-ji DNS over HTTPS z naslovom strežnika, npr. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;, ali URL-ji DNS over HTTP/3, npr. &quot;h3://dns.example/dns-query?ip=192.0.2.1&quot;</translation>
+    </message>
+    <message>
         <source>Resolve the single-label names without a DNS suffix</source>
         <translation>Razreši enodelna imena brez pripone DNS</translation>
     </message>
@@ -912,12 +916,16 @@ Prepričajte se, da imate svežo varnostno kopijo.</translation>
         <translation>pravila tabele pravilnika za razreševanje imen ni mogoče dodati</translation>
     </message>
     <message>
-        <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers mix plain and DNS over HTTPS ones</source>
-        <translation>Posredovalnik DNS ni zagnan: shranjeni nadrejeni strežniki DNS mešajo navadne strežnike in strežnike DNS over HTTPS</translation>
+        <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers mix protocols</source>
+        <translation>Posredovalnik DNS ni zagnan: shranjeni nadrejeni strežniki DNS mešajo protokole</translation>
     </message>
     <message>
         <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers are invalid</source>
         <translation>Posredovalnik DNS ni zagnan: shranjeni nadrejeni strežniki DNS so neveljavni</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder isn&apos;t started: this Windows version doesn&apos;t support DNS over HTTP/3 of the saved upstream DNS servers</source>
+        <translation>Posredovalnik DNS ni zagnan: ta različica sistema Windows ne podpira DNS over HTTP/3 shranjenih nadrejenih strežnikov DNS</translation>
     </message>
     <message>
         <source>The DNS Forwarder isn&apos;t started: can&apos;t listen on the port 53: %1</source>
@@ -960,12 +968,16 @@ Prepričajte se, da imate svežo varnostno kopijo.</translation>
         <translation>Neveljaven strežnik</translation>
     </message>
     <message>
+        <source>This Windows version doesn&apos;t support DNS over HTTP/3</source>
+        <translation>Ta različica sistema Windows ne podpira DNS over HTTP/3</translation>
+    </message>
+    <message>
         <source>%1 ms</source>
         <translation>%1 ms</translation>
     </message>
     <message>
-        <source>Plain and DNS over HTTPS servers can&apos;t be mixed</source>
-        <translation>Navadnih strežnikov DNS in strežnikov DNS over HTTPS ni mogoče mešati</translation>
+        <source>Servers of different protocols can&apos;t be mixed</source>
+        <translation>Strežnikov različnih protokolov ni mogoče mešati</translation>
     </message>
 </context>
 <context>

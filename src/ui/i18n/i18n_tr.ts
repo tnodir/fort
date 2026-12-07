@@ -884,6 +884,10 @@ Yeni bir yedeğin olduğundan emin ol.</translation>
         <translation>Satır başına bir sunucu: adresler, ör. &quot;1.1.1.1&quot; veya sunucunun adresini içeren DNS over HTTPS URL&apos;leri, ör. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;</translation>
     </message>
     <message>
+        <source>A server per line, all of one protocol: addresses, e.g. &quot;1.1.1.1&quot;, DNS over HTTPS URLs with the server&apos;s address, e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;, or DNS over HTTP/3 ones, e.g. &quot;h3://dns.example/dns-query?ip=192.0.2.1&quot;</source>
+        <translation>Satır başına bir sunucu, tümü aynı protokolde: adresler, ör. &quot;1.1.1.1&quot;, sunucunun adresini içeren DNS over HTTPS URL&apos;leri, ör. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;, veya DNS over HTTP/3 URL&apos;leri, ör. &quot;h3://dns.example/dns-query?ip=192.0.2.1&quot;</translation>
+    </message>
+    <message>
         <source>Resolve the single-label names without a DNS suffix</source>
         <translation>DNS Soneki Olmayan Tek Etiketli Adları Çözümle</translation>
     </message>
@@ -912,12 +916,16 @@ Yeni bir yedeğin olduğundan emin ol.</translation>
         <translation>Ad Çözümleme İlkesi Tablosu&apos;nun kuralı eklenemiyor</translation>
     </message>
     <message>
-        <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers mix plain and DNS over HTTPS ones</source>
-        <translation>DNS Yönlendirici başlatılmadı: kaydedilen üst DNS sunucuları düz ve DNS over HTTPS sunucularını karıştırıyor</translation>
+        <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers mix protocols</source>
+        <translation>DNS Yönlendirici başlatılmadı: kaydedilen üst DNS sunucuları protokolleri karıştırıyor</translation>
     </message>
     <message>
         <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers are invalid</source>
         <translation>DNS Yönlendirici başlatılmadı: kaydedilen üst DNS sunucuları geçersiz</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder isn&apos;t started: this Windows version doesn&apos;t support DNS over HTTP/3 of the saved upstream DNS servers</source>
+        <translation>DNS Yönlendirici başlatılmadı: bu Windows sürümü, kaydedilen üst DNS sunucularının DNS over HTTP/3 protokolünü desteklemiyor</translation>
     </message>
     <message>
         <source>The DNS Forwarder isn&apos;t started: can&apos;t listen on the port 53: %1</source>
@@ -960,12 +968,16 @@ Yeni bir yedeğin olduğundan emin ol.</translation>
         <translation>Geçersiz Sunucu</translation>
     </message>
     <message>
+        <source>This Windows version doesn&apos;t support DNS over HTTP/3</source>
+        <translation>Bu Windows sürümü DNS over HTTP/3 protokolünü desteklemiyor</translation>
+    </message>
+    <message>
         <source>%1 ms</source>
         <translation>%1 ms</translation>
     </message>
     <message>
-        <source>Plain and DNS over HTTPS servers can&apos;t be mixed</source>
-        <translation>Düz DNS ve DNS over HTTPS sunucuları karıştırılamaz</translation>
+        <source>Servers of different protocols can&apos;t be mixed</source>
+        <translation>Farklı protokollerin sunucuları karıştırılamaz</translation>
     </message>
 </context>
 <context>

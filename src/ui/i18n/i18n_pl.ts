@@ -884,6 +884,10 @@ Upewnij się, że masz świeżą kopię zapasową.</translation>
         <translation>Jeden serwer w wierszu: adresy, np. &quot;1.1.1.1&quot;, lub adresy URL DNS over HTTPS z adresem serwera, np. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;</translation>
     </message>
     <message>
+        <source>A server per line, all of one protocol: addresses, e.g. &quot;1.1.1.1&quot;, DNS over HTTPS URLs with the server&apos;s address, e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;, or DNS over HTTP/3 ones, e.g. &quot;h3://dns.example/dns-query?ip=192.0.2.1&quot;</source>
+        <translation>Jeden serwer w wierszu, wszystkie jednego protokołu: adresy, np. &quot;1.1.1.1&quot;, adresy URL DNS over HTTPS z adresem serwera, np. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;, lub adresy URL DNS over HTTP/3, np. &quot;h3://dns.example/dns-query?ip=192.0.2.1&quot;</translation>
+    </message>
+    <message>
         <source>Resolve the single-label names without a DNS suffix</source>
         <translation>Rozwiązuj nazwy jednoczłonowe bez sufiksu DNS</translation>
     </message>
@@ -912,12 +916,16 @@ Upewnij się, że masz świeżą kopię zapasową.</translation>
         <translation>nie można dodać reguły tabeli zasad rozpoznawania nazw</translation>
     </message>
     <message>
-        <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers mix plain and DNS over HTTPS ones</source>
-        <translation>Przekazywanie DNS nie jest uruchomione: zapisane nadrzędne serwery DNS mieszają zwykłe serwery i serwery DNS over HTTPS</translation>
+        <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers mix protocols</source>
+        <translation>Przekazywanie DNS nie jest uruchomione: zapisane nadrzędne serwery DNS mieszają protokoły</translation>
     </message>
     <message>
         <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers are invalid</source>
         <translation>Przekazywanie DNS nie jest uruchomione: zapisane nadrzędne serwery DNS są nieprawidłowe</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder isn&apos;t started: this Windows version doesn&apos;t support DNS over HTTP/3 of the saved upstream DNS servers</source>
+        <translation>Przekazywanie DNS nie jest uruchomione: ta wersja systemu Windows nie obsługuje DNS over HTTP/3 zapisanych nadrzędnych serwerów DNS</translation>
     </message>
     <message>
         <source>The DNS Forwarder isn&apos;t started: can&apos;t listen on the port 53: %1</source>
@@ -960,12 +968,16 @@ Upewnij się, że masz świeżą kopię zapasową.</translation>
         <translation>Nieprawidłowy serwer</translation>
     </message>
     <message>
+        <source>This Windows version doesn&apos;t support DNS over HTTP/3</source>
+        <translation>Ta wersja systemu Windows nie obsługuje DNS over HTTP/3</translation>
+    </message>
+    <message>
         <source>%1 ms</source>
         <translation>%1 ms</translation>
     </message>
     <message>
-        <source>Plain and DNS over HTTPS servers can&apos;t be mixed</source>
-        <translation>Nie można mieszać zwykłych serwerów DNS i serwerów DNS over HTTPS</translation>
+        <source>Servers of different protocols can&apos;t be mixed</source>
+        <translation>Nie można mieszać serwerów różnych protokołów</translation>
     </message>
 </context>
 <context>

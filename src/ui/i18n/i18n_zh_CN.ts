@@ -884,6 +884,10 @@ Make sure that you have a fresh backup.</source>
         <translation>每行一个服务器：地址，例如“1.1.1.1”，或带服务器地址的 DNS over HTTPS URL，例如“https://dns.example/dns-query?ip=192.0.2.1”</translation>
     </message>
     <message>
+        <source>A server per line, all of one protocol: addresses, e.g. &quot;1.1.1.1&quot;, DNS over HTTPS URLs with the server&apos;s address, e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;, or DNS over HTTP/3 ones, e.g. &quot;h3://dns.example/dns-query?ip=192.0.2.1&quot;</source>
+        <translation>每行一个服务器，全部使用同一协议：地址，例如“1.1.1.1”，带服务器地址的 DNS over HTTPS URL，例如“https://dns.example/dns-query?ip=192.0.2.1”，或 DNS over HTTP/3 URL，例如“h3://dns.example/dns-query?ip=192.0.2.1”</translation>
+    </message>
+    <message>
         <source>Resolve the single-label names without a DNS suffix</source>
         <translation>解析不带 DNS 后缀的单标签名称</translation>
     </message>
@@ -912,12 +916,16 @@ Make sure that you have a fresh backup.</source>
         <translation>无法添加名称解析策略表的规则</translation>
     </message>
     <message>
-        <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers mix plain and DNS over HTTPS ones</source>
-        <translation>DNS 转发器未启动：保存的上游 DNS 服务器混用了普通服务器和 DNS over HTTPS 服务器</translation>
+        <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers mix protocols</source>
+        <translation>DNS 转发器未启动：保存的上游 DNS 服务器混用了不同协议</translation>
     </message>
     <message>
         <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers are invalid</source>
         <translation>DNS 转发器未启动：保存的上游 DNS 服务器无效</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder isn&apos;t started: this Windows version doesn&apos;t support DNS over HTTP/3 of the saved upstream DNS servers</source>
+        <translation>DNS 转发器未启动：此 Windows 版本不支持保存的上游 DNS 服务器的 DNS over HTTP/3</translation>
     </message>
     <message>
         <source>The DNS Forwarder isn&apos;t started: can&apos;t listen on the port 53: %1</source>
@@ -960,12 +968,16 @@ Make sure that you have a fresh backup.</source>
         <translation>无效的服务器</translation>
     </message>
     <message>
+        <source>This Windows version doesn&apos;t support DNS over HTTP/3</source>
+        <translation>此 Windows 版本不支持 DNS over HTTP/3</translation>
+    </message>
+    <message>
         <source>%1 ms</source>
         <translation>%1 毫秒</translation>
     </message>
     <message>
-        <source>Plain and DNS over HTTPS servers can&apos;t be mixed</source>
-        <translation>普通 DNS 服务器和 DNS over HTTPS 服务器不能混用</translation>
+        <source>Servers of different protocols can&apos;t be mixed</source>
+        <translation>不同协议的服务器不能混用</translation>
     </message>
 </context>
 <context>

@@ -883,6 +883,10 @@ Certifique-se de que possui um backup recente.</translation>
         <translation>Um servidor por linha: endereços, p. ex. &quot;1.1.1.1&quot;, ou URLs de DNS over HTTPS com o endereço do servidor, p. ex. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;</translation>
     </message>
     <message>
+        <source>A server per line, all of one protocol: addresses, e.g. &quot;1.1.1.1&quot;, DNS over HTTPS URLs with the server&apos;s address, e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;, or DNS over HTTP/3 ones, e.g. &quot;h3://dns.example/dns-query?ip=192.0.2.1&quot;</source>
+        <translation>Um servidor por linha, todos do mesmo protocolo: endereços, p. ex. &quot;1.1.1.1&quot;, URLs de DNS over HTTPS com o endereço do servidor, p. ex. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;, ou URLs de DNS over HTTP/3, p. ex. &quot;h3://dns.example/dns-query?ip=192.0.2.1&quot;</translation>
+    </message>
+    <message>
         <source>Resolve the single-label names without a DNS suffix</source>
         <translation>Resolver Nomes de Rótulo Único sem Sufixo DNS</translation>
     </message>
@@ -911,12 +915,16 @@ Certifique-se de que possui um backup recente.</translation>
         <translation>a regra da Tabela de Políticas de Resolução de Nomes não pode ser adicionada</translation>
     </message>
     <message>
-        <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers mix plain and DNS over HTTPS ones</source>
-        <translation>O Encaminhador DNS não foi iniciado: os servidores DNS superiores salvos misturam servidores comuns e de DNS over HTTPS</translation>
+        <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers mix protocols</source>
+        <translation>O Encaminhador DNS não foi iniciado: os servidores DNS superiores salvos misturam protocolos</translation>
     </message>
     <message>
         <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers are invalid</source>
         <translation>O Encaminhador DNS não foi iniciado: os servidores DNS superiores salvos são inválidos</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder isn&apos;t started: this Windows version doesn&apos;t support DNS over HTTP/3 of the saved upstream DNS servers</source>
+        <translation>O Encaminhador DNS não foi iniciado: esta versão do Windows não oferece suporte a DNS over HTTP/3 dos servidores DNS superiores salvos</translation>
     </message>
     <message>
         <source>The DNS Forwarder isn&apos;t started: can&apos;t listen on the port 53: %1</source>
@@ -959,12 +967,16 @@ Certifique-se de que possui um backup recente.</translation>
         <translation>Servidor Inválido</translation>
     </message>
     <message>
+        <source>This Windows version doesn&apos;t support DNS over HTTP/3</source>
+        <translation>Esta versão do Windows não oferece suporte a DNS over HTTP/3</translation>
+    </message>
+    <message>
         <source>%1 ms</source>
         <translation>%1 ms</translation>
     </message>
     <message>
-        <source>Plain and DNS over HTTPS servers can&apos;t be mixed</source>
-        <translation>Servidores DNS simples e DNS over HTTPS não podem ser misturados</translation>
+        <source>Servers of different protocols can&apos;t be mixed</source>
+        <translation>Servidores de protocolos diferentes não podem ser misturados</translation>
     </message>
 </context>
 <context>

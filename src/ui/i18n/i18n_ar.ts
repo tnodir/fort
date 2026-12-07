@@ -884,6 +884,10 @@ Make sure that you have a fresh backup.</source>
         <translation>خادم في كل سطر: عناوين، مثل &quot;1.1.1.1&quot;، أو عناوين URL لـ DNS over HTTPS مع عنوان الخادم، مثل &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;</translation>
     </message>
     <message>
+        <source>A server per line, all of one protocol: addresses, e.g. &quot;1.1.1.1&quot;, DNS over HTTPS URLs with the server&apos;s address, e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;, or DNS over HTTP/3 ones, e.g. &quot;h3://dns.example/dns-query?ip=192.0.2.1&quot;</source>
+        <translation>خادم في كل سطر، وكلها بالبروتوكول نفسه: عناوين، مثل &quot;1.1.1.1&quot;، أو عناوين URL لـ DNS over HTTPS مع عنوان الخادم، مثل &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;، أو عناوين URL لـ DNS over HTTP/3، مثل &quot;h3://dns.example/dns-query?ip=192.0.2.1&quot;</translation>
+    </message>
+    <message>
         <source>Resolve the single-label names without a DNS suffix</source>
         <translation>تحليل الأسماء أحادية التسمية بدون لاحقة DNS</translation>
     </message>
@@ -912,12 +916,16 @@ Make sure that you have a fresh backup.</source>
         <translation>تعذّرت إضافة قاعدة جدول نهج تحليل الأسماء</translation>
     </message>
     <message>
-        <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers mix plain and DNS over HTTPS ones</source>
-        <translation>مُعيد توجيه DNS غير مُشغَّل: خوادم DNS العليا المحفوظة تخلط بين خوادم عادية وخوادم DNS over HTTPS</translation>
+        <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers mix protocols</source>
+        <translation>مُعيد توجيه DNS غير مُشغَّل: خوادم DNS العليا المحفوظة تخلط بين بروتوكولات مختلفة</translation>
     </message>
     <message>
         <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers are invalid</source>
         <translation>مُعيد توجيه DNS غير مُشغَّل: خوادم DNS العليا المحفوظة غير صالحة</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder isn&apos;t started: this Windows version doesn&apos;t support DNS over HTTP/3 of the saved upstream DNS servers</source>
+        <translation>مُعيد توجيه DNS غير مُشغَّل: إصدار Windows هذا لا يدعم DNS over HTTP/3 لخوادم DNS العليا المحفوظة</translation>
     </message>
     <message>
         <source>The DNS Forwarder isn&apos;t started: can&apos;t listen on the port 53: %1</source>
@@ -960,12 +968,16 @@ Make sure that you have a fresh backup.</source>
         <translation>خادم غير صالح</translation>
     </message>
     <message>
+        <source>This Windows version doesn&apos;t support DNS over HTTP/3</source>
+        <translation>إصدار Windows هذا لا يدعم DNS over HTTP/3</translation>
+    </message>
+    <message>
         <source>%1 ms</source>
         <translation>%1 مللي ثانية</translation>
     </message>
     <message>
-        <source>Plain and DNS over HTTPS servers can&apos;t be mixed</source>
-        <translation>لا يمكن الجمع بين خوادم DNS العادية وخوادم DNS over HTTPS</translation>
+        <source>Servers of different protocols can&apos;t be mixed</source>
+        <translation>لا يمكن الجمع بين خوادم ذات بروتوكولات مختلفة</translation>
     </message>
 </context>
 <context>

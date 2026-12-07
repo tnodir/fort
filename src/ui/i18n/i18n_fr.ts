@@ -884,6 +884,10 @@ Assurez-vous que vous avez une nouvelle sauvegarde.</translation>
         <translation>Un serveur par ligne: des adresses, p. ex. &quot;1.1.1.1&quot;, ou des URL DNS over HTTPS avec l&apos;adresse du serveur, p. ex. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;</translation>
     </message>
     <message>
+        <source>A server per line, all of one protocol: addresses, e.g. &quot;1.1.1.1&quot;, DNS over HTTPS URLs with the server&apos;s address, e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;, or DNS over HTTP/3 ones, e.g. &quot;h3://dns.example/dns-query?ip=192.0.2.1&quot;</source>
+        <translation>Un serveur par ligne, tous du même protocole : des adresses, p. ex. &quot;1.1.1.1&quot;, des URL DNS over HTTPS avec l&apos;adresse du serveur, p. ex. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;, ou des URL DNS over HTTP/3, p. ex. &quot;h3://dns.example/dns-query?ip=192.0.2.1&quot;</translation>
+    </message>
+    <message>
         <source>Resolve the single-label names without a DNS suffix</source>
         <translation>Résoudre les noms à étiquette unique sans suffixe DNS</translation>
     </message>
@@ -912,12 +916,16 @@ Assurez-vous que vous avez une nouvelle sauvegarde.</translation>
         <translation>la règle de la table de stratégie de résolution de noms ne peut pas être ajoutée</translation>
     </message>
     <message>
-        <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers mix plain and DNS over HTTPS ones</source>
-        <translation>Le Redirecteur DNS n&apos;est pas démarré : les serveurs DNS en amont enregistrés mélangent des serveurs ordinaires et DNS over HTTPS</translation>
+        <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers mix protocols</source>
+        <translation>Le Redirecteur DNS n&apos;est pas démarré : les serveurs DNS en amont enregistrés mélangent des protocoles</translation>
     </message>
     <message>
         <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers are invalid</source>
         <translation>Le Redirecteur DNS n&apos;est pas démarré : les serveurs DNS en amont enregistrés sont invalides</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder isn&apos;t started: this Windows version doesn&apos;t support DNS over HTTP/3 of the saved upstream DNS servers</source>
+        <translation>Le Redirecteur DNS n&apos;est pas démarré : cette version de Windows ne prend pas en charge le DNS over HTTP/3 des serveurs DNS en amont enregistrés</translation>
     </message>
     <message>
         <source>The DNS Forwarder isn&apos;t started: can&apos;t listen on the port 53: %1</source>
@@ -960,12 +968,16 @@ Assurez-vous que vous avez une nouvelle sauvegarde.</translation>
         <translation>Serveur invalide</translation>
     </message>
     <message>
+        <source>This Windows version doesn&apos;t support DNS over HTTP/3</source>
+        <translation>Cette version de Windows ne prend pas en charge le DNS over HTTP/3</translation>
+    </message>
+    <message>
         <source>%1 ms</source>
         <translation>%1 ms</translation>
     </message>
     <message>
-        <source>Plain and DNS over HTTPS servers can&apos;t be mixed</source>
-        <translation>Les serveurs DNS simples et DNS over HTTPS ne peuvent pas être mélangés</translation>
+        <source>Servers of different protocols can&apos;t be mixed</source>
+        <translation>Les serveurs de protocoles différents ne peuvent pas être mélangés</translation>
     </message>
 </context>
 <context>

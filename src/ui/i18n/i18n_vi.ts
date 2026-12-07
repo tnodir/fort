@@ -884,6 +884,10 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
         <translation>Mỗi dòng một máy chủ: địa chỉ, ví dụ &quot;1.1.1.1&quot;, hoặc URL DNS over HTTPS kèm địa chỉ máy chủ, ví dụ &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;</translation>
     </message>
     <message>
+        <source>A server per line, all of one protocol: addresses, e.g. &quot;1.1.1.1&quot;, DNS over HTTPS URLs with the server&apos;s address, e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;, or DNS over HTTP/3 ones, e.g. &quot;h3://dns.example/dns-query?ip=192.0.2.1&quot;</source>
+        <translation>Mỗi dòng một máy chủ, tất cả cùng một giao thức: địa chỉ, ví dụ &quot;1.1.1.1&quot;, URL DNS over HTTPS kèm địa chỉ máy chủ, ví dụ &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;, hoặc URL DNS over HTTP/3, ví dụ &quot;h3://dns.example/dns-query?ip=192.0.2.1&quot;</translation>
+    </message>
+    <message>
         <source>Resolve the single-label names without a DNS suffix</source>
         <translation>Phân giải các tên đơn nhãn không có hậu tố DNS</translation>
     </message>
@@ -912,12 +916,16 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
         <translation>không thể thêm quy tắc của bảng chính sách phân giải tên</translation>
     </message>
     <message>
-        <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers mix plain and DNS over HTTPS ones</source>
-        <translation>Bộ chuyển tiếp DNS chưa được khởi động: các máy chủ DNS thượng nguồn đã lưu trộn lẫn máy chủ thường và máy chủ DNS over HTTPS</translation>
+        <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers mix protocols</source>
+        <translation>Bộ chuyển tiếp DNS chưa được khởi động: các máy chủ DNS thượng nguồn đã lưu trộn lẫn các giao thức</translation>
     </message>
     <message>
         <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers are invalid</source>
         <translation>Bộ chuyển tiếp DNS chưa được khởi động: các máy chủ DNS thượng nguồn đã lưu không hợp lệ</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder isn&apos;t started: this Windows version doesn&apos;t support DNS over HTTP/3 of the saved upstream DNS servers</source>
+        <translation>Bộ chuyển tiếp DNS chưa được khởi động: phiên bản Windows này không hỗ trợ DNS over HTTP/3 của các máy chủ DNS thượng nguồn đã lưu</translation>
     </message>
     <message>
         <source>The DNS Forwarder isn&apos;t started: can&apos;t listen on the port 53: %1</source>
@@ -960,12 +968,16 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
         <translation>Máy chủ không hợp lệ</translation>
     </message>
     <message>
+        <source>This Windows version doesn&apos;t support DNS over HTTP/3</source>
+        <translation>Phiên bản Windows này không hỗ trợ DNS over HTTP/3</translation>
+    </message>
+    <message>
         <source>%1 ms</source>
         <translation>%1 ms</translation>
     </message>
     <message>
-        <source>Plain and DNS over HTTPS servers can&apos;t be mixed</source>
-        <translation>Không thể trộn máy chủ DNS thường và DNS over HTTPS</translation>
+        <source>Servers of different protocols can&apos;t be mixed</source>
+        <translation>Không thể trộn máy chủ của các giao thức khác nhau</translation>
     </message>
 </context>
 <context>
