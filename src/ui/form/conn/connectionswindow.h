@@ -28,7 +28,7 @@ public:
     WindowCode windowCode() const override { return WindowConnections; }
     QString windowIconPath() const override { return ":/icons/connect.png"; }
     QString helpSection() const override { return "connections"; }
-    /* The window's ini group: its state and List Options */
+    /* The window's ini group: its state and Auto scroll */
     QString iniGroup() const override;
 
     ConnectionsController *ctrl() const { return m_ctrl; }
@@ -89,7 +89,6 @@ private:
             QAction *action, const std::function<void(const ConnRow &connRow)> &func);
     void setupEditSearch();
     void setupFilter();
-    void setupListOptions();
     void setupAutoScroll();
     void setupLogConnIcons();
     void setupTableConnList();
@@ -104,7 +103,7 @@ private:
     void saveTopRow();
     void restoreTopRow();
 
-    void restoreIniListOptions();
+    void restoreIniAutoScroll();
     void updateAutoScroll();
     void setupAutoScrollConnections();
     void setupKeepScrollConnections();
@@ -136,7 +135,6 @@ private:
     QToolButton *m_btClearAll = nullptr;
     QLineEdit *m_editSearch = nullptr;
     ConnFilterArea *m_filterArea = nullptr;
-    QPushButton *m_btListOptions = nullptr;
     QCheckBox *m_cbAutoScroll = nullptr;
     QWidget *m_logConnIcons = nullptr;
     QToolButton *m_btLogAllowedConn = nullptr;

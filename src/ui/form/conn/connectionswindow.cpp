@@ -107,7 +107,7 @@ void ConnectionsWindow::restoreWindowState()
 void ConnectionsWindow::initialize()
 {
     // By the variant's ini group
-    restoreIniListOptions();
+    restoreIniAutoScroll();
 
     connListModel()->initialize();
 
@@ -230,7 +230,6 @@ void ConnectionsWindow::retranslateUi()
     m_editSearch->setPlaceholderText(tr("Search") + " /");
     m_filterArea->retranslateUi();
 
-    m_btListOptions->setToolTip(tr("List Options"));
     m_cbAutoScroll->setText(tr("Auto scroll"));
 
     updateLogConnIcons();
@@ -340,8 +339,8 @@ QLayout *ConnectionsWindow::setupHeader()
     // Filter
     setupFilter();
 
-    // List Options
-    setupListOptions();
+    // Auto Scroll
+    setupAutoScroll();
 
     // Collected Connections
     setupLogConnIcons();
@@ -363,7 +362,7 @@ QLayout *ConnectionsWindow::setupHeader()
     layout->addWidget(m_editSearch);
     layout->addWidget(m_filterArea);
     layout->addStretch();
-    layout->addWidget(m_btListOptions);
+    layout->addWidget(m_cbAutoScroll);
     layout->addWidget(m_logConnIcons);
     layout->addWidget(m_headerButtons);
 
@@ -436,20 +435,6 @@ void ConnectionsWindow::setupFilter()
             [&] { connListModel()->setConnFilter(m_filterArea->filter()); });
 }
 
-void ConnectionsWindow::setupListOptions()
-{
-    setupAutoScroll();
-
-    // Menu
-    auto layout = ControlUtil::createVLayoutByWidgets({ m_cbAutoScroll });
-
-    auto menu = ControlUtil::createMenuByLayout(layout, this);
-
-    m_btListOptions = ControlUtil::createButton(":/icons/table_gear.png");
-    m_btListOptions->setObjectName("btListOptions");
-    m_btListOptions->setMenu(menu);
-}
-
 void ConnectionsWindow::setupAutoScroll()
 {
     m_cbAutoScroll = ControlUtil::createCheckBox(/*checked=*/false, [&](bool checked) {
@@ -473,7 +458,7 @@ void ConnectionsWindow::setupLogConnIcons()
 
     m_iconLogAlertedConn = ControlUtil::createIconLabel(":/icons/error.png", iconSize);
 
-    // The separator from the List Options is hidden with the icons
+    // The separator from the Auto scroll is hidden with the icons
     auto layout = ControlUtil::createHLayoutByWidgets(
             { ControlUtil::createVSeparator(), m_btLogAllowedConn, m_btLogBlockedConn,
                     m_iconLogAlertedConn },
@@ -637,7 +622,7 @@ void ConnectionsWindow::restoreTopRow()
     m_connListView->setScrollOffset(m_topRowIndex.row(), m_topRowOffset);
 }
 
-void ConnectionsWindow::restoreIniListOptions()
+void ConnectionsWindow::restoreIniAutoScroll()
 {
     {
         const QSignalBlocker autoScrollBlocker(m_cbAutoScroll);
