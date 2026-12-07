@@ -61,6 +61,7 @@ int ZoneSourceWrapper::idByCode(const QString &code)
     static const QHash<QString, int> map = {
         { "text", SourceText },
         { "file", SourceFile },
+        { "json_file", SourceJsonFile },
         { "host_text", SourceHostsText },
         { "host_file", SourceHostsFile },
         { "domain_file", SourceDomainsFile },
@@ -69,6 +70,8 @@ int ZoneSourceWrapper::idByCode(const QString &code)
         { "firehol_level1", SourceFireHol_Level1 },
         { "tasix", SourceTasix },
         { "netapi_attackers", SourceNetApiAttackers },
+        { "github_meta", SourceGitHubMeta },
+        { "aws_ip_ranges", SourceAwsIpRanges },
         { "oisd_big", SourceOisdBig },
         { "stevenblack_hosts", SourceStevenBlackHosts },
     };

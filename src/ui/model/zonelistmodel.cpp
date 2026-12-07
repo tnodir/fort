@@ -300,6 +300,7 @@ QString ZoneListModel::zoneSourceTitleById(const int sourceId)
     static const char *const sourceTitles[] = {
         QT_TR_NOOP("Addresses from Inline Text"),
         QT_TR_NOOP("Addresses from Local File"),
+        QT_TR_NOOP("Addresses from Local JSON File"),
         QT_TR_NOOP("Hosts from Inline Text"),
         QT_TR_NOOP("Hosts from Local File"),
         QT_TR_NOOP("Hosts with Subdomains from Local File"),
@@ -308,6 +309,8 @@ QString ZoneListModel::zoneSourceTitleById(const int sourceId)
         QT_TR_NOOP("FireHOL Level-1"),
         QT_TR_NOOP("TAS-IX Addresses"),
         QT_TR_NOOP("NetAPI Honeypot Attackers"),
+        QT_TR_NOOP("GitHub Meta"),
+        QT_TR_NOOP("AWS IP Ranges"),
         QT_TR_NOOP("OISD Big"),
         QT_TR_NOOP("StevenBlack Hosts"),
     };

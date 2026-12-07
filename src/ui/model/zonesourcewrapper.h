@@ -9,6 +9,7 @@ public:
     enum SourceId {
         SourceText = 0,
         SourceFile,
+        SourceJsonFile,
         SourceHostsText,
         SourceHostsFile,
         SourceDomainsFile,
@@ -17,6 +18,8 @@ public:
         SourceFireHol_Level1,
         SourceTasix,
         SourceNetApiAttackers,
+        SourceGitHubMeta,
+        SourceAwsIpRanges,
         SourceOisdBig,
         SourceStevenBlackHosts,
     };
