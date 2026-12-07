@@ -24,7 +24,7 @@ void ConfData::writeConf(const WriteConfArgs &wca, AppParseOptions &opt)
 
     drvConfIo->periods.active_mask = wca.state.activePeriodsMask;
 
-    quint32 addrGroupsOff;
+    quint32 addrGroupsOff, dnsHttp3AddrsOff;
     quint32 wildAppsOff, prefixAppsOff, exeAppsOff;
 
     m_data = drvConf->data;
@@ -33,6 +33,9 @@ void ConfData::writeConf(const WriteConfArgs &wca, AppParseOptions &opt)
     addrGroupsOff = dataOffset();
     writeLongs(wca.ad.addressGroupOffsets);
     writeAddressRanges(wca.ad.addressRanges);
+
+    dnsHttp3AddrsOff = dataOffset();
+    writeAddressList(wca.dnsHttp3Range);
 
     wildAppsOff = dataOffset();
     writeApps(opt.wildAppsMap);
@@ -52,6 +55,7 @@ void ConfData::writeConf(const WriteConfArgs &wca, AppParseOptions &opt)
     drvConf->exe_apps_n = quint16(opt.exeAppsMap.size());
 
     drvConf->addr_groups_off = addrGroupsOff;
+    drvConf->dns_http3_addrs_off = dnsHttp3AddrsOff;
 
     drvConf->wild_apps_off = wildAppsOff;
     drvConf->prefix_apps_off = prefixAppsOff;

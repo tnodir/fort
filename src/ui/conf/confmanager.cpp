@@ -7,6 +7,7 @@
 #include <sqlite/sqlitedb.h>
 #include <sqlite/sqlitestmt.h>
 
+#include <dns/dnsmanager.h>
 #include <driver/drivermanager.h>
 #include <fortglobal.h>
 #include <fortsettings.h>
@@ -628,9 +629,12 @@ bool ConfManager::simulateConn(FilterSimConn &simConn)
 
 ConfDriverState ConfManager::driverConfState() const
 {
+    const DnsManager *dnsManager = Fort::dnsManager();
+
     return {
         .isService = settings()->isService(),
         .activePeriodsMask = confTimePeriodManager()->activePeriodsMask(),
+        .dnsHttp3Ips = dnsManager ? dnsManager->http3ServerIps() : QStringList(),
     };
 }
 

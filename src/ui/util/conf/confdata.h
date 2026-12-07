@@ -3,6 +3,7 @@
 
 #include <QByteArray>
 #include <QObject>
+#include <QStringList>
 
 #include <util/service/serviceinfo.h>
 
@@ -35,12 +36,15 @@ struct ConfDriverState
     bool isService = false; // the driver's client is the Service
 
     quint64 activePeriodsMask = 0;
+
+    QStringList dnsHttp3Ips; // the DNS Forwarder's HTTP/3 servers: their QUIC is the System's
 };
 
 struct WriteConfArgs
 {
     const FirewallConf &conf;
     const ConfDriverState &state;
+    const IpRange &dnsHttp3Range;
 
     ParseAddressGroupsArgs ad;
 };

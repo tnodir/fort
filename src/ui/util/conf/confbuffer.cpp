@@ -137,9 +137,16 @@ void ConfBuffer::writeServices(const QVector<ServiceInfo> &services, int process
 bool ConfBuffer::writeConf(const FirewallConf &conf, const ConfAppsWalker *confAppsWalker,
         EnvManager *envManager, const ConfDriverState &state)
 {
+    IpRange dnsHttp3Range;
+    if (!dnsHttp3Range.fromText(state.dnsHttp3Ips.join('\n'))) {
+        setErrorMessage("DNS HTTP/3 servers: " + dnsHttp3Range.errorLineAndMessageDetails());
+        return false;
+    }
+
     WriteConfArgs wca = {
         .conf = conf,
         .state = state,
+        .dnsHttp3Range = dnsHttp3Range,
         .ad = { .addressRanges = addrranges_arr_t(conf.addressGroups().size()) },
     };
 
@@ -164,7 +171,7 @@ bool ConfBuffer::writeConf(const FirewallConf &conf, const ConfAppsWalker *confA
 
     // Resize the buffer
     const int confIoSize = int(FORT_CONF_IO_CONF_OFF + FORT_CONF_DATA_OFF + addressGroupsSize
-            + FORT_CONF_STR_DATA_SIZE(opt.wildAppsSize)
+            + dnsHttp3Range.sizeToWrite() + FORT_CONF_STR_DATA_SIZE(opt.wildAppsSize)
             + FORT_CONF_STR_HEADER_SIZE(opt.prefixAppsMap.size())
             + FORT_CONF_STR_DATA_SIZE(opt.prefixAppsSize)
             + FORT_CONF_STR_DATA_SIZE(opt.exeAppsSize));

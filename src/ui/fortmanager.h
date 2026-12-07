@@ -74,6 +74,7 @@ private:
     void setupConfGroupManager();
     void setupConfSpeedLimitManager();
     void setupConfZoneManager();
+    void setupDnsManager();
     void setupQuotaManager();
     void setupStatManager();
     void setupTaskManager();

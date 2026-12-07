@@ -238,6 +238,7 @@ void FortManager::initialize()
     setupConfGroupManager();
     setupConfSpeedLimitManager();
     setupConfZoneManager();
+    setupDnsManager();
     setupQuotaManager();
     setupStatManager();
     setupTaskManager();
@@ -671,6 +672,15 @@ void FortManager::setupConfZoneManager()
         confRuleManager()->updateDriverRules();
         updateDriverZones(taskManager()->taskInfoZoneDownloader()->loadZonesData());
     });
+}
+
+void FortManager::setupDnsManager()
+{
+    auto dnsManager = Fort::dnsManager();
+    if (!dnsManager)
+        return;
+
+    connect(dnsManager, &DnsManager::http3ServerIpsChanged, this, [&] { updateDriverConf(); });
 }
 
 void FortManager::setupQuotaManager()
