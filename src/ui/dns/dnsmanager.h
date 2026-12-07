@@ -75,6 +75,9 @@ public:
     // Of the forwarder by the options, set by the service
     const DnsForwarderStatus &status() const { return m_status; }
 
+    // Of the started forwarder's and the tests' HTTP/3 servers: their QUIC is sent by the System
+    const QStringList &http3ServerIps() const { return m_http3ServerIps; }
+
     // The rule of a crashed service is removed by the uninstall
     static bool removeNrptRule();
 
@@ -94,6 +97,7 @@ public:
 
 signals:
     void statusChanged();
+    void http3ServerIpsChanged();
 
 protected:
     void setStatus(const DnsForwarderStatus &status);
@@ -116,6 +120,8 @@ private:
     void closeForwarder();
 
     void updateUnqualifiedQuery(bool allowed);
+
+    void updateHttp3ServerIps();
 
     void startNrptCheck();
     void recheckNrpt();
@@ -211,6 +217,7 @@ private:
     QString m_zonesError;
 
     QStringList m_servers;
+    QStringList m_http3ServerIps;
 
     QList<DnsServersTest *> m_serversTests;
 

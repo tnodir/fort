@@ -36,6 +36,9 @@ public:
     // Empty with a wrong server
     static QList<DnsHttpsServer> parseServers(const QStringList &servers);
 
+    // The addresses of the valid HTTP/3 servers
+    static QStringList http3Addresses(const QStringList &servers);
+
 private:
     QUrl m_url;
     QString m_verifyName;

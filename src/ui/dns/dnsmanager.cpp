@@ -6,6 +6,7 @@
 
 #include <ares.h>
 
+#include <dns/dnshttpsserver.h>
 #include <dns/dnsutil.h>
 
 #include <conf/confmanager.h>
@@ -123,7 +124,12 @@ DnsServersTest *DnsManager::createServersTest(const QStringList &servers, QObjec
     // Its queries sent to the listener are a loop
     m_serversTests.append(test);
 
-    connect(test, &QObject::destroyed, this, [=, this] { m_serversTests.removeOne(test); });
+    connect(test, &QObject::destroyed, this, [=, this] {
+        m_serversTests.removeOne(test);
+        updateHttp3ServerIps();
+    });
+
+    updateHttp3ServerIps();
 
     recheckNrpt();
 
@@ -223,6 +229,8 @@ void DnsManager::start(const QStringList &servers)
 
     setStatus(openForwarder(servers));
 
+    updateHttp3ServerIps();
+
     startNrptCheck();
 }
 
@@ -234,6 +242,8 @@ void DnsManager::stop()
     closeForwarder();
 
     setStatus({});
+
+    updateHttp3ServerIps();
 }
 
 DnsForwarderStatus DnsManager::openForwarder(const QStringList &servers)
@@ -295,6 +305,25 @@ void DnsManager::updateUnqualifiedQuery(bool allowed)
     if (!setUnqualifiedQueryValue(allowed)) {
         qCWarning(LC) << "AllowUnqualifiedQuery error:" << allowed;
     }
+}
+
+void DnsManager::updateHttp3ServerIps()
+{
+    QStringList ips = isStarted() ? DnsHttpsServer::http3Addresses(m_servers) : QStringList();
+
+    for (const DnsServersTest *test : std::as_const(m_serversTests)) {
+        ips += DnsHttpsServer::http3Addresses(test->servers());
+    }
+
+    ips.sort();
+    ips.removeDuplicates();
+
+    if (m_http3ServerIps == ips)
+        return;
+
+    m_http3ServerIps = ips;
+
+    emit http3ServerIpsChanged();
 }
 
 // Its query would wait in the paused listener. Only the forwarder's first check is retried: the

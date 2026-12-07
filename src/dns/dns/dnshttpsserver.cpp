@@ -86,3 +86,18 @@ QList<DnsHttpsServer> DnsHttpsServer::parseServers(const QStringList &servers)
 
     return list;
 }
+
+QStringList DnsHttpsServer::http3Addresses(const QStringList &servers)
+{
+    QStringList list;
+
+    for (const QString &text : servers) {
+        DnsHttpsServer server;
+        if (serverProtocol(text) != ProtocolHttp3 || !server.parse(text))
+            continue;
+
+        list.append(server.url().host());
+    }
+
+    return list;
+}
