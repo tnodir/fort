@@ -36,6 +36,8 @@ inline constexpr const char *statusNames[] = {
     "unsupported-servers",
 };
 
+static_assert(std::size(statusNames) == DnsForwarderStatus::StatusCount);
+
 bool reportStatus(ProcessCommandResult &r)
 {
     auto dnsManager = Fort::dnsManager();

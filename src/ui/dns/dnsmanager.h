@@ -23,7 +23,7 @@
 
 struct DnsForwarderStatus
 {
-    // The exit codes of the "dns report" command: a new value goes last
+    // The exit codes of the "dns report" command: a new value goes before StatusCount
     enum Status : qint8 {
         StatusOff = 0,
         StatusStarted,
@@ -38,6 +38,7 @@ struct DnsForwarderStatus
         StatusBlockZonesError, // started, but no name is resolved: a Block Zone isn't loaded
         StatusBlockZonesNotUpdated, // started, but a Block Zone isn't updated: its names resolved
         StatusUnsupportedServers, // not started: the system doesn't support the servers' protocol
+        StatusCount
     };
 
     bool isError() const { return status >= StatusNrptError; }
