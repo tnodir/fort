@@ -740,10 +740,6 @@ Make sure that you have a fresh backup.</source>
         <translation>検索</translation>
     </message>
     <message>
-        <source>List Options</source>
-        <translation>リストのオプション</translation>
-    </message>
-    <message>
         <source>Auto scroll</source>
         <translation>自動スクロール</translation>
     </message>
@@ -760,6 +756,10 @@ Make sure that you have a fresh backup.</source>
         <translation>この行までの接続を削除しますか?</translation>
     </message>
     <message>
+        <source>Shown: %1</source>
+        <translation>表示 : %1</translation>
+    </message>
+    <message>
         <source>Are you sure to remove all connections?</source>
         <translation>すべての接続を削除しますか?</translation>
     </message>
@@ -774,6 +774,10 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Copy as Filter</source>
         <translation>フィルターとしてコピー</translation>
+    </message>
+    <message>
+        <source>Shown connections</source>
+        <translation>表示中の接続</translation>
     </message>
     <message>
         <source>Stretch last column</source>
@@ -5039,8 +5043,8 @@ Packet loss: %2</source>
         <translation>カスタム URL</translation>
     </message>
     <message>
-        <source>Use own URL and Form Data instead of the Source&apos;s ones</source>
-        <translation>ソースの URL とフォーム データではなく、独自のものを使用</translation>
+        <source>Use own URL, Form Data and JSON Filter instead of the Source&apos;s ones</source>
+        <translation>ソースの URL、フォーム データ、JSON フィルターではなく、独自のものを使用</translation>
     </message>
     <message>
         <source>URL:</source>
@@ -5055,6 +5059,16 @@ Packet loss: %2</source>
         <translation>ダウンロード要求と共に送信されるデータ</translation>
     </message>
     <message>
+        <source>JSON Filter:</source>
+        <translation>JSON フィルター :</translation>
+    </message>
+    <message>
+        <source>Comma-separated paths of the strings to select, e.g.: prefixes[service=EC2].ip_prefix
+Empty or *: all strings</source>
+        <translation>選択する文字列のパス (カンマ区切り)。例: prefixes[service=EC2].ip_prefix
+空または *: すべての文字列</translation>
+    </message>
+    <message>
         <source>OK</source>
         <translation>OK</translation>
     </message>
@@ -5065,6 +5079,10 @@ Packet loss: %2</source>
     <message>
         <source>Edit Zone</source>
         <translation>ゾーンの編集</translation>
+    </message>
+    <message>
+        <source>Bad JSON Filter</source>
+        <translation>不正な JSON フィルター</translation>
     </message>
     <message>
         <source>Name:</source>
@@ -5102,6 +5120,10 @@ Packet loss: %2</source>
         <translation>ローカルファイルからのアドレス</translation>
     </message>
     <message>
+        <source>Addresses from Local JSON File</source>
+        <translation>ローカル JSON ファイルからのアドレス</translation>
+    </message>
+    <message>
         <source>Hosts from Inline Text</source>
         <translation>インラインテキストからのホスト</translation>
     </message>
@@ -5132,6 +5154,14 @@ Packet loss: %2</source>
     <message>
         <source>NetAPI Honeypot Attackers</source>
         <translation>NetAPI ハニーポットの攻撃者</translation>
+    </message>
+    <message>
+        <source>GitHub Meta</source>
+        <translation>GitHub Meta</translation>
+    </message>
+    <message>
+        <source>AWS IP Ranges</source>
+        <translation>AWS IP Ranges</translation>
     </message>
     <message>
         <source>OISD Big</source>

@@ -740,10 +740,6 @@ Assurez-vous que vous avez une nouvelle sauvegarde.</translation>
         <translation>Rechercher</translation>
     </message>
     <message>
-        <source>List Options</source>
-        <translation>Options de la liste</translation>
-    </message>
-    <message>
         <source>Auto scroll</source>
         <translation>Défilement auto</translation>
     </message>
@@ -760,6 +756,10 @@ Assurez-vous que vous avez une nouvelle sauvegarde.</translation>
         <translation>Voulez-vous vraiment retirer les connexions jusqu&apos;à cette ligne ?</translation>
     </message>
     <message>
+        <source>Shown: %1</source>
+        <translation>Affichées : %1</translation>
+    </message>
+    <message>
         <source>Are you sure to remove all connections?</source>
         <translation>Voulez-vous vraiment retirer toutes les connexions ?</translation>
     </message>
@@ -774,6 +774,10 @@ Assurez-vous que vous avez une nouvelle sauvegarde.</translation>
     <message>
         <source>Copy as Filter</source>
         <translation>Copier comme filtre</translation>
+    </message>
+    <message>
+        <source>Shown connections</source>
+        <translation>Connexions affichées</translation>
     </message>
     <message>
         <source>Stretch last column</source>
@@ -5039,8 +5043,8 @@ Perte de paquets : %2</translation>
         <translation>URL personnalisée</translation>
     </message>
     <message>
-        <source>Use own URL and Form Data instead of the Source&apos;s ones</source>
-        <translation>Utiliser sa propre URL et ses propres données de formulaire au lieu de ceux de la source</translation>
+        <source>Use own URL, Form Data and JSON Filter instead of the Source&apos;s ones</source>
+        <translation>Utiliser sa propre URL, ses propres données de formulaire et son propre filtre JSON au lieu de ceux de la source</translation>
     </message>
     <message>
         <source>URL:</source>
@@ -5055,6 +5059,16 @@ Perte de paquets : %2</translation>
         <translation>Les données envoyées avec la requête de téléchargement</translation>
     </message>
     <message>
+        <source>JSON Filter:</source>
+        <translation>Filtre JSON :</translation>
+    </message>
+    <message>
+        <source>Comma-separated paths of the strings to select, e.g.: prefixes[service=EC2].ip_prefix
+Empty or *: all strings</source>
+        <translation>Chemins des chaînes à sélectionner, séparés par des virgules, p. ex. : prefixes[service=EC2].ip_prefix
+Vide ou * : toutes les chaînes</translation>
+    </message>
+    <message>
         <source>OK</source>
         <translation>OK</translation>
     </message>
@@ -5065,6 +5079,10 @@ Perte de paquets : %2</translation>
     <message>
         <source>Edit Zone</source>
         <translation>Éditer Zones</translation>
+    </message>
+    <message>
+        <source>Bad JSON Filter</source>
+        <translation>Mauvais filtre JSON</translation>
     </message>
     <message>
         <source>Name:</source>
@@ -5102,6 +5120,10 @@ Perte de paquets : %2</translation>
         <translation>Adresses depuis un fichier local</translation>
     </message>
     <message>
+        <source>Addresses from Local JSON File</source>
+        <translation>Adresses depuis un fichier JSON local</translation>
+    </message>
+    <message>
         <source>Hosts from Inline Text</source>
         <translation>Hôtes depuis le texte en ligne</translation>
     </message>
@@ -5132,6 +5154,14 @@ Perte de paquets : %2</translation>
     <message>
         <source>NetAPI Honeypot Attackers</source>
         <translation>Attaquants des honeypots NetAPI</translation>
+    </message>
+    <message>
+        <source>GitHub Meta</source>
+        <translation>GitHub Meta</translation>
+    </message>
+    <message>
+        <source>AWS IP Ranges</source>
+        <translation>AWS IP Ranges</translation>
     </message>
     <message>
         <source>OISD Big</source>

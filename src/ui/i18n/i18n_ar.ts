@@ -740,10 +740,6 @@ Make sure that you have a fresh backup.</source>
         <translation>البحث</translation>
     </message>
     <message>
-        <source>List Options</source>
-        <translation>خيارات القائمة</translation>
-    </message>
-    <message>
         <source>Auto scroll</source>
         <translation>تمرير تلقائي</translation>
     </message>
@@ -760,6 +756,10 @@ Make sure that you have a fresh backup.</source>
         <translation>هل تريد حذف عمليات الاتصال حتى هذا الصف؟</translation>
     </message>
     <message>
+        <source>Shown: %1</source>
+        <translation>المعروضة: %1</translation>
+    </message>
+    <message>
         <source>Are you sure to remove all connections?</source>
         <translation>هل تريد حذف جميع عمليات الاتصال؟</translation>
     </message>
@@ -774,6 +774,10 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Copy as Filter</source>
         <translation>نسخ كمرشّح</translation>
+    </message>
+    <message>
+        <source>Shown connections</source>
+        <translation>الاتصالات المعروضة</translation>
     </message>
     <message>
         <source>Stretch last column</source>
@@ -5039,8 +5043,8 @@ Packet loss: %2</source>
         <translation>رابط مخصص</translation>
     </message>
     <message>
-        <source>Use own URL and Form Data instead of the Source&apos;s ones</source>
-        <translation>استخدام عنوان URL وبيانات النموذج الخاصة بدلاً من الخاصة بالمصدر</translation>
+        <source>Use own URL, Form Data and JSON Filter instead of the Source&apos;s ones</source>
+        <translation>استخدام عنوان URL وبيانات النموذج ومرشّح JSON الخاصة بدلاً من الخاصة بالمصدر</translation>
     </message>
     <message>
         <source>URL:</source>
@@ -5055,6 +5059,16 @@ Packet loss: %2</source>
         <translation>البيانات المرسلة مع طلب التنزيل</translation>
     </message>
     <message>
+        <source>JSON Filter:</source>
+        <translation>مرشّح JSON:</translation>
+    </message>
+    <message>
+        <source>Comma-separated paths of the strings to select, e.g.: prefixes[service=EC2].ip_prefix
+Empty or *: all strings</source>
+        <translation>مسارات السلاسل المراد اختيارها مفصولة بفواصل، مثال: prefixes[service=EC2].ip_prefix
+فارغ أو *: كل السلاسل</translation>
+    </message>
+    <message>
         <source>OK</source>
         <translation>موافق</translation>
     </message>
@@ -5065,6 +5079,10 @@ Packet loss: %2</source>
     <message>
         <source>Edit Zone</source>
         <translation>تعديل المنطقة</translation>
+    </message>
+    <message>
+        <source>Bad JSON Filter</source>
+        <translation>مرشّح JSON غير صحيح</translation>
     </message>
     <message>
         <source>Name:</source>
@@ -5102,6 +5120,10 @@ Packet loss: %2</source>
         <translation>عناوين من الملف</translation>
     </message>
     <message>
+        <source>Addresses from Local JSON File</source>
+        <translation>عناوين من ملف JSON محلي</translation>
+    </message>
+    <message>
         <source>Hosts from Inline Text</source>
         <translation>مضيفون من النص</translation>
     </message>
@@ -5132,6 +5154,14 @@ Packet loss: %2</source>
     <message>
         <source>NetAPI Honeypot Attackers</source>
         <translation>NetAPI Honeypot Attackers</translation>
+    </message>
+    <message>
+        <source>GitHub Meta</source>
+        <translation>GitHub Meta</translation>
+    </message>
+    <message>
+        <source>AWS IP Ranges</source>
+        <translation>AWS IP Ranges</translation>
     </message>
     <message>
         <source>OISD Big</source>

@@ -740,10 +740,6 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
         <translation>Căutare</translation>
     </message>
     <message>
-        <source>List Options</source>
-        <translation>Opțiuni listă</translation>
-    </message>
-    <message>
         <source>Auto scroll</source>
         <translation>Derulare automată</translation>
     </message>
@@ -760,6 +756,10 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
         <translation>Sigur doriți să eliminați conexiunile până la acest rând?</translation>
     </message>
     <message>
+        <source>Shown: %1</source>
+        <translation>Afișate: %1</translation>
+    </message>
+    <message>
         <source>Are you sure to remove all connections?</source>
         <translation>Sigur doriți să eliminați toate conexiunile?</translation>
     </message>
@@ -774,6 +774,10 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
     <message>
         <source>Copy as Filter</source>
         <translation>Copiază ca filtru</translation>
+    </message>
+    <message>
+        <source>Shown connections</source>
+        <translation>Conexiuni afișate</translation>
     </message>
     <message>
         <source>Stretch last column</source>
@@ -5039,8 +5043,8 @@ Pierdere de pachete: %2</translation>
         <translation>URL personalizat</translation>
     </message>
     <message>
-        <source>Use own URL and Form Data instead of the Source&apos;s ones</source>
-        <translation>Folosește URL-ul și datele de formular proprii în loc de cele ale sursei</translation>
+        <source>Use own URL, Form Data and JSON Filter instead of the Source&apos;s ones</source>
+        <translation>Folosește URL-ul, datele de formular și filtrul JSON proprii în loc de cele ale sursei</translation>
     </message>
     <message>
         <source>URL:</source>
@@ -5055,6 +5059,16 @@ Pierdere de pachete: %2</translation>
         <translation>Datele trimise cu cererea de descărcare</translation>
     </message>
     <message>
+        <source>JSON Filter:</source>
+        <translation>Filtru JSON:</translation>
+    </message>
+    <message>
+        <source>Comma-separated paths of the strings to select, e.g.: prefixes[service=EC2].ip_prefix
+Empty or *: all strings</source>
+        <translation>Căile șirurilor de selectat, separate prin virgulă, de ex.: prefixes[service=EC2].ip_prefix
+Gol sau *: toate șirurile</translation>
+    </message>
+    <message>
         <source>OK</source>
         <translation>OK</translation>
     </message>
@@ -5065,6 +5079,10 @@ Pierdere de pachete: %2</translation>
     <message>
         <source>Edit Zone</source>
         <translation>Editează zona</translation>
+    </message>
+    <message>
+        <source>Bad JSON Filter</source>
+        <translation>Filtru JSON greșit</translation>
     </message>
     <message>
         <source>Name:</source>
@@ -5102,6 +5120,10 @@ Pierdere de pachete: %2</translation>
         <translation>Adrese din fișier local</translation>
     </message>
     <message>
+        <source>Addresses from Local JSON File</source>
+        <translation>Adrese din fișier JSON local</translation>
+    </message>
+    <message>
         <source>Hosts from Inline Text</source>
         <translation>Gazde din text în linie</translation>
     </message>
@@ -5132,6 +5154,14 @@ Pierdere de pachete: %2</translation>
     <message>
         <source>NetAPI Honeypot Attackers</source>
         <translation>Atacatorii honeypot-urilor NetAPI</translation>
+    </message>
+    <message>
+        <source>GitHub Meta</source>
+        <translation>GitHub Meta</translation>
+    </message>
+    <message>
+        <source>AWS IP Ranges</source>
+        <translation>AWS IP Ranges</translation>
     </message>
     <message>
         <source>OISD Big</source>

@@ -740,10 +740,6 @@ Yeni bir yedeğin olduğundan emin ol.</translation>
         <translation>Ara</translation>
     </message>
     <message>
-        <source>List Options</source>
-        <translation>Liste Ayarları</translation>
-    </message>
-    <message>
         <source>Auto scroll</source>
         <translation>Otomatik Kaydır </translation>
     </message>
@@ -760,6 +756,10 @@ Yeni bir yedeğin olduğundan emin ol.</translation>
         <translation>Bu satıra kadar olan bağlantıları kaldırmak istediğinden emin misin?</translation>
     </message>
     <message>
+        <source>Shown: %1</source>
+        <translation>Gösterilen: %1</translation>
+    </message>
+    <message>
         <source>Are you sure to remove all connections?</source>
         <translation>Tüm bağlantıları kaldırmak istediğinden emin misin?</translation>
     </message>
@@ -774,6 +774,10 @@ Yeni bir yedeğin olduğundan emin ol.</translation>
     <message>
         <source>Copy as Filter</source>
         <translation>Filtre Olarak Kopyala</translation>
+    </message>
+    <message>
+        <source>Shown connections</source>
+        <translation>Gösterilen Bağlantılar</translation>
     </message>
     <message>
         <source>Stretch last column</source>
@@ -5038,8 +5042,8 @@ Paket kaybı: %2</translation>
         <translation>Özel URL</translation>
     </message>
     <message>
-        <source>Use own URL and Form Data instead of the Source&apos;s ones</source>
-        <translation>Kaynağınkiler yerine kendi URL&apos;ni ve Form Verilerini kullan</translation>
+        <source>Use own URL, Form Data and JSON Filter instead of the Source&apos;s ones</source>
+        <translation>Kaynağınkiler yerine kendi URL&apos;ni, Form Verilerini ve JSON Filtresini kullan</translation>
     </message>
     <message>
         <source>URL:</source>
@@ -5054,6 +5058,16 @@ Paket kaybı: %2</translation>
         <translation>İndirme isteğiyle gönderilen veriler</translation>
     </message>
     <message>
+        <source>JSON Filter:</source>
+        <translation>JSON Filtresi:</translation>
+    </message>
+    <message>
+        <source>Comma-separated paths of the strings to select, e.g.: prefixes[service=EC2].ip_prefix
+Empty or *: all strings</source>
+        <translation>Seçilecek dizelerin virgülle ayrılmış yolları, ör.: prefixes[service=EC2].ip_prefix
+Boş veya *: tüm dizeler</translation>
+    </message>
+    <message>
         <source>OK</source>
         <translation>Tamam</translation>
     </message>
@@ -5064,6 +5078,10 @@ Paket kaybı: %2</translation>
     <message>
         <source>Edit Zone</source>
         <translation>Bölgeyi Düzenle</translation>
+    </message>
+    <message>
+        <source>Bad JSON Filter</source>
+        <translation>Geçersiz JSON Filtresi</translation>
     </message>
     <message>
         <source>Name:</source>
@@ -5101,6 +5119,10 @@ Paket kaybı: %2</translation>
         <translation>Yerel Dosyadaki Adresler</translation>
     </message>
     <message>
+        <source>Addresses from Local JSON File</source>
+        <translation>Yerel JSON Dosyasındaki Adresler</translation>
+    </message>
+    <message>
         <source>Hosts from Inline Text</source>
         <translation>Metin İçi Hostlar</translation>
     </message>
@@ -5131,6 +5153,14 @@ Paket kaybı: %2</translation>
     <message>
         <source>NetAPI Honeypot Attackers</source>
         <translation>NetAPI Honeypot Saldırganları</translation>
+    </message>
+    <message>
+        <source>GitHub Meta</source>
+        <translation>GitHub Meta</translation>
+    </message>
+    <message>
+        <source>AWS IP Ranges</source>
+        <translation>AWS IP Ranges</translation>
     </message>
     <message>
         <source>OISD Big</source>

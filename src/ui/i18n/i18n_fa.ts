@@ -740,10 +740,6 @@ Make sure that you have a fresh backup.</source>
         <translation>جستجو</translation>
     </message>
     <message>
-        <source>List Options</source>
-        <translation>گزینه‌های فهرست</translation>
-    </message>
-    <message>
         <source>Auto scroll</source>
         <translation>پیمایش خودکار</translation>
     </message>
@@ -760,6 +756,10 @@ Make sure that you have a fresh backup.</source>
         <translation>آیا از حذف اتصال‌ها تا این ردیف اطمینان دارید؟</translation>
     </message>
     <message>
+        <source>Shown: %1</source>
+        <translation>نمایش‌داده‌شده: %1</translation>
+    </message>
+    <message>
         <source>Are you sure to remove all connections?</source>
         <translation>آیا از حذف همه اتصال‌ها اطمینان دارید؟</translation>
     </message>
@@ -774,6 +774,10 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Copy as Filter</source>
         <translation>کپی به‌عنوان فیلتر</translation>
+    </message>
+    <message>
+        <source>Shown connections</source>
+        <translation>اتصال‌های نمایش‌داده‌شده</translation>
     </message>
     <message>
         <source>Stretch last column</source>
@@ -5039,8 +5043,8 @@ Packet loss: %2</source>
         <translation>URL سفارشی</translation>
     </message>
     <message>
-        <source>Use own URL and Form Data instead of the Source&apos;s ones</source>
-        <translation>استفاده از URL و داده‌های فرم خودتان به‌جای مقادیر منبع</translation>
+        <source>Use own URL, Form Data and JSON Filter instead of the Source&apos;s ones</source>
+        <translation>استفاده از URL، داده‌های فرم و فیلتر JSON خودتان به‌جای مقادیر منبع</translation>
     </message>
     <message>
         <source>URL:</source>
@@ -5055,6 +5059,16 @@ Packet loss: %2</source>
         <translation>داده‌هایی که همراه درخواست دانلود ارسال می‌شوند</translation>
     </message>
     <message>
+        <source>JSON Filter:</source>
+        <translation>فیلتر JSON:</translation>
+    </message>
+    <message>
+        <source>Comma-separated paths of the strings to select, e.g.: prefixes[service=EC2].ip_prefix
+Empty or *: all strings</source>
+        <translation>مسیرهای رشته‌های مورد انتخاب، جداشده با ویرگول، مثلاً: prefixes[service=EC2].ip_prefix
+خالی یا *: همه رشته‌ها</translation>
+    </message>
+    <message>
         <source>OK</source>
         <translation>تأیید</translation>
     </message>
@@ -5065,6 +5079,10 @@ Packet loss: %2</source>
     <message>
         <source>Edit Zone</source>
         <translation>ویرایش منطقه</translation>
+    </message>
+    <message>
+        <source>Bad JSON Filter</source>
+        <translation>فیلتر JSON نادرست</translation>
     </message>
     <message>
         <source>Name:</source>
@@ -5102,6 +5120,10 @@ Packet loss: %2</source>
         <translation>آدرس‌ها از فایل محلی</translation>
     </message>
     <message>
+        <source>Addresses from Local JSON File</source>
+        <translation>آدرس‌ها از فایل JSON محلی</translation>
+    </message>
+    <message>
         <source>Hosts from Inline Text</source>
         <translation>میزبان‌ها از متن درون‌خطی</translation>
     </message>
@@ -5132,6 +5154,14 @@ Packet loss: %2</source>
     <message>
         <source>NetAPI Honeypot Attackers</source>
         <translation>مهاجمان هانی‌پات NetAPI</translation>
+    </message>
+    <message>
+        <source>GitHub Meta</source>
+        <translation>GitHub Meta</translation>
+    </message>
+    <message>
+        <source>AWS IP Ranges</source>
+        <translation>AWS IP Ranges</translation>
     </message>
     <message>
         <source>OISD Big</source>

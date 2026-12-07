@@ -739,10 +739,6 @@ Certifique-se de que possui um backup recente.</translation>
         <translation>Buscar</translation>
     </message>
     <message>
-        <source>List Options</source>
-        <translation>Opções da lista</translation>
-    </message>
-    <message>
         <source>Auto scroll</source>
         <translation>Rolagem automática</translation>
     </message>
@@ -759,6 +755,10 @@ Certifique-se de que possui um backup recente.</translation>
         <translation>Tem certeza que deseja remover as conexões até esta linha?</translation>
     </message>
     <message>
+        <source>Shown: %1</source>
+        <translation>Exibidas: %1</translation>
+    </message>
+    <message>
         <source>Are you sure to remove all connections?</source>
         <translation>Você tem certeza que deseja remover todas as conexões?</translation>
     </message>
@@ -773,6 +773,10 @@ Certifique-se de que possui um backup recente.</translation>
     <message>
         <source>Copy as Filter</source>
         <translation>Copiar como filtro</translation>
+    </message>
+    <message>
+        <source>Shown connections</source>
+        <translation>Conexões Exibidas</translation>
     </message>
     <message>
         <source>Stretch last column</source>
@@ -5038,8 +5042,8 @@ Perda de pacotes: %2</translation>
         <translation>URL personalizada</translation>
     </message>
     <message>
-        <source>Use own URL and Form Data instead of the Source&apos;s ones</source>
-        <translation>Usar URL e dados de formulário próprios em vez dos da fonte</translation>
+        <source>Use own URL, Form Data and JSON Filter instead of the Source&apos;s ones</source>
+        <translation>Usar URL, dados de formulário e filtro JSON próprios em vez dos da fonte</translation>
     </message>
     <message>
         <source>URL:</source>
@@ -5054,6 +5058,16 @@ Perda de pacotes: %2</translation>
         <translation>Os dados enviados com a solicitação de download</translation>
     </message>
     <message>
+        <source>JSON Filter:</source>
+        <translation>Filtro JSON:</translation>
+    </message>
+    <message>
+        <source>Comma-separated paths of the strings to select, e.g.: prefixes[service=EC2].ip_prefix
+Empty or *: all strings</source>
+        <translation>Caminhos das strings a selecionar, separados por vírgulas, p. ex.: prefixes[service=EC2].ip_prefix
+Vazio ou *: todas as strings</translation>
+    </message>
+    <message>
         <source>OK</source>
         <translation>Ok</translation>
     </message>
@@ -5064,6 +5078,10 @@ Perda de pacotes: %2</translation>
     <message>
         <source>Edit Zone</source>
         <translation>Editar Zona</translation>
+    </message>
+    <message>
+        <source>Bad JSON Filter</source>
+        <translation>Filtro JSON impróprio</translation>
     </message>
     <message>
         <source>Name:</source>
@@ -5101,6 +5119,10 @@ Perda de pacotes: %2</translation>
         <translation>Endereços a partir de Arquivo Local</translation>
     </message>
     <message>
+        <source>Addresses from Local JSON File</source>
+        <translation>Endereços a partir de Arquivo JSON Local</translation>
+    </message>
+    <message>
         <source>Hosts from Inline Text</source>
         <translation>Hosts a partir de Texto em Linha</translation>
     </message>
@@ -5131,6 +5153,14 @@ Perda de pacotes: %2</translation>
     <message>
         <source>NetAPI Honeypot Attackers</source>
         <translation>Atacantes dos Honeypots NetAPI</translation>
+    </message>
+    <message>
+        <source>GitHub Meta</source>
+        <translation>GitHub Meta</translation>
+    </message>
+    <message>
+        <source>AWS IP Ranges</source>
+        <translation>AWS IP Ranges</translation>
     </message>
     <message>
         <source>OISD Big</source>

@@ -740,10 +740,6 @@ Upewnij się, że masz świeżą kopię zapasową.</translation>
         <translation>Szukaj</translation>
     </message>
     <message>
-        <source>List Options</source>
-        <translation>Opcje listy</translation>
-    </message>
-    <message>
         <source>Auto scroll</source>
         <translation>Auto przewijanie</translation>
     </message>
@@ -760,6 +756,10 @@ Upewnij się, że masz świeżą kopię zapasową.</translation>
         <translation>Czy na pewno chcesz usunąć połączenia do tego wiersza?</translation>
     </message>
     <message>
+        <source>Shown: %1</source>
+        <translation>Pokazano: %1</translation>
+    </message>
+    <message>
         <source>Are you sure to remove all connections?</source>
         <translation>Czy na pewno chcesz usunąć wszystkie połączenia?</translation>
     </message>
@@ -774,6 +774,10 @@ Upewnij się, że masz świeżą kopię zapasową.</translation>
     <message>
         <source>Copy as Filter</source>
         <translation>Kopiuj jako filtr</translation>
+    </message>
+    <message>
+        <source>Shown connections</source>
+        <translation>Pokazane połączenia</translation>
     </message>
     <message>
         <source>Stretch last column</source>
@@ -5039,8 +5043,8 @@ Utrata pakietów: %2</translation>
         <translation>Własny URL</translation>
     </message>
     <message>
-        <source>Use own URL and Form Data instead of the Source&apos;s ones</source>
-        <translation>Użyj własnego adresu URL i danych formularza zamiast tych ze źródła</translation>
+        <source>Use own URL, Form Data and JSON Filter instead of the Source&apos;s ones</source>
+        <translation>Użyj własnego adresu URL, danych formularza i filtra JSON zamiast tych ze źródła</translation>
     </message>
     <message>
         <source>URL:</source>
@@ -5055,6 +5059,16 @@ Utrata pakietów: %2</translation>
         <translation>Dane wysyłane z żądaniem pobierania</translation>
     </message>
     <message>
+        <source>JSON Filter:</source>
+        <translation>Filtr JSON:</translation>
+    </message>
+    <message>
+        <source>Comma-separated paths of the strings to select, e.g.: prefixes[service=EC2].ip_prefix
+Empty or *: all strings</source>
+        <translation>Ścieżki wybieranych ciągów oddzielone przecinkami, np.: prefixes[service=EC2].ip_prefix
+Puste lub *: wszystkie ciągi</translation>
+    </message>
+    <message>
         <source>OK</source>
         <translation>OK</translation>
     </message>
@@ -5065,6 +5079,10 @@ Utrata pakietów: %2</translation>
     <message>
         <source>Edit Zone</source>
         <translation>Edycja strefy</translation>
+    </message>
+    <message>
+        <source>Bad JSON Filter</source>
+        <translation>Błędny filtr JSON</translation>
     </message>
     <message>
         <source>Name:</source>
@@ -5102,6 +5120,10 @@ Utrata pakietów: %2</translation>
         <translation>Adresy z lokalnego pliku</translation>
     </message>
     <message>
+        <source>Addresses from Local JSON File</source>
+        <translation>Adresy z lokalnego pliku JSON</translation>
+    </message>
+    <message>
         <source>Hosts from Inline Text</source>
         <translation>Hosty z tekstu wbudowanego</translation>
     </message>
@@ -5132,6 +5154,14 @@ Utrata pakietów: %2</translation>
     <message>
         <source>NetAPI Honeypot Attackers</source>
         <translation>Atakujący honeypoty NetAPI</translation>
+    </message>
+    <message>
+        <source>GitHub Meta</source>
+        <translation>GitHub Meta</translation>
+    </message>
+    <message>
+        <source>AWS IP Ranges</source>
+        <translation>AWS IP Ranges</translation>
     </message>
     <message>
         <source>OISD Big</source>

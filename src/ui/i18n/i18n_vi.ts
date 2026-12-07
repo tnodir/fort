@@ -740,10 +740,6 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
         <translation>Tìm kiếm</translation>
     </message>
     <message>
-        <source>List Options</source>
-        <translation>Tùy chọn danh sách</translation>
-    </message>
-    <message>
         <source>Auto scroll</source>
         <translation>Tự động cuộn</translation>
     </message>
@@ -760,6 +756,10 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
         <translation>Bạn có chắc chắn muốn xóa các kết nối cho đến dòng này không?</translation>
     </message>
     <message>
+        <source>Shown: %1</source>
+        <translation>Đang hiển thị: %1</translation>
+    </message>
+    <message>
         <source>Are you sure to remove all connections?</source>
         <translation>Bạn có chắc chắn muốn xóa tất cả các kết nối không?</translation>
     </message>
@@ -774,6 +774,10 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
     <message>
         <source>Copy as Filter</source>
         <translation>Sao chép thành bộ lọc</translation>
+    </message>
+    <message>
+        <source>Shown connections</source>
+        <translation>Các kết nối đang hiển thị</translation>
     </message>
     <message>
         <source>Stretch last column</source>
@@ -5039,8 +5043,8 @@ Mất gói tin: %2</translation>
         <translation>URL tùy chỉnh</translation>
     </message>
     <message>
-        <source>Use own URL and Form Data instead of the Source&apos;s ones</source>
-        <translation>Dùng URL và dữ liệu biểu mẫu riêng thay cho của nguồn</translation>
+        <source>Use own URL, Form Data and JSON Filter instead of the Source&apos;s ones</source>
+        <translation>Dùng URL, dữ liệu biểu mẫu và bộ lọc JSON riêng thay cho của nguồn</translation>
     </message>
     <message>
         <source>URL:</source>
@@ -5055,6 +5059,16 @@ Mất gói tin: %2</translation>
         <translation>Dữ liệu được gửi cùng yêu cầu tải xuống</translation>
     </message>
     <message>
+        <source>JSON Filter:</source>
+        <translation>Bộ lọc JSON:</translation>
+    </message>
+    <message>
+        <source>Comma-separated paths of the strings to select, e.g.: prefixes[service=EC2].ip_prefix
+Empty or *: all strings</source>
+        <translation>Đường dẫn của các chuỗi cần chọn, phân tách bằng dấu phẩy, ví dụ: prefixes[service=EC2].ip_prefix
+Để trống hoặc *: tất cả các chuỗi</translation>
+    </message>
+    <message>
         <source>OK</source>
         <translation>OK</translation>
     </message>
@@ -5065,6 +5079,10 @@ Mất gói tin: %2</translation>
     <message>
         <source>Edit Zone</source>
         <translation>Chỉnh sửa vùng</translation>
+    </message>
+    <message>
+        <source>Bad JSON Filter</source>
+        <translation>Bộ lọc JSON sai</translation>
     </message>
     <message>
         <source>Name:</source>
@@ -5102,6 +5120,10 @@ Mất gói tin: %2</translation>
         <translation>Địa chỉ từ tệp cục bộ</translation>
     </message>
     <message>
+        <source>Addresses from Local JSON File</source>
+        <translation>Địa chỉ từ tệp JSON cục bộ</translation>
+    </message>
+    <message>
         <source>Hosts from Inline Text</source>
         <translation>Tên máy từ văn bản nội tuyến</translation>
     </message>
@@ -5132,6 +5154,14 @@ Mất gói tin: %2</translation>
     <message>
         <source>NetAPI Honeypot Attackers</source>
         <translation>Kẻ tấn công honeypot NetAPI</translation>
+    </message>
+    <message>
+        <source>GitHub Meta</source>
+        <translation>GitHub Meta</translation>
+    </message>
+    <message>
+        <source>AWS IP Ranges</source>
+        <translation>AWS IP Ranges</translation>
     </message>
     <message>
         <source>OISD Big</source>

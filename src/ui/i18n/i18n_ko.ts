@@ -740,10 +740,6 @@ Make sure that you have a fresh backup.</source>
         <translation>검색</translation>
     </message>
     <message>
-        <source>List Options</source>
-        <translation>목록 옵션</translation>
-    </message>
-    <message>
         <source>Auto scroll</source>
         <translation>자동 스크롤</translation>
     </message>
@@ -760,6 +756,10 @@ Make sure that you have a fresh backup.</source>
         <translation>이 행까지의 연결을 정말로 삭제하시겠습니까?</translation>
     </message>
     <message>
+        <source>Shown: %1</source>
+        <translation>표시됨: %1</translation>
+    </message>
+    <message>
         <source>Are you sure to remove all connections?</source>
         <translation>모든 연결을 정말로 삭제하시겠습니까?</translation>
     </message>
@@ -774,6 +774,10 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Copy as Filter</source>
         <translation>필터로 복사</translation>
+    </message>
+    <message>
+        <source>Shown connections</source>
+        <translation>표시된 연결</translation>
     </message>
     <message>
         <source>Stretch last column</source>
@@ -5039,8 +5043,8 @@ Packet loss: %2</source>
         <translation>URL 사용자 지정</translation>
     </message>
     <message>
-        <source>Use own URL and Form Data instead of the Source&apos;s ones</source>
-        <translation>소스의 URL 및 양식 데이터 대신 자체 URL 및 양식 데이터 사용</translation>
+        <source>Use own URL, Form Data and JSON Filter instead of the Source&apos;s ones</source>
+        <translation>소스의 URL, 양식 데이터 및 JSON 필터 대신 자체 URL, 양식 데이터 및 JSON 필터 사용</translation>
     </message>
     <message>
         <source>URL:</source>
@@ -5055,6 +5059,16 @@ Packet loss: %2</source>
         <translation>다운로드 요청과 함께 전송되는 데이터</translation>
     </message>
     <message>
+        <source>JSON Filter:</source>
+        <translation>JSON 필터:</translation>
+    </message>
+    <message>
+        <source>Comma-separated paths of the strings to select, e.g.: prefixes[service=EC2].ip_prefix
+Empty or *: all strings</source>
+        <translation>선택할 문자열의 경로(쉼표로 구분), 예: prefixes[service=EC2].ip_prefix
+비어 있음 또는 *: 모든 문자열</translation>
+    </message>
+    <message>
         <source>OK</source>
         <translation>확인</translation>
     </message>
@@ -5065,6 +5079,10 @@ Packet loss: %2</source>
     <message>
         <source>Edit Zone</source>
         <translation>대역 편집</translation>
+    </message>
+    <message>
+        <source>Bad JSON Filter</source>
+        <translation>잘못된 JSON 필터</translation>
     </message>
     <message>
         <source>Name:</source>
@@ -5102,6 +5120,10 @@ Packet loss: %2</source>
         <translation>로컬 파일의 주소</translation>
     </message>
     <message>
+        <source>Addresses from Local JSON File</source>
+        <translation>로컬 JSON 파일의 주소</translation>
+    </message>
+    <message>
         <source>Hosts from Inline Text</source>
         <translation>인라인 텍스트의 호스트</translation>
     </message>
@@ -5132,6 +5154,14 @@ Packet loss: %2</source>
     <message>
         <source>NetAPI Honeypot Attackers</source>
         <translation>NetAPI 허니팟 공격자</translation>
+    </message>
+    <message>
+        <source>GitHub Meta</source>
+        <translation>GitHub Meta</translation>
+    </message>
+    <message>
+        <source>AWS IP Ranges</source>
+        <translation>AWS IP Ranges</translation>
     </message>
     <message>
         <source>OISD Big</source>

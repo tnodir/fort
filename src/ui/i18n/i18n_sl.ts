@@ -740,10 +740,6 @@ Prepričajte se, da imate svežo varnostno kopijo.</translation>
         <translation>Poišči</translation>
     </message>
     <message>
-        <source>List Options</source>
-        <translation>Možnosti seznama</translation>
-    </message>
-    <message>
         <source>Auto scroll</source>
         <translation>Samodejni pomik</translation>
     </message>
@@ -760,6 +756,10 @@ Prepričajte se, da imate svežo varnostno kopijo.</translation>
         <translation>Ali ste prepričani, da želite odstraniti povezave do te vrstice?</translation>
     </message>
     <message>
+        <source>Shown: %1</source>
+        <translation>Prikazano: %1</translation>
+    </message>
+    <message>
         <source>Are you sure to remove all connections?</source>
         <translation>Ali ste prepričani, da želite odstraniti vse povezave?</translation>
     </message>
@@ -774,6 +774,10 @@ Prepričajte se, da imate svežo varnostno kopijo.</translation>
     <message>
         <source>Copy as Filter</source>
         <translation>Kopiraj kot filter</translation>
+    </message>
+    <message>
+        <source>Shown connections</source>
+        <translation>Prikazane povezave</translation>
     </message>
     <message>
         <source>Stretch last column</source>
@@ -5039,8 +5043,8 @@ Izguba paketov: %2</translation>
         <translation>URL po meri</translation>
     </message>
     <message>
-        <source>Use own URL and Form Data instead of the Source&apos;s ones</source>
-        <translation>Uporabi lasten URL in podatke obrazca namesto tistih iz vira</translation>
+        <source>Use own URL, Form Data and JSON Filter instead of the Source&apos;s ones</source>
+        <translation>Uporabi lasten URL, podatke obrazca in filter JSON namesto tistih iz vira</translation>
     </message>
     <message>
         <source>URL:</source>
@@ -5055,6 +5059,16 @@ Izguba paketov: %2</translation>
         <translation>Podatki, poslani z zahtevo za prenos</translation>
     </message>
     <message>
+        <source>JSON Filter:</source>
+        <translation>Filter JSON:</translation>
+    </message>
+    <message>
+        <source>Comma-separated paths of the strings to select, e.g.: prefixes[service=EC2].ip_prefix
+Empty or *: all strings</source>
+        <translation>Z vejicami ločene poti nizov za izbiro, npr.: prefixes[service=EC2].ip_prefix
+Prazno ali *: vsi nizi</translation>
+    </message>
+    <message>
         <source>OK</source>
         <translation>Vredu</translation>
     </message>
@@ -5065,6 +5079,10 @@ Izguba paketov: %2</translation>
     <message>
         <source>Edit Zone</source>
         <translation>Uredi področje</translation>
+    </message>
+    <message>
+        <source>Bad JSON Filter</source>
+        <translation>Napačen filter JSON</translation>
     </message>
     <message>
         <source>Name:</source>
@@ -5102,6 +5120,10 @@ Izguba paketov: %2</translation>
         <translation>Naslovi iz lokalne datoteke</translation>
     </message>
     <message>
+        <source>Addresses from Local JSON File</source>
+        <translation>Naslovi iz lokalne datoteke JSON</translation>
+    </message>
+    <message>
         <source>Hosts from Inline Text</source>
         <translation>Gostitelji iz besedila v vrstici</translation>
     </message>
@@ -5132,6 +5154,14 @@ Izguba paketov: %2</translation>
     <message>
         <source>NetAPI Honeypot Attackers</source>
         <translation>Napadalci honeypotov NetAPI</translation>
+    </message>
+    <message>
+        <source>GitHub Meta</source>
+        <translation>GitHub Meta</translation>
+    </message>
+    <message>
+        <source>AWS IP Ranges</source>
+        <translation>AWS IP Ranges</translation>
     </message>
     <message>
         <source>OISD Big</source>

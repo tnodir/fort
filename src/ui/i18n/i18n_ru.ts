@@ -740,10 +740,6 @@ Make sure that you have a fresh backup.</source>
         <translation>Поиск</translation>
     </message>
     <message>
-        <source>List Options</source>
-        <translation>Опции списка</translation>
-    </message>
-    <message>
         <source>Auto scroll</source>
         <translation>Автопрокрутка</translation>
     </message>
@@ -760,6 +756,10 @@ Make sure that you have a fresh backup.</source>
         <translation>Удалить соединения до выбранной строки?</translation>
     </message>
     <message>
+        <source>Shown: %1</source>
+        <translation>Показано: %1</translation>
+    </message>
+    <message>
         <source>Are you sure to remove all connections?</source>
         <translation>Удалить все соединения?</translation>
     </message>
@@ -774,6 +774,10 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Copy as Filter</source>
         <translation>Копировать как фильтр</translation>
+    </message>
+    <message>
+        <source>Shown connections</source>
+        <translation>Показанные соединения</translation>
     </message>
     <message>
         <source>Stretch last column</source>
@@ -5039,8 +5043,8 @@ Packet loss: %2</source>
         <translation>Другая ссылка</translation>
     </message>
     <message>
-        <source>Use own URL and Form Data instead of the Source&apos;s ones</source>
-        <translation>Использовать свою ссылку и данные формы вместо источника</translation>
+        <source>Use own URL, Form Data and JSON Filter instead of the Source&apos;s ones</source>
+        <translation>Использовать свою ссылку, данные формы и фильтр JSON вместо источника</translation>
     </message>
     <message>
         <source>URL:</source>
@@ -5055,6 +5059,16 @@ Packet loss: %2</source>
         <translation>Данные, отправляемые с запросом загрузки</translation>
     </message>
     <message>
+        <source>JSON Filter:</source>
+        <translation>Фильтр JSON:</translation>
+    </message>
+    <message>
+        <source>Comma-separated paths of the strings to select, e.g.: prefixes[service=EC2].ip_prefix
+Empty or *: all strings</source>
+        <translation>Пути выбираемых строк через запятую, например: prefixes[service=EC2].ip_prefix
+Пусто или *: все строки</translation>
+    </message>
+    <message>
         <source>OK</source>
         <translation>ОК</translation>
     </message>
@@ -5065,6 +5079,10 @@ Packet loss: %2</source>
     <message>
         <source>Edit Zone</source>
         <translation>Редактирование зоны</translation>
+    </message>
+    <message>
+        <source>Bad JSON Filter</source>
+        <translation>Некорректный фильтр JSON</translation>
     </message>
     <message>
         <source>Name:</source>
@@ -5102,6 +5120,10 @@ Packet loss: %2</source>
         <translation>Адреса из локального файла</translation>
     </message>
     <message>
+        <source>Addresses from Local JSON File</source>
+        <translation>Адреса из локального файла JSON</translation>
+    </message>
+    <message>
         <source>Hosts from Inline Text</source>
         <translation>Хосты из встроенного текста</translation>
     </message>
@@ -5132,6 +5154,14 @@ Packet loss: %2</source>
     <message>
         <source>NetAPI Honeypot Attackers</source>
         <translation>Атаковавшие ханипоты NetAPI</translation>
+    </message>
+    <message>
+        <source>GitHub Meta</source>
+        <translation>GitHub Meta</translation>
+    </message>
+    <message>
+        <source>AWS IP Ranges</source>
+        <translation>AWS IP Ranges</translation>
     </message>
     <message>
         <source>OISD Big</source>

@@ -740,10 +740,6 @@ Make sure that you have a fresh backup.</source>
         <translation>搜索</translation>
     </message>
     <message>
-        <source>List Options</source>
-        <translation>列表选项</translation>
-    </message>
-    <message>
         <source>Auto scroll</source>
         <translation>自动滚动</translation>
     </message>
@@ -760,6 +756,10 @@ Make sure that you have a fresh backup.</source>
         <translation>您确定要删除到此行的连接吗？</translation>
     </message>
     <message>
+        <source>Shown: %1</source>
+        <translation>显示：%1</translation>
+    </message>
+    <message>
         <source>Are you sure to remove all connections?</source>
         <translation>您确定要删除所有连接吗？</translation>
     </message>
@@ -774,6 +774,10 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Copy as Filter</source>
         <translation>复制为过滤器</translation>
+    </message>
+    <message>
+        <source>Shown connections</source>
+        <translation>显示的连接</translation>
     </message>
     <message>
         <source>Stretch last column</source>
@@ -5039,8 +5043,8 @@ Packet loss: %2</source>
         <translation>自定义 URL</translation>
     </message>
     <message>
-        <source>Use own URL and Form Data instead of the Source&apos;s ones</source>
-        <translation>使用自己的 URL 和表单数据，而不是源的</translation>
+        <source>Use own URL, Form Data and JSON Filter instead of the Source&apos;s ones</source>
+        <translation>使用自己的 URL、表单数据和 JSON 过滤器，而不是源的</translation>
     </message>
     <message>
         <source>URL:</source>
@@ -5055,6 +5059,16 @@ Packet loss: %2</source>
         <translation>随下载请求发送的数据</translation>
     </message>
     <message>
+        <source>JSON Filter:</source>
+        <translation>JSON 过滤器：</translation>
+    </message>
+    <message>
+        <source>Comma-separated paths of the strings to select, e.g.: prefixes[service=EC2].ip_prefix
+Empty or *: all strings</source>
+        <translation>要选择的字符串的路径，以逗号分隔，例如：prefixes[service=EC2].ip_prefix
+空或 *：所有字符串</translation>
+    </message>
+    <message>
         <source>OK</source>
         <translation>确定</translation>
     </message>
@@ -5065,6 +5079,10 @@ Packet loss: %2</source>
     <message>
         <source>Edit Zone</source>
         <translation>编辑区域</translation>
+    </message>
+    <message>
+        <source>Bad JSON Filter</source>
+        <translation>JSON 过滤器错误</translation>
     </message>
     <message>
         <source>Name:</source>
@@ -5102,6 +5120,10 @@ Packet loss: %2</source>
         <translation>来自于本地文件中的地址</translation>
     </message>
     <message>
+        <source>Addresses from Local JSON File</source>
+        <translation>来自于本地 JSON 文件中的地址</translation>
+    </message>
+    <message>
         <source>Hosts from Inline Text</source>
         <translation>来自于内联文本中的主机</translation>
     </message>
@@ -5132,6 +5154,14 @@ Packet loss: %2</source>
     <message>
         <source>NetAPI Honeypot Attackers</source>
         <translation>NetAPI 蜜罐攻击者</translation>
+    </message>
+    <message>
+        <source>GitHub Meta</source>
+        <translation>GitHub Meta</translation>
+    </message>
+    <message>
+        <source>AWS IP Ranges</source>
+        <translation>AWS IP Ranges</translation>
     </message>
     <message>
         <source>OISD Big</source>
