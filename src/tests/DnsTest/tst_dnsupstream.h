@@ -219,6 +219,15 @@ TEST_F(DnsUpstreamTest, httpsServers)
     ASSERT_EQ(servers.at(1).verifyName(), "dns.example");
 
     ASSERT_TRUE(DnsHttpsServer::parseServers({ "https://1.1.1.1/dns-query", "9.9.9.9" }).isEmpty());
+
+    // The HTTP/3 servers' addresses
+#if !defined(FORT_WIN7_COMPAT)
+    ASSERT_EQ(DnsHttpsServer::http3Addresses({ "h3://1.1.1.1/dns-query",
+                      "h3://dns.example/dns-query?ip=2001:db8::1", "h3://dns.example/dns-query",
+                      "https://9.9.9.9/dns-query", "8.8.8.8" }),
+            QStringList({ "1.1.1.1", "2001:db8::1" }));
+#endif
+    ASSERT_TRUE(DnsHttpsServer::http3Addresses({ "https://1.1.1.1/dns-query" }).isEmpty());
 }
 
 TEST_F(DnsUpstreamTest, httpsResolver)
