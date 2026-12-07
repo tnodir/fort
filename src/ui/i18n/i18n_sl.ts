@@ -757,7 +757,7 @@ Prepričajte se, da imate svežo varnostno kopijo.</translation>
     </message>
     <message>
         <source>Are you sure to remove connections till this row?</source>
-        <translation>Ali ste prepričani, da želite odstrajiti povezave do te vrstice?</translation>
+        <translation>Ali ste prepričani, da želite odstraniti povezave do te vrstice?</translation>
     </message>
     <message>
         <source>Are you sure to remove all connections?</source>

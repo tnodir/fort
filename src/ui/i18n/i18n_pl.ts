@@ -757,7 +757,7 @@ Upewnij się, że masz świeżą kopię zapasową.</translation>
     </message>
     <message>
         <source>Are you sure to remove connections till this row?</source>
-        <translation>Czy na pewno chcesz usunąć połączenia z tego wiersza?</translation>
+        <translation>Czy na pewno chcesz usunąć połączenia do tego wiersza?</translation>
     </message>
     <message>
         <source>Are you sure to remove all connections?</source>
