@@ -10,6 +10,7 @@
     <file>icons/arrow_join.png</file>
     <file>icons/arrow_refresh_small.png</file>
     <file>icons/arrow_rotate_clockwise.png</file>
+    <file>icons/ask.png</file>
     <file>icons/books.png</file>
     <file>icons/broom.png</file>
     <file>icons/bullet_arrow_down.png</file>
@@ -76,6 +77,7 @@
     <file>icons/pencil.png</file>
     <file>icons/play.png</file>
     <file>icons/recycle.png</file>
+    <file>icons/report.png</file>
     <file>icons/road_sign.png</file>
     <file>icons/save_as.png</file>
     <file>icons/script.png</file>

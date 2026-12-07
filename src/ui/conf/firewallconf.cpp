@@ -139,8 +139,8 @@ QStringList FirewallConf::filterModeNames()
 
 QStringList FirewallConf::filterModeIconPaths()
 {
-    return { ":/icons/lightbulb.png", ":/icons/help.png", ":/icons/deny.png", ":/icons/accept.png",
-        ":/icons/road_sign.png" };
+    return { ":/icons/lightbulb.png", ":/icons/ask.png", ":/icons/deny.png",
+        ":/icons/accept.png", ":/icons/road_sign.png" };
 }
 
 FirewallConf::AddressList FirewallConf::addressList(int groupIndex, bool isExclude)

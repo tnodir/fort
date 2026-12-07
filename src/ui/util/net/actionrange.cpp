@@ -28,7 +28,7 @@ inline constexpr ActionType g_actionTypes[] = {
     {
             FORT_RULE_FILTER_ACTION_ASK,
             QT_TRANSLATE_NOOP("ActionRange", "Ask"),
-            ":/icons/help.png",
+            ":/icons/ask.png",
     },
     {
             FORT_RULE_FILTER_ACTION_DROP,

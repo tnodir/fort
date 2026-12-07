@@ -162,7 +162,7 @@ void MainMenuBar::setupHelpMenu()
 
     m_helpMenu->addSeparator();
 
-    m_actCreateReport = m_helpMenu->addAction(IconCache::icon(":/icons/action_log.png"), QString());
+    m_actCreateReport = m_helpMenu->addAction(IconCache::icon(":/icons/report.png"), QString());
     m_actCreateReport->setObjectName("actCreateReport");
 
     auto reportCtrl = new ReportController(this);
