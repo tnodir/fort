@@ -103,6 +103,7 @@ private:
 
     static QString zoneUrl(const Zone &zone, const ZoneSourceWrapper &zoneSource);
     static QString zoneFormData(const Zone &zone, const ZoneSourceWrapper &zoneSource);
+    static QString zoneJsonFilter(const Zone &zone, const ZoneSourceWrapper &zoneSource);
 
     void addSubResult(TaskZoneDownloader *worker, bool success);
 

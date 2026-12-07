@@ -8,6 +8,7 @@
 #include <task/taskinfozonedownloader.h>
 #include <task/taskmanager.h>
 #include <util/conf/confutil.h>
+#include <util/json/jsonfilter.h>
 
 #include "controlcommandutil.h"
 
@@ -68,6 +69,18 @@ bool fillZoneSource(ProcessCommandResult &r, Zone &zone, const QString &sourceCo
     return true;
 }
 
+bool fillZoneJsonFilter(ProcessCommandResult &r, Zone &zone, const QString &jsonFilter)
+{
+    if (!JsonFilter().parse(jsonFilter)) {
+        r.errorMessage = ControlCommandUtil::invalidValueText("jsonFilter", jsonFilter);
+        return false;
+    }
+
+    zone.jsonFilter = jsonFilter;
+
+    return true;
+}
+
 bool fillZoneFields(ProcessCommandResult &r, Zone &zone, const QVariantList &args, int index)
 {
     QVariantMap fields = {
@@ -76,6 +89,7 @@ bool fillZoneFields(ProcessCommandResult &r, Zone &zone, const QVariantList &arg
         { "customUrl", zone.customUrl },
         { "url", zone.url },
         { "formData", zone.formData },
+        { "jsonFilter", zone.jsonFilter },
     };
 
     if (!ControlCommandUtil::parseFieldArgs(args, index, fields, r.errorMessage))
@@ -89,7 +103,7 @@ bool fillZoneFields(ProcessCommandResult &r, Zone &zone, const QVariantList &arg
     zone.url = fields["url"].toString();
     zone.formData = fields["formData"].toString();
 
-    return true;
+    return fillZoneJsonFilter(r, zone, fields["jsonFilter"].toString());
 }
 
 bool addZone(ProcessCommandResult &r, const QVariantList &args)

@@ -6,6 +6,7 @@ CREATE TABLE zone(
   source_code TEXT NOT NULL,
   url TEXT,
   form_data TEXT,
+  json_filter TEXT,
   address_count INTEGER,
   text_inline TEXT,
   text_checksum TEXT,

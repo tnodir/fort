@@ -13,5 +13,5 @@ bool Zone::isOptionsEqual(const Zone &o) const
 bool Zone::isSourceEqual(const Zone &o) const
 {
     return customUrl == o.customUrl && sourceCode == o.sourceCode && url == o.url
-            && formData == o.formData && textInline == o.textInline;
+            && formData == o.formData && jsonFilter == o.jsonFilter && textInline == o.textInline;
 }

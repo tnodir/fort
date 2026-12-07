@@ -44,6 +44,11 @@ QString ZoneSourceWrapper::formData() const
     return valueText("formData");
 }
 
+QString ZoneSourceWrapper::jsonFilter() const
+{
+    return valueText("jsonFilter");
+}
+
 bool ZoneSourceWrapper::isTextInline() const
 {
     const int sourceId = id();

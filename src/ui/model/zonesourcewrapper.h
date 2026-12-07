@@ -32,6 +32,7 @@ public:
     bool subdomains() const;
     QString url() const;
     QString formData() const;
+    QString jsonFilter() const;
 
     bool isTextInline() const;
 

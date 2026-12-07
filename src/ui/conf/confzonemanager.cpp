@@ -25,13 +25,15 @@ namespace {
 const QLoggingCategory LC("confZone");
 
 const char *const sqlInsertZone = "INSERT INTO zone(zone_id, name, enabled, custom_url,"
-                                  "    source_code, url, form_data, text_inline, mod_time)"
-                                  "  VALUES(?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9);";
+                                  "    source_code, url, form_data, json_filter, text_inline,"
+                                  "    mod_time)"
+                                  "  VALUES(?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10);";
 
 const char *const sqlUpdateZone = "UPDATE zone"
                                   "  SET name = ?2, enabled = ?3, custom_url = ?4,"
                                   "    source_code = ?5, url = ?6,"
-                                  "    form_data = ?7, text_inline = ?8, mod_time = ?9"
+                                  "    form_data = ?7, json_filter = ?8, text_inline = ?9,"
+                                  "    mod_time = ?10"
                                   "  WHERE zone_id = ?1;";
 
 const char *const sqlSelectZoneNameById = "SELECT name FROM zone WHERE zone_id = ?1;";
@@ -199,6 +201,7 @@ bool ConfZoneManager::addOrUpdateZone(Zone &zone)
             zone.sourceCode,
             zone.url,
             zone.formData,
+            zone.jsonFilter,
             zone.textInline,
             DateUtil::now(),
         };

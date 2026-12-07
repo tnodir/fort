@@ -26,6 +26,7 @@ public:
 
     QString url;
     QString formData;
+    QString jsonFilter;
 
     QString textInline;
 

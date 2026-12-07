@@ -95,7 +95,7 @@ bool ConfZoneManagerRpc::updateZoneEnabled(quint8 zoneId, bool enabled)
 QVariantList ConfZoneManagerRpc::zoneToVarList(const Zone &zone)
 {
     return { zone.enabled, zone.customUrl, zone.zoneId, zone.zoneName, zone.sourceCode, zone.url,
-        zone.formData, zone.textInline };
+        zone.formData, zone.jsonFilter, zone.textInline };
 }
 
 Zone ConfZoneManagerRpc::varListToZone(const QVariantList &v)
@@ -108,7 +108,8 @@ Zone ConfZoneManagerRpc::varListToZone(const QVariantList &v)
     zone.sourceCode = v.value(4).toString();
     zone.url = v.value(5).toString();
     zone.formData = v.value(6).toString();
-    zone.textInline = v.value(7).toString();
+    zone.jsonFilter = v.value(7).toString();
+    zone.textInline = v.value(8).toString();
     return zone;
 }
 

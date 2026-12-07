@@ -38,6 +38,7 @@ public:
 
     QVariant zoneTypeById(int typeId) const;
     QVariant zoneTypeByCode(const QString &typeCode) const;
+    QVariant zoneTypeBySourceCode(const QString &sourceCode) const;
     const QVariantList &zoneTypes() const { return m_zoneTypes; }
 
     QVariant zoneSourceById(int sourceId) const;
@@ -45,6 +46,9 @@ public:
     const QVariantList &zoneSources() const { return m_zoneSources; }
 
     static QString zoneSourceTitleById(const int sourceId);
+
+    bool isHostsSource(const QString &sourceCode) const;
+    bool isJsonSource(const QString &sourceCode) const;
 
 protected:
     Qt::ItemFlags flagIsUserCheckable(const QModelIndex &index) const override;
@@ -64,8 +68,6 @@ private:
     void setupZoneTypes();
     void setupZoneSources();
     void setupZoneSourceNames();
-
-    bool isHostsSource(const QString &sourceCode) const;
 
 private:
     QVariantList m_zoneTypes;

@@ -216,6 +216,12 @@ QVariant ZoneListModel::zoneTypeByCode(const QString &typeCode) const
     return zoneTypeById(typeId);
 }
 
+QVariant ZoneListModel::zoneTypeBySourceCode(const QString &sourceCode) const
+{
+    const ZoneSourceWrapper zoneSource(zoneSourceByCode(sourceCode));
+    return zoneTypeByCode(zoneSource.zoneType());
+}
+
 QVariant ZoneListModel::zoneSourceById(int sourceId) const
 {
     return zoneSources().value(sourceId);
@@ -246,13 +252,14 @@ bool ZoneListModel::updateZoneRow(
     zoneRow.sourceCode = stmt.columnText(4);
     zoneRow.url = stmt.columnText(5);
     zoneRow.formData = stmt.columnText(6);
-    zoneRow.addressCount = stmt.columnInt(7);
-    zoneRow.textInline = stmt.columnText(8);
-    zoneRow.textChecksum = stmt.columnText(9);
-    zoneRow.binChecksum = stmt.columnText(10);
-    zoneRow.sourceModTime = stmt.columnDateTime(11);
-    zoneRow.lastRun = stmt.columnDateTime(12);
-    zoneRow.lastSuccess = stmt.columnDateTime(13);
+    zoneRow.jsonFilter = stmt.columnText(7);
+    zoneRow.addressCount = stmt.columnInt(8);
+    zoneRow.textInline = stmt.columnText(9);
+    zoneRow.textChecksum = stmt.columnText(10);
+    zoneRow.binChecksum = stmt.columnText(11);
+    zoneRow.sourceModTime = stmt.columnDateTime(12);
+    zoneRow.lastRun = stmt.columnDateTime(13);
+    zoneRow.lastSuccess = stmt.columnDateTime(14);
 
     return true;
 }
@@ -267,6 +274,7 @@ QString ZoneListModel::sqlBase() const
            "    source_code,"
            "    url,"
            "    form_data,"
+           "    json_filter,"
            "    address_count,"
            "    text_inline,"
            "    text_checksum,"
@@ -313,8 +321,14 @@ QString ZoneListModel::zoneSourceTitleById(const int sourceId)
 
 bool ZoneListModel::isHostsSource(const QString &sourceCode) const
 {
-    const ZoneSourceWrapper zoneSource(zoneSourceByCode(sourceCode));
-    const ZoneTypeWrapper zoneType(zoneTypeByCode(zoneSource.zoneType()));
+    const ZoneTypeWrapper zoneType(zoneTypeBySourceCode(sourceCode));
 
     return zoneType.isHosts();
+}
+
+bool ZoneListModel::isJsonSource(const QString &sourceCode) const
+{
+    const ZoneTypeWrapper zoneType(zoneTypeBySourceCode(sourceCode));
+
+    return zoneType.isJson();
 }

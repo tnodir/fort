@@ -275,6 +275,7 @@ void TaskInfoZoneDownloader::setupTaskWorkerByZone(TaskZoneDownloader *worker, i
     worker->setZoneName(zoneRow.zoneName);
     worker->setUrl(zoneUrl(zoneRow, zoneSource));
     worker->setFormData(zoneFormData(zoneRow, zoneSource));
+    worker->setJsonFilter(zoneJsonFilter(zoneRow, zoneSource));
     worker->setTextInline(zoneRow.textInline);
     worker->setPattern(zoneType.pattern());
     worker->setAddressCount(zoneRow.addressCount);
@@ -293,6 +294,12 @@ QString TaskInfoZoneDownloader::zoneUrl(const Zone &zone, const ZoneSourceWrappe
 QString TaskInfoZoneDownloader::zoneFormData(const Zone &zone, const ZoneSourceWrapper &zoneSource)
 {
     return zone.customUrl ? zone.formData : zoneSource.formData();
+}
+
+QString TaskInfoZoneDownloader::zoneJsonFilter(
+        const Zone &zone, const ZoneSourceWrapper &zoneSource)
+{
+    return zone.customUrl ? zone.jsonFilter : zoneSource.jsonFilter();
 }
 
 void TaskInfoZoneDownloader::handleFinished(bool success)
