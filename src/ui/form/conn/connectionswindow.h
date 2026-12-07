@@ -89,6 +89,8 @@ private:
             QAction *action, const std::function<void(const ConnRow &connRow)> &func);
     void setupEditSearch();
     void setupFilter();
+    void setupConnsCount();
+    void updateConnsCount();
     void setupAutoScroll();
     void setupLogConnIcons();
     void setupTableConnList();
@@ -135,6 +137,7 @@ private:
     QToolButton *m_btClearAll = nullptr;
     QLineEdit *m_editSearch = nullptr;
     ConnFilterArea *m_filterArea = nullptr;
+    QLabel *m_labelConnsCount = nullptr;
     QCheckBox *m_cbAutoScroll = nullptr;
     QWidget *m_logConnIcons = nullptr;
     QToolButton *m_btLogAllowedConn = nullptr;

@@ -229,6 +229,8 @@ void ConnectionsWindow::retranslateUi()
 
     m_editSearch->setPlaceholderText(tr("Search") + " /");
     m_filterArea->retranslateUi();
+    updateConnsCount();
+    m_labelConnsCount->setToolTip(tr("Shown connections"));
 
     m_cbAutoScroll->setText(tr("Auto scroll"));
 
@@ -339,6 +341,9 @@ QLayout *ConnectionsWindow::setupHeader()
     // Filter
     setupFilter();
 
+    // Connections Count
+    setupConnsCount();
+
     // Auto Scroll
     setupAutoScroll();
 
@@ -351,6 +356,7 @@ QLayout *ConnectionsWindow::setupHeader()
 
     const auto editSeparator = ControlUtil::createVSeparator();
     const auto clearAllSeparator = ControlUtil::createVSeparator();
+    const auto connsCountSeparator = ControlUtil::createVSeparator();
 
     m_editWidgets = { m_btEdit, editSeparator };
     m_clearAllWidgets = { m_btClearAll, clearAllSeparator };
@@ -361,6 +367,8 @@ QLayout *ConnectionsWindow::setupHeader()
     layout->addWidget(clearAllSeparator);
     layout->addWidget(m_editSearch);
     layout->addWidget(m_filterArea);
+    layout->addWidget(connsCountSeparator);
+    layout->addWidget(m_labelConnsCount);
     layout->addStretch();
     layout->addWidget(m_cbAutoScroll);
     layout->addWidget(m_logConnIcons);
@@ -433,6 +441,24 @@ void ConnectionsWindow::setupFilter()
             [&] { connListModel()->setConnsLimit(m_filterArea->connsLimit()); });
     connect(m_filterArea, &ConnFilterArea::filterChanged, this,
             [&] { connListModel()->setConnFilter(m_filterArea->filter()); });
+}
+
+void ConnectionsWindow::setupConnsCount()
+{
+    m_labelConnsCount = ControlUtil::createLabel();
+    m_labelConnsCount->setObjectName("labelConnsCount");
+
+    connect(connListModel(), &QAbstractItemModel::modelReset, this,
+            &ConnectionsWindow::updateConnsCount);
+    connect(connListModel(), &QAbstractItemModel::rowsInserted, this,
+            &ConnectionsWindow::updateConnsCount);
+    connect(connListModel(), &QAbstractItemModel::rowsRemoved, this,
+            &ConnectionsWindow::updateConnsCount);
+}
+
+void ConnectionsWindow::updateConnsCount()
+{
+    m_labelConnsCount->setText(tr("Shown: %1").arg(connListModel()->rowCount()));
 }
 
 void ConnectionsWindow::setupAutoScroll()
