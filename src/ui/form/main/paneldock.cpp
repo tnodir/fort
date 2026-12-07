@@ -151,7 +151,7 @@ QWidget *PanelDock::setupTitleBar()
     m_btWindowMenu->setFormWindow(m_formWindow);
     m_btWindowMenu->setDocked(true);
 
-    m_btClose = ControlUtil::createClearButton(
+    m_btClose = ControlUtil::createCloseButton(
             [&] { windowManager()->closeWindowByCode(m_formWindow->windowCode()); });
     m_btClose->setObjectName("btClose");
 

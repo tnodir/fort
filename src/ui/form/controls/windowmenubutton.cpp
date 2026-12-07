@@ -63,7 +63,7 @@ void WindowMenuButton::setupMenu()
     m_actHelp = menu->addAction(IconCache::icon(AppLinks::iconPath(AppLinks::LinkHelp)), QString());
     m_actHelp->setObjectName("actHelp");
 
-    m_actClose = menu->addAction(ControlUtil::clearIcon(this), QString());
+    m_actClose = menu->addAction(ControlUtil::closeIcon(), QString());
     m_actClose->setObjectName("actClose");
 
     connect(m_actDock, &QAction::triggered, this, &WindowMenuButton::onDockTriggered);

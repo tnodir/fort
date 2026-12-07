@@ -88,6 +88,9 @@ public:
     static QToolButton *createClearButton(const std::function<void()> &onClicked);
     static QIcon clearIcon(const QWidget *w);
 
+    static QToolButton *createCloseButton(const std::function<void()> &onClicked);
+    static QIcon closeIcon();
+
     static QToolButton *createSplitterButton(
             const QString &iconPath, const std::function<void()> &onClicked);
 

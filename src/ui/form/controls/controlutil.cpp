@@ -347,6 +347,18 @@ QIcon ControlUtil::clearIcon(const QWidget *w)
     return w->style()->standardIcon(QStyle::SP_LineEditClearButton);
 }
 
+QToolButton *ControlUtil::createCloseButton(const std::function<void()> &onClicked)
+{
+    auto c = createIconToolButton(QString(), onClicked);
+    c->setIcon(closeIcon());
+    return c;
+}
+
+QIcon ControlUtil::closeIcon()
+{
+    return IconCache::icon(":/icons/close.png");
+}
+
 QToolButton *ControlUtil::createSplitterButton(
         const QString &iconPath, const std::function<void()> &onClicked)
 {
