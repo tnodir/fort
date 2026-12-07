@@ -34,7 +34,7 @@ public:
     void sort(int column, Qt::SortOrder order = Qt::AscendingOrder) override;
 
     /* The ids (the first column of the SELECT) of the (ascending) rows, read by one pass */
-    QVector<qint64> idsByRows(const QVector<int> &rows) const;
+    virtual QVector<qint64> idsByRows(const QVector<int> &rows) const;
     /* The ids of the list present now, with their rows (ascending) */
     QVector<IdRow> rowsByIds(const QVector<qint64> &idList) const;
 

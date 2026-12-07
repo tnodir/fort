@@ -109,6 +109,7 @@ private:
     void setupAutoScrollConnections();
     void setupKeepScrollConnections();
 
+    void deleteSelectedConns();
     void deleteConnsTill(int row);
 
     QString clearConnsConfirmText() const;
@@ -128,6 +129,7 @@ private:
     QAction *m_actCopy = nullptr;
     QAction *m_actLookupIp = nullptr;
     QAction *m_actFilterSim = nullptr;
+    QAction *m_actRemoveConns = nullptr;
     QAction *m_actRemoveConnsTill = nullptr;
     QAction *m_actClearAll = nullptr;
     QAction *m_actFind = nullptr;

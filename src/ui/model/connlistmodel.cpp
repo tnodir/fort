@@ -433,6 +433,18 @@ int ConnListModel::compareConnRows(const ConnRow &a, const ConnRow &b, ConnListC
     return func(a, b);
 }
 
+QVector<qint64> ConnListModel::idsByRows(const QVector<int> &rows) const
+{
+    QVector<qint64> connIds;
+    connIds.reserve(rows.size());
+
+    for (const int row : rows) {
+        connIds.append(connIdByIndex(row));
+    }
+
+    return connIds;
+}
+
 QString ConnListModel::rowsAsFilter(const QVector<int> &rows) const
 {
     return FilterLineText::connsAddressesText(

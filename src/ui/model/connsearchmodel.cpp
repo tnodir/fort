@@ -206,6 +206,15 @@ bool ConnSearchModel::updateTableRow(const QVariantHash &vars, int row) const
     return true;
 }
 
+qint64 ConnSearchModel::connIdByIndex(int row) const
+{
+    if (!isSearching()) {
+        return ConnListModel::connIdByIndex(row);
+    }
+
+    return m_connRows[connRowIndex(row)].connId;
+}
+
 int ConnSearchModel::doSqlCount() const
 {
     return isSearching() ? shownConnRowsCount() : ConnListModel::doSqlCount();

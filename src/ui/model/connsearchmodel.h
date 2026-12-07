@@ -72,6 +72,8 @@ protected:
 
     bool updateTableRow(const QVariantHash &vars, int row) const override;
 
+    qint64 connIdByIndex(int row) const override;
+
     int doSqlCount() const override;
 
     int shownConnsLimit() const override { return m_appliedConnsLimit; }

@@ -40,6 +40,7 @@ public:
     /* The rows' order by the column's values: negative, 0 or positive */
     static int compareConnRows(const ConnRow &a, const ConnRow &b, ConnListColumn column);
 
+    QVector<qint64> idsByRows(const QVector<int> &rows) const override;
     QString rowsAsFilter(const QVector<int> &rows) const;
 
     static QString reasonText(FortConnReason reason);

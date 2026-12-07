@@ -132,6 +132,7 @@ void ConnectionsWindow::hideEditing()
     }
 
     m_actAddProgram->setVisible(false);
+    m_actRemoveConns->setVisible(false);
     m_actRemoveConnsTill->setVisible(false);
 
     disconnect(m_connListView, &TableView::doubleClicked, m_actAddProgram, &QAction::trigger);
@@ -219,6 +220,7 @@ void ConnectionsWindow::retranslateUi()
     m_actLookupIp->setText(tr("Lookup IP"));
 
     m_actFilterSim->setText(tr("Filter Simulator"));
+    m_actRemoveConns->setText(tr("Remove"));
     m_actRemoveConnsTill->setText(tr("Remove Till This Row"));
     m_actClearAll->setText(tr("Clear All"));
     m_actFind->setText(tr("Find"));
@@ -306,9 +308,12 @@ QLayout *ConnectionsWindow::setupHeader()
     m_actFilterSim = menu->addAction(IconCache::icon(":/icons/filter.png"), QString());
     m_actFilterSim->setObjectName("actFilterSim");
 
+    m_actRemoveConns = menu->addAction(IconCache::icon(":/icons/delete.png"), QString());
+    m_actRemoveConns->setObjectName("actRemoveConns");
+    m_actRemoveConns->setShortcut(Qt::Key_Delete);
+
     m_actRemoveConnsTill = menu->addAction(IconCache::icon(":/icons/delete.png"), QString());
     m_actRemoveConnsTill->setObjectName("actRemoveConnsTill");
-    m_actRemoveConnsTill->setShortcut(Qt::Key_Delete);
 
     m_actClearAll = menu->addAction(IconCache::icon(":/icons/broom.png"), QString());
     m_actClearAll->setObjectName("actClearAll");
@@ -386,6 +391,11 @@ void ConnectionsWindow::setupHeaderConnections()
 
     setupConnRowAction(m_actFilterSim,
             [&](const ConnRow &connRow) { windowManager()->showFilterSimWindowConn(connRow); });
+    connect(m_actRemoveConns, &QAction::triggered, this, [&] {
+        windowManager()->showConfirmBox(
+                this, [&] { deleteSelectedConns(); },
+                tr("Are you sure to remove the selected connections?"));
+    });
     connect(m_actRemoveConnsTill, &QAction::triggered, this, [&] {
         windowManager()->showConfirmBox(
                 this, [&] { deleteConnsTill(connListCurrentIndex()); },
@@ -572,6 +582,7 @@ void ConnectionsWindow::setupTableConnsChanged()
         const bool canRemoveTill =
                 !(connListModel()->isFiltering() || connListModel()->isSorting());
 
+        m_actRemoveConns->setEnabled(connSelected);
         m_actRemoveConnsTill->setEnabled(connSelected && canRemoveTill);
         m_appInfoRow->setVisible(connSelected);
     };
@@ -675,6 +686,13 @@ void ConnectionsWindow::setupKeepScrollConnections()
         connect(connListModel(), &QAbstractItemModel::rowsRemoved, this,
                 &ConnectionsWindow::restoreTopRow),
     };
+}
+
+void ConnectionsWindow::deleteSelectedConns()
+{
+    const auto rows = m_connListView->selectedRows();
+
+    ctrl()->deleteConns(connListModel()->idsByRows(rows));
 }
 
 void ConnectionsWindow::deleteConnsTill(int row)
