@@ -724,6 +724,10 @@ Make sure that you have a fresh backup.</source>
         <translation>제거</translation>
     </message>
     <message>
+        <source>Remove Till This Row</source>
+        <translation>이 행까지 제거</translation>
+    </message>
+    <message>
         <source>Clear All</source>
         <translation>모두 지우기</translation>
     </message>
@@ -746,6 +750,10 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Only the connections of alerted programs or marked by the Alert action are collected</source>
         <translation>경고된 프로그램 또는 경고 동작으로 표시된 연결만 수집됨</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove the selected connections?</source>
+        <translation>선택한 연결을 정말로 삭제하시겠습니까?</translation>
     </message>
     <message>
         <source>Are you sure to remove connections till this row?</source>

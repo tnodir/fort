@@ -724,6 +724,10 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
         <translation>Gỡ bỏ</translation>
     </message>
     <message>
+        <source>Remove Till This Row</source>
+        <translation>Gỡ bỏ đến dòng này</translation>
+    </message>
+    <message>
         <source>Clear All</source>
         <translation>Xóa tất cả</translation>
     </message>
@@ -746,6 +750,10 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
     <message>
         <source>Only the connections of alerted programs or marked by the Alert action are collected</source>
         <translation>Chỉ các kết nối của chương trình bị cảnh báo hoặc được đánh dấu bằng hành động Cảnh báo được thu thập</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove the selected connections?</source>
+        <translation>Bạn có chắc chắn muốn xóa các kết nối đã chọn không?</translation>
     </message>
     <message>
         <source>Are you sure to remove connections till this row?</source>

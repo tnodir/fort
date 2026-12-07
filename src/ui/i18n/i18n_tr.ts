@@ -724,6 +724,10 @@ Yeni bir yedeğin olduğundan emin ol.</translation>
         <translation>Kaldır</translation>
     </message>
     <message>
+        <source>Remove Till This Row</source>
+        <translation>Bu satıra kadar kaldır</translation>
+    </message>
+    <message>
         <source>Clear All</source>
         <translation>Tümünü Temizle</translation>
     </message>
@@ -746,6 +750,10 @@ Yeni bir yedeğin olduğundan emin ol.</translation>
     <message>
         <source>Only the connections of alerted programs or marked by the Alert action are collected</source>
         <translation>Yalnızca uyarı verilen veya Uyarı eylemiyle işaretlenen programların bağlantıları toplanıyor</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove the selected connections?</source>
+        <translation>Seçili bağlantıları kaldırmak istediğinden emin misin?</translation>
     </message>
     <message>
         <source>Are you sure to remove connections till this row?</source>

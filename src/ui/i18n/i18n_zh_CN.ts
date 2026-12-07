@@ -724,6 +724,10 @@ Make sure that you have a fresh backup.</source>
         <translation>删除</translation>
     </message>
     <message>
+        <source>Remove Till This Row</source>
+        <translation>删除到此行</translation>
+    </message>
+    <message>
         <source>Clear All</source>
         <translation>清除所有</translation>
     </message>
@@ -746,6 +750,10 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Only the connections of alerted programs or marked by the Alert action are collected</source>
         <translation>仅收集已提示应用程序或被“提示”操作标记的连接</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove the selected connections?</source>
+        <translation>您确定要删除所选的连接吗？</translation>
     </message>
     <message>
         <source>Are you sure to remove connections till this row?</source>

@@ -723,6 +723,10 @@ Certifique-se de que possui um backup recente.</translation>
         <translation>Remover</translation>
     </message>
     <message>
+        <source>Remove Till This Row</source>
+        <translation>Remover até esta linha</translation>
+    </message>
+    <message>
         <source>Clear All</source>
         <translation>Limpar Todos</translation>
     </message>
@@ -745,6 +749,10 @@ Certifique-se de que possui um backup recente.</translation>
     <message>
         <source>Only the connections of alerted programs or marked by the Alert action are collected</source>
         <translation>Somente as conexões de programas alertados ou marcados pela ação Alerta são coletadas</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove the selected connections?</source>
+        <translation>Você tem certeza que deseja remover as conexões selecionadas?</translation>
     </message>
     <message>
         <source>Are you sure to remove connections till this row?</source>

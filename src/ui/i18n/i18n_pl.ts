@@ -724,6 +724,10 @@ Upewnij się, że masz świeżą kopię zapasową.</translation>
         <translation>Usuń</translation>
     </message>
     <message>
+        <source>Remove Till This Row</source>
+        <translation>Usuń do tego wiersza</translation>
+    </message>
+    <message>
         <source>Clear All</source>
         <translation>Czyść wszystkie</translation>
     </message>
@@ -746,6 +750,10 @@ Upewnij się, że masz świeżą kopię zapasową.</translation>
     <message>
         <source>Only the connections of alerted programs or marked by the Alert action are collected</source>
         <translation>Zbierane są tylko połączenia programów z alarmami lub oznaczone akcją Alarm</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove the selected connections?</source>
+        <translation>Czy na pewno chcesz usunąć wybrane połączenia?</translation>
     </message>
     <message>
         <source>Are you sure to remove connections till this row?</source>

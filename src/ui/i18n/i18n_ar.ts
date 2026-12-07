@@ -724,6 +724,10 @@ Make sure that you have a fresh backup.</source>
         <translation>حذف</translation>
     </message>
     <message>
+        <source>Remove Till This Row</source>
+        <translation>حذف حتى هذا الصف</translation>
+    </message>
+    <message>
         <source>Clear All</source>
         <translation>حذف الكل</translation>
     </message>
@@ -746,6 +750,10 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Only the connections of alerted programs or marked by the Alert action are collected</source>
         <translation>يتم جمع اتصالات البرامج المنبَّه عنها أو المعلَّمة بإجراء التنبيه فقط</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove the selected connections?</source>
+        <translation>هل تريد حذف الاتصالات المحددة؟</translation>
     </message>
     <message>
         <source>Are you sure to remove connections till this row?</source>

@@ -724,6 +724,10 @@ Asegúrese de tener una copia de seguridad reciente.</translation>
         <translation>Eliminar</translation>
     </message>
     <message>
+        <source>Remove Till This Row</source>
+        <translation>Eliminar hasta esta fila</translation>
+    </message>
+    <message>
         <source>Clear All</source>
         <translation>Borrar todo</translation>
     </message>
@@ -746,6 +750,10 @@ Asegúrese de tener una copia de seguridad reciente.</translation>
     <message>
         <source>Only the connections of alerted programs or marked by the Alert action are collected</source>
         <translation>Solo se recopilan las conexiones de programas alertados o marcados con la acción Alerta</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove the selected connections?</source>
+        <translation>¿Está seguro de que desea eliminar las conexiones seleccionadas?</translation>
     </message>
     <message>
         <source>Are you sure to remove connections till this row?</source>

@@ -724,6 +724,10 @@ Stellen Sie sicher, dass Sie eine neue Sicherung haben.</translation>
         <translation>Entfernen</translation>
     </message>
     <message>
+        <source>Remove Till This Row</source>
+        <translation>Bis zu dieser Zeile entfernen</translation>
+    </message>
+    <message>
         <source>Clear All</source>
         <translation>Alle säubern</translation>
     </message>
@@ -746,6 +750,10 @@ Stellen Sie sicher, dass Sie eine neue Sicherung haben.</translation>
     <message>
         <source>Only the connections of alerted programs or marked by the Alert action are collected</source>
         <translation>Nur Verbindungen alarmierter Programme oder durch die Aktion „Alarm“ markierte werden gesammelt</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove the selected connections?</source>
+        <translation>Sind Sie sicher, die ausgewählten Verbindungen zu entfernen?</translation>
     </message>
     <message>
         <source>Are you sure to remove connections till this row?</source>

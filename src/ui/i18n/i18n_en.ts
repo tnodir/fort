@@ -722,6 +722,10 @@ Make sure that you have a fresh backup.</source>
         <translation></translation>
     </message>
     <message>
+        <source>Remove Till This Row</source>
+        <translation></translation>
+    </message>
+    <message>
         <source>Clear All</source>
         <translation></translation>
     </message>
@@ -743,6 +747,10 @@ Make sure that you have a fresh backup.</source>
     </message>
     <message>
         <source>Only the connections of alerted programs or marked by the Alert action are collected</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Are you sure to remove the selected connections?</source>
         <translation></translation>
     </message>
     <message>
