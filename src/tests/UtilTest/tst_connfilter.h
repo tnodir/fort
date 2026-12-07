@@ -48,7 +48,7 @@ protected:
 
     void setFilterMode(FirewallConf::FilterMode mode);
 
-    void writeConf(quint64 activePeriodsMask = 0);
+    void writeConf(const ConfDriverState &state = {});
     void writeRules(const TestRuleList &rules);
     void writeGroups(const QList<Group> &groups, quint32 activeMask);
     void writeZone1(const QString &text);
@@ -102,15 +102,14 @@ void ConnFilterTest::setFilterMode(FirewallConf::FilterMode mode)
     flags->app_allow_all = (mode == FirewallConf::ModeAllowAll);
 }
 
-void ConnFilterTest::writeConf(quint64 activePeriodsMask)
+void ConnFilterTest::writeConf(const ConfDriverState &state)
 {
     EnvManager envManager;
     const TestApps apps(m_apps);
 
     m_conf.resetEdited(FirewallConf::AllEdited);
 
-    if (!m_confBuf.writeConf(
-                m_conf, &apps, &envManager, { .activePeriodsMask = activePeriodsMask })) {
+    if (!m_confBuf.writeConf(m_conf, &apps, &envManager, state)) {
         qCritical() << "Error:" << m_confBuf.errorMessage();
         Q_UNREACHABLE();
     }
@@ -469,6 +468,65 @@ TEST_F(ConnFilterTest, fortService)
     conn.is_fort_service = true;
     ASSERT_FALSE(connAllowed("C:\\App\\unknown.exe", conn));
     ASSERT_EQ(conn.reason, FORT_CONN_REASON_FILTER_MODE);
+}
+
+TEST_F(ConnFilterTest, fortServiceHttp3)
+{
+    const auto systemConn = [](const char *ip, UCHAR ipProto = IpProto_UDP, UINT16 port = 443) {
+        FORT_CONF_META_CONN conn = connFilterConn(ip);
+        bool isIPv6 = false;
+        NetFormatUtil::textToIp(ip, conn.remote_ip, isIPv6);
+        conn.isIPv6 = isIPv6;
+        conn.process_id = FORT_SYSTEM_PROCESS_ID;
+        conn.ip_proto = ipProto;
+        conn.remote_port = port;
+        return conn;
+    };
+
+    writeConf({ .dnsHttp3Ips = { "2606:4700:4700::1111", "8.8.8.8" } });
+
+    confFlags()->dns_forwarder_enabled = true;
+    setFilterMode(FirewallConf::ModeBlockAll);
+
+    // Allowed: the System's QUIC to the DNS Forwarder's HTTP/3 servers
+    FORT_CONF_META_CONN conn = systemConn("8.8.8.8");
+    ASSERT_TRUE(connAllowed("System", conn));
+    ASSERT_EQ(conn.reason, FORT_CONN_REASON_DNS_FORWARDER);
+
+    conn = systemConn("2606:4700:4700::1111");
+    ASSERT_TRUE(connAllowed("System", conn));
+    ASSERT_EQ(conn.reason, FORT_CONN_REASON_DNS_FORWARDER);
+
+    // Filtered: not the servers' QUIC
+    conn = systemConn("8.8.4.4");
+    ASSERT_FALSE(connAllowed("System", conn));
+    ASSERT_EQ(conn.reason, FORT_CONN_REASON_FILTER_MODE);
+
+    conn = systemConn("8.8.8.8", IpProto_TCP);
+    ASSERT_FALSE(connAllowed("System", conn));
+    ASSERT_EQ(conn.reason, FORT_CONN_REASON_FILTER_MODE);
+
+    conn = systemConn("8.8.8.8", IpProto_UDP, 853);
+    ASSERT_FALSE(connAllowed("System", conn));
+    ASSERT_EQ(conn.reason, FORT_CONN_REASON_FILTER_MODE);
+
+    conn = systemConn("8.8.8.8");
+    conn.inbound = true;
+    ASSERT_FALSE(connAllowed("System", conn));
+    ASSERT_EQ(conn.reason, FORT_CONN_REASON_FILTER_MODE);
+
+    // Filtered: not the System
+    conn = systemConn("8.8.8.8");
+    conn.process_id = 1000;
+    ASSERT_FALSE(connAllowed("C:\\App\\unknown.exe", conn));
+    ASSERT_EQ(conn.reason, FORT_CONN_REASON_FILTER_MODE);
+
+    // Allowed: without the DNS Forwarder, the servers' tests
+    confFlags()->dns_forwarder_enabled = false;
+
+    conn = systemConn("8.8.8.8");
+    ASSERT_TRUE(connAllowed("System", conn));
+    ASSERT_EQ(conn.reason, FORT_CONN_REASON_DNS_FORWARDER);
 }
 
 TEST_F(ConnFilterTest, dnsPorts)
@@ -974,7 +1032,7 @@ TEST_F(ConnFilterTest, rulePeriods)
     }));
 
     // The Rules' Time Period is inactive
-    writeConf(/*activePeriodsMask=*/0b01);
+    writeConf({ .activePeriodsMask = 0b01 });
 
     FORT_CONF_META_CONN conn = connFilterConn("2.2.2.2");
     ASSERT_TRUE(connAllowed("C:\\App\\rule.exe", conn));
@@ -987,7 +1045,7 @@ TEST_F(ConnFilterTest, rulePeriods)
     ASSERT_EQ(conn.rule_id, 2);
 
     // The Rules' Time Period is active
-    writeConf(/*activePeriodsMask=*/0b10);
+    writeConf({ .activePeriodsMask = 0b10 });
 
     conn = connFilterConn("2.2.2.2");
     ASSERT_FALSE(connAllowed("C:\\App\\rule.exe", conn));
