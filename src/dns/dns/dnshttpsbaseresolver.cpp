@@ -1,6 +1,7 @@
 #include "dnshttpsbaseresolver.h"
 
 #include <QLoggingCategory>
+#include <QTimer>
 
 #include <algorithm>
 #include <numeric>
@@ -10,6 +11,12 @@ namespace {
 const QLoggingCategory LC("dns.httpsResolver");
 
 inline constexpr int serverFailedTime = 5 * 60 * 1000; // msecs
+
+// The server's result after its timeout or the query's resolving
+bool isLateResult(const DnsHttpsQueryPtr &query, int serverIndex)
+{
+    return query->serverIndex != serverIndex;
+}
 
 }
 
@@ -36,8 +43,11 @@ bool DnsHttpsBaseResolver::open(const QStringList &servers)
 void DnsHttpsBaseResolver::resolve(const DnsRequest &request)
 {
     // Without the id, for the HTTP caches
-    const DnsHttpsQueryPtr query(
-            new DnsHttpsQuery { request, request.query.write(/*id=*/0), serverIndexes() });
+    const DnsHttpsQueryPtr query(new DnsHttpsQuery {
+            .request = request,
+            .data = request.query.write(/*id=*/0),
+            .serverIndexes = serverIndexes(),
+    });
 
     sendQuery(query);
 }
@@ -45,6 +55,9 @@ void DnsHttpsBaseResolver::resolve(const DnsRequest &request)
 void DnsHttpsBaseResolver::processResponse(
         const DnsHttpsQueryPtr &query, int serverIndex, const QByteArray &response)
 {
+    if (isLateResult(query, serverIndex))
+        return;
+
     const DnsRequest &request = query->request;
 
     DnsAnswer answer;
@@ -56,12 +69,15 @@ void DnsHttpsBaseResolver::processResponse(
 
     setServerFailed(serverIndex, false);
 
-    emit resolved(request, answer);
+    finishQuery(query, answer);
 }
 
 void DnsHttpsBaseResolver::processError(
         const DnsHttpsQueryPtr &query, int serverIndex, const QString &error)
 {
+    if (isLateResult(query, serverIndex))
+        return;
+
     query->error = error;
 
     if (!isServerFailed(serverIndex)) {
@@ -101,11 +117,24 @@ void DnsHttpsBaseResolver::sendQuery(const DnsHttpsQueryPtr &query)
         DnsAnswer answer;
         answer.setError(query->request.query, query->error);
 
-        emit resolved(query->request, answer);
+        finishQuery(query, answer);
         return;
     }
 
     const int serverIndex = query->serverIndexes.takeFirst();
+    query->serverIndex = serverIndex;
+
+    // The server's transport may extend its own timeouts while some data comes
+    QTimer::singleShot(requestTimeout, this, [=, this] {
+        processError(query, serverIndex, QStringLiteral("Timeout of the answer"));
+    });
 
     sendServerQuery(query, serverIndex);
+}
+
+void DnsHttpsBaseResolver::finishQuery(const DnsHttpsQueryPtr &query, const DnsAnswer &answer)
+{
+    query->serverIndex = -1;
+
+    emit resolved(query->request, answer);
 }

@@ -8,6 +8,8 @@
 
 struct DnsHttpsQuery
 {
+    int serverIndex = -1; // of the server asked now, -1 when resolved
+
     DnsRequest request;
     QByteArray data; // the query to send
     QList<int> serverIndexes; // of the servers to ask yet
@@ -17,13 +19,13 @@ struct DnsHttpsQuery
 using DnsHttpsQueryPtr = std::shared_ptr<DnsHttpsQuery>;
 
 // Sends the queries to the upstream servers by DNS over HTTPS (RFC 8484): to the first server,
-// to the next ones when it fails
+// to the next ones when it fails or doesn't answer in time
 class DnsHttpsBaseResolver : public DnsResolver
 {
     Q_OBJECT
 
 public:
-    static constexpr int requestTimeout = 4 * 1000; // msecs
+    static constexpr int requestTimeout = 4 * 1000; // msecs, of a server's answer
 
     explicit DnsHttpsBaseResolver(QObject *parent = nullptr);
 
@@ -51,6 +53,8 @@ private:
     void setServerFailed(int serverIndex, bool failed);
 
     void sendQuery(const DnsHttpsQueryPtr &query);
+
+    void finishQuery(const DnsHttpsQueryPtr &query, const DnsAnswer &answer);
 
 private:
     QList<DnsHttpsServer> m_servers;

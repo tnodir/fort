@@ -4,6 +4,7 @@
 #include <QNetworkDatagram>
 #include <QTcpServer>
 #include <QTcpSocket>
+#include <QTimer>
 #include <QUdpSocket>
 
 #include <ares.h>
@@ -63,6 +64,7 @@ public:
     }
 
 public:
+    bool trickling = false; // writes the response's body by a byte a second
     int status = 0;
     QList<HttpRequest> requests;
 
@@ -104,7 +106,22 @@ private:
     {
         socket->write("HTTP/1.1 " + QByteArray::number(status) + " Status\r\n"
                 + "Content-Type: application/dns-message\r\n"
-                + "Content-Length: " + QByteArray::number(body.size()) + "\r\n\r\n" + body);
+                + "Content-Length: " + QByteArray::number(body.size()) + "\r\n\r\n");
+
+        if (trickling) {
+            writeTrickle(socket, body);
+        } else {
+            socket->write(body);
+        }
+    }
+
+    static void writeTrickle(QTcpSocket *socket, const QByteArray &body)
+    {
+        auto timer = new QTimer(socket);
+        timer->start(1000);
+
+        QObject::connect(timer, &QTimer::timeout, socket,
+                [=, pos = qsizetype(0)]() mutable { socket->write(body.mid(pos++, 1)); });
     }
 
     static QByteArray createAnswer(const QByteArray &queryData)
@@ -278,6 +295,40 @@ TEST_F(DnsUpstreamTest, httpsResolver)
 
     // The last server's error
     ASSERT_FALSE(resolvedAnswer.error().isEmpty());
+}
+
+TEST_F(DnsUpstreamTest, httpsResolverTimeout)
+{
+    HttpServer slowServer;
+    slowServer.trickling = true;
+    HttpServer server;
+
+    DnsHttpsResolver resolver;
+    resolver.setServers({ slowServer.dnsServer(), server.dnsServer() });
+
+    DnsRequest request;
+    ASSERT_TRUE(request.query.parse(writeQuery(0x3333, "www.example.com", /*withOpt=*/false)));
+
+    QEventLoop loop;
+    DnsAnswer resolvedAnswer;
+    QObject::connect(&resolver, &DnsHttpsResolver::resolved, &loop,
+            [&](const DnsRequest & /*request*/, const DnsAnswer &answer) {
+                resolvedAnswer = answer;
+                loop.quit();
+            });
+
+    // Not to hang on the failure: the slow server's body takes longer
+    QTimer::singleShot(3 * DnsHttpsBaseResolver::requestTimeout, &loop, &QEventLoop::quit);
+
+    resolver.resolve(request);
+    loop.exec();
+
+    // The next server is asked after the slow one's timeout
+    ASSERT_EQ(slowServer.requests.size(), 1);
+    ASSERT_EQ(server.requests.size(), 1);
+
+    ASSERT_EQ(resolvedAnswer.addresses().ip4Array(),
+            QVector<quint32>({ NetFormatUtil::textToIp4("1.2.3.4") }));
 }
 
 namespace {
