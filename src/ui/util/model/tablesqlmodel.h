@@ -34,7 +34,7 @@ public:
     void sort(int column, Qt::SortOrder order = Qt::AscendingOrder) override;
 
     /* The ids (the first column of the SELECT) of the (ascending) rows, read by one pass */
-    virtual QVector<qint64> idsByRows(const QVector<int> &rows) const;
+    QVector<qint64> idsByRows(const QVector<int> &rows) const;
     /* The ids of the list present now, with their rows (ascending) */
     QVector<IdRow> rowsByIds(const QVector<qint64> &idList) const;
 
@@ -62,8 +62,8 @@ protected:
     int sqlRowCount() const { return m_sqlRowCount; }
     void setSqlRowCount(int v) const { m_sqlRowCount = v; }
 
-private:
-    void walkIds(const std::function<bool(int row, qint64 id)> &visit) const;
+    /* Visit the rows' ids in the rows' order, while visit() returns true */
+    virtual void walkIds(const std::function<bool(int row, qint64 id)> &visit) const;
 
 private:
     int m_sortColumn = -1;

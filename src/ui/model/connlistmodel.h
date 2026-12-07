@@ -40,7 +40,6 @@ public:
     /* The rows' order by the column's values: negative, 0 or positive */
     static int compareConnRows(const ConnRow &a, const ConnRow &b, ConnListColumn column);
 
-    QVector<qint64> idsByRows(const QVector<int> &rows) const override;
     QString rowsAsFilter(const QVector<int> &rows) const;
 
     static QString reasonText(FortConnReason reason);
@@ -90,6 +89,8 @@ protected:
             qint64 oldIdMin, qint64 oldIdMax, qint64 idMin, qint64 idMax) const;
 
     virtual qint64 connIdByIndex(int row) const;
+
+    void walkIds(const std::function<bool(int row, qint64 id)> &visit) const override;
 
     int doSqlCount() const override;
     QString sqlBase() const override;

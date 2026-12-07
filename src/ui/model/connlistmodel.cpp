@@ -433,18 +433,6 @@ int ConnListModel::compareConnRows(const ConnRow &a, const ConnRow &b, ConnListC
     return func(a, b);
 }
 
-QVector<qint64> ConnListModel::idsByRows(const QVector<int> &rows) const
-{
-    QVector<qint64> connIds;
-    connIds.reserve(rows.size());
-
-    for (const int row : rows) {
-        connIds.append(connIdByIndex(row));
-    }
-
-    return connIds;
-}
-
 QString ConnListModel::rowsAsFilter(const QVector<int> &rows) const
 {
     return FilterLineText::connsAddressesText(
@@ -558,6 +546,16 @@ bool ConnListModel::isConnIdRangeOut(
 qint64 ConnListModel::connIdByIndex(int row) const
 {
     return isAscendingOrder() ? (connIdMin() + row) : (connIdMax() - row);
+}
+
+void ConnListModel::walkIds(const std::function<bool(int row, qint64 id)> &visit) const
+{
+    const int count = rowCount();
+
+    for (int row = 0; row < count; ++row) {
+        if (!visit(row, connIdByIndex(row)))
+            break;
+    }
 }
 
 void ConnListModel::fillShownConnIdRange(qint64 &idMin, qint64 &idMax)
