@@ -21,6 +21,7 @@
 #include <model/zonesourcewrapper.h>
 #include <user/iniuser.h>
 #include <util/guiutil.h>
+#include <util/json/jsonfilter.h>
 
 #include "zonescontroller.h"
 
@@ -48,6 +49,7 @@ void ZoneEditDialog::initialize(const Zone &zone)
     m_cbCustomUrl->setChecked(zone.customUrl);
     m_editUrl->setText(zone.url);
     m_editFormData->setText(zone.formData);
+    m_editJsonFilter->setText(zone.jsonFilter);
     m_editText->setText(zone.textInline);
 
     initializeBySource(zoneSource);
@@ -64,7 +66,12 @@ void ZoneEditDialog::initializeBySource(const ZoneSourceWrapper &zoneSource)
     if (!m_cbCustomUrl->isChecked()) {
         m_editUrl->setText(zoneSource.url());
         m_editFormData->setText(zoneSource.formData());
+        m_editJsonFilter->setText(zoneSource.jsonFilter());
     }
+
+    const bool isJson = zoneListModel()->isJsonSource(zoneSource.code());
+    m_labelJsonFilter->setVisible(isJson);
+    m_editJsonFilter->setVisible(isJson);
 
     const bool isTextInline = zoneSource.isTextInline();
     m_frameUrl->setVisible(!isTextInline);
@@ -95,10 +102,15 @@ void ZoneEditDialog::retranslateUi()
 
     m_cbEnabled->setText(tr("Enabled"));
     m_cbCustomUrl->setText(tr("Custom URL"));
-    m_cbCustomUrl->setToolTip(tr("Use own URL and Form Data instead of the Source's ones"));
+    m_cbCustomUrl->setToolTip(
+            tr("Use own URL, Form Data and JSON Filter instead of the Source's ones"));
     m_labelUrl->setText(tr("URL:"));
     m_labelFormData->setText(tr("Form Data:"));
     m_labelFormData->setToolTip(tr("The data sent with the download request"));
+    m_labelJsonFilter->setText(tr("JSON Filter:"));
+    m_labelJsonFilter->setToolTip(tr("Comma-separated paths of the strings to select, e.g.: "
+                                     "prefixes[service=EC2].ip_prefix\n"
+                                     "Empty or *: all strings"));
 
     retranslateEditTextPlaceholderText();
 
@@ -316,9 +328,20 @@ QLayout *ZoneEditDialog::setupUrlLayout()
     layout->addRow("Form Data:", m_editFormData);
     m_labelFormData = ControlUtil::formRowLabel(layout, m_editFormData);
 
+    // JSON Filter
+    m_editJsonFilter = new LineEdit();
+    m_editJsonFilter->setObjectName("editJsonFilter");
+    m_editJsonFilter->setMaxLength(1024);
+    m_editJsonFilter->setEnabled(false);
+    m_editJsonFilter->setPlaceholderText("*");
+
+    layout->addRow("JSON Filter:", m_editJsonFilter);
+    m_labelJsonFilter = ControlUtil::formRowLabel(layout, m_editJsonFilter);
+
     connect(m_cbCustomUrl, &QCheckBox::toggled, this, [&](bool checked) {
         m_editUrl->setEnabled(checked);
         m_editFormData->setEnabled(checked);
+        m_editJsonFilter->setEnabled(checked);
     });
 
     return layout;
@@ -426,6 +449,16 @@ bool ZoneEditDialog::validateFields(const ZoneSourceWrapper &zoneSource) const
         m_editUrl->selectAll();
         m_editUrl->setFocus();
         m_editFormData->setText(zoneSource.formData());
+        m_editJsonFilter->setText(zoneSource.jsonFilter());
+        return false;
+    }
+
+    // JSON Filter
+    if (zoneListModel()->isJsonSource(zoneSource.code())
+            && !JsonFilter().parse(m_editJsonFilter->text())) {
+        windowManager()->showErrorBox(tr("Bad JSON Filter"));
+        m_editJsonFilter->selectAll();
+        m_editJsonFilter->setFocus();
         return false;
     }
 
@@ -444,5 +477,7 @@ void ZoneEditDialog::fillZone(Zone &zone, const ZoneSourceWrapper &zoneSource) c
     zone.customUrl = m_cbCustomUrl->isChecked();
     zone.url = m_editUrl->text();
     zone.formData = m_editFormData->text();
+    zone.jsonFilter =
+            zoneListModel()->isJsonSource(zoneSource.code()) ? m_editJsonFilter->text() : QString();
     zone.textInline = m_editText->toPlainText();
 }

@@ -82,6 +82,8 @@ private:
     LineEdit *m_editUrl = nullptr;
     QLabel *m_labelFormData = nullptr;
     LineEdit *m_editFormData = nullptr;
+    QLabel *m_labelJsonFilter = nullptr;
+    LineEdit *m_editJsonFilter = nullptr;
     QFrame *m_frameText = nullptr;
     PlainTextEdit *m_editText = nullptr;
     UsagesView *m_usagesView = nullptr;
