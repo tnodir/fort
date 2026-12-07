@@ -1,5 +1,6 @@
 #include "tst_dns.h"
 #include "tst_dnslocalnames.h"
+#include "tst_dnsupstream.h"
 
 #include <QCoreApplication>
 
