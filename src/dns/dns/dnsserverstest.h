@@ -24,6 +24,7 @@ struct DnsServerResult
         StatusInvalid, // the server's text isn't valid
         StatusSkipped, // not asked: another server is invalid
         StatusMixed, // not asked: the servers of different protocols are mixed
+        StatusUnsupported, // not asked: the system doesn't support the servers' protocol
     };
 
     // The server's answer is NOERROR

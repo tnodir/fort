@@ -481,6 +481,8 @@ QString DnsPage::serverStatusText(const DnsServerResult &result)
         return tr("Invalid server");
     case DnsServerResult::StatusMixed:
         return mixedServersText();
+    case DnsServerResult::StatusUnsupported:
+        return tr("This Windows version doesn't support DNS over HTTP/3");
     default:
         return {};
     }

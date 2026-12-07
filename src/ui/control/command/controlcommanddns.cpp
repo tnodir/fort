@@ -59,13 +59,9 @@ bool reportStatus(ProcessCommandResult &r)
     return true;
 }
 
-QString serverResultText(const DnsServerResult &result)
+QString serverStatusText(const DnsServerResult &result)
 {
     switch (result.status) {
-    case DnsServerResult::StatusAnswered:
-        return DnsUtil::rcodeText(result.rcode) + QString(" %1 ms").arg(result.msecs);
-    case DnsServerResult::StatusFailed:
-        return "error: " + result.error;
     case DnsServerResult::StatusTimeout:
         return "timeout";
     case DnsServerResult::StatusLoop:
@@ -74,8 +70,22 @@ QString serverResultText(const DnsServerResult &result)
         return "invalid server";
     case DnsServerResult::StatusMixed:
         return "mixed protocols";
+    case DnsServerResult::StatusUnsupported:
+        return "unsupported protocol";
     default:
         return {};
+    }
+}
+
+QString serverResultText(const DnsServerResult &result)
+{
+    switch (result.status) {
+    case DnsServerResult::StatusAnswered:
+        return DnsUtil::rcodeText(result.rcode) + QString(" %1 ms").arg(result.msecs);
+    case DnsServerResult::StatusFailed:
+        return "error: " + result.error;
+    default:
+        return serverStatusText(result);
     }
 }
 

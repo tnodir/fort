@@ -5,7 +5,6 @@
 #include <ares.h>
 
 #include "dnshttpsbaseresolver.h"
-#include "dnshttpsserver.h"
 #include "dnsresolver.h"
 #include "dnsutil.h"
 
@@ -119,9 +118,16 @@ bool DnsServersTest::checkLoopQuery(const DnsQuery &query)
 
 bool DnsServersTest::openResolvers()
 {
+    const auto serversResolver = DnsResolver::create(m_servers);
+
     // The forwarder can't ask them
-    if (DnsHttpsServer::isMixedServers(m_servers)) {
+    if (!serversResolver) {
         setNotAskedResults(DnsServerResult::StatusMixed);
+        return false;
+    }
+
+    if (!serversResolver->isSupported()) {
+        setNotAskedResults(DnsServerResult::StatusUnsupported);
         return false;
     }
 
