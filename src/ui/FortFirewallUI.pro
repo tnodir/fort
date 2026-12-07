@@ -363,6 +363,7 @@ SOURCES += \
     util/ini/mapsettings.cpp \
     util/ini/settings.cpp \
     util/ioc/ioccontainer.cpp \
+    util/json/jsonfilter.cpp \
     util/json/jsonutil.cpp \
     util/json/mapwrapper.cpp \
     util/model/ftstablesqlmodel.cpp \
@@ -807,6 +808,7 @@ HEADERS += \
     util/ini/settings.h \
     util/ioc/ioccontainer.h \
     util/ioc/iocservice.h \
+    util/json/jsonfilter.h \
     util/json/jsonutil.h \
     util/json/mapwrapper.h \
     util/model/ftstablesqlmodel.h \

@@ -268,6 +268,7 @@ void TaskInfoZoneDownloader::setupTaskWorkerByZone(TaskZoneDownloader *worker, i
     worker->setZoneEnabled(zoneRow.enabled);
     worker->setSort(zoneType.sort());
     worker->setIsHosts(zoneType.isHosts());
+    worker->setIsJson(zoneType.isJson());
     worker->setHostSubdomains(zoneSource.subdomains());
     worker->setEmptyNetMask(zoneType.emptyNetMask());
     worker->setZoneId(zoneRow.zoneId);

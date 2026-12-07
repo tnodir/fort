@@ -11,6 +11,7 @@ public:
         TypeBgp,
         TypeHosts,
         TypeHostsFile,
+        TypeJson,
     };
 
     explicit ZoneTypeWrapper(const QVariant &var = {});
@@ -26,6 +27,7 @@ public:
     int emptyNetMask() const;
 
     bool isHosts() const;
+    bool isJson() const;
 
     static int idByCode(const QString &code);
 };

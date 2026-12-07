@@ -12,6 +12,7 @@
 #include "tst_filterline.h"
 #include "tst_formatutil.h"
 #include "tst_ioccontainer.h"
+#include "tst_jsonfilter.h"
 #include "tst_netutil.h"
 #include "tst_regvaluebackup.h"
 #include "tst_ruletextparser.h"

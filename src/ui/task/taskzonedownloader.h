@@ -8,6 +8,7 @@
 #include "taskdownloader.h"
 
 class HostRange;
+class IpRange;
 
 class TaskZoneDownloader : public TaskDownloader
 {
@@ -24,6 +25,9 @@ public:
 
     bool isHosts() const { return m_isHosts; }
     void setIsHosts(bool v) { m_isHosts = v; }
+
+    bool isJson() const { return m_isJson; }
+    void setIsJson(bool v) { m_isJson = v; }
 
     bool hostSubdomains() const { return m_hostSubdomains; }
     void setHostSubdomains(bool v) { m_hostSubdomains = v; }
@@ -45,6 +49,9 @@ public:
 
     QString formData() const { return m_formData; }
     void setFormData(const QString &v) { m_formData = v; }
+
+    QString jsonFilter() const { return m_jsonFilter; }
+    void setJsonFilter(const QString &v) { m_jsonFilter = v; }
 
     QString textInline() const { return m_textInline; }
     void setTextInline(const QString &v) { m_textInline = v; }
@@ -72,8 +79,12 @@ public:
     // The addresses of the inline text (no URL) or of a local file aren't downloaded
     static bool isLocalUrl(const QString &url);
 
-    StringViewList parseAddresses(const QString &text, QString &textChecksum) const;
+    // A JSON document's strings selected by the filter
+    bool parseJsonStrings(const QByteArray &data, QStringList &strings) const;
 
+    StringViewList parseAddresses(const QString &text) const;
+
+    bool storeJsonData(const QByteArray &data);
     bool storeAddresses(const StringViewList &list);
     bool storeHosts(const StringViewList &list);
     bool loadAddresses();
@@ -99,6 +110,8 @@ private:
     void loadTextInline();
     void loadLocalFile();
 
+    bool storeIpRange(const IpRange &ipRange);
+
     bool storeCacheData(const QByteArray &data);
     bool loadCacheData(QByteArray &data);
 
@@ -107,6 +120,9 @@ private:
             const QString &filePath, const QString &binChecksum, QByteArray &data);
 
     bool cacheDataToText(const QByteArray &data, QString &text) const;
+
+    // The list's checksum is set when the cache is outdated
+    bool updateTextChecksum(const StringViewList &list);
     bool isCacheOutdated(const QString &newChecksum) const;
     bool hasCache() const;
 
@@ -114,6 +130,7 @@ private:
     bool m_zoneEnabled : 1 = false;
     bool m_sort : 1 = false;
     bool m_isHosts : 1 = false;
+    bool m_isJson : 1 = false;
     bool m_hostSubdomains : 1 = false;
 
     int m_emptyNetMask = 32;
@@ -126,6 +143,7 @@ private:
 
     QString m_url;
     QString m_formData;
+    QString m_jsonFilter;
 
     QString m_textInline;
 

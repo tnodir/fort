@@ -745,21 +745,71 @@ TEST_F(NetUtilTest, taskTasix)
     tasix.setEmptyNetMask(24);
     tasix.setPattern("^\\*\\D{2,5}([\\d./-]{7,})");
 
-    QString textChecksum;
     const auto text = QString::fromLatin1(buf);
-    const auto list = tasix.parseAddresses(text, textChecksum);
-    ASSERT_FALSE(textChecksum.isEmpty());
+    const auto list = tasix.parseAddresses(text);
     ASSERT_FALSE(list.isEmpty());
 
     const QString cachePath("./zones/");
 
-    tasix.setTextChecksum(textChecksum);
     tasix.setCachePath(cachePath);
     ASSERT_TRUE(tasix.storeAddresses(list));
 
     const QFileInfo out(cachePath + "tasix-mrlg.txt");
     ASSERT_TRUE(tasix.saveAddressesAsText(out.filePath()));
     ASSERT_GT(out.size(), 0);
+}
+
+TEST_F(NetUtilTest, taskJson)
+{
+    const QByteArray buf = FileUtil::readFileData(":/data/aws-ip-ranges.json");
+    ASSERT_FALSE(buf.isEmpty());
+
+    TaskZoneDownloader aws;
+    aws.setZoneId(3);
+    aws.setIsJson(true);
+    aws.setSort(true);
+    aws.setPattern(R"(^\s*(\S+))");
+
+    aws.setCachePath("./zones/");
+
+    // All strings: a string not of an address is skipped
+    QStringList strings;
+    ASSERT_TRUE(aws.parseJsonStrings(buf, strings));
+    ASSERT_GT(strings.size(), 7);
+
+    ASSERT_TRUE(aws.storeJsonData(buf));
+    ASSERT_EQ(aws.addressCount(), 7);
+
+    const QString allChecksum = aws.textChecksum();
+
+    aws.setJsonFilter("prefixes[service=EC2].ip_prefix, ipv6_prefixes[service=EC2].ipv6_prefix");
+
+    ASSERT_TRUE(aws.storeJsonData(buf));
+    ASSERT_EQ(aws.addressCount(), 3);
+    ASSERT_NE(aws.textChecksum(), allChecksum);
+
+    IpRange ipRange;
+    ASSERT_TRUE(ConfBuffer(aws.zoneData()).loadZone(ipRange));
+    ASSERT_EQ(ipRange.pair4Size(), 2);
+    ASSERT_EQ(ipRange.pair6Size(), 1);
+
+    // The cache is up to date
+    ASSERT_FALSE(aws.storeJsonData(buf));
+
+    // A string isn't split into lines
+    aws.setJsonFilter({});
+    ASSERT_TRUE(aws.storeJsonData(R"({ "a": "1.1.1.1\n2.2.2.2" })"));
+    ASSERT_EQ(aws.addressCount(), 1);
+
+    ASSERT_TRUE(ConfBuffer(aws.zoneData()).loadZone(ipRange));
+    ASSERT_EQ(ipRange.ip4Size(), 1);
+
+    // A bad filter or document
+    aws.setJsonFilter("prefixes.");
+    ASSERT_FALSE(aws.parseJsonStrings(buf, strings));
+
+    aws.setJsonFilter({});
+    ASSERT_FALSE(aws.parseJsonStrings("{", strings));
 }
 
 TEST_F(NetUtilTest, taskHosts)
@@ -769,9 +819,8 @@ TEST_F(NetUtilTest, taskHosts)
     hosts.setIsHosts(true);
     hosts.setPattern(R"(^\s*(\S+))");
 
-    QString textChecksum;
     const QString text("# comment\nWWW.Example.com # inline comment\n\n*.example.org\n");
-    const auto list = hosts.parseAddresses(text, textChecksum);
+    const auto list = hosts.parseAddresses(text);
     ASSERT_EQ(list.size(), 2);
 
     const QString cachePath("./zones/");
@@ -849,7 +898,6 @@ TEST_F(NetUtilTest, taskHostsFile)
     hosts.setPattern(R"((?:^\s*[^#\s]\S*|\G(?!^))(?:\s+(?:localhost(?:\.localdomain)?|local)"
                      R"(|broadcasthost|ip6-\S+|0\.0\.0\.0)(?=\s|#|$))*+\s+([^#\s]\S*))");
 
-    QString textChecksum;
     const QString text("# comment\n127.0.0.1 localhost\n127.0.0.1 localhost.localdomain\n"
                        "127.0.0.1 local\n255.255.255.255 broadcasthost\n::1 ip6-localhost\n"
                        "::1 localhost ip6-localhost ip6-loopback\n"
@@ -859,7 +907,7 @@ TEST_F(NetUtilTest, taskHostsFile)
                        "  no-address.example.com\n"
                        "0.0.0.0 alias1.example.com\talias2.example.com  alias3.example.com\r\n"
                        "127.0.0.1 localhost alias.example.org # commented.example.org\n");
-    const auto list = hosts.parseAddresses(text, textChecksum);
+    const auto list = hosts.parseAddresses(text);
     ASSERT_EQ(list.size(), 7);
 
     hosts.setCachePath("./zones/");

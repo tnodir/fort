@@ -128,6 +128,21 @@ void IpRange::toList(QStringList &list) const
 
 bool IpRange::fromList(const StringViewList &list, bool sort)
 {
+    return parseList(list, sort, /*validList=*/nullptr);
+}
+
+StringViewList IpRange::fromValidList(const StringViewList &list, bool sort)
+{
+    StringViewList validList;
+    parseList(list, sort, &validList);
+
+    ValueRange::clear(); // the skipped lines' errors
+
+    return validList;
+}
+
+bool IpRange::parseList(const StringViewList &list, bool sort, StringViewList *validList)
+{
     clear();
 
     RangeMap<ip4_t> ip4RangeMap;
@@ -140,13 +155,24 @@ bool IpRange::fromList(const StringViewList &list, bool sort)
         if (lineTrimmed.isEmpty() || lineTrimmed.startsWith('#')) // commented line
             continue;
 
-        if (parseIpLine(line, ip4RangeMap) != ErrorOk) {
+        if (parseIpLine(line, ip4RangeMap) == ErrorOk) {
+            if (validList) {
+                validList->append(line);
+            }
+        } else if (!validList) {
             appendErrorDetails(QString("line='%1'").arg(line));
             setErrorLineNo(lineNo);
             return false;
         }
     }
 
+    fillArrays(ip4RangeMap, sort);
+
+    return true;
+}
+
+void IpRange::fillArrays(const RangeMap<ip4_t> &ip4RangeMap, bool sort)
+{
     fillRangeArrays<ip4_t>({
             .rangeMap = ip4RangeMap,
             .valuesArray = m_ip4Array,
@@ -158,8 +184,6 @@ bool IpRange::fromList(const StringViewList &list, bool sort)
         sortIp6Array(m_ip6Array);
         sortIp6PairArray(m_pair6FromArray, m_pair6ToArray);
     }
-
-    return true;
 }
 
 IpRange::ParseError IpRange::parseIpLine(const QStringView line, RangeMap<ip4_t> &ip4RangeMap)

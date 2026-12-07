@@ -1,10 +1,12 @@
 #include "taskzonedownloader.h"
 
 #include <QCryptographicHash>
+#include <QJsonDocument>
 #include <QLoggingCategory>
 
 #include <util/conf/confbuffer.h>
 #include <util/fileutil.h>
+#include <util/json/jsonfilter.h>
 #include <util/net/hostrange.h>
 #include <util/net/iprange.h>
 #include <util/net/netdownloader.h>
@@ -27,6 +29,39 @@ QByteArray emptyZoneData()
     confBuf.writeZone(IpRange());
 
     return confBuf.buffer();
+}
+
+template<typename Lines>
+StringViewList parseLines(const QRegularExpression &re, const Lines &lines)
+{
+    StringViewList list;
+
+    for (const QStringView line : lines) {
+        if (line.startsWith('#') || line.startsWith(';')) // commented line
+            continue;
+
+        // A pattern may match several addresses of a line, e.g. the hosts file's aliases
+        auto it = StringUtil::globalMatch(re, line);
+        while (it.hasNext()) {
+            const auto match = it.next();
+
+            list.append(line.mid(match.capturedStart(1), match.capturedLength(1)));
+        }
+    }
+
+    return list;
+}
+
+QString listChecksum(const StringViewList &list)
+{
+    QCryptographicHash cryptoHash(QCryptographicHash::Sha256);
+
+    for (const QStringView ip : list) {
+        cryptoHash.addData(ip.toLatin1());
+        cryptoHash.addData("\n");
+    }
+
+    return QString::fromLatin1(cryptoHash.result().toHex());
 }
 }
 
@@ -71,19 +106,34 @@ void TaskZoneDownloader::downloadFinished(const QByteArray &data, bool success)
 
 bool TaskZoneDownloader::storeData(const QByteArray &data)
 {
-    QString newChecksum;
+    if (isJson()) {
+        return storeJsonData(data);
+    }
+
     const auto text = QString::fromLatin1(data);
-    const auto list = parseAddresses(text, newChecksum);
+    const auto list = parseAddresses(text);
 
-    if (list.isEmpty() || !isCacheOutdated(newChecksum))
+    if (!updateTextChecksum(list))
         return false;
-
-    setTextChecksum(newChecksum);
 
     const bool success = isHosts() ? storeHosts(list) : storeAddresses(list);
     setAddressCount(success ? list.size() : 0);
 
     return success;
+}
+
+bool TaskZoneDownloader::updateTextChecksum(const StringViewList &list)
+{
+    if (list.isEmpty())
+        return false;
+
+    const auto newChecksum = listChecksum(list);
+    if (!isCacheOutdated(newChecksum))
+        return false;
+
+    setTextChecksum(newChecksum);
+
+    return true;
 }
 
 bool TaskZoneDownloader::isCacheOutdated(const QString &newChecksum) const
@@ -117,36 +167,54 @@ void TaskZoneDownloader::loadLocalFile()
     startStoreFile(url());
 }
 
-StringViewList TaskZoneDownloader::parseAddresses(const QString &text, QString &checksum) const
+bool TaskZoneDownloader::parseJsonStrings(const QByteArray &data, QStringList &strings) const
 {
-    StringViewList list;
-    QCryptographicHash cryptoHash(QCryptographicHash::Sha256);
-
-    // Parse lines
-    const QRegularExpression re(pattern());
-
-    const auto lines = StringUtil::tokenizeView(text, QLatin1Char('\n'), true);
-
-    for (const auto &line : lines) {
-        if (line.startsWith('#') || line.startsWith(';')) // commented line
-            continue;
-
-        // A pattern may match several addresses of a line, e.g. the hosts file's aliases
-        auto it = StringUtil::globalMatch(re, line);
-        while (it.hasNext()) {
-            const auto match = it.next();
-
-            const auto ip = line.mid(match.capturedStart(1), match.capturedLength(1));
-            list.append(ip);
-
-            cryptoHash.addData(ip.toLatin1());
-            cryptoHash.addData("\n");
-        }
+    JsonFilter filter;
+    if (!filter.parse(jsonFilter())) {
+        qCWarning(LC) << zoneName() << ": Bad JSON filter:" << jsonFilter();
+        return false;
     }
 
-    checksum = QString::fromLatin1(cryptoHash.result().toHex());
+    QJsonParseError jsonError;
+    const auto doc = QJsonDocument::fromJson(data, &jsonError);
+    if (doc.isNull()) {
+        qCWarning(LC) << zoneName() << ":" << jsonError.errorString();
+        return false;
+    }
 
-    return list;
+    strings = filter.select(doc);
+
+    return true;
+}
+
+StringViewList TaskZoneDownloader::parseAddresses(const QString &text) const
+{
+    const auto lines = StringUtil::tokenizeView(text, QLatin1Char('\n'), true);
+
+    return parseLines(QRegularExpression(pattern()), lines);
+}
+
+bool TaskZoneDownloader::storeJsonData(const QByteArray &data)
+{
+    QStringList strings;
+    if (!parseJsonStrings(data, strings))
+        return false;
+
+    // Each string is a line: a string not of an address is skipped
+    const auto lines = parseLines(QRegularExpression(pattern()), strings);
+
+    IpRange ipRange;
+    ipRange.setEmptyNetMask(emptyNetMask());
+
+    const auto list = ipRange.fromValidList(lines, sort());
+
+    if (!updateTextChecksum(list))
+        return false;
+
+    const bool success = storeIpRange(ipRange);
+    setAddressCount(success ? list.size() : 0);
+
+    return success;
 }
 
 bool TaskZoneDownloader::storeAddresses(const StringViewList &list)
@@ -159,6 +227,11 @@ bool TaskZoneDownloader::storeAddresses(const StringViewList &list)
         return false;
     }
 
+    return storeIpRange(ipRange);
+}
+
+bool TaskZoneDownloader::storeIpRange(const IpRange &ipRange)
+{
     ConfBuffer confBuf;
     confBuf.writeZone(ipRange);
 

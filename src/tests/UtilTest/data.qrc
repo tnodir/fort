@@ -1,5 +1,7 @@
 <RCC>
     <qresource prefix="/">
+        <file>data/aws-ip-ranges.json</file>
+        <file>data/github-meta.json</file>
         <file>data/tasix-mrlg.html</file>
     </qresource>
 </RCC>

@@ -47,6 +47,11 @@ bool ZoneTypeWrapper::isHosts() const
     return valueBool("hosts");
 }
 
+bool ZoneTypeWrapper::isJson() const
+{
+    return valueBool("json");
+}
+
 int ZoneTypeWrapper::idByCode(const QString &code)
 {
     static const QHash<QString, int> map = {
@@ -54,6 +59,7 @@ int ZoneTypeWrapper::idByCode(const QString &code)
         { "bgp", TypeBgp },
         { "host", TypeHosts },
         { "hosts_file", TypeHostsFile },
+        { "json", TypeJson },
     };
 
     return map.value(code, TypeGeneric);

@@ -1,0 +1,32 @@
+{
+  "verifiable_password_authentication": false,
+  "ssh_key_fingerprints": {
+    "SHA256_ED25519": "+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU"
+  },
+  "ssh_keys": [
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl"
+  ],
+  "hooks": [
+    "192.30.252.0/22",
+    "2a0a:a440::/29"
+  ],
+  "web": [
+    "192.30.252.0/22",
+    "140.82.112.0/20",
+    "2a0a:a440::/29"
+  ],
+  "api": [
+    "192.30.252.0/22",
+    "20.201.28.148/32"
+  ],
+  "git": [
+    "140.82.112.0/20",
+    "20.201.28.151/32"
+  ],
+  "domains": {
+    "website": [
+      "*.github.com",
+      "github.com"
+    ]
+  }
+}

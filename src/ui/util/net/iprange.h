@@ -72,6 +72,9 @@ public:
 
     bool fromList(const StringViewList &list, bool sort = true) override;
 
+    // The lines not of an address are skipped: returns the valid ones
+    StringViewList fromValidList(const StringViewList &list, bool sort = true);
+
     void write(ConfData &confData) const override;
 
 private:
@@ -84,6 +87,10 @@ private:
         ErrorBadAddress2,
         ErrorBadRange,
     };
+
+    // A bad line fails the list, unless the valid lines are collected
+    bool parseList(const StringViewList &list, bool sort, StringViewList *validList);
+    void fillArrays(const RangeMap<ip4_t> &ip4RangeMap, bool sort);
 
     IpRange::ParseError parseIpLine(const QStringView line, RangeMap<ip4_t> &ip4RangeMap);
 

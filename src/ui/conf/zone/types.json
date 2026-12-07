@@ -28,5 +28,14 @@
         "description": "Hosts file: each name after an address",
         "hosts": true,
         "pattern": "(?:^\\s*[^#\\s]\\S*|\\G(?!^))(?:\\s+(?:localhost(?:\\.localdomain)?|local|broadcasthost|ip6-\\S+|0\\.0\\.0\\.0)(?=\\s|#|$))*+\\s+([^#\\s]\\S*)"
+    },
+    {
+        "code": "json",
+        "title": "JSON",
+        "description": "JSON document: the strings selected by the JSON Filter",
+        "json": true,
+        "sort": true,
+        "pattern": "^\\s*(\\S+)",
+        "emptyNetMask": 32
     }
 ]
