@@ -20,6 +20,7 @@ class AppPendingConnsWindow : public AppConnsWindow
 public:
     explicit AppPendingConnsWindow(const App &app, QWidget *parent = nullptr);
 
+    QString windowIconPath() const override { return ":/icons/pause.png"; }
     QString helpSection() const override { return "ask-to-connect"; }
 
 protected:
