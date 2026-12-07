@@ -737,7 +737,7 @@ QString ConnListModel::reasonIconPath(FortConnReason reason)
         return reasonIcons[index];
     }
 
-    return ":/icons/information.png";
+    return ":/icons/info_rhombus.png";
 }
 
 QString ConnListModel::reasonDetailsText(const Conn &conn)
@@ -888,7 +888,7 @@ QString ConnListModel::columnIconPath(const ConnListColumn column)
     case ConnListColumn::Action:
         return ":/icons/road_sign.png";
     case ConnListColumn::Reason:
-        return ":/icons/information.png";
+        return ":/icons/info_rhombus.png";
     }
 
     return {};
