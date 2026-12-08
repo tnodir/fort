@@ -77,6 +77,11 @@ void PanelDock::takeFormWindow()
     w->setParent(nullptr, Qt::Window);
 }
 
+void PanelDock::closeFormWindow()
+{
+    windowManager()->closeWindowByCode(m_formWindow->windowCode());
+}
+
 bool PanelDock::event(QEvent *event)
 {
     // A double click on the title bar doesn't float the dock
@@ -151,8 +156,7 @@ QWidget *PanelDock::setupTitleBar()
     m_btWindowMenu->setFormWindow(m_formWindow);
     m_btWindowMenu->setDocked(true);
 
-    m_btClose = ControlUtil::createCloseButton(
-            [&] { windowManager()->closeWindowByCode(m_formWindow->windowCode()); });
+    m_btClose = ControlUtil::createCloseButton([this] { closeFormWindow(); });
     m_btClose->setObjectName("btClose");
 
     auto layout = ControlUtil::createHLayoutByWidgets({ m_iconLabel, m_titleLabel,

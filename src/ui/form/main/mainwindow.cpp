@@ -2,10 +2,12 @@
 
 #include <QAction>
 #include <QApplication>
+#include <QChildEvent>
 #include <QGridLayout>
 #include <QLabel>
 #include <QMainWindow>
 #include <QPushButton>
+#include <QTabBar>
 #include <QTabWidget>
 #include <QVBoxLayout>
 
@@ -146,6 +148,19 @@ bool MainWindow::checkAboutToClose()
     return false;
 }
 
+bool MainWindow::eventFilter(QObject *watched, QEvent *event)
+{
+    // The dock host's tab bars are created by Qt for the tabified docks
+    if (event->type() == QEvent::ChildPolished) {
+        const auto tabBar = qobject_cast<QTabBar *>(static_cast<QChildEvent *>(event)->child());
+        if (tabBar) {
+            setupDockTabBar(tabBar);
+        }
+    }
+
+    return FormWindow::eventFilter(watched, event);
+}
+
 QList<PanelDock *> MainWindow::docks() const
 {
     QList<PanelDock *> list;
@@ -248,6 +263,14 @@ PanelDock *MainWindow::dockOf(const QWidget *w) const
     }
 
     return nullptr;
+}
+
+PanelDock *MainWindow::dockAtTab(const QTabBar *tabBar, int index) const
+{
+    // Qt keeps the tab's dock widget as its data
+    const auto dock = reinterpret_cast<PanelDock *>(tabBar->tabData(index).value<quintptr>());
+
+    return docks().contains(dock) ? dock : nullptr;
 }
 
 bool MainWindow::isShownWidget(const QWidget *w) const
@@ -417,6 +440,19 @@ void MainWindow::setupDockHost()
     m_dockHost->setTabPosition(Qt::AllDockWidgetAreas, QTabWidget::North);
 
     m_dockHost->setCentralWidget(m_labelHint);
+
+    m_dockHost->installEventFilter(this);
+}
+
+void MainWindow::setupDockTabBar(QTabBar *tabBar)
+{
+    tabBar->setTabsClosable(true);
+
+    connect(tabBar, &QTabBar::tabCloseRequested, this, [this, tabBar](int index) {
+        if (auto dock = dockAtTab(tabBar, index)) {
+            dock->closeFormWindow();
+        }
+    });
 }
 
 void MainWindow::updateHint()

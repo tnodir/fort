@@ -21,6 +21,8 @@ public:
 
     void takeFormWindow();
 
+    void closeFormWindow();
+
 protected:
     bool event(QEvent *event) override;
     bool eventFilter(QObject *watched, QEvent *event) override;

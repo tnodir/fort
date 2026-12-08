@@ -7,6 +7,7 @@
 
 QT_FORWARD_DECLARE_CLASS(QAction)
 QT_FORWARD_DECLARE_CLASS(QMainWindow)
+QT_FORWARD_DECLARE_CLASS(QTabBar)
 
 class MainMenuBar;
 class PanelDock;
@@ -44,6 +45,8 @@ public:
 protected:
     bool closeOnEscape() const override { return false; }
 
+    bool eventFilter(QObject *watched, QEvent *event) override;
+
 protected slots:
     bool checkAboutToClose() override;
 
@@ -51,6 +54,7 @@ private:
     QStringList dockGroups() const;
 
     PanelDock *dockOf(const QWidget *w) const;
+    PanelDock *dockAtTab(const QTabBar *tabBar, int index) const;
     bool isShownWidget(const QWidget *w) const;
 
     void restoreDocks();
@@ -65,6 +69,7 @@ private:
     void setupLockActions();
     QWidget *setupHeader();
     void setupDockHost();
+    void setupDockTabBar(QTabBar *tabBar);
 
     void updateHint();
 
