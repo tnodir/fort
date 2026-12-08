@@ -165,7 +165,9 @@ QString AppConnsWindow::clearAllConfirmText() const
 
 void AppConnsWindow::clearAllConns()
 {
-    ctrl()->deleteAppConns(appConnListModel()->confAppId(), appConnListModel()->appPath());
+    const ConnApp &connApp = appConnListModel()->connApp();
+
+    ctrl()->deleteAppConns(connApp.confAppId, connApp.appPath);
 }
 
 bool AppConnsWindow::updateApp(const App &app)
@@ -211,7 +213,7 @@ void AppConnsWindow::updateProgramColumnHidden()
     auto header = connListView()->horizontalHeader();
 
     // A wildcard program's connections have different paths
-    const bool isAppPath = !appConnListModel()->appPath().isEmpty();
+    const bool isAppPath = !appConnListModel()->connApp().appPath.isEmpty();
     header->setSectionHidden(int(ConnListColumn::Program), /*hide=*/isAppPath);
 }
 

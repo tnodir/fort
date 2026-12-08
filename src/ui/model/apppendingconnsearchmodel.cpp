@@ -142,13 +142,12 @@ void AppPendingConnSearchModel::updateTimeoutsProgress()
 
 bool AppPendingConnSearchModel::isListedApp() const
 {
-    return m_listedConfAppId == confAppId() && m_listedAppPath == appPath();
+    return m_listedApp == connApp();
 }
 
 void AppPendingConnSearchModel::setListedApp()
 {
-    m_listedConfAppId = confAppId();
-    m_listedAppPath = appPath();
+    m_listedApp = connApp();
 }
 
 void AppPendingConnSearchModel::updatePendingConnIds()

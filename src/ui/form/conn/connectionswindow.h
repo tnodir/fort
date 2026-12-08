@@ -87,6 +87,7 @@ private:
     void setupHeaderConnections();
     void setupConnRowAction(
             QAction *action, const std::function<void(const ConnRow &connRow)> &func);
+    void filterConnApp(const ConnRow &connRow);
     void setupEditSearch();
     void setupFilter();
     void setupConnsCount();
@@ -126,6 +127,7 @@ private:
     QPushButton *m_btEdit = nullptr;
     QAction *m_actAddFilter = nullptr;
     QAction *m_actAddProgram = nullptr;
+    QAction *m_actFilterApp = nullptr;
     QAction *m_actCopyAsFilter = nullptr;
     QAction *m_actCopy = nullptr;
     QAction *m_actLookupIp = nullptr;

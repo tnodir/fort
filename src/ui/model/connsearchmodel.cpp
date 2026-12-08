@@ -5,6 +5,7 @@
 #include <algorithm>
 
 #include <sqlite/dbquery.h>
+#include <sqlite/dbvar.h>
 #include <sqlite/sqlitestmt.h>
 
 #include <appinfo/appinfocache.h>
@@ -227,14 +228,32 @@ void ConnSearchModel::updateSearch()
     reloadConnRows();
 }
 
-qint64 ConnSearchModel::lastConnsIdMin(qint64 idMax, int count) const
+const ConnApp *ConnSearchModel::searchApp() const
 {
-    return idMax - count + 1;
+    const ConnApp &app = m_appliedConnFilter.app();
+
+    return app.isNull() ? nullptr : &app;
 }
 
 QString ConnSearchModel::sqlSearchWhere() const
 {
-    return " WHERE t.conn_id > ?1";
+    QString sql = " WHERE t.conn_id > ?1";
+
+    if (searchApp()) {
+        sql += " AND (a.conf_app_id = ?3 OR a.path = ?4"
+               "   OR ia.conf_app_id = ?3 OR ia.path = ?4)";
+    }
+
+    return sql;
+}
+
+void ConnSearchModel::fillSearchVars(QVariantList &vars) const
+{
+    const ConnApp *app = searchApp();
+    if (!app)
+        return;
+
+    vars << DbVar::nullable(app->confAppId) << DbVar::nullable(app->appPath);
 }
 
 qint64 ConnSearchModel::searchConnIdMin(int count)
@@ -244,6 +263,26 @@ qint64 ConnSearchModel::searchConnIdMin(int count)
 
     /* Search in the last connections only */
     return qMax(idMin, lastConnsIdMin(idMax, count));
+}
+
+qint64 ConnSearchModel::lastConnsIdMin(qint64 idMax, int count) const
+{
+    const ConnApp *app = searchApp();
+    if (!app) {
+        return idMax - count + 1;
+    }
+
+    /* The program's last connections */
+    return DbQuery(sqliteDb())
+            .sql(StatSql::sqlSelectAppConnIds)
+            .vars({
+                    DbVar::nullable(app->confAppId),
+                    DbVar::nullable(app->appPath),
+                    1,
+                    count - 1,
+            })
+            .execute()
+            .toLongLong();
 }
 
 bool ConnSearchModel::isConnMatched(

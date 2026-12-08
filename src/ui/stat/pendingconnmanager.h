@@ -4,6 +4,8 @@
 #include <QTimer>
 #include <QVector>
 
+#include <util/conf/connapp.h>
+
 #include "statconnmanager.h"
 
 class App;
@@ -24,12 +26,6 @@ public:
         ConnContinue, // by the current conf: blocked, when still asked
     };
 
-    struct ConnApp
-    {
-        qint64 confAppId = 0;
-        QString appPath; // empty - no pending connections
-    };
-
     /* The decided connections are no longer pending: the others keep their ids, the Alert
      * Program window and the pending commands refer to them */
     bool isConnIdsContiguous() const override { return false; }
@@ -41,7 +37,7 @@ public:
     /* Allow the pending connections' process for the seconds, 0 - till its exit */
     virtual bool allowProcess(quint32 processId, quint32 seconds);
 
-    /* The oldest pending connection's App, except the excluded one */
+    /* The oldest pending connection's App, except the excluded one: null, when none */
     ConnApp oldestConnApp(qint64 excludeConfAppId = 0, const QString &excludePath = {}) const;
 
     /* The program's not timed out pending connections, as AppPendingConnSearchModel lists them */

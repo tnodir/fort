@@ -40,6 +40,7 @@ void ConnListFilter::clear()
 {
     m_filters = FilterNone;
     m_filterValues = FilterNone;
+    m_app = {};
 }
 
 bool ConnListFilter::isMatched(const Conn &conn) const

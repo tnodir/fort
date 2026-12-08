@@ -788,6 +788,7 @@ HEADERS += \
     util/conf/confspeedlimitswalker.h \
     util/conf/confutil.h \
     util/conf/conn.h \
+    util/conf/connapp.h \
     util/conf/connlistfilter.h \
     util/conf/filterline.h \
     util/conf/filterlinetext.h \

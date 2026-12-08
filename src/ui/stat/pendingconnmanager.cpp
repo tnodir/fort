@@ -134,8 +134,7 @@ bool PendingConnManager::allowProcess(quint32 processId, quint32 seconds)
     return true;
 }
 
-PendingConnManager::ConnApp PendingConnManager::oldestConnApp(
-        qint64 excludeConfAppId, const QString &excludePath) const
+ConnApp PendingConnManager::oldestConnApp(qint64 excludeConfAppId, const QString &excludePath) const
 {
     const auto list = DbQuery(roSqliteDb())
                               .sql(StatSql::sqlSelectOldestConnApp)

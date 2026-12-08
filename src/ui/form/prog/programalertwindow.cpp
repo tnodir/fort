@@ -20,19 +20,11 @@ namespace {
 // The oldest pending connection's Program, except the given one: it's blocked by the timeout first
 App pendingConnApp(const App &exceptApp)
 {
-    auto confAppManager = Fort::confAppManager();
-
     const auto connApp = pendingConnManager()->oldestConnApp(exceptApp.appId, exceptApp.appPath);
+    if (connApp.appPath.isEmpty())
+        return {};
 
-    if (connApp.confAppId != 0) {
-        return confAppManager->appById(connApp.confAppId);
-    }
-
-    if (!connApp.appPath.isEmpty()) {
-        return confAppManager->appByPath(connApp.appPath);
-    }
-
-    return {};
+    return confAppManager()->appByIdOrPath(connApp.confAppId, connApp.appPath);
 }
 
 App alertingApp()

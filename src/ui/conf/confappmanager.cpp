@@ -399,6 +399,17 @@ App ConfAppManager::appByPath(const QString &appPath)
     return app;
 }
 
+App ConfAppManager::appByIdOrPath(qint64 appId, const QString &appPath)
+{
+    if (appId > 0) {
+        const App app = appById(appId);
+        if (app.isValid())
+            return app;
+    }
+
+    return appByPath(appPath);
+}
+
 qint64 ConfAppManager::appIdByPath(const QString &appOriginPath, QString &normPath)
 {
     normPath = FileUtil::normalizePath(appOriginPath);

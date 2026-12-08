@@ -81,11 +81,11 @@ protected:
     /* The rows are searched or sorted, and loaded */
     virtual bool isSearching() const { return isFiltering() || isSorting(); }
 
-    /* The first of the last connections to search */
-    virtual qint64 lastConnsIdMin(qint64 idMax, int count) const;
+    /* The program to search the connections of, nullptr: all */
+    virtual const ConnApp *searchApp() const;
 
     virtual QString sqlSearchWhere() const;
-    virtual void fillSearchVars(QVariantList & /*vars*/) const { }
+    virtual void fillSearchVars(QVariantList &vars) const;
 
     void applyFilters();
 
@@ -104,6 +104,9 @@ protected:
     void loadConnHosts(QVector<ConnRow> &connRows, qint64 connIdMin) const;
 
 private:
+    /* The first of the last connections to search */
+    qint64 lastConnsIdMin(qint64 idMax, int count) const;
+
     void removeConnRowsBefore(qint64 idMin);
 
     void insertConnRowsByTime(const QVector<ConnRow> &connRows);

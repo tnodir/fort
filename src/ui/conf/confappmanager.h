@@ -28,6 +28,9 @@ public:
     App appById(qint64 appId);
     App appByPath(const QString &appPath);
 
+    /* By the id, else by the path: the program may be removed */
+    App appByIdOrPath(qint64 appId, const QString &appPath);
+
     qint64 appIdByPath(const QString &appOriginPath, QString &normPath);
 
     virtual bool addOrUpdateAppPath(const QString &appOriginPath, App::Action action);

@@ -6,10 +6,12 @@
 #include <util/conf/connlistfilter.h>
 
 QT_FORWARD_DECLARE_CLASS(QCheckBox)
+QT_FORWARD_DECLARE_CLASS(QFrame)
 QT_FORWARD_DECLARE_CLASS(QMenu)
 QT_FORWARD_DECLARE_CLASS(QPushButton)
 QT_FORWARD_DECLARE_CLASS(QToolButton)
 
+class App;
 class LabelSpinCombo;
 
 class ConnFilterArea : public QWidget
@@ -23,6 +25,9 @@ public:
 
     const ConnListFilter &filter() const { return m_filter; }
 
+    /* Shows the program's item checked */
+    void setApp(const App &app, const QString &appName);
+
     void retranslateUi();
 
 signals:
@@ -34,6 +39,7 @@ private:
     void setupFilterButton();
     void setupConnsLimit();
     void setupCheckBoxes();
+    void setupApp();
     void setupClearFilter();
     void setupFlagMenus();
 
@@ -42,15 +48,21 @@ private:
     void onFilterEdited();
     void clearFilter();
 
+    /* Returns whether the filter is changed */
+    bool updateFilter();
+
     void updateFilterIcon();
 
 private:
     ConnListFilter m_filter;
+    ConnApp m_app; // of the program's item
 
     QPushButton *m_btFilter = nullptr;
     LabelSpinCombo *m_lscConnsLimit = nullptr;
     QCheckBox *m_cbAlerted = nullptr;
     QCheckBox *m_cbTerminated = nullptr;
+    QFrame *m_appSeparator = nullptr;
+    QCheckBox *m_cbApp = nullptr;
     QToolButton *m_btClearFilter = nullptr;
     QMenu *m_actionMenu = nullptr;
     QMenu *m_directionMenu = nullptr;

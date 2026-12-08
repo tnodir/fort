@@ -12,6 +12,7 @@
 #include <algorithm>
 #include <array>
 
+#include <conf/app.h>
 #include <form/controls/controlutil.h>
 #include <form/controls/labelspincombo.h>
 #include <model/connlistmodel.h>
@@ -59,6 +60,19 @@ int ConnFilterArea::connsLimit() const
     return m_lscConnsLimit->spinBox()->value();
 }
 
+void ConnFilterArea::setApp(const App &app, const QString &appName)
+{
+    m_app = app.connApp();
+
+    m_cbApp->setText(appName);
+    m_cbApp->setToolTip(app.appPath);
+    m_cbApp->setChecked(true);
+    m_appSeparator->setVisible(true);
+    m_cbApp->setVisible(true);
+
+    updateFilter();
+}
+
 void ConnFilterArea::retranslateUi()
 {
     const QString allText = tr("All");
@@ -102,11 +116,12 @@ void ConnFilterArea::setupFilterButton()
 {
     setupConnsLimit();
     setupCheckBoxes();
+    setupApp();
     setupClearFilter();
 
-    auto layout =
-            ControlUtil::createVLayoutByWidgets({ m_lscConnsLimit, ControlUtil::createHSeparator(),
-                    m_cbAlerted, m_cbTerminated, ControlUtil::createHSeparator() });
+    auto layout = ControlUtil::createVLayoutByWidgets(
+            { m_lscConnsLimit, ControlUtil::createHSeparator(), m_cbAlerted, m_cbTerminated,
+                    m_appSeparator, m_cbApp, ControlUtil::createHSeparator() });
     layout->addWidget(m_btClearFilter, 0, Qt::AlignCenter);
 
     auto menu = ControlUtil::createMenuByLayout(layout, this);
@@ -137,6 +152,18 @@ void ConnFilterArea::setupCheckBoxes()
     m_cbTerminated =
             ControlUtil::createCheckStateBox(":/icons/script.png", Qt::PartiallyChecked, onClicked);
     m_cbTerminated->setObjectName("cbTerminated");
+}
+
+void ConnFilterArea::setupApp()
+{
+    // Hidden till a program is chosen
+    m_appSeparator = ControlUtil::createHSeparator();
+    m_appSeparator->setVisible(false);
+
+    m_cbApp = ControlUtil::createCheckBox(":/icons/application.png");
+    m_cbApp->setObjectName("cbApp");
+    m_cbApp->setVisible(false);
+    connect(m_cbApp, &QCheckBox::clicked, this, [&] { onFilterEdited(); });
 }
 
 void ConnFilterArea::setupClearFilter()
@@ -180,24 +207,14 @@ QMenu *ConnFilterArea::createFlagMenu(const QStringList &iconPaths)
 
 void ConnFilterArea::onFilterEdited()
 {
-    ConnListFilter filter;
-    filter.setFilterValue(ConnListFilter::FilterBlocked, flagMenuCheckState(m_actionMenu));
-    filter.setFilterValue(ConnListFilter::FilterInbound, flagMenuCheckState(m_directionMenu));
-    filter.setFilterValue(ConnListFilter::FilterAlerted, m_cbAlerted->checkState());
-    filter.setFilterValue(ConnListFilter::FilterTerminated, m_cbTerminated->checkState());
-
-    if (m_filter == filter)
-        return;
-
-    m_filter = filter;
-
-    updateFilterIcon();
-
-    emit filterChanged();
+    if (updateFilter()) {
+        emit filterChanged();
+    }
 }
 
 void ConnFilterArea::clearFilter()
 {
+    m_cbApp->setChecked(false);
     m_cbAlerted->setCheckState(Qt::PartiallyChecked);
     m_cbTerminated->setCheckState(Qt::PartiallyChecked);
 
@@ -205,6 +222,25 @@ void ConnFilterArea::clearFilter()
     setFlagMenuCheckState(m_directionMenu, Qt::PartiallyChecked);
 
     onFilterEdited();
+}
+
+bool ConnFilterArea::updateFilter()
+{
+    ConnListFilter filter;
+    filter.setFilterValue(ConnListFilter::FilterBlocked, flagMenuCheckState(m_actionMenu));
+    filter.setFilterValue(ConnListFilter::FilterInbound, flagMenuCheckState(m_directionMenu));
+    filter.setApp(m_cbApp->isChecked() ? m_app : ConnApp());
+    filter.setFilterValue(ConnListFilter::FilterAlerted, m_cbAlerted->checkState());
+    filter.setFilterValue(ConnListFilter::FilterTerminated, m_cbTerminated->checkState());
+
+    if (m_filter == filter)
+        return false;
+
+    m_filter = filter;
+
+    updateFilterIcon();
+
+    return true;
 }
 
 void ConnFilterArea::updateFilterIcon()

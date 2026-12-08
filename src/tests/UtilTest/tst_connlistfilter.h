@@ -53,6 +53,22 @@ TEST_F(ConnListFilterTest, values)
     ASSERT_FALSE(filter.isMatched(conn));
 }
 
+TEST_F(ConnListFilterTest, app)
+{
+    ConnListFilter filter;
+    filter.setApp({ .confAppId = 1 });
+
+    ASSERT_FALSE(filter.isEmpty());
+
+    // The program is matched by the search's SQL
+    ASSERT_TRUE(filter.isMatched(Conn()));
+
+    filter.clear();
+
+    ASSERT_TRUE(filter.isEmpty());
+    ASSERT_TRUE(filter == ConnListFilter());
+}
+
 TEST_F(ConnListFilterTest, reset)
 {
     ConnListFilter filter;

@@ -11,6 +11,8 @@
 #include <QVBoxLayout>
 
 #include <appinfo/appinfocache.h>
+#include <conf/app.h>
+#include <conf/confappmanager.h>
 #include <conf/confmanager.h>
 #include <conf/firewallconf.h>
 #include <form/controls/appinforow.h>
@@ -132,6 +134,7 @@ void ConnectionsWindow::hideEditing()
     }
 
     m_actAddProgram->setVisible(false);
+    m_actFilterApp->setVisible(false);
     m_actRemoveConns->setVisible(false);
     m_actRemoveConnsTill->setVisible(false);
 
@@ -150,6 +153,8 @@ void ConnectionsWindow::hideClearAll()
 void ConnectionsWindow::hideFilter()
 {
     m_filterArea->hide();
+
+    m_actFilterApp->setVisible(false);
 }
 
 void ConnectionsWindow::hideAutoScroll()
@@ -215,6 +220,7 @@ void ConnectionsWindow::retranslateUi()
     m_btEdit->setText(tr("Edit"));
     m_actAddFilter->setText(tr("Add Filter"));
     m_actAddProgram->setText(tr("Add Program"));
+    m_actFilterApp->setText(tr("Filter by Program"));
     m_actCopyAsFilter->setText(tr("Copy as Filter"));
     m_actCopy->setText(tr("Copy"));
     m_actLookupIp->setText(tr("Lookup IP"));
@@ -291,6 +297,9 @@ QLayout *ConnectionsWindow::setupHeader()
     m_actAddProgram = menu->addAction(IconCache::icon(":/icons/application.png"), QString());
     m_actAddProgram->setObjectName("actAddProgram");
     m_actAddProgram->setShortcut(QKeyCombination(Qt::CTRL, Qt::Key_N));
+
+    m_actFilterApp = menu->addAction(IconCache::icon(":/icons/table_tab_search.png"), QString());
+    m_actFilterApp->setObjectName("actFilterApp");
 
     menu->addSeparator();
 
@@ -385,6 +394,7 @@ void ConnectionsWindow::setupHeaderConnections()
     setupConnRowAction(m_actAddProgram, [&](const ConnRow &connRow) {
         windowManager()->openProgramEditForm(connRow.appPath, connRow.confAppId, this);
     });
+    setupConnRowAction(m_actFilterApp, [&](const ConnRow &connRow) { filterConnApp(connRow); });
     connect(m_actCopyAsFilter, &QAction::triggered, this, [&] {
         const auto rows = m_connListView->selectedRows();
         const auto text = connListModel()->rowsAsFilter(rows);
@@ -424,6 +434,18 @@ void ConnectionsWindow::setupConnRowAction(
             func(connRow);
         }
     });
+}
+
+void ConnectionsWindow::filterConnApp(const ConnRow &connRow)
+{
+    const App app = confAppManager()->appByIdOrPath(connRow.confAppId, connRow.appPath);
+
+    const QString appName =
+            app.appName.isEmpty() ? appInfoCache()->appName(connRow.appPath) : app.appName;
+
+    m_filterArea->setApp(app, appName);
+
+    connListModel()->setConnFilter(m_filterArea->filter());
 }
 
 void ConnectionsWindow::setupEditSearch()
@@ -584,6 +606,7 @@ void ConnectionsWindow::setupTableConnsChanged()
 
         m_actAddFilter->setEnabled(connSelected);
         m_actAddProgram->setEnabled(connSelected);
+        m_actFilterApp->setEnabled(connSelected);
         m_actCopyAsFilter->setEnabled(connSelected);
         m_actCopy->setEnabled(connSelected);
         m_actLookupIp->setEnabled(connSelected);

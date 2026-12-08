@@ -8,6 +8,7 @@
 #include <common/common_types.h>
 
 #include <conf/rule.h>
+#include <util/conf/connapp.h>
 
 class App
 {
@@ -35,6 +36,8 @@ public:
 
     /* The path to find the program's connections by: the wildcard's ones are found by its id */
     QString connFilterPath() const { return isWildcard ? QString() : appPath; }
+
+    ConnApp connApp() const { return { .confAppId = appId, .appPath = connFilterPath() }; }
 
     // By the blocked, ask and killProcess flags: Allow, Block, Ask or Kill Process
     Action action() const;

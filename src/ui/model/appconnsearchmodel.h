@@ -12,8 +12,7 @@ class AppConnSearchModel : public ConnSearchModel
 public:
     explicit AppConnSearchModel(QObject *parent = nullptr);
 
-    qint64 confAppId() const { return m_confAppId; }
-    const QString &appPath() const { return m_appPath; }
+    const ConnApp &connApp() const { return m_app; }
 
     /* Returns whether the filter by the program is changed */
     bool setApp(const App &app);
@@ -24,16 +23,10 @@ public:
 protected:
     /* The program's connections only: by its id or path */
     bool isSearching() const override { return true; }
-
-    qint64 lastConnsIdMin(qint64 idMax, int count) const override;
-
-    QString sqlSearchWhere() const override;
-    void fillSearchVars(QVariantList &vars) const override;
+    const ConnApp *searchApp() const override { return &m_app; }
 
 private:
-    qint64 m_confAppId = 0;
-
-    QString m_appPath;
+    ConnApp m_app;
 };
 
 #endif // APPCONNSEARCHMODEL_H

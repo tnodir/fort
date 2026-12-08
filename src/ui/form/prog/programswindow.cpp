@@ -760,15 +760,7 @@ ProgramEditDialog *ProgramsWindow::openProgramByPath(
 {
     ProgramEditDialog *formAppEdit = nullptr;
 
-    auto confAppManager = Fort::confAppManager();
-
-    App app;
-    if (appId > 0) {
-        app = confAppManager->appById(appId);
-    }
-    if (!app.isValid()) {
-        app = confAppManager->appByPath(appPath);
-    }
+    const App app = confAppManager()->appByIdOrPath(appId, appPath);
 
     const OpenAppEditDialogArgs a = {
         .app = app,

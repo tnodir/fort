@@ -60,9 +60,7 @@ private:
     QString timeoutText(int row) const;
 
 private:
-    qint64 m_listedConfAppId = 0;
-
-    QString m_listedAppPath;
+    ConnApp m_listedApp;
 
     QVector<ConnRow> m_listedRows; // the matched and not matched ones, ascending by conn_id
 
