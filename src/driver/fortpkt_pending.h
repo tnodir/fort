@@ -15,6 +15,10 @@ typedef struct fort_pending_packet
     UCHAR unlogged : 1; /* not shown to the user: blocked by the worker */
     UCHAR sent_by_proc : 1; /* the System's connection sent by the process of process_id */
 
+    /* The inbound connection's CONN kept after the packet: it's blocked without its
+     * reauthorization */
+    UINT16 conn_log_len;
+
     UINT32 process_id; /* to reauthorize the connections of the process allowed by the user */
 
     UINT64 flow_id; /* the connection's id to decide it by the user or the timeout */
@@ -122,7 +126,7 @@ FORT_API void fort_pending_block_unlogged(PFORT_PENDING pending);
 
 /* STATUS_ALREADY_REGISTERED: the connection's repeated packet or the App's one over its limit */
 FORT_API NTSTATUS fort_pending_add_packet(
-        PFORT_PENDING pending, PCFORT_CALLOUT_ARG ca, PCFORT_CONF_META_CONN conn);
+        PFORT_PENDING pending, PCFORT_CALLOUT_ARG ca, PCFORT_CONF_META_CONN conn, BOOL log_conn);
 
 #ifdef __cplusplus
 } // extern "C"

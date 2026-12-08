@@ -445,9 +445,27 @@ inline static void fort_callout_ale_ask_pended(PFORT_CONF_META_CONN conn)
     conn->act.conn_nolog = TRUE;
 }
 
-inline static void fort_callout_ale_add_pending(PCFORT_CALLOUT_ARG ca, PFORT_CONF_META_CONN conn)
+/* The inbound pending connection isn't reauthorized: its CONN is kept to be logged as blocked */
+inline static BOOL fort_callout_ale_log_conn_pending_check(
+        PFORT_CONF_META_CONN conn, const FORT_CONF_FLAGS conf_flags)
 {
-    const NTSTATUS status = fort_pending_add_packet(&fort_device()->pending, ca, conn);
+    if (!conn->inbound || !conf_flags.log_blocked_conn)
+        return FALSE;
+
+    return fort_callout_ale_log_conn_check_app(conn, conn->app.data, conf_flags);
+}
+
+inline static void fort_callout_ale_add_pending(
+        PCFORT_CALLOUT_ARG ca, PFORT_CONF_META_CONN conn, const FORT_CONF_FLAGS conf_flags)
+{
+    /* The check's conn_alert is for the kept CONN only */
+    const UCHAR conn_alert = conn->act.conn_alert;
+
+    const BOOL log_conn = fort_callout_ale_log_conn_pending_check(conn, conf_flags);
+
+    const NTSTATUS status = fort_pending_add_packet(&fort_device()->pending, ca, conn, log_conn);
+
+    conn->act.conn_alert = conn_alert;
 
     if (status == STATUS_ALREADY_REGISTERED) {
         fort_callout_ale_ask_pended(conn);
@@ -530,7 +548,7 @@ inline static void fort_callout_ale_ask(
         return;
     }
 
-    fort_callout_ale_add_pending(ca, conn);
+    fort_callout_ale_add_pending(ca, conn, conf_flags);
 }
 
 inline static void fort_callout_ale_check_app(PCFORT_CALLOUT_ARG ca, PFORT_CALLOUT_ALE_EXTRA cx,

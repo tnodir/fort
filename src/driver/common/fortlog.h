@@ -134,6 +134,9 @@ FORT_API void fort_log_conn_header_write(
 FORT_API void fort_log_conn_write(
         char *p, PCFORT_CONF_META_CONN conn, PCFORT_APP_PATH path, PCFORT_APP_PATH inherit_path);
 
+/* The written CONN's reason */
+FORT_API void fort_log_conn_reason_write(char *p, UCHAR reason);
+
 FORT_API void fort_log_conn_header_read(
         const char *p, PFORT_CONF_META_CONN conn, UINT16 *path_len, UINT16 *inherit_path_len);
 

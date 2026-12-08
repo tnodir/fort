@@ -272,34 +272,44 @@ inline static UINT32 fort_buffer_conn_write_len(PCFORT_CONF_META_CONN conn, cons
     }
 }
 
+static FORT_BUFFER_CONN_LOG fort_buffer_conn_log(
+        PCFORT_CONF_META_CONN conn, const FORT_BUFFER_CONN_WRITE_TYPE log_type)
+{
+    FORT_BUFFER_CONN_LOG log = {
+        .path = fort_buffer_conn_write_path(conn, log_type),
+        .inherit_path = fort_buffer_conn_write_inherit_path(conn, log_type),
+    };
+
+    log.len = fort_buffer_conn_write_len(conn, log.path.len, log.inherit_path.len, log_type);
+
+    return log;
+}
+
 FORT_API NTSTATUS fort_buffer_conn_write(PFORT_BUFFER buf, PCFORT_CONF_META_CONN conn,
         PFORT_IRP_INFO irp_info, const FORT_BUFFER_CONN_WRITE_TYPE log_type)
 {
     NTSTATUS status;
 
-    const FORT_APP_PATH log_path = fort_buffer_conn_write_path(conn, log_type);
-    const FORT_APP_PATH inherit_path = fort_buffer_conn_write_inherit_path(conn, log_type);
-
-    const UINT32 len = fort_buffer_conn_write_len(conn, log_path.len, inherit_path.len, log_type);
-    if (len == 0)
+    const FORT_BUFFER_CONN_LOG log = fort_buffer_conn_log(conn, log_type);
+    if (log.len == 0)
         return STATUS_INVALID_PARAMETER;
 
     KLOCK_QUEUE_HANDLE lock_queue;
     KeAcquireInStackQueuedSpinLock(&buf->lock, &lock_queue);
     {
         PCHAR out;
-        status = fort_buffer_prepare(buf, len, &out, irp_info);
+        status = fort_buffer_prepare(buf, log.len, &out, irp_info);
 
         if (NT_SUCCESS(status)) {
             switch (log_type) {
             case FORT_BUFFER_CONN_WRITE_APP: {
-                fort_log_app_write(out, conn->app.data.flags, conn->process_id, &log_path);
+                fort_log_app_write(out, conn->app.data.flags, conn->process_id, &log.path);
             } break;
             case FORT_BUFFER_CONN_WRITE_CONN: {
-                fort_log_conn_write(out, conn, &log_path, &inherit_path);
+                fort_log_conn_write(out, conn, &log.path, &log.inherit_path);
             } break;
             case FORT_BUFFER_CONN_WRITE_PROC_NEW: {
-                fort_log_proc_new_write(out, conn, &log_path, &inherit_path);
+                fort_log_proc_new_write(out, conn, &log.path, &log.inherit_path);
             } break;
             }
         }
@@ -307,6 +317,17 @@ FORT_API NTSTATUS fort_buffer_conn_write(PFORT_BUFFER buf, PCFORT_CONF_META_CONN
     KeReleaseInStackQueuedSpinLock(&lock_queue);
 
     return status;
+}
+
+FORT_API FORT_BUFFER_CONN_LOG fort_buffer_conn_keep_log(PCFORT_CONF_META_CONN conn)
+{
+    return fort_buffer_conn_log(conn, FORT_BUFFER_CONN_WRITE_CONN);
+}
+
+FORT_API void fort_buffer_conn_keep(
+        char *p, PCFORT_CONF_META_CONN conn, PCFORT_BUFFER_CONN_LOG conn_log)
+{
+    fort_log_conn_write(p, conn, &conn_log->path, &conn_log->inherit_path);
 }
 
 FORT_API NTSTATUS fort_buffer_system_time_write_locked(
@@ -432,6 +453,42 @@ FORT_API NTSTATUS fort_buffer_flow_closed_write(
     };
 
     return fort_buffer_entry_write(buf, irp_info, &entry);
+}
+
+typedef struct fort_buffer_conn_kept_arg
+{
+    UCHAR reason;
+    UINT32 len;
+    const char *kept;
+} FORT_BUFFER_CONN_KEPT_ARG, *PFORT_BUFFER_CONN_KEPT_ARG;
+
+typedef const FORT_BUFFER_CONN_KEPT_ARG *PCFORT_BUFFER_CONN_KEPT_ARG;
+
+static void fort_buffer_conn_kept_entry_write(char *p, const void *arg)
+{
+    PCFORT_BUFFER_CONN_KEPT_ARG cka = arg;
+
+    RtlCopyMemory(p, cka->kept, cka->len);
+
+    fort_log_conn_reason_write(p, cka->reason);
+}
+
+FORT_API NTSTATUS fort_buffer_conn_kept_write(
+        PFORT_BUFFER buf, const char *kept, UINT32 len, UCHAR reason)
+{
+    const FORT_BUFFER_CONN_KEPT_ARG cka = {
+        .reason = reason,
+        .len = len,
+        .kept = kept,
+    };
+
+    const FORT_BUFFER_ENTRY entry = {
+        .len = len,
+        .write_func = &fort_buffer_conn_kept_entry_write,
+        .arg = &cka,
+    };
+
+    return fort_buffer_entry_write(buf, /*irp_info=*/NULL, &entry);
 }
 
 inline static NTSTATUS fort_buffer_cancel_pending(PFORT_BUFFER buf, PFORT_IRP_INFO irp_info)

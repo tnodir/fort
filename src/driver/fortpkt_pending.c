@@ -63,14 +63,25 @@ typedef struct fort_pending_decided_ctx
     PFORT_PENDING_DECIDED_FLOW flows; /* the new array */
 } FORT_PENDING_DECIDED_CTX, *PFORT_PENDING_DECIDED_CTX;
 
-static PFORT_PENDING_PACKET fort_pending_packet_new(PCFORT_CONF_META_CONN conn)
+inline static char *fort_pending_packet_conn_log(PFORT_PENDING_PACKET pkt)
+{
+    return (char *) (pkt + 1);
+}
+
+static PFORT_PENDING_PACKET fort_pending_packet_new(PCFORT_CONF_META_CONN conn, BOOL log_conn)
 {
     /* The process's name, if any, is found by the connection's path */
     PFORT_PSNAME_NODE ps_name = fort_psname_get(&fort_device()->ps_names, &conn->path);
     if (ps_name == NULL)
         return NULL;
 
-    PFORT_PENDING_PACKET pkt = fort_mem_alloc(sizeof(FORT_PENDING_PACKET), FORT_PACKET_POOL_TAG);
+    FORT_BUFFER_CONN_LOG conn_log = { 0 };
+    if (log_conn) {
+        conn_log = fort_buffer_conn_keep_log(conn);
+    }
+
+    PFORT_PENDING_PACKET pkt =
+            fort_mem_alloc(sizeof(FORT_PENDING_PACKET) + conn_log.len, FORT_PACKET_POOL_TAG);
     if (pkt == NULL) {
         fort_psname_put(&fort_device()->ps_names, ps_name);
         return NULL;
@@ -78,7 +89,12 @@ static PFORT_PENDING_PACKET fort_pending_packet_new(PCFORT_CONF_META_CONN conn)
 
     RtlZeroMemory(pkt, sizeof(FORT_PENDING_PACKET));
 
+    pkt->conn_log_len = (UINT16) conn_log.len;
     pkt->ps_name = ps_name;
+
+    if (conn_log.len != 0) {
+        fort_buffer_conn_keep(fort_pending_packet_conn_log(pkt), conn, &conn_log);
+    }
 
     return pkt;
 }
@@ -324,8 +340,23 @@ static BOOL fort_pending_packet_inject(PFORT_PENDING_PACKET pkt)
     return NT_SUCCESS(fort_packet_inject(&pkt->io));
 }
 
-static void fort_pending_packets_complete(PFORT_PENDING_PACKET pkt, BOOL inject)
+/* The blocked inbound connection isn't reauthorized: log its kept CONN with the decision */
+static void fort_pending_packet_log_conn(PCFORT_PENDING_WALK walk, PFORT_PENDING_PACKET pkt)
 {
+    if (walk->reauth || walk->reason == FORT_CONN_REASON_UNKNOWN)
+        return;
+
+    if (pkt->conn_log_len == 0)
+        return;
+
+    fort_buffer_conn_kept_write(&fort_device()->buffer, fort_pending_packet_conn_log(pkt),
+            pkt->conn_log_len, walk->reason);
+}
+
+static void fort_pending_packets_complete(PCFORT_PENDING_WALK walk)
+{
+    PFORT_PENDING_PACKET pkt = walk->packets;
+
     while (pkt != NULL) {
         PFORT_PENDING_PACKET next = pkt->next;
 
@@ -333,7 +364,8 @@ static void fort_pending_packets_complete(PFORT_PENDING_PACKET pkt, BOOL inject)
         FwpsCompleteOperation0(pkt->completion_context, NULL);
 
         /* Re-inject the cloned packet, it's checked again */
-        if (!(inject && fort_pending_packet_inject(pkt))) {
+        if (!(walk->reauth && fort_pending_packet_inject(pkt))) {
+            fort_pending_packet_log_conn(walk, pkt);
             fort_pending_packet_free(pkt);
         }
 
@@ -461,7 +493,7 @@ static NTSTATUS fort_pending_complete_walk(PFORT_PENDING pending, PFORT_PENDING_
     const NTSTATUS status = fort_pending_decided_flows_add_walk(pending, walk);
 
     /* Re-inject the reauthorized ones' packets, block the others (e.g. timed out) */
-    fort_pending_packets_complete(walk->packets, /*inject=*/walk->reauth);
+    fort_pending_packets_complete(walk);
 
     return status;
 }
@@ -794,7 +826,7 @@ FORT_API void fort_pending_block_unlogged(PFORT_PENDING pending)
 }
 
 FORT_API NTSTATUS fort_pending_add_packet(
-        PFORT_PENDING pending, PCFORT_CALLOUT_ARG ca, PCFORT_CONF_META_CONN conn)
+        PFORT_PENDING pending, PCFORT_CALLOUT_ARG ca, PCFORT_CONF_META_CONN conn, BOOL log_conn)
 {
     NTSTATUS status;
 
@@ -802,7 +834,7 @@ FORT_API NTSTATUS fort_pending_add_packet(
         return STATUS_NOT_SUPPORTED;
 
     /* Create the Packet */
-    PFORT_PENDING_PACKET pkt = fort_pending_packet_new(conn);
+    PFORT_PENDING_PACKET pkt = fort_pending_packet_new(conn, log_conn);
     if (pkt == NULL)
         return STATUS_INSUFFICIENT_RESOURCES;
 

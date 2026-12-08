@@ -178,9 +178,67 @@ static void test_buf_proc_start_exit(void)
     printf("test_buf_proc_start_exit: OK\n");
 }
 
+static void test_buf_conn_kept(void)
+{
+    const FORT_APP_PATH real_path = { .len = 6, .buffer = L"abc" };
+
+    FORT_CONF_META_CONN conn = {
+        .inbound = TRUE,
+        .reason = FORT_CONN_REASON_ASK_PENDING,
+        .ip_proto = 6,
+        .country = 0x1234,
+        .act.blocked = TRUE,
+        .process_id = 5,
+        .flow_id = 7,
+        .real_path = real_path,
+    };
+
+    const FORT_BUFFER_CONN_LOG conn_log = fort_buffer_conn_keep_log(&conn);
+    const UINT32 len = conn_log.len;
+    assert(len == FORT_LOG_CONN_SIZE(real_path.len, 0, /*isIPv6=*/FALSE));
+
+    static CHAR kept_buf[FORT_BUFFER_SIZE];
+    fort_buffer_conn_keep(kept_buf, &conn, &conn_log);
+
+    FORT_BUFFER buf = { 0 };
+    fort_buffer_open(&buf);
+
+    /* The kept CONN is written with its decision's reason */
+    assert(fort_buffer_conn_kept_write(&buf, kept_buf, len, FORT_CONN_REASON_ASK_TIMEOUT)
+            == STATUS_SUCCESS);
+
+    static CHAR read_buf[FORT_BUFFER_SIZE];
+    FORT_IRP_INFO irp_info = { .irp = NULL };
+    assert(fort_buffer_xmove(&buf, &irp_info, read_buf, sizeof(read_buf)) == STATUS_SUCCESS);
+    assert(irp_info.info == len);
+
+    FORT_CONF_META_CONN read_conn = { 0 };
+    UINT16 path_len, inherit_path_len;
+    fort_log_conn_header_read(read_buf, &read_conn, &path_len, &inherit_path_len);
+    assert(read_conn.reason == FORT_CONN_REASON_ASK_TIMEOUT);
+    assert(read_conn.ip_proto == conn.ip_proto);
+    assert(read_conn.country == conn.country);
+    assert(read_conn.inbound);
+    assert(read_conn.act.blocked);
+    assert(read_conn.process_id == conn.process_id);
+    assert(read_conn.flow_id == conn.flow_id);
+    assert(path_len == real_path.len);
+    assert(inherit_path_len == 0);
+
+    /* The kept CONN stays as is */
+    FORT_CONF_META_CONN kept_conn = { 0 };
+    fort_log_conn_header_read(kept_buf, &kept_conn, &path_len, &inherit_path_len);
+    assert(kept_conn.reason == FORT_CONN_REASON_ASK_PENDING);
+
+    fort_buffer_close(&buf);
+
+    printf("test_buf_conn_kept: OK\n");
+}
+
 static void tst_buf_main(void)
 {
     test_buf_overflow();
     test_buf_conn_proc_path();
     test_buf_proc_start_exit();
+    test_buf_conn_kept();
 }

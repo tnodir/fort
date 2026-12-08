@@ -12,6 +12,16 @@ typedef enum FORT_BUFFER_CONN_WRITE_TYPE {
     FORT_BUFFER_CONN_WRITE_PROC_NEW,
 } FORT_BUFFER_CONN_WRITE_TYPE;
 
+typedef struct fort_buffer_conn_log
+{
+    UINT32 len;
+
+    FORT_APP_PATH path;
+    FORT_APP_PATH inherit_path;
+} FORT_BUFFER_CONN_LOG, *PFORT_BUFFER_CONN_LOG;
+
+typedef const FORT_BUFFER_CONN_LOG *PCFORT_BUFFER_CONN_LOG;
+
 typedef struct fort_buffer_data
 {
     struct fort_buffer_data *next;
@@ -54,6 +64,12 @@ FORT_API NTSTATUS fort_buffer_prepare(
 FORT_API NTSTATUS fort_buffer_conn_write(PFORT_BUFFER buf, PCFORT_CONF_META_CONN conn,
         PFORT_IRP_INFO irp_info, const FORT_BUFFER_CONN_WRITE_TYPE log_type);
 
+/* The CONN kept to be written later, e.g. with its decision's reason */
+FORT_API FORT_BUFFER_CONN_LOG fort_buffer_conn_keep_log(PCFORT_CONF_META_CONN conn);
+
+FORT_API void fort_buffer_conn_keep(
+        char *p, PCFORT_CONF_META_CONN conn, PCFORT_BUFFER_CONN_LOG conn_log);
+
 FORT_API NTSTATUS fort_buffer_system_time_write_locked(
         PFORT_BUFFER buf, PFORT_IRP_INFO irp_info, INT64 unix_time, BOOL system_time_changed);
 
@@ -66,6 +82,10 @@ FORT_API NTSTATUS fort_buffer_proc_pid_write(
 
 FORT_API NTSTATUS fort_buffer_flow_closed_write(
         PFORT_BUFFER buf, PFORT_IRP_INFO irp_info, PCFORT_FLOW_STAT flow_stat);
+
+/* The CONN kept by fort_buffer_conn_keep(), with its decision's reason */
+FORT_API NTSTATUS fort_buffer_conn_kept_write(
+        PFORT_BUFFER buf, const char *kept, UINT32 len, UCHAR reason);
 
 FORT_API NTSTATUS fort_buffer_xmove(
         PFORT_BUFFER buf, PFORT_IRP_INFO irp_info, PVOID out, ULONG out_len);

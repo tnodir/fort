@@ -124,6 +124,13 @@ FORT_API void fort_log_conn_write(
     fort_log_path_write(p + FORT_LOG_CONN_INHERIT_PATH_OFFSET(path_len, isIPv6), inherit_path);
 }
 
+FORT_API void fort_log_conn_reason_write(char *p, UCHAR reason)
+{
+    UINT32 *up = (UINT32 *) p + 1;
+
+    *up = (*up & ~(UINT32) 0xFF) | reason;
+}
+
 FORT_API void fort_log_conn_header_read(
         const char *p, PFORT_CONF_META_CONN conn, UINT16 *path_len, UINT16 *inherit_path_len)
 {
