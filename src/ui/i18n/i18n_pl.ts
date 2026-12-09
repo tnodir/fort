@@ -1988,18 +1988,6 @@ Program jest włączony tylko wtedy, gdy DOWOLNA z jego grup wyłącznych jest w
 <context>
     <name>GroupsWindow</name>
     <message>
-        <source>Edit</source>
-        <translation>Edycja</translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <translation>Dodaj</translation>
-    </message>
-    <message>
-        <source>Remove</source>
-        <translation>Usuń</translation>
-    </message>
-    <message>
         <source>Groups</source>
         <translation>Grupy</translation>
     </message>
@@ -2626,6 +2614,21 @@ Program jest włączony tylko wtedy, gdy DOWOLNA z jego grup wyłącznych jest w
     <message>
         <source>Select dark color for %1</source>
         <translation>Wybierz ciemny kolor dla %1</translation>
+    </message>
+</context>
+<context>
+    <name>ListWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>Edycja</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Dodaj</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Usuń</translation>
     </message>
 </context>
 <context>
@@ -4298,18 +4301,6 @@ Utrata pakietów: %2</translation>
 <context>
     <name>SpeedLimitsWindow</name>
     <message>
-        <source>Edit</source>
-        <translation>Edycja</translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <translation>Dodaj</translation>
-    </message>
-    <message>
-        <source>Remove</source>
-        <translation>Usuń</translation>
-    </message>
-    <message>
         <source>Speed Limits</source>
         <translation>Limity prędkości</translation>
     </message>
@@ -4622,18 +4613,6 @@ Utrata pakietów: %2</translation>
 </context>
 <context>
     <name>TimePeriodsWindow</name>
-    <message>
-        <source>Edit</source>
-        <translation>Edycja</translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <translation>Dodaj</translation>
-    </message>
-    <message>
-        <source>Remove</source>
-        <translation>Usuń</translation>
-    </message>
     <message>
         <source>Time Periods</source>
         <translation>Okresy czasowe</translation>

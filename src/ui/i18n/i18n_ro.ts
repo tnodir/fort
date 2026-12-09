@@ -1988,18 +1988,6 @@ Un program este activat doar dacă ORICARE dintre grupurile sale exclusive este 
 <context>
     <name>GroupsWindow</name>
     <message>
-        <source>Edit</source>
-        <translation>Editează</translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <translation>Adaugă</translation>
-    </message>
-    <message>
-        <source>Remove</source>
-        <translation>Elimină</translation>
-    </message>
-    <message>
         <source>Groups</source>
         <translation>Grupuri</translation>
     </message>
@@ -2626,6 +2614,21 @@ Un program este activat doar dacă ORICARE dintre grupurile sale exclusive este 
     <message>
         <source>Select dark color for %1</source>
         <translation>Selectați culoarea întunecată pentru %1</translation>
+    </message>
+</context>
+<context>
+    <name>ListWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>Editează</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Adaugă</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Elimină</translation>
     </message>
 </context>
 <context>
@@ -4298,18 +4301,6 @@ Pierdere de pachete: %2</translation>
 <context>
     <name>SpeedLimitsWindow</name>
     <message>
-        <source>Edit</source>
-        <translation>Editează</translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <translation>Adaugă</translation>
-    </message>
-    <message>
-        <source>Remove</source>
-        <translation>Elimină</translation>
-    </message>
-    <message>
         <source>Speed Limits</source>
         <translation>Limite de viteză</translation>
     </message>
@@ -4622,18 +4613,6 @@ Pierdere de pachete: %2</translation>
 </context>
 <context>
     <name>TimePeriodsWindow</name>
-    <message>
-        <source>Edit</source>
-        <translation>Editează</translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <translation>Adaugă</translation>
-    </message>
-    <message>
-        <source>Remove</source>
-        <translation>Elimină</translation>
-    </message>
     <message>
         <source>Time Periods</source>
         <translation>Perioade de timp</translation>

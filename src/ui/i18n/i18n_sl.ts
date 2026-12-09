@@ -1988,18 +1988,6 @@ Program je omogočen samo, če je omogočena KATERAKOLI od njegovih ekskluzivnih
 <context>
     <name>GroupsWindow</name>
     <message>
-        <source>Edit</source>
-        <translation>Uredi</translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <translation>Dodaj</translation>
-    </message>
-    <message>
-        <source>Remove</source>
-        <translation>Odstrani</translation>
-    </message>
-    <message>
         <source>Groups</source>
         <translation>Skupine</translation>
     </message>
@@ -2626,6 +2614,21 @@ Program je omogočen samo, če je omogočena KATERAKOLI od njegovih ekskluzivnih
     <message>
         <source>Select dark color for %1</source>
         <translation>Izberite temno barvo za %1</translation>
+    </message>
+</context>
+<context>
+    <name>ListWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>Uredi</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Dodaj</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Odstrani</translation>
     </message>
 </context>
 <context>
@@ -4298,18 +4301,6 @@ Izguba paketov: %2</translation>
 <context>
     <name>SpeedLimitsWindow</name>
     <message>
-        <source>Edit</source>
-        <translation>Uredi</translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <translation>Dodaj</translation>
-    </message>
-    <message>
-        <source>Remove</source>
-        <translation>Odstrani</translation>
-    </message>
-    <message>
         <source>Speed Limits</source>
         <translation>Omejitve hitrosti</translation>
     </message>
@@ -4622,18 +4613,6 @@ Izguba paketov: %2</translation>
 </context>
 <context>
     <name>TimePeriodsWindow</name>
-    <message>
-        <source>Edit</source>
-        <translation>Uredi</translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <translation>Dodaj</translation>
-    </message>
-    <message>
-        <source>Remove</source>
-        <translation>Odstrani</translation>
-    </message>
     <message>
         <source>Time Periods</source>
         <translation>Časovna obdobja</translation>

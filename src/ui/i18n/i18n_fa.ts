@@ -1988,18 +1988,6 @@ A program is enabled only if ANY of its exclusive groups is enabled, or, without
 <context>
     <name>GroupsWindow</name>
     <message>
-        <source>Edit</source>
-        <translation>ویرایش</translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <translation>افزودن</translation>
-    </message>
-    <message>
-        <source>Remove</source>
-        <translation>حذف</translation>
-    </message>
-    <message>
         <source>Groups</source>
         <translation>گروه‌ها</translation>
     </message>
@@ -2626,6 +2614,21 @@ A program is enabled only if ANY of its exclusive groups is enabled, or, without
     <message>
         <source>Select dark color for %1</source>
         <translation>انتخاب رنگ تیره برای %1</translation>
+    </message>
+</context>
+<context>
+    <name>ListWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>ویرایش</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>افزودن</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>حذف</translation>
     </message>
 </context>
 <context>
@@ -4298,18 +4301,6 @@ Packet loss: %2</source>
 <context>
     <name>SpeedLimitsWindow</name>
     <message>
-        <source>Edit</source>
-        <translation>ویرایش</translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <translation>افزودن</translation>
-    </message>
-    <message>
-        <source>Remove</source>
-        <translation>حذف</translation>
-    </message>
-    <message>
         <source>Speed Limits</source>
         <translation>محدودیت‌های سرعت</translation>
     </message>
@@ -4622,18 +4613,6 @@ Packet loss: %2</source>
 </context>
 <context>
     <name>TimePeriodsWindow</name>
-    <message>
-        <source>Edit</source>
-        <translation>ویرایش</translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <translation>افزودن</translation>
-    </message>
-    <message>
-        <source>Remove</source>
-        <translation>حذف</translation>
-    </message>
     <message>
         <source>Time Periods</source>
         <translation>بازه‌های زمانی</translation>

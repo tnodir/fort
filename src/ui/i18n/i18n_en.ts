@@ -1985,18 +1985,6 @@ A program is enabled only if ANY of its exclusive groups is enabled, or, without
 <context>
     <name>GroupsWindow</name>
     <message>
-        <source>Edit</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Remove</source>
-        <translation></translation>
-    </message>
-    <message>
         <source>Groups</source>
         <translation></translation>
     </message>
@@ -2622,6 +2610,21 @@ A program is enabled only if ANY of its exclusive groups is enabled, or, without
     </message>
     <message>
         <source>Select dark color for %1</source>
+        <translation></translation>
+    </message>
+</context>
+<context>
+    <name>ListWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Remove</source>
         <translation></translation>
     </message>
 </context>
@@ -4285,18 +4288,6 @@ Packet loss: %2</source>
 <context>
     <name>SpeedLimitsWindow</name>
     <message>
-        <source>Edit</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Remove</source>
-        <translation></translation>
-    </message>
-    <message>
         <source>Speed Limits</source>
         <translation></translation>
     </message>
@@ -4609,18 +4600,6 @@ Packet loss: %2</source>
 </context>
 <context>
     <name>TimePeriodsWindow</name>
-    <message>
-        <source>Edit</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Remove</source>
-        <translation></translation>
-    </message>
     <message>
         <source>Time Periods</source>
         <translation></translation>
