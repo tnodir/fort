@@ -1,0 +1,168 @@
+#include "listwindow.h"
+
+#include <QMenu>
+#include <QPushButton>
+#include <QVBoxLayout>
+
+#include <form/basecontroller.h>
+#include <form/controls/controlutil.h>
+#include <form/controls/headerbuttons.h>
+#include <form/controls/tableview.h>
+#include <fortglobal.h>
+#include <manager/windowmanager.h>
+#include <util/iconcache.h>
+#include <util/model/tableitemmodel.h>
+
+using namespace Fort;
+
+ListWindow::ListWindow(BaseController *ctrl, TableItemModel *listModel, QWidget *parent) :
+    FormWindow(parent), m_ctrl(ctrl), m_listModel(listModel)
+{
+    ctrl->setParent(this);
+
+    setupUi();
+    setupController();
+}
+
+int ListWindow::listCurrentIndex() const
+{
+    return m_listView->currentRow();
+}
+
+void ListWindow::initialize()
+{
+    setupListModelChanged();
+
+    emit ctrl()->retranslateUi();
+}
+
+void ListWindow::setupController()
+{
+    connect(ctrl(), &BaseController::retranslateUi, this, &ListWindow::retranslateUi);
+}
+
+void ListWindow::retranslateUi()
+{
+    this->unsetLocale();
+
+    m_btEdit->setText(tr("Edit"));
+    m_actAdd->setText(tr("Add"));
+    m_actEdit->setText(tr("Edit"));
+    m_actRemove->setText(tr("Remove"));
+
+    listModel()->refreshTexts();
+
+    retranslateWindowTitle();
+}
+
+void ListWindow::setupUi()
+{
+    // Header
+    auto header = setupHeader();
+
+    // Table
+    setupListView();
+
+    // Actions on list view's current changed
+    setupListViewChanged();
+
+    auto layout = ControlUtil::createVLayout(/*margin=*/6);
+    layout->addWidget(createHeaderWidget(header));
+    layout->addWidget(m_listView, 1);
+
+    this->setLayout(layout);
+
+    // Font
+    this->setFont(WindowManager::defaultFont());
+
+    // Size
+    this->setMinimumSize(500, 300);
+}
+
+QLayout *ListWindow::setupHeader()
+{
+    // Edit Menu
+    auto editMenu = ControlUtil::createMenu(this);
+
+    m_actAdd = editMenu->addAction(IconCache::icon(":/icons/add.png"), QString());
+    m_actAdd->setObjectName("actAdd");
+    m_actAdd->setShortcut(QKeyCombination(Qt::CTRL, Qt::Key_N));
+
+    m_actEdit = editMenu->addAction(IconCache::icon(":/icons/pencil.png"), QString());
+    m_actEdit->setObjectName("actEdit");
+    m_actEdit->setShortcut(Qt::Key_Enter);
+
+    m_actRemove = editMenu->addAction(IconCache::icon(":/icons/delete.png"), QString());
+    m_actRemove->setObjectName("actRemove");
+    m_actRemove->setShortcut(Qt::Key_Delete);
+
+    connect(m_actAdd, &QAction::triggered, this, &ListWindow::addNewItem);
+    connect(m_actEdit, &QAction::triggered, this, &ListWindow::editSelectedItem);
+    connect(m_actRemove, &QAction::triggered, this, [&] {
+        windowManager()->showConfirmBox(this, [&] { deleteSelectedItem(); }, removeConfirmText());
+    });
+
+    m_btEdit = ControlUtil::createButton(":/icons/pencil.png");
+    m_btEdit->setObjectName("btEdit");
+    m_btEdit->setMenu(editMenu);
+
+    // Header buttons
+    auto headerButtons = new HeaderButtons();
+
+    m_headerLayout =
+            ControlUtil::createHLayoutByWidgets({ m_btEdit, /*stretch*/ nullptr, headerButtons });
+
+    return m_headerLayout;
+}
+
+void ListWindow::setupListView()
+{
+    m_listView = new TableView();
+    m_listView->setObjectName("listView");
+    m_listView->setSelectionMode(QAbstractItemView::SingleSelection);
+    m_listView->setSelectionBehavior(QAbstractItemView::SelectRows);
+
+    m_listView->setModel(listModel());
+
+    m_listView->setMenu(m_btEdit->menu());
+
+    connect(m_listView, &TableView::activated, m_actEdit, &QAction::trigger);
+}
+
+void ListWindow::setupListViewChanged()
+{
+    const auto refreshListViewChanged = [&] {
+        const int listIndex = listCurrentIndex();
+        const bool itemSelected = (listIndex >= 0);
+        m_actEdit->setEnabled(itemSelected);
+        m_actRemove->setEnabled(itemSelected);
+    };
+
+    refreshListViewChanged();
+
+    connect(m_listView, &TableView::currentIndexChanged, this, refreshListViewChanged);
+}
+
+void ListWindow::setupListModelChanged()
+{
+    const auto refreshAdd = [&] { m_actAdd->setEnabled(listModel()->rowCount() < listMaxCount()); };
+
+    refreshAdd();
+
+    connect(listModel(), &TableItemModel::modelReset, this, refreshAdd);
+    connect(listModel(), &TableItemModel::rowsRemoved, this, refreshAdd);
+}
+
+void ListWindow::editSelectedItem()
+{
+    const int listIndex = listCurrentIndex();
+    if (listIndex < 0)
+        return;
+
+    editItem(listIndex);
+}
+
+void ListWindow::deleteSelectedItem()
+{
+    deleteItem(listCurrentIndex());
+}

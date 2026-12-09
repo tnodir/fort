@@ -1,16 +1,14 @@
 #ifndef GROUPSWINDOW_H
 #define GROUPSWINDOW_H
 
-#include <form/controls/formwindow.h>
+#include <form/controls/listwindow.h>
 
 class GroupEditDialog;
 class GroupsController;
-class HeaderButtons;
-class TableView;
 
 struct GroupRow;
 
-class GroupsWindow : public FormWindow
+class GroupsWindow : public ListWindow
 {
     Q_OBJECT
 
@@ -22,45 +20,30 @@ public:
     QString helpSection() const override { return "groups"; }
     QString iniGroup() const override;
 
-    GroupsController *ctrl() const { return m_ctrl; }
+    GroupsController *ctrl() const;
 
     void saveWindowState(bool wasVisible) override;
     void restoreWindowState() override;
 
     static GroupEditDialog *showGroupEditDialog(int groupId, QWidget *parent);
 
+protected:
+    int listMaxCount() const override;
+    QString removeConfirmText() const override;
+
+    void addNewItem() override;
+    void editItem(int row) override;
+    void deleteItem(int row) override;
+
+protected slots:
+    void retranslateWindowTitle() override;
+
 private:
-    void setupController();
-
-    void retranslateUi();
-
-    void setupUi();
-    QLayout *setupHeader();
-    void setupTableGroups();
     void setupTableGroupsHeader();
-    void setupTableGroupsChanged();
-    void setupGroupListModelChanged();
-
-    void addNewGroup();
-    void editSelectedGroup();
 
     void openGroupEditForm(const GroupRow &groupRow);
 
-    void deleteGroup(int row);
-    void deleteSelectedGroup();
-
-    int groupListCurrentIndex() const;
-
 private:
-    GroupsController *m_ctrl = nullptr;
-
-    QPushButton *m_btEdit = nullptr;
-    QAction *m_actAddGroup = nullptr;
-    QAction *m_actEditGroup = nullptr;
-    QAction *m_actRemoveGroup = nullptr;
-    HeaderButtons *m_headerButtons = nullptr;
-    TableView *m_groupListView = nullptr;
-
     GroupEditDialog *m_formGroupEdit = nullptr;
 };
 

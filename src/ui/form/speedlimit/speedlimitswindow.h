@@ -1,18 +1,16 @@
 #ifndef SPEEDLIMITSWINDOW_H
 #define SPEEDLIMITSWINDOW_H
 
-#include <form/controls/formwindow.h>
+#include <form/controls/listwindow.h>
 
 QT_FORWARD_DECLARE_CLASS(QTimer)
 
-class HeaderButtons;
 class SpeedLimitEditDialog;
 class SpeedLimitsController;
-class TableView;
 
 struct SpeedLimitRow;
 
-class SpeedLimitsWindow : public FormWindow
+class SpeedLimitsWindow : public ListWindow
 {
     Q_OBJECT
 
@@ -24,46 +22,32 @@ public:
     QString helpSection() const override { return "speed-limits"; }
     QString iniGroup() const override;
 
-    SpeedLimitsController *ctrl() const { return m_ctrl; }
+    SpeedLimitsController *ctrl() const;
 
     void saveWindowState(bool wasVisible) override;
     void restoreWindowState() override;
 
+protected:
+    int listMaxCount() const override;
+    QString removeConfirmText() const override;
+
+    void addNewItem() override;
+    void editItem(int row) override;
+    void deleteItem(int row) override;
+
+protected slots:
+    void retranslateWindowTitle() override;
+
 private:
-    void setupController();
-
-    void retranslateUi();
-
-    void setupUi();
-    QLayout *setupHeader();
     void setupTableSpeedLimits();
     void setupTableSpeedLimitsHeader();
-    void setupTableSpeedLimitsChanged();
-    void setupSpeedLimitListModelChanged();
     void setupStatusTimer();
 
     void updateStatusTimer();
 
-    void addNewSpeedLimit();
-    void editSelectedSpeedLimit();
-
     void openSpeedLimitEditForm(const SpeedLimitRow &speedLimitRow);
 
-    void deleteSpeedLimit(int row);
-    void deleteSelectedSpeedLimit();
-
-    int speedLimitListCurrentIndex() const;
-
 private:
-    SpeedLimitsController *m_ctrl = nullptr;
-
-    QPushButton *m_btEdit = nullptr;
-    QAction *m_actAddSpeedLimit = nullptr;
-    QAction *m_actEditSpeedLimit = nullptr;
-    QAction *m_actRemoveSpeedLimit = nullptr;
-    HeaderButtons *m_headerButtons = nullptr;
-    TableView *m_speedLimitListView = nullptr;
-
     QTimer *m_statusTimer = nullptr;
 
     SpeedLimitEditDialog *m_formSpeedLimitEdit = nullptr;

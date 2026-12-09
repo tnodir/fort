@@ -113,6 +113,7 @@ SOURCES += \
     form/controls/labelspincombo.cpp \
     form/controls/lineedit.cpp \
     form/controls/listview.cpp \
+    form/controls/listwindow.cpp \
     form/controls/logowidget.cpp \
     form/controls/menubutton.cpp \
     form/controls/menuwidget.cpp \
@@ -533,6 +534,7 @@ HEADERS += \
     form/controls/labelspincombo.h \
     form/controls/lineedit.h \
     form/controls/listview.h \
+    form/controls/listwindow.h \
     form/controls/logowidget.h \
     form/controls/menubutton.h \
     form/controls/menuwidget.h \

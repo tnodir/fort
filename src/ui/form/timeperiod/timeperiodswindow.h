@@ -1,16 +1,14 @@
 #ifndef TIMEPERIODSWINDOW_H
 #define TIMEPERIODSWINDOW_H
 
-#include <form/controls/formwindow.h>
+#include <form/controls/listwindow.h>
 
-class HeaderButtons;
-class TableView;
 class TimePeriodEditDialog;
 class TimePeriodsController;
 
 struct TimePeriodRow;
 
-class TimePeriodsWindow : public FormWindow
+class TimePeriodsWindow : public ListWindow
 {
     Q_OBJECT
 
@@ -22,43 +20,28 @@ public:
     QString helpSection() const override { return "time-periods"; }
     QString iniGroup() const override;
 
-    TimePeriodsController *ctrl() const { return m_ctrl; }
+    TimePeriodsController *ctrl() const;
 
     void saveWindowState(bool wasVisible) override;
     void restoreWindowState() override;
 
+protected:
+    int listMaxCount() const override;
+    QString removeConfirmText() const override;
+
+    void addNewItem() override;
+    void editItem(int row) override;
+    void deleteItem(int row) override;
+
+protected slots:
+    void retranslateWindowTitle() override;
+
 private:
-    void setupController();
-
-    void retranslateUi();
-
-    void setupUi();
-    QLayout *setupHeader();
-    void setupTableTimePeriods();
     void setupTableTimePeriodsHeader();
-    void setupTableTimePeriodsChanged();
-    void setupTimePeriodListModelChanged();
-
-    void addNewTimePeriod();
-    void editSelectedTimePeriod();
 
     void openTimePeriodEditForm(const TimePeriodRow &timePeriodRow);
 
-    void deleteTimePeriod(int row);
-    void deleteSelectedTimePeriod();
-
-    int timePeriodListCurrentIndex() const;
-
 private:
-    TimePeriodsController *m_ctrl = nullptr;
-
-    QPushButton *m_btEdit = nullptr;
-    QAction *m_actAddTimePeriod = nullptr;
-    QAction *m_actEditTimePeriod = nullptr;
-    QAction *m_actRemoveTimePeriod = nullptr;
-    HeaderButtons *m_headerButtons = nullptr;
-    TableView *m_timePeriodListView = nullptr;
-
     TimePeriodEditDialog *m_formTimePeriodEdit = nullptr;
 };
 
