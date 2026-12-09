@@ -1,30 +1,27 @@
 # Build, tests, translations and deployment
 
-The rules that matter when editing the code (the static Qt's limits, `NDEBUG`, the `.pro` files, `FORT_WIN7_COMPAT`, the driver's amalgamation) are in `AGENTS.md`; this file has how to build and run.
+The rules for editing the code (the static Qt's limits, `NDEBUG`, the `.pro` files, `FORT_WIN7_COMPAT`, the driver's amalgamation) are in `AGENTS.md`.
 
 ## UI
 
-Everything is qmake + MSVC; builds are out-of-source, one directory per target. Run from a Visual Studio command prompt.
+From a Visual Studio command prompt, one build dir per target:
 
 ```bat
-:: Configure once per build dir
 cd build\build-win10
 <qt-static>\bin\qmake.exe -o Makefile ..\..\src\FortFirewall.pro -spec win32-msvc ^
     "CONFIG-=qml_debug" "CONFIG+=driver_payload" "CONFIG+=tests"
-:: Build
 jom      :: or nmake
 ```
 
-- Qt is a custom static build: `<qt-static>` is the `-prefix` of `deploy/qt-build.bat` (win10 x64), `deploy/qt-build-win7.bat`, `deploy/qt-build-arm64.bat`, where the disabled features are listed.
-- A debug build (asserts on) uses a regular Qt install (`QT_HOME`, which has the debug libs) in a separate build dir: `%QT_HOME%\bin\qmake.exe -o Makefile ..\..\src\FortFirewall.pro -spec win32-msvc "CONFIG+=debug" "CONFIG-=release" "CONFIG+=tests"` + `jom`; run its binaries with `%QT_HOME%\bin` in `PATH`.
-- `CONFIG+=tests` adds the `driver` (user-mode driver test app) and `tests` subprojects; `CONFIG+=driver_payload` adds `driver_payload`. Without them only `ui` + `ui_bin` are built.
-- `scripts\make\` builds all the targets from a plain console, setting up the compilers' environments themselves: `ui\make-all.bat` (`build\build-win7`, `build\build-win10`, `build\build-win10-arm64`; one by `ui\build-<target>.bat [make args]`), `driver\make-all.bat` (the drivers by the EWDKs), `driver-loader\make-all.bat` (the loaders of the built drivers), `deploy\make-all.bat` (the installers in `deploy\out` and their GnuPG signatures `*.exe.sig`; one by `deploy\build-<target>.bat`); they stop at the first error. The machine's paths (EWDKs, VS `vcvars*.bat`, static Qts, jom, the payloads' key, Inno Setup, `gpg.exe`, the signing key and its passphrase's file) are set in `config.bat`.
-- The `win7` UI build is configured with `"CONFIG+=win7"` (`scripts\make\ui\build-win7.bat`), which defines `FORT_WIN7_COMPAT` (`src/global.pri`), as the driver's `win7` config does.
-- `dns/` builds the static lib `FortFirewallDnsLib` (the DNS forwarder's messages, listener and resolvers: the c-ares one and the DNS over HTTPS one, with c-ares in `dns/3rdparty/`; its files included as `<dns/dnsquery.h>`), which `ui` includes and links (`FortFirewallUI.pri`).
+- `<qt-static>` is the `-prefix` of `deploy/qt-build.bat` (win10 x64), `qt-build-win7.bat`, `qt-build-arm64.bat`, which list the disabled features.
+- `CONFIG+=tests` adds the `driver` (user-mode driver test app) and `tests` subprojects, `CONFIG+=driver_payload` the `driver_payload` one; without them only `ui` + `ui_bin` are built. `CONFIG+=win7` defines `FORT_WIN7_COMPAT` (`src/global.pri`).
+- A debug build (asserts on) uses a regular Qt install (`QT_HOME`, with the debug libs) in a separate build dir: `%QT_HOME%\bin\qmake.exe -o Makefile ..\..\src\FortFirewall.pro -spec win32-msvc "CONFIG+=debug" "CONFIG-=release" "CONFIG+=tests"` + `jom`; run its binaries with `%QT_HOME%\bin` in `PATH`.
+- `scripts\make\` builds from a plain console, setting up the compilers' environments itself, and stops at the first error: `ui\make-all.bat` (`build\build-win7`, `build-win10`, `build-win10-arm64`; one by `ui\build-<target>.bat [make args]`), `driver\make-all.bat` (by the EWDKs), `driver-loader\make-all.bat`, `deploy\make-all.bat` (the installers in `deploy\out` with their GnuPG signatures `*.exe.sig`; one by `deploy\build-<target>.bat`). The machine's paths (EWDKs, `vcvars*.bat`, static Qts, jom, Inno Setup, GnuPG, the payloads' and signing keys) are in `config.bat`.
+- `dns/` builds the static lib `FortFirewallDnsLib` (the DNS forwarder's messages, listener, the c-ares and DNS over HTTPS resolvers; c-ares in `dns/3rdparty/`; included as `<dns/dnsquery.h>`), which `ui` links (`FortFirewallUI.pri`).
 
 ## Kernel driver
 
-Built with MSBuild + WDK, not qmake:
+MSBuild + WDK, not qmake:
 
 ```bat
 src\driver\msvcbuild-win10-64.bat        :: -> build\build-driver-win10\x64\fortfw.sys
@@ -32,17 +29,16 @@ src\driver\msvcbuild-win7-32.bat         :: msvcbuild.bat <PLAT> <CONFIG> <ARCH>
 src\driver\loader\msvcbuild-win10-64.bat :: driver loader (fortfwdl.sys payload wrapper)
 ```
 
-With an EWDK instead of an installed WDK, set up the environment non-interactively (`LaunchBuildEnv.cmd` opens a `cmd /k`): `cmd /c "<EWDK>\BuildEnv\SetupBuildEnv.cmd amd64 && src\driver\msvcbuild-win10-64.bat"`. The `win7` targets need an older EWDK (WDK 10.0.20348 builds them; the 26100 one is for `win10`/arm64).
+With an EWDK, set up its environment non-interactively (`LaunchBuildEnv.cmd` opens a `cmd /k`): `cmd /c "<EWDK>\BuildEnv\SetupBuildEnv.cmd amd64 && src\driver\msvcbuild-win10-64.bat"`. The `win7` targets need an older EWDK (WDK 10.0.20348; the 26100 one is for `win10`/arm64).
 
-`src/driver/FortFirewallDriver.pro` builds the driver code as a **user-mode** console app (`driver/test/main.c`, which `#include`s the tests' `driver/test/tst_*.c`, plus the `wdm/um_*.c` shims that emulate the kernel APIs): that is how driver logic is exercised without loading a real driver.
+`src/driver/FortFirewallDriver.pro` builds the driver code as a user-mode console app (`driver/test/main.c` `#include`s the tests `driver/test/tst_*.c`; the `wdm/um_*.c` shims emulate the kernel APIs).
 
 ## Tests
 
-GoogleTest/GoogleMock; requires the `GOOGLETEST_DIR` env var pointing at a googletest checkout, otherwise the test subprojects are skipped silently. The suites are in `src/tests/`.
-
 ```bat
-build\build-win10\tests\UtilTest\UtilTest.exe
-build\build-win10\tests\UtilTest\UtilTest.exe --gtest_filter=ConfUtilTest.*   :: single test/suite
+cd build\build-win10\tests\UtilTest
+UtilTest.exe
+UtilTest.exe --gtest_filter=ConfUtilTest.*   :: single test/suite
 ```
 
 ## Translations & deployment

@@ -1,10 +1,8 @@
 # AGENTS.md
 
-This file provides guidance to AI coding agents when working with code in this repository.
-
 ## Project
 
-Fort Firewall — a Windows firewall consisting of a Qt 6 (C++20, widgets) user-mode application and its own WFP kernel driver (`fortfw.sys`, C). Windows 7 and later; targets are `win7` (x86/x64), `win10` (x64) and `win10-arm64`.
+Fort Firewall — a Windows firewall of a Qt 6 (C++20, widgets) user-mode application and its own WFP kernel driver (`fortfw.sys`, C). Windows 7 and later; targets are `win7` (x86/x64), `win10` (x64) and `win10-arm64`.
 
 Sources live under `src/`. Build trees (`build/build-*/`), binaries and `*.qm` files are git-ignored.
 
