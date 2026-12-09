@@ -1871,18 +1871,6 @@ Prepričajte se, da imate svežo varnostno kopijo.</translation>
 <context>
     <name>GraphsWindow</name>
     <message>
-        <source>Edit</source>
-        <translation>Uredi</translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <translation>Dodaj</translation>
-    </message>
-    <message>
-        <source>Remove</source>
-        <translation>Odstrani</translation>
-    </message>
-    <message>
         <source>Graphs</source>
         <translation>Grafi</translation>
     </message>
@@ -5191,18 +5179,6 @@ Prazno ali *: vsi nizi</translation>
 </context>
 <context>
     <name>ZonesWindow</name>
-    <message>
-        <source>Edit</source>
-        <translation>Uredi</translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <translation>Dodaj</translation>
-    </message>
-    <message>
-        <source>Remove</source>
-        <translation>Odstrani</translation>
-    </message>
     <message>
         <source>Save As Text</source>
         <translation>Shrani kot besedilo</translation>

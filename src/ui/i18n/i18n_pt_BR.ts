@@ -1870,18 +1870,6 @@ Certifique-se de que possui um backup recente.</translation>
 <context>
     <name>GraphsWindow</name>
     <message>
-        <source>Edit</source>
-        <translation>Editar</translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <translation>Adicionar</translation>
-    </message>
-    <message>
-        <source>Remove</source>
-        <translation>Remover</translation>
-    </message>
-    <message>
         <source>Graphs</source>
         <translation>Gráficos</translation>
     </message>
@@ -5190,18 +5178,6 @@ Vazio ou *: todas as strings</translation>
 </context>
 <context>
     <name>ZonesWindow</name>
-    <message>
-        <source>Edit</source>
-        <translation>Editar</translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <translation>Adicionar</translation>
-    </message>
-    <message>
-        <source>Remove</source>
-        <translation>Remover</translation>
-    </message>
     <message>
         <source>Save As Text</source>
         <translation>Salvar como Texto</translation>

@@ -1871,18 +1871,6 @@ Make sure that you have a fresh backup.</source>
 <context>
     <name>GraphsWindow</name>
     <message>
-        <source>Edit</source>
-        <translation>تعديل</translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <translation>إضافة</translation>
-    </message>
-    <message>
-        <source>Remove</source>
-        <translation>حذف</translation>
-    </message>
-    <message>
         <source>Graphs</source>
         <translation>المخططات</translation>
     </message>
@@ -5191,18 +5179,6 @@ Empty or *: all strings</source>
 </context>
 <context>
     <name>ZonesWindow</name>
-    <message>
-        <source>Edit</source>
-        <translation>تعديل</translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <translation>إضافة</translation>
-    </message>
-    <message>
-        <source>Remove</source>
-        <translation>حذف</translation>
-    </message>
     <message>
         <source>Save As Text</source>
         <translation>حفظ كملف نصي</translation>

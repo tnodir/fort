@@ -1871,18 +1871,6 @@ Stellen Sie sicher, dass Sie eine neue Sicherung haben.</translation>
 <context>
     <name>GraphsWindow</name>
     <message>
-        <source>Edit</source>
-        <translation>Bearbeiten</translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <translation>Hinzufügen</translation>
-    </message>
-    <message>
-        <source>Remove</source>
-        <translation>Entfernen</translation>
-    </message>
-    <message>
         <source>Graphs</source>
         <translation>Diagramme</translation>
     </message>
@@ -5191,18 +5179,6 @@ Leer oder *: alle Zeichenketten</translation>
 </context>
 <context>
     <name>ZonesWindow</name>
-    <message>
-        <source>Edit</source>
-        <translation>Bearbeiten</translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <translation>Hinzufügen</translation>
-    </message>
-    <message>
-        <source>Remove</source>
-        <translation>Entfernen</translation>
-    </message>
     <message>
         <source>Save As Text</source>
         <translation>Als Text Speichern</translation>

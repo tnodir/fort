@@ -1871,18 +1871,6 @@ Make sure that you have a fresh backup.</source>
 <context>
     <name>GraphsWindow</name>
     <message>
-        <source>Edit</source>
-        <translation>编辑</translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <translation>添加</translation>
-    </message>
-    <message>
-        <source>Remove</source>
-        <translation>删除</translation>
-    </message>
-    <message>
         <source>Graphs</source>
         <translation>图表</translation>
     </message>
@@ -5191,18 +5179,6 @@ Empty or *: all strings</source>
 </context>
 <context>
     <name>ZonesWindow</name>
-    <message>
-        <source>Edit</source>
-        <translation>编辑</translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <translation>添加</translation>
-    </message>
-    <message>
-        <source>Remove</source>
-        <translation>删除</translation>
-    </message>
     <message>
         <source>Save As Text</source>
         <translation>另存为文本</translation>

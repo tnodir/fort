@@ -1871,18 +1871,6 @@ Upewnij się, że masz świeżą kopię zapasową.</translation>
 <context>
     <name>GraphsWindow</name>
     <message>
-        <source>Edit</source>
-        <translation>Edytuj</translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <translation>Dodaj</translation>
-    </message>
-    <message>
-        <source>Remove</source>
-        <translation>Usuń</translation>
-    </message>
-    <message>
         <source>Graphs</source>
         <translation>Wykresy</translation>
     </message>
@@ -5191,18 +5179,6 @@ Puste lub *: wszystkie ciągi</translation>
 </context>
 <context>
     <name>ZonesWindow</name>
-    <message>
-        <source>Edit</source>
-        <translation>Edytuj</translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <translation>Dodaj</translation>
-    </message>
-    <message>
-        <source>Remove</source>
-        <translation>Usuń</translation>
-    </message>
     <message>
         <source>Save As Text</source>
         <translation>Zapisz jako tekst</translation>

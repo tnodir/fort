@@ -1871,18 +1871,6 @@ Assurez-vous que vous avez une nouvelle sauvegarde.</translation>
 <context>
     <name>GraphsWindow</name>
     <message>
-        <source>Edit</source>
-        <translation>Éditer</translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <translation>Ajouter</translation>
-    </message>
-    <message>
-        <source>Remove</source>
-        <translation>Retirer</translation>
-    </message>
-    <message>
         <source>Graphs</source>
         <translation>Graphiques</translation>
     </message>
@@ -5191,18 +5179,6 @@ Vide ou * : toutes les chaînes</translation>
 </context>
 <context>
     <name>ZonesWindow</name>
-    <message>
-        <source>Edit</source>
-        <translation>Éditer</translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <translation>Ajouter</translation>
-    </message>
-    <message>
-        <source>Remove</source>
-        <translation>Retirer</translation>
-    </message>
     <message>
         <source>Save As Text</source>
         <translation>Enregistrer comme texte</translation>

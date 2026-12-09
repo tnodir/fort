@@ -1871,18 +1871,6 @@ Asegúrese de tener una copia de seguridad reciente.</translation>
 <context>
     <name>GraphsWindow</name>
     <message>
-        <source>Edit</source>
-        <translation>Editar</translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <translation>Añadir</translation>
-    </message>
-    <message>
-        <source>Remove</source>
-        <translation>Eliminar</translation>
-    </message>
-    <message>
         <source>Graphs</source>
         <translation>Gráficas</translation>
     </message>
@@ -5194,18 +5182,6 @@ Vacío o *: todas las cadenas</translation>
 </context>
 <context>
     <name>ZonesWindow</name>
-    <message>
-        <source>Edit</source>
-        <translation>Editar</translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <translation>Añadir</translation>
-    </message>
-    <message>
-        <source>Remove</source>
-        <translation>Eliminar</translation>
-    </message>
     <message>
         <source>Save As Text</source>
         <translation>Guardar como texto</translation>

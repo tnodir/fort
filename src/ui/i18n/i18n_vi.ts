@@ -1871,18 +1871,6 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
 <context>
     <name>GraphsWindow</name>
     <message>
-        <source>Edit</source>
-        <translation>Chỉnh sửa</translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <translation>Thêm</translation>
-    </message>
-    <message>
-        <source>Remove</source>
-        <translation>Gỡ bỏ</translation>
-    </message>
-    <message>
         <source>Graphs</source>
         <translation>Các biểu đồ</translation>
     </message>
@@ -5191,18 +5179,6 @@ Empty or *: all strings</source>
 </context>
 <context>
     <name>ZonesWindow</name>
-    <message>
-        <source>Edit</source>
-        <translation>Chỉnh sửa</translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <translation>Thêm</translation>
-    </message>
-    <message>
-        <source>Remove</source>
-        <translation>Gỡ bỏ</translation>
-    </message>
     <message>
         <source>Save As Text</source>
         <translation>Lưu dưới dạng văn bản</translation>

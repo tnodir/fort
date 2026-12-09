@@ -1871,18 +1871,6 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
 <context>
     <name>GraphsWindow</name>
     <message>
-        <source>Edit</source>
-        <translation>Editează</translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <translation>Adaugă</translation>
-    </message>
-    <message>
-        <source>Remove</source>
-        <translation>Elimină</translation>
-    </message>
-    <message>
         <source>Graphs</source>
         <translation>Grafice</translation>
     </message>
@@ -5191,18 +5179,6 @@ Gol sau *: toate șirurile</translation>
 </context>
 <context>
     <name>ZonesWindow</name>
-    <message>
-        <source>Edit</source>
-        <translation>Editează</translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <translation>Adaugă</translation>
-    </message>
-    <message>
-        <source>Remove</source>
-        <translation>Elimină</translation>
-    </message>
     <message>
         <source>Save As Text</source>
         <translation>Salvează ca text</translation>

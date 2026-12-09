@@ -1869,18 +1869,6 @@ Make sure that you have a fresh backup.</source>
 <context>
     <name>GraphsWindow</name>
     <message>
-        <source>Edit</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Remove</source>
-        <translation></translation>
-    </message>
-    <message>
         <source>Graphs</source>
         <translation></translation>
     </message>
@@ -5177,18 +5165,6 @@ Empty or *: all strings</source>
 </context>
 <context>
     <name>ZonesWindow</name>
-    <message>
-        <source>Edit</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Remove</source>
-        <translation></translation>
-    </message>
     <message>
         <source>Save As Text</source>
         <translation></translation>

@@ -1871,18 +1871,6 @@ Yeni bir yedeğin olduğundan emin ol.</translation>
 <context>
     <name>GraphsWindow</name>
     <message>
-        <source>Edit</source>
-        <translation>Düzenle</translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <translation>Ekle</translation>
-    </message>
-    <message>
-        <source>Remove</source>
-        <translation>Kaldır</translation>
-    </message>
-    <message>
         <source>Graphs</source>
         <translation>Tablolar</translation>
     </message>
@@ -5190,18 +5178,6 @@ Boş veya *: tüm dizeler</translation>
 </context>
 <context>
     <name>ZonesWindow</name>
-    <message>
-        <source>Edit</source>
-        <translation>Düzenle</translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <translation>Ekle</translation>
-    </message>
-    <message>
-        <source>Remove</source>
-        <translation>Kaldır</translation>
-    </message>
     <message>
         <source>Save As Text</source>
         <translation>Metin Olarak Kaydet</translation>
