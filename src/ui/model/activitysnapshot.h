@@ -40,10 +40,13 @@ struct ActivityTraf
     }
 };
 
-// The ids of the flows and of the listening sockets are of different counters
+// The ids of the flows and of the listening sockets are of different counters. A flow's row is
+// under its process: a CONN logged by another process makes it a new row, and the listening
+// sockets' ids restart with the master.
 struct ActivityFlowKey
 {
     bool listen = false;
+    quint32 pid = 0;
     quint64 id = 0;
 
     bool operator==(const ActivityFlowKey &o) const = default;
@@ -51,7 +54,7 @@ struct ActivityFlowKey
 
 inline size_t qHash(const ActivityFlowKey &key, size_t seed = 0)
 {
-    return qHashMulti(seed, key.listen, key.id);
+    return qHashMulti(seed, key.listen, key.pid, key.id);
 }
 
 // An allowed flow or a listening TCP socket: its process's path is of the process's row, not in
@@ -63,7 +66,7 @@ struct ActivityFlowRow : Conn
     quint64 id = 0; // of the flow or of the listening socket
     ActivityTraf traf;
 
-    ActivityFlowKey key() const { return { .listen = listen, .id = id }; }
+    ActivityFlowKey key() const { return { .listen = listen, .pid = pid, .id = id }; }
 };
 
 // The sums of the flows
