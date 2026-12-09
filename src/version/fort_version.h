@@ -5,7 +5,7 @@
 #define APP_VERSION_MINOR	21
 #define APP_VERSION_PATCH	8
 #define APP_VERSION_STR		"3.21.8"
-#define APP_VERSION_BUILD_STR	"-test01"
+#define APP_VERSION_BUILD_STR	""
 #define APP_VERSION		0x032108
 
 #define APP_NAME		"Fort Firewall"
