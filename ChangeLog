@@ -1,7 +1,19 @@
 Fort Firewall ChangeLog
 
-v3.21.8-test01, 2026-12-06:
-- Installer: Write driver scripts' output into the logs folder.
+v3.21.8, 2026-12-09:
+- UI: DNS Forwarder: Add the DNS over HTTP/3 resolver (#827).
+- UI: DNS Forwarder: Time out a DNS over HTTPS server's slow answer to fail over to the next one.
+- UI: Zones: Add the JSON type with the JSON Filter field; Add the JSON sources: local file, GitHub Meta, AWS IP Ranges (#826).
+- UI: Connections: Add the Remove action of the selected connections; Rename the old one to "Remove Till This Row".
+- UI: Connections: Add the filter by the program ("Filter by Program") (#831).
+- UI: Connections: Show the count of the shown connections; Move the Auto scroll check box to the toolbar (#831).
+- UI: Main Window: Close the docked windows by their tabs' buttons (#831).
+- UI: Activity: Add the All Processes check box: the processes without conns too.
+- UI: Update icons.
+- UI: Update SQLite to 3.55.0
+- Driver: Allow the System's QUIC to the DNS Forwarder's HTTP/3 servers.
+- Driver: Ask to Connect: Log the blocked inbound connections.
+- Installer: Write driver scripts' output into the logs folder (C:\ProgramData\Fort Firewall\logs).
 
 v3.21.7, 2026-12-05:
 - UI: Help: Add "Create Report Archive": a zip of the logs, the system's info, the driver's events, the WFP state and the files' permissions.
