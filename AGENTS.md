@@ -57,7 +57,9 @@ One executable, several roles selected by command line / settings (`FortSettings
 
 The conf model (`src/ui/conf/`, `ConfManager`, the `Conf*Manager`s), its serialization (`confbuffer.cpp`, `confutil.cpp`) into `fortconf.h` by the `FORT_IOCTL_*` codes, the shared `src/driver/common/` (**changing its layout, the IOCTL set or the log records needs both sides and a `DRIVER_VERSION` bump**), the Groups and Speed Limits, the Global Before/After Apps rules: read `docs/agents/conf-pipeline.md` before changing them.
 
-The IP Addresses tab's `AddressGroup`s, a Program's Network Filters and Rules (`app.filters_text`, `FilterLine`, `app_rule`, the Rules tab), the Time Periods and the Hosts Zones with the `host()` filter (`HostRange`, `ADDHOSTIPS`, the DNS forwarder `DnsManager`, `DnsClientManager`): read `docs/agents/conf-model.md` before changing them.
+The IP Addresses tab's `AddressGroup`s, a Program's Network Filters and Rules (`app.filters_text`, `FilterLine`, `app_rule`, the Rules tab), the Time Periods and the Hosts Zones with the `host()` filter (`HostRange`, `ADDHOSTIPS`): read `docs/agents/conf-model.md` before changing them.
+
+The DNS forwarder (`DnsManager`, `src/dns/`, the NRPT, the Block Zones, DNS over HTTPS/HTTP/3, the providers, `HostZonesDb`) and the Connections' host names (`DnsClientManager`): read `docs/agents/dns.md` before changing them.
 
 Ask to Connect (`fortpkt_pending.c`, `PendingConnManager`, the Paused Connections and Alert Program windows, the `*PENDING`/`ALLOWPROC` IOCTLs) and the initial Auto-Learn mode (`autoLearnSeconds`): read `docs/agents/ask-to-connect.md` before changing them.
 
