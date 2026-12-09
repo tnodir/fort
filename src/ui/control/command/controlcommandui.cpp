@@ -13,6 +13,7 @@
 #include <QMouseEvent>
 #include <QPixmap>
 #include <QPointer>
+#include <QPointingDevice>
 #include <QTimer>
 
 #include <algorithm>
@@ -286,7 +287,12 @@ void sendMouseEvent(QWidget *w, QEvent::Type type, const QPoint &pos, Qt::MouseB
 
 void sendContextMenuEvent(QWidget *w, const QPoint &pos)
 {
+#if QT_VERSION >= QT_VERSION_CHECK(6, 13, 0)
+    QContextMenuEvent event(
+            pos, w->mapToGlobal(pos), Qt::NoModifier, QPointingDevice::primaryPointingDevice());
+#else
     QContextMenuEvent event(QContextMenuEvent::Mouse, pos, w->mapToGlobal(pos));
+#endif
     QCoreApplication::sendEvent(w, &event);
 }
 
