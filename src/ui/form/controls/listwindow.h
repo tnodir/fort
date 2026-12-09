@@ -33,12 +33,11 @@ protected:
     virtual void deleteItem(int row) = 0;
 
 protected slots:
+    virtual void retranslateUi();
     virtual void retranslateWindowTitle() = 0;
 
 private:
     void setupController();
-
-    void retranslateUi();
 
     void setupUi();
     QLayout *setupHeader();

@@ -1,14 +1,11 @@
 #include "zoneswindow.h"
 
+#include <QBoxLayout>
 #include <QHeaderView>
-#include <QMenu>
-#include <QPushButton>
 #include <QToolButton>
-#include <QVBoxLayout>
 
 #include <conf/confmanager.h>
 #include <form/controls/controlutil.h>
-#include <form/controls/headerbuttons.h>
 #include <form/controls/tableview.h>
 #include <form/dialog/dialogutil.h>
 #include <fortglobal.h>
@@ -19,9 +16,6 @@
 #include <user/iniuser.h>
 #include <util/conf/confutil.h>
 #include <util/fileutil.h>
-#include <util/guiutil.h>
-#include <util/iconcache.h>
-#include <util/window/widgetwindowstatewatcher.h>
 
 #include "zoneeditdialog.h"
 #include "zonescontroller.h"
@@ -40,10 +34,19 @@ QString zoneTextFilePath(const QString &zoneName)
 
 }
 
-ZonesWindow::ZonesWindow(QWidget *parent) : FormWindow(parent), m_ctrl(new ZonesController(this))
+ZonesWindow::ZonesWindow(QWidget *parent) :
+    ListWindow(new ZonesController(), zoneListModel(), parent)
 {
-    setupUi();
-    setupController();
+    setupHeader();
+    setupTableZonesHeader();
+
+    // Actions on zones table's current changed
+    setupTableZonesChanged();
+
+    initialize();
+
+    // Size
+    this->setMinimumSize(500, 400);
 
     setupFormWindow(iniUser());
 }
@@ -53,13 +56,18 @@ QString ZonesWindow::iniGroup() const
     return IniUser::zoneWindowGroup();
 }
 
+ZonesController *ZonesWindow::ctrl() const
+{
+    return static_cast<ZonesController *>(ListWindow::ctrl());
+}
+
 void ZonesWindow::saveWindowState(bool /*wasVisible*/)
 {
     auto &iniUser = Fort::iniUser();
 
     saveIniWindowGeometry();
 
-    auto header = m_zoneListView->horizontalHeader();
+    auto header = listView()->horizontalHeader();
     iniUser.setZonesHeader(header->saveState());
     iniUser.setZonesHeaderVersion(ZONES_HEADER_VERSION);
 
@@ -73,104 +81,68 @@ void ZonesWindow::restoreWindowState()
     restoreIniWindowGeometry(QSize(900, 400));
 
     if (iniUser.zonesHeaderVersion() == ZONES_HEADER_VERSION) {
-        auto header = m_zoneListView->horizontalHeader();
+        auto header = listView()->horizontalHeader();
         header->restoreState(iniUser.zonesHeader());
     }
 }
 
-void ZonesWindow::setupController()
+int ZonesWindow::listMaxCount() const
 {
-    connect(ctrl(), &ZonesController::retranslateUi, this, &ZonesWindow::retranslateUi);
+    return ConfUtil::zoneMaxCount();
+}
 
-    emit ctrl()->retranslateUi();
+QString ZonesWindow::removeConfirmText() const
+{
+    return tr("Are you sure to remove selected zone?");
+}
+
+void ZonesWindow::addNewItem()
+{
+    openZoneEditForm({});
+}
+
+void ZonesWindow::editItem(int row)
+{
+    const auto &zoneRow = zoneListModel()->zoneRowAt(row);
+
+    openZoneEditForm(zoneRow);
+}
+
+void ZonesWindow::deleteItem(int row)
+{
+    const auto &zoneRow = zoneListModel()->zoneRowAt(row);
+    if (zoneRow.isNull())
+        return;
+
+    ctrl()->deleteZone(zoneRow.zoneId);
 }
 
 void ZonesWindow::retranslateUi()
 {
-    this->unsetLocale();
+    ListWindow::retranslateUi();
 
-    m_btEdit->setText(tr("Edit"));
-    m_actAddZone->setText(tr("Add"));
-    m_actEditZone->setText(tr("Edit"));
-    m_actRemoveZone->setText(tr("Remove"));
     m_btSaveAsText->setText(tr("Save As Text"));
     m_btUpdateZones->setText(tr("Update Zones"));
+}
 
-    zoneListModel()->refreshTexts();
-
+void ZonesWindow::retranslateWindowTitle()
+{
     this->setWindowTitle(tr("Zones"));
 }
 
-void ZonesWindow::setupUi()
+void ZonesWindow::setupHeader()
 {
-    // Header
-    auto header = setupHeader();
-
-    // Table
-    setupTableZones();
-    setupTableZonesHeader();
-
-    // Actions on zones table's current changed
-    setupTableZonesChanged();
-
-    // Actions on zone list model's changed
-    setupZoneListModelChanged();
-
-    auto layout = ControlUtil::createVLayout(/*margin=*/6);
-    layout->addWidget(createHeaderWidget(header));
-    layout->addWidget(m_zoneListView, 1);
-
-    this->setLayout(layout);
-
-    // Font
-    this->setFont(WindowManager::defaultFont());
-
-    // Size
-    this->setMinimumSize(500, 400);
-}
-
-QLayout *ZonesWindow::setupHeader()
-{
-    // Edit Menu
-    auto editMenu = ControlUtil::createMenu(this);
-
-    m_actAddZone = editMenu->addAction(IconCache::icon(":/icons/add.png"), QString());
-    m_actAddZone->setObjectName("actAddZone");
-    m_actAddZone->setShortcut(QKeyCombination(Qt::CTRL, Qt::Key_N));
-
-    m_actEditZone = editMenu->addAction(IconCache::icon(":/icons/pencil.png"), QString());
-    m_actEditZone->setObjectName("actEditZone");
-    m_actEditZone->setShortcut(Qt::Key_Enter);
-
-    m_actRemoveZone = editMenu->addAction(IconCache::icon(":/icons/delete.png"), QString());
-    m_actRemoveZone->setObjectName("actRemoveZone");
-    m_actRemoveZone->setShortcut(Qt::Key_Delete);
-
-    connect(m_actAddZone, &QAction::triggered, this, &ZonesWindow::addNewZone);
-    connect(m_actEditZone, &QAction::triggered, this, &ZonesWindow::editSelectedZone);
-    connect(m_actRemoveZone, &QAction::triggered, this, [&] {
-        windowManager()->showConfirmBox(
-                this, [&] { deleteSelectedZone(); }, tr("Are you sure to remove selected zone?"));
-    });
-
-    m_btEdit = ControlUtil::createButton(":/icons/pencil.png");
-    m_btEdit->setObjectName("btEdit");
-    m_btEdit->setMenu(editMenu);
-
     // Save As Text
     setupSaveAsText();
 
     // Run Task
     setupTaskRun();
 
-    // Header buttons
-    m_headerButtons = new HeaderButtons();
-
-    auto layout = ControlUtil::createHLayoutByWidgets({ m_btEdit, ControlUtil::createVSeparator(),
-            m_btSaveAsText, ControlUtil::createVSeparator(), m_btUpdateZones,
-            /*stretch*/ nullptr, m_headerButtons });
-
-    return layout;
+    auto layout = headerLayout();
+    layout->insertWidget(1, ControlUtil::createVSeparator());
+    layout->insertWidget(2, m_btSaveAsText);
+    layout->insertWidget(3, ControlUtil::createVSeparator());
+    layout->insertWidget(4, m_btUpdateZones);
 }
 
 void ZonesWindow::setupSaveAsText()
@@ -187,23 +159,9 @@ void ZonesWindow::setupTaskRun()
     m_btUpdateZones->setObjectName("btUpdateZones");
 }
 
-void ZonesWindow::setupTableZones()
-{
-    m_zoneListView = new TableView();
-    m_zoneListView->setObjectName("zoneListView");
-    m_zoneListView->setSelectionMode(QAbstractItemView::SingleSelection);
-    m_zoneListView->setSelectionBehavior(QAbstractItemView::SelectRows);
-
-    m_zoneListView->setModel(zoneListModel());
-
-    m_zoneListView->setMenu(m_btEdit->menu());
-
-    connect(m_zoneListView, &TableView::activated, m_actEditZone, &QAction::trigger);
-}
-
 void ZonesWindow::setupTableZonesHeader()
 {
-    auto header = m_zoneListView->horizontalHeader();
+    auto header = listView()->horizontalHeader();
 
     header->setSectionResizeMode(0, QHeaderView::Interactive);
     header->setSectionResizeMode(1, QHeaderView::Interactive);
@@ -219,44 +177,13 @@ void ZonesWindow::setupTableZonesHeader()
 void ZonesWindow::setupTableZonesChanged()
 {
     const auto refreshTableZonesChanged = [&] {
-        const int zoneIndex = zoneListCurrentIndex();
-        const bool zoneSelected = (zoneIndex >= 0);
-        m_actEditZone->setEnabled(zoneSelected);
-        m_actRemoveZone->setEnabled(zoneSelected);
+        const bool zoneSelected = (listCurrentIndex() >= 0);
         m_btSaveAsText->setEnabled(zoneSelected);
     };
 
     refreshTableZonesChanged();
 
-    connect(m_zoneListView, &TableView::currentIndexChanged, this, refreshTableZonesChanged);
-}
-
-void ZonesWindow::setupZoneListModelChanged()
-{
-    const auto refreshAddZone = [&] {
-        m_actAddZone->setEnabled(zoneListModel()->rowCount() < ConfUtil::zoneMaxCount());
-    };
-
-    refreshAddZone();
-
-    connect(zoneListModel(), &ZoneListModel::modelReset, this, refreshAddZone);
-    connect(zoneListModel(), &ZoneListModel::rowsRemoved, this, refreshAddZone);
-}
-
-void ZonesWindow::addNewZone()
-{
-    openZoneEditForm({});
-}
-
-void ZonesWindow::editSelectedZone()
-{
-    const int zoneIndex = zoneListCurrentIndex();
-    if (zoneIndex < 0)
-        return;
-
-    const auto &zoneRow = zoneListModel()->zoneRowAt(zoneIndex);
-
-    openZoneEditForm(zoneRow);
+    connect(listView(), &TableView::currentIndexChanged, this, refreshTableZonesChanged);
 }
 
 void ZonesWindow::openZoneEditForm(const Zone &zone)
@@ -272,23 +199,9 @@ void ZonesWindow::openZoneEditForm(const Zone &zone)
     WidgetWindow::showWidget(m_formZoneEdit);
 }
 
-void ZonesWindow::deleteZone(int row)
-{
-    const auto &zoneRow = zoneListModel()->zoneRowAt(row);
-    if (zoneRow.isNull())
-        return;
-
-    ctrl()->deleteZone(zoneRow.zoneId);
-}
-
-void ZonesWindow::deleteSelectedZone()
-{
-    deleteZone(zoneListCurrentIndex());
-}
-
 void ZonesWindow::saveZoneAsText()
 {
-    const int zoneIndex = zoneListCurrentIndex();
+    const int zoneIndex = listCurrentIndex();
     const auto &zoneRow = zoneListModel()->zoneRowAt(zoneIndex);
     if (zoneRow.isNull())
         return;
@@ -319,9 +232,4 @@ void ZonesWindow::updateZone(const Zone &zone)
 void ZonesWindow::downloadZones()
 {
     taskManager()->runTask(TaskInfo::ZoneDownloader);
-}
-
-int ZonesWindow::zoneListCurrentIndex() const
-{
-    return m_zoneListView->currentRow();
 }

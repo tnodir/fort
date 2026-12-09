@@ -1,15 +1,13 @@
 #ifndef ZONESWINDOW_H
 #define ZONESWINDOW_H
 
-#include <form/controls/formwindow.h>
+#include <form/controls/listwindow.h>
 
-class HeaderButtons;
-class TableView;
 class Zone;
 class ZoneEditDialog;
 class ZonesController;
 
-class ZonesWindow : public FormWindow
+class ZonesWindow : public ListWindow
 {
     Q_OBJECT
 
@@ -21,50 +19,39 @@ public:
     QString helpSection() const override { return "zones"; }
     QString iniGroup() const override;
 
-    ZonesController *ctrl() const { return m_ctrl; }
+    ZonesController *ctrl() const;
 
     void saveWindowState(bool wasVisible) override;
     void restoreWindowState() override;
 
+protected:
+    int listMaxCount() const override;
+    QString removeConfirmText() const override;
+
+    void addNewItem() override;
+    void editItem(int row) override;
+    void deleteItem(int row) override;
+
+protected slots:
+    void retranslateUi() override;
+    void retranslateWindowTitle() override;
+
 private:
-    void setupController();
-
-    void retranslateUi();
-
-    void setupUi();
-    QLayout *setupHeader();
+    void setupHeader();
     void setupSaveAsText();
     void setupTaskRun();
-    void setupTableZones();
     void setupTableZonesHeader();
     void setupTableZonesChanged();
-    void setupZoneListModelChanged();
-
-    void addNewZone();
-    void editSelectedZone();
 
     void openZoneEditForm(const Zone &zone);
-
-    void deleteZone(int row);
-    void deleteSelectedZone();
 
     void saveZoneAsText();
     void updateZone(const Zone &zone);
     void downloadZones();
 
-    int zoneListCurrentIndex() const;
-
 private:
-    ZonesController *m_ctrl = nullptr;
-
-    QPushButton *m_btEdit = nullptr;
-    QAction *m_actAddZone = nullptr;
-    QAction *m_actEditZone = nullptr;
-    QAction *m_actRemoveZone = nullptr;
     QToolButton *m_btSaveAsText = nullptr;
     QToolButton *m_btUpdateZones = nullptr;
-    HeaderButtons *m_headerButtons = nullptr;
-    TableView *m_zoneListView = nullptr;
 
     ZoneEditDialog *m_formZoneEdit = nullptr;
 };
