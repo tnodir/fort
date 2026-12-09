@@ -60,6 +60,7 @@ private:
     QCheckBox *m_cbAllProcs = nullptr;
     QCheckBox *m_cbExpandAll = nullptr;
     HeaderButtons *m_headerButtons = nullptr;
+    QAction *m_actAddProgram = nullptr;
     QAction *m_actCopyAsFilter = nullptr;
     QAction *m_actLookupIp = nullptr;
     QAction *m_actFilterSim = nullptr;

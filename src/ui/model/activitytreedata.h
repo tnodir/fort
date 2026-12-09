@@ -6,6 +6,7 @@
 class Conn;
 struct ActivityFlowRow;
 struct ActivityNode;
+struct ActivityProcRow;
 
 // The Activity tree's rows' values by column: the texts, icons, fonts, tooltips and the order
 class ActivityTreeData
@@ -29,6 +30,9 @@ public:
 
     // The flow's connection with its process's path
     static Conn flowConnOf(const ActivityNode *node);
+
+    // The process's row of a process or a flow, the first process's of a Program
+    static ActivityProcRow procRowOf(const ActivityNode *node);
 };
 
 #endif // ACTIVITYTREEDATA_H

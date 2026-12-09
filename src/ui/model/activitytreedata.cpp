@@ -35,6 +35,14 @@ const ActivityProcNode &procNodeOf(const ActivityNode *node)
     return *static_cast<const ActivityProcNode *>(node);
 }
 
+// The Program's first process; empty while its processes aren't inserted yet
+const ActivityProcRow &firstProcRowOf(const ActivityAppNode &n)
+{
+    static const ActivityProcRow emptyRow;
+
+    return n.children.isEmpty() ? emptyRow : procNodeOf(n.children.first()).row;
+}
+
 // Display
 
 // A deleted Program is shown by its process
@@ -44,7 +52,7 @@ QString appPathOf(const ActivityAppNode &n)
         return n.key.path;
     }
 
-    return n.children.isEmpty() ? QString() : procNodeOf(n.children.first()).row.path;
+    return firstProcRowOf(n).path;
 }
 
 QString appNameOf(const ActivityAppNode &n)
@@ -604,4 +612,18 @@ Conn ActivityTreeData::flowConnOf(const ActivityNode *node)
     conn.appPath = procNodeOf(node->parent).row.path;
 
     return conn;
+}
+
+ActivityProcRow ActivityTreeData::procRowOf(const ActivityNode *node)
+{
+    switch (node->type) {
+    case ActivityNodeType::App:
+        return firstProcRowOf(appNodeOf(node));
+    case ActivityNodeType::Proc:
+        return procNodeOf(node).row;
+    case ActivityNodeType::Flow:
+        return procNodeOf(node->parent).row;
+    default:
+        return {};
+    }
 }

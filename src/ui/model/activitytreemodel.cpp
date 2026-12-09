@@ -203,6 +203,14 @@ Conn ActivityTreeModel::flowConnAt(const QModelIndex &index)
     return ActivityTreeData::flowConnOf(nodeOf(index));
 }
 
+ActivityProcRow ActivityTreeModel::procRowAt(const QModelIndex &index)
+{
+    if (!index.isValid())
+        return {};
+
+    return ActivityTreeData::procRowOf(nodeOf(index));
+}
+
 QString ActivityTreeModel::flowsAsFilter(const QModelIndexList &indexes)
 {
     QModelIndexList connIndexes;

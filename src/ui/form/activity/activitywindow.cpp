@@ -98,6 +98,7 @@ void ActivityWindow::retranslateUi()
     m_cbAllProcs->setText(tr("All Processes"));
     m_cbExpandAll->setText(tr("Expand All"));
 
+    m_actAddProgram->setText(tr("Add Program"));
     m_actCopyAsFilter->setText(tr("Copy as Filter"));
     m_actLookupIp->setText(tr("Lookup IP"));
     m_actFilterSim->setText(tr("Filter Simulator"));
@@ -228,6 +229,12 @@ void ActivityWindow::setupTreeActivityMenu()
 {
     auto menu = ControlUtil::createMenu(this);
 
+    m_actAddProgram = menu->addAction(IconCache::icon(":/icons/application.png"), QString());
+    m_actAddProgram->setObjectName("actAddProgram");
+    m_actAddProgram->setShortcut(QKeyCombination(Qt::CTRL, Qt::Key_N));
+
+    menu->addSeparator();
+
     m_actCopyAsFilter = menu->addAction(IconCache::icon(":/icons/script.png"), QString());
     m_actCopyAsFilter->setObjectName("actCopyAsFilter");
     m_actCopyAsFilter->setShortcut(Qt::ControlModifier | Qt::ShiftModifier | Qt::Key_C);
@@ -252,6 +259,13 @@ void ActivityWindow::setupTreeActivityMenu()
 
 void ActivityWindow::setupTreeActivityMenuConnections()
 {
+    connect(m_actAddProgram, &QAction::triggered, this, [&] {
+        const auto procRow = ActivityTreeModel::procRowAt(m_treeView->currentIndex());
+
+        if (!procRow.path.isEmpty()) {
+            windowManager()->openProgramEditForm(procRow.path, procRow.appId, this);
+        }
+    });
     connect(m_actCopyAsFilter, &QAction::triggered, this, [&] {
         const auto text = ActivityTreeModel::flowsAsFilter(m_treeView->selectedRows());
 
@@ -321,8 +335,10 @@ void ActivityWindow::setupTreeActivityHeader()
 void ActivityWindow::setupTreeActivityChanged()
 {
     const auto refreshTreeActivityChanged = [&] {
-        const bool connSelected = ActivityTreeModel::isConnIndex(m_treeView->currentIndex());
+        const QModelIndex index = m_treeView->currentIndex();
+        const bool connSelected = ActivityTreeModel::isConnIndex(index);
 
+        m_actAddProgram->setEnabled(index.isValid());
         m_actCopyAsFilter->setEnabled(connSelected);
         m_actLookupIp->setEnabled(connSelected);
         m_actFilterSim->setEnabled(connSelected);

@@ -133,6 +133,9 @@ public:
     // The flow's connection with its process's path
     static Conn flowConnAt(const QModelIndex &index);
 
+    // The process's row of a process or a flow, the first process's of a Program
+    static ActivityProcRow procRowAt(const QModelIndex &index);
+
     // The flows' lines in the indexes' order; the other rows and the listening sockets are skipped
     static QString flowsAsFilter(const QModelIndexList &indexes);
 
