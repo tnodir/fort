@@ -25,6 +25,7 @@ protected:
     void initialize();
 
     virtual int listMaxCount() const = 0;
+    virtual bool isItemRemovable(int /*row*/) const { return true; }
     virtual QString removeConfirmText() const = 0;
 
     virtual void addNewItem() = 0;

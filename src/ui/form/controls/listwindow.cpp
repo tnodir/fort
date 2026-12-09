@@ -31,6 +31,10 @@ int ListWindow::listCurrentIndex() const
 
 void ListWindow::initialize()
 {
+    // Actions on list view's current changed
+    setupListViewChanged();
+
+    // Actions on list model's changed
     setupListModelChanged();
 
     emit ctrl()->retranslateUi();
@@ -62,9 +66,6 @@ void ListWindow::setupUi()
 
     // Table
     setupListView();
-
-    // Actions on list view's current changed
-    setupListViewChanged();
 
     auto layout = ControlUtil::createVLayout(/*margin=*/6);
     layout->addWidget(createHeaderWidget(header));
@@ -135,7 +136,7 @@ void ListWindow::setupListViewChanged()
         const int listIndex = listCurrentIndex();
         const bool itemSelected = (listIndex >= 0);
         m_actEdit->setEnabled(itemSelected);
-        m_actRemove->setEnabled(itemSelected);
+        m_actRemove->setEnabled(itemSelected && isItemRemovable(listIndex));
     };
 
     refreshListViewChanged();
