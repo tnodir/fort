@@ -14,6 +14,7 @@
 #include <conf/confmanager.h>
 #include <form/controls/controlutil.h>
 #include <form/controls/logowidget.h>
+#include <form/controls/tabbarclosebuttons.h>
 #include <form/tray/trayicon.h>
 #include <fortglobal.h>
 #include <fortsettings.h>
@@ -446,7 +447,7 @@ void MainWindow::setupDockHost()
 
 void MainWindow::setupDockTabBar(QTabBar *tabBar)
 {
-    tabBar->setTabsClosable(true);
+    new TabBarCloseButtons(tabBar);
 
     connect(tabBar, &QTabBar::tabCloseRequested, this, [this, tabBar](int index) {
         if (auto dock = dockAtTab(tabBar, index)) {
