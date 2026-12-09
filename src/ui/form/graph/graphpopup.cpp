@@ -14,6 +14,7 @@
 #include <form/graph/graphbasewindow.h>
 #include <fortglobal.h>
 #include <model/applistmodeldata.h>
+#include <model/connlistmodel.h>
 #include <stat/statmanager.h>
 #include <util/dateutil.h>
 #include <util/formatutil.h>
@@ -143,10 +144,12 @@ void GraphPopup::setupUi()
 
 void GraphPopup::setupHeader(QGridLayout *layout)
 {
-    layout->addWidget(createHeaderLabel(":/icons/bullet_green_down.png", tr("In")), 0, ColumnIn,
-            Qt::AlignRight);
-    layout->addWidget(createHeaderLabel(":/icons/bullet_blue_up.png", tr("Out")), 0, ColumnOut,
-            Qt::AlignRight);
+    auto *labelIn = createHeaderLabel(ConnListModel::trafficIconPath(/*inbound=*/true), tr("In"));
+    auto *labelOut =
+            createHeaderLabel(ConnListModel::trafficIconPath(/*inbound=*/false), tr("Out"));
+
+    layout->addWidget(labelIn, 0, ColumnIn, Qt::AlignRight);
+    layout->addWidget(labelOut, 0, ColumnOut, Qt::AlignRight);
 }
 
 void GraphPopup::setupRows(QGridLayout *layout)

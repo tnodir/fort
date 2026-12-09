@@ -36,6 +36,9 @@
     <file>icons/cross.png</file>
     <file>icons/delete.png</file>
     <file>icons/deny.png</file>
+    <file>icons/direction_in.png</file>
+    <file>icons/direction_listen.png</file>
+    <file>icons/direction_out.png</file>
     <file>icons/disconnect.png</file>
     <file>icons/disk.png</file>
     <file>icons/dns.png</file>

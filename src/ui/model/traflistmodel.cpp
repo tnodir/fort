@@ -3,6 +3,7 @@
 #include <QLocale>
 
 #include <fortglobal.h>
+#include <model/connlistmodel.h>
 #include <stat/statmanager.h>
 #include <stat/statsql.h>
 #include <util/dateutil.h>
@@ -174,9 +175,9 @@ QVariant TrafListModel::headerDataDecoration(int section) const
 {
     switch (TrafListColumn(section)) {
     case TrafListColumn::Download:
-        return IconCache::icon(":/icons/bullet_green_down.png");
+        return IconCache::icon(ConnListModel::trafficIconPath(/*inbound=*/true));
     case TrafListColumn::Upload:
-        return IconCache::icon(":/icons/bullet_blue_up.png");
+        return IconCache::icon(ConnListModel::trafficIconPath(/*inbound=*/false));
     }
 
     return {};

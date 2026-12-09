@@ -184,7 +184,7 @@ QString flowDirectionText(const ActivityFlowRow &f)
 QString flowDirectionIconPath(const ActivityFlowRow &f)
 {
     if (f.listen)
-        return ":/icons/bullet_green.png";
+        return ":/icons/direction_listen.png";
 
     return ConnListModel::directionIconPath(f.inbound);
 }

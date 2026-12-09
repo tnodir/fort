@@ -243,10 +243,10 @@ QVariant ActivityTreeModel::headerDataDecoration(int section) const
     switch (ActivityColumn(section)) {
     case ActivityColumn::DownloadSpeed:
     case ActivityColumn::DownloadTotal:
-        return IconCache::icon(":/icons/bullet_green_down.png");
+        return IconCache::icon(ConnListModel::trafficIconPath(/*inbound=*/true));
     case ActivityColumn::UploadSpeed:
     case ActivityColumn::UploadTotal:
-        return IconCache::icon(":/icons/bullet_blue_up.png");
+        return IconCache::icon(ConnListModel::trafficIconPath(/*inbound=*/false));
     case ActivityColumn::Country:
         return IconCache::icon(ConnListModel::columnIconPath(ConnListColumn::Country));
     case ActivityColumn::Direction:

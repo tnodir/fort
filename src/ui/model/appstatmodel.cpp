@@ -10,6 +10,7 @@
 #include <fortglobal.h>
 #include <fortmanager.h>
 #include <manager/translationmanager.h>
+#include <model/connlistmodel.h>
 #include <stat/statmanager.h>
 #include <util/fileutil.h>
 #include <util/guiutil.h>
@@ -106,9 +107,9 @@ QVariant AppStatModel::headerDataDecoration(int section) const
 {
     switch (AppStatColumn(section)) {
     case AppStatColumn::Download:
-        return IconCache::icon(":/icons/bullet_green_down.png");
+        return IconCache::icon(ConnListModel::trafficIconPath(/*inbound=*/true));
     case AppStatColumn::Upload:
-        return IconCache::icon(":/icons/bullet_blue_up.png");
+        return IconCache::icon(ConnListModel::trafficIconPath(/*inbound=*/false));
     }
 
     return {};

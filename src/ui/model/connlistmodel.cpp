@@ -833,6 +833,11 @@ QString ConnListModel::directionText(bool inbound)
 
 QString ConnListModel::directionIconPath(bool inbound)
 {
+    return inbound ? ":/icons/direction_in.png" : ":/icons/direction_out.png";
+}
+
+QString ConnListModel::trafficIconPath(bool inbound)
+{
     return inbound ? ":/icons/bullet_green_down.png" : ":/icons/bullet_blue_up.png";
 }
 

@@ -15,6 +15,7 @@
 #include <form/dialog/dialogutil.h>
 #include <form/rule/filtereditdialog.h>
 #include <fortglobal.h>
+#include <model/connlistmodel.h>
 #include <model/speedlimitlistmodel.h>
 #include <util/conf/confutil.h>
 #include <util/model/stringlistmodel.h>
@@ -186,13 +187,15 @@ QLayout *ProgNetworkPage::setupZonesLayout()
 QLayout *ProgNetworkPage::setupSpeedLimitsLayout()
 {
     // Download
-    m_cbSpeedLimitIn = ControlUtil::createCheckBox(":/icons/bullet_green_down.png");
+    m_cbSpeedLimitIn =
+            ControlUtil::createCheckBox(ConnListModel::trafficIconPath(/*inbound=*/true));
     m_cbSpeedLimitIn->setObjectName("cbSpeedLimitIn");
     m_comboSpeedLimitIn = createComboSpeedLimit(m_cbSpeedLimitIn);
     m_comboSpeedLimitIn->setObjectName("comboSpeedLimitIn");
 
     // Upload
-    m_cbSpeedLimitOut = ControlUtil::createCheckBox(":/icons/bullet_blue_up.png");
+    m_cbSpeedLimitOut =
+            ControlUtil::createCheckBox(ConnListModel::trafficIconPath(/*inbound=*/false));
     m_cbSpeedLimitOut->setObjectName("cbSpeedLimitOut");
     m_comboSpeedLimitOut = createComboSpeedLimit(m_cbSpeedLimitOut);
     m_comboSpeedLimitOut->setObjectName("comboSpeedLimitOut");
