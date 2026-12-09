@@ -110,6 +110,10 @@
         <translation>Tìm kiếm</translation>
     </message>
     <message>
+        <source>All Processes</source>
+        <translation>Tất cả tiến trình</translation>
+    </message>
+    <message>
         <source>Expand All</source>
         <translation>Mở rộng tất cả</translation>
     </message>
@@ -714,6 +718,10 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
     <message>
         <source>Add Filter</source>
         <translation>Thêm bộ lọc</translation>
+    </message>
+    <message>
+        <source>Filter by Program</source>
+        <translation>Lọc theo chương trình</translation>
     </message>
     <message>
         <source>Filter Simulator</source>

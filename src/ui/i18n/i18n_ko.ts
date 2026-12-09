@@ -110,6 +110,10 @@
         <translation>검색</translation>
     </message>
     <message>
+        <source>All Processes</source>
+        <translation>모든 프로세스</translation>
+    </message>
+    <message>
         <source>Expand All</source>
         <translation>모두 펼치기</translation>
     </message>
@@ -714,6 +718,10 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Add Filter</source>
         <translation>필터 추가</translation>
+    </message>
+    <message>
+        <source>Filter by Program</source>
+        <translation>프로그램별로 필터링</translation>
     </message>
     <message>
         <source>Filter Simulator</source>

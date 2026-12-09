@@ -110,6 +110,10 @@
         <translation>Căutare</translation>
     </message>
     <message>
+        <source>All Processes</source>
+        <translation>Toate procesele</translation>
+    </message>
+    <message>
         <source>Expand All</source>
         <translation>Extinde tot</translation>
     </message>
@@ -714,6 +718,10 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
     <message>
         <source>Add Filter</source>
         <translation>Adaugă filtru</translation>
+    </message>
+    <message>
+        <source>Filter by Program</source>
+        <translation>Filtrează după program</translation>
     </message>
     <message>
         <source>Filter Simulator</source>

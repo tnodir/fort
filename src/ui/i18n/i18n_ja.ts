@@ -110,6 +110,10 @@
         <translation>検索</translation>
     </message>
     <message>
+        <source>All Processes</source>
+        <translation>すべてのプロセス</translation>
+    </message>
+    <message>
         <source>Expand All</source>
         <translation>すべて展開</translation>
     </message>
@@ -714,6 +718,10 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Add Filter</source>
         <translation>フィルターを追加</translation>
+    </message>
+    <message>
+        <source>Filter by Program</source>
+        <translation>プログラムでフィルタリング</translation>
     </message>
     <message>
         <source>Filter Simulator</source>

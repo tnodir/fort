@@ -110,6 +110,10 @@
         <translation>Szukaj</translation>
     </message>
     <message>
+        <source>All Processes</source>
+        <translation>Wszystkie procesy</translation>
+    </message>
+    <message>
         <source>Expand All</source>
         <translation>Rozwiń wszystko</translation>
     </message>
@@ -714,6 +718,10 @@ Upewnij się, że masz świeżą kopię zapasową.</translation>
     <message>
         <source>Add Filter</source>
         <translation>Dodaj filtr</translation>
+    </message>
+    <message>
+        <source>Filter by Program</source>
+        <translation>Filtruj według programu</translation>
     </message>
     <message>
         <source>Filter Simulator</source>

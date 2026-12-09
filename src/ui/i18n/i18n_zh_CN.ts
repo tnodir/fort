@@ -110,6 +110,10 @@
         <translation>搜索</translation>
     </message>
     <message>
+        <source>All Processes</source>
+        <translation>所有进程</translation>
+    </message>
+    <message>
         <source>Expand All</source>
         <translation>全部展开</translation>
     </message>
@@ -714,6 +718,10 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Add Filter</source>
         <translation>添加过滤器</translation>
+    </message>
+    <message>
+        <source>Filter by Program</source>
+        <translation>按应用程序过滤</translation>
     </message>
     <message>
         <source>Filter Simulator</source>

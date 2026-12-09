@@ -110,6 +110,10 @@
         <translation></translation>
     </message>
     <message>
+        <source>All Processes</source>
+        <translation></translation>
+    </message>
+    <message>
         <source>Expand All</source>
         <translation></translation>
     </message>
@@ -711,6 +715,10 @@ Make sure that you have a fresh backup.</source>
     </message>
     <message>
         <source>Add Filter</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Filter by Program</source>
         <translation></translation>
     </message>
     <message>

@@ -110,6 +110,10 @@
         <translation>البحث</translation>
     </message>
     <message>
+        <source>All Processes</source>
+        <translation>كل العمليات</translation>
+    </message>
+    <message>
         <source>Expand All</source>
         <translation>توسيع الكل</translation>
     </message>
@@ -714,6 +718,10 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Add Filter</source>
         <translation>إضافة مرشّح</translation>
+    </message>
+    <message>
+        <source>Filter by Program</source>
+        <translation>تصفية حسب البرنامج</translation>
     </message>
     <message>
         <source>Filter Simulator</source>

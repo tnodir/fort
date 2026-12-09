@@ -110,6 +110,10 @@
         <translation>Поиск</translation>
     </message>
     <message>
+        <source>All Processes</source>
+        <translation>Все процессы</translation>
+    </message>
+    <message>
         <source>Expand All</source>
         <translation>Развернуть все</translation>
     </message>
@@ -714,6 +718,10 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Add Filter</source>
         <translation>Добавить фильтр</translation>
+    </message>
+    <message>
+        <source>Filter by Program</source>
+        <translation>Фильтровать по программе</translation>
     </message>
     <message>
         <source>Filter Simulator</source>

@@ -110,6 +110,10 @@
         <translation>Ara</translation>
     </message>
     <message>
+        <source>All Processes</source>
+        <translation>Tüm İşlemler</translation>
+    </message>
+    <message>
         <source>Expand All</source>
         <translation>Tümünü genişlet</translation>
     </message>
@@ -714,6 +718,10 @@ Yeni bir yedeğin olduğundan emin ol.</translation>
     <message>
         <source>Add Filter</source>
         <translation>Filtre Ekle</translation>
+    </message>
+    <message>
+        <source>Filter by Program</source>
+        <translation>Programa Göre Filtrele</translation>
     </message>
     <message>
         <source>Filter Simulator</source>

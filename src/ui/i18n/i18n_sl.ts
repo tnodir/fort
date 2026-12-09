@@ -110,6 +110,10 @@
         <translation>Poišči</translation>
     </message>
     <message>
+        <source>All Processes</source>
+        <translation>Vsi procesi</translation>
+    </message>
+    <message>
         <source>Expand All</source>
         <translation>Razširi vse</translation>
     </message>
@@ -714,6 +718,10 @@ Prepričajte se, da imate svežo varnostno kopijo.</translation>
     <message>
         <source>Add Filter</source>
         <translation>Dodaj filter</translation>
+    </message>
+    <message>
+        <source>Filter by Program</source>
+        <translation>Filtriraj po programu</translation>
     </message>
     <message>
         <source>Filter Simulator</source>

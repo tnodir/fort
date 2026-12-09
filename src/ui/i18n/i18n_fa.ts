@@ -110,6 +110,10 @@
         <translation>جستجو</translation>
     </message>
     <message>
+        <source>All Processes</source>
+        <translation>همه فرایندها</translation>
+    </message>
+    <message>
         <source>Expand All</source>
         <translation>گسترش همه</translation>
     </message>
@@ -714,6 +718,10 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Add Filter</source>
         <translation>افزودن فیلتر</translation>
+    </message>
+    <message>
+        <source>Filter by Program</source>
+        <translation>فیلتر بر اساس برنامه</translation>
     </message>
     <message>
         <source>Filter Simulator</source>
