@@ -88,13 +88,14 @@ struct ActivitySnapshot
     QHash<quint32, ActivityProcRow> procs;
     QHash<ActivityFlowKey, ActivityFlowRow> flows;
 
-    bool read();
+    // All the processes or only the ones with flows
+    bool read(bool allProcs);
 
     // The programs are matched by their processes' paths
     void removeUnmatchedFlows(const TextMatcher &textMatcher);
 };
 
-// A process with flows
+// A shown process
 struct ActivityShownProc
 {
     ActivityAppKey appKey;
@@ -102,7 +103,7 @@ struct ActivityShownProc
     ActivityTotals totals;
 };
 
-// The Programs and processes with flows
+// The Programs and processes to show
 struct ActivityShown
 {
     QHash<ActivityAppKey, ActivityTotals> apps;
@@ -110,8 +111,9 @@ struct ActivityShown
 
     static ActivityShown build(const ActivitySnapshot &snapshot);
 
-    // Keeps the processes with the snapshot's flows and their Programs
-    void removeProcsWithoutFlows(const ActivitySnapshot &snapshot);
+    // Keeps the processes with the snapshot's flows, the ones without flows matched by their
+    // paths and PIDs, and their Programs
+    void removeUnmatchedProcs(const ActivitySnapshot &snapshot, const TextMatcher &textMatcher);
 };
 
 #endif // ACTIVITYSNAPSHOT_H

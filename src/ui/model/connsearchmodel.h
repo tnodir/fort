@@ -50,6 +50,8 @@ public:
     /* The programs' texts are cached in appTexts */
     static bool isConnMatched(
             const TextMatcher &textMatcher, const Conn &conn, AppTextHash &appTexts);
+    static bool isProcMatched(const TextMatcher &textMatcher, const QString &appPath, quint32 pid,
+            AppTextHash &appTexts);
 
 public slots:
     void updateSearchLater();

@@ -296,6 +296,17 @@ bool ConnSearchModel::isConnMatched(
     return textMatcher.isMatched(connSearchText(conn, appText));
 }
 
+bool ConnSearchModel::isProcMatched(
+        const TextMatcher &textMatcher, const QString &appPath, quint32 pid, AppTextHash &appTexts)
+{
+    if (textMatcher.isEmpty())
+        return true;
+
+    const QString &appText = appSearchText(appTexts, appPath);
+
+    return textMatcher.isMatched(appText + '\n' + QString::number(pid));
+}
+
 void ConnSearchModel::applyFilters()
 {
     m_textMatcher.setFilter(m_textFilter);

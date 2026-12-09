@@ -102,7 +102,12 @@ public:
 
     void refreshTexts();
 
-    // The flows matched by the text with their Programs and processes
+    // The processes without flows too
+    bool allProcs() const { return m_allProcs; }
+    void setAllProcs(bool v);
+
+    // The flows matched by the text with their Programs and processes, and the processes without
+    // flows matched by their paths and PIDs
     void setTextFilter(const QString &filter);
 
     int columnCount(const QModelIndex &parent = QModelIndex()) const override;
@@ -185,6 +190,7 @@ private:
 
 private:
     bool m_active = false;
+    bool m_allProcs = false;
 
     Qt::SortOrder m_sortOrder = Qt::AscendingOrder;
     int m_sortColumn = -1;

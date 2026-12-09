@@ -16,10 +16,11 @@ using namespace Fort;
 
 namespace {
 
-// Only the processes with flows or listening sockets are shown
+// All the processes or only the ones with flows or listening sockets
 inline constexpr const char *sqlSelectProcs =
         "SELECT pid, app_id, parent_pid, path, parent_path FROM proc"
-        "  WHERE EXISTS (SELECT 1 FROM flow WHERE flow.pid = proc.pid)"
+        "  WHERE ?1"
+        "    OR EXISTS (SELECT 1 FROM flow WHERE flow.pid = proc.pid)"
         "    OR EXISTS (SELECT 1 FROM listen WHERE listen.pid = proc.pid);";
 
 inline constexpr const char *sqlSelectFlows =
@@ -98,10 +99,10 @@ ActivityFlowRow readListenRow(const SqliteStmt &stmt)
 }
 
 template<class Fill>
-bool readRows(SqliteDb *db, const char *sql, Fill fill)
+bool readRows(SqliteDb *db, const char *sql, const QVariantList &vars, Fill fill)
 {
     SqliteStmt stmt;
-    if (!DbQuery(db).sql(sql).prepare(stmt))
+    if (!DbQuery(db).sql(sql).vars(vars).prepare(stmt))
         return false;
 
     SqliteStmt::StepResult res;
@@ -138,24 +139,24 @@ ActivityShownProc &shownProcOf(ActivityShown &shown, const ActivitySnapshot &sna
 
 }
 
-bool ActivitySnapshot::read()
+bool ActivitySnapshot::read(bool allProcs)
 {
     SqliteDb *db = activityManager()->sqliteDb();
 
     // The tables of one commit: a client reads while the master writes
     const bool inTransaction = db->beginTransaction();
 
-    bool ok = readRows(db, sqlSelectProcs, [&](const SqliteStmt &stmt) {
+    bool ok = readRows(db, sqlSelectProcs, { allProcs }, [&](const SqliteStmt &stmt) {
         const auto row = readProcRow(stmt);
         procs.insert(row.pid, row);
     });
 
-    ok = ok && readRows(db, sqlSelectFlows, [&](const SqliteStmt &stmt) {
+    ok = ok && readRows(db, sqlSelectFlows, {}, [&](const SqliteStmt &stmt) {
         const auto row = readFlowRow(stmt);
         flows.insert(row.key(), row);
     });
 
-    ok = ok && readRows(db, sqlSelectListens, [&](const SqliteStmt &stmt) {
+    ok = ok && readRows(db, sqlSelectListens, {}, [&](const SqliteStmt &stmt) {
         const auto row = readListenRow(stmt);
         flows.insert(row.key(), row);
     });
@@ -183,6 +184,11 @@ ActivityShown ActivityShown::build(const ActivitySnapshot &snapshot)
 {
     ActivityShown shown;
 
+    // The processes without flows too, if read
+    for (const auto &proc : snapshot.procs) {
+        shownProcOf(shown, snapshot, proc.pid);
+    }
+
     for (const auto &flow : snapshot.flows) {
         auto &totals = shownProcOf(shown, snapshot, flow.pid).totals;
 
@@ -197,14 +203,24 @@ ActivityShown ActivityShown::build(const ActivitySnapshot &snapshot)
     return shown;
 }
 
-void ActivityShown::removeProcsWithoutFlows(const ActivitySnapshot &snapshot)
+void ActivityShown::removeUnmatchedProcs(
+        const ActivitySnapshot &snapshot, const TextMatcher &textMatcher)
 {
     QSet<quint32> pids;
     for (const auto &flow : snapshot.flows) {
         pids.insert(flow.pid);
     }
 
-    procs.removeIf([&](const auto &it) { return !pids.contains(it.key()); });
+    ConnSearchModel::AppTextHash appTexts;
+
+    procs.removeIf([&](const auto &it) {
+        if (pids.contains(it.key()))
+            return false;
+
+        // A process with unmatched flows isn't matched by its path and PID alone
+        return it->totals.flowCount != 0
+                || !ConnSearchModel::isProcMatched(textMatcher, it->row.path, it.key(), appTexts);
+    });
 
     QSet<ActivityAppKey> appKeys;
     for (const auto &proc : std::as_const(procs)) {

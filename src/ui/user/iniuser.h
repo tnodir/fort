@@ -404,6 +404,9 @@ public:
     QByteArray activityHeader() const { return valueByteArray("activityWindow/header"); }
     void setActivityHeader(const QByteArray &v) { setValue("activityWindow/header", v); }
 
+    bool activityAllProcs() const { return valueBool("activityWindow/allProcs"); }
+    void setActivityAllProcs(bool v) { setValue("activityWindow/allProcs", v); }
+
     bool activityExpandAll() const { return valueBool("activityWindow/expandAll"); }
     void setActivityExpandAll(bool v) { setValue("activityWindow/expandAll", v); }
 

@@ -41,6 +41,7 @@ private:
     void setupUi();
     QLayout *setupHeader();
     void setupEditSearch();
+    void setupAllProcs();
     void setupExpandAll();
     void setupTreeActivity();
     void setupTreeActivityExpand();
@@ -56,6 +57,7 @@ private:
     ActivityController *m_ctrl = nullptr;
 
     QLineEdit *m_editSearch = nullptr;
+    QCheckBox *m_cbAllProcs = nullptr;
     QCheckBox *m_cbExpandAll = nullptr;
     HeaderButtons *m_headerButtons = nullptr;
     QAction *m_actCopyAsFilter = nullptr;

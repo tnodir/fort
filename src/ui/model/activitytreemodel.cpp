@@ -583,6 +583,18 @@ void ActivityTreeModel::refreshTexts()
     emit headerDataChanged(Qt::Horizontal, 0, int(ActivityColumn::Count) - 1);
 }
 
+void ActivityTreeModel::setAllProcs(bool v)
+{
+    if (m_allProcs == v)
+        return;
+
+    m_allProcs = v;
+
+    if (m_active) {
+        refresh();
+    }
+}
+
 void ActivityTreeModel::setTextFilter(const QString &filter)
 {
     if (m_textFilter == filter)
@@ -1037,7 +1049,7 @@ void ActivityTreeModel::sort(int column, Qt::SortOrder order)
 void ActivityTreeModel::refresh()
 {
     ActivitySnapshot snapshot;
-    if (!snapshot.read())
+    if (!snapshot.read(m_allProcs))
         return;
 
     // The sums are of all the flows of the shown Programs and processes
@@ -1045,7 +1057,7 @@ void ActivityTreeModel::refresh()
 
     if (!m_textMatcher.isEmpty()) {
         snapshot.removeUnmatchedFlows(m_textMatcher);
-        shown.removeProcsWithoutFlows(snapshot);
+        shown.removeUnmatchedProcs(snapshot, m_textMatcher);
     }
 
     if (m_procs.isEmpty()) {

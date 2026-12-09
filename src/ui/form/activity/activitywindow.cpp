@@ -95,6 +95,7 @@ void ActivityWindow::retranslateUi()
     this->unsetLocale();
 
     m_editSearch->setPlaceholderText(tr("Search") + " /");
+    m_cbAllProcs->setText(tr("All Processes"));
     m_cbExpandAll->setText(tr("Expand All"));
 
     m_actCopyAsFilter->setText(tr("Copy as Filter"));
@@ -139,6 +140,9 @@ QLayout *ActivityWindow::setupHeader()
     // Search
     setupEditSearch();
 
+    // All Processes
+    setupAllProcs();
+
     // Expand All
     setupExpandAll();
 
@@ -146,7 +150,7 @@ QLayout *ActivityWindow::setupHeader()
     m_headerButtons = new HeaderButtons(OptMainPage::TabStatistics);
 
     return ControlUtil::createHLayoutByWidgets(
-            { m_editSearch, m_cbExpandAll, /*stretch*/ nullptr, m_headerButtons });
+            { m_editSearch, m_cbAllProcs, m_cbExpandAll, /*stretch*/ nullptr, m_headerButtons });
 }
 
 void ActivityWindow::setupEditSearch()
@@ -155,6 +159,19 @@ void ActivityWindow::setupEditSearch()
             [&](const QString &text) { m_model->setTextFilter(text); });
 
     connect(this, &ActivityWindow::aboutToShow, m_editSearch, qOverload<>(&QWidget::setFocus));
+}
+
+void ActivityWindow::setupAllProcs()
+{
+    m_model->setAllProcs(iniUser().activityAllProcs());
+
+    m_cbAllProcs = ControlUtil::createCheckBox(m_model->allProcs(), [&](bool checked) {
+        iniUser().setActivityAllProcs(checked);
+        confManager()->saveIniUser();
+
+        m_model->setAllProcs(checked);
+    });
+    m_cbAllProcs->setObjectName("cbAllProcs");
 }
 
 void ActivityWindow::setupExpandAll()
