@@ -144,11 +144,6 @@ private:
 
     QVariant headerDataDecoration(int section) const;
 
-    QVariant dataDisplay(const ActivityNode *node, int column) const;
-    QVariant dataDecoration(const ActivityNode *node, int column) const;
-    QVariant dataFont(const ActivityNode *node, int column) const;
-    QVariant dataToolTip(const ActivityNode *node, int column) const;
-
     QModelIndex indexOfNode(const ActivityNode *node, int column = 0) const;
 
     void emitColumnsChanged(const ActivityNode *node, ActivityColumn first, ActivityColumn last);

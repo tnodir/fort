@@ -255,6 +255,7 @@ SOURCES += \
     manager/translationmanager.cpp \
     manager/windowmanager.cpp \
     model/activitysnapshot.cpp \
+    model/activitytreedata.cpp \
     model/activitytreemodel.cpp \
     model/appconnsearchmodel.cpp \
     model/applistmodel.cpp \
@@ -682,6 +683,7 @@ HEADERS += \
     manager/translationmanager.h \
     manager/windowmanager.h \
     model/activitysnapshot.h \
+    model/activitytreedata.h \
     model/activitytreemodel.h \
     model/appconnsearchmodel.h \
     model/applistcolumn.h \
