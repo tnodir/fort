@@ -107,13 +107,13 @@ void AppFileManager::tearDown()
 
 void AppFileManager::logProcStart(const LogEntryProcStart &entry)
 {
-    const auto &appPaths = snapshotAppPaths();
+    const auto &appPaths = checkFileAppPaths();
     if (appPaths.isEmpty())
         return;
 
     const QString path = entry.path();
 
-    // Check the file before its first connection
+    // Check the file before its first connection, or take its first snapshot
     if (appPaths.contains(FileUtil::normalizePath(path))) {
         lookupFile(path);
     }
@@ -152,7 +152,9 @@ void AppFileManager::logProcExit(const LogEntryProcExit &entry)
 
 void AppFileManager::handleFinishedInfoLookup(const QString &appPath, const AppInfo &appInfo)
 {
-    m_lookupPaths.remove(appPath);
+    if (m_lookupPaths.remove(appPath)) {
+        takeFirstSnapshot(appPath, appInfo);
+    }
 
     const auto pids = m_pathPids.values(appPath);
 
@@ -167,7 +169,7 @@ void AppFileManager::handleFinishedInfoLookup(const QString &appPath, const AppI
 
 void AppFileManager::handleAppsChanged()
 {
-    m_snapshotAppPathsLoaded = false;
+    m_checkFileAppPathsLoaded = false;
 
     m_recheckTimer.startTrigger();
 }
@@ -279,6 +281,32 @@ void AppFileManager::lookupFile(const QString &path)
     appInfoManager()->lookupAppInfo(path);
 }
 
+// Trust on first use: the file of a Program without a snapshot, as its process starts
+void AppFileManager::takeFirstSnapshot(const QString &appPath, const AppInfo &appInfo)
+{
+    const QString path = FileUtil::normalizePath(appPath);
+    if (checkFileAppPaths().value(path, /*hasSnapshot=*/true))
+        return;
+
+    const AppFileSnapshot snapshot = appInfo.fileSnapshot();
+    if (snapshot.hash.isEmpty())
+        return; // The file isn't read
+
+    App app = confAppManager()->appByPath(path);
+    if (!app.isValid())
+        return;
+
+    // Another publisher's file
+    if (isAppMismatched(app, fileAnswer(snapshot, app)))
+        return;
+
+    app.fileSnapshot = snapshot;
+
+    if (!confAppManager()->updateAppFileSnapshot(app)) {
+        qCWarning(LC) << "Snapshot update error:" << path;
+    }
+}
+
 void AppFileManager::startWaiting(AppFileProc &proc)
 {
     proc.deadline = m_clock.elapsed() + FILE_CHECK_TIMEOUT_MSECS;
@@ -364,12 +392,12 @@ void AppFileManager::setProcAnswer(quint32 pid, AppFileProc &proc, FORT_APP_FILE
     m_sendTimer.startTrigger();
 }
 
-const QSet<QString> &AppFileManager::snapshotAppPaths()
+const QHash<QString, bool> &AppFileManager::checkFileAppPaths()
 {
-    if (!m_snapshotAppPathsLoaded) {
-        m_snapshotAppPathsLoaded = true;
-        m_snapshotAppPaths = confAppManager()->snapshotAppPaths();
+    if (!m_checkFileAppPathsLoaded) {
+        m_checkFileAppPathsLoaded = true;
+        m_checkFileAppPaths = confAppManager()->checkFileAppPaths();
     }
 
-    return m_snapshotAppPaths;
+    return m_checkFileAppPaths;
 }

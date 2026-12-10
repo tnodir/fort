@@ -139,6 +139,33 @@ TEST_F(AppFileManagerTest, alertPublisherMismatch)
     ASSERT_TRUE(isAppAlerted(appId));
 }
 
+// The first snapshot of a Program with a publisher
+TEST_F(AppFileManagerTest, firstSnapshotPublisher)
+{
+    Publisher publisher;
+    publisher.signer = "CN=Test, O=Test Inc, C=US";
+
+    ASSERT_TRUE(m_confAppManager.addPublisher(publisher));
+
+    const qint64 appId = addApp(appPath, publisher.publisherId);
+    ASSERT_NE(appId, 0);
+
+    AppInfo appInfo;
+    appInfo.signStatus = AppInfo::SignValid;
+    appInfo.signer = "CN=Other, O=Other Inc, C=US";
+    appInfo.fileHash = "hash";
+
+    // Another publisher's file
+    checkProcFile(1, appInfo);
+    ASSERT_TRUE(m_confAppManager.appById(appId).fileSnapshot.isEmpty());
+
+    // The publisher's file
+    appInfo.signer = publisher.signer;
+
+    checkProcFile(2, appInfo);
+    ASSERT_EQ(m_confAppManager.appById(appId).fileSnapshot.signer, publisher.signer);
+}
+
 // The process's file open for writing
 TEST_F(AppFileManagerTest, alertUnverifiedFile)
 {

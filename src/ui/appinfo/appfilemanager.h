@@ -81,6 +81,8 @@ private:
 
     void lookupFile(const QString &path);
 
+    void takeFirstSnapshot(const QString &appPath, const AppInfo &appInfo);
+
     void startWaiting(AppFileProc &proc);
 
     void checkProcFile(quint32 pid, AppFileProc &proc, const AppInfo &appInfo);
@@ -92,10 +94,10 @@ private:
     void setProcUnverifiedAnswer(quint32 pid, AppFileProc &proc);
     void setProcAnswer(quint32 pid, AppFileProc &proc, FORT_APP_FILE answer);
 
-    const QSet<QString> &snapshotAppPaths();
+    const QHash<QString, bool> &checkFileAppPaths();
 
 private:
-    bool m_snapshotAppPathsLoaded = false;
+    bool m_checkFileAppPathsLoaded = false;
     IniOptions::FileChangeAskMode m_fileChangeAskMode = IniOptions::FileChangeAskNever;
 
     TriggerTimer m_recheckTimer;
@@ -105,7 +107,7 @@ private:
 
     QSet<quint32> m_sendPids;
     QSet<QString> m_lookupPaths;
-    QSet<QString> m_snapshotAppPaths;
+    QHash<QString, bool> m_checkFileAppPaths; // path -> has a snapshot
 
     QHash<quint32, AppFileProc> m_procs;
     QMultiHash<QString, quint32> m_pathPids;

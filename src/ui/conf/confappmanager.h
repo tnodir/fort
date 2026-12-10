@@ -3,7 +3,6 @@
 
 #include <QHash>
 #include <QObject>
-#include <QSet>
 
 #include <conf/app.h>
 #include <conf/publisher.h>
@@ -36,8 +35,11 @@ public:
 
     qint64 appIdByPath(const QString &appOriginPath, QString &normPath);
 
-    /* The exact paths of the Programs comparing their files with the snapshots */
-    QSet<QString> snapshotAppPaths();
+    /* The exact paths of the Programs checking their files' changes: path -> has a snapshot */
+    QHash<QString, bool> checkFileAppPaths();
+
+    /* Keeps the Program's alert, unlike updateApp() */
+    bool updateAppFileSnapshot(const App &app);
 
     QVector<Publisher> publishers();
     quint16 publisherIdBySigner(const QString &signer);

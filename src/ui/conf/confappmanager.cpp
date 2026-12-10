@@ -149,10 +149,10 @@ const char *const sqlSelectEndedApps = "SELECT" SELECT_APP_FIELDS "  FROM app t"
 
 const char *const sqlSelectAppIdByPath = "SELECT app_id FROM app WHERE path = ?1;";
 
-const char *const sqlSelectSnapshotAppPaths =
-        "SELECT path FROM app"
-        "  WHERE is_wildcard = 0 AND check_file_changes = 1"
-        "    AND (file_version IS NOT NULL OR file_signer IS NOT NULL OR file_hash IS NOT NULL);";
+const char *const sqlSelectCheckFileAppPaths =
+        "SELECT path,"
+        "    (file_version IS NOT NULL OR file_signer IS NOT NULL OR file_hash IS NOT NULL)"
+        "  FROM app WHERE is_wildcard = 0 AND check_file_changes = 1;";
 
 const char *const sqlSelectPublishers =
         "SELECT publisher_id, signer, name, subject FROM publisher ORDER BY name, signer;";
@@ -221,6 +221,9 @@ const char *const sqlUpdateApp = "UPDATE app"
                                  "  RETURNING app_id;";
 
 const char *const sqlUpdateAppName = "UPDATE app SET name = ?2 WHERE app_id = ?1;";
+
+const char *const sqlUpdateAppFileSnapshot =
+        "UPDATE app SET file_version = ?2, file_signer = ?3, file_hash = ?4 WHERE app_id = ?1;";
 
 const char *const sqlDeleteApp = "DELETE FROM app WHERE app_id = ?1 RETURNING is_wildcard, path;";
 
@@ -481,16 +484,16 @@ qint64 ConfAppManager::appIdByPath(const QString &appOriginPath, QString &normPa
     return DbQuery(sqliteDb()).sql(sqlSelectAppIdByPath).vars({ normPath }).execute().toLongLong();
 }
 
-QSet<QString> ConfAppManager::snapshotAppPaths()
+QHash<QString, bool> ConfAppManager::checkFileAppPaths()
 {
-    QSet<QString> appPaths;
+    QHash<QString, bool> appPaths;
 
     SqliteStmt stmt;
-    if (!DbQuery(sqliteDb()).sql(sqlSelectSnapshotAppPaths).prepare(stmt))
+    if (!DbQuery(sqliteDb()).sql(sqlSelectCheckFileAppPaths).prepare(stmt))
         return appPaths;
 
     while (stmt.step() == SqliteStmt::StepRow) {
-        appPaths.insert(stmt.columnText(0));
+        appPaths.insert(stmt.columnText(0), stmt.columnBool(1));
     }
 
     return appPaths;
@@ -621,6 +624,20 @@ bool ConfAppManager::updateAppName(qint64 appId, const QString &appName)
         return false;
 
     emitAppUpdated();
+
+    return true;
+}
+
+bool ConfAppManager::updateAppFileSnapshot(const App &app)
+{
+    const AppFileSnapshot &snapshot = app.fileSnapshot;
+
+    if (!executeWrite(sqlUpdateAppFileSnapshot,
+                { app.appId, DbVar::nullable(snapshot.version), DbVar::nullable(snapshot.signer),
+                        DbVar::nullable(snapshot.hash) }))
+        return false;
+
+    endAddOrUpdateApp(app, /*onlyUpdate=*/true);
 
     return true;
 }
