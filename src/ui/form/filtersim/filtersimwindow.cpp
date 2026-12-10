@@ -14,6 +14,7 @@
 #include <conf/app.h>
 #include <conf/confappmanager.h>
 #include <conf/confmanager.h>
+#include <conf/confpublishermanager.h>
 #include <conf/confrulemanager.h>
 #include <conf/confzonemanager.h>
 #include <form/controls/controlutil.h>
@@ -31,6 +32,7 @@
 #include <util/net/netformatutil.h>
 #include <util/net/profilerange.h>
 #include <util/stringutil.h>
+#include <util/variantutil.h>
 #include <util/window/widgetwindowstatewatcher.h>
 
 #include "filtersimcontroller.h"
@@ -74,11 +76,58 @@ QLayout *createIpPortLayout(QWidget *editIp, QWidget *labelPort, QWidget *spinPo
     return layout;
 }
 
+// Sync with the File Changed combo's items: the file's, No, Yes, Unverified
+enum FileChangedIndex : qint8 {
+    FileChangedOfFile = 0,
+    FileChangedNo,
+    FileChangedYes,
+    FileChangedUnverified,
+};
+
+int fileChangedIndex(const FilterSimConn &simConn)
+{
+    if (simConn.fileUnverified.value_or(false))
+        return FileChangedUnverified;
+
+    if (!simConn.fileChanged)
+        return FileChangedOfFile;
+
+    return *simConn.fileChanged ? FileChangedYes : FileChangedNo;
+}
+
+void setFileChangedByIndex(FilterSimConn &simConn, int index)
+{
+    if (index <= FileChangedOfFile)
+        return;
+
+    simConn.fileChanged = (index == FileChangedYes);
+    simConn.fileUnverified = (index == FileChangedUnverified);
+}
+
+bool isFileCheckGiven(const FilterSimConn &simConn)
+{
+    return simConn.publisherId || simConn.fileChanged || simConn.fileUnverified;
+}
+
 QLabel *createResultLabel()
 {
     auto c = ControlUtil::createLabel();
     c->setTextInteractionFlags(Qt::TextSelectableByMouse);
     return c;
+}
+
+QLabel *createNoteLabel()
+{
+    auto c = ControlUtil::createLabel();
+    c->setWordWrap(true);
+    c->setVisible(false);
+    return c;
+}
+
+void setNoteText(QLabel *c, const QString &text)
+{
+    c->setText(text);
+    c->setVisible(!text.isEmpty());
 }
 
 QString resultIconPath(DriverCommon::ConnFilterResult result)
@@ -183,17 +232,82 @@ QString hostNoteText(const FilterSimConn &simConn)
     return hostNameNoteText(simConn.hostNameResult);
 }
 
-QString appText(const FORT_APP_DATA &appData)
+QString fileNoteText(const FilterSimConn &simConn)
 {
-    if (!appData.flags.found)
-        return FilterSimWindow::tr("Not found");
+    if (!simConn.fileChecked) {
+        return isFileCheckGiven(simConn)
+                ? FilterSimWindow::tr("The Publisher and File Changed aren't taken into account:"
+                                      " the driver doesn't check the file in this case.")
+                : QString();
+    }
 
-    const App app = confAppManager()->appById(appData.app_id);
+    if (simConn.conn.file_unknown) {
+        return FilterSimWindow::tr("The file is being checked: simulate again to get the result by"
+                                   " its check.");
+    }
+
+    return {};
+}
+
+// E.g. "Publisher (Changed)"
+QString fileText(const FilterSimConn &simConn)
+{
+    if (!simConn.fileChecked) {
+        return FilterSimWindow::tr("Not checked");
+    }
+
+    if (simConn.conn.file_unknown) {
+        return FilterSimWindow::tr("Not checked yet");
+    }
+
+    const FORT_APP_FILE &file = simConn.file;
+
+    if (file.unverified) {
+        return FilterSimWindow::tr("Unverified");
+    }
+
+    const QString publisher = (file.publisher_id != 0)
+            ? confPublisherManager()->publisherNameById(file.publisher_id)
+            : FilterSimWindow::tr("No publisher");
+
+    return StringUtil::textWithDetails(
+            publisher, file.changed ? FilterSimWindow::tr("Changed") : QString());
+}
+
+QString appNameById(quint32 appId)
+{
+    const App app = confAppManager()->appById(appId);
 
     // The name may be empty, e.g. till the App's info is looked up
     return !app.appName.isEmpty() ? app.appName : StringUtil::firstLine(app.appOriginPath);
 }
 
+// A trusted publisher's file is found without a Program
+QString foundAppText(const FilterSimConn &simConn)
+{
+    const quint32 appId = simConn.conn.app.data.app_id;
+    if (appId != 0) {
+        return appNameById(appId);
+    }
+
+    return FilterSimWindow::tr("Trusted publisher: %1")
+            .arg(confPublisherManager()->publisherNameById(simConn.file.publisher_id));
+}
+
+// E.g. "Program (Rejected)"
+QString appText(const FilterSimConn &simConn)
+{
+    if (simConn.conn.app.data.flags.found) {
+        return foundAppText(simConn);
+    }
+
+    if (simConn.rejectedAppId == 0) {
+        return FilterSimWindow::tr("Not found");
+    }
+
+    return StringUtil::textWithDetails(
+            appNameById(simConn.rejectedAppId), FilterSimWindow::tr("Rejected"));
+}
 }
 
 FilterSimWindow::FilterSimWindow(QWidget *parent) :
@@ -216,6 +330,12 @@ void FilterSimWindow::initialize(const FilterSimConn &simConn)
 
     m_editAppPath->setText(simConn.appPath);
     m_editInheritAppPath->setText(simConn.inheritAppPath);
+
+    const int publisherIndex =
+            simConn.publisherId ? m_comboPublisher->findData(int(*simConn.publisherId)) : 0;
+    m_comboPublisher->setCurrentIndex(qMax(publisherIndex, 0));
+    m_comboFileChanged->setCurrentIndex(fileChangedIndex(simConn));
+
     m_comboDirection->setCurrentIndex(conn.inbound ? 0 : 1);
     m_protocolSelector->setProtocol(conn.ip_proto);
     m_editRemoteIp->setText(NetFormatUtil::ipToText(conn.remote_ip, conn.isIPv6));
@@ -245,6 +365,9 @@ void FilterSimWindow::setupController()
 {
     connect(ctrl(), &FilterSimController::retranslateUi, this, &FilterSimWindow::retranslateUi);
 
+    connect(confPublisherManager(), &ConfPublisherManager::publishersChanged, this,
+            &FilterSimWindow::retranslateComboPublisher);
+
     emit ctrl()->retranslateUi();
 }
 
@@ -257,6 +380,15 @@ void FilterSimWindow::retranslateUi()
     m_btSelectFile->setToolTip(tr("Select File"));
     m_labelInheritAppPath->setText(tr("Inherited From:"));
     m_editInheritAppPath->setPlaceholderText(tr("Program with \"Rules inheritance\""));
+    m_labelPublisher->setText(tr("Publisher:"));
+    m_comboPublisher->setToolTip(tr("The publisher of the process's file. By default it's of the"
+                                    " file's signature, as the Service checks it."));
+    retranslateComboPublisher();
+    m_labelFileChanged->setText(tr("File Changed:"));
+    m_comboFileChanged->setToolTip(tr("Whether the process's file differs from its Program's"
+                                      " snapshot or can't be verified (e.g. it's open for"
+                                      " writing). By default it's checked as by the Service."));
+    retranslateComboFileChanged();
     m_labelDirection->setText(tr("Direction:"));
     retranslateComboDirection();
     m_labelProtocol->setText(tr("Protocol:"));
@@ -287,11 +419,39 @@ void FilterSimWindow::retranslateUi()
     m_labelReason->setText(tr("Reason:"));
     m_labelRule->setText(tr("Rule:"));
     m_labelZone->setText(tr("Zone:"));
+    m_labelFile->setText(tr("File:"));
     m_labelProgram->setText(tr("Program:"));
 
     updateResult();
 
     this->setWindowTitle(tr("Filter Simulator"));
+}
+
+void FilterSimWindow::retranslateComboPublisher()
+{
+    const QVariant publisherId = m_comboPublisher->currentData();
+
+    m_comboPublisher->clear();
+    m_comboPublisher->addItem(tr("The File's"));
+    m_comboPublisher->addItem(tr("None"), 0);
+
+    const auto publishers = confPublisherManager()->publishers();
+
+    for (const Publisher &publisher : publishers) {
+        m_comboPublisher->addItem(publisher.name, int(publisher.publisherId));
+    }
+
+    const int index = publisherId.isValid() ? m_comboPublisher->findData(publisherId) : 0;
+    m_comboPublisher->setCurrentIndex(qMax(index, 0));
+}
+
+void FilterSimWindow::retranslateComboFileChanged()
+{
+    const QStringList list = { tr("The File's"), tr("No"), tr("Yes"), tr("Unverified") };
+
+    const int currentIndex = qMax(m_comboFileChanged->currentIndex(), 0);
+
+    ControlUtil::setComboBoxTexts(m_comboFileChanged, list, currentIndex);
 }
 
 void FilterSimWindow::retranslateComboDirection()
@@ -365,6 +525,12 @@ QLayout *FilterSimWindow::setupConnLayout()
 
     layout->addRow("Inherited From:", m_editInheritAppPath);
     m_labelInheritAppPath = ControlUtil::formRowLabel(layout, m_editInheritAppPath);
+
+    // Publisher & File Changed
+    auto fileLayout = setupFileLayout();
+
+    layout->addRow("Publisher:", fileLayout);
+    m_labelPublisher = ControlUtil::formRowLabel(layout, fileLayout);
 
     // Direction
     m_comboDirection = createFixedComboBox();
@@ -450,6 +616,31 @@ QLayout *FilterSimWindow::setupAppPathLayout()
     return layout;
 }
 
+QLayout *FilterSimWindow::setupFileLayout()
+{
+    // Publisher
+    m_comboPublisher = createFixedComboBox();
+    m_comboPublisher->setObjectName("comboPublisher");
+    m_comboPublisher->setMinimumWidth(110);
+
+    // File Changed
+    m_labelFileChanged = ControlUtil::createLabel();
+
+    m_comboFileChanged = createFixedComboBox();
+    m_comboFileChanged->setObjectName("comboFileChanged");
+    m_comboFileChanged->setMinimumWidth(110);
+
+    auto layout = new QHBoxLayout();
+    layout->addWidget(m_comboPublisher);
+    layout->addSpacing(10);
+    layout->addWidget(m_labelFileChanged);
+    layout->addSpacing(10);
+    layout->addWidget(m_comboFileChanged);
+    layout->addStretch();
+
+    return layout;
+}
+
 QLayout *FilterSimWindow::setupRemoteLayout()
 {
     // IP
@@ -529,16 +720,25 @@ QLayout *FilterSimWindow::setupResultLayout()
     layout->addRow("Zone:", m_resultZone);
     m_labelZone = ControlUtil::formRowLabel(layout, m_resultZone);
 
+    // File
+    m_resultFile = createResultLabel();
+
+    layout->addRow("File:", m_resultFile);
+    m_labelFile = ControlUtil::formRowLabel(layout, m_resultFile);
+
     // Program
     m_resultProgram = createResultLabel();
 
     layout->addRow("Program:", m_resultProgram);
     m_labelProgram = ControlUtil::formRowLabel(layout, m_resultProgram);
 
+    // File Note
+    m_resultFileNote = createNoteLabel();
+
+    layout->addRow(m_resultFileNote);
+
     // Host Note
-    m_resultHostNote = ControlUtil::createLabel();
-    m_resultHostNote->setWordWrap(true);
-    m_resultHostNote->setVisible(false);
+    m_resultHostNote = createNoteLabel();
 
     layout->addRow(m_resultHostNote);
 
@@ -597,7 +797,15 @@ bool FilterSimWindow::fillSimConn(FilterSimConn &simConn) const
     simConn.appPath = FileUtil::networkPath(m_editAppPath->text().trimmed());
     simConn.inheritAppPath = FileUtil::networkPath(m_editInheritAppPath->text().trimmed());
 
+    fillConnFile(simConn);
+
     return true;
+}
+
+void FilterSimWindow::fillConnFile(FilterSimConn &simConn) const
+{
+    simConn.publisherId = VariantUtil::toOptional<quint16>(m_comboPublisher->currentData());
+    setFileChangedByIndex(simConn, m_comboFileChanged->currentIndex());
 }
 
 bool FilterSimWindow::fillConnAddresses(FilterSimConn &simConn) const
@@ -634,17 +842,16 @@ void FilterSimWindow::updateResult()
     m_resultReason->setText(reasonText(m_simConn));
     m_resultRule->setText(ruleText(m_simConn));
     m_resultZone->setText(zoneText(conn.act.zone_id));
-    m_resultProgram->setText(appText(conn.app.data));
+    m_resultFile->setText(fileText(m_simConn));
+    m_resultProgram->setText(appText(m_simConn));
 
-    updateResultHostNote();
+    updateResultNotes();
 }
 
-void FilterSimWindow::updateResultHostNote()
+void FilterSimWindow::updateResultNotes()
 {
-    const QString text = hostNoteText(m_simConn);
-
-    m_resultHostNote->setText(text);
-    m_resultHostNote->setVisible(!text.isEmpty());
+    setNoteText(m_resultFileNote, fileNoteText(m_simConn));
+    setNoteText(m_resultHostNote, hostNoteText(m_simConn));
 }
 
 void FilterSimWindow::clearResult()
@@ -654,7 +861,9 @@ void FilterSimWindow::clearResult()
     m_resultReason->clear();
     m_resultRule->clear();
     m_resultZone->clear();
+    m_resultFile->clear();
     m_resultProgram->clear();
+    m_resultFileNote->setVisible(false);
     m_resultHostNote->setVisible(false);
 }
 

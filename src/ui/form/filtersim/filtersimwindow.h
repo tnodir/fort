@@ -36,12 +36,15 @@ private:
     void setupController();
 
     void retranslateUi();
+    void retranslateComboPublisher();
+    void retranslateComboFileChanged();
     void retranslateComboDirection();
     void retranslateComboProfile();
 
     void setupUi();
     QLayout *setupConnLayout();
     QLayout *setupAppPathLayout();
+    QLayout *setupFileLayout();
     QLayout *setupRemoteLayout();
     void setupHostName();
     QLayout *setupLocalLayout();
@@ -52,10 +55,11 @@ private:
     void simulateConnNow();
 
     bool fillSimConn(FilterSimConn &simConn) const;
+    void fillConnFile(FilterSimConn &simConn) const;
     bool fillConnAddresses(FilterSimConn &simConn) const;
 
     void updateResult();
-    void updateResultHostNote();
+    void updateResultNotes();
     void clearResult();
 
     void showInputError(const QString &text) const;
@@ -71,6 +75,10 @@ private:
     QToolButton *m_btSelectFile = nullptr;
     QLabel *m_labelInheritAppPath = nullptr;
     LineEdit *m_editInheritAppPath = nullptr;
+    QLabel *m_labelPublisher = nullptr;
+    QComboBox *m_comboPublisher = nullptr;
+    QLabel *m_labelFileChanged = nullptr;
+    QComboBox *m_comboFileChanged = nullptr;
     QLabel *m_labelDirection = nullptr;
     QComboBox *m_comboDirection = nullptr;
     QLabel *m_labelProtocol = nullptr;
@@ -100,8 +108,11 @@ private:
     QLabel *m_resultRule = nullptr;
     QLabel *m_labelZone = nullptr;
     QLabel *m_resultZone = nullptr;
+    QLabel *m_labelFile = nullptr;
+    QLabel *m_resultFile = nullptr;
     QLabel *m_labelProgram = nullptr;
     QLabel *m_resultProgram = nullptr;
+    QLabel *m_resultFileNote = nullptr;
     QLabel *m_resultHostNote = nullptr;
 
     FilterSimConn m_simConn;
