@@ -35,6 +35,12 @@ With an EWDK, set up its environment non-interactively (`LaunchBuildEnv.cmd` ope
 
 ## Tests
 
+GoogleTest/GoogleMock (`GOOGLETEST_DIR`, else the test subprojects are skipped silently), the suites in `src/tests/`. Each `tst_*.h` is included from the suite's `tst_main.cpp` and must also be listed in the suite's `.pro`. Run a test executable with its build folder as the current directory (`UtilTest` writes `zones/` there).
+
+- Never wait by the wall clock (`Sleep()`, `QThread::sleep()`, `Start-Sleep` in the VM scripts) for a result: wait for a state or an event the code under test must produce, or for the answer to a later command proving the earlier one was processed. An absence ("no error is reported") is checked after an event guaranteed to come after the moment in question; where there is none, skip the check and say why.
+- Don't raise a shared timeout to make one flaky test pass: fix the test.
+- An assertion that can't fail is worse than none: before claiming a test covers a fix, disable the fix and see the test fail.
+
 ```bat
 cd build\build-win10\tests\UtilTest
 UtilTest.exe
