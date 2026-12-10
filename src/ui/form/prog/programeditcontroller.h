@@ -68,6 +68,7 @@ private:
     bool addAppPublisher(App &app, Publisher &publisher, const Publisher &knownPublisher);
     void revertAppPublisher(const Publisher &knownPublisher, const Publisher &publisher);
 
+    bool saveSingleWithFile(App &app);
     bool saveFileOptions(const App &app, const ProgramFileOptions &opt);
     bool saveSingle(App &app);
     bool saveApp(App &app);

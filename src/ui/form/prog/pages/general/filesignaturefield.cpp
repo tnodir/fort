@@ -2,9 +2,11 @@
 
 #include <QLabel>
 #include <QLineEdit>
+#include <QToolButton>
 
 #include <conf/confpublishermanager.h>
 #include <form/controls/controlutil.h>
+#include <form/publisher/publisherswindow.h>
 #include <fortglobal.h>
 
 using namespace Fort;
@@ -25,6 +27,7 @@ void FileSignatureField::setAppInfo(const AppInfo &appInfo)
     retranslateUi();
 
     m_iconSignature->setVisible(m_signStatus != AppInfo::SignNone);
+    m_btAddPublisher->setVisible(!m_publisher.signer.isEmpty());
 }
 
 void FileSignatureField::retranslateUi()
@@ -36,6 +39,8 @@ void FileSignatureField::retranslateUi()
 
     ControlUtil::updateLineText(m_lineSignature, signatureText());
     m_lineSignature->setToolTip(toolTip);
+
+    m_btAddPublisher->setToolTip(tr("Add the publisher…"));
 }
 
 void FileSignatureField::setupUi()
@@ -47,13 +52,25 @@ void FileSignatureField::setupUi()
     m_lineSignature = ControlUtil::createLineLabel();
     m_lineSignature->setObjectName("lineSignature");
 
-    auto layout =
-            ControlUtil::createHLayoutByWidgets({ m_iconSignature, m_lineSignature }, /*margin=*/0);
+    m_btAddPublisher =
+            ControlUtil::createIconToolButton(":/icons/key.png", [&] { addPublisherDialog(); });
+    m_btAddPublisher->setObjectName("btAddPublisher");
+
+    auto layout = ControlUtil::createHLayoutByWidgets(
+            { m_iconSignature, m_lineSignature, m_btAddPublisher }, /*margin=*/0);
 
     this->setLayout(layout);
 
     // Shown by the file's check
     m_iconSignature->setVisible(false);
+    m_btAddPublisher->setVisible(false);
+}
+
+void FileSignatureField::addPublisherDialog()
+{
+    auto publishersDialog = PublishersWindow::showPublishersDialog(/*isSelect=*/false, this);
+
+    publishersDialog->addFilePublisher(m_publisher);
 }
 
 QString FileSignatureField::signatureText() const

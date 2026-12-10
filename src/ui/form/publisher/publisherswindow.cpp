@@ -89,6 +89,20 @@ bool PublishersWindow::selectPublisher(quint16 publisherId)
     return true;
 }
 
+void PublishersWindow::addFilePublisher(const Publisher &filePublisher)
+{
+    const Publisher publisher = confPublisherManager()->publisherBySigner(filePublisher.signer);
+    const bool isListed = selectPublisher(publisher.publisherId);
+
+    if (confPublisherManager()->isAnotherRoot(filePublisher)) {
+        trustFilePublisher(filePublisher);
+    } else if (!isListed) {
+        confirmTrustPublisher(filePublisher,
+                tr("Add the publisher \"%1\"?")
+                        .arg(confPublisherManager()->publisherText(filePublisher)));
+    }
+}
+
 PublishersWindow *PublishersWindow::showPublishersDialog(bool isSelect, QWidget *parent)
 {
     auto w = new PublishersWindow(isSelect, parent, Qt::Dialog);

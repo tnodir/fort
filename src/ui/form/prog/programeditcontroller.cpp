@@ -108,6 +108,11 @@ bool ProgramEditController::save()
         return saveMulti(app);
     }
 
+    return saveSingleWithFile(app);
+}
+
+bool ProgramEditController::saveSingleWithFile(App &app)
+{
     // By the file checks' option filled
     ProgramFileOptions opt;
     emit fillAppFile(app, opt);

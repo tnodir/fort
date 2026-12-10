@@ -34,6 +34,9 @@ public:
     // Selects the listed publisher
     bool selectPublisher(quint16 publisherId);
 
+    // Selects the file's listed publisher, else asks to add it
+    void addFilePublisher(const Publisher &filePublisher);
+
     static PublishersWindow *showPublishersDialog(bool isSelect, QWidget *parent);
 
 signals:
