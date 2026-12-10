@@ -76,6 +76,8 @@ const char *const ConfAppSql::sqlSelectEndedApps =
 
 const char *const ConfAppSql::sqlSelectAppIdByPath = "SELECT app_id FROM app WHERE path = ?1;";
 
+const char *const ConfAppSql::sqlSelectAppPathById = "SELECT path FROM app WHERE app_id = ?1;";
+
 const char *const ConfAppSql::sqlSelectCheckFileAppPaths =
         "SELECT t.path, (f.app_id IS NOT NULL) FROM app t"
         "    LEFT JOIN app_file f ON f.app_id = t.app_id AND f.path = t.path"
@@ -107,6 +109,12 @@ const char *const ConfAppSql::sqlInsertPublisher = "INSERT INTO publisher(signer
 const char *const ConfAppSql::sqlDeleteUnusedPublisher =
         "DELETE FROM publisher WHERE publisher_id = ?1"
         "  AND NOT EXISTS(SELECT 1 FROM app WHERE publisher_id = ?1);";
+
+const char *const ConfAppSql::sqlSelectPublisherAppIds =
+        "SELECT app_id FROM app WHERE publisher_id = ?1 AND path IS NULL;";
+
+const char *const ConfAppSql::sqlSelectPresetAppIds =
+        "SELECT app_id FROM app WHERE preset_code = ?1;";
 
 const char *const ConfAppSql::sqlUpsertApp =
         "INSERT INTO app(origin_path, path,"
@@ -156,6 +164,9 @@ const char *const ConfAppSql::sqlUpdateApp =
         "  RETURNING app_id;";
 
 const char *const ConfAppSql::sqlUpdateAppName = "UPDATE app SET name = ?2 WHERE app_id = ?1;";
+
+const char *const ConfAppSql::sqlUpdateAppPresetCode =
+        "UPDATE app SET preset_code = ?2 WHERE app_id = ?1;";
 
 const char *const ConfAppSql::sqlUpsertAppFile =
         "INSERT INTO app_file(app_id, path, file_version, file_signer, signer_subject,"

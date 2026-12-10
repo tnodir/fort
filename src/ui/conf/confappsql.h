@@ -12,6 +12,7 @@ public:
     static const char *const sqlSelectMaxAlertAppId;
     static const char *const sqlSelectEndedApps;
     static const char *const sqlSelectAppIdByPath;
+    static const char *const sqlSelectAppPathById;
     static const char *const sqlSelectCheckFileAppPaths;
     static const char *const sqlSelectAppFile;
     static const char *const sqlSelectAppFilePaths;
@@ -20,9 +21,12 @@ public:
     static const char *const sqlSelectPublisherNameById;
     static const char *const sqlInsertPublisher;
     static const char *const sqlDeleteUnusedPublisher;
+    static const char *const sqlSelectPublisherAppIds;
+    static const char *const sqlSelectPresetAppIds;
     static const char *const sqlUpsertApp;
     static const char *const sqlUpdateApp;
     static const char *const sqlUpdateAppName;
+    static const char *const sqlUpdateAppPresetCode;
     static const char *const sqlUpsertAppFile;
     static const char *const sqlDeleteAppFile;
     static const char *const sqlDeleteOtherAppFiles;

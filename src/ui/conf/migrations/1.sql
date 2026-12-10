@@ -134,6 +134,7 @@ CREATE TABLE app(
   reject_zones INTEGER NOT NULL DEFAULT 0, -- zone ids bit mask
   filters_text TEXT,
   publisher_id INTEGER, -- the file must be signed by the publisher
+  preset_code TEXT, -- the code of the option adding the Program
   check_file_changes BOOLEAN NOT NULL DEFAULT 1, -- compare the files with their snapshots
   creat_time INTEGER NOT NULL,
   end_action INTEGER NOT NULL DEFAULT 0,
@@ -146,6 +147,7 @@ CREATE INDEX app_in_limit_id_idx ON app(in_limit_id);
 CREATE INDEX app_out_limit_id_idx ON app(out_limit_id);
 CREATE INDEX app_proxy_id_idx ON app(proxy_id);
 CREATE INDEX app_publisher_id_idx ON app(publisher_id);
+CREATE UNIQUE INDEX app_preset_code_uk ON app(preset_code);
 CREATE INDEX app_end_time_idx ON app(end_time);
 
 CREATE TABLE app_alert(

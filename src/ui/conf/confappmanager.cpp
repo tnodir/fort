@@ -37,6 +37,11 @@ const QLoggingCategory LC("confApp");
 inline constexpr int APP_END_TIMER_INTERVAL_MIN = 100;
 inline constexpr int APP_END_TIMER_INTERVAL_MAX = 24 * 60 * 60 * 1000; // 1 day
 
+inline constexpr char windowsPublisherSigner[] =
+        "CN=Microsoft Windows, O=Microsoft Corporation, C=US";
+inline constexpr char windowsPublisherName[] = "Microsoft Windows";
+inline constexpr char windowsPublisherPresetCode[] = "allowWindowsPublisher";
+
 using AppsMap = QHash<qint64, QString>;
 using AppIdsArray = QVector<qint64>;
 
@@ -87,6 +92,62 @@ void ConfAppManager::setupConfManager()
 
         emitAppAlerted(getAlertAppId() != 0);
     });
+
+    m_allowWindowsPublisher = ini().progAllowWindowsPublisher();
+
+    connect(confManager, &ConfManager::iniChanged, this, &ConfAppManager::setupByConfIni);
+}
+
+void ConfAppManager::setupByConfIni()
+{
+    const bool allow = ini().progAllowWindowsPublisher();
+    if (m_allowWindowsPublisher == allow)
+        return;
+
+    m_allowWindowsPublisher = allow;
+
+    Publisher publisher;
+    publisher.signer = windowsPublisherSigner;
+    publisher.name = windowsPublisherName;
+
+    if (allow) {
+        addPresetPublisherApp(publisher, windowsPublisherPresetCode);
+    } else {
+        deletePresetPublisherApp(publisher, windowsPublisherPresetCode);
+    }
+}
+
+bool ConfAppManager::addPresetPublisherApp(Publisher &publisher, const char *presetCode)
+{
+    if (!addPublisher(publisher))
+        return false;
+
+    // The user's own Program of the publisher is kept as is
+    if (!appIdsBySql(ConfAppSql::sqlSelectPublisherAppIds, { publisher.publisherId }).isEmpty())
+        return true;
+
+    App app;
+    app.publisherId = publisher.publisherId;
+    app.appName = publisher.name;
+    app.setAction(App::ActionAllow);
+
+    if (!addOrUpdateApp(app))
+        return false;
+
+    return DbQuery(sqliteDb())
+            .sql(ConfAppSql::sqlUpdateAppPresetCode)
+            .vars({ app.appId, presetCode })
+            .executeOk();
+}
+
+bool ConfAppManager::deletePresetPublisherApp(const Publisher &publisher, const char *presetCode)
+{
+    if (!deleteApps(appIdsBySql(ConfAppSql::sqlSelectPresetAppIds, { presetCode })))
+        return false;
+
+    const quint16 publisherId = publisherIdBySigner(publisher.signer);
+
+    return publisherId == 0 || deletePublisher(publisherId);
 }
 
 void ConfAppManager::setupAppEndTimer()
@@ -501,12 +562,12 @@ bool ConfAppManager::addOrUpdateAppPath(const QString &appOriginPath, App::Actio
 
 bool ConfAppManager::addOrUpdateApp(App &app, bool onlyUpdate)
 {
-    bool ok = false;
-
-    // A publisher's Program without a path lists all the publisher's files
-    if (app.publisherId != 0 && app.appOriginPath.isEmpty()) {
-        app.isWildcard = true;
+    const qint64 publisherAppId = checkPublisherApp(app);
+    if (publisherAppId != 0) {
+        return replaceByPublisherApp(app, publisherAppId);
     }
+
+    bool ok = false;
 
     beginWriteTransaction();
 
@@ -535,6 +596,72 @@ bool ConfAppManager::addOrUpdateApp(App &app, bool onlyUpdate)
     }
 
     return ok;
+}
+
+qint64 ConfAppManager::checkPublisherApp(App &app)
+{
+    // A publisher's Program without a path lists all the publisher's files
+    if (app.publisherId == 0 || !app.appOriginPath.isEmpty())
+        return 0;
+
+    app.isWildcard = true;
+
+    // The publisher's Program without a path is edited as is
+    if (app.isValid() && appPathById(app.appId).isEmpty())
+        return 0;
+
+    // The publisher has one such Program
+    const auto appIdList = appIdsBySql(ConfAppSql::sqlSelectPublisherAppIds, { app.publisherId });
+
+    return appIdList.value(0);
+}
+
+bool ConfAppManager::replaceByPublisherApp(App &app, qint64 publisherAppId)
+{
+    App publisherApp;
+    if (!loadAppById(publisherApp, publisherAppId))
+        return false;
+
+    checkAppBlockedChanged(publisherApp, app.action());
+
+    bool ok = true;
+
+    beginWriteTransaction();
+
+    saveAppBlockedRows(publisherApp, ok);
+
+    if (ok && app.isValid()) {
+        deleteAppRows(app.appId, ok);
+    }
+
+    endTransaction(ok);
+
+    if (!ok)
+        return false;
+
+    emitAppsChanged();
+
+    if (app.isValid()) {
+        emit appDeleted(app.appId);
+    }
+
+    // The publisher's Program is listed by the full config
+    updateDriverConf();
+
+    emit appsDriverUpdated({ publisherAppId });
+
+    app.appId = publisherAppId;
+
+    return true;
+}
+
+QString ConfAppManager::appPathById(qint64 appId)
+{
+    return DbQuery(sqliteDb())
+            .sql(ConfAppSql::sqlSelectAppPathById)
+            .vars({ appId })
+            .execute()
+            .toString();
 }
 
 bool ConfAppManager::updateApp(App &app)
@@ -669,22 +796,7 @@ bool ConfAppManager::deleteApp(qint64 appId, bool &isWildcard)
 
     beginWriteTransaction();
 
-    const QVariantList vars = { appId };
-
-    const auto resList =
-            DbQuery(sqliteDb(), &ok).sql(ConfAppSql::sqlDeleteApp).vars(vars).execute(2).toList();
-
-    if (ok) {
-        DbQuery(sqliteDb(), &ok).sql(ConfAppSql::sqlDeleteAppAlert).vars(vars).executeOk();
-    }
-
-    if (ok) {
-        DbQuery(sqliteDb(), &ok).sql(ConfAppSql::sqlDeleteAppRules).vars(vars).executeOk();
-    }
-
-    if (ok) {
-        DbQuery(sqliteDb(), &ok).sql(ConfAppSql::sqlDeleteAppFiles).vars(vars).executeOk();
-    }
+    const auto resList = deleteAppRows(appId, ok);
 
     endTransaction(ok);
 
@@ -703,6 +815,28 @@ bool ConfAppManager::deleteApp(qint64 appId, bool &isWildcard)
     }
 
     return ok;
+}
+
+QVariantList ConfAppManager::deleteAppRows(qint64 appId, bool &ok)
+{
+    const QVariantList vars = { appId };
+
+    const auto resList =
+            DbQuery(sqliteDb(), &ok).sql(ConfAppSql::sqlDeleteApp).vars(vars).execute(2).toList();
+
+    if (ok) {
+        DbQuery(sqliteDb(), &ok).sql(ConfAppSql::sqlDeleteAppAlert).vars(vars).executeOk();
+    }
+
+    if (ok) {
+        DbQuery(sqliteDb(), &ok).sql(ConfAppSql::sqlDeleteAppRules).vars(vars).executeOk();
+    }
+
+    if (ok) {
+        DbQuery(sqliteDb(), &ok).sql(ConfAppSql::sqlDeleteAppFiles).vars(vars).executeOk();
+    }
+
+    return resList;
 }
 
 bool ConfAppManager::purgeApps()
@@ -816,10 +950,15 @@ bool ConfAppManager::updateAppTimer(qint64 appId, QDateTime scheduleTime, bool &
 
 QVector<qint64> ConfAppManager::alertedAppIds()
 {
+    return appIdsBySql(ConfAppSql::sqlSelectAppAlertIds);
+}
+
+QVector<qint64> ConfAppManager::appIdsBySql(const char *sql, const QVariantList &vars)
+{
     QVector<qint64> appIdList;
 
     SqliteStmt stmt;
-    if (!DbQuery(sqliteDb()).sql(ConfAppSql::sqlSelectAppAlertIds).prepare(stmt))
+    if (!DbQuery(sqliteDb()).sql(sql).vars(vars).prepare(stmt))
         return appIdList;
 
     while (stmt.step() == SqliteStmt::StepRow) {
@@ -884,13 +1023,7 @@ bool ConfAppManager::saveAppBlocked(const App &app)
 
     beginWriteTransaction();
 
-    const QVariantList vars = { app.appId, app.blocked, app.ask, app.killProcess };
-
-    DbQuery(sqliteDb(), &ok).sql(ConfAppSql::sqlUpdateAppBlocked).vars(vars).executeOk();
-
-    if (ok) {
-        DbQuery(sqliteDb(), &ok).sql(ConfAppSql::sqlDeleteAppAlert).vars({ app.appId }).executeOk();
-    }
+    saveAppBlockedRows(app, ok);
 
     endTransaction(ok);
 
@@ -899,6 +1032,17 @@ bool ConfAppManager::saveAppBlocked(const App &app)
     }
 
     return ok;
+}
+
+void ConfAppManager::saveAppBlockedRows(const App &app, bool &ok)
+{
+    const QVariantList vars = { app.appId, app.blocked, app.ask, app.killProcess };
+
+    DbQuery(sqliteDb(), &ok).sql(ConfAppSql::sqlUpdateAppBlocked).vars(vars).executeOk();
+
+    if (ok) {
+        DbQuery(sqliteDb(), &ok).sql(ConfAppSql::sqlDeleteAppAlert).vars({ app.appId }).executeOk();
+    }
 }
 
 bool ConfAppManager::saveAppTimer(const App &app)

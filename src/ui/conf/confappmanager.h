@@ -101,6 +101,14 @@ protected:
     void checkAppAlerted();
 
 private:
+    void setupByConfIni();
+
+    /* Adds the publisher and its Program without a path marked by the code, unless the
+     * publisher has such a Program */
+    bool addPresetPublisherApp(Publisher &publisher, const char *presetCode);
+    /* Deletes the marked Program, then the publisher, if no other Program refers to it */
+    bool deletePresetPublisherApp(const Publisher &publisher, const char *presetCode);
+
     bool addApp(App &app);
 
     void beginAddOrUpdateApp(App &app, bool onlyUpdate, bool &ok);
@@ -111,7 +119,16 @@ private:
     void deleteUnmatchedAppFiles(const App &app, bool &ok);
     QStringList appFilePaths(qint64 appId);
 
+    /* The publisher's existing Program without a path, to take the added or converted one */
+    qint64 checkPublisherApp(App &app);
+    /* The publisher's Program takes the action of the added or converted one, the converted
+     * one is deleted with its own settings */
+    bool replaceByPublisherApp(App &app, qint64 publisherAppId);
+
+    QString appPathById(qint64 appId);
+
     bool deleteApp(qint64 appId, bool &isWildcard);
+    QVariantList deleteAppRows(qint64 appId, bool &ok);
 
     bool updateAppBlocked(qint64 appId, App::Action action, bool &isWildcard);
     bool checkAppBlockedChanged(App &app, App::Action action);
@@ -119,10 +136,12 @@ private:
     bool updateAppTimer(qint64 appId, QDateTime scheduleTime, bool &isWildcard);
 
     bool saveAppBlocked(const App &app);
+    void saveAppBlockedRows(const App &app, bool &ok);
     bool saveAppTimer(const App &app);
     void updateAppEndTimes();
 
     QVector<qint64> alertedAppIds();
+    QVector<qint64> appIdsBySql(const char *sql, const QVariantList &vars = {});
 
 private:
     void emitAppAlerted(bool alerted = true);
@@ -140,6 +159,7 @@ private:
 
 private:
     bool m_alerted = false;
+    bool m_allowWindowsPublisher = false;
 
     // The default Proxy and the Proxies' relay ports, last written to the driver
     quint8 m_driverDefaultProxyId = 0;

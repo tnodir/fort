@@ -183,6 +183,84 @@ TEST_F(ConfAppManagerTest, saveAppFileCheck)
     ASSERT_EQ(count("SELECT COUNT(*) FROM app_file;"), 0);
 }
 
+TEST_F(ConfAppManagerTest, allowWindowsPublisher)
+{
+    class TestConfAppManager : public ConfAppManager
+    {
+    public:
+        bool updateDriverConf(bool /*onlyFlags*/) override { return true; }
+
+    protected:
+        void setupAppEndTimer() override { }
+    };
+
+    IocContainer ioc;
+    ioc.pinToThread();
+
+    QTemporaryDir tempDir;
+    IniFileSettings settings(tempDir.filePath("test.ini"));
+    ConfManager confManager(":memory:");
+    TestConfAppManager confAppManager;
+    ConfProxyManager confProxyManager;
+    DriverManager driverManager(nullptr, /*useDevice=*/false);
+
+    ioc.set<FortSettings>(settings);
+    ioc.set<ConfManager>(confManager);
+    ioc.set<ConfAppManager>(confAppManager);
+    ioc.set<ConfProxyManager>(confProxyManager);
+    ioc.set<DriverManager>(driverManager);
+
+    confManager.setUp();
+    confAppManager.setUp();
+
+    const auto setAllowWindowsPublisher = [&](bool allow) {
+        settings.iniOpt().setProgAllowWindowsPublisher(allow);
+        emit confManager.iniChanged();
+    };
+
+    const auto count = [&](const char *sql) {
+        return DbQuery(confManager.sqliteDb()).sql(sql).execute().toInt();
+    };
+    const auto presetAppsCount = [&] {
+        return count("SELECT COUNT(*) FROM app WHERE preset_code IS NOT NULL;");
+    };
+    const auto publisherAppsCount = [&] {
+        return count("SELECT COUNT(*) FROM app WHERE path IS NULL;");
+    };
+    const auto publishersCount = [&] { return count("SELECT COUNT(*) FROM publisher;"); };
+
+    // The option's Program
+    setAllowWindowsPublisher(true);
+    ASSERT_EQ(presetAppsCount(), 1);
+    ASSERT_EQ(publisherAppsCount(), 1);
+    ASSERT_EQ(publishersCount(), 1);
+
+    setAllowWindowsPublisher(false);
+    ASSERT_EQ(publisherAppsCount(), 0);
+    ASSERT_EQ(publishersCount(), 0);
+
+    // The user's own Program of the publisher
+    Publisher publisher;
+    publisher.signer = "CN=Microsoft Windows, O=Microsoft Corporation, C=US";
+    publisher.name = "Windows";
+
+    ASSERT_TRUE(confAppManager.addPublisher(publisher));
+
+    App app;
+    app.publisherId = publisher.publisherId;
+    app.appName = publisher.name;
+
+    ASSERT_TRUE(confAppManager.addOrUpdateApp(app));
+
+    setAllowWindowsPublisher(true);
+    ASSERT_EQ(presetAppsCount(), 0);
+    ASSERT_EQ(publisherAppsCount(), 1);
+
+    setAllowWindowsPublisher(false);
+    ASSERT_EQ(publisherAppsCount(), 1);
+    ASSERT_EQ(publishersCount(), 1);
+}
+
 TEST_F(ConfAppManagerTest, importAppsBackupPublishers)
 {
     QTemporaryDir tempDir;
