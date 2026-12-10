@@ -12,6 +12,7 @@
 #include <QToolButton>
 #include <QVBoxLayout>
 
+#include <appinfo/appinfo.h>
 #include <conf/confmanager.h>
 #include <conf/firewallconf.h>
 #include <control/control_types.h>
@@ -84,6 +85,7 @@ void OptionsPage::onResetToDefault()
     m_cbLogApp->setChecked(true);
     m_cbRemoveLearntApps->setChecked(false);
     m_cbPurgeOnMounted->setChecked(true);
+    ControlUtil::activateComboBox(m_comboFileChangeAsk, IniOptions::FileChangeAskPublisher);
 
     m_cbUpdateKeepCurrentVersion->setChecked(false);
     m_cbUpdateAutoDownload->setChecked(false);
@@ -174,14 +176,7 @@ void OptionsPage::onRetranslateUi()
 
     retranslatePasswordLock();
 
-    m_cbLogApp->setText(tr("Collect New Programs"));
-    m_cbLogApp->setToolTip(tr("Add unknown programs which try to connect to the alerted ones"));
-    m_cbRemoveLearntApps->setText(tr("Remove learnt programs on Auto-Learn Off"));
-    m_cbRemoveLearntApps->setToolTip(
-            tr("Delete the alerted programs, when the Auto-Learn Filter Mode is left"));
-    m_cbPurgeOnMounted->setText(tr("Purge Obsolete only on mounted drives"));
-    m_cbPurgeOnMounted->setToolTip(
-            tr("Don't delete the programs of the drives which are not mounted now"));
+    retranslateProgBox();
 
     m_cbUpdateKeepCurrentVersion->setText(tr("Keep current version"));
     m_cbUpdateKeepCurrentVersion->setToolTip(
@@ -261,6 +256,26 @@ void OptionsPage::retranslatePasswordLock()
 {
     m_btPasswordLock->setText(tr("Lock the password (unlocked till \"%1\")")
                     .arg(Fort::settings()->passwordUnlockedTillText()));
+}
+
+void OptionsPage::retranslateProgBox()
+{
+    m_cbLogApp->setText(tr("Collect New Programs"));
+    m_cbLogApp->setToolTip(tr("Add unknown programs which try to connect to the alerted ones"));
+    m_cbRemoveLearntApps->setText(tr("Remove learnt programs on Auto-Learn Off"));
+    m_cbRemoveLearntApps->setToolTip(
+            tr("Delete the alerted programs, when the Auto-Learn Filter Mode is left"));
+    m_cbPurgeOnMounted->setText(tr("Purge Obsolete only on mounted drives"));
+    m_cbPurgeOnMounted->setToolTip(
+            tr("Don't delete the programs of the drives which are not mounted now"));
+
+    m_labelFileChangeAsk->setText(tr("Ask again on a file's change:"));
+    m_labelFileChangeAsk->setToolTip(
+            tr("Ask again, when a Program's file differs from the saved one") + "\n\n"
+            + AppInfo::overwrittenFileText());
+    ControlUtil::setComboBoxTexts(m_comboFileChangeAsk,
+            { tr("Never"), tr("On the publisher's change"), tr("On any change") },
+            ini().fileChangeAskMode());
 }
 
 void OptionsPage::setupUi()
@@ -560,9 +575,13 @@ void OptionsPage::setupProgBox()
             createIniCheckBox(&IniOptions::progPurgeOnMounted, &IniOptions::setProgPurgeOnMounted);
     m_cbPurgeOnMounted->setObjectName("cbPurgeOnMounted");
 
+    // File Change Ask Mode
+    auto fileChangeAskLayout = setupFileChangeAskLayout();
+
     // Layout
     auto layout = ControlUtil::createVLayoutByWidgets({ m_cbLogApp, ControlUtil::createSeparator(),
-            m_cbRemoveLearntApps, m_cbPurgeOnMounted });
+            m_cbRemoveLearntApps, m_cbPurgeOnMounted, ControlUtil::createSeparator() });
+    layout->addLayout(fileChangeAskLayout);
 
     m_gbProg = new QGroupBox();
     m_gbProg->setLayout(layout);
@@ -579,6 +598,18 @@ void OptionsPage::setupLogApp()
     m_cbLogApp->setObjectName("cbLogApp");
 
     m_cbLogApp->setFont(GuiUtil::fontBold());
+}
+
+QLayout *OptionsPage::setupFileChangeAskLayout()
+{
+    m_labelFileChangeAsk = ControlUtil::createLabel();
+
+    m_comboFileChangeAsk = ControlUtil::createComboBox(
+            {}, iniValueSetter(&IniOptions::fileChangeAskMode, &IniOptions::setFileChangeAskMode));
+    m_comboFileChangeAsk->setObjectName("comboFileChangeAsk");
+    m_comboFileChangeAsk->setFixedWidth(200);
+
+    return ControlUtil::createRowLayout(m_labelFileChangeAsk, m_comboFileChangeAsk);
 }
 
 void OptionsPage::setupUpdateBox()

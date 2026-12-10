@@ -66,6 +66,8 @@ public:
     AppFileSnapshot fileSnapshot() const;
 
     static QString signStatusText(SignStatus signStatus);
+    // The limit of the files' checks, for the tool tips
+    static QString overwrittenFileText();
 
 public:
     bool fileExists = true; // transient

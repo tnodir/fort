@@ -88,3 +88,9 @@ QString AppInfo::signStatusText(SignStatus signStatus)
 
     return list.value(signStatus);
 }
+
+QString AppInfo::overwrittenFileText()
+{
+    return tr("On a drive without the NTFS change journal (e.g. a USB flash drive),\n"
+              "an overwritten file of the same size and modification time isn't noticed.");
+}
