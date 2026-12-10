@@ -21,6 +21,7 @@ QT_FORWARD_DECLARE_CLASS(QMenu)
 QT_FORWARD_DECLARE_CLASS(QPushButton)
 QT_FORWARD_DECLARE_CLASS(QSpinBox)
 QT_FORWARD_DECLARE_CLASS(QToolButton)
+QT_FORWARD_DECLARE_CLASS(QVariant)
 
 class LabelColor;
 class LabelDoubleSpin;
@@ -107,6 +108,8 @@ public:
 
     static QMenu *createMenu(QWidget *parent = nullptr);
     static QMenu *createMenuByLayout(QBoxLayout *layout, QWidget *parent);
+
+    static QAction *menuActionByData(QMenu *menu, const QVariant &data);
 
     // A select menu's default action is its selected one, the menu's icon is of it, its tool tip is
     // "<title>: <action's tool tip>"

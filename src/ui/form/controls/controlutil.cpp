@@ -542,6 +542,18 @@ QMenu *ControlUtil::createMenuByLayout(QBoxLayout *layout, QWidget *parent)
     return menu;
 }
 
+QAction *ControlUtil::menuActionByData(QMenu *menu, const QVariant &data)
+{
+    const auto actions = menu->actions();
+
+    for (QAction *a : actions) {
+        if (a->data() == data)
+            return a;
+    }
+
+    return nullptr;
+}
+
 void ControlUtil::setActionTexts(const QList<QAction *> &actions, const QStringList &texts)
 {
     int index = 0;
