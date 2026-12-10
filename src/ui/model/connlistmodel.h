@@ -60,6 +60,7 @@ public:
     static QString reasonText(FortConnReason reason);
     static QString reasonIconPath(FortConnReason reason);
     static QString reasonDetailsText(const Conn &conn);
+    // The reason with its cause on the next line
     static QString reasonCauseText(const Conn &conn);
     static QString terminatedText();
     static QString inheritedText(const Conn &conn);
@@ -67,6 +68,7 @@ public:
     static QString proxyText(quint8 proxyId, ProxyRoute route, FortConnReason reason);
     static QString proxyBlockedText(
             FortConnReason reason, quint8 ipProto, quint16 remotePort, bool isIPv6);
+    static QString appFileCauseText(FortConnReason reason, const QString &appPath);
 
     // Of a not proxied one; the DNS Client's query to a LAN's server is skipped by the networks
     static ProxyRoute directProxyRoute(
