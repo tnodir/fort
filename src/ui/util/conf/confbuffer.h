@@ -73,6 +73,7 @@ public slots:
     void writePeriods(quint64 activeMask);
 
     void writeProcAllow(quint32 processId, quint32 seconds);
+    void writeProcPublishers(const QVector<FORT_PROC_PUBLISHER> &procs);
 
 private:
     void setErrorMessage(const QString &errorMessage) { m_errorMessage = errorMessage; }

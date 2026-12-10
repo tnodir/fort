@@ -65,6 +65,7 @@ quint32 ioctlTimeoutPending();
 quint32 ioctlReauthPending();
 quint32 ioctlAllowPending();
 quint32 ioctlAllowProc();
+quint32 ioctlSetProcPublisher();
 
 quint32 userErrorCode();
 quint32 driverBlockedErrorCode();

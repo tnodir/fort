@@ -280,6 +280,11 @@ quint32 ioctlAllowProc()
     return FORT_IOCTL_ALLOWPROC;
 }
 
+quint32 ioctlSetProcPublisher()
+{
+    return FORT_IOCTL_SETPROCPUBLISHER;
+}
+
 quint32 userErrorCode()
 {
     return FORT_ERROR_USER_ERROR;
