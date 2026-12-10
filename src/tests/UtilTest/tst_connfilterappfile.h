@@ -15,6 +15,8 @@ void ConnFilterAppFileTest::checkAppMismatch(const App &app, const FORT_APP_FILE
     m_apps << app;
     writeConf();
 
+    ASSERT_TRUE(PCFORT_CONF(m_confBuf.data() + DriverCommon::confIoConfOff())->file_checks);
+
     const auto checkMode = [&](FirewallConf::FilterMode mode, FORT_CONF_META_CONN &conn,
                                    const FORT_APP_FILE &file) {
         setFilterMode(mode);
@@ -56,4 +58,14 @@ TEST_F(ConnFilterAppFileTest, appPublisherMismatch)
 
     checkAppMismatch(signedApp, { .publisher_id = 2 }, { .publisher_id = 1 },
             FORT_CONN_REASON_APP_PUBLISHER_MISMATCH);
+}
+
+TEST_F(ConnFilterAppFileTest, appFileChanged)
+{
+    App snapshotApp;
+    snapshotApp.appPath = "C:\\App\\app.exe";
+    snapshotApp.fileSnapshot.version = "1.0";
+
+    checkAppMismatch(snapshotApp, { .changed = true }, { .changed = false },
+            FORT_CONN_REASON_APP_FILE_CHANGED);
 }

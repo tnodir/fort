@@ -101,6 +101,16 @@ bool App::isProcWild() const
     return applyParent || applyChild || killChild || killProcess;
 }
 
+bool App::hasFileChecks() const
+{
+    return publisherId != 0 || hasSnapshotCheck();
+}
+
+bool App::hasSnapshotCheck() const
+{
+    return checkFileChanges && !fileSnapshot.isEmpty();
+}
+
 bool App::hasGroup() const
 {
     return groups != 0;

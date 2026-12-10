@@ -277,13 +277,16 @@ inline static UCHAR fort_conf_conn_app_mismatch_reason(const FORT_APP_FLAGS app_
     if (app_flags.publisher_mismatch != 0)
         return FORT_CONN_REASON_APP_PUBLISHER_MISMATCH;
 
+    if (app_flags.file_changed != 0)
+        return FORT_CONN_REASON_APP_FILE_CHANGED;
+
     return 0;
 }
 
 inline static BOOL fort_conf_conn_unknown_app_filtered(
         PFORT_CONF_META_CONN conn, const FORT_CONF_FLAGS conf_flags, const FORT_APP_DATA app_data)
 {
-    /* The Program's path with another publisher: block or ask in any Filter Mode */
+    /* Another publisher or a changed file of the Program's path: block or ask in any Filter Mode */
     const UCHAR mismatch_reason = fort_conf_conn_app_mismatch_reason(app_data.flags);
     if (mismatch_reason != 0) {
         conn->act.blocked = TRUE;
@@ -296,7 +299,8 @@ inline static BOOL fort_conf_conn_unknown_app_filtered(
 
 inline static BOOL fort_conf_conn_app_mismatched(PCFORT_CONF_META_CONN conn)
 {
-    return conn->reason == FORT_CONN_REASON_APP_PUBLISHER_MISMATCH;
+    return conn->reason == FORT_CONN_REASON_APP_PUBLISHER_MISMATCH
+            || conn->reason == FORT_CONN_REASON_APP_FILE_CHANGED;
 }
 
 /* Blocked by the Filter Mode or by the Program's file mismatch */

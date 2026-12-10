@@ -196,6 +196,9 @@ TEST_F(ConfUtilTest, confAppPrefixFind)
 
     const auto appFind = [&](const QString &path) { return DriverCommon::confAppFind(data, path); };
 
+    // No file checks
+    ASSERT_FALSE(PCFORT_CONF(data)->file_checks);
+
     // Nested prefixes
     ASSERT_TRUE(appFind("C:\\A\\e.exe").data.flags.found);
     ASSERT_FALSE(appFind("C:\\A\\e.exe").data.flags.blocked);
@@ -225,8 +228,19 @@ TEST_F(ConfUtilTest, confAppFileFind)
     exactApp.blocked = true;
     exactApp.appPath = "C:\\Exact\\a.exe";
 
+    App snapshotApp;
+    snapshotApp.blocked = true;
+    snapshotApp.appPath = "C:\\Exact\\snapshot.exe";
+    snapshotApp.fileSnapshot.version = "1.0";
+
+    App plainApp;
+    plainApp.blocked = true;
+    plainApp.appPath = "C:\\Exact\\plain.exe";
+
     const TestApps testApps({
             exactApp,
+            snapshotApp,
+            plainApp,
             publisherApp(1, "C:\\Pub\\**\n"),
             publisherApp(1, "C:\\Pub\\Sub\\*.exe\n", /*blocked=*/true),
             publisherApp(2, QString(), /*blocked=*/true),
@@ -244,13 +258,29 @@ TEST_F(ConfUtilTest, confAppFileFind)
 
     const char *data = confBuf.data() + DriverCommon::confIoConfOff();
 
-    const auto appFind = [&](const QString &path, quint16 publisherId) {
-        const FORT_APP_FILE file = { .publisher_id = publisherId };
+    const auto appFind = [&](const QString &path, quint16 publisherId, bool changed = false) {
+        const FORT_APP_FILE file = { .changed = changed, .publisher_id = publisherId };
         return DriverCommon::confAppFind(data, path, file);
     };
 
+    ASSERT_TRUE(PCFORT_CONF(data)->file_checks);
+
+    // Exact path with a snapshot: the changed file doesn't match
+    ASSERT_TRUE(appFind("C:\\Exact\\snapshot.exe", 0).data.flags.blocked);
+    {
+        const FORT_CONF_APP_FIND_RESULT app =
+                appFind("C:\\Exact\\snapshot.exe", 0, /*changed=*/true);
+        ASSERT_FALSE(app.data.flags.found);
+        ASSERT_TRUE(app.data.flags.file_changed);
+        ASSERT_FALSE(app.data.flags.publisher_mismatch);
+    }
+
+    // Exact path without a snapshot: the file's changes aren't checked
+    ASSERT_TRUE(appFind("C:\\Exact\\plain.exe", 0, /*changed=*/true).data.flags.blocked);
+
     // Exact path of the publisher
     ASSERT_TRUE(appFind("C:\\Exact\\a.exe", 1).data.flags.blocked);
+    ASSERT_TRUE(appFind("C:\\Exact\\a.exe", 1, /*changed=*/true).data.flags.blocked);
 
     // Exact path of another publisher or of an unsigned file
     {

@@ -238,7 +238,7 @@ static PCFORT_APP_ENTRY fort_conf_app_publisher_apps_find(
     return NULL;
 }
 
-/* The found path's Program of another publisher doesn't match */
+/* The found path's Program of another publisher or with a changed file doesn't match */
 inline static FORT_CONF_APP_FIND_RESULT fort_conf_app_file_check(
         const FORT_CONF_APP_FIND_RESULT app, const FORT_APP_FILE file)
 {
@@ -246,12 +246,14 @@ inline static FORT_CONF_APP_FIND_RESULT fort_conf_app_file_check(
 
     const BOOL publisher_mismatch =
             (app_publisher_id != 0 && app_publisher_id != file.publisher_id);
+    const BOOL file_changed = (file.changed && app.data.flags.check_file);
 
-    if (!publisher_mismatch)
+    if (!publisher_mismatch && !file_changed)
         return app;
 
     FORT_CONF_APP_FIND_RESULT mismatch = { 0 };
     mismatch.data.flags.publisher_mismatch = (UINT32) publisher_mismatch;
+    mismatch.data.flags.file_changed = (UINT32) file_changed;
 
     return mismatch;
 }

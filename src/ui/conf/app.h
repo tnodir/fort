@@ -61,6 +61,8 @@ public:
     static QStringList actionIconPaths();
 
     bool isProcWild() const;
+    bool hasFileChecks() const;
+    bool hasSnapshotCheck() const;
     bool hasGroup() const;
     bool hasZone() const;
     bool hasFilters() const;

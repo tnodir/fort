@@ -702,6 +702,7 @@ QString ConnListModel::reasonText(FortConnReason reason)
         QT_TR_NOOP("Block DNS over TLS port"),
         QT_TR_NOOP("Blocked by \"Ask to Connect\" timeout"),
         QT_TR_NOOP("Program's publisher mismatch"),
+        QT_TR_NOOP("Program's file changed"),
     };
     static_assert(
             std::size(reasonTexts) == FORT_CONN_REASON_COUNT - FORT_CONN_REASON_IP_BLOCK_INET);
@@ -741,6 +742,7 @@ QString ConnListModel::reasonIconPath(FortConnReason reason)
         ":/icons/lock.png",
         ":/icons/ask.png",
         ":/icons/error.png",
+        ":/icons/pencil.png",
     };
     static_assert(
             std::size(reasonIcons) == FORT_CONN_REASON_COUNT - FORT_CONN_REASON_IP_BLOCK_INET);

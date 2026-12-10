@@ -52,6 +52,7 @@ void ConfData::writeConf(const WriteConfArgs &wca, AppParseOptions &opt)
     ConfData(&drvConf->flags).writeConfFlags(wca.conf, wca.state);
 
     drvConf->proc_wild = opt.procWild;
+    drvConf->file_checks = opt.fileChecks;
 
     drvConf->wild_apps_n = quint16(opt.wildAppsMap.size());
     drvConf->prefix_apps_n = quint16(opt.prefixAppsMap.size());
