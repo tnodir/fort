@@ -17,6 +17,12 @@
 class IniOptions : public MapSettings
 {
 public:
+    enum FileChangeAskMode : qint8 {
+        FileChangeAskNever = 0,
+        FileChangeAskPublisher, // on the publisher's change
+        FileChangeAskAny,
+    };
+
     explicit IniOptions(Settings *settings = nullptr);
 
     bool logDebug() const { return valueBool("base/debug"); }
@@ -61,6 +67,13 @@ public:
     // The Setup Wizard is shown on the start with a new conf, till it's closed
     bool setupWizardShown() const { return valueBool("conf/setupWizardShown"); }
     void setSetupWizardShown(bool v) { setValue("conf/setupWizardShown", v); }
+
+    // Ask again on a Program's file change
+    int fileChangeAskMode() const
+    {
+        return valueInt("conf/fileChangeAskMode", FileChangeAskPublisher);
+    }
+    void setFileChangeAskMode(int v) { setValue("conf/fileChangeAskMode", v); }
 
     bool taskInfoListSet() const { return contains("task/infoList_"); }
 

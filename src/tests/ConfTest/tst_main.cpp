@@ -1,3 +1,5 @@
+#include "tst_appfilemanager.h"
+#include "tst_appfilesnapshot.h"
 #include "tst_confappmanager.h"
 #include "tst_confproxymanager.h"
 #include "tst_confrulemanager.h"

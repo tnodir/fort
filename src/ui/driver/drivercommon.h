@@ -165,6 +165,7 @@ FORT_CONF_APP_FIND_RESULT confAppFind(const void *drvConf, const FORT_APP_PATH &
 FORT_CONF_APP_FIND_RESULT confAppFind(const void *drvConf, const QString &appPath);
 FORT_CONF_APP_FIND_RESULT confAppFileFind(const void *drvConf, const QString &appPath,
         const FORT_CONF_APP_FIND_RESULT &app, const FORT_APP_FILE &file);
+bool confAppFileMismatch(const FORT_APP_DATA &appData, const FORT_APP_FILE &file);
 
 // The connection's process path, matched by the path() filters, while it lives: the conn's
 // real_path points into its normalized text

@@ -5,19 +5,26 @@
 #include "appinfo.h"
 #include "appinfomanager.h"
 
-AppInfoJob::AppInfoJob(const QString &appPath) : AppBaseJob(appPath) { }
-
-void AppInfoJob::doJob(WorkerManager *manager)
+AppInfoJob::AppInfoJob(
+        AppInfoManager *manager, const QString &appPath, bool withSign, bool urgent) :
+    AppBaseJob(appPath), m_withSign(withSign), m_urgent(urgent), m_manager(manager)
 {
-    static_cast<AppInfoManager *>(manager)->loadAppInfo(appPath(), m_appInfo);
 }
 
-void AppInfoJob::reportResult(WorkerManager *manager)
+void AppInfoJob::doJob(WorkerManager * /*manager*/)
 {
-    emitFinished(static_cast<AppInfoManager *>(manager));
+    m_infoChanged =
+            m_manager->loadAppInfo(appPath(), m_appInfo, m_withSign, /*trustCache=*/!m_urgent);
 }
 
-void AppInfoJob::emitFinished(AppInfoManager *manager)
+void AppInfoJob::reportResult(WorkerManager * /*manager*/)
 {
-    emit manager->lookupInfoFinished(appPath(), m_appInfo);
+    // The file checks' lookups tell the clients only the changed info: their caches are fresh
+    if (!m_urgent || m_infoChanged) {
+        emit m_manager->lookupInfoFinished(appPath(), m_appInfo, m_withSign);
+    }
+
+    if (m_urgent) {
+        emit m_manager->lookupInfoUrgentFinished(appPath(), m_appInfo);
+    }
 }

@@ -64,7 +64,7 @@ void AppInfoRow::setupUi()
 void AppInfoRow::refresh()
 {
     const QString appPath = m_appPathFunc();
-    const auto appInfo = appInfoCache()->appInfo(appPath);
+    const auto appInfo = appInfoCache()->appInfo(appPath, /*withSign=*/true);
 
     m_filePath = appInfo.filePath(appPath);
 

@@ -9,15 +9,19 @@ class AppInfoManager;
 class AppInfoJob : public AppBaseJob
 {
 public:
-    explicit AppInfoJob(const QString &appPath);
+    explicit AppInfoJob(
+            AppInfoManager *manager, const QString &appPath, bool withSign, bool urgent = false);
 
     void doJob(WorkerManager *manager) override;
     void reportResult(WorkerManager *manager) override;
 
 private:
-    void emitFinished(AppInfoManager *manager);
+    bool m_withSign = false;
+    bool m_urgent = false;
+    bool m_infoChanged = false;
 
-private:
+    AppInfoManager *m_manager = nullptr;
+
     AppInfo m_appInfo;
 };
 

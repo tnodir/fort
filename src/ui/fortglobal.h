@@ -7,6 +7,7 @@
 
 class ActivityManager;
 class AppInfoCache;
+class AppFileManager;
 class AppInfoManager;
 class AutoUpdateManager;
 class ConfAppManager;
@@ -62,6 +63,7 @@ constexpr T *dependency()
 }
 
 ActivityManager *activityManager();
+AppFileManager *appFileManager();
 AppInfoCache *appInfoCache();
 AppInfoManager *appInfoManager();
 AutoUpdateManager *autoUpdateManager();

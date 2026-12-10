@@ -203,11 +203,14 @@ bool getInfo(const QString &appPath, AppInfo &appInfo, bool withSign)
 
     const bool ok = appInfo.fileModTime.isValid();
     if (ok) {
-        extractProductInfo(path, appInfo);
-
+        // The file's key before the version info: a later write changes the USN
         if (withSign) {
             AppSignUtil::getSignInfo(path, appInfo);
+        } else {
+            appInfo.fileKey = AppSignUtil::readFileKey(path);
         }
+
+        extractProductInfo(path, appInfo);
     }
 
     revertWow64FsRedirection(wow64FsRedir);
@@ -278,6 +281,17 @@ AppFileKey fileKey(const QString &appPath)
     const auto wow64FsRedir = disableWow64FsRedirection();
 
     const AppFileKey res = AppSignUtil::readFileKey(appPath);
+
+    revertWow64FsRedirection(wow64FsRedir);
+
+    return res;
+}
+
+bool signInfo(const QString &appPath, AppInfo &appInfo)
+{
+    const auto wow64FsRedir = disableWow64FsRedirection();
+
+    const bool res = AppSignUtil::getSignInfo(appPath, appInfo);
 
     revertWow64FsRedirection(wow64FsRedir);
 

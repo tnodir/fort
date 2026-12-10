@@ -46,6 +46,9 @@ public:
     // The Proxies' Zones referenced by their Apps: writeConf() sets them by the state
     void setProxies(const FORT_CONF_PROXIES &v) { m_proxies = v; }
 
+    // The Programs' file change checks: writeConf() sets them by the state
+    void setFileChangeAskMode(IniOptions::FileChangeAskMode v) { m_fileChangeAskMode = v; }
+
 public slots:
     void writeVersion();
 
@@ -117,6 +120,7 @@ private:
 
 private:
     quint8 m_defaultProxyId = 0;
+    IniOptions::FileChangeAskMode m_fileChangeAskMode = IniOptions::FileChangeAskPublisher;
 
     HostRefs *m_hostRefs = &m_ownHostRefs;
 

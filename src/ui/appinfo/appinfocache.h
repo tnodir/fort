@@ -26,13 +26,14 @@ public:
 
     bool appFileExists(const QString &appPath);
 
-    AppInfo appInfo(const QString &appPath);
+    // With the signature: the file is looked up also when its signature isn't verified yet
+    AppInfo appInfo(const QString &appPath, bool withSign = false);
 
 signals:
     void cacheChanged();
 
 private slots:
-    void handleFinishedInfoLookup(const QString &appPath, const AppInfo &info);
+    void handleFinishedInfoLookup(const QString &appPath, const AppInfo &info, bool withSign);
     void handleFinishedIconLookup(const QString &appPath, const QImage &image);
 
 private:

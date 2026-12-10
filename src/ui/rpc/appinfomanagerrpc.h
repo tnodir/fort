@@ -18,7 +18,7 @@ public:
     static void setupServerSignals(RpcManager *rpcManager);
 
 public slots:
-    void lookupAppInfo(const QString &appPath) override;
+    void lookupAppInfo(const QString &appPath, bool withSign) override;
 };
 
 #endif // APPINFOMANAGERRPC_H

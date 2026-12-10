@@ -367,6 +367,36 @@ qint64 ConfAppManager::appIdByPath(const QString &appOriginPath, QString &normPa
             .toLongLong();
 }
 
+QHash<QString, bool> ConfAppManager::checkFileAppPaths()
+{
+    QHash<QString, bool> appPaths;
+
+    SqliteStmt stmt;
+    if (!DbQuery(sqliteDb()).sql(ConfAppSql::sqlSelectCheckFileAppPaths).prepare(stmt))
+        return appPaths;
+
+    while (stmt.step() == SqliteStmt::StepRow) {
+        appPaths.insert(stmt.columnText(0), stmt.columnBool(1));
+    }
+
+    return appPaths;
+}
+
+AppFileSnapshot ConfAppManager::appFileSnapshot(qint64 appId, const QString &normPath)
+{
+    AppFileSnapshot snapshot;
+
+    SqliteStmt stmt;
+    if (DbQuery(sqliteDb())
+                    .sql(ConfAppSql::sqlSelectAppFile)
+                    .vars({ appId, normPath })
+                    .prepareRow(stmt)) {
+        fillAppFileSnapshot(snapshot, stmt, 0);
+    }
+
+    return snapshot;
+}
+
 bool ConfAppManager::addOrUpdateAppPath(const QString &appOriginPath, App::Action action)
 {
     App app;
@@ -956,6 +986,7 @@ bool ConfAppManager::updateDriverUpdateApp(const App &app, bool remove)
     ConfBuffer confBuf;
     confBuf.setDefaultProxyId(Fort::conf().defaultProxyId());
     confBuf.setProxies(Fort::confProxyManager()->proxyMasks());
+    confBuf.setFileChangeAskMode(IniOptions::FileChangeAskMode(ini().fileChangeAskMode()));
 
     const bool ok = Fort::confManager()->writeConfBuffer(
             confBuf, [&] { return confBuf.writeAppEntry(app); });

@@ -5,6 +5,10 @@
 #include <QDateTime>
 #include <QObject>
 
+#include <conf/publisher.h>
+
+struct AppFileSnapshot;
+
 // The identity of a file's content: its USN changes on every write and can't be set back
 struct AppFileKey
 {
@@ -39,11 +43,23 @@ public:
 
     QString filePath(const QString &appPath) const;
     bool checkFileModified(const QString &appPath);
-    bool checkFileChanged(const QString &appPath);
+    bool checkFileChanged(const QString &appPath, bool trustModTime = true);
+    // Not verified yet; the unchanged file's result may change, when it isn't a valid signature
+    bool isSignOutdated() const;
 
     bool isValid() const { return iconId != 0; }
 
+    // Else only the version info and the file key are read
+    bool isSignChecked() const { return signStatus != SignNone; }
     bool isSignValid() const { return signStatus == SignValid; }
+
+    // Else it's not checked yet, locked, deleted or the Service has no access to it
+    bool isFileRead() const
+    {
+        return isSignChecked() && (fileKey.fileId != 0 || !fileHash.isEmpty());
+    }
+
+    AppFileSnapshot fileSnapshot() const;
 
     static QString signStatusText(SignStatus signStatus);
 

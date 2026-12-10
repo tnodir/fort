@@ -177,6 +177,12 @@ void readHandleFileKey(HANDLE hFile, AppFileKey &key)
     key.fileId = (quint64(info.nFileIndexHigh) << 32) | info.nFileIndexLow;
 }
 
+// A file without USN may be written with its key unchanged
+bool isKeyHashKept(const AppFileKey &key, const AppFileKey &oldKey)
+{
+    return key.hasUsn() && key.isSameContent(oldKey);
+}
+
 HANDLE openFile(const QString &filePath, DWORD access, DWORD flags = 0)
 {
     return CreateFileW((LPCWSTR) filePath.utf16(), access,
@@ -356,10 +362,14 @@ public:
     {
     }
 
-    void verify();
+    void verify(bool isHashKept);
 
 private:
+    bool calcFileHash();
+
     AppInfo::SignStatus verifyEmbedded();
+    AppInfo::SignStatus verifyCatalogs(bool isHashKept);
+    AppInfo::SignStatus verifySha1Catalog();
     AppInfo::SignStatus verifyCatalog(const CatAdmin &catAdmin, const QByteArray &hash);
     AppInfo::SignStatus verifyCatalogFile(
             const CatAdmin &catAdmin, const QByteArray &hash, HCATINFO hCatInfo);
@@ -375,30 +385,30 @@ private:
     CatAdmin m_catAdmin;
 };
 
-void FileSignVerifier::verify()
+void FileSignVerifier::verify(bool isHashKept)
 {
-    m_appInfo.fileHash = m_catAdmin.calcFileHash(m_hFile);
-
-    const bool isMalformed = m_appInfo.fileHash.isEmpty() && isBadExeFormat(GetLastError());
+    const bool isDigest = isHashKept || calcFileHash();
 
     m_appInfo.signStatus = verifyEmbedded();
 
-    // An executable without the Authenticode digest, e.g. with data after its signature: it's
-    // identified by its whole content, the catalogs don't list it
-    if (isMalformed) {
-        m_appInfo.fileHash = calcContentHash(m_hFile);
-        return;
+    // The catalogs don't list a file without the digest
+    if (isDigest && m_appInfo.signStatus == AppInfo::SignUnsigned) {
+        m_appInfo.signStatus = verifyCatalogs(isHashKept);
     }
+}
 
-    if (m_appInfo.signStatus == AppInfo::SignUnsigned) {
-        m_appInfo.signStatus = verifyCatalog(m_catAdmin, m_appInfo.fileHash);
-    }
+// False - an executable without the Authenticode digest, e.g. with data after its signature: it's
+// identified by its whole content
+bool FileSignVerifier::calcFileHash()
+{
+    m_appInfo.fileHash = m_catAdmin.calcFileHash(m_hFile);
 
-    if (m_appInfo.signStatus == AppInfo::SignUnsigned && hasSha1Catalogs()) {
-        const CatAdmin sha1CatAdmin(/*isApi2=*/false);
+    if (!m_appInfo.fileHash.isEmpty() || !isBadExeFormat(GetLastError()))
+        return true;
 
-        m_appInfo.signStatus = verifyCatalog(sha1CatAdmin, sha1CatAdmin.calcFileHash(m_hFile));
-    }
+    m_appInfo.fileHash = calcContentHash(m_hFile);
+
+    return false;
 }
 
 AppInfo::SignStatus FileSignVerifier::verifyEmbedded()
@@ -413,6 +423,31 @@ AppInfo::SignStatus FileSignVerifier::verifyEmbedded()
     data.pFile = &fileInfo;
 
     return signStatusByResult(verifyTrust(data));
+}
+
+AppInfo::SignStatus FileSignVerifier::verifyCatalogs(bool isHashKept)
+{
+    const auto signStatus = verifyCatalog(m_catAdmin, m_appInfo.fileHash);
+
+    if (signStatus == AppInfo::SignUnsigned) {
+        return hasSha1Catalogs() ? verifySha1Catalog() : signStatus;
+    }
+
+    // The kept hash may be of the whole content of a file without the digest
+    return (isHashKept && !calcFileHash()) ? AppInfo::SignUnsigned : signStatus;
+}
+
+AppInfo::SignStatus FileSignVerifier::verifySha1Catalog()
+{
+    const CatAdmin sha1CatAdmin(/*isApi2=*/false);
+
+    const QByteArray hash = sha1CatAdmin.calcFileHash(m_hFile);
+
+    // A file without the digest, its hash is kept
+    if (hash.isEmpty() && isBadExeFormat(GetLastError()))
+        return AppInfo::SignUnsigned;
+
+    return verifyCatalog(sha1CatAdmin, hash);
 }
 
 // The file may be listed by several catalogs: the first valid one's signature, else the first one's
@@ -519,10 +554,14 @@ bool getSignInfo(const QString &filePath, AppInfo &appInfo)
         return false;
     }
 
+    const AppFileKey oldKey = appInfo.fileKey;
+
     // Before the verification: a later write changes the USN, the result isn't reused then
     readHandleFileKey(hFile, appInfo.fileKey);
 
-    FileSignVerifier(filePath, hFile, appInfo).verify();
+    const bool isHashKept = isKeyHashKept(appInfo.fileKey, oldKey) && !appInfo.fileHash.isEmpty();
+
+    FileSignVerifier(filePath, hFile, appInfo).verify(isHashKept);
 
     appInfo.signCheckTime = DateUtil::now();
 

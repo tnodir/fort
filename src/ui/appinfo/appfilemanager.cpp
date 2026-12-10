@@ -1,0 +1,505 @@
+#include "appfilemanager.h"
+
+#include <QLoggingCategory>
+
+#include <conf/app.h>
+#include <conf/confappmanager.h>
+#include <conf/confmanager.h>
+#include <conf/confpublishermanager.h>
+#include <conf/inioptions.h>
+#include <driver/drivercommon.h>
+#include <driver/drivermanager.h>
+#include <fortglobal.h>
+#include <log/logentryprocexit.h>
+#include <log/logentryprocsign.h>
+#include <log/logentryprocstart.h>
+#include <util/conf/confbuffer.h>
+#include <util/fileutil.h>
+
+#include "appinfomanager.h"
+
+using namespace Fort;
+
+namespace {
+
+const QLoggingCategory LC("appInfo.appFile");
+
+// The connections wait for the file's check, then go on as by an unverified file till it ends.
+// A big file is hashed for seconds, one worker checks the files in turn: the limit is of a hung one
+inline constexpr int FILE_CHECK_TIMEOUT_MSECS = 60000;
+
+// The file can't be identified: its Program doesn't match it, if the Program checks it
+inline constexpr FORT_APP_FILE unverifiedFile = { .unverified = 1 };
+
+bool isSameAnswer(FORT_APP_FILE a, FORT_APP_FILE b)
+{
+    return a.changed == b.changed && a.unverified == b.unverified
+            && a.publisher_id == b.publisher_id;
+}
+
+// The Program as the driver checks the process's file: the inherited name's snapshot isn't its file
+App procCheckedApp(App app, bool inherited)
+{
+    if (inherited) {
+        app.checkFileChanges = false;
+    }
+
+    return app;
+}
+
+// Without the process's file ID, the path's current file is taken. The process's image file can't
+// be written while it runs: a later USN is of its metadata, an earlier one is of the info read
+// before the process's file (a deduped lookup).
+bool isFileKeyMatched(const AppFileKey &procKey, const AppFileKey &fileKey)
+{
+    if (procKey.fileId == 0)
+        return true;
+
+    if (!procKey.isSameFile(fileKey))
+        return false;
+
+    return !fileKey.hasUsn() || procKey.usn <= fileKey.usn;
+}
+
+// After a failed signature's check the signer isn't known, while it decides: the unknown path's
+// file may be of a trusted publisher, the Program's changed one may be the same publisher's update
+bool isFileSignerMissed(const AppFileSnapshot &file, const App &app, bool changed)
+{
+    if (file.signStatus != AppInfo::SignError)
+        return false;
+
+    return changed || !(app.isValid() && app.publisherId == 0);
+}
+
+IniOptions::FileChangeAskMode iniFileChangeAskMode()
+{
+    return IniOptions::FileChangeAskMode(ini().fileChangeAskMode());
+}
+
+}
+
+AppFileManager::AppFileManager(QObject *parent) :
+    QObject(parent), m_checkTimeoutMsecs(FILE_CHECK_TIMEOUT_MSECS), m_sendTimer(/*interval=*/0)
+{
+    m_clock.start();
+
+    m_timeoutTimer.setSingleShot(true);
+
+    connect(&m_recheckTimer, &QTimer::timeout, this, &AppFileManager::recheckProcs);
+    connect(&m_sendTimer, &QTimer::timeout, this, &AppFileManager::sendAnswers);
+    connect(&m_timeoutTimer, &QTimer::timeout, this, &AppFileManager::checkTimeouts);
+}
+
+// The Program the driver found by its id (0 - none), with its snapshot of the path's file, as the
+// driver checks the file
+App AppFileManager::checkedApp(quint32 appId, const QString &path, bool inherited) const
+{
+    return procCheckedApp(pathApp(foundApp(appId), path), inherited);
+}
+
+// The answer to the driver for the path's file and the Program the driver found for it.
+// Without a snapshot the file is taken as the first one.
+FORT_APP_FILE AppFileManager::fileAnswer(
+        const AppFileSnapshot &file, const QString &path, const App &app) const
+{
+    const bool changed = app.hasSnapshotCheck(m_fileChangeAskMode) && !app.fileSnapshot.isEmpty()
+            && file.isChanged(app.fileSnapshot, m_fileChangeAskMode);
+
+    if (isFileSignerMissed(file, app, changed))
+        return unverifiedFile;
+
+    // Another root's certificate of the publisher's signer isn't the publisher's
+    const Publisher publisher = confPublisherManager()->publisherBySigner(file.signer);
+    const quint16 publisherId = publisher.hasRoot(file.signerRoot) ? publisher.publisherId : 0;
+
+    return { .changed = changed, .publisher_id = publisherId };
+}
+
+// The answer for the path's file which can't be read. A mask without a publisher takes it as the
+// first one, while there is no snapshot to compare it with.
+FORT_APP_FILE AppFileManager::unreadFileAnswer(const App &app)
+{
+    if (!app.isWildcard || app.publisherId != 0)
+        return unverifiedFile;
+
+    return app.fileSnapshot.isEmpty() ? FORT_APP_FILE {} : unverifiedFile;
+}
+
+App AppFileManager::foundApp(quint32 appId) const
+{
+    return (appId != 0) ? confAppManager()->appById(appId) : App();
+}
+
+// A mask's files have their own snapshots
+App AppFileManager::pathApp(App app, const QString &path) const
+{
+    if (app.isWildcard && app.isValid()) {
+        app.fileSnapshot =
+                confAppManager()->appFileSnapshot(app.appId, FileUtil::normalizePath(path));
+    }
+
+    return app;
+}
+
+// The Program the driver found for the process, as it checks the process's file
+App AppFileManager::procApp(const AppFileProc &proc) const
+{
+    return checkedApp(proc.appId, proc.path, proc.inherited);
+}
+
+void AppFileManager::setUp()
+{
+    auto confManager = Fort::dependency<ConfManager>();
+    auto confAppManager = Fort::dependency<ConfAppManager>();
+    auto confPublisherManager = Fort::dependency<ConfPublisherManager>();
+    auto appInfoManager = Fort::dependency<AppInfoManager>();
+
+    connect(appInfoManager, &AppInfoManager::lookupInfoUrgentFinished, this,
+            &AppFileManager::handleFinishedInfoLookup);
+
+    connect(confAppManager, &ConfAppManager::appsChanged, this, &AppFileManager::handleConfChanged);
+    connect(confAppManager, &ConfAppManager::appsDriverUpdated, this,
+            &AppFileManager::handleConfChanged);
+    connect(confPublisherManager, &ConfPublisherManager::publishersChanged, this,
+            &AppFileManager::handleConfChanged);
+    connect(confManager, &ConfManager::imported, this, &AppFileManager::handleConfChanged);
+
+    m_fileChangeAskMode = iniFileChangeAskMode();
+
+    connect(confManager, &ConfManager::iniChanged, this, &AppFileManager::setupByConfIni);
+}
+
+void AppFileManager::tearDown()
+{
+    confManager()->disconnect(this);
+    appInfoManager()->disconnect(this);
+    confAppManager()->disconnect(this);
+    confPublisherManager()->disconnect(this);
+}
+
+void AppFileManager::logProcStart(const LogEntryProcStart &entry)
+{
+    const auto &appPaths = checkFileAppPaths();
+    if (appPaths.isEmpty())
+        return;
+
+    const QString path = entry.path();
+
+    // Check the file before its first connection
+    if (appPaths.contains(FileUtil::normalizePath(path))) {
+        lookupFile(path);
+    }
+}
+
+void AppFileManager::logProcSign(const LogEntryProcSign &entry)
+{
+    const quint32 pid = entry.pid();
+
+    removeProc(pid);
+
+    AppFileProc &proc = m_procs[pid];
+    proc.inherited = entry.inherited();
+    proc.appId = entry.appId();
+    proc.createTime = entry.createTime();
+    proc.fileKey = {
+        .volumeSerial = entry.volumeSerial(),
+        .usn = entry.usn(),
+        .fileId = entry.fileId(),
+    };
+    proc.path = entry.path();
+
+    m_pathPids.insert(proc.path, pid);
+
+    // The file open for writing may change after its check
+    if (entry.writable()) {
+        setProcUnverified(pid, proc);
+        return;
+    }
+
+    startWaiting(proc);
+}
+
+void AppFileManager::logProcExit(const LogEntryProcExit &entry)
+{
+    removeProc(entry.pid());
+}
+
+void AppFileManager::handleFinishedInfoLookup(const QString &appPath, const AppInfo &appInfo)
+{
+    m_lookupPaths.remove(appPath);
+
+    const auto pids = m_pathPids.values(appPath);
+
+    for (const quint32 pid : pids) {
+        AppFileProc &proc = m_procs[pid];
+
+        if (proc.state == AppFileProc::StateWaiting) {
+            checkProcFile(pid, proc, appInfo);
+        }
+    }
+}
+
+void AppFileManager::handleConfChanged()
+{
+    m_checkFileAppPathsLoaded = false;
+
+    m_recheckTimer.startTrigger();
+}
+
+void AppFileManager::setupByConfIni()
+{
+    const auto askMode = iniFileChangeAskMode();
+    if (m_fileChangeAskMode == askMode)
+        return;
+
+    m_fileChangeAskMode = askMode;
+    m_checkFileAppPathsLoaded = false;
+
+    // The Programs' snapshot checks are off by the "Never" mode
+    confAppManager()->updateDriverConf();
+
+    m_recheckTimer.startTrigger();
+}
+
+void AppFileManager::checkTimeouts()
+{
+    const qint64 now = m_clock.elapsed();
+    qint64 nextDeadline = 0;
+
+    for (auto it = m_procs.begin(); it != m_procs.end(); ++it) {
+        AppFileProc &proc = it.value();
+        if (!proc.isWaitingAnswer())
+            continue;
+
+        if (proc.deadline <= now) {
+            qCDebug(LC) << "File check timeout:" << it.key() << proc.path;
+
+            // The driver's connections stop waiting; the later answer alerts
+            setProcAnswer(it.key(), proc, unverifiedFile);
+        } else if (nextDeadline == 0 || proc.deadline < nextDeadline) {
+            nextDeadline = proc.deadline;
+        }
+    }
+
+    if (nextDeadline != 0) {
+        m_timeoutTimer.start(nextDeadline - now);
+    }
+}
+
+void AppFileManager::recheckProcs()
+{
+    QHash<quint32, App> apps; // by the processes' Programs
+
+    for (auto it = m_procs.begin(); it != m_procs.end(); ++it) {
+        AppFileProc &proc = it.value();
+        if (proc.state != AppFileProc::StateChecked)
+            continue;
+
+        auto appIt = apps.find(proc.appId);
+        if (appIt == apps.end()) {
+            appIt = apps.insert(proc.appId, foundApp(proc.appId));
+        }
+
+        App app = procCheckedApp(pathApp(appIt.value(), proc.path), proc.inherited);
+
+        checkProc(it.key(), proc, app);
+    }
+}
+
+void AppFileManager::sendAnswers()
+{
+    QVector<FORT_PROC_PUBLISHER> procs;
+    procs.reserve(m_sendPids.size());
+
+    for (const quint32 pid : std::as_const(m_sendPids)) {
+        const auto it = m_procs.constFind(pid);
+        if (it == m_procs.constEnd())
+            continue;
+
+        procs.append({
+                .app_file = it->answer,
+                .process_id = pid,
+                .app_id = it->appId,
+                .create_time = it->createTime,
+        });
+    }
+
+    m_sendPids.clear();
+
+    if (procs.isEmpty())
+        return;
+
+    ConfBuffer confBuf;
+    confBuf.writeProcPublishers(procs);
+
+    auto driverManager = Fort::driverManager();
+
+    if (!driverManager->writePending(confBuf.buffer(), DriverCommon::ioctlSetProcPublisher())) {
+        qCWarning(LC) << "Update driver error:" << driverManager->errorMessage();
+
+        unsendAnswers(procs);
+    }
+}
+
+// The answers are sent again with the next ones
+void AppFileManager::unsendAnswers(const QVector<FORT_PROC_PUBLISHER> &procs)
+{
+    for (const FORT_PROC_PUBLISHER &procPub : procs) {
+        const auto it = m_procs.find(procPub.process_id);
+        if (it == m_procs.end())
+            continue;
+
+        it->answered = false;
+
+        m_sendPids.insert(procPub.process_id);
+    }
+}
+
+void AppFileManager::removeProc(quint32 pid)
+{
+    const auto it = m_procs.constFind(pid);
+    if (it == m_procs.constEnd())
+        return;
+
+    m_pathPids.remove(it->path, pid);
+    m_procs.erase(it);
+
+    m_sendPids.remove(pid);
+}
+
+void AppFileManager::lookupFile(const QString &path)
+{
+    if (m_lookupPaths.contains(path))
+        return;
+
+    m_lookupPaths.insert(path);
+
+    appInfoManager()->lookupAppInfoUrgent(path);
+}
+
+void AppFileManager::startWaiting(AppFileProc &proc)
+{
+    proc.deadline = m_clock.elapsed() + m_checkTimeoutMsecs;
+
+    if (!m_timeoutTimer.isActive()) {
+        m_timeoutTimer.start(m_checkTimeoutMsecs);
+    }
+
+    lookupFile(proc.path);
+}
+
+void AppFileManager::checkProcFile(quint32 pid, AppFileProc &proc, const AppInfo &appInfo)
+{
+    const bool fileRead = appInfo.isFileRead();
+    const bool fileMatched = fileRead && isFileKeyMatched(proc.fileKey, appInfo.fileKey);
+
+    // The info may be of the path's former file: look up its current one
+    if (!fileMatched && !proc.lookedUpAgain) {
+        proc.lookedUpAgain = true;
+        lookupFile(proc.path);
+        return;
+    }
+
+    // The path's file isn't the process's one
+    if (fileRead && !fileMatched) {
+        setProcUnverified(pid, proc);
+        return;
+    }
+
+    takeProcFile(pid, proc, appInfo);
+}
+
+void AppFileManager::takeProcFile(quint32 pid, AppFileProc &proc, const AppInfo &appInfo)
+{
+    proc.unread = !appInfo.isFileRead();
+    proc.file = appInfo.fileSnapshot();
+
+    App app = procApp(proc);
+
+    checkProc(pid, proc, app);
+}
+
+// The file without a hash, checked while there was no snapshot of the path, isn't compared with a
+// later one
+void AppFileManager::skipLaterSnapshot(App &app, AppFileProc &proc)
+{
+    if (!proc.file.hash.isEmpty())
+        return;
+
+    if (app.fileSnapshot.isEmpty()) {
+        proc.unhashedTaken = true;
+    } else if (proc.unhashedTaken) {
+        app.fileSnapshot = {};
+    }
+}
+
+void AppFileManager::checkProc(quint32 pid, AppFileProc &proc, App &app)
+{
+    skipLaterSnapshot(app, proc);
+
+    const FORT_APP_FILE answer =
+            proc.unread ? unreadFileAnswer(app) : fileAnswer(proc.file, proc.path, app);
+
+    alertProcApp(proc, app, answer);
+
+    proc.state = AppFileProc::StateChecked;
+
+    setProcAnswer(pid, proc, answer);
+}
+
+// The answer doesn't confirm the path's Program, as the driver decides by its conf
+bool AppFileManager::isAppMismatched(const App &app, FORT_APP_FILE answer) const
+{
+    FORT_APP_DATA appData = {};
+    appData.flags.found = app.isValid();
+    appData.flags.check_file = app.hasSnapshotCheck(m_fileChangeAskMode);
+    appData.publisher_id = app.publisherId;
+
+    return DriverCommon::confAppFileMismatch(appData, answer);
+}
+
+// The process's mismatch is alerted once, till its file confirms the Program
+void AppFileManager::alertProcApp(AppFileProc &proc, const App &app, FORT_APP_FILE answer)
+{
+    const bool mismatched = isAppMismatched(app, answer);
+
+    if (mismatched && !proc.alerted) {
+        confAppManager()->addAlertedApp(app.appId);
+    }
+
+    proc.alerted = mismatched;
+}
+
+void AppFileManager::setProcUnverified(quint32 pid, AppFileProc &proc)
+{
+    proc.state = AppFileProc::StateUnverified;
+
+    alertProcApp(proc, procApp(proc), unverifiedFile);
+
+    setProcAnswer(pid, proc, unverifiedFile);
+}
+
+void AppFileManager::setProcAnswer(quint32 pid, AppFileProc &proc, FORT_APP_FILE answer)
+{
+    if (proc.answered && isSameAnswer(proc.answer, answer))
+        return;
+
+    proc.answered = true;
+    proc.answer = answer;
+
+    m_sendPids.insert(pid);
+    m_sendTimer.startTrigger();
+}
+
+// The exact paths of the Programs checking their files' changes: none in the "never" mode
+const QHash<QString, bool> &AppFileManager::checkFileAppPaths()
+{
+    if (!m_checkFileAppPathsLoaded) {
+        m_checkFileAppPathsLoaded = true;
+        m_checkFileAppPaths = (m_fileChangeAskMode != IniOptions::FileChangeAskNever)
+                ? confAppManager()->checkFileAppPaths()
+                : QHash<QString, bool>();
+    }
+
+    return m_checkFileAppPaths;
+}

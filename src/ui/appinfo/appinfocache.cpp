@@ -11,6 +11,29 @@
 
 using namespace Fort;
 
+namespace {
+
+bool hasSignature(const QString &appPath, const AppInfo &appInfo)
+{
+    return appInfo.fileExists && !FileUtil::isSystemApp(appPath);
+}
+
+// Not looked up endlessly: the read file's info gets a status by its lookup with the signature
+bool isSignMissed(const QString &appPath, const AppInfo &appInfo)
+{
+    return appInfo.isValid() && !appInfo.isSignChecked() && hasSignature(appPath, appInfo);
+}
+
+bool isLookupRequired(const QString &appPath, AppInfo &appInfo, bool withSign)
+{
+    if (appInfo.isValid() && appInfo.checkFileModified(appPath))
+        return true;
+
+    return withSign && isSignMissed(appPath, appInfo);
+}
+
+}
+
 AppInfoCache::AppInfoCache(QObject *parent) : QObject(parent), m_cache(1000)
 {
     connect(&m_triggerTimer, &QTimer::timeout, this, &AppInfoCache::cacheChanged);
@@ -80,7 +103,7 @@ bool AppInfoCache::appFileExists(const QString &appPath)
     return info.fileExists;
 }
 
-AppInfo AppInfoCache::appInfo(const QString &appPath)
+AppInfo AppInfoCache::appInfo(const QString &appPath, bool withSign)
 {
     if (appPath.isEmpty())
         return {};
@@ -91,17 +114,18 @@ AppInfo AppInfoCache::appInfo(const QString &appPath)
     appInfoCached(appPath, appInfo, lookupRequired);
 
     if (!lookupRequired) {
-        lookupRequired = appInfo.isValid() && appInfo.checkFileModified(appPath);
+        lookupRequired = isLookupRequired(appPath, appInfo, withSign);
     }
 
     if (lookupRequired && appInfo.fileExists) {
-        appInfoManager()->lookupAppInfo(appPath);
+        appInfoManager()->lookupAppInfo(appPath, withSign);
     }
 
     return appInfo;
 }
 
-void AppInfoCache::handleFinishedInfoLookup(const QString &appPath, const AppInfo &info)
+void AppInfoCache::handleFinishedInfoLookup(
+        const QString &appPath, const AppInfo &info, bool /*withSign*/)
 {
     AppInfo *appInfo = m_cache.object(appPath);
     if (!appInfo)

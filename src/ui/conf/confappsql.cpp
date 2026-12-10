@@ -68,6 +68,14 @@ const char *const ConfAppSql::sqlSelectEndedApps =
 
 const char *const ConfAppSql::sqlSelectAppIdByPath = "SELECT app_id FROM app WHERE path = ?1;";
 
+const char *const ConfAppSql::sqlSelectCheckFileAppPaths =
+        "SELECT t.path, (f.app_id IS NOT NULL) FROM app t"
+        "    LEFT JOIN app_file f ON f.app_id = t.app_id AND f.path = t.path"
+        "  WHERE t.is_wildcard = 0 AND t.check_file_changes = 1;";
+
+const char *const ConfAppSql::sqlSelectAppFile =
+        "SELECT " APP_FILE_FIELDS "  FROM app_file WHERE app_id = ?1 AND path = ?2;";
+
 const char *const ConfAppSql::sqlSelectAppFilePaths =
         "SELECT path FROM app_file WHERE app_id = ?1;";
 

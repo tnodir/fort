@@ -13,9 +13,9 @@ AppInfoManagerRpc::AppInfoManagerRpc(const QString &filePath, bool noCache, QObj
 {
 }
 
-void AppInfoManagerRpc::lookupAppInfo(const QString &appPath)
+void AppInfoManagerRpc::lookupAppInfo(const QString &appPath, bool withSign)
 {
-    rpcManager()->invokeOnServer(Control::Rpc_AppInfoManager_lookupAppInfo, { appPath });
+    rpcManager()->invokeOnServer(Control::Rpc_AppInfoManager_lookupAppInfo, { appPath, withSign });
 }
 
 bool AppInfoManagerRpc::processServerCommand(
@@ -25,11 +25,12 @@ bool AppInfoManagerRpc::processServerCommand(
 
     switch (p.command) {
     case Control::Rpc_AppInfoManager_lookupAppInfo: {
-        appInfoManager->lookupAppInfo(p.args.value(0).toString());
+        appInfoManager->lookupAppInfo(p.args.value(0).toString(), p.args.value(1).toBool());
         return true;
     }
     case Control::Rpc_AppInfoManager_checkLookupInfoFinished: {
-        appInfoManager->checkLookupInfoFinished(p.args.value(0).toString());
+        appInfoManager->checkLookupInfoFinished(
+                p.args.value(0).toString(), p.args.value(1).toBool());
         return true;
     }
     default:
@@ -42,8 +43,8 @@ void AppInfoManagerRpc::setupServerSignals(RpcManager *rpcManager)
     auto appInfoManager = Fort::appInfoManager();
 
     connect(appInfoManager, &AppInfoManager::lookupInfoFinished, rpcManager,
-            [=](const QString &appPath, const AppInfo & /*appInfo*/) {
+            [=](const QString &appPath, const AppInfo & /*appInfo*/, bool withSign) {
                 rpcManager->invokeOnClients(
-                        Control::Rpc_AppInfoManager_checkLookupInfoFinished, { appPath });
+                        Control::Rpc_AppInfoManager_checkLookupInfoFinished, { appPath, withSign });
             });
 }

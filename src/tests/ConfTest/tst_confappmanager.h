@@ -42,11 +42,14 @@ TEST_F(ConfAppManagerTest, addAlertedApp)
     IocContainer ioc;
     ioc.pinToThread();
 
+    QTemporaryDir tempDir;
+    IniFileSettings settings(tempDir.filePath("test.ini"));
     ConfManager confManager(":memory:");
     ConfAppManager confAppManager;
     ConfProxyManager confProxyManager;
     NiceMock<MockDriverManager> driverManager;
 
+    ioc.set<FortSettings>(settings);
     ioc.set<ConfManager>(confManager);
     ioc.set<ConfAppManager>(confAppManager);
     ioc.set<ConfProxyManager>(confProxyManager);
@@ -122,11 +125,14 @@ TEST_F(ConfAppManagerTest, saveAppFileCheck)
     IocContainer ioc;
     ioc.pinToThread();
 
+    QTemporaryDir tempDir;
+    IniFileSettings settings(tempDir.filePath("test.ini"));
     ConfManager confManager(":memory:");
     ConfAppManager confAppManager;
     ConfProxyManager confProxyManager;
     DriverManager driverManager(nullptr, /*useDevice=*/false);
 
+    ioc.set<FortSettings>(settings);
     ioc.set<ConfManager>(confManager);
     ioc.set<ConfAppManager>(confAppManager);
     ioc.set<ConfProxyManager>(confProxyManager);
@@ -144,6 +150,7 @@ TEST_F(ConfAppManagerTest, saveAppFileCheck)
         .version = "1.2.3",
         .prevVersion = "1.2.2",
         .signer = "CN=Test, O=Test Inc, C=US",
+        .signerRoot = "0123456789ABCDEF0123456789ABCDEF01234567",
         .subject = "CN=Test, O=Test Inc, L=City, C=US",
         .hash = QByteArray(32, 'h'),
     };

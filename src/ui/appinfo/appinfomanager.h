@@ -2,7 +2,10 @@
 #define APPINFOMANAGER_H
 
 #include <QMutex>
+#include <QScopedPointer>
+#include <QSet>
 #include <QVector>
+#include <QWaitCondition>
 
 #include <sqlite/sqliteutilbase.h>
 
@@ -20,16 +23,21 @@ class AppInfoManager : public WorkerManager, public IocService, public SqliteUti
 public:
     explicit AppInfoManager(
             const QString &filePath, QObject *parent = nullptr, quint32 openFlags = 0);
+    ~AppInfoManager() override;
     CLASS_DELETE_COPY_MOVE(AppInfoManager)
 
     SqliteDb *sqliteDb() const { return m_sqliteDb.data(); }
 
     void setUp() override;
 
-    // From the DB, or from the file when it's changed; the file's info is saved to the DB
-    void loadAppInfo(const QString &appPath, AppInfo &appInfo);
+    // From the DB, or from the file when it's changed; the file's info is saved to the DB.
+    // With the signature: it's verified, when it isn't yet or is outdated; the file is hashed.
+    // Without trustCache: a file without USN is read again.
+    // Returns true, when the info isn't the DB's one
+    bool loadAppInfo(
+            const QString &appPath, AppInfo &appInfo, bool withSign, bool trustCache = true);
 
-    bool loadInfoFromFs(const QString &appPath, AppInfo &appInfo, bool withSign = true);
+    bool loadInfoFromFs(const QString &appPath, AppInfo &appInfo, bool withSign);
 
     bool loadInfoFromDb(const QString &appPath, AppInfo &appInfo);
     QImage loadIconFromDb(qint64 iconId);
@@ -39,20 +47,30 @@ public:
     void optimizeDb();
 
 signals:
-    void lookupInfoFinished(const QString &appPath, const AppInfo &appInfo);
+    void lookupInfoFinished(const QString &appPath, const AppInfo &appInfo, bool withSign);
+    void lookupInfoUrgentFinished(const QString &appPath, const AppInfo &appInfo);
     void lookupIconFinished(const QString &appPath, const QImage &image);
 
 public slots:
-    virtual void lookupAppInfo(const QString &appPath);
+    // Without the signature the file isn't hashed
+    virtual void lookupAppInfo(const QString &appPath, bool withSign);
+    virtual void lookupAppInfoUrgent(const QString &appPath); // with the signature
     void lookupAppIcon(const QString &appPath, qint64 iconId);
 
-    void checkLookupInfoFinished(const QString &appPath);
+    void checkLookupInfoFinished(const QString &appPath, bool withSign);
 
 protected:
     WorkerObject *createWorker() override;
 
 private:
     QImage loadIconFromFs(const QString &appPath, const AppInfo &appInfo);
+
+    void lockPath(const QString &appPath);
+    void unlockPath(const QString &appPath);
+
+    bool loadPathInfo(const QString &appPath, AppInfo &appInfo, bool withSign, bool trustCache);
+    bool loadPathInfoFromDb(const QString &appPath, AppInfo &appInfo, bool trustCache);
+    bool updateSignInfo(const QString &appPath, AppInfo &appInfo);
 
     bool setupDb();
 
@@ -62,6 +80,7 @@ private:
     void saveAppIcon(const QImage &appIcon, QVariant &iconId, bool &ok);
     void saveAppInfo(
             const QString &appPath, const AppInfo &appInfo, const QVariant &iconId, bool &ok);
+    void saveSignInfo(const QString &appPath, const AppInfo &appInfo);
 
     void emitAppsPurge();
     void purgeApps();
@@ -81,6 +100,10 @@ private:
 
     SqliteDbPtr m_sqliteDb;
     QMutex m_mutex;
+    QWaitCondition m_pathUnlocked;
+    QSet<QString> m_lockedPaths; // loaded by the workers
+
+    QScopedPointer<WorkerManager> m_urgentManager; // of the urgent lookups
 };
 
 #endif // APPINFOMANAGER_H

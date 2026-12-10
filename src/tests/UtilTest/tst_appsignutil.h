@@ -10,6 +10,7 @@
 
 #include <appinfo/appinfo.h>
 #include <appinfo/appsignutil.h>
+#include <conf/app.h>
 
 class AppSignUtilTest : public Test
 {
@@ -108,6 +109,41 @@ TEST_F(AppSignUtilTest, unsignedModifiedCopy)
     ASSERT_EQ(appInfo.fileHash.size(), 32);
 }
 
+// The unchanged file isn't hashed again
+TEST_F(AppSignUtilTest, keptHash)
+{
+    QTemporaryDir tempDir;
+    ASSERT_TRUE(tempDir.isValid());
+
+    const QString filePath = tempDir.filePath("cmd.exe");
+    ASSERT_TRUE(QFile::copy("C:/Windows/System32/cmd.exe", filePath));
+
+    const auto appendFile = [&] {
+        QFile file(filePath);
+        return file.open(QIODevice::Append) && file.write("1") == 1;
+    };
+
+    ASSERT_TRUE(appendFile());
+
+    AppInfo appInfo;
+    ASSERT_TRUE(AppSignUtil::getSignInfo(filePath, appInfo));
+    ASSERT_TRUE(appInfo.fileKey.hasUsn());
+
+    const QByteArray keptHash(32, 'a');
+    appInfo.fileHash = keptHash;
+
+    ASSERT_TRUE(AppSignUtil::getSignInfo(filePath, appInfo));
+    ASSERT_EQ(appInfo.fileHash, keptHash);
+    ASSERT_EQ(int(appInfo.signStatus), int(AppInfo::SignUnsigned));
+
+    // Changed
+    ASSERT_TRUE(appendFile());
+
+    ASSERT_TRUE(AppSignUtil::getSignInfo(filePath, appInfo));
+    ASSERT_NE(appInfo.fileHash, keptHash);
+    ASSERT_EQ(appInfo.fileHash.size(), 32);
+}
+
 // The catalogs can't be searched without the file's hash
 TEST_F(AppSignUtilTest, notHashedFile)
 {
@@ -152,6 +188,22 @@ TEST_F(AppSignUtilTest, dataAfterSignature)
                     signaturePlacedExe(exeData, "12345678"), QCryptographicHash::Sha256));
     ASSERT_FALSE(appInfo.isSignValid());
     ASSERT_TRUE(appInfo.signer.isEmpty());
+
+    // Its hash is kept
+    AppInfo keptInfo = appInfo;
+    ASSERT_TRUE(AppSignUtil::getSignInfo(filePath, keptInfo));
+    ASSERT_EQ(keptInfo.fileHash, appInfo.fileHash);
+    ASSERT_EQ(int(keptInfo.signStatus), int(appInfo.signStatus));
+
+    const AppFileSnapshot snapshot = appInfo.fileSnapshot();
+    ASSERT_FALSE(signInfo("12345678")
+                    .fileSnapshot()
+                    .isChanged(snapshot, IniOptions::FileChangeAskPublisher));
+
+    // Replaced by another such file
+    ASSERT_TRUE(signInfo("87654321")
+                    .fileSnapshot()
+                    .isChanged(snapshot, IniOptions::FileChangeAskPublisher));
 }
 
 TEST_F(AppSignUtilTest, missingFile)

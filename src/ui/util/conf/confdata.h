@@ -5,6 +5,7 @@
 #include <QObject>
 #include <QStringList>
 
+#include <conf/inioptions.h>
 #include <util/service/serviceinfo.h>
 
 #include "appparseoptions.h"
@@ -35,6 +36,8 @@ struct ParseAddressGroupsArgs
 struct ConfDriverState
 {
     bool isService = false; // the driver's client is the Service
+
+    IniOptions::FileChangeAskMode fileChangeAskMode = IniOptions::FileChangeAskPublisher;
 
     FORT_CONF_PROXIES proxies = {};
 

@@ -1,6 +1,9 @@
 #pragma once
 
+#include <QTemporaryDir>
+
 #include <googletest.h>
+#include <inifilesettings.h>
 
 #include <activity/activitymanager.h>
 #include <conf/confappmanager.h>
@@ -35,7 +38,10 @@ protected:
     QList<quint32> pids(const QModelIndex &parent = {}) const;
 
 protected:
+    QTemporaryDir m_tempDir;
     IocContainer m_ioc;
+
+    IniFileSettings m_settings { m_tempDir.filePath("test.ini") };
 
     NiceMock<CountingAppInfoCache> m_appInfoCache;
     HostInfoCache m_hostInfoCache;
@@ -57,6 +63,7 @@ void ActivityTreeModelTest::SetUp()
 
     m_ioc.pinToThread();
 
+    m_ioc.set<FortSettings>(m_settings);
     m_ioc.set<AppInfoCache>(m_appInfoCache);
     m_ioc.set<HostInfoCache>(m_hostInfoCache);
     m_ioc.set<DriverManager>(m_driverManager);

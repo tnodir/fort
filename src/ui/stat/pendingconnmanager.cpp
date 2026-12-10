@@ -8,6 +8,7 @@
 #include <sqlite/sqlitedb.h>
 #include <sqlite/sqlitestmt.h>
 
+#include <appinfo/appfilemanager.h>
 #include <conf/app.h>
 #include <conf/confappmanager.h>
 #include <conf/firewallconf.h>
@@ -15,9 +16,11 @@
 #include <driver/drivermanager.h>
 #include <fortglobal.h>
 #include <log/logentryconn.h>
+#include <log/logentrypendingdecided.h>
 #include <util/conf/confbuffer.h>
 #include <util/dateutil.h>
 
+#include "deleteflowconnsjob.h"
 #include "deletetimedoutconnsjob.h"
 #include "logpendingconnjob.h"
 #include "statsql.h"
@@ -88,6 +91,12 @@ bool PendingConnManager::logConn(const LogEntryConn &entry, bool urgent)
     }
 
     return true;
+}
+
+void PendingConnManager::logPendingDecided(const LogEntryPendingDecided &entry)
+{
+    // Processed after the queued logging: finds the connection logged before
+    enqueueJob(WorkerJobPtr(new DeleteFlowConnsJob({ entry.flowId() })));
 }
 
 bool PendingConnManager::decideConn(qint64 connId, ConnDecision decision)
@@ -215,6 +224,11 @@ void PendingConnManager::reauthApps(const QVector<qint64> &appIdList)
 
 void PendingConnManager::reauthAppConns(const App &app)
 {
+    /* The driver reauthorizes the ones of a program checking the files itself, as it gets the
+     * processes' files checked, and logs them as decided */
+    if (app.hasFileChecks(Fort::appFileManager()->fileChangeAskMode()))
+        return;
+
     SqliteStmt stmt;
     if (!DbQuery(roSqliteDb())
                     .sql(StatSql::sqlSelectAppPendingConns)

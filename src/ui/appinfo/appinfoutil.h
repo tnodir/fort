@@ -9,7 +9,7 @@ struct AppFileKey;
 
 namespace AppInfoUtil {
 
-bool getInfo(const QString &appPath, AppInfo &appInfo, bool withSign = true);
+bool getInfo(const QString &appPath, AppInfo &appInfo, bool withSign);
 QImage getIcon(const QString &appPath);
 
 void initThread();
@@ -20,6 +20,7 @@ bool fileExists(const QString &appPath);
 QDateTime fileModTime(const QString &appPath, bool &fileExists);
 
 AppFileKey fileKey(const QString &appPath);
+bool signInfo(const QString &appPath, AppInfo &appInfo);
 
 bool openFolder(const QString &appPath);
 

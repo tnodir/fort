@@ -6,6 +6,8 @@
 #include <sqlite/sqlitedb.h>
 #include <sqlite/sqlitestmt.h>
 
+#include <util/fileutil.h>
+
 #include "appiconjob.h"
 #include "appinfojob.h"
 #include "appinfoutil.h"
@@ -42,6 +44,12 @@ const char *const sqlInsertAppInfo =
         "  VALUES(?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17,"
         "    ?18, ?19);";
 
+const char *const sqlUpdateSignInfo =
+        "UPDATE app"
+        "  SET sign_status = ?2, sign_check_time = ?3, signer = ?4, signer_name = ?5,"
+        "    signer_subject = ?6, signer_root = ?7, file_hash = ?8"
+        "  WHERE path = ?1;";
+
 void fillAppInfo(const SqliteStmt &stmt, AppInfo &appInfo)
 {
     appInfo.altPath = stmt.columnText(0);
@@ -76,16 +84,34 @@ const char *const sqlDeleteIconIfNotUsed = "DELETE FROM icon"
 
 const char *const sqlDeleteApp = "DELETE FROM app WHERE path = ?1;";
 
+// The urgent lookups don't wait for the other ones, e.g. of a big file
+class AppInfoUrgentManager : public WorkerManager
+{
+public:
+    AppInfoUrgentManager() { setMaxWorkersCount(1); }
+
+protected:
+    WorkerObject *createWorker() override { return new AppInfoWorker(this); }
+};
+
 }
 
 AppInfoManager::AppInfoManager(const QString &filePath, QObject *parent, quint32 openFlags) :
     WorkerManager(parent),
     m_appsPurgeTimer(APP_PURGE_INTERVAL),
-    m_sqliteDb(new SqliteDb(filePath, openFlags))
+    m_sqliteDb(new SqliteDb(filePath, openFlags)),
+    m_urgentManager(new AppInfoUrgentManager())
 {
     setMaxWorkersCount(1);
 
     connect(&m_appsPurgeTimer, &QTimer::timeout, this, &AppInfoManager::purgeApps);
+}
+
+// The running jobs use the DB and the mutex
+AppInfoManager::~AppInfoManager()
+{
+    m_urgentManager->abortWorkers();
+    abortWorkers();
 }
 
 void AppInfoManager::setUp()
@@ -98,9 +124,16 @@ WorkerObject *AppInfoManager::createWorker()
     return new AppInfoWorker(this);
 }
 
-void AppInfoManager::lookupAppInfo(const QString &appPath)
+void AppInfoManager::lookupAppInfo(const QString &appPath, bool withSign)
 {
-    enqueueJob(WorkerJobPtr(new AppInfoJob(appPath)));
+    enqueueJob(WorkerJobPtr(new AppInfoJob(this, appPath, withSign)));
+}
+
+// The master's lookup for a file check: beside the clients' ones, the file without USN is read
+void AppInfoManager::lookupAppInfoUrgent(const QString &appPath)
+{
+    m_urgentManager->enqueueJob(
+            WorkerJobPtr(new AppInfoJob(this, appPath, /*withSign=*/true, /*urgent=*/true)));
 }
 
 void AppInfoManager::lookupAppIcon(const QString &appPath, qint64 iconId)
@@ -108,32 +141,25 @@ void AppInfoManager::lookupAppIcon(const QString &appPath, qint64 iconId)
     enqueueJob(WorkerJobPtr(new AppIconJob(appPath, iconId)));
 }
 
-void AppInfoManager::checkLookupInfoFinished(const QString &appPath)
+void AppInfoManager::checkLookupInfoFinished(const QString &appPath, bool withSign)
 {
     AppInfo appInfo;
     if (loadInfoFromDb(appPath, appInfo)) {
-        emit lookupInfoFinished(appPath, appInfo);
+        emit lookupInfoFinished(appPath, appInfo, withSign);
     }
 }
 
-void AppInfoManager::loadAppInfo(const QString &appPath, AppInfo &appInfo)
+// Another worker's lookup of the path ends first: its info is then loaded from the DB
+bool AppInfoManager::loadAppInfo(
+        const QString &appPath, AppInfo &appInfo, bool withSign, bool trustCache)
 {
-    // Try to load from DB
-    bool loadedFromDb = loadInfoFromDb(appPath, appInfo);
+    lockPath(appPath);
 
-    // Was the file modified?
-    if (loadedFromDb && appInfo.checkFileChanged(appPath)) {
-        loadedFromDb = false;
-        deleteAppInfo(appPath, appInfo);
-        appInfo = AppInfo();
-    }
+    const bool infoChanged = loadPathInfo(appPath, appInfo, withSign, trustCache);
 
-    // Try to load from FS
-    if (!loadedFromDb && loadInfoFromFs(appPath, appInfo)) {
-        const QImage appIcon = loadIconFromFs(appPath, appInfo);
+    unlockPath(appPath);
 
-        saveToDb(appPath, appInfo, appIcon);
-    }
+    return infoChanged;
 }
 
 bool AppInfoManager::loadInfoFromFs(const QString &appPath, AppInfo &appInfo, bool withSign)
@@ -147,6 +173,95 @@ bool AppInfoManager::loadInfoFromFs(const QString &appPath, AppInfo &appInfo, bo
 QImage AppInfoManager::loadIconFromFs(const QString &appPath, const AppInfo &appInfo)
 {
     return AppInfoUtil::getIcon(appInfo.filePath(appPath));
+}
+
+void AppInfoManager::lockPath(const QString &appPath)
+{
+    QMutexLocker locker(&m_mutex);
+
+    while (m_lockedPaths.contains(appPath)) {
+        m_pathUnlocked.wait(&m_mutex);
+    }
+
+    m_lockedPaths.insert(appPath);
+}
+
+void AppInfoManager::unlockPath(const QString &appPath)
+{
+    QMutexLocker locker(&m_mutex);
+
+    m_lockedPaths.remove(appPath);
+
+    m_pathUnlocked.wakeAll();
+}
+
+bool AppInfoManager::loadPathInfo(
+        const QString &appPath, AppInfo &appInfo, bool withSign, bool trustCache)
+{
+    // Try to load from DB
+    if (loadPathInfoFromDb(appPath, appInfo, trustCache)) {
+        const auto oldSignStatus = appInfo.signStatus;
+
+        if (!withSign || updateSignInfo(appPath, appInfo)) {
+            return appInfo.signStatus != oldSignStatus;
+        }
+
+        deleteAppInfo(appPath, appInfo);
+    }
+
+    appInfo = AppInfo();
+
+    // Try to load from FS
+    if (loadInfoFromFs(appPath, appInfo, withSign)) {
+        const QImage appIcon = loadIconFromFs(appPath, appInfo);
+
+        saveToDb(appPath, appInfo, appIcon);
+    }
+
+    return true;
+}
+
+bool AppInfoManager::loadPathInfoFromDb(const QString &appPath, AppInfo &appInfo, bool trustCache)
+{
+    if (!loadInfoFromDb(appPath, appInfo))
+        return false;
+
+    // Was the file modified?
+    if (appInfo.checkFileChanged(appPath, /*trustModTime=*/trustCache)) {
+        deleteAppInfo(appPath, appInfo);
+        return false;
+    }
+
+    return true;
+}
+
+// Verifies the unchanged file's outdated signature again: its other info and icon stay.
+// Returns false, when the file's info must be read again: its signature isn't verified yet
+bool AppInfoManager::updateSignInfo(const QString &appPath, AppInfo &appInfo)
+{
+    if (!appInfo.fileExists || FileUtil::isSystemApp(appPath))
+        return true;
+
+    if (!appInfo.isSignOutdated())
+        return true;
+
+    AppInfo newInfo = appInfo;
+
+    // The file isn't read or is changed meanwhile: the next lookup reads the verified one
+    if (!AppInfoUtil::signInfo(appInfo.filePath(appPath), newInfo)
+            || !newInfo.fileKey.isSameContent(appInfo.fileKey)) {
+        return appInfo.isSignChecked();
+    }
+
+    // The same content's hash isn't lost by a failed check
+    if (newInfo.fileHash.isEmpty()) {
+        newInfo.fileHash = appInfo.fileHash;
+    }
+
+    appInfo = newInfo;
+    saveSignInfo(appPath, appInfo);
+
+    return true;
 }
 
 bool AppInfoManager::loadInfoFromDb(const QString &appPath, AppInfo &appInfo)
@@ -227,6 +342,24 @@ void AppInfoManager::saveAppInfo(
     };
 
     DbQuery(sqliteDb(), &ok).sql(sqlInsertAppInfo).vars(vars).executeOk();
+}
+
+void AppInfoManager::saveSignInfo(const QString &appPath, const AppInfo &appInfo)
+{
+    const QVariantList vars = {
+        appPath,
+        int(appInfo.signStatus),
+        appInfo.signCheckTime,
+        appInfo.signer,
+        appInfo.signerName,
+        appInfo.signerSubject,
+        appInfo.signerRoot,
+        appInfo.fileHash,
+    };
+
+    QMutexLocker locker(&m_mutex);
+
+    DbQuery(sqliteDb()).sql(sqlUpdateSignInfo).vars(vars).executeOk();
 }
 
 void AppInfoManager::emitAppsPurge()
