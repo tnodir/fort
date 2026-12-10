@@ -13,6 +13,7 @@
 #include "tst_connlistmodel.h"
 #include "tst_consoleinput.h"
 #include "tst_controlcommandutil.h"
+#include "tst_controlworker.h"
 #include "tst_controlworkerrequest.h"
 #include "tst_countrytable.h"
 #include "tst_cryptutil.h"

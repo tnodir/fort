@@ -18,6 +18,7 @@
 #include <conf/confpublishermanager.h>
 #include <conf/conftimeperiodmanager.h>
 #include <conf/publisher.h>
+#include <control/command/controlcommandsimulate.h>
 #include <driver/drivermanager.h>
 #include <manager/envmanager.h>
 #include <util/dateutil.h>
@@ -597,6 +598,35 @@ TEST_F(ConfPublisherManagerTest, samePublisherNames)
     ASSERT_TRUE(m_confPublisherManager.deleteTrustedPublisher(other.publisherId));
     ASSERT_EQ(m_confPublisherManager.publisherTextById(publisher.publisherId), "Test");
     ASSERT_TRUE(m_confPublisherManager.publisherTextById(other.publisherId).isEmpty());
+}
+
+// The command's publisher is given by its name or full signer
+TEST_F(ConfPublisherManagerTest, simulatePublisherText)
+{
+    Publisher publisher = testPublisher();
+    ASSERT_TRUE(m_confPublisherManager.addPublisher(publisher));
+
+    ASSERT_EQ(m_confPublisherManager.publishersByText("test").size(), 1);
+    ASSERT_TRUE(m_confPublisherManager.publishersByText("Unknown").isEmpty());
+
+    Publisher other = testPublisher();
+    other.signer = "CN=Test, O=Other, C=DE";
+    ASSERT_TRUE(m_confPublisherManager.addPublisher(other));
+
+    ASSERT_EQ(m_confPublisherManager.publishersByText("test").size(), 2);
+
+    const auto publishers = m_confPublisherManager.publishersByText(other.signer);
+    ASSERT_EQ(publishers.size(), 1);
+    ASSERT_EQ(publishers.constFirst().publisherId, other.publisherId);
+
+    // The ambiguous name is an error listing the signers
+    const QVariantList args = { "C:\\test\\app.exe", "1.1.1.1", "publisher=Test" };
+    const ProcessCommandArgs p { .args = args };
+    ProcessCommandResult r;
+
+    ASSERT_FALSE(ControlCommandSimulate().processCommand(p, r));
+    ASSERT_TRUE(r.errorMessage.contains(publisher.signer));
+    ASSERT_TRUE(r.errorMessage.contains(other.signer));
 }
 
 TEST_F(ConfPublisherManagerTest, publisherById)

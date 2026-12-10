@@ -29,6 +29,9 @@ public:
     // Sets the publisher's current id and roots; a deleted one is kept to be added again
     void refreshPublisher(Publisher &publisher);
 
+    // The publishers of the full signer, else of the name (CN), case-insensitive
+    QVector<Publisher> publishersByText(const QString &text);
+
     // The publisher's name, with its O and C, if another known publisher or the file's one, maybe
     // not known yet, has the same name
     QString publisherText(const Publisher &publisher, const Publisher &filePublisher = {});

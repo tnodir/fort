@@ -5,6 +5,8 @@
 #include <QVariant>
 #include <QVector>
 
+#include <optional>
+
 class VariantUtil
 {
 public:
@@ -13,6 +15,13 @@ public:
 
     template<typename T>
     static void listToVector(const QVariantList &list, QVector<T> &array);
+
+    // An invalid variant for nullopt
+    template<typename T>
+    static QVariant fromOptional(const std::optional<T> &v);
+
+    template<typename T>
+    static std::optional<T> toOptional(const QVariant &v);
 
     static QStringList listToStringList(
             const QVariantList &list, Qt::SplitBehavior behavior = Qt::SkipEmptyParts);
@@ -55,6 +64,21 @@ void VariantUtil::listToVector(const QVariantList &list, QVector<T> &array)
     for (const QVariant &v : list) {
         array.append(v.value<T>());
     }
+}
+
+template<typename T>
+QVariant VariantUtil::fromOptional(const std::optional<T> &v)
+{
+    return v ? QVariant::fromValue(*v) : QVariant();
+}
+
+template<typename T>
+std::optional<T> VariantUtil::toOptional(const QVariant &v)
+{
+    if (!v.isValid())
+        return std::nullopt;
+
+    return v.value<T>();
 }
 
 #endif // VARIANTUTIL_H

@@ -161,6 +161,25 @@ void ConfPublisherManager::refreshPublisher(Publisher &publisher)
     publisher.roots = saved.roots;
 }
 
+QVector<Publisher> ConfPublisherManager::publishersByText(const QString &text)
+{
+    QVector<Publisher> list;
+
+    const auto knownPublishers = publishers();
+
+    for (const Publisher &publisher : knownPublishers) {
+        if (publisher.signer == text) {
+            return { publisher };
+        }
+
+        if (publisher.name.compare(text, Qt::CaseInsensitive) == 0) {
+            list.append(publisher);
+        }
+    }
+
+    return list;
+}
+
 QString ConfPublisherManager::publisherText(
         const Publisher &publisher, const Publisher &filePublisher)
 {
