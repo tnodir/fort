@@ -5,6 +5,7 @@
 #include <QTemporaryDir>
 
 #include <googletest.h>
+#include <inifilesettings.h>
 #include <mocks/mockdrivermanager.h>
 
 #include <sqlite/dbquery.h>
@@ -37,11 +38,14 @@ TEST_F(ConfAppManagerTest, addAlertedApp)
     IocContainer ioc;
     ioc.pinToThread();
 
+    QTemporaryDir tempDir;
+    IniFileSettings settings(tempDir.filePath("test.ini"));
     ConfManager confManager(":memory:");
     ConfAppManager confAppManager;
     ConfProxyManager confProxyManager;
     NiceMock<MockDriverManager> driverManager;
 
+    ioc.set<FortSettings>(settings);
     ioc.set<ConfManager>(confManager);
     ioc.set<ConfAppManager>(confAppManager);
     ioc.set<ConfProxyManager>(confProxyManager);
@@ -117,11 +121,14 @@ TEST_F(ConfAppManagerTest, saveAppFileCheck)
     IocContainer ioc;
     ioc.pinToThread();
 
+    QTemporaryDir tempDir;
+    IniFileSettings settings(tempDir.filePath("test.ini"));
     ConfManager confManager(":memory:");
     ConfAppManager confAppManager;
     ConfProxyManager confProxyManager;
     DriverManager driverManager(nullptr, /*useDevice=*/false);
 
+    ioc.set<FortSettings>(settings);
     ioc.set<ConfManager>(confManager);
     ioc.set<ConfAppManager>(confAppManager);
     ioc.set<ConfProxyManager>(confProxyManager);

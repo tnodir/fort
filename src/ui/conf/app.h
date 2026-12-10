@@ -7,6 +7,7 @@
 
 #include <common/common_types.h>
 
+#include <conf/inioptions.h>
 #include <conf/rule.h>
 #include <util/conf/connapp.h>
 
@@ -16,6 +17,18 @@ struct AppFileSnapshot
     bool operator==(const AppFileSnapshot &o) const = default;
 
     bool isEmpty() const { return *this == AppFileSnapshot(); }
+
+    // The file is the snapshot's or its previous one's
+    bool isAccepted(const AppFileSnapshot &snapshot) const;
+
+    // The file's change against the accepted snapshot, by the mode of asking again
+    bool isChanged(const AppFileSnapshot &snapshot, IniOptions::FileChangeAskMode askMode) const;
+
+    // The same valid publisher's file of a higher version
+    bool isUpdate(const AppFileSnapshot &snapshot) const;
+
+    // The update's file as the snapshot, keeping the acceptance and the replaced version
+    AppFileSnapshot updatedBy(const AppFileSnapshot &file) const;
 
     qint8 signStatus = 0; // AppInfo::SignStatus
 
@@ -73,8 +86,8 @@ public:
     static QStringList actionIconPaths();
 
     bool isProcWild() const;
-    bool hasFileChecks() const;
-    bool hasSnapshotCheck() const;
+    bool hasFileChecks(IniOptions::FileChangeAskMode askMode) const;
+    bool hasSnapshotCheck(IniOptions::FileChangeAskMode askMode) const;
     bool hasGroup() const;
     bool hasZone() const;
     bool hasFilters() const;

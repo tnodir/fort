@@ -647,6 +647,7 @@ ConfDriverState ConfManager::driverConfState() const
 
     return {
         .isService = settings()->isService(),
+        .fileChangeAskMode = IniOptions::FileChangeAskMode(ini().fileChangeAskMode()),
         .proxies = proxies,
         .activePeriodsMask = confTimePeriodManager()->activePeriodsMask(),
         .dnsHttp3Ips = dnsManager ? dnsManager->http3ServerIps() : QStringList(),

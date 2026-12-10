@@ -1,5 +1,6 @@
 #include "appinfo.h"
 
+#include <conf/app.h>
 #include <util/fileutil.h>
 
 #include "appinfoutil.h"
@@ -9,6 +10,17 @@ QString AppInfo::filePath(const QString &appPath) const
     return !altPath.isEmpty() ? altPath : appPath;
 }
 
+AppFileSnapshot AppInfo::fileSnapshot() const
+{
+    return {
+        .signStatus = signStatus,
+        .version = productVersion,
+        .signer = isSignValid() ? signer : QString(),
+        .subject = signerSubject,
+        .hash = fileHash,
+    };
+}
+
 bool AppInfo::checkFileModified(const QString &appPath)
 {
     const auto appFileModTime = AppInfoUtil::fileModTime(filePath(appPath), fileExists);
@@ -16,7 +28,7 @@ bool AppInfo::checkFileModified(const QString &appPath)
     return appFileModTime.isValid() && appFileModTime != fileModTime;
 }
 
-bool AppInfo::checkFileChanged(const QString &appPath)
+bool AppInfo::checkFileChanged(const QString &appPath, bool trustModTime)
 {
     if (FileUtil::isSystemApp(appPath))
         return false;
@@ -26,11 +38,11 @@ bool AppInfo::checkFileChanged(const QString &appPath)
         return !appFileKey.isSameContent(fileKey);
 
     // A file without USN (FAT, a volume without the journal) is taken as unchanged by its
-    // modification time and size
+    // modification time and size, if they are trusted
     if (checkFileModified(appPath))
         return true;
 
-    return fileExists && appFileKey.size != fileKey.size;
+    return fileExists && (!trustModTime || appFileKey.size != fileKey.size);
 }
 
 QString AppInfo::signStatusText(SignStatus signStatus)

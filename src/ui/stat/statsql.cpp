@@ -179,6 +179,9 @@ const char *const StatSql::sqlSelectConnFlow =
 
 const char *const StatSql::sqlDeleteConnById = "DELETE FROM conn WHERE conn_id = ?1;";
 
+const char *const StatSql::sqlDeleteFlowConns =
+        "DELETE FROM conn WHERE flow_id = ?1 RETURNING conn_id;";
+
 const char *const StatSql::sqlDeleteTimedOutConns =
         "DELETE FROM conn WHERE conn_time <= ?1 RETURNING flow_id;";
 

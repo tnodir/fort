@@ -3,6 +3,7 @@
 #include <QLoggingCategory>
 
 #include <activity/activitymanager.h>
+#include <appinfo/appfilemanager.h>
 #include <conf/confappmanager.h>
 #include <conf/confmanager.h>
 #include <dns/dnsclientmanager.h>
@@ -356,6 +357,8 @@ bool LogManager::processLogEntryProcStart(LogBuffer *logBuffer)
 
     activityManager()->logProcStart(procStartEntry);
 
+    appFileManager()->logProcStart(procStartEntry);
+
     return true;
 }
 
@@ -366,6 +369,8 @@ bool LogManager::processLogEntryProcExit(LogBuffer *logBuffer)
 
     activityManager()->logProcExit(procExitEntry);
 
+    appFileManager()->logProcExit(procExitEntry);
+
     return true;
 }
 
@@ -374,6 +379,8 @@ bool LogManager::processLogEntryProcSign(LogBuffer *logBuffer)
     LogEntryProcSign procSignEntry;
     logBuffer->readEntryProcSign(&procSignEntry);
 
+    appFileManager()->logProcSign(procSignEntry);
+
     return true;
 }
 
@@ -381,6 +388,8 @@ bool LogManager::processLogEntryPendingDecided(LogBuffer *logBuffer)
 {
     LogEntryPendingDecided pendingDecidedEntry;
     logBuffer->readEntryPendingDecided(&pendingDecidedEntry);
+
+    pendingConnManager()->logPendingDecided(pendingDecidedEntry);
 
     return true;
 }

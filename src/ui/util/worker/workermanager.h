@@ -33,7 +33,8 @@ public slots:
     void abortWorkers();
 
     void enqueueJob(WorkerJobPtr job);
-    WorkerJobPtr dequeueJob(unsigned long timeoutMsec);
+    void enqueueUrgentJob(WorkerJobPtr job);
+    WorkerJobPtr dequeueJob(unsigned long timeoutMsec, bool urgentOnly);
 
     void runQueuedJobs();
 
@@ -48,25 +49,35 @@ protected:
     bool mergeJob(WorkerJobPtr job);
 
 private:
+    void addJob(WorkerJobPtr job, bool urgent);
+
     void setupWorker();
+    void setupUrgentWorker();
 
     bool checkNewWorkerNeeded() const;
 
-    void clearJobQueue();
+    bool hasJob(bool urgentOnly) const;
+    WorkerJobPtr takeJob(bool urgentOnly);
 
-    WorkerJobPtr takeJob();
+    void workerLeft(bool urgentOnly);
+
+    void clearJobQueue();
 
 private:
     volatile bool m_aborted = false;
 
     int m_maxWorkersCount = 0;
     int m_workersCount = 0; // till workerFinished()
-    int m_activeWorkersCount = 0; // till the worker leaves in dequeueJob()
+    int m_activeWorkersCount = 0; // till the worker leaves in dequeueJob(), but the urgent one
+
+    WorkerObject *m_urgentWorker = nullptr; // runs the urgent jobs only, beside the others
 
     QQueue<WorkerJobPtr> m_jobQueue;
+    QQueue<WorkerJobPtr> m_urgentJobQueue;
 
     mutable QMutex m_mutex;
     QWaitCondition m_jobWaitCondition;
+    QWaitCondition m_urgentJobWaitCondition;
     QWaitCondition m_abortWaitCondition;
 };
 

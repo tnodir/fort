@@ -5,6 +5,8 @@
 #include <QDateTime>
 #include <QObject>
 
+struct AppFileSnapshot;
+
 // The identity of a file's content: its USN changes on every write and can't be set back
 struct AppFileKey
 {
@@ -39,11 +41,13 @@ public:
 
     QString filePath(const QString &appPath) const;
     bool checkFileModified(const QString &appPath);
-    bool checkFileChanged(const QString &appPath);
+    bool checkFileChanged(const QString &appPath, bool trustModTime = true);
 
     bool isValid() const { return iconId != 0; }
 
     bool isSignValid() const { return signStatus == SignValid; }
+
+    AppFileSnapshot fileSnapshot() const;
 
     static QString signStatusText(SignStatus signStatus);
 

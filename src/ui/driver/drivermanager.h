@@ -58,7 +58,7 @@ public slots:
     bool writeSpeedLimits(QByteArray &buf, bool onlyFlags = false);
     bool writePeriods(QByteArray &buf);
     /* By DriverCommon::ioctl*Pending() and ioctlAllowProc() */
-    bool writePending(QByteArray &buf, quint32 code);
+    virtual bool writePending(QByteArray &buf, quint32 code);
 
     virtual bool readSpeedLimitStatus(QByteArray &buf);
 

@@ -27,7 +27,7 @@ public:
     void setUp() override;
 
     // From the DB, or from the file when it's changed; the file's info is saved to the DB
-    void loadAppInfo(const QString &appPath, AppInfo &appInfo);
+    void loadAppInfo(const QString &appPath, AppInfo &appInfo, bool trustModTime = true);
 
     bool loadInfoFromFs(const QString &appPath, AppInfo &appInfo, bool withSign = true);
 
@@ -40,10 +40,12 @@ public:
 
 signals:
     void lookupInfoFinished(const QString &appPath, const AppInfo &appInfo);
+    void lookupInfoUrgentFinished(const QString &appPath, const AppInfo &appInfo);
     void lookupIconFinished(const QString &appPath, const QImage &image);
 
 public slots:
     virtual void lookupAppInfo(const QString &appPath);
+    virtual void lookupAppInfoUrgent(const QString &appPath);
     void lookupAppIcon(const QString &appPath, qint64 iconId);
 
     void checkLookupInfoFinished(const QString &appPath);

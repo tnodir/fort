@@ -14,6 +14,9 @@ public:
 
     WorkerManager *manager() const { return m_manager; }
 
+    bool urgentOnly() const { return m_urgentOnly; }
+    void setUrgentOnly(bool v) { m_urgentOnly = v; }
+
     virtual QThread::Priority priority() const { return QThread::NormalPriority; }
 
     virtual QString workerName() const;
@@ -26,6 +29,8 @@ protected:
     virtual void doJob(WorkerJob &job);
 
 private:
+    bool m_urgentOnly = false; // runs the manager's urgent jobs only
+
     WorkerManager *m_manager = nullptr;
 };
 

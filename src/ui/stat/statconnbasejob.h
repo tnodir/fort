@@ -15,6 +15,7 @@ public:
         JobTypeDeleteConn,
         JobTypeDeleteConnIds,
         JobTypeDeleteAppConns,
+        JobTypeDeleteFlowConns,
         JobTypeDeleteTimedOutConns,
         JobTypeUpdateConnHosts,
         JobTypeOptimizeDb,

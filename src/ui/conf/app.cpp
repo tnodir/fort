@@ -1,6 +1,66 @@
 #include "app.h"
 
+#include <QVersionNumber>
+
+#include <util/dateutil.h>
 #include <util/net/actionrange.h>
+
+namespace {
+
+// An unparsable version is compared as a text
+bool isVersionNotNewer(const QString &version, const QString &oldVersion)
+{
+    if (version == oldVersion)
+        return true;
+
+    const auto versionNumber = QVersionNumber::fromString(version);
+    const auto oldVersionNumber = QVersionNumber::fromString(oldVersion);
+
+    if (versionNumber.isNull() || oldVersionNumber.isNull())
+        return false;
+
+    return versionNumber <= oldVersionNumber;
+}
+
+}
+
+bool AppFileSnapshot::isAccepted(const AppFileSnapshot &snapshot) const
+{
+    return hash == snapshot.hash || (!snapshot.prevHash.isEmpty() && hash == snapshot.prevHash);
+}
+
+bool AppFileSnapshot::isChanged(
+        const AppFileSnapshot &snapshot, IniOptions::FileChangeAskMode askMode) const
+{
+    if (askMode == IniOptions::FileChangeAskNever || isAccepted(snapshot))
+        return false;
+
+    // The publisher changed or the signature is lost; an unsigned file's other content
+    if (signer != snapshot.signer || signer.isEmpty())
+        return true;
+
+    // The same publisher's other content of the same or a lower version
+    return askMode == IniOptions::FileChangeAskAny && isVersionNotNewer(version, snapshot.version);
+}
+
+bool AppFileSnapshot::isUpdate(const AppFileSnapshot &snapshot) const
+{
+    if (signer.isEmpty() || isAccepted(snapshot))
+        return false;
+
+    return signer == snapshot.signer && !isVersionNotNewer(version, snapshot.version);
+}
+
+AppFileSnapshot AppFileSnapshot::updatedBy(const AppFileSnapshot &file) const
+{
+    AppFileSnapshot snapshot = file;
+    snapshot.acceptTime = acceptTime;
+    snapshot.updateTime = DateUtil::now();
+    snapshot.prevVersion = version;
+    snapshot.prevHash = hash;
+
+    return snapshot;
+}
 
 bool App::isFlagsEqual(const App &o) const
 {
@@ -107,16 +167,16 @@ bool App::isProcWild() const
     return applyParent || applyChild || killChild || killProcess;
 }
 
-bool App::hasFileChecks() const
+bool App::hasFileChecks(IniOptions::FileChangeAskMode askMode) const
 {
-    return publisherId != 0 || hasSnapshotCheck();
+    return publisherId != 0 || hasSnapshotCheck(askMode);
 }
 
 // A mask's file without a snapshot is checked too: its first one is taken (TOFU).
 // A mask's publisher vouches for its files.
-bool App::hasSnapshotCheck() const
+bool App::hasSnapshotCheck(IniOptions::FileChangeAskMode askMode) const
 {
-    if (!checkFileChanges)
+    if (askMode == IniOptions::FileChangeAskNever || !checkFileChanges)
         return false;
 
     return isWildcard ? (publisherId == 0) : !fileSnapshot.isEmpty();

@@ -26,7 +26,7 @@ void WorkerObject::run()
 void WorkerObject::doJobs(unsigned long timeoutMsec)
 {
     for (;;) {
-        WorkerJobPtr job = manager()->dequeueJob(timeoutMsec);
+        WorkerJobPtr job = manager()->dequeueJob(timeoutMsec, urgentOnly());
         if (!job)
             break;
 

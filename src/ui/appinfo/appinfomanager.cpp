@@ -100,6 +100,12 @@ void AppInfoManager::lookupAppInfo(const QString &appPath)
     enqueueJob(WorkerJobPtr(new AppInfoJob(appPath)));
 }
 
+// The master's lookup for a file check: before the clients' ones, the file without USN is read
+void AppInfoManager::lookupAppInfoUrgent(const QString &appPath)
+{
+    enqueueUrgentJob(WorkerJobPtr(new AppInfoJob(appPath, /*urgent=*/true)));
+}
+
 void AppInfoManager::lookupAppIcon(const QString &appPath, qint64 iconId)
 {
     enqueueJob(WorkerJobPtr(new AppIconJob(appPath, iconId)));
@@ -113,13 +119,13 @@ void AppInfoManager::checkLookupInfoFinished(const QString &appPath)
     }
 }
 
-void AppInfoManager::loadAppInfo(const QString &appPath, AppInfo &appInfo)
+void AppInfoManager::loadAppInfo(const QString &appPath, AppInfo &appInfo, bool trustModTime)
 {
     // Try to load from DB
     bool loadedFromDb = loadInfoFromDb(appPath, appInfo);
 
     // Was the file modified?
-    if (loadedFromDb && appInfo.checkFileChanged(appPath)) {
+    if (loadedFromDb && appInfo.checkFileChanged(appPath, trustModTime)) {
         loadedFromDb = false;
         deleteAppInfo(appPath, appInfo);
         appInfo = AppInfo();

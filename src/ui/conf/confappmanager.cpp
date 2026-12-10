@@ -179,6 +179,19 @@ const char *const sqlSelectEndedApps =
 
 const char *const sqlSelectAppIdByPath = "SELECT app_id FROM app WHERE path = ?1;";
 
+const char *const sqlSelectCheckFileAppPaths =
+        "SELECT t.path, (f.app_id IS NOT NULL) FROM app t"
+        "    LEFT JOIN app_file f ON f.app_id = t.app_id AND f.path = t.path"
+        "  WHERE t.is_wildcard = 0 AND t.check_file_changes = 1;";
+
+const char *const sqlSelectAppFile =
+        "SELECT file_version, file_signer, signer_subject, sign_status, file_hash, accept_time,"
+        "    prev_version, prev_hash, update_time"
+        "  FROM app_file WHERE app_id = ?1 AND path = ?2;";
+
+const char *const sqlSelectPublisherIdBySigner =
+        "SELECT publisher_id FROM publisher WHERE signer = ?1;";
+
 const char *const sqlSelectAppFilePaths = "SELECT path FROM app_file WHERE app_id = ?1;";
 
 const char *const sqlUpsertApp = "INSERT INTO app(origin_path, path,"
@@ -579,6 +592,51 @@ qint64 ConfAppManager::appIdByPath(const QString &appOriginPath, QString &normPa
     normPath = FileUtil::normalizePath(appOriginPath);
 
     return DbQuery(sqliteDb()).sql(sqlSelectAppIdByPath).vars({ normPath }).execute().toLongLong();
+}
+
+QHash<QString, bool> ConfAppManager::checkFileAppPaths()
+{
+    QHash<QString, bool> appPaths;
+
+    SqliteStmt stmt;
+    if (!DbQuery(sqliteDb()).sql(sqlSelectCheckFileAppPaths).prepare(stmt))
+        return appPaths;
+
+    while (stmt.step() == SqliteStmt::StepRow) {
+        appPaths.insert(stmt.columnText(0), stmt.columnBool(1));
+    }
+
+    return appPaths;
+}
+
+AppFileSnapshot ConfAppManager::appFileSnapshot(qint64 appId, const QString &normPath)
+{
+    AppFileSnapshot snapshot;
+
+    SqliteStmt stmt;
+    if (DbQuery(sqliteDb()).sql(sqlSelectAppFile).vars({ appId, normPath }).prepareRow(stmt)) {
+        fillAppFileSnapshot(snapshot, stmt, 0);
+    }
+
+    return snapshot;
+}
+
+quint16 ConfAppManager::publisherIdBySigner(const QString &signer)
+{
+    const auto it = m_publisherIdsCache.constFind(signer);
+    if (it != m_publisherIdsCache.constEnd()) {
+        return it.value();
+    }
+
+    const quint16 publisherId = DbQuery(sqliteDb())
+                                        .sql(sqlSelectPublisherIdBySigner)
+                                        .vars({ signer })
+                                        .execute()
+                                        .toUInt();
+
+    m_publisherIdsCache.insert(signer, publisherId);
+
+    return publisherId;
 }
 
 bool ConfAppManager::addOrUpdateAppPath(const QString &appOriginPath, App::Action action)
@@ -1072,6 +1130,9 @@ bool ConfAppManager::importAppsBackup(const QString &path)
     sqliteDb()->detach(schemaName);
 
     if (ok) {
+        // The imported signers may be cached as unknown
+        m_publisherIdsCache.clear();
+
         emitAppsChanged();
     }
 
@@ -1194,6 +1255,7 @@ bool ConfAppManager::updateDriverUpdateApp(const App &app, bool remove)
     ConfBuffer confBuf;
     confBuf.setDefaultProxyId(Fort::conf().defaultProxyId());
     confBuf.setProxies(Fort::confProxyManager()->proxyMasks());
+    confBuf.setFileChangeAskMode(IniOptions::FileChangeAskMode(ini().fileChangeAskMode()));
 
     const bool ok = Fort::confManager()->writeConfBuffer(
             confBuf, [&] { return confBuf.writeAppEntry(app); });
