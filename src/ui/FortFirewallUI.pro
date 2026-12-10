@@ -757,6 +757,7 @@ HEADERS += \
     log/logentryprockill.h \
     log/logentryprocnew.h \
     log/logentryprocpath.h \
+    log/logentryprocsign.h \
     log/logentryprocstart.h \
     log/logentrystattraf.h \
     log/logentrytime.h \

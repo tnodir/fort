@@ -371,36 +371,63 @@ static NTSTATUS fort_buffer_entry_write(
     return status;
 }
 
-typedef struct fort_buffer_proc_start_arg
+/* The process's record of the header and the path */
+typedef struct fort_buffer_proc_path_arg
 {
-    PCFORT_LOG_PROC_START_HEADER header;
+    UINT32 len;
+    FORT_BUFFER_ENTRY_WRITE_FUNC *write_func;
+    const void *header;
     PCFORT_APP_PATH path;
-} FORT_BUFFER_PROC_START_ARG, *PFORT_BUFFER_PROC_START_ARG;
+} FORT_BUFFER_PROC_PATH_ARG, *PFORT_BUFFER_PROC_PATH_ARG;
 
-typedef const FORT_BUFFER_PROC_START_ARG *PCFORT_BUFFER_PROC_START_ARG;
+typedef const FORT_BUFFER_PROC_PATH_ARG *PCFORT_BUFFER_PROC_PATH_ARG;
 
 static void fort_buffer_proc_start_entry_write(char *p, const void *arg)
 {
-    PCFORT_BUFFER_PROC_START_ARG psa = arg;
+    PCFORT_BUFFER_PROC_PATH_ARG ppa = arg;
 
-    fort_log_proc_start_write(p, psa->header, psa->path);
+    fort_log_proc_start_write(p, ppa->header, ppa->path);
+}
+
+static void fort_buffer_proc_sign_entry_write(char *p, const void *arg)
+{
+    PCFORT_BUFFER_PROC_PATH_ARG ppa = arg;
+
+    fort_log_proc_sign_write(p, ppa->header, ppa->path);
+}
+
+static NTSTATUS fort_buffer_proc_path_write(
+        PFORT_BUFFER buf, PFORT_IRP_INFO irp_info, PCFORT_BUFFER_PROC_PATH_ARG ppa)
+{
+    const FORT_BUFFER_ENTRY entry = {
+        .len = ppa->len,
+        .write_func = ppa->write_func,
+        .arg = ppa,
+    };
+
+    return fort_buffer_entry_write(buf, irp_info, &entry);
 }
 
 FORT_API NTSTATUS fort_buffer_proc_start_write(PFORT_BUFFER buf, PFORT_IRP_INFO irp_info,
         PCFORT_LOG_PROC_START_HEADER header, PCFORT_APP_PATH path)
 {
-    const FORT_BUFFER_PROC_START_ARG psa = {
-        .header = header,
-        .path = path,
-    };
-
-    const FORT_BUFFER_ENTRY entry = {
-        .len = FORT_LOG_PROC_START_SIZE(path->len),
+    const FORT_BUFFER_PROC_PATH_ARG ppa = { .len = FORT_LOG_PROC_START_SIZE(path->len),
         .write_func = &fort_buffer_proc_start_entry_write,
-        .arg = &psa,
-    };
+        .header = header,
+        .path = path };
 
-    return fort_buffer_entry_write(buf, irp_info, &entry);
+    return fort_buffer_proc_path_write(buf, irp_info, &ppa);
+}
+
+FORT_API NTSTATUS fort_buffer_proc_sign_write(PFORT_BUFFER buf, PFORT_IRP_INFO irp_info,
+        PCFORT_LOG_PROC_SIGN_HEADER header, PCFORT_APP_PATH path)
+{
+    const FORT_BUFFER_PROC_PATH_ARG ppa = { .len = FORT_LOG_PROC_SIGN_SIZE(path->len),
+        .write_func = &fort_buffer_proc_sign_entry_write,
+        .header = header,
+        .path = path };
+
+    return fort_buffer_proc_path_write(buf, irp_info, &ppa);
 }
 
 typedef struct fort_buffer_proc_pid_arg
@@ -627,4 +654,18 @@ FORT_API void fort_buffer_flush_pending(PFORT_BUFFER buf, PFORT_IRP_INFO irp_inf
     if (out_top != 0) {
         fort_buffer_flush_pending_out(buf, irp_info, out_top);
     }
+}
+
+FORT_API void fort_buffer_flush(PFORT_BUFFER buf, PFORT_IRP_INFO irp_info)
+{
+    /* The pending IRP is already taken by the caller's write */
+    if (irp_info->irp != NULL)
+        return;
+
+    KLOCK_QUEUE_HANDLE lock_queue;
+    KeAcquireInStackQueuedSpinLock(&buf->lock, &lock_queue);
+    {
+        fort_buffer_flush_pending(buf, irp_info);
+    }
+    KeReleaseInStackQueuedSpinLock(&lock_queue);
 }

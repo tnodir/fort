@@ -575,6 +575,15 @@ static BOOL fort_callout_redir_connect(PCFORT_REDIRECT_ARG ra, PCFORT_CONF_META_
     return TRUE;
 }
 
+/* The first destination is asked, ignored or pended till the process's file check by ALE auth */
+inline static BOOL fort_callout_redir_ale_decided(PCFORT_CONF_META_CONN conn)
+{
+    if (conn->file_unknown)
+        return TRUE;
+
+    return conn->ask_to_connect || conn->ignore;
+}
+
 /* The UDP socket's other destination is decided by its original remote here */
 static FORT_REDIRECT_AUTH fort_callout_redir_auth(PCFORT_CALLOUT_ARG ca, PFORT_CONF_META_CONN conn,
         PFORT_CONF_REF conf_ref, PCFORT_CONF_CONN_FILTER filter)
@@ -600,8 +609,7 @@ static FORT_REDIRECT_AUTH fort_callout_redir_auth(PCFORT_CALLOUT_ARG ca, PFORT_C
     if (other)
         return FORT_REDIRECT_AUTH_BLOCKED;
 
-    /* The first destination is asked or ignored by ALE auth */
-    const BOOL asked = conn->ask_to_connect || conn->ignore;
+    const BOOL asked = fort_callout_redir_ale_decided(conn);
 
     return asked ? FORT_REDIRECT_AUTH_ALE : FORT_REDIRECT_AUTH_BLOCKED;
 }

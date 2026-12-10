@@ -14,6 +14,7 @@ enum FortLogType {
     FORT_LOG_TYPE_FLOW_CLOSED,
     FORT_LOG_TYPE_PROC_START,
     FORT_LOG_TYPE_PROC_EXIT,
+    FORT_LOG_TYPE_PROC_SIGN,
     FORT_LOG_TYPE_COUNT,
 };
 
@@ -65,6 +66,7 @@ enum FortConnReason {
     FORT_CONN_REASON_APP_PUBLISHER_MISMATCH, /* the Program's file has another publisher */
     FORT_CONN_REASON_APP_FILE_CHANGED, /* the Program's file differs from its snapshot */
     FORT_CONN_REASON_APP_FILE_UNVERIFIED, /* the Program's file can't be verified */
+    FORT_CONN_REASON_PUBLISHER_PENDING, /* paused till the process's file is checked */
     FORT_CONN_REASON_COUNT,
 };
 

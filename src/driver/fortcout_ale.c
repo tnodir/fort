@@ -19,6 +19,7 @@
 #include "fortdev.h"
 #include "fortpkt.h"
 #include "fortps.h"
+#include "fortps_file.h"
 #include "forttrace.h"
 #include "fortutl.h"
 
@@ -307,6 +308,46 @@ static void fort_callout_ale_fill_meta_conn(PCFORT_CALLOUT_ARG ca, PFORT_CONF_ME
     fort_callout_fill_meta_ip(ca, ca->fi->localIp, &conn->local_ip);
 }
 
+/* The process's file checked for the found Program: none for the System's connections or without
+ * the service */
+static BOOL fort_callout_ale_proc_file(PCFORT_CONF_META_CONN conn, PFORT_APP_FILE file)
+{
+    if (!fort_device_opened())
+        return TRUE;
+
+    PFORT_PSTREE ps_tree = &fort_device()->ps_tree;
+
+    if (fort_pstree_proc_file_checked(ps_tree, conn->process_id, conn->app.data.app_id, file))
+        return TRUE;
+
+    /* The reauthorization can't wait: it's decided by the file's check for another Program, the
+     * process's next connection requests the check again */
+    return conn->is_reauth && fort_pstree_proc_file_answered(ps_tree, conn->process_id, file);
+}
+
+static void fort_callout_ale_conf_app_file(PFORT_CONF_META_CONN conn, PFORT_CONF_REF conf_ref)
+{
+    /* The service checks the files itself: its connections don't wait for its own file */
+    if (conn->is_fort_service)
+        return;
+
+    PCFORT_CONF conf = &conf_ref->conf;
+
+    if (!fort_conf_app_file_needed(conf, &conn->app.data, conn->inherited))
+        return;
+
+    FORT_APP_FILE file = { 0 };
+
+    if (!fort_callout_ale_proc_file(conn, &file)) {
+        conn->file_unknown = TRUE;
+        return;
+    }
+
+    conn->file_unverified = (UINT16) file.unverified;
+
+    conn->app = fort_conf_app_file_find(conf, &conn->path, conn->app, file);
+}
+
 FORT_API FORT_APP_DATA fort_callout_ale_conf_path_app_data(
         PFORT_CONF_META_CONN conn, const FWP_BYTE_BLOB *metaPath, PFORT_CONF_REF conf_ref)
 {
@@ -317,6 +358,9 @@ FORT_API FORT_APP_DATA fort_callout_ale_conf_path_app_data(
     fort_callout_ale_fill_meta_path(conn, metaPath);
 
     conn->app = fort_conf_app_find(&conf_ref->conf, &conn->path, fort_conf_exe_find, conf_ref);
+
+    fort_callout_ale_conf_app_file(conn, conf_ref);
+
     conn->app_data_filled = TRUE;
 
     return conn->app.data;
@@ -403,6 +447,18 @@ inline static BOOL fort_callout_ale_log_app_path_check(
             && (conf_flags.allow_all_new || conf_flags.log_app);
 }
 
+inline static BOOL fort_callout_ale_log_app_path_skipped(
+        PCFORT_CONF_META_CONN conn, const FORT_APP_DATA app_data)
+{
+    /* The path allowed by the flags isn't logged as a new Program: it may be found by the file.
+     * Nor the unverified file's one: the file may be of a trusted publisher. */
+    if (conn->file_unknown || conn->file_unverified)
+        return TRUE;
+
+    /* The Program's changed or unverified file isn't another program: the Program is alerted */
+    return app_data.flags.file_changed || app_data.flags.file_unverified;
+}
+
 inline static void fort_callout_ale_log_app_path(PFORT_CALLOUT_ALE_EXTRA cx,
         PFORT_CONF_REF conf_ref, const FORT_CONF_FLAGS conf_flags, FORT_APP_DATA app_data)
 {
@@ -411,8 +467,7 @@ inline static void fort_callout_ale_log_app_path(PFORT_CALLOUT_ALE_EXTRA cx,
     if (conn->ignore || !fort_callout_ale_log_app_path_check(conf_flags, app_data))
         return;
 
-    /* The Program's changed or unverified file isn't another program: the Program is alerted */
-    if (app_data.flags.file_changed || app_data.flags.file_unverified)
+    if (fort_callout_ale_log_app_path_skipped(conn, app_data))
         return;
 
     /* Fort Firewall's Service is logged allowed, without an alert */
@@ -502,20 +557,9 @@ inline static BOOL fort_callout_ale_log_conn_pending_check(
     return fort_callout_ale_log_conn_check_app(conn, conn->app.data, conf_flags);
 }
 
-inline static void fort_callout_ale_add_pending(
-        PCFORT_CALLOUT_ARG ca, PFORT_CALLOUT_ALE_EXTRA cx, const FORT_CONF_FLAGS conf_flags)
+static void fort_callout_ale_pend_status(
+        PFORT_CONF_META_CONN conn, const NTSTATUS status, const UCHAR reason)
 {
-    PFORT_CONF_META_CONN conn = &cx->conn;
-
-    /* The check's conn_alert is for the kept CONN only */
-    const UCHAR conn_alert = conn->act.conn_alert;
-
-    const BOOL log_conn = fort_callout_ale_log_conn_pending_check(conn, conf_flags);
-
-    const NTSTATUS status = fort_pending_add_packet(&fort_device()->pending, ca, cx, log_conn);
-
-    conn->act.conn_alert = conn_alert;
-
     if (status == STATUS_ALREADY_REGISTERED) {
         fort_callout_ale_ask_pended(conn);
         return;
@@ -527,7 +571,98 @@ inline static void fort_callout_ale_add_pending(
     }
 
     conn->act.drop_blocked = TRUE;
-    conn->reason = FORT_CONN_REASON_ASK_PENDING; /* drop (Pending) */
+    conn->reason = reason; /* drop (Pending) */
+}
+
+/* Requests the process's file's check for the Program found by the path, again if recheck and it's
+ * checked for another one */
+static NTSTATUS fort_callout_ale_file_request(PFORT_CALLOUT_ALE_EXTRA cx, BOOL recheck)
+{
+    PCFORT_CONF_META_CONN conn = &cx->conn;
+
+    FORT_LOG_PROC_SIGN_HEADER header = {
+        .inherited = conn->inherited,
+        .app_id = conn->app.data.app_id,
+        .proc.path_len = conn->real_path.len,
+    };
+
+    if (!fort_pstree_proc_file_request(&fort_device()->ps_tree, conn->process_id, &header, recheck))
+        return STATUS_SUCCESS; /* already requested */
+
+    const NTSTATUS status = fort_buffer_proc_sign_write(
+            &fort_device()->buffer, &cx->irp_info, &header, &conn->real_path);
+
+    /* Request the file again by the process's next connection */
+    if (!NT_SUCCESS(status)) {
+        fort_pstree_proc_file_unrequest(&fort_device()->ps_tree, conn->process_id);
+        return status;
+    }
+
+    /* The connection waits for the file's check */
+    fort_buffer_flush(&fort_device()->buffer, &cx->irp_info);
+
+    return STATUS_SUCCESS;
+}
+
+static NTSTATUS fort_callout_ale_pend_try(
+        PCFORT_CALLOUT_ARG ca, PFORT_CALLOUT_ALE_EXTRA cx, const BOOL log_conn)
+{
+    PCFORT_CONF_META_CONN conn = &cx->conn;
+
+    if (conn->file_unknown) {
+        const NTSTATUS status = fort_callout_ale_file_request(cx, /*recheck=*/TRUE);
+        if (!NT_SUCCESS(status))
+            return status;
+    }
+
+    /* The reauthorization can't be pended: its re-injected packet is */
+    if (conn->is_reauth)
+        return STATUS_ALREADY_REGISTERED;
+
+    return fort_pending_add_packet(&fort_device()->pending, ca, cx, log_conn);
+}
+
+static NTSTATUS fort_callout_ale_pend_add(
+        PCFORT_CALLOUT_ARG ca, PFORT_CALLOUT_ALE_EXTRA cx, const BOOL log_conn)
+{
+    NTSTATUS status;
+    int tries = 3;
+
+    /* The file's check requested by another connection has ended meanwhile: request it again */
+    do {
+        status = fort_callout_ale_pend_try(ca, cx, log_conn);
+    } while (status == STATUS_REQUEST_ABORTED && --tries > 0);
+
+    return status;
+}
+
+static void fort_callout_ale_pend(
+        PCFORT_CALLOUT_ARG ca, PFORT_CALLOUT_ALE_EXTRA cx, const BOOL log_conn, const UCHAR reason)
+{
+    PFORT_CONF_META_CONN conn = &cx->conn;
+
+    const NTSTATUS status = fort_callout_ale_pend_add(ca, cx, log_conn);
+    if (status == STATUS_RETRY) {
+        conn->file_unknown = FALSE; /* the process's file is checked meanwhile */
+        return;
+    }
+
+    fort_callout_ale_pend_status(conn, status, reason);
+}
+
+static void fort_callout_ale_add_pending(
+        PCFORT_CALLOUT_ARG ca, PFORT_CALLOUT_ALE_EXTRA cx, const FORT_CONF_FLAGS conf_flags)
+{
+    PFORT_CONF_META_CONN conn = &cx->conn;
+
+    /* The check's conn_alert is for the kept CONN only */
+    const UCHAR conn_alert = conn->act.conn_alert;
+
+    const BOOL log_conn = fort_callout_ale_log_conn_pending_check(conn, conf_flags);
+
+    fort_callout_ale_pend(ca, cx, log_conn, FORT_CONN_REASON_ASK_PENDING);
+
+    conn->act.conn_alert = conn_alert;
 }
 
 inline static BOOL fort_callout_ale_process_flow(
@@ -583,7 +718,7 @@ inline static void fort_callout_ale_ask_proc_allowed(
     conn->act.blocked = (UCHAR) fort_callout_ale_process_flow(cx, filter->conf_flags);
 }
 
-inline static void fort_callout_ale_ask(PCFORT_CALLOUT_ARG ca, PFORT_CALLOUT_ALE_EXTRA cx,
+static void fort_callout_ale_ask(PCFORT_CALLOUT_ARG ca, PFORT_CALLOUT_ALE_EXTRA cx,
         PCFORT_CONF_CONN_FILTER filter, const FORT_APP_DATA app_data)
 {
     PFORT_CONF_META_CONN conn = &cx->conn;
@@ -608,27 +743,111 @@ inline static void fort_callout_ale_ask(PCFORT_CALLOUT_ARG ca, PFORT_CALLOUT_ALE
     fort_callout_ale_add_pending(ca, cx, filter->conf_flags);
 }
 
-/* The connection decided by its App */
-inline static void fort_callout_ale_check_app(PCFORT_CALLOUT_ARG ca, PFORT_CALLOUT_ALE_EXTRA cx,
-        PFORT_CONF_REF conf_ref, PCFORT_CONF_CONN_FILTER filter)
+static void fort_callout_ale_file_unknown(PCFORT_CALLOUT_ARG ca, PFORT_CALLOUT_ALE_EXTRA cx,
+        PCFORT_CONF_CONN_FILTER filter, const FORT_APP_DATA app_data)
+{
+    /* Ask the user, while the process's file is checked */
+    if (cx->conn.ask_to_connect) {
+        fort_callout_ale_ask(ca, cx, filter, app_data);
+        return;
+    }
+
+    /* Wait silently for the check: the file may change its Program */
+    fort_callout_ale_pend(ca, cx, /*log_conn=*/FALSE, FORT_CONN_REASON_PUBLISHER_PENDING);
+}
+
+/* The connection decided by its App: FALSE, when it's failed or waits for its process's file */
+static BOOL fort_callout_ale_decide_app_data(
+        PCFORT_CALLOUT_ARG ca, PFORT_CALLOUT_ALE_EXTRA cx, PCFORT_CONF_CONN_FILTER filter)
 {
     PFORT_CONF_META_CONN conn = &cx->conn;
 
-    const FORT_CONF_FLAGS conf_flags = filter->conf_flags;
-
-    const FORT_APP_DATA app_data = fort_callout_ale_conf_app_data(ca, conn, conf_ref);
+    const FORT_APP_DATA app_data = conn->app.data;
 
     if (!conn->act.blocked) {
 
-        if (fort_callout_ale_process_flow(cx, conf_flags)) {
+        if (fort_callout_ale_process_flow(cx, filter->conf_flags)) {
             conn->act.blocked = TRUE; /* block (Error) */
-            return;
+            return FALSE;
         }
+    } else if (conn->file_unknown) {
+        /* The path isn't logged as a new Program: it may be found by the file */
+        fort_callout_ale_file_unknown(ca, cx, filter, app_data);
+        return FALSE;
     } else if (conn->ask_to_connect) {
-        fort_callout_ale_ask(ca, cx, filter, app_data);
+        fort_callout_ale_ask(ca, cx, filter, app_data); /* the file is known */
     }
 
-    fort_callout_ale_log_app_path(cx, conf_ref, conf_flags, app_data);
+    return TRUE;
+}
+
+static void fort_callout_ale_check_app_data(PCFORT_CALLOUT_ARG ca, PFORT_CALLOUT_ALE_EXTRA cx,
+        PFORT_CONF_REF conf_ref, PCFORT_CONF_CONN_FILTER filter)
+{
+    const FORT_APP_DATA app_data = cx->conn.app.data;
+
+    if (fort_callout_ale_decide_app_data(ca, cx, filter)) {
+        fort_callout_ale_log_app_path(cx, conf_ref, filter->conf_flags, app_data);
+    }
+}
+
+/* The Program is found by the path till its process's file is checked: not inlined to keep the
+ * connection's copy off the classify's stack */
+static DECLSPEC_NOINLINE void fort_callout_ale_check_app_file_unknown(PCFORT_CALLOUT_ARG ca,
+        PFORT_CALLOUT_ALE_EXTRA cx, PFORT_CONF_REF conf_ref, PCFORT_CONF_CONN_FILTER filter)
+{
+    PFORT_CONF_META_CONN conn = &cx->conn;
+
+    /* The filter's state before the Program's check */
+    const FORT_CONF_META_CONN conn_filtered = *conn;
+
+    fort_conf_conn_app_allowed(filter, conn, conn->app.data);
+
+    fort_callout_ale_check_app_data(ca, cx, conf_ref, filter);
+
+    if (conn->file_unknown)
+        return; /* allowed by the flags, pended or asked till the file's check */
+
+    /* The process's file is checked meanwhile: find the Program by it and check it again */
+    *conn = conn_filtered;
+    conn->file_unknown = FALSE;
+
+    fort_callout_ale_conf_app_file(conn, conf_ref);
+
+    fort_conf_conn_app_allowed(filter, conn, conn->app.data);
+
+    fort_callout_ale_check_app_data(ca, cx, conf_ref, filter);
+}
+
+/* The reauthorization can't wait for the process's file never checked: it's decided by the path's
+ * Program, as without the file's check, and requests the check for the process's next connection.
+ * The path isn't logged as a new Program: it may be found by the file. */
+static void fort_callout_ale_check_app_file_unanswered(
+        PCFORT_CALLOUT_ARG ca, PFORT_CALLOUT_ALE_EXTRA cx, PCFORT_CONF_CONN_FILTER filter)
+{
+    PFORT_CONF_META_CONN conn = &cx->conn;
+
+    fort_callout_ale_file_request(cx, /*recheck=*/FALSE);
+
+    conn->file_unknown = FALSE;
+
+    fort_conf_conn_app_allowed(filter, conn, conn->app.data);
+
+    fort_callout_ale_decide_app_data(ca, cx, filter);
+}
+
+inline static void fort_callout_ale_check_app(PCFORT_CALLOUT_ARG ca, PFORT_CALLOUT_ALE_EXTRA cx,
+        PFORT_CONF_REF conf_ref, PCFORT_CONF_CONN_FILTER filter)
+{
+    PCFORT_CONF_META_CONN conn = &cx->conn;
+
+    if (!conn->file_unknown) {
+        fort_callout_ale_check_app_data(ca, cx, conf_ref, filter);
+    } else if (conn->is_reauth) {
+        fort_callout_ale_check_app_file_unanswered(ca, cx, filter);
+    } else {
+        fort_callout_ale_check_app_file_unknown(ca, cx, conf_ref, filter);
+    }
 }
 
 /* The LAN connection allowed by the flags is blocked, when its App's proxy takes the LAN */
@@ -718,7 +937,8 @@ FORT_API FORT_CONF_CONN_FILTER fort_callout_ale_conn_filter(
     return filter;
 }
 
-/* Without the pending and logging: TRUE, when decided by the App */
+/* Without the pending and logging: TRUE, when decided by the App; the App found till its process's
+ * file is checked is decided with the file's pending by fort_callout_ale_check_app() */
 FORT_API BOOL fort_callout_ale_conn_decide(PCFORT_CALLOUT_ARG ca, PFORT_CONF_META_CONN conn,
         PFORT_CONF_REF conf_ref, PCFORT_CONF_CONN_FILTER filter)
 {
@@ -740,7 +960,9 @@ FORT_API BOOL fort_callout_ale_conn_decide(PCFORT_CALLOUT_ARG ca, PFORT_CONF_MET
 
     const FORT_APP_DATA app_data = fort_callout_ale_conf_app_data(ca, conn, conf_ref);
 
-    fort_conf_conn_app_allowed(filter, conn, app_data);
+    if (!conn->file_unknown) {
+        fort_conf_conn_app_allowed(filter, conn, app_data);
+    }
 
     return TRUE;
 }
