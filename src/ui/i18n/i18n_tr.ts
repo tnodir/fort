@@ -193,6 +193,13 @@
     </message>
 </context>
 <context>
+    <name>AllowPublisherField</name>
+    <message>
+        <source>Allow all programs of this publisher</source>
+        <translation>Bu Yayımcının Tüm Programlarına İzin Ver</translation>
+    </message>
+</context>
+<context>
     <name>AppConnsWindow</name>
     <message>
         <source>Program Connections</source>
@@ -204,6 +211,29 @@
     </message>
 </context>
 <context>
+    <name>AppInfo</name>
+    <message>
+        <source>Unsigned</source>
+        <translation>İmzasız</translation>
+    </message>
+    <message>
+        <source>Valid Signature</source>
+        <translation>Geçerli İmza</translation>
+    </message>
+    <message>
+        <source>Invalid Signature</source>
+        <translation>Geçersiz İmza</translation>
+    </message>
+    <message>
+        <source>Untrusted Signature</source>
+        <translation>Güvenilmeyen İmza</translation>
+    </message>
+    <message>
+        <source>Signature Error</source>
+        <translation>İmza Hatası</translation>
+    </message>
+</context>
+<context>
     <name>AppInfoRow</name>
     <message>
         <source>Copy Path</source>
@@ -212,6 +242,10 @@
     <message>
         <source>Open Folder</source>
         <translation>Klasörü Aç</translation>
+    </message>
+    <message>
+        <source>Not verified: from the file&apos;s version info</source>
+        <translation>Doğrulanmadı: dosyanın sürüm bilgisinden</translation>
     </message>
 </context>
 <context>
@@ -290,6 +324,10 @@
     <message>
         <source>Zones</source>
         <translation>Bölgeler</translation>
+    </message>
+    <message>
+        <source>Publisher</source>
+        <translation>Yayımcı</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -648,6 +686,18 @@ Yeni bir yedeğin olduğundan emin ol.</translation>
         <translation>&quot;Bağlantı Kurmayı İste&quot; zaman aşımı ile engellendi</translation>
     </message>
     <message>
+        <source>Program&apos;s publisher mismatch</source>
+        <translation>Programın Yayımcısı Uyuşmuyor</translation>
+    </message>
+    <message>
+        <source>Program&apos;s file changed</source>
+        <translation>Programın Dosyası Değişti</translation>
+    </message>
+    <message>
+        <source>Paused till the process&apos;s file is checked</source>
+        <translation>İşlemin dosyası denetlenene kadar duraklatıldı</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>Bilinmeyen</translation>
     </message>
@@ -674,6 +724,14 @@ Yeni bir yedeğin olduğundan emin ol.</translation>
     <message>
         <source>Injected Packets</source>
         <translation>Enjekte edilen paketler</translation>
+    </message>
+    <message>
+        <source>Accept the file&apos;s change in the Program&apos;s window to allow it</source>
+        <translation>İzin vermek için dosyanın değişikliğini Programın penceresinde kabul edin</translation>
+    </message>
+    <message>
+        <source>Expected publisher: %1</source>
+        <translation>Beklenen yayımcı: %1</translation>
     </message>
     <message>
         <source>Dropped</source>
@@ -1017,6 +1075,29 @@ Yeni bir yedeğin olduğundan emin ol.</translation>
     <message>
         <source>Servers of different protocols can&apos;t be mixed</source>
         <translation>Farklı protokollerin sunucuları karıştırılamaz</translation>
+    </message>
+</context>
+<context>
+    <name>FileChangeField</name>
+    <message>
+        <source>Accept the change</source>
+        <translation>Değişikliği Kabul Et</translation>
+    </message>
+    <message>
+        <source>not signed</source>
+        <translation>imzasız</translation>
+    </message>
+    <message>
+        <source>publisher changed</source>
+        <translation>yayımcı değişti</translation>
+    </message>
+    <message>
+        <source>File changed</source>
+        <translation>Dosya Değişti</translation>
+    </message>
+    <message>
+        <source>File changed: %1</source>
+        <translation>Dosya değişti: %1</translation>
     </message>
 </context>
 <context>
@@ -2868,8 +2949,38 @@ Veya bir pencereyi menüsündeki &quot;Fort&apos;a Yerleştir&quot; öğesiyle b
         <translation>Otomatik Öğren Filtreleme Modundan çıkıldığında uyarı verilen programları sil</translation>
     </message>
     <message>
+        <source>Allow Windows programs by publisher</source>
+        <translation>Windows Programlarına Yayımcıya Göre İzin Ver</translation>
+    </message>
+    <message>
+        <source>Add the Program of the publisher &quot;Microsoft Windows&quot;, allowing all the files signed by it.
+The first connection of an unknown program waits for the check of its file&apos;s signature by the Service</source>
+        <translation>&quot;Microsoft Windows&quot; yayımcısının Programını ekle ve onun imzaladığı tüm dosyalara izin ver.
+Bilinmeyen bir programın ilk bağlantısı, dosyasının imzasının Hizmet tarafından denetlenmesini bekler</translation>
+    </message>
+    <message>
         <source>Don&apos;t delete the programs of the drives which are not mounted now</source>
         <translation>Şu anda bağlı olmayan sürücülerin programlarını silme</translation>
+    </message>
+    <message>
+        <source>Ask again on a file&apos;s change:</source>
+        <translation>Dosya Değiştiğinde Yeniden Sor:</translation>
+    </message>
+    <message>
+        <source>Ask again, when a Program&apos;s file differs from the saved one</source>
+        <translation>Bir Programın dosyası kaydedilenden farklı olduğunda yeniden sor</translation>
+    </message>
+    <message>
+        <source>Never</source>
+        <translation>Asla</translation>
+    </message>
+    <message>
+        <source>On the publisher&apos;s change</source>
+        <translation>Yayımcı Değiştiğinde</translation>
+    </message>
+    <message>
+        <source>On any change</source>
+        <translation>Herhangi Bir Değişiklikte</translation>
     </message>
     <message>
         <source>Write the driver&apos;s configuration changes to the System event log</source>
@@ -3110,6 +3221,10 @@ Veya bir pencereyi menüsündeki &quot;Fort&apos;a Yerleştir&quot; öğesiyle b
         <translation>Joker Değiştir</translation>
     </message>
     <message>
+        <source>Publisher:</source>
+        <translation>Yayımcı:</translation>
+    </message>
+    <message>
         <source>Name:</source>
         <translation>Ad:</translation>
     </message>
@@ -3336,6 +3451,14 @@ Veya bir pencereyi menüsündeki &quot;Fort&apos;a Yerleştir&quot; öğesiyle b
         <translation>&apos; Eskimiş Olanlar Silinmesin</translation>
     </message>
     <message>
+        <source>Check the file&apos;s changes</source>
+        <translation>Dosyanın Değişikliklerini Denetle</translation>
+    </message>
+    <message>
+        <source>Ask again, when the program&apos;s file differs from the saved one</source>
+        <translation>Programın dosyası kaydedilenden farklı olduğunda yeniden sor</translation>
+    </message>
+    <message>
         <source>Collect allowed connections</source>
         <translation>İzin Verilen Bağlantıları Topla</translation>
     </message>
@@ -3420,6 +3543,10 @@ Veya bir pencereyi menüsündeki &quot;Fort&apos;a Yerleştir&quot; öğesiyle b
 </context>
 <context>
     <name>ProgramEditController</name>
+    <message>
+        <source>Failed to add the publisher!</source>
+        <translation>Yayımcı eklenemedi!</translation>
+    </message>
     <message>
         <source>Attention: This option is very dangerous!!!
 
@@ -3637,6 +3764,17 @@ Lütfen aynı yolu kullanan başka bir programı dene.</translation>
     <message>
         <source>Custom</source>
         <translation>Özel</translation>
+    </message>
+</context>
+<context>
+    <name>PublisherField</name>
+    <message>
+        <source>None</source>
+        <translation>Yok</translation>
+    </message>
+    <message>
+        <source>The file must be signed by the publisher</source>
+        <translation>Dosya yayımcı tarafından imzalanmış olmalıdır</translation>
     </message>
 </context>
 <context>

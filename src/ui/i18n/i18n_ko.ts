@@ -193,6 +193,13 @@
     </message>
 </context>
 <context>
+    <name>AllowPublisherField</name>
+    <message>
+        <source>Allow all programs of this publisher</source>
+        <translation>이 게시자의 모든 프로그램 허용</translation>
+    </message>
+</context>
+<context>
     <name>AppConnsWindow</name>
     <message>
         <source>Program Connections</source>
@@ -204,6 +211,29 @@
     </message>
 </context>
 <context>
+    <name>AppInfo</name>
+    <message>
+        <source>Unsigned</source>
+        <translation>서명 안 됨</translation>
+    </message>
+    <message>
+        <source>Valid Signature</source>
+        <translation>유효한 서명</translation>
+    </message>
+    <message>
+        <source>Invalid Signature</source>
+        <translation>잘못된 서명</translation>
+    </message>
+    <message>
+        <source>Untrusted Signature</source>
+        <translation>신뢰할 수 없는 서명</translation>
+    </message>
+    <message>
+        <source>Signature Error</source>
+        <translation>서명 오류</translation>
+    </message>
+</context>
+<context>
     <name>AppInfoRow</name>
     <message>
         <source>Copy Path</source>
@@ -212,6 +242,10 @@
     <message>
         <source>Open Folder</source>
         <translation>폴더 열기</translation>
+    </message>
+    <message>
+        <source>Not verified: from the file&apos;s version info</source>
+        <translation>확인되지 않음: 파일의 버전 정보에서 가져옴</translation>
     </message>
 </context>
 <context>
@@ -290,6 +324,10 @@
     <message>
         <source>Zones</source>
         <translation>구역</translation>
+    </message>
+    <message>
+        <source>Publisher</source>
+        <translation>게시자</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -648,6 +686,18 @@ Make sure that you have a fresh backup.</source>
         <translation>&quot;연결 요청&quot; 시간 초과로 차단됨</translation>
     </message>
     <message>
+        <source>Program&apos;s publisher mismatch</source>
+        <translation>프로그램의 게시자 불일치</translation>
+    </message>
+    <message>
+        <source>Program&apos;s file changed</source>
+        <translation>프로그램의 파일 변경됨</translation>
+    </message>
+    <message>
+        <source>Paused till the process&apos;s file is checked</source>
+        <translation>프로세스의 파일을 확인할 때까지 일시 중지됨</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>알 수 없음</translation>
     </message>
@@ -674,6 +724,14 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Injected Packets</source>
         <translation>주입된 패킷</translation>
+    </message>
+    <message>
+        <source>Accept the file&apos;s change in the Program&apos;s window to allow it</source>
+        <translation>허용하려면 프로그램 창에서 파일 변경을 수락하세요</translation>
+    </message>
+    <message>
+        <source>Expected publisher: %1</source>
+        <translation>예상 게시자: %1</translation>
     </message>
     <message>
         <source>Dropped</source>
@@ -1017,6 +1075,29 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Servers of different protocols can&apos;t be mixed</source>
         <translation>서로 다른 프로토콜의 서버는 함께 사용할 수 없습니다</translation>
+    </message>
+</context>
+<context>
+    <name>FileChangeField</name>
+    <message>
+        <source>Accept the change</source>
+        <translation>변경 수락</translation>
+    </message>
+    <message>
+        <source>not signed</source>
+        <translation>서명 안 됨</translation>
+    </message>
+    <message>
+        <source>publisher changed</source>
+        <translation>게시자 변경됨</translation>
+    </message>
+    <message>
+        <source>File changed</source>
+        <translation>파일 변경됨</translation>
+    </message>
+    <message>
+        <source>File changed: %1</source>
+        <translation>파일 변경됨: %1</translation>
     </message>
 </context>
 <context>
@@ -2868,8 +2949,38 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
         <translation>자동 학습 필터 모드를 벗어날 때 경고된 프로그램 삭제</translation>
     </message>
     <message>
+        <source>Allow Windows programs by publisher</source>
+        <translation>게시자별로 Windows 프로그램 허용</translation>
+    </message>
+    <message>
+        <source>Add the Program of the publisher &quot;Microsoft Windows&quot;, allowing all the files signed by it.
+The first connection of an unknown program waits for the check of its file&apos;s signature by the Service</source>
+        <translation>&quot;Microsoft Windows&quot; 게시자의 프로그램을 추가하여 해당 게시자가 서명한 모든 파일을 허용.
+알 수 없는 프로그램의 첫 연결은 서비스가 해당 파일의 서명을 확인할 때까지 대기합니다</translation>
+    </message>
+    <message>
         <source>Don&apos;t delete the programs of the drives which are not mounted now</source>
         <translation>현재 마운트되지 않은 드라이브의 프로그램을 삭제하지 않음</translation>
+    </message>
+    <message>
+        <source>Ask again on a file&apos;s change:</source>
+        <translation>파일 변경 시 다시 묻기:</translation>
+    </message>
+    <message>
+        <source>Ask again, when a Program&apos;s file differs from the saved one</source>
+        <translation>프로그램의 파일이 저장된 파일과 다를 때 다시 묻기</translation>
+    </message>
+    <message>
+        <source>Never</source>
+        <translation>안 함</translation>
+    </message>
+    <message>
+        <source>On the publisher&apos;s change</source>
+        <translation>게시자 변경 시</translation>
+    </message>
+    <message>
+        <source>On any change</source>
+        <translation>모든 변경 시</translation>
     </message>
     <message>
         <source>Write the driver&apos;s configuration changes to the System event log</source>
@@ -3110,6 +3221,10 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
         <translation>와일드카드 전환</translation>
     </message>
     <message>
+        <source>Publisher:</source>
+        <translation>게시자:</translation>
+    </message>
+    <message>
         <source>Name:</source>
         <translation>이름:</translation>
     </message>
@@ -3336,6 +3451,14 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
         <translation>쓸모없는 것으로 정리하지 않음</translation>
     </message>
     <message>
+        <source>Check the file&apos;s changes</source>
+        <translation>파일 변경 확인</translation>
+    </message>
+    <message>
+        <source>Ask again, when the program&apos;s file differs from the saved one</source>
+        <translation>프로그램의 파일이 저장된 파일과 다를 때 다시 묻기</translation>
+    </message>
+    <message>
         <source>Collect allowed connections</source>
         <translation>허용된 연결 집계</translation>
     </message>
@@ -3420,6 +3543,10 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
 </context>
 <context>
     <name>ProgramEditController</name>
+    <message>
+        <source>Failed to add the publisher!</source>
+        <translation>게시자를 추가하지 못했습니다!</translation>
+    </message>
     <message>
         <source>Attention: This option is very dangerous!!!
 
@@ -3638,6 +3765,17 @@ Please check other program with the same path.</source>
     <message>
         <source>Custom</source>
         <translation>사용자 지정</translation>
+    </message>
+</context>
+<context>
+    <name>PublisherField</name>
+    <message>
+        <source>None</source>
+        <translation>없음</translation>
+    </message>
+    <message>
+        <source>The file must be signed by the publisher</source>
+        <translation>파일은 게시자가 서명해야 합니다</translation>
     </message>
 </context>
 <context>

@@ -193,6 +193,13 @@
     </message>
 </context>
 <context>
+    <name>AllowPublisherField</name>
+    <message>
+        <source>Allow all programs of this publisher</source>
+        <translation>اجازه به همه برنامه‌های این ناشر</translation>
+    </message>
+</context>
+<context>
     <name>AppConnsWindow</name>
     <message>
         <source>Program Connections</source>
@@ -204,6 +211,29 @@
     </message>
 </context>
 <context>
+    <name>AppInfo</name>
+    <message>
+        <source>Unsigned</source>
+        <translation>بدون امضا</translation>
+    </message>
+    <message>
+        <source>Valid Signature</source>
+        <translation>امضای معتبر</translation>
+    </message>
+    <message>
+        <source>Invalid Signature</source>
+        <translation>امضای نامعتبر</translation>
+    </message>
+    <message>
+        <source>Untrusted Signature</source>
+        <translation>امضای غیرقابل‌اعتماد</translation>
+    </message>
+    <message>
+        <source>Signature Error</source>
+        <translation>خطای امضا</translation>
+    </message>
+</context>
+<context>
     <name>AppInfoRow</name>
     <message>
         <source>Copy Path</source>
@@ -212,6 +242,10 @@
     <message>
         <source>Open Folder</source>
         <translation>باز کردن پوشه</translation>
+    </message>
+    <message>
+        <source>Not verified: from the file&apos;s version info</source>
+        <translation>تأییدنشده: از اطلاعات نسخه فایل</translation>
     </message>
 </context>
 <context>
@@ -290,6 +324,10 @@
     <message>
         <source>Zones</source>
         <translation>مناطق</translation>
+    </message>
+    <message>
+        <source>Publisher</source>
+        <translation>ناشر</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -648,6 +686,18 @@ Make sure that you have a fresh backup.</source>
         <translation>مسدودشده با پایان مهلت «پرسش برای اتصال»</translation>
     </message>
     <message>
+        <source>Program&apos;s publisher mismatch</source>
+        <translation>عدم تطابق ناشر برنامه</translation>
+    </message>
+    <message>
+        <source>Program&apos;s file changed</source>
+        <translation>تغییر فایل برنامه</translation>
+    </message>
+    <message>
+        <source>Paused till the process&apos;s file is checked</source>
+        <translation>متوقف‌شده تا بررسی فایل فرایند</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>ناشناخته</translation>
     </message>
@@ -674,6 +724,14 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Injected Packets</source>
         <translation>بسته‌های تزریق‌شده</translation>
+    </message>
+    <message>
+        <source>Accept the file&apos;s change in the Program&apos;s window to allow it</source>
+        <translation>برای اجازه دادن، تغییر فایل را در پنجره برنامه بپذیرید</translation>
+    </message>
+    <message>
+        <source>Expected publisher: %1</source>
+        <translation>ناشر مورد انتظار: %1</translation>
     </message>
     <message>
         <source>Dropped</source>
@@ -1017,6 +1075,29 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Servers of different protocols can&apos;t be mixed</source>
         <translation>سرورهای پروتکل‌های مختلف را نمی‌توان با هم ترکیب کرد</translation>
+    </message>
+</context>
+<context>
+    <name>FileChangeField</name>
+    <message>
+        <source>Accept the change</source>
+        <translation>پذیرش تغییر</translation>
+    </message>
+    <message>
+        <source>not signed</source>
+        <translation>امضانشده</translation>
+    </message>
+    <message>
+        <source>publisher changed</source>
+        <translation>ناشر تغییر کرده</translation>
+    </message>
+    <message>
+        <source>File changed</source>
+        <translation>فایل تغییر کرده است</translation>
+    </message>
+    <message>
+        <source>File changed: %1</source>
+        <translation>فایل تغییر کرده است: %1</translation>
     </message>
 </context>
 <context>
@@ -2868,8 +2949,38 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
         <translation>حذف برنامه‌های دارای هشدار هنگام خروج از حالت فیلتر یادگیری خودکار</translation>
     </message>
     <message>
+        <source>Allow Windows programs by publisher</source>
+        <translation>اجازه به برنامه‌های Windows بر اساس ناشر</translation>
+    </message>
+    <message>
+        <source>Add the Program of the publisher &quot;Microsoft Windows&quot;, allowing all the files signed by it.
+The first connection of an unknown program waits for the check of its file&apos;s signature by the Service</source>
+        <translation>افزودن برنامه ناشر «Microsoft Windows»، با اجازه به همه فایل‌های امضاشده توسط آن.
+نخستین اتصال یک برنامه ناشناخته منتظر بررسی امضای فایل آن توسط سرویس می‌ماند</translation>
+    </message>
+    <message>
         <source>Don&apos;t delete the programs of the drives which are not mounted now</source>
         <translation>حذف نکردن برنامه‌های درایوهایی که اکنون متصل نیستند</translation>
+    </message>
+    <message>
+        <source>Ask again on a file&apos;s change:</source>
+        <translation>پرسش دوباره هنگام تغییر فایل:</translation>
+    </message>
+    <message>
+        <source>Ask again, when a Program&apos;s file differs from the saved one</source>
+        <translation>پرسش دوباره، وقتی فایل برنامه با فایل ذخیره‌شده متفاوت است</translation>
+    </message>
+    <message>
+        <source>Never</source>
+        <translation>هرگز</translation>
+    </message>
+    <message>
+        <source>On the publisher&apos;s change</source>
+        <translation>هنگام تغییر ناشر</translation>
+    </message>
+    <message>
+        <source>On any change</source>
+        <translation>هنگام هر تغییر</translation>
     </message>
     <message>
         <source>Write the driver&apos;s configuration changes to the System event log</source>
@@ -3110,6 +3221,10 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
         <translation>تغییر الگوی عام</translation>
     </message>
     <message>
+        <source>Publisher:</source>
+        <translation>ناشر:</translation>
+    </message>
+    <message>
         <source>Name:</source>
         <translation>نام:</translation>
     </message>
@@ -3336,6 +3451,14 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
         <translation>به‌عنوان منسوخ پاک‌سازی نشود</translation>
     </message>
     <message>
+        <source>Check the file&apos;s changes</source>
+        <translation>بررسی تغییرات فایل</translation>
+    </message>
+    <message>
+        <source>Ask again, when the program&apos;s file differs from the saved one</source>
+        <translation>پرسش دوباره، وقتی فایل برنامه با فایل ذخیره‌شده متفاوت است</translation>
+    </message>
+    <message>
         <source>Collect allowed connections</source>
         <translation>ثبت اتصال‌های مجاز</translation>
     </message>
@@ -3420,6 +3543,10 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
 </context>
 <context>
     <name>ProgramEditController</name>
+    <message>
+        <source>Failed to add the publisher!</source>
+        <translation>افزودن ناشر ناموفق بود!</translation>
+    </message>
     <message>
         <source>Attention: This option is very dangerous!!!
 
@@ -3638,6 +3765,17 @@ Please check other program with the same path.</source>
     <message>
         <source>Custom</source>
         <translation>سفارشی</translation>
+    </message>
+</context>
+<context>
+    <name>PublisherField</name>
+    <message>
+        <source>None</source>
+        <translation>هیچ‌کدام</translation>
+    </message>
+    <message>
+        <source>The file must be signed by the publisher</source>
+        <translation>فایل باید توسط ناشر امضا شده باشد</translation>
     </message>
 </context>
 <context>

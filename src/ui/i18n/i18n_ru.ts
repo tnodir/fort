@@ -193,6 +193,13 @@
     </message>
 </context>
 <context>
+    <name>AllowPublisherField</name>
+    <message>
+        <source>Allow all programs of this publisher</source>
+        <translation>Разрешить все программы этого издателя</translation>
+    </message>
+</context>
+<context>
     <name>AppConnsWindow</name>
     <message>
         <source>Program Connections</source>
@@ -204,6 +211,29 @@
     </message>
 </context>
 <context>
+    <name>AppInfo</name>
+    <message>
+        <source>Unsigned</source>
+        <translation>Без подписи</translation>
+    </message>
+    <message>
+        <source>Valid Signature</source>
+        <translation>Действительная подпись</translation>
+    </message>
+    <message>
+        <source>Invalid Signature</source>
+        <translation>Недействительная подпись</translation>
+    </message>
+    <message>
+        <source>Untrusted Signature</source>
+        <translation>Недоверенная подпись</translation>
+    </message>
+    <message>
+        <source>Signature Error</source>
+        <translation>Ошибка подписи</translation>
+    </message>
+</context>
+<context>
     <name>AppInfoRow</name>
     <message>
         <source>Copy Path</source>
@@ -212,6 +242,10 @@
     <message>
         <source>Open Folder</source>
         <translation>Открыть папку</translation>
+    </message>
+    <message>
+        <source>Not verified: from the file&apos;s version info</source>
+        <translation>Не проверено: из сведений о версии файла</translation>
     </message>
 </context>
 <context>
@@ -290,6 +324,10 @@
     <message>
         <source>Zones</source>
         <translation>Зоны</translation>
+    </message>
+    <message>
+        <source>Publisher</source>
+        <translation>Издатель</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -648,6 +686,18 @@ Make sure that you have a fresh backup.</source>
         <translation>Заблокировано по тайм-ауту функции &quot;Запрос на соединение&quot;</translation>
     </message>
     <message>
+        <source>Program&apos;s publisher mismatch</source>
+        <translation>Несовпадение издателя Программы</translation>
+    </message>
+    <message>
+        <source>Program&apos;s file changed</source>
+        <translation>Файл Программы изменён</translation>
+    </message>
+    <message>
+        <source>Paused till the process&apos;s file is checked</source>
+        <translation>Приостановлено до проверки файла процесса</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>Неизвестно</translation>
     </message>
@@ -674,6 +724,14 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Injected Packets</source>
         <translation>Внедрённые пакеты</translation>
+    </message>
+    <message>
+        <source>Accept the file&apos;s change in the Program&apos;s window to allow it</source>
+        <translation>Примите изменение файла в окне Программы, чтобы разрешить её</translation>
+    </message>
+    <message>
+        <source>Expected publisher: %1</source>
+        <translation>Ожидаемый издатель: %1</translation>
     </message>
     <message>
         <source>Dropped</source>
@@ -1017,6 +1075,29 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Servers of different protocols can&apos;t be mixed</source>
         <translation>Нельзя смешивать серверы разных протоколов</translation>
+    </message>
+</context>
+<context>
+    <name>FileChangeField</name>
+    <message>
+        <source>Accept the change</source>
+        <translation>Принять изменение</translation>
+    </message>
+    <message>
+        <source>not signed</source>
+        <translation>не подписан</translation>
+    </message>
+    <message>
+        <source>publisher changed</source>
+        <translation>издатель изменён</translation>
+    </message>
+    <message>
+        <source>File changed</source>
+        <translation>Файл изменён</translation>
+    </message>
+    <message>
+        <source>File changed: %1</source>
+        <translation>Файл изменён: %1</translation>
     </message>
 </context>
 <context>
@@ -2868,8 +2949,38 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
         <translation>Удалять оповещённые программы при выходе из режима фильтра Автообучение</translation>
     </message>
     <message>
+        <source>Allow Windows programs by publisher</source>
+        <translation>Разрешать программы Windows по издателю</translation>
+    </message>
+    <message>
+        <source>Add the Program of the publisher &quot;Microsoft Windows&quot;, allowing all the files signed by it.
+The first connection of an unknown program waits for the check of its file&apos;s signature by the Service</source>
+        <translation>Добавить Программу издателя &quot;Microsoft Windows&quot;, разрешающую все подписанные им файлы.
+Первое соединение неизвестной программы ждёт проверки подписи её файла Службой</translation>
+    </message>
+    <message>
         <source>Don&apos;t delete the programs of the drives which are not mounted now</source>
         <translation>Не удалять программы с дисков, которые сейчас не подключены</translation>
+    </message>
+    <message>
+        <source>Ask again on a file&apos;s change:</source>
+        <translation>Спрашивать снова при изменении файла:</translation>
+    </message>
+    <message>
+        <source>Ask again, when a Program&apos;s file differs from the saved one</source>
+        <translation>Спрашивать снова, когда файл Программы отличается от сохранённого</translation>
+    </message>
+    <message>
+        <source>Never</source>
+        <translation>Никогда</translation>
+    </message>
+    <message>
+        <source>On the publisher&apos;s change</source>
+        <translation>При смене издателя</translation>
+    </message>
+    <message>
+        <source>On any change</source>
+        <translation>При любом изменении</translation>
     </message>
     <message>
         <source>Write the driver&apos;s configuration changes to the System event log</source>
@@ -3110,6 +3221,10 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
         <translation>Переключить режим маски</translation>
     </message>
     <message>
+        <source>Publisher:</source>
+        <translation>Издатель:</translation>
+    </message>
+    <message>
         <source>Name:</source>
         <translation>Наименование:</translation>
     </message>
@@ -3336,6 +3451,14 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
         <translation>Не удалять как устаревшее</translation>
     </message>
     <message>
+        <source>Check the file&apos;s changes</source>
+        <translation>Проверять изменения файла</translation>
+    </message>
+    <message>
+        <source>Ask again, when the program&apos;s file differs from the saved one</source>
+        <translation>Спрашивать снова, когда файл программы отличается от сохранённого</translation>
+    </message>
+    <message>
         <source>Collect allowed connections</source>
         <translation>Собирать разрешённые соединения</translation>
     </message>
@@ -3420,6 +3543,10 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
 </context>
 <context>
     <name>ProgramEditController</name>
+    <message>
+        <source>Failed to add the publisher!</source>
+        <translation>Не удалось добавить издателя!</translation>
+    </message>
     <message>
         <source>Attention: This option is very dangerous!!!
 
@@ -3638,6 +3765,17 @@ Please check other program with the same path.</source>
     <message>
         <source>Custom</source>
         <translation>Другое</translation>
+    </message>
+</context>
+<context>
+    <name>PublisherField</name>
+    <message>
+        <source>None</source>
+        <translation>Нет</translation>
+    </message>
+    <message>
+        <source>The file must be signed by the publisher</source>
+        <translation>Файл должен быть подписан издателем</translation>
     </message>
 </context>
 <context>

@@ -193,6 +193,13 @@
     </message>
 </context>
 <context>
+    <name>AllowPublisherField</name>
+    <message>
+        <source>Allow all programs of this publisher</source>
+        <translation>Alle Programme dieses Herausgebers zulassen</translation>
+    </message>
+</context>
+<context>
     <name>AppConnsWindow</name>
     <message>
         <source>Program Connections</source>
@@ -204,6 +211,29 @@
     </message>
 </context>
 <context>
+    <name>AppInfo</name>
+    <message>
+        <source>Unsigned</source>
+        <translation>Nicht signiert</translation>
+    </message>
+    <message>
+        <source>Valid Signature</source>
+        <translation>Gültige Signatur</translation>
+    </message>
+    <message>
+        <source>Invalid Signature</source>
+        <translation>Ungültige Signatur</translation>
+    </message>
+    <message>
+        <source>Untrusted Signature</source>
+        <translation>Nicht vertrauenswürdige Signatur</translation>
+    </message>
+    <message>
+        <source>Signature Error</source>
+        <translation>Signaturfehler</translation>
+    </message>
+</context>
+<context>
     <name>AppInfoRow</name>
     <message>
         <source>Copy Path</source>
@@ -212,6 +242,10 @@
     <message>
         <source>Open Folder</source>
         <translation>Ordner öffnen</translation>
+    </message>
+    <message>
+        <source>Not verified: from the file&apos;s version info</source>
+        <translation>Nicht überprüft: aus den Versionsinformationen der Datei</translation>
     </message>
 </context>
 <context>
@@ -290,6 +324,10 @@
     <message>
         <source>Zones</source>
         <translation>Zonen</translation>
+    </message>
+    <message>
+        <source>Publisher</source>
+        <translation>Herausgeber</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -648,6 +686,18 @@ Stellen Sie sicher, dass Sie eine neue Sicherung haben.</translation>
         <translation>Blockiert durch Zeitlimit von &quot;Nach Verbindung fragen&quot;</translation>
     </message>
     <message>
+        <source>Program&apos;s publisher mismatch</source>
+        <translation>Herausgeber des Programms stimmt nicht überein</translation>
+    </message>
+    <message>
+        <source>Program&apos;s file changed</source>
+        <translation>Datei des Programms geändert</translation>
+    </message>
+    <message>
+        <source>Paused till the process&apos;s file is checked</source>
+        <translation>Angehalten, bis die Datei des Prozesses geprüft ist</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>Unbekannt</translation>
     </message>
@@ -674,6 +724,14 @@ Stellen Sie sicher, dass Sie eine neue Sicherung haben.</translation>
     <message>
         <source>Injected Packets</source>
         <translation>Injizierte Pakete</translation>
+    </message>
+    <message>
+        <source>Accept the file&apos;s change in the Program&apos;s window to allow it</source>
+        <translation>Akzeptieren Sie die Änderung der Datei im Fenster des Programms, um es zuzulassen</translation>
+    </message>
+    <message>
+        <source>Expected publisher: %1</source>
+        <translation>Erwarteter Herausgeber: %1</translation>
     </message>
     <message>
         <source>Dropped</source>
@@ -1017,6 +1075,29 @@ Stellen Sie sicher, dass Sie eine neue Sicherung haben.</translation>
     <message>
         <source>Servers of different protocols can&apos;t be mixed</source>
         <translation>Server verschiedener Protokolle können nicht gemischt werden</translation>
+    </message>
+</context>
+<context>
+    <name>FileChangeField</name>
+    <message>
+        <source>Accept the change</source>
+        <translation>Änderung akzeptieren</translation>
+    </message>
+    <message>
+        <source>not signed</source>
+        <translation>nicht signiert</translation>
+    </message>
+    <message>
+        <source>publisher changed</source>
+        <translation>Herausgeber geändert</translation>
+    </message>
+    <message>
+        <source>File changed</source>
+        <translation>Datei geändert</translation>
+    </message>
+    <message>
+        <source>File changed: %1</source>
+        <translation>Datei geändert: %1</translation>
     </message>
 </context>
 <context>
@@ -2868,8 +2949,38 @@ Oder verschieben Sie ein Fenster mit dem Eintrag &quot;In Mein Fort andocken&quo
         <translation>Alarmierte Programme löschen, wenn der Filter-Modus „Automatisches lernen“ verlassen wird</translation>
     </message>
     <message>
+        <source>Allow Windows programs by publisher</source>
+        <translation>Windows-Programme nach Herausgeber zulassen</translation>
+    </message>
+    <message>
+        <source>Add the Program of the publisher &quot;Microsoft Windows&quot;, allowing all the files signed by it.
+The first connection of an unknown program waits for the check of its file&apos;s signature by the Service</source>
+        <translation>Das Programm des Herausgebers &quot;Microsoft Windows&quot; hinzufügen, das alle von ihm signierten Dateien zulässt.
+Die erste Verbindung eines unbekannten Programms wartet auf die Prüfung der Signatur seiner Datei durch den Dienst</translation>
+    </message>
+    <message>
         <source>Don&apos;t delete the programs of the drives which are not mounted now</source>
         <translation>Programme von Laufwerken, die gerade nicht eingebunden sind, nicht löschen</translation>
+    </message>
+    <message>
+        <source>Ask again on a file&apos;s change:</source>
+        <translation>Bei Änderung einer Datei erneut fragen:</translation>
+    </message>
+    <message>
+        <source>Ask again, when a Program&apos;s file differs from the saved one</source>
+        <translation>Erneut fragen, wenn die Datei eines Programms von der gespeicherten abweicht</translation>
+    </message>
+    <message>
+        <source>Never</source>
+        <translation>Nie</translation>
+    </message>
+    <message>
+        <source>On the publisher&apos;s change</source>
+        <translation>Bei Änderung des Herausgebers</translation>
+    </message>
+    <message>
+        <source>On any change</source>
+        <translation>Bei jeder Änderung</translation>
     </message>
     <message>
         <source>Write the driver&apos;s configuration changes to the System event log</source>
@@ -3110,6 +3221,10 @@ Oder verschieben Sie ein Fenster mit dem Eintrag &quot;In Mein Fort andocken&quo
         <translation>Platzhalter wechseln</translation>
     </message>
     <message>
+        <source>Publisher:</source>
+        <translation>Herausgeber:</translation>
+    </message>
+    <message>
         <source>Name:</source>
         <translation>Name:</translation>
     </message>
@@ -3336,6 +3451,14 @@ Oder verschieben Sie ein Fenster mit dem Eintrag &quot;In Mein Fort andocken&quo
         <translation>Nicht löschen wenn veraltet</translation>
     </message>
     <message>
+        <source>Check the file&apos;s changes</source>
+        <translation>Änderungen der Datei prüfen</translation>
+    </message>
+    <message>
+        <source>Ask again, when the program&apos;s file differs from the saved one</source>
+        <translation>Erneut fragen, wenn die Datei des Programms von der gespeicherten abweicht</translation>
+    </message>
+    <message>
         <source>Collect allowed connections</source>
         <translation>Sammle erlaubte Verbindungen</translation>
     </message>
@@ -3420,6 +3543,10 @@ Oder verschieben Sie ein Fenster mit dem Eintrag &quot;In Mein Fort andocken&quo
 </context>
 <context>
     <name>ProgramEditController</name>
+    <message>
+        <source>Failed to add the publisher!</source>
+        <translation>Herausgeber konnte nicht hinzugefügt werden!</translation>
+    </message>
     <message>
         <source>Attention: This option is very dangerous!!!
 
@@ -3638,6 +3765,17 @@ Bitte prüfen Sie ein anderes Programm mit demselben Pfad.</translation>
     <message>
         <source>Custom</source>
         <translation>Benutzerdefiniert</translation>
+    </message>
+</context>
+<context>
+    <name>PublisherField</name>
+    <message>
+        <source>None</source>
+        <translation>Keiner</translation>
+    </message>
+    <message>
+        <source>The file must be signed by the publisher</source>
+        <translation>Die Datei muss vom Herausgeber signiert sein</translation>
     </message>
 </context>
 <context>

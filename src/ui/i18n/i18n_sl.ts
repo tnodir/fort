@@ -193,6 +193,13 @@
     </message>
 </context>
 <context>
+    <name>AllowPublisherField</name>
+    <message>
+        <source>Allow all programs of this publisher</source>
+        <translation>Dovoli vse programe tega izdajatelja</translation>
+    </message>
+</context>
+<context>
     <name>AppConnsWindow</name>
     <message>
         <source>Program Connections</source>
@@ -204,6 +211,29 @@
     </message>
 </context>
 <context>
+    <name>AppInfo</name>
+    <message>
+        <source>Unsigned</source>
+        <translation>Nepodpisano</translation>
+    </message>
+    <message>
+        <source>Valid Signature</source>
+        <translation>Veljaven podpis</translation>
+    </message>
+    <message>
+        <source>Invalid Signature</source>
+        <translation>Neveljaven podpis</translation>
+    </message>
+    <message>
+        <source>Untrusted Signature</source>
+        <translation>Nezaupanja vreden podpis</translation>
+    </message>
+    <message>
+        <source>Signature Error</source>
+        <translation>Napaka podpisa</translation>
+    </message>
+</context>
+<context>
     <name>AppInfoRow</name>
     <message>
         <source>Copy Path</source>
@@ -212,6 +242,10 @@
     <message>
         <source>Open Folder</source>
         <translation>Odpri mapo</translation>
+    </message>
+    <message>
+        <source>Not verified: from the file&apos;s version info</source>
+        <translation>Ni preverjeno: iz podatkov o različici datoteke</translation>
     </message>
 </context>
 <context>
@@ -290,6 +324,10 @@
     <message>
         <source>Zones</source>
         <translation>Področja</translation>
+    </message>
+    <message>
+        <source>Publisher</source>
+        <translation>Izdajatelj</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -648,6 +686,18 @@ Prepričajte se, da imate svežo varnostno kopijo.</translation>
         <translation>Blokirano zaradi časovne omejitve &quot;Vprašaj za povezavo&quot;</translation>
     </message>
     <message>
+        <source>Program&apos;s publisher mismatch</source>
+        <translation>Neujemanje izdajatelja Programa</translation>
+    </message>
+    <message>
+        <source>Program&apos;s file changed</source>
+        <translation>Datoteka Programa je spremenjena</translation>
+    </message>
+    <message>
+        <source>Paused till the process&apos;s file is checked</source>
+        <translation>Začasno ustavljeno do preverjanja datoteke procesa</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>Neznano</translation>
     </message>
@@ -674,6 +724,14 @@ Prepričajte se, da imate svežo varnostno kopijo.</translation>
     <message>
         <source>Injected Packets</source>
         <translation>Vstavljeni paketi</translation>
+    </message>
+    <message>
+        <source>Accept the file&apos;s change in the Program&apos;s window to allow it</source>
+        <translation>Sprejmite spremembo datoteke v oknu Programa, da ga dovolite</translation>
+    </message>
+    <message>
+        <source>Expected publisher: %1</source>
+        <translation>Pričakovani izdajatelj: %1</translation>
     </message>
     <message>
         <source>Dropped</source>
@@ -1017,6 +1075,29 @@ Prepričajte se, da imate svežo varnostno kopijo.</translation>
     <message>
         <source>Servers of different protocols can&apos;t be mixed</source>
         <translation>Strežnikov različnih protokolov ni mogoče mešati</translation>
+    </message>
+</context>
+<context>
+    <name>FileChangeField</name>
+    <message>
+        <source>Accept the change</source>
+        <translation>Sprejmi spremembo</translation>
+    </message>
+    <message>
+        <source>not signed</source>
+        <translation>ni podpisano</translation>
+    </message>
+    <message>
+        <source>publisher changed</source>
+        <translation>izdajatelj je spremenjen</translation>
+    </message>
+    <message>
+        <source>File changed</source>
+        <translation>Datoteka je spremenjena</translation>
+    </message>
+    <message>
+        <source>File changed: %1</source>
+        <translation>Datoteka je spremenjena: %1</translation>
     </message>
 </context>
 <context>
@@ -2868,8 +2949,38 @@ Ali premaknite okno sem z elementom &quot;Zasidraj v Mojo trdnjavo&quot; njegove
         <translation>Izbriši opozorjene programe ob izhodu iz načina filtra Samodejno učenje</translation>
     </message>
     <message>
+        <source>Allow Windows programs by publisher</source>
+        <translation>Dovoli programe Windows po izdajatelju</translation>
+    </message>
+    <message>
+        <source>Add the Program of the publisher &quot;Microsoft Windows&quot;, allowing all the files signed by it.
+The first connection of an unknown program waits for the check of its file&apos;s signature by the Service</source>
+        <translation>Dodaj Program izdajatelja &quot;Microsoft Windows&quot;, ki dovoli vse datoteke, ki jih je podpisal.
+Prva povezava neznanega programa čaka na preverjanje podpisa njegove datoteke s strani Storitve</translation>
+    </message>
+    <message>
         <source>Don&apos;t delete the programs of the drives which are not mounted now</source>
         <translation>Ne briši programov z pogonov, ki trenutno niso priklopljeni</translation>
+    </message>
+    <message>
+        <source>Ask again on a file&apos;s change:</source>
+        <translation>Ponovno vprašaj ob spremembi datoteke:</translation>
+    </message>
+    <message>
+        <source>Ask again, when a Program&apos;s file differs from the saved one</source>
+        <translation>Ponovno vprašaj, ko se datoteka Programa razlikuje od shranjene</translation>
+    </message>
+    <message>
+        <source>Never</source>
+        <translation>Nikoli</translation>
+    </message>
+    <message>
+        <source>On the publisher&apos;s change</source>
+        <translation>Ob spremembi izdajatelja</translation>
+    </message>
+    <message>
+        <source>On any change</source>
+        <translation>Ob vsaki spremembi</translation>
     </message>
     <message>
         <source>Write the driver&apos;s configuration changes to the System event log</source>
@@ -3110,6 +3221,10 @@ Ali premaknite okno sem z elementom &quot;Zasidraj v Mojo trdnjavo&quot; njegove
         <translation>Preklopi način nadomestnih znakov</translation>
     </message>
     <message>
+        <source>Publisher:</source>
+        <translation>Izdajatelj:</translation>
+    </message>
+    <message>
         <source>Name:</source>
         <translation>Ime:</translation>
     </message>
@@ -3336,6 +3451,14 @@ Ali premaknite okno sem z elementom &quot;Zasidraj v Mojo trdnjavo&quot; njegove
         <translation>Ne počisti kot zastarelo</translation>
     </message>
     <message>
+        <source>Check the file&apos;s changes</source>
+        <translation>Preverjaj spremembe datoteke</translation>
+    </message>
+    <message>
+        <source>Ask again, when the program&apos;s file differs from the saved one</source>
+        <translation>Ponovno vprašaj, ko se datoteka programa razlikuje od shranjene</translation>
+    </message>
+    <message>
         <source>Collect allowed connections</source>
         <translation>Zberi dovoljene povezave</translation>
     </message>
@@ -3420,6 +3543,10 @@ Ali premaknite okno sem z elementom &quot;Zasidraj v Mojo trdnjavo&quot; njegove
 </context>
 <context>
     <name>ProgramEditController</name>
+    <message>
+        <source>Failed to add the publisher!</source>
+        <translation>Izdajatelja ni bilo mogoče dodati!</translation>
+    </message>
     <message>
         <source>Attention: This option is very dangerous!!!
 
@@ -3638,6 +3765,17 @@ Preverite drug program z isto potjo.</translation>
     <message>
         <source>Custom</source>
         <translation>Po meri</translation>
+    </message>
+</context>
+<context>
+    <name>PublisherField</name>
+    <message>
+        <source>None</source>
+        <translation>Brez</translation>
+    </message>
+    <message>
+        <source>The file must be signed by the publisher</source>
+        <translation>Datoteko mora podpisati izdajatelj</translation>
     </message>
 </context>
 <context>

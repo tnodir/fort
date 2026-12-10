@@ -193,6 +193,13 @@
     </message>
 </context>
 <context>
+    <name>AllowPublisherField</name>
+    <message>
+        <source>Allow all programs of this publisher</source>
+        <translation>允许此发布者的所有应用程序</translation>
+    </message>
+</context>
+<context>
     <name>AppConnsWindow</name>
     <message>
         <source>Program Connections</source>
@@ -204,6 +211,29 @@
     </message>
 </context>
 <context>
+    <name>AppInfo</name>
+    <message>
+        <source>Unsigned</source>
+        <translation>未签名</translation>
+    </message>
+    <message>
+        <source>Valid Signature</source>
+        <translation>有效签名</translation>
+    </message>
+    <message>
+        <source>Invalid Signature</source>
+        <translation>无效签名</translation>
+    </message>
+    <message>
+        <source>Untrusted Signature</source>
+        <translation>不受信任的签名</translation>
+    </message>
+    <message>
+        <source>Signature Error</source>
+        <translation>签名错误</translation>
+    </message>
+</context>
+<context>
     <name>AppInfoRow</name>
     <message>
         <source>Copy Path</source>
@@ -212,6 +242,10 @@
     <message>
         <source>Open Folder</source>
         <translation>打开文件夹</translation>
+    </message>
+    <message>
+        <source>Not verified: from the file&apos;s version info</source>
+        <translation>未验证：来自文件的版本信息</translation>
     </message>
 </context>
 <context>
@@ -290,6 +324,10 @@
     <message>
         <source>Zones</source>
         <translation>区域</translation>
+    </message>
+    <message>
+        <source>Publisher</source>
+        <translation>发布者</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -648,6 +686,18 @@ Make sure that you have a fresh backup.</source>
         <translation>因“请求连接”超时而阻止</translation>
     </message>
     <message>
+        <source>Program&apos;s publisher mismatch</source>
+        <translation>应用程序的发布者不匹配</translation>
+    </message>
+    <message>
+        <source>Program&apos;s file changed</source>
+        <translation>应用程序的文件已更改</translation>
+    </message>
+    <message>
+        <source>Paused till the process&apos;s file is checked</source>
+        <translation>已暂停，等待检查进程的文件</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>未知</translation>
     </message>
@@ -674,6 +724,14 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Injected Packets</source>
         <translation>注入的数据包</translation>
+    </message>
+    <message>
+        <source>Accept the file&apos;s change in the Program&apos;s window to allow it</source>
+        <translation>请在应用程序的窗口中接受文件的更改以允许该应用程序</translation>
+    </message>
+    <message>
+        <source>Expected publisher: %1</source>
+        <translation>预期的发布者：%1</translation>
     </message>
     <message>
         <source>Dropped</source>
@@ -1017,6 +1075,29 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Servers of different protocols can&apos;t be mixed</source>
         <translation>不同协议的服务器不能混用</translation>
+    </message>
+</context>
+<context>
+    <name>FileChangeField</name>
+    <message>
+        <source>Accept the change</source>
+        <translation>接受更改</translation>
+    </message>
+    <message>
+        <source>not signed</source>
+        <translation>未签名</translation>
+    </message>
+    <message>
+        <source>publisher changed</source>
+        <translation>发布者已更改</translation>
+    </message>
+    <message>
+        <source>File changed</source>
+        <translation>文件已更改</translation>
+    </message>
+    <message>
+        <source>File changed: %1</source>
+        <translation>文件已更改：%1</translation>
     </message>
 </context>
 <context>
@@ -2868,8 +2949,38 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
         <translation>退出自动学习过滤模式时删除已提示的应用程序</translation>
     </message>
     <message>
+        <source>Allow Windows programs by publisher</source>
+        <translation>按发布者允许 Windows 应用程序</translation>
+    </message>
+    <message>
+        <source>Add the Program of the publisher &quot;Microsoft Windows&quot;, allowing all the files signed by it.
+The first connection of an unknown program waits for the check of its file&apos;s signature by the Service</source>
+        <translation>添加发布者“Microsoft Windows”的应用程序，允许其签名的所有文件。
+未知应用程序的首次连接会等待服务检查其文件的签名</translation>
+    </message>
+    <message>
         <source>Don&apos;t delete the programs of the drives which are not mounted now</source>
         <translation>不删除当前未挂载的驱动器上的应用程序</translation>
+    </message>
+    <message>
+        <source>Ask again on a file&apos;s change:</source>
+        <translation>文件更改时再次询问：</translation>
+    </message>
+    <message>
+        <source>Ask again, when a Program&apos;s file differs from the saved one</source>
+        <translation>当应用程序的文件与保存的文件不同时再次询问</translation>
+    </message>
+    <message>
+        <source>Never</source>
+        <translation>从不</translation>
+    </message>
+    <message>
+        <source>On the publisher&apos;s change</source>
+        <translation>发布者更改时</translation>
+    </message>
+    <message>
+        <source>On any change</source>
+        <translation>任何更改时</translation>
     </message>
     <message>
         <source>Write the driver&apos;s configuration changes to the System event log</source>
@@ -3110,6 +3221,10 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
         <translation>切换通配符</translation>
     </message>
     <message>
+        <source>Publisher:</source>
+        <translation>发布者：</translation>
+    </message>
+    <message>
         <source>Name:</source>
         <translation>名称：</translation>
     </message>
@@ -3336,6 +3451,14 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
         <translation>不清理过时的数据</translation>
     </message>
     <message>
+        <source>Check the file&apos;s changes</source>
+        <translation>检查文件的更改</translation>
+    </message>
+    <message>
+        <source>Ask again, when the program&apos;s file differs from the saved one</source>
+        <translation>当应用程序的文件与保存的文件不同时再次询问</translation>
+    </message>
+    <message>
         <source>Collect allowed connections</source>
         <translation>收集已允许的连接</translation>
     </message>
@@ -3420,6 +3543,10 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
 </context>
 <context>
     <name>ProgramEditController</name>
+    <message>
+        <source>Failed to add the publisher!</source>
+        <translation>添加发布者失败！</translation>
+    </message>
     <message>
         <source>Attention: This option is very dangerous!!!
 
@@ -3638,6 +3765,17 @@ Please check other program with the same path.</source>
     <message>
         <source>Custom</source>
         <translation>自定义</translation>
+    </message>
+</context>
+<context>
+    <name>PublisherField</name>
+    <message>
+        <source>None</source>
+        <translation>无</translation>
+    </message>
+    <message>
+        <source>The file must be signed by the publisher</source>
+        <translation>文件必须由发布者签名</translation>
     </message>
 </context>
 <context>

@@ -193,6 +193,13 @@
     </message>
 </context>
 <context>
+    <name>AllowPublisherField</name>
+    <message>
+        <source>Allow all programs of this publisher</source>
+        <translation>この発行元のすべてのプログラムを許可</translation>
+    </message>
+</context>
+<context>
     <name>AppConnsWindow</name>
     <message>
         <source>Program Connections</source>
@@ -204,6 +211,29 @@
     </message>
 </context>
 <context>
+    <name>AppInfo</name>
+    <message>
+        <source>Unsigned</source>
+        <translation>署名なし</translation>
+    </message>
+    <message>
+        <source>Valid Signature</source>
+        <translation>有効な署名</translation>
+    </message>
+    <message>
+        <source>Invalid Signature</source>
+        <translation>無効な署名</translation>
+    </message>
+    <message>
+        <source>Untrusted Signature</source>
+        <translation>信頼されていない署名</translation>
+    </message>
+    <message>
+        <source>Signature Error</source>
+        <translation>署名エラー</translation>
+    </message>
+</context>
+<context>
     <name>AppInfoRow</name>
     <message>
         <source>Copy Path</source>
@@ -212,6 +242,10 @@
     <message>
         <source>Open Folder</source>
         <translation>フォルダーを開く</translation>
+    </message>
+    <message>
+        <source>Not verified: from the file&apos;s version info</source>
+        <translation>未検証: ファイルのバージョン情報から取得</translation>
     </message>
 </context>
 <context>
@@ -290,6 +324,10 @@
     <message>
         <source>Zones</source>
         <translation>ゾーン</translation>
+    </message>
+    <message>
+        <source>Publisher</source>
+        <translation>発行元</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -648,6 +686,18 @@ Make sure that you have a fresh backup.</source>
         <translation>「接続を確認する」のタイムアウトによりブロック</translation>
     </message>
     <message>
+        <source>Program&apos;s publisher mismatch</source>
+        <translation>プログラムの発行元の不一致</translation>
+    </message>
+    <message>
+        <source>Program&apos;s file changed</source>
+        <translation>プログラムのファイルの変更</translation>
+    </message>
+    <message>
+        <source>Paused till the process&apos;s file is checked</source>
+        <translation>プロセスのファイルの確認まで一時停止</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>不明</translation>
     </message>
@@ -674,6 +724,14 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Injected Packets</source>
         <translation>挿入されたパケット</translation>
+    </message>
+    <message>
+        <source>Accept the file&apos;s change in the Program&apos;s window to allow it</source>
+        <translation>許可するには、プログラムのウィンドウでファイルの変更を承認してください</translation>
+    </message>
+    <message>
+        <source>Expected publisher: %1</source>
+        <translation>想定される発行元: %1</translation>
     </message>
     <message>
         <source>Dropped</source>
@@ -1017,6 +1075,29 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Servers of different protocols can&apos;t be mixed</source>
         <translation>異なるプロトコルのサーバーは混在できません</translation>
+    </message>
+</context>
+<context>
+    <name>FileChangeField</name>
+    <message>
+        <source>Accept the change</source>
+        <translation>変更を承認</translation>
+    </message>
+    <message>
+        <source>not signed</source>
+        <translation>署名なし</translation>
+    </message>
+    <message>
+        <source>publisher changed</source>
+        <translation>発行元の変更</translation>
+    </message>
+    <message>
+        <source>File changed</source>
+        <translation>ファイルが変更されました</translation>
+    </message>
+    <message>
+        <source>File changed: %1</source>
+        <translation>ファイルが変更されました: %1</translation>
     </message>
 </context>
 <context>
@@ -2868,8 +2949,38 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
         <translation>自動学習のフィルター モードを終了したときに警告されたプログラムを削除</translation>
     </message>
     <message>
+        <source>Allow Windows programs by publisher</source>
+        <translation>発行元でWindowsのプログラムを許可</translation>
+    </message>
+    <message>
+        <source>Add the Program of the publisher &quot;Microsoft Windows&quot;, allowing all the files signed by it.
+The first connection of an unknown program waits for the check of its file&apos;s signature by the Service</source>
+        <translation>発行元「Microsoft Windows」のプログラムを追加し、その発行元が署名したすべてのファイルを許可します。
+不明なプログラムの最初の接続は、サービスによるそのファイルの署名の確認を待ちます</translation>
+    </message>
+    <message>
         <source>Don&apos;t delete the programs of the drives which are not mounted now</source>
         <translation>現在マウントされていないドライブのプログラムを削除しない</translation>
+    </message>
+    <message>
+        <source>Ask again on a file&apos;s change:</source>
+        <translation>ファイルの変更時に再確認:</translation>
+    </message>
+    <message>
+        <source>Ask again, when a Program&apos;s file differs from the saved one</source>
+        <translation>プログラムのファイルが保存されたものと異なる場合に再確認します</translation>
+    </message>
+    <message>
+        <source>Never</source>
+        <translation>しない</translation>
+    </message>
+    <message>
+        <source>On the publisher&apos;s change</source>
+        <translation>発行元の変更時</translation>
+    </message>
+    <message>
+        <source>On any change</source>
+        <translation>すべての変更時</translation>
     </message>
     <message>
         <source>Write the driver&apos;s configuration changes to the System event log</source>
@@ -3110,6 +3221,10 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
         <translation>ワイルドカードの切り替え</translation>
     </message>
     <message>
+        <source>Publisher:</source>
+        <translation>発行元:</translation>
+    </message>
+    <message>
         <source>Name:</source>
         <translation>名前 :</translation>
     </message>
@@ -3336,6 +3451,14 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
         <translation>不要になったとして削除しない</translation>
     </message>
     <message>
+        <source>Check the file&apos;s changes</source>
+        <translation>ファイルの変更を確認</translation>
+    </message>
+    <message>
+        <source>Ask again, when the program&apos;s file differs from the saved one</source>
+        <translation>プログラムのファイルが保存されたものと異なる場合に再確認します</translation>
+    </message>
+    <message>
         <source>Collect allowed connections</source>
         <translation>許可された接続を収集する</translation>
     </message>
@@ -3420,6 +3543,10 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
 </context>
 <context>
     <name>ProgramEditController</name>
+    <message>
+        <source>Failed to add the publisher!</source>
+        <translation>発行元を追加できませんでした!</translation>
+    </message>
     <message>
         <source>Attention: This option is very dangerous!!!
 
@@ -3638,6 +3765,17 @@ Please check other program with the same path.</source>
     <message>
         <source>Custom</source>
         <translation>カスタム</translation>
+    </message>
+</context>
+<context>
+    <name>PublisherField</name>
+    <message>
+        <source>None</source>
+        <translation>なし</translation>
+    </message>
+    <message>
+        <source>The file must be signed by the publisher</source>
+        <translation>ファイルは発行元によって署名されている必要があります</translation>
     </message>
 </context>
 <context>

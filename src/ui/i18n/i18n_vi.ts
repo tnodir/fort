@@ -193,6 +193,13 @@
     </message>
 </context>
 <context>
+    <name>AllowPublisherField</name>
+    <message>
+        <source>Allow all programs of this publisher</source>
+        <translation>Cho phép tất cả chương trình của nhà phát hành này</translation>
+    </message>
+</context>
+<context>
     <name>AppConnsWindow</name>
     <message>
         <source>Program Connections</source>
@@ -204,6 +211,29 @@
     </message>
 </context>
 <context>
+    <name>AppInfo</name>
+    <message>
+        <source>Unsigned</source>
+        <translation>Chưa ký</translation>
+    </message>
+    <message>
+        <source>Valid Signature</source>
+        <translation>Chữ ký hợp lệ</translation>
+    </message>
+    <message>
+        <source>Invalid Signature</source>
+        <translation>Chữ ký không hợp lệ</translation>
+    </message>
+    <message>
+        <source>Untrusted Signature</source>
+        <translation>Chữ ký không đáng tin cậy</translation>
+    </message>
+    <message>
+        <source>Signature Error</source>
+        <translation>Lỗi chữ ký</translation>
+    </message>
+</context>
+<context>
     <name>AppInfoRow</name>
     <message>
         <source>Copy Path</source>
@@ -212,6 +242,10 @@
     <message>
         <source>Open Folder</source>
         <translation>Mở thư mục</translation>
+    </message>
+    <message>
+        <source>Not verified: from the file&apos;s version info</source>
+        <translation>Chưa xác minh: lấy từ thông tin phiên bản của tệp</translation>
     </message>
 </context>
 <context>
@@ -290,6 +324,10 @@
     <message>
         <source>Zones</source>
         <translation>Vùng</translation>
+    </message>
+    <message>
+        <source>Publisher</source>
+        <translation>Nhà phát hành</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -648,6 +686,18 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
         <translation>Bị chặn do hết thời gian chờ của &quot;Hỏi khi kết nối&quot;</translation>
     </message>
     <message>
+        <source>Program&apos;s publisher mismatch</source>
+        <translation>Nhà phát hành của Chương trình không khớp</translation>
+    </message>
+    <message>
+        <source>Program&apos;s file changed</source>
+        <translation>Tệp của Chương trình đã thay đổi</translation>
+    </message>
+    <message>
+        <source>Paused till the process&apos;s file is checked</source>
+        <translation>Đã tạm dừng cho đến khi tệp của tiến trình được kiểm tra</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>Không rõ</translation>
     </message>
@@ -674,6 +724,14 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
     <message>
         <source>Injected Packets</source>
         <translation>Gói tin được chèn</translation>
+    </message>
+    <message>
+        <source>Accept the file&apos;s change in the Program&apos;s window to allow it</source>
+        <translation>Chấp nhận thay đổi của tệp trong cửa sổ của Chương trình để cho phép nó</translation>
+    </message>
+    <message>
+        <source>Expected publisher: %1</source>
+        <translation>Nhà phát hành dự kiến: %1</translation>
     </message>
     <message>
         <source>Dropped</source>
@@ -1017,6 +1075,29 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
     <message>
         <source>Servers of different protocols can&apos;t be mixed</source>
         <translation>Không thể trộn máy chủ của các giao thức khác nhau</translation>
+    </message>
+</context>
+<context>
+    <name>FileChangeField</name>
+    <message>
+        <source>Accept the change</source>
+        <translation>Chấp nhận thay đổi</translation>
+    </message>
+    <message>
+        <source>not signed</source>
+        <translation>chưa ký</translation>
+    </message>
+    <message>
+        <source>publisher changed</source>
+        <translation>nhà phát hành đã thay đổi</translation>
+    </message>
+    <message>
+        <source>File changed</source>
+        <translation>Tệp đã thay đổi</translation>
+    </message>
+    <message>
+        <source>File changed: %1</source>
+        <translation>Tệp đã thay đổi: %1</translation>
     </message>
 </context>
 <context>
@@ -2868,8 +2949,38 @@ Hoặc chuyển một cửa sổ vào đây bằng mục &quot;Gắn vào Fort c
         <translation>Xóa các chương trình bị cảnh báo khi thoát chế độ lọc Tự học</translation>
     </message>
     <message>
+        <source>Allow Windows programs by publisher</source>
+        <translation>Cho phép chương trình Windows theo nhà phát hành</translation>
+    </message>
+    <message>
+        <source>Add the Program of the publisher &quot;Microsoft Windows&quot;, allowing all the files signed by it.
+The first connection of an unknown program waits for the check of its file&apos;s signature by the Service</source>
+        <translation>Thêm Chương trình của nhà phát hành &quot;Microsoft Windows&quot;, cho phép mọi tệp được ký bởi nhà phát hành này.
+Kết nối đầu tiên của một chương trình không xác định chờ Dịch vụ kiểm tra chữ ký tệp của chương trình đó</translation>
+    </message>
+    <message>
         <source>Don&apos;t delete the programs of the drives which are not mounted now</source>
         <translation>Không xóa các chương trình của ổ đĩa hiện không được gắn</translation>
+    </message>
+    <message>
+        <source>Ask again on a file&apos;s change:</source>
+        <translation>Hỏi lại khi tệp thay đổi:</translation>
+    </message>
+    <message>
+        <source>Ask again, when a Program&apos;s file differs from the saved one</source>
+        <translation>Hỏi lại khi tệp của một Chương trình khác với tệp đã lưu</translation>
+    </message>
+    <message>
+        <source>Never</source>
+        <translation>Không bao giờ</translation>
+    </message>
+    <message>
+        <source>On the publisher&apos;s change</source>
+        <translation>Khi nhà phát hành thay đổi</translation>
+    </message>
+    <message>
+        <source>On any change</source>
+        <translation>Khi có bất kỳ thay đổi nào</translation>
     </message>
     <message>
         <source>Write the driver&apos;s configuration changes to the System event log</source>
@@ -3110,6 +3221,10 @@ Hoặc chuyển một cửa sổ vào đây bằng mục &quot;Gắn vào Fort c
         <translation>Bật/Tắt ký tự đại diện</translation>
     </message>
     <message>
+        <source>Publisher:</source>
+        <translation>Nhà phát hành:</translation>
+    </message>
+    <message>
         <source>Name:</source>
         <translation>Tên:</translation>
     </message>
@@ -3336,6 +3451,14 @@ Hoặc chuyển một cửa sổ vào đây bằng mục &quot;Gắn vào Fort c
         <translation>Không xóa các mục đã cũ</translation>
     </message>
     <message>
+        <source>Check the file&apos;s changes</source>
+        <translation>Kiểm tra thay đổi của tệp</translation>
+    </message>
+    <message>
+        <source>Ask again, when the program&apos;s file differs from the saved one</source>
+        <translation>Hỏi lại khi tệp của chương trình khác với tệp đã lưu</translation>
+    </message>
+    <message>
         <source>Collect allowed connections</source>
         <translation>Thu thập các kết nối được cho phép</translation>
     </message>
@@ -3420,6 +3543,10 @@ Hoặc chuyển một cửa sổ vào đây bằng mục &quot;Gắn vào Fort c
 </context>
 <context>
     <name>ProgramEditController</name>
+    <message>
+        <source>Failed to add the publisher!</source>
+        <translation>Không thể thêm nhà phát hành!</translation>
+    </message>
     <message>
         <source>Attention: This option is very dangerous!!!
 
@@ -3638,6 +3765,17 @@ Vui lòng kiểm tra chương trình khác có cùng đường dẫn.</translati
     <message>
         <source>Custom</source>
         <translation>Tùy chỉnh</translation>
+    </message>
+</context>
+<context>
+    <name>PublisherField</name>
+    <message>
+        <source>None</source>
+        <translation>Không có</translation>
+    </message>
+    <message>
+        <source>The file must be signed by the publisher</source>
+        <translation>Tệp phải được ký bởi nhà phát hành</translation>
     </message>
 </context>
 <context>

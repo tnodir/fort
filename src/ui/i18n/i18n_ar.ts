@@ -193,6 +193,13 @@
     </message>
 </context>
 <context>
+    <name>AllowPublisherField</name>
+    <message>
+        <source>Allow all programs of this publisher</source>
+        <translation>السماح بجميع برامج هذا الناشر</translation>
+    </message>
+</context>
+<context>
     <name>AppConnsWindow</name>
     <message>
         <source>Program Connections</source>
@@ -204,6 +211,29 @@
     </message>
 </context>
 <context>
+    <name>AppInfo</name>
+    <message>
+        <source>Unsigned</source>
+        <translation>غير موقّع</translation>
+    </message>
+    <message>
+        <source>Valid Signature</source>
+        <translation>توقيع صالح</translation>
+    </message>
+    <message>
+        <source>Invalid Signature</source>
+        <translation>توقيع غير صالح</translation>
+    </message>
+    <message>
+        <source>Untrusted Signature</source>
+        <translation>توقيع غير موثوق</translation>
+    </message>
+    <message>
+        <source>Signature Error</source>
+        <translation>خطأ في التوقيع</translation>
+    </message>
+</context>
+<context>
     <name>AppInfoRow</name>
     <message>
         <source>Copy Path</source>
@@ -212,6 +242,10 @@
     <message>
         <source>Open Folder</source>
         <translation>فتح المجلد</translation>
+    </message>
+    <message>
+        <source>Not verified: from the file&apos;s version info</source>
+        <translation>لم يتم التحقق: من معلومات إصدار الملف</translation>
     </message>
 </context>
 <context>
@@ -290,6 +324,10 @@
     <message>
         <source>Zones</source>
         <translation>المناطق</translation>
+    </message>
+    <message>
+        <source>Publisher</source>
+        <translation>الناشر</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -648,6 +686,18 @@ Make sure that you have a fresh backup.</source>
         <translation>محظور بسبب انتهاء مهلة &quot;نبهني عند محاولة الاتصال&quot;</translation>
     </message>
     <message>
+        <source>Program&apos;s publisher mismatch</source>
+        <translation>عدم تطابق ناشر البرنامج</translation>
+    </message>
+    <message>
+        <source>Program&apos;s file changed</source>
+        <translation>تغيّر ملف البرنامج</translation>
+    </message>
+    <message>
+        <source>Paused till the process&apos;s file is checked</source>
+        <translation>متوقف مؤقتًا حتى يتم فحص ملف العملية</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>مجهول</translation>
     </message>
@@ -674,6 +724,14 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Injected Packets</source>
         <translation>الحزم المحقونة</translation>
+    </message>
+    <message>
+        <source>Accept the file&apos;s change in the Program&apos;s window to allow it</source>
+        <translation>اقبل تغيير الملف في نافذة البرنامج للسماح به</translation>
+    </message>
+    <message>
+        <source>Expected publisher: %1</source>
+        <translation>الناشر المتوقع: %1</translation>
     </message>
     <message>
         <source>Dropped</source>
@@ -1017,6 +1075,29 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Servers of different protocols can&apos;t be mixed</source>
         <translation>لا يمكن الجمع بين خوادم ذات بروتوكولات مختلفة</translation>
+    </message>
+</context>
+<context>
+    <name>FileChangeField</name>
+    <message>
+        <source>Accept the change</source>
+        <translation>قبول التغيير</translation>
+    </message>
+    <message>
+        <source>not signed</source>
+        <translation>غير موقّع</translation>
+    </message>
+    <message>
+        <source>publisher changed</source>
+        <translation>تغيّر الناشر</translation>
+    </message>
+    <message>
+        <source>File changed</source>
+        <translation>تغيّر الملف</translation>
+    </message>
+    <message>
+        <source>File changed: %1</source>
+        <translation>تغيّر الملف: %1</translation>
     </message>
 </context>
 <context>
@@ -2868,8 +2949,38 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
         <translation>حذف البرامج المنبَّه عنها عند مغادرة نمط المرشّح تعلم تلقائي</translation>
     </message>
     <message>
+        <source>Allow Windows programs by publisher</source>
+        <translation>السماح ببرامج Windows حسب الناشر</translation>
+    </message>
+    <message>
+        <source>Add the Program of the publisher &quot;Microsoft Windows&quot;, allowing all the files signed by it.
+The first connection of an unknown program waits for the check of its file&apos;s signature by the Service</source>
+        <translation>إضافة برنامج الناشر &quot;Microsoft Windows&quot;، مع السماح بجميع الملفات الموقّعة منه.
+ينتظر الاتصال الأول لبرنامج مجهول تحقُّق الخدمة من توقيع ملفه</translation>
+    </message>
+    <message>
         <source>Don&apos;t delete the programs of the drives which are not mounted now</source>
         <translation>عدم حذف برامج الأقراص غير المثبّتة حالياً</translation>
+    </message>
+    <message>
+        <source>Ask again on a file&apos;s change:</source>
+        <translation>اسأل مجددًا عند تغيّر الملف:</translation>
+    </message>
+    <message>
+        <source>Ask again, when a Program&apos;s file differs from the saved one</source>
+        <translation>اسأل مجددًا عندما يختلف ملف البرنامج عن الملف المحفوظ</translation>
+    </message>
+    <message>
+        <source>Never</source>
+        <translation>أبدًا</translation>
+    </message>
+    <message>
+        <source>On the publisher&apos;s change</source>
+        <translation>عند تغيّر الناشر</translation>
+    </message>
+    <message>
+        <source>On any change</source>
+        <translation>عند أي تغيير</translation>
     </message>
     <message>
         <source>Write the driver&apos;s configuration changes to the System event log</source>
@@ -3110,6 +3221,10 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
         <translation>تبديل حرف الاستبدال (Wildcard)</translation>
     </message>
     <message>
+        <source>Publisher:</source>
+        <translation>الناشر:</translation>
+    </message>
+    <message>
         <source>Name:</source>
         <translation>الاسم:</translation>
     </message>
@@ -3336,6 +3451,14 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
         <translation>لا تتخلص كبرنامج مفقود</translation>
     </message>
     <message>
+        <source>Check the file&apos;s changes</source>
+        <translation>فحص تغييرات الملف</translation>
+    </message>
+    <message>
+        <source>Ask again, when the program&apos;s file differs from the saved one</source>
+        <translation>اسأل مجددًا عندما يختلف ملف البرنامج عن الملف المحفوظ</translation>
+    </message>
+    <message>
         <source>Collect allowed connections</source>
         <translation>تسجيل عمليات الاتصال المسموح لها</translation>
     </message>
@@ -3420,6 +3543,10 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
 </context>
 <context>
     <name>ProgramEditController</name>
+    <message>
+        <source>Failed to add the publisher!</source>
+        <translation>فشلت إضافة الناشر!</translation>
+    </message>
     <message>
         <source>Attention: This option is very dangerous!!!
 
@@ -3638,6 +3765,17 @@ Please check other program with the same path.</source>
     <message>
         <source>Custom</source>
         <translation>مخصص</translation>
+    </message>
+</context>
+<context>
+    <name>PublisherField</name>
+    <message>
+        <source>None</source>
+        <translation>لا شيء</translation>
+    </message>
+    <message>
+        <source>The file must be signed by the publisher</source>
+        <translation>يجب أن يكون الملف موقّعًا من الناشر</translation>
     </message>
 </context>
 <context>

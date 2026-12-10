@@ -193,6 +193,13 @@
     </message>
 </context>
 <context>
+    <name>AllowPublisherField</name>
+    <message>
+        <source>Allow all programs of this publisher</source>
+        <translation>Zezwól na wszystkie programy tego wydawcy</translation>
+    </message>
+</context>
+<context>
     <name>AppConnsWindow</name>
     <message>
         <source>Program Connections</source>
@@ -204,6 +211,29 @@
     </message>
 </context>
 <context>
+    <name>AppInfo</name>
+    <message>
+        <source>Unsigned</source>
+        <translation>Niepodpisany</translation>
+    </message>
+    <message>
+        <source>Valid Signature</source>
+        <translation>Prawidłowy podpis</translation>
+    </message>
+    <message>
+        <source>Invalid Signature</source>
+        <translation>Nieprawidłowy podpis</translation>
+    </message>
+    <message>
+        <source>Untrusted Signature</source>
+        <translation>Niezaufany podpis</translation>
+    </message>
+    <message>
+        <source>Signature Error</source>
+        <translation>Błąd podpisu</translation>
+    </message>
+</context>
+<context>
     <name>AppInfoRow</name>
     <message>
         <source>Copy Path</source>
@@ -212,6 +242,10 @@
     <message>
         <source>Open Folder</source>
         <translation>Otwórz folder</translation>
+    </message>
+    <message>
+        <source>Not verified: from the file&apos;s version info</source>
+        <translation>Niezweryfikowany: z informacji o wersji pliku</translation>
     </message>
 </context>
 <context>
@@ -290,6 +324,10 @@
     <message>
         <source>Zones</source>
         <translation>Strefy</translation>
+    </message>
+    <message>
+        <source>Publisher</source>
+        <translation>Wydawca</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -648,6 +686,18 @@ Upewnij się, że masz świeżą kopię zapasową.</translation>
         <translation>Zablokowane po upływie limitu czasu &quot;Poproś o połączenie&quot;</translation>
     </message>
     <message>
+        <source>Program&apos;s publisher mismatch</source>
+        <translation>Niezgodny wydawca Programu</translation>
+    </message>
+    <message>
+        <source>Program&apos;s file changed</source>
+        <translation>Zmieniony plik Programu</translation>
+    </message>
+    <message>
+        <source>Paused till the process&apos;s file is checked</source>
+        <translation>Wstrzymane do sprawdzenia pliku procesu</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>Nieznany</translation>
     </message>
@@ -674,6 +724,14 @@ Upewnij się, że masz świeżą kopię zapasową.</translation>
     <message>
         <source>Injected Packets</source>
         <translation>Wstrzyknięte pakiety</translation>
+    </message>
+    <message>
+        <source>Accept the file&apos;s change in the Program&apos;s window to allow it</source>
+        <translation>Zaakceptuj zmianę pliku w oknie Programu, aby na niego zezwolić</translation>
+    </message>
+    <message>
+        <source>Expected publisher: %1</source>
+        <translation>Oczekiwany wydawca: %1</translation>
     </message>
     <message>
         <source>Dropped</source>
@@ -1017,6 +1075,29 @@ Upewnij się, że masz świeżą kopię zapasową.</translation>
     <message>
         <source>Servers of different protocols can&apos;t be mixed</source>
         <translation>Nie można mieszać serwerów różnych protokołów</translation>
+    </message>
+</context>
+<context>
+    <name>FileChangeField</name>
+    <message>
+        <source>Accept the change</source>
+        <translation>Zaakceptuj zmianę</translation>
+    </message>
+    <message>
+        <source>not signed</source>
+        <translation>niepodpisany</translation>
+    </message>
+    <message>
+        <source>publisher changed</source>
+        <translation>zmieniony wydawca</translation>
+    </message>
+    <message>
+        <source>File changed</source>
+        <translation>Plik zmieniony</translation>
+    </message>
+    <message>
+        <source>File changed: %1</source>
+        <translation>Plik zmieniony: %1</translation>
     </message>
 </context>
 <context>
@@ -2868,8 +2949,38 @@ Lub przenieś tu okno pozycją &quot;Zadokuj w Moim Forcie&quot; jego menu.</tra
         <translation>Usuń programy z alarmami po opuszczeniu trybu filtrowania Automatyczne uczenie się</translation>
     </message>
     <message>
+        <source>Allow Windows programs by publisher</source>
+        <translation>Zezwól na programy Windows według wydawcy</translation>
+    </message>
+    <message>
+        <source>Add the Program of the publisher &quot;Microsoft Windows&quot;, allowing all the files signed by it.
+The first connection of an unknown program waits for the check of its file&apos;s signature by the Service</source>
+        <translation>Dodaj Program wydawcy &quot;Microsoft Windows&quot;, zezwalający na wszystkie podpisane przez niego pliki.
+Pierwsze połączenie nieznanego programu czeka na sprawdzenie podpisu jego pliku przez Usługę</translation>
+    </message>
+    <message>
         <source>Don&apos;t delete the programs of the drives which are not mounted now</source>
         <translation>Nie usuwaj programów z dysków, które nie są teraz zamontowane</translation>
+    </message>
+    <message>
+        <source>Ask again on a file&apos;s change:</source>
+        <translation>Zapytaj ponownie przy zmianie pliku:</translation>
+    </message>
+    <message>
+        <source>Ask again, when a Program&apos;s file differs from the saved one</source>
+        <translation>Zapytaj ponownie, gdy plik Programu różni się od zapisanego</translation>
+    </message>
+    <message>
+        <source>Never</source>
+        <translation>Nigdy</translation>
+    </message>
+    <message>
+        <source>On the publisher&apos;s change</source>
+        <translation>Przy zmianie wydawcy</translation>
+    </message>
+    <message>
+        <source>On any change</source>
+        <translation>Przy każdej zmianie</translation>
     </message>
     <message>
         <source>Write the driver&apos;s configuration changes to the System event log</source>
@@ -3110,6 +3221,10 @@ Lub przenieś tu okno pozycją &quot;Zadokuj w Moim Forcie&quot; jego menu.</tra
         <translation>Przełącz symbol wieloznaczny(Wildcard)</translation>
     </message>
     <message>
+        <source>Publisher:</source>
+        <translation>Wydawca:</translation>
+    </message>
+    <message>
         <source>Name:</source>
         <translation>Nazwa:</translation>
     </message>
@@ -3336,6 +3451,14 @@ Lub przenieś tu okno pozycją &quot;Zadokuj w Moim Forcie&quot; jego menu.</tra
         <translation>Nie czyść jako przestarzałe</translation>
     </message>
     <message>
+        <source>Check the file&apos;s changes</source>
+        <translation>Sprawdzaj zmiany pliku</translation>
+    </message>
+    <message>
+        <source>Ask again, when the program&apos;s file differs from the saved one</source>
+        <translation>Zapytaj ponownie, gdy plik programu różni się od zapisanego</translation>
+    </message>
+    <message>
         <source>Collect allowed connections</source>
         <translation>Zbieraj dozwolone połączenia</translation>
     </message>
@@ -3420,6 +3543,10 @@ Lub przenieś tu okno pozycją &quot;Zadokuj w Moim Forcie&quot; jego menu.</tra
 </context>
 <context>
     <name>ProgramEditController</name>
+    <message>
+        <source>Failed to add the publisher!</source>
+        <translation>Nie udało się dodać wydawcy!</translation>
+    </message>
     <message>
         <source>Attention: This option is very dangerous!!!
 
@@ -3638,6 +3765,17 @@ Sprawdź inny program o tej samej ścieżce.</translation>
     <message>
         <source>Custom</source>
         <translation>Własne</translation>
+    </message>
+</context>
+<context>
+    <name>PublisherField</name>
+    <message>
+        <source>None</source>
+        <translation>Brak</translation>
+    </message>
+    <message>
+        <source>The file must be signed by the publisher</source>
+        <translation>Plik musi być podpisany przez wydawcę</translation>
     </message>
 </context>
 <context>
