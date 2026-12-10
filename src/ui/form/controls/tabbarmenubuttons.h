@@ -1,5 +1,5 @@
-#ifndef TABBARCLOSEBUTTONS_H
-#define TABBARCLOSEBUTTONS_H
+#ifndef TABBARMENUBUTTONS_H
+#define TABBARMENUBUTTONS_H
 
 #include <QIcon>
 #include <QObject>
@@ -7,14 +7,17 @@
 QT_FORWARD_DECLARE_CLASS(QTabBar)
 QT_FORWARD_DECLARE_CLASS(QToolButton)
 
-// Makes the tabs of a tab bar, which isn't ours to subclass, closable by our close buttons:
+// Gives the tabs of a tab bar, which isn't ours to subclass, our menu buttons:
 // replaces the close buttons Qt adds to the inserted tabs
-class TabBarCloseButtons : public QObject
+class TabBarMenuButtons : public QObject
 {
     Q_OBJECT
 
 public:
-    explicit TabBarCloseButtons(QTabBar *tabBar);
+    explicit TabBarMenuButtons(QTabBar *tabBar);
+
+signals:
+    void menuRequested(int index, const QPoint &globalPos);
 
 protected:
     bool eventFilter(QObject *watched, QEvent *event) override;
@@ -25,12 +28,12 @@ private:
     void scheduleUpdateButtons();
     void updateButtons();
 
-    QToolButton *createButton(const QWidget *qtButton);
+    QToolButton *createButton(const QSize &size);
 
 private:
     bool m_updateScheduled = false;
 
-    QIcon m_closeIcon;
+    QIcon m_menuIcon;
 };
 
-#endif // TABBARCLOSEBUTTONS_H
+#endif // TABBARMENUBUTTONS_H

@@ -21,13 +21,15 @@ public:
 
     void takeFormWindow();
 
-    void closeFormWindow();
+    void popupWindowMenu(const QPoint &globalPos);
 
 protected:
     bool event(QEvent *event) override;
     bool eventFilter(QObject *watched, QEvent *event) override;
 
 private:
+    void closeFormWindow();
+
     void onDroppedFloating();
 
     void retranslateUi();

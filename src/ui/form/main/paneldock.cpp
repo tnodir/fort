@@ -77,9 +77,9 @@ void PanelDock::takeFormWindow()
     w->setParent(nullptr, Qt::Window);
 }
 
-void PanelDock::closeFormWindow()
+void PanelDock::popupWindowMenu(const QPoint &globalPos)
 {
-    windowManager()->closeWindowByCode(m_formWindow->windowCode());
+    m_btWindowMenu->menu()->popup(globalPos);
 }
 
 bool PanelDock::event(QEvent *event)
@@ -109,6 +109,11 @@ bool PanelDock::eventFilter(QObject *watched, QEvent *event)
     }
 
     return QDockWidget::eventFilter(watched, event);
+}
+
+void PanelDock::closeFormWindow()
+{
+    windowManager()->closeWindowByCode(m_formWindow->windowCode());
 }
 
 void PanelDock::onDroppedFloating()
@@ -168,7 +173,7 @@ QWidget *PanelDock::setupTitleBar()
 
     w->setContextMenuPolicy(Qt::CustomContextMenu);
     connect(w, &QWidget::customContextMenuRequested, this,
-            [=, this](const QPoint &pos) { m_btWindowMenu->menu()->popup(w->mapToGlobal(pos)); });
+            [=, this](const QPoint &pos) { popupWindowMenu(w->mapToGlobal(pos)); });
 
     return w;
 }

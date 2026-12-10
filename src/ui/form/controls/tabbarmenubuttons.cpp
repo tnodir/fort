@@ -1,4 +1,4 @@
-#include "tabbarclosebuttons.h"
+#include "tabbarmenubuttons.h"
 
 #include <QEvent>
 #include <QPainter>
@@ -6,15 +6,17 @@
 #include <QTabBar>
 #include <QToolButton>
 
+#include <util/iconcache.h>
+
 #include "controlutil.h"
 
 namespace {
 
-inline constexpr char closeButtonName[] = "btTabClose";
+inline constexpr char menuButtonName[] = "btTabMenu";
 
-bool isCloseButton(const QObject *o)
+bool isMenuButton(const QObject *o)
 {
-    return o->objectName() == closeButtonName;
+    return o->objectName() == menuButtonName;
 }
 
 QTabBar::ButtonPosition closeSide(const QTabBar *tabBar)
@@ -32,11 +34,11 @@ void setButtonActive(QWidget *button, bool active)
 }
 
 // The inactive tab's button is more transparent than a disabled one
-QIcon tabCloseIcon(const QSize &size)
+QIcon tabMenuIcon(const QSize &size)
 {
     constexpr qreal disabledOpacity = 0.3;
 
-    QIcon icon = ControlUtil::closeIcon();
+    QIcon icon = IconCache::icon(":/icons/bullet_blue.png");
 
     const QPixmap grayPixmap = icon.pixmap(size, QIcon::Disabled);
 
@@ -55,33 +57,33 @@ QIcon tabCloseIcon(const QSize &size)
 
 }
 
-TabBarCloseButtons::TabBarCloseButtons(QTabBar *tabBar) : QObject(tabBar)
+TabBarMenuButtons::TabBarMenuButtons(QTabBar *tabBar) : QObject(tabBar)
 {
     tabBar->installEventFilter(this);
 
     // Qt adds its close buttons to the tabs: they are replaced
     tabBar->setTabsClosable(true);
 
-    connect(tabBar, &QTabBar::currentChanged, this, &TabBarCloseButtons::updateButtons);
+    connect(tabBar, &QTabBar::currentChanged, this, &TabBarMenuButtons::updateButtons);
 }
 
-bool TabBarCloseButtons::eventFilter(QObject *watched, QEvent *event)
+bool TabBarMenuButtons::eventFilter(QObject *watched, QEvent *event)
 {
     // Qt's close button is added in the tab's insertion, before it's set as the tab's button
     if (event->type() == QEvent::ChildAdded
-            && !isCloseButton(static_cast<QChildEvent *>(event)->child())) {
+            && !isMenuButton(static_cast<QChildEvent *>(event)->child())) {
         scheduleUpdateButtons();
     }
 
     return QObject::eventFilter(watched, event);
 }
 
-QTabBar *TabBarCloseButtons::tabBar() const
+QTabBar *TabBarMenuButtons::tabBar() const
 {
     return static_cast<QTabBar *>(parent());
 }
 
-void TabBarCloseButtons::scheduleUpdateButtons()
+void TabBarMenuButtons::scheduleUpdateButtons()
 {
     if (m_updateScheduled)
         return;
@@ -97,7 +99,7 @@ void TabBarCloseButtons::scheduleUpdateButtons()
             Qt::QueuedConnection);
 }
 
-void TabBarCloseButtons::updateButtons()
+void TabBarMenuButtons::updateButtons()
 {
     const auto tabBar = this->tabBar();
     const auto side = closeSide(tabBar);
@@ -109,10 +111,10 @@ void TabBarCloseButtons::updateButtons()
         if (!button)
             continue;
 
-        if (!isCloseButton(button)) {
+        if (!isMenuButton(button)) {
             QWidget *qtButton = button;
 
-            button = createButton(qtButton);
+            button = createButton(qtButton->size());
             tabBar->setTabButton(i, side, button);
 
             // The replaced button is only hidden
@@ -123,27 +125,22 @@ void TabBarCloseButtons::updateButtons()
     }
 }
 
-QToolButton *TabBarCloseButtons::createButton(const QWidget *qtButton)
+QToolButton *TabBarMenuButtons::createButton(const QSize &size)
 {
-    const QSize size = qtButton->size();
-
-    if (m_closeIcon.isNull()) {
-        m_closeIcon = tabCloseIcon(size);
+    if (m_menuIcon.isNull()) {
+        m_menuIcon = tabMenuIcon(size);
     }
 
     auto c = ControlUtil::createIconToolButton(QString());
-    c->setObjectName(closeButtonName);
+    c->setObjectName(menuButtonName);
     c->setFocusPolicy(Qt::NoFocus);
-    c->setToolTip(qtButton->toolTip());
-    c->setIcon(m_closeIcon);
+    c->setIcon(m_menuIcon);
     c->setFixedSize(size);
     c->setIconSize(size);
 
     // Only the current tab's button is clickable
-    connect(c, &QToolButton::clicked, this, [this] {
-        const auto tabBar = this->tabBar();
-
-        emit tabBar->tabCloseRequested(tabBar->currentIndex());
+    connect(c, &QToolButton::clicked, this, [=, this] {
+        emit menuRequested(tabBar()->currentIndex(), c->mapToGlobal(c->rect().bottomLeft()));
     });
 
     return c;

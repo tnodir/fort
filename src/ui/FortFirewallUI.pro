@@ -138,7 +138,7 @@ SOURCES += \
     form/controls/spincombo.cpp \
     form/controls/statisticsbutton.cpp \
     form/controls/tabbar.cpp \
-    form/controls/tabbarclosebuttons.cpp \
+    form/controls/tabbarmenubuttons.cpp \
     form/controls/tableview.cpp \
     form/controls/textarea2splitter.cpp \
     form/controls/textarea2splitterhandle.cpp \
@@ -560,7 +560,7 @@ HEADERS += \
     form/controls/spincombo.h \
     form/controls/statisticsbutton.h \
     form/controls/tabbar.h \
-    form/controls/tabbarclosebuttons.h \
+    form/controls/tabbarmenubuttons.h \
     form/controls/tableview.h \
     form/controls/textarea2splitter.h \
     form/controls/textarea2splitterhandle.h \
