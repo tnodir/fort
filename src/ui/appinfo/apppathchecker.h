@@ -1,0 +1,66 @@
+#ifndef APPPATHCHECKER_H
+#define APPPATHCHECKER_H
+
+#include <QObject>
+#include <QSet>
+#include <QSharedPointer>
+#include <QTimer>
+
+#include <functional>
+
+#include <util/classhelpers.h>
+
+struct AppPathCheckReceiver;
+
+// Checks in the background, whether the edited path's file exists: an unavailable server's path
+// takes many seconds. The former paths' checks aren't waited for, their answers are dropped.
+class AppPathChecker : public QObject
+{
+    Q_OBJECT
+
+public:
+    using CheckFunc = std::function<bool(const QString &path)>;
+
+    constexpr static int TypingInterval = 300; // to check a path being typed
+
+    explicit AppPathChecker(QObject *parent = nullptr);
+    // The function is called by the check's thread, also after the checker is destroyed
+    explicit AppPathChecker(
+            const CheckFunc &checkFunc, int typingInterval, QObject *parent = nullptr);
+    ~AppPathChecker() override;
+    CLASS_DELETE_COPY_MOVE(AppPathChecker)
+
+    // The current path, if its file exists: empty till the check's end
+    QString filePath() const { return m_fileExists ? m_path : QString(); }
+
+    // Checks the changed path after a pause in its typing
+    void setPath(const QString &path);
+
+    // Checks the path at once, the unchanged one again
+    void checkPath(const QString &path);
+
+signals:
+    void pathChecked();
+
+private:
+    void resetPath(const QString &path);
+
+    void startCheck();
+    void finishCheck(const QString &path, bool fileExists);
+
+    void runCheckThread();
+
+private:
+    bool m_fileExists = false;
+
+    const QSharedPointer<AppPathCheckReceiver> m_receiver;
+
+    QTimer m_typingTimer;
+
+    QString m_path;
+    QSet<QString> m_checkingPaths; // by the running threads
+
+    const CheckFunc m_checkFunc;
+};
+
+#endif // APPPATHCHECKER_H

@@ -1,16 +1,21 @@
 #ifndef PROGGENERALPAGE_H
 #define PROGGENERALPAGE_H
 
+#include <appinfo/appinfo.h>
 #include <conf/app.h>
 
 #include "progbasepage.h"
 
 QT_FORWARD_DECLARE_CLASS(QAbstractButton)
 
+struct ProgramFileOptions;
+
+class AppPathChecker;
 class GroupsSelector;
 class LineEdit;
 class NetworkPathField;
 class PlainTextEdit;
+class PublisherField;
 class SpinCombo;
 
 class ProgGeneralPage : public ProgBasePage
@@ -29,6 +34,7 @@ public:
 public slots:
     bool validateFields() const override;
     void fillApp(App &app) const override;
+    void fillAppFile(App &app, ProgramFileOptions &opt) const;
 
 protected slots:
     void onPageInitialize(const App &app) override;
@@ -48,8 +54,9 @@ private:
         ScheduleTimeAt,
     };
 
-    void initializePathNameNotesFields(bool isSingleSelection = true);
+    void initializeFormFields(bool isSingleSelection = true);
     void initializePathField(bool isSingleSelection);
+    void initializePublisherField(bool isSingleSelection);
     void initializeNameField(bool isSingleSelection);
     void initializeNotesField(bool isSingleSelection);
     void initializeFocus();
@@ -63,6 +70,7 @@ private:
     void retranslateTimedAction(QToolButton *bt);
 
     void setupController();
+    void setupPathChecker();
 
     void setupUi();
     QLayout *setupFormLayout();
@@ -86,7 +94,9 @@ private:
 
     void updateWildcard();
     void updateApplyChild();
+    void updateAppIconAndFileInfo();
     void updateAppIcon();
+    void updateAppFileInfo();
     void updateTimedAction();
     void updateQuickActionsVisible();
     void updateScheduleVisible(bool checked);
@@ -103,11 +113,15 @@ private:
     void fillEditName();
 
     QString appFilePath() const;
+    QString checkableFilePath() const;
+    AppInfo appFileInfo() const;
+    AppFileSnapshot savedFileSnapshot() const;
 
     bool isPathEditable() const;
     bool isPathValid() const;
 
     void onPathChanged();
+    void onPathChecked();
     void onWildcardSwitched();
     void onActionToggled(int id, bool checked);
 
@@ -123,11 +137,15 @@ private:
     void fillAppEndTime(App &app) const;
 
 private:
+    AppPathChecker *m_pathChecker = nullptr;
+
     QLabel *m_labelEditPath = nullptr;
     PlainTextEdit *m_editPath = nullptr;
     QToolButton *m_btSelectFile = nullptr;
     QToolButton *m_btSwitchWildcard = nullptr;
     NetworkPathField *m_networkPathField = nullptr;
+    QLabel *m_labelPublisher = nullptr;
+    PublisherField *m_publisherField = nullptr;
     QLabel *m_labelEditName = nullptr;
     LineEdit *m_editName = nullptr;
     QToolButton *m_btGetName = nullptr;

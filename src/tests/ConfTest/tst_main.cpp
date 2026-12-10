@@ -2,6 +2,7 @@
 #include "tst_appfilesnapshot.h"
 #include "tst_appinfocache.h"
 #include "tst_applistmodel.h"
+#include "tst_apppathchecker.h"
 #include "tst_confappmanager.h"
 #include "tst_confbindmanager.h"
 #include "tst_confmigration.h"

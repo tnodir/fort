@@ -80,6 +80,7 @@ static const QHash<Command, const char *> g_commandNames = {
     CASE_STRING(Rpc_ConfAppManager_appDeleted),
 
     CASE_STRING(Rpc_ConfPublisherManager_addPublisher),
+    CASE_STRING(Rpc_ConfPublisherManager_updatePublisherRoots),
     CASE_STRING(Rpc_ConfPublisherManager_deletePublisher),
     CASE_STRING(Rpc_ConfPublisherManager_publishersChanged),
 
@@ -367,6 +368,7 @@ static const RpcManager g_commandManagers[] = {
     Rpc_ConfAppManager, // Rpc_ConfAppManager_appDeleted,
 
     Rpc_ConfPublisherManager, // Rpc_ConfPublisherManager_addPublisher,
+    Rpc_ConfPublisherManager, // Rpc_ConfPublisherManager_updatePublisherRoots,
     Rpc_ConfPublisherManager, // Rpc_ConfPublisherManager_deletePublisher,
     Rpc_ConfPublisherManager, // Rpc_ConfPublisherManager_publishersChanged,
 
@@ -575,6 +577,7 @@ static const qint8 g_commandValidations[] = {
     0, // Rpc_ConfAppManager_appDeleted,
 
     true, // Rpc_ConfPublisherManager_addPublisher,
+    true, // Rpc_ConfPublisherManager_updatePublisherRoots,
     true, // Rpc_ConfPublisherManager_deletePublisher,
     0, // Rpc_ConfPublisherManager_publishersChanged,
 

@@ -21,6 +21,7 @@ SOURCES += \
     appinfo/appinfoutil.cpp \
     appinfo/appinfoworker.cpp \
     appinfo/appnamecache.cpp \
+    appinfo/apppathchecker.cpp \
     appinfo/appsignutil.cpp \
     conf/addressgroup.cpp \
     conf/app.cpp \
@@ -165,6 +166,7 @@ SOURCES += \
     form/controls/selector/icmpselector.cpp \
     form/controls/selector/maskselector.cpp \
     form/controls/selector/protocolselector.cpp \
+    form/controls/selector/publisherselector.cpp \
     form/controls/selector/ruleselector.cpp \
     form/controls/selector/terminatingruleselector.cpp \
     form/controls/selector/timeperiodselector.cpp \
@@ -240,7 +242,9 @@ SOURCES += \
     form/prog/appgroupsmenu.cpp \
     form/prog/appoptionmenu.cpp \
     form/prog/pages/progbasepage.cpp \
+    form/prog/pages/general/filesignaturefield.cpp \
     form/prog/pages/general/networkpathfield.cpp \
+    form/prog/pages/general/publisherfield.cpp \
     form/prog/pages/proggeneralpage.cpp \
     form/prog/pages/progheaderbuttons.cpp \
     form/prog/pages/progmainpage.cpp \
@@ -538,6 +542,7 @@ HEADERS += \
     appinfo/appinfoutil.h \
     appinfo/appinfoworker.h \
     appinfo/appnamecache.h \
+    appinfo/apppathchecker.h \
     appinfo/appsignutil.h \
     conf/addressgroup.h \
     conf/app.h \
@@ -685,6 +690,7 @@ HEADERS += \
     form/controls/selector/icmpselector.h \
     form/controls/selector/maskselector.h \
     form/controls/selector/protocolselector.h \
+    form/controls/selector/publisherselector.h \
     form/controls/selector/ruleselector.h \
     form/controls/selector/terminatingruleselector.h \
     form/controls/selector/timeperiodselector.h \
@@ -761,7 +767,9 @@ HEADERS += \
     form/prog/appgroupsmenu.h \
     form/prog/appoptionmenu.h \
     form/prog/pages/progbasepage.h \
+    form/prog/pages/general/filesignaturefield.h \
     form/prog/pages/general/networkpathfield.h \
+    form/prog/pages/general/publisherfield.h \
     form/prog/pages/proggeneralpage.h \
     form/prog/pages/progheaderbuttons.h \
     form/prog/pages/progmainpage.h \

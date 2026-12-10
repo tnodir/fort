@@ -16,9 +16,13 @@
 #include <conf/confmanager.h>
 #include <conf/confproxymanager.h>
 #include <conf/confpublishermanager.h>
+#include <conf/conftimeperiodmanager.h>
+#include <conf/publisher.h>
 #include <driver/drivercommon.h>
 #include <driver/drivermanager.h>
 #include <log/logentryprocsign.h>
+#include <manager/envmanager.h>
+#include <util/conf/confutil.h>
 #include <util/ioc/ioccontainer.h>
 
 namespace {
@@ -56,6 +60,8 @@ protected:
     ConfBindManager m_confBindManager;
     ConfProxyManager m_confProxyManager;
     ConfPublisherManager m_confPublisherManager;
+    ConfTimePeriodManager m_confTimePeriodManager;
+    EnvManager m_envManager;
     NiceMock<MockDriverManager> m_driverManager;
     NiceMock<MockAppInfoManager> m_appInfoManager;
     AppFileManager m_appFileManager;
@@ -71,7 +77,9 @@ void AppFileManagerTest::SetUp()
     m_ioc.set<ConfBindManager>(m_confBindManager);
     m_ioc.set<ConfProxyManager>(m_confProxyManager);
     m_ioc.set<ConfPublisherManager>(m_confPublisherManager);
+    m_ioc.set<ConfTimePeriodManager>(m_confTimePeriodManager);
     m_ioc.set<DriverManager>(m_driverManager);
+    m_ioc.set<EnvManager>(m_envManager);
     m_ioc.set<AppInfoManager>(m_appInfoManager);
 
     m_confManager.setUp();
@@ -100,6 +108,7 @@ qint64 AppFileManagerTest::addApp(const QString &path, quint16 publisherId)
 {
     App app;
     app.appOriginPath = app.appPath = path;
+    app.isWildcard = ConfUtil::hasWildcard(path);
     app.publisherId = publisherId;
 
     return m_confAppManager.addOrUpdateApp(app) ? app.appId : 0;
@@ -141,6 +150,66 @@ AppInfo AppFileManagerTest::readInfo()
     appInfo.fileKey = { .volumeSerial = 1, .fileId = 2 };
 
     return appInfo;
+}
+
+// A Program with a publisher, without a snapshot
+TEST_F(AppFileManagerTest, alertPublisherMismatch)
+{
+    const Publisher publisher = addTestPublisher();
+    ASSERT_TRUE(publisher.isValid());
+
+    const qint64 appId = addApp(appPath, publisher.publisherId);
+    ASSERT_NE(appId, 0);
+
+    AppInfo appInfo;
+    appInfo.signStatus = AppInfo::SignValid;
+    appInfo.signer = publisher.signer;
+    appInfo.signerRoot = QByteArray::fromHex(testRoot);
+
+    // The publisher's file
+    EXPECT_CALL(m_driverManager, writeApp).Times(0);
+
+    checkProcFile(1, appInfo, appId);
+    ASSERT_FALSE(isAppAlerted(appId));
+
+    Mock::VerifyAndClearExpectations(&m_driverManager);
+
+    // Another publisher's file
+    EXPECT_CALL(m_driverManager, writeApp(_, false)).WillOnce(Return(true));
+
+    appInfo.signer = "CN=Other, O=Other Inc, C=US";
+
+    checkProcFile(2, appInfo, appId);
+    ASSERT_TRUE(isAppAlerted(appId));
+}
+
+// The text's path lines of a Program with a publisher, found by the driver; its masks are the
+// publisher's masks, not found by the path
+TEST_F(AppFileManagerTest, alertTextPublisherMismatch)
+{
+    const Publisher publisher = addTestPublisher();
+    ASSERT_TRUE(publisher.isValid());
+
+    const qint64 appId = addApp("C:\\test\\app.exe\nC:\\mask\\**", publisher.publisherId);
+    ASSERT_NE(appId, 0);
+
+    AppInfo appInfo;
+    appInfo.signStatus = AppInfo::SignValid;
+    appInfo.signer = publisher.signer;
+    appInfo.signerRoot = QByteArray::fromHex(testRoot);
+
+    // The publisher's file
+    checkProcFile(1, appInfo, appId, "C:\\test\\app.exe");
+    ASSERT_FALSE(isAppAlerted(appId));
+
+    // Another publisher's file
+    appInfo.signer = "CN=Other, O=Other Inc, C=US";
+
+    checkProcFile(2, appInfo, /*appId=*/0, "C:\\mask\\app.exe");
+    ASSERT_FALSE(isAppAlerted(appId));
+
+    checkProcFile(3, appInfo, appId, "C:\\test\\app.exe");
+    ASSERT_TRUE(isAppAlerted(appId));
 }
 
 // The process's file open for writing

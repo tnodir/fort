@@ -23,11 +23,12 @@ void AppProductRow::setAppInfo(const AppInfo &appInfo)
     // Not for a file not read yet
     const bool isInfoRead = appInfo.isValid();
     const bool isSignValid = appInfo.isSignValid();
+    const Publisher signPublisher = appInfo.signPublisher();
 
-    const QString companyName = isSignValid ? appInfo.signerName : appInfo.companyName;
+    const QString companyName = isSignValid ? signPublisher.name : appInfo.companyName;
     const bool hasCompanyName = !companyName.isEmpty();
 
-    m_signerSubject = isSignValid ? appInfo.signerSubject : QString();
+    m_signerSubject = isSignValid ? signPublisher.subject : QString();
 
     m_iconCompany->setVisible(isInfoRead);
     m_iconCompany->setEnabled(hasCompanyName); // grayed without a company
