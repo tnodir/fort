@@ -243,20 +243,35 @@ static PCFORT_APP_ENTRY fort_conf_app_publisher_apps_find(
     return NULL;
 }
 
-/* The found path's Program of another publisher doesn't match */
+/* Returns TRUE, when the found Program doesn't match the process's file: fills the mismatch */
+static BOOL fort_conf_app_file_mismatch(
+        const FORT_APP_DATA app_data, const FORT_APP_FILE file, PFORT_APP_FLAGS mismatch)
+{
+    /* The unverified file's publisher and change are unknown */
+    if (file.unverified) {
+        mismatch->file_unverified = (UINT32) fort_conf_app_file_checked(app_data);
+        return mismatch->file_unverified;
+    }
+
+    const UINT16 app_publisher_id = app_data.publisher_id;
+
+    if (app_publisher_id != 0 && app_publisher_id != file.publisher_id) {
+        mismatch->publisher_mismatch = TRUE;
+        return TRUE;
+    }
+
+    mismatch->file_changed = (UINT32) (file.changed && app_data.flags.check_file);
+    return mismatch->file_changed;
+}
+
+/* The found path's Program of another publisher, with a changed or unverified file doesn't match */
 inline static FORT_CONF_APP_FIND_RESULT fort_conf_app_file_check(
         const FORT_CONF_APP_FIND_RESULT app, const FORT_APP_FILE file)
 {
-    const UINT16 app_publisher_id = app.data.publisher_id;
-
-    const BOOL publisher_mismatch =
-            (app_publisher_id != 0 && app_publisher_id != file.publisher_id);
-
-    if (!publisher_mismatch)
-        return app;
-
     FORT_CONF_APP_FIND_RESULT mismatch = { 0 };
-    mismatch.data.flags.publisher_mismatch = (UINT32) publisher_mismatch;
+
+    if (!fort_conf_app_file_mismatch(app.data, file, &mismatch.data.flags))
+        return app;
 
     return mismatch;
 }

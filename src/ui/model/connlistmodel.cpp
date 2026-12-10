@@ -746,6 +746,8 @@ QString ConnListModel::reasonText(FortConnReason reason)
         QT_TR_NOOP("Not proxied"),
         QT_TR_NOOP("Proxy relay of unknown program"),
         QT_TR_NOOP("Program's publisher mismatch"),
+        QT_TR_NOOP("Program's file changed"),
+        QT_TR_NOOP("Program's file unverified"),
     };
     static_assert(
             std::size(reasonTexts) == FORT_CONN_REASON_COUNT - FORT_CONN_REASON_IP_BLOCK_INET);
@@ -788,6 +790,8 @@ QString ConnListModel::reasonIconPath(FortConnReason reason)
         ":/icons/disconnect.png",
         ":/icons/error.png",
         ":/icons/error.png",
+        ":/icons/pencil.png",
+        ":/icons/help.png",
     };
     static_assert(
             std::size(reasonIcons) == FORT_CONN_REASON_COUNT - FORT_CONN_REASON_IP_BLOCK_INET);

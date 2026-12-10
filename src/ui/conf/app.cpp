@@ -107,6 +107,21 @@ bool App::isProcWild() const
     return applyParent || applyChild || killChild || killProcess;
 }
 
+bool App::hasFileChecks() const
+{
+    return publisherId != 0 || hasSnapshotCheck();
+}
+
+// A mask's file without a snapshot is checked too: its first one is taken (TOFU).
+// A mask's publisher vouches for its files.
+bool App::hasSnapshotCheck() const
+{
+    if (!checkFileChanges)
+        return false;
+
+    return isWildcard ? (publisherId == 0) : !fileSnapshot.isEmpty();
+}
+
 bool App::hasGroup() const
 {
     return groups != 0;

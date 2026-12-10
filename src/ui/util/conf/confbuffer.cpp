@@ -420,6 +420,10 @@ bool ConfBuffer::parseExeApps(
             opt.proxyApps = true;
         }
 
+        if (app.hasFileChecks()) {
+            opt.fileChecks = true;
+        }
+
         if (app.isWildcard) {
             return parseAppsText(envManager, app, opt);
         } else {
@@ -548,7 +552,7 @@ bool ConfBuffer::makeAppEntry(
                 .found = true,
                 .alerted = app.alerted,
                 .has_wildcard_app = app.isWildcard,
-                .check_file = !app.fileSnapshot.isEmpty(),
+                .check_file = app.hasSnapshotCheck(),
                 .proxy_id = app.activeProxyId(m_defaultProxyId),
         },
         .zones = app.zones,
