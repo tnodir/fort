@@ -215,6 +215,29 @@
     </message>
 </context>
 <context>
+    <name>AppInfo</name>
+    <message>
+        <source>Unsigned</source>
+        <translation>غير موقّع</translation>
+    </message>
+    <message>
+        <source>Valid Signature</source>
+        <translation>توقيع صالح</translation>
+    </message>
+    <message>
+        <source>Invalid Signature</source>
+        <translation>توقيع غير صالح</translation>
+    </message>
+    <message>
+        <source>Untrusted Signature</source>
+        <translation>توقيع غير موثوق</translation>
+    </message>
+    <message>
+        <source>Signature Error</source>
+        <translation>خطأ في التوقيع</translation>
+    </message>
+</context>
+<context>
     <name>AppInfoRow</name>
     <message>
         <source>Copy Path</source>
@@ -223,6 +246,10 @@
     <message>
         <source>Open Folder</source>
         <translation>فتح المجلد</translation>
+    </message>
+    <message>
+        <source>Not verified: from the file&apos;s version info</source>
+        <translation>لم يتم التحقق: من معلومات إصدار الملف</translation>
     </message>
 </context>
 <context>
@@ -305,6 +332,10 @@
     <message>
         <source>Zones</source>
         <translation>المناطق</translation>
+    </message>
+    <message>
+        <source>Publisher</source>
+        <translation>الناشر</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -455,8 +486,12 @@ Make sure that you have a fresh backup.</source>
 تأكد من أنك قد قمت بعمل نسخة احتياطية جديدة.</translation>
     </message>
     <message>
-        <source>Only new Programs will be added after successful import. Continue?</source>
-        <translation>سيتم إضافة برامج جديدة فقط بعد الاستيراد بنجاح. هل تريد المتابعة؟</translation>
+        <source>Only new Programs and trusted publishers will be added after successful import. Continue?
+
+The enabled trusted publishers take effect at once: their files are allowed.</source>
+        <translation>سيتم إضافة البرامج الجديدة والناشرين الموثوقين الجدد فقط بعد الاستيراد بنجاح. هل تريد المتابعة؟
+
+يسري الناشرون الموثوقون المفعّلون فورًا: يُسمح بملفاتهم.</translation>
     </message>
 </context>
 <context>
@@ -706,6 +741,22 @@ Make sure that you have a fresh backup.</source>
         <translation>مُرحِّل الوكيل لبرنامج غير معروف</translation>
     </message>
     <message>
+        <source>Program&apos;s publisher mismatch</source>
+        <translation>عدم تطابق ناشر البرنامج</translation>
+    </message>
+    <message>
+        <source>Program&apos;s file changed</source>
+        <translation>تغيّر ملف البرنامج</translation>
+    </message>
+    <message>
+        <source>Program&apos;s file unverified</source>
+        <translation>تعذّر التحقق من ملف البرنامج</translation>
+    </message>
+    <message>
+        <source>Paused till the process&apos;s file is checked</source>
+        <translation>متوقف مؤقتًا حتى يتم فحص ملف العملية</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>مجهول</translation>
     </message>
@@ -752,6 +803,26 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>IPv6 isn&apos;t proxied with the &quot;Proxy IPv6&quot; option off</source>
         <translation>لا يمر IPv6 عبر الوكيل عند إيقاف خيار &quot;وكيل IPv6&quot;</translation>
+    </message>
+    <message>
+        <source>Accept the file&apos;s change in the Program&apos;s window to allow it</source>
+        <translation>اقبل تغيير الملف في نافذة البرنامج للسماح به</translation>
+    </message>
+    <message>
+        <source>The process&apos;s file can&apos;t be verified: it&apos;s open for writing, replaced, not readable by the Service, its signature can&apos;t be checked or its check timed out</source>
+        <translation>تعذّر التحقق من ملف العملية: إنه مفتوح للكتابة أو مستبدل أو لا يمكن للخدمة قراءته أو لا يمكن فحص توقيعه أو انتهت مهلة فحصه</translation>
+    </message>
+    <message>
+        <source>Restart the program to check its file again</source>
+        <translation>أعد تشغيل البرنامج لفحص ملفه مرة أخرى</translation>
+    </message>
+    <message>
+        <source>Expected publisher: %1</source>
+        <translation>الناشر المتوقع: %1</translation>
+    </message>
+    <message>
+        <source>The file isn&apos;t signed, is signed by another publisher or by the same one with another root certificate</source>
+        <translation>الملف غير موقَّع، أو موقَّع من ناشر آخر، أو من الناشر نفسه بشهادة جذر أخرى</translation>
     </message>
     <message>
         <source>Dropped</source>
@@ -1239,6 +1310,44 @@ Only with the NRPT rule above</source>
     </message>
 </context>
 <context>
+    <name>FileChangeField</name>
+    <message>
+        <source>Accept the change</source>
+        <translation>قبول التغيير</translation>
+    </message>
+    <message>
+        <source>not signed</source>
+        <translation>غير موقّع</translation>
+    </message>
+    <message>
+        <source>publisher changed</source>
+        <translation>تغيّر الناشر</translation>
+    </message>
+    <message>
+        <source>File changed</source>
+        <translation>تغيّر الملف</translation>
+    </message>
+    <message>
+        <source>File changed: %1</source>
+        <translation>تغيّر الملف: %1</translation>
+    </message>
+    <message>
+        <source>Updated: %1 → %2, %3</source>
+        <translation>تم التحديث: %1 ← %2، %3</translation>
+    </message>
+</context>
+<context>
+    <name>FileSignatureField</name>
+    <message>
+        <source>Root: %1</source>
+        <translation>الجذر: %1</translation>
+    </message>
+    <message>
+        <source>Root Certificate: %1</source>
+        <translation>شهادة الجذر: %1</translation>
+    </message>
+</context>
+<context>
     <name>FilterEditDialog</name>
     <message>
         <source>Action:</source>
@@ -1489,8 +1598,44 @@ a path with spaces or symbols in quotes</source>
         <translation>قد تختلف نتيجة برنامج التشغيل: فهي تعتمد على أسماء المضيفين لعنوان IP البعيد (مرشّحات host() ومناطق المضيفين). أدخل اسم المضيف لمحاكاتها.</translation>
     </message>
     <message>
+        <source>The Publisher and File Changed aren&apos;t taken into account: the driver doesn&apos;t check the file in this case.</source>
+        <translation>لم يؤخذ الناشر وتغيّر الملف في الاعتبار: لا يفحص برنامج التشغيل الملف في هذه الحالة.</translation>
+    </message>
+    <message>
+        <source>The file is being checked: simulate again to get the result by its check.</source>
+        <translation>يجري فحص الملف: أعد المحاكاة للحصول على النتيجة وفق فحصه.</translation>
+    </message>
+    <message>
+        <source>Not checked</source>
+        <translation>لم يتم الفحص</translation>
+    </message>
+    <message>
+        <source>Not checked yet</source>
+        <translation>لم يتم الفحص بعد</translation>
+    </message>
+    <message>
+        <source>Unverified</source>
+        <translation>تعذّر التحقق</translation>
+    </message>
+    <message>
+        <source>No publisher</source>
+        <translation>لا ناشر</translation>
+    </message>
+    <message>
+        <source>Changed</source>
+        <translation>تغيّر</translation>
+    </message>
+    <message>
+        <source>Trusted publisher: %1</source>
+        <translation>ناشر موثوق: %1</translation>
+    </message>
+    <message>
         <source>Not found</source>
         <translation>غير موجود</translation>
+    </message>
+    <message>
+        <source>Rejected</source>
+        <translation>مرفوض</translation>
     </message>
     <message>
         <source>Connection</source>
@@ -1511,6 +1656,22 @@ a path with spaces or symbols in quotes</source>
     <message>
         <source>Program with &quot;Rules inheritance&quot;</source>
         <translation>برنامج مع &quot;قواعد التوريث&quot;</translation>
+    </message>
+    <message>
+        <source>Publisher:</source>
+        <translation>الناشر:</translation>
+    </message>
+    <message>
+        <source>The publisher of the process&apos;s file. By default it&apos;s of the file&apos;s signature, as the Service checks it.</source>
+        <translation>ناشر ملف العملية. افتراضيًا يُؤخذ من توقيع الملف، كما تتحقق منه الخدمة.</translation>
+    </message>
+    <message>
+        <source>File Changed:</source>
+        <translation>تغيّر الملف:</translation>
+    </message>
+    <message>
+        <source>Whether the process&apos;s file differs from its Program&apos;s snapshot or can&apos;t be verified (e.g. it&apos;s open for writing). By default it&apos;s checked as by the Service.</source>
+        <translation>هل يختلف ملف العملية عن لقطة برنامجه أو يتعذّر التحقق منه (مثلًا مفتوح للكتابة). افتراضيًا يُفحص كما تفحصه الخدمة.</translation>
     </message>
     <message>
         <source>Direction:</source>
@@ -1601,12 +1762,32 @@ Without the Service it&apos;s filtered as the other programs&apos; ones.</source
         <translation>المنطقة:</translation>
     </message>
     <message>
+        <source>File:</source>
+        <translation>الملف:</translation>
+    </message>
+    <message>
         <source>Program:</source>
         <translation>البرنامج:</translation>
     </message>
     <message>
         <source>Filter Simulator</source>
         <translation>محاكي المرشّح</translation>
+    </message>
+    <message>
+        <source>The File&apos;s</source>
+        <translation>حسب الملف</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>لا شيء</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>لا</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>نعم</translation>
     </message>
     <message>
         <source>Inbound</source>
@@ -3174,6 +3355,26 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <translation>عدم حذف برامج الأقراص غير المثبّتة حالياً</translation>
     </message>
     <message>
+        <source>Ask again on a file&apos;s change:</source>
+        <translation>اسأل مجددًا عند تغيّر الملف:</translation>
+    </message>
+    <message>
+        <source>Ask again, when a Program&apos;s file differs from the saved one</source>
+        <translation>اسأل مجددًا عندما يختلف ملف البرنامج عن الملف المحفوظ</translation>
+    </message>
+    <message>
+        <source>Never</source>
+        <translation>أبدًا</translation>
+    </message>
+    <message>
+        <source>On the publisher&apos;s change</source>
+        <translation>عند تغيّر الناشر</translation>
+    </message>
+    <message>
+        <source>On any change</source>
+        <translation>عند أي تغيير</translation>
+    </message>
+    <message>
         <source>Write the driver&apos;s configuration changes to the System event log</source>
         <translation>كتابة تغييرات إعدادات برنامج التشغيل في سجل أحداث النظام</translation>
     </message>
@@ -3415,6 +3616,10 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <translation>تبديل حرف الاستبدال (Wildcard)</translation>
     </message>
     <message>
+        <source>Publisher:</source>
+        <translation>الناشر:</translation>
+    </message>
+    <message>
         <source>Name:</source>
         <translation>الاسم:</translation>
     </message>
@@ -3653,6 +3858,24 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <translation>لا تتخلص كبرنامج مفقود</translation>
     </message>
     <message>
+        <source>Check the file&apos;s changes</source>
+        <translation>فحص تغييرات الملف</translation>
+    </message>
+    <message>
+        <source>Ask again, when a Program&apos;s file differs from the saved one</source>
+        <translation>اسأل مجددًا عندما يختلف ملف البرنامج عن الملف المحفوظ</translation>
+    </message>
+    <message>
+        <source>Accept all the files&apos; changes</source>
+        <translation>قبول تغييرات جميع الملفات</translation>
+    </message>
+    <message>
+        <source>Forget the saved files of the wildcard program:
+their next checked files are saved as they are</source>
+        <translation>نسيان الملفات المحفوظة لبرنامج حرف الاستبدال:
+تُحفظ ملفاته المفحوصة التالية كما هي</translation>
+    </message>
+    <message>
         <source>Collect allowed connections</source>
         <translation>تسجيل عمليات الاتصال المسموح لها</translation>
     </message>
@@ -3749,6 +3972,10 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
 </context>
 <context>
     <name>ProgramEditController</name>
+    <message>
+        <source>Failed to add the publisher!</source>
+        <translation>فشلت إضافة الناشر!</translation>
+    </message>
     <message>
         <source>Attention: This option is very dangerous!!!
 
@@ -4199,6 +4426,88 @@ Clear &quot;Proxy UDP&quot; in the proxy&apos;s settings to block them instead.<
     <message>
         <source>Change Time</source>
         <translation>تغيير الوقت</translation>
+    </message>
+</context>
+<context>
+    <name>PublisherField</name>
+    <message>
+        <source>None</source>
+        <translation>لا شيء</translation>
+    </message>
+    <message>
+        <source>%1 (another root)</source>
+        <translation>%1 (جذر آخر)</translation>
+    </message>
+    <message>
+        <source>The file must be signed by the publisher</source>
+        <translation>يجب أن يكون الملف موقّعًا من الناشر</translation>
+    </message>
+</context>
+<context>
+    <name>PublisherListModel</name>
+    <message>
+        <source>Publisher</source>
+        <translation>الناشر</translation>
+    </message>
+    <message>
+        <source>Subject</source>
+        <translation>الموضوع</translation>
+    </message>
+    <message>
+        <source>Root Certificates</source>
+        <translation>شهادات الجذر</translation>
+    </message>
+    <message>
+        <source>The programs already in the Programs list keep their action, the ones blocked automatically too.
+Remove such a program from the list to allow it by the trusted publisher.</source>
+        <translation>البرامج الموجودة بالفعل في قائمة البرامج تحتفظ بإجرائها، بما فيها المحظورة تلقائيًا.
+احذف البرنامج من القائمة ليُسمح به بواسطة الناشر الموثوق.</translation>
+    </message>
+</context>
+<context>
+    <name>PublishersController</name>
+    <message>
+        <source>Publisher Configuration Error</source>
+        <translation>خطأ في إعدادات الناشر</translation>
+    </message>
+    <message>
+        <source>Failed to trust the publisher!</source>
+        <translation>فشل الوثوق بالناشر!</translation>
+    </message>
+    <message>
+        <source>Cannot delete the publisher</source>
+        <translation>لا يمكن حذف الناشر</translation>
+    </message>
+</context>
+<context>
+    <name>PublishersWindow</name>
+    <message>
+        <source>Are you sure to remove selected publisher?</source>
+        <translation>هل تريد حذف الناشر المحدد؟</translation>
+    </message>
+    <message>
+        <source>Select a file signed by the publisher</source>
+        <translation>اختر ملفًا موقّعًا من الناشر</translation>
+    </message>
+    <message>
+        <source>Programs (*.exe);;All files (*.*)</source>
+        <translation>البرامج (*.exe);;كل الملفات (*.*)</translation>
+    </message>
+    <message>
+        <source>Publishers</source>
+        <translation>الناشرون</translation>
+    </message>
+    <message>
+        <source>The file has no valid signature: %1</source>
+        <translation>لا يحتوي الملف على توقيع صالح: %1</translation>
+    </message>
+    <message>
+        <source>Trust this publisher (another root)?
+
+The publisher &quot;%1&quot; is known by another root certificate: the file&apos;s root certificate is added to it.</source>
+        <translation>الوثوق بهذا الناشر (جذر آخر)؟
+
+الناشر &quot;%1&quot; معروف بشهادة جذر أخرى: تُضاف إليه شهادة الجذر الخاصة بالملف.</translation>
     </message>
 </context>
 <context>
@@ -5585,6 +5894,10 @@ A path added as a Program of its own stays apart.</source>
         <translation>المخططات</translation>
     </message>
     <message>
+        <source>Publishers</source>
+        <translation>الناشرون</translation>
+    </message>
+    <message>
         <source>Off</source>
         <translation>إيقاف</translation>
     </message>
@@ -5682,6 +5995,21 @@ A path added as a Program of its own stays apart.</source>
     <message>
         <source>My IP</source>
         <translation>عنوان IP الخاص بي</translation>
+    </message>
+</context>
+<context>
+    <name>TrustPublisherField</name>
+    <message>
+        <source>Trust this publisher (another root)</source>
+        <translation>الوثوق بهذا الناشر (جذر آخر)</translation>
+    </message>
+    <message>
+        <source>The publisher is known by another root certificate: the file&apos;s root certificate is added to it</source>
+        <translation>الناشر معروف بشهادة جذر أخرى: تُضاف إليه شهادة الجذر الخاصة بالملف</translation>
+    </message>
+    <message>
+        <source>Trust this publisher</source>
+        <translation>الوثوق بهذا الناشر</translation>
     </message>
 </context>
 <context>

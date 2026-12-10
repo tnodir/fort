@@ -215,6 +215,29 @@
     </message>
 </context>
 <context>
+    <name>AppInfo</name>
+    <message>
+        <source>Unsigned</source>
+        <translation>Без подписи</translation>
+    </message>
+    <message>
+        <source>Valid Signature</source>
+        <translation>Действительная подпись</translation>
+    </message>
+    <message>
+        <source>Invalid Signature</source>
+        <translation>Недействительная подпись</translation>
+    </message>
+    <message>
+        <source>Untrusted Signature</source>
+        <translation>Недоверенная подпись</translation>
+    </message>
+    <message>
+        <source>Signature Error</source>
+        <translation>Ошибка подписи</translation>
+    </message>
+</context>
+<context>
     <name>AppInfoRow</name>
     <message>
         <source>Copy Path</source>
@@ -223,6 +246,10 @@
     <message>
         <source>Open Folder</source>
         <translation>Открыть папку</translation>
+    </message>
+    <message>
+        <source>Not verified: from the file&apos;s version info</source>
+        <translation>Не проверено: из сведений о версии файла</translation>
     </message>
 </context>
 <context>
@@ -305,6 +332,10 @@
     <message>
         <source>Zones</source>
         <translation>Зоны</translation>
+    </message>
+    <message>
+        <source>Publisher</source>
+        <translation>Издатель</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -455,8 +486,12 @@ Make sure that you have a fresh backup.</source>
 Убедитесь, что у вас есть свежая резервная копия.</translation>
     </message>
     <message>
-        <source>Only new Programs will be added after successful import. Continue?</source>
-        <translation>После успешного импорта будут добавлены только новые программы. Продолжить?</translation>
+        <source>Only new Programs and trusted publishers will be added after successful import. Continue?
+
+The enabled trusted publishers take effect at once: their files are allowed.</source>
+        <translation>После успешного импорта будут добавлены только новые программы и доверенные издатели. Продолжить?
+
+Включённые доверенные издатели действуют сразу: их файлы разрешены.</translation>
     </message>
 </context>
 <context>
@@ -706,6 +741,22 @@ Make sure that you have a fresh backup.</source>
         <translation>Ретранслятор прокси неизвестной программы</translation>
     </message>
     <message>
+        <source>Program&apos;s publisher mismatch</source>
+        <translation>Несовпадение издателя Программы</translation>
+    </message>
+    <message>
+        <source>Program&apos;s file changed</source>
+        <translation>Файл Программы изменён</translation>
+    </message>
+    <message>
+        <source>Program&apos;s file unverified</source>
+        <translation>Файл Программы не удалось проверить</translation>
+    </message>
+    <message>
+        <source>Paused till the process&apos;s file is checked</source>
+        <translation>Приостановлено до проверки файла процесса</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>Неизвестно</translation>
     </message>
@@ -752,6 +803,26 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>IPv6 isn&apos;t proxied with the &quot;Proxy IPv6&quot; option off</source>
         <translation>IPv6 не проксируется с выключенной опцией &quot;Проксировать IPv6&quot;</translation>
+    </message>
+    <message>
+        <source>Accept the file&apos;s change in the Program&apos;s window to allow it</source>
+        <translation>Примите изменение файла в окне Программы, чтобы разрешить её</translation>
+    </message>
+    <message>
+        <source>The process&apos;s file can&apos;t be verified: it&apos;s open for writing, replaced, not readable by the Service, its signature can&apos;t be checked or its check timed out</source>
+        <translation>Файл процесса не удаётся проверить: он открыт на запись, заменён, не читается службой, не удалось проверить его подпись или истекло время его проверки</translation>
+    </message>
+    <message>
+        <source>Restart the program to check its file again</source>
+        <translation>Перезапустите программу, чтобы проверить её файл снова</translation>
+    </message>
+    <message>
+        <source>Expected publisher: %1</source>
+        <translation>Ожидаемый издатель: %1</translation>
+    </message>
+    <message>
+        <source>The file isn&apos;t signed, is signed by another publisher or by the same one with another root certificate</source>
+        <translation>Файл не подписан, подписан другим издателем или тем же издателем с другим корневым сертификатом</translation>
     </message>
     <message>
         <source>Dropped</source>
@@ -1239,6 +1310,44 @@ Only with the NRPT rule above</source>
     </message>
 </context>
 <context>
+    <name>FileChangeField</name>
+    <message>
+        <source>Accept the change</source>
+        <translation>Принять изменение</translation>
+    </message>
+    <message>
+        <source>not signed</source>
+        <translation>не подписан</translation>
+    </message>
+    <message>
+        <source>publisher changed</source>
+        <translation>издатель изменён</translation>
+    </message>
+    <message>
+        <source>File changed</source>
+        <translation>Файл изменён</translation>
+    </message>
+    <message>
+        <source>File changed: %1</source>
+        <translation>Файл изменён: %1</translation>
+    </message>
+    <message>
+        <source>Updated: %1 → %2, %3</source>
+        <translation>Обновлён: %1 → %2, %3</translation>
+    </message>
+</context>
+<context>
+    <name>FileSignatureField</name>
+    <message>
+        <source>Root: %1</source>
+        <translation>Корень: %1</translation>
+    </message>
+    <message>
+        <source>Root Certificate: %1</source>
+        <translation>Корневой сертификат: %1</translation>
+    </message>
+</context>
+<context>
     <name>FilterEditDialog</name>
     <message>
         <source>Action:</source>
@@ -1489,8 +1598,44 @@ a path with spaces or symbols in quotes</source>
         <translation>Результат драйвера может отличаться: он зависит от имён хостов удалённого IP (фильтров host() и Зон хостов). Введите имя хоста, чтобы смоделировать их.</translation>
     </message>
     <message>
+        <source>The Publisher and File Changed aren&apos;t taken into account: the driver doesn&apos;t check the file in this case.</source>
+        <translation>Издатель и изменение файла не учтены: в этом случае драйвер не проверяет файл.</translation>
+    </message>
+    <message>
+        <source>The file is being checked: simulate again to get the result by its check.</source>
+        <translation>Файл проверяется: повторите симуляцию, чтобы получить результат по его проверке.</translation>
+    </message>
+    <message>
+        <source>Not checked</source>
+        <translation>Не проверен</translation>
+    </message>
+    <message>
+        <source>Not checked yet</source>
+        <translation>Ещё не проверен</translation>
+    </message>
+    <message>
+        <source>Unverified</source>
+        <translation>Не удалось проверить</translation>
+    </message>
+    <message>
+        <source>No publisher</source>
+        <translation>Нет издателя</translation>
+    </message>
+    <message>
+        <source>Changed</source>
+        <translation>Изменён</translation>
+    </message>
+    <message>
+        <source>Trusted publisher: %1</source>
+        <translation>Доверенный издатель: %1</translation>
+    </message>
+    <message>
         <source>Not found</source>
         <translation>Не найдена</translation>
+    </message>
+    <message>
+        <source>Rejected</source>
+        <translation>Отклонена</translation>
     </message>
     <message>
         <source>Connection</source>
@@ -1511,6 +1656,22 @@ a path with spaces or symbols in quotes</source>
     <message>
         <source>Program with &quot;Rules inheritance&quot;</source>
         <translation>Программа с &quot;Наследование правил&quot;</translation>
+    </message>
+    <message>
+        <source>Publisher:</source>
+        <translation>Издатель:</translation>
+    </message>
+    <message>
+        <source>The publisher of the process&apos;s file. By default it&apos;s of the file&apos;s signature, as the Service checks it.</source>
+        <translation>Издатель файла процесса. По умолчанию берётся из подписи файла, как его проверяет Служба.</translation>
+    </message>
+    <message>
+        <source>File Changed:</source>
+        <translation>Файл изменён:</translation>
+    </message>
+    <message>
+        <source>Whether the process&apos;s file differs from its Program&apos;s snapshot or can&apos;t be verified (e.g. it&apos;s open for writing). By default it&apos;s checked as by the Service.</source>
+        <translation>Отличается ли файл процесса от снимка его Программы или его не удаётся проверить (например, он открыт на запись). По умолчанию проверяется так же, как Службой.</translation>
     </message>
     <message>
         <source>Direction:</source>
@@ -1601,12 +1762,32 @@ Without the Service it&apos;s filtered as the other programs&apos; ones.</source
         <translation>Зона:</translation>
     </message>
     <message>
+        <source>File:</source>
+        <translation>Файл:</translation>
+    </message>
+    <message>
         <source>Program:</source>
         <translation>Программа:</translation>
     </message>
     <message>
         <source>Filter Simulator</source>
         <translation>Симулятор фильтра</translation>
+    </message>
+    <message>
+        <source>The File&apos;s</source>
+        <translation>По файлу</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Нет</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Нет</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Да</translation>
     </message>
     <message>
         <source>Inbound</source>
@@ -3174,6 +3355,26 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <translation>Не удалять программы с дисков, которые сейчас не подключены</translation>
     </message>
     <message>
+        <source>Ask again on a file&apos;s change:</source>
+        <translation>Спрашивать снова при изменении файла:</translation>
+    </message>
+    <message>
+        <source>Ask again, when a Program&apos;s file differs from the saved one</source>
+        <translation>Спрашивать снова, когда файл Программы отличается от сохранённого</translation>
+    </message>
+    <message>
+        <source>Never</source>
+        <translation>Никогда</translation>
+    </message>
+    <message>
+        <source>On the publisher&apos;s change</source>
+        <translation>При смене издателя</translation>
+    </message>
+    <message>
+        <source>On any change</source>
+        <translation>При любом изменении</translation>
+    </message>
+    <message>
         <source>Write the driver&apos;s configuration changes to the System event log</source>
         <translation>Записывать изменения конфигурации драйвера в системный журнал событий</translation>
     </message>
@@ -3415,6 +3616,10 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <translation>Переключить режим маски</translation>
     </message>
     <message>
+        <source>Publisher:</source>
+        <translation>Издатель:</translation>
+    </message>
+    <message>
         <source>Name:</source>
         <translation>Наименование:</translation>
     </message>
@@ -3653,6 +3858,24 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <translation>Не удалять как устаревшее</translation>
     </message>
     <message>
+        <source>Check the file&apos;s changes</source>
+        <translation>Проверять изменения файла</translation>
+    </message>
+    <message>
+        <source>Ask again, when a Program&apos;s file differs from the saved one</source>
+        <translation>Спрашивать снова, когда файл Программы отличается от сохранённого</translation>
+    </message>
+    <message>
+        <source>Accept all the files&apos; changes</source>
+        <translation>Принять изменения всех файлов</translation>
+    </message>
+    <message>
+        <source>Forget the saved files of the wildcard program:
+their next checked files are saved as they are</source>
+        <translation>Забыть сохранённые файлы программы-маски:
+следующие проверенные файлы сохраняются как есть</translation>
+    </message>
+    <message>
         <source>Collect allowed connections</source>
         <translation>Собирать разрешённые соединения</translation>
     </message>
@@ -3749,6 +3972,10 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
 </context>
 <context>
     <name>ProgramEditController</name>
+    <message>
+        <source>Failed to add the publisher!</source>
+        <translation>Не удалось добавить издателя!</translation>
+    </message>
     <message>
         <source>Attention: This option is very dangerous!!!
 
@@ -4199,6 +4426,88 @@ Clear &quot;Proxy UDP&quot; in the proxy&apos;s settings to block them instead.<
     <message>
         <source>Change Time</source>
         <translation>Время изменения</translation>
+    </message>
+</context>
+<context>
+    <name>PublisherField</name>
+    <message>
+        <source>None</source>
+        <translation>Нет</translation>
+    </message>
+    <message>
+        <source>%1 (another root)</source>
+        <translation>%1 (другой корень)</translation>
+    </message>
+    <message>
+        <source>The file must be signed by the publisher</source>
+        <translation>Файл должен быть подписан издателем</translation>
+    </message>
+</context>
+<context>
+    <name>PublisherListModel</name>
+    <message>
+        <source>Publisher</source>
+        <translation>Издатель</translation>
+    </message>
+    <message>
+        <source>Subject</source>
+        <translation>Субъект</translation>
+    </message>
+    <message>
+        <source>Root Certificates</source>
+        <translation>Корневые сертификаты</translation>
+    </message>
+    <message>
+        <source>The programs already in the Programs list keep their action, the ones blocked automatically too.
+Remove such a program from the list to allow it by the trusted publisher.</source>
+        <translation>Программы, которые уже есть в списке программ, сохраняют своё действие, в том числе заблокированные автоматически.
+Удалите такую программу из списка, чтобы разрешить её по доверенному издателю.</translation>
+    </message>
+</context>
+<context>
+    <name>PublishersController</name>
+    <message>
+        <source>Publisher Configuration Error</source>
+        <translation>Ошибка конфигурации издателя</translation>
+    </message>
+    <message>
+        <source>Failed to trust the publisher!</source>
+        <translation>Не удалось сделать издателя доверенным!</translation>
+    </message>
+    <message>
+        <source>Cannot delete the publisher</source>
+        <translation>Невозможно удалить издателя</translation>
+    </message>
+</context>
+<context>
+    <name>PublishersWindow</name>
+    <message>
+        <source>Are you sure to remove selected publisher?</source>
+        <translation>Удалить выбранного издателя?</translation>
+    </message>
+    <message>
+        <source>Select a file signed by the publisher</source>
+        <translation>Выберите файл, подписанный издателем</translation>
+    </message>
+    <message>
+        <source>Programs (*.exe);;All files (*.*)</source>
+        <translation>Программы (*.exe);;Все файлы (*.*)</translation>
+    </message>
+    <message>
+        <source>Publishers</source>
+        <translation>Издатели</translation>
+    </message>
+    <message>
+        <source>The file has no valid signature: %1</source>
+        <translation>У файла нет действительной подписи: %1</translation>
+    </message>
+    <message>
+        <source>Trust this publisher (another root)?
+
+The publisher &quot;%1&quot; is known by another root certificate: the file&apos;s root certificate is added to it.</source>
+        <translation>Доверять этому издателю (другой корень)?
+
+Издатель &quot;%1&quot; известен по другому корневому сертификату: корневой сертификат файла добавляется к нему.</translation>
     </message>
 </context>
 <context>
@@ -5585,6 +5894,10 @@ A path added as a Program of its own stays apart.</source>
         <translation>Графики</translation>
     </message>
     <message>
+        <source>Publishers</source>
+        <translation>Издатели</translation>
+    </message>
+    <message>
         <source>Off</source>
         <translation>Выкл.</translation>
     </message>
@@ -5682,6 +5995,21 @@ A path added as a Program of its own stays apart.</source>
     <message>
         <source>My IP</source>
         <translation>Мой IP</translation>
+    </message>
+</context>
+<context>
+    <name>TrustPublisherField</name>
+    <message>
+        <source>Trust this publisher (another root)</source>
+        <translation>Доверять этому издателю (другой корень)</translation>
+    </message>
+    <message>
+        <source>The publisher is known by another root certificate: the file&apos;s root certificate is added to it</source>
+        <translation>Издатель известен по другому корневому сертификату: корневой сертификат файла добавляется к нему</translation>
+    </message>
+    <message>
+        <source>Trust this publisher</source>
+        <translation>Доверять этому издателю</translation>
     </message>
 </context>
 <context>

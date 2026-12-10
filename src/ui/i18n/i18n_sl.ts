@@ -215,6 +215,29 @@
     </message>
 </context>
 <context>
+    <name>AppInfo</name>
+    <message>
+        <source>Unsigned</source>
+        <translation>Nepodpisano</translation>
+    </message>
+    <message>
+        <source>Valid Signature</source>
+        <translation>Veljaven podpis</translation>
+    </message>
+    <message>
+        <source>Invalid Signature</source>
+        <translation>Neveljaven podpis</translation>
+    </message>
+    <message>
+        <source>Untrusted Signature</source>
+        <translation>Nezaupanja vreden podpis</translation>
+    </message>
+    <message>
+        <source>Signature Error</source>
+        <translation>Napaka podpisa</translation>
+    </message>
+</context>
+<context>
     <name>AppInfoRow</name>
     <message>
         <source>Copy Path</source>
@@ -223,6 +246,10 @@
     <message>
         <source>Open Folder</source>
         <translation>Odpri mapo</translation>
+    </message>
+    <message>
+        <source>Not verified: from the file&apos;s version info</source>
+        <translation>Ni preverjeno: iz podatkov o različici datoteke</translation>
     </message>
 </context>
 <context>
@@ -305,6 +332,10 @@
     <message>
         <source>Zones</source>
         <translation>Področja</translation>
+    </message>
+    <message>
+        <source>Publisher</source>
+        <translation>Izdajatelj</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -455,8 +486,12 @@ Make sure that you have a fresh backup.</source>
 Prepričajte se, da imate svežo varnostno kopijo.</translation>
     </message>
     <message>
-        <source>Only new Programs will be added after successful import. Continue?</source>
-        <translation>Po uspešnem uvozu bodo dodani samo novi programi. Nadaljevati?</translation>
+        <source>Only new Programs and trusted publishers will be added after successful import. Continue?
+
+The enabled trusted publishers take effect at once: their files are allowed.</source>
+        <translation>Po uspešnem uvozu bodo dodani samo novi programi in zaupanja vredni izdajatelji. Nadaljevati?
+
+Omogočeni zaupanja vredni izdajatelji učinkujejo takoj: njihove datoteke so dovoljene.</translation>
     </message>
 </context>
 <context>
@@ -706,6 +741,22 @@ Prepričajte se, da imate svežo varnostno kopijo.</translation>
         <translation>Rele proxyja neznanega programa</translation>
     </message>
     <message>
+        <source>Program&apos;s publisher mismatch</source>
+        <translation>Neujemanje izdajatelja Programa</translation>
+    </message>
+    <message>
+        <source>Program&apos;s file changed</source>
+        <translation>Datoteka Programa je spremenjena</translation>
+    </message>
+    <message>
+        <source>Program&apos;s file unverified</source>
+        <translation>Datoteke Programa ni mogoče preveriti</translation>
+    </message>
+    <message>
+        <source>Paused till the process&apos;s file is checked</source>
+        <translation>Začasno ustavljeno do preverjanja datoteke procesa</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>Neznano</translation>
     </message>
@@ -752,6 +803,26 @@ Prepričajte se, da imate svežo varnostno kopijo.</translation>
     <message>
         <source>IPv6 isn&apos;t proxied with the &quot;Proxy IPv6&quot; option off</source>
         <translation>IPv6 ne gre prek proxyja z izklopljeno možnostjo &quot;Proxy za IPv6&quot;</translation>
+    </message>
+    <message>
+        <source>Accept the file&apos;s change in the Program&apos;s window to allow it</source>
+        <translation>Sprejmite spremembo datoteke v oknu Programa, da ga dovolite</translation>
+    </message>
+    <message>
+        <source>The process&apos;s file can&apos;t be verified: it&apos;s open for writing, replaced, not readable by the Service, its signature can&apos;t be checked or its check timed out</source>
+        <translation>Datoteke procesa ni mogoče preveriti: odprta je za pisanje, zamenjana, Storitev je ne more prebrati, njenega podpisa ni mogoče preveriti ali pa je njeno preverjanje poteklo</translation>
+    </message>
+    <message>
+        <source>Restart the program to check its file again</source>
+        <translation>Znova zaženite program, da se njegova datoteka ponovno preveri</translation>
+    </message>
+    <message>
+        <source>Expected publisher: %1</source>
+        <translation>Pričakovani izdajatelj: %1</translation>
+    </message>
+    <message>
+        <source>The file isn&apos;t signed, is signed by another publisher or by the same one with another root certificate</source>
+        <translation>Datoteka ni podpisana, podpisana je od drugega izdajatelja ali od istega z drugim korenskim potrdilom</translation>
     </message>
     <message>
         <source>Dropped</source>
@@ -1239,6 +1310,44 @@ Samo s pravilom NRPT zgoraj</translation>
     </message>
 </context>
 <context>
+    <name>FileChangeField</name>
+    <message>
+        <source>Accept the change</source>
+        <translation>Sprejmi spremembo</translation>
+    </message>
+    <message>
+        <source>not signed</source>
+        <translation>ni podpisana</translation>
+    </message>
+    <message>
+        <source>publisher changed</source>
+        <translation>izdajatelj je spremenjen</translation>
+    </message>
+    <message>
+        <source>File changed</source>
+        <translation>Datoteka je spremenjena</translation>
+    </message>
+    <message>
+        <source>File changed: %1</source>
+        <translation>Datoteka je spremenjena: %1</translation>
+    </message>
+    <message>
+        <source>Updated: %1 → %2, %3</source>
+        <translation>Posodobljeno: %1 → %2, %3</translation>
+    </message>
+</context>
+<context>
+    <name>FileSignatureField</name>
+    <message>
+        <source>Root: %1</source>
+        <translation>Koren: %1</translation>
+    </message>
+    <message>
+        <source>Root Certificate: %1</source>
+        <translation>Korensko potrdilo: %1</translation>
+    </message>
+</context>
+<context>
     <name>FilterEditDialog</name>
     <message>
         <source>Action:</source>
@@ -1489,8 +1598,44 @@ pot s presledki ali simboli v narekovajih</translation>
         <translation>Rezultat gonilnika se lahko razlikuje: odvisen je od imen gostiteljev oddaljenega IP (filtrov host() in Področij gostiteljev). Vnesite ime gostitelja, da jih simulirate.</translation>
     </message>
     <message>
+        <source>The Publisher and File Changed aren&apos;t taken into account: the driver doesn&apos;t check the file in this case.</source>
+        <translation>Izdajatelj in sprememba datoteke nista upoštevana: gonilnik v tem primeru ne preverja datoteke.</translation>
+    </message>
+    <message>
+        <source>The file is being checked: simulate again to get the result by its check.</source>
+        <translation>Datoteka se preverja: ponovite simulacijo, da dobite rezultat po njenem preverjanju.</translation>
+    </message>
+    <message>
+        <source>Not checked</source>
+        <translation>Ni preverjeno</translation>
+    </message>
+    <message>
+        <source>Not checked yet</source>
+        <translation>Še ni preverjeno</translation>
+    </message>
+    <message>
+        <source>Unverified</source>
+        <translation>Ni mogoče preveriti</translation>
+    </message>
+    <message>
+        <source>No publisher</source>
+        <translation>Brez izdajatelja</translation>
+    </message>
+    <message>
+        <source>Changed</source>
+        <translation>Spremenjeno</translation>
+    </message>
+    <message>
+        <source>Trusted publisher: %1</source>
+        <translation>Zaupanja vreden izdajatelj: %1</translation>
+    </message>
+    <message>
         <source>Not found</source>
         <translation>Ni najdeno</translation>
+    </message>
+    <message>
+        <source>Rejected</source>
+        <translation>Zavrnjen</translation>
     </message>
     <message>
         <source>Connection</source>
@@ -1511,6 +1656,22 @@ pot s presledki ali simboli v narekovajih</translation>
     <message>
         <source>Program with &quot;Rules inheritance&quot;</source>
         <translation>Program s &quot;Pravila dedovanja&quot;</translation>
+    </message>
+    <message>
+        <source>Publisher:</source>
+        <translation>Izdajatelj:</translation>
+    </message>
+    <message>
+        <source>The publisher of the process&apos;s file. By default it&apos;s of the file&apos;s signature, as the Service checks it.</source>
+        <translation>Izdajatelj datoteke procesa. Privzeto je iz podpisa datoteke, kot ga preveri Storitev.</translation>
+    </message>
+    <message>
+        <source>File Changed:</source>
+        <translation>Datoteka spremenjena:</translation>
+    </message>
+    <message>
+        <source>Whether the process&apos;s file differs from its Program&apos;s snapshot or can&apos;t be verified (e.g. it&apos;s open for writing). By default it&apos;s checked as by the Service.</source>
+        <translation>Ali se datoteka procesa razlikuje od posnetka njegovega Programa ali je ni mogoče preveriti (npr. odprta je za pisanje). Privzeto se preveri kot s strani Storitve.</translation>
     </message>
     <message>
         <source>Direction:</source>
@@ -1601,12 +1762,32 @@ Brez Storitve je filtrirana kot povezave drugih programov.</translation>
         <translation>Področje:</translation>
     </message>
     <message>
+        <source>File:</source>
+        <translation>Datoteka:</translation>
+    </message>
+    <message>
         <source>Program:</source>
         <translation>Program:</translation>
     </message>
     <message>
         <source>Filter Simulator</source>
         <translation>Simulator filtra</translation>
+    </message>
+    <message>
+        <source>The File&apos;s</source>
+        <translation>Iz datoteke</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Brez</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Ne</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Da</translation>
     </message>
     <message>
         <source>Inbound</source>
@@ -3174,6 +3355,26 @@ da je promet blokiran pred zagonom požarnega zidu in medtem ko je ustavljen</tr
         <translation>Ne briši programov z pogonov, ki trenutno niso priklopljeni</translation>
     </message>
     <message>
+        <source>Ask again on a file&apos;s change:</source>
+        <translation>Ponovno vprašaj ob spremembi datoteke:</translation>
+    </message>
+    <message>
+        <source>Ask again, when a Program&apos;s file differs from the saved one</source>
+        <translation>Ponovno vprašaj, ko se datoteka Programa razlikuje od shranjene</translation>
+    </message>
+    <message>
+        <source>Never</source>
+        <translation>Nikoli</translation>
+    </message>
+    <message>
+        <source>On the publisher&apos;s change</source>
+        <translation>Ob spremembi izdajatelja</translation>
+    </message>
+    <message>
+        <source>On any change</source>
+        <translation>Ob vsaki spremembi</translation>
+    </message>
+    <message>
         <source>Write the driver&apos;s configuration changes to the System event log</source>
         <translation>Zapiši spremembe konfiguracije gonilnika v sistemski dnevnik dogodkov</translation>
     </message>
@@ -3415,6 +3616,10 @@ da je promet blokiran pred zagonom požarnega zidu in medtem ko je ustavljen</tr
         <translation>Preklopi način nadomestnih znakov</translation>
     </message>
     <message>
+        <source>Publisher:</source>
+        <translation>Izdajatelj:</translation>
+    </message>
+    <message>
         <source>Name:</source>
         <translation>Ime:</translation>
     </message>
@@ -3653,6 +3858,24 @@ da je promet blokiran pred zagonom požarnega zidu in medtem ko je ustavljen</tr
         <translation>Ne počisti kot zastarelo</translation>
     </message>
     <message>
+        <source>Check the file&apos;s changes</source>
+        <translation>Preverjaj spremembe datoteke</translation>
+    </message>
+    <message>
+        <source>Ask again, when a Program&apos;s file differs from the saved one</source>
+        <translation>Ponovno vprašaj, ko se datoteka Programa razlikuje od shranjene</translation>
+    </message>
+    <message>
+        <source>Accept all the files&apos; changes</source>
+        <translation>Sprejmi spremembe vseh datotek</translation>
+    </message>
+    <message>
+        <source>Forget the saved files of the wildcard program:
+their next checked files are saved as they are</source>
+        <translation>Pozabi shranjene datoteke programa z nadomestnimi znaki:
+njegove naslednje preverjene datoteke se shranijo, kakršne so</translation>
+    </message>
+    <message>
         <source>Collect allowed connections</source>
         <translation>Zberi dovoljene povezave</translation>
     </message>
@@ -3749,6 +3972,10 @@ da je promet blokiran pred zagonom požarnega zidu in medtem ko je ustavljen</tr
 </context>
 <context>
     <name>ProgramEditController</name>
+    <message>
+        <source>Failed to add the publisher!</source>
+        <translation>Izdajatelja ni bilo mogoče dodati!</translation>
+    </message>
     <message>
         <source>Attention: This option is very dangerous!!!
 
@@ -4199,6 +4426,88 @@ Odznačite &quot;Proxy za UDP&quot; v nastavitvah proxyja, da jih namesto tega b
     <message>
         <source>Change Time</source>
         <translation>Spremeni čas</translation>
+    </message>
+</context>
+<context>
+    <name>PublisherField</name>
+    <message>
+        <source>None</source>
+        <translation>Brez</translation>
+    </message>
+    <message>
+        <source>%1 (another root)</source>
+        <translation>%1 (drug koren)</translation>
+    </message>
+    <message>
+        <source>The file must be signed by the publisher</source>
+        <translation>Datoteko mora podpisati izdajatelj</translation>
+    </message>
+</context>
+<context>
+    <name>PublisherListModel</name>
+    <message>
+        <source>Publisher</source>
+        <translation>Izdajatelj</translation>
+    </message>
+    <message>
+        <source>Subject</source>
+        <translation>Subjekt</translation>
+    </message>
+    <message>
+        <source>Root Certificates</source>
+        <translation>Korenska potrdila</translation>
+    </message>
+    <message>
+        <source>The programs already in the Programs list keep their action, the ones blocked automatically too.
+Remove such a program from the list to allow it by the trusted publisher.</source>
+        <translation>Programi, ki so že na seznamu programov, ohranijo svojo akcijo, tudi samodejno blokirani.
+Odstranite tak program s seznama, da ga dovolite po zaupanja vrednem izdajatelju.</translation>
+    </message>
+</context>
+<context>
+    <name>PublishersController</name>
+    <message>
+        <source>Publisher Configuration Error</source>
+        <translation>Napaka nastavitev izdajatelja</translation>
+    </message>
+    <message>
+        <source>Failed to trust the publisher!</source>
+        <translation>Izdajatelju ni bilo mogoče zaupati!</translation>
+    </message>
+    <message>
+        <source>Cannot delete the publisher</source>
+        <translation>Izdajatelja ni mogoče izbrisati</translation>
+    </message>
+</context>
+<context>
+    <name>PublishersWindow</name>
+    <message>
+        <source>Are you sure to remove selected publisher?</source>
+        <translation>Ste prepričani, da želite odstraniti izbranega izdajatelja?</translation>
+    </message>
+    <message>
+        <source>Select a file signed by the publisher</source>
+        <translation>Izberite datoteko, ki jo je podpisal izdajatelj</translation>
+    </message>
+    <message>
+        <source>Programs (*.exe);;All files (*.*)</source>
+        <translation>Programi (*.exe);;Vse datoteke (*.*)</translation>
+    </message>
+    <message>
+        <source>Publishers</source>
+        <translation>Izdajatelji</translation>
+    </message>
+    <message>
+        <source>The file has no valid signature: %1</source>
+        <translation>Datoteka nima veljavnega podpisa: %1</translation>
+    </message>
+    <message>
+        <source>Trust this publisher (another root)?
+
+The publisher &quot;%1&quot; is known by another root certificate: the file&apos;s root certificate is added to it.</source>
+        <translation>Želite zaupati temu izdajatelju (drug koren)?
+
+Izdajatelj &quot;%1&quot; je znan po drugem korenskem potrdilu: korensko potrdilo datoteke se mu doda.</translation>
     </message>
 </context>
 <context>
@@ -5585,6 +5894,10 @@ Pot, dodana kot samostojen program, ostane ločena.</translation>
         <translation>Grafi</translation>
     </message>
     <message>
+        <source>Publishers</source>
+        <translation>Izdajatelji</translation>
+    </message>
+    <message>
         <source>Off</source>
         <translation>Izklopljeno</translation>
     </message>
@@ -5682,6 +5995,21 @@ Pot, dodana kot samostojen program, ostane ločena.</translation>
     <message>
         <source>My IP</source>
         <translation>Moj IP</translation>
+    </message>
+</context>
+<context>
+    <name>TrustPublisherField</name>
+    <message>
+        <source>Trust this publisher (another root)</source>
+        <translation>Zaupaj temu izdajatelju (drug koren)</translation>
+    </message>
+    <message>
+        <source>The publisher is known by another root certificate: the file&apos;s root certificate is added to it</source>
+        <translation>Izdajatelj je znan po drugem korenskem potrdilu: korensko potrdilo datoteke se mu doda</translation>
+    </message>
+    <message>
+        <source>Trust this publisher</source>
+        <translation>Zaupaj temu izdajatelju</translation>
     </message>
 </context>
 <context>

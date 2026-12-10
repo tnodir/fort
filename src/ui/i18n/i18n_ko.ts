@@ -215,6 +215,29 @@
     </message>
 </context>
 <context>
+    <name>AppInfo</name>
+    <message>
+        <source>Unsigned</source>
+        <translation>서명 안 됨</translation>
+    </message>
+    <message>
+        <source>Valid Signature</source>
+        <translation>유효한 서명</translation>
+    </message>
+    <message>
+        <source>Invalid Signature</source>
+        <translation>잘못된 서명</translation>
+    </message>
+    <message>
+        <source>Untrusted Signature</source>
+        <translation>신뢰할 수 없는 서명</translation>
+    </message>
+    <message>
+        <source>Signature Error</source>
+        <translation>서명 오류</translation>
+    </message>
+</context>
+<context>
     <name>AppInfoRow</name>
     <message>
         <source>Copy Path</source>
@@ -223,6 +246,10 @@
     <message>
         <source>Open Folder</source>
         <translation>폴더 열기</translation>
+    </message>
+    <message>
+        <source>Not verified: from the file&apos;s version info</source>
+        <translation>확인되지 않음: 파일의 버전 정보에서 가져옴</translation>
     </message>
 </context>
 <context>
@@ -305,6 +332,10 @@
     <message>
         <source>Zones</source>
         <translation>구역</translation>
+    </message>
+    <message>
+        <source>Publisher</source>
+        <translation>게시자</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -455,8 +486,12 @@ Make sure that you have a fresh backup.</source>
 새 백업이 있는지 확인합니다.</translation>
     </message>
     <message>
-        <source>Only new Programs will be added after successful import. Continue?</source>
-        <translation>가져오기가 성공하면 새 프로그램만 추가됩니다. 계속하시겠습니까?</translation>
+        <source>Only new Programs and trusted publishers will be added after successful import. Continue?
+
+The enabled trusted publishers take effect at once: their files are allowed.</source>
+        <translation>가져오기가 성공하면 새 프로그램과 신뢰할 수 있는 게시자만 추가됩니다. 계속하시겠습니까?
+
+활성화된 신뢰할 수 있는 게시자는 즉시 적용됩니다: 해당 파일이 허용됩니다.</translation>
     </message>
 </context>
 <context>
@@ -706,6 +741,22 @@ Make sure that you have a fresh backup.</source>
         <translation>알 수 없는 프로그램의 프록시 릴레이</translation>
     </message>
     <message>
+        <source>Program&apos;s publisher mismatch</source>
+        <translation>프로그램의 게시자 불일치</translation>
+    </message>
+    <message>
+        <source>Program&apos;s file changed</source>
+        <translation>프로그램의 파일 변경됨</translation>
+    </message>
+    <message>
+        <source>Program&apos;s file unverified</source>
+        <translation>프로그램의 파일 확인 불가</translation>
+    </message>
+    <message>
+        <source>Paused till the process&apos;s file is checked</source>
+        <translation>프로세스의 파일을 확인할 때까지 일시 중지됨</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>알 수 없음</translation>
     </message>
@@ -752,6 +803,26 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>IPv6 isn&apos;t proxied with the &quot;Proxy IPv6&quot; option off</source>
         <translation>&quot;IPv6 프록시&quot; 옵션이 꺼져 있으면 IPv6는 프록시를 거치지 않습니다</translation>
+    </message>
+    <message>
+        <source>Accept the file&apos;s change in the Program&apos;s window to allow it</source>
+        <translation>허용하려면 프로그램 창에서 파일 변경을 수락하세요</translation>
+    </message>
+    <message>
+        <source>The process&apos;s file can&apos;t be verified: it&apos;s open for writing, replaced, not readable by the Service, its signature can&apos;t be checked or its check timed out</source>
+        <translation>프로세스 파일을 확인할 수 없습니다: 쓰기용으로 열려 있거나, 교체되었거나, 서비스가 읽을 수 없거나, 서명을 확인할 수 없거나, 확인 시간이 초과되었습니다</translation>
+    </message>
+    <message>
+        <source>Restart the program to check its file again</source>
+        <translation>파일을 다시 확인하려면 프로그램을 다시 시작하세요</translation>
+    </message>
+    <message>
+        <source>Expected publisher: %1</source>
+        <translation>예상 게시자: %1</translation>
+    </message>
+    <message>
+        <source>The file isn&apos;t signed, is signed by another publisher or by the same one with another root certificate</source>
+        <translation>파일이 서명되지 않았거나, 다른 게시자가 서명했거나, 같은 게시자가 다른 루트 인증서로 서명했습니다</translation>
     </message>
     <message>
         <source>Dropped</source>
@@ -1239,6 +1310,44 @@ Fort Firewall 서비스는 DNS를 필터링하는 동안 DNS 클라이언트의 
     </message>
 </context>
 <context>
+    <name>FileChangeField</name>
+    <message>
+        <source>Accept the change</source>
+        <translation>변경 수락</translation>
+    </message>
+    <message>
+        <source>not signed</source>
+        <translation>서명 안 됨</translation>
+    </message>
+    <message>
+        <source>publisher changed</source>
+        <translation>게시자 변경됨</translation>
+    </message>
+    <message>
+        <source>File changed</source>
+        <translation>파일 변경됨</translation>
+    </message>
+    <message>
+        <source>File changed: %1</source>
+        <translation>파일 변경됨: %1</translation>
+    </message>
+    <message>
+        <source>Updated: %1 → %2, %3</source>
+        <translation>업데이트됨: %1 → %2, %3</translation>
+    </message>
+</context>
+<context>
+    <name>FileSignatureField</name>
+    <message>
+        <source>Root: %1</source>
+        <translation>루트: %1</translation>
+    </message>
+    <message>
+        <source>Root Certificate: %1</source>
+        <translation>루트 인증서: %1</translation>
+    </message>
+</context>
+<context>
     <name>FilterEditDialog</name>
     <message>
         <source>Action:</source>
@@ -1489,8 +1598,44 @@ a path with spaces or symbols in quotes</source>
         <translation>드라이버의 결과는 다를 수 있습니다: 원격 IP의 호스트 이름(host() 필터와 호스트 영역)에 따라 달라집니다. 이를 시뮬레이션하려면 호스트 이름을 입력하세요.</translation>
     </message>
     <message>
+        <source>The Publisher and File Changed aren&apos;t taken into account: the driver doesn&apos;t check the file in this case.</source>
+        <translation>게시자와 파일 변경은 고려되지 않습니다: 이 경우 드라이버는 파일을 확인하지 않습니다.</translation>
+    </message>
+    <message>
+        <source>The file is being checked: simulate again to get the result by its check.</source>
+        <translation>파일을 확인하는 중입니다: 확인 후의 결과를 얻으려면 다시 시뮬레이션하세요.</translation>
+    </message>
+    <message>
+        <source>Not checked</source>
+        <translation>확인 안 됨</translation>
+    </message>
+    <message>
+        <source>Not checked yet</source>
+        <translation>아직 확인 안 됨</translation>
+    </message>
+    <message>
+        <source>Unverified</source>
+        <translation>확인 불가</translation>
+    </message>
+    <message>
+        <source>No publisher</source>
+        <translation>게시자 없음</translation>
+    </message>
+    <message>
+        <source>Changed</source>
+        <translation>변경됨</translation>
+    </message>
+    <message>
+        <source>Trusted publisher: %1</source>
+        <translation>신뢰할 수 있는 게시자: %1</translation>
+    </message>
+    <message>
         <source>Not found</source>
         <translation>찾을 수 없음</translation>
+    </message>
+    <message>
+        <source>Rejected</source>
+        <translation>거부됨</translation>
     </message>
     <message>
         <source>Connection</source>
@@ -1511,6 +1656,22 @@ a path with spaces or symbols in quotes</source>
     <message>
         <source>Program with &quot;Rules inheritance&quot;</source>
         <translation>&quot;규칙 상속&quot;이 설정된 프로그램</translation>
+    </message>
+    <message>
+        <source>Publisher:</source>
+        <translation>게시자:</translation>
+    </message>
+    <message>
+        <source>The publisher of the process&apos;s file. By default it&apos;s of the file&apos;s signature, as the Service checks it.</source>
+        <translation>프로세스 파일의 게시자입니다. 기본값은 서비스가 확인하는 대로 파일 서명의 게시자입니다.</translation>
+    </message>
+    <message>
+        <source>File Changed:</source>
+        <translation>파일 변경됨:</translation>
+    </message>
+    <message>
+        <source>Whether the process&apos;s file differs from its Program&apos;s snapshot or can&apos;t be verified (e.g. it&apos;s open for writing). By default it&apos;s checked as by the Service.</source>
+        <translation>프로세스 파일이 해당 프로그램의 스냅샷과 다르거나 확인할 수 없는지(예: 쓰기용으로 열려 있음) 여부입니다. 기본값은 서비스와 같은 방식으로 확인합니다.</translation>
     </message>
     <message>
         <source>Direction:</source>
@@ -1601,12 +1762,32 @@ Without the Service it&apos;s filtered as the other programs&apos; ones.</source
         <translation>구역:</translation>
     </message>
     <message>
+        <source>File:</source>
+        <translation>파일:</translation>
+    </message>
+    <message>
         <source>Program:</source>
         <translation>프로그램:</translation>
     </message>
     <message>
         <source>Filter Simulator</source>
         <translation>필터 시뮬레이터</translation>
+    </message>
+    <message>
+        <source>The File&apos;s</source>
+        <translation>파일 기준</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>없음</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>아니요</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>예</translation>
     </message>
     <message>
         <source>Inbound</source>
@@ -3174,6 +3355,26 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <translation>현재 마운트되지 않은 드라이브의 프로그램을 삭제하지 않음</translation>
     </message>
     <message>
+        <source>Ask again on a file&apos;s change:</source>
+        <translation>파일 변경 시 다시 묻기:</translation>
+    </message>
+    <message>
+        <source>Ask again, when a Program&apos;s file differs from the saved one</source>
+        <translation>프로그램의 파일이 저장된 파일과 다를 때 다시 묻기</translation>
+    </message>
+    <message>
+        <source>Never</source>
+        <translation>안 함</translation>
+    </message>
+    <message>
+        <source>On the publisher&apos;s change</source>
+        <translation>게시자 변경 시</translation>
+    </message>
+    <message>
+        <source>On any change</source>
+        <translation>모든 변경 시</translation>
+    </message>
+    <message>
         <source>Write the driver&apos;s configuration changes to the System event log</source>
         <translation>드라이버의 구성 변경 사항을 시스템 이벤트 로그에 기록</translation>
     </message>
@@ -3415,6 +3616,10 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <translation>와일드카드 전환</translation>
     </message>
     <message>
+        <source>Publisher:</source>
+        <translation>게시자:</translation>
+    </message>
+    <message>
         <source>Name:</source>
         <translation>이름:</translation>
     </message>
@@ -3653,6 +3858,24 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <translation>쓸모없는 것으로 정리하지 않음</translation>
     </message>
     <message>
+        <source>Check the file&apos;s changes</source>
+        <translation>파일 변경 확인</translation>
+    </message>
+    <message>
+        <source>Ask again, when a Program&apos;s file differs from the saved one</source>
+        <translation>프로그램의 파일이 저장된 파일과 다를 때 다시 묻기</translation>
+    </message>
+    <message>
+        <source>Accept all the files&apos; changes</source>
+        <translation>모든 파일의 변경 수락</translation>
+    </message>
+    <message>
+        <source>Forget the saved files of the wildcard program:
+their next checked files are saved as they are</source>
+        <translation>와일드카드 프로그램의 저장된 파일 잊기:
+다음에 확인된 파일이 그대로 저장됩니다</translation>
+    </message>
+    <message>
         <source>Collect allowed connections</source>
         <translation>허용된 연결 집계</translation>
     </message>
@@ -3749,6 +3972,10 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
 </context>
 <context>
     <name>ProgramEditController</name>
+    <message>
+        <source>Failed to add the publisher!</source>
+        <translation>게시자를 추가하지 못했습니다!</translation>
+    </message>
     <message>
         <source>Attention: This option is very dangerous!!!
 
@@ -4199,6 +4426,88 @@ Clear &quot;Proxy UDP&quot; in the proxy&apos;s settings to block them instead.<
     <message>
         <source>Change Time</source>
         <translation>시간 변경</translation>
+    </message>
+</context>
+<context>
+    <name>PublisherField</name>
+    <message>
+        <source>None</source>
+        <translation>없음</translation>
+    </message>
+    <message>
+        <source>%1 (another root)</source>
+        <translation>%1 (다른 루트)</translation>
+    </message>
+    <message>
+        <source>The file must be signed by the publisher</source>
+        <translation>파일은 게시자가 서명해야 합니다</translation>
+    </message>
+</context>
+<context>
+    <name>PublisherListModel</name>
+    <message>
+        <source>Publisher</source>
+        <translation>게시자</translation>
+    </message>
+    <message>
+        <source>Subject</source>
+        <translation>주체</translation>
+    </message>
+    <message>
+        <source>Root Certificates</source>
+        <translation>루트 인증서</translation>
+    </message>
+    <message>
+        <source>The programs already in the Programs list keep their action, the ones blocked automatically too.
+Remove such a program from the list to allow it by the trusted publisher.</source>
+        <translation>프로그램 목록에 이미 있는 프로그램은 자동으로 차단된 프로그램도 포함하여 자체 동작을 유지합니다.
+신뢰할 수 있는 게시자로 허용하려면 해당 프로그램을 목록에서 제거하세요.</translation>
+    </message>
+</context>
+<context>
+    <name>PublishersController</name>
+    <message>
+        <source>Publisher Configuration Error</source>
+        <translation>게시자 구성 오류</translation>
+    </message>
+    <message>
+        <source>Failed to trust the publisher!</source>
+        <translation>게시자를 신뢰하지 못했습니다!</translation>
+    </message>
+    <message>
+        <source>Cannot delete the publisher</source>
+        <translation>게시자를 삭제할 수 없음</translation>
+    </message>
+</context>
+<context>
+    <name>PublishersWindow</name>
+    <message>
+        <source>Are you sure to remove selected publisher?</source>
+        <translation>선택한 게시자를 제거하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>Select a file signed by the publisher</source>
+        <translation>게시자가 서명한 파일 선택</translation>
+    </message>
+    <message>
+        <source>Programs (*.exe);;All files (*.*)</source>
+        <translation>프로그램 (*.exe);;모든 파일 (*.*)</translation>
+    </message>
+    <message>
+        <source>Publishers</source>
+        <translation>게시자</translation>
+    </message>
+    <message>
+        <source>The file has no valid signature: %1</source>
+        <translation>파일에 유효한 서명이 없습니다: %1</translation>
+    </message>
+    <message>
+        <source>Trust this publisher (another root)?
+
+The publisher &quot;%1&quot; is known by another root certificate: the file&apos;s root certificate is added to it.</source>
+        <translation>이 게시자를 신뢰하시겠습니까(다른 루트)?
+
+게시자 &quot;%1&quot;은(는) 다른 루트 인증서로 알려져 있습니다: 파일의 루트 인증서가 추가됩니다.</translation>
     </message>
 </context>
 <context>
@@ -5585,6 +5894,10 @@ A path added as a Program of its own stays apart.</source>
         <translation>그래프 목록</translation>
     </message>
     <message>
+        <source>Publishers</source>
+        <translation>게시자</translation>
+    </message>
+    <message>
         <source>Off</source>
         <translation>끄기</translation>
     </message>
@@ -5682,6 +5995,21 @@ A path added as a Program of its own stays apart.</source>
     <message>
         <source>My IP</source>
         <translation>내 IP</translation>
+    </message>
+</context>
+<context>
+    <name>TrustPublisherField</name>
+    <message>
+        <source>Trust this publisher (another root)</source>
+        <translation>이 게시자 신뢰(다른 루트)</translation>
+    </message>
+    <message>
+        <source>The publisher is known by another root certificate: the file&apos;s root certificate is added to it</source>
+        <translation>게시자가 다른 루트 인증서로 알려져 있습니다: 파일의 루트 인증서가 추가됩니다</translation>
+    </message>
+    <message>
+        <source>Trust this publisher</source>
+        <translation>이 게시자 신뢰</translation>
     </message>
 </context>
 <context>

@@ -215,6 +215,29 @@
     </message>
 </context>
 <context>
+    <name>AppInfo</name>
+    <message>
+        <source>Unsigned</source>
+        <translation>Não Assinado</translation>
+    </message>
+    <message>
+        <source>Valid Signature</source>
+        <translation>Assinatura Válida</translation>
+    </message>
+    <message>
+        <source>Invalid Signature</source>
+        <translation>Assinatura Inválida</translation>
+    </message>
+    <message>
+        <source>Untrusted Signature</source>
+        <translation>Assinatura Não Confiável</translation>
+    </message>
+    <message>
+        <source>Signature Error</source>
+        <translation>Erro de Assinatura</translation>
+    </message>
+</context>
+<context>
     <name>AppInfoRow</name>
     <message>
         <source>Copy Path</source>
@@ -223,6 +246,10 @@
     <message>
         <source>Open Folder</source>
         <translation>Abrir Pasta</translation>
+    </message>
+    <message>
+        <source>Not verified: from the file&apos;s version info</source>
+        <translation>Não verificado: das informações de versão do arquivo</translation>
     </message>
 </context>
 <context>
@@ -305,6 +332,10 @@
     <message>
         <source>Zones</source>
         <translation>Zonas</translation>
+    </message>
+    <message>
+        <source>Publisher</source>
+        <translation>Editor</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -455,8 +486,12 @@ Make sure that you have a fresh backup.</source>
 Certifique-se de que possui um backup recente.</translation>
     </message>
     <message>
-        <source>Only new Programs will be added after successful import. Continue?</source>
-        <translation>Após a importação, somente novos programas serão adicionados. Continuar?</translation>
+        <source>Only new Programs and trusted publishers will be added after successful import. Continue?
+
+The enabled trusted publishers take effect at once: their files are allowed.</source>
+        <translation>Após a importação, somente novos programas e editores confiáveis serão adicionados. Continuar?
+
+Os editores confiáveis ativados têm efeito imediato: seus arquivos são permitidos.</translation>
     </message>
 </context>
 <context>
@@ -706,6 +741,22 @@ Certifique-se de que possui um backup recente.</translation>
         <translation>Retransmissor de Proxy de Programa Desconhecido</translation>
     </message>
     <message>
+        <source>Program&apos;s publisher mismatch</source>
+        <translation>Editor do Programa não corresponde</translation>
+    </message>
+    <message>
+        <source>Program&apos;s file changed</source>
+        <translation>Arquivo do Programa alterado</translation>
+    </message>
+    <message>
+        <source>Program&apos;s file unverified</source>
+        <translation>Arquivo do Programa não verificável</translation>
+    </message>
+    <message>
+        <source>Paused till the process&apos;s file is checked</source>
+        <translation>Em pausa até o arquivo do processo ser verificado</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>Desconhecido</translation>
     </message>
@@ -752,6 +803,26 @@ Certifique-se de que possui um backup recente.</translation>
     <message>
         <source>IPv6 isn&apos;t proxied with the &quot;Proxy IPv6&quot; option off</source>
         <translation>IPv6 não passa pelo proxy com a opção &quot;Proxy para IPv6&quot; desativada</translation>
+    </message>
+    <message>
+        <source>Accept the file&apos;s change in the Program&apos;s window to allow it</source>
+        <translation>Aceite a alteração do arquivo na janela do Programa para permiti-lo</translation>
+    </message>
+    <message>
+        <source>The process&apos;s file can&apos;t be verified: it&apos;s open for writing, replaced, not readable by the Service, its signature can&apos;t be checked or its check timed out</source>
+        <translation>O arquivo do processo não pode ser verificado: está aberto para gravação, foi substituído, não pode ser lido pelo Serviço, sua assinatura não pode ser verificada ou sua verificação expirou</translation>
+    </message>
+    <message>
+        <source>Restart the program to check its file again</source>
+        <translation>Reinicie o programa para verificar seu arquivo novamente</translation>
+    </message>
+    <message>
+        <source>Expected publisher: %1</source>
+        <translation>Editor esperado: %1</translation>
+    </message>
+    <message>
+        <source>The file isn&apos;t signed, is signed by another publisher or by the same one with another root certificate</source>
+        <translation>O arquivo não está assinado, está assinado por outro editor ou pelo mesmo com outro certificado raiz</translation>
     </message>
     <message>
         <source>Dropped</source>
@@ -1239,6 +1310,44 @@ Somente com a regra NRPT acima</translation>
     </message>
 </context>
 <context>
+    <name>FileChangeField</name>
+    <message>
+        <source>Accept the change</source>
+        <translation>Aceitar a Alteração</translation>
+    </message>
+    <message>
+        <source>not signed</source>
+        <translation>não assinado</translation>
+    </message>
+    <message>
+        <source>publisher changed</source>
+        <translation>editor alterado</translation>
+    </message>
+    <message>
+        <source>File changed</source>
+        <translation>Arquivo alterado</translation>
+    </message>
+    <message>
+        <source>File changed: %1</source>
+        <translation>Arquivo alterado: %1</translation>
+    </message>
+    <message>
+        <source>Updated: %1 → %2, %3</source>
+        <translation>Atualizado: %1 → %2, %3</translation>
+    </message>
+</context>
+<context>
+    <name>FileSignatureField</name>
+    <message>
+        <source>Root: %1</source>
+        <translation>Raiz: %1</translation>
+    </message>
+    <message>
+        <source>Root Certificate: %1</source>
+        <translation>Certificado Raiz: %1</translation>
+    </message>
+</context>
+<context>
     <name>FilterEditDialog</name>
     <message>
         <source>Action:</source>
@@ -1489,8 +1598,44 @@ um caminho com espaços ou símbolos entre aspas</translation>
         <translation>O resultado do driver pode ser diferente: ele depende dos nomes de host do IP remoto (os filtros host() e as Zonas de Hosts). Digite o Nome do Host para simulá-los.</translation>
     </message>
     <message>
+        <source>The Publisher and File Changed aren&apos;t taken into account: the driver doesn&apos;t check the file in this case.</source>
+        <translation>O editor e a alteração do arquivo não são considerados: o driver não verifica o arquivo neste caso.</translation>
+    </message>
+    <message>
+        <source>The file is being checked: simulate again to get the result by its check.</source>
+        <translation>O arquivo está sendo verificado: simule novamente para obter o resultado conforme a verificação.</translation>
+    </message>
+    <message>
+        <source>Not checked</source>
+        <translation>Não verificado</translation>
+    </message>
+    <message>
+        <source>Not checked yet</source>
+        <translation>Ainda não verificado</translation>
+    </message>
+    <message>
+        <source>Unverified</source>
+        <translation>Não Verificável</translation>
+    </message>
+    <message>
+        <source>No publisher</source>
+        <translation>Sem editor</translation>
+    </message>
+    <message>
+        <source>Changed</source>
+        <translation>Alterado</translation>
+    </message>
+    <message>
+        <source>Trusted publisher: %1</source>
+        <translation>Editor confiável: %1</translation>
+    </message>
+    <message>
         <source>Not found</source>
         <translation>Não encontrado</translation>
+    </message>
+    <message>
+        <source>Rejected</source>
+        <translation>Rejeitado</translation>
     </message>
     <message>
         <source>Connection</source>
@@ -1511,6 +1656,22 @@ um caminho com espaços ou símbolos entre aspas</translation>
     <message>
         <source>Program with &quot;Rules inheritance&quot;</source>
         <translation>Programa com &quot;Herança das regras&quot;</translation>
+    </message>
+    <message>
+        <source>Publisher:</source>
+        <translation>Editor:</translation>
+    </message>
+    <message>
+        <source>The publisher of the process&apos;s file. By default it&apos;s of the file&apos;s signature, as the Service checks it.</source>
+        <translation>O editor do arquivo do processo. Por padrão, é o da assinatura do arquivo, como o Serviço verifica.</translation>
+    </message>
+    <message>
+        <source>File Changed:</source>
+        <translation>Arquivo alterado:</translation>
+    </message>
+    <message>
+        <source>Whether the process&apos;s file differs from its Program&apos;s snapshot or can&apos;t be verified (e.g. it&apos;s open for writing). By default it&apos;s checked as by the Service.</source>
+        <translation>Se o arquivo do processo difere do instantâneo do seu Programa ou não pode ser verificado (ex.: está aberto para gravação). Por padrão, é verificado como pelo Serviço.</translation>
     </message>
     <message>
         <source>Direction:</source>
@@ -1601,12 +1762,32 @@ Sem o Serviço, ela é filtrada como as dos outros programas.</translation>
         <translation>Zona:</translation>
     </message>
     <message>
+        <source>File:</source>
+        <translation>Arquivo:</translation>
+    </message>
+    <message>
         <source>Program:</source>
         <translation>Programa:</translation>
     </message>
     <message>
         <source>Filter Simulator</source>
         <translation>Simulador de Filtro</translation>
+    </message>
+    <message>
+        <source>The File&apos;s</source>
+        <translation>Do arquivo</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Nenhum</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Não</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Sim</translation>
     </message>
     <message>
         <source>Inbound</source>
@@ -3174,6 +3355,26 @@ para que o tráfego seja bloqueado antes de o firewall iniciar e enquanto ele es
         <translation>Não excluir os programas das unidades que não estão montadas agora</translation>
     </message>
     <message>
+        <source>Ask again on a file&apos;s change:</source>
+        <translation>Perguntar Novamente ao Alterar um Arquivo:</translation>
+    </message>
+    <message>
+        <source>Ask again, when a Program&apos;s file differs from the saved one</source>
+        <translation>Perguntar novamente quando o arquivo de um Programa for diferente do salvo</translation>
+    </message>
+    <message>
+        <source>Never</source>
+        <translation>Nunca</translation>
+    </message>
+    <message>
+        <source>On the publisher&apos;s change</source>
+        <translation>Na Alteração do Editor</translation>
+    </message>
+    <message>
+        <source>On any change</source>
+        <translation>Em Qualquer Alteração</translation>
+    </message>
+    <message>
         <source>Write the driver&apos;s configuration changes to the System event log</source>
         <translation>Gravar as alterações de configuração do driver no log de eventos do sistema</translation>
     </message>
@@ -3415,6 +3616,10 @@ para que o tráfego seja bloqueado antes de o firewall iniciar e enquanto ele es
         <translation>Alternar uso de caractere curinga</translation>
     </message>
     <message>
+        <source>Publisher:</source>
+        <translation>Editor:</translation>
+    </message>
+    <message>
         <source>Name:</source>
         <translation>nome:</translation>
     </message>
@@ -3653,6 +3858,24 @@ para que o tráfego seja bloqueado antes de o firewall iniciar e enquanto ele es
         <translation>Não &apos;t expurgue como obsoleto.</translation>
     </message>
     <message>
+        <source>Check the file&apos;s changes</source>
+        <translation>Verificar as Alterações do Arquivo</translation>
+    </message>
+    <message>
+        <source>Ask again, when a Program&apos;s file differs from the saved one</source>
+        <translation>Perguntar novamente quando o arquivo de um Programa for diferente do salvo</translation>
+    </message>
+    <message>
+        <source>Accept all the files&apos; changes</source>
+        <translation>Aceitar as Alterações de Todos os Arquivos</translation>
+    </message>
+    <message>
+        <source>Forget the saved files of the wildcard program:
+their next checked files are saved as they are</source>
+        <translation>Esquecer os arquivos salvos do programa curinga:
+seus próximos arquivos verificados são salvos como estão</translation>
+    </message>
+    <message>
         <source>Collect allowed connections</source>
         <translation>Coletar conexões permitidas</translation>
     </message>
@@ -3749,6 +3972,10 @@ para que o tráfego seja bloqueado antes de o firewall iniciar e enquanto ele es
 </context>
 <context>
     <name>ProgramEditController</name>
+    <message>
+        <source>Failed to add the publisher!</source>
+        <translation>Falha ao adicionar o editor!</translation>
+    </message>
     <message>
         <source>Attention: This option is very dangerous!!!
 
@@ -4199,6 +4426,88 @@ Desmarque &quot;Proxy para UDP&quot; nas configurações do proxy para bloqueá-
     <message>
         <source>Change Time</source>
         <translation>Mudar Horário</translation>
+    </message>
+</context>
+<context>
+    <name>PublisherField</name>
+    <message>
+        <source>None</source>
+        <translation>Nenhum</translation>
+    </message>
+    <message>
+        <source>%1 (another root)</source>
+        <translation>%1 (outra raiz)</translation>
+    </message>
+    <message>
+        <source>The file must be signed by the publisher</source>
+        <translation>O arquivo deve ser assinado pelo editor</translation>
+    </message>
+</context>
+<context>
+    <name>PublisherListModel</name>
+    <message>
+        <source>Publisher</source>
+        <translation>Editor</translation>
+    </message>
+    <message>
+        <source>Subject</source>
+        <translation>Requerente</translation>
+    </message>
+    <message>
+        <source>Root Certificates</source>
+        <translation>Certificados Raiz</translation>
+    </message>
+    <message>
+        <source>The programs already in the Programs list keep their action, the ones blocked automatically too.
+Remove such a program from the list to allow it by the trusted publisher.</source>
+        <translation>Os programas que já estão na lista de programas mantêm sua ação, inclusive os bloqueados automaticamente.
+Remova um programa da lista para permiti-lo pelo editor confiável.</translation>
+    </message>
+</context>
+<context>
+    <name>PublishersController</name>
+    <message>
+        <source>Publisher Configuration Error</source>
+        <translation>Erro de Configuração do Editor</translation>
+    </message>
+    <message>
+        <source>Failed to trust the publisher!</source>
+        <translation>Falha ao confiar no editor!</translation>
+    </message>
+    <message>
+        <source>Cannot delete the publisher</source>
+        <translation>Não é possível excluir o editor</translation>
+    </message>
+</context>
+<context>
+    <name>PublishersWindow</name>
+    <message>
+        <source>Are you sure to remove selected publisher?</source>
+        <translation>Tem certeza que quer remover o editor selecionado?</translation>
+    </message>
+    <message>
+        <source>Select a file signed by the publisher</source>
+        <translation>Selecione um arquivo assinado pelo editor</translation>
+    </message>
+    <message>
+        <source>Programs (*.exe);;All files (*.*)</source>
+        <translation>Programas (*.exe);;Todos os arquivos (*.*)</translation>
+    </message>
+    <message>
+        <source>Publishers</source>
+        <translation>Editores</translation>
+    </message>
+    <message>
+        <source>The file has no valid signature: %1</source>
+        <translation>O arquivo não tem assinatura válida: %1</translation>
+    </message>
+    <message>
+        <source>Trust this publisher (another root)?
+
+The publisher &quot;%1&quot; is known by another root certificate: the file&apos;s root certificate is added to it.</source>
+        <translation>Confiar neste editor (outra raiz)?
+
+O editor &quot;%1&quot; é conhecido por outro certificado raiz: o certificado raiz do arquivo é adicionado a ele.</translation>
     </message>
 </context>
 <context>
@@ -5585,6 +5894,10 @@ Um caminho adicionado como programa próprio fica separado.</translation>
         <translation>Gráficos</translation>
     </message>
     <message>
+        <source>Publishers</source>
+        <translation>Editores</translation>
+    </message>
+    <message>
         <source>Off</source>
         <translation>Desativado</translation>
     </message>
@@ -5682,6 +5995,21 @@ Um caminho adicionado como programa próprio fica separado.</translation>
     <message>
         <source>My IP</source>
         <translation>Meu IP</translation>
+    </message>
+</context>
+<context>
+    <name>TrustPublisherField</name>
+    <message>
+        <source>Trust this publisher (another root)</source>
+        <translation>Confiar neste Editor (Outra Raiz)</translation>
+    </message>
+    <message>
+        <source>The publisher is known by another root certificate: the file&apos;s root certificate is added to it</source>
+        <translation>O editor é conhecido por outro certificado raiz: o certificado raiz do arquivo é adicionado a ele</translation>
+    </message>
+    <message>
+        <source>Trust this publisher</source>
+        <translation>Confiar neste Editor</translation>
     </message>
 </context>
 <context>

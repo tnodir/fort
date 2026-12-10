@@ -215,6 +215,29 @@
     </message>
 </context>
 <context>
+    <name>AppInfo</name>
+    <message>
+        <source>Unsigned</source>
+        <translation>بدون امضا</translation>
+    </message>
+    <message>
+        <source>Valid Signature</source>
+        <translation>امضای معتبر</translation>
+    </message>
+    <message>
+        <source>Invalid Signature</source>
+        <translation>امضای نامعتبر</translation>
+    </message>
+    <message>
+        <source>Untrusted Signature</source>
+        <translation>امضای غیرقابل‌اعتماد</translation>
+    </message>
+    <message>
+        <source>Signature Error</source>
+        <translation>خطای امضا</translation>
+    </message>
+</context>
+<context>
     <name>AppInfoRow</name>
     <message>
         <source>Copy Path</source>
@@ -223,6 +246,10 @@
     <message>
         <source>Open Folder</source>
         <translation>باز کردن پوشه</translation>
+    </message>
+    <message>
+        <source>Not verified: from the file&apos;s version info</source>
+        <translation>تأییدنشده: از اطلاعات نسخه فایل</translation>
     </message>
 </context>
 <context>
@@ -305,6 +332,10 @@
     <message>
         <source>Zones</source>
         <translation>مناطق</translation>
+    </message>
+    <message>
+        <source>Publisher</source>
+        <translation>ناشر</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -455,8 +486,12 @@ Make sure that you have a fresh backup.</source>
 مطمئن شوید که یک نسخه پشتیبان تازه دارید.</translation>
     </message>
     <message>
-        <source>Only new Programs will be added after successful import. Continue?</source>
-        <translation>پس از وارد کردن موفق، فقط برنامه‌های جدید افزوده خواهند شد. ادامه می‌دهید؟</translation>
+        <source>Only new Programs and trusted publishers will be added after successful import. Continue?
+
+The enabled trusted publishers take effect at once: their files are allowed.</source>
+        <translation>پس از وارد کردن موفق، فقط برنامه‌ها و ناشران مورد اعتماد جدید افزوده خواهند شد. ادامه می‌دهید؟
+
+ناشران مورد اعتماد فعال بلافاصله اثر می‌کنند: فایل‌های آن‌ها مجاز هستند.</translation>
     </message>
 </context>
 <context>
@@ -706,6 +741,22 @@ Make sure that you have a fresh backup.</source>
         <translation>رله پروکسی برنامه ناشناخته</translation>
     </message>
     <message>
+        <source>Program&apos;s publisher mismatch</source>
+        <translation>عدم تطابق ناشر برنامه</translation>
+    </message>
+    <message>
+        <source>Program&apos;s file changed</source>
+        <translation>تغییر فایل برنامه</translation>
+    </message>
+    <message>
+        <source>Program&apos;s file unverified</source>
+        <translation>فایل برنامه قابل تأیید نیست</translation>
+    </message>
+    <message>
+        <source>Paused till the process&apos;s file is checked</source>
+        <translation>متوقف‌شده تا بررسی فایل فرایند</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>ناشناخته</translation>
     </message>
@@ -752,6 +803,26 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>IPv6 isn&apos;t proxied with the &quot;Proxy IPv6&quot; option off</source>
         <translation>با خاموش بودن گزینه «پروکسی IPv6»، IPv6 از طریق پروکسی نمی‌رود</translation>
+    </message>
+    <message>
+        <source>Accept the file&apos;s change in the Program&apos;s window to allow it</source>
+        <translation>برای اجازه دادن، تغییر فایل را در پنجره برنامه بپذیرید</translation>
+    </message>
+    <message>
+        <source>The process&apos;s file can&apos;t be verified: it&apos;s open for writing, replaced, not readable by the Service, its signature can&apos;t be checked or its check timed out</source>
+        <translation>فایل فرایند قابل تأیید نیست: برای نوشتن باز است، جایگزین شده، برای سرویس قابل خواندن نیست، امضای آن قابل بررسی نیست یا مهلت بررسی آن تمام شده است</translation>
+    </message>
+    <message>
+        <source>Restart the program to check its file again</source>
+        <translation>برای بررسی دوباره فایل، برنامه را مجدداً راه‌اندازی کنید</translation>
+    </message>
+    <message>
+        <source>Expected publisher: %1</source>
+        <translation>ناشر مورد انتظار: %1</translation>
+    </message>
+    <message>
+        <source>The file isn&apos;t signed, is signed by another publisher or by the same one with another root certificate</source>
+        <translation>فایل امضا نشده، توسط ناشر دیگری یا توسط همان ناشر با گواهی ریشه دیگری امضا شده است</translation>
     </message>
     <message>
         <source>Dropped</source>
@@ -1239,6 +1310,44 @@ Only with the NRPT rule above</source>
     </message>
 </context>
 <context>
+    <name>FileChangeField</name>
+    <message>
+        <source>Accept the change</source>
+        <translation>پذیرش تغییر</translation>
+    </message>
+    <message>
+        <source>not signed</source>
+        <translation>امضانشده</translation>
+    </message>
+    <message>
+        <source>publisher changed</source>
+        <translation>ناشر تغییر کرده</translation>
+    </message>
+    <message>
+        <source>File changed</source>
+        <translation>فایل تغییر کرده است</translation>
+    </message>
+    <message>
+        <source>File changed: %1</source>
+        <translation>فایل تغییر کرده است: %1</translation>
+    </message>
+    <message>
+        <source>Updated: %1 → %2, %3</source>
+        <translation>به‌روزرسانی شد: %1 ← %2، %3</translation>
+    </message>
+</context>
+<context>
+    <name>FileSignatureField</name>
+    <message>
+        <source>Root: %1</source>
+        <translation>ریشه: %1</translation>
+    </message>
+    <message>
+        <source>Root Certificate: %1</source>
+        <translation>گواهی ریشه: %1</translation>
+    </message>
+</context>
+<context>
     <name>FilterEditDialog</name>
     <message>
         <source>Action:</source>
@@ -1489,8 +1598,44 @@ a path with spaces or symbols in quotes</source>
         <translation>نتیجه درایور ممکن است متفاوت باشد: به نام‌های میزبان IP راه دور (فیلترهای host() و مناطق میزبان‌ها) بستگی دارد. برای شبیه‌سازی آن‌ها، نام میزبان را وارد کنید.</translation>
     </message>
     <message>
+        <source>The Publisher and File Changed aren&apos;t taken into account: the driver doesn&apos;t check the file in this case.</source>
+        <translation>ناشر و تغییر فایل در نظر گرفته نشده‌اند: درایور در این حالت فایل را بررسی نمی‌کند.</translation>
+    </message>
+    <message>
+        <source>The file is being checked: simulate again to get the result by its check.</source>
+        <translation>فایل در حال بررسی است: برای دریافت نتیجه پس از بررسی، دوباره شبیه‌سازی کنید.</translation>
+    </message>
+    <message>
+        <source>Not checked</source>
+        <translation>بررسی نشده</translation>
+    </message>
+    <message>
+        <source>Not checked yet</source>
+        <translation>هنوز بررسی نشده</translation>
+    </message>
+    <message>
+        <source>Unverified</source>
+        <translation>غیرقابل تأیید</translation>
+    </message>
+    <message>
+        <source>No publisher</source>
+        <translation>بدون ناشر</translation>
+    </message>
+    <message>
+        <source>Changed</source>
+        <translation>تغییر کرده</translation>
+    </message>
+    <message>
+        <source>Trusted publisher: %1</source>
+        <translation>ناشر مورد اعتماد: %1</translation>
+    </message>
+    <message>
         <source>Not found</source>
         <translation>یافت نشد</translation>
+    </message>
+    <message>
+        <source>Rejected</source>
+        <translation>رد شده</translation>
     </message>
     <message>
         <source>Connection</source>
@@ -1511,6 +1656,22 @@ a path with spaces or symbols in quotes</source>
     <message>
         <source>Program with &quot;Rules inheritance&quot;</source>
         <translation>برنامه با «وراثت قوانین»</translation>
+    </message>
+    <message>
+        <source>Publisher:</source>
+        <translation>ناشر:</translation>
+    </message>
+    <message>
+        <source>The publisher of the process&apos;s file. By default it&apos;s of the file&apos;s signature, as the Service checks it.</source>
+        <translation>ناشر فایل فرایند. به‌طور پیش‌فرض از امضای فایل گرفته می‌شود، همان‌طور که سرویس بررسی می‌کند.</translation>
+    </message>
+    <message>
+        <source>File Changed:</source>
+        <translation>فایل تغییر کرده:</translation>
+    </message>
+    <message>
+        <source>Whether the process&apos;s file differs from its Program&apos;s snapshot or can&apos;t be verified (e.g. it&apos;s open for writing). By default it&apos;s checked as by the Service.</source>
+        <translation>آیا فایل فرایند با تصویر لحظه‌ای برنامه‌اش تفاوت دارد یا قابل تأیید نیست (مثلاً برای نوشتن باز است). به‌طور پیش‌فرض مانند سرویس بررسی می‌شود.</translation>
     </message>
     <message>
         <source>Direction:</source>
@@ -1601,12 +1762,32 @@ Without the Service it&apos;s filtered as the other programs&apos; ones.</source
         <translation>منطقه:</translation>
     </message>
     <message>
+        <source>File:</source>
+        <translation>فایل:</translation>
+    </message>
+    <message>
         <source>Program:</source>
         <translation>برنامه:</translation>
     </message>
     <message>
         <source>Filter Simulator</source>
         <translation>شبیه‌ساز فیلتر</translation>
+    </message>
+    <message>
+        <source>The File&apos;s</source>
+        <translation>طبق فایل</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>هیچ‌کدام</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>خیر</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>بله</translation>
     </message>
     <message>
         <source>Inbound</source>
@@ -3174,6 +3355,26 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <translation>حذف نکردن برنامه‌های درایوهایی که اکنون متصل نیستند</translation>
     </message>
     <message>
+        <source>Ask again on a file&apos;s change:</source>
+        <translation>پرسش دوباره هنگام تغییر فایل:</translation>
+    </message>
+    <message>
+        <source>Ask again, when a Program&apos;s file differs from the saved one</source>
+        <translation>پرسش دوباره، وقتی فایل برنامه با فایل ذخیره‌شده متفاوت است</translation>
+    </message>
+    <message>
+        <source>Never</source>
+        <translation>هرگز</translation>
+    </message>
+    <message>
+        <source>On the publisher&apos;s change</source>
+        <translation>هنگام تغییر ناشر</translation>
+    </message>
+    <message>
+        <source>On any change</source>
+        <translation>هنگام هر تغییر</translation>
+    </message>
+    <message>
         <source>Write the driver&apos;s configuration changes to the System event log</source>
         <translation>نوشتن تغییرات پیکربندی درایور در گزارش رویدادهای سیستم</translation>
     </message>
@@ -3415,6 +3616,10 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <translation>تغییر الگوی عام</translation>
     </message>
     <message>
+        <source>Publisher:</source>
+        <translation>ناشر:</translation>
+    </message>
+    <message>
         <source>Name:</source>
         <translation>نام:</translation>
     </message>
@@ -3653,6 +3858,24 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <translation>به‌عنوان منسوخ پاک‌سازی نشود</translation>
     </message>
     <message>
+        <source>Check the file&apos;s changes</source>
+        <translation>بررسی تغییرات فایل</translation>
+    </message>
+    <message>
+        <source>Ask again, when a Program&apos;s file differs from the saved one</source>
+        <translation>پرسش دوباره، وقتی فایل برنامه با فایل ذخیره‌شده متفاوت است</translation>
+    </message>
+    <message>
+        <source>Accept all the files&apos; changes</source>
+        <translation>پذیرش تغییرات همه فایل‌ها</translation>
+    </message>
+    <message>
+        <source>Forget the saved files of the wildcard program:
+their next checked files are saved as they are</source>
+        <translation>فراموش کردن فایل‌های ذخیره‌شده برنامه الگوی عام:
+فایل‌های بررسی‌شده بعدی آن همان‌طور که هستند ذخیره می‌شوند</translation>
+    </message>
+    <message>
         <source>Collect allowed connections</source>
         <translation>ثبت اتصال‌های مجاز</translation>
     </message>
@@ -3749,6 +3972,10 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
 </context>
 <context>
     <name>ProgramEditController</name>
+    <message>
+        <source>Failed to add the publisher!</source>
+        <translation>افزودن ناشر ناموفق بود!</translation>
+    </message>
     <message>
         <source>Attention: This option is very dangerous!!!
 
@@ -4199,6 +4426,88 @@ Clear &quot;Proxy UDP&quot; in the proxy&apos;s settings to block them instead.<
     <message>
         <source>Change Time</source>
         <translation>زمان تغییر</translation>
+    </message>
+</context>
+<context>
+    <name>PublisherField</name>
+    <message>
+        <source>None</source>
+        <translation>هیچ‌کدام</translation>
+    </message>
+    <message>
+        <source>%1 (another root)</source>
+        <translation>%1 (ریشه دیگر)</translation>
+    </message>
+    <message>
+        <source>The file must be signed by the publisher</source>
+        <translation>فایل باید توسط ناشر امضا شده باشد</translation>
+    </message>
+</context>
+<context>
+    <name>PublisherListModel</name>
+    <message>
+        <source>Publisher</source>
+        <translation>ناشر</translation>
+    </message>
+    <message>
+        <source>Subject</source>
+        <translation>موضوع</translation>
+    </message>
+    <message>
+        <source>Root Certificates</source>
+        <translation>گواهی‌های ریشه</translation>
+    </message>
+    <message>
+        <source>The programs already in the Programs list keep their action, the ones blocked automatically too.
+Remove such a program from the list to allow it by the trusted publisher.</source>
+        <translation>برنامه‌هایی که از قبل در فهرست برنامه‌ها هستند اقدام خود را حفظ می‌کنند، از جمله آن‌هایی که به‌طور خودکار مسدود شده‌اند.
+برای مجاز شدن چنین برنامه‌ای از طریق ناشر مورد اعتماد، آن را از فهرست حذف کنید.</translation>
+    </message>
+</context>
+<context>
+    <name>PublishersController</name>
+    <message>
+        <source>Publisher Configuration Error</source>
+        <translation>خطای پیکربندی ناشر</translation>
+    </message>
+    <message>
+        <source>Failed to trust the publisher!</source>
+        <translation>اعتماد به ناشر ناموفق بود!</translation>
+    </message>
+    <message>
+        <source>Cannot delete the publisher</source>
+        <translation>حذف ناشر ممکن نیست</translation>
+    </message>
+</context>
+<context>
+    <name>PublishersWindow</name>
+    <message>
+        <source>Are you sure to remove selected publisher?</source>
+        <translation>آیا از حذف ناشر انتخاب‌شده اطمینان دارید؟</translation>
+    </message>
+    <message>
+        <source>Select a file signed by the publisher</source>
+        <translation>فایلی را انتخاب کنید که توسط ناشر امضا شده است</translation>
+    </message>
+    <message>
+        <source>Programs (*.exe);;All files (*.*)</source>
+        <translation>برنامه‌ها (*.exe);;همه فایل‌ها (*.*)</translation>
+    </message>
+    <message>
+        <source>Publishers</source>
+        <translation>ناشران</translation>
+    </message>
+    <message>
+        <source>The file has no valid signature: %1</source>
+        <translation>فایل امضای معتبری ندارد: %1</translation>
+    </message>
+    <message>
+        <source>Trust this publisher (another root)?
+
+The publisher &quot;%1&quot; is known by another root certificate: the file&apos;s root certificate is added to it.</source>
+        <translation>به این ناشر اعتماد شود (ریشه دیگر)؟
+
+ناشر «%1» با گواهی ریشه دیگری شناخته شده است: گواهی ریشه فایل به آن افزوده می‌شود.</translation>
     </message>
 </context>
 <context>
@@ -5585,6 +5894,10 @@ A path added as a Program of its own stays apart.</source>
         <translation>نمودارها</translation>
     </message>
     <message>
+        <source>Publishers</source>
+        <translation>ناشران</translation>
+    </message>
+    <message>
         <source>Off</source>
         <translation>خاموش</translation>
     </message>
@@ -5682,6 +5995,21 @@ A path added as a Program of its own stays apart.</source>
     <message>
         <source>My IP</source>
         <translation>IP من</translation>
+    </message>
+</context>
+<context>
+    <name>TrustPublisherField</name>
+    <message>
+        <source>Trust this publisher (another root)</source>
+        <translation>اعتماد به این ناشر (ریشه دیگر)</translation>
+    </message>
+    <message>
+        <source>The publisher is known by another root certificate: the file&apos;s root certificate is added to it</source>
+        <translation>ناشر با گواهی ریشه دیگری شناخته شده است: گواهی ریشه فایل به آن افزوده می‌شود</translation>
+    </message>
+    <message>
+        <source>Trust this publisher</source>
+        <translation>اعتماد به این ناشر</translation>
     </message>
 </context>
 <context>
