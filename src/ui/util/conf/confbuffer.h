@@ -79,6 +79,7 @@ public slots:
     void writePeriods(quint64 activeMask);
 
     void writeProcAllow(quint32 processId, quint32 seconds);
+    void writeProcPublishers(const QVector<FORT_PROC_PUBLISHER> &procs);
 
     // The process's TCP connection to the remote, read back with its proxy by the driver
     void writeProcProxy(
