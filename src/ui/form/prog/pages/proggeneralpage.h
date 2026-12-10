@@ -19,6 +19,7 @@ class NetworkPathField;
 class PlainTextEdit;
 class PublisherField;
 class SpinCombo;
+class TrustPublisherField;
 
 class ProgGeneralPage : public ProgBasePage
 {
@@ -60,6 +61,7 @@ private:
     void initializeFileChangeField();
     void initializeNameField(bool isSingleSelection);
     void initializeNotesField(bool isSingleSelection);
+    void initializeTrustPublisherField();
     void initializeFocus();
 
     void retranslatePathPlaceholderText();
@@ -164,6 +166,7 @@ private:
     QRadioButton *m_rbAsk = nullptr;
     QRadioButton *m_rbKillProcess = nullptr;
     QButtonGroup *m_btgActions = nullptr;
+    TrustPublisherField *m_trustPublisherField = nullptr;
 
     QCheckBox *m_cbSchedule = nullptr;
     QComboBox *m_comboScheduleAction = nullptr;

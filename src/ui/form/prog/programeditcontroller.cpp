@@ -109,6 +109,11 @@ bool ProgramEditController::save()
         return saveMulti(app);
     }
 
+    return saveSingleWithFile(app);
+}
+
+bool ProgramEditController::saveSingleWithFile(App &app)
+{
     // By the file checks' option filled
     ProgramFileOptions opt;
     emit fillAppFile(app, opt);
@@ -130,6 +135,10 @@ bool ProgramEditController::save()
 
 bool ProgramEditController::saveFileOptions(const App &app, const ProgramFileOptions &opt)
 {
+    if (opt.trustPublisher
+            && !PublishersController::trustFilePublisher(opt.filePublisher, errorTitle()))
+        return false;
+
     // A new Program has no files' snapshots
     if (isNew())
         return true;

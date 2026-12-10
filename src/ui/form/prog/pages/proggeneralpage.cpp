@@ -38,6 +38,7 @@
 #include "general/filesignaturefield.h"
 #include "general/networkpathfield.h"
 #include "general/publisherfield.h"
+#include "general/trustpublisherfield.h"
 
 using namespace Fort;
 
@@ -101,6 +102,7 @@ void ProgGeneralPage::initializeFormFields(bool isSingleSelection)
     initializeFileChangeField();
     initializeNameField(isSingleSelection);
     initializeNotesField(isSingleSelection);
+    initializeTrustPublisherField();
 }
 
 void ProgGeneralPage::initializePathField(bool isSingleSelection)
@@ -155,6 +157,11 @@ void ProgGeneralPage::initializeNotesField(bool isSingleSelection)
     setIconPath(app().iconPath);
 }
 
+void ProgGeneralPage::initializeTrustPublisherField()
+{
+    m_trustPublisherField->initialize(ctrl()->offerTrustPublisher());
+}
+
 void ProgGeneralPage::initializeFocus()
 {
     if (!isNew()) {
@@ -176,6 +183,7 @@ void ProgGeneralPage::onRetranslateUi()
     m_publisherField->retranslateUi();
     m_fileSignatureField->retranslateUi();
     m_fileChangeField->retranslateUi();
+    m_trustPublisherField->retranslateUi();
 
     m_labelEditName->setText(tr("Name:"));
     m_btGetName->setToolTip(tr("Get Program Name"));
@@ -365,6 +373,7 @@ void ProgGeneralPage::setupUi()
     layout->addLayout(applyChildGroupLayout);
     layout->addWidget(ControlUtil::createSeparator());
     layout->addLayout(actionsLayout);
+    layout->addWidget(m_trustPublisherField);
     layout->addWidget(ControlUtil::createSeparator());
     layout->addStretch(1);
     layout->addLayout(scheduleLayout);
@@ -592,6 +601,9 @@ QLayout *ProgGeneralPage::setupActionsLayout()
             { /*stretch*/ nullptr, m_rbAllow, m_rbBlock, m_rbAsk, m_rbKillProcess,
                     /*stretch*/ nullptr });
     layout->setSpacing(12);
+
+    // Trust the Publisher
+    m_trustPublisherField = new TrustPublisherField();
 
     return layout;
 }
@@ -923,6 +935,7 @@ void ProgGeneralPage::updateAppFileInfo()
     m_publisherField->setAppInfo(appInfo, isWildcard());
     m_fileSignatureField->setAppInfo(appInfo);
     m_fileChangeField->setAppInfo(appInfo, savedFileSnapshot());
+    m_trustPublisherField->setAppInfo(appInfo);
 }
 
 QString ProgGeneralPage::appFilePath() const
@@ -1080,7 +1093,9 @@ void ProgGeneralPage::fillApp(App &app) const
 
 void ProgGeneralPage::fillAppFile(App &app, ProgramFileOptions &opt) const
 {
+    opt.trustPublisher = m_trustPublisherField->isChecked();
     opt.publisher = m_publisherField->publisher();
+    opt.filePublisher = m_publisherField->filePublisher();
 
     // A mask has no snapshot
     if (app.isWildcard)

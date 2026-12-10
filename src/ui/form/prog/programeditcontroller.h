@@ -8,9 +8,11 @@
 // The dialog's options of the Program's file, saved apart from the Program
 struct ProgramFileOptions
 {
+    bool trustPublisher = false; // the file's publisher is trusted
     bool acceptFileChanges = false; // the mask's files' snapshots are forgotten
 
     Publisher publisher; // the Program's required one
+    Publisher filePublisher; // the file's one, with its root
 };
 
 class ProgramEditController : public BaseController
@@ -29,6 +31,10 @@ public:
     // The file's change (a mask's files' changes) is accepted by default
     bool acceptFileChange() const { return m_acceptFileChange; }
     void setAcceptFileChange(bool v) { m_acceptFileChange = v; }
+
+    // The Program's file publisher may be trusted
+    bool offerTrustPublisher() const { return m_offerTrustPublisher; }
+    void setOfferTrustPublisher(bool v) { m_offerTrustPublisher = v; }
 
     void initialize(const App &app, const QVector<qint64> &appIdList = {});
 
@@ -68,6 +74,7 @@ private:
     bool addAppPublisher(App &app, Publisher &publisher, const Publisher &knownPublisher);
     void revertAppPublisher(const Publisher &knownPublisher, const Publisher &publisher);
 
+    bool saveSingleWithFile(App &app);
     bool saveFileOptions(const App &app, const ProgramFileOptions &opt);
     bool saveSingle(App &app);
     bool saveApp(App &app);
@@ -80,6 +87,7 @@ private:
 private:
     bool m_isWildcard = false;
     bool m_acceptFileChange = false;
+    bool m_offerTrustPublisher = false;
 
     App m_app;
     QVector<qint64> m_appIdList;

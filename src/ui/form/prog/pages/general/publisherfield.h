@@ -23,6 +23,9 @@ public:
     // known by another root it has the file's root to append
     Publisher publisher() const;
 
+    // The file's valid signature's one: without an id, with the file's root
+    const Publisher &filePublisher() const { return m_filePublisher; }
+
     void initialize(quint16 publisherId, bool isWildcard);
 
     // The file's signature: its publisher is offered for an exact path
