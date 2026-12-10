@@ -20,6 +20,16 @@ static BOOL fort_conf_app_wild_equal(PCFORT_APP_ENTRY app_entry, PCFORT_APP_PATH
     return wildmatch(app_entry->path, path->buffer) == WM_MATCH;
 }
 
+static BOOL fort_conf_app_prefix_equal(PCFORT_APP_ENTRY app_entry, PCFORT_APP_PATH path)
+{
+    const UINT16 prefix_len = app_entry->path_len;
+
+    if (prefix_len > path->len)
+        return FALSE;
+
+    return fort_mem_eql(path->buffer, app_entry->path, prefix_len);
+}
+
 typedef BOOL fort_conf_app_equal_func(PCFORT_APP_ENTRY app_entry, PCFORT_APP_PATH path);
 
 typedef struct fort_conf_app_find_loop_opt
@@ -181,6 +191,48 @@ inline static FORT_CONF_APP_FIND_RESULT fort_conf_app_unknown_result(PCFORT_CONF
     return app;
 }
 
+typedef struct fort_conf_app_publisher_find_opt FORT_CONF_APP_PUBLISHER_FIND_OPT;
+typedef const FORT_CONF_APP_PUBLISHER_FIND_OPT *PCFORT_CONF_APP_PUBLISHER_FIND_OPT;
+
+typedef BOOL fort_conf_app_publisher_equal_func(
+        PCFORT_APP_ENTRY app_entry, PCFORT_CONF_APP_PUBLISHER_FIND_OPT opt);
+
+struct fort_conf_app_publisher_find_opt
+{
+    FORT_APP_FILE file; /* publisher ID 0 - of any publisher */
+    PCFORT_APP_PATH path;
+    fort_conf_app_publisher_equal_func *app_equal_func;
+};
+
+inline static BOOL fort_conf_app_publisher_id_equal(PCFORT_APP_ENTRY app_entry, UINT16 publisher_id)
+{
+    return publisher_id == 0 || app_entry->app_data.publisher_id == publisher_id;
+}
+
+/* The entries are sorted by publisher, the narrower paths first */
+static PCFORT_APP_ENTRY fort_conf_app_publisher_find(
+        PCFORT_CONF conf, PCFORT_CONF_APP_PUBLISHER_FIND_OPT opt)
+{
+    const UINT16 publisher_id = opt->file.publisher_id;
+
+    const char *app_entries = (const char *) (conf->data + conf->publisher_apps_off);
+
+    for (UINT16 apps_n = conf->publisher_apps_n; apps_n != 0; --apps_n) {
+        PCFORT_APP_ENTRY app_entry = (PCFORT_APP_ENTRY) app_entries;
+
+        if (publisher_id != 0 && app_entry->app_data.publisher_id > publisher_id)
+            break;
+
+        if (fort_conf_app_publisher_id_equal(app_entry, publisher_id)
+                && opt->app_equal_func(app_entry, opt))
+            return app_entry;
+
+        app_entries += fort_conf_app_entry_size(app_entry);
+    }
+
+    return NULL;
+}
+
 FORT_API FORT_CONF_APP_FIND_RESULT fort_conf_app_find(PCFORT_CONF conf, PCFORT_APP_PATH path,
         fort_conf_app_exe_find_func *exe_find_func, PVOID exe_context)
 {
@@ -195,4 +247,94 @@ FORT_API FORT_CONF_APP_FIND_RESULT fort_conf_app_find(PCFORT_CONF conf, PCFORT_A
 
     return (app_entry != NULL) ? fort_conf_app_entry_find_result(app_entry)
                                : fort_conf_app_unknown_result(conf);
+}
+
+FORT_API BOOL fort_conf_app_file_checked(const FORT_APP_DATA app_data)
+{
+    return app_data.publisher_id != 0 || app_data.flags.check_file;
+}
+
+FORT_API BOOL fort_conf_app_file_needed(PCFORT_CONF conf, PFORT_APP_DATA app_data, BOOL inherited)
+{
+    if (app_data->flags.found == 0) {
+        return conf->publisher_apps_n != 0;
+    }
+
+    if (inherited) {
+        app_data->flags.check_file = FALSE;
+    }
+
+    if (!fort_conf_app_file_checked(*app_data))
+        return FALSE;
+
+    /* The blocked Program's mismatch is blocked too, unless asked */
+    const BOOL blocked = (app_data->flags.blocked && !app_data->flags.ask);
+
+    return !blocked || conf->flags.ask_to_connect;
+}
+
+static BOOL fort_conf_app_publisher_path_equal(PCFORT_APP_ENTRY app_entry, PCFORT_APP_PATH path)
+{
+    return app_entry->app_data.flags.prefix ? fort_conf_app_prefix_equal(app_entry, path)
+                                            : fort_conf_app_wild_equal(app_entry, path);
+}
+
+static BOOL fort_conf_app_publisher_file_equal(
+        PCFORT_APP_ENTRY app_entry, PCFORT_CONF_APP_PUBLISHER_FIND_OPT opt)
+{
+    return fort_conf_app_publisher_path_equal(app_entry, opt->path);
+}
+
+FORT_API BOOL fort_conf_app_file_mismatch(
+        const FORT_APP_DATA app_data, const FORT_APP_FILE file, PFORT_APP_FLAGS mismatch)
+{
+    const UINT16 app_publisher_id = app_data.publisher_id;
+
+    if (app_publisher_id != 0 && app_publisher_id != file.publisher_id) {
+        mismatch->publisher_mismatch = TRUE;
+        return TRUE;
+    }
+
+    return FALSE;
+}
+
+/* The found path's Program of another publisher doesn't match */
+inline static FORT_CONF_APP_FIND_RESULT fort_conf_app_file_check(
+        PCFORT_CONF conf, const FORT_CONF_APP_FIND_RESULT app, const FORT_APP_FILE file)
+{
+    FORT_CONF_APP_FIND_RESULT mismatch = fort_conf_app_unknown_result(conf);
+
+    if (!fort_conf_app_file_mismatch(app.data, file, &mismatch.data.flags))
+        return app;
+
+    return mismatch;
+}
+
+inline static FORT_CONF_APP_FIND_RESULT fort_conf_app_publisher_file_find(
+        PCFORT_CONF conf, PCFORT_APP_PATH path, const FORT_APP_FILE file)
+{
+    const FORT_CONF_APP_PUBLISHER_FIND_OPT opt = {
+        .file = file,
+        .path = path,
+        .app_equal_func = fort_conf_app_publisher_file_equal,
+    };
+
+    PCFORT_APP_ENTRY app_entry =
+            (file.publisher_id != 0) ? fort_conf_app_publisher_find(conf, &opt) : NULL;
+
+    if (app_entry == NULL) {
+        return fort_conf_app_unknown_result(conf);
+    }
+
+    return fort_conf_app_entry_find_result(app_entry);
+}
+
+FORT_API FORT_CONF_APP_FIND_RESULT fort_conf_app_file_find(PCFORT_CONF conf, PCFORT_APP_PATH path,
+        const FORT_CONF_APP_FIND_RESULT app, const FORT_APP_FILE file)
+{
+    if (app.data.flags.found != 0) {
+        return fort_conf_app_file_check(conf, app, file);
+    }
+
+    return fort_conf_app_publisher_file_find(conf, path, file);
 }

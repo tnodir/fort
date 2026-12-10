@@ -83,3 +83,10 @@ inline App wildcardApp(const QString &pathsText, bool blocked = false)
     app.appOriginPath = pathsText;
     return app;
 }
+
+inline App publisherApp(quint16 publisherId, const QString &pathsText, bool blocked = false)
+{
+    App app = wildcardApp(pathsText, blocked);
+    app.publisherId = publisherId;
+    return app;
+}

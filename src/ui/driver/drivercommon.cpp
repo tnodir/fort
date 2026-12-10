@@ -652,6 +652,15 @@ FORT_CONF_APP_FIND_RESULT confAppFind(const void *drvConf, const QString &appPat
     return confAppFind(drvConf, confAppPath(normPath));
 }
 
+FORT_CONF_APP_FIND_RESULT confAppFileFind(const void *drvConf, const QString &appPath,
+        const FORT_CONF_APP_FIND_RESULT &app, const FORT_APP_FILE &file)
+{
+    const QString normPath = FileUtil::normalizePath(appPath);
+    const FORT_APP_PATH path = confAppPath(normPath);
+
+    return fort_conf_app_file_find(PCFORT_CONF(drvConf), &path, app, file);
+}
+
 ConnRealPath::ConnRealPath(FORT_CONF_META_CONN &conn, const QString &path) :
     m_conn(conn), m_normPath(FileUtil::normalizePath(path))
 {
