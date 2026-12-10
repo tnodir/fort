@@ -83,6 +83,11 @@ bool ProgramEditController::save()
         return saveMulti(app);
     }
 
+    return saveSingleWithFile(app);
+}
+
+bool ProgramEditController::saveSingleWithFile(App &app)
+{
     // By the file checks' option filled
     ProgramFileOptions opt;
     emit fillAppFile(app, opt);
@@ -104,7 +109,7 @@ bool ProgramEditController::save()
 
 bool ProgramEditController::saveFileOptions(const App &app, const ProgramFileOptions &opt)
 {
-    // A new Program has no files' snapshots
+    // A new Program is saved as the publisher's one and has no files' snapshots
     if (isNew())
         return true;
 
@@ -113,7 +118,7 @@ bool ProgramEditController::saveFileOptions(const App &app, const ProgramFileOpt
         return false;
     }
 
-    return true;
+    return !opt.allowPublisher || addPublisherApp(opt.publisher);
 }
 
 bool ProgramEditController::addAppPublisher(App &app, Publisher &publisher)
@@ -126,6 +131,17 @@ bool ProgramEditController::addAppPublisher(App &app, Publisher &publisher)
     app.publisherId = publisher.publisherId;
 
     return true;
+}
+
+// The publisher's Program without a path, or its existing one, is allowed
+bool ProgramEditController::addPublisherApp(const Publisher &publisher)
+{
+    App app;
+    app.setAction(App::ActionAllow);
+    app.publisherId = publisher.publisherId;
+    app.appName = publisher.name;
+
+    return addOrUpdateApp(app);
 }
 
 bool ProgramEditController::saveSingle(App &app)
