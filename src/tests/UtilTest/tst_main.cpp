@@ -3,6 +3,7 @@
 #include "tst_bitutil.h"
 #include "tst_confutil.h"
 #include "tst_connfilter.h"
+#include "tst_connfilterappfile.h"
 #include "tst_connfiltercountry.h"
 #include "tst_connfilterpath.h"
 #include "tst_connfilterproxy.h"

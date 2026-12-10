@@ -7,6 +7,7 @@ HEADERS += \
     tst_bitutil.h \
     tst_confutil.h \
     tst_connfilter.h \
+    tst_connfilterappfile.h \
     tst_connfiltercountry.h \
     tst_connfilterpath.h \
     tst_connfilterproxy.h \
