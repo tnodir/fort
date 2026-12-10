@@ -52,6 +52,8 @@ private:
     bool saveApp(App &app);
     bool saveMulti(App &app);
 
+    void showSaveAppError() const;
+
     bool checkValidateFields();
 
 private:

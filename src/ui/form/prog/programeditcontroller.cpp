@@ -24,15 +24,19 @@ bool ProgramEditController::addOrUpdateApp(App &app, bool onlyUpdate)
     if (confAppManager()->addOrUpdateApp(app, onlyUpdate))
         return true;
 
-    windowManager()->showErrorBox(
-            tr("Failed to save the program!\nPlease check other program with the same path."));
+    showSaveAppError();
 
     return false;
 }
 
 bool ProgramEditController::updateApp(App &app)
 {
-    return confAppManager()->updateApp(app);
+    if (confAppManager()->updateApp(app))
+        return true;
+
+    showSaveAppError();
+
+    return false;
 }
 
 bool ProgramEditController::updateAppName(qint64 appId, const QString &appName)
@@ -119,6 +123,12 @@ bool ProgramEditController::saveMulti(App &app)
     }
 
     return true;
+}
+
+void ProgramEditController::showSaveAppError() const
+{
+    windowManager()->showErrorBox(
+            tr("Failed to save the program!\nPlease check other program with the same path."));
 }
 
 bool ProgramEditController::checkValidateFields()
