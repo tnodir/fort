@@ -3,6 +3,8 @@
 
 #include "progbasepage.h"
 
+struct ProgramFileOptions;
+
 class ProgMorePage : public ProgBasePage
 {
     Q_OBJECT
@@ -14,6 +16,7 @@ public:
 
 public slots:
     void fillApp(App &app) const override;
+    void fillAppFile(App &app, ProgramFileOptions &opt) const;
 
 protected slots:
     void onPageInitialize(const App &app) override;
@@ -21,14 +24,18 @@ protected slots:
     void onRetranslateUi() override;
 
 private:
+    void setupController();
     void setupUi();
     void setupOptions();
     void setupLogConn();
+
+    void updateAcceptFileChangesVisible();
 
 private:
     QCheckBox *m_cbKillChild = nullptr;
     QCheckBox *m_cbParked = nullptr;
     QCheckBox *m_cbCheckFileChanges = nullptr;
+    QCheckBox *m_cbAcceptFileChanges = nullptr;
     QCheckBox *m_cbLogStat = nullptr;
     QCheckBox *m_cbLogAllowedConn = nullptr;
     QCheckBox *m_cbLogBlockedConn = nullptr;

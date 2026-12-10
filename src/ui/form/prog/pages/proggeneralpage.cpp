@@ -33,6 +33,7 @@
 #include <util/textareautil.h>
 #include <util/variantutil.h>
 
+#include "general/filechangefield.h"
 #include "general/filesignaturefield.h"
 #include "general/networkpathfield.h"
 #include "general/publisherfield.h"
@@ -93,6 +94,7 @@ void ProgGeneralPage::initializeFormFields(bool isSingleSelection)
 {
     initializePathField(isSingleSelection);
     initializePublisherField(isSingleSelection);
+    initializeFileChangeField();
     initializeNameField(isSingleSelection);
     initializeNotesField(isSingleSelection);
 }
@@ -112,6 +114,11 @@ void ProgGeneralPage::initializePublisherField(bool isSingleSelection)
 {
     m_publisherField->initialize(isSingleSelection ? app().publisherId : 0, isWildcard());
     m_publisherField->setEnabled(isSingleSelection);
+}
+
+void ProgGeneralPage::initializeFileChangeField()
+{
+    m_fileChangeField->initialize(ctrl()->acceptFileChange());
 }
 
 void ProgGeneralPage::initializeNameField(bool isSingleSelection)
@@ -164,6 +171,7 @@ void ProgGeneralPage::onRetranslateUi()
     m_labelPublisher->setText(tr("Publisher:"));
     m_publisherField->retranslateUi();
     m_fileSignatureField->retranslateUi();
+    m_fileChangeField->retranslateUi();
 
     m_labelEditName->setText(tr("Name:"));
     m_btGetName->setToolTip(tr("Get Program Name"));
@@ -380,6 +388,11 @@ QLayout *ProgGeneralPage::setupFormLayout()
     m_fileSignatureField = new FileSignatureField();
 
     layout->addRow(nullptr, m_fileSignatureField);
+
+    // File Change
+    m_fileChangeField = new FileChangeField();
+
+    layout->addRow(nullptr, m_fileChangeField);
 
     // Name
     auto nameLayout = setupNameLayout();
@@ -892,6 +905,7 @@ void ProgGeneralPage::updateAppFileInfo()
 
     m_publisherField->setAppInfo(appInfo, isWildcard());
     m_fileSignatureField->setAppInfo(appInfo);
+    m_fileChangeField->setAppInfo(appInfo, savedFileSnapshot());
 }
 
 QString ProgGeneralPage::appFilePath() const
@@ -1048,7 +1062,11 @@ void ProgGeneralPage::fillAppFile(App &app, ProgramFileOptions &opt) const
     if (app.isWildcard)
         return;
 
-    app.fileSnapshot = savedFileSnapshot();
+    // Without the checks the file's snapshot isn't taken
+    const AppFileSnapshot savedSnapshot = savedFileSnapshot();
+
+    app.fileSnapshot =
+            app.checkFileChanges ? m_fileChangeField->fileSnapshot(savedSnapshot) : savedSnapshot;
 }
 
 void ProgGeneralPage::fillAppPath(App &app) const

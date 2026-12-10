@@ -4,6 +4,7 @@
 
 #include <compare>
 
+#include <appinfo/appinfo.h>
 #include <util/dateutil.h>
 #include <util/net/actionrange.h>
 
@@ -26,6 +27,11 @@ std::partial_ordering compareVersions(const QString &version, const QString &old
     return QVersionNumber::compare(versionNumber, oldVersionNumber) <=> 0;
 }
 
+}
+
+bool AppFileSnapshot::isVerified() const
+{
+    return !hash.isEmpty() && signStatus != AppInfo::SignError;
 }
 
 bool AppFileSnapshot::isAccepted(const AppFileSnapshot &snapshot) const

@@ -208,6 +208,54 @@ TEST_F(AppInfoManagerTest, outdatedSignature)
     ASSERT_EQ(dbInfo.signer, "CN=Old");
 }
 
+// The lookup without the signature doesn't hash the file; the next one with the signature does
+TEST_F(AppInfoManagerTest, lookupWithoutSignature)
+{
+    Q_INIT_RESOURCE(appinfo_migrations);
+
+    QTemporaryDir tempDir;
+    ASSERT_TRUE(tempDir.isValid());
+
+    const QString filePath = tempDir.filePath("cmd.exe");
+    ASSERT_TRUE(QFile::copy("C:/Windows/System32/cmd.exe", filePath));
+
+    AppInfoManager manager(":memory:");
+    manager.setUp();
+
+    AppInfo appInfo;
+    ASSERT_TRUE(manager.loadAppInfo(filePath, appInfo, /*withSign=*/false));
+    ASSERT_TRUE(appInfo.isValid());
+    ASSERT_FALSE(appInfo.productVersion.isEmpty());
+    ASSERT_TRUE(appInfo.fileKey.hasUsn());
+    ASSERT_FALSE(appInfo.isSignChecked());
+    ASSERT_FALSE(appInfo.isFileRead());
+    ASSERT_TRUE(appInfo.fileHash.isEmpty());
+
+    // The info is fresh, not verified by the next such lookup
+    ASSERT_FALSE(manager.loadAppInfo(filePath, appInfo, /*withSign=*/false));
+    ASSERT_FALSE(appInfo.isSignChecked());
+
+    const qint64 iconId = appInfo.iconId;
+
+    ASSERT_TRUE(manager.loadAppInfo(filePath, appInfo, /*withSign=*/true));
+    ASSERT_EQ(int(appInfo.signStatus), int(AppInfo::SignValid));
+    ASSERT_EQ(appInfo.fileHash.size(), 32);
+    ASSERT_EQ(appInfo.iconId, iconId);
+
+    AppInfo dbInfo;
+    ASSERT_TRUE(manager.loadFreshInfoFromDb(filePath, dbInfo));
+    ASSERT_EQ(dbInfo.fileHash, appInfo.fileHash);
+
+    // An outdated signature isn't verified without the request
+    DbQuery(manager.sqliteDb())
+            .sql("UPDATE app SET sign_status = ?1, sign_check_time = 1;")
+            .vars({ int(AppInfo::SignUnsigned) })
+            .executeOk();
+
+    ASSERT_FALSE(manager.loadAppInfo(filePath, appInfo, /*withSign=*/false));
+    ASSERT_EQ(int(appInfo.signStatus), int(AppInfo::SignUnsigned));
+}
+
 // The urgent lookup verifies the file looked up without the signature
 TEST_F(AppInfoManagerTest, urgentLookupAfterUnsigned)
 {

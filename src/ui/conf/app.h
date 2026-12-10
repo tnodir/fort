@@ -18,6 +18,9 @@ struct AppFileSnapshot
 
     bool isEmpty() const { return *this == AppFileSnapshot(); }
 
+    // The file is read and its signature is checked: may be taken as a snapshot
+    bool isVerified() const;
+
     // The file is the snapshot's one; not a file without the hash
     bool isAccepted(const AppFileSnapshot &snapshot) const;
 

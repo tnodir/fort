@@ -462,6 +462,28 @@ bool ConfAppManager::updateAppName(qint64 appId, const QString &appName)
     return true;
 }
 
+bool ConfAppManager::acceptAppFileChanges(qint64 appId)
+{
+    bool ok = false;
+
+    beginWriteTransaction();
+
+    deleteAppFileRows({ appId }, ok);
+
+    endTransaction(ok);
+
+    if (!ok)
+        return false;
+
+    // The Program may be deleted meanwhile
+    const App app = appById(appId);
+    if (app.isValid()) {
+        endAddOrUpdateApp(app, /*onlyUpdate=*/true);
+    }
+
+    return true;
+}
+
 bool ConfAppManager::deleteApps(const QVector<qint64> &appIdList)
 {
     bool ok = true;
@@ -491,6 +513,7 @@ bool ConfAppManager::addAlertedApp(qint64 appId)
         return ok;
 
     emitAppAlerted();
+    emitAppUpdated();
 
     // Its next process is asked at once, not after its file's check
     return updateDriverUpdateAppConf(appById(appId));

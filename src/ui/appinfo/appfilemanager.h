@@ -80,6 +80,7 @@ public:
 
 private slots:
     void handleFinishedInfoLookup(const QString &appPath, const AppInfo &appInfo);
+    void handleAppsUpdated(const QVector<qint64> &appIdList);
     void handleConfChanged();
     void setupByConfIni();
 
@@ -107,6 +108,8 @@ private:
     static void skipLaterSnapshot(App &app, AppFileProc &proc);
     void checkProc(quint32 pid, AppFileProc &proc, App &app);
     bool isAppMismatched(const App &app, FORT_APP_FILE answer) const;
+    bool isAlertedAgain(const AppFileProc &proc, const App &app) const;
+    bool isPathFileAccepted(const QString &path, const App &app) const;
     void alertProcApp(AppFileProc &proc, const App &app, FORT_APP_FILE answer);
 
     void setProcUnverified(quint32 pid, AppFileProc &proc);
@@ -126,6 +129,7 @@ private:
     QElapsedTimer m_clock;
 
     QSet<quint32> m_sendPids;
+    QSet<qint64> m_updatedAppIds; // till the recheck
     QSet<QString> m_lookupPaths;
     QHash<QString, bool> m_checkFileAppPaths; // path -> has a snapshot
 

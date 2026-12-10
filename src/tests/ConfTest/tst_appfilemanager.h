@@ -22,6 +22,7 @@
 #include <log/logentryprocsign.h>
 #include <manager/envmanager.h>
 #include <util/conf/confutil.h>
+#include <util/fileutil.h>
 #include <util/ioc/ioccontainer.h>
 
 namespace {
@@ -380,6 +381,100 @@ TEST_F(AppFileManagerTest, inheritedAppSnapshot)
     // The Program's changed file
     checkProcFile(2, appInfo, app.appId);
     ASSERT_TRUE(isAppAlerted(app.appId));
+}
+
+// The Program's updates without the file's acceptance keep its alert
+TEST_F(AppFileManagerTest, alertTillFileAccepted)
+{
+    const QString filePath = m_tempDir.filePath("app.exe");
+    ASSERT_TRUE(FileUtil::writeFile(filePath, "test"));
+
+    const QString path = FileUtil::toNativeSeparators(filePath);
+
+    AppInfo oldInfo;
+    oldInfo.signStatus = AppInfo::SignValid;
+    oldInfo.signer = "CN=Test";
+    oldInfo.fileHash = "a";
+
+    // The path's current file
+    AppInfo newInfo = oldInfo;
+    newInfo.signer = "CN=Other";
+    newInfo.fileHash = "b";
+
+    ON_CALL(m_appInfoManager, loadFreshInfoFromDb)
+            .WillByDefault(DoAll(SetArgReferee<1>(newInfo), Return(true)));
+
+    const auto addSnapshotApp = [&](const QString &appPath) {
+        App app;
+        app.appOriginPath = app.appPath = appPath;
+        app.fileSnapshot = oldInfo.fileSnapshot();
+
+        return m_confAppManager.addOrUpdateApp(app) ? app.appId : 0;
+    };
+
+    const qint64 appId = addSnapshotApp(path);
+    const qint64 lastAppId = addSnapshotApp("C:\\test\\last.exe");
+    ASSERT_NE(appId, 0);
+    ASSERT_NE(lastAppId, 0);
+
+    checkProcFile(1, newInfo, appId, path);
+    checkProcFile(2, newInfo, lastAppId, path);
+    ASSERT_TRUE(isAppAlerted(appId));
+    ASSERT_TRUE(isAppAlerted(lastAppId));
+
+    const auto alertedAgain = [&](qint64 id) {
+        return QTest::qWaitFor([&] { return isAppAlerted(id); }, 1000);
+    };
+
+    // The last Program alerted again proves the recheck of all the processes
+    const auto rechecked = [&] {
+        return m_confAppManager.updateAppsBlocked({ lastAppId }, App::ActionAllow)
+                && !isAppAlerted(lastAppId) && alertedAgain(lastAppId);
+    };
+
+    // Allowed in the Programs list
+    ASSERT_TRUE(m_confAppManager.updateAppsBlocked({ appId }, App::ActionAllow));
+    ASSERT_FALSE(isAppAlerted(appId));
+    ASSERT_TRUE(alertedAgain(appId));
+
+    ASSERT_TRUE(m_confAppManager.updateAppsTimer({ appId }, /*minutes=*/10));
+    ASSERT_FALSE(isAppAlerted(appId));
+    ASSERT_TRUE(alertedAgain(appId));
+
+    // Edited without the file's acceptance
+    App app = m_confAppManager.appById(appId);
+    app.notes = "test";
+    ASSERT_TRUE(m_confAppManager.updateApp(app));
+    ASSERT_FALSE(isAppAlerted(appId));
+    ASSERT_TRUE(alertedAgain(appId));
+
+    // The alerts cleared by the user
+    ASSERT_TRUE(m_confAppManager.clearAlerts());
+    ASSERT_TRUE(rechecked());
+    ASSERT_FALSE(isAppAlerted(appId));
+
+    // Blocked by the user
+    ASSERT_TRUE(m_confAppManager.updateAppsBlocked({ appId }, App::ActionBlock));
+    ASSERT_TRUE(rechecked());
+    ASSERT_FALSE(isAppAlerted(appId));
+
+    ASSERT_TRUE(m_confAppManager.updateAppsBlocked({ appId }, App::ActionAllow));
+    ASSERT_TRUE(alertedAgain(appId));
+
+    // The file's change accepted
+    app = m_confAppManager.appById(appId);
+    app.fileSnapshot = newInfo.fileSnapshot();
+    ASSERT_TRUE(m_confAppManager.updateApp(app));
+    ASSERT_TRUE(rechecked());
+    ASSERT_FALSE(isAppAlerted(appId));
+
+    // The former file's process: the path's file is accepted already
+    checkProcFile(3, oldInfo, appId, path);
+    ASSERT_TRUE(isAppAlerted(appId));
+
+    ASSERT_TRUE(m_confAppManager.updateAppsBlocked({ appId }, App::ActionAllow));
+    ASSERT_TRUE(rechecked());
+    ASSERT_FALSE(isAppAlerted(appId));
 }
 
 // The file's check timed out: the driver's connections stop waiting, the later answer alerts
