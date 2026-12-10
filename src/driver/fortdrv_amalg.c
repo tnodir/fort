@@ -40,6 +40,7 @@
 #include "fortpkt_shaper.c"
 #include "fortpool.c"
 #include "fortps.c"
+#include "fortps_file.c"
 #include "fortpsname.c"
 #include "fortstat.c"
 #include "fortscb.c"

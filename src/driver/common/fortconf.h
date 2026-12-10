@@ -500,6 +500,20 @@ typedef struct fort_app_file
 
 typedef const FORT_APP_FILE *PCFORT_APP_FILE;
 
+/* The process's image file's identity */
+typedef struct fort_psfile
+{
+    UCHAR writable : 1; /* the file has user writable references, so it may differ from the image */
+
+    UINT32 volume_serial;
+
+    UINT64 file_id; /* 0, when unknown */
+
+    INT64 usn;
+} FORT_PSFILE, *PFORT_PSFILE;
+
+typedef const FORT_PSFILE *PCFORT_PSFILE;
+
 #define FORT_PATH_BUFFER_DATA_MIN      (128 + 32)
 #define FORT_PATH_BUFFER_DATA_MIN_SIZE (FORT_PATH_BUFFER_DATA_MIN * sizeof(WCHAR))
 
