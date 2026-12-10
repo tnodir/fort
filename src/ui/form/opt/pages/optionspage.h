@@ -32,6 +32,7 @@ private:
     void retranslateTimedOptions();
     void retranslateEditPassword();
     void retranslatePasswordLock();
+    void retranslateProgBox();
 
     void setupUi();
     QLayout *setupColumn1();
@@ -47,6 +48,7 @@ private:
     void setupPasswordLock();
     void setupProgBox();
     void setupLogApp();
+    QLayout *setupFileChangeAskLayout();
     void setupUpdateBox();
     void setupLogsBox();
 
@@ -87,6 +89,8 @@ private:
     QCheckBox *m_cbLogApp = nullptr;
     QCheckBox *m_cbRemoveLearntApps = nullptr;
     QCheckBox *m_cbPurgeOnMounted = nullptr;
+    QLabel *m_labelFileChangeAsk = nullptr;
+    QComboBox *m_comboFileChangeAsk = nullptr;
 
     QCheckBox *m_cbUpdateKeepCurrentVersion = nullptr;
     QCheckBox *m_cbUpdateAutoDownload = nullptr;

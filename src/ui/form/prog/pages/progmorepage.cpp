@@ -15,6 +15,7 @@ void ProgMorePage::onPageInitialize(const App &app)
 {
     m_cbKillChild->setChecked(app.killChild);
     m_cbParked->setChecked(app.parked);
+    m_cbCheckFileChanges->setChecked(app.checkFileChanges);
     m_cbLogStat->setChecked(app.logStat);
     m_cbLogAllowedConn->setChecked(app.logAllowedConn);
     m_cbLogBlockedConn->setChecked(app.logBlockedConn);
@@ -28,6 +29,10 @@ void ProgMorePage::onRetranslateUi()
 
     m_cbParked->setText(tr("Parked"));
     m_cbParked->setToolTip(tr("Don't purge as obsolete"));
+
+    m_cbCheckFileChanges->setText(tr("Check the file's changes"));
+    m_cbCheckFileChanges->setToolTip(
+            tr("Ask again, when the program's file differs from the saved one"));
 
     m_cbLogStat->setText(tr("Collect Traffic Statistics"));
 
@@ -44,6 +49,7 @@ void ProgMorePage::setupUi()
     auto layout = new QVBoxLayout();
     layout->addWidget(m_cbKillChild);
     layout->addWidget(m_cbParked);
+    layout->addWidget(m_cbCheckFileChanges);
     layout->addWidget(ControlUtil::createHSeparator());
     layout->addWidget(m_cbLogStat);
     layout->addWidget(ControlUtil::createHSeparator());
@@ -66,6 +72,10 @@ void ProgMorePage::setupOptions()
     // Parked
     m_cbParked = ControlUtil::createCheckBox(":/icons/parking.png");
     m_cbParked->setObjectName("cbParked");
+
+    // Check File Changes
+    m_cbCheckFileChanges = ControlUtil::createCheckBox(":/icons/pencil.png");
+    m_cbCheckFileChanges->setObjectName("cbCheckFileChanges");
 }
 
 void ProgMorePage::setupLogConn()
@@ -87,6 +97,7 @@ void ProgMorePage::fillApp(App &app) const
 {
     app.killChild = m_cbKillChild->isChecked();
     app.parked = m_cbParked->isChecked();
+    app.checkFileChanges = m_cbCheckFileChanges->isChecked();
     app.logStat = m_cbLogStat->isChecked();
     app.logAllowedConn = m_cbLogAllowedConn->isChecked();
     app.logBlockedConn = m_cbLogBlockedConn->isChecked();
