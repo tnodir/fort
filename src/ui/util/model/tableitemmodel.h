@@ -3,6 +3,8 @@
 
 #include <QAbstractItemModel>
 
+#include <functional>
+
 class TriggerTimer;
 
 struct TableRow
@@ -34,6 +36,10 @@ public:
     bool hasChildren(const QModelIndex &parent = QModelIndex()) const override;
 
     Qt::ItemFlags flags(const QModelIndex &index) const override;
+
+    // Calls the handler on the reset and on the change of the column's data
+    void connectColumnChanged(
+            int column, const QObject *context, const std::function<void()> &handler);
 
 public slots:
     void resetLater();

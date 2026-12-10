@@ -43,6 +43,17 @@ Qt::ItemFlags TableItemModel::flagIsEnabled(const QModelIndex & /*index*/) const
     return Qt::ItemIsEnabled;
 }
 
+void TableItemModel::connectColumnChanged(
+        int column, const QObject *context, const std::function<void()> &handler)
+{
+    connect(this, &TableItemModel::modelReset, context, handler);
+    connect(this, &TableItemModel::dataChanged, context, [=](const QModelIndex &topLeft) {
+        if (topLeft.column() == column) {
+            handler();
+        }
+    });
+}
+
 void TableItemModel::resetLater()
 {
     if (!m_resetTimer) {

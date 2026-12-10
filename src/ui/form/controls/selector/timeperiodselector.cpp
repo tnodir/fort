@@ -75,16 +75,8 @@ void TimePeriodSelector::setupController()
 {
     updateComboPeriods();
 
-    auto timePeriodListModel = Fort::timePeriodListModel();
-
-    connect(timePeriodListModel, &TimePeriodListModel::modelReset, this,
-            &TimePeriodSelector::updateComboPeriods);
-    connect(timePeriodListModel, &TimePeriodListModel::dataChanged, this,
-            [&](const QModelIndex &topLeft) {
-                if (topLeft.column() == int(TimePeriodListColumn::Name)) {
-                    updateComboPeriods();
-                }
-            });
+    Fort::timePeriodListModel()->connectColumnChanged(
+            int(TimePeriodListColumn::Name), this, [this] { updateComboPeriods(); });
 }
 
 void TimePeriodSelector::updateComboPeriods()
