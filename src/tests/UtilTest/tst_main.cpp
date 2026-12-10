@@ -1,3 +1,4 @@
+#include "tst_appsignutil.h"
 #include "tst_bitutil.h"
 #include "tst_confutil.h"
 #include "tst_connfilter.h"
