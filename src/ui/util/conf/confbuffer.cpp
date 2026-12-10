@@ -3,6 +3,7 @@
 #include <QHash>
 #include <QMap>
 
+#include <algorithm>
 #include <climits>
 
 #include <fort_version.h>
@@ -971,4 +972,13 @@ void ConfBuffer::writeProcProxy(
         .process_id = processId,
         .remote_ip = remoteIp,
     };
+}
+
+void ConfBuffer::writeProcPublishers(const QVector<FORT_PROC_PUBLISHER> &procs)
+{
+    // Resize the buffer
+    buffer().resize(procs.size() * sizeof(FORT_PROC_PUBLISHER));
+
+    // Fill the buffer
+    std::copy(procs.cbegin(), procs.cend(), PFORT_PROC_PUBLISHER(buffer().data()));
 }

@@ -303,6 +303,11 @@ quint32 ioctlGetProcProxy()
     return FORT_IOCTL_GETPROCPROXY;
 }
 
+quint32 ioctlSetProcPublisher()
+{
+    return FORT_IOCTL_SETPROCPUBLISHER;
+}
+
 quint32 userErrorCode()
 {
     return FORT_ERROR_USER_ERROR;
