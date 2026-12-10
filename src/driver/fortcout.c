@@ -392,8 +392,5 @@ FORT_API void fort_callout_timer(void)
     /* Unlock buffer */
     KeReleaseInStackQueuedSpinLock(&buf_lock_queue);
 
-    if (irp_info.irp != NULL) {
-        fort_buffer_irp_clear_pending(&irp_info);
-        fort_request_complete_info(&irp_info, STATUS_SUCCESS);
-    }
+    fort_buffer_irp_complete(&irp_info, STATUS_SUCCESS);
 }

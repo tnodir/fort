@@ -90,7 +90,7 @@ FORT_API NTSTATUS fort_buffer_conn_kept_write(
 FORT_API NTSTATUS fort_buffer_xmove(
         PFORT_BUFFER buf, PFORT_IRP_INFO irp_info, PVOID out, ULONG out_len);
 
-FORT_API void fort_buffer_irp_clear_pending(PFORT_IRP_INFO irp_info);
+FORT_API void fort_buffer_irp_complete(PFORT_IRP_INFO irp_info, NTSTATUS status);
 
 FORT_API void fort_buffer_flush_pending(PFORT_BUFFER buf, PFORT_IRP_INFO irp_info);
 

@@ -117,10 +117,7 @@ FORT_API void fort_buffer_clear(PFORT_BUFFER buf)
 
     KeReleaseInStackQueuedSpinLock(&lock_queue);
 
-    if (irp_info.irp != NULL) {
-        fort_buffer_irp_clear_pending(&irp_info);
-        fort_request_complete_info(&irp_info, STATUS_CANCELLED);
-    }
+    fort_buffer_irp_complete(&irp_info, STATUS_CANCELLED);
 }
 
 static void fort_buffer_flush_pending_out(PFORT_BUFFER buf, PFORT_IRP_INFO irp_info, UINT32 out_top)
@@ -598,11 +595,16 @@ FORT_API NTSTATUS fort_buffer_xmove(
     return status;
 }
 
-FORT_API void fort_buffer_irp_clear_pending(PFORT_IRP_INFO irp_info)
+/* The pending IRP taken by the buffer's write or flush */
+FORT_API void fort_buffer_irp_complete(PFORT_IRP_INFO irp_info, NTSTATUS status)
 {
     PIRP irp = irp_info->irp;
+    if (irp == NULL)
+        return;
 
     fort_irp_set_cancel_routine(irp, NULL);
+
+    fort_request_complete_info(irp_info, status);
 }
 
 FORT_API void fort_buffer_flush_pending(PFORT_BUFFER buf, PFORT_IRP_INFO irp_info)

@@ -775,10 +775,7 @@ inline static void fort_callout_ale_by_conf(PCFORT_CALLOUT_ARG ca, PFORT_CALLOUT
 
     fort_conf_ref_put(device_conf, conf_ref);
 
-    if (irp_info->irp != NULL) {
-        fort_buffer_irp_clear_pending(irp_info);
-        fort_request_complete_info(irp_info, STATUS_SUCCESS);
-    }
+    fort_buffer_irp_complete(irp_info, STATUS_SUCCESS);
 }
 
 inline static BOOL fort_callout_ale_is_local_address(
