@@ -2,6 +2,8 @@
 
 #include <QTemporaryDir>
 
+#include <numeric>
+
 #include <googletest.h>
 #include <inifilesettings.h>
 #include <mocks/mockdrivermanager.h>
@@ -232,4 +234,124 @@ TEST_F(AppListModelTest, appRowFields)
     ASSERT_EQ(m_model.rowCount(), 1);
     ASSERT_TRUE(m_model.appRowAt(0).isOptionsEqual(app));
     ASSERT_TRUE(m_model.appRowAt(0).creatTime.isValid());
+}
+
+TEST_F(AppListModelTest, rowsById)
+{
+    constexpr int appsCount = 6;
+
+    // The names' order is the reverse one of the ids
+    QVector<qint64> appIds;
+    for (int i = 0; i < appsCount; ++i) {
+        App app;
+        app.appOriginPath = app.appPath = QString("c:\\test\\app%1.exe").arg(i);
+        app.appName = QString("Name%1 %2").arg(appsCount - i).arg(i % 2 ? "Odd" : "Even");
+        app.blocked = (i == 0);
+        app.ask = (i == 1);
+        app.fileSnapshot = {
+            .version = QString("1.%1").arg(i),
+            .hash = QByteArray(32, 'h'),
+        };
+
+        ASSERT_TRUE(m_confAppManager.addOrUpdateApp(app));
+        appIds.append(app.appId);
+    }
+    ASSERT_TRUE(m_confAppManager.addAlertedApp(appIds[2]));
+
+    const auto checkRows = [&](const QVector<qint64> &expectedIds) {
+        m_model.reset();
+        ASSERT_EQ(m_model.rowCount(), expectedIds.size());
+
+        for (int row = 0; row < expectedIds.size(); ++row) {
+            const AppRow &appRow = m_model.appRowAt(row);
+            const App app = m_confAppManager.appById(expectedIds[row]);
+
+            ASSERT_EQ(appRow.appId, app.appId) << row;
+            ASSERT_TRUE(appRow.isNameEqual(app)) << row;
+            ASSERT_TRUE(appRow.isOptionsEqual(app)) << row;
+            ASSERT_EQ(appRow.alerted, app.alerted) << row;
+            ASSERT_FALSE(appRow.fileSnapshot.isEmpty()) << row;
+            ASSERT_EQ(appRow.fileSnapshot, app.fileSnapshot) << row;
+            ASSERT_TRUE(appRow.creatTime.isValid()) << row;
+        }
+    };
+
+    // Sort
+    QVector<int> rows(appsCount);
+    std::iota(rows.begin(), rows.end(), 0);
+
+    for (int column = 0; column < m_model.columnCount(); ++column) {
+        for (const auto order : { Qt::AscendingOrder, Qt::DescendingOrder }) {
+            SCOPED_TRACE(column);
+            m_model.sort(column, order);
+            checkRows(m_model.idsByRows(rows));
+        }
+    }
+
+    const QVector<qint64> reversedIds(appIds.crbegin(), appIds.crend());
+
+    m_model.sort(int(AppListColumn::Name), Qt::AscendingOrder);
+    checkRows(reversedIds);
+
+    m_model.setSortState(AppListModel::SortAlerted);
+    ASSERT_EQ(m_model.idsByRows({ 0 }), QVector<qint64> { appIds[2] });
+    m_model.setSortState(AppListModel::SortNone);
+
+    // Counts
+    const AppStatesCount count = m_model.appStatesCount();
+    ASSERT_EQ(count.allowed, appsCount - 2);
+    ASSERT_EQ(count.blocked, 1);
+    ASSERT_EQ(count.asked, 1);
+    ASSERT_EQ(count.alerted, 1);
+
+    // Filter
+    m_model.setFilterValue(AppListModel::FilterAlerted, Qt::Checked);
+    checkRows({ appIds[2] });
+    m_model.clearFilters();
+
+    // Search
+    m_model.setTextFilter("odd");
+    checkRows({ appIds[5], appIds[3], appIds[1] });
+
+    m_model.setTextFilter("/app[04]\\.exe");
+    checkRows({ appIds[4], appIds[0] });
+}
+
+// The Programs without a publisher are the last ones by both orders
+TEST_F(AppListModelTest, sortByPublisher)
+{
+    const auto addPublisherApp = [&](const QString &name) -> qint64 {
+        App app;
+        app.appOriginPath = app.appPath = QString("c:\\test\\%1.exe").arg(name);
+        app.appName = name;
+
+        if (!name.isEmpty()) {
+            Publisher publisher;
+            publisher.signer = "CN=" + name;
+            publisher.name = name;
+            publisher.roots = { QString(40, 'A') };
+
+            if (!m_confPublisherManager.addPublisher(publisher))
+                return 0;
+
+            app.publisherId = publisher.publisherId;
+        }
+
+        return m_confAppManager.addOrUpdateApp(app) ? app.appId : 0;
+    };
+
+    const qint64 betaId = addPublisherApp("beta");
+    const qint64 noneId = addPublisherApp({});
+    const qint64 alphaId = addPublisherApp("Alpha");
+    ASSERT_NE(betaId, 0);
+    ASSERT_NE(noneId, 0);
+    ASSERT_NE(alphaId, 0);
+
+    const QVector<int> rows = { 0, 1, 2 };
+
+    m_model.sort(int(AppListColumn::Publisher), Qt::AscendingOrder);
+    ASSERT_EQ(m_model.idsByRows(rows), QVector<qint64>({ alphaId, betaId, noneId }));
+
+    m_model.sort(int(AppListColumn::Publisher), Qt::DescendingOrder);
+    ASSERT_EQ(m_model.idsByRows(rows), QVector<qint64>({ betaId, alphaId, noneId }));
 }

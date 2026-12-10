@@ -24,6 +24,7 @@ const char *headerIconPath(int column)
         ":/icons/time.png", // Scheduled
         nullptr, // Action
         nullptr, // File Path
+        nullptr, // Publisher
         nullptr, // Creation Time
         nullptr, // Notes
     };
