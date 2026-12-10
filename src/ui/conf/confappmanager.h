@@ -13,6 +13,7 @@
 #include "confmanagerbase.h"
 
 class LogEntryApp;
+struct AppFileRow;
 
 class ConfAppManager : public ConfManagerBase, public ConfAppsWalker, public IocService
 {
@@ -39,6 +40,12 @@ public:
 
     /* The snapshot of the Program's file: of its path or a file under its mask */
     AppFileSnapshot appFileSnapshot(qint64 appId, const QString &normPath);
+    /* Saves the Program's snapshot of the file; keeps the Program's alert, unlike updateApp() */
+    bool updateAppFileSnapshot(const App &app, const QString &normPath);
+    /* The Program knows a higher version of the same publisher's file of the same name */
+    bool hasNewerAppFile(qint64 appId, const QString &normPath, const AppFileSnapshot &file);
+    /* Deletes the snapshots of the masks' deleted files, except the highest versions */
+    bool purgeAppFiles();
 
     virtual bool addOrUpdateAppPath(const QString &appOriginPath, App::Action action);
 
@@ -98,6 +105,7 @@ private:
     void deleteAppFile(qint64 appId, const QString &normPath, bool &ok);
     void deleteUnmatchedAppFiles(const App &app, bool &ok);
     QStringList appFilePaths(qint64 appId);
+    QVector<AppFileRow> maskAppFiles();
 
     bool deleteApp(qint64 appId, bool &isWildcard);
     QVariantList deleteAppRows(qint64 appId, bool &ok);

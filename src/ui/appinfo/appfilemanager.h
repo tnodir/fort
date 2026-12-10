@@ -34,6 +34,7 @@ struct AppFileProc
 
     bool alerted : 1 = false; // the answer doesn't confirm its Program
     bool answered : 1 = false;
+    bool confirmed : 1 = false; // the file confirmed its Program before an update
     bool inherited : 1 = false; // the Program is found by the process's inherited name
     bool lookedUpAgain : 1 = false; // on the file's identity mismatch
     bool unread : 1 = false; // the file can't be read: answered by its Program
@@ -70,6 +71,8 @@ public:
     void setUp() override;
     void tearDown() override;
 
+    App checkedApp(quint32 appId, const QString &path, bool inherited) const;
+
     FORT_APP_FILE fileAnswer(
             const AppFileSnapshot &file, const QString &path, const App &app) const;
     static FORT_APP_FILE unreadFileAnswer(const App &app);
@@ -91,21 +94,30 @@ private slots:
 private:
     void unsendAnswers(const QVector<FORT_PROC_PUBLISHER> &procs);
 
-    App checkedApp(quint32 appId, const QString &path, bool inherited) const;
-
     App foundApp(quint32 appId) const;
     App pathApp(App app, const QString &path) const;
     App procApp(const AppFileProc &proc) const;
 
+    bool isFileChanged(const AppFileSnapshot &file, const QString &path, const App &app) const;
+
     void removeProc(quint32 pid);
 
     void lookupFile(const QString &path);
+
+    void takeAppPathFirstSnapshot(const QString &appPath, const AppInfo &appInfo);
+    void takeFirstSnapshot(App &app, const QString &path, const AppFileSnapshot &file);
+    void takeProcSnapshot(App &app, const AppFileProc &proc);
+    void takeAcceptedFiles(const QSet<qint64> &appIds);
+    bool isProcFileAccepted(const AppFileProc &proc) const;
+    void saveSnapshot(App &app, const QString &path, const AppFileSnapshot &snapshot);
+    void writeSnapshot(App &app, const QString &path, const AppFileSnapshot &snapshot);
 
     void startWaiting(AppFileProc &proc);
 
     void checkProcFile(quint32 pid, AppFileProc &proc, const AppInfo &appInfo);
     void takeProcFile(quint32 pid, AppFileProc &proc, const AppInfo &appInfo);
     static void skipLaterSnapshot(App &app, AppFileProc &proc);
+    static bool isProcFileUpdated(const AppFileProc &proc, const App &app);
     void checkProc(quint32 pid, AppFileProc &proc, App &app);
     bool isAppMismatched(const App &app, FORT_APP_FILE answer) const;
     bool isAlertedAgain(const AppFileProc &proc, const App &app) const;
@@ -125,6 +137,7 @@ private:
 
     TriggerTimer m_recheckTimer;
     TriggerTimer m_sendTimer;
+    TriggerTimer m_purgeTimer; // of the deleted files' snapshots
     QTimer m_timeoutTimer;
     QElapsedTimer m_clock;
 

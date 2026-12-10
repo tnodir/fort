@@ -79,6 +79,18 @@ const char *const ConfAppSql::sqlSelectAppFile =
 const char *const ConfAppSql::sqlSelectAppFilePaths =
         "SELECT path FROM app_file WHERE app_id = ?1;";
 
+const char *const ConfAppSql::sqlSelectPublisherAppFiles =
+        "SELECT " APP_FILE_FIELDS "  FROM app_file"
+        "  WHERE app_id = ?1 AND file_signer = ?2 AND signer_root IS ?3"
+        "    AND substr(path, -length(?4)) = ?4;";
+
+const char *const ConfAppSql::sqlSelectMaskAppFiles =
+        "SELECT " APP_FILE_FIELDS ", f.app_id, f.path"
+        "  FROM app_file f"
+        "    JOIN app t ON t.app_id = f.app_id"
+        "  WHERE t.is_wildcard = 1"
+        "  ORDER BY max(accept_time, ifnull(update_time, 0)) DESC;";
+
 const char *const ConfAppSql::sqlUpsertApp =
         "INSERT INTO app(origin_path, path,"
         "    icon_path, name, notes, is_wildcard,"

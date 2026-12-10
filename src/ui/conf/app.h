@@ -33,11 +33,17 @@ struct AppFileSnapshot
     // The same valid publisher's file of a lower version
     bool isDowngrade(const AppFileSnapshot &snapshot) const;
 
+    // The snapshot's file without a signer is found signed validly later
+    bool isSignedLater(const AppFileSnapshot &snapshot) const;
+
     // The same signer of the same root
     bool isSamePublisher(const AppFileSnapshot &snapshot) const;
 
     // The update's file as the snapshot, keeping the acceptance and the replaced version
     AppFileSnapshot updatedBy(const AppFileSnapshot &file) const;
+
+    // The snapshot with its file's signer found later
+    AppFileSnapshot signedBy(const AppFileSnapshot &file) const;
 
     qint8 signStatus = 0; // AppInfo::SignStatus
 

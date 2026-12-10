@@ -23,6 +23,7 @@
 #include <util/stringutil.h>
 #include <util/variantutil.h>
 
+#include "appfilepurge.h"
 #include "confappbackup.h"
 #include "confappsql.h"
 #include "confmanager.h"
@@ -35,6 +36,9 @@ using namespace Fort;
 namespace {
 
 const QLoggingCategory LC("confApp");
+
+// The masks' deleted files, whose highest versions are kept
+inline constexpr int APP_FILE_MISSING_MAX_COUNT = 1000;
 
 inline constexpr int APP_END_TIMER_INTERVAL_MIN = 100;
 inline constexpr int APP_END_TIMER_INTERVAL_MAX = 24 * 60 * 60 * 1000; // 1 day
@@ -482,6 +486,109 @@ bool ConfAppManager::acceptAppFileChanges(qint64 appId)
     }
 
     return true;
+}
+
+bool ConfAppManager::updateAppFileSnapshot(const App &app, const QString &normPath)
+{
+    AppFileSnapshot snapshot = app.fileSnapshot;
+
+    bool ok = true;
+
+    beginWriteTransaction();
+
+    saveAppFile(app.appId, normPath, snapshot, ok);
+
+    endTransaction(ok);
+
+    if (!ok)
+        return false;
+
+    // A mask's files aren't in the driver's conf
+    if (!app.isWildcard) {
+        endAddOrUpdateApp(app, /*onlyUpdate=*/true);
+    }
+
+    return true;
+}
+
+bool ConfAppManager::hasNewerAppFile(
+        qint64 appId, const QString &normPath, const AppFileSnapshot &file)
+{
+    if (file.signer.isEmpty())
+        return false;
+
+    const QVariantList vars = {
+        appId,
+        file.signer,
+        DbVar::nullable(file.signerRoot),
+        QString('\\' + FileUtil::fileName(normPath)),
+    };
+
+    SqliteStmt stmt;
+    if (!DbQuery(sqliteDb()).sql(ConfAppSql::sqlSelectPublisherAppFiles).vars(vars).prepare(stmt))
+        return false;
+
+    while (stmt.step() == SqliteStmt::StepRow) {
+        AppFileSnapshot snapshot;
+        fillAppFileSnapshot(snapshot, stmt, 0);
+
+        if (file.isDowngrade(snapshot))
+            return true;
+    }
+
+    return false;
+}
+
+QVector<AppFileRow> ConfAppManager::maskAppFiles()
+{
+    QVector<AppFileRow> rows;
+
+    SqliteStmt stmt;
+    if (!DbQuery(sqliteDb()).sql(ConfAppSql::sqlSelectMaskAppFiles).prepare(stmt))
+        return rows;
+
+    while (stmt.step() == SqliteStmt::StepRow) {
+        AppFileRow row;
+        fillAppFileSnapshot(row.snapshot, stmt, 0);
+        row.appId = stmt.columnInt64(APP_FILE_FIELDS_COUNT);
+        row.path = stmt.columnText(APP_FILE_FIELDS_COUNT + 1);
+
+        rows.append(row);
+    }
+
+    return rows;
+}
+
+bool ConfAppManager::purgeAppFiles()
+{
+    QVector<AppFileRow> rows = maskAppFiles();
+
+    // The files of a not mounted drive aren't deleted
+    const quint32 driveMask = FileUtil::mountedDriveMask(FileUtil::driveMask());
+
+    for (AppFileRow &row : rows) {
+        const bool isMounted = (FileUtil::driveMaskByPath(row.path) & driveMask) != 0;
+
+        row.missing = isMounted && !AppInfoUtil::fileExists(row.path);
+    }
+
+    const auto obsoleteRows = AppFilePurge::obsoleteRows(rows, APP_FILE_MISSING_MAX_COUNT);
+    if (obsoleteRows.isEmpty())
+        return true;
+
+    bool ok = true;
+
+    beginWriteTransaction();
+
+    for (const AppFileRow &row : obsoleteRows) {
+        deleteAppFile(row.appId, row.path, ok);
+        if (!ok)
+            break;
+    }
+
+    endTransaction(ok);
+
+    return ok;
 }
 
 bool ConfAppManager::deleteApps(const QVector<qint64> &appIdList)

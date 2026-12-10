@@ -24,6 +24,7 @@ SOURCES += \
     appinfo/appsignutil.cpp \
     conf/addressgroup.cpp \
     conf/app.cpp \
+    conf/appfilepurge.cpp \
     conf/confappbackup.cpp \
     conf/confappmanager.cpp \
     conf/confappsql.cpp \
@@ -501,6 +502,7 @@ HEADERS += \
     appinfo/appsignutil.h \
     conf/addressgroup.h \
     conf/app.h \
+    conf/appfilepurge.h \
     conf/confappbackup.h \
     conf/confappmanager.h \
     conf/confappsql.h \

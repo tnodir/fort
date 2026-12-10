@@ -23,6 +23,8 @@ public:
     static const char *const sqlSelectCheckFileAppPaths;
     static const char *const sqlSelectAppFile;
     static const char *const sqlSelectAppFilePaths;
+    static const char *const sqlSelectPublisherAppFiles;
+    static const char *const sqlSelectMaskAppFiles;
     static const char *const sqlUpsertApp;
     static const char *const sqlUpdateApp;
     static const char *const sqlUpdateAppName;
