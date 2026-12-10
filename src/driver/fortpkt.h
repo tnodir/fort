@@ -35,6 +35,7 @@ typedef const FORT_PACKET_OUT *PCFORT_PACKET_OUT;
 #define FORT_PACKET_TYPE_FLOW       0x10
 #define FORT_PACKET_TYPE_PENDING    0x20
 #define FORT_PACKET_TYPE_MASK       (FORT_PACKET_TYPE_FLOW | FORT_PACKET_TYPE_PENDING)
+#define FORT_PACKET_FILE_CHECKED    0x40 /* waited for its process's file check */
 
 typedef struct fort_packet_io
 {
@@ -56,6 +57,9 @@ extern "C" {
 #endif
 
 FORT_API BOOL fort_packet_injected_by_self(PCFORT_CALLOUT_ARG ca);
+
+/* The re-injected inbound packet of the connection, which waited for its process's file check */
+FORT_API BOOL fort_packet_injected_file_checked(PCFORT_CALLOUT_ARG ca);
 
 FORT_API BOOL fort_packet_injected_by_other(PCFORT_CALLOUT_ARG ca);
 

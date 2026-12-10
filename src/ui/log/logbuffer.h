@@ -10,6 +10,7 @@ class LogEntryApp;
 class LogEntryConn;
 class LogEntryFlowClosed;
 class LogEntryFlowTraf;
+class LogEntryPendingDecided;
 class LogEntryProc;
 class LogEntryProcNew;
 class LogEntryProcSign;
@@ -60,6 +61,9 @@ public:
 
     void writeEntryFlowClosed(const LogEntryFlowClosed *logEntry);
     void readEntryFlowClosed(LogEntryFlowClosed *logEntry);
+
+    void writeEntryPendingDecided(const LogEntryPendingDecided *logEntry);
+    void readEntryPendingDecided(LogEntryPendingDecided *logEntry);
 
 public slots:
     void reset(int top = 0);

@@ -86,6 +86,8 @@ FORT_API NTSTATUS fort_buffer_proc_pid_write(
 FORT_API NTSTATUS fort_buffer_flow_closed_write(
         PFORT_BUFFER buf, PFORT_IRP_INFO irp_info, PCFORT_FLOW_STAT flow_stat);
 
+FORT_API NTSTATUS fort_buffer_pending_decided_write(PFORT_BUFFER buf, UINT64 flow_id);
+
 /* The CONN kept by fort_buffer_conn_keep(), with its decision's reason */
 FORT_API NTSTATUS fort_buffer_conn_kept_write(
         PFORT_BUFFER buf, const char *kept, UINT32 len, UCHAR reason);
