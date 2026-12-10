@@ -61,6 +61,8 @@ public:
     void setUp() override;
     void tearDown() override;
 
+    FORT_APP_FILE fileAnswer(const AppFileSnapshot &file, const App &app) const;
+
     void logProcStart(const LogEntryProcStart &entry);
     void logProcSign(const LogEntryProcSign &entry);
     void logProcExit(const LogEntryProcExit &entry);
@@ -75,8 +77,6 @@ private slots:
     void sendAnswers();
 
 private:
-    FORT_APP_FILE fileAnswer(const AppFileSnapshot &file, const App &app) const;
-
     void removeProc(quint32 pid);
 
     void lookupFile(const QString &path);

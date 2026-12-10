@@ -3,6 +3,8 @@
 
 #include <QString>
 
+#include <optional>
+
 #include <driver/drivercommon.h>
 
 #include "rule.h"
@@ -40,6 +42,19 @@ struct FilterSimConn
     // The result may change by the remote IP's names, which the driver's addresses of the host()
     // filters' and the Hosts Zones' names include, unknown here
     bool hostDependent = false;
+
+    // The Program's search needed the process's file's check: see file
+    bool fileChecked = false;
+
+    // The process's file's check given instead of the path's file's one; nullopt - the file's
+    std::optional<bool> fileChanged;
+    std::optional<quint16> publisherId; // 0 - none
+
+    // The process's file's check by the Service, the given values applied
+    FORT_APP_FILE file {};
+
+    // The path's Program, which the file's check rejected; 0 - none
+    quint32 rejectedAppId = 0;
 
     // The input: direction, IP version, profile, loopback, the Service's, protocol, addresses and
     // ports.

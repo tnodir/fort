@@ -4,6 +4,9 @@
 
 #include <common/fortcountry.h>
 
+#include <appinfo/appfilemanager.h>
+#include <appinfo/appinfomanager.h>
+#include <appinfo/appinfoutil.h>
 #include <dns/dnsmanager.h>
 #include <fortglobal.h>
 #include <fortsettings.h>
@@ -39,6 +42,59 @@ bool connDecisionChanged(const FORT_CONF_META_CONN &conn, const FORT_CONF_META_C
         return true;
 
     return conn.act.zone_id != other.act.zone_id || conn.act.terminated != other.act.terminated;
+}
+
+// The path's file as the Service checks it
+FORT_APP_FILE pathFileAnswer(const QString &appPath)
+{
+    AppInfo appInfo;
+
+    AppInfoUtil::initThread();
+    appInfoManager()->loadAppInfo(appPath, appInfo);
+    AppInfoUtil::doneThread();
+
+    return appFileManager()->fileAnswer(
+            appInfo.fileSnapshot(), confAppManager()->appByPath(appPath));
+}
+
+// The process's file as the Service checks it, the given values applied
+FORT_APP_FILE simConnFile(const FilterSimConn &simConn)
+{
+    FORT_APP_FILE file {};
+
+    // The driver doesn't check the System's file
+    const bool fileRead = (!simConn.fileChanged || !simConn.publisherId)
+            && simConn.conn.process_id != FORT_SYSTEM_PROCESS_ID;
+    if (fileRead) {
+        file = pathFileAnswer(simConn.appPath);
+    }
+
+    file.changed = simConn.fileChanged.value_or(bool(file.changed));
+    file.publisher_id = simConn.publisherId.value_or(file.publisher_id);
+
+    return file;
+}
+
+// The Program by the path, then by the process's file as the driver checks it
+FORT_CONF_APP_FIND_RESULT findSimApp(const char *drvConf, FilterSimConn &simConn)
+{
+    const FORT_CONF_APP_FIND_RESULT app = DriverCommon::confAppPathFind(drvConf, simConn.appPath);
+
+    // The Service checks the files itself
+    if (simConn.conn.is_fort_service || !DriverCommon::confAppFileNeeded(drvConf, app.data))
+        return app;
+
+    simConn.fileChecked = true;
+    simConn.file = simConnFile(simConn);
+
+    const FORT_CONF_APP_FIND_RESULT fileApp =
+            DriverCommon::confAppFileFind(drvConf, simConn.appPath, app, simConn.file);
+
+    if (app.data.flags.found && !fileApp.data.flags.found) {
+        simConn.rejectedAppId = app.data.app_id;
+    }
+
+    return fileApp;
 }
 
 // The DNS Forwarder while it receives the system's queries, whose answers add their addresses to
@@ -165,10 +221,11 @@ void FilterSimulator::simulate(FilterSimConn &simConn) const
     const char *drvConf = m_confBuf.data() + DriverCommon::confIoConfOff();
 
     const DriverCommon::ConnFilterConf cf = connFilterConf();
-    const FORT_CONF_APP_FIND_RESULT app = DriverCommon::confAppFind(drvConf, simConn.appPath);
 
     simConn.conn.country = connCountry(simConn.conn);
     simConn.conn.process_id = FileUtil::isSystemApp(simConn.appPath) ? FORT_SYSTEM_PROCESS_ID : 0;
+
+    const FORT_CONF_APP_FIND_RESULT app = findSimApp(drvConf, simConn);
 
     if (!simConn.hostName.isEmpty()) {
         simulateConnHostName(cf, simConn, app);

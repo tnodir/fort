@@ -167,9 +167,11 @@ QVariantList ConfManagerRpc::simConnToVarList(const FilterSimConn &simConn)
     VariantUtil::vectorToList(simConn.subRuleIds(), subRuleIdsList);
 
     return { int(simConn.result), int(simConn.hostNameResult), simConn.hostDependent,
-        bool(conn.inbound), bool(conn.isIPv6), int(conn.profile_id), bool(conn.is_loopback),
-        bool(conn.is_fort_service), conn.ip_proto, conn.local_port, conn.remote_port,
-        NetUtil::ip6ToArrayView(conn.local_ip.v6).toByteArray(),
+        simConn.fileChecked, VariantUtil::fromOptional(simConn.fileChanged),
+        VariantUtil::fromOptional(simConn.publisherId), bool(simConn.file.changed),
+        simConn.file.publisher_id, simConn.rejectedAppId, bool(conn.inbound), bool(conn.isIPv6),
+        int(conn.profile_id), bool(conn.is_loopback), bool(conn.is_fort_service), conn.ip_proto,
+        conn.local_port, conn.remote_port, NetUtil::ip6ToArrayView(conn.local_ip.v6).toByteArray(),
         NetUtil::ip6ToArrayView(conn.remote_ip.v6).toByteArray(), conn.reason, conn.rule_id,
         subRuleIdsList, bool(conn.act.terminated), conn.act.zone_id, conn.app.data.app_id,
         bool(conn.app.data.flags.found), simConn.appPath, simConn.hostName };
@@ -181,32 +183,38 @@ FilterSimConn ConfManagerRpc::varListToSimConn(const QVariantList &v)
     simConn.result = DriverCommon::ConnFilterResult(v.value(0).toInt());
     simConn.hostNameResult = FilterSimConn::HostNameResult(v.value(1).toInt());
     simConn.hostDependent = v.value(2).toBool();
+    simConn.fileChecked = v.value(3).toBool();
+    simConn.fileChanged = VariantUtil::toOptional<bool>(v.value(4));
+    simConn.publisherId = VariantUtil::toOptional<quint16>(v.value(5));
+    simConn.file.changed = v.value(6).toBool();
+    simConn.file.publisher_id = v.value(7).toUInt();
+    simConn.rejectedAppId = v.value(8).toUInt();
 
     FORT_CONF_META_CONN &conn = simConn.conn;
-    conn.inbound = v.value(3).toBool();
-    conn.isIPv6 = v.value(4).toBool();
-    conn.profile_id = v.value(5).toUInt();
-    conn.is_loopback = v.value(6).toBool();
-    conn.is_fort_service = v.value(7).toBool();
-    conn.ip_proto = v.value(8).toUInt();
-    conn.local_port = v.value(9).toUInt();
-    conn.remote_port = v.value(10).toUInt();
-    conn.local_ip.v6 = NetUtil::arrayViewToIp6(v.value(11).toByteArray());
-    conn.remote_ip.v6 = NetUtil::arrayViewToIp6(v.value(12).toByteArray());
-    conn.reason = v.value(13).toUInt();
-    conn.rule_id = v.value(14).toUInt();
+    conn.inbound = v.value(9).toBool();
+    conn.isIPv6 = v.value(10).toBool();
+    conn.profile_id = v.value(11).toUInt();
+    conn.is_loopback = v.value(12).toBool();
+    conn.is_fort_service = v.value(13).toBool();
+    conn.ip_proto = v.value(14).toUInt();
+    conn.local_port = v.value(15).toUInt();
+    conn.remote_port = v.value(16).toUInt();
+    conn.local_ip.v6 = NetUtil::arrayViewToIp6(v.value(17).toByteArray());
+    conn.remote_ip.v6 = NetUtil::arrayViewToIp6(v.value(18).toByteArray());
+    conn.reason = v.value(19).toUInt();
+    conn.rule_id = v.value(20).toUInt();
 
     RuleSetList subRuleIds;
-    VariantUtil::listToVector(v.value(15).toList(), subRuleIds);
+    VariantUtil::listToVector(v.value(21).toList(), subRuleIds);
     simConn.setSubRuleIds(subRuleIds);
 
-    conn.act.terminated = v.value(16).toBool();
-    conn.act.zone_id = v.value(17).toUInt();
-    conn.app.data.app_id = v.value(18).toUInt();
-    conn.app.data.flags.found = v.value(19).toBool();
+    conn.act.terminated = v.value(22).toBool();
+    conn.act.zone_id = v.value(23).toUInt();
+    conn.app.data.app_id = v.value(24).toUInt();
+    conn.app.data.flags.found = v.value(25).toBool();
 
-    simConn.appPath = v.value(20).toString();
-    simConn.hostName = v.value(21).toString();
+    simConn.appPath = v.value(26).toString();
+    simConn.hostName = v.value(27).toString();
 
     return simConn;
 }

@@ -1,5 +1,6 @@
 #include "controlcommandsimulate.h"
 
+#include <conf/confappmanager.h>
 #include <conf/confmanager.h>
 #include <conf/filtersimconn.h>
 #include <fortglobal.h>
@@ -31,6 +32,8 @@ QVariantMap defaultConnFields()
 {
     // The Filter Simulator window's defaults
     return {
+        { "publisher", QString() },
+        { "fileChanged", QString() },
         { "port", QVariant::fromValue(quint16(443)) },
         { "host", QString() },
         { "proto", QString("tcp") },
@@ -64,6 +67,52 @@ bool fillConnAddresses(ProcessCommandResult &r, FilterSimConn &simConn, const QS
         r.errorMessage = ControlCommandUtil::invalidValueText("localIp", localIpText);
         return false;
     }
+
+    return true;
+}
+
+// The publisher's id by its name, case-insensitive; none - 0
+std::optional<quint16> publisherIdByName(const QString &name)
+{
+    if (name == "none")
+        return 0;
+
+    const auto publishers = confAppManager()->publishers();
+
+    for (const Publisher &publisher : publishers) {
+        if (publisher.name.compare(name, Qt::CaseInsensitive) == 0) {
+            return publisher.publisherId;
+        }
+    }
+
+    return std::nullopt;
+}
+
+// The process's file's check given instead of the path's file's one; empty - the file's
+bool fillConnFile(ProcessCommandResult &r, FilterSimConn &simConn, const QVariantMap &fields)
+{
+    const QString publisherText = fields["publisher"].toString();
+
+    if (!publisherText.isEmpty()) {
+        simConn.publisherId = publisherIdByName(publisherText);
+
+        if (!simConn.publisherId) {
+            r.errorMessage = ControlCommandUtil::invalidValueText("publisher", publisherText);
+            return false;
+        }
+    }
+
+    const QString changedText = fields["fileChanged"].toString();
+    if (changedText.isEmpty())
+        return true;
+
+    QVariant changed;
+    if (!VariantUtil::parseBool(changedText, changed)) {
+        r.errorMessage = ControlCommandUtil::invalidValueText("fileChanged", changedText);
+        return false;
+    }
+
+    simConn.fileChanged = changed.toBool();
 
     return true;
 }
@@ -123,7 +172,8 @@ bool fillSimConn(ProcessCommandResult &r, FilterSimConn &simConn, const QVariant
 
     simConn.appPath = args.value(0).toString().trimmed();
 
-    return fillConnAddresses(r, simConn, args.value(1).toString(), fields)
+    return fillConnFile(r, simConn, fields)
+            && fillConnAddresses(r, simConn, args.value(1).toString(), fields)
             && fillConnFields(r, simConn.conn, fields);
 }
 
@@ -139,6 +189,9 @@ QVariantMap simConnFields(const FilterSimConn &simConn)
         { "result", resultNames().value(simConn.result) },
         { "hostName", hostNameResultNames().value(simConn.hostNameResult) },
         { "hostDependent", simConn.hostDependent },
+        { "fileChecked", simConn.fileChecked },
+        { "publisher", int(simConn.file.publisher_id) },
+        { "fileChanged", bool(simConn.file.changed) },
         { "reason", int(conn.reason) },
         { "terminated", bool(conn.act.terminated) },
         { "rule", int(conn.rule_id) },
@@ -172,9 +225,9 @@ bool ControlCommandSimulate::processCommand(
 {
     if (p.args.size() < 2) {
         r.errorMessage = "Usage: simulate <app-path> <remote-ip> [<key>=<value>...];"
-                         " keys: port, host, proto=tcp|udp|icmp|<number>, dir=out|in, localIp,"
-                         " localPort, loopback=0|1, dnsForwarder=0|1,"
-                         " profile=public|private|domain";
+                         " keys: publisher=<name>|none, fileChanged=0|1, port, host,"
+                         " proto=tcp|udp|icmp|<number>, dir=out|in, localIp, localPort,"
+                         " loopback=0|1, dnsForwarder=0|1, profile=public|private|domain";
         return false;
     }
 
