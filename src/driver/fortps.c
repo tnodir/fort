@@ -6,6 +6,7 @@
 #include "fortcnf_conf.h"
 #include "fortdbg.h"
 #include "fortdev.h"
+#include "fortps_file.h"
 #include "forttrace.h"
 #include "fortutl.h"
 
@@ -33,6 +34,8 @@ typedef struct fort_psnode
     FORT_PS_OPT ps_opt;
 
     PFORT_PSNAME_NODE image_name; /* the image's path, as the WFP's process paths */
+
+    FORT_PSFILE file; /* the image's file, when created with the files' checks */
 } FORT_PSNODE, *PFORT_PSNODE;
 
 typedef struct _SYSTEM_PROCESSES
@@ -96,6 +99,8 @@ typedef struct fort_psinfo_hash
     PFORT_PSNAME_NODE image_name;
     PCUNICODE_STRING commandLine;
     PCUNICODE_STRING serviceName;
+
+    FORT_PSFILE file;
 } FORT_PSINFO_HASH, *PFORT_PSINFO_HASH;
 
 typedef const FORT_PSINFO_HASH *PCFORT_PSINFO_HASH;
@@ -396,6 +401,8 @@ static void fort_pstree_proc_del(PFORT_PSTREE ps_tree, PFORT_PSNODE proc)
     proc->allowed_time = 0;
     proc->process_id = 0;
 
+    RtlZeroMemory(&proc->file, sizeof(FORT_PSFILE));
+
     /* Delete from procs map */
     tommy_hashdyn_remove_existing(&ps_tree->procs_map, (tommy_hashdyn_node *) proc);
 
@@ -601,6 +608,14 @@ inline static void fort_pstree_proc_set_image_name(PFORT_PSNODE proc, PFORT_PSNA
     proc->image_name = image_name;
 }
 
+inline static void fort_pstree_proc_set_file(PFORT_PSNODE proc, PCFORT_PSFILE file)
+{
+    if (file->file_id == 0)
+        return;
+
+    proc->file = *file;
+}
+
 inline static FORT_PS_FLAGS fort_pstree_handle_opened_proc_locked(
         PFORT_PSTREE ps_tree, PFORT_PSINFO_HASH psi)
 {
@@ -615,6 +630,7 @@ inline static FORT_PS_FLAGS fort_pstree_handle_opened_proc_locked(
     }
 
     fort_pstree_proc_set_image_name(proc, psi->image_name);
+    fort_pstree_proc_set_file(proc, &psi->file);
 
     fort_pstree_check_proc_inheritance(ps_tree, psi, proc);
 
@@ -760,6 +776,29 @@ static PFORT_PSNAME_NODE fort_pstree_image_name_get(PFORT_PSTREE ps_tree, PCFORT
     return image_name;
 }
 
+static BOOL fort_pstree_file_checks(void)
+{
+    PFORT_DEVICE_CONF device_conf = &fort_device()->conf;
+
+    PFORT_CONF_REF conf_ref = fort_conf_ref_take(device_conf);
+    if (conf_ref == NULL)
+        return FALSE;
+
+    const BOOL file_checks = conf_ref->conf.file_checks;
+
+    fort_conf_ref_put(device_conf, conf_ref);
+
+    return file_checks;
+}
+
+static void fort_pstree_psi_get_file(PFORT_PSINFO_HASH psi)
+{
+    if (psi->fileObject == NULL || !fort_pstree_file_checks())
+        return;
+
+    fort_psfile_get(psi->fileObject, &psi->file);
+}
+
 static FORT_PS_FLAGS fort_pstree_handle_created_proc(PFORT_PSTREE ps_tree, PFORT_PSINFO_HASH psi)
 {
     const HANDLE processHandle = OpenProcessById(psi->processId);
@@ -782,6 +821,8 @@ static FORT_PS_FLAGS fort_pstree_handle_created_proc(PFORT_PSTREE ps_tree, PFORT
 
     psi->image_name =
             NT_SUCCESS(imageStatus) ? fort_pstree_image_name_get(ps_tree, &pb.path) : NULL;
+
+    fort_pstree_psi_get_file(psi);
 
     /* Must be called in PASSIVE level only! */
     const FORT_PS_FLAGS ps_flags = fort_pstree_handle_opened_proc(ps_tree, psi, &pb, imageStatus);

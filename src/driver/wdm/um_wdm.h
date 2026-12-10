@@ -65,6 +65,8 @@ typedef LONG KDPC, *PKDPC, *PRKDPC;
 #define IRP_MN_SET_POWER      0x02
 #define IRP_MN_QUERY_POWER    0x03
 
+#define IRP_MN_USER_FS_REQUEST 0x00
+
 //
 // Define Device Object (DO) flags
 //
@@ -140,6 +142,14 @@ typedef struct
 
         struct
         {
+            ULONG OutputBufferLength;
+            ULONG POINTER_ALIGNMENT InputBufferLength;
+            ULONG POINTER_ALIGNMENT FsControlCode;
+            PVOID Type3InputBuffer;
+        } FileSystemControl;
+
+        struct
+        {
             union {
                 ULONG SystemContext;
                 SYSTEM_POWER_STATE_CONTEXT SystemPowerStateContext;
@@ -149,6 +159,8 @@ typedef struct
             POWER_ACTION POINTER_ALIGNMENT ShutdownType;
         } Power;
     } Parameters;
+
+    struct _FILE_OBJECT *FileObject;
 } IO_STACK_LOCATION, *PIO_STACK_LOCATION;
 
 typedef struct
@@ -161,8 +173,17 @@ typedef struct
     union {
         PVOID SystemBuffer;
     } AssociatedIrp;
+    KPROCESSOR_MODE RequestorMode;
     BOOLEAN Cancel;
     KIRQL CancelIrql;
+    PVOID UserBuffer;
+    union {
+        struct
+        {
+            struct _KTHREAD *Thread;
+            struct _FILE_OBJECT *OriginalFileObject;
+        } Overlay;
+    } Tail;
 } IRP, *PIRP;
 
 typedef struct _ACCESS_STATE *PACCESS_STATE;
@@ -301,6 +322,7 @@ typedef enum _KEY_VALUE_INFORMATION_CLASS {
 // typedef enum _FILE_INFORMATION_CLASS {
 #define FileBasicInformation    4
 #define FileStandardInformation 5
+#define FileInternalInformation 6
 
 typedef struct _FILE_STANDARD_INFORMATION
 {
@@ -310,6 +332,27 @@ typedef struct _FILE_STANDARD_INFORMATION
     BOOLEAN DeletePending;
     BOOLEAN Directory;
 } FILE_STANDARD_INFORMATION, *PFILE_STANDARD_INFORMATION;
+
+typedef struct _FILE_INTERNAL_INFORMATION
+{
+    LARGE_INTEGER IndexNumber;
+} FILE_INTERNAL_INFORMATION, *PFILE_INTERNAL_INFORMATION;
+
+typedef enum _FSINFOCLASS {
+    FileFsVolumeInformation = 1,
+} FS_INFORMATION_CLASS,
+        *PFS_INFORMATION_CLASS;
+
+typedef struct _FILE_FS_VOLUME_INFORMATION
+{
+    LARGE_INTEGER VolumeCreationTime;
+    ULONG VolumeSerialNumber;
+    ULONG VolumeLabelLength;
+    BOOLEAN SupportsObjects;
+    WCHAR VolumeLabel[1];
+} FILE_FS_VOLUME_INFORMATION, *PFILE_FS_VOLUME_INFORMATION;
+
+#define MAXIMUM_VOLUME_LABEL_LENGTH (32 * sizeof(WCHAR))
 
 typedef struct _VPB *PVPB;
 
@@ -393,6 +436,7 @@ typedef ULONG64 POOL_FLAGS;
 FORT_API PVOID ExAllocatePool2(POOL_FLAGS flags, SIZE_T size, ULONG tag);
 
 FORT_API PIO_STACK_LOCATION IoGetCurrentIrpStackLocation(PIRP irp);
+FORT_API PIO_STACK_LOCATION IoGetNextIrpStackLocation(PIRP irp);
 FORT_API void IoMarkIrpPending(PIRP irp);
 FORT_API PDRIVER_CANCEL IoSetCancelRoutine(PIRP irp, PDRIVER_CANCEL routine);
 
@@ -474,6 +518,16 @@ FORT_API NTSTATUS KeWaitForSingleObject(PVOID object, KWAIT_REASON waitReason,
 FORT_API NTSTATUS KeWaitForMultipleObjects(ULONG count, PVOID objects[], WAIT_TYPE waitType,
         KWAIT_REASON waitReason, KPROCESSOR_MODE waitMode, BOOLEAN alertable,
         PLARGE_INTEGER timeout, PKWAIT_BLOCK waitBlockArray);
+
+typedef NTSTATUS IO_COMPLETION_ROUTINE(PDEVICE_OBJECT device, PIRP irp, PVOID context);
+typedef IO_COMPLETION_ROUTINE *PIO_COMPLETION_ROUTINE;
+
+FORT_API PDEVICE_OBJECT IoGetRelatedDeviceObject(PFILE_OBJECT fileObject);
+FORT_API PIRP IoAllocateIrp(CCHAR stackSize, BOOLEAN chargeQuota);
+FORT_API void IoFreeIrp(PIRP irp);
+FORT_API void IoSetCompletionRoutine(PIRP irp, PIO_COMPLETION_ROUTINE completionRoutine,
+        PVOID context, BOOLEAN invokeOnSuccess, BOOLEAN invokeOnError, BOOLEAN invokeOnCancel);
+FORT_API NTSTATUS IoCallDriver(PDEVICE_OBJECT device, PIRP irp);
 
 FORT_API PIO_WORKITEM IoAllocateWorkItem(PDEVICE_OBJECT device);
 FORT_API void IoFreeWorkItem(PIO_WORKITEM workItem);

@@ -28,6 +28,7 @@ SOURCES += \
     fortpkt_shaper.c \
     fortpool.c \
     fortps.c \
+    fortps_file.c \
     fortpsname.c \
     fortscb.c \
     fortstat.c \
@@ -80,6 +81,7 @@ HEADERS += \
     fortpkt_shaper.h \
     fortpool.h \
     fortps.h \
+    fortps_file.h \
     fortpsname.h \
     fortscb.h \
     fortstat.h \

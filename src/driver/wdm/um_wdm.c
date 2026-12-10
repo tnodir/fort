@@ -72,6 +72,12 @@ PIO_STACK_LOCATION IoGetCurrentIrpStackLocation(PIRP irp)
     return NULL;
 }
 
+PIO_STACK_LOCATION IoGetNextIrpStackLocation(PIRP irp)
+{
+    UNUSED(irp);
+    return NULL;
+}
+
 void IoMarkIrpPending(PIRP irp)
 {
     UNUSED(irp);
@@ -366,6 +372,42 @@ NTSTATUS KeWaitForMultipleObjects(ULONG count, PVOID objects[], WAIT_TYPE waitTy
     UNUSED(alertable);
     UNUSED(timeout);
     UNUSED(waitBlockArray);
+    return STATUS_SUCCESS;
+}
+
+PDEVICE_OBJECT IoGetRelatedDeviceObject(PFILE_OBJECT fileObject)
+{
+    UNUSED(fileObject);
+    return NULL;
+}
+
+PIRP IoAllocateIrp(CCHAR stackSize, BOOLEAN chargeQuota)
+{
+    UNUSED(stackSize);
+    UNUSED(chargeQuota);
+    return NULL;
+}
+
+void IoFreeIrp(PIRP irp)
+{
+    UNUSED(irp);
+}
+
+void IoSetCompletionRoutine(PIRP irp, PIO_COMPLETION_ROUTINE completionRoutine, PVOID context,
+        BOOLEAN invokeOnSuccess, BOOLEAN invokeOnError, BOOLEAN invokeOnCancel)
+{
+    UNUSED(irp);
+    UNUSED(completionRoutine);
+    UNUSED(context);
+    UNUSED(invokeOnSuccess);
+    UNUSED(invokeOnError);
+    UNUSED(invokeOnCancel);
+}
+
+NTSTATUS IoCallDriver(PDEVICE_OBJECT device, PIRP irp)
+{
+    UNUSED(device);
+    UNUSED(irp);
     return STATUS_SUCCESS;
 }
 
