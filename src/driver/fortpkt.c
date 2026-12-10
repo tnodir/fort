@@ -19,27 +19,42 @@ inline static HANDLE fort_packet_injection_id(BOOL isIPv6, BOOL inbound)
                        : pending->injection_transport4_out_id);
 }
 
-inline static FWPS_PACKET_INJECTION_STATE fort_packet_injection_state(PCFORT_CALLOUT_ARG ca)
+/* The injection context of the FORT_PACKET_FILE_CHECKED packet: its new flow isn't known */
+#define FORT_PACKET_CONTEXT_FILE_CHECKED ((HANDLE) (ULONG_PTR) FORT_PACKET_FILE_CHECKED)
+
+inline static FWPS_PACKET_INJECTION_STATE fort_packet_injection_state(
+        PCFORT_CALLOUT_ARG ca, HANDLE *context)
 {
     if (ca->netBufList == NULL)
         return FWPS_PACKET_NOT_INJECTED;
 
     const HANDLE injection_id = fort_packet_injection_id(ca->isIPv6, ca->inbound);
 
-    return FwpsQueryPacketInjectionState0(injection_id, ca->netBufList, NULL);
+    return FwpsQueryPacketInjectionState0(injection_id, ca->netBufList, context);
 }
 
-FORT_API BOOL fort_packet_injected_by_self(PCFORT_CALLOUT_ARG ca)
+inline static BOOL fort_packet_injection_state_self(FWPS_PACKET_INJECTION_STATE state)
 {
-    const FWPS_PACKET_INJECTION_STATE state = fort_packet_injection_state(ca);
-
     return (state == FWPS_PACKET_INJECTED_BY_SELF
             || state == FWPS_PACKET_PREVIOUSLY_INJECTED_BY_SELF);
 }
 
+FORT_API BOOL fort_packet_injected_by_self(PCFORT_CALLOUT_ARG ca)
+{
+    return fort_packet_injection_state_self(fort_packet_injection_state(ca, /*context=*/NULL));
+}
+
+FORT_API BOOL fort_packet_injected_file_checked(PCFORT_CALLOUT_ARG ca)
+{
+    HANDLE context = NULL;
+    const FWPS_PACKET_INJECTION_STATE state = fort_packet_injection_state(ca, &context);
+
+    return fort_packet_injection_state_self(state) && context == FORT_PACKET_CONTEXT_FILE_CHECKED;
+}
+
 FORT_API BOOL fort_packet_injected_by_other(PCFORT_CALLOUT_ARG ca)
 {
-    const FWPS_PACKET_INJECTION_STATE state = fort_packet_injection_state(ca);
+    const FWPS_PACKET_INJECTION_STATE state = fort_packet_injection_state(ca, /*context=*/NULL);
 
     return state == FWPS_PACKET_INJECTED_BY_OTHER;
 }
@@ -124,7 +139,10 @@ static NTSTATUS fort_packet_inject_in(
 {
     PCFORT_PACKET_IN pkt_in = &pkt->in;
 
-    return FwpsInjectTransportReceiveAsync0(injection_id, NULL, NULL, 0, addressFamily,
+    const HANDLE context =
+            (pkt->flags & FORT_PACKET_FILE_CHECKED) != 0 ? FORT_PACKET_CONTEXT_FILE_CHECKED : NULL;
+
+    return FwpsInjectTransportReceiveAsync0(injection_id, context, NULL, 0, addressFamily,
             pkt->compartmentId, pkt_in->interfaceIndex, pkt_in->subInterfaceIndex, pkt->netBufList,
             (FWPS_INJECT_COMPLETE0) &fort_packet_inject_complete, pkt);
 }
