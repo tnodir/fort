@@ -449,6 +449,12 @@ FORT_API BOOL fort_conf_conn_app_allowed(
         fort_conf_conn_relay_decided(conn);
     }
 
+    /* The asked one is pended at once, else it waits for the process's file check: the file may
+     * change its Program */
+    if (conn->file_unknown) {
+        conn->act.blocked = TRUE;
+    }
+
     /* The blocked or asked one keeps its reason */
     if (conn->act.blocked) {
         fort_conf_conn_ask_proxy_checked(filter, conn, app_data);

@@ -76,6 +76,9 @@ FORT_API NTSTATUS fort_buffer_system_time_write_locked(
 FORT_API NTSTATUS fort_buffer_proc_start_write(PFORT_BUFFER buf, PFORT_IRP_INFO irp_info,
         PCFORT_LOG_PROC_START_HEADER header, PCFORT_APP_PATH path);
 
+FORT_API NTSTATUS fort_buffer_proc_sign_write(PFORT_BUFFER buf, PFORT_IRP_INFO irp_info,
+        PCFORT_LOG_PROC_SIGN_HEADER header, PCFORT_APP_PATH path);
+
 /* The PROC_KILL or PROC_EXIT */
 FORT_API NTSTATUS fort_buffer_proc_pid_write(
         PFORT_BUFFER buf, PFORT_IRP_INFO irp_info, UINT32 type, UINT32 pid);
