@@ -10,7 +10,9 @@
 #include <appinfo/appinfocache.h>
 #include <common/fortconf_conn.h>
 #include <common/fortcountry.h>
+#include <conf/confappmanager.h>
 #include <conf/confproxymanager.h>
+#include <conf/confpublishermanager.h>
 #include <conf/confrulemanager.h>
 #include <conf/confzonemanager.h>
 #include <fortglobal.h>
@@ -756,12 +758,18 @@ QString ConnListModel::reasonCauseText(const Conn &conn)
     const auto reason = FortConnReason(conn.reason);
     const QString text = reasonText(reason);
 
-    const QString proxyBlocked =
-            proxyBlockedText(reason, conn.ipProto, conn.remotePort, conn.isIPv6);
-    if (proxyBlocked.isEmpty())
+    QString cause = proxyBlockedText(reason, conn.ipProto, conn.remotePort, conn.isIPv6);
+    if (cause.isEmpty()) {
+        // The inherited Program's publisher is expected
+        const bool inherited = !conn.inheritAppPath.isEmpty();
+
+        cause = appFileCauseText(reason, inherited ? conn.inheritAppPath : conn.appPath);
+    }
+
+    if (cause.isEmpty())
         return text;
 
-    return text + '\n' + proxyBlocked;
+    return text + '\n' + cause;
 }
 
 QString ConnListModel::terminatedText()
@@ -834,6 +842,33 @@ QString ConnListModel::proxyBlockedIPv6Text(bool isIPv6)
         return {};
 
     return tr("IPv6 isn't proxied with the \"Proxy IPv6\" option off") + '\n';
+}
+
+QString ConnListModel::appFileCauseText(FortConnReason reason, const QString &appPath)
+{
+    if (reason == FORT_CONN_REASON_APP_FILE_CHANGED) {
+        return tr("Accept the file's change in the Program's window to allow it");
+    }
+
+    if (reason == FORT_CONN_REASON_APP_FILE_UNVERIFIED) {
+        return tr("The process's file can't be verified: it's open for writing, replaced, not"
+                  " readable by the Service, its signature can't be checked or its check timed out")
+                + '\n' + tr("Restart the program to check its file again");
+    }
+
+    if (reason != FORT_CONN_REASON_APP_PUBLISHER_MISMATCH)
+        return {};
+
+    const App app = confAppManager()->appByPath(appPath);
+    if (app.publisherId == 0)
+        return {};
+
+    const QString publisherName = confPublisherManager()->publisherNameById(app.publisherId);
+
+    // The connection's file may be replaced since: its signature isn't known
+    return tr("Expected publisher: %1").arg(publisherName) + '\n'
+            + tr("The file isn't signed, is signed by another publisher or by the same one with"
+                 " another root certificate");
 }
 
 QString ConnListModel::countryIconPath(const Conn &conn)
