@@ -148,7 +148,11 @@ bool confIp6InRange(
         const void *drvConf, const ip6_addr_t ip, bool included = false, int addrGroupIndex = 0);
 
 FORT_CONF_APP_FIND_RESULT confAppFind(const void *drvConf, const FORT_APP_PATH &path);
+
+// The Program by the path only, then checked by the process's file, if it's needed
 FORT_CONF_APP_FIND_RESULT confAppFind(const void *drvConf, const QString &appPath);
+FORT_CONF_APP_FIND_RESULT confAppFileFind(const void *drvConf, const QString &appPath,
+        const FORT_CONF_APP_FIND_RESULT &app, const FORT_APP_FILE &file);
 
 // The connection's process path, matched by the path() filters, while it lives: the conn's
 // real_path points into its normalized text

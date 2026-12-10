@@ -17,8 +17,20 @@ FORT_API FORT_CONF_APP_FIND_RESULT fort_conf_app_entry_find_result(PCFORT_APP_EN
 FORT_API FORT_CONF_APP_FIND_RESULT fort_conf_app_exe_find(
         PCFORT_CONF conf, PVOID context, PCFORT_APP_PATH path);
 
+/* Finds the Program by the path only */
 FORT_API FORT_CONF_APP_FIND_RESULT fort_conf_app_find(PCFORT_CONF conf, PCFORT_APP_PATH path,
         fort_conf_app_exe_find_func *exe_find_func, PVOID exe_context);
+
+/* Is the Program checked by the process's file: by its publisher or its file's snapshot? */
+FORT_API BOOL fort_conf_app_file_checked(const FORT_APP_DATA app_data);
+
+/* Is the process's file needed to finish the Program's search? The inherited name's snapshot isn't
+ * the process's file: its check_file is cleared, only its publisher is checked */
+FORT_API BOOL fort_conf_app_file_needed(PCFORT_CONF conf, PFORT_APP_DATA app_data, BOOL inherited);
+
+/* Checks the found Program's file or finds a publisher's Program by the path's mask */
+FORT_API FORT_CONF_APP_FIND_RESULT fort_conf_app_file_find(PCFORT_CONF conf, PCFORT_APP_PATH path,
+        const FORT_CONF_APP_FIND_RESULT app, const FORT_APP_FILE file);
 
 #ifdef __cplusplus
 } // extern "C"

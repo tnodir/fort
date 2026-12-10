@@ -104,7 +104,7 @@ void simulateConnRedirect(const DriverCommon::ConnFilterConf &cf, FilterSimConn 
 
     if (conn.proxied || DriverCommon::confConnRedirected(cf, &conn, app.data)) {
         conn.proxied = true;
-        conn.proxy_id = app.data.proxy_id;
+        conn.proxy_id = app.data.flags.proxy_id;
     }
 }
 

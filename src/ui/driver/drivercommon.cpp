@@ -634,6 +634,15 @@ FORT_CONF_APP_FIND_RESULT confAppFind(const void *drvConf, const QString &appPat
     return confAppFind(drvConf, confAppPath(normPath));
 }
 
+FORT_CONF_APP_FIND_RESULT confAppFileFind(const void *drvConf, const QString &appPath,
+        const FORT_CONF_APP_FIND_RESULT &app, const FORT_APP_FILE &file)
+{
+    const QString normPath = FileUtil::normalizePath(appPath);
+    const FORT_APP_PATH path = confAppPath(normPath);
+
+    return fort_conf_app_file_find(PCFORT_CONF(drvConf), &path, app, file);
+}
+
 ConnRealPath::ConnRealPath(FORT_CONF_META_CONN &conn, const QString &path) :
     m_conn(conn), m_normPath(FileUtil::normalizePath(path))
 {
@@ -711,7 +720,7 @@ bool confConnRedirected(
         return false;
 
     return fort_conf_conn_proxy_relayed(&filter, conn)
-            && fort_conf_conn_proxy_relay_port(&filter, conn, appData.proxy_id) != 0;
+            && fort_conf_conn_proxy_relay_port(&filter, conn, appData.flags.proxy_id) != 0;
 }
 
 bool proxyZonesNameSkipped(const FORT_CONF_PROXIES &proxies, quint8 proxyId, quint32 nameZonesMask)

@@ -55,6 +55,13 @@ int writeServiceInfo(char *data, const ServiceInfo &serviceInfo)
     return FORT_SERVICE_INFO_NAME_OFF + FORT_CONF_STR_DATA_SIZE(nameLen);
 }
 
+quint32 appEntrySize(const QString &appPath, const AppEntryData &entryData)
+{
+    const quint16 appPathLen = quint16(appPath.size() * sizeof(wchar_t));
+
+    return FORT_CONF_APP_ENTRY_SIZE(appPathLen, quint32(entryData.ruleData.size()));
+}
+
 FORT_CONF_RULE confRuleFlags(const Rule &rule)
 {
     FORT_CONF_RULE confRule {}; /* zero the reserved bits */
@@ -169,7 +176,8 @@ bool ConfBuffer::writeConf(const FirewallConf &conf, const ConfAppsWalker *confA
     if (!ok)
         return false;
 
-    const quint32 appsSize = opt.wildAppsSize + opt.prefixAppsSize + opt.exeAppsSize;
+    const quint32 appsSize =
+            opt.wildAppsSize + opt.prefixAppsSize + opt.publisherAppsSize + opt.exeAppsSize;
     if (appsSize > FORT_CONF_APPS_LEN_MAX) {
         setErrorMessage(tr("Too many application paths"));
         return false;
@@ -180,6 +188,7 @@ bool ConfBuffer::writeConf(const FirewallConf &conf, const ConfAppsWalker *confA
             + dnsHttp3Range.sizeToWrite() + FORT_CONF_STR_DATA_SIZE(opt.wildAppsSize)
             + FORT_CONF_STR_HEADER_SIZE(opt.prefixAppsMap.size())
             + FORT_CONF_STR_DATA_SIZE(opt.prefixAppsSize)
+            + FORT_CONF_STR_DATA_SIZE(opt.publisherAppsSize)
             + FORT_CONF_STR_DATA_SIZE(opt.exeAppsSize));
 
     buffer().resize(confIoSize);
@@ -438,15 +447,19 @@ bool ConfBuffer::parseAppLine(App &app, const QStringView line, AppParseOptions 
     bool isWild = false;
     bool isPrefix = false;
     const QString appPath = ConfUtil::parseAppPath(line, isWild, isPrefix);
-    if (appPath.isEmpty())
+    const bool isMask = (isWild || isPrefix);
+    const bool isPublisherMask = (isMask && app.publisherId != 0);
+    if (appPath.isEmpty() && !isPublisherMask)
         return true;
 
     app.appPath = appPath;
 
-    if (isWild || isPrefix) {
-        if (app.isProcWild()) {
-            opt.procWild = true;
-        }
+    if (isMask && app.isProcWild()) {
+        opt.procWild = true;
+    }
+
+    if (isPublisherMask) {
+        return addPublisherApp(app, isPrefix, opt);
     }
 
     appdata_map_t &appsMap = opt.appsMap(isWild, isPrefix);
@@ -465,6 +478,41 @@ bool ConfBuffer::addApp(const App &app, bool isNew, appdata_map_t &appsMap, quin
         return true;
     }
 
+    AppEntryData entryData;
+    if (!makeAppEntry(app, appPath, isNew, entryData))
+        return false;
+
+    appsSize += appEntrySize(appPath, entryData);
+    appsMap.insert(appPath, entryData);
+
+    return true;
+}
+
+bool ConfBuffer::addPublisherApp(const App &app, bool isPrefix, AppParseOptions &opt)
+{
+    const PublisherAppKey key = {
+        .publisherId = app.publisherId,
+        .path = FileUtil::normalizePath(app.appPath),
+    };
+
+    if (opt.publisherAppsMap.contains(key))
+        return true;
+
+    AppEntryData entryData;
+    if (!makeAppEntry(app, key.path, /*isNew=*/true, entryData))
+        return false;
+
+    entryData.appData.flags.prefix = isPrefix;
+
+    opt.publisherAppsSize += appEntrySize(key.path, entryData);
+    opt.publisherAppsMap.insert(key, entryData);
+
+    return true;
+}
+
+bool ConfBuffer::makeAppEntry(
+        const App &app, const QString &appPath, bool isNew, AppEntryData &entryData)
+{
     const int appPathSize = appPath.size();
 
     if (appPathSize > FORT_CONF_APP_PATH_MAX) {
@@ -473,16 +521,11 @@ bool ConfBuffer::addApp(const App &app, bool isNew, appdata_map_t &appsMap, quin
         return false;
     }
 
-    QByteArray ruleData;
+    QByteArray &ruleData = entryData.ruleData;
     if (!parseAppRefsRule(app, appPath, ruleData))
         return false;
 
-    const quint16 appPathLen = quint16(appPathSize * sizeof(wchar_t));
-    const quint32 appSize = FORT_CONF_APP_ENTRY_SIZE(appPathLen, quint32(ruleData.size()));
-
-    appsSize += appSize;
-
-    const FORT_APP_DATA appData = {
+    entryData.appData = {
         .flags = {
                 .apply_parent = app.applyParent,
                 .apply_child = app.applyChild,
@@ -501,15 +544,15 @@ bool ConfBuffer::addApp(const App &app, bool isNew, appdata_map_t &appsMap, quin
                 .found = true,
                 .alerted = app.alerted,
                 .has_wildcard_app = app.isWildcard,
+                .check_file = !app.fileSnapshot.isEmpty(),
+                .proxy_id = app.activeProxyId(m_defaultProxyId),
         },
         .zones = app.zones,
         .speed_limits = app.activeSpeedLimits(),
-        .proxy_id = app.activeProxyId(m_defaultProxyId),
+        .publisher_id = app.publisherId,
         .groups = app.groups,
         .app_id = quint32(app.appId),
     };
-
-    appsMap.insert(appPath, { appData, ruleData });
 
     return true;
 }

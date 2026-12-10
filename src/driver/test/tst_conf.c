@@ -104,7 +104,7 @@ static void test_conf_loopback_app_decided(void)
     const FORT_CONF_CONN_FILTER filter = { .conf_flags = conf.flags, .conf = &conf };
 
     FORT_CONF_META_CONN conn = { .is_loopback = TRUE, .ip_proto = IpProto_TCP };
-    FORT_APP_DATA app_data = { .proxy_id = 1 };
+    FORT_APP_DATA app_data = { .flags.proxy_id = 1 };
 
     /* The outbound loopback is checked by its App's proxy */
     assert(!fort_conf_conn_local_allowed(&conn, conf.flags, conf.proxies.relay_ports, TRUE));
@@ -115,7 +115,7 @@ static void test_conf_loopback_app_decided(void)
     assert(conn.loopback_app_decided);
 
     /* ... else allowed */
-    app_data.proxy_id = 2;
+    app_data.flags.proxy_id = 2;
     assert(fort_conf_conn_loopback_unfiltered(&filter, &conn, app_data));
     assert(!conn.loopback_app_decided);
 

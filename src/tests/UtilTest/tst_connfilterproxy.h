@@ -33,7 +33,8 @@ bool ConnFilterProxyTest::connProxySkipped(FORT_CONF_META_CONN &conn, quint8 pro
 quint8 ConnFilterProxyTest::connNetProxyId(FORT_CONF_META_CONN &conn, quint8 proxyId)
 {
     const FORT_CONF_CONN_FILTER filter = confConnFilter();
-    const FORT_APP_DATA appData = { .proxy_id = proxyId };
+    FORT_APP_DATA appData = {};
+    appData.flags.proxy_id = proxyId;
 
     return fort_conf_conn_net_proxy_id(&filter, &conn, appData);
 }
@@ -41,7 +42,7 @@ quint8 ConnFilterProxyTest::connNetProxyId(FORT_CONF_META_CONN &conn, quint8 pro
 FORT_CONF_APP_FIND_RESULT ConnFilterProxyTest::proxyAppFind(const QString &appPath, quint8 proxyId)
 {
     FORT_CONF_APP_FIND_RESULT app = confAppFind(appPath);
-    app.data.proxy_id = proxyId;
+    app.data.flags.proxy_id = proxyId;
 
     return app;
 }
