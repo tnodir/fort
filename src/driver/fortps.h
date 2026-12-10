@@ -46,6 +46,31 @@ typedef struct fort_ps_opt
 
 typedef const FORT_PS_OPT *PCFORT_PS_OPT;
 
+/* Synchronize with tommy_hashdyn_node! */
+typedef struct fort_psnode
+{
+    struct fort_psnode *next;
+    struct fort_psnode *prev;
+
+    PFORT_PSNAME_NODE ps_name; /* tommy_hashdyn_node::data */
+
+    tommy_key_t pid_hash; /* tommy_hashdyn_node::index */
+
+    INT64 create_time; /* 0, when unknown */
+
+    INT64 allowed_time; /* allowed by the user till the interrupt time, instead of Ask to Connect */
+
+    UINT32 process_id;
+
+    FORT_PS_OPT ps_opt;
+
+    PFORT_PSNAME_NODE image_name; /* the image's path, as the WFP's process paths */
+
+    FORT_PSFILE file; /* the image's file, when created with the files' checks */
+} FORT_PSNODE, *PFORT_PSNODE;
+
+typedef const FORT_PSNODE *PCFORT_PSNODE;
+
 #if defined(__cplusplus)
 extern "C" {
 #endif

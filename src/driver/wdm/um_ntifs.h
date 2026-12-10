@@ -50,6 +50,16 @@ FORT_API NTSTATUS ObOpenObjectByPointer(PVOID object, ULONG handleAttributes,
 FORT_API NTSTATUS IoQueryFileDosDeviceName(
         PFILE_OBJECT fileObject, POBJECT_NAME_INFORMATION *objectNameInformation);
 
+FORT_API NTSTATUS IoQueryFileInformation(PFILE_OBJECT fileObject,
+        FILE_INFORMATION_CLASS fileInformationClass, ULONG length, PVOID fileInformation,
+        PULONG returnedLength);
+
+FORT_API NTSTATUS IoQueryVolumeInformation(PFILE_OBJECT fileObject,
+        FS_INFORMATION_CLASS fsInformationClass, ULONG length, PVOID fsInformation,
+        PULONG returnedLength);
+
+FORT_API ULONG MmDoesFileHaveUserWritableReferences(PSECTION_OBJECT_POINTERS sectionPointer);
+
 FORT_API ULONG IoGetRequestorProcessId(PIRP irp);
 
 FORT_API void KeStackAttachProcess(PRKPROCESS process, PRKAPC_STATE apcState);
