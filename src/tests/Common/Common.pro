@@ -9,6 +9,9 @@ TARGET = CommonLib
 CONFIG += staticlib
 TEMPLATE = lib
 
+HEADERS += \
+    inifilesettings.h
+
 # Mocks
 include(mocks/Mocks.pri)
 

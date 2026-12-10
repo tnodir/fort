@@ -8,6 +8,7 @@
 #include <numeric>
 
 #include <googletest.h>
+#include <inifilesettings.h>
 
 #include <common/fortconf_valid.h>
 
@@ -1491,16 +1492,6 @@ TEST_F(ConfUtilTest, takeUneditedFlags)
 
     ASSERT_EQ(optConf.filterMode(), FirewallConf::ModeAutoLearn);
     ASSERT_TRUE(optConf.stealthMode());
-}
-
-namespace {
-
-class IniFileSettings : public FortSettings
-{
-public:
-    explicit IniFileSettings(const QString &filePath) { setupIni(filePath); }
-};
-
 }
 
 TEST_F(ConfUtilTest, autoLearnSeconds)
