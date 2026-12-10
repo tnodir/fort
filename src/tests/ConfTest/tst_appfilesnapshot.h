@@ -3,6 +3,7 @@
 #include <googletest.h>
 
 #include <conf/app.h>
+#include <conf/appfilepurge.h>
 
 // The file's change against the snapshot by the mode of asking again
 TEST(AppFileSnapshotTest, isChanged)
@@ -115,4 +116,56 @@ TEST(AppFileSnapshotTest, isUpdate)
     // Without a hash
     file.hash.clear();
     ASSERT_TRUE(file.isChanged(snapshot, IniOptions::FileChangeAskPublisher));
+}
+
+// The deleted files' rows to purge, by the last changed ones first
+TEST(AppFilePurgeTest, obsoleteRows)
+{
+    const auto fileRow = [](const QString &path, const QString &version, bool missing,
+                                 const QString &signer = "CN=Test") {
+        return AppFileRow {
+            .missing = missing,
+            .appId = 1,
+            .path = path,
+            .snapshot = { .version = version, .signer = signer, .hash = "a" },
+        };
+    };
+
+    const auto obsoletePaths = [](const QVector<AppFileRow> &rows, int maxKeptCount) {
+        QStringList paths;
+        for (const AppFileRow &row : AppFilePurge::obsoleteRows(rows, maxKeptCount)) {
+            paths.append(row.path);
+        }
+        return paths;
+    };
+
+    // The highest version is kept, not the last one
+    ASSERT_EQ(obsoletePaths(
+                      { fileRow("c:\\1\\a.exe", "1.9", true), fileRow("c:\\2\\a.exe", "1.10", true),
+                              fileRow("c:\\3\\a.exe", "1.2", false) },
+                      10),
+            QStringList({ "c:\\1\\a.exe" }));
+
+    // An existing file of the same version replaces the deleted one
+    ASSERT_EQ(obsoletePaths({ fileRow("c:\\1\\a.exe", "1.0", true),
+                                    fileRow("c:\\2\\a.exe", "1.0", false) },
+                      10),
+            QStringList({ "c:\\1\\a.exe" }));
+
+    // Another publisher's, name's and Program's files
+    AppFileRow otherAppRow = fileRow("c:\\4\\a.exe", "4.0", true);
+    otherAppRow.appId = 2;
+
+    const QVector<AppFileRow> rows = { fileRow("c:\\1\\a.exe", "1.0", true),
+        fileRow("c:\\2\\a.exe", "2.0", true, "CN=Other"), fileRow("c:\\3\\b.exe", "3.0", true),
+        otherAppRow };
+
+    ASSERT_TRUE(obsoletePaths(rows, 10).isEmpty());
+
+    // The kept rows' limit
+    ASSERT_EQ(obsoletePaths(rows, 2), QStringList({ "c:\\3\\b.exe", "c:\\4\\a.exe" }));
+
+    // Unsigned
+    ASSERT_EQ(obsoletePaths({ fileRow("c:\\1\\a.exe", "1.0", true, QString()) }, 10),
+            QStringList({ "c:\\1\\a.exe" }));
 }

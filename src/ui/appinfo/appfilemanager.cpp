@@ -34,6 +34,9 @@ inline constexpr int FILE_CHECK_TIMEOUT_MSECS = 60000;
 // The connections wait for the answers not taken by the driver
 inline constexpr int SEND_RETRY_TIMEOUT_MSECS = 1000;
 
+// The masks' files' snapshots are purged after new ones are taken
+inline constexpr int PURGE_FILES_TIMEOUT_MSECS = 10 * 60 * 1000; // 10 minutes
+
 // The file can't be identified: its Program doesn't match it, if the Program checks it
 inline constexpr FORT_APP_FILE unverifiedFile = { .unverified = 1 };
 
@@ -94,7 +97,8 @@ AppFileManager::AppFileManager(QObject *parent) :
     QObject(parent),
     m_checkTimeoutMsecs(FILE_CHECK_TIMEOUT_MSECS),
     m_sendTimer(/*interval=*/0),
-    m_sendRetryTimer(SEND_RETRY_TIMEOUT_MSECS)
+    m_sendRetryTimer(SEND_RETRY_TIMEOUT_MSECS),
+    m_purgeTimer(PURGE_FILES_TIMEOUT_MSECS)
 {
     m_clock.start();
 
@@ -103,6 +107,7 @@ AppFileManager::AppFileManager(QObject *parent) :
     connect(&m_recheckTimer, &QTimer::timeout, this, &AppFileManager::recheckProcs);
     connect(&m_sendTimer, &QTimer::timeout, this, &AppFileManager::sendAnswers);
     connect(&m_sendRetryTimer, &QTimer::timeout, this, &AppFileManager::sendAnswers);
+    connect(&m_purgeTimer, &QTimer::timeout, this, [] { confAppManager()->purgeAppFiles(); });
     connect(&m_timeoutTimer, &QTimer::timeout, this, &AppFileManager::checkTimeouts);
 }
 
@@ -116,15 +121,31 @@ App AppFileManager::checkedApp(quint32 appId, const QString &path, bool inherite
 // The answer to the driver for the path's file and the Program the driver found for it.
 // Without a snapshot the file is taken as the first one.
 FORT_APP_FILE AppFileManager::fileAnswer(
-        const AppFileSnapshot &file, const QString & /*path*/, const App &app) const
+        const AppFileSnapshot &file, const QString &path, const App &app) const
 {
-    const bool changed = app.hasSnapshotCheck(m_fileChangeAskMode) && !app.fileSnapshot.isEmpty()
-            && file.isChanged(app.fileSnapshot, m_fileChangeAskMode);
+    const bool changed = isFileChanged(file, path, app);
 
     if (isFileSignerMissed(file, app, changed))
         return unverifiedFile;
 
     return { .changed = changed, .publisher_id = filePublisherId(file) };
+}
+
+// A mask's new file isn't taken as the first one, when the Program knows its higher version by
+// another path
+bool AppFileManager::isFileChanged(
+        const AppFileSnapshot &file, const QString &path, const App &app) const
+{
+    if (!app.hasSnapshotCheck(m_fileChangeAskMode))
+        return false;
+
+    if (app.fileSnapshot.isEmpty()) {
+        return app.isWildcard
+                && confAppManager()->hasNewerAppFile(
+                        app.appId, FileUtil::normalizePath(path), file);
+    }
+
+    return file.isChanged(app.fileSnapshot, m_fileChangeAskMode);
 }
 
 // The answer for the path's file which can't be read. A mask without a publisher takes it as the
@@ -180,9 +201,12 @@ void AppFileManager::setUp()
     connect(appInfoManager, &AppInfoManager::lookupInfoUrgentFinished, this,
             &AppFileManager::handleFinishedInfoLookup);
 
-    connect(confAppManager, &ConfAppManager::appsChanged, this, &AppFileManager::handleConfChanged);
+    connect(confAppManager, &ConfAppManager::appsChanged, this,
+            &AppFileManager::resetCheckFileAppPaths);
     connect(confAppManager, &ConfAppManager::appsDriverUpdated, this,
             &AppFileManager::handleAppsUpdated);
+    connect(confAppManager, &ConfAppManager::appDeleted, this,
+            [&](qint64 appId) { handleAppsUpdated({ appId }); });
     connect(confPublisherManager, &ConfPublisherManager::publishersChanged, this,
             &AppFileManager::handleConfChanged);
     connect(confManager, &ConfManager::imported, this, &AppFileManager::handleConfChanged);
@@ -208,7 +232,7 @@ void AppFileManager::logProcStart(const LogEntryProcStart &entry)
 
     const QString path = entry.path();
 
-    // Check the file before its first connection
+    // Check the file before its first connection, or take its first snapshot
     if (appPaths.contains(FileUtil::normalizePath(path))) {
         lookupFile(path);
     }
@@ -249,7 +273,9 @@ void AppFileManager::logProcExit(const LogEntryProcExit &entry)
 
 void AppFileManager::handleFinishedInfoLookup(const QString &appPath, const AppInfo &appInfo)
 {
-    m_lookupPaths.remove(appPath);
+    if (m_lookupPaths.remove(appPath)) {
+        takeAppPathFirstSnapshot(appPath, appInfo);
+    }
 
     const auto pids = m_pathPids.values(appPath);
 
@@ -268,14 +294,23 @@ void AppFileManager::handleAppsUpdated(const QVector<qint64> &appIdList)
         m_updatedAppIds.insert(appId);
     }
 
-    handleConfChanged();
+    resetCheckFileAppPaths();
+
+    m_recheckTimer.startTrigger();
 }
 
 void AppFileManager::handleConfChanged()
 {
-    m_checkFileAppPathsLoaded = false;
+    m_recheckAll = true;
+
+    resetCheckFileAppPaths();
 
     m_recheckTimer.startTrigger();
+}
+
+void AppFileManager::resetCheckFileAppPaths()
+{
+    m_checkFileAppPathsLoaded = false;
 }
 
 void AppFileManager::setupByConfIni()
@@ -285,12 +320,11 @@ void AppFileManager::setupByConfIni()
         return;
 
     m_fileChangeAskMode = askMode;
-    m_checkFileAppPathsLoaded = false;
 
     // The Programs' snapshot checks are off by the "Never" mode
     confAppManager()->updateDriverConf();
 
-    m_recheckTimer.startTrigger();
+    handleConfChanged();
 }
 
 void AppFileManager::checkTimeouts()
@@ -320,7 +354,10 @@ void AppFileManager::checkTimeouts()
 
 void AppFileManager::recheckProcs()
 {
+    const bool recheckAll = std::exchange(m_recheckAll, false);
     const QSet<qint64> updatedAppIds = std::exchange(m_updatedAppIds, {});
+
+    takeAcceptedFiles(updatedAppIds);
 
     QHash<quint32, App> apps; // by the processes' Programs
 
@@ -329,18 +366,16 @@ void AppFileManager::recheckProcs()
         if (proc.state != AppFileProc::StateChecked)
             continue;
 
+        const bool appUpdated = updatedAppIds.contains(proc.appId);
+        if (!recheckAll && !appUpdated)
+            continue;
+
         auto appIt = apps.find(proc.appId);
         if (appIt == apps.end()) {
             appIt = apps.insert(proc.appId, foundApp(proc.appId));
         }
 
-        App app = procCheckedApp(pathApp(appIt.value(), proc.path), proc.inherited);
-
-        if (updatedAppIds.contains(proc.appId) && isAlertedAgain(proc, app)) {
-            proc.alerted = false;
-        }
-
-        checkProc(it.key(), proc, app);
+        recheckProc(it.key(), proc, appIt.value(), appUpdated);
     }
 }
 
@@ -380,6 +415,18 @@ void AppFileManager::sendAnswers()
     m_sendPids.clear();
 }
 
+void AppFileManager::recheckProc(
+        quint32 pid, AppFileProc &proc, const App &foundApp, bool appUpdated)
+{
+    App app = procCheckedApp(pathApp(foundApp, proc.path), proc.inherited);
+
+    if (appUpdated && isAlertedAgain(proc, app)) {
+        proc.alerted = false;
+    }
+
+    checkProc(pid, proc, app);
+}
+
 void AppFileManager::removeProc(quint32 pid)
 {
     const auto it = m_procs.constFind(pid);
@@ -400,6 +447,105 @@ void AppFileManager::lookupFile(const QString &path)
     m_lookupPaths.insert(path);
 
     appInfoManager()->lookupAppInfoUrgent(path);
+}
+
+// The file of an exact Program without a snapshot, as its process starts
+void AppFileManager::takeAppPathFirstSnapshot(const QString &appPath, const AppInfo &appInfo)
+{
+    const QString path = FileUtil::normalizePath(appPath);
+    if (checkFileAppPaths().value(path, /*hasSnapshot=*/true))
+        return;
+
+    App app = confAppManager()->appByPath(path);
+    if (!app.isValid())
+        return;
+
+    takeFirstSnapshot(app, path, appInfo.fileSnapshot());
+}
+
+// Trust on first use: the checked file of a Program without its snapshot
+void AppFileManager::takeFirstSnapshot(App &app, const QString &path, const AppFileSnapshot &file)
+{
+    if (!file.isVerified())
+        return; // The next check takes it
+
+    saveSnapshot(app, path, file);
+}
+
+// The process's checked file as its Program's snapshot: a mask's new file, the same publisher's
+// update or the signer of the same file found later; not on a recheck: a running process may be of
+// the former file
+void AppFileManager::takeProcSnapshot(App &app, const AppFileProc &proc)
+{
+    if (!app.hasSnapshotCheck(m_fileChangeAskMode))
+        return;
+
+    if (app.fileSnapshot.isEmpty()) {
+        takeFirstSnapshot(app, proc.path, proc.file);
+    } else if (proc.file.isUpdate(app.fileSnapshot)) {
+        saveSnapshot(app, proc.path, app.fileSnapshot.updatedBy(proc.file));
+    } else if (proc.file.isSignedLater(app.fileSnapshot)) {
+        saveSnapshot(app, proc.path, app.fileSnapshot.signedBy(proc.file));
+    }
+}
+
+// The user accepted all the mask's files' changes: the running processes' files are taken together,
+// else the one taken first may be of a higher version than the other ones
+void AppFileManager::takeAcceptedFiles(const QSet<qint64> &appIds)
+{
+    QVector<AppFileProc> procs;
+
+    for (const AppFileProc &proc : std::as_const(m_procs)) {
+        if (appIds.contains(proc.appId) && isProcFileAccepted(proc)) {
+            procs.append(proc);
+        }
+    }
+
+    for (const AppFileProc &proc : std::as_const(procs)) {
+        App app = procApp(proc);
+        writeSnapshot(app, proc.path, proc.file);
+    }
+}
+
+// The alerted process's file has nothing to be compared with now
+bool AppFileManager::isProcFileAccepted(const AppFileProc &proc) const
+{
+    if (!proc.alerted || !proc.file.isVerified())
+        return false;
+
+    const App app = procApp(proc);
+    if (!app.isWildcard || !app.fileSnapshot.isEmpty())
+        return false;
+
+    if (!app.hasSnapshotCheck(m_fileChangeAskMode) || isFileChanged(proc.file, proc.path, app))
+        return false;
+
+    // Not of the path's former file
+    AppInfo appInfo;
+    return appInfoManager()->loadFreshInfoFromDb(proc.path, appInfo)
+            && appInfo.fileHash == proc.file.hash;
+}
+
+void AppFileManager::saveSnapshot(App &app, const QString &path, const AppFileSnapshot &snapshot)
+{
+    // Another publisher's file or a mask's older one
+    if (isAppMismatched(app, fileAnswer(snapshot, path, app)))
+        return;
+
+    writeSnapshot(app, path, snapshot);
+}
+
+void AppFileManager::writeSnapshot(App &app, const QString &path, const AppFileSnapshot &snapshot)
+{
+    app.fileSnapshot = snapshot;
+
+    if (!confAppManager()->updateAppFileSnapshot(app, FileUtil::normalizePath(path))) {
+        qCWarning(LC) << "Snapshot update error:" << path;
+    }
+
+    if (app.isWildcard) {
+        m_purgeTimer.startTrigger();
+    }
 }
 
 void AppFileManager::startWaiting(AppFileProc &proc)
@@ -441,6 +587,8 @@ void AppFileManager::takeProcFile(quint32 pid, AppFileProc &proc, const AppInfo 
 
     App app = procApp(proc);
 
+    takeProcSnapshot(app, proc);
+
     checkProc(pid, proc, app);
 }
 
@@ -458,12 +606,31 @@ void AppFileManager::skipLaterSnapshot(App &app, AppFileProc &proc)
     }
 }
 
+// The still running process of a file replaced by the same publisher's update later. A new process
+// of the replaced file is a downgrade.
+bool AppFileManager::isProcFileUpdated(const AppFileProc &proc, const App &app)
+{
+    if (!proc.confirmed)
+        return false;
+
+    // Without the path's snapshot a higher version is of another path
+    return app.fileSnapshot.isEmpty() || app.fileSnapshot.isUpdate(proc.file);
+}
+
 void AppFileManager::checkProc(quint32 pid, AppFileProc &proc, App &app)
 {
     skipLaterSnapshot(app, proc);
 
-    const FORT_APP_FILE answer =
+    FORT_APP_FILE answer =
             proc.unread ? unreadFileAnswer(app) : fileAnswer(proc.file, proc.path, app);
+
+    if (isProcFileUpdated(proc, app)) {
+        answer.changed = false;
+    }
+
+    if (!answer.changed && !answer.unverified) {
+        proc.confirmed = true;
+    }
 
     alertProcApp(proc, app, answer);
 

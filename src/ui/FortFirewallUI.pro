@@ -26,6 +26,7 @@ SOURCES += \
     conf/addressgroup.cpp \
     conf/app.cpp \
     conf/bind.cpp \
+    conf/appfilepurge.cpp \
     conf/confappbackup.cpp \
     conf/confappmanager.cpp \
     conf/confappsql.cpp \
@@ -548,6 +549,7 @@ HEADERS += \
     conf/addressgroup.h \
     conf/app.h \
     conf/bind.h \
+    conf/appfilepurge.h \
     conf/confappbackup.h \
     conf/confappmanager.h \
     conf/confappsql.h \

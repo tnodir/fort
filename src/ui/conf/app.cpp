@@ -74,6 +74,14 @@ bool AppFileSnapshot::isDowngrade(const AppFileSnapshot &snapshot) const
     return compareVersions(version, snapshot.version) < 0;
 }
 
+bool AppFileSnapshot::isSignedLater(const AppFileSnapshot &snapshot) const
+{
+    if (hash.isEmpty() || hash != snapshot.hash)
+        return false;
+
+    return !signer.isEmpty() && snapshot.signer.isEmpty();
+}
+
 bool AppFileSnapshot::isSamePublisher(const AppFileSnapshot &snapshot) const
 {
     return signer == snapshot.signer && signerRoot == snapshot.signerRoot;
@@ -85,6 +93,17 @@ AppFileSnapshot AppFileSnapshot::updatedBy(const AppFileSnapshot &file) const
     snapshot.acceptTime = acceptTime;
     snapshot.updateTime = DateUtil::now();
     snapshot.prevVersion = version;
+
+    return snapshot;
+}
+
+AppFileSnapshot AppFileSnapshot::signedBy(const AppFileSnapshot &file) const
+{
+    AppFileSnapshot snapshot = *this;
+    snapshot.signStatus = file.signStatus;
+    snapshot.signer = file.signer;
+    snapshot.signerRoot = file.signerRoot;
+    snapshot.subject = file.subject;
 
     return snapshot;
 }
