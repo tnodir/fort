@@ -151,6 +151,11 @@ static NTSTATUS fort_conf_ref_exe_replace_entry(PFORT_CONF_REF conf_ref, PFORT_C
 static NTSTATUS fort_conf_ref_exe_add_path_locked(PFORT_CONF_REF conf_ref,
         PCFORT_APP_ENTRY app_entry, PCFORT_APP_PATH path, tommy_key_t path_hash)
 {
+    /* The new processes take their files' identity */
+    if (fort_conf_app_file_checked(app_entry->app_data)) {
+        conf_ref->conf.file_checks = TRUE;
+    }
+
     PFORT_CONF_EXE_NODE node = fort_conf_ref_exe_find_node(conf_ref, path, path_hash);
 
     if (node == NULL) {
