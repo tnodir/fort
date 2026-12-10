@@ -1,6 +1,8 @@
 #include "controlcommandsimulate.h"
 
+#include <conf/confappmanager.h>
 #include <conf/confmanager.h>
+#include <conf/confpublishermanager.h>
 #include <conf/filtersimconn.h>
 #include <fortglobal.h>
 #include <util/bitutil.h>
@@ -33,6 +35,9 @@ QVariantMap defaultConnFields()
     // The Filter Simulator window's defaults
     return {
         { "inherit", QString() },
+        { "publisher", QString() },
+        { "fileChanged", QString() },
+        { "fileUnverified", QString() },
         { "port", QVariant::fromValue(quint16(443)) },
         { "host", QString() },
         { "proto", QString("tcp") },
@@ -68,6 +73,60 @@ bool fillConnAddresses(ProcessCommandResult &r, FilterSimConn &simConn, const QS
     }
 
     return true;
+}
+
+// The publisher's id by its name, case-insensitive; none - 0
+std::optional<quint16> publisherIdByName(const QString &name)
+{
+    if (name == "none")
+        return 0;
+
+    const auto publishers = confPublisherManager()->publishers();
+
+    for (const Publisher &publisher : publishers) {
+        if (publisher.name.compare(name, Qt::CaseInsensitive) == 0) {
+            return publisher.publisherId;
+        }
+    }
+
+    return std::nullopt;
+}
+
+// The boolean field; empty - nullopt
+bool fillOptionalBool(ProcessCommandResult &r, const QVariantMap &fields, const QString &key,
+        std::optional<bool> &value)
+{
+    const QString text = fields[key].toString();
+    if (text.isEmpty())
+        return true;
+
+    QVariant v;
+    if (!VariantUtil::parseBool(text, v)) {
+        r.errorMessage = ControlCommandUtil::invalidValueText(key, text);
+        return false;
+    }
+
+    value = v.toBool();
+
+    return true;
+}
+
+// The process's file's check given instead of the path's file's one; empty - the file's
+bool fillConnFile(ProcessCommandResult &r, FilterSimConn &simConn, const QVariantMap &fields)
+{
+    const QString publisherText = fields["publisher"].toString();
+
+    if (!publisherText.isEmpty()) {
+        simConn.publisherId = publisherIdByName(publisherText);
+
+        if (!simConn.publisherId) {
+            r.errorMessage = ControlCommandUtil::invalidValueText("publisher", publisherText);
+            return false;
+        }
+    }
+
+    return fillOptionalBool(r, fields, "fileChanged", simConn.fileChanged)
+            && fillOptionalBool(r, fields, "fileUnverified", simConn.fileUnverified);
 }
 
 // The field's id by its name, 0 - invalid
@@ -126,7 +185,8 @@ bool fillSimConn(ProcessCommandResult &r, FilterSimConn &simConn, const QVariant
     simConn.appPath = args.value(0).toString().trimmed();
     simConn.inheritAppPath = fields["inherit"].toString().trimmed();
 
-    return fillConnAddresses(r, simConn, args.value(1).toString(), fields)
+    return fillConnFile(r, simConn, fields)
+            && fillConnAddresses(r, simConn, args.value(1).toString(), fields)
             && fillConnFields(r, simConn.conn, fields);
 }
 
@@ -144,6 +204,11 @@ QVariantMap simConnFields(const FilterSimConn &simConn)
         { "proxy", int(conn.proxy_id) },
         { "hostName", hostNameResultNames().value(simConn.hostNameResult) },
         { "hostDependent", simConn.hostDependent },
+        { "fileChecked", simConn.fileChecked },
+        { "fileUnknown", bool(simConn.conn.file_unknown) },
+        { "publisher", int(simConn.file.publisher_id) },
+        { "fileChanged", bool(simConn.file.changed) },
+        { "fileUnverified", bool(simConn.file.unverified) },
         { "reason", int(conn.reason) },
         { "terminated", bool(conn.act.terminated) },
         { "rule", int(conn.rule_id) },
@@ -174,8 +239,9 @@ bool ControlCommandSimulate::checkArgs(const QVariantList &args, ProcessCommandR
 {
     if (args.size() < 2) {
         r.errorMessage = "Usage: simulate <app-path> <remote-ip> [<key>=<value>...];"
-                         " keys: inherit=<program-path>, port, host, proto=tcp|udp|icmp|<number>,"
-                         " dir=out|in, localIp, localPort, loopback=0|1, dnsForwarder=0|1,"
+                         " keys: inherit=<program-path>, publisher=<name>|none, fileChanged=0|1,"
+                         " fileUnverified=0|1, port, host, proto=tcp|udp|icmp|<number>, dir=out|in,"
+                         " localIp, localPort, loopback=0|1, dnsForwarder=0|1,"
                          " profile=public|private|domain";
         return false;
     }

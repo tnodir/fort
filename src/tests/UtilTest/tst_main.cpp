@@ -10,6 +10,7 @@
 #include "tst_connfilterproxy.h"
 #include "tst_connlistfilter.h"
 #include "tst_controlcommandutil.h"
+#include "tst_controlworker.h"
 #include "tst_controlworkerrequest.h"
 #include "tst_countrytable.h"
 #include "tst_cryptutil.h"

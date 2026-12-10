@@ -1,9 +1,13 @@
 #include "filtersimulator.h"
 
 #include <algorithm>
+#include <optional>
 
 #include <common/fortcountry.h>
 
+#include <appinfo/appfilemanager.h>
+#include <appinfo/appinfomanager.h>
+#include <appinfo/appinfoutil.h>
 #include <dns/dnsmanager.h>
 #include <fortglobal.h>
 #include <fortsettings.h>
@@ -39,6 +43,81 @@ bool connDecisionChanged(const FORT_CONF_META_CONN &conn, const FORT_CONF_META_C
         return true;
 
     return conn.act.zone_id != other.act.zone_id || conn.act.terminated != other.act.terminated;
+}
+
+// The path's file info as the Service read it: its check takes seconds for a big file; false while
+// it isn't checked, e.g. looked up by the UI without the signature
+bool loadPathFileInfo(const QString &appPath, AppInfo &appInfo)
+{
+    if (appInfoManager()->loadFreshInfoFromDb(appPath, appInfo)) {
+        if (!appInfo.isSignOutdated())
+            return true;
+
+        appInfoManager()->lookupAppInfoUrgent(appPath);
+
+        // A failed signature's check is outdated at once: answered by it
+        return appInfo.signStatus == AppInfo::SignError;
+    }
+
+    // The Service can't read a file it doesn't see: a missing one or of a user's network drive
+    if (!AppInfoUtil::fileExists(appPath)) {
+        appInfo = {};
+        appInfo.signStatus = AppInfo::SignError;
+        return true;
+    }
+
+    appInfoManager()->lookupAppInfoUrgent(appPath);
+
+    // The info of a file which can't be read isn't fresh
+    return appInfo.isFileReadFailed();
+}
+
+// The path's file as the Service checked it for the path's Program, by its cached info; nullopt
+// while it isn't checked
+std::optional<FORT_APP_FILE> pathFileAnswer(const QString &appPath, quint32 appId, bool inherited)
+{
+    AppInfo appInfo;
+    if (!loadPathFileInfo(appPath, appInfo))
+        return std::nullopt;
+
+    auto appFileManager = Fort::appFileManager();
+
+    const App app = appFileManager->checkedApp(appId, appPath, inherited);
+
+    return appInfo.isFileReadFailed()
+            ? AppFileManager::unreadFileAnswer(app)
+            : appFileManager->fileAnswer(appInfo.fileSnapshot(), appPath, app);
+}
+
+// The Program by the path, then by the process's file as the driver checks it
+FORT_CONF_APP_FIND_RESULT findSimApp(const char *drvConf, FilterSimConn &simConn)
+{
+    // The App of the inherited Program, else of the process
+    const bool inherited = !simConn.inheritAppPath.isEmpty();
+    const QString &appPath = inherited ? simConn.inheritAppPath : simConn.appPath;
+
+    FORT_CONF_APP_FIND_RESULT app = DriverCommon::confAppFind(drvConf, appPath);
+
+    // The Service checks the files itself
+    if (simConn.conn.is_fort_service
+            || !DriverCommon::confAppFileNeeded(drvConf, app.data, inherited))
+        return app;
+
+    simConn.fileChecked = true;
+    FilterSimulator::fillConnFile(simConn, app.data.app_id);
+
+    // The driver waits for the file's check by the path's Program
+    if (simConn.conn.file_unknown)
+        return app;
+
+    const FORT_CONF_APP_FIND_RESULT fileApp =
+            DriverCommon::confAppFileFind(drvConf, appPath, app, simConn.file);
+
+    if (app.data.flags.found && !fileApp.data.flags.found) {
+        simConn.rejectedAppId = app.data.app_id;
+    }
+
+    return fileApp;
 }
 
 // The DNS Forwarder while it receives the system's queries, whose answers add their addresses to
@@ -178,17 +257,43 @@ void FilterSimulator::simulate(FilterSimConn &simConn) const
     const DriverCommon::ConnRealPath realPath(simConn.conn, simConn.appPath);
     const DriverCommon::ConnFilterConf cf = connFilterConf();
 
-    // The App of the inherited Program, else of the process
-    const FORT_CONF_APP_FIND_RESULT app = simConn.inheritAppPath.isEmpty()
-            ? DriverCommon::confAppFind(drvConf, simConn.conn.real_path)
-            : DriverCommon::confAppFind(drvConf, simConn.inheritAppPath);
-
     simConn.conn.country = connCountry(simConn.conn);
     simConn.conn.process_id = FileUtil::isSystemApp(simConn.appPath) ? FORT_SYSTEM_PROCESS_ID : 0;
+
+    const FORT_CONF_APP_FIND_RESULT app = findSimApp(drvConf, simConn);
 
     simulateConn(cf, simConn, app, m_allHostMatch);
 
     simConn.conn.app.rule = nullptr; // points into the conf buffer
+}
+
+void FilterSimulator::fillConnFile(FilterSimConn &simConn, quint32 appId)
+{
+    FORT_APP_FILE &file = simConn.file;
+
+    // The unverified file's publisher and change are unknown
+    if (simConn.fileUnverified.value_or(false)) {
+        file = { .unverified = true };
+        return;
+    }
+
+    // The driver doesn't check the System's file
+    const bool fileRead = (!simConn.fileChanged || !simConn.publisherId)
+            && simConn.conn.process_id != FORT_SYSTEM_PROCESS_ID;
+    if (fileRead) {
+        const std::optional<FORT_APP_FILE> answer =
+                pathFileAnswer(simConn.appPath, appId, !simConn.inheritAppPath.isEmpty());
+        if (!answer) {
+            simConn.conn.file_unknown = true;
+            return;
+        }
+
+        file = *answer;
+    }
+
+    file.changed = simConn.fileChanged.value_or(bool(file.changed));
+    file.publisher_id = simConn.publisherId.value_or(file.publisher_id);
+    file.unverified = simConn.fileUnverified.value_or(bool(file.unverified));
 }
 
 void FilterSimulator::simulateConn(const DriverCommon::ConnFilterConf &cf, FilterSimConn &simConn,

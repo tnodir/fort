@@ -60,6 +60,8 @@ public:
     {
         return isSignChecked() && (fileKey.fileId != 0 || !fileHash.isEmpty());
     }
+    // The file's lookup couldn't read it
+    bool isFileReadFailed() const { return signStatus == SignError && !isFileRead(); }
 
     AppFileSnapshot fileSnapshot() const;
 

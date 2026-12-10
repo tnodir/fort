@@ -16,12 +16,14 @@
 #include <conf/confproxymanager.h>
 #include <conf/confpublishermanager.h>
 #include <conf/conftimeperiodmanager.h>
+#include <conf/filtersimulator.h>
 #include <conf/publisher.h>
 #include <driver/drivercommon.h>
 #include <driver/drivermanager.h>
 #include <log/logentryprocsign.h>
 #include <manager/envmanager.h>
 #include <util/conf/confutil.h>
+#include <util/dateutil.h>
 #include <util/fileutil.h>
 #include <util/ioc/ioccontainer.h>
 
@@ -89,6 +91,7 @@ void AppFileManagerTest::SetUp()
     m_ioc.set<DriverManager>(m_driverManager);
     m_ioc.set<EnvManager>(m_envManager);
     m_ioc.set<AppInfoManager>(m_appInfoManager);
+    m_ioc.set<AppFileManager>(m_appFileManager);
 
     m_confManager.setUp();
     m_appFileManager.setUp();
@@ -1157,4 +1160,121 @@ TEST_F(AppFileManagerTest, answerSignError)
 
     app.fileSnapshot.hash = "old";
     ASSERT_TRUE(isUnverified(app));
+}
+
+// The simulator waits for an outdated signature's check, but takes the failed one
+TEST_F(AppFileManagerTest, simulateOutdatedSignature)
+{
+    AppInfo appInfo = readInfo();
+
+    ON_CALL(m_appInfoManager, loadFreshInfoFromDb)
+            .WillByDefault([&](const QString & /*appPath*/, AppInfo &info) {
+                info = appInfo;
+                return true;
+            });
+
+    const auto simConnFile = [&] {
+        FilterSimConn simConn;
+        simConn.appPath = appPath;
+        FilterSimulator::fillConnFile(simConn, /*appId=*/0);
+        return simConn;
+    };
+
+    appInfo.signCheckTime = DateUtil::now();
+
+    EXPECT_CALL(m_appInfoManager, lookupAppInfoUrgent(_)).Times(0);
+    ASSERT_FALSE(simConnFile().conn.file_unknown);
+    Mock::VerifyAndClearExpectations(&m_appInfoManager);
+
+    ON_CALL(m_appInfoManager, loadFreshInfoFromDb)
+            .WillByDefault([&](const QString & /*appPath*/, AppInfo &info) {
+                info = appInfo;
+                return true;
+            });
+
+    EXPECT_CALL(m_appInfoManager, lookupAppInfoUrgent(QString(appPath))).Times(2);
+
+    appInfo.signCheckTime = DateUtil::now().addDays(-1);
+    ASSERT_TRUE(simConnFile().conn.file_unknown);
+
+    appInfo.signStatus = AppInfo::SignError;
+
+    const FilterSimConn simConn = simConnFile();
+    ASSERT_FALSE(simConn.conn.file_unknown);
+    ASSERT_TRUE(simConn.file.unverified);
+}
+
+// The simulator answers a file, which the Service doesn't see, as an unread one
+TEST_F(AppFileManagerTest, simulateMissingFile)
+{
+    const qint64 appId = addApp("C:\\mask\\**", /*publisherId=*/0);
+    ASSERT_NE(appId, 0);
+
+    const auto simConnFile = [&](quint32 connAppId) {
+        FilterSimConn simConn;
+        simConn.appPath = maskFilePath;
+        FilterSimulator::fillConnFile(simConn, connAppId);
+        return simConn;
+    };
+
+    const FilterSimConn simConn = simConnFile(/*connAppId=*/0);
+    ASSERT_FALSE(simConn.conn.file_unknown);
+    ASSERT_TRUE(simConn.file.unverified);
+
+    // Nothing to be compared with
+    const FilterSimConn maskConn = simConnFile(appId);
+    ASSERT_FALSE(maskConn.conn.file_unknown);
+    ASSERT_FALSE(maskConn.file.unverified);
+    ASSERT_FALSE(maskConn.file.changed);
+}
+
+// The simulator doesn't take a file looked up without its signature as unsigned
+TEST_F(AppFileManagerTest, simulateNotVerifiedFile)
+{
+    AppInfo appInfo = readInfo();
+    appInfo.signStatus = AppInfo::SignNone;
+    appInfo.fileHash.clear();
+
+    ON_CALL(m_appInfoManager, loadFreshInfoFromDb)
+            .WillByDefault(DoAll(SetArgReferee<1>(appInfo), Return(true)));
+
+    EXPECT_CALL(m_appInfoManager, lookupAppInfoUrgent(QString(appPath))).Times(1);
+
+    FilterSimConn simConn;
+    simConn.appPath = appPath;
+
+    FilterSimulator::fillConnFile(simConn, /*appId=*/0);
+    ASSERT_TRUE(simConn.conn.file_unknown);
+}
+
+// The given values override the file's answer
+TEST_F(AppFileManagerTest, simulateFileOverrides)
+{
+    AppInfo appInfo = readInfo();
+    appInfo.signStatus = AppInfo::SignError; // unverified
+
+    ON_CALL(m_appInfoManager, loadFreshInfoFromDb)
+            .WillByDefault([&](const QString & /*appPath*/, AppInfo &info) {
+                info = appInfo;
+                return true;
+            });
+
+    FilterSimConn simConn;
+    simConn.appPath = appPath;
+
+    FilterSimulator::fillConnFile(simConn, /*appId=*/0);
+    ASSERT_TRUE(simConn.file.unverified);
+
+    simConn.fileUnverified = false;
+    simConn.publisherId = 1;
+
+    FilterSimulator::fillConnFile(simConn, /*appId=*/0);
+    ASSERT_FALSE(simConn.file.unverified);
+    ASSERT_EQ(simConn.file.publisher_id, 1);
+
+    simConn.fileUnverified = true;
+
+    FilterSimulator::fillConnFile(simConn, /*appId=*/0);
+    ASSERT_TRUE(simConn.file.unverified);
+    ASSERT_EQ(simConn.file.publisher_id, 0);
 }

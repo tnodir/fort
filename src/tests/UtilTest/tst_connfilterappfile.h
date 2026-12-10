@@ -151,6 +151,7 @@ TEST_F(ConnFilterAppFileTest, appFileUnknown)
         // Blocked till the process's file is checked
         ASSERT_EQ(checkConn(signedApp.appPath, /*fileUnknown=*/true),
                 DriverCommon::ConnFilterBlocked);
+        ASSERT_EQ(conn.reason, FORT_CONN_REASON_PUBLISHER_PENDING);
 
         // The Program by the process's checked file
         ASSERT_EQ(checkConn(signedApp.appPath, /*fileUnknown=*/false),
@@ -165,6 +166,15 @@ TEST_F(ConnFilterAppFileTest, appFileUnknown)
     setFilterMode(FirewallConf::ModeAskToConnect);
 
     ASSERT_EQ(checkConn(unknownAppPath, /*fileUnknown=*/true), DriverCommon::ConnFilterAsk);
+    ASSERT_NE(conn.reason, FORT_CONN_REASON_PUBLISHER_PENDING);
     ASSERT_TRUE(conn.act.blocked);
     ASSERT_TRUE(conn.app_asked);
+
+    // Allowed by the flags (Filter Disabled, its traffic collected): not waiting for the file
+    confFlags()->filter_enabled = false;
+    confFlags()->log_stat = true;
+    confFlags()->log_stat_no_filter = true;
+
+    ASSERT_EQ(checkConn(signedApp.appPath, /*fileUnknown=*/true), DriverCommon::ConnFilterAllowed);
+    ASSERT_NE(conn.reason, FORT_CONN_REASON_PUBLISHER_PENDING);
 }

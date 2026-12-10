@@ -294,6 +294,74 @@ TEST_F(AppInfoManagerTest, urgentLookupAfterUnsigned)
     ASSERT_FALSE(urgentInfo.fileHash.isEmpty());
 }
 
+// The file locked since its lookup without the signature isn't taken as an unsigned one
+TEST_F(AppInfoManagerTest, notVerifiedLockedFile)
+{
+    Q_INIT_RESOURCE(appinfo_migrations);
+
+    QTemporaryDir tempDir;
+    ASSERT_TRUE(tempDir.isValid());
+
+    const QString filePath = tempDir.filePath("app.exe");
+    ASSERT_TRUE(FileUtil::writeFile(filePath, "test"));
+
+    AppInfoManager manager(":memory:");
+    manager.setUp();
+
+    AppInfo appInfo;
+    ASSERT_TRUE(manager.loadAppInfo(filePath, appInfo, /*withSign=*/false));
+
+    const HANDLE hFile = CreateFileW((LPCWSTR) filePath.utf16(), GENERIC_READ, /*share=*/0, nullptr,
+            OPEN_EXISTING, 0, nullptr);
+    ASSERT_NE(hFile, INVALID_HANDLE_VALUE);
+
+    manager.loadAppInfo(filePath, appInfo, /*withSign=*/true, /*trustCache=*/false);
+
+    CloseHandle(hFile);
+
+    ASSERT_TRUE(appInfo.isFileReadFailed());
+}
+
+// The info of a file which can't be read isn't fresh, but tells it
+TEST_F(AppInfoManagerTest, unreadFile)
+{
+    Q_INIT_RESOURCE(appinfo_migrations);
+
+    QTemporaryDir tempDir;
+    ASSERT_TRUE(tempDir.isValid());
+
+    const QString filePath = tempDir.filePath("app.exe");
+    ASSERT_TRUE(FileUtil::writeFile(filePath, "test"));
+
+    AppInfoManager manager(":memory:");
+    manager.setUp();
+
+    const HANDLE hFile = CreateFileW((LPCWSTR) filePath.utf16(), GENERIC_READ, /*share=*/0, nullptr,
+            OPEN_EXISTING, 0, nullptr);
+    ASSERT_NE(hFile, INVALID_HANDLE_VALUE);
+
+    AppInfo appInfo;
+    manager.loadAppInfo(filePath, appInfo, /*withSign=*/true, /*trustCache=*/false);
+
+    AppInfo lockedInfo;
+    const bool lockedFresh = manager.loadFreshInfoFromDb(filePath, lockedInfo);
+
+    CloseHandle(hFile);
+
+    ASSERT_TRUE(appInfo.isFileReadFailed());
+
+    ASSERT_FALSE(lockedFresh);
+    ASSERT_TRUE(lockedInfo.isFileReadFailed());
+
+    // Not looked up yet
+    ASSERT_FALSE(AppInfo().isFileReadFailed());
+
+    // Unlocked
+    manager.loadAppInfo(filePath, appInfo, /*withSign=*/true, /*trustCache=*/false);
+    ASSERT_TRUE(appInfo.isFileRead());
+    ASSERT_EQ(int(appInfo.signStatus), int(AppInfo::SignUnsigned));
+}
+
 // The outdated signature of a file which can't be read stays
 TEST_F(AppInfoManagerTest, outdatedSignatureLockedFile)
 {

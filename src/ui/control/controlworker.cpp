@@ -6,11 +6,14 @@
 #include <QLoggingCategory>
 #include <QTimer>
 
+#include <limits>
+
 namespace {
 
 const QLoggingCategory LC("controlWorker");
 
-inline constexpr int commandMaxArgs = 32;
+inline constexpr int commandMaxArgs = 64;
+static_assert(commandMaxArgs <= std::numeric_limits<qint8>::max()); // the count's type
 inline constexpr int commandArgMaxSize = 4 * 1024;
 
 inline bool isResultCommand(Control::Command command)
