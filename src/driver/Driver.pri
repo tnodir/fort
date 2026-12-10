@@ -3,6 +3,7 @@ include($$PWD/Driver-include.pri)
 SOURCES += \
     $$PWD/common/fortcmnutl.c \
     $$PWD/common/fortconf.c \
+    $$PWD/common/fortconf_app.c \
     $$PWD/common/fortconf_conn.c \
     $$PWD/common/fortconf_proxy.c \
     $$PWD/common/fortconf_valid.c \
@@ -16,6 +17,7 @@ HEADERS += \
     $$PWD/common/common_types.h \
     $$PWD/common/fortcmnutl.h \
     $$PWD/common/fortconf.h \
+    $$PWD/common/fortconf_app.h \
     $$PWD/common/fortconf_conn.h \
     $$PWD/common/fortconf_proxy.h \
     $$PWD/common/fortconf_valid.h \

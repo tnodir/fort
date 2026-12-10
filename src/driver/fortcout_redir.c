@@ -473,7 +473,7 @@ static UCHAR fort_callout_redir_app_proxy_id(
 
     const FORT_APP_DATA app_data = fort_callout_ale_conf_path_app_data(conn, appId, conf_ref);
 
-    return app_data.proxy_id;
+    return (UCHAR) app_data.flags.proxy_id;
 }
 
 static void fort_callout_redir_set_relay_address(

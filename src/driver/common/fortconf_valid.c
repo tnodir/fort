@@ -162,22 +162,26 @@ static BOOL fort_conf_prefix_app_entries_valid(const char *data, UINT32 len, UIN
     return TRUE;
 }
 
-/* The data are ordered: address groups, DNS HTTP/3 addresses, wildcard, prefix and exe apps */
+/* The data are ordered: address groups, DNS HTTP/3 addresses, wildcard, prefix, publisher and exe
+ * apps */
 static BOOL fort_conf_data_offsets_valid(PCFORT_CONF conf, UINT32 data_len)
 {
-    if (conf->addr_groups_off > conf->dns_http3_addrs_off)
-        return FALSE;
+    const UINT32 offsets[] = {
+        conf->addr_groups_off,
+        conf->dns_http3_addrs_off,
+        conf->wild_apps_off,
+        conf->prefix_apps_off,
+        conf->publisher_apps_off,
+        conf->exe_apps_off,
+        data_len,
+    };
 
-    if (conf->dns_http3_addrs_off > conf->wild_apps_off)
-        return FALSE;
+    for (int i = 1; i < (int) FORT_ARRAY_SIZE(offsets); ++i) {
+        if (offsets[i - 1] > offsets[i])
+            return FALSE;
+    }
 
-    if (conf->wild_apps_off > conf->prefix_apps_off)
-        return FALSE;
-
-    if (conf->prefix_apps_off > conf->exe_apps_off)
-        return FALSE;
-
-    return conf->exe_apps_off <= data_len;
+    return TRUE;
 }
 
 static BOOL fort_conf_data_valid(PCFORT_CONF conf, UINT32 data_len)
@@ -188,6 +192,7 @@ static BOOL fort_conf_data_valid(PCFORT_CONF conf, UINT32 data_len)
     const UINT32 dns_http3_addrs_off = conf->dns_http3_addrs_off;
     const UINT32 wild_apps_off = conf->wild_apps_off;
     const UINT32 prefix_apps_off = conf->prefix_apps_off;
+    const UINT32 publisher_apps_off = conf->publisher_apps_off;
     const UINT32 exe_apps_off = conf->exe_apps_off;
 
     return fort_conf_addr_groups_valid(
@@ -196,8 +201,10 @@ static BOOL fort_conf_data_valid(PCFORT_CONF conf, UINT32 data_len)
                     wild_apps_off - dns_http3_addrs_off)
             && fort_conf_app_entries_valid(
                     data + wild_apps_off, prefix_apps_off - wild_apps_off, conf->wild_apps_n)
-            && fort_conf_prefix_app_entries_valid(
-                    data + prefix_apps_off, exe_apps_off - prefix_apps_off, conf->prefix_apps_n)
+            && fort_conf_prefix_app_entries_valid(data + prefix_apps_off,
+                    publisher_apps_off - prefix_apps_off, conf->prefix_apps_n)
+            && fort_conf_app_entries_valid(data + publisher_apps_off,
+                    exe_apps_off - publisher_apps_off, conf->publisher_apps_n)
             && fort_conf_app_entries_valid(
                     data + exe_apps_off, data_len - exe_apps_off, conf->exe_apps_n);
 }

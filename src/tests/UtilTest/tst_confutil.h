@@ -49,6 +49,8 @@ class ConfUtilTest : public Test
 protected:
     void SetUp();
     void TearDown();
+
+    void writeAppFileConf(ConfBuffer &confBuf);
 };
 
 void ConfUtilTest::SetUp() { }
@@ -203,7 +205,7 @@ TEST_F(ConfUtilTest, defaultProxyWrite)
 
     const auto appProxyId = [&](const ConfBuffer &confBuf, const char *appPath) {
         const char *data = confBuf.data() + DriverCommon::confIoConfOff();
-        return DriverCommon::confAppFind(data, appPath).data.proxy_id;
+        return DriverCommon::confAppFind(data, appPath).data.flags.proxy_id;
     };
 
     const auto proxyApps = [](const ConfBuffer &confBuf) {
@@ -351,6 +353,78 @@ TEST_F(ConfUtilTest, confAppPrefixFind)
     ASSERT_FALSE(appFind("C:\\A").data.flags.found);
 
     ASSERT_FALSE(appFind("C:\\B\\x.exe").data.flags.found);
+}
+
+// The Programs checked by the process's file: of a publisher, with a snapshot, the publishers' ones
+void ConfUtilTest::writeAppFileConf(ConfBuffer &confBuf)
+{
+    EnvManager envManager;
+    FirewallConf conf;
+
+    App exactApp;
+    exactApp.publisherId = 1;
+    exactApp.blocked = true;
+    exactApp.appPath = "C:\\Exact\\a.exe";
+
+    const TestApps testApps({
+            exactApp,
+            publisherApp(1, "C:\\Pub\\**\n"),
+            publisherApp(1, "C:\\Pub\\Sub\\*.exe\n", /*blocked=*/true),
+            publisherApp(2, QString(), /*blocked=*/true),
+            wildcardApp("C:\\Other\\**\n"),
+    });
+
+    conf.resetEdited(FirewallConf::AllEdited);
+
+    if (!confBuf.writeConf(conf, &testApps, &envManager)) {
+        qCritical() << "Error:" << confBuf.errorMessage();
+        Q_UNREACHABLE();
+    }
+}
+
+TEST_F(ConfUtilTest, confAppFileFind)
+{
+    ConfBuffer confBuf;
+    writeAppFileConf(confBuf);
+
+    const char *data = confBuf.data() + DriverCommon::confIoConfOff();
+
+    const auto appFind = [&](const QString &path, quint16 publisherId) {
+        const FORT_APP_FILE file = { .publisher_id = publisherId };
+        return DriverCommon::confAppFind(data, path, file);
+    };
+
+    // Exact path of the publisher
+    ASSERT_TRUE(appFind("C:\\Exact\\a.exe", 1).data.flags.blocked);
+
+    // Exact path of another publisher or of an unsigned file
+    {
+        const FORT_CONF_APP_FIND_RESULT app = appFind("C:\\Exact\\a.exe", 2);
+        ASSERT_FALSE(app.data.flags.found);
+        ASSERT_TRUE(app.data.flags.publisher_mismatch);
+    }
+    ASSERT_TRUE(appFind("C:\\Exact\\a.exe", 0).data.flags.publisher_mismatch);
+
+    // Prefix of the publisher
+    ASSERT_TRUE(appFind("C:\\Pub\\x.exe", 1).data.flags.found);
+    ASSERT_FALSE(appFind("C:\\Pub\\x.exe", 1).data.flags.blocked);
+
+    // The narrower wildcard comes first
+    ASSERT_TRUE(appFind("C:\\Pub\\Sub\\y.exe", 1).data.flags.blocked);
+    ASSERT_FALSE(appFind("C:\\Pub\\Sub\\Deep\\y.exe", 1).data.flags.blocked);
+
+    // Masks of the publisher only
+    ASSERT_FALSE(appFind("C:\\Pub\\x.exe", 0).data.flags.found);
+    ASSERT_FALSE(appFind("C:\\Pub\\x.exe", 3).data.flags.found);
+    ASSERT_FALSE(appFind("D:\\any.exe", 1).data.flags.found);
+
+    // All files of the publisher
+    ASSERT_TRUE(appFind("D:\\any.exe", 2).data.flags.blocked);
+    ASSERT_TRUE(appFind("C:\\Pub\\x.exe", 2).data.flags.blocked);
+
+    // The path wins
+    ASSERT_TRUE(appFind("C:\\Other\\z.exe", 2).data.flags.found);
+    ASSERT_FALSE(appFind("C:\\Other\\z.exe", 2).data.flags.blocked);
 }
 
 TEST_F(ConfUtilTest, appTextPathMatched)
@@ -1477,6 +1551,7 @@ TEST_F(ConfUtilTest, confValid)
             wildcardApp("C:\\Program Files\\Skype\\Phone\\Skype.exe\n"
                         "?:\\Utils\\Dev\\Git\\**\n"
                         "D:\\Programs\\**\n"),
+            publisherApp(1, "C:\\Pub\\**\n"),
     });
 
     conf.resetEdited(FirewallConf::AllEdited);
@@ -1517,6 +1592,15 @@ TEST_F(ConfUtilTest, confValid)
         PFORT_CONF conf = confRef(badBuf);
         ASSERT_NE(conf->exe_apps_n, 0);
         ++conf->exe_apps_n;
+
+        ASSERT_FALSE(confValid(badBuf, badBuf.size()));
+    }
+
+    {
+        QByteArray badBuf = buf;
+        PFORT_CONF conf = confRef(badBuf);
+        ASSERT_NE(conf->publisher_apps_n, 0);
+        ++conf->publisher_apps_n;
 
         ASSERT_FALSE(confValid(badBuf, badBuf.size()));
     }

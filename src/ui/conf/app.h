@@ -15,6 +15,8 @@ struct AppFileSnapshot
 {
     bool operator==(const AppFileSnapshot &o) const = default;
 
+    bool isEmpty() const { return *this == AppFileSnapshot(); }
+
     qint8 signStatus = 0; // AppInfo::SignStatus
 
     QDateTime acceptTime; // null - accepted on the save

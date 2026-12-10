@@ -93,7 +93,7 @@ inline static UINT16 fort_conf_conn_proxy_port(
 inline static UCHAR fort_conf_conn_app_proxy_id(
         PCFORT_CONF_CONN_FILTER filter, const FORT_APP_DATA app_data)
 {
-    return filter->conf_flags.proxy_enabled ? app_data.proxy_id : 0;
+    return filter->conf_flags.proxy_enabled ? app_data.flags.proxy_id : 0;
 }
 
 FORT_API BOOL fort_conf_conn_proxy_origin(PCFORT_CONF_META_CONN conn)
@@ -243,7 +243,7 @@ FORT_API UCHAR fort_conf_conn_net_proxy_id(
     if (!fort_conf_conn_proxy_redirectable(conn, filter->conf_flags))
         return 0;
 
-    const UCHAR proxy_id = app_data.proxy_id;
+    const UCHAR proxy_id = (UCHAR) app_data.flags.proxy_id;
 
     const UINT32 proxies_mask = fort_conf_proxy_id_mask(proxy_id);
     if (proxies_mask == 0)
