@@ -28,6 +28,10 @@ FORT_API BOOL fort_conf_app_file_checked(const FORT_APP_DATA app_data);
  * the process's file: its check_file is cleared, only its publisher is checked */
 FORT_API BOOL fort_conf_app_file_needed(PCFORT_CONF conf, PFORT_APP_DATA app_data, BOOL inherited);
 
+/* Returns TRUE, when the found Program doesn't match the process's file: fills the mismatch */
+FORT_API BOOL fort_conf_app_file_mismatch(
+        const FORT_APP_DATA app_data, const FORT_APP_FILE file, PFORT_APP_FLAGS mismatch);
+
 /* Checks the found Program's file or finds a publisher's Program by the path's mask */
 FORT_API FORT_CONF_APP_FIND_RESULT fort_conf_app_file_find(PCFORT_CONF conf, PCFORT_APP_PATH path,
         const FORT_CONF_APP_FIND_RESULT app, const FORT_APP_FILE file);

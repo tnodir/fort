@@ -336,6 +336,9 @@ TEST_F(ConfUtilTest, confAppPrefixFind)
 
     const auto appFind = [&](const QString &path) { return DriverCommon::confAppFind(data, path); };
 
+    // The masks check their files' changes
+    ASSERT_TRUE(PCFORT_CONF(data)->file_checks);
+
     // Nested prefixes
     ASSERT_TRUE(appFind("C:\\A\\e.exe").data.flags.found);
     ASSERT_FALSE(appFind("C:\\A\\e.exe").data.flags.blocked);
@@ -367,8 +370,19 @@ void ConfUtilTest::writeAppFileConf(ConfBuffer &confBuf)
     exactApp.blocked = true;
     exactApp.appPath = "C:\\Exact\\a.exe";
 
+    App snapshotApp;
+    snapshotApp.blocked = true;
+    snapshotApp.appPath = "C:\\Exact\\snapshot.exe";
+    snapshotApp.fileSnapshot.version = "1.0";
+
+    App plainApp;
+    plainApp.blocked = true;
+    plainApp.appPath = "C:\\Exact\\plain.exe";
+
     const TestApps testApps({
             exactApp,
+            snapshotApp,
+            plainApp,
             publisherApp(1, "C:\\Pub\\**\n"),
             publisherApp(1, "C:\\Pub\\Sub\\*.exe\n", /*blocked=*/true),
             wildcardApp("C:\\Other\\**\n"),
@@ -389,14 +403,30 @@ TEST_F(ConfUtilTest, confAppFileFind)
 
     const char *data = confBuf.data() + DriverCommon::confIoConfOff();
 
-    const auto appFind = [&](const QString &path, quint16 publisherId) {
-        const FORT_APP_FILE file = { .publisher_id = publisherId };
+    const auto appFind = [&](const QString &path, quint16 publisherId, bool changed = false) {
+        const FORT_APP_FILE file = { .changed = changed, .publisher_id = publisherId };
         return DriverCommon::confAppFileFind(
                 data, path, DriverCommon::confAppFind(data, path), file);
     };
 
+    ASSERT_TRUE(PCFORT_CONF(data)->file_checks);
+
+    // Exact path with a snapshot: the changed file doesn't match
+    ASSERT_TRUE(appFind("C:\\Exact\\snapshot.exe", 0).data.flags.blocked);
+    {
+        const FORT_CONF_APP_FIND_RESULT app =
+                appFind("C:\\Exact\\snapshot.exe", 0, /*changed=*/true);
+        ASSERT_FALSE(app.data.flags.found);
+        ASSERT_TRUE(app.data.flags.file_changed);
+        ASSERT_FALSE(app.data.flags.publisher_mismatch);
+    }
+
+    // Exact path without a snapshot: the file's changes aren't checked
+    ASSERT_TRUE(appFind("C:\\Exact\\plain.exe", 0, /*changed=*/true).data.flags.blocked);
+
     // Exact path of the publisher
     ASSERT_TRUE(appFind("C:\\Exact\\a.exe", 1).data.flags.blocked);
+    ASSERT_TRUE(appFind("C:\\Exact\\a.exe", 1, /*changed=*/true).data.flags.blocked);
 
     // Exact path of another publisher or of an unsigned file
     {
@@ -418,6 +448,36 @@ TEST_F(ConfUtilTest, confAppFileFind)
     ASSERT_FALSE(appFind("C:\\Pub\\x.exe", 0).data.flags.found);
     ASSERT_FALSE(appFind("C:\\Pub\\x.exe", 3).data.flags.found);
     ASSERT_FALSE(appFind("D:\\any.exe", 1).data.flags.found);
+
+    // A mask's files are checked against their snapshots, a publisher's mask's files aren't
+    ASSERT_TRUE(appFind("C:\\Other\\z.exe", 0, /*changed=*/true).data.flags.file_changed);
+    ASSERT_TRUE(appFind("C:\\Pub\\x.exe", 1, /*changed=*/true).data.flags.found);
+}
+
+TEST_F(ConfUtilTest, confAppFileUnverified)
+{
+    ConfBuffer confBuf;
+    writeAppFileConf(confBuf);
+
+    const char *data = confBuf.data() + DriverCommon::confIoConfOff();
+
+    const auto appFind = [&](const QString &path) {
+        return DriverCommon::confAppFileFind(
+                data, path, DriverCommon::confAppFind(data, path), { .unverified = true });
+    };
+
+    // The Programs checking their files don't match it
+    for (const auto path : { "C:\\Exact\\snapshot.exe", "C:\\Exact\\a.exe" }) {
+        const FORT_CONF_APP_FIND_RESULT app = appFind(path);
+        ASSERT_FALSE(app.data.flags.found);
+        ASSERT_TRUE(app.data.flags.file_unverified);
+        ASSERT_FALSE(app.data.flags.publisher_mismatch);
+        ASSERT_FALSE(app.data.flags.file_changed);
+    }
+    ASSERT_TRUE(appFind("C:\\Exact\\plain.exe").data.flags.blocked);
+
+    // Nor the masks checking their files
+    ASSERT_TRUE(appFind("C:\\Other\\z.exe").data.flags.file_unverified);
 }
 
 TEST_F(ConfUtilTest, appTextPathMatched)

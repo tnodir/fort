@@ -411,6 +411,10 @@ inline static void fort_callout_ale_log_app_path(PFORT_CALLOUT_ALE_EXTRA cx,
     if (conn->ignore || !fort_callout_ale_log_app_path_check(conf_flags, app_data))
         return;
 
+    /* The Program's changed or unverified file isn't another program: the Program is alerted */
+    if (app_data.flags.file_changed || app_data.flags.file_unverified)
+        return;
+
     /* Fort Firewall's Service is logged allowed, without an alert */
     const BOOL dns_forwarder_allowed = (conn->reason == FORT_CONN_REASON_DNS_FORWARDER);
 
