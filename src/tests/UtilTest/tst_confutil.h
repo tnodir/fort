@@ -534,10 +534,17 @@ TEST_F(ConfUtilTest, confAppFileFind)
     ASSERT_TRUE(appFind("C:\\Pub\\Sub\\y.exe", 1).data.flags.blocked);
     ASSERT_FALSE(appFind("C:\\Pub\\Sub\\Deep\\y.exe", 1).data.flags.blocked);
 
-    // Masks of the publisher only
-    ASSERT_FALSE(appFind("C:\\Pub\\x.exe", 0).data.flags.found);
-    ASSERT_FALSE(appFind("C:\\Pub\\x.exe", 3).data.flags.found);
+    // Masks of the publisher only: another publisher's or an unsigned file doesn't match
+    for (const quint16 publisherId : { 0, 3 }) {
+        const FORT_CONF_APP_FIND_RESULT app = appFind("C:\\Pub\\x.exe", publisherId);
+        ASSERT_FALSE(app.data.flags.found);
+        ASSERT_TRUE(app.data.flags.publisher_mismatch);
+        ASSERT_EQ(app.data.app_id, 0);
+    }
+
+    // The path isn't listed
     ASSERT_FALSE(appFind("D:\\any.exe", 1).data.flags.found);
+    ASSERT_FALSE(appFind("D:\\any.exe", 1).data.flags.publisher_mismatch);
 }
 
 TEST_F(ConfUtilTest, appTextPathMatched)

@@ -87,6 +87,7 @@ inline App wildcardApp(const QString &pathsText, bool blocked = false)
 inline App publisherApp(quint16 publisherId, const QString &pathsText, bool blocked = false)
 {
     App app = wildcardApp(pathsText, blocked);
+    app.appId = 1;
     app.publisherId = publisherId;
     return app;
 }

@@ -248,13 +248,28 @@ static BOOL fort_conf_conn_app_filtered(
     return fort_conf_conn_app_rule_filtered(filter, conn);
 }
 
+inline static UCHAR fort_conf_conn_app_mismatch_reason(const FORT_APP_FLAGS app_flags)
+{
+    if (app_flags.publisher_mismatch != 0)
+        return FORT_CONN_REASON_APP_PUBLISHER_MISMATCH;
+
+    return 0;
+}
+
+/* The unknown App is asked only when it's logged, the Program's file mismatch always */
+inline static BOOL fort_conf_conn_unknown_app_asked(
+        const FORT_CONF_FLAGS conf_flags, const FORT_APP_FLAGS app_flags)
+{
+    return conf_flags.log_app || fort_conf_conn_app_mismatch_reason(app_flags) != 0;
+}
+
 FORT_API BOOL fort_conf_app_asked(const FORT_CONF_FLAGS conf_flags, const FORT_APP_DATA app_data)
 {
     if (!conf_flags.ask_to_connect)
         return FALSE;
 
-    /* The unknown App is asked only when it's logged */
-    return app_data.flags.found == 0 ? conf_flags.log_app : app_data.flags.alerted;
+    return app_data.flags.found == 0 ? fort_conf_conn_unknown_app_asked(conf_flags, app_data.flags)
+                                     : app_data.flags.alerted;
 }
 
 inline static BOOL fort_conf_conn_app_found(
@@ -319,28 +334,55 @@ inline static BOOL fort_conf_conn_filter_mode_filtered(
     return TRUE;
 }
 
+inline static BOOL fort_conf_conn_unknown_app_filtered(
+        PFORT_CONF_META_CONN conn, const FORT_CONF_FLAGS conf_flags, const FORT_APP_DATA app_data)
+{
+    /* The Program's path with another publisher: block or ask in any Filter Mode */
+    const UCHAR mismatch_reason = fort_conf_conn_app_mismatch_reason(app_data.flags);
+    if (mismatch_reason != 0) {
+        conn->act.blocked = TRUE;
+        conn->reason = mismatch_reason;
+        return FALSE;
+    }
+
+    return fort_conf_conn_filter_mode_filtered(conn, conf_flags);
+}
+
+/* Blocked by the Program's file mismatch, else by the Filter Mode */
+inline static BOOL fort_conf_conn_unknown_app_blocked(
+        PCFORT_CONF_META_CONN conn, const FORT_APP_FLAGS app_flags)
+{
+    const UCHAR mismatch_reason = fort_conf_conn_app_mismatch_reason(app_flags);
+
+    return conn->reason == (mismatch_reason != 0 ? mismatch_reason : FORT_CONN_REASON_FILTER_MODE);
+}
+
 inline static BOOL fort_conf_conn_asked(
         PCFORT_CONF_CONN_FILTER filter, PCFORT_CONF_META_CONN conn, const FORT_APP_DATA app_data)
 {
     if (!conn->act.blocked)
         return FALSE;
 
-    /* The unknown App is asked only when it's logged, else blocked */
-    if (app_data.flags.found == 0 && !filter->conf_flags.log_app)
+    /* The not asked unknown App is blocked */
+    if (app_data.flags.found == 0
+            && !fort_conf_conn_unknown_app_asked(filter->conf_flags, app_data.flags))
         return FALSE;
 
     /* Asked by the App's, Rule's or Filter's action */
     if (conn->act.ask)
         return TRUE;
 
-    /* Ask to Connect, when blocked by the Filter Mode */
-    return filter->conf_flags.ask_to_connect && conn->reason == FORT_CONN_REASON_FILTER_MODE;
+    /* Ask to Connect, when blocked by the Filter Mode or the file mismatch */
+    return filter->conf_flags.ask_to_connect
+            && fort_conf_conn_unknown_app_blocked(conn, app_data.flags);
 }
 
 /* Asked by the App's data, else by a Rule: decided by the user only */
-inline static BOOL fort_conf_conn_asked_by_app(PCFORT_CONF_META_CONN conn)
+inline static BOOL fort_conf_conn_asked_by_app(
+        PCFORT_CONF_META_CONN conn, const FORT_APP_FLAGS app_flags)
 {
-    return conn->reason == FORT_CONN_REASON_FILTER_MODE || conn->reason == FORT_CONN_REASON_PROGRAM;
+    return conn->reason == FORT_CONN_REASON_PROGRAM
+            || fort_conf_conn_unknown_app_blocked(conn, app_flags);
 }
 
 FORT_API BOOL fort_conf_conn_dns_http3_allowed(
@@ -384,14 +426,14 @@ inline static void fort_conf_conn_app_checked(
 
     const BOOL app_found = fort_conf_conn_app_found(filter, app_data);
 
-    if (app_found || !fort_conf_conn_filter_mode_filtered(conn, filter->conf_flags)) {
+    if (app_found || !fort_conf_conn_unknown_app_filtered(conn, filter->conf_flags, app_data)) {
         fort_conf_conn_app_filter(filter, conn, app_data);
     }
 
     const BOOL asked = fort_conf_conn_asked(filter, conn, app_data);
 
     conn->ask_to_connect = (UINT16) asked;
-    conn->app_asked = (UINT16) (asked && fort_conf_conn_asked_by_app(conn));
+    conn->app_asked = (UINT16) (asked && fort_conf_conn_asked_by_app(conn, app_data.flags));
 }
 
 inline static void fort_conf_conn_unask(PFORT_CONF_META_CONN conn)

@@ -285,6 +285,13 @@ static BOOL fort_conf_app_publisher_file_equal(
     return fort_conf_app_publisher_path_equal(app_entry, opt->path);
 }
 
+static BOOL fort_conf_app_publisher_mask_equal(
+        PCFORT_APP_ENTRY app_entry, PCFORT_CONF_APP_PUBLISHER_FIND_OPT opt)
+{
+    return app_entry->app_data.app_id != 0
+            && fort_conf_app_publisher_path_equal(app_entry, opt->path);
+}
+
 FORT_API BOOL fort_conf_app_file_mismatch(
         const FORT_APP_DATA app_data, const FORT_APP_FILE file, PFORT_APP_FLAGS mismatch)
 {
@@ -310,6 +317,22 @@ inline static FORT_CONF_APP_FIND_RESULT fort_conf_app_file_check(
     return mismatch;
 }
 
+/* The file under the publishers' masks is of another publisher */
+inline static FORT_CONF_APP_FIND_RESULT fort_conf_app_publisher_mask_check(
+        PCFORT_CONF conf, PCFORT_APP_PATH path, const FORT_APP_FILE file)
+{
+    const FORT_CONF_APP_PUBLISHER_FIND_OPT opt = {
+        .path = path,
+        .app_equal_func = fort_conf_app_publisher_mask_equal,
+    };
+
+    PCFORT_APP_ENTRY app_entry = fort_conf_app_publisher_find(conf, &opt);
+    if (app_entry == NULL)
+        return fort_conf_app_unknown_result(conf);
+
+    return fort_conf_app_file_check(conf, fort_conf_app_entry_find_result(app_entry), file);
+}
+
 inline static FORT_CONF_APP_FIND_RESULT fort_conf_app_publisher_file_find(
         PCFORT_CONF conf, PCFORT_APP_PATH path, const FORT_APP_FILE file)
 {
@@ -323,7 +346,7 @@ inline static FORT_CONF_APP_FIND_RESULT fort_conf_app_publisher_file_find(
             (file.publisher_id != 0) ? fort_conf_app_publisher_find(conf, &opt) : NULL;
 
     if (app_entry == NULL) {
-        return fort_conf_app_unknown_result(conf);
+        return fort_conf_app_publisher_mask_check(conf, path, file);
     }
 
     return fort_conf_app_entry_find_result(app_entry);
