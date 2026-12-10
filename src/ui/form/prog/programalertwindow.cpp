@@ -53,6 +53,7 @@ ProgramAlertWindow::ProgramAlertWindow(QWidget *parent) : ProgramEditDialog(pare
 {
     // The alerted file is accepted by saving
     ctrl()->setAcceptFileChange(true);
+    ctrl()->setOfferAllowPublisher(true);
 
     setupUi();
 

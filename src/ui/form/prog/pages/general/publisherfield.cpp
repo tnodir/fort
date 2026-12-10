@@ -36,6 +36,18 @@ Publisher PublisherField::publisher() const
     return m_publishers.value(m_comboPublisher->currentIndex() - 1);
 }
 
+Publisher PublisherField::filePublisher() const
+{
+    const QString &fileSigner = m_filePublisher.signer;
+    if (fileSigner.isEmpty())
+        return {};
+
+    const Publisher *knownPublisher = findPublisher(m_knownPublishers,
+            [&](const Publisher &publisher) { return publisher.signer == fileSigner; });
+
+    return knownPublisher ? *knownPublisher : m_filePublisher;
+}
+
 void PublisherField::initialize(quint16 publisherId)
 {
     m_knownPublishers = confAppManager()->publishers();

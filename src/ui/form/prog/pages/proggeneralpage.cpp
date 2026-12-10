@@ -32,6 +32,7 @@
 #include <util/textareautil.h>
 #include <util/variantutil.h>
 
+#include "general/allowpublisherfield.h"
 #include "general/filechangefield.h"
 #include "general/publisherfield.h"
 
@@ -94,6 +95,7 @@ void ProgGeneralPage::initializeFormFields(bool isSingleSelection)
     initializeFileChangeField();
     initializeNameField(isSingleSelection);
     initializeNotesField(isSingleSelection);
+    initializeAllowPublisherField();
 }
 
 void ProgGeneralPage::initializePathField(bool isSingleSelection)
@@ -148,6 +150,11 @@ void ProgGeneralPage::initializeNotesField(bool isSingleSelection)
     setIconPath(app().iconPath);
 }
 
+void ProgGeneralPage::initializeAllowPublisherField()
+{
+    m_allowPublisherField->initialize(ctrl()->offerAllowPublisher() && ctrl()->isNewOrAlerted());
+}
+
 void ProgGeneralPage::initializeFocus()
 {
     if (!isNew()) {
@@ -167,6 +174,7 @@ void ProgGeneralPage::onRetranslateUi()
     m_labelPublisher->setText(tr("Publisher:"));
     m_publisherField->retranslateUi();
     m_fileChangeField->retranslateUi();
+    m_allowPublisherField->retranslateUi();
 
     m_labelEditName->setText(tr("Name:"));
     m_btGetName->setToolTip(tr("Get Program Name"));
@@ -343,6 +351,7 @@ void ProgGeneralPage::setupUi()
     layout->addLayout(applyChildGroupLayout);
     layout->addWidget(ControlUtil::createSeparator());
     layout->addLayout(actionsLayout);
+    layout->addWidget(m_allowPublisherField);
     layout->addWidget(ControlUtil::createSeparator());
     layout->addStretch(1);
     layout->addLayout(scheduleLayout);
@@ -558,6 +567,9 @@ QLayout *ProgGeneralPage::setupActionsLayout()
             { /*stretch*/ nullptr, m_rbAllow, m_rbBlock, m_rbAsk, m_rbKillProcess,
                     /*stretch*/ nullptr });
     layout->setSpacing(12);
+
+    // Allow the Publisher
+    m_allowPublisherField = new AllowPublisherField();
 
     return layout;
 }
@@ -887,6 +899,7 @@ void ProgGeneralPage::updateAppFileInfo()
 
     m_publisherField->setAppInfo(appInfo);
     m_fileChangeField->setAppInfo(appInfo, savedFileSnapshot());
+    m_allowPublisherField->setAppInfo(appInfo);
 }
 
 QString ProgGeneralPage::appFilePath() const
@@ -1026,13 +1039,15 @@ void ProgGeneralPage::fillApp(App &app) const
     app.iconPath = m_iconPath;
 
     fillAppPath(app);
+    fillAppAllowPublisher(app);
     fillAppApplyChild(app);
     fillAppEndTime(app);
 }
 
 void ProgGeneralPage::fillAppFile(App &app, Publisher &publisher) const
 {
-    publisher = m_publisherField->publisher();
+    publisher = m_allowPublisherField->isChecked() ? m_publisherField->filePublisher()
+                                                   : m_publisherField->publisher();
 
     // A mask has no snapshot
     if (app.isWildcard)
@@ -1049,6 +1064,19 @@ void ProgGeneralPage::fillAppPath(App &app) const
 
     app.appOriginPath = appPath;
     app.appPath = FileUtil::normalizePath(StringUtil::firstLine(appPath));
+}
+
+// The publisher's Program without a path instead of the file's one
+void ProgGeneralPage::fillAppAllowPublisher(App &app) const
+{
+    if (!m_allowPublisherField->isChecked())
+        return;
+
+    app.isWildcard = true;
+    app.setAction(App::ActionAllow);
+    app.appName = m_publisherField->filePublisher().name;
+    app.appOriginPath.clear();
+    app.appPath.clear();
 }
 
 void ProgGeneralPage::fillAppApplyChild(App &app) const

@@ -9,6 +9,7 @@
 
 QT_FORWARD_DECLARE_CLASS(QAbstractButton)
 
+class AllowPublisherField;
 class FileChangeField;
 class GroupsSelector;
 class LineEdit;
@@ -56,6 +57,7 @@ private:
     void initializeFileChangeField();
     void initializeNameField(bool isSingleSelection);
     void initializeNotesField(bool isSingleSelection);
+    void initializeAllowPublisherField();
     void initializeFocus();
 
     void retranslatePathPlaceholderText();
@@ -125,6 +127,7 @@ private:
     void saveScheduleAction(App::Action actionType, int minutes);
 
     void fillAppPath(App &app) const;
+    void fillAppAllowPublisher(App &app) const;
     void fillAppApplyChild(App &app) const;
     void fillAppEndTime(App &app) const;
 
@@ -152,6 +155,7 @@ private:
     QRadioButton *m_rbAsk = nullptr;
     QRadioButton *m_rbKillProcess = nullptr;
     QButtonGroup *m_btgActions = nullptr;
+    AllowPublisherField *m_allowPublisherField = nullptr;
 
     QCheckBox *m_cbSchedule = nullptr;
     QComboBox *m_comboScheduleAction = nullptr;

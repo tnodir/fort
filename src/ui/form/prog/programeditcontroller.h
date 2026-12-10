@@ -16,11 +16,16 @@ public:
 
     bool isWildcard() const { return m_isWildcard; }
     bool isNew() const { return !m_app.isValid(); }
+    bool isNewOrAlerted() const { return isNew() || m_app.alerted; }
     bool isSingleSelection() const { return m_appIdList.size() <= 1; }
 
     // The file's change is accepted by default
     bool acceptFileChange() const { return m_acceptFileChange; }
     void setAcceptFileChange(bool v) { m_acceptFileChange = v; }
+
+    // A new or alerted Program's file publisher may be allowed instead
+    bool offerAllowPublisher() const { return m_offerAllowPublisher; }
+    void setOfferAllowPublisher(bool v) { m_offerAllowPublisher = v; }
 
     void initialize(const App &app, const QVector<qint64> &appIdList = {});
 
@@ -68,6 +73,7 @@ private:
 private:
     bool m_isWildcard = false;
     bool m_acceptFileChange = false;
+    bool m_offerAllowPublisher = false;
 
     App m_app;
     QVector<qint64> m_appIdList;

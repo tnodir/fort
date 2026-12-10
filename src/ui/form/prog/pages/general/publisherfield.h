@@ -23,6 +23,9 @@ public:
     // The selected one: the file's publisher not known yet has no id
     Publisher publisher() const;
 
+    // The file's valid signature's one: it has no id, if not known yet
+    Publisher filePublisher() const;
+
     void initialize(quint16 publisherId);
 
     // The file's signature: its publisher is offered, if not known yet
