@@ -70,6 +70,37 @@ TEST_F(ConnFilterAppFileTest, appFileChanged)
             FORT_CONN_REASON_APP_FILE_CHANGED);
 }
 
+TEST_F(ConnFilterAppFileTest, appFileNeeded)
+{
+    App signedApp;
+    signedApp.publisherId = 1;
+    signedApp.appPath = "C:\\App\\signed.exe";
+
+    App pathApp;
+    pathApp.appPath = "C:\\App\\path.exe";
+
+    m_apps << signedApp << pathApp;
+    writeConf();
+
+    const char *drvConf = m_confBuf.data() + DriverCommon::confIoConfOff();
+
+    const auto isFileNeeded = [&](const QString &appPath) {
+        const auto app = DriverCommon::confAppPathFind(drvConf, appPath);
+        return DriverCommon::confAppFileNeeded(drvConf, app.data);
+    };
+
+    ASSERT_TRUE(isFileNeeded(signedApp.appPath));
+    ASSERT_FALSE(isFileNeeded(pathApp.appPath));
+
+    // The Program by the process's file of its publisher
+    const auto app = DriverCommon::confAppPathFind(drvConf, signedApp.appPath);
+    const auto fileApp =
+            DriverCommon::confAppFileFind(drvConf, signedApp.appPath, app, { .publisher_id = 1 });
+
+    ASSERT_TRUE(fileApp.data.flags.found);
+    ASSERT_EQ(fileApp.data.app_id, app.data.app_id);
+}
+
 TEST_F(ConnFilterAppFileTest, appFileUnknown)
 {
     App signedApp;

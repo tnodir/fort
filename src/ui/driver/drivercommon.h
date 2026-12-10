@@ -157,6 +157,7 @@ bool confIp6InRange(
 
 // The Program by the path only, then checked by the process's file, if it's needed
 FORT_CONF_APP_FIND_RESULT confAppPathFind(const void *drvConf, const QString &appPath);
+bool confAppFileNeeded(const void *drvConf, const FORT_APP_DATA &appData);
 FORT_CONF_APP_FIND_RESULT confAppFileFind(const void *drvConf, const QString &appPath,
         const FORT_CONF_APP_FIND_RESULT &app, const FORT_APP_FILE &file);
 
