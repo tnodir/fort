@@ -39,6 +39,7 @@ public:
     virtual bool updateApp(App &app);
     virtual bool updateAppName(qint64 appId, const QString &appName);
     virtual bool deleteApps(const QVector<qint64> &appIdList);
+    /* Alerts the Program in the driver too */
     virtual bool addAlertedApp(qint64 appId);
     virtual bool deleteAlertedApps();
     virtual bool clearAlerts();

@@ -49,7 +49,7 @@ public slots:
 
     bool writeServices(QByteArray &buf);
     bool writeConf(QByteArray &buf, bool onlyFlags = false);
-    bool writeApp(QByteArray &buf, bool remove = false);
+    virtual bool writeApp(QByteArray &buf, bool remove = false);
     bool writeZones(QByteArray &buf, bool onlyFlags = false);
     bool writeHostIps(QByteArray &buf);
     bool writeCountries(QByteArray &buf);
