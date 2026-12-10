@@ -37,23 +37,50 @@ inline constexpr int APP_END_TIMER_INTERVAL_MAX = 24 * 60 * 60 * 1000; // 1 day
 inline constexpr const char *appBackupColumns[] = { "origin_path", "path", "name", "notes",
     "is_wildcard", "apply_parent", "apply_child", "apply_spec_child", "kill_child", "block_inbound",
     "block_outbound", "lan_only", "parked", "log_stat", "log_allowed_conn", "log_blocked_conn",
-    "blocked", "ask", "kill_process", "end_action", "end_time", "creat_time" };
+    "blocked", "ask", "kill_process", "check_file_changes", "file_version", "file_signer",
+    "file_hash", "end_action", "end_time", "creat_time" };
+
+struct AppBackupColumns
+{
+    QStringList names;
+    QStringList values; // of the backup's app "ba"
+};
 
 /* An older backup may have less columns */
-QString appBackupColumnNames(SqliteDb *sqliteDb, const QString &schemaName)
+AppBackupColumns selectAppBackupColumns(const QStringList &backupColumns, const QString &schemaName)
 {
-    const QStringList backupColumns = sqliteDb->columnNames("app", schemaName);
+    AppBackupColumns columns;
 
-    QStringList columns;
     for (const char *name : appBackupColumns) {
         const QLatin1String column(name);
 
         if (backupColumns.contains(column)) {
-            columns.append(column);
+            columns.names.append(column);
+            columns.values.append("ba." + QString(column));
         }
     }
 
-    return columns.join(", ");
+    // The publishers are matched by their signers
+    if (backupColumns.contains(QLatin1String("publisher_id"))) {
+        columns.names.append("publisher_id");
+        columns.values.append("(SELECT p.publisher_id FROM publisher p"
+                              "  JOIN "
+                + SqliteDb::entityName(schemaName, "publisher")
+                + " bp ON bp.signer = p.signer"
+                  "  WHERE bp.publisher_id = ba.publisher_id)");
+    }
+
+    return columns;
+}
+
+bool importPublishersBackup(SqliteDb *sqliteDb, const QString &schemaName)
+{
+    const QString sql = "INSERT INTO publisher(signer, name, subject)"
+                        "  SELECT signer, name, subject FROM "
+            + SqliteDb::entityName(schemaName, "publisher")
+            + " bp WHERE NOT EXISTS (SELECT 1 FROM publisher WHERE signer = bp.signer);";
+
+    return DbQuery(sqliteDb).sql(sql).executeOk();
 }
 
 #define SELECT_APP_FIELDS                                                                          \
@@ -86,6 +113,11 @@ QString appBackupColumnNames(SqliteDb *sqliteDb, const QString &schemaName)
     "    t.accept_zones,"                                                                          \
     "    t.reject_zones,"                                                                          \
     "    t.filters_text,"                                                                          \
+    "    t.publisher_id,"                                                                          \
+    "    t.check_file_changes,"                                                                    \
+    "    t.file_version,"                                                                          \
+    "    t.file_signer,"                                                                           \
+    "    t.file_hash,"                                                                             \
     "    (SELECT group_concat(r.rule_id ORDER BY r.order_index)"                                   \
     "      FROM app_rule r WHERE r.app_id = t.app_id) AS rule_ids,"                                \
     "    t.end_action,"                                                                            \
@@ -124,11 +156,12 @@ const char *const sqlUpsertApp = "INSERT INTO app(origin_path, path,"
                                  "    log_allowed_conn, log_blocked_conn, blocked, ask,"
                                  "    kill_process, groups_mask, in_limit_enabled,"
                                  "    out_limit_enabled, in_limit_id, out_limit_id,"
-                                 "    accept_zones, reject_zones, filters_text,"
+                                 "    accept_zones, reject_zones, filters_text, publisher_id,"
+                                 "    check_file_changes, file_version, file_signer, file_hash,"
                                  "    end_action, end_time, creat_time)"
                                  "  VALUES(?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13,"
                                  "    ?14, ?15, ?16, ?17, ?18, ?19, ?20, ?21, ?22, ?23, ?24, ?25,"
-                                 "    ?26, ?27, ?28, ?29, ?30, ?31, ?32)"
+                                 "    ?26, ?27, ?28, ?29, ?30, ?31, ?32, ?33, ?34, ?35, ?36, ?37)"
                                  "  ON CONFLICT(path) DO UPDATE"
                                  "  SET origin_path = ?2, icon_path = ?4,"
                                  "    name = ?5, notes = ?6, is_wildcard = ?7,"
@@ -141,8 +174,10 @@ const char *const sqlUpsertApp = "INSERT INTO app(origin_path, path,"
                                  "    in_limit_enabled = ?23, out_limit_enabled = ?24,"
                                  "    in_limit_id = ?25, out_limit_id = ?26,"
                                  "    accept_zones = ?27, reject_zones = ?28,"
-                                 "    filters_text = ?29,"
-                                 "    end_action = ?30, end_time = ?31"
+                                 "    filters_text = ?29, publisher_id = ?30,"
+                                 "    check_file_changes = ?31, file_version = ?32,"
+                                 "    file_signer = ?33, file_hash = ?34,"
+                                 "    end_action = ?35, end_time = ?36"
                                  "  RETURNING app_id;";
 
 const char *const sqlUpdateApp = "UPDATE app"
@@ -157,8 +192,10 @@ const char *const sqlUpdateApp = "UPDATE app"
                                  "    in_limit_enabled = ?23, out_limit_enabled = ?24,"
                                  "    in_limit_id = ?25, out_limit_id = ?26,"
                                  "    accept_zones = ?27, reject_zones = ?28,"
-                                 "    filters_text = ?29,"
-                                 "    end_action = ?30, end_time = ?31"
+                                 "    filters_text = ?29, publisher_id = ?30,"
+                                 "    check_file_changes = ?31, file_version = ?32,"
+                                 "    file_signer = ?33, file_hash = ?34,"
+                                 "    end_action = ?35, end_time = ?36"
                                  "  WHERE app_id = ?1"
                                  "  RETURNING app_id;";
 
@@ -320,6 +357,11 @@ void ConfAppManager::beginAddOrUpdateApp(App &app, bool onlyUpdate, bool &ok)
         app.zones.accept_mask,
         app.zones.reject_mask,
         DbVar::nullable(app.filtersText),
+        DbVar::nullable(app.publisherId),
+        app.checkFileChanges,
+        DbVar::nullable(app.fileSnapshot.version),
+        DbVar::nullable(app.fileSnapshot.signer),
+        DbVar::nullable(app.fileSnapshot.hash),
         app.scheduleAction,
         DbVar::nullable(app.scheduleTime),
         DbVar::nullable(DateUtil::now(), onlyUpdate),
@@ -851,18 +893,27 @@ bool ConfAppManager::importAppsBackup(const QString &path)
 
     const QString schemaApp = SqliteDb::entityName(schemaName, "app");
 
-    const QString columnNames = appBackupColumnNames(sqliteDb(), schemaName);
+    const QStringList backupColumns = sqliteDb()->columnNames("app", schemaName);
+    const bool hasPublishers = backupColumns.contains(QLatin1String("publisher_id"));
 
-    const QString sql = "INSERT INTO app(" + columnNames + ") SELECT " + columnNames + " FROM "
-            + schemaApp + " ba WHERE NOT EXISTS (SELECT 1 FROM app WHERE path = ba.path);";
+    const AppBackupColumns columns = selectAppBackupColumns(backupColumns, schemaName);
+
+    const QString sql = "INSERT INTO app(" + columns.names.join(", ") + ") SELECT "
+            + columns.values.join(", ") + " FROM " + schemaApp
+            + " ba WHERE NOT EXISTS (SELECT 1 FROM app WHERE path = ba.path);";
 
     beginWriteTransaction();
 
     const qint64 oldMaxAppId =
             DbQuery(sqliteDb()).sql("SELECT MAX(app_id) FROM app;").execute().toLongLong();
 
+    // Import publishers
+    bool ok = !hasPublishers || importPublishersBackup(sqliteDb(), schemaName);
+
     // Import apps
-    bool ok = DbQuery(sqliteDb()).sql(sql).executeOk();
+    if (ok) {
+        DbQuery(sqliteDb(), &ok).sql(sql).executeOk();
+    }
 
     // Add alerts
     if (ok) {
@@ -956,10 +1007,15 @@ void ConfAppManager::fillApp(App &app, const SqliteStmt &stmt)
     app.zones.accept_mask = stmt.columnUInt(26);
     app.zones.reject_mask = stmt.columnUInt(27);
     app.filtersText = stmt.columnText(28);
-    app.ruleSet = ConfUtil::parseRuleSetIds(stmt.columnText(29));
-    app.scheduleAction = stmt.columnInt(30);
-    app.scheduleTime = stmt.columnDateTime(31);
-    app.alerted = stmt.columnBool(32);
+    app.publisherId = stmt.columnUInt(29);
+    app.checkFileChanges = stmt.columnBool(30);
+    app.fileSnapshot.version = stmt.columnText(31);
+    app.fileSnapshot.signer = stmt.columnText(32);
+    app.fileSnapshot.hash = stmt.columnBlob(33);
+    app.ruleSet = ConfUtil::parseRuleSetIds(stmt.columnText(34));
+    app.scheduleAction = stmt.columnInt(35);
+    app.scheduleTime = stmt.columnDateTime(36);
+    app.alerted = stmt.columnBool(37);
 }
 
 bool ConfAppManager::updateDriverDeleteApp(const QString &appPath)

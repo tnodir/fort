@@ -73,6 +73,16 @@ CREATE TABLE speed_limit(
   mod_time INTEGER NOT NULL
 );
 
+CREATE TABLE publisher(
+  publisher_id INTEGER PRIMARY KEY AUTOINCREMENT
+    CHECK(publisher_id <= 65535), -- not reused: the driver's UINT16, the processes refer to the ids
+  signer TEXT NOT NULL, -- the signing certificate's subject: CN, O, C
+  name TEXT NOT NULL,
+  subject TEXT -- the full subject, for display
+);
+
+CREATE UNIQUE INDEX publisher_signer_uk ON publisher(signer);
+
 CREATE TABLE app(
   app_id INTEGER PRIMARY KEY AUTOINCREMENT, -- not reused: the driver's log refers to the ids
   origin_path TEXT,
@@ -103,6 +113,11 @@ CREATE TABLE app(
   accept_zones INTEGER NOT NULL DEFAULT 0, -- zone ids bit mask
   reject_zones INTEGER NOT NULL DEFAULT 0, -- zone ids bit mask
   filters_text TEXT,
+  publisher_id INTEGER, -- the file must be signed by the publisher
+  check_file_changes BOOLEAN NOT NULL DEFAULT 1, -- compare the file with its snapshot
+  file_version TEXT, -- the snapshot of the file accepted by the user
+  file_signer TEXT,
+  file_hash BLOB, -- Authenticode digest
   creat_time INTEGER NOT NULL,
   end_action INTEGER NOT NULL DEFAULT 0,
   end_time INTEGER
@@ -112,6 +127,7 @@ CREATE UNIQUE INDEX app_path_uk ON app(path);
 CREATE INDEX app_name_idx ON app(lower(name));
 CREATE INDEX app_in_limit_id_idx ON app(in_limit_id);
 CREATE INDEX app_out_limit_id_idx ON app(out_limit_id);
+CREATE INDEX app_publisher_id_idx ON app(publisher_id);
 CREATE INDEX app_end_time_idx ON app(end_time);
 
 CREATE TABLE app_alert(

@@ -10,6 +10,16 @@
 #include <conf/rule.h>
 #include <util/conf/connapp.h>
 
+// The Program's file as the user accepted it
+struct AppFileSnapshot
+{
+    bool operator==(const AppFileSnapshot &o) const = default;
+
+    QString version;
+    QString signer; // the signing certificate's subject: CN, O, C; empty - not signed validly
+    QByteArray hash; // Authenticode digest
+};
+
 class App
 {
 public:
@@ -26,7 +36,7 @@ public:
     bool isExtraFlagsEqual(const App &o) const;
     bool isZonesEqual(const App &o) const;
     bool isSpeedLimitsEqual(const App &o) const;
-    bool isPathsEqual(const App &o) const;
+    bool isFileEqual(const App &o) const;
     bool isScheduleEqual(const App &o) const;
     bool isTextsEqual(const App &o) const;
     bool isOptionsEqual(const App &o) const;
@@ -76,10 +86,13 @@ public:
     bool alerted : 1 = false;
     bool inLimitEnabled : 1 = true;
     bool outLimitEnabled : 1 = true;
+    bool checkFileChanges : 1 = true;
 
     qint8 scheduleAction : 4 = ActionBlock;
 
     FORT_SPEED_LIMIT_IDS speedLimits = {};
+
+    quint16 publisherId = 0; // the file must be signed by the publisher, 0 - any file
 
     quint32 groups = 0;
 
@@ -93,6 +106,8 @@ public:
     QString appName;
     QString notes;
     QString filtersText;
+
+    AppFileSnapshot fileSnapshot;
 
     RuleSetList ruleSet;
 

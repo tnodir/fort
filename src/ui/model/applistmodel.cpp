@@ -269,11 +269,16 @@ bool AppListModel::updateTableRow(const QVariantHash &vars, int /*row*/) const
     m_appRow.zones.accept_mask = stmt.columnUInt(26);
     m_appRow.zones.reject_mask = stmt.columnUInt(27);
     m_appRow.filtersText = stmt.columnText(28);
-    m_appRow.ruleSet = ConfUtil::parseRuleSetIds(stmt.columnText(29));
-    m_appRow.scheduleAction = stmt.columnInt(30);
-    m_appRow.scheduleTime = stmt.columnDateTime(31);
-    m_appRow.creatTime = stmt.columnDateTime(32);
-    m_appRow.alerted = stmt.columnBool(33);
+    m_appRow.publisherId = stmt.columnUInt(29);
+    m_appRow.checkFileChanges = stmt.columnBool(30);
+    m_appRow.fileSnapshot.version = stmt.columnText(31);
+    m_appRow.fileSnapshot.signer = stmt.columnText(32);
+    m_appRow.fileSnapshot.hash = stmt.columnBlob(33);
+    m_appRow.ruleSet = ConfUtil::parseRuleSetIds(stmt.columnText(34));
+    m_appRow.scheduleAction = stmt.columnInt(35);
+    m_appRow.scheduleTime = stmt.columnDateTime(36);
+    m_appRow.creatTime = stmt.columnDateTime(37);
+    m_appRow.alerted = stmt.columnBool(38);
 
     return true;
 }
@@ -310,6 +315,11 @@ QString AppListModel::sqlBase() const
            "    t.accept_zones,"
            "    t.reject_zones,"
            "    t.filters_text,"
+           "    t.publisher_id,"
+           "    t.check_file_changes,"
+           "    t.file_version,"
+           "    t.file_signer,"
+           "    t.file_hash,"
            "    (SELECT group_concat(ar.rule_id ORDER BY ar.order_index)"
            "      FROM app_rule ar WHERE ar.app_id = t.app_id) AS rule_ids,"
            "    t.end_action,"

@@ -212,7 +212,8 @@ QVariantList ConfAppManagerRpc::appToVarList(const App &app)
         app.inLimitEnabled, app.outLimitEnabled, app.groups, app.speedLimits.in_limit_id,
         app.speedLimits.out_limit_id, app.zones.accept_mask, app.zones.reject_mask, app.appId,
         app.appOriginPath, app.appPath, app.iconPath, app.appName, app.notes, app.scheduleAction,
-        app.scheduleTime, app.filtersText, ruleSetList };
+        app.scheduleTime, app.filtersText, app.publisherId, app.checkFileChanges,
+        app.fileSnapshot.version, app.fileSnapshot.signer, app.fileSnapshot.hash, ruleSetList };
 }
 
 App ConfAppManagerRpc::varListToApp(const QVariantList &v)
@@ -249,7 +250,12 @@ App ConfAppManagerRpc::varListToApp(const QVariantList &v)
     app.scheduleAction = v.value(28).toInt();
     app.scheduleTime = v.value(29).toDateTime();
     app.filtersText = v.value(30).toString();
-    VariantUtil::listToVector(v.value(31).toList(), app.ruleSet);
+    app.publisherId = v.value(31).toUInt();
+    app.checkFileChanges = v.value(32).toBool();
+    app.fileSnapshot.version = v.value(33).toString();
+    app.fileSnapshot.signer = v.value(34).toString();
+    app.fileSnapshot.hash = v.value(35).toByteArray();
+    VariantUtil::listToVector(v.value(36).toList(), app.ruleSet);
     return app;
 }
 
