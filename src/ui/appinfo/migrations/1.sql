@@ -6,7 +6,18 @@ CREATE TABLE app(
   company_name TEXT,
   product_name TEXT,
   product_ver TEXT,
+  sign_status INTEGER,
+  sign_check_time INTEGER,
+  signer TEXT,
+  signer_name TEXT,
+  signer_subject TEXT,
+  signer_root BLOB,
+  file_hash BLOB,
   file_mod_time INTEGER,
+  file_size INTEGER,
+  file_volume INTEGER,
+  file_id INTEGER,
+  file_usn INTEGER,
   icon_id INTEGER
 );
 

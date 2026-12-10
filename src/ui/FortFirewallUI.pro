@@ -20,6 +20,7 @@ SOURCES += \
     appinfo/appinfoutil.cpp \
     appinfo/appinfoworker.cpp \
     appinfo/appnamecache.cpp \
+    appinfo/appsignutil.cpp \
     conf/addressgroup.cpp \
     conf/app.cpp \
     conf/confappbackup.cpp \
@@ -488,6 +489,7 @@ HEADERS += \
     appinfo/appinfoutil.h \
     appinfo/appinfoworker.h \
     appinfo/appnamecache.h \
+    appinfo/appsignutil.h \
     conf/addressgroup.h \
     conf/app.h \
     conf/confappbackup.h \

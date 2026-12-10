@@ -9,6 +9,8 @@ QT_FORWARD_DECLARE_CLASS(QLabel)
 QT_FORWARD_DECLARE_CLASS(QLineEdit)
 QT_FORWARD_DECLARE_CLASS(QToolButton)
 
+class AppInfo;
+
 // The current program's path and version, updated by the AppInfoCache
 class AppInfoRow : public QWidget
 {
@@ -28,6 +30,8 @@ public slots:
 private:
     void setupUi();
 
+    void refreshAppPublisher(const AppInfo &appInfo);
+
 private:
     std::function<QString()> m_appPathFunc;
 
@@ -37,7 +41,8 @@ private:
     QToolButton *m_btAppOpenFolder = nullptr;
     QLineEdit *m_lineAppPath = nullptr;
     QLabel *m_labelAppProductName = nullptr;
-    QLabel *m_labelAppCompanyName = nullptr;
+    QLabel *m_labelAppPublisher = nullptr;
+    QLabel *m_labelAppSignStatus = nullptr;
 };
 
 #endif // APPINFOROW_H

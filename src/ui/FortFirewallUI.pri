@@ -13,4 +13,4 @@ include($$PWD/../dns/FortFirewallDns.pri)
 include($$PWD/../proxy/FortFirewallProxy.pri)
 
 # Windows
-LIBS *= -lcrypt32 -liphlpapi -lmpr -lntdll -lwinmm
+LIBS *= -lcrypt32 -liphlpapi -lmpr -lntdll -lwinmm -lwintrust
