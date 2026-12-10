@@ -69,3 +69,31 @@ TEST_F(ConnFilterAppFileTest, appFileChanged)
     checkAppMismatch(snapshotApp, { .changed = true }, { .changed = false },
             FORT_CONN_REASON_APP_FILE_CHANGED);
 }
+
+TEST_F(ConnFilterAppFileTest, appFileUnknown)
+{
+    App signedApp;
+    signedApp.publisherId = 1;
+    signedApp.appPath = "C:\\App\\signed.exe";
+
+    m_apps << signedApp;
+    writeConf();
+
+    const auto checkConn = [&](bool fileUnknown) {
+        FORT_CONF_META_CONN conn = connFilterConn("8.8.8.8");
+        conn.file_unknown = fileUnknown;
+
+        return DriverCommon::confConnFilter(
+                connFilterConf(), &conn, confAppFind(signedApp.appPath, { .publisher_id = 1 }));
+    };
+
+    for (const auto mode : { FirewallConf::ModeAskToConnect, FirewallConf::ModeAllowAll }) {
+        setFilterMode(mode);
+
+        // Blocked till the process's file is checked
+        ASSERT_EQ(checkConn(/*fileUnknown=*/true), DriverCommon::ConnFilterBlocked);
+
+        // The Program by the process's checked file
+        ASSERT_EQ(checkConn(/*fileUnknown=*/false), DriverCommon::ConnFilterAllowed);
+    }
+}

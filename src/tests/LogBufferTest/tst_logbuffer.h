@@ -14,6 +14,7 @@
 #include <log/logentryflowtraf.h>
 #include <log/logentryprocexit.h>
 #include <log/logentryprocnew.h>
+#include <log/logentryprocsign.h>
 #include <log/logentryprocstart.h>
 #include <log/logentrytime.h>
 #include <util/dateutil.h>
@@ -512,6 +513,42 @@ TEST_F(LogBufferTest, procStartExitWriteRead)
         LogEntryProcExit procExitEntry;
         buf.readEntryProcPid(&procExitEntry);
         ASSERT_EQ(procExitEntry.pid(), i + 41);
+    }
+
+    ASSERT_EQ(buf.offset(), buf.top());
+}
+
+TEST_F(LogBufferTest, procSignWriteRead)
+{
+    const QString path("C:\\test\\app.exe");
+
+    const int testCount = 3;
+
+    LogBuffer buf;
+
+    // Write: the Process Sign records of different sizes
+    for (int i = 0; i < testCount; ++i) {
+        LogEntryProcSign procSignEntry(i + 11, path.left(path.size() - i));
+        procSignEntry.setCreateTime(0x123456789LL + i);
+        procSignEntry.setWritable(i == 1);
+        procSignEntry.setVolumeSerial(0x89ABCDEF + i);
+        procSignEntry.setFileId(0x123456789ABCDEFULL + i);
+        procSignEntry.setUsn(0x2345678901LL + i);
+        buf.writeEntryProcSign(&procSignEntry);
+    }
+
+    // Read
+    for (int i = 0; i < testCount; ++i) {
+        ASSERT_EQ(buf.peekEntryType(), FORT_LOG_TYPE_PROC_SIGN);
+        LogEntryProcSign procSignEntry;
+        buf.readEntryProcSign(&procSignEntry);
+        ASSERT_EQ(procSignEntry.pid(), i + 11);
+        ASSERT_EQ(procSignEntry.createTime(), 0x123456789LL + i);
+        ASSERT_EQ(procSignEntry.writable(), i == 1);
+        ASSERT_EQ(procSignEntry.volumeSerial(), 0x89ABCDEF + i);
+        ASSERT_EQ(procSignEntry.fileId(), 0x123456789ABCDEFULL + i);
+        ASSERT_EQ(procSignEntry.usn(), 0x2345678901LL + i);
+        ASSERT_EQ(procSignEntry.kernelPath(), path.left(path.size() - i));
     }
 
     ASSERT_EQ(buf.offset(), buf.top());

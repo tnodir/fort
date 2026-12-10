@@ -7,6 +7,7 @@
 
 #include "fortcnf_conf.h"
 #include "fortdev.h"
+#include "fortps_file.h"
 #include "fortthr.h"
 #include "fortutl.h"
 
@@ -78,6 +79,7 @@ FORT_API void fort_pending_packet_conn_set(PFORT_PENDING_PACKET pkt, PCFORT_CONF
 {
     pkt->app_asked = (UCHAR) conn->app_asked;
     pkt->inbound = (UCHAR) conn->inbound;
+    pkt->publisher_pended = (UCHAR) conn->file_unknown;
     pkt->process_id = conn->process_id;
     pkt->flow_id = conn->flow_id;
 
@@ -273,8 +275,14 @@ static NTSTATUS fort_pending_add_packet_locked(PFORT_PENDING pending, PCFORT_CAL
 {
     /* The closing device clears the flag before the pending packets: the one added later isn't
      * decided by the next master */
-    if (fort_device_flag(&fort_device()->conf, FORT_DEVICE_IS_OPENED) == 0)
+    if (!fort_device_opened())
         return STATUS_DEVICE_NOT_CONNECTED;
+
+    /* The process's file is checked meanwhile: its checking reauthorizes only the pended ones */
+    if (conn->file_unknown
+            && fort_pstree_proc_file_checked(
+                    &fort_device()->ps_tree, conn->process_id, /*app_file=*/NULL))
+        return STATUS_RETRY;
 
     /* Check the Limits */
     if (pending->packet_count >= FORT_PENDING_PACKET_COUNT_MAX)

@@ -131,3 +131,84 @@ FORT_API void fort_psfile_get(PFILE_OBJECT fileObject, PFORT_PSFILE file)
     fort_psfile_get_usn(fileObject, file);
     fort_psfile_get_writable(fileObject, file);
 }
+
+/* Called under the lock with the process's node or NULL */
+typedef BOOL FORT_PSTREE_PROC_FILE_FUNC(PFORT_PSNODE proc, void *arg);
+
+static BOOL fort_pstree_proc_file_call(
+        PFORT_PSTREE ps_tree, DWORD processId, FORT_PSTREE_PROC_FILE_FUNC *func, void *arg)
+{
+    BOOL res;
+
+    KLOCK_QUEUE_HANDLE lock_queue;
+    KeAcquireInStackQueuedSpinLock(&ps_tree->lock, &lock_queue);
+
+    PFORT_PSNODE proc = fort_pstree_find_proc(ps_tree, processId);
+
+    res = func(proc, arg);
+
+    KeReleaseInStackQueuedSpinLock(&lock_queue);
+
+    return res;
+}
+
+static BOOL fort_pstree_proc_file_checked_func(PFORT_PSNODE proc, void *arg)
+{
+    if (proc == NULL)
+        return TRUE;
+
+    if (proc->file_state != FORT_PSNODE_FILE_CHECKED)
+        return FALSE;
+
+    PFORT_APP_FILE app_file = arg;
+    if (app_file != NULL) {
+        *app_file = proc->app_file;
+    }
+
+    return TRUE;
+}
+
+FORT_API BOOL fort_pstree_proc_file_checked(
+        PFORT_PSTREE ps_tree, DWORD processId, PFORT_APP_FILE app_file)
+{
+    return fort_pstree_proc_file_call(
+            ps_tree, processId, &fort_pstree_proc_file_checked_func, app_file);
+}
+
+static BOOL fort_pstree_proc_file_request_func(PFORT_PSNODE proc, void *arg)
+{
+    if (proc == NULL || proc->file_state != FORT_PSNODE_FILE_UNCHECKED)
+        return FALSE;
+
+    proc->file_state = FORT_PSNODE_FILE_CHECKING;
+
+    PFORT_LOG_PROC_SIGN_HEADER header = arg;
+    header->create_time = proc->create_time;
+    header->proc.process_id = proc->process_id;
+    header->file = proc->file;
+
+    return TRUE;
+}
+
+FORT_API BOOL fort_pstree_proc_file_request(
+        PFORT_PSTREE ps_tree, DWORD processId, PFORT_LOG_PROC_SIGN_HEADER header)
+{
+    return fort_pstree_proc_file_call(
+            ps_tree, processId, &fort_pstree_proc_file_request_func, header);
+}
+
+static BOOL fort_pstree_proc_file_unrequest_func(PFORT_PSNODE proc, void *arg)
+{
+    UNUSED(arg);
+
+    if (proc != NULL && proc->file_state == FORT_PSNODE_FILE_CHECKING) {
+        proc->file_state = FORT_PSNODE_FILE_UNCHECKED;
+    }
+
+    return FALSE;
+}
+
+FORT_API void fort_pstree_proc_file_unrequest(PFORT_PSTREE ps_tree, DWORD processId)
+{
+    fort_pstree_proc_file_call(ps_tree, processId, &fort_pstree_proc_file_unrequest_func, NULL);
+}

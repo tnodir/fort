@@ -14,7 +14,7 @@ static void fort_log_path_write(char *p, PCFORT_APP_PATH path)
     RtlZeroMemory(p + path_len, FORT_ALIGN_SIZE(path_len, FORT_LOG_ALIGN) - path_len);
 }
 
-/* The flow's id by its low and high halves */
+/* The 64-bit value by its low and high halves */
 static UINT32 *fort_log_u64_write(UINT32 *up, UINT64 v)
 {
     *up++ = (UINT32) v;
@@ -234,6 +234,46 @@ FORT_API void fort_log_proc_start_header_read(const char *p, PFORT_LOG_PROC_STAR
     header->parent_process_id = *up++;
 
     fort_log_u64_read(up, (UINT64 *) &header->create_time);
+}
+
+FORT_API void fort_log_proc_sign_header_write(char *p, PCFORT_LOG_PROC_SIGN_HEADER header)
+{
+    UINT32 *up = fort_log_proc_header_write(p, FORT_LOG_TYPE_PROC_SIGN, &header->proc);
+
+    up = fort_log_u64_write(up, (UINT64) header->create_time);
+
+    PCFORT_PSFILE file = &header->file;
+
+    *up++ = file->writable;
+    *up++ = file->volume_serial;
+
+    up = fort_log_u64_write(up, file->file_id);
+
+    fort_log_u64_write(up, (UINT64) file->usn);
+}
+
+FORT_API void fort_log_proc_sign_write(
+        char *p, PCFORT_LOG_PROC_SIGN_HEADER header, PCFORT_APP_PATH path)
+{
+    fort_log_proc_sign_header_write(p, header);
+
+    fort_log_path_write(p + FORT_LOG_PROC_SIGN_HEADER_SIZE, path);
+}
+
+FORT_API void fort_log_proc_sign_header_read(const char *p, PFORT_LOG_PROC_SIGN_HEADER header)
+{
+    const UINT32 *up = fort_log_proc_header_read(p, &header->proc);
+
+    up = fort_log_u64_read(up, (UINT64 *) &header->create_time);
+
+    PFORT_PSFILE file = &header->file;
+
+    file->writable = (*up++ != 0);
+    file->volume_serial = *up++;
+
+    up = fort_log_u64_read(up, &file->file_id);
+
+    fort_log_u64_read(up, (UINT64 *) &file->usn);
 }
 
 FORT_API void fort_log_proc_new_header_write(char *p, PCFORT_LOG_PROC_NEW_HEADER header)

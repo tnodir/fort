@@ -565,6 +565,7 @@ typedef struct fort_conf_meta_conn
     UINT16 ignore : 1;
     UINT16 ask_to_connect : 1;
     UINT16 app_asked : 1; /* asked by the App's data, else by a Rule */
+    UINT16 file_unknown : 1; /* the Program is found after the process's file check */
     UINT16 proc_logged : 1; /* the process's PROC_NEW is logged */
     UINT16 flow_logging : 1; /* the CONN logs the flow */
     UINT16 activity_only : 1; /* the CONN isn't logged by the flags, only for the Activity */

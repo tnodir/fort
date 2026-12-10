@@ -46,6 +46,39 @@ typedef struct fort_ps_opt
 
 typedef const FORT_PS_OPT *PCFORT_PS_OPT;
 
+#define FORT_PSNODE_FILE_UNCHECKED 0
+#define FORT_PSNODE_FILE_CHECKING  1 /* its PROC_SIGN is logged */
+#define FORT_PSNODE_FILE_CHECKED   2
+
+/* Synchronize with tommy_hashdyn_node! */
+typedef struct fort_psnode
+{
+    struct fort_psnode *next;
+    struct fort_psnode *prev;
+
+    PFORT_PSNAME_NODE ps_name; /* tommy_hashdyn_node::data */
+
+    tommy_key_t pid_hash; /* tommy_hashdyn_node::index */
+
+    UCHAR file_state; /* FORT_PSNODE_FILE_* */
+
+    FORT_APP_FILE app_file; /* the image's file, as checked by the service */
+
+    INT64 create_time; /* 0, when unknown */
+
+    INT64 allowed_time; /* allowed by the user till the interrupt time, instead of Ask to Connect */
+
+    UINT32 process_id;
+
+    FORT_PS_OPT ps_opt;
+
+    PFORT_PSNAME_NODE image_name; /* the image's path, as the WFP's process paths */
+
+    FORT_PSFILE file; /* the image's file, when created with the files' checks */
+} FORT_PSNODE, *PFORT_PSNODE;
+
+typedef const FORT_PSNODE *PCFORT_PSNODE;
+
 #if defined(__cplusplus)
 extern "C" {
 #endif
@@ -54,6 +87,9 @@ FORT_API void fort_pstree_open(PFORT_PSTREE ps_tree, PFORT_PSNAMES ps_names);
 
 /* Returns FALSE, when the process monitor is still active */
 FORT_API BOOL fort_pstree_close(PFORT_PSTREE ps_tree);
+
+/* Returns the process's node, which is valid under the lock; NULL for the process ID 0 */
+FORT_API PFORT_PSNODE fort_pstree_find_proc(PFORT_PSTREE ps_tree, DWORD processId);
 
 /* Logs the processes' PROC_START, when log_start */
 FORT_API void fort_pstree_enum_processes(PFORT_PSTREE ps_tree, BOOL log_start);

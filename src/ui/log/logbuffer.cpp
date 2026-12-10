@@ -7,6 +7,7 @@
 #include "logentryflowclosed.h"
 #include "logentryflowtraf.h"
 #include "logentryprocnew.h"
+#include "logentryprocsign.h"
 #include "logentryprocstart.h"
 #include "logentrystattraf.h"
 #include "logentrytime.h"
@@ -287,6 +288,49 @@ void LogBuffer::readEntryProcStart(LogEntryProcStart *logEntry)
     logEntry->setCreateTime(header.create_time);
 
     skipEntry(DriverCommon::logProcStartSize(pathLen));
+}
+
+void LogBuffer::writeEntryProcSign(const LogEntryProcSign *logEntry)
+{
+    const QString path = logEntry->kernelPath();
+    const quint16 pathLen = pathSize(path);
+
+    char *output = appendEntry(DriverCommon::logProcSignSize(pathLen));
+
+    const FORT_LOG_PROC_SIGN_HEADER header = {
+        .create_time = logEntry->createTime(),
+        .proc = procHeader(logEntry, pathLen),
+        .file = {
+            .writable = logEntry->writable(),
+            .volume_serial = logEntry->volumeSerial(),
+            .file_id = logEntry->fileId(),
+            .usn = logEntry->usn(),
+        },
+    };
+
+    DriverCommon::logProcSignHeaderWrite(output, header);
+
+    writePath(output + DriverCommon::logProcSignHeaderSize(), path);
+}
+
+void LogBuffer::readEntryProcSign(LogEntryProcSign *logEntry)
+{
+    const char *input = entryInput();
+
+    const auto header = DriverCommon::logProcSignHeaderRead(input);
+
+    const quint16 pathLen = header.proc.path_len;
+
+    const QString path = readPath(input + DriverCommon::logProcSignHeaderSize(), pathLen);
+
+    setProcEntry(logEntry, header.proc, path);
+    logEntry->setCreateTime(header.create_time);
+    logEntry->setWritable(header.file.writable);
+    logEntry->setVolumeSerial(header.file.volume_serial);
+    logEntry->setFileId(header.file.file_id);
+    logEntry->setUsn(header.file.usn);
+
+    skipEntry(DriverCommon::logProcSignSize(pathLen));
 }
 
 void LogBuffer::writeEntryProcNew(const LogEntryProcNew *logEntry)

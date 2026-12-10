@@ -14,6 +14,7 @@ typedef struct fort_pending_packet
     UCHAR inbound : 1;
     UCHAR app_asked : 1; /* asked by the App's data, else by a Rule: decided by the user only */
     UCHAR unlogged : 1; /* not shown to the user: blocked by the worker */
+    UCHAR publisher_pended : 1; /* pended till the process's file is checked */
 
     /* The inbound connection's CONN kept after the packet: it's blocked without its
      * reauthorization */

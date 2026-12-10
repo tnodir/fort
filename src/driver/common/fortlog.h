@@ -40,7 +40,7 @@
     (FORT_LOG_CONN_INHERIT_PATH_OFFSET(path_len, isIPv6)                                           \
             + FORT_ALIGN_SIZE(inherit_path_len, FORT_LOG_ALIGN))
 
-/* The process's header, which PROC_START and PROC_NEW begin with */
+/* The process's header, which PROC_START, PROC_NEW and PROC_SIGN begin with */
 #define FORT_LOG_PROC_HEADER_SIZE (2 * sizeof(UINT32))
 
 typedef struct fort_log_proc_header
@@ -64,6 +64,21 @@ typedef struct fort_log_proc_start_header
 } FORT_LOG_PROC_START_HEADER, *PFORT_LOG_PROC_START_HEADER;
 
 typedef const FORT_LOG_PROC_START_HEADER *PCFORT_LOG_PROC_START_HEADER;
+
+#define FORT_LOG_PROC_SIGN_HEADER_SIZE (FORT_LOG_PROC_HEADER_SIZE + 8 * sizeof(UINT32))
+
+#define FORT_LOG_PROC_SIGN_SIZE(path_len)                                                          \
+    (FORT_LOG_PROC_SIGN_HEADER_SIZE + FORT_ALIGN_SIZE(path_len, FORT_LOG_ALIGN))
+
+/* The process's image file to be checked by the service */
+typedef struct fort_log_proc_sign_header
+{
+    INT64 create_time;
+    FORT_LOG_PROC_HEADER proc;
+    FORT_PSFILE file;
+} FORT_LOG_PROC_SIGN_HEADER, *PFORT_LOG_PROC_SIGN_HEADER;
+
+typedef const FORT_LOG_PROC_SIGN_HEADER *PCFORT_LOG_PROC_SIGN_HEADER;
 
 #define FORT_LOG_PROC_NEW_HEADER_SIZE (FORT_LOG_PROC_HEADER_SIZE + 2 * sizeof(UINT32))
 
@@ -146,6 +161,13 @@ FORT_API void fort_log_proc_start_write(
         char *p, PCFORT_LOG_PROC_START_HEADER header, PCFORT_APP_PATH path);
 
 FORT_API void fort_log_proc_start_header_read(const char *p, PFORT_LOG_PROC_START_HEADER header);
+
+FORT_API void fort_log_proc_sign_header_write(char *p, PCFORT_LOG_PROC_SIGN_HEADER header);
+
+FORT_API void fort_log_proc_sign_write(
+        char *p, PCFORT_LOG_PROC_SIGN_HEADER header, PCFORT_APP_PATH path);
+
+FORT_API void fort_log_proc_sign_header_read(const char *p, PFORT_LOG_PROC_SIGN_HEADER header);
 
 FORT_API void fort_log_proc_new_header_write(char *p, PCFORT_LOG_PROC_NEW_HEADER header);
 

@@ -36,6 +36,12 @@ FORT_API PFORT_DEVICE fort_device(void)
     return g_device;
 }
 
+/* The service is connected */
+FORT_API BOOL fort_device_opened(void)
+{
+    return fort_device_flag(&g_device->conf, FORT_DEVICE_IS_OPENED) != 0;
+}
+
 FORT_API void fort_device_set(PFORT_DEVICE device)
 {
     g_device = device;

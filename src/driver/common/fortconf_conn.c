@@ -373,6 +373,9 @@ FORT_API BOOL fort_conf_conn_app_allowed(
     if (fort_conf_conn_fort_service_allowed(filter, conn))
         return TRUE;
 
+    if (conn->file_unknown)
+        return FALSE;
+
     const BOOL app_found = fort_conf_conn_app_found(filter, app_data);
 
     if (app_found || !fort_conf_conn_unknown_app_filtered(conn, filter->conf_flags, app_data)) {
