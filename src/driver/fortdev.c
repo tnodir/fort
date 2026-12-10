@@ -36,6 +36,12 @@ FORT_API PFORT_DEVICE fort_device(void)
     return g_device;
 }
 
+/* The service is connected */
+FORT_API BOOL fort_device_opened(void)
+{
+    return fort_device_flag(&g_device->conf, FORT_DEVICE_IS_OPENED) != 0;
+}
+
 FORT_API void fort_device_set(PFORT_DEVICE device)
 {
     g_device = device;
@@ -134,11 +140,11 @@ FORT_API NTSTATUS fort_device_cleanup(PDEVICE_OBJECT device, PIRP irp)
     /* Clear pending packets */
     fort_pending_clear(&fort_device()->pending);
 
-    /* Clear the allowed processes */
-    fort_pstree_procs_allowed_clear(&fort_device()->ps_tree);
-
     /* Clear buffer */
     fort_buffer_clear(&fort_device()->buffer);
+
+    /* Clear the master's answers; a file's check cleared with the buffer is requested again */
+    fort_pstree_procs_answers_clear(&fort_device()->ps_tree);
 
     fort_request_complete(irp, STATUS_SUCCESS);
 

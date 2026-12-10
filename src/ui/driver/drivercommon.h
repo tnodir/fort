@@ -95,6 +95,9 @@ quint32 logConnSize(quint16 pathLen, quint16 inheritPathLen, bool isIPv6 = false
 quint32 logProcStartHeaderSize();
 quint32 logProcStartSize(quint16 pathLen);
 
+quint32 logProcSignHeaderSize();
+quint32 logProcSignSize(quint16 pathLen);
+
 quint32 logProcNewHeaderSize();
 quint32 logProcNewInheritPathOffset(quint16 pathLen);
 quint32 logProcNewSize(quint16 pathLen, quint16 inheritPathLen);
@@ -126,6 +129,9 @@ void logConnHeaderRead(
 void logProcStartHeaderWrite(char *output, const FORT_LOG_PROC_START_HEADER &header);
 FORT_LOG_PROC_START_HEADER logProcStartHeaderRead(const char *input);
 
+void logProcSignHeaderWrite(char *output, const FORT_LOG_PROC_SIGN_HEADER &header);
+FORT_LOG_PROC_SIGN_HEADER logProcSignHeaderRead(const char *input);
+
 void logProcNewHeaderWrite(char *output, const FORT_LOG_PROC_NEW_HEADER &header);
 FORT_LOG_PROC_NEW_HEADER logProcNewHeaderRead(const char *input);
 
@@ -154,6 +160,7 @@ FORT_CONF_APP_FIND_RESULT confAppFind(const void *drvConf, const FORT_APP_PATH &
 
 // The Program by the path only, then checked by the process's file, if it's needed
 FORT_CONF_APP_FIND_RESULT confAppFind(const void *drvConf, const QString &appPath);
+bool confAppFileNeeded(const void *drvConf, FORT_APP_DATA &appData, bool inherited = false);
 FORT_CONF_APP_FIND_RESULT confAppFileFind(const void *drvConf, const QString &appPath,
         const FORT_CONF_APP_FIND_RESULT &app, const FORT_APP_FILE &file);
 

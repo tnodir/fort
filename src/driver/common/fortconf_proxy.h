@@ -19,6 +19,11 @@ FORT_API BOOL fort_conf_conn_proxy_origin(PCFORT_CONF_META_CONN conn);
 FORT_API BOOL fort_conf_conn_proxy_blocked(
         PCFORT_CONF_CONN_FILTER filter, PFORT_CONF_META_CONN conn, const FORT_APP_DATA app_data);
 
+/* Returns TRUE, when the relay would drop the connection: blocks it whatever its process's file is,
+ * so it doesn't wait for the file's check */
+FORT_API BOOL fort_conf_conn_redirect_lost_blocked(
+        PCFORT_CONF_CONN_FILTER filter, PFORT_CONF_META_CONN conn, const FORT_APP_DATA app_data);
+
 /* Permits hard the relay's connection by the Proxy reason */
 FORT_API void fort_conf_conn_permit_proxy(PFORT_CONF_META_CONN conn);
 

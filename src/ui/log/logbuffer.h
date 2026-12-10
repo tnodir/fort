@@ -12,6 +12,7 @@ class LogEntryFlowClosed;
 class LogEntryFlowTraf;
 class LogEntryProc;
 class LogEntryProcNew;
+class LogEntryProcSign;
 class LogEntryProcStart;
 class LogEntryStatTraf;
 class LogEntryTime;
@@ -38,6 +39,9 @@ public:
 
     void writeEntryProcStart(const LogEntryProcStart *logEntry);
     void readEntryProcStart(LogEntryProcStart *logEntry);
+
+    void writeEntryProcSign(const LogEntryProcSign *logEntry);
+    void readEntryProcSign(LogEntryProcSign *logEntry);
 
     void writeEntryProcNew(const LogEntryProcNew *logEntry);
     void readEntryProcNew(LogEntryProcNew *logEntry);

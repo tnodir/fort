@@ -14,6 +14,8 @@ typedef struct fort_pending_packet
     UCHAR inbound : 1;
     UCHAR app_asked : 1; /* asked by the App's data, else by a Rule: decided by the user only */
     UCHAR unlogged : 1; /* not shown to the user: blocked by the worker */
+    UCHAR publisher_pended : 1; /* pended silently till the process's file is checked */
+    UCHAR inherited : 1; /* the App's name is inherited: its snapshot isn't the process's file */
 
     /* The inbound connection's CONN kept after the packet: it's blocked without its
      * reauthorization */
@@ -116,6 +118,9 @@ FORT_API NTSTATUS fort_pending_reauth_flows(
         PFORT_PENDING pending, const UINT64 *flow_ids, UINT16 count);
 
 FORT_API NTSTATUS fort_pending_complete_proc(PFORT_PENDING pending, UINT32 process_id);
+
+/* The exited process's file isn't checked: block its connections pended silently for the check */
+FORT_API void fort_pending_block_proc_file(PFORT_PENDING pending, UINT32 process_id);
 
 /* The flow ids are sorted by the master */
 FORT_API NTSTATUS fort_pending_allow_flows(

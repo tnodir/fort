@@ -401,6 +401,10 @@ static void fort_pstree_proc_del(PFORT_PSTREE ps_tree, PFORT_PSNODE proc)
 
     RtlZeroMemory(&proc->file, sizeof(FORT_PSFILE));
 
+    proc->file_state = FORT_PSNODE_FILE_UNCHECKED;
+    RtlZeroMemory(&proc->app_file, sizeof(FORT_APP_FILE));
+    proc->file_app_id = 0;
+
     /* Delete from procs map */
     tommy_hashdyn_remove_existing(&ps_tree->procs_map, (tommy_hashdyn_node *) proc);
 
@@ -422,7 +426,7 @@ static PFORT_PSNODE fort_pstree_find_proc_hash(
             &ps_tree->procs_map, &fort_pstree_proc_cmp, &processId, pid_hash);
 }
 
-static PFORT_PSNODE fort_pstree_find_proc(PFORT_PSTREE ps_tree, DWORD processId)
+FORT_API PFORT_PSNODE fort_pstree_find_proc(PFORT_PSTREE ps_tree, DWORD processId)
 {
     if (processId == 0)
         return NULL;
@@ -691,7 +695,7 @@ inline static FORT_PS_FLAGS fort_pstree_handle_opened_proc(
 
 static BOOL fort_pstree_proc_logging(void)
 {
-    return fort_device_flag(&fort_device()->conf, FORT_DEVICE_IS_OPENED) != 0;
+    return fort_device_opened();
 }
 
 inline static BOOL fort_pstree_proc_start_loggable(
@@ -924,6 +928,8 @@ inline static void fort_pstree_notify_process(PFORT_PSTREE ps_tree, PCFORT_PSTRE
 
     if (createInfo == NULL) {
         fort_pstree_log_proc_exit(processId);
+
+        fort_pending_block_proc_file(&fort_device()->pending, processId);
     } else {
         /* The exited process's ID may be reused, so the new process's flows will log it again */
         fort_flow_proc_unlog(&fort_device()->stat, processId);
@@ -1215,7 +1221,23 @@ FORT_API BOOL fort_pstree_proc_allowed(PFORT_PSTREE ps_tree, DWORD processId)
     return allowed_time > (INT64) KeQueryInterruptTime();
 }
 
-FORT_API void fort_pstree_procs_allowed_clear(PFORT_PSTREE ps_tree)
+FORT_API BOOL fort_pstree_proc_closed(PFORT_PSTREE ps_tree, DWORD processId)
+{
+    BOOL closed;
+
+    KLOCK_QUEUE_HANDLE lock_queue;
+    KeAcquireInStackQueuedSpinLock(&ps_tree->lock, &lock_queue);
+    {
+        PCFORT_PSNODE proc = fort_pstree_find_proc(ps_tree, processId);
+
+        closed = (proc != NULL && (proc->ps_opt.flags & FORT_PSNODE_CLOSED) != 0);
+    }
+    KeReleaseInStackQueuedSpinLock(&lock_queue);
+
+    return closed;
+}
+
+FORT_API void fort_pstree_procs_answers_clear(PFORT_PSTREE ps_tree)
 {
     KLOCK_QUEUE_HANDLE lock_queue;
     KeAcquireInStackQueuedSpinLock(&ps_tree->lock, &lock_queue);
@@ -1226,6 +1248,7 @@ FORT_API void fort_pstree_procs_allowed_clear(PFORT_PSTREE ps_tree)
         for (tommy_size_t i = 0; i < count; ++i) {
             PFORT_PSNODE proc = tommy_arrayof_ref(procs, i);
             proc->allowed_time = 0;
+            proc->file_state = FORT_PSNODE_FILE_UNCHECKED;
         }
     }
     KeReleaseInStackQueuedSpinLock(&lock_queue);

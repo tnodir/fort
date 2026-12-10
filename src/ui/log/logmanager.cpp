@@ -26,6 +26,7 @@
 #include "logentryprocexit.h"
 #include "logentryprockill.h"
 #include "logentryprocnew.h"
+#include "logentryprocsign.h"
 #include "logentryprocstart.h"
 #include "logentrystattraf.h"
 #include "logentrytime.h"
@@ -196,6 +197,7 @@ bool LogManager::processLogEntry(LogBuffer *logBuffer, FortLogType logType)
         &LogManager::processLogEntryFlowClosed, // FORT_LOG_TYPE_FLOW_CLOSED
         &LogManager::processLogEntryProcStart, // FORT_LOG_TYPE_PROC_START
         &LogManager::processLogEntryProcExit, // FORT_LOG_TYPE_PROC_EXIT
+        &LogManager::processLogEntryProcSign, // FORT_LOG_TYPE_PROC_SIGN
     };
     static_assert(std::size(processFuncs) == FORT_LOG_TYPE_COUNT);
 
@@ -368,6 +370,14 @@ bool LogManager::processLogEntryProcExit(LogBuffer *logBuffer)
     logBuffer->readEntryProcPid(&procExitEntry);
 
     activityManager()->logProcExit(procExitEntry);
+
+    return true;
+}
+
+bool LogManager::processLogEntryProcSign(LogBuffer *logBuffer)
+{
+    LogEntryProcSign procSignEntry;
+    logBuffer->readEntryProcSign(&procSignEntry);
 
     return true;
 }

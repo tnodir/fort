@@ -183,6 +183,12 @@ FORT_API BOOL fort_conf_conn_proxy_blocked(
     return TRUE; /* block the not proxied connection */
 }
 
+FORT_API BOOL fort_conf_conn_redirect_lost_blocked(
+        PCFORT_CONF_CONN_FILTER filter, PFORT_CONF_META_CONN conn, const FORT_APP_DATA app_data)
+{
+    return conn->redirect_lost && fort_conf_conn_proxy_blocked(filter, conn, app_data);
+}
+
 FORT_API void fort_conf_conn_permit_proxy(PFORT_CONF_META_CONN conn)
 {
     conn->act.blocked = FALSE;

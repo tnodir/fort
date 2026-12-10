@@ -130,6 +130,47 @@ static void test_buf_conn_proc_path(void)
     printf("test_buf_conn_proc_path: OK\n");
 }
 
+static void test_buf_flush(void)
+{
+    const FORT_APP_PATH path = { .len = 6, .buffer = L"abc" };
+    const FORT_LOG_PROC_SIGN_HEADER header = { .proc = { .path_len = path.len, .process_id = 5 } };
+
+    FORT_BUFFER buf = { 0 };
+    fort_buffer_open(&buf);
+
+    /* The client waits for the logs */
+    static CHAR read_buf[FORT_BUFFER_SIZE];
+    IRP irp = { 0 };
+    FORT_IRP_INFO irp_info = { .irp = &irp };
+    assert(fort_buffer_xmove(&buf, &irp_info, read_buf, sizeof(read_buf)) == STATUS_PENDING);
+
+    /* Nothing to give */
+    FORT_IRP_INFO flush_info = { .irp = NULL };
+    fort_buffer_flush(&buf, &flush_info);
+    assert(flush_info.irp == NULL);
+    assert(buf.irp == &irp);
+
+    /* The written log waits for the flush */
+    assert(fort_buffer_proc_sign_write(&buf, NULL, &header, &path) == STATUS_SUCCESS);
+    assert(buf.irp == &irp);
+
+    fort_buffer_flush(&buf, &flush_info);
+    assert(buf.irp == NULL);
+    assert(flush_info.irp == &irp);
+    assert(flush_info.info == FORT_LOG_PROC_SIGN_SIZE(path.len));
+    assert(fort_log_type(read_buf) == FORT_LOG_TYPE_PROC_SIGN);
+
+    /* The caller has the IRP: its next log is kept for the next read */
+    assert(fort_buffer_proc_sign_write(&buf, &flush_info, &header, &path) == STATUS_SUCCESS);
+    fort_buffer_flush(&buf, &flush_info);
+    assert(flush_info.info == FORT_LOG_PROC_SIGN_SIZE(path.len));
+    assert(buf.data_head != NULL);
+
+    fort_buffer_close(&buf);
+
+    printf("test_buf_flush: OK\n");
+}
+
 static void test_buf_proc_start_exit(void)
 {
     const FORT_APP_PATH path = { .len = 6, .buffer = L"abc" };
@@ -249,6 +290,7 @@ static void tst_buf_main(void)
 {
     test_buf_overflow();
     test_buf_conn_proc_path();
+    test_buf_flush();
     test_buf_proc_start_exit();
     test_buf_conn_kept();
 }

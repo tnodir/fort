@@ -7,6 +7,7 @@
 
 #include "fortcnf_conf.h"
 #include "fortdev.h"
+#include "fortps_file.h"
 #include "fortthr.h"
 #include "fortutl.h"
 
@@ -72,6 +73,8 @@ FORT_API void fort_pending_packet_conn_set(PFORT_PENDING_PACKET pkt, PCFORT_CONF
 {
     pkt->app_asked = (UCHAR) conn->app_asked;
     pkt->inbound = (UCHAR) conn->inbound;
+    pkt->publisher_pended = (UCHAR) (conn->file_unknown && !conn->ask_to_connect);
+    pkt->inherited = (UCHAR) conn->inherited;
     pkt->process_id = conn->process_id;
     pkt->flow_id = conn->flow_id;
 
@@ -128,6 +131,10 @@ static void fort_pending_app_state_add(
 {
     state->flow_pended |= (pkt->flow_id == flow_id);
 
+    /* The silent ones wait for the file's check, not for the user: they aren't limited per App */
+    if (pkt->publisher_pended)
+        return;
+
     if (pkt->inbound) {
         state->inbound_count++;
     } else {
@@ -163,13 +170,16 @@ static FORT_PENDING_APP_STATE fort_pending_app_state_locked(
     return state;
 }
 
-static BOOL fort_pending_conn_pended_locked(
-        PFORT_PENDING pending, PCFORT_CONF_META_CONN conn, PFORT_PSNAME_NODE ps_name)
+static BOOL fort_pending_conn_pended_locked(PFORT_PENDING pending, PCFORT_CONF_META_CONN conn,
+        PFORT_PSNAME_NODE ps_name, BOOL app_limited)
 {
     const FORT_PENDING_APP_STATE state = fort_pending_app_state_locked(pending, conn, ps_name);
 
     if (state.flow_pended)
         return TRUE;
+
+    if (!app_limited)
+        return FALSE;
 
     /* Check the App's Limits */
     return conn->inbound ? state.inbound_count >= FORT_PENDING_APP_INBOUND_COUNT_MAX
@@ -262,23 +272,54 @@ static void fort_pending_decided_flow_remove_locked(PFORT_PENDING pending, UINT3
     pending->decided_flow_count = (UINT16) (count - 1);
 }
 
+static NTSTATUS fort_pending_check_proc_file(PCFORT_CONF_META_CONN conn, PCFORT_PENDING_PACKET pkt)
+{
+    if (!conn->file_unknown)
+        return STATUS_SUCCESS;
+
+    PFORT_PSTREE ps_tree = &fort_device()->ps_tree;
+
+    /* The process's file is checked meanwhile: its checking reauthorizes only the pended ones */
+    if (fort_pstree_proc_file_checked(
+                ps_tree, conn->process_id, conn->app.data.app_id, /*app_file=*/NULL))
+        return STATUS_RETRY;
+
+    /* The exited process's file isn't checked and its exit has blocked the pended ones: drop, the
+     * asked one waits for the user */
+    if (fort_pstree_proc_closed(ps_tree, conn->process_id)) {
+        return pkt->publisher_pended ? STATUS_ALREADY_REGISTERED : STATUS_SUCCESS;
+    }
+
+    /* Nothing would end the wait: the requested check has failed or was for another Program */
+    if (!fort_pstree_proc_file_requested(ps_tree, conn->process_id))
+        return STATUS_REQUEST_ABORTED;
+
+    return STATUS_SUCCESS;
+}
+
 static NTSTATUS fort_pending_add_packet_locked(PFORT_PENDING pending, PCFORT_CALLOUT_ARG ca,
         PCFORT_CONF_META_CONN conn, PFORT_PENDING_PACKET pkt)
 {
+    NTSTATUS status;
+
     /* The closing device clears the flag before the pending packets: the one added later isn't
      * decided by the next master */
-    if (fort_device_flag(&fort_device()->conf, FORT_DEVICE_IS_OPENED) == 0)
+    if (!fort_device_opened())
         return STATUS_DEVICE_NOT_CONNECTED;
+
+    status = fort_pending_check_proc_file(conn, pkt);
+    if (!NT_SUCCESS(status))
+        return status;
 
     /* Check the Limits */
     if (pending->packet_count >= FORT_PENDING_PACKET_COUNT_MAX)
         return STATUS_INSUFFICIENT_RESOURCES;
 
-    if (fort_pending_conn_pended_locked(pending, conn, pkt->ps_name))
+    if (fort_pending_conn_pended_locked(
+                pending, conn, pkt->ps_name, /*app_limited=*/!pkt->publisher_pended))
         return STATUS_ALREADY_REGISTERED;
 
-    const NTSTATUS status =
-            FwpsPendOperation0(ca->inMetaValues->completionHandle, &pkt->completion_context);
+    status = FwpsPendOperation0(ca->inMetaValues->completionHandle, &pkt->completion_context);
     if (!NT_SUCCESS(status))
         return status;
 
@@ -649,6 +690,21 @@ FORT_API NTSTATUS fort_pending_complete_proc(PFORT_PENDING pending, UINT32 proce
     return fort_pending_complete_walk(pending, &walk);
 }
 
+static BOOL fort_pending_packet_proc_file(void *ctx, PCFORT_PENDING_PACKET pkt)
+{
+    return pkt->publisher_pended && fort_pending_packet_proc(ctx, pkt);
+}
+
+FORT_API void fort_pending_block_proc_file(PFORT_PENDING pending, UINT32 process_id)
+{
+    FORT_PENDING_WALK walk = {
+        .done_func = &fort_pending_packet_proc_file,
+        .ctx = &process_id,
+    };
+
+    fort_pending_complete_walk(pending, &walk);
+}
+
 FORT_API NTSTATUS fort_pending_allow_flows(
         PFORT_PENDING pending, const UINT64 *flow_ids, UINT16 count)
 {
@@ -742,7 +798,7 @@ FORT_API BOOL fort_pending_conn_pended(PFORT_PENDING pending, PCFORT_CONF_META_C
     KeAcquireInStackQueuedSpinLock(&pending->lock, &lock_queue);
 
     /* The App's name isn't interned yet */
-    pended = fort_pending_conn_pended_locked(pending, conn, /*ps_name=*/NULL);
+    pended = fort_pending_conn_pended_locked(pending, conn, /*ps_name=*/NULL, /*app_limited=*/TRUE);
 
     KeReleaseInStackQueuedSpinLock(&lock_queue);
 

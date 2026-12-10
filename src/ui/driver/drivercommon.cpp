@@ -123,6 +123,7 @@ FORT_CONF_META_CONN connFilterInput(PCFORT_CONF_META_CONN conn)
         .profile_id = conn->profile_id,
         .is_loopback = conn->is_loopback,
         .is_fort_service = conn->is_fort_service,
+        .file_unknown = conn->file_unknown,
         .proxied = conn->proxied,
         .proxy_relay = conn->proxy_relay,
         .relay_unknown = conn->relay_unknown,
@@ -422,6 +423,16 @@ quint32 logProcStartSize(quint16 pathLen)
     return FORT_LOG_PROC_START_SIZE(pathLen);
 }
 
+quint32 logProcSignHeaderSize()
+{
+    return FORT_LOG_PROC_SIGN_HEADER_SIZE;
+}
+
+quint32 logProcSignSize(quint16 pathLen)
+{
+    return FORT_LOG_PROC_SIGN_SIZE(pathLen);
+}
+
 quint32 logProcNewHeaderSize()
 {
     return FORT_LOG_PROC_NEW_HEADER_SIZE;
@@ -531,6 +542,20 @@ FORT_LOG_PROC_START_HEADER logProcStartHeaderRead(const char *input)
     FORT_LOG_PROC_START_HEADER header;
 
     fort_log_proc_start_header_read(input, &header);
+
+    return header;
+}
+
+void logProcSignHeaderWrite(char *output, const FORT_LOG_PROC_SIGN_HEADER &header)
+{
+    fort_log_proc_sign_header_write(output, &header);
+}
+
+FORT_LOG_PROC_SIGN_HEADER logProcSignHeaderRead(const char *input)
+{
+    FORT_LOG_PROC_SIGN_HEADER header;
+
+    fort_log_proc_sign_header_read(input, &header);
 
     return header;
 }
@@ -650,6 +675,11 @@ FORT_CONF_APP_FIND_RESULT confAppFind(const void *drvConf, const QString &appPat
     const QString normPath = FileUtil::normalizePath(appPath);
 
     return confAppFind(drvConf, confAppPath(normPath));
+}
+
+bool confAppFileNeeded(const void *drvConf, FORT_APP_DATA &appData, bool inherited)
+{
+    return fort_conf_app_file_needed(PCFORT_CONF(drvConf), &appData, inherited);
 }
 
 FORT_CONF_APP_FIND_RESULT confAppFileFind(const void *drvConf, const QString &appPath,
