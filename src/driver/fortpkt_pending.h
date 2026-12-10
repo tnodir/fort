@@ -3,6 +3,7 @@
 
 #include "fortpkt.h"
 #include "fortpsname.h"
+#include "fortstat.h"
 
 typedef struct fort_pending_packet
 {
@@ -13,7 +14,6 @@ typedef struct fort_pending_packet
     UCHAR inbound : 1;
     UCHAR app_asked : 1; /* asked by the App's data, else by a Rule: decided by the user only */
     UCHAR unlogged : 1; /* not shown to the user: blocked by the worker */
-    UCHAR sent_by_proc : 1; /* the System's connection sent by the process of process_id */
 
     /* The inbound connection's CONN kept after the packet: it's blocked without its
      * reauthorization */
@@ -26,6 +26,8 @@ typedef struct fort_pending_packet
     HANDLE completion_context;
 
     PFORT_PSNAME_NODE ps_name; /* the App's referenced path for its limits */
+
+    FORT_FLOW_ORIGIN origin; /* the System's connection's sender */
 } FORT_PENDING_PACKET, *PFORT_PENDING_PACKET;
 
 typedef const FORT_PENDING_PACKET *PCFORT_PENDING_PACKET;
@@ -51,7 +53,7 @@ typedef struct fort_pending_decided_flow
      * the user), FORT_CONN_REASON_ASK_BLOCKED or FORT_CONN_REASON_ASK_TIMEOUT, else 0 */
     UCHAR reason;
 
-    UINT32 process_id; /* the sending process of the System's connection, else 0 */
+    FORT_FLOW_ORIGIN origin; /* for the connection's reauthorizations till the expiration */
 
     INT64 expire_time; /* the interrupt time */
 } FORT_PENDING_DECIDED_FLOW, *PFORT_PENDING_DECIDED_FLOW;
@@ -79,9 +81,19 @@ typedef struct fort_pending
     KSPIN_LOCK lock;
 } FORT_PENDING, *PFORT_PENDING;
 
+typedef const FORT_PENDING *PCFORT_PENDING;
+
+/* The reauthorized connections look up the decided flows' origins only while they are kept */
+inline static BOOL fort_pending_has_decided_flows(PCFORT_PENDING pending)
+{
+    return pending->decided_flow_count != 0;
+}
+
 #if defined(__cplusplus)
 extern "C" {
 #endif
+
+FORT_API void fort_pending_packet_conn_set(PFORT_PENDING_PACKET pkt, PCFORT_CONF_META_CONN conn);
 
 FORT_API void fort_pending_packet_free(PFORT_PENDING_PACKET pkt);
 
@@ -113,8 +125,9 @@ FORT_API NTSTATUS fort_pending_timeout_flows(
  * associated flow keeps it */
 FORT_API UCHAR fort_pending_flow_take_reason(PFORT_PENDING pending, UINT64 flow_id);
 
-/* The reauthorized connection's sending process: its flow has no context yet */
-FORT_API UINT32 fort_pending_flow_sender_proc_id(PFORT_PENDING pending, UINT64 flow_id);
+/* The reauthorized connection's kept origin: its flow has no context yet; FALSE when it has none */
+FORT_API BOOL fort_pending_flow_origin(
+        PFORT_PENDING pending, UINT64 flow_id, PFORT_FLOW_ORIGIN origin);
 
 FORT_API BOOL fort_pending_conn_pended(PFORT_PENDING pending, PCFORT_CONF_META_CONN conn);
 

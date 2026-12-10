@@ -68,6 +68,22 @@ inline static char *fort_pending_packet_conn_log(PFORT_PENDING_PACKET pkt)
     return (char *) (pkt + 1);
 }
 
+inline static void fort_pending_packet_origin_set(
+        PFORT_FLOW_ORIGIN origin, PCFORT_CONF_META_CONN conn)
+{
+    origin->sender_process_id = conn->sent_by_proc ? conn->process_id : 0;
+}
+
+FORT_API void fort_pending_packet_conn_set(PFORT_PENDING_PACKET pkt, PCFORT_CONF_META_CONN conn)
+{
+    pkt->app_asked = (UCHAR) conn->app_asked;
+    pkt->inbound = (UCHAR) conn->inbound;
+    pkt->process_id = conn->process_id;
+    pkt->flow_id = conn->flow_id;
+
+    fort_pending_packet_origin_set(&pkt->origin, conn);
+}
+
 static PFORT_PENDING_PACKET fort_pending_packet_new(PCFORT_CONF_META_CONN conn, BOOL log_conn)
 {
     /* The process's name, if any, is found by the connection's path */
@@ -377,7 +393,7 @@ static void fort_pending_packets_complete(PCFORT_PENDING_WALK walk)
 inline static BOOL fort_pending_packet_decided_kept(
         PCFORT_PENDING_WALK walk, PCFORT_PENDING_PACKET pkt)
 {
-    return walk->reason != FORT_CONN_REASON_UNKNOWN || pkt->sent_by_proc;
+    return walk->reason != FORT_CONN_REASON_UNKNOWN || fort_flow_origin_kept(&pkt->origin);
 }
 
 static UINT32 fort_pending_decided_kept_count(PCFORT_PENDING_WALK walk)
@@ -408,7 +424,7 @@ static void fort_pending_decided_flows_add(PFORT_PENDING_DECIDED_CTX dc, PCFORT_
         const FORT_PENDING_DECIDED_FLOW flow = {
             .flow_id = pkt->flow_id,
             .reason = walk->reason,
-            .process_id = pkt->sent_by_proc ? pkt->process_id : 0,
+            .origin = pkt->origin,
             .expire_time = expire_time,
         };
 
@@ -670,8 +686,8 @@ static UCHAR fort_pending_flow_take_reason_locked(PFORT_PENDING pending, UINT64 
 
     const UCHAR reason = flow->reason;
 
-    /* The process's connection's next reauthorizations find its process till the expiration */
-    if (flow->process_id != 0) {
+    /* The connection's next reauthorizations find its origin till the expiration */
+    if (fort_flow_origin_kept(&flow->origin)) {
         flow->reason = FORT_CONN_REASON_UNKNOWN;
     } else {
         fort_pending_decided_flow_remove_locked(pending, index);
@@ -682,7 +698,7 @@ static UCHAR fort_pending_flow_take_reason_locked(PFORT_PENDING pending, UINT64 
 
 FORT_API UCHAR fort_pending_flow_take_reason(PFORT_PENDING pending, UINT64 flow_id)
 {
-    if (pending->decided_flow_count == 0)
+    if (!fort_pending_has_decided_flows(pending))
         return FORT_CONN_REASON_UNKNOWN;
 
     UCHAR reason;
@@ -697,12 +713,13 @@ FORT_API UCHAR fort_pending_flow_take_reason(PFORT_PENDING pending, UINT64 flow_
     return reason;
 }
 
-FORT_API UINT32 fort_pending_flow_sender_proc_id(PFORT_PENDING pending, UINT64 flow_id)
+FORT_API BOOL fort_pending_flow_origin(
+        PFORT_PENDING pending, UINT64 flow_id, PFORT_FLOW_ORIGIN origin)
 {
-    if (pending->decided_flow_count == 0)
-        return 0;
+    if (!fort_pending_has_decided_flows(pending))
+        return FALSE;
 
-    UINT32 process_id;
+    BOOL kept = FALSE;
 
     KLOCK_QUEUE_HANDLE lock_queue;
     KeAcquireInStackQueuedSpinLock(&pending->lock, &lock_queue);
@@ -711,11 +728,14 @@ FORT_API UINT32 fort_pending_flow_sender_proc_id(PFORT_PENDING pending, UINT64 f
         PCFORT_PENDING_DECIDED_FLOW flow =
                 fort_pending_decided_flow_get_locked(pending, flow_id, &index);
 
-        process_id = (flow != NULL) ? flow->process_id : 0;
+        if (flow != NULL) {
+            *origin = flow->origin;
+            kept = fort_flow_origin_kept(origin);
+        }
     }
     KeReleaseInStackQueuedSpinLock(&lock_queue);
 
-    return process_id;
+    return kept;
 }
 
 FORT_API BOOL fort_pending_conn_pended(PFORT_PENDING pending, PCFORT_CONF_META_CONN conn)
@@ -838,11 +858,7 @@ FORT_API NTSTATUS fort_pending_add_packet(
     if (pkt == NULL)
         return STATUS_INSUFFICIENT_RESOURCES;
 
-    pkt->app_asked = (UCHAR) conn->app_asked;
-    pkt->inbound = (UCHAR) conn->inbound;
-    pkt->sent_by_proc = (UCHAR) conn->sent_by_proc;
-    pkt->process_id = conn->process_id;
-    pkt->flow_id = conn->flow_id;
+    fort_pending_packet_conn_set(pkt, conn);
 
     const UCHAR ipsec_flag = fort_packet_is_ipsec_protected(ca) ? FORT_PACKET_IPSEC_PROTECTED : 0;
 

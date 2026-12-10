@@ -232,24 +232,25 @@ inline static BOOL fort_callout_ale_is_reauth(PCFORT_CALLOUT_ARG ca, PCFORT_CONF
     return conn->is_reauth || fort_packet_injected_by_self(ca);
 }
 
-/* The flow's sending process, else the decided pending connection's one: no flow context yet */
-static UINT32 fort_callout_ale_flow_sender_proc_id(PCFORT_CONF_META_CONN conn)
+/* The flow's origin, else the decided pending connection's one: no flow context yet */
+static void fort_callout_ale_flow_origin(PCFORT_CONF_META_CONN conn, PFORT_FLOW_ORIGIN origin)
 {
-    const UINT32 process_id = fort_flow_sender_proc_id(&fort_device()->stat, conn->flow_id);
-    if (process_id != 0)
-        return process_id;
+    if (fort_flow_origin(&fort_device()->stat, conn->flow_id, origin))
+        return;
 
-    return fort_pending_flow_sender_proc_id(&fort_device()->pending, conn->flow_id);
+    fort_pending_flow_origin(&fort_device()->pending, conn->flow_id, origin);
 }
 
 /* The reauthorized flow keeps its process */
 static void fort_callout_ale_fill_meta_sender_reauth(PFORT_CONF_META_CONN conn)
 {
-    const UINT32 process_id = fort_callout_ale_flow_sender_proc_id(conn);
-    if (process_id == 0)
+    FORT_FLOW_ORIGIN origin = { 0 };
+    fort_callout_ale_flow_origin(conn, &origin);
+
+    if (origin.sender_process_id == 0)
         return;
 
-    fort_callout_ale_set_sender(conn, process_id);
+    fort_callout_ale_set_sender(conn, origin.sender_process_id);
 }
 
 /* The System's packet, sent in a process's thread, is of the sending process */
