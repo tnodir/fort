@@ -95,6 +95,11 @@ private:
 
     void lookupFile(const QString &path);
 
+    void takeAppPathFirstSnapshot(const QString &appPath, const AppInfo &appInfo);
+    void takeFirstSnapshot(App &app, const QString &path, const AppFileSnapshot &file);
+    void takeProcSnapshot(App &app, const AppFileProc &proc);
+    void saveSnapshot(App &app, const QString &path, const AppFileSnapshot &snapshot);
+
     void startWaiting(AppFileProc &proc);
 
     void checkProcFile(quint32 pid, AppFileProc &proc, const AppInfo &appInfo);

@@ -149,7 +149,7 @@ void AppFileManager::logProcStart(const LogEntryProcStart &entry)
 
     const QString path = entry.path();
 
-    // Check the file before its first connection
+    // Check the file before its first connection, or take its first snapshot
     if (appPaths.contains(FileUtil::normalizePath(path))) {
         lookupFile(path);
     }
@@ -190,7 +190,9 @@ void AppFileManager::logProcExit(const LogEntryProcExit &entry)
 
 void AppFileManager::handleFinishedInfoLookup(const QString &appPath, const AppInfo &appInfo)
 {
-    m_lookupPaths.remove(appPath);
+    if (m_lookupPaths.remove(appPath)) {
+        takeAppPathFirstSnapshot(appPath, appInfo);
+    }
 
     const auto pids = m_pathPids.values(appPath);
 
@@ -324,6 +326,56 @@ void AppFileManager::lookupFile(const QString &path)
     appInfoManager()->lookupAppInfoUrgent(path);
 }
 
+// The file of an exact Program without a snapshot, as its process starts
+void AppFileManager::takeAppPathFirstSnapshot(const QString &appPath, const AppInfo &appInfo)
+{
+    const QString path = FileUtil::normalizePath(appPath);
+    if (checkFileAppPaths().value(path, /*hasSnapshot=*/true))
+        return;
+
+    App app = confAppManager()->appByPath(path);
+    if (!app.isValid())
+        return;
+
+    takeFirstSnapshot(app, path, appInfo.fileSnapshot());
+}
+
+// Trust on first use: the checked file of a Program without its snapshot
+void AppFileManager::takeFirstSnapshot(App &app, const QString &path, const AppFileSnapshot &file)
+{
+    if (file.hash.isEmpty())
+        return; // The file isn't read
+
+    saveSnapshot(app, path, file);
+}
+
+// The process's checked file as its Program's snapshot: a mask's new file or the same
+// publisher's update; not on a recheck: a running process may be of the former file
+void AppFileManager::takeProcSnapshot(App &app, const AppFileProc &proc)
+{
+    if (!app.hasSnapshotCheck(m_fileChangeAskMode))
+        return;
+
+    if (app.fileSnapshot.isEmpty()) {
+        takeFirstSnapshot(app, proc.path, proc.file);
+    } else if (proc.file.isUpdate(app.fileSnapshot)) {
+        saveSnapshot(app, proc.path, app.fileSnapshot.updatedBy(proc.file));
+    }
+}
+
+void AppFileManager::saveSnapshot(App &app, const QString &path, const AppFileSnapshot &snapshot)
+{
+    // Another publisher's file
+    if (isAppMismatched(app, fileAnswer(snapshot, path, app)))
+        return;
+
+    app.fileSnapshot = snapshot;
+
+    if (!confAppManager()->updateAppFileSnapshot(app, FileUtil::normalizePath(path))) {
+        qCWarning(LC) << "Snapshot update error:" << path;
+    }
+}
+
 void AppFileManager::startWaiting(AppFileProc &proc)
 {
     proc.deadline = m_clock.elapsed() + m_checkTimeoutMsecs;
@@ -344,7 +396,11 @@ void AppFileManager::checkProcFile(quint32 pid, AppFileProc &proc, const AppInfo
 
     proc.file = appInfo.fileSnapshot();
 
-    checkProc(pid, proc, procApp(proc));
+    App app = procApp(proc);
+
+    takeProcSnapshot(app, proc);
+
+    checkProc(pid, proc, app);
 }
 
 void AppFileManager::checkProcFileMismatch(quint32 pid, AppFileProc &proc)

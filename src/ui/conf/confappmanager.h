@@ -40,6 +40,8 @@ public:
 
     /* The snapshot of the Program's file: of its path or a file under its mask */
     AppFileSnapshot appFileSnapshot(qint64 appId, const QString &normPath);
+    /* Saves the Program's snapshot of the file; keeps the Program's alert, unlike updateApp() */
+    bool updateAppFileSnapshot(const App &app, const QString &normPath);
 
     QVector<Publisher> publishers();
     quint16 publisherIdBySigner(const QString &signer);

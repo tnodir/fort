@@ -791,6 +791,29 @@ bool ConfAppManager::acceptAppFileChanges(qint64 appId)
     return true;
 }
 
+bool ConfAppManager::updateAppFileSnapshot(const App &app, const QString &normPath)
+{
+    AppFileSnapshot snapshot = app.fileSnapshot;
+
+    bool ok = true;
+
+    beginWriteTransaction();
+
+    saveAppFile(app.appId, normPath, snapshot, ok);
+
+    endTransaction(ok);
+
+    if (!ok)
+        return false;
+
+    // A mask's files aren't in the driver's conf
+    if (!app.isWildcard) {
+        endAddOrUpdateApp(app, /*onlyUpdate=*/true);
+    }
+
+    return true;
+}
+
 bool ConfAppManager::deleteApps(const QVector<qint64> &appIdList)
 {
     bool ok = true;

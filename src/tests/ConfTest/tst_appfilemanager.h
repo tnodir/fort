@@ -38,6 +38,7 @@ protected:
 
     qint64 addApp(const QString &path, quint16 publisherId);
     bool isAppAlerted(qint64 appId);
+    QByteArray appFileHash(qint64 appId, const QString &path);
 
     QString logProcSign(quint32 pid, const QString &path, qint64 appId, bool writable = false);
     void checkProcFile(
@@ -95,6 +96,11 @@ qint64 AppFileManagerTest::addApp(const QString &path, quint16 publisherId)
 bool AppFileManagerTest::isAppAlerted(qint64 appId)
 {
     return m_confAppManager.appById(appId).alerted;
+}
+
+QByteArray AppFileManagerTest::appFileHash(qint64 appId, const QString &path)
+{
+    return m_confAppManager.appFileSnapshot(appId, FileUtil::normalizePath(path)).hash;
 }
 
 QString AppFileManagerTest::logProcSign(
@@ -177,6 +183,107 @@ TEST_F(AppFileManagerTest, alertTextPublisherMismatch)
 
     checkProcFile(3, appInfo, appId, "C:\\test\\app.exe");
     ASSERT_TRUE(isAppAlerted(appId));
+}
+
+// The first snapshot of a Program with a publisher
+TEST_F(AppFileManagerTest, firstSnapshotPublisher)
+{
+    Publisher publisher;
+    publisher.signer = "CN=Test, O=Test Inc, C=US";
+
+    ASSERT_TRUE(m_confAppManager.addPublisher(publisher));
+
+    const qint64 appId = addApp(appPath, publisher.publisherId);
+    ASSERT_NE(appId, 0);
+
+    AppInfo appInfo;
+    appInfo.signStatus = AppInfo::SignValid;
+    appInfo.signer = "CN=Other, O=Other Inc, C=US";
+    appInfo.fileHash = "hash";
+
+    // Another publisher's file
+    checkProcFile(1, appInfo, appId);
+    ASSERT_TRUE(m_confAppManager.appById(appId).fileSnapshot.isEmpty());
+
+    // The publisher's file
+    appInfo.signer = publisher.signer;
+
+    checkProcFile(2, appInfo, appId);
+    ASSERT_EQ(m_confAppManager.appById(appId).fileSnapshot.signer, publisher.signer);
+}
+
+// A mask's files' first snapshots, taken by their processes' checks; a changed file is alerted
+TEST_F(AppFileManagerTest, maskFileSnapshots)
+{
+    const QString aPath = "C:\\mask\\a.exe";
+    const QString bPath = "C:\\mask\\b.exe";
+
+    const qint64 appId = addApp("C:\\mask\\**", /*publisherId=*/0);
+    ASSERT_NE(appId, 0);
+
+    AppInfo appInfo;
+    appInfo.signStatus = AppInfo::SignValid;
+    appInfo.signer = "CN=Test";
+    appInfo.fileHash = "a";
+
+    checkProcFile(1, appInfo, appId, aPath);
+    ASSERT_EQ(appFileHash(appId, aPath), QByteArray("a"));
+    ASSERT_FALSE(isAppAlerted(appId));
+
+    // The mask's another file
+    appInfo.fileHash = "b";
+
+    checkProcFile(2, appInfo, appId, bPath);
+    ASSERT_EQ(appFileHash(appId, bPath), QByteArray("b"));
+    ASSERT_EQ(appFileHash(appId, aPath), QByteArray("a"));
+    ASSERT_FALSE(isAppAlerted(appId));
+
+    // Another publisher's file
+    appInfo.signer = "CN=Other";
+
+    checkProcFile(3, appInfo, appId, aPath);
+    ASSERT_EQ(appFileHash(appId, aPath), QByteArray("a"));
+    ASSERT_TRUE(isAppAlerted(appId));
+
+    // All the changes accepted: the next checked files are taken
+    ASSERT_TRUE(m_confAppManager.acceptAppFileChanges(appId));
+    ASSERT_FALSE(isAppAlerted(appId));
+    ASSERT_TRUE(appFileHash(appId, aPath).isEmpty());
+    ASSERT_TRUE(appFileHash(appId, bPath).isEmpty());
+
+    checkProcFile(4, appInfo, appId, aPath);
+    ASSERT_EQ(appFileHash(appId, aPath), QByteArray("b"));
+    ASSERT_FALSE(isAppAlerted(appId));
+}
+
+// A mask's files' snapshots are deleted with the files no longer listed, with the Program
+TEST_F(AppFileManagerTest, maskFileSnapshotsDeleted)
+{
+    const QString aPath = "C:\\mask\\a.exe";
+    const QString bPath = "C:\\other\\b.exe";
+
+    const qint64 appId = addApp("C:\\mask\\**\nC:\\other\\*.exe", /*publisherId=*/0);
+    ASSERT_NE(appId, 0);
+
+    AppInfo appInfo;
+    appInfo.fileHash = "a";
+
+    checkProcFile(1, appInfo, appId, aPath);
+    checkProcFile(2, appInfo, appId, bPath);
+    ASSERT_FALSE(appFileHash(appId, aPath).isEmpty());
+    ASSERT_FALSE(appFileHash(appId, bPath).isEmpty());
+
+    // The text edited
+    App app = m_confAppManager.appById(appId);
+    app.appOriginPath = "C:\\mask\\**";
+
+    ASSERT_TRUE(m_confAppManager.updateApp(app));
+    ASSERT_FALSE(appFileHash(appId, aPath).isEmpty());
+    ASSERT_TRUE(appFileHash(appId, bPath).isEmpty());
+
+    // The Program deleted
+    ASSERT_TRUE(m_confAppManager.deleteApps({ appId }));
+    ASSERT_TRUE(appFileHash(appId, aPath).isEmpty());
 }
 
 // The process's file open for writing
@@ -294,6 +401,55 @@ TEST_F(AppFileManagerTest, inheritedAppSnapshot)
     // The Program's changed file
     checkProcFile(2, appInfo, app.appId);
     ASSERT_TRUE(isAppAlerted(app.appId));
+}
+
+// The same publisher's update advances the snapshot; the former file stays accepted
+TEST_F(AppFileManagerTest, updateAdvancesSnapshot)
+{
+    m_settings.iniOpt().setFileChangeAskMode(IniOptions::FileChangeAskAny);
+    emit m_confManager.iniChanged();
+
+    App app;
+    app.appOriginPath = app.appPath = appPath;
+    app.fileSnapshot = { .version = "1.0", .signer = "CN=Test", .hash = "a" };
+
+    ASSERT_TRUE(m_confAppManager.addOrUpdateApp(app));
+
+    AppInfo appInfo;
+    appInfo.signStatus = AppInfo::SignValid;
+    appInfo.signer = "CN=Test";
+    appInfo.productVersion = "1.0";
+    appInfo.fileHash = "a";
+
+    const AppFileSnapshot oldFile = appInfo.fileSnapshot();
+
+    checkProcFile(1, appInfo, app.appId);
+
+    // The update
+    appInfo.productVersion = "2.0";
+    appInfo.fileHash = "b";
+
+    checkProcFile(2, appInfo, app.appId);
+    ASSERT_FALSE(isAppAlerted(app.appId));
+
+    const AppFileSnapshot snapshot = m_confAppManager.appById(app.appId).fileSnapshot;
+    ASSERT_EQ(snapshot.version, "2.0");
+    ASSERT_EQ(snapshot.hash, QByteArray("b"));
+    ASSERT_EQ(snapshot.prevVersion, "1.0");
+    ASSERT_EQ(snapshot.prevHash, QByteArray("a"));
+    ASSERT_EQ(snapshot.acceptTime, app.fileSnapshot.acceptTime);
+    ASSERT_FALSE(snapshot.updateTime.isNull());
+
+    // The former file's running process
+    const App updatedApp = m_appFileManager.driverApp(app.appId, appPath);
+    ASSERT_FALSE(m_appFileManager.fileAnswer(oldFile, appPath, updatedApp).changed);
+
+    // The same version's other content
+    appInfo.fileHash = "c";
+
+    checkProcFile(3, appInfo, app.appId);
+    ASSERT_TRUE(isAppAlerted(app.appId));
+    ASSERT_EQ(m_confAppManager.appById(app.appId).fileSnapshot.hash, QByteArray("b"));
 }
 
 // The file's check timed out: the driver's connections stop waiting, the later answer alerts
