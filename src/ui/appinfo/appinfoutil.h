@@ -12,7 +12,7 @@ namespace AppInfoUtil {
 bool getInfo(const QString &appPath, AppInfo &appInfo, bool withSign = true);
 QImage getIcon(const QString &appPath);
 
-void initThread();
+bool initThread();
 void doneThread();
 
 bool fileExists(const QString &appPath);

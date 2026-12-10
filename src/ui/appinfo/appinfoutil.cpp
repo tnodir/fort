@@ -235,9 +235,9 @@ QImage getIcon(const QString &appPath)
     return result;
 }
 
-void initThread()
+bool initThread()
 {
-    CoInitialize(nullptr);
+    return SUCCEEDED(CoInitialize(nullptr));
 }
 
 void doneThread()

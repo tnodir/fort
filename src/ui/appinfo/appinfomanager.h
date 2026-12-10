@@ -32,6 +32,9 @@ public:
     bool loadInfoFromFs(const QString &appPath, AppInfo &appInfo, bool withSign = true);
 
     bool loadInfoFromDb(const QString &appPath, AppInfo &appInfo);
+    // From the DB while it's of the file's current content: the file isn't read
+    bool loadFreshInfoFromDb(const QString &appPath, AppInfo &appInfo);
+
     QImage loadIconFromDb(qint64 iconId);
 
     void deleteOldApps(int limitCount);

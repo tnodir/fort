@@ -174,6 +174,15 @@ bool AppInfoManager::loadInfoFromDb(const QString &appPath, AppInfo &appInfo)
     return true;
 }
 
+bool AppInfoManager::loadFreshInfoFromDb(const QString &appPath, AppInfo &appInfo)
+{
+    if (!loadInfoFromDb(appPath, appInfo))
+        return false;
+
+    // A deleted file's info is stale too
+    return !appInfo.checkFileChanged(appPath) && appInfo.fileExists;
+}
+
 bool AppInfoManager::setupDb()
 {
     SqliteDb::MigrateOptions opt = {

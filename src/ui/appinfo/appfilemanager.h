@@ -68,6 +68,11 @@ public:
     void setUp() override;
     void tearDown() override;
 
+    App driverApp(quint32 appId, const QString &path) const;
+
+    FORT_APP_FILE fileAnswer(
+            const AppFileSnapshot &file, const QString &path, const App &app) const;
+
     void logProcStart(const LogEntryProcStart &entry);
     void logProcSign(const LogEntryProcSign &entry);
     void logProcExit(const LogEntryProcExit &entry);
@@ -82,11 +87,6 @@ private slots:
     void sendAnswers();
 
 private:
-    App driverApp(quint32 appId, const QString &path) const;
-
-    FORT_APP_FILE fileAnswer(
-            const AppFileSnapshot &file, const QString &path, const App &app) const;
-
     App foundApp(quint32 appId) const;
     App pathApp(App app, const QString &path) const;
     App procApp(const AppFileProc &proc) const;

@@ -169,6 +169,19 @@ FORT_CONF_CONN_FILTER connFilter(const DriverCommon::ConnFilterConf &cf)
     };
 }
 
+// The connection blocked by its Program's check, as the driver decides it
+void connAppAllowed(
+        PCFORT_CONF_CONN_FILTER filter, PFORT_CONF_META_CONN conn, const FORT_APP_DATA &appData)
+{
+    fort_conf_conn_app_allowed(filter, conn, appData);
+
+    // The asked one is pended at once, else it waits silently for the process's file check
+    if (!conn->file_unknown || conn->ask_to_connect)
+        return;
+
+    conn->reason = FORT_CONN_REASON_PUBLISHER_PENDING;
+}
+
 }
 
 namespace DriverCommon {
@@ -801,7 +814,7 @@ ConnFilterResult confConnFilter(
         return ConnFilterAllowed;
 
     if (!fort_conf_conn_flags_filtered(&filter, conn)) {
-        fort_conf_conn_app_allowed(&filter, conn, app.data);
+        connAppAllowed(&filter, conn, app.data);
     } else if (fort_conf_conn_lan_proxied(&filter, conn)) {
         fort_conf_conn_proxy_blocked(&filter, conn, app.data);
     }

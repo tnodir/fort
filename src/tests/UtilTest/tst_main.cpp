@@ -7,6 +7,7 @@
 #include "tst_connfilterproxy.h"
 #include "tst_connlistfilter.h"
 #include "tst_controlcommandutil.h"
+#include "tst_controlworker.h"
 #include "tst_countrytable.h"
 #include "tst_cryptutil.h"
 #include "tst_dateutil.h"
