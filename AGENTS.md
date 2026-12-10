@@ -33,6 +33,7 @@ Read the area's `docs/agents/` file before changing it:
 - `proxy.md` — the per-program proxy (`fortcout_redir.c`, the proxied and relay's connections at ALE auth, the relay lib `src/proxy/`, `ProxyManager`, `ConfProxyManager`, the Default proxy, the Proxies window).
 - `bind.md` — the Programs bound to a network interface (`fortcout_bind.c`, `fortconf_bind.c`, `ConfBindManager`, `NetAdapter`, the Interfaces window).
 - `scenarios.md` — the Scenarios (the settings' values switched at once: `Scenario`, `ConfScenarioManager`, the `scenario` table and command, their window and tray menu).
+- `publisher.md` — Programs by publisher (`publisher`, `app.publisher_id`, the trusted publishers and their window, the file snapshot, `AppFileManager`, `AppSignUtil`, `PROC_SIGN`/`SETPROCPUBLISHER`, the `APP_PUBLISHER_MISMATCH`/`APP_FILE_CHANGED` reasons, the Filter Simulator's file check).
 - `preset-rules.md` — the rule types (`Rule::ruleTypeBit()`), the default Preset Rules (`presets.json`, `PresetRulesManager`, `rule.preset_code`).
 - `databases.md` — no Qt SQL: `SqliteDb`/`SqliteStmt`/`DbQuery` (`src/ui/3rdparty/sqlite/`), a DB per area with its `.sql` migrations, the transactions only by `SqliteDb`'s functions; the service's profile folder writable by the administrators only (`FileSecurityUtil`).
 - `driver-internals.md` — the driver's files, the ALE callout's decision (`fort_callout_ale_check_conf()`, `common/fortconf_conn.c` shared with the Filter Simulator), the Zones callback's spin lock, the System's packets given to a program.
