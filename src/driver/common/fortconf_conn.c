@@ -272,6 +272,39 @@ inline static BOOL fort_conf_conn_filter_mode_filtered(
     return TRUE;
 }
 
+inline static UCHAR fort_conf_conn_app_mismatch_reason(const FORT_APP_FLAGS app_flags)
+{
+    if (app_flags.publisher_mismatch != 0)
+        return FORT_CONN_REASON_APP_PUBLISHER_MISMATCH;
+
+    return 0;
+}
+
+inline static BOOL fort_conf_conn_unknown_app_filtered(
+        PFORT_CONF_META_CONN conn, const FORT_CONF_FLAGS conf_flags, const FORT_APP_DATA app_data)
+{
+    /* The Program's path with another publisher: block or ask in any Filter Mode */
+    const UCHAR mismatch_reason = fort_conf_conn_app_mismatch_reason(app_data.flags);
+    if (mismatch_reason != 0) {
+        conn->act.blocked = TRUE;
+        conn->reason = mismatch_reason;
+        return FALSE;
+    }
+
+    return fort_conf_conn_filter_mode_filtered(conn, conf_flags);
+}
+
+inline static BOOL fort_conf_conn_app_mismatched(PCFORT_CONF_META_CONN conn)
+{
+    return conn->reason == FORT_CONN_REASON_APP_PUBLISHER_MISMATCH;
+}
+
+/* Blocked by the Filter Mode or by the Program's file mismatch */
+inline static BOOL fort_conf_conn_unknown_app_blocked(PCFORT_CONF_META_CONN conn)
+{
+    return conn->reason == FORT_CONN_REASON_FILTER_MODE || fort_conf_conn_app_mismatched(conn);
+}
+
 inline static BOOL fort_conf_conn_asked(
         PCFORT_CONF_CONN_FILTER filter, PCFORT_CONF_META_CONN conn, const FORT_APP_DATA app_data)
 {
@@ -286,8 +319,8 @@ inline static BOOL fort_conf_conn_asked(
     if (conn->act.ask)
         return TRUE;
 
-    /* Ask to Connect, when blocked by the Filter Mode */
-    return filter->conf_flags.ask_to_connect && conn->reason == FORT_CONN_REASON_FILTER_MODE;
+    /* Ask to Connect, when blocked by the Filter Mode or the file mismatch */
+    return filter->conf_flags.ask_to_connect && fort_conf_conn_unknown_app_blocked(conn);
 }
 
 /* Asked by the App's data, else by a Rule: decided by the user only */
@@ -338,7 +371,7 @@ FORT_API BOOL fort_conf_conn_app_allowed(
 
     const BOOL app_found = fort_conf_conn_app_found(filter, app_data);
 
-    if (app_found || !fort_conf_conn_filter_mode_filtered(conn, filter->conf_flags)) {
+    if (app_found || !fort_conf_conn_unknown_app_filtered(conn, filter->conf_flags, app_data)) {
         fort_conf_conn_app_filter(filter, conn, app_data);
     }
 

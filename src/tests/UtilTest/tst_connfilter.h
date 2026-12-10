@@ -56,7 +56,8 @@ protected:
     bool connFlagsFiltered(FORT_CONF_META_CONN &conn);
     DriverCommon::ConnFilterConf connFilterConf(
             const QVector<quint64> *hostNameIds = nullptr) const;
-    FORT_CONF_APP_FIND_RESULT confAppFind(const QString &appPath) const;
+    FORT_CONF_APP_FIND_RESULT confAppFind(
+            const QString &appPath, const FORT_APP_FILE &file = {}) const;
     DriverCommon::ConnFilterResult connFilter(const QString &appPath, FORT_CONF_META_CONN &conn,
             const QVector<quint64> *hostNameIds = nullptr);
     bool connAllowed(const QString &appPath, FORT_CONF_META_CONN &conn,
@@ -169,11 +170,12 @@ DriverCommon::ConnFilterConf ConnFilterTest::connFilterConf(
     };
 }
 
-FORT_CONF_APP_FIND_RESULT ConnFilterTest::confAppFind(const QString &appPath) const
+FORT_CONF_APP_FIND_RESULT ConnFilterTest::confAppFind(
+        const QString &appPath, const FORT_APP_FILE &file) const
 {
     const char *drvConf = m_confBuf.data() + DriverCommon::confIoConfOff();
 
-    return DriverCommon::confAppFind(drvConf, appPath);
+    return DriverCommon::confAppFind(drvConf, appPath, file);
 }
 
 DriverCommon::ConnFilterResult ConnFilterTest::connFilter(

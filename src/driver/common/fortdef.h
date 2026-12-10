@@ -57,6 +57,7 @@ enum FortConnReason {
     FORT_CONN_REASON_BLOCK_DNS,
     FORT_CONN_REASON_BLOCK_DOT,
     FORT_CONN_REASON_ASK_TIMEOUT, /* the pending connection is timed out */
+    FORT_CONN_REASON_APP_PUBLISHER_MISMATCH, /* the Program's file has another publisher */
     FORT_CONN_REASON_COUNT,
 };
 

@@ -1,0 +1,59 @@
+#pragma once
+
+#include "tst_connfilter.h"
+
+class ConnFilterAppFileTest : public ConnFilterTest
+{
+protected:
+    void checkAppMismatch(const App &app, const FORT_APP_FILE &mismatchFile,
+            const FORT_APP_FILE &matchFile, FortConnReason reason);
+};
+
+void ConnFilterAppFileTest::checkAppMismatch(const App &app, const FORT_APP_FILE &mismatchFile,
+        const FORT_APP_FILE &matchFile, FortConnReason reason)
+{
+    m_apps << app;
+    writeConf();
+
+    const auto checkMode = [&](FirewallConf::FilterMode mode, FORT_CONF_META_CONN &conn,
+                                   const FORT_APP_FILE &file) {
+        setFilterMode(mode);
+
+        conn = connFilterConn("8.8.8.8");
+        return DriverCommon::confConnFilter(
+                connFilterConf(), &conn, confAppFind(app.appPath, file));
+    };
+
+    FORT_CONF_META_CONN conn;
+
+    confFlags()->log_app = true;
+
+    // Asked in the Ask to Connect mode, by the user only
+    ASSERT_EQ(checkMode(FirewallConf::ModeAskToConnect, conn, mismatchFile),
+            DriverCommon::ConnFilterAsk);
+    ASSERT_FALSE(conn.app_asked);
+    ASSERT_EQ(conn.reason, reason);
+
+    // Blocked in the other Filter Modes
+    for (const auto mode : { FirewallConf::ModeAutoLearn, FirewallConf::ModeBlockAll,
+                 FirewallConf::ModeAllowAll, FirewallConf::ModeIgnore }) {
+        ASSERT_EQ(checkMode(mode, conn, mismatchFile), DriverCommon::ConnFilterBlocked);
+        ASSERT_FALSE(conn.ignore);
+        ASSERT_EQ(conn.reason, reason);
+    }
+
+    // The Program's file
+    ASSERT_EQ(checkMode(FirewallConf::ModeAskToConnect, conn, matchFile),
+            DriverCommon::ConnFilterAllowed);
+    ASSERT_EQ(conn.reason, FORT_CONN_REASON_PROGRAM);
+}
+
+TEST_F(ConnFilterAppFileTest, appPublisherMismatch)
+{
+    App signedApp;
+    signedApp.publisherId = 1;
+    signedApp.appPath = "C:\\App\\signed.exe";
+
+    checkAppMismatch(signedApp, { .publisher_id = 2 }, { .publisher_id = 1 },
+            FORT_CONN_REASON_APP_PUBLISHER_MISMATCH);
+}
