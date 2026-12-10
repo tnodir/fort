@@ -41,9 +41,8 @@ public:
     // Removes the archive on a failure or cancel
     bool close();
 
+    // Fort's logs and the driver scripts' ones
     void addLogs(const QString &logsPath, const QString &folderName);
-    // The driver scripts' logs
-    void addDriverLogs(const QString &logsPath);
     void addSystemInfo();
     void addDriverEvents();
     // The Service Control Manager's events of the driver's and Fort's services

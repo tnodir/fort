@@ -1,4 +1,4 @@
-@rem Write the message to the console and to the log file
+@rem Write the message to the console and to the log file, if any
 
 @echo %*
-@>>"%LOGFILE%" echo %*
+@if defined LOGFILE >>"%LOGFILE%" echo %*

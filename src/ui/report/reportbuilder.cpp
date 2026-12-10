@@ -157,12 +157,7 @@ bool ReportBuilder::close()
 
 void ReportBuilder::addLogs(const QString &logsPath, const QString &folderName)
 {
-    addFiles(logsPath, { "log_fort_*.txt", "crash_fort_*" }, folderName);
-}
-
-void ReportBuilder::addDriverLogs(const QString &logsPath)
-{
-    addFiles(logsPath, { "log_fort_driver*" }, "DriverLogs");
+    addFiles(logsPath, { "log_fort_*", "crash_fort_*" }, folderName);
 }
 
 void ReportBuilder::addSystemInfo()

@@ -14,7 +14,7 @@
 
 @if not exist "%SystemRoot%\System32\robocopy.exe" @goto USE_COPY
 
-robocopy "%SRCDIR%" "%DSTDIR%" "%FILENAME%" /R:0 /NJH /NJS /NDL /NP >>"%LOGFILE%" 2>&1
+robocopy "%SRCDIR%" "%DSTDIR%" "%FILENAME%" /R:0 /NJH /NJS /NDL /NP %TOLOG%
 @if ERRORLEVEL 2 (
     @call "%~dp0log.bat" Error: Cannot copy driver to system: "%SRCDIR%" "%DSTDIR%" "%FILENAME%"
     @set RCODE=%ERRORLEVEL%
@@ -25,7 +25,7 @@ robocopy "%SRCDIR%" "%DSTDIR%" "%FILENAME%" /R:0 /NJH /NJS /NDL /NP >>"%LOGFILE%
 
 :USE_COPY
 
-copy "%SRCPATH%" "%DSTPATH%" >>"%LOGFILE%" 2>&1
+copy "%SRCPATH%" "%DSTPATH%" %TOLOG%
 @if ERRORLEVEL 1 (
     @call "%~dp0log.bat" Error: Cannot copy driver to system: "%SRCPATH%" "%DSTPATH%"
     @set RCODE=%ERRORLEVEL%
@@ -37,7 +37,7 @@ copy "%SRCPATH%" "%DSTPATH%" >>"%LOGFILE%" 2>&1
 
 @rem Create the driver service: Fort Firewall starts it, when HVCI isn't running
 sc create %DRIVERSVC% binPath= "%DSTPATH%" type= kernel start= demand ^
-	group= "NetworkProvider" depend= BFE DisplayName= "%DISPNAME%" >>"%LOGFILE%" 2>&1
+	group= "NetworkProvider" depend= BFE DisplayName= "%DISPNAME%" %TOLOG%
 @if ERRORLEVEL 1 (
     @call "%~dp0log.bat" Error: Cannot create a service: %DRIVERSVC% "%DSTPATH%"
     @set RCODE=%ERRORLEVEL%
@@ -45,7 +45,7 @@ sc create %DRIVERSVC% binPath= "%DSTPATH%" type= kernel start= demand ^
 )
 
 @rem Start the FortFirewall service
-@sc start %FORTSVC% >>"%LOGFILE%" 2>&1
+@sc start %FORTSVC% %TOLOG%
 
 
 @set RCODE=0

@@ -14,7 +14,7 @@
 
 
 @rem Remove the driver service: it's only marked for deletion till the driver unloads
-@sc delete %DRIVERSVC% >>"%LOGFILE%" 2>&1
+@sc delete %DRIVERSVC% %TOLOG%
 @set "RCODE=%ERRORLEVEL%"
 
 @rem 1060: ERROR_SERVICE_DOES_NOT_EXIST, 1072: ERROR_SERVICE_MARKED_FOR_DELETE
@@ -32,7 +32,7 @@
 
 @rem Remove driver from system storage
 @if exist "%DSTPATH%" (
-    Del "%DSTPATH%" >>"%LOGFILE%" 2>&1
+    Del "%DSTPATH%" %TOLOG%
 )
 
 @if exist "%DSTPATH%" (
@@ -58,7 +58,7 @@
 @if "%SVC_STATE%" == "NONE" @exit /b 0
 @if "%SVC_STATE%" == "STOPPED" @exit /b 0
 
-@sc stop %1 >>"%LOGFILE%" 2>&1
+@sc stop %1 %TOLOG%
 
 @rem 1061: ERROR_SERVICE_CANNOT_ACCEPT_CTRL, e.g. it's already stopping
 @if %ERRORLEVEL% neq 0 if %ERRORLEVEL% neq 1061 @goto STOP_SERVICE_ERROR
