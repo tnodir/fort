@@ -2,7 +2,14 @@
 #define PROGRAMEDITCONTROLLER_H
 
 #include <conf/app.h>
+#include <conf/publisher.h>
 #include <form/basecontroller.h>
+
+// The dialog's options of the Program's file, saved apart from the Program
+struct ProgramFileOptions
+{
+    Publisher publisher;
+};
 
 class ProgramEditController : public BaseController
 {
@@ -24,6 +31,7 @@ signals:
 
     void validateFields(bool &ok);
     void fillApp(App &app);
+    void fillAppFile(App &app, ProgramFileOptions &opt);
 
     void closeOnSave();
     void closeDialog();
@@ -49,6 +57,9 @@ public slots:
 private:
     bool save();
 
+    bool addAppPublisher(App &app, Publisher &publisher);
+
+    bool saveSingle(App &app);
     bool saveApp(App &app);
     bool saveMulti(App &app);
 

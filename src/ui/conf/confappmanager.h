@@ -5,6 +5,7 @@
 #include <QObject>
 
 #include <conf/app.h>
+#include <conf/publisher.h>
 #include <util/classhelpers.h>
 #include <util/conf/confappswalker.h>
 #include <util/ioc/iocservice.h>
@@ -40,7 +41,13 @@ public:
     /* The snapshot of the Program's file: of its path or a file under its mask */
     AppFileSnapshot appFileSnapshot(qint64 appId, const QString &normPath);
 
+    QVector<Publisher> publishers();
     quint16 publisherIdBySigner(const QString &signer);
+
+    /* Adds the publisher, if its signer is new; fills its id */
+    virtual bool addPublisher(Publisher &publisher);
+    /* Deletes the publisher, if no Program refers to it */
+    virtual bool deletePublisher(quint16 publisherId);
 
     virtual bool addOrUpdateAppPath(const QString &appOriginPath, App::Action action);
 

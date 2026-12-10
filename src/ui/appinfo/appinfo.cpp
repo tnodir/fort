@@ -10,6 +10,14 @@ QString AppInfo::filePath(const QString &appPath) const
     return !altPath.isEmpty() ? altPath : appPath;
 }
 
+Publisher AppInfo::signPublisher() const
+{
+    if (!isSignValid())
+        return {};
+
+    return { .signer = signer, .name = signerName, .subject = signerSubject };
+}
+
 AppFileSnapshot AppInfo::fileSnapshot() const
 {
     return {
