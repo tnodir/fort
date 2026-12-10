@@ -13,14 +13,16 @@
 
 namespace {
 
-inline constexpr int DATABASE_USER_VERSION = 7;
+inline constexpr int DATABASE_USER_VERSION = 8;
 
 inline constexpr int APP_CACHE_MAX_COUNT = 3000;
 inline constexpr int APP_PURGE_INTERVAL = 3000; // 3 seconds
 
-const char *const sqlSelectAppInfo = "SELECT alt_path, file_descr, company_name,"
-                                     "    product_name, product_ver, file_mod_time, icon_id"
-                                     "  FROM app WHERE path = ?1;";
+const char *const sqlSelectAppInfo =
+        "SELECT alt_path, file_descr, company_name, product_name, product_ver,"
+        "    sign_status, signer, signer_name, signer_subject, file_hash,"
+        "    file_mod_time, file_size, file_volume, file_id, file_usn, icon_id"
+        "  FROM app WHERE path = ?1;";
 
 const char *const sqlSelectIconImage = "SELECT image FROM icon WHERE icon_id = ?1;";
 
@@ -33,9 +35,31 @@ const char *const sqlUpdateIconRefCount = "UPDATE icon"
                                           "  SET ref_count = ref_count + ?2"
                                           "  WHERE icon_id = ?1;";
 
-const char *const sqlInsertAppInfo = "INSERT INTO app(path, alt_path, file_descr, company_name,"
-                                     "    product_name, product_ver, file_mod_time, icon_id)"
-                                     "  VALUES(?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8);";
+const char *const sqlInsertAppInfo =
+        "INSERT INTO app(path, alt_path, file_descr, company_name, product_name, product_ver,"
+        "    sign_status, signer, signer_name, signer_subject, file_hash,"
+        "    file_mod_time, file_size, file_volume, file_id, file_usn, icon_id)"
+        "  VALUES(?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17);";
+
+void fillAppInfo(const SqliteStmt &stmt, AppInfo &appInfo)
+{
+    appInfo.altPath = stmt.columnText(0);
+    appInfo.fileDescription = stmt.columnText(1);
+    appInfo.companyName = stmt.columnText(2);
+    appInfo.productName = stmt.columnText(3);
+    appInfo.productVersion = stmt.columnText(4);
+    appInfo.signStatus = AppInfo::SignStatus(stmt.columnInt(5));
+    appInfo.signer = stmt.columnText(6);
+    appInfo.signerName = stmt.columnText(7);
+    appInfo.signerSubject = stmt.columnText(8);
+    appInfo.fileHash = stmt.columnBlob(9);
+    appInfo.fileModTime = stmt.columnDateTime(10);
+    appInfo.fileKey.size = stmt.columnInt64(11);
+    appInfo.fileKey.volumeSerial = quint32(stmt.columnInt64(12));
+    appInfo.fileKey.fileId = quint64(stmt.columnInt64(13));
+    appInfo.fileKey.usn = stmt.columnInt64(14);
+    appInfo.iconId = stmt.columnInt64(15);
+}
 
 const char *const sqlSelectAppCount = "SELECT count(*) FROM app;";
 
@@ -95,7 +119,7 @@ void AppInfoManager::loadAppInfo(const QString &appPath, AppInfo &appInfo)
     bool loadedFromDb = loadInfoFromDb(appPath, appInfo);
 
     // Was the file modified?
-    if (loadedFromDb && appInfo.checkFileModified(appPath)) {
+    if (loadedFromDb && appInfo.checkFileChanged(appPath)) {
         loadedFromDb = false;
         deleteAppInfo(appPath, appInfo);
         appInfo = AppInfo();
@@ -139,13 +163,7 @@ bool AppInfoManager::loadInfoFromDb(const QString &appPath, AppInfo &appInfo)
     if (stmt.step() != SqliteStmt::StepRow)
         return false;
 
-    appInfo.altPath = stmt.columnText(0);
-    appInfo.fileDescription = stmt.columnText(1);
-    appInfo.companyName = stmt.columnText(2);
-    appInfo.productName = stmt.columnText(3);
-    appInfo.productVersion = stmt.columnText(4);
-    appInfo.fileModTime = stmt.columnDateTime(5);
-    appInfo.iconId = stmt.columnInt64(6);
+    fillAppInfo(stmt, appInfo);
 
     return true;
 }
@@ -190,7 +208,16 @@ void AppInfoManager::saveAppInfo(
         appInfo.companyName,
         appInfo.productName,
         appInfo.productVersion,
+        int(appInfo.signStatus),
+        appInfo.signer,
+        appInfo.signerName,
+        appInfo.signerSubject,
+        appInfo.fileHash,
         appInfo.fileModTime,
+        appInfo.fileKey.size,
+        appInfo.fileKey.volumeSerial,
+        qint64(appInfo.fileKey.fileId),
+        appInfo.fileKey.usn,
         iconId,
     };
 

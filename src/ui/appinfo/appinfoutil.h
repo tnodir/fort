@@ -5,6 +5,7 @@
 #include <QObject>
 
 class AppInfo;
+struct AppFileKey;
 
 namespace AppInfoUtil {
 
@@ -17,6 +18,8 @@ void doneThread();
 bool fileExists(const QString &appPath);
 
 QDateTime fileModTime(const QString &appPath, bool &fileExists);
+
+AppFileKey fileKey(const QString &appPath);
 
 bool openFolder(const QString &appPath);
 

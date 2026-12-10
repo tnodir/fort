@@ -15,6 +15,7 @@
 #include <util/osutil.h>
 
 #include "appinfo.h"
+#include "appsignutil.h"
 
 namespace {
 
@@ -203,6 +204,7 @@ bool getInfo(const QString &appPath, AppInfo &appInfo)
     const bool ok = appInfo.fileModTime.isValid();
     if (ok) {
         extractProductInfo(path, appInfo);
+        AppSignUtil::getSignInfo(path, appInfo);
     }
 
     revertWow64FsRedirection(wow64FsRedir);
@@ -262,6 +264,17 @@ QDateTime fileModTime(const QString &appPath, bool &fileExists)
     fileExists = fi.exists();
 
     const QDateTime res = fileExists ? FileUtil::fileModTime(fi) : QDateTime();
+
+    revertWow64FsRedirection(wow64FsRedir);
+
+    return res;
+}
+
+AppFileKey fileKey(const QString &appPath)
+{
+    const auto wow64FsRedir = disableWow64FsRedirection();
+
+    const AppFileKey res = AppSignUtil::readFileKey(appPath);
 
     revertWow64FsRedirection(wow64FsRedir);
 

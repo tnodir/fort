@@ -19,6 +19,7 @@ SOURCES += \
     appinfo/appinfomanager.cpp \
     appinfo/appinfoutil.cpp \
     appinfo/appinfoworker.cpp \
+    appinfo/appsignutil.cpp \
     conf/addressgroup.cpp \
     conf/app.cpp \
     conf/confappmanager.cpp \
@@ -444,6 +445,7 @@ HEADERS += \
     appinfo/appinfomanager.h \
     appinfo/appinfoutil.h \
     appinfo/appinfoworker.h \
+    appinfo/appsignutil.h \
     conf/addressgroup.h \
     conf/app.h \
     conf/confappmanager.h \

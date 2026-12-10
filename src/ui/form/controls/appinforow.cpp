@@ -35,7 +35,9 @@ void AppInfoRow::setupUi()
     m_labelAppProductName = ControlUtil::createLabel();
     m_labelAppProductName->setFont(GuiUtil::fontBold());
 
-    m_labelAppCompanyName = ControlUtil::createLabel();
+    m_labelAppPublisher = ControlUtil::createLabel();
+
+    m_labelAppSignStatus = ControlUtil::createLabel();
 
     connect(m_btAppCopyPath, &QAbstractButton::clicked, this, &AppInfoRow::appCopyPath);
     connect(m_btAppOpenFolder, &QAbstractButton::clicked, this, &AppInfoRow::appOpenFolder);
@@ -45,7 +47,8 @@ void AppInfoRow::setupUi()
     layout->addWidget(m_btAppOpenFolder);
     layout->addWidget(m_lineAppPath, 1);
     layout->addWidget(m_labelAppProductName);
-    layout->addWidget(m_labelAppCompanyName);
+    layout->addWidget(m_labelAppPublisher);
+    layout->addWidget(m_labelAppSignStatus);
 
     setLayout(layout);
 }
@@ -61,8 +64,25 @@ void AppInfoRow::refreshAppInfoVersion(const QString &appPath, AppInfoCache *app
     m_labelAppProductName->setVisible(!appInfo.productName.isEmpty());
     m_labelAppProductName->setText(appInfo.productName + ' ' + appInfo.productVersion);
 
-    m_labelAppCompanyName->setVisible(!appInfo.companyName.isEmpty());
-    m_labelAppCompanyName->setText(appInfo.companyName);
+    refreshAppPublisher(appInfo);
+}
+
+void AppInfoRow::refreshAppPublisher(const AppInfo &appInfo)
+{
+    const bool isSignValid = appInfo.isSignValid();
+
+    const QString publisher = isSignValid ? appInfo.signerName : appInfo.companyName;
+
+    m_labelAppPublisher->setVisible(!publisher.isEmpty());
+    m_labelAppPublisher->setText(publisher);
+    m_labelAppPublisher->setToolTip(
+            isSignValid ? appInfo.signerSubject : tr("Not verified: from the file's version info"));
+
+    const QString signStatusText =
+            isSignValid ? QString() : AppInfo::signStatusText(appInfo.signStatus);
+
+    m_labelAppSignStatus->setVisible(!signStatusText.isEmpty());
+    m_labelAppSignStatus->setText(signStatusText);
 }
 
 void AppInfoRow::appCopyPath()
