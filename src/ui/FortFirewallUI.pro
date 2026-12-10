@@ -95,6 +95,7 @@ SOURCES += \
     form/conn/connfilterarea.cpp \
     form/controls/actioncheckbox.cpp \
     form/controls/appinforow.cpp \
+    form/controls/appstyle.cpp \
     form/controls/applinks.cpp \
     form/controls/checkspincombo.cpp \
     form/controls/clickablemenu.cpp \
@@ -517,6 +518,7 @@ HEADERS += \
     form/conn/connfilterarea.h \
     form/controls/actioncheckbox.h \
     form/controls/appinforow.h \
+    form/controls/appstyle.h \
     form/controls/applinks.h \
     form/controls/checkspincombo.h \
     form/controls/clickablemenu.h \

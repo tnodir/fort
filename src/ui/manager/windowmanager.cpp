@@ -11,6 +11,7 @@
 
 #include <conf/confmanager.h>
 #include <form/conn/connectionswindow.h>
+#include <form/controls/appstyle.h>
 #include <form/controls/nativewindow.h>
 #include <form/controls/tableview.h>
 #include <form/controls/treeview.h>
@@ -388,7 +389,7 @@ void WindowManager::updateStyle(const IniUser &ini)
 
     g_isFusionStyle = (style == ini.styleDefault());
 
-    QApplication::setStyle(style);
+    QApplication::setStyle(new AppStyle(style));
 
     refreshAppPalette();
 }

@@ -11,7 +11,6 @@
 #include <QPushButton>
 #include <QScrollArea>
 #include <QStandardItemModel>
-#include <QStyle>
 #include <QToolButton>
 #include <QWidgetAction>
 
@@ -338,13 +337,13 @@ QIcon ControlUtil::grayUncheckedIcon(const QString &iconPath, const QSize &size)
 QToolButton *ControlUtil::createClearButton(const std::function<void()> &onClicked)
 {
     auto c = createIconToolButton(QString(), onClicked);
-    c->setIcon(clearIcon(c));
+    c->setIcon(clearIcon());
     return c;
 }
 
-QIcon ControlUtil::clearIcon(const QWidget *w)
+QIcon ControlUtil::clearIcon()
 {
-    return w->style()->standardIcon(QStyle::SP_LineEditClearButton);
+    return IconCache::icon(":/icons/clear.png");
 }
 
 QToolButton *ControlUtil::createCloseButton(const std::function<void()> &onClicked)

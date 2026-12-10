@@ -86,7 +86,7 @@ public:
 
     // As the line edits' Clear button
     static QToolButton *createClearButton(const std::function<void()> &onClicked);
-    static QIcon clearIcon(const QWidget *w);
+    static QIcon clearIcon();
 
     static QToolButton *createCloseButton(const std::function<void()> &onClicked);
     static QIcon closeIcon();
