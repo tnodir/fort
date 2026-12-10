@@ -681,6 +681,11 @@ FORT_CONF_APP_FIND_RESULT confAppFind(const void *drvConf, const QString &appPat
     return confAppFind(drvConf, confAppPath(normPath));
 }
 
+bool confAppFileNeeded(const void *drvConf, FORT_APP_DATA &appData, bool inherited)
+{
+    return fort_conf_app_file_needed(PCFORT_CONF(drvConf), &appData, inherited);
+}
+
 FORT_CONF_APP_FIND_RESULT confAppFileFind(const void *drvConf, const QString &appPath,
         const FORT_CONF_APP_FIND_RESULT &app, const FORT_APP_FILE &file)
 {

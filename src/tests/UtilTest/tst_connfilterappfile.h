@@ -82,6 +82,46 @@ TEST_F(ConnFilterAppFileTest, appFileUnverified)
             FORT_CONN_REASON_APP_FILE_UNVERIFIED);
 }
 
+TEST_F(ConnFilterAppFileTest, appFileNeeded)
+{
+    App signedApp;
+    signedApp.publisherId = 1;
+    signedApp.appPath = "C:\\App\\signed.exe";
+
+    App snapshotApp;
+    snapshotApp.appPath = "C:\\App\\snapshot.exe";
+    snapshotApp.fileSnapshot.version = "1.0";
+
+    App pathApp;
+    pathApp.appPath = "C:\\App\\path.exe";
+
+    m_apps << signedApp << snapshotApp << pathApp;
+    writeConf();
+
+    const char *drvConf = m_confBuf.data() + DriverCommon::confIoConfOff();
+
+    const auto isFileNeeded = [&](const QString &appPath, bool inherited = false) {
+        auto app = DriverCommon::confAppFind(drvConf, appPath);
+        return DriverCommon::confAppFileNeeded(drvConf, app.data, inherited);
+    };
+
+    ASSERT_TRUE(isFileNeeded(signedApp.appPath));
+    ASSERT_TRUE(isFileNeeded(snapshotApp.appPath));
+    ASSERT_FALSE(isFileNeeded(pathApp.appPath));
+
+    // The inherited name's publisher is checked, not its snapshot
+    ASSERT_TRUE(isFileNeeded(signedApp.appPath, /*inherited=*/true));
+    ASSERT_FALSE(isFileNeeded(snapshotApp.appPath, /*inherited=*/true));
+
+    // The Program by the process's file of its publisher
+    const auto app = DriverCommon::confAppFind(drvConf, signedApp.appPath);
+    const auto fileApp =
+            DriverCommon::confAppFileFind(drvConf, signedApp.appPath, app, { .publisher_id = 1 });
+
+    ASSERT_TRUE(fileApp.data.flags.found);
+    ASSERT_EQ(fileApp.data.app_id, app.data.app_id);
+}
+
 TEST_F(ConnFilterAppFileTest, appFileUnknown)
 {
     App signedApp;

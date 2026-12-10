@@ -163,6 +163,7 @@ FORT_CONF_APP_FIND_RESULT confAppFind(const void *drvConf, const FORT_APP_PATH &
 
 // The Program by the path only, then checked by the process's file, if it's needed
 FORT_CONF_APP_FIND_RESULT confAppFind(const void *drvConf, const QString &appPath);
+bool confAppFileNeeded(const void *drvConf, FORT_APP_DATA &appData, bool inherited = false);
 FORT_CONF_APP_FIND_RESULT confAppFileFind(const void *drvConf, const QString &appPath,
         const FORT_CONF_APP_FIND_RESULT &app, const FORT_APP_FILE &file);
 bool confAppFileMismatch(const FORT_APP_DATA &appData, const FORT_APP_FILE &file);
