@@ -7,6 +7,7 @@
 
 #include <common/common_types.h>
 
+#include <conf/inioptions.h>
 #include <conf/rule.h>
 #include <util/conf/connapp.h>
 
@@ -16,6 +17,9 @@ struct AppFileSnapshot
     bool operator==(const AppFileSnapshot &o) const = default;
 
     bool isEmpty() const { return *this == AppFileSnapshot(); }
+
+    // The file's change against the accepted snapshot, by the mode of asking again
+    bool isChanged(const AppFileSnapshot &snapshot, IniOptions::FileChangeAskMode askMode) const;
 
     QString version;
     QString signer; // the signing certificate's subject: CN, O, C; empty - not signed validly

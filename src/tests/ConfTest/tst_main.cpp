@@ -1,3 +1,4 @@
+#include "tst_appfilemanager.h"
 #include "tst_confappmanager.h"
 #include "tst_confrulemanager.h"
 

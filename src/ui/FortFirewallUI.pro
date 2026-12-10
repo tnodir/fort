@@ -12,6 +12,7 @@ SOURCES += \
     activity/activitylistens.cpp \
     activity/activitymanager.cpp \
     appinfo/appbasejob.cpp \
+    appinfo/appfilemanager.cpp \
     appinfo/appiconjob.cpp \
     appinfo/appinfo.cpp \
     appinfo/appinfocache.cpp \
@@ -314,6 +315,7 @@ SOURCES += \
     stat/deleteappconnsjob.cpp \
     stat/deleteconnidsjob.cpp \
     stat/deleteconnjob.cpp \
+    stat/deleteflowconnsjob.cpp \
     stat/deletetimedoutconnsjob.cpp \
     stat/logconnjob.cpp \
     stat/logpendingconnjob.cpp \
@@ -438,6 +440,7 @@ HEADERS += \
     activity/activitylistens.h \
     activity/activitymanager.h \
     appinfo/appbasejob.h \
+    appinfo/appfilemanager.h \
     appinfo/appiconjob.h \
     appinfo/appinfo.h \
     appinfo/appinfocache.h \
@@ -756,6 +759,7 @@ HEADERS += \
     stat/deleteappconnsjob.h \
     stat/deleteconnidsjob.h \
     stat/deleteconnjob.h \
+    stat/deleteflowconnsjob.h \
     stat/deletetimedoutconnsjob.h \
     stat/logconnjob.h \
     stat/logpendingconnjob.h \

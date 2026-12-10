@@ -149,6 +149,14 @@ const char *const sqlSelectEndedApps = "SELECT" SELECT_APP_FIELDS "  FROM app t"
 
 const char *const sqlSelectAppIdByPath = "SELECT app_id FROM app WHERE path = ?1;";
 
+const char *const sqlSelectSnapshotAppPaths =
+        "SELECT path FROM app"
+        "  WHERE is_wildcard = 0 AND check_file_changes = 1"
+        "    AND (file_version IS NOT NULL OR file_signer IS NOT NULL OR file_hash IS NOT NULL);";
+
+const char *const sqlSelectPublisherIdBySigner =
+        "SELECT publisher_id FROM publisher WHERE signer = ?1;";
+
 const char *const sqlUpsertApp = "INSERT INTO app(origin_path, path,"
                                  "    icon_path, name, notes, is_wildcard,"
                                  "    apply_parent, apply_child, apply_spec_child, kill_child,"
@@ -458,6 +466,39 @@ qint64 ConfAppManager::appIdByPath(const QString &appOriginPath, QString &normPa
     normPath = FileUtil::normalizePath(appOriginPath);
 
     return DbQuery(sqliteDb()).sql(sqlSelectAppIdByPath).vars({ normPath }).execute().toLongLong();
+}
+
+QSet<QString> ConfAppManager::snapshotAppPaths()
+{
+    QSet<QString> appPaths;
+
+    SqliteStmt stmt;
+    if (!DbQuery(sqliteDb()).sql(sqlSelectSnapshotAppPaths).prepare(stmt))
+        return appPaths;
+
+    while (stmt.step() == SqliteStmt::StepRow) {
+        appPaths.insert(stmt.columnText(0));
+    }
+
+    return appPaths;
+}
+
+quint16 ConfAppManager::publisherIdBySigner(const QString &signer)
+{
+    const auto it = m_publisherIdsCache.constFind(signer);
+    if (it != m_publisherIdsCache.constEnd()) {
+        return it.value();
+    }
+
+    const quint16 publisherId = DbQuery(sqliteDb())
+                                        .sql(sqlSelectPublisherIdBySigner)
+                                        .vars({ signer })
+                                        .execute()
+                                        .toUInt();
+
+    m_publisherIdsCache.insert(signer, publisherId);
+
+    return publisherId;
 }
 
 bool ConfAppManager::addOrUpdateAppPath(const QString &appOriginPath, App::Action action)
@@ -937,6 +978,9 @@ bool ConfAppManager::importAppsBackup(const QString &path)
     sqliteDb()->detach(schemaName);
 
     if (ok) {
+        // The imported signers may be cached as unknown
+        m_publisherIdsCache.clear();
+
         emitAppsChanged();
     }
 

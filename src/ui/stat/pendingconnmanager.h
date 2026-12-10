@@ -9,6 +9,7 @@
 #include "statconnmanager.h"
 
 class App;
+class LogEntryPendingDecided;
 
 class PendingConnManager : public StatConnManager
 {
@@ -31,6 +32,9 @@ public:
     bool isConnIdsContiguous() const override { return false; }
 
     bool logConn(const LogEntryConn &entry, bool urgent = false) override;
+
+    /* The asked connection decided by the driver itself, e.g. by its process's checked file */
+    void logPendingDecided(const LogEntryPendingDecided &entry);
 
     virtual bool decideConn(qint64 connId, ConnDecision decision);
 

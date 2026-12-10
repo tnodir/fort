@@ -1,5 +1,6 @@
 #include "appinfo.h"
 
+#include <conf/app.h>
 #include <util/fileutil.h>
 
 #include "appinfoutil.h"
@@ -7,6 +8,15 @@
 QString AppInfo::filePath(const QString &appPath) const
 {
     return !altPath.isEmpty() ? altPath : appPath;
+}
+
+AppFileSnapshot AppInfo::fileSnapshot() const
+{
+    return {
+        .version = productVersion,
+        .signer = isSignValid() ? signer : QString(),
+        .hash = fileHash,
+    };
 }
 
 bool AppInfo::checkFileModified(const QString &appPath)

@@ -1,7 +1,9 @@
 #ifndef CONFAPPMANAGER_H
 #define CONFAPPMANAGER_H
 
+#include <QHash>
 #include <QObject>
+#include <QSet>
 
 #include <conf/app.h>
 #include <util/classhelpers.h>
@@ -32,6 +34,11 @@ public:
     App appByIdOrPath(qint64 appId, const QString &appPath);
 
     qint64 appIdByPath(const QString &appOriginPath, QString &normPath);
+
+    /* The exact paths of the Programs comparing their files with the snapshots */
+    QSet<QString> snapshotAppPaths();
+
+    quint16 publisherIdBySigner(const QString &signer);
 
     virtual bool addOrUpdateAppPath(const QString &appOriginPath, App::Action action);
 
@@ -116,6 +123,8 @@ private:
     TriggerTimer m_appUpdatedTimer;
 
     QTimer m_appEndTimer;
+
+    QHash<QString, quint16> m_publisherIdsCache;
 };
 
 #endif // CONFAPPMANAGER_H

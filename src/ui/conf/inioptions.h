@@ -17,6 +17,12 @@
 class IniOptions : public MapSettings
 {
 public:
+    enum FileChangeAskMode : qint8 {
+        FileChangeAskNever = 0,
+        FileChangeAskPublisher, // on the publisher's change
+        FileChangeAskAny,
+    };
+
     explicit IniOptions(Settings *settings = nullptr);
 
     bool logDebug() const { return valueBool("base/debug"); }
@@ -57,6 +63,13 @@ public:
         return initialAutoLearnSeconds();
     }
     void setAutoLearnSeconds(int v) { setValue("conf/autoLearnSeconds", v); }
+
+    // Ask again on a Program's file change
+    int fileChangeAskMode() const
+    {
+        return valueInt("conf/fileChangeAskMode", FileChangeAskPublisher);
+    }
+    void setFileChangeAskMode(int v) { setValue("conf/fileChangeAskMode", v); }
 
     bool taskInfoListSet() const { return contains("task/infoList_"); }
 

@@ -8,6 +8,7 @@
 #include <fort_version.h>
 
 #include <activity/activitymanager.h>
+#include <appinfo/appfilemanager.h>
 #include <appinfo/appinfocache.h>
 #include <conf/firewallconf.h>
 #include <control/controlmanager.h>
@@ -112,6 +113,7 @@ inline void setupMasterServices(IocContainer *ioc, const FortSettings *settings)
     ioc->setService(new AutoUpdateManager(settings->updatePath()));
     ioc->setService(new DriverManager());
     ioc->setService(new AppInfoManager(settings->cacheFilePath()));
+    ioc->setService(new AppFileManager());
     ioc->setService(new DnsClientManager(settings->dnsHostsFilePath()));
     ioc->setService(new ActivityManager(settings->activityFilePath()));
     ioc->setService(new LogManager());

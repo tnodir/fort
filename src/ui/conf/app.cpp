@@ -2,6 +2,20 @@
 
 #include <util/net/actionrange.h>
 
+bool AppFileSnapshot::isChanged(
+        const AppFileSnapshot &snapshot, IniOptions::FileChangeAskMode askMode) const
+{
+    if (askMode == IniOptions::FileChangeAskNever || hash == snapshot.hash)
+        return false;
+
+    // The publisher changed or the signature is lost; an unsigned file's other content
+    if (signer != snapshot.signer || signer.isEmpty())
+        return true;
+
+    // The same publisher's other content of the same version
+    return askMode == IniOptions::FileChangeAskAny && version == snapshot.version;
+}
+
 bool App::isFlagsEqual(const App &o) const
 {
     return isBaseFlagsEqual(o) && isExtraFlagsEqual(o);
