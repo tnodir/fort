@@ -113,6 +113,8 @@ quint32 logFlowTrafSize(quint16 flowCount);
 
 quint32 logFlowClosedSize();
 
+quint32 logPendingDecidedSize();
+
 quint8 logType(const char *input);
 
 void logAppHeaderWrite(char *output, const LogAppHeader &header);
@@ -148,6 +150,9 @@ FORT_FLOW_STAT logFlowStatRead(const char *input);
 
 void logFlowClosedWrite(char *output, const FORT_FLOW_STAT &flowStat);
 FORT_FLOW_STAT logFlowClosedRead(const char *input);
+
+void logPendingDecidedWrite(char *output, quint64 flowId);
+quint64 logPendingDecidedRead(const char *input);
 
 bool confIp4InRange(const void *drvConf, quint32 ip, bool included = false, int addrGroupIndex = 0);
 bool confIp6InRange(

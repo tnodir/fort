@@ -22,6 +22,7 @@
 #include "logentryconn.h"
 #include "logentryflowclosed.h"
 #include "logentryflowtraf.h"
+#include "logentrypendingdecided.h"
 #include "logentryprocexit.h"
 #include "logentryprockill.h"
 #include "logentryprocnew.h"
@@ -195,6 +196,7 @@ bool LogManager::processLogEntry(LogBuffer *logBuffer, FortLogType logType)
         &LogManager::processLogEntryProcStart, // FORT_LOG_TYPE_PROC_START
         &LogManager::processLogEntryProcExit, // FORT_LOG_TYPE_PROC_EXIT
         &LogManager::processLogEntryProcSign, // FORT_LOG_TYPE_PROC_SIGN
+        &LogManager::processLogEntryPendingDecided, // FORT_LOG_TYPE_PENDING_DECIDED
     };
     static_assert(std::size(processFuncs) == FORT_LOG_TYPE_COUNT);
 
@@ -371,6 +373,14 @@ bool LogManager::processLogEntryProcSign(LogBuffer *logBuffer)
 {
     LogEntryProcSign procSignEntry;
     logBuffer->readEntryProcSign(&procSignEntry);
+
+    return true;
+}
+
+bool LogManager::processLogEntryPendingDecided(LogBuffer *logBuffer)
+{
+    LogEntryPendingDecided pendingDecidedEntry;
+    logBuffer->readEntryPendingDecided(&pendingDecidedEntry);
 
     return true;
 }

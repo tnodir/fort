@@ -702,6 +702,7 @@ HEADERS += \
     log/logentryconn.h \
     log/logentryflowclosed.h \
     log/logentryflowtraf.h \
+    log/logentrypendingdecided.h \
     log/logentryproc.h \
     log/logentryprocexit.h \
     log/logentryprockill.h \

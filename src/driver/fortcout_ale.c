@@ -588,6 +588,16 @@ static NTSTATUS fort_callout_ale_file_request(PFORT_CALLOUT_ALE_EXTRA cx, BOOL r
     return status;
 }
 
+/* The asked Program's file is checked too: the user's answer may allow it by the publisher */
+static BOOL fort_callout_ale_file_wanted(PCFORT_CONF_META_CONN conn)
+{
+    /* The service checks the files itself */
+    if (!conn->app_asked || conn->is_fort_service)
+        return FALSE;
+
+    return fort_device_opened();
+}
+
 static NTSTATUS fort_callout_ale_pend_add(
         PCFORT_CALLOUT_ARG ca, PFORT_CALLOUT_ALE_EXTRA cx, const BOOL log_conn)
 {
@@ -597,6 +607,9 @@ static NTSTATUS fort_callout_ale_pend_add(
         const NTSTATUS status = fort_callout_ale_file_request(cx, /*recheck=*/TRUE);
         if (!NT_SUCCESS(status))
             return status;
+    } else if (fort_callout_ale_file_wanted(conn)) {
+        /* Requested again by the next asked connection */
+        fort_callout_ale_file_request(cx, /*recheck=*/FALSE);
     }
 
     /* The reauthorization can't be pended: its re-injected packet is */
@@ -648,7 +661,8 @@ inline static BOOL fort_callout_ale_process_flow(
  * associated flow */
 inline static UCHAR fort_callout_ale_ask_decision(PCFORT_CONF_META_CONN conn)
 {
-    const UCHAR reason = fort_pending_flow_take_reason(&fort_device()->pending, conn->flow_id);
+    const UCHAR reason =
+            fort_pending_flow_reason(&fort_device()->pending, conn->flow_id, /*take=*/TRUE);
     if (reason != FORT_CONN_REASON_UNKNOWN)
         return reason;
 
@@ -688,6 +702,14 @@ inline static void fort_callout_ale_ask_proc_allowed(
     conn->act.blocked = (UCHAR) fort_callout_ale_process_flow(cx, filter->conf_flags);
 }
 
+/* The connection reauthorized by its process's file check: its re-injected packet is asked, its
+ * pending takes the decided flow */
+inline static BOOL fort_callout_ale_ask_file_checked(PCFORT_CONF_META_CONN conn)
+{
+    return fort_pending_flow_reason(&fort_device()->pending, conn->flow_id, /*take=*/FALSE)
+            == FORT_CONN_REASON_PUBLISHER_PENDING;
+}
+
 static void fort_callout_ale_ask(PCFORT_CALLOUT_ARG ca, PFORT_CALLOUT_ALE_EXTRA cx,
         PCFORT_CONF_CONN_FILTER filter, const FORT_APP_DATA app_data)
 {
@@ -699,15 +721,17 @@ static void fort_callout_ale_ask(PCFORT_CALLOUT_ARG ca, PFORT_CALLOUT_ALE_EXTRA 
         return;
     }
 
-    /* Decided by the user */
-    if (fort_callout_ale_is_reauth(ca, conn)) {
-        fort_callout_ale_ask_decided(cx, filter, app_data);
-        return;
-    }
+    if (!fort_callout_ale_ask_file_checked(conn)) {
+        /* Decided by the user */
+        if (fort_callout_ale_is_reauth(ca, conn)) {
+            fort_callout_ale_ask_decided(cx, filter, app_data);
+            return;
+        }
 
-    if (fort_pending_conn_pended(&fort_device()->pending, conn)) {
-        fort_callout_ale_ask_pended(conn);
-        return;
+        if (fort_pending_conn_pended(&fort_device()->pending, conn)) {
+            fort_callout_ale_ask_pended(conn);
+            return;
+        }
     }
 
     fort_callout_ale_add_pending(ca, cx, filter->conf_flags);
