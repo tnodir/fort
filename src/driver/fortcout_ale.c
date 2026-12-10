@@ -552,6 +552,7 @@ inline static void fort_callout_ale_ask(
     fort_callout_ale_add_pending(ca, conn, conf_flags);
 }
 
+/* The connection decided by its App */
 inline static void fort_callout_ale_check_app(PCFORT_CALLOUT_ARG ca, PFORT_CALLOUT_ALE_EXTRA cx,
         PFORT_CONF_REF conf_ref, PCFORT_CONF_CONN_FILTER filter)
 {
@@ -561,7 +562,7 @@ inline static void fort_callout_ale_check_app(PCFORT_CALLOUT_ARG ca, PFORT_CALLO
 
     const FORT_APP_DATA app_data = fort_callout_ale_conf_app_data(ca, conn, conf_ref);
 
-    if (fort_conf_conn_app_allowed(filter, conn, app_data)) {
+    if (!conn->act.blocked) {
 
         if (fort_callout_ale_process_flow(cx, conf_flags)) {
             conn->act.blocked = TRUE; /* block (Error) */
@@ -623,6 +624,28 @@ static const FORT_CONF_CONN_FILTER_FUNCS fort_callout_ale_filter_funcs = {
     .groups_mask_blocked = &fort_callout_ale_groups_mask_blocked,
     .groups_rules_conn_filtered = &fort_callout_ale_groups_rules_conn_filtered,
 };
+
+/* Without the pending and logging: TRUE, when decided by the App */
+FORT_API BOOL fort_callout_ale_conn_decide(PCFORT_CALLOUT_ARG ca, PFORT_CONF_META_CONN conn,
+        PFORT_CONF_REF conf_ref, PCFORT_CONF_CONN_FILTER filter)
+{
+    PFORT_HOST_IPS host_ips = &fort_device()->host_ips;
+
+    conn->host_zones_mask = fort_host_ips_zones_mask(host_ips, conn);
+    conn->host_ip_included = &fort_callout_ale_host_ip_included;
+    conn->host_ip_ctx = host_ips;
+
+    conn->country = fort_devconf_country_find(&fort_device()->conf, conn);
+
+    if (fort_conf_conn_flags_filtered(filter, conn))
+        return FALSE;
+
+    const FORT_APP_DATA app_data = fort_callout_ale_conf_app_data(ca, conn, conf_ref);
+
+    fort_conf_conn_app_allowed(filter, conn, app_data);
+
+    return TRUE;
+}
 
 inline static void fort_callout_ale_classify_block(
         PCFORT_CALLOUT_ARG ca, PCFORT_CONF_META_CONN conn)
@@ -716,14 +739,6 @@ inline static void fort_callout_ale_check_conf(PCFORT_CALLOUT_ARG ca, PFORT_CALL
     fort_callout_ale_fill_meta_conn(ca, conn);
     fort_callout_ale_fill_meta_sender(ca, conn);
 
-    PFORT_HOST_IPS host_ips = &fort_device()->host_ips;
-
-    conn->host_zones_mask = fort_host_ips_zones_mask(host_ips, conn);
-    conn->host_ip_included = &fort_callout_ale_host_ip_included;
-    conn->host_ip_ctx = host_ips;
-
-    conn->country = fort_devconf_country_find(&fort_device()->conf, conn);
-
     const FORT_CONF_CONN_FILTER filter = {
         .conf_flags = conf_flags,
         .conf = &conf_ref->conf,
@@ -731,7 +746,7 @@ inline static void fort_callout_ale_check_conf(PCFORT_CALLOUT_ARG ca, PFORT_CALL
         .ctx = &fort_device()->conf,
     };
 
-    if (!fort_conf_conn_flags_filtered(&filter, conn)) {
+    if (fort_callout_ale_conn_decide(ca, conn, conf_ref, &filter)) {
         fort_callout_ale_check_app(ca, cx, conf_ref, &filter);
     }
 
