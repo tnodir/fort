@@ -14,6 +14,7 @@ public:
 
     MOCK_METHOD(bool, writeApp, (QByteArray & buf, bool remove), (override));
     MOCK_METHOD(bool, writeRules, (QByteArray & buf, bool onlyFlags), (override));
+    MOCK_METHOD(bool, writePending, (QByteArray & buf, quint32 code), (override));
 };
 
 #endif // MOCKDRIVERMANAGER_H

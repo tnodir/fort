@@ -1,3 +1,4 @@
+#include "tst_appinfomanager.h"
 #include "tst_appsignutil.h"
 #include "tst_autoupdate.h"
 #include "tst_bitutil.h"

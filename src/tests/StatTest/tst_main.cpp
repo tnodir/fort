@@ -4,6 +4,7 @@
 #include "tst_connselection.h"
 #include "tst_conntextmatcher.h"
 #include "tst_pendingconncards.h"
+#include "tst_pendingconnmanager.h"
 #include "tst_stat.h"
 #include "tst_traflistmodel.h"
 

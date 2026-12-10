@@ -3,12 +3,10 @@
 
 #include <util/worker/workerobject.h>
 
-class AppInfoManager;
-
 class AppInfoWorker : public WorkerObject
 {
 public:
-    explicit AppInfoWorker(AppInfoManager *manager);
+    explicit AppInfoWorker(WorkerManager *manager);
 
     QThread::Priority priority() const override { return QThread::LowPriority; }
 

@@ -10,7 +10,7 @@ QT_FORWARD_DECLARE_CLASS(QToolButton)
 
 class AppProductRow;
 
-// The current program's path and version, updated by the AppInfoCache
+// The current program's path, version and signature, updated by the AppInfoCache
 class AppInfoRow : public QWidget
 {
     Q_OBJECT

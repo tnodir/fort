@@ -198,6 +198,9 @@ const char *const StatSql::sqlSelectConnFlow =
 
 const char *const StatSql::sqlDeleteConnById = "DELETE FROM conn WHERE conn_id = ?1;";
 
+const char *const StatSql::sqlDeleteFlowConns =
+        "DELETE FROM conn WHERE flow_id = ?1 RETURNING conn_id;";
+
 const char *const StatSql::sqlDeleteTimedOutConns =
         "DELETE FROM conn WHERE conn_time <= ?1 RETURNING flow_id;";
 
@@ -209,12 +212,13 @@ const char *const StatSql::sqlSelectOldestConnApp =
         "  WHERE t.conn_time > ?1"
         "  ORDER BY t.conn_id LIMIT 1;";
 
-/* By the app deciding the connection: the inherited one, if any; ?4: asked by a Rule too */
+/* By the app deciding the connection: the inherited one, if any; ?4: the ones asked by the app's
+ * data, ?5: by a Rule */
 const char *const StatSql::sqlSelectAppPendingConns =
         "SELECT t.conn_id, t.flow_id FROM conn t"
         "  JOIN app a ON a.app_id = IFNULL(t.inherit_app_id, t.app_id)"
         "  WHERE (a.conf_app_id = ?1 OR a.path = ?2)"
-        "    AND t.conn_time > ?3 AND (t.app_asked OR ?4);";
+        "    AND t.conn_time > ?3 AND CASE WHEN t.app_asked THEN ?4 ELSE ?5 END;";
 
 const char *const StatSql::sqlSelectAppPendingConnsCount =
         "SELECT COUNT(*) FROM conn t"

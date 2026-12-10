@@ -1,6 +1,9 @@
 include(../Common/Common.pri)
 
 HEADERS += \
+    tst_appfilemanager.h \
+    tst_appfilesnapshot.h \
+    tst_appinfocache.h \
     tst_applistmodel.h \
     tst_confappmanager.h \
     tst_confbindmanager.h \

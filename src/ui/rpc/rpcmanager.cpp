@@ -134,6 +134,8 @@ void RpcManager::setupClient()
 
     DriverManagerRpc::setupClientSignals(this);
 
+    AppInfoManagerRpc::setupClientSignals(this);
+
     client()->setIsTryReconnect(true);
     client()->reconnectToServer();
 }

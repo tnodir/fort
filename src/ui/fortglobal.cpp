@@ -1,6 +1,7 @@
 #include "fortglobal.h"
 
 #include <activity/activitymanager.h>
+#include <appinfo/appfilemanager.h>
 #include <appinfo/appinfocache.h>
 #include <appinfo/appinfomanager.h>
 #include <conf/confappmanager.h>
@@ -56,6 +57,11 @@ namespace Fort {
 ActivityManager *activityManager()
 {
     return IoC<ActivityManager>();
+}
+
+AppFileManager *appFileManager()
+{
+    return IoC<AppFileManager>();
 }
 
 AppInfoCache *appInfoCache()

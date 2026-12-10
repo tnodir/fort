@@ -7,6 +7,7 @@ HEADERS += \
     tst_connselection.h \
     tst_conntextmatcher.h \
     tst_pendingconncards.h \
+    tst_pendingconnmanager.h \
     tst_stat.h \
     tst_traflistmodel.h
 

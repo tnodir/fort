@@ -1,12 +1,34 @@
 #include "appinfo.h"
 
+#include <conf/app.h>
+#include <util/dateutil.h>
 #include <util/fileutil.h>
 
 #include "appinfoutil.h"
 
+namespace {
+
+inline constexpr int SIGN_CHECK_VALID_SECS = 60 * 60; // 1 hour
+
+}
+
 QString AppInfo::filePath(const QString &appPath) const
 {
     return !altPath.isEmpty() ? altPath : appPath;
+}
+
+AppFileSnapshot AppInfo::fileSnapshot() const
+{
+    const bool isSignerValid = isSignValid();
+
+    return {
+        .signStatus = signStatus,
+        .version = productVersion,
+        .signer = isSignerValid ? signer : QString(),
+        .signerRoot = isSignerValid ? Publisher::rootText(signerRoot) : QString(),
+        .subject = signerSubject,
+        .hash = fileHash,
+    };
 }
 
 bool AppInfo::checkFileModified(const QString &appPath)
@@ -31,6 +53,26 @@ bool AppInfo::checkFileChanged(const QString &appPath)
     }
 
     return !appFileKey.isSameContent(fileKey);
+}
+
+// The file's catalog or root certificate may be installed after the check; a failed check is
+// repeated at once
+bool AppInfo::isSignOutdated() const
+{
+    switch (signStatus) {
+    case SignUnsigned:
+    case SignInvalid:
+    case SignUntrusted: {
+        const qint64 secs = signCheckTime.secsTo(DateUtil::now());
+
+        return secs < 0 || secs >= SIGN_CHECK_VALID_SECS; // < 0: the clock is set back
+    }
+    case SignNone:
+    case SignError:
+        return true;
+    default:
+        return false;
+    }
 }
 
 QString AppInfo::signStatusText(SignStatus signStatus)
