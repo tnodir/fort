@@ -13,6 +13,11 @@ const QLoggingCategory LC("controlWorker");
 inline constexpr int commandMaxArgs = 32;
 inline constexpr int commandArgMaxSize = 4 * 1024;
 
+inline bool isResultCommand(Control::Command command)
+{
+    return command == Control::Rpc_Result_Ok || command == Control::Rpc_Result_Error;
+}
+
 quint32 nextWorkerId()
 {
     static quint32 g_workerId = 0;
@@ -260,7 +265,28 @@ bool ControlWorker::sendResult(quint32 requestId, bool ok, const QVariantList &a
     return sendRequest(ok ? Control::Rpc_Result_Ok : Control::Rpc_Result_Error, requestId, args);
 }
 
-bool ControlWorker::waitResult(const Control::Command &resultCommand, int msecs) const
+bool ControlWorker::waitResult(const Control::Command &resultCommand, int msecs)
+{
+    m_isWaitingResult = true;
+
+    const bool ok = waitResultRead(resultCommand, msecs);
+
+    m_isWaitingResult = false;
+
+    return ok;
+}
+
+void ControlWorker::processDeferredRequests()
+{
+    // A request's processing may wait for another result and defer more requests
+    while (!m_deferredRequests.isEmpty()) {
+        const DeferredRequest r = m_deferredRequests.takeFirst();
+
+        emit requestReady(r.command, r.requestId, r.args);
+    }
+}
+
+bool ControlWorker::waitResultRead(const Control::Command &resultCommand, int msecs) const
 {
     // Other messages from the server must not prolong the wait for the result
     const QDeadlineTimer deadline(3 * msecs);
@@ -361,11 +387,23 @@ bool ControlWorker::readRequest()
 
     clearRequest();
 
+    dispatchRequest(command, requestId, args);
+
+    return true;
+}
+
+void ControlWorker::dispatchRequest(
+        Control::Command command, quint32 requestId, const QVariantList &args)
+{
+    // Their processing must not delay the result's reading
+    if (m_isWaitingResult && !isResultCommand(command)) {
+        m_deferredRequests.append({ .command = command, .requestId = requestId, .args = args });
+        return;
+    }
+
     // DBG: qCDebug(LC) << "requestReady>" << id() << command << args;
 
     emit requestReady(command, requestId, args);
-
-    return true;
 }
 
 bool ControlWorker::readRequestHeader()

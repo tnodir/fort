@@ -54,8 +54,10 @@ public:
     bool postCommand(Control::Command command, const QVariantList &args = {});
 
     bool sendResult(quint32 requestId, bool ok, const QVariantList &args = {});
-    // Waits 3 times for the msecs at most
-    bool waitResult(const Control::Command &resultCommand, int msecs = defaultWaitMsecs) const;
+    // Waits 3 times for the msecs at most.
+    // Defers the other requests read meanwhile till processDeferredRequests().
+    bool waitResult(const Control::Command &resultCommand, int msecs = defaultWaitMsecs);
+    void processDeferredRequests();
 
     bool waitForSent(int msecs = defaultWaitMsecs) const;
     bool waitForRead(int msecs = defaultWaitMsecs) const;
@@ -80,10 +82,13 @@ private slots:
     void processRequest();
 
 private:
+    bool waitResultRead(const Control::Command &resultCommand, int msecs) const;
+
     bool sendRequest(Control::Command command, quint32 requestId, const QVariantList &args);
 
     void clearRequest();
     bool readRequest();
+    void dispatchRequest(Control::Command command, quint32 requestId, const QVariantList &args);
 
     bool readRequestHeader();
 
@@ -120,10 +125,18 @@ protected:
     };
 
 private:
+    struct DeferredRequest
+    {
+        Control::Command command = Control::CommandNone;
+        quint32 requestId = 0;
+        QVariantList args;
+    };
+
     bool m_isServiceClient : 1 = false;
     bool m_isClientValidated : 1 = false;
     bool m_isTryReconnect : 1 = false;
     bool m_isReconnecting : 1 = false;
+    bool m_isWaitingResult : 1 = false;
 
     QAtomicInt m_processing = 0;
 
@@ -132,6 +145,8 @@ private:
 
     RequestHeader m_requestHeader;
     QByteArray m_requestBuffer;
+
+    QList<DeferredRequest> m_deferredRequests;
 
     QString m_serverName;
     QLocalSocket *m_socket = nullptr;

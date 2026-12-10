@@ -160,19 +160,21 @@ bool RpcManager::doOnServer(Control::Command cmd, const QVariantList &args, QVar
     m_resultRequestId = client()->lastRequestId();
     m_resultCommand = Control::CommandNone;
 
-    if (!waitResult()) {
-        showErrorBox(tr("Service isn't responding."));
-        return false;
-    }
+    const bool waited = waitResult();
+    const bool ok = (resultCommand() == Control::Rpc_Result_Ok);
 
-    if (resultCommand() != Control::Rpc_Result_Ok)
-        return false;
-
-    if (resArgs) {
+    if (ok && resArgs) {
         *resArgs = resultArgs();
     }
 
-    return true;
+    // May call the server again
+    client()->processDeferredRequests();
+
+    if (!waited) {
+        showErrorBox(tr("Service isn't responding."));
+    }
+
+    return ok;
 }
 
 void RpcManager::invokeOnClients(Control::Command cmd, const QVariantList &args)
