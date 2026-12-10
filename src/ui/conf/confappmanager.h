@@ -43,6 +43,7 @@ public:
 
     QVector<Publisher> publishers();
     quint16 publisherIdBySigner(const QString &signer);
+    QString publisherNameById(quint16 publisherId);
 
     /* Adds the publisher, if its signer is new; fills its id */
     virtual bool addPublisher(Publisher &publisher);
@@ -134,6 +135,7 @@ private:
     QTimer m_appEndTimer;
 
     QHash<QString, quint16> m_publisherIdsCache;
+    QHash<quint16, QString> m_publisherNamesCache;
 };
 
 #endif // CONFAPPMANAGER_H

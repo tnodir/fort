@@ -160,6 +160,9 @@ const char *const sqlSelectPublishers =
 const char *const sqlSelectPublisherIdBySigner =
         "SELECT publisher_id FROM publisher WHERE signer = ?1;";
 
+const char *const sqlSelectPublisherNameById =
+        "SELECT name FROM publisher WHERE publisher_id = ?1;";
+
 // The update of nothing returns the existing signer's id
 const char *const sqlInsertPublisher = "INSERT INTO publisher(signer, name, subject)"
                                        "  VALUES(?1, ?2, ?3) ON CONFLICT(signer)"
@@ -538,6 +541,27 @@ quint16 ConfAppManager::publisherIdBySigner(const QString &signer)
     return publisherId;
 }
 
+QString ConfAppManager::publisherNameById(quint16 publisherId)
+{
+    if (publisherId == 0)
+        return {};
+
+    const auto it = m_publisherNamesCache.constFind(publisherId);
+    if (it != m_publisherNamesCache.constEnd()) {
+        return it.value();
+    }
+
+    const QString name = DbQuery(sqliteDb())
+                                 .sql(sqlSelectPublisherNameById)
+                                 .vars({ publisherId })
+                                 .execute()
+                                 .toString();
+
+    m_publisherNamesCache.insert(publisherId, name);
+
+    return name;
+}
+
 bool ConfAppManager::addPublisher(Publisher &publisher)
 {
     const QVariantList vars = {
@@ -561,6 +585,7 @@ bool ConfAppManager::deletePublisher(quint16 publisherId)
 {
     m_publisherIdsCache.removeIf(
             [&](QHash<QString, quint16>::iterator it) { return it.value() == publisherId; });
+    m_publisherNamesCache.remove(publisherId);
 
     return DbQuery(sqliteDb()).sql(sqlDeleteUnusedPublisher).vars({ publisherId }).executeOk();
 }
