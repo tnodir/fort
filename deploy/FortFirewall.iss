@@ -187,6 +187,19 @@ begin
   Result := ParamExists('/LAUNCH') or not IsSilentInstall;
 end;
 
+function SetEnvironmentVariable(lpName, lpValue: String): Boolean;
+external 'SetEnvironmentVariableW@kernel32.dll stdcall';
+
+procedure SetDriverLogDir();
+var
+  LogPath: String;
+begin
+  { The driver scripts run by [Run] and [UninstallRun] write their log beside the Setup's one }
+  LogPath := ExpandConstant('{log}');
+  if LogPath <> '' then
+    SetEnvironmentVariable('FORT_DRIVER_LOG_DIR', ExtractFileDir(LogPath));
+end;
+
 #if CHECK_WIN10 == "Y"
 function IsProcessorFeaturePresent(Feature: Integer): Boolean;
 external 'IsProcessorFeaturePresent@kernel32.dll stdcall';
@@ -428,6 +441,8 @@ end;
 
 function InitializeSetup: Boolean;
 begin
+  SetDriverLogDir();
+
   if Unpack() then
   begin
     Result := False;
@@ -483,6 +498,8 @@ end;
 
 function InitializeUninstall(): Boolean;
 begin
+  SetDriverLogDir();
+
   Result := CheckPasswordHash();
 end;
 
