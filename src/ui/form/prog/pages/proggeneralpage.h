@@ -9,6 +9,7 @@
 
 QT_FORWARD_DECLARE_CLASS(QAbstractButton)
 
+class FileChangeField;
 class GroupsSelector;
 class LineEdit;
 class PlainTextEdit;
@@ -29,7 +30,7 @@ public:
 public slots:
     bool validateFields() const override;
     void fillApp(App &app) const override;
-    void fillPublisher(Publisher &publisher) const;
+    void fillAppFile(App &app, Publisher &publisher) const;
 
 protected slots:
     void onPageInitialize(const App &app) override;
@@ -52,6 +53,7 @@ private:
     void initializeFormFields(bool isSingleSelection = true);
     void initializePathField(bool isSingleSelection);
     void initializePublisherField(bool isSingleSelection);
+    void initializeFileChangeField();
     void initializeNameField(bool isSingleSelection);
     void initializeNotesField(bool isSingleSelection);
     void initializeFocus();
@@ -108,6 +110,7 @@ private:
 
     QString appFilePath() const;
     AppInfo appFileInfo() const;
+    AppFileSnapshot savedFileSnapshot() const;
 
     bool isPathEditable() const;
     bool isPathValid() const;
@@ -132,6 +135,7 @@ private:
     QToolButton *m_btSwitchWildcard = nullptr;
     QLabel *m_labelPublisher = nullptr;
     PublisherField *m_publisherField = nullptr;
+    FileChangeField *m_fileChangeField = nullptr;
     QLabel *m_labelEditName = nullptr;
     LineEdit *m_editName = nullptr;
     QToolButton *m_btGetName = nullptr;

@@ -83,8 +83,9 @@ bool ProgramEditController::save()
         return saveMulti(app);
     }
 
+    // By the file checks' option filled
     Publisher publisher;
-    emit fillPublisher(publisher);
+    emit fillAppFile(app, publisher);
 
     const bool isNewPublisher = publisher.isNew();
     if (!addAppPublisher(app, publisher))

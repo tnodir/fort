@@ -18,6 +18,10 @@ public:
     bool isNew() const { return !m_app.isValid(); }
     bool isSingleSelection() const { return m_appIdList.size() <= 1; }
 
+    // The file's change is accepted by default
+    bool acceptFileChange() const { return m_acceptFileChange; }
+    void setAcceptFileChange(bool v) { m_acceptFileChange = v; }
+
     void initialize(const App &app, const QVector<qint64> &appIdList = {});
 
 signals:
@@ -25,7 +29,7 @@ signals:
 
     void validateFields(bool &ok);
     void fillApp(App &app);
-    void fillPublisher(Publisher &publisher);
+    void fillAppFile(App &app, Publisher &publisher);
 
     void closeOnSave();
     void closeDialog();
@@ -63,6 +67,7 @@ private:
 
 private:
     bool m_isWildcard = false;
+    bool m_acceptFileChange = false;
 
     App m_app;
     QVector<qint64> m_appIdList;
