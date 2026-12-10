@@ -79,6 +79,7 @@ void OptionsPage::onResetToDefault()
 
     m_cbLogApp->setChecked(true);
     m_cbRemoveLearntApps->setChecked(false);
+    m_cbAllowWindowsPublisher->setChecked(false);
     m_cbPurgeOnMounted->setChecked(true);
     ControlUtil::activateComboBox(m_comboFileChangeAsk, IniOptions::FileChangeAskPublisher);
 
@@ -232,6 +233,12 @@ void OptionsPage::retranslateProgBox()
     m_cbRemoveLearntApps->setText(tr("Remove learnt programs on Auto-Learn Off"));
     m_cbRemoveLearntApps->setToolTip(
             tr("Delete the alerted programs, when the Auto-Learn Filter Mode is left"));
+    m_cbAllowWindowsPublisher->setText(tr("Allow Windows programs by publisher"));
+    m_cbAllowWindowsPublisher->setToolTip(
+            tr("Add the Program of the publisher \"Microsoft Windows\", allowing all the files "
+               "signed by it.\n"
+               "The first connection of an unknown program waits for the check of its "
+               "file's signature by the Service"));
     m_cbPurgeOnMounted->setText(tr("Purge Obsolete only on mounted drives"));
     m_cbPurgeOnMounted->setToolTip(
             tr("Don't delete the programs of the drives which are not mounted now"));
@@ -510,6 +517,10 @@ void OptionsPage::setupProgBox()
             &IniOptions::progRemoveLearntApps, &IniOptions::setProgRemoveLearntApps);
     m_cbRemoveLearntApps->setObjectName("cbRemoveLearntApps");
 
+    m_cbAllowWindowsPublisher = createIniCheckBox(
+            &IniOptions::progAllowWindowsPublisher, &IniOptions::setProgAllowWindowsPublisher);
+    m_cbAllowWindowsPublisher->setObjectName("cbAllowWindowsPublisher");
+
     m_cbPurgeOnMounted =
             createIniCheckBox(&IniOptions::progPurgeOnMounted, &IniOptions::setProgPurgeOnMounted);
     m_cbPurgeOnMounted->setObjectName("cbPurgeOnMounted");
@@ -519,7 +530,8 @@ void OptionsPage::setupProgBox()
 
     // Layout
     auto layout = ControlUtil::createVLayoutByWidgets({ m_cbLogApp, ControlUtil::createSeparator(),
-            m_cbRemoveLearntApps, m_cbPurgeOnMounted, ControlUtil::createSeparator() });
+            m_cbRemoveLearntApps, m_cbAllowWindowsPublisher, m_cbPurgeOnMounted,
+            ControlUtil::createSeparator() });
     layout->addLayout(fileChangeAskLayout);
 
     m_gbProg = new QGroupBox();

@@ -34,6 +34,10 @@ const QLoggingCategory LC("confApp");
 inline constexpr int APP_END_TIMER_INTERVAL_MIN = 100;
 inline constexpr int APP_END_TIMER_INTERVAL_MAX = 24 * 60 * 60 * 1000; // 1 day
 
+inline constexpr char windowsPublisherSigner[] =
+        "CN=Microsoft Windows, O=Microsoft Corporation, C=US";
+inline constexpr char windowsPublisherName[] = "Microsoft Windows";
+
 inline constexpr const char *appBackupColumns[] = { "origin_path", "path", "name", "notes",
     "is_wildcard", "apply_parent", "apply_child", "apply_spec_child", "kill_child", "block_inbound",
     "block_outbound", "lan_only", "parked", "log_stat", "log_allowed_conn", "log_blocked_conn",
@@ -149,6 +153,8 @@ const char *const sqlSelectEndedApps = "SELECT" SELECT_APP_FIELDS "  FROM app t"
 
 const char *const sqlSelectAppIdByPath = "SELECT app_id FROM app WHERE path = ?1;";
 
+const char *const sqlSelectAppPathById = "SELECT path FROM app WHERE app_id = ?1;";
+
 const char *const sqlSelectCheckFileAppPaths =
         "SELECT path,"
         "    (file_version IS NOT NULL OR file_signer IS NOT NULL OR file_hash IS NOT NULL)"
@@ -172,6 +178,9 @@ const char *const sqlInsertPublisher = "INSERT INTO publisher(signer, name, subj
 const char *const sqlDeleteUnusedPublisher =
         "DELETE FROM publisher WHERE publisher_id = ?1"
         "  AND NOT EXISTS(SELECT 1 FROM app WHERE publisher_id = ?1);";
+
+const char *const sqlSelectPublisherAppIds =
+        "SELECT app_id FROM app WHERE publisher_id = ?1 AND path IS NULL;";
 
 const char *const sqlUpsertApp = "INSERT INTO app(origin_path, path,"
                                  "    icon_path, name, notes, is_wildcard,"
@@ -302,6 +311,57 @@ void ConfAppManager::setupConfManager()
 
         emitAppAlerted(getAlertAppId() != 0);
     });
+
+    m_allowWindowsPublisher = ini().progAllowWindowsPublisher();
+
+    connect(confManager, &ConfManager::iniChanged, this, &ConfAppManager::setupByConfIni);
+}
+
+void ConfAppManager::setupByConfIni()
+{
+    const bool allow = ini().progAllowWindowsPublisher();
+    if (m_allowWindowsPublisher == allow)
+        return;
+
+    m_allowWindowsPublisher = allow;
+
+    if (allow) {
+        Publisher publisher;
+        publisher.signer = windowsPublisherSigner;
+        publisher.name = windowsPublisherName;
+
+        addPublisherApp(publisher);
+    } else {
+        deletePublisherApps(windowsPublisherSigner);
+    }
+}
+
+bool ConfAppManager::addPublisherApp(Publisher &publisher)
+{
+    if (!addPublisher(publisher))
+        return false;
+
+    if (!appIdsBySql(sqlSelectPublisherAppIds, { publisher.publisherId }).isEmpty())
+        return true;
+
+    App app;
+    app.publisherId = publisher.publisherId;
+    app.appName = publisher.name;
+    app.setAction(App::ActionAllow);
+
+    return addOrUpdateApp(app);
+}
+
+bool ConfAppManager::deletePublisherApps(const QString &signer)
+{
+    const quint16 publisherId = publisherIdBySigner(signer);
+    if (publisherId == 0)
+        return true;
+
+    if (!deleteApps(appIdsBySql(sqlSelectPublisherAppIds, { publisherId })))
+        return false;
+
+    return deletePublisher(publisherId);
 }
 
 void ConfAppManager::setupAppEndTimer()
@@ -608,12 +668,14 @@ bool ConfAppManager::addOrUpdateAppPath(const QString &appOriginPath, App::Actio
 
 bool ConfAppManager::addOrUpdateApp(App &app, bool onlyUpdate)
 {
-    bool ok = false;
+    const QString oldAppPath = appPathById(app.appId);
 
-    // A publisher's Program without a path lists all the publisher's files
-    if (app.publisherId != 0 && app.appOriginPath.isEmpty()) {
-        app.isWildcard = true;
+    const qint64 publisherAppId = checkPublisherApp(app, oldAppPath);
+    if (publisherAppId != 0) {
+        return replaceByPublisherApp(app, publisherAppId);
     }
+
+    bool ok = false;
 
     beginWriteTransaction();
 
@@ -636,6 +698,45 @@ bool ConfAppManager::addOrUpdateApp(App &app, bool onlyUpdate)
     }
 
     return ok;
+}
+
+qint64 ConfAppManager::checkPublisherApp(App &app, const QString &oldAppPath)
+{
+    // A publisher's Program without a path lists all the publisher's files
+    if (app.publisherId == 0 || !app.appOriginPath.isEmpty())
+        return 0;
+
+    app.isWildcard = true;
+
+    // The publisher's Program without a path is edited as is
+    if (app.isValid() && oldAppPath.isEmpty())
+        return 0;
+
+    // The publisher has one such Program
+    const auto appIdList = appIdsBySql(sqlSelectPublisherAppIds, { app.publisherId });
+
+    return appIdList.value(0);
+}
+
+bool ConfAppManager::replaceByPublisherApp(App &app, qint64 publisherAppId)
+{
+    if (!updateAppsBlocked({ publisherAppId }, app.action()))
+        return false;
+
+    if (app.isValid() && !deleteApps({ app.appId }))
+        return false;
+
+    app.appId = publisherAppId;
+
+    return true;
+}
+
+QString ConfAppManager::appPathById(qint64 appId)
+{
+    if (appId == 0)
+        return {};
+
+    return DbQuery(sqliteDb()).sql(sqlSelectAppPathById).vars({ appId }).execute().toString();
 }
 
 bool ConfAppManager::updateApp(App &app)
@@ -878,10 +979,15 @@ bool ConfAppManager::updateAppTimer(qint64 appId, QDateTime scheduleTime, bool &
 
 QVector<qint64> ConfAppManager::alertedAppIds()
 {
+    return appIdsBySql(sqlSelectAppAlertIds);
+}
+
+QVector<qint64> ConfAppManager::appIdsBySql(const char *sql, const QVariantList &vars)
+{
     QVector<qint64> appIdList;
 
     SqliteStmt stmt;
-    if (!DbQuery(sqliteDb()).sql(sqlSelectAppAlertIds).prepare(stmt))
+    if (!DbQuery(sqliteDb()).sql(sql).vars(vars).prepare(stmt))
         return appIdList;
 
     while (stmt.step() == SqliteStmt::StepRow) {

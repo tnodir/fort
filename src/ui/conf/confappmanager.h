@@ -93,10 +93,22 @@ protected:
     void checkAppAlerted();
 
 private:
+    void setupByConfIni();
+
+    bool addPublisherApp(Publisher &publisher);
+    bool deletePublisherApps(const QString &signer);
+
     bool addApp(App &app);
 
     void beginAddOrUpdateApp(App &app, bool onlyUpdate, bool &ok);
     void endAddOrUpdateApp(const App &app, bool onlyUpdate);
+
+    /* The publisher's existing Program without a path, to take the added or converted one */
+    qint64 checkPublisherApp(App &app, const QString &oldAppPath);
+    /* The publisher's Program takes the action of the added or converted one */
+    bool replaceByPublisherApp(App &app, qint64 publisherAppId);
+
+    QString appPathById(qint64 appId);
 
     bool deleteApp(qint64 appId, bool &isWildcard);
 
@@ -110,6 +122,7 @@ private:
     void updateAppEndTimes();
 
     QVector<qint64> alertedAppIds();
+    QVector<qint64> appIdsBySql(const char *sql, const QVariantList &vars = {});
 
 private:
     void emitAppAlerted(bool alerted = true);
@@ -127,6 +140,7 @@ private:
 
 private:
     bool m_alerted = false;
+    bool m_allowWindowsPublisher = false;
 
     TriggerTimer m_appAlertedTimer;
     TriggerTimer m_appsChangedTimer;

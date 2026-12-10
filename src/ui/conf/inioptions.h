@@ -147,6 +147,10 @@ public:
     bool progPurgeOnMounted() const { return valueBool("prog/purgeOnMounted", true); }
     void setProgPurgeOnMounted(bool v) { setValue("prog/purgeOnMounted", v, true); }
 
+    // The Program of the publisher "Microsoft Windows"
+    bool progAllowWindowsPublisher() const { return valueBool("prog/allowWindowsPublisher"); }
+    void setProgAllowWindowsPublisher(bool v) { setValue("prog/allowWindowsPublisher", v); }
+
     // The Hosts Zones, whose names aren't found
     quint32 dnsBlockZones() const { return valueUInt("dns/blockZones"); }
     void setDnsBlockZones(quint32 v) { setValue("dns/blockZones", v); }
