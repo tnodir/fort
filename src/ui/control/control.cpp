@@ -56,6 +56,8 @@ static const QHash<Command, const char *> g_commandNames = {
     CASE_STRING(Rpc_ConfManager_confChanged),
     CASE_STRING(Rpc_ConfManager_imported),
 
+    CASE_STRING(Rpc_ConfAppManager_addPublisher),
+    CASE_STRING(Rpc_ConfAppManager_deletePublisher),
     CASE_STRING(Rpc_ConfAppManager_addOrUpdateAppPath),
     CASE_STRING(Rpc_ConfAppManager_addOrUpdateApp),
     CASE_STRING(Rpc_ConfAppManager_updateApp),
@@ -248,6 +250,8 @@ static const RpcManager g_commandManagers[] = {
     Rpc_ConfManager, // Rpc_ConfManager_confChanged,
     Rpc_ConfManager, // Rpc_ConfManager_imported,
 
+    Rpc_ConfAppManager, // Rpc_ConfAppManager_addPublisher,
+    Rpc_ConfAppManager, // Rpc_ConfAppManager_deletePublisher,
     Rpc_ConfAppManager, // Rpc_ConfAppManager_addOrUpdateAppPath,
     Rpc_ConfAppManager, // Rpc_ConfAppManager_addOrUpdateApp,
     Rpc_ConfAppManager, // Rpc_ConfAppManager_updateApp,
@@ -415,6 +419,8 @@ static const qint8 g_commandValidations[] = {
     0, // Rpc_ConfManager_confChanged,
     0, // Rpc_ConfManager_imported,
 
+    true, // Rpc_ConfAppManager_addPublisher,
+    true, // Rpc_ConfAppManager_deletePublisher,
     true, // Rpc_ConfAppManager_addOrUpdateAppPath,
     true, // Rpc_ConfAppManager_addOrUpdateApp,
     true, // Rpc_ConfAppManager_updateApp,

@@ -6,6 +6,7 @@
 #include <QSet>
 
 #include <conf/app.h>
+#include <conf/publisher.h>
 #include <util/classhelpers.h>
 #include <util/conf/confappswalker.h>
 #include <util/ioc/iocservice.h>
@@ -38,7 +39,13 @@ public:
     /* The exact paths of the Programs comparing their files with the snapshots */
     QSet<QString> snapshotAppPaths();
 
+    QVector<Publisher> publishers();
     quint16 publisherIdBySigner(const QString &signer);
+
+    /* Adds the publisher, if its signer is new; fills its id */
+    virtual bool addPublisher(Publisher &publisher);
+    /* Deletes the publisher, if no Program refers to it */
+    virtual bool deletePublisher(quint16 publisherId);
 
     virtual bool addOrUpdateAppPath(const QString &appOriginPath, App::Action action);
 

@@ -56,6 +56,8 @@ enum Command : quint8 {
     Rpc_ConfManager_confChanged,
     Rpc_ConfManager_imported,
 
+    Rpc_ConfAppManager_addPublisher,
+    Rpc_ConfAppManager_deletePublisher,
     Rpc_ConfAppManager_addOrUpdateAppPath,
     Rpc_ConfAppManager_addOrUpdateApp,
     Rpc_ConfAppManager_updateApp,

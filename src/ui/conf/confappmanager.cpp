@@ -154,8 +154,21 @@ const char *const sqlSelectSnapshotAppPaths =
         "  WHERE is_wildcard = 0 AND check_file_changes = 1"
         "    AND (file_version IS NOT NULL OR file_signer IS NOT NULL OR file_hash IS NOT NULL);";
 
+const char *const sqlSelectPublishers =
+        "SELECT publisher_id, signer, name, subject FROM publisher ORDER BY name, signer;";
+
 const char *const sqlSelectPublisherIdBySigner =
         "SELECT publisher_id FROM publisher WHERE signer = ?1;";
+
+// The update of nothing returns the existing signer's id
+const char *const sqlInsertPublisher = "INSERT INTO publisher(signer, name, subject)"
+                                       "  VALUES(?1, ?2, ?3) ON CONFLICT(signer)"
+                                       "  DO UPDATE SET signer = excluded.signer"
+                                       "  RETURNING publisher_id;";
+
+const char *const sqlDeleteUnusedPublisher =
+        "DELETE FROM publisher WHERE publisher_id = ?1"
+        "  AND NOT EXISTS(SELECT 1 FROM app WHERE publisher_id = ?1);";
 
 const char *const sqlUpsertApp = "INSERT INTO app(origin_path, path,"
                                  "    icon_path, name, notes, is_wildcard,"
@@ -483,6 +496,27 @@ QSet<QString> ConfAppManager::snapshotAppPaths()
     return appPaths;
 }
 
+QVector<Publisher> ConfAppManager::publishers()
+{
+    QVector<Publisher> list;
+
+    SqliteStmt stmt;
+    if (!DbQuery(sqliteDb()).sql(sqlSelectPublishers).prepare(stmt))
+        return list;
+
+    while (stmt.step() == SqliteStmt::StepRow) {
+        Publisher publisher;
+        publisher.publisherId = stmt.columnUInt(0);
+        publisher.signer = stmt.columnText(1);
+        publisher.name = stmt.columnText(2);
+        publisher.subject = stmt.columnText(3);
+
+        list.append(publisher);
+    }
+
+    return list;
+}
+
 quint16 ConfAppManager::publisherIdBySigner(const QString &signer)
 {
     const auto it = m_publisherIdsCache.constFind(signer);
@@ -499,6 +533,33 @@ quint16 ConfAppManager::publisherIdBySigner(const QString &signer)
     m_publisherIdsCache.insert(signer, publisherId);
 
     return publisherId;
+}
+
+bool ConfAppManager::addPublisher(Publisher &publisher)
+{
+    const QVariantList vars = {
+        publisher.signer,
+        publisher.name,
+        DbVar::nullable(publisher.subject),
+    };
+
+    publisher.publisherId =
+            DbQuery(sqliteDb()).sql(sqlInsertPublisher).vars(vars).execute().toUInt();
+
+    if (!publisher.isValid())
+        return false;
+
+    m_publisherIdsCache.insert(publisher.signer, publisher.publisherId);
+
+    return true;
+}
+
+bool ConfAppManager::deletePublisher(quint16 publisherId)
+{
+    m_publisherIdsCache.removeIf(
+            [&](QHash<QString, quint16>::iterator it) { return it.value() == publisherId; });
+
+    return DbQuery(sqliteDb()).sql(sqlDeleteUnusedPublisher).vars({ publisherId }).executeOk();
 }
 
 bool ConfAppManager::addOrUpdateAppPath(const QString &appOriginPath, App::Action action)

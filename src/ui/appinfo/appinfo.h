@@ -5,6 +5,8 @@
 #include <QDateTime>
 #include <QObject>
 
+#include <conf/publisher.h>
+
 struct AppFileSnapshot;
 
 // The identity of a file's content: its USN changes on every write and can't be set back
@@ -44,6 +46,8 @@ public:
     bool isValid() const { return iconId != 0; }
 
     bool isSignValid() const { return signStatus == SignValid; }
+    // The valid signature's publisher, without an id
+    Publisher signPublisher() const;
 
     AppFileSnapshot fileSnapshot() const;
 

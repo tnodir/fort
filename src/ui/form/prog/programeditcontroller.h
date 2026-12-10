@@ -2,6 +2,7 @@
 #define PROGRAMEDITCONTROLLER_H
 
 #include <conf/app.h>
+#include <conf/publisher.h>
 #include <form/basecontroller.h>
 
 class ProgramEditController : public BaseController
@@ -24,6 +25,7 @@ signals:
 
     void validateFields(bool &ok);
     void fillApp(App &app);
+    void fillPublisher(Publisher &publisher);
 
     void closeOnSave();
     void closeDialog();
@@ -49,6 +51,9 @@ public slots:
 private:
     bool save();
 
+    bool addAppPublisher(App &app, Publisher &publisher);
+
+    bool saveSingle(App &app);
     bool saveApp(App &app);
     bool saveMulti(App &app);
 

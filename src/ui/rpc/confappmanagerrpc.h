@@ -13,6 +13,9 @@ class ConfAppManagerRpc : public ConfAppManager
 public:
     explicit ConfAppManagerRpc(QObject *parent = nullptr);
 
+    bool addPublisher(Publisher &publisher) override;
+    bool deletePublisher(quint16 publisherId) override;
+
     bool addOrUpdateAppPath(const QString &appOriginPath, App::Action action) override;
 
     bool addOrUpdateApp(App &app, bool onlyUpdate = false) override;
@@ -28,6 +31,9 @@ public:
 
     bool canUpdateDriverConf() const override { return false; }
     bool updateDriverConf(bool onlyFlags = false) override;
+
+    static QVariantList publisherToVarList(const Publisher &publisher);
+    static Publisher varListToPublisher(const QVariantList &v);
 
     static QVariantList appToVarList(const App &app);
     static App varListToApp(const QVariantList &v);

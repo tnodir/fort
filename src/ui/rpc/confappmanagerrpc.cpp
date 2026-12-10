@@ -13,6 +13,22 @@ using namespace Fort;
 
 namespace {
 
+bool processConfAppManager_addPublisher(
+        ConfAppManager *confAppManager, const ProcessCommandArgs &p, ProcessCommandResult &r)
+{
+    Publisher publisher = ConfAppManagerRpc::varListToPublisher(p.args);
+
+    const bool ok = confAppManager->addPublisher(publisher);
+    r.args = { publisher.publisherId };
+    return ok;
+}
+
+bool processConfAppManager_deletePublisher(
+        ConfAppManager *confAppManager, const ProcessCommandArgs &p, ProcessCommandResult & /*r*/)
+{
+    return confAppManager->deletePublisher(p.args.value(0).toUInt());
+}
+
 bool processConfAppManager_addOrUpdateAppPath(
         ConfAppManager *confAppManager, const ProcessCommandArgs &p, ProcessCommandResult & /*r*/)
 {
@@ -97,6 +113,8 @@ using processConfAppManager_func = bool (*)(
         ConfAppManager *confAppManager, const ProcessCommandArgs &p, ProcessCommandResult &r);
 
 static const processConfAppManager_func processConfAppManager_funcList[] = {
+    &processConfAppManager_addPublisher, // Rpc_ConfAppManager_addPublisher,
+    &processConfAppManager_deletePublisher, // Rpc_ConfAppManager_deletePublisher,
     &processConfAppManager_addOrUpdateAppPath, // Rpc_ConfAppManager_addOrUpdateAppPath,
     &processConfAppManager_addOrUpdateApp, // Rpc_ConfAppManager_addOrUpdateApp,
     &processConfAppManager_updateApp, // Rpc_ConfAppManager_updateApp,
@@ -114,7 +132,7 @@ inline bool processConfAppManagerRpcResult(
         ConfAppManager *confAppManager, const ProcessCommandArgs &p, ProcessCommandResult &r)
 {
     const processConfAppManager_func func = RpcManager::getProcessFunc(p.command,
-            processConfAppManager_funcList, Control::Rpc_ConfAppManager_addOrUpdateAppPath,
+            processConfAppManager_funcList, Control::Rpc_ConfAppManager_addPublisher,
             Control::Rpc_ConfAppManager_updateDriverConf);
 
     return func ? func(confAppManager, p, r) : false;
@@ -123,6 +141,24 @@ inline bool processConfAppManagerRpcResult(
 }
 
 ConfAppManagerRpc::ConfAppManagerRpc(QObject *parent) : ConfAppManager(parent) { }
+
+bool ConfAppManagerRpc::addPublisher(Publisher &publisher)
+{
+    QVariantList resArgs;
+
+    if (!rpcManager()->doOnServer(
+                Control::Rpc_ConfAppManager_addPublisher, publisherToVarList(publisher), &resArgs))
+        return false;
+
+    publisher.publisherId = resArgs.value(0).toUInt();
+
+    return true;
+}
+
+bool ConfAppManagerRpc::deletePublisher(quint16 publisherId)
+{
+    return rpcManager()->doOnServer(Control::Rpc_ConfAppManager_deletePublisher, { publisherId });
+}
 
 bool ConfAppManagerRpc::addOrUpdateAppPath(const QString &appOriginPath, App::Action action)
 {
@@ -199,6 +235,21 @@ bool ConfAppManagerRpc::importAppsBackup(const QString &path)
 bool ConfAppManagerRpc::updateDriverConf(bool onlyFlags)
 {
     return rpcManager()->doOnServer(Control::Rpc_ConfAppManager_updateDriverConf, { onlyFlags });
+}
+
+QVariantList ConfAppManagerRpc::publisherToVarList(const Publisher &publisher)
+{
+    return { publisher.publisherId, publisher.signer, publisher.name, publisher.subject };
+}
+
+Publisher ConfAppManagerRpc::varListToPublisher(const QVariantList &v)
+{
+    Publisher publisher;
+    publisher.publisherId = v.value(0).toUInt();
+    publisher.signer = v.value(1).toString();
+    publisher.name = v.value(2).toString();
+    publisher.subject = v.value(3).toString();
+    return publisher;
 }
 
 QVariantList ConfAppManagerRpc::appToVarList(const App &app)

@@ -67,8 +67,7 @@ void ProgramEditController::saveChanges()
 
 bool ProgramEditController::save()
 {
-    const int appIdsCount = m_appIdList.size();
-    const bool isSingleSelection = (appIdsCount <= 1);
+    const bool isSingleSelection = this->isSingleSelection();
 
     if (isSingleSelection && !checkValidateFields()) {
         return false;
@@ -79,20 +78,52 @@ bool ProgramEditController::save()
 
     emit fillApp(app);
 
+    // Edit selected apps
+    if (!isSingleSelection) {
+        return saveMulti(app);
+    }
+
+    Publisher publisher;
+    emit fillPublisher(publisher);
+
+    const bool isNewPublisher = publisher.isNew();
+    if (!addAppPublisher(app, publisher))
+        return false;
+
+    if (saveSingle(app))
+        return true;
+
+    // The publisher added for the Program isn't kept
+    if (isNewPublisher) {
+        confAppManager()->deletePublisher(app.publisherId);
+    }
+
+    return false;
+}
+
+bool ProgramEditController::addAppPublisher(App &app, Publisher &publisher)
+{
+    if (publisher.isNew() && !confAppManager()->addPublisher(publisher)) {
+        windowManager()->showErrorBox(tr("Failed to add the publisher!"));
+        return false;
+    }
+
+    app.publisherId = publisher.publisherId;
+
+    return true;
+}
+
+bool ProgramEditController::saveSingle(App &app)
+{
     // Add new app or edit non-selected app
-    if (appIdsCount == 0) {
+    if (m_appIdList.isEmpty()) {
         const bool onlyUpdate = app.isValid();
 
         return addOrUpdateApp(app, onlyUpdate);
     }
 
     // Edit selected app
-    if (isSingleSelection) {
-        return saveApp(app);
-    }
-
-    // Edit selected apps
-    return saveMulti(app);
+    return saveApp(app);
 }
 
 bool ProgramEditController::saveApp(App &app)
@@ -117,6 +148,8 @@ bool ProgramEditController::saveMulti(App &app)
         app.appOriginPath = appRow.appOriginPath;
         app.appPath = appRow.appPath;
         app.appName = appRow.appName;
+        app.publisherId = appRow.publisherId;
+        app.fileSnapshot = appRow.fileSnapshot;
 
         if (!updateApp(app))
             return false;
