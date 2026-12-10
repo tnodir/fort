@@ -425,11 +425,15 @@ typedef struct fort_app_flags
 
     UINT32 is_new : 1; /* can not replace an existing app data? */
     UINT32 found : 1; /* is app data not empty? */
+    UINT32 publisher_mismatch : 1; /* is the found path's Program of another publisher? */
     UINT32 alerted : 1;
 
     UINT32 has_wildcard_app : 1; /* is the path listed by a wildcard app? */
+    UINT32 prefix : 1; /* is the publisher app's path a prefix, not a wildcard? */
 
-    UINT32 reserved : 15; /* not used */
+    UINT32 check_file : 1; /* has the Program a file snapshot to check? */
+
+    UINT32 reserved : 12; /* not used */
 } FORT_APP_FLAGS, *PFORT_APP_FLAGS;
 
 typedef struct fort_app_data
@@ -439,6 +443,8 @@ typedef struct fort_app_data
     FORT_CONF_RULE_ZONES zones;
 
     FORT_SPEED_LIMIT_IDS speed_limits;
+
+    UINT16 publisher_id; /* the files' publisher, 0 - any */
 
     UINT32 groups; /* Group ids bit mask, 0 - no Group */
 
@@ -482,6 +488,14 @@ typedef struct fort_conf_app_find_result
 
     PCFORT_CONF_RULE rule; /* the Program's Network Filters and Rules, NULL - none */
 } FORT_CONF_APP_FIND_RESULT, *PFORT_CONF_APP_FIND_RESULT;
+
+/* The process's file, as checked by the service */
+typedef struct fort_app_file
+{
+    UINT16 publisher_id; /* the file's publisher, 0 - none */
+} FORT_APP_FILE, *PFORT_APP_FILE;
+
+typedef const FORT_APP_FILE *PCFORT_APP_FILE;
 
 #define FORT_PATH_BUFFER_DATA_MIN      (128 + 32)
 #define FORT_PATH_BUFFER_DATA_MIN_SIZE (FORT_PATH_BUFFER_DATA_MIN * sizeof(WCHAR))
@@ -652,6 +666,7 @@ typedef struct fort_conf
 
     UINT16 wild_apps_n;
     UINT16 prefix_apps_n;
+    UINT16 publisher_apps_n;
     UINT16 exe_apps_n;
 
     UINT32 addr_groups_off;
@@ -659,6 +674,7 @@ typedef struct fort_conf
 
     UINT32 wild_apps_off;
     UINT32 prefix_apps_off;
+    UINT32 publisher_apps_off; /* the wildcard and prefix apps of publishers */
     UINT32 exe_apps_off;
 
     char data[4];
@@ -761,9 +777,6 @@ typedef struct fort_conf_zones_conn_filtered_opt
 #define FORT_CONF_HOST_IPS_COUNT(name_n, zones_mask, ip_n)                                         \
     ((UINT64) (ip_n) * ((name_n) + ((zones_mask) != 0)))
 
-typedef FORT_CONF_APP_FIND_RESULT fort_conf_app_exe_find_func(
-        PCFORT_CONF conf, PVOID context, PCFORT_APP_PATH path);
-
 typedef BOOL fort_conf_zones_ip_included_func(
         void *ctx, PCFORT_CONF_META_CONN conn, UCHAR *zone_id, UINT32 zones_mask);
 
@@ -809,16 +822,6 @@ FORT_API BOOL fort_conf_groups_mask_blocked(PCFORT_CONF_GROUPS groups, UINT32 gr
 
 FORT_API BOOL fort_conf_groups_rules_conn_filtered(PCFORT_CONF_GROUPS groups,
         PCFORT_CONF_RULES_RT rules_rt, PFORT_CONF_META_CONN conn, UINT32 groups_mask);
-
-FORT_API BOOL fort_conf_app_exe_equal(PCFORT_APP_ENTRY app_entry, PCFORT_APP_PATH path);
-
-FORT_API FORT_CONF_APP_FIND_RESULT fort_conf_app_entry_find_result(PCFORT_APP_ENTRY app_entry);
-
-FORT_API FORT_CONF_APP_FIND_RESULT fort_conf_app_exe_find(
-        PCFORT_CONF conf, PVOID context, PCFORT_APP_PATH path);
-
-FORT_API FORT_CONF_APP_FIND_RESULT fort_conf_app_find(PCFORT_CONF conf, PCFORT_APP_PATH path,
-        fort_conf_app_exe_find_func *exe_find_func, PVOID exe_context);
 
 FORT_API BOOL fort_conf_rules_rt_conn_filtered(
         PCFORT_CONF_RULES_RT rules_rt, PFORT_CONF_META_CONN conn, UINT16 rule_id);

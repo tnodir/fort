@@ -25,7 +25,7 @@ void ConfData::writeConf(const WriteConfArgs &wca, AppParseOptions &opt)
     drvConfIo->periods.active_mask = wca.state.activePeriodsMask;
 
     quint32 addrGroupsOff, dnsHttp3AddrsOff;
-    quint32 wildAppsOff, prefixAppsOff, exeAppsOff;
+    quint32 wildAppsOff, prefixAppsOff, publisherAppsOff, exeAppsOff;
 
     m_data = drvConf->data;
     resetBase();
@@ -43,6 +43,9 @@ void ConfData::writeConf(const WriteConfArgs &wca, AppParseOptions &opt)
     prefixAppsOff = dataOffset();
     writeApps(opt.prefixAppsMap, /*useHeader=*/true);
 
+    publisherAppsOff = dataOffset();
+    writePublisherApps(opt.publisherAppsMap);
+
     exeAppsOff = dataOffset();
     writeApps(opt.exeAppsMap);
 
@@ -52,6 +55,7 @@ void ConfData::writeConf(const WriteConfArgs &wca, AppParseOptions &opt)
 
     drvConf->wild_apps_n = quint16(opt.wildAppsMap.size());
     drvConf->prefix_apps_n = quint16(opt.prefixAppsMap.size());
+    drvConf->publisher_apps_n = quint16(opt.publisherAppsMap.size());
     drvConf->exe_apps_n = quint16(opt.exeAppsMap.size());
 
     drvConf->addr_groups_off = addrGroupsOff;
@@ -59,6 +63,7 @@ void ConfData::writeConf(const WriteConfArgs &wca, AppParseOptions &opt)
 
     drvConf->wild_apps_off = wildAppsOff;
     drvConf->prefix_apps_off = prefixAppsOff;
+    drvConf->publisher_apps_off = publisherAppsOff;
     drvConf->exe_apps_off = exeAppsOff;
 }
 
@@ -288,31 +293,47 @@ void ConfData::writeApps(const appdata_map_t &appsMap, bool useHeader)
     }
 
     for (const auto &[kernelPath, appEntryData] : QtCompat::keyValueRange(appsMap)) {
-        const int kernelPathSize = kernelPath.size();
-        const QByteArray &ruleData = appEntryData.ruleData;
-        const quint32 ruleSize = quint32(ruleData.size());
+        off += writeAppEntry(p + off, kernelPath, appEntryData);
 
-        const quint16 appPathLen = quint16(kernelPathSize * sizeof(wchar_t));
-        const quint32 appSize = FORT_CONF_APP_ENTRY_SIZE(appPathLen, ruleSize);
-
-        PFORT_APP_ENTRY entry = PFORT_APP_ENTRY(p);
-        entry->app_data = appEntryData.appData;
-        entry->rule_size = ruleSize;
-        entry->path_len = appPathLen;
-
-        kernelPath.toWCharArray(entry->path);
-        entry->path[kernelPathSize] = L'\0';
-
-        memcpy(p + FORT_CONF_APP_ENTRY_RULE_OFF(appPathLen), ruleData.constData(), ruleSize);
-
-        off += appSize;
         if (useHeader) {
             *offp++ = off;
         }
-        p += appSize;
     }
 
     m_data += offTableSize + FORT_CONF_STR_DATA_SIZE(off);
+}
+
+void ConfData::writePublisherApps(const publisher_appdata_map_t &appsMap)
+{
+    quint32 off = 0;
+
+    for (const auto &[appKey, appEntryData] : QtCompat::keyValueRange(appsMap)) {
+        off += writeAppEntry(m_data + off, appKey.path, appEntryData);
+    }
+
+    m_data += FORT_CONF_STR_DATA_SIZE(off);
+}
+
+quint32 ConfData::writeAppEntry(
+        char *p, const QString &kernelPath, const AppEntryData &appEntryData)
+{
+    const int kernelPathSize = kernelPath.size();
+    const QByteArray &ruleData = appEntryData.ruleData;
+    const quint32 ruleSize = quint32(ruleData.size());
+
+    const quint16 appPathLen = quint16(kernelPathSize * sizeof(wchar_t));
+
+    PFORT_APP_ENTRY entry = PFORT_APP_ENTRY(p);
+    entry->app_data = appEntryData.appData;
+    entry->rule_size = ruleSize;
+    entry->path_len = appPathLen;
+
+    kernelPath.toWCharArray(entry->path);
+    entry->path[kernelPathSize] = L'\0';
+
+    memcpy(p + FORT_CONF_APP_ENTRY_RULE_OFF(appPathLen), ruleData.constData(), ruleSize);
+
+    return FORT_CONF_APP_ENTRY_SIZE(appPathLen, ruleSize);
 }
 
 quint32 ConfData::migrateZoneDataSize(const QByteArray &zoneData)

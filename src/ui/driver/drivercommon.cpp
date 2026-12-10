@@ -2,6 +2,7 @@
 
 #include <common/fort_wildmatch.h>
 #include <common/fortconf.h>
+#include <common/fortconf_app.h>
 #include <common/fortconf_conn.h>
 #include <common/fortconf_valid.h>
 #include <common/fortioctl.h>
@@ -10,6 +11,14 @@
 #include <util/fileutil.h>
 
 namespace {
+
+FORT_APP_PATH appPathOf(const QString &normPath)
+{
+    return {
+        .len = quint16(normPath.size() * sizeof(WCHAR)),
+        .buffer = normPath.utf16(),
+    };
+}
 
 PCFORT_CONF_ADDR_LIST confAddrList(const void *drvConf, bool included, int addrGroupIndex)
 {
@@ -568,17 +577,30 @@ bool confIp6InRange(const void *drvConf, const ip6_addr_t ip, bool included, int
     return fort_conf_ip_inlist(addr_list, ip_addr, /*isIPv6=*/true);
 }
 
-FORT_CONF_APP_FIND_RESULT confAppFind(const void *drvConf, const QString &appPath)
+FORT_CONF_APP_FIND_RESULT confAppPathFind(const void *drvConf, const QString &appPath)
 {
-    PCFORT_CONF conf = PCFORT_CONF(drvConf);
     const QString normPath = FileUtil::normalizePath(appPath);
+    const FORT_APP_PATH path = appPathOf(normPath);
 
-    const FORT_APP_PATH path = {
-        .len = quint16(normPath.size() * sizeof(WCHAR)),
-        .buffer = normPath.utf16(),
-    };
+    return fort_conf_app_find(
+            PCFORT_CONF(drvConf), &path, fort_conf_app_exe_find, /*exe_context=*/nullptr);
+}
 
-    return fort_conf_app_find(conf, &path, fort_conf_app_exe_find, /*exe_context=*/nullptr);
+FORT_CONF_APP_FIND_RESULT confAppFileFind(const void *drvConf, const QString &appPath,
+        const FORT_CONF_APP_FIND_RESULT &app, const FORT_APP_FILE &file)
+{
+    const QString normPath = FileUtil::normalizePath(appPath);
+    const FORT_APP_PATH path = appPathOf(normPath);
+
+    return fort_conf_app_file_find(PCFORT_CONF(drvConf), &path, app, file);
+}
+
+FORT_CONF_APP_FIND_RESULT confAppFind(
+        const void *drvConf, const QString &appPath, const FORT_APP_FILE &file)
+{
+    const FORT_CONF_APP_FIND_RESULT app = confAppPathFind(drvConf, appPath);
+
+    return confAppFileFind(drvConf, appPath, app, file);
 }
 
 bool wildMatch(const QString &pattern, const QString &text)

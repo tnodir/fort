@@ -3,6 +3,8 @@
 
 #include "fortcnf.h"
 
+#include "common/fortconf_app.h"
+
 #if defined(__cplusplus)
 extern "C" {
 #endif

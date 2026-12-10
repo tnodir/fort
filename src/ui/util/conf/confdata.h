@@ -82,6 +82,10 @@ public:
     void writeCountryRange(const CountryRange &countryRange);
 
     void writeApps(const appdata_map_t &appsMap, bool useHeader = false);
+    void writePublisherApps(const publisher_appdata_map_t &appsMap);
+
+    static quint32 writeAppEntry(
+            char *p, const QString &kernelPath, const AppEntryData &appEntryData);
 
     static quint32 migrateZoneDataSize(const QByteArray &zoneData);
     void migrateZoneData(const QByteArray &zoneData);

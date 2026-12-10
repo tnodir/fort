@@ -480,6 +480,11 @@ bool ConfAppManager::addOrUpdateApp(App &app, bool onlyUpdate)
 {
     bool ok = false;
 
+    // A publisher's Program without a path lists all the publisher's files
+    if (app.publisherId != 0 && app.appOriginPath.isEmpty()) {
+        app.isWildcard = true;
+    }
+
     beginWriteTransaction();
 
     beginAddOrUpdateApp(app, onlyUpdate, ok);

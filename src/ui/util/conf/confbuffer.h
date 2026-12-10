@@ -89,6 +89,8 @@ private:
     bool parseAppLine(App &app, const QStringView line, AppParseOptions &opt);
 
     bool addApp(const App &app, bool isNew, appdata_map_t &appsMap, quint32 &appsSize);
+    bool addPublisherApp(const App &app, bool isPrefix, AppParseOptions &opt);
+    bool makeAppEntry(const App &app, const QString &appPath, bool isNew, AppEntryData &entryData);
 
     bool parseAppRefsRule(const App &app, const QString &appPath, QByteArray &ruleData);
     bool parseAppRule(const App &app, QByteArray &ruleData);

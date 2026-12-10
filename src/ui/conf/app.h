@@ -15,6 +15,8 @@ struct AppFileSnapshot
 {
     bool operator==(const AppFileSnapshot &o) const = default;
 
+    bool isEmpty() const { return *this == AppFileSnapshot(); }
+
     QString version;
     QString signer; // the signing certificate's subject: CN, O, C; empty - not signed validly
     QByteArray hash; // Authenticode digest

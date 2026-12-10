@@ -16,8 +16,19 @@ struct AppEntryData
     QByteArray ruleData; // the Program's Network Filters' rule, written after the path
 };
 
+// The publisher's wildcard or prefix path: the driver takes the first matching one
+struct PublisherAppKey
+{
+    bool operator<(const PublisherAppKey &o) const;
+
+    quint16 publisherId = 0;
+
+    QString path;
+};
+
 using addrranges_arr_t = QVarLengthArray<AddressRange, 2>;
 using appdata_map_t = QMap<QString, AppEntryData>;
+using publisher_appdata_map_t = QMap<PublisherAppKey, AppEntryData>;
 
 class AppParseOptions
 {
@@ -30,10 +41,12 @@ public:
 
     quint32 wildAppsSize = 0;
     quint32 prefixAppsSize = 0;
+    quint32 publisherAppsSize = 0;
     quint32 exeAppsSize = 0;
 
     appdata_map_t wildAppsMap;
     appdata_map_t prefixAppsMap;
+    publisher_appdata_map_t publisherAppsMap;
     appdata_map_t exeAppsMap;
 };
 
