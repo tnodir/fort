@@ -193,6 +193,13 @@
     </message>
 </context>
 <context>
+    <name>AllowPublisherField</name>
+    <message>
+        <source>Allow all programs of this publisher</source>
+        <translation>Permitir Todos os Programas deste Editor</translation>
+    </message>
+</context>
+<context>
     <name>AppConnsWindow</name>
     <message>
         <source>Program Connections</source>
@@ -204,6 +211,29 @@
     </message>
 </context>
 <context>
+    <name>AppInfo</name>
+    <message>
+        <source>Unsigned</source>
+        <translation>Não Assinado</translation>
+    </message>
+    <message>
+        <source>Valid Signature</source>
+        <translation>Assinatura Válida</translation>
+    </message>
+    <message>
+        <source>Invalid Signature</source>
+        <translation>Assinatura Inválida</translation>
+    </message>
+    <message>
+        <source>Untrusted Signature</source>
+        <translation>Assinatura Não Confiável</translation>
+    </message>
+    <message>
+        <source>Signature Error</source>
+        <translation>Erro de Assinatura</translation>
+    </message>
+</context>
+<context>
     <name>AppInfoRow</name>
     <message>
         <source>Copy Path</source>
@@ -212,6 +242,10 @@
     <message>
         <source>Open Folder</source>
         <translation>Abrir Pasta</translation>
+    </message>
+    <message>
+        <source>Not verified: from the file&apos;s version info</source>
+        <translation>Não verificado: das informações de versão do arquivo</translation>
     </message>
 </context>
 <context>
@@ -294,6 +328,10 @@
     <message>
         <source>Zones</source>
         <translation>Zonas</translation>
+    </message>
+    <message>
+        <source>Publisher</source>
+        <translation>Editor</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -675,6 +713,18 @@ Certifique-se de que possui um backup recente.</translation>
         <translation>Retransmissor de Proxy de Programa Desconhecido</translation>
     </message>
     <message>
+        <source>Program&apos;s publisher mismatch</source>
+        <translation>Editor do Programa não corresponde</translation>
+    </message>
+    <message>
+        <source>Program&apos;s file changed</source>
+        <translation>Arquivo do Programa alterado</translation>
+    </message>
+    <message>
+        <source>Paused till the process&apos;s file is checked</source>
+        <translation>Em pausa até o arquivo do processo ser verificado</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>Desconhecido</translation>
     </message>
@@ -721,6 +771,14 @@ Certifique-se de que possui um backup recente.</translation>
     <message>
         <source>IPv6 isn&apos;t proxied with the &quot;Proxy IPv6&quot; option off</source>
         <translation>IPv6 não passa pelo proxy com a opção &quot;Proxy para IPv6&quot; desativada</translation>
+    </message>
+    <message>
+        <source>Accept the file&apos;s change in the Program&apos;s window to allow it</source>
+        <translation>Aceite a alteração do arquivo na janela do Programa para permiti-lo</translation>
+    </message>
+    <message>
+        <source>Expected publisher: %1</source>
+        <translation>Editor esperado: %1</translation>
     </message>
     <message>
         <source>Dropped</source>
@@ -1212,6 +1270,33 @@ Somente com a regra NRPT acima</translation>
     </message>
 </context>
 <context>
+    <name>FileChangeField</name>
+    <message>
+        <source>Accept the change</source>
+        <translation>Aceitar a Alteração</translation>
+    </message>
+    <message>
+        <source>not signed</source>
+        <translation>não assinado</translation>
+    </message>
+    <message>
+        <source>publisher changed</source>
+        <translation>editor alterado</translation>
+    </message>
+    <message>
+        <source>File changed</source>
+        <translation>Arquivo alterado</translation>
+    </message>
+    <message>
+        <source>File changed: %1</source>
+        <translation>Arquivo alterado: %1</translation>
+    </message>
+    <message>
+        <source>Updated: %1 → %2, %3</source>
+        <translation>Atualizado: %1 → %2, %3</translation>
+    </message>
+</context>
+<context>
     <name>FilterEditDialog</name>
     <message>
         <source>Action:</source>
@@ -1450,8 +1535,28 @@ XL: rede local, ZZ: desconhecido</translation>
         <translation>O resultado do driver pode ser diferente: ele depende dos nomes de host do IP remoto (os filtros host() e as Zonas de Hosts). Digite o Nome do Host para simulá-los.</translation>
     </message>
     <message>
+        <source>Not checked</source>
+        <translation>Não verificado</translation>
+    </message>
+    <message>
+        <source>Not checked yet</source>
+        <translation>Ainda não verificado</translation>
+    </message>
+    <message>
+        <source>No publisher</source>
+        <translation>Sem editor</translation>
+    </message>
+    <message>
+        <source>Changed</source>
+        <translation>Alterado</translation>
+    </message>
+    <message>
         <source>Not found</source>
         <translation>Não encontrado</translation>
+    </message>
+    <message>
+        <source>Rejected</source>
+        <translation>Rejeitado</translation>
     </message>
     <message>
         <source>Connection</source>
@@ -1464,6 +1569,22 @@ XL: rede local, ZZ: desconhecido</translation>
     <message>
         <source>Select File</source>
         <translation>Selecionar Arquivo</translation>
+    </message>
+    <message>
+        <source>Publisher:</source>
+        <translation>Editor:</translation>
+    </message>
+    <message>
+        <source>The publisher of the process&apos;s file. By default it&apos;s of the file&apos;s signature, as the Service checks it.</source>
+        <translation>O editor do arquivo do processo. Por padrão, é o da assinatura do arquivo, como o Serviço verifica.</translation>
+    </message>
+    <message>
+        <source>File Changed:</source>
+        <translation>Arquivo alterado:</translation>
+    </message>
+    <message>
+        <source>Whether the process&apos;s file differs from its Program&apos;s snapshot. By default it&apos;s checked as by the Service.</source>
+        <translation>Se o arquivo do processo difere do instantâneo do seu Programa. Por padrão, é verificado como pelo Serviço.</translation>
     </message>
     <message>
         <source>Direction:</source>
@@ -1554,6 +1675,10 @@ Sem o Serviço, ela é filtrada como as dos outros programas.</translation>
         <translation>Zona:</translation>
     </message>
     <message>
+        <source>File:</source>
+        <translation>Arquivo:</translation>
+    </message>
+    <message>
         <source>Program:</source>
         <translation>Programa:</translation>
     </message>
@@ -1564,6 +1689,22 @@ Sem o Serviço, ela é filtrada como as dos outros programas.</translation>
     <message>
         <source>Filter Simulator</source>
         <translation>Simulador de Filtro</translation>
+    </message>
+    <message>
+        <source>The File&apos;s</source>
+        <translation>Do arquivo</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Nenhum</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Não</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Sim</translation>
     </message>
     <message>
         <source>Inbound</source>
@@ -3092,8 +3233,38 @@ para que o tráfego seja bloqueado antes de o firewall iniciar e enquanto ele es
         <translation>Excluir os programas alertados ao sair do modo de filtro Aprender automaticamente</translation>
     </message>
     <message>
+        <source>Allow Windows programs by publisher</source>
+        <translation>Permitir Programas do Windows por Editor</translation>
+    </message>
+    <message>
+        <source>Add the Program of the publisher &quot;Microsoft Windows&quot;, allowing all the files signed by it.
+The first connection of an unknown program waits for the check of its file&apos;s signature by the Service</source>
+        <translation>Adicionar o Programa do editor &quot;Microsoft Windows&quot;, permitindo todos os arquivos assinados por ele.
+A primeira conexão de um programa desconhecido aguarda a verificação da assinatura do seu arquivo pelo Serviço</translation>
+    </message>
+    <message>
         <source>Don&apos;t delete the programs of the drives which are not mounted now</source>
         <translation>Não excluir os programas das unidades que não estão montadas agora</translation>
+    </message>
+    <message>
+        <source>Ask again on a file&apos;s change:</source>
+        <translation>Perguntar Novamente ao Alterar um Arquivo:</translation>
+    </message>
+    <message>
+        <source>Ask again, when a Program&apos;s file differs from the saved one</source>
+        <translation>Perguntar novamente quando o arquivo de um Programa for diferente do salvo</translation>
+    </message>
+    <message>
+        <source>Never</source>
+        <translation>Nunca</translation>
+    </message>
+    <message>
+        <source>On the publisher&apos;s change</source>
+        <translation>Na Alteração do Editor</translation>
+    </message>
+    <message>
+        <source>On any change</source>
+        <translation>Em Qualquer Alteração</translation>
     </message>
     <message>
         <source>Write the driver&apos;s configuration changes to the System event log</source>
@@ -3334,6 +3505,10 @@ para que o tráfego seja bloqueado antes de o firewall iniciar e enquanto ele es
         <translation>Alternar uso de caractere curinga</translation>
     </message>
     <message>
+        <source>Publisher:</source>
+        <translation>Editor:</translation>
+    </message>
+    <message>
         <source>Name:</source>
         <translation>nome:</translation>
     </message>
@@ -3562,6 +3737,14 @@ para que o tráfego seja bloqueado antes de o firewall iniciar e enquanto ele es
         <translation>Não &apos;t expurgue como obsoleto.</translation>
     </message>
     <message>
+        <source>Check the file&apos;s changes</source>
+        <translation>Verificar as Alterações do Arquivo</translation>
+    </message>
+    <message>
+        <source>Ask again, when the program&apos;s file differs from the saved one</source>
+        <translation>Perguntar novamente quando o arquivo do programa for diferente do salvo</translation>
+    </message>
+    <message>
         <source>Collect allowed connections</source>
         <translation>Coletar conexões permitidas</translation>
     </message>
@@ -3658,6 +3841,10 @@ para que o tráfego seja bloqueado antes de o firewall iniciar e enquanto ele es
 </context>
 <context>
     <name>ProgramEditController</name>
+    <message>
+        <source>Failed to add the publisher!</source>
+        <translation>Falha ao adicionar o editor!</translation>
+    </message>
     <message>
         <source>Attention: This option is very dangerous!!!
 
@@ -4112,6 +4299,17 @@ Desmarque &quot;Proxy para UDP&quot; nas configurações do proxy para bloqueá-
     <message>
         <source>Change Time</source>
         <translation>Mudar Horário</translation>
+    </message>
+</context>
+<context>
+    <name>PublisherField</name>
+    <message>
+        <source>None</source>
+        <translation>Nenhum</translation>
+    </message>
+    <message>
+        <source>The file must be signed by the publisher</source>
+        <translation>O arquivo deve ser assinado pelo editor</translation>
     </message>
 </context>
 <context>

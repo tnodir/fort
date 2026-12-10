@@ -193,6 +193,13 @@
     </message>
 </context>
 <context>
+    <name>AllowPublisherField</name>
+    <message>
+        <source>Allow all programs of this publisher</source>
+        <translation>Разрешить все программы этого издателя</translation>
+    </message>
+</context>
+<context>
     <name>AppConnsWindow</name>
     <message>
         <source>Program Connections</source>
@@ -204,6 +211,29 @@
     </message>
 </context>
 <context>
+    <name>AppInfo</name>
+    <message>
+        <source>Unsigned</source>
+        <translation>Без подписи</translation>
+    </message>
+    <message>
+        <source>Valid Signature</source>
+        <translation>Действительная подпись</translation>
+    </message>
+    <message>
+        <source>Invalid Signature</source>
+        <translation>Недействительная подпись</translation>
+    </message>
+    <message>
+        <source>Untrusted Signature</source>
+        <translation>Недоверенная подпись</translation>
+    </message>
+    <message>
+        <source>Signature Error</source>
+        <translation>Ошибка подписи</translation>
+    </message>
+</context>
+<context>
     <name>AppInfoRow</name>
     <message>
         <source>Copy Path</source>
@@ -212,6 +242,10 @@
     <message>
         <source>Open Folder</source>
         <translation>Открыть папку</translation>
+    </message>
+    <message>
+        <source>Not verified: from the file&apos;s version info</source>
+        <translation>Не проверено: из сведений о версии файла</translation>
     </message>
 </context>
 <context>
@@ -294,6 +328,10 @@
     <message>
         <source>Zones</source>
         <translation>Зоны</translation>
+    </message>
+    <message>
+        <source>Publisher</source>
+        <translation>Издатель</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -676,6 +714,18 @@ Make sure that you have a fresh backup.</source>
         <translation>Ретранслятор прокси неизвестной программы</translation>
     </message>
     <message>
+        <source>Program&apos;s publisher mismatch</source>
+        <translation>Несовпадение издателя Программы</translation>
+    </message>
+    <message>
+        <source>Program&apos;s file changed</source>
+        <translation>Файл Программы изменён</translation>
+    </message>
+    <message>
+        <source>Paused till the process&apos;s file is checked</source>
+        <translation>Приостановлено до проверки файла процесса</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>Неизвестно</translation>
     </message>
@@ -722,6 +772,14 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>IPv6 isn&apos;t proxied with the &quot;Proxy IPv6&quot; option off</source>
         <translation>IPv6 не проксируется с выключенной опцией &quot;Проксировать IPv6&quot;</translation>
+    </message>
+    <message>
+        <source>Accept the file&apos;s change in the Program&apos;s window to allow it</source>
+        <translation>Примите изменение файла в окне Программы, чтобы разрешить её</translation>
+    </message>
+    <message>
+        <source>Expected publisher: %1</source>
+        <translation>Ожидаемый издатель: %1</translation>
     </message>
     <message>
         <source>Dropped</source>
@@ -1213,6 +1271,33 @@ Only with the NRPT rule above</source>
     </message>
 </context>
 <context>
+    <name>FileChangeField</name>
+    <message>
+        <source>Accept the change</source>
+        <translation>Принять изменение</translation>
+    </message>
+    <message>
+        <source>not signed</source>
+        <translation>не подписан</translation>
+    </message>
+    <message>
+        <source>publisher changed</source>
+        <translation>издатель изменён</translation>
+    </message>
+    <message>
+        <source>File changed</source>
+        <translation>Файл изменён</translation>
+    </message>
+    <message>
+        <source>File changed: %1</source>
+        <translation>Файл изменён: %1</translation>
+    </message>
+    <message>
+        <source>Updated: %1 → %2, %3</source>
+        <translation>Обновлён: %1 → %2, %3</translation>
+    </message>
+</context>
+<context>
     <name>FilterEditDialog</name>
     <message>
         <source>Action:</source>
@@ -1451,8 +1536,28 @@ XL: локальная сеть, ZZ: неизвестно</translation>
         <translation>Результат драйвера может отличаться: он зависит от имён хостов удалённого IP (фильтров host() и Зон хостов). Введите имя хоста, чтобы смоделировать их.</translation>
     </message>
     <message>
+        <source>Not checked</source>
+        <translation>Не проверен</translation>
+    </message>
+    <message>
+        <source>Not checked yet</source>
+        <translation>Ещё не проверен</translation>
+    </message>
+    <message>
+        <source>No publisher</source>
+        <translation>Нет издателя</translation>
+    </message>
+    <message>
+        <source>Changed</source>
+        <translation>Изменён</translation>
+    </message>
+    <message>
         <source>Not found</source>
         <translation>Не найдена</translation>
+    </message>
+    <message>
+        <source>Rejected</source>
+        <translation>Отклонена</translation>
     </message>
     <message>
         <source>Connection</source>
@@ -1465,6 +1570,22 @@ XL: локальная сеть, ZZ: неизвестно</translation>
     <message>
         <source>Select File</source>
         <translation>Выбрать файл</translation>
+    </message>
+    <message>
+        <source>Publisher:</source>
+        <translation>Издатель:</translation>
+    </message>
+    <message>
+        <source>The publisher of the process&apos;s file. By default it&apos;s of the file&apos;s signature, as the Service checks it.</source>
+        <translation>Издатель файла процесса. По умолчанию берётся из подписи файла, как его проверяет Служба.</translation>
+    </message>
+    <message>
+        <source>File Changed:</source>
+        <translation>Файл изменён:</translation>
+    </message>
+    <message>
+        <source>Whether the process&apos;s file differs from its Program&apos;s snapshot. By default it&apos;s checked as by the Service.</source>
+        <translation>Отличается ли файл процесса от снимка его Программы. По умолчанию проверяется так же, как Службой.</translation>
     </message>
     <message>
         <source>Direction:</source>
@@ -1555,6 +1676,10 @@ Without the Service it&apos;s filtered as the other programs&apos; ones.</source
         <translation>Зона:</translation>
     </message>
     <message>
+        <source>File:</source>
+        <translation>Файл:</translation>
+    </message>
+    <message>
         <source>Program:</source>
         <translation>Программа:</translation>
     </message>
@@ -1565,6 +1690,22 @@ Without the Service it&apos;s filtered as the other programs&apos; ones.</source
     <message>
         <source>Filter Simulator</source>
         <translation>Симулятор фильтра</translation>
+    </message>
+    <message>
+        <source>The File&apos;s</source>
+        <translation>По файлу</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Нет</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Нет</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Да</translation>
     </message>
     <message>
         <source>Inbound</source>
@@ -3093,8 +3234,38 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <translation>Удалять оповещённые программы при выходе из режима фильтра Автообучение</translation>
     </message>
     <message>
+        <source>Allow Windows programs by publisher</source>
+        <translation>Разрешать программы Windows по издателю</translation>
+    </message>
+    <message>
+        <source>Add the Program of the publisher &quot;Microsoft Windows&quot;, allowing all the files signed by it.
+The first connection of an unknown program waits for the check of its file&apos;s signature by the Service</source>
+        <translation>Добавить Программу издателя &quot;Microsoft Windows&quot;, разрешающую все подписанные им файлы.
+Первое соединение неизвестной программы ждёт проверки подписи её файла Службой</translation>
+    </message>
+    <message>
         <source>Don&apos;t delete the programs of the drives which are not mounted now</source>
         <translation>Не удалять программы с дисков, которые сейчас не подключены</translation>
+    </message>
+    <message>
+        <source>Ask again on a file&apos;s change:</source>
+        <translation>Спрашивать снова при изменении файла:</translation>
+    </message>
+    <message>
+        <source>Ask again, when a Program&apos;s file differs from the saved one</source>
+        <translation>Спрашивать снова, когда файл Программы отличается от сохранённого</translation>
+    </message>
+    <message>
+        <source>Never</source>
+        <translation>Никогда</translation>
+    </message>
+    <message>
+        <source>On the publisher&apos;s change</source>
+        <translation>При смене издателя</translation>
+    </message>
+    <message>
+        <source>On any change</source>
+        <translation>При любом изменении</translation>
     </message>
     <message>
         <source>Write the driver&apos;s configuration changes to the System event log</source>
@@ -3335,6 +3506,10 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <translation>Переключить режим маски</translation>
     </message>
     <message>
+        <source>Publisher:</source>
+        <translation>Издатель:</translation>
+    </message>
+    <message>
         <source>Name:</source>
         <translation>Наименование:</translation>
     </message>
@@ -3563,6 +3738,14 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <translation>Не удалять как устаревшее</translation>
     </message>
     <message>
+        <source>Check the file&apos;s changes</source>
+        <translation>Проверять изменения файла</translation>
+    </message>
+    <message>
+        <source>Ask again, when the program&apos;s file differs from the saved one</source>
+        <translation>Спрашивать снова, когда файл программы отличается от сохранённого</translation>
+    </message>
+    <message>
         <source>Collect allowed connections</source>
         <translation>Собирать разрешённые соединения</translation>
     </message>
@@ -3659,6 +3842,10 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
 </context>
 <context>
     <name>ProgramEditController</name>
+    <message>
+        <source>Failed to add the publisher!</source>
+        <translation>Не удалось добавить издателя!</translation>
+    </message>
     <message>
         <source>Attention: This option is very dangerous!!!
 
@@ -4113,6 +4300,17 @@ Clear &quot;Proxy UDP&quot; in the proxy&apos;s settings to block them instead.<
     <message>
         <source>Change Time</source>
         <translation>Время изменения</translation>
+    </message>
+</context>
+<context>
+    <name>PublisherField</name>
+    <message>
+        <source>None</source>
+        <translation>Нет</translation>
+    </message>
+    <message>
+        <source>The file must be signed by the publisher</source>
+        <translation>Файл должен быть подписан издателем</translation>
     </message>
 </context>
 <context>

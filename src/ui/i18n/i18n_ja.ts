@@ -193,6 +193,13 @@
     </message>
 </context>
 <context>
+    <name>AllowPublisherField</name>
+    <message>
+        <source>Allow all programs of this publisher</source>
+        <translation>この発行元のすべてのプログラムを許可</translation>
+    </message>
+</context>
+<context>
     <name>AppConnsWindow</name>
     <message>
         <source>Program Connections</source>
@@ -204,6 +211,29 @@
     </message>
 </context>
 <context>
+    <name>AppInfo</name>
+    <message>
+        <source>Unsigned</source>
+        <translation>署名なし</translation>
+    </message>
+    <message>
+        <source>Valid Signature</source>
+        <translation>有効な署名</translation>
+    </message>
+    <message>
+        <source>Invalid Signature</source>
+        <translation>無効な署名</translation>
+    </message>
+    <message>
+        <source>Untrusted Signature</source>
+        <translation>信頼されていない署名</translation>
+    </message>
+    <message>
+        <source>Signature Error</source>
+        <translation>署名エラー</translation>
+    </message>
+</context>
+<context>
     <name>AppInfoRow</name>
     <message>
         <source>Copy Path</source>
@@ -212,6 +242,10 @@
     <message>
         <source>Open Folder</source>
         <translation>フォルダーを開く</translation>
+    </message>
+    <message>
+        <source>Not verified: from the file&apos;s version info</source>
+        <translation>未検証: ファイルのバージョン情報から取得</translation>
     </message>
 </context>
 <context>
@@ -294,6 +328,10 @@
     <message>
         <source>Zones</source>
         <translation>ゾーン</translation>
+    </message>
+    <message>
+        <source>Publisher</source>
+        <translation>発行元</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -676,6 +714,18 @@ Make sure that you have a fresh backup.</source>
         <translation>不明なプログラムのプロキシリレー</translation>
     </message>
     <message>
+        <source>Program&apos;s publisher mismatch</source>
+        <translation>プログラムの発行元の不一致</translation>
+    </message>
+    <message>
+        <source>Program&apos;s file changed</source>
+        <translation>プログラムのファイルの変更</translation>
+    </message>
+    <message>
+        <source>Paused till the process&apos;s file is checked</source>
+        <translation>プロセスのファイルの確認まで一時停止</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>不明</translation>
     </message>
@@ -722,6 +772,14 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>IPv6 isn&apos;t proxied with the &quot;Proxy IPv6&quot; option off</source>
         <translation>「IPv6 をプロキシ経由にする」オプションがオフの場合、IPv6 はプロキシを経由しません</translation>
+    </message>
+    <message>
+        <source>Accept the file&apos;s change in the Program&apos;s window to allow it</source>
+        <translation>許可するには、プログラムのウィンドウでファイルの変更を承認してください</translation>
+    </message>
+    <message>
+        <source>Expected publisher: %1</source>
+        <translation>想定される発行元: %1</translation>
     </message>
     <message>
         <source>Dropped</source>
@@ -1213,6 +1271,33 @@ Fort Firewall のサービスは DNS のフィルター中に DNS クライア�
     </message>
 </context>
 <context>
+    <name>FileChangeField</name>
+    <message>
+        <source>Accept the change</source>
+        <translation>変更を承認</translation>
+    </message>
+    <message>
+        <source>not signed</source>
+        <translation>署名なし</translation>
+    </message>
+    <message>
+        <source>publisher changed</source>
+        <translation>発行元の変更</translation>
+    </message>
+    <message>
+        <source>File changed</source>
+        <translation>ファイルが変更されました</translation>
+    </message>
+    <message>
+        <source>File changed: %1</source>
+        <translation>ファイルが変更されました: %1</translation>
+    </message>
+    <message>
+        <source>Updated: %1 → %2, %3</source>
+        <translation>更新: %1 → %2、%3</translation>
+    </message>
+</context>
+<context>
     <name>FilterEditDialog</name>
     <message>
         <source>Action:</source>
@@ -1451,8 +1536,28 @@ XL: ローカル ネットワーク、ZZ: 不明</translation>
         <translation>ドライバーの結果は異なる場合があります: リモート IP のホスト名 (host() フィルターとホストゾーン) に依存します。それらをシミュレートするにはホスト名を入力してください。</translation>
     </message>
     <message>
+        <source>Not checked</source>
+        <translation>未確認</translation>
+    </message>
+    <message>
+        <source>Not checked yet</source>
+        <translation>まだ確認されていません</translation>
+    </message>
+    <message>
+        <source>No publisher</source>
+        <translation>発行元なし</translation>
+    </message>
+    <message>
+        <source>Changed</source>
+        <translation>変更あり</translation>
+    </message>
+    <message>
         <source>Not found</source>
         <translation>見つかりません</translation>
+    </message>
+    <message>
+        <source>Rejected</source>
+        <translation>拒否</translation>
     </message>
     <message>
         <source>Connection</source>
@@ -1465,6 +1570,22 @@ XL: ローカル ネットワーク、ZZ: 不明</translation>
     <message>
         <source>Select File</source>
         <translation>ファイルの選択</translation>
+    </message>
+    <message>
+        <source>Publisher:</source>
+        <translation>発行元:</translation>
+    </message>
+    <message>
+        <source>The publisher of the process&apos;s file. By default it&apos;s of the file&apos;s signature, as the Service checks it.</source>
+        <translation>プロセスのファイルの発行元。既定では、サービスが確認するとおり、ファイルの署名から取得されます。</translation>
+    </message>
+    <message>
+        <source>File Changed:</source>
+        <translation>ファイルの変更:</translation>
+    </message>
+    <message>
+        <source>Whether the process&apos;s file differs from its Program&apos;s snapshot. By default it&apos;s checked as by the Service.</source>
+        <translation>プロセスのファイルが、そのプログラムのスナップショットと異なるかどうか。既定ではサービスと同様に確認されます。</translation>
     </message>
     <message>
         <source>Direction:</source>
@@ -1555,6 +1676,10 @@ Without the Service it&apos;s filtered as the other programs&apos; ones.</source
         <translation>ゾーン :</translation>
     </message>
     <message>
+        <source>File:</source>
+        <translation>ファイル:</translation>
+    </message>
+    <message>
         <source>Program:</source>
         <translation>プログラム :</translation>
     </message>
@@ -1565,6 +1690,22 @@ Without the Service it&apos;s filtered as the other programs&apos; ones.</source
     <message>
         <source>Filter Simulator</source>
         <translation>フィルターシミュレーター</translation>
+    </message>
+    <message>
+        <source>The File&apos;s</source>
+        <translation>ファイルに従う</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>なし</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>いいえ</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>はい</translation>
     </message>
     <message>
         <source>Inbound</source>
@@ -3093,8 +3234,38 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <translation>自動学習のフィルター モードを終了したときに警告されたプログラムを削除</translation>
     </message>
     <message>
+        <source>Allow Windows programs by publisher</source>
+        <translation>発行元でWindowsのプログラムを許可</translation>
+    </message>
+    <message>
+        <source>Add the Program of the publisher &quot;Microsoft Windows&quot;, allowing all the files signed by it.
+The first connection of an unknown program waits for the check of its file&apos;s signature by the Service</source>
+        <translation>発行元「Microsoft Windows」のプログラムを追加し、その発行元が署名したすべてのファイルを許可します。
+不明なプログラムの最初の接続は、サービスによるそのファイルの署名の確認を待ちます</translation>
+    </message>
+    <message>
         <source>Don&apos;t delete the programs of the drives which are not mounted now</source>
         <translation>現在マウントされていないドライブのプログラムを削除しない</translation>
+    </message>
+    <message>
+        <source>Ask again on a file&apos;s change:</source>
+        <translation>ファイルの変更時に再確認:</translation>
+    </message>
+    <message>
+        <source>Ask again, when a Program&apos;s file differs from the saved one</source>
+        <translation>プログラムのファイルが保存されたものと異なる場合に再確認します</translation>
+    </message>
+    <message>
+        <source>Never</source>
+        <translation>しない</translation>
+    </message>
+    <message>
+        <source>On the publisher&apos;s change</source>
+        <translation>発行元の変更時</translation>
+    </message>
+    <message>
+        <source>On any change</source>
+        <translation>すべての変更時</translation>
     </message>
     <message>
         <source>Write the driver&apos;s configuration changes to the System event log</source>
@@ -3335,6 +3506,10 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <translation>ワイルドカードの切り替え</translation>
     </message>
     <message>
+        <source>Publisher:</source>
+        <translation>発行元:</translation>
+    </message>
+    <message>
         <source>Name:</source>
         <translation>名前 :</translation>
     </message>
@@ -3563,6 +3738,14 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <translation>不要になったとして削除しない</translation>
     </message>
     <message>
+        <source>Check the file&apos;s changes</source>
+        <translation>ファイルの変更を確認</translation>
+    </message>
+    <message>
+        <source>Ask again, when the program&apos;s file differs from the saved one</source>
+        <translation>プログラムのファイルが保存されたものと異なる場合に再確認します</translation>
+    </message>
+    <message>
         <source>Collect allowed connections</source>
         <translation>許可された接続を収集する</translation>
     </message>
@@ -3659,6 +3842,10 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
 </context>
 <context>
     <name>ProgramEditController</name>
+    <message>
+        <source>Failed to add the publisher!</source>
+        <translation>発行元を追加できませんでした!</translation>
+    </message>
     <message>
         <source>Attention: This option is very dangerous!!!
 
@@ -4113,6 +4300,17 @@ Clear &quot;Proxy UDP&quot; in the proxy&apos;s settings to block them instead.<
     <message>
         <source>Change Time</source>
         <translation>時間の変更</translation>
+    </message>
+</context>
+<context>
+    <name>PublisherField</name>
+    <message>
+        <source>None</source>
+        <translation>なし</translation>
+    </message>
+    <message>
+        <source>The file must be signed by the publisher</source>
+        <translation>ファイルは発行元によって署名されている必要があります</translation>
     </message>
 </context>
 <context>

@@ -193,6 +193,13 @@
     </message>
 </context>
 <context>
+    <name>AllowPublisherField</name>
+    <message>
+        <source>Allow all programs of this publisher</source>
+        <translation>اجازه به همه برنامه‌های این ناشر</translation>
+    </message>
+</context>
+<context>
     <name>AppConnsWindow</name>
     <message>
         <source>Program Connections</source>
@@ -204,6 +211,29 @@
     </message>
 </context>
 <context>
+    <name>AppInfo</name>
+    <message>
+        <source>Unsigned</source>
+        <translation>بدون امضا</translation>
+    </message>
+    <message>
+        <source>Valid Signature</source>
+        <translation>امضای معتبر</translation>
+    </message>
+    <message>
+        <source>Invalid Signature</source>
+        <translation>امضای نامعتبر</translation>
+    </message>
+    <message>
+        <source>Untrusted Signature</source>
+        <translation>امضای غیرقابل‌اعتماد</translation>
+    </message>
+    <message>
+        <source>Signature Error</source>
+        <translation>خطای امضا</translation>
+    </message>
+</context>
+<context>
     <name>AppInfoRow</name>
     <message>
         <source>Copy Path</source>
@@ -212,6 +242,10 @@
     <message>
         <source>Open Folder</source>
         <translation>باز کردن پوشه</translation>
+    </message>
+    <message>
+        <source>Not verified: from the file&apos;s version info</source>
+        <translation>تأییدنشده: از اطلاعات نسخه فایل</translation>
     </message>
 </context>
 <context>
@@ -294,6 +328,10 @@
     <message>
         <source>Zones</source>
         <translation>مناطق</translation>
+    </message>
+    <message>
+        <source>Publisher</source>
+        <translation>ناشر</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -676,6 +714,18 @@ Make sure that you have a fresh backup.</source>
         <translation>رله پروکسی برنامه ناشناخته</translation>
     </message>
     <message>
+        <source>Program&apos;s publisher mismatch</source>
+        <translation>عدم تطابق ناشر برنامه</translation>
+    </message>
+    <message>
+        <source>Program&apos;s file changed</source>
+        <translation>تغییر فایل برنامه</translation>
+    </message>
+    <message>
+        <source>Paused till the process&apos;s file is checked</source>
+        <translation>متوقف‌شده تا بررسی فایل فرایند</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>ناشناخته</translation>
     </message>
@@ -722,6 +772,14 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>IPv6 isn&apos;t proxied with the &quot;Proxy IPv6&quot; option off</source>
         <translation>با خاموش بودن گزینه «پروکسی IPv6»، IPv6 از طریق پروکسی نمی‌رود</translation>
+    </message>
+    <message>
+        <source>Accept the file&apos;s change in the Program&apos;s window to allow it</source>
+        <translation>برای اجازه دادن، تغییر فایل را در پنجره برنامه بپذیرید</translation>
+    </message>
+    <message>
+        <source>Expected publisher: %1</source>
+        <translation>ناشر مورد انتظار: %1</translation>
     </message>
     <message>
         <source>Dropped</source>
@@ -1213,6 +1271,33 @@ Only with the NRPT rule above</source>
     </message>
 </context>
 <context>
+    <name>FileChangeField</name>
+    <message>
+        <source>Accept the change</source>
+        <translation>پذیرش تغییر</translation>
+    </message>
+    <message>
+        <source>not signed</source>
+        <translation>امضانشده</translation>
+    </message>
+    <message>
+        <source>publisher changed</source>
+        <translation>ناشر تغییر کرده</translation>
+    </message>
+    <message>
+        <source>File changed</source>
+        <translation>فایل تغییر کرده است</translation>
+    </message>
+    <message>
+        <source>File changed: %1</source>
+        <translation>فایل تغییر کرده است: %1</translation>
+    </message>
+    <message>
+        <source>Updated: %1 → %2, %3</source>
+        <translation>به‌روزرسانی شد: %1 ← %2، %3</translation>
+    </message>
+</context>
+<context>
     <name>FilterEditDialog</name>
     <message>
         <source>Action:</source>
@@ -1451,8 +1536,28 @@ XL: شبکه محلی، ZZ: ناشناخته</translation>
         <translation>نتیجه درایور ممکن است متفاوت باشد: به نام‌های میزبان IP راه دور (فیلترهای host() و مناطق میزبان‌ها) بستگی دارد. برای شبیه‌سازی آن‌ها، نام میزبان را وارد کنید.</translation>
     </message>
     <message>
+        <source>Not checked</source>
+        <translation>بررسی نشده</translation>
+    </message>
+    <message>
+        <source>Not checked yet</source>
+        <translation>هنوز بررسی نشده</translation>
+    </message>
+    <message>
+        <source>No publisher</source>
+        <translation>بدون ناشر</translation>
+    </message>
+    <message>
+        <source>Changed</source>
+        <translation>تغییر کرده</translation>
+    </message>
+    <message>
         <source>Not found</source>
         <translation>یافت نشد</translation>
+    </message>
+    <message>
+        <source>Rejected</source>
+        <translation>رد شده</translation>
     </message>
     <message>
         <source>Connection</source>
@@ -1465,6 +1570,22 @@ XL: شبکه محلی، ZZ: ناشناخته</translation>
     <message>
         <source>Select File</source>
         <translation>انتخاب فایل</translation>
+    </message>
+    <message>
+        <source>Publisher:</source>
+        <translation>ناشر:</translation>
+    </message>
+    <message>
+        <source>The publisher of the process&apos;s file. By default it&apos;s of the file&apos;s signature, as the Service checks it.</source>
+        <translation>ناشر فایل فرایند. به‌طور پیش‌فرض از امضای فایل گرفته می‌شود، همان‌طور که سرویس بررسی می‌کند.</translation>
+    </message>
+    <message>
+        <source>File Changed:</source>
+        <translation>فایل تغییر کرده:</translation>
+    </message>
+    <message>
+        <source>Whether the process&apos;s file differs from its Program&apos;s snapshot. By default it&apos;s checked as by the Service.</source>
+        <translation>آیا فایل فرایند با تصویر لحظه‌ای برنامه‌اش تفاوت دارد. به‌طور پیش‌فرض مانند سرویس بررسی می‌شود.</translation>
     </message>
     <message>
         <source>Direction:</source>
@@ -1555,6 +1676,10 @@ Without the Service it&apos;s filtered as the other programs&apos; ones.</source
         <translation>منطقه:</translation>
     </message>
     <message>
+        <source>File:</source>
+        <translation>فایل:</translation>
+    </message>
+    <message>
         <source>Program:</source>
         <translation>برنامه:</translation>
     </message>
@@ -1565,6 +1690,22 @@ Without the Service it&apos;s filtered as the other programs&apos; ones.</source
     <message>
         <source>Filter Simulator</source>
         <translation>شبیه‌ساز فیلتر</translation>
+    </message>
+    <message>
+        <source>The File&apos;s</source>
+        <translation>طبق فایل</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>هیچ‌کدام</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>خیر</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>بله</translation>
     </message>
     <message>
         <source>Inbound</source>
@@ -3093,8 +3234,38 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <translation>حذف برنامه‌های دارای هشدار هنگام خروج از حالت فیلتر یادگیری خودکار</translation>
     </message>
     <message>
+        <source>Allow Windows programs by publisher</source>
+        <translation>اجازه به برنامه‌های Windows بر اساس ناشر</translation>
+    </message>
+    <message>
+        <source>Add the Program of the publisher &quot;Microsoft Windows&quot;, allowing all the files signed by it.
+The first connection of an unknown program waits for the check of its file&apos;s signature by the Service</source>
+        <translation>افزودن برنامه ناشر «Microsoft Windows»، با اجازه به همه فایل‌های امضاشده توسط آن.
+نخستین اتصال یک برنامه ناشناخته منتظر بررسی امضای فایل آن توسط سرویس می‌ماند</translation>
+    </message>
+    <message>
         <source>Don&apos;t delete the programs of the drives which are not mounted now</source>
         <translation>حذف نکردن برنامه‌های درایوهایی که اکنون متصل نیستند</translation>
+    </message>
+    <message>
+        <source>Ask again on a file&apos;s change:</source>
+        <translation>پرسش دوباره هنگام تغییر فایل:</translation>
+    </message>
+    <message>
+        <source>Ask again, when a Program&apos;s file differs from the saved one</source>
+        <translation>پرسش دوباره، وقتی فایل برنامه با فایل ذخیره‌شده متفاوت است</translation>
+    </message>
+    <message>
+        <source>Never</source>
+        <translation>هرگز</translation>
+    </message>
+    <message>
+        <source>On the publisher&apos;s change</source>
+        <translation>هنگام تغییر ناشر</translation>
+    </message>
+    <message>
+        <source>On any change</source>
+        <translation>هنگام هر تغییر</translation>
     </message>
     <message>
         <source>Write the driver&apos;s configuration changes to the System event log</source>
@@ -3335,6 +3506,10 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <translation>تغییر الگوی عام</translation>
     </message>
     <message>
+        <source>Publisher:</source>
+        <translation>ناشر:</translation>
+    </message>
+    <message>
         <source>Name:</source>
         <translation>نام:</translation>
     </message>
@@ -3563,6 +3738,14 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <translation>به‌عنوان منسوخ پاک‌سازی نشود</translation>
     </message>
     <message>
+        <source>Check the file&apos;s changes</source>
+        <translation>بررسی تغییرات فایل</translation>
+    </message>
+    <message>
+        <source>Ask again, when the program&apos;s file differs from the saved one</source>
+        <translation>پرسش دوباره، وقتی فایل برنامه با فایل ذخیره‌شده متفاوت است</translation>
+    </message>
+    <message>
         <source>Collect allowed connections</source>
         <translation>ثبت اتصال‌های مجاز</translation>
     </message>
@@ -3659,6 +3842,10 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
 </context>
 <context>
     <name>ProgramEditController</name>
+    <message>
+        <source>Failed to add the publisher!</source>
+        <translation>افزودن ناشر ناموفق بود!</translation>
+    </message>
     <message>
         <source>Attention: This option is very dangerous!!!
 
@@ -4113,6 +4300,17 @@ Clear &quot;Proxy UDP&quot; in the proxy&apos;s settings to block them instead.<
     <message>
         <source>Change Time</source>
         <translation>زمان تغییر</translation>
+    </message>
+</context>
+<context>
+    <name>PublisherField</name>
+    <message>
+        <source>None</source>
+        <translation>هیچ‌کدام</translation>
+    </message>
+    <message>
+        <source>The file must be signed by the publisher</source>
+        <translation>فایل باید توسط ناشر امضا شده باشد</translation>
     </message>
 </context>
 <context>

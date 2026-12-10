@@ -193,6 +193,13 @@
     </message>
 </context>
 <context>
+    <name>AllowPublisherField</name>
+    <message>
+        <source>Allow all programs of this publisher</source>
+        <translation>Permite toate programele acestui editor</translation>
+    </message>
+</context>
+<context>
     <name>AppConnsWindow</name>
     <message>
         <source>Program Connections</source>
@@ -204,6 +211,29 @@
     </message>
 </context>
 <context>
+    <name>AppInfo</name>
+    <message>
+        <source>Unsigned</source>
+        <translation>Nesemnat</translation>
+    </message>
+    <message>
+        <source>Valid Signature</source>
+        <translation>Semnătură validă</translation>
+    </message>
+    <message>
+        <source>Invalid Signature</source>
+        <translation>Semnătură nevalidă</translation>
+    </message>
+    <message>
+        <source>Untrusted Signature</source>
+        <translation>Semnătură nesigură</translation>
+    </message>
+    <message>
+        <source>Signature Error</source>
+        <translation>Eroare de semnătură</translation>
+    </message>
+</context>
+<context>
     <name>AppInfoRow</name>
     <message>
         <source>Copy Path</source>
@@ -212,6 +242,10 @@
     <message>
         <source>Open Folder</source>
         <translation>Deschide dosarul</translation>
+    </message>
+    <message>
+        <source>Not verified: from the file&apos;s version info</source>
+        <translation>Neverificat: din informațiile de versiune ale fișierului</translation>
     </message>
 </context>
 <context>
@@ -294,6 +328,10 @@
     <message>
         <source>Zones</source>
         <translation>Zone</translation>
+    </message>
+    <message>
+        <source>Publisher</source>
+        <translation>Editor</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -676,6 +714,18 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
         <translation>Releu proxy al unui program necunoscut</translation>
     </message>
     <message>
+        <source>Program&apos;s publisher mismatch</source>
+        <translation>Editorul Programului nu corespunde</translation>
+    </message>
+    <message>
+        <source>Program&apos;s file changed</source>
+        <translation>Fișierul Programului s-a modificat</translation>
+    </message>
+    <message>
+        <source>Paused till the process&apos;s file is checked</source>
+        <translation>Suspendată până la verificarea fișierului procesului</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>Necunoscut</translation>
     </message>
@@ -722,6 +772,14 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
     <message>
         <source>IPv6 isn&apos;t proxied with the &quot;Proxy IPv6&quot; option off</source>
         <translation>IPv6 nu trece prin proxy cu opțiunea „Proxy pentru IPv6” dezactivată</translation>
+    </message>
+    <message>
+        <source>Accept the file&apos;s change in the Program&apos;s window to allow it</source>
+        <translation>Acceptați modificarea fișierului în fereastra Programului pentru a-l permite</translation>
+    </message>
+    <message>
+        <source>Expected publisher: %1</source>
+        <translation>Editor așteptat: %1</translation>
     </message>
     <message>
         <source>Dropped</source>
@@ -1213,6 +1271,33 @@ Doar cu regula NRPT de mai sus</translation>
     </message>
 </context>
 <context>
+    <name>FileChangeField</name>
+    <message>
+        <source>Accept the change</source>
+        <translation>Acceptă modificarea</translation>
+    </message>
+    <message>
+        <source>not signed</source>
+        <translation>nesemnat</translation>
+    </message>
+    <message>
+        <source>publisher changed</source>
+        <translation>editor schimbat</translation>
+    </message>
+    <message>
+        <source>File changed</source>
+        <translation>Fișier modificat</translation>
+    </message>
+    <message>
+        <source>File changed: %1</source>
+        <translation>Fișier modificat: %1</translation>
+    </message>
+    <message>
+        <source>Updated: %1 → %2, %3</source>
+        <translation>Actualizat: %1 → %2, %3</translation>
+    </message>
+</context>
+<context>
     <name>FilterEditDialog</name>
     <message>
         <source>Action:</source>
@@ -1451,8 +1536,28 @@ XL: rețea locală, ZZ: necunoscut</translation>
         <translation>Rezultatul driverului poate diferi: depinde de numele gazdelor IP-ului la distanță (filtrele host() și Zonele de gazde). Introduceți numele gazdei pentru a le simula.</translation>
     </message>
     <message>
+        <source>Not checked</source>
+        <translation>Neverificat</translation>
+    </message>
+    <message>
+        <source>Not checked yet</source>
+        <translation>Încă neverificat</translation>
+    </message>
+    <message>
+        <source>No publisher</source>
+        <translation>Fără editor</translation>
+    </message>
+    <message>
+        <source>Changed</source>
+        <translation>Modificat</translation>
+    </message>
+    <message>
         <source>Not found</source>
         <translation>Negăsit</translation>
+    </message>
+    <message>
+        <source>Rejected</source>
+        <translation>Respins</translation>
     </message>
     <message>
         <source>Connection</source>
@@ -1465,6 +1570,22 @@ XL: rețea locală, ZZ: necunoscut</translation>
     <message>
         <source>Select File</source>
         <translation>Selectează fișierul</translation>
+    </message>
+    <message>
+        <source>Publisher:</source>
+        <translation>Editor:</translation>
+    </message>
+    <message>
+        <source>The publisher of the process&apos;s file. By default it&apos;s of the file&apos;s signature, as the Service checks it.</source>
+        <translation>Editorul fișierului procesului. Implicit este cel din semnătura fișierului, așa cum îl verifică Serviciul.</translation>
+    </message>
+    <message>
+        <source>File Changed:</source>
+        <translation>Fișier modificat:</translation>
+    </message>
+    <message>
+        <source>Whether the process&apos;s file differs from its Program&apos;s snapshot. By default it&apos;s checked as by the Service.</source>
+        <translation>Dacă fișierul procesului diferă de instantaneul Programului său. Implicit se verifică ca de către Serviciu.</translation>
     </message>
     <message>
         <source>Direction:</source>
@@ -1555,6 +1676,10 @@ Fără Serviciu, este filtrată ca ale celorlalte programe.</translation>
         <translation>Zonă:</translation>
     </message>
     <message>
+        <source>File:</source>
+        <translation>Fișier:</translation>
+    </message>
+    <message>
         <source>Program:</source>
         <translation>Program:</translation>
     </message>
@@ -1565,6 +1690,22 @@ Fără Serviciu, este filtrată ca ale celorlalte programe.</translation>
     <message>
         <source>Filter Simulator</source>
         <translation>Simulator de filtrare</translation>
+    </message>
+    <message>
+        <source>The File&apos;s</source>
+        <translation>Al fișierului</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Niciunul</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Nu</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Da</translation>
     </message>
     <message>
         <source>Inbound</source>
@@ -3093,8 +3234,38 @@ astfel încât traficul să fie blocat înainte de pornirea firewall-ului și c�
         <translation>Șterge programele alertate la ieșirea din modul de filtrare Învățare automată</translation>
     </message>
     <message>
+        <source>Allow Windows programs by publisher</source>
+        <translation>Permite programele Windows după editor</translation>
+    </message>
+    <message>
+        <source>Add the Program of the publisher &quot;Microsoft Windows&quot;, allowing all the files signed by it.
+The first connection of an unknown program waits for the check of its file&apos;s signature by the Service</source>
+        <translation>Adaugă Programul editorului „Microsoft Windows”, permițând toate fișierele semnate de acesta.
+Prima conexiune a unui program necunoscut așteaptă verificarea semnăturii fișierului său de către Serviciu</translation>
+    </message>
+    <message>
         <source>Don&apos;t delete the programs of the drives which are not mounted now</source>
         <translation>Nu șterge programele de pe unitățile care nu sunt montate acum</translation>
+    </message>
+    <message>
+        <source>Ask again on a file&apos;s change:</source>
+        <translation>Întreabă din nou la modificarea unui fișier:</translation>
+    </message>
+    <message>
+        <source>Ask again, when a Program&apos;s file differs from the saved one</source>
+        <translation>Întreabă din nou, când fișierul unui Program diferă de cel salvat</translation>
+    </message>
+    <message>
+        <source>Never</source>
+        <translation>Niciodată</translation>
+    </message>
+    <message>
+        <source>On the publisher&apos;s change</source>
+        <translation>La schimbarea editorului</translation>
+    </message>
+    <message>
+        <source>On any change</source>
+        <translation>La orice modificare</translation>
     </message>
     <message>
         <source>Write the driver&apos;s configuration changes to the System event log</source>
@@ -3335,6 +3506,10 @@ astfel încât traficul să fie blocat înainte de pornirea firewall-ului și c�
         <translation>Comută șablonul</translation>
     </message>
     <message>
+        <source>Publisher:</source>
+        <translation>Editor:</translation>
+    </message>
+    <message>
         <source>Name:</source>
         <translation>Nume:</translation>
     </message>
@@ -3563,6 +3738,14 @@ astfel încât traficul să fie blocat înainte de pornirea firewall-ului și c�
         <translation>Nu curăța ca învechit</translation>
     </message>
     <message>
+        <source>Check the file&apos;s changes</source>
+        <translation>Verifică modificările fișierului</translation>
+    </message>
+    <message>
+        <source>Ask again, when the program&apos;s file differs from the saved one</source>
+        <translation>Întreabă din nou, când fișierul programului diferă de cel salvat</translation>
+    </message>
+    <message>
         <source>Collect allowed connections</source>
         <translation>Colectează conexiunile permise</translation>
     </message>
@@ -3659,6 +3842,10 @@ astfel încât traficul să fie blocat înainte de pornirea firewall-ului și c�
 </context>
 <context>
     <name>ProgramEditController</name>
+    <message>
+        <source>Failed to add the publisher!</source>
+        <translation>Adăugarea editorului a eșuat!</translation>
+    </message>
     <message>
         <source>Attention: This option is very dangerous!!!
 
@@ -4113,6 +4300,17 @@ Debifați „Proxy pentru UDP” în setările proxy-ului pentru a le bloca în 
     <message>
         <source>Change Time</source>
         <translation>Ora modificării</translation>
+    </message>
+</context>
+<context>
+    <name>PublisherField</name>
+    <message>
+        <source>None</source>
+        <translation>Niciunul</translation>
+    </message>
+    <message>
+        <source>The file must be signed by the publisher</source>
+        <translation>Fișierul trebuie să fie semnat de editor</translation>
     </message>
 </context>
 <context>

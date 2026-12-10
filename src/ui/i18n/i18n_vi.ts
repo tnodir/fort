@@ -193,6 +193,13 @@
     </message>
 </context>
 <context>
+    <name>AllowPublisherField</name>
+    <message>
+        <source>Allow all programs of this publisher</source>
+        <translation>Cho phép tất cả chương trình của nhà phát hành này</translation>
+    </message>
+</context>
+<context>
     <name>AppConnsWindow</name>
     <message>
         <source>Program Connections</source>
@@ -204,6 +211,29 @@
     </message>
 </context>
 <context>
+    <name>AppInfo</name>
+    <message>
+        <source>Unsigned</source>
+        <translation>Chưa ký</translation>
+    </message>
+    <message>
+        <source>Valid Signature</source>
+        <translation>Chữ ký hợp lệ</translation>
+    </message>
+    <message>
+        <source>Invalid Signature</source>
+        <translation>Chữ ký không hợp lệ</translation>
+    </message>
+    <message>
+        <source>Untrusted Signature</source>
+        <translation>Chữ ký không đáng tin cậy</translation>
+    </message>
+    <message>
+        <source>Signature Error</source>
+        <translation>Lỗi chữ ký</translation>
+    </message>
+</context>
+<context>
     <name>AppInfoRow</name>
     <message>
         <source>Copy Path</source>
@@ -212,6 +242,10 @@
     <message>
         <source>Open Folder</source>
         <translation>Mở thư mục</translation>
+    </message>
+    <message>
+        <source>Not verified: from the file&apos;s version info</source>
+        <translation>Chưa xác minh: lấy từ thông tin phiên bản của tệp</translation>
     </message>
 </context>
 <context>
@@ -294,6 +328,10 @@
     <message>
         <source>Zones</source>
         <translation>Vùng</translation>
+    </message>
+    <message>
+        <source>Publisher</source>
+        <translation>Nhà phát hành</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -676,6 +714,18 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
         <translation>Bộ trung chuyển proxy của chương trình không xác định</translation>
     </message>
     <message>
+        <source>Program&apos;s publisher mismatch</source>
+        <translation>Nhà phát hành của Chương trình không khớp</translation>
+    </message>
+    <message>
+        <source>Program&apos;s file changed</source>
+        <translation>Tệp của Chương trình đã thay đổi</translation>
+    </message>
+    <message>
+        <source>Paused till the process&apos;s file is checked</source>
+        <translation>Đã tạm dừng cho đến khi tệp của tiến trình được kiểm tra</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>Không rõ</translation>
     </message>
@@ -722,6 +772,14 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
     <message>
         <source>IPv6 isn&apos;t proxied with the &quot;Proxy IPv6&quot; option off</source>
         <translation>IPv6 không đi qua proxy khi tùy chọn &quot;Proxy cho IPv6&quot; bị tắt</translation>
+    </message>
+    <message>
+        <source>Accept the file&apos;s change in the Program&apos;s window to allow it</source>
+        <translation>Chấp nhận thay đổi của tệp trong cửa sổ của Chương trình để cho phép nó</translation>
+    </message>
+    <message>
+        <source>Expected publisher: %1</source>
+        <translation>Nhà phát hành dự kiến: %1</translation>
     </message>
     <message>
         <source>Dropped</source>
@@ -1213,6 +1271,33 @@ Chỉ với quy tắc NRPT ở trên</translation>
     </message>
 </context>
 <context>
+    <name>FileChangeField</name>
+    <message>
+        <source>Accept the change</source>
+        <translation>Chấp nhận thay đổi</translation>
+    </message>
+    <message>
+        <source>not signed</source>
+        <translation>chưa ký</translation>
+    </message>
+    <message>
+        <source>publisher changed</source>
+        <translation>nhà phát hành đã thay đổi</translation>
+    </message>
+    <message>
+        <source>File changed</source>
+        <translation>Tệp đã thay đổi</translation>
+    </message>
+    <message>
+        <source>File changed: %1</source>
+        <translation>Tệp đã thay đổi: %1</translation>
+    </message>
+    <message>
+        <source>Updated: %1 → %2, %3</source>
+        <translation>Đã cập nhật: %1 → %2, %3</translation>
+    </message>
+</context>
+<context>
     <name>FilterEditDialog</name>
     <message>
         <source>Action:</source>
@@ -1451,8 +1536,28 @@ XL: mạng cục bộ, ZZ: không rõ</translation>
         <translation>Kết quả của trình điều khiển có thể khác: nó phụ thuộc vào tên máy của IP từ xa (các bộ lọc host() và các Vùng tên máy). Nhập tên máy để mô phỏng chúng.</translation>
     </message>
     <message>
+        <source>Not checked</source>
+        <translation>Chưa kiểm tra</translation>
+    </message>
+    <message>
+        <source>Not checked yet</source>
+        <translation>Chưa kiểm tra xong</translation>
+    </message>
+    <message>
+        <source>No publisher</source>
+        <translation>Không có nhà phát hành</translation>
+    </message>
+    <message>
+        <source>Changed</source>
+        <translation>Đã thay đổi</translation>
+    </message>
+    <message>
         <source>Not found</source>
         <translation>Không tìm thấy</translation>
+    </message>
+    <message>
+        <source>Rejected</source>
+        <translation>Bị từ chối</translation>
     </message>
     <message>
         <source>Connection</source>
@@ -1465,6 +1570,22 @@ XL: mạng cục bộ, ZZ: không rõ</translation>
     <message>
         <source>Select File</source>
         <translation>Chọn tệp</translation>
+    </message>
+    <message>
+        <source>Publisher:</source>
+        <translation>Nhà phát hành:</translation>
+    </message>
+    <message>
+        <source>The publisher of the process&apos;s file. By default it&apos;s of the file&apos;s signature, as the Service checks it.</source>
+        <translation>Nhà phát hành của tệp tiến trình. Mặc định lấy từ chữ ký của tệp, như Dịch vụ kiểm tra.</translation>
+    </message>
+    <message>
+        <source>File Changed:</source>
+        <translation>Tệp đã thay đổi:</translation>
+    </message>
+    <message>
+        <source>Whether the process&apos;s file differs from its Program&apos;s snapshot. By default it&apos;s checked as by the Service.</source>
+        <translation>Tệp của tiến trình có khác với ảnh chụp của Chương trình hay không. Mặc định được kiểm tra như Dịch vụ.</translation>
     </message>
     <message>
         <source>Direction:</source>
@@ -1555,6 +1676,10 @@ Khi không có Dịch vụ, nó được lọc như kết nối của các chư�
         <translation>Vùng:</translation>
     </message>
     <message>
+        <source>File:</source>
+        <translation>Tệp:</translation>
+    </message>
+    <message>
         <source>Program:</source>
         <translation>Chương trình:</translation>
     </message>
@@ -1565,6 +1690,22 @@ Khi không có Dịch vụ, nó được lọc như kết nối của các chư�
     <message>
         <source>Filter Simulator</source>
         <translation>Trình mô phỏng bộ lọc</translation>
+    </message>
+    <message>
+        <source>The File&apos;s</source>
+        <translation>Theo tệp</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Không có</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Không</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Có</translation>
     </message>
     <message>
         <source>Inbound</source>
@@ -3093,8 +3234,38 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <translation>Xóa các chương trình bị cảnh báo khi thoát chế độ lọc Tự học</translation>
     </message>
     <message>
+        <source>Allow Windows programs by publisher</source>
+        <translation>Cho phép chương trình Windows theo nhà phát hành</translation>
+    </message>
+    <message>
+        <source>Add the Program of the publisher &quot;Microsoft Windows&quot;, allowing all the files signed by it.
+The first connection of an unknown program waits for the check of its file&apos;s signature by the Service</source>
+        <translation>Thêm Chương trình của nhà phát hành &quot;Microsoft Windows&quot;, cho phép mọi tệp được ký bởi nhà phát hành này.
+Kết nối đầu tiên của một chương trình không xác định chờ Dịch vụ kiểm tra chữ ký tệp của chương trình đó</translation>
+    </message>
+    <message>
         <source>Don&apos;t delete the programs of the drives which are not mounted now</source>
         <translation>Không xóa các chương trình của ổ đĩa hiện không được gắn</translation>
+    </message>
+    <message>
+        <source>Ask again on a file&apos;s change:</source>
+        <translation>Hỏi lại khi tệp thay đổi:</translation>
+    </message>
+    <message>
+        <source>Ask again, when a Program&apos;s file differs from the saved one</source>
+        <translation>Hỏi lại khi tệp của một Chương trình khác với tệp đã lưu</translation>
+    </message>
+    <message>
+        <source>Never</source>
+        <translation>Không bao giờ</translation>
+    </message>
+    <message>
+        <source>On the publisher&apos;s change</source>
+        <translation>Khi nhà phát hành thay đổi</translation>
+    </message>
+    <message>
+        <source>On any change</source>
+        <translation>Khi có bất kỳ thay đổi nào</translation>
     </message>
     <message>
         <source>Write the driver&apos;s configuration changes to the System event log</source>
@@ -3335,6 +3506,10 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <translation>Bật/Tắt ký tự đại diện</translation>
     </message>
     <message>
+        <source>Publisher:</source>
+        <translation>Nhà phát hành:</translation>
+    </message>
+    <message>
         <source>Name:</source>
         <translation>Tên:</translation>
     </message>
@@ -3563,6 +3738,14 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <translation>Không xóa các mục đã cũ</translation>
     </message>
     <message>
+        <source>Check the file&apos;s changes</source>
+        <translation>Kiểm tra thay đổi của tệp</translation>
+    </message>
+    <message>
+        <source>Ask again, when the program&apos;s file differs from the saved one</source>
+        <translation>Hỏi lại khi tệp của chương trình khác với tệp đã lưu</translation>
+    </message>
+    <message>
         <source>Collect allowed connections</source>
         <translation>Thu thập các kết nối được cho phép</translation>
     </message>
@@ -3659,6 +3842,10 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
 </context>
 <context>
     <name>ProgramEditController</name>
+    <message>
+        <source>Failed to add the publisher!</source>
+        <translation>Không thể thêm nhà phát hành!</translation>
+    </message>
     <message>
         <source>Attention: This option is very dangerous!!!
 
@@ -4113,6 +4300,17 @@ Bỏ chọn &quot;Proxy cho UDP&quot; trong cài đặt của proxy để chặn
     <message>
         <source>Change Time</source>
         <translation>Thời gian thay đổi</translation>
+    </message>
+</context>
+<context>
+    <name>PublisherField</name>
+    <message>
+        <source>None</source>
+        <translation>Không có</translation>
+    </message>
+    <message>
+        <source>The file must be signed by the publisher</source>
+        <translation>Tệp phải được ký bởi nhà phát hành</translation>
     </message>
 </context>
 <context>

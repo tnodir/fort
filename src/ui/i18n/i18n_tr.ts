@@ -193,6 +193,13 @@
     </message>
 </context>
 <context>
+    <name>AllowPublisherField</name>
+    <message>
+        <source>Allow all programs of this publisher</source>
+        <translation>Bu Yayımcının Tüm Programlarına İzin Ver</translation>
+    </message>
+</context>
+<context>
     <name>AppConnsWindow</name>
     <message>
         <source>Program Connections</source>
@@ -204,6 +211,29 @@
     </message>
 </context>
 <context>
+    <name>AppInfo</name>
+    <message>
+        <source>Unsigned</source>
+        <translation>İmzasız</translation>
+    </message>
+    <message>
+        <source>Valid Signature</source>
+        <translation>Geçerli İmza</translation>
+    </message>
+    <message>
+        <source>Invalid Signature</source>
+        <translation>Geçersiz İmza</translation>
+    </message>
+    <message>
+        <source>Untrusted Signature</source>
+        <translation>Güvenilmeyen İmza</translation>
+    </message>
+    <message>
+        <source>Signature Error</source>
+        <translation>İmza Hatası</translation>
+    </message>
+</context>
+<context>
     <name>AppInfoRow</name>
     <message>
         <source>Copy Path</source>
@@ -212,6 +242,10 @@
     <message>
         <source>Open Folder</source>
         <translation>Klasörü Aç</translation>
+    </message>
+    <message>
+        <source>Not verified: from the file&apos;s version info</source>
+        <translation>Doğrulanmadı: dosyanın sürüm bilgisinden</translation>
     </message>
 </context>
 <context>
@@ -294,6 +328,10 @@
     <message>
         <source>Zones</source>
         <translation>Bölgeler</translation>
+    </message>
+    <message>
+        <source>Publisher</source>
+        <translation>Yayımcı</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -676,6 +714,18 @@ Yeni bir yedeğin olduğundan emin ol.</translation>
         <translation>Bilinmeyen Programın Proxy Aktarıcısı</translation>
     </message>
     <message>
+        <source>Program&apos;s publisher mismatch</source>
+        <translation>Programın Yayımcısı Uyuşmuyor</translation>
+    </message>
+    <message>
+        <source>Program&apos;s file changed</source>
+        <translation>Programın Dosyası Değişti</translation>
+    </message>
+    <message>
+        <source>Paused till the process&apos;s file is checked</source>
+        <translation>İşlemin dosyası denetlenene kadar duraklatıldı</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>Bilinmeyen</translation>
     </message>
@@ -722,6 +772,14 @@ Yeni bir yedeğin olduğundan emin ol.</translation>
     <message>
         <source>IPv6 isn&apos;t proxied with the &quot;Proxy IPv6&quot; option off</source>
         <translation>&quot;IPv6 için Proxy&quot; seçeneği kapalıyken IPv6 proxy üzerinden geçmez</translation>
+    </message>
+    <message>
+        <source>Accept the file&apos;s change in the Program&apos;s window to allow it</source>
+        <translation>İzin vermek için dosyanın değişikliğini Programın penceresinde kabul edin</translation>
+    </message>
+    <message>
+        <source>Expected publisher: %1</source>
+        <translation>Beklenen yayımcı: %1</translation>
     </message>
     <message>
         <source>Dropped</source>
@@ -1213,6 +1271,33 @@ Yalnızca yukarıdaki NRPT kuralıyla</translation>
     </message>
 </context>
 <context>
+    <name>FileChangeField</name>
+    <message>
+        <source>Accept the change</source>
+        <translation>Değişikliği Kabul Et</translation>
+    </message>
+    <message>
+        <source>not signed</source>
+        <translation>imzasız</translation>
+    </message>
+    <message>
+        <source>publisher changed</source>
+        <translation>yayımcı değişti</translation>
+    </message>
+    <message>
+        <source>File changed</source>
+        <translation>Dosya Değişti</translation>
+    </message>
+    <message>
+        <source>File changed: %1</source>
+        <translation>Dosya değişti: %1</translation>
+    </message>
+    <message>
+        <source>Updated: %1 → %2, %3</source>
+        <translation>Güncellendi: %1 → %2, %3</translation>
+    </message>
+</context>
+<context>
     <name>FilterEditDialog</name>
     <message>
         <source>Action:</source>
@@ -1451,8 +1536,28 @@ XL: yerel ağ, ZZ: bilinmeyen</translation>
         <translation>Sürücünün sonucu farklı olabilir: uzak IP&apos;nin host adlarına (host() filtreleri ve Host Bölgeleri) bağlıdır. Bunları simüle etmek için Host Adı&apos;nı girin.</translation>
     </message>
     <message>
+        <source>Not checked</source>
+        <translation>Denetlenmedi</translation>
+    </message>
+    <message>
+        <source>Not checked yet</source>
+        <translation>Henüz denetlenmedi</translation>
+    </message>
+    <message>
+        <source>No publisher</source>
+        <translation>Yayımcı yok</translation>
+    </message>
+    <message>
+        <source>Changed</source>
+        <translation>Değişti</translation>
+    </message>
+    <message>
         <source>Not found</source>
         <translation>Bulunamadı</translation>
+    </message>
+    <message>
+        <source>Rejected</source>
+        <translation>Reddedildi</translation>
     </message>
     <message>
         <source>Connection</source>
@@ -1465,6 +1570,22 @@ XL: yerel ağ, ZZ: bilinmeyen</translation>
     <message>
         <source>Select File</source>
         <translation>Dosya Seç</translation>
+    </message>
+    <message>
+        <source>Publisher:</source>
+        <translation>Yayımcı:</translation>
+    </message>
+    <message>
+        <source>The publisher of the process&apos;s file. By default it&apos;s of the file&apos;s signature, as the Service checks it.</source>
+        <translation>İşlemin dosyasının yayımcısı. Varsayılan olarak, Hizmet&apos;in denetlediği gibi dosyanın imzasındakidir.</translation>
+    </message>
+    <message>
+        <source>File Changed:</source>
+        <translation>Dosya Değişti:</translation>
+    </message>
+    <message>
+        <source>Whether the process&apos;s file differs from its Program&apos;s snapshot. By default it&apos;s checked as by the Service.</source>
+        <translation>İşlemin dosyasının Programının anlık görüntüsünden farklı olup olmadığı. Varsayılan olarak Hizmet&apos;in yaptığı gibi denetlenir.</translation>
     </message>
     <message>
         <source>Direction:</source>
@@ -1555,6 +1676,10 @@ Hizmet olmadan diğer programlarınkiler gibi filtrelenir.</translation>
         <translation>Bölge:</translation>
     </message>
     <message>
+        <source>File:</source>
+        <translation>Dosya:</translation>
+    </message>
+    <message>
         <source>Program:</source>
         <translation>Program:</translation>
     </message>
@@ -1565,6 +1690,22 @@ Hizmet olmadan diğer programlarınkiler gibi filtrelenir.</translation>
     <message>
         <source>Filter Simulator</source>
         <translation>Filtre Simülatörü</translation>
+    </message>
+    <message>
+        <source>The File&apos;s</source>
+        <translation>Dosyanın</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Yok</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Hayır</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Evet</translation>
     </message>
     <message>
         <source>Inbound</source>
@@ -3093,8 +3234,38 @@ böylece trafik güvenlik duvarı başlamadan önce ve durdurulmuşken engelleni
         <translation>Otomatik Öğren Filtreleme Modundan çıkıldığında uyarı verilen programları sil</translation>
     </message>
     <message>
+        <source>Allow Windows programs by publisher</source>
+        <translation>Windows Programlarına Yayımcıya Göre İzin Ver</translation>
+    </message>
+    <message>
+        <source>Add the Program of the publisher &quot;Microsoft Windows&quot;, allowing all the files signed by it.
+The first connection of an unknown program waits for the check of its file&apos;s signature by the Service</source>
+        <translation>&quot;Microsoft Windows&quot; yayımcısının Programını ekle ve onun imzaladığı tüm dosyalara izin ver.
+Bilinmeyen bir programın ilk bağlantısı, dosyasının imzasının Hizmet tarafından denetlenmesini bekler</translation>
+    </message>
+    <message>
         <source>Don&apos;t delete the programs of the drives which are not mounted now</source>
         <translation>Şu anda bağlı olmayan sürücülerin programlarını silme</translation>
+    </message>
+    <message>
+        <source>Ask again on a file&apos;s change:</source>
+        <translation>Dosya Değiştiğinde Yeniden Sor:</translation>
+    </message>
+    <message>
+        <source>Ask again, when a Program&apos;s file differs from the saved one</source>
+        <translation>Bir Programın dosyası kaydedilenden farklı olduğunda yeniden sor</translation>
+    </message>
+    <message>
+        <source>Never</source>
+        <translation>Asla</translation>
+    </message>
+    <message>
+        <source>On the publisher&apos;s change</source>
+        <translation>Yayımcı Değiştiğinde</translation>
+    </message>
+    <message>
+        <source>On any change</source>
+        <translation>Herhangi Bir Değişiklikte</translation>
     </message>
     <message>
         <source>Write the driver&apos;s configuration changes to the System event log</source>
@@ -3335,6 +3506,10 @@ böylece trafik güvenlik duvarı başlamadan önce ve durdurulmuşken engelleni
         <translation>Joker Değiştir</translation>
     </message>
     <message>
+        <source>Publisher:</source>
+        <translation>Yayımcı:</translation>
+    </message>
+    <message>
         <source>Name:</source>
         <translation>Ad:</translation>
     </message>
@@ -3563,6 +3738,14 @@ böylece trafik güvenlik duvarı başlamadan önce ve durdurulmuşken engelleni
         <translation>&apos; Eskimiş Olanlar Silinmesin</translation>
     </message>
     <message>
+        <source>Check the file&apos;s changes</source>
+        <translation>Dosyanın Değişikliklerini Denetle</translation>
+    </message>
+    <message>
+        <source>Ask again, when the program&apos;s file differs from the saved one</source>
+        <translation>Programın dosyası kaydedilenden farklı olduğunda yeniden sor</translation>
+    </message>
+    <message>
         <source>Collect allowed connections</source>
         <translation>İzin Verilen Bağlantıları Topla</translation>
     </message>
@@ -3659,6 +3842,10 @@ böylece trafik güvenlik duvarı başlamadan önce ve durdurulmuşken engelleni
 </context>
 <context>
     <name>ProgramEditController</name>
+    <message>
+        <source>Failed to add the publisher!</source>
+        <translation>Yayımcı eklenemedi!</translation>
+    </message>
     <message>
         <source>Attention: This option is very dangerous!!!
 
@@ -4112,6 +4299,17 @@ Bunun yerine engellemek için proxy ayarlarında &quot;UDP için Proxy&quot; se�
     <message>
         <source>Change Time</source>
         <translation>Zamanı Değiştir</translation>
+    </message>
+</context>
+<context>
+    <name>PublisherField</name>
+    <message>
+        <source>None</source>
+        <translation>Yok</translation>
+    </message>
+    <message>
+        <source>The file must be signed by the publisher</source>
+        <translation>Dosya yayımcı tarafından imzalanmış olmalıdır</translation>
     </message>
 </context>
 <context>
