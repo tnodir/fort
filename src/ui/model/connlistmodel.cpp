@@ -8,6 +8,7 @@
 #include <sqlite/sqlitestmt.h>
 
 #include <appinfo/appinfocache.h>
+#include <conf/confappmanager.h>
 #include <conf/confrulemanager.h>
 #include <conf/confzonemanager.h>
 #include <fortglobal.h>
@@ -759,7 +760,7 @@ QString ConnListModel::reasonIconPath(FortConnReason reason)
 
 QString ConnListModel::reasonDetailsText(const Conn &conn)
 {
-    QStringList list = { reasonText(FortConnReason(conn.reason)) };
+    QStringList list = { reasonCauseText(conn) };
 
     if (conn.ruleId != 0) {
         const QString ruleName = confRuleManager()->ruleNameById(conn.ruleId);
@@ -809,9 +810,39 @@ QString ConnListModel::inheritedText(const Conn &conn)
     return tr("Inherited from: %1").arg(inheritAppPath);
 }
 
+QString ConnListModel::reasonCauseText(const Conn &conn)
+{
+    const auto reason = FortConnReason(conn.reason);
+    const QString text = reasonText(reason);
+
+    const QString appMismatch = appMismatchText(reason, conn.appPath);
+    if (appMismatch.isEmpty())
+        return text;
+
+    return text + '\n' + appMismatch;
+}
+
 QString ConnListModel::injectedText()
 {
     return tr("Injected Packets");
+}
+
+QString ConnListModel::appMismatchText(FortConnReason reason, const QString &appPath)
+{
+    if (reason == FORT_CONN_REASON_APP_FILE_CHANGED) {
+        return tr("Accept the file's change in the Program's window to allow it");
+    }
+
+    if (reason != FORT_CONN_REASON_APP_PUBLISHER_MISMATCH)
+        return {};
+
+    auto confAppManager = Fort::confAppManager();
+
+    const App app = confAppManager->appByPath(appPath);
+    if (app.publisherId == 0)
+        return {};
+
+    return tr("Expected publisher: %1").arg(confAppManager->publisherNameById(app.publisherId));
 }
 
 QString ConnListModel::countryText(quint16 country)

@@ -45,9 +45,12 @@ public:
     static QString reasonText(FortConnReason reason);
     static QString reasonIconPath(FortConnReason reason);
     static QString reasonDetailsText(const Conn &conn);
+    // The reason with its cause on the next line
+    static QString reasonCauseText(const Conn &conn);
     static QString terminatedText();
     static QString inheritedText(const Conn &conn);
     static QString injectedText();
+    static QString appMismatchText(FortConnReason reason, const QString &appPath);
 
     // The country's code is shown only for a country without a flag
     static QString countryText(quint16 country);
