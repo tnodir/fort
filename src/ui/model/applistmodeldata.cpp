@@ -5,6 +5,7 @@
 #include <conf/confappmanager.h>
 #include <conf/confgroupmanager.h>
 #include <conf/confproxymanager.h>
+#include <conf/confpublishermanager.h>
 #include <conf/confrulemanager.h>
 #include <conf/confspeedlimitmanager.h>
 #include <conf/confzonemanager.h>
@@ -187,6 +188,11 @@ QVariant dataDisplayFilePath(const App &app, int /*role*/)
     return app.appOriginPath;
 }
 
+QVariant dataDisplayPublisher(const App &app, int /*role*/)
+{
+    return confPublisherManager()->publisherNameById(app.publisherId);
+}
+
 QVariant dataDisplayCreationTime(const App &app, int /*role*/)
 {
     return app.creatTime;
@@ -211,6 +217,7 @@ static const dataDisplay_func dataDisplay_funcList[] = {
     &dataDisplayScheduled,
     &dataDisplayAction,
     &dataDisplayFilePath,
+    &dataDisplayPublisher,
     &dataDisplayCreationTime,
     &dataDisplayNotes,
 };
@@ -350,6 +357,7 @@ QVariant AppListModelData::dataDecorationIcon() const
         &AppListModelData::appScheduledIcon, // Scheduled
         &AppListModelData::appActionIcon, // Action
         nullptr, // File Path
+        nullptr, // Publisher
         nullptr, // Creation Time
         nullptr, // Notes
     };

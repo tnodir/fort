@@ -17,6 +17,9 @@ const char *const sqlSelectPublishers = "SELECT publisher_id, signer, name, subj
 const char *const sqlSelectPublisherBySigner =
         "SELECT publisher_id, roots FROM publisher WHERE signer = ?1;";
 
+const char *const sqlSelectPublisherNameById =
+        "SELECT name FROM publisher WHERE publisher_id = ?1;";
+
 const char *const sqlInsertPublisher = "INSERT INTO publisher(signer, name, subject, roots)"
                                        "  VALUES(?1, ?2, ?3, ?4) RETURNING publisher_id;";
 
@@ -74,6 +77,27 @@ Publisher ConfPublisherManager::publisherBySigner(const QString &signer)
     return publisher;
 }
 
+QString ConfPublisherManager::publisherNameById(quint16 publisherId)
+{
+    if (publisherId == 0)
+        return {};
+
+    const auto it = m_namesCache.constFind(publisherId);
+    if (it != m_namesCache.constEnd()) {
+        return it.value();
+    }
+
+    const QString name = DbQuery(sqliteDb())
+                                 .sql(sqlSelectPublisherNameById)
+                                 .vars({ publisherId })
+                                 .execute()
+                                 .toString();
+
+    m_namesCache.insert(publisherId, name);
+
+    return name;
+}
+
 bool ConfPublisherManager::isAnotherRoot(const Publisher &filePublisher)
 {
     const Publisher publisher = publisherBySigner(filePublisher.signer);
@@ -122,6 +146,7 @@ bool ConfPublisherManager::deletePublisher(quint16 publisherId)
 
 void ConfPublisherManager::clearCache()
 {
+    m_namesCache.clear();
     m_signersCache.clear();
 }
 
@@ -188,6 +213,7 @@ bool ConfPublisherManager::deleteUnusedPublisher(quint16 publisherId)
     m_signersCache.removeIf([&](QHash<QString, Publisher>::iterator it) {
         return it.value().publisherId == publisherId;
     });
+    m_namesCache.remove(publisherId);
 
     return DbQuery(sqliteDb()).sql(sqlDeleteUnusedPublisher).vars({ publisherId }).executeOk();
 }

@@ -332,6 +332,7 @@ QString AppListModel::sqlBase() const
            "    LEFT JOIN app_alert a ON a.app_id = t.app_id"
            "    LEFT JOIN app_file f ON f.app_id = t.app_id AND f.path = t.path"
            "      AND t.is_wildcard = 0"
+           "    LEFT JOIN publisher p ON p.publisher_id = t.publisher_id"
            "    LEFT JOIN rule r ON r.rule_id = (SELECT ar.rule_id FROM app_rule ar"
            "      WHERE ar.app_id = t.app_id ORDER BY ar.order_index LIMIT 1)";
 }
@@ -397,6 +398,7 @@ QString AppListModel::sqlOrderColumn() const
         "t.end_action%1, t.end_time%1", // Scheduled
         "t.blocked%1, t.ask%1", // Action
         pathColumn + "%1", // File Path
+        "lower(p.name)%1 NULLS LAST", // Publisher
         "t.app_id%1", // Creation Time ~ App ID
         "t.notes%1", // Notes
     };
@@ -413,6 +415,7 @@ QString AppListModel::sqlOrderColumn() const
         nameColumn, // Scheduled
         nameColumn, // Action
         nameColumn, // File Path
+        nameColumn, // Publisher
         nameColumn, // Creation Time ~ App ID
         nameColumn, // Notes
     };
@@ -493,6 +496,7 @@ QString AppListModel::columnName(const AppListColumn column)
             tr("Scheduled"),
             tr("Action"),
             tr("File Path"),
+            tr("Publisher"),
             tr("Creation Time"),
             tr("Notes"),
         };

@@ -24,6 +24,7 @@ public:
     QVector<Publisher> publishers();
     // The signer's publisher: its id and roots; none, if unknown
     Publisher publisherBySigner(const QString &signer);
+    QString publisherNameById(quint16 publisherId);
 
     // The file's publisher is known by other roots: requiring it appends its root
     bool isAnotherRoot(const Publisher &filePublisher);
@@ -49,6 +50,7 @@ private:
     bool deleteUnusedPublisher(quint16 publisherId);
 
 private:
+    QHash<quint16, QString> m_namesCache;
     QHash<QString, Publisher> m_signersCache;
 };
 

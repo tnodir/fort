@@ -42,7 +42,7 @@ using namespace Fort;
 
 namespace {
 
-inline constexpr int APPS_HEADER_VERSION = 19;
+inline constexpr int APPS_HEADER_VERSION = 20;
 
 const std::array timerMinuteValues = { -1, 1, 5, 10, 30, 60 * 1, 60 * 3, 60 * 6 };
 
@@ -631,6 +631,7 @@ void ProgramsWindow::setupTableAppsHeader()
     header->setSectionResizeMode(int(AppListColumn::Scheduled), QHeaderView::Fixed);
     header->setSectionResizeMode(int(AppListColumn::Action), QHeaderView::Interactive);
     header->setSectionResizeMode(int(AppListColumn::FilePath), QHeaderView::Interactive);
+    header->setSectionResizeMode(int(AppListColumn::Publisher), QHeaderView::Interactive);
     header->setSectionResizeMode(int(AppListColumn::CreationTime), QHeaderView::Interactive);
     header->setSectionResizeMode(int(AppListColumn::Notes), QHeaderView::Interactive);
     header->setStretchLastSection(true);
@@ -646,11 +647,13 @@ void ProgramsWindow::setupTableAppsHeader()
     header->resizeSection(int(AppListColumn::Scheduled), 30);
     header->resizeSection(int(AppListColumn::Action), 100);
     header->resizeSection(int(AppListColumn::FilePath), 270);
+    header->resizeSection(int(AppListColumn::Publisher), 150);
     header->resizeSection(int(AppListColumn::CreationTime), 130);
     header->resizeSection(int(AppListColumn::Notes), 200);
 
     // Hidden columns
     header->setSectionHidden(int(AppListColumn::Group), /*hide=*/true);
+    header->setSectionHidden(int(AppListColumn::Publisher), /*hide=*/true);
     header->setSectionHidden(int(AppListColumn::Notes), /*hide=*/true);
 
     header->setSectionsMovable(true);
