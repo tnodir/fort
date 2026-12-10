@@ -62,6 +62,7 @@ enum FortConnReason {
     FORT_CONN_REASON_PROXY, /* the proxy's relay connects to the proxy for the program */
     FORT_CONN_REASON_PROXY_BLOCKED, /* the program's connection isn't redirected to its proxy */
     FORT_CONN_REASON_PROXY_RELAY_UNKNOWN, /* the relay's connection without its program */
+    FORT_CONN_REASON_APP_PUBLISHER_MISMATCH, /* the Program's file has another publisher */
     FORT_CONN_REASON_COUNT,
 };
 
