@@ -47,6 +47,8 @@ UtilTest.exe
 UtilTest.exe --gtest_filter=ConfUtilTest.*   :: single test/suite
 ```
 
+`LogReaderTest` needs the loaded kernel driver, so its test is `DISABLED_`: run it manually by `LogReaderTest.exe --gtest_also_run_disabled_tests`.
+
 ## Translations & deployment
 
 ```bat

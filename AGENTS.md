@@ -14,7 +14,6 @@ qmake + MSVC (jom), one out-of-source build dir per target; the driver by MSBuil
 - `ui/` builds the static lib `FortFirewallUILib`, linked by `ui_bin/` (`FortFirewall.exe`) and the tests. **New .cpp/.h files must be added explicitly to `SOURCES`/`HEADERS` in `src/ui/FortFirewallUI.pro`**; the DNS forwarder's ones (`src/dns/dns/`) to `src/dns/FortFirewallDns.pro`. A new driver source file: `docs/agents/driver-internals.md`'s "Files".
 - The `win7` builds define `FORT_WIN7_COMPAT`: call a Windows 10-only API under `#if !defined(FORT_WIN7_COMPAT)`, with a fallback for Windows 7 (cf. `NativeWindowUtil::smallIconSize()`).
 - Never run two builds of the same build dir in parallel (a shell `jom` and Qt Creator's, or two shell ones).
-- `LogReaderTest` needs the loaded kernel driver: run it only manually from a console, never as part of an automated test run.
 
 Testing the real driver on a test-mode machine: read `docs/agents/vm-testing.md` first. Run a built `FortFirewall.exe` only there, not where Fort is installed and running: one instance per session is allowed, so a second one only shows the running instance's window and exits, and a `-c` command controls the installed firewall. Stop the processes you started by their PID, never by the name: the installed Fort's processes have the same one.
 

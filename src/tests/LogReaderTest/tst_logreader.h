@@ -98,7 +98,7 @@ void printLogs(LogBuffer &buf)
 
 }
 
-TEST_F(LogReaderTest, logRead)
+TEST_F(LogReaderTest, DISABLED_logRead)
 {
     Device device;
     ASSERT_TRUE(device.open(DriverCommon::deviceName()));
