@@ -7,7 +7,7 @@ QT_FORWARD_DECLARE_CLASS(QLabel)
 
 class AppInfo;
 
-// The program's company and product of its file's version resource
+// The program's publisher (the signer or the file's version info) and product
 class AppProductRow : public QWidget
 {
     Q_OBJECT
@@ -25,11 +25,16 @@ public:
 private:
     void setupUi();
 
+    void refreshPublisherToolTip();
+
 private:
     QLabel *m_iconCompany = nullptr;
     QLabel *m_labelCompanyName = nullptr;
     QLabel *m_labelNoPublisher = nullptr;
+    QLabel *m_labelSignStatus = nullptr;
     QLabel *m_labelProductName = nullptr;
+
+    QString m_signerSubject; // of a valid signature only
 };
 
 #endif // APPPRODUCTROW_H

@@ -22,26 +22,46 @@ void AppProductRow::setAppInfo(const AppInfo &appInfo)
 {
     // Not for a file not read yet
     const bool isInfoRead = appInfo.isValid();
-    const bool hasCompanyName = !appInfo.companyName.isEmpty();
+    const bool isSignValid = appInfo.isSignValid();
+
+    const QString companyName = isSignValid ? appInfo.signerName : appInfo.companyName;
+    const bool hasCompanyName = !companyName.isEmpty();
+
+    m_signerSubject = isSignValid ? appInfo.signerSubject : QString();
 
     m_iconCompany->setVisible(isInfoRead);
     m_iconCompany->setEnabled(hasCompanyName); // grayed without a company
 
     m_labelCompanyName->setVisible(hasCompanyName);
-    m_labelCompanyName->setText(appInfo.companyName);
+    m_labelCompanyName->setText(companyName);
 
     m_labelNoPublisher->setVisible(isInfoRead && !hasCompanyName);
+
+    const QString signStatusText =
+            isSignValid ? QString() : AppInfo::signStatusText(appInfo.signStatus);
+
+    m_labelSignStatus->setVisible(!signStatusText.isEmpty());
+    m_labelSignStatus->setText(signStatusText);
 
     m_labelProductName->setVisible(!appInfo.productName.isEmpty());
     m_labelProductName->setText(appInfo.productName + ' ' + appInfo.productVersion);
     m_labelProductName->setToolTip(m_labelProductName->text()); // may be clipped
+
+    refreshPublisherToolTip();
 }
 
 void AppProductRow::retranslateUi()
 {
     m_labelNoPublisher->setText(tr("No Publisher"));
 
-    const QString publisherToolTip = tr("Publisher by the file's version info");
+    refreshPublisherToolTip();
+}
+
+void AppProductRow::refreshPublisherToolTip()
+{
+    const QString publisherToolTip = m_signerSubject.isEmpty()
+            ? tr("Publisher by the file's version info")
+            : m_signerSubject;
 
     m_iconCompany->setToolTip(publisherToolTip);
     m_labelCompanyName->setToolTip(publisherToolTip);
@@ -63,12 +83,16 @@ void AppProductRow::setupUi()
     m_labelNoPublisher->setFont(fontBold);
     m_labelNoPublisher->setEnabled(false); // grayed
 
+    m_labelSignStatus = ControlUtil::createLabel();
+    m_labelSignStatus->setObjectName("labelSignStatus");
+
     m_labelProductName = ControlUtil::createLabel();
     m_labelProductName->setObjectName("labelProductName");
     m_labelProductName->setFont(GuiUtil::fontBold(QFont::Medium));
 
     auto layout = ControlUtil::createHLayoutByWidgets(
-            { m_iconCompany, m_labelCompanyName, m_labelNoPublisher, m_labelProductName },
+            { m_iconCompany, m_labelCompanyName, m_labelNoPublisher, m_labelSignStatus,
+                    m_labelProductName },
             /*margin=*/0);
     layout->setStretchFactor(m_labelProductName, 1);
 

@@ -29,7 +29,7 @@ public:
     // From the DB, or from the file when it's changed; the file's info is saved to the DB
     void loadAppInfo(const QString &appPath, AppInfo &appInfo);
 
-    bool loadInfoFromFs(const QString &appPath, AppInfo &appInfo);
+    bool loadInfoFromFs(const QString &appPath, AppInfo &appInfo, bool withSign = true);
 
     bool loadInfoFromDb(const QString &appPath, AppInfo &appInfo);
     QImage loadIconFromDb(qint64 iconId);

@@ -35,7 +35,8 @@ QString AppInfoCache::appName(const QString &appPath)
 {
     AppInfo appInfo = this->appInfo(appPath);
     if (!appInfo.isValid()) {
-        appInfoManager()->loadInfoFromFs(appPath, appInfo);
+        // The signature's check reads the whole file: it's done by the lookup
+        appInfoManager()->loadInfoFromFs(appPath, appInfo, /*withSign=*/false);
     }
     return appInfo.fileDescription;
 }

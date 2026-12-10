@@ -15,6 +15,7 @@
 #include <util/osutil.h>
 
 #include "appinfo.h"
+#include "appsignutil.h"
 
 namespace {
 
@@ -177,7 +178,7 @@ bool extractProductInfo(const QString &appPath, AppInfo &appInfo)
 
 namespace AppInfoUtil {
 
-bool getInfo(const QString &appPath, AppInfo &appInfo)
+bool getInfo(const QString &appPath, AppInfo &appInfo, bool withSign)
 {
     if (appPath.isEmpty())
         return false;
@@ -204,6 +205,10 @@ bool getInfo(const QString &appPath, AppInfo &appInfo)
     const bool ok = appInfo.fileModTime.isValid();
     if (ok) {
         extractProductInfo(path, appInfo);
+
+        if (withSign) {
+            AppSignUtil::getSignInfo(path, appInfo);
+        }
     }
 
     // File description
@@ -253,6 +258,13 @@ QDateTime fileModTime(const QString &appPath, bool &fileExists)
     fileExists = fi.exists();
 
     return fileExists ? FileUtil::fileModTime(fi) : QDateTime();
+}
+
+AppFileKey fileKey(const QString &appPath)
+{
+    const Wow64FsRedirectionDisabler wow64FsRedirDisabler;
+
+    return AppSignUtil::readFileKey(appPath);
 }
 
 bool openFolder(const QString &appPath)
