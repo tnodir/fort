@@ -89,6 +89,26 @@ void AppInfoManager::checkLookupInfoFinished(const QString &appPath)
     }
 }
 
+void AppInfoManager::loadAppInfo(const QString &appPath, AppInfo &appInfo)
+{
+    // Try to load from DB
+    bool loadedFromDb = loadInfoFromDb(appPath, appInfo);
+
+    // Was the file modified?
+    if (loadedFromDb && appInfo.checkFileChanged(appPath)) {
+        loadedFromDb = false;
+        deleteAppInfo(appPath, appInfo);
+        appInfo = AppInfo();
+    }
+
+    // Try to load from FS
+    if (!loadedFromDb && loadInfoFromFs(appPath, appInfo)) {
+        const QImage appIcon = loadIconFromFs(appPath, appInfo);
+
+        saveToDb(appPath, appInfo, appIcon);
+    }
+}
+
 bool AppInfoManager::loadInfoFromFs(const QString &appPath, AppInfo &appInfo)
 {
     if (!appInfo.fileExists)

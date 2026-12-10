@@ -15,7 +15,6 @@ public:
     void reportResult(WorkerManager *manager) override;
 
 private:
-    void loadAppInfo(AppInfoManager *manager);
     void emitFinished(AppInfoManager *manager);
 
 private:

@@ -26,6 +26,9 @@ public:
 
     void setUp() override;
 
+    // From the DB, or from the file when it's changed; the file's info is saved to the DB
+    void loadAppInfo(const QString &appPath, AppInfo &appInfo);
+
     bool loadInfoFromFs(const QString &appPath, AppInfo &appInfo);
     QImage loadIconFromFs(const QString &appPath, const AppInfo &appInfo);
 
