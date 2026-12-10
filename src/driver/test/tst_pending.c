@@ -175,12 +175,15 @@ static void test_pending_merge(void)
     test_pending_decided_flow_check(pending, 2, 30, FORT_CONN_REASON_ASK_BLOCKED);
     test_pending_decided_flow_check(pending, 3, 40, FORT_CONN_REASON_UNKNOWN);
 
-    assert(fort_pending_flow_take_reason(pending, 20) == FORT_CONN_REASON_ASK_ALLOWED);
-    assert(fort_pending_flow_take_reason(pending, 20) == FORT_CONN_REASON_UNKNOWN);
+    assert(fort_pending_flow_reason(pending, 20, /*take=*/FALSE) == FORT_CONN_REASON_ASK_ALLOWED);
+    assert(pending->decided_flow_count == 4);
+
+    assert(fort_pending_flow_reason(pending, 20, /*take=*/TRUE) == FORT_CONN_REASON_ASK_ALLOWED);
+    assert(fort_pending_flow_reason(pending, 20, /*take=*/TRUE) == FORT_CONN_REASON_UNKNOWN);
     assert(pending->decided_flow_count == 3);
 
     /* The connection's sending process is found till the expiration */
-    assert(fort_pending_flow_take_reason(pending, 40) == FORT_CONN_REASON_UNKNOWN);
+    assert(fort_pending_flow_reason(pending, 40, /*take=*/TRUE) == FORT_CONN_REASON_UNKNOWN);
     assert(test_pending_sender_proc_id(pending, 40) == 77);
     assert(test_pending_sender_proc_id(pending, 10) == 0);
     assert(pending->decided_flow_count == 3);
@@ -208,7 +211,7 @@ static void test_pending_expire(void)
     assert(pending->decided_flow_count == 1);
 
     um_set_interrupt_time((5 + FORT_PENDING_DECIDED_FLOW_SECONDS) * TEST_PENDING_SECOND);
-    assert(fort_pending_flow_take_reason(pending, 10) == FORT_CONN_REASON_UNKNOWN);
+    assert(fort_pending_flow_reason(pending, 10, /*take=*/TRUE) == FORT_CONN_REASON_UNKNOWN);
     assert(pending->decided_flow_count == 1);
 
     const UINT64 blocked_ids[] = { 20 };
@@ -243,7 +246,7 @@ static void test_pending_pended_meanwhile(void)
     assert(pending->packet_count == 1);
     assert(pending->packets_head->flow_id == 99);
 
-    assert(fort_pending_flow_take_reason(pending, 10) == FORT_CONN_REASON_ASK_ALLOWED);
+    assert(fort_pending_flow_reason(pending, 10, /*take=*/TRUE) == FORT_CONN_REASON_ASK_ALLOWED);
 
     test_pending_close(pending);
 

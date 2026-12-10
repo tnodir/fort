@@ -12,6 +12,7 @@
 #include <log/logentryconn.h>
 #include <log/logentryflowclosed.h>
 #include <log/logentryflowtraf.h>
+#include <log/logentrypendingdecided.h>
 #include <log/logentryprocexit.h>
 #include <log/logentryprocnew.h>
 #include <log/logentryprocsign.h>
@@ -407,6 +408,44 @@ TEST_F(LogBufferTest, flowClosedWriteRead)
         ASSERT_EQ(flowClosedEntry.flowId(), 0x89ABCDEF01234567ull + i);
         ASSERT_EQ(flowClosedEntry.inBytes(), 0x12345678u + i);
         ASSERT_EQ(flowClosedEntry.outBytes(), 0x87654321u + i);
+    }
+
+    ASSERT_EQ(buf.offset(), buf.top());
+}
+
+TEST_F(LogBufferTest, pendingDecidedWriteRead)
+{
+    const QString path("C:\\test\\");
+
+    const int connSize = int(DriverCommon::logConnHeaderSize() + path.size() * sizeof(wchar_t));
+    const int pendingDecidedSize = DriverCommon::logPendingDecidedSize();
+
+    const int testCount = 3;
+
+    LogBuffer buf((connSize + pendingDecidedSize) * testCount);
+
+    LogEntryConn connEntry;
+    connEntry.setKernelPath(path);
+
+    // Write: the pending connection, then its decision
+    for (int i = 0; i < testCount; ++i) {
+        connEntry.setPid(i + 1);
+        buf.writeEntryConn(&connEntry);
+
+        const LogEntryPendingDecided pendingDecidedEntry(0x89ABCDEF01234567ull + i);
+        buf.writeEntryPendingDecided(&pendingDecidedEntry);
+    }
+
+    // Read
+    for (int i = 0; i < testCount; ++i) {
+        ASSERT_EQ(buf.peekEntryType(), FORT_LOG_TYPE_CONN);
+        buf.readEntryConn(&connEntry);
+        ASSERT_EQ(connEntry.pid(), i + 1);
+
+        ASSERT_EQ(buf.peekEntryType(), FORT_LOG_TYPE_PENDING_DECIDED);
+        LogEntryPendingDecided pendingDecidedEntry;
+        buf.readEntryPendingDecided(&pendingDecidedEntry);
+        ASSERT_EQ(pendingDecidedEntry.flowId(), 0x89ABCDEF01234567ull + i);
     }
 
     ASSERT_EQ(buf.offset(), buf.top());

@@ -440,6 +440,11 @@ quint32 logFlowClosedSize()
     return FORT_LOG_FLOW_CLOSED_SIZE;
 }
 
+quint32 logPendingDecidedSize()
+{
+    return FORT_LOG_PENDING_DECIDED_SIZE;
+}
+
 quint8 logType(const char *input)
 {
     return fort_log_type(input);
@@ -578,6 +583,18 @@ FORT_FLOW_STAT logFlowClosedRead(const char *input)
     FORT_FLOW_STAT flowStat;
     fort_log_flow_closed_read(input, &flowStat);
     return flowStat;
+}
+
+void logPendingDecidedWrite(char *output, quint64 flowId)
+{
+    fort_log_pending_decided_write(output, flowId);
+}
+
+quint64 logPendingDecidedRead(const char *input)
+{
+    UINT64 flowId;
+    fort_log_pending_decided_read(input, &flowId);
+    return flowId;
 }
 
 bool confIp4InRange(const void *drvConf, quint32 ip, bool included, int addrGroupIndex)

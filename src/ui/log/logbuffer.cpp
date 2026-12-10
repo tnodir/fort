@@ -6,6 +6,7 @@
 #include "logentryconn.h"
 #include "logentryflowclosed.h"
 #include "logentryflowtraf.h"
+#include "logentrypendingdecided.h"
 #include "logentryprocnew.h"
 #include "logentryprocsign.h"
 #include "logentryprocstart.h"
@@ -478,4 +479,18 @@ void LogBuffer::readEntryFlowClosed(LogEntryFlowClosed *logEntry)
     logEntry->setFlowId(flowStat.flow_id);
     logEntry->setInBytes(flowStat.traf.in_bytes);
     logEntry->setOutBytes(flowStat.traf.out_bytes);
+}
+
+void LogBuffer::writeEntryPendingDecided(const LogEntryPendingDecided *logEntry)
+{
+    char *output = appendEntry(DriverCommon::logPendingDecidedSize());
+
+    DriverCommon::logPendingDecidedWrite(output, logEntry->flowId());
+}
+
+void LogBuffer::readEntryPendingDecided(LogEntryPendingDecided *logEntry)
+{
+    const char *input = takeEntry(DriverCommon::logPendingDecidedSize());
+
+    logEntry->setFlowId(DriverCommon::logPendingDecidedRead(input));
 }

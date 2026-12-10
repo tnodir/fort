@@ -212,3 +212,36 @@ FORT_API void fort_pstree_proc_file_unrequest(PFORT_PSTREE ps_tree, DWORD proces
 {
     fort_pstree_proc_file_call(ps_tree, processId, &fort_pstree_proc_file_unrequest_func, NULL);
 }
+
+static BOOL fort_pstree_proc_file_set_locked(PFORT_PSTREE ps_tree, PCFORT_PROC_PUBLISHER proc_pub)
+{
+    PFORT_PSNODE proc = fort_pstree_find_proc(ps_tree, proc_pub->process_id);
+
+    /* The process ID is reused by another process */
+    if (proc == NULL || proc->create_time != proc_pub->create_time)
+        return FALSE;
+
+    proc->app_file = proc_pub->app_file;
+    proc->file_state = FORT_PSNODE_FILE_CHECKED;
+
+    return TRUE;
+}
+
+FORT_API UINT32 fort_pstree_procs_file_set(
+        PFORT_PSTREE ps_tree, PFORT_PROC_PUBLISHER procs, UINT32 count)
+{
+    UINT32 set_count = 0;
+
+    KLOCK_QUEUE_HANDLE lock_queue;
+    KeAcquireInStackQueuedSpinLock(&ps_tree->lock, &lock_queue);
+
+    for (UINT32 i = 0; i < count; ++i) {
+        if (fort_pstree_proc_file_set_locked(ps_tree, &procs[i])) {
+            procs[set_count++] = procs[i];
+        }
+    }
+
+    KeReleaseInStackQueuedSpinLock(&lock_queue);
+
+    return set_count;
+}

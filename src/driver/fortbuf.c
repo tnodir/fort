@@ -478,6 +478,22 @@ FORT_API NTSTATUS fort_buffer_flow_closed_write(
     return fort_buffer_entry_write(buf, irp_info, &entry);
 }
 
+static void fort_buffer_pending_decided_entry_write(char *p, const void *arg)
+{
+    fort_log_pending_decided_write(p, *(const UINT64 *) arg);
+}
+
+FORT_API NTSTATUS fort_buffer_pending_decided_write(PFORT_BUFFER buf, UINT64 flow_id)
+{
+    const FORT_BUFFER_ENTRY entry = {
+        .len = FORT_LOG_PENDING_DECIDED_SIZE,
+        .write_func = &fort_buffer_pending_decided_entry_write,
+        .arg = &flow_id,
+    };
+
+    return fort_buffer_entry_write(buf, /*irp_info=*/NULL, &entry);
+}
+
 typedef struct fort_buffer_conn_kept_arg
 {
     UCHAR reason;

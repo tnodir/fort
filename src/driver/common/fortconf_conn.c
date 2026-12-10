@@ -373,9 +373,6 @@ FORT_API BOOL fort_conf_conn_app_allowed(
     if (fort_conf_conn_fort_service_allowed(filter, conn))
         return TRUE;
 
-    if (conn->file_unknown)
-        return FALSE;
-
     const BOOL app_found = fort_conf_conn_app_found(filter, app_data);
 
     if (app_found || !fort_conf_conn_unknown_app_filtered(conn, filter->conf_flags, app_data)) {
@@ -386,6 +383,13 @@ FORT_API BOOL fort_conf_conn_app_allowed(
 
     conn->ask_to_connect = (UINT16) asked;
     conn->app_asked = (UINT16) (asked && fort_conf_conn_asked_by_app(conn));
+
+    /* The asked one is pended at once, else it waits for the process's file check: the file may
+     * change its Program */
+    if (conn->file_unknown) {
+        conn->act.blocked = TRUE;
+        return FALSE;
+    }
 
     return !conn->act.blocked;
 }

@@ -14,7 +14,7 @@ typedef struct fort_pending_packet
     UCHAR inbound : 1;
     UCHAR app_asked : 1; /* asked by the App's data, else by a Rule: decided by the user only */
     UCHAR unlogged : 1; /* not shown to the user: blocked by the worker */
-    UCHAR publisher_pended : 1; /* pended till the process's file is checked */
+    UCHAR publisher_pended : 1; /* pended silently till the process's file is checked */
 
     /* The inbound connection's CONN kept after the packet: it's blocked without its
      * reauthorization */
@@ -51,7 +51,8 @@ typedef struct fort_pending_decided_flow
     UINT64 flow_id; /* must be first: the binary search by it */
 
     /* The decision for its first reauthorization: FORT_CONN_REASON_ASK_ALLOWED (allowed once by
-     * the user), FORT_CONN_REASON_ASK_BLOCKED or FORT_CONN_REASON_ASK_TIMEOUT, else 0 */
+     * the user), FORT_CONN_REASON_ASK_BLOCKED, FORT_CONN_REASON_ASK_TIMEOUT or
+     * FORT_CONN_REASON_PUBLISHER_PENDING (its process's file is checked), else 0 */
     UCHAR reason;
 
     FORT_FLOW_ORIGIN origin; /* for the connection's reauthorizations till the expiration */
@@ -122,9 +123,9 @@ FORT_API NTSTATUS fort_pending_allow_flows(
 FORT_API NTSTATUS fort_pending_timeout_flows(
         PFORT_PENDING pending, const UINT64 *flow_ids, UINT16 count);
 
-/* The decided connection's first reauthorization takes its reason, else 0: then the allowed one's
- * associated flow keeps it */
-FORT_API UCHAR fort_pending_flow_take_reason(PFORT_PENDING pending, UINT64 flow_id);
+/* The decided connection's reason, else 0. Its first reauthorization takes it: then the allowed
+ * one's associated flow keeps it */
+FORT_API UCHAR fort_pending_flow_reason(PFORT_PENDING pending, UINT64 flow_id, BOOL take);
 
 /* The reauthorized connection's kept origin: its flow has no context yet; FALSE when it has none */
 FORT_API BOOL fort_pending_flow_origin(
@@ -133,6 +134,11 @@ FORT_API BOOL fort_pending_flow_origin(
 FORT_API BOOL fort_pending_conn_pended(PFORT_PENDING pending, PCFORT_CONF_META_CONN conn);
 
 FORT_API void fort_pending_reauth(PFORT_PENDING pending);
+
+/* Reauthorizes the connections pended till the processes' files are checked and the asked ones
+ * decided by them */
+FORT_API NTSTATUS fort_pending_complete_procs_file(
+        PFORT_PENDING pending, PCFORT_PROC_PUBLISHER procs, UINT32 count);
 
 FORT_API BOOL fort_pending_conn_unlogged(PFORT_PENDING pending, PCFORT_CONF_META_CONN conn);
 

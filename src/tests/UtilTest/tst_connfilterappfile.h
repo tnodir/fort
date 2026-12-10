@@ -79,21 +79,40 @@ TEST_F(ConnFilterAppFileTest, appFileUnknown)
     m_apps << signedApp;
     writeConf();
 
-    const auto checkConn = [&](bool fileUnknown) {
-        FORT_CONF_META_CONN conn = connFilterConn("8.8.8.8");
+    confFlags()->log_app = true;
+
+    FORT_CONF_META_CONN conn;
+
+    const auto checkConn = [&](const QString &appPath, bool fileUnknown) {
+        conn = connFilterConn("8.8.8.8");
         conn.file_unknown = fileUnknown;
 
         return DriverCommon::confConnFilter(
-                connFilterConf(), &conn, confAppFind(signedApp.appPath, { .publisher_id = 1 }));
+                connFilterConf(), &conn, confAppFind(appPath, { .publisher_id = 1 }));
     };
+
+    const QString unknownAppPath = "C:\\App\\unknown.exe";
 
     for (const auto mode : { FirewallConf::ModeAskToConnect, FirewallConf::ModeAllowAll }) {
         setFilterMode(mode);
 
         // Blocked till the process's file is checked
-        ASSERT_EQ(checkConn(/*fileUnknown=*/true), DriverCommon::ConnFilterBlocked);
+        ASSERT_EQ(checkConn(signedApp.appPath, /*fileUnknown=*/true),
+                DriverCommon::ConnFilterBlocked);
 
         // The Program by the process's checked file
-        ASSERT_EQ(checkConn(/*fileUnknown=*/false), DriverCommon::ConnFilterAllowed);
+        ASSERT_EQ(checkConn(signedApp.appPath, /*fileUnknown=*/false),
+                DriverCommon::ConnFilterAllowed);
     }
+
+    // The unknown App is blocked till the process's file is checked
+    ASSERT_EQ(checkConn(unknownAppPath, /*fileUnknown=*/true), DriverCommon::ConnFilterBlocked);
+    ASSERT_FALSE(conn.ask_to_connect);
+
+    // The unknown App is asked at once, while the process's file is checked
+    setFilterMode(FirewallConf::ModeAskToConnect);
+
+    ASSERT_EQ(checkConn(unknownAppPath, /*fileUnknown=*/true), DriverCommon::ConnFilterAsk);
+    ASSERT_TRUE(conn.act.blocked);
+    ASSERT_TRUE(conn.app_asked);
 }

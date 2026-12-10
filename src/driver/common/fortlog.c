@@ -403,3 +403,17 @@ FORT_API void fort_log_flow_closed_read(const char *p, PFORT_FLOW_STAT flow_stat
 {
     fort_log_flow_stat_read(p + sizeof(UINT32), flow_stat);
 }
+
+FORT_API void fort_log_pending_decided_write(char *p, UINT64 flow_id)
+{
+    UINT32 *up = (UINT32 *) p;
+
+    *up++ = fort_log_flag_type(FORT_LOG_TYPE_PENDING_DECIDED);
+
+    fort_log_u64_write(up, flow_id);
+}
+
+FORT_API void fort_log_pending_decided_read(const char *p, UINT64 *flow_id)
+{
+    fort_log_u64_read((const UINT32 *) p + 1, flow_id);
+}

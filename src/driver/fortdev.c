@@ -14,6 +14,7 @@
 #include "fortcnf_zone.h"
 #include "fortcout.h"
 #include "fortdbg.h"
+#include "fortps_file.h"
 #include "fortscb.h"
 #include "forttrace.h"
 #include "fortutl.h"
@@ -516,6 +517,21 @@ static NTSTATUS fort_device_control_allowproc(PFORT_DEVICE_CONTROL_ARG dca)
     return fort_pending_complete_proc(&fort_device()->pending, proc_allow->process_id);
 }
 
+static NTSTATUS fort_device_control_setprocpublisher(PFORT_DEVICE_CONTROL_ARG dca)
+{
+    PFORT_PROC_PUBLISHER procs = dca->buffer;
+    const ULONG len = dca->in_len;
+
+    if (len == 0 || len % sizeof(FORT_PROC_PUBLISHER) != 0)
+        return STATUS_UNSUCCESSFUL;
+
+    /* The connections pended later find their processes' files checked */
+    const UINT32 count = fort_pstree_procs_file_set(
+            &fort_device()->ps_tree, procs, /*count=*/len / sizeof(FORT_PROC_PUBLISHER));
+
+    return fort_pending_complete_procs_file(&fort_device()->pending, procs, count);
+}
+
 static_assert(FORT_CTL_INDEX_FROM_CODE(FORT_IOCTL_SETRULEFLAG) == FORT_IOCTL_INDEX_SETRULEFLAG,
         "Invalid FORT_CTL_INDEX_FROM_CODE()");
 
@@ -560,6 +576,7 @@ static const FORT_DEVICE_CONTROL_PROCESS fortDeviceControlProcess_list[] = {
     [FORT_IOCTL_INDEX_ALLOWPROC] = { sizeof(FORT_PROC_ALLOW), &fort_device_control_allowproc },
     [FORT_IOCTL_INDEX_ADDHOSTIPS] = { 0, &fort_device_control_addhostips },
     [FORT_IOCTL_INDEX_SETCOUNTRIES] = { 0, &fort_device_control_setcountries },
+    [FORT_IOCTL_INDEX_SETPROCPUBLISHER] = { 0, &fort_device_control_setprocpublisher },
 };
 
 static_assert(FORT_ARRAY_SIZE(fortDeviceControlProcess_list) == FORT_IOCTL_INDEX_COUNT,

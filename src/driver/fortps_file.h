@@ -27,6 +27,11 @@ FORT_API BOOL fort_pstree_proc_file_request(
 /* The process's PROC_SIGN isn't logged */
 FORT_API void fort_pstree_proc_file_unrequest(PFORT_PSTREE ps_tree, DWORD processId);
 
+/* The processes' files are checked by the service: returns the count of the found processes, moved
+ * to the array's start */
+FORT_API UINT32 fort_pstree_procs_file_set(
+        PFORT_PSTREE ps_tree, PFORT_PROC_PUBLISHER procs, UINT32 count);
+
 #ifdef __cplusplus
 } // extern "C"
 #endif

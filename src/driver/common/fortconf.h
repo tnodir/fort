@@ -733,6 +733,17 @@ typedef struct fort_proc_allow
 
 typedef const FORT_PROC_ALLOW *PCFORT_PROC_ALLOW;
 
+typedef struct fort_proc_publisher
+{
+    FORT_APP_FILE app_file; /* the process's file, as checked by the service */
+
+    UINT32 process_id;
+
+    INT64 create_time; /* the process's one from its PROC_SIGN */
+} FORT_PROC_PUBLISHER, *PFORT_PROC_PUBLISHER;
+
+typedef const FORT_PROC_PUBLISHER *PCFORT_PROC_PUBLISHER;
+
 typedef struct fort_conf_zones_conn_filtered_result
 {
     UCHAR filtered : 1;

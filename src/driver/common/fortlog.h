@@ -130,6 +130,9 @@ typedef const FORT_LOG_PROC_NEW_HEADER *PCFORT_LOG_PROC_NEW_HEADER;
 
 #define FORT_LOG_FLOW_CLOSED_SIZE (sizeof(UINT32) + FORT_LOG_FLOW_STAT_SIZE)
 
+/* The asked connection decided by the driver itself: no longer pending */
+#define FORT_LOG_PENDING_DECIDED_SIZE (sizeof(UINT32) + sizeof(UINT64))
+
 #if defined(__cplusplus)
 extern "C" {
 #endif
@@ -200,6 +203,10 @@ FORT_API void fort_log_flow_stat_read(const char *p, PFORT_FLOW_STAT flow_stat);
 FORT_API void fort_log_flow_closed_write(char *p, PCFORT_FLOW_STAT flow_stat);
 
 FORT_API void fort_log_flow_closed_read(const char *p, PFORT_FLOW_STAT flow_stat);
+
+FORT_API void fort_log_pending_decided_write(char *p, UINT64 flow_id);
+
+FORT_API void fort_log_pending_decided_read(const char *p, UINT64 *flow_id);
 
 #ifdef __cplusplus
 } // extern "C"
