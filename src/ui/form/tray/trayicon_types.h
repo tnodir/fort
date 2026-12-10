@@ -1,6 +1,8 @@
 #ifndef TRAYICON_TYPES_H
 #define TRAYICON_TYPES_H
 
+#include <QString>
+
 namespace tray {
 
 enum ClickType : qint8 {
@@ -38,6 +40,15 @@ enum MessageType : qint8 {
     MessageZones,
     MessageAlert,
 };
+
+QString clickNameByType(ClickType clickType);
+
+QString actionNameByType(ActionType actionType);
+ActionType actionTypeByName(const QString &name);
+
+ActionType defaultActionTypeByClick(ClickType clickType);
+
+ClickType clickTypeByMouse(Qt::MouseButton button, Qt::KeyboardModifiers modifiers);
 
 }
 
