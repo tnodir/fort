@@ -469,6 +469,8 @@ typedef struct fort_app_flags
     UINT32 is_new : 1; /* can not replace an existing app data? */
     UINT32 found : 1; /* is app data not empty? */
     UINT32 publisher_mismatch : 1; /* is the found path's Program of another publisher? */
+    UINT32 file_changed : 1; /* does the found path's file differ from its Program's snapshot? */
+    UINT32 file_unverified : 1; /* can't the found path's Program's file be verified? */
     UINT32 alerted : 1;
 
     UINT32 has_wildcard_app : 1; /* is the path listed by a wildcard app? */
@@ -476,7 +478,7 @@ typedef struct fort_app_flags
 
     UINT32 check_file : 1; /* is the file compared with its snapshot (a mask's first one taken)? */
 
-    UINT32 reserved : 10; /* not used */
+    UINT32 reserved : 8; /* not used */
 } FORT_APP_FLAGS, *PFORT_APP_FLAGS;
 
 typedef struct fort_app_data
@@ -537,6 +539,10 @@ typedef struct fort_conf_app_find_result
 /* The process's file, as checked by the service */
 typedef struct fort_app_file
 {
+    UCHAR changed : 1; /* does the file differ from its Program's snapshot? */
+    UCHAR unverified : 1; /* can't the file be identified: open for writing, another file at the
+                           * path or its check timed out */
+
     UINT16 publisher_id; /* the file's publisher, 0 - none */
 } FORT_APP_FILE, *PFORT_APP_FILE;
 
@@ -782,6 +788,7 @@ typedef struct fort_conf
        stays set after the App's removal until the next whole conf's write */
     UCHAR proxy_apps : 1;
     UCHAR bind_apps : 1; /* an App has a Bind: likewise */
+    UCHAR file_checks : 1; /* are the processes' files checked by publisher or snapshot? */
 
     UINT16 wild_apps_n;
     UINT16 prefix_apps_n;

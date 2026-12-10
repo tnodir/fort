@@ -295,6 +295,12 @@ static BOOL fort_conf_app_publisher_mask_equal(
 FORT_API BOOL fort_conf_app_file_mismatch(
         const FORT_APP_DATA app_data, const FORT_APP_FILE file, PFORT_APP_FLAGS mismatch)
 {
+    /* The unverified file's publisher and change are unknown */
+    if (file.unverified) {
+        mismatch->file_unverified = (UINT32) fort_conf_app_file_checked(app_data);
+        return mismatch->file_unverified;
+    }
+
     const UINT16 app_publisher_id = app_data.publisher_id;
 
     if (app_publisher_id != 0 && app_publisher_id != file.publisher_id) {
@@ -302,10 +308,11 @@ FORT_API BOOL fort_conf_app_file_mismatch(
         return TRUE;
     }
 
-    return FALSE;
+    mismatch->file_changed = (UINT32) (file.changed && app_data.flags.check_file);
+    return mismatch->file_changed;
 }
 
-/* The found path's Program of another publisher doesn't match */
+/* The found path's Program of another publisher, with a changed or unverified file doesn't match */
 inline static FORT_CONF_APP_FIND_RESULT fort_conf_app_file_check(
         PCFORT_CONF conf, const FORT_CONF_APP_FIND_RESULT app, const FORT_APP_FILE file)
 {
@@ -317,7 +324,7 @@ inline static FORT_CONF_APP_FIND_RESULT fort_conf_app_file_check(
     return mismatch;
 }
 
-/* The file under the publishers' masks is of another publisher */
+/* The file under the publishers' masks is of another publisher or unverified */
 inline static FORT_CONF_APP_FIND_RESULT fort_conf_app_publisher_mask_check(
         PCFORT_CONF conf, PCFORT_APP_PATH path, const FORT_APP_FILE file)
 {
@@ -342,8 +349,9 @@ inline static FORT_CONF_APP_FIND_RESULT fort_conf_app_publisher_file_find(
         .app_equal_func = fort_conf_app_publisher_file_equal,
     };
 
-    PCFORT_APP_ENTRY app_entry =
-            (file.publisher_id != 0) ? fort_conf_app_publisher_find(conf, &opt) : NULL;
+    PCFORT_APP_ENTRY app_entry = (file.publisher_id != 0 && !file.unverified)
+            ? fort_conf_app_publisher_find(conf, &opt)
+            : NULL;
 
     if (app_entry == NULL) {
         return fort_conf_app_publisher_mask_check(conf, path, file);

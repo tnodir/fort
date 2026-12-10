@@ -111,6 +111,21 @@ bool App::isProcWild() const
     return applyParent || applyChild || killChild || killProcess;
 }
 
+bool App::hasFileChecks(IniOptions::FileChangeAskMode askMode) const
+{
+    return publisherId != 0 || hasSnapshotCheck(askMode);
+}
+
+// A mask's file without a snapshot is checked too: its first one is taken (TOFU).
+// A mask's publisher vouches for its files.
+bool App::hasSnapshotCheck(IniOptions::FileChangeAskMode askMode) const
+{
+    if (askMode == IniOptions::FileChangeAskNever || !checkFileChanges)
+        return false;
+
+    return isWildcard ? (publisherId == 0) : !fileSnapshot.isEmpty();
+}
+
 bool App::hasGroup() const
 {
     return groups != 0;

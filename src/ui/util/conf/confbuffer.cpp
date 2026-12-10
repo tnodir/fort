@@ -165,6 +165,7 @@ bool ConfBuffer::writeConf(const FirewallConf &conf, const ConfAppsWalker *confA
 
     setDefaultProxy(conf.defaultProxy());
     setProxies(state.proxies);
+    setFileChangeAskMode(state.fileChangeAskMode);
 
     m_hostRefs->beginSource(HostRefs::SourceConf);
 
@@ -438,6 +439,10 @@ bool ConfBuffer::parseExeApps(
             opt.bindApps = true;
         }
 
+        if (app.hasFileChecks(m_fileChangeAskMode)) {
+            opt.fileChecks = true;
+        }
+
         if (app.isWildcard) {
             return parseAppsText(envManager, app, opt);
         } else {
@@ -563,6 +568,7 @@ bool ConfBuffer::makeAppEntry(
                 .found = true,
                 .alerted = app.alerted,
                 .has_wildcard_app = app.isWildcard,
+                .check_file = app.hasSnapshotCheck(m_fileChangeAskMode),
         },
         .zones = app.zones,
         .speed_limits = app.activeSpeedLimits(),

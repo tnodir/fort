@@ -40,6 +40,7 @@ public:
     bool procWild = false;
     bool proxyApps = false;
     bool bindApps = false;
+    bool fileChecks = false;
 
     quint32 wildAppsSize = 0;
     quint32 prefixAppsSize = 0;

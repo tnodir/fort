@@ -8,6 +8,7 @@
 #include <common/common_types.h>
 
 #include <conf/defaultproxy.h>
+#include <conf/inioptions.h>
 #include <conf/rule.h>
 #include <util/conf/connapp.h>
 
@@ -77,6 +78,8 @@ public:
     static QStringList actionIconPaths();
 
     bool isProcWild() const;
+    bool hasFileChecks(IniOptions::FileChangeAskMode askMode) const;
+    bool hasSnapshotCheck(IniOptions::FileChangeAskMode askMode) const;
     bool hasGroup() const;
     bool hasZone() const;
     bool hasFilters() const;

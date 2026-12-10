@@ -693,6 +693,8 @@ QString ConnListModel::reasonText(FortConnReason reason)
         QT_TR_NOOP("Query to the DNS Forwarder"),
         QT_TR_NOOP("Block LAN"),
         QT_TR_NOOP("Program's publisher mismatch"),
+        QT_TR_NOOP("Program's file changed"),
+        QT_TR_NOOP("Program's file unverified"),
     };
     static_assert(
             std::size(reasonTexts) == FORT_CONN_REASON_COUNT - FORT_CONN_REASON_IP_BLOCK_INET);
@@ -739,6 +741,8 @@ QString ConnListModel::reasonIconPath(FortConnReason reason)
         ":/icons/server_components.png",
         ":/icons/hostname_block.png",
         ":/icons/error.png",
+        ":/icons/pencil.png",
+        ":/icons/help.png",
     };
     static_assert(
             std::size(reasonIcons) == FORT_CONN_REASON_COUNT - FORT_CONN_REASON_IP_BLOCK_INET);

@@ -683,6 +683,7 @@ ConfDriverState ConfManager::driverConfState() const
 
     return {
         .isService = settings()->isService(),
+        .fileChangeAskMode = IniOptions::FileChangeAskMode(ini().fileChangeAskMode()),
         .proxies = proxies,
         .binds = confBindManager()->driverBinds(),
         .activePeriodsMask = confTimePeriodManager()->activePeriodsMask(),
