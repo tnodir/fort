@@ -17,6 +17,7 @@ public:
     inline static QVariant nullable(quint32 v) { return nullable(v, v == 0); }
     inline static QVariant nullable(qint64 v) { return nullable(v, v == 0); }
     static QVariant nullable(const QString &v);
+    static QVariant nullable(const QByteArray &v);
     static QVariant nullable(const QDateTime &v);
 };
 

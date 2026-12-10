@@ -31,15 +31,20 @@
     "    t.accept_zones,"                                                                          \
     "    t.reject_zones,"                                                                          \
     "    t.filters_text,"                                                                          \
+    "    t.publisher_id,"                                                                          \
+    "    t.check_file_changes,"                                                                    \
+    "    " APP_FILE_FIELDS ","                                                                     \
     "    (SELECT group_concat(r.rule_id ORDER BY r.order_index)"                                   \
     "      FROM app_rule r WHERE r.app_id = t.app_id) AS rule_ids,"                                \
     "    t.end_action,"                                                                            \
     "    t.end_time,"                                                                              \
     "    (alert.app_id IS NOT NULL) as alerted"
 
+// The snapshot of the exact path's file
 #define SELECT_APP_TABLES                                                                          \
     "  FROM app t"                                                                                 \
-    "    LEFT JOIN app_alert alert ON alert.app_id = t.app_id"
+    "    LEFT JOIN app_alert alert ON alert.app_id = t.app_id"                                     \
+    "    LEFT JOIN app_file f ON f.app_id = t.app_id AND f.path = t.path AND t.is_wildcard = 0"
 
 const char *const ConfAppSql::sqlSelectAppById =
         "SELECT" SELECT_APP_FIELDS SELECT_APP_TABLES "  WHERE t.app_id = ?1;";
@@ -63,6 +68,9 @@ const char *const ConfAppSql::sqlSelectEndedApps =
 
 const char *const ConfAppSql::sqlSelectAppIdByPath = "SELECT app_id FROM app WHERE path = ?1;";
 
+const char *const ConfAppSql::sqlSelectAppFilePaths =
+        "SELECT path FROM app_file WHERE app_id = ?1;";
+
 const char *const ConfAppSql::sqlUpsertApp =
         "INSERT INTO app(origin_path, path,"
         "    icon_path, name, notes, is_wildcard,"
@@ -71,11 +79,11 @@ const char *const ConfAppSql::sqlUpsertApp =
         "    log_allowed_conn, log_blocked_conn, blocked, ask,"
         "    kill_process, groups_mask, in_limit_enabled,"
         "    out_limit_enabled, in_limit_id, out_limit_id, proxy_id,"
-        "    accept_zones, reject_zones, filters_text,"
-        "    end_action, end_time, creat_time)"
+        "    accept_zones, reject_zones, filters_text, publisher_id,"
+        "    check_file_changes, end_action, end_time, creat_time)"
         "  VALUES(?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13,"
         "    ?14, ?15, ?16, ?17, ?18, ?19, ?20, ?21, ?22, ?23, ?24, ?25,"
-        "    ?26, ?27, ?28, ?29, ?30, ?31, ?32, ?33)"
+        "    ?26, ?27, ?28, ?29, ?30, ?31, ?32, ?33, ?34, ?35)"
         "  ON CONFLICT(path) DO UPDATE"
         "  SET origin_path = ?2, icon_path = ?4,"
         "    name = ?5, notes = ?6, is_wildcard = ?7,"
@@ -88,8 +96,8 @@ const char *const ConfAppSql::sqlUpsertApp =
         "    in_limit_enabled = ?23, out_limit_enabled = ?24,"
         "    in_limit_id = ?25, out_limit_id = ?26, proxy_id = ?27,"
         "    accept_zones = ?28, reject_zones = ?29,"
-        "    filters_text = ?30,"
-        "    end_action = ?31, end_time = ?32"
+        "    filters_text = ?30, publisher_id = ?31,"
+        "    check_file_changes = ?32, end_action = ?33, end_time = ?34"
         "  RETURNING app_id;";
 
 const char *const ConfAppSql::sqlUpdateApp =
@@ -105,12 +113,27 @@ const char *const ConfAppSql::sqlUpdateApp =
         "    in_limit_enabled = ?23, out_limit_enabled = ?24,"
         "    in_limit_id = ?25, out_limit_id = ?26, proxy_id = ?27,"
         "    accept_zones = ?28, reject_zones = ?29,"
-        "    filters_text = ?30,"
-        "    end_action = ?31, end_time = ?32"
+        "    filters_text = ?30, publisher_id = ?31,"
+        "    check_file_changes = ?32, end_action = ?33, end_time = ?34"
         "  WHERE app_id = ?1"
         "  RETURNING app_id;";
 
 const char *const ConfAppSql::sqlUpdateAppName = "UPDATE app SET name = ?2 WHERE app_id = ?1;";
+
+const char *const ConfAppSql::sqlUpsertAppFile =
+        "INSERT INTO app_file(app_id, path, " APP_FILE_FIELDS ")"
+        "  VALUES(?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11)"
+        "  ON CONFLICT(app_id, path) DO UPDATE"
+        "  SET (" APP_FILE_FIELDS ")"
+        "    = (?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11);";
+
+const char *const ConfAppSql::sqlDeleteAppFile =
+        "DELETE FROM app_file WHERE app_id = ?1 AND path = ?2;";
+
+const char *const ConfAppSql::sqlDeleteOtherAppFiles =
+        "DELETE FROM app_file WHERE app_id = ?1 AND path != ?2;";
+
+const char *const ConfAppSql::sqlDeleteAppFiles = "DELETE FROM app_file WHERE app_id = ?1;";
 
 const char *const ConfAppSql::sqlDeleteApp =
         "DELETE FROM app WHERE app_id = ?1 RETURNING is_wildcard, path;";

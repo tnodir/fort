@@ -40,9 +40,11 @@ bool App::isLinksEqual(const App &o) const
             && ruleSet == o.ruleSet;
 }
 
-bool App::isPathsEqual(const App &o) const
+bool App::isFileEqual(const App &o) const
 {
-    return appOriginPath == o.appOriginPath && appPath == o.appPath && iconPath == o.iconPath;
+    return appOriginPath == o.appOriginPath && appPath == o.appPath && iconPath == o.iconPath
+            && publisherId == o.publisherId && checkFileChanges == o.checkFileChanges
+            && fileSnapshot == o.fileSnapshot;
 }
 
 bool App::isScheduleEqual(const App &o) const
@@ -57,7 +59,7 @@ bool App::isTextsEqual(const App &o) const
 
 bool App::isOptionsEqual(const App &o) const
 {
-    return isFlagsEqual(o) && isLinksEqual(o) && isTextsEqual(o) && isPathsEqual(o)
+    return isFlagsEqual(o) && isLinksEqual(o) && isTextsEqual(o) && isFileEqual(o)
             && isScheduleEqual(o);
 }
 

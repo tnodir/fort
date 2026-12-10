@@ -172,6 +172,8 @@ void ConfAppManager::beginAddOrUpdateApp(App &app, bool onlyUpdate, bool &ok)
         app.zones.accept_mask,
         app.zones.reject_mask,
         DbVar::nullable(app.filtersText),
+        DbVar::nullable(app.publisherId),
+        app.checkFileChanges,
         app.scheduleAction,
         DbVar::nullable(app.scheduleTime),
         DbVar::nullable(DateUtil::now(), onlyUpdate),
@@ -200,6 +202,95 @@ void ConfAppManager::endAddOrUpdateApp(const App &app, bool onlyUpdate)
     updateDriverUpdateAppConf(app);
 
     emit appsDriverUpdated({ app.appId });
+}
+
+void ConfAppManager::saveAppFiles(App &app, bool &ok)
+{
+    if (app.isWildcard) {
+        deleteUnmatchedAppFiles(app, ok);
+        return;
+    }
+
+    // The former paths' snapshots
+    DbQuery(sqliteDb(), &ok)
+            .sql(ConfAppSql::sqlDeleteOtherAppFiles)
+            .vars({ app.appId, app.appPath })
+            .executeOk();
+
+    if (ok) {
+        saveAppFile(app.appId, app.appPath, app.fileSnapshot, ok);
+    }
+}
+
+void ConfAppManager::saveAppFile(
+        qint64 appId, const QString &normPath, AppFileSnapshot &snapshot, bool &ok)
+{
+    if (snapshot.isEmpty()) {
+        deleteAppFile(appId, normPath, ok);
+        return;
+    }
+
+    if (snapshot.acceptTime.isNull()) {
+        snapshot.acceptTime = DateUtil::now();
+    }
+
+    const QVariantList vars = {
+        appId,
+        normPath,
+        DbVar::nullable(snapshot.version),
+        DbVar::nullable(snapshot.signer),
+        DbVar::nullable(snapshot.signerRoot),
+        DbVar::nullable(snapshot.subject),
+        snapshot.signStatus,
+        DbVar::nullable(snapshot.hash),
+        snapshot.acceptTime,
+        DbVar::nullable(snapshot.prevVersion),
+        DbVar::nullable(snapshot.updateTime),
+    };
+
+    DbQuery(sqliteDb(), &ok).sql(ConfAppSql::sqlUpsertAppFile).vars(vars).executeOk();
+}
+
+void ConfAppManager::deleteAppFile(qint64 appId, const QString &normPath, bool &ok)
+{
+    DbQuery(sqliteDb(), &ok)
+            .sql(ConfAppSql::sqlDeleteAppFile)
+            .vars({ appId, normPath })
+            .executeOk();
+}
+
+// The snapshots of the files no longer listed by the mask's text
+void ConfAppManager::deleteUnmatchedAppFiles(const App &app, bool &ok)
+{
+    const QStringList paths = appFilePaths(app.appId);
+    if (paths.isEmpty())
+        return;
+
+    const QStringList lines = ConfUtil::appTextLines(envManager()->expandString(app.appOriginPath));
+
+    for (const QString &path : paths) {
+        if (ConfUtil::appTextPathMatched(lines, path))
+            continue;
+
+        deleteAppFile(app.appId, path, ok);
+        if (!ok)
+            return;
+    }
+}
+
+QStringList ConfAppManager::appFilePaths(qint64 appId)
+{
+    QStringList paths;
+
+    SqliteStmt stmt;
+    if (!DbQuery(sqliteDb()).sql(ConfAppSql::sqlSelectAppFilePaths).vars({ appId }).prepare(stmt))
+        return paths;
+
+    while (stmt.step() == SqliteStmt::StepRow) {
+        paths.append(stmt.columnText(0));
+    }
+
+    return paths;
 }
 
 void ConfAppManager::emitAppAlerted(bool alerted)
@@ -312,6 +403,10 @@ bool ConfAppManager::addOrUpdateApp(App &app, bool onlyUpdate)
                 app.ruleSet);
     }
 
+    if (ok) {
+        saveAppFiles(app, ok);
+    }
+
     endTransaction(ok);
 
     if (ok) {
@@ -406,18 +501,7 @@ bool ConfAppManager::deleteApp(qint64 appId, bool &isWildcard)
 
     beginWriteTransaction();
 
-    const QVariantList vars = { appId };
-
-    const auto resList =
-            DbQuery(sqliteDb(), &ok).sql(ConfAppSql::sqlDeleteApp).vars(vars).execute(2).toList();
-
-    if (ok) {
-        DbQuery(sqliteDb(), &ok).sql(ConfAppSql::sqlDeleteAppAlert).vars(vars).executeOk();
-    }
-
-    if (ok) {
-        DbQuery(sqliteDb(), &ok).sql(ConfAppSql::sqlDeleteAppRules).vars(vars).executeOk();
-    }
+    const auto resList = deleteAppRows(appId, ok);
 
     endTransaction(ok);
 
@@ -436,6 +520,34 @@ bool ConfAppManager::deleteApp(qint64 appId, bool &isWildcard)
     }
 
     return ok;
+}
+
+QVariantList ConfAppManager::deleteAppRows(qint64 appId, bool &ok)
+{
+    const QVariantList vars = { appId };
+
+    const auto resList =
+            DbQuery(sqliteDb(), &ok).sql(ConfAppSql::sqlDeleteApp).vars(vars).execute(2).toList();
+
+    if (ok) {
+        DbQuery(sqliteDb(), &ok).sql(ConfAppSql::sqlDeleteAppRules).vars(vars).executeOk();
+    }
+
+    if (ok) {
+        deleteAppFileRows(vars, ok);
+    }
+
+    return resList;
+}
+
+// The Program's files' snapshots and its alert
+void ConfAppManager::deleteAppFileRows(const QVariantList &vars, bool &ok)
+{
+    DbQuery(sqliteDb(), &ok).sql(ConfAppSql::sqlDeleteAppFiles).vars(vars).executeOk();
+
+    if (ok) {
+        DbQuery(sqliteDb(), &ok).sql(ConfAppSql::sqlDeleteAppAlert).vars(vars).executeOk();
+    }
 }
 
 bool ConfAppManager::purgeApps()
@@ -805,10 +917,27 @@ void ConfAppManager::fillApp(App &app, const SqliteStmt &stmt)
     app.zones.accept_mask = stmt.columnUInt(27);
     app.zones.reject_mask = stmt.columnUInt(28);
     app.filtersText = stmt.columnText(29);
-    app.ruleSet = ConfUtil::parseRuleSetIds(stmt.columnText(30));
-    app.scheduleAction = stmt.columnInt(31);
-    app.scheduleTime = stmt.columnDateTime(32);
-    app.alerted = stmt.columnBool(33);
+    app.publisherId = stmt.columnUInt(30);
+    app.checkFileChanges = stmt.columnBool(31);
+    fillAppFileSnapshot(app.fileSnapshot, stmt, 32);
+    app.ruleSet = ConfUtil::parseRuleSetIds(stmt.columnText(41));
+    app.scheduleAction = stmt.columnInt(42);
+    app.scheduleTime = stmt.columnDateTime(43);
+    app.alerted = stmt.columnBool(44);
+}
+
+void ConfAppManager::fillAppFileSnapshot(
+        AppFileSnapshot &snapshot, const SqliteStmt &stmt, int column)
+{
+    snapshot.version = stmt.columnText(column);
+    snapshot.signer = stmt.columnText(column + 1);
+    snapshot.signerRoot = stmt.columnText(column + 2);
+    snapshot.subject = stmt.columnText(column + 3);
+    snapshot.signStatus = stmt.columnInt(column + 4);
+    snapshot.hash = stmt.columnBlob(column + 5);
+    snapshot.acceptTime = stmt.columnDateTime(column + 6);
+    snapshot.prevVersion = stmt.columnText(column + 7);
+    snapshot.updateTime = stmt.columnDateTime(column + 8);
 }
 
 bool ConfAppManager::updateDriverDeleteApp(const QString &appPath)

@@ -25,6 +25,11 @@ public:
 
     static QString parseAppPath(const QStringView line, bool &isWild, bool &isPrefix);
 
+    // The Program's text's lines of paths: not empty, not commented by "#"
+    static QStringList appTextLines(const QString &text);
+    // Is the normalized path listed by the Program's text: by a path, prefix or wildcard line
+    static bool appTextPathMatched(const QStringList &lines, const QString &normPath);
+
     // The Program's Network Filters' text: the filters' lines, then the Terminating Rule's line
     // after the "# Terminating" comment line, e.g. "Act(Block):Opt(Alert)".
     // Its Rule has the filters' lines as the text and the Terminating Rule's flags.

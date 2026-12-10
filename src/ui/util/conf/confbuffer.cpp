@@ -423,14 +423,10 @@ bool ConfBuffer::parseExeApps(
 bool ConfBuffer::parseAppsText(EnvManager &envManager, App &app, AppParseOptions &opt)
 {
     const auto text = envManager.expandString(app.appOriginPath);
-    const auto lines = StringUtil::tokenizeView(text, QLatin1Char('\n'));
+    const auto lines = ConfUtil::appTextLines(text);
 
     for (const auto &line : lines) {
-        const auto lineTrimmed = line.trimmed();
-        if (lineTrimmed.isEmpty() || lineTrimmed.startsWith('#')) // commented line
-            continue;
-
-        if (!parseAppLine(app, lineTrimmed, opt))
+        if (!parseAppLine(app, line, opt))
             return false;
     }
 

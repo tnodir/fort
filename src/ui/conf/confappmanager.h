@@ -58,6 +58,9 @@ public:
     virtual bool canUpdateDriverConf() const { return true; }
     virtual bool updateDriverConf(bool onlyFlags = false);
 
+    /* By the columns of APP_FILE_FIELDS */
+    static void fillAppFileSnapshot(AppFileSnapshot &snapshot, const SqliteStmt &stmt, int column);
+
 signals:
     void appAlerted(bool alerted = true);
     void appsChanged();
@@ -81,7 +84,15 @@ private:
     void beginAddOrUpdateApp(App &app, bool onlyUpdate, bool &ok);
     void endAddOrUpdateApp(const App &app, bool onlyUpdate);
 
+    void saveAppFiles(App &app, bool &ok);
+    void saveAppFile(qint64 appId, const QString &normPath, AppFileSnapshot &snapshot, bool &ok);
+    void deleteAppFile(qint64 appId, const QString &normPath, bool &ok);
+    void deleteUnmatchedAppFiles(const App &app, bool &ok);
+    QStringList appFilePaths(qint64 appId);
+
     bool deleteApp(qint64 appId, bool &isWildcard);
+    QVariantList deleteAppRows(qint64 appId, bool &ok);
+    void deleteAppFileRows(const QVariantList &vars, bool &ok);
 
     bool updateAppBlocked(qint64 appId, App::Action action, bool &isWildcard);
     bool checkAppBlockedChanged(App &app, App::Action action);

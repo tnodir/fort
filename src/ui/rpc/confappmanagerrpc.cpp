@@ -13,6 +13,28 @@ using namespace Fort;
 
 namespace {
 
+QVariantList fileSnapshotToVarList(const AppFileSnapshot &snapshot)
+{
+    return { snapshot.version, snapshot.signer, snapshot.signerRoot, snapshot.subject,
+        snapshot.signStatus, snapshot.hash, snapshot.acceptTime, snapshot.prevVersion,
+        snapshot.updateTime };
+}
+
+AppFileSnapshot varListToFileSnapshot(const QVariantList &v)
+{
+    AppFileSnapshot snapshot;
+    snapshot.version = v.value(0).toString();
+    snapshot.signer = v.value(1).toString();
+    snapshot.signerRoot = v.value(2).toString();
+    snapshot.subject = v.value(3).toString();
+    snapshot.signStatus = v.value(4).toInt();
+    snapshot.hash = v.value(5).toByteArray();
+    snapshot.acceptTime = v.value(6).toDateTime();
+    snapshot.prevVersion = v.value(7).toString();
+    snapshot.updateTime = v.value(8).toDateTime();
+    return snapshot;
+}
+
 bool processConfAppManager_addOrUpdateAppPath(
         ConfAppManager *confAppManager, const ProcessCommandArgs &p, ProcessCommandResult & /*r*/)
 {
@@ -199,7 +221,8 @@ QVariantList ConfAppManagerRpc::appToVarList(const App &app)
         app.inLimitEnabled, app.outLimitEnabled, app.groups, app.speedLimits.in_limit_id,
         app.speedLimits.out_limit_id, app.proxyId, app.zones.accept_mask, app.zones.reject_mask,
         app.appId, app.appOriginPath, app.appPath, app.iconPath, app.appName, app.notes,
-        app.scheduleAction, app.scheduleTime, app.filtersText, ruleSetList };
+        app.scheduleAction, app.scheduleTime, app.filtersText, app.publisherId,
+        app.checkFileChanges, fileSnapshotToVarList(app.fileSnapshot), ruleSetList };
 }
 
 App ConfAppManagerRpc::varListToApp(const QVariantList &v)
@@ -237,7 +260,10 @@ App ConfAppManagerRpc::varListToApp(const QVariantList &v)
     app.scheduleAction = v.value(29).toInt();
     app.scheduleTime = v.value(30).toDateTime();
     app.filtersText = v.value(31).toString();
-    VariantUtil::listToVector(v.value(32).toList(), app.ruleSet);
+    app.publisherId = v.value(32).toUInt();
+    app.checkFileChanges = v.value(33).toBool();
+    app.fileSnapshot = varListToFileSnapshot(v.value(34).toList());
+    VariantUtil::listToVector(v.value(35).toList(), app.ruleSet);
     return app;
 }
 

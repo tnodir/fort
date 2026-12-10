@@ -353,6 +353,29 @@ TEST_F(ConfUtilTest, confAppPrefixFind)
     ASSERT_FALSE(appFind("C:\\B\\x.exe").data.flags.found);
 }
 
+TEST_F(ConfUtilTest, appTextPathMatched)
+{
+    const QString text = "# C:\\Comment\\a.exe\n"
+                         "C:\\Exact\\a.exe\n"
+                         "\n"
+                         "  C:\\Prefix\\**\n"
+                         "\"C:\\Wild\\*.exe\"\n";
+
+    const QStringList lines = ConfUtil::appTextLines(text);
+
+    const auto matched = [&](const char *path) {
+        return ConfUtil::appTextPathMatched(lines, FileUtil::normalizePath(path));
+    };
+
+    ASSERT_TRUE(matched("C:\\Exact\\A.exe"));
+    ASSERT_FALSE(matched("C:\\Exact\\b.exe"));
+    ASSERT_TRUE(matched("C:\\Prefix\\Sub\\b.exe"));
+    ASSERT_FALSE(matched("C:\\PrefixB\\b.exe"));
+    ASSERT_TRUE(matched("C:\\Wild\\c.exe"));
+    ASSERT_FALSE(matched("C:\\Wild\\c.dll"));
+    ASSERT_FALSE(matched("C:\\Comment\\a.exe"));
+}
+
 TEST_F(ConfUtilTest, checkEnvManager)
 {
     EnvManager envManager;

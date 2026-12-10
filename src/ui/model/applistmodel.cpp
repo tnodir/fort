@@ -6,6 +6,7 @@
 
 #include <appinfo/appinfocache.h>
 #include <conf/confappmanager.h>
+#include <conf/confappsql.h>
 #include <conf/confgroupmanager.h>
 #include <conf/confmanager.h>
 #include <conf/confproxymanager.h>
@@ -273,11 +274,14 @@ bool AppListModel::updateTableRow(const QVariantHash &vars, int /*row*/) const
     m_appRow.zones.accept_mask = stmt.columnUInt(27);
     m_appRow.zones.reject_mask = stmt.columnUInt(28);
     m_appRow.filtersText = stmt.columnText(29);
-    m_appRow.ruleSet = ConfUtil::parseRuleSetIds(stmt.columnText(30));
-    m_appRow.scheduleAction = stmt.columnInt(31);
-    m_appRow.scheduleTime = stmt.columnDateTime(32);
-    m_appRow.creatTime = stmt.columnDateTime(33);
-    m_appRow.alerted = stmt.columnBool(34);
+    m_appRow.publisherId = stmt.columnUInt(30);
+    m_appRow.checkFileChanges = stmt.columnBool(31);
+    ConfAppManager::fillAppFileSnapshot(m_appRow.fileSnapshot, stmt, 32);
+    m_appRow.ruleSet = ConfUtil::parseRuleSetIds(stmt.columnText(41));
+    m_appRow.scheduleAction = stmt.columnInt(42);
+    m_appRow.scheduleTime = stmt.columnDateTime(43);
+    m_appRow.creatTime = stmt.columnDateTime(44);
+    m_appRow.alerted = stmt.columnBool(45);
 
     return true;
 }
@@ -315,6 +319,9 @@ QString AppListModel::sqlBase() const
            "    t.accept_zones,"
            "    t.reject_zones,"
            "    t.filters_text,"
+           "    t.publisher_id,"
+           "    t.check_file_changes,"
+           "    " APP_FILE_FIELDS ","
            "    (SELECT group_concat(ar.rule_id ORDER BY ar.order_index)"
            "      FROM app_rule ar WHERE ar.app_id = t.app_id) AS rule_ids,"
            "    t.end_action,"
@@ -323,6 +330,8 @@ QString AppListModel::sqlBase() const
            "    (a.app_id IS NOT NULL) as alerted"
            "  FROM app t"
            "    LEFT JOIN app_alert a ON a.app_id = t.app_id"
+           "    LEFT JOIN app_file f ON f.app_id = t.app_id AND f.path = t.path"
+           "      AND t.is_wildcard = 0"
            "    LEFT JOIN rule r ON r.rule_id = (SELECT ar.rule_id FROM app_rule ar"
            "      WHERE ar.app_id = t.app_id ORDER BY ar.order_index LIMIT 1)";
 }
