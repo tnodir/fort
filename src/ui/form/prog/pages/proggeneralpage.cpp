@@ -33,7 +33,9 @@
 #include <util/textareautil.h>
 #include <util/variantutil.h>
 
+#include "general/filesignaturefield.h"
 #include "general/networkpathfield.h"
+#include "general/publisherfield.h"
 
 using namespace Fort;
 
@@ -65,7 +67,7 @@ void ProgGeneralPage::selectAction(App::Action action)
 
 void ProgGeneralPage::onPageInitialize(const App &app)
 {
-    initializePathNameNotesFields(isSingleSelection());
+    initializeFormFields(isSingleSelection());
 
     updateWildcard();
 
@@ -87,9 +89,10 @@ void ProgGeneralPage::onPageInitialize(const App &app)
     initializeFocus();
 }
 
-void ProgGeneralPage::initializePathNameNotesFields(bool isSingleSelection)
+void ProgGeneralPage::initializeFormFields(bool isSingleSelection)
 {
     initializePathField(isSingleSelection);
+    initializePublisherField(isSingleSelection);
     initializeNameField(isSingleSelection);
     initializeNotesField(isSingleSelection);
 }
@@ -103,6 +106,12 @@ void ProgGeneralPage::initializePathField(bool isSingleSelection)
 
     m_btSwitchWildcard->setChecked(isWildcard());
     m_btSwitchWildcard->setEnabled(isSingleSelection);
+}
+
+void ProgGeneralPage::initializePublisherField(bool isSingleSelection)
+{
+    m_publisherField->initialize(isSingleSelection ? app().publisherId : 0, isWildcard());
+    m_publisherField->setEnabled(isSingleSelection);
 }
 
 void ProgGeneralPage::initializeNameField(bool isSingleSelection)
@@ -151,6 +160,10 @@ void ProgGeneralPage::onRetranslateUi()
     m_btSelectFile->setToolTip(tr("Select File"));
     m_btSwitchWildcard->setToolTip(tr("Switch Wildcard"));
     m_networkPathField->retranslateUi();
+
+    m_labelPublisher->setText(tr("Publisher:"));
+    m_publisherField->retranslateUi();
+    m_fileSignatureField->retranslateUi();
 
     m_labelEditName->setText(tr("Name:"));
     m_btGetName->setToolTip(tr("Get Program Name"));
@@ -302,7 +315,10 @@ void ProgGeneralPage::setupController()
     connect(ctrl(), &ProgramEditController::isWildcardSwitched, this,
             &ProgGeneralPage::onWildcardSwitched);
 
-    connect(appInfoCache(), &AppInfoCache::cacheChanged, this, &ProgGeneralPage::updateAppIcon);
+    connect(ctrl(), &ProgramEditController::fillAppFile, this, &ProgGeneralPage::fillAppFile);
+
+    connect(appInfoCache(), &AppInfoCache::cacheChanged, this,
+            &ProgGeneralPage::updateAppIconAndFileInfo);
 }
 
 void ProgGeneralPage::setupUi()
@@ -353,6 +369,17 @@ QLayout *ProgGeneralPage::setupFormLayout()
     m_networkPathField = new NetworkPathField();
 
     layout->addRow(nullptr, m_networkPathField);
+
+    // Publisher
+    m_publisherField = new PublisherField();
+
+    layout->addRow("Publisher:", m_publisherField);
+    m_labelPublisher = ControlUtil::formRowLabel(layout, m_publisherField);
+
+    // File Signature
+    m_fileSignatureField = new FileSignatureField();
+
+    layout->addRow(nullptr, m_fileSignatureField);
 
     // Name
     auto nameLayout = setupNameLayout();
@@ -736,7 +763,7 @@ void ProgGeneralPage::updateWildcard()
     m_editPath->setReadOnly(!isPathEditable());
     m_editPath->setMinimumHeight(isWildcard() ? wildcardMinHeight : pathMinHeight);
 
-    updateAppIcon();
+    updateAppIconAndFileInfo();
 }
 
 void ProgGeneralPage::updateApplyChild()
@@ -751,6 +778,12 @@ void ProgGeneralPage::updateApplyChild()
 
     m_cbApplyChild->setChecked(hasApplyChild);
     m_comboApplyChild->setCurrentIndex(int(hasApplyChild ? type : ApplyChildType::ToChild));
+}
+
+void ProgGeneralPage::updateAppIconAndFileInfo()
+{
+    updateAppIcon();
+    updateAppFileInfo();
 }
 
 void ProgGeneralPage::updateAppIcon()
@@ -853,9 +886,41 @@ void ProgGeneralPage::fillEditName()
     m_editName->setStartText(appName);
 }
 
+void ProgGeneralPage::updateAppFileInfo()
+{
+    const AppInfo appInfo = appFileInfo();
+
+    m_publisherField->setAppInfo(appInfo, isWildcard());
+    m_fileSignatureField->setAppInfo(appInfo);
+}
+
 QString ProgGeneralPage::appFilePath() const
 {
     return isWildcard() ? QString() : m_editPath->toPlainText();
+}
+
+AppInfo ProgGeneralPage::appFileInfo() const
+{
+    if (!isSingleSelection())
+        return {};
+
+    const QString appPath = FileUtil::normalizePath(appFilePath());
+
+    // Not looked up while the path is typed
+    if (!FileUtil::fileExists(appPath))
+        return {};
+
+    return appInfoCache()->appInfo(appPath, /*withSign=*/true);
+}
+
+// The saved snapshot is of the Program's saved path
+AppFileSnapshot ProgGeneralPage::savedFileSnapshot() const
+{
+    const QString appPath = FileUtil::normalizePath(appFilePath());
+    if (appPath != app().appPath)
+        return {};
+
+    return app().fileSnapshot;
 }
 
 bool ProgGeneralPage::isPathEditable() const
@@ -880,6 +945,8 @@ bool ProgGeneralPage::isPathValid() const
 void ProgGeneralPage::onPathChanged()
 {
     m_networkPathField->setPathText(m_editPath->toPlainText());
+
+    updateAppFileInfo();
 }
 
 void ProgGeneralPage::onWildcardSwitched()
@@ -971,6 +1038,17 @@ void ProgGeneralPage::fillApp(App &app) const
     fillAppPath(app);
     fillAppApplyChild(app);
     fillAppEndTime(app);
+}
+
+void ProgGeneralPage::fillAppFile(App &app, ProgramFileOptions &opt) const
+{
+    opt.publisher = m_publisherField->publisher();
+
+    // A mask has no snapshot
+    if (app.isWildcard)
+        return;
+
+    app.fileSnapshot = savedFileSnapshot();
 }
 
 void ProgGeneralPage::fillAppPath(App &app) const

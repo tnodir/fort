@@ -96,6 +96,18 @@ bool ConfPublisherManager::addPublisher(Publisher &publisher)
     return ok;
 }
 
+bool ConfPublisherManager::updatePublisherRoots(const Publisher &publisher)
+{
+    m_signersCache.remove(publisher.signer);
+
+    if (!executeWrite(sqlUpdatePublisherRoots, { publisher.publisherId, publisher.rootsText() }))
+        return false;
+
+    emit publishersChanged();
+
+    return true;
+}
+
 bool ConfPublisherManager::deletePublisher(quint16 publisherId)
 {
     if (!deleteUnusedPublisher(publisherId))

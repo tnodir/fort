@@ -14,6 +14,7 @@ public:
     explicit ConfPublisherManagerRpc(QObject *parent = nullptr);
 
     bool addPublisher(Publisher &publisher) override;
+    bool updatePublisherRoots(const Publisher &publisher) override;
     bool deletePublisher(quint16 publisherId) override;
 
     static QVariantList publisherToVarList(const Publisher &publisher);

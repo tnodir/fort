@@ -52,6 +52,8 @@ public:
     // Else only the version info and the file key are read
     bool isSignChecked() const { return signStatus != SignNone; }
     bool isSignValid() const { return signStatus == SignValid; }
+    // The valid signature's publisher, without an id
+    Publisher signPublisher() const;
 
     // Else it's not checked yet, locked, deleted or the Service has no access to it
     bool isFileRead() const

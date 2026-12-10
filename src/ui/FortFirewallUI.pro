@@ -221,7 +221,9 @@ SOURCES += \
     form/opt/pages/schedulepage.cpp \
     form/opt/pages/statisticspage.cpp \
     form/prog/pages/progbasepage.cpp \
+    form/prog/pages/general/filesignaturefield.cpp \
     form/prog/pages/general/networkpathfield.cpp \
+    form/prog/pages/general/publisherfield.cpp \
     form/prog/pages/proggeneralpage.cpp \
     form/prog/pages/progmainpage.cpp \
     form/prog/pages/progmorepage.cpp \
@@ -698,7 +700,9 @@ HEADERS += \
     form/opt/pages/schedulepage.h \
     form/opt/pages/statisticspage.h \
     form/prog/pages/progbasepage.h \
+    form/prog/pages/general/filesignaturefield.h \
     form/prog/pages/general/networkpathfield.h \
+    form/prog/pages/general/publisherfield.h \
     form/prog/pages/proggeneralpage.h \
     form/prog/pages/progmainpage.h \
     form/prog/pages/progmorepage.h \

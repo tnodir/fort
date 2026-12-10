@@ -75,6 +75,7 @@ enum Command : quint8 {
     Rpc_ConfAppManager_appDeleted,
 
     Rpc_ConfPublisherManager_addPublisher,
+    Rpc_ConfPublisherManager_updatePublisherRoots,
     Rpc_ConfPublisherManager_deletePublisher,
     Rpc_ConfPublisherManager_publishersChanged,
 

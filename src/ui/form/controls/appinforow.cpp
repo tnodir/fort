@@ -79,13 +79,14 @@ void AppInfoRow::refresh()
 void AppInfoRow::refreshAppPublisher(const AppInfo &appInfo)
 {
     const bool isSignValid = appInfo.isSignValid();
+    const Publisher signPublisher = appInfo.signPublisher();
 
-    const QString publisher = isSignValid ? appInfo.signerName : appInfo.companyName;
+    const QString publisher = isSignValid ? signPublisher.name : appInfo.companyName;
 
     m_labelAppPublisher->setVisible(!publisher.isEmpty());
     m_labelAppPublisher->setText(publisher);
     m_labelAppPublisher->setToolTip(
-            isSignValid ? appInfo.signerSubject : tr("Not verified: from the file's version info"));
+            isSignValid ? signPublisher.subject : tr("Not verified: from the file's version info"));
 
     const QString signStatusText =
             isSignValid ? QString() : AppInfo::signStatusText(appInfo.signStatus);

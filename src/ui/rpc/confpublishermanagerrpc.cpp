@@ -17,6 +17,13 @@ bool processConfPublisherManager_addPublisher(ConfPublisherManager *confPublishe
     return ok;
 }
 
+bool processConfPublisherManager_updatePublisherRoots(ConfPublisherManager *confPublisherManager,
+        const ProcessCommandArgs &p, ProcessCommandResult & /*r*/)
+{
+    return confPublisherManager->updatePublisherRoots(
+            ConfPublisherManagerRpc::varListToPublisher(p.args));
+}
+
 bool processConfPublisherManager_deletePublisher(ConfPublisherManager *confPublisherManager,
         const ProcessCommandArgs &p, ProcessCommandResult & /*r*/)
 {
@@ -28,6 +35,7 @@ using processConfPublisherManager_func = bool (*)(ConfPublisherManager *confPubl
 
 static const processConfPublisherManager_func processConfPublisherManager_funcList[] = {
     &processConfPublisherManager_addPublisher, // Rpc_ConfPublisherManager_addPublisher,
+    &processConfPublisherManager_updatePublisherRoots, // Rpc_ConfPublisherManager_updatePublisherRoots,
     &processConfPublisherManager_deletePublisher, // Rpc_ConfPublisherManager_deletePublisher,
 };
 
@@ -48,6 +56,12 @@ ConfPublisherManagerRpc::ConfPublisherManagerRpc(QObject *parent) : ConfPublishe
 bool ConfPublisherManagerRpc::addPublisher(Publisher &publisher)
 {
     return addPublisherOnServer(Control::Rpc_ConfPublisherManager_addPublisher, publisher);
+}
+
+bool ConfPublisherManagerRpc::updatePublisherRoots(const Publisher &publisher)
+{
+    return rpcManager()->doOnServer(
+            Control::Rpc_ConfPublisherManager_updatePublisherRoots, publisherToVarList(publisher));
 }
 
 bool ConfPublisherManagerRpc::deletePublisher(quint16 publisherId)
