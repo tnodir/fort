@@ -176,6 +176,13 @@ void showErrorMessage(const QString &errorMessage)
     windowManager()->showErrorBox(errorMessage);
 }
 
+bool checkSaved(bool ok, const QString &errorMessage)
+{
+    if (!ok && !errorMessage.isEmpty()) {
+        showErrorMessage(errorMessage);
+    }
+    return ok;
+}
 }
 
 ConfManager::ConfManager(const QString &filePath, QObject *parent, quint32 openFlags) :
@@ -425,14 +432,17 @@ bool ConfManager::saveFlags()
 {
     conf().setFlagsEdited(FirewallConf::AllFlagGroups);
 
-    return save(conf(), ini());
+    const bool ok = save(conf(), ini());
+
+    return checkSaved(ok, errorMessage());
 }
 
 void ConfManager::saveIni()
 {
     conf().setIniEdited();
 
-    saveConf(conf(), ini());
+    const bool ok = saveConf(conf(), ini());
+    checkSaved(ok, errorMessage());
 
     conf().resetEdited();
 }
@@ -441,7 +451,8 @@ void ConfManager::saveIniChanged()
 {
     conf().setIniEdited();
 
-    saveConf(conf(), ini());
+    const bool ok = saveConf(conf(), ini());
+    checkSaved(ok, errorMessage());
 
     applySavedConf(conf());
 }

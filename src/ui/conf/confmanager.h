@@ -98,6 +98,8 @@ signals:
     void hostRefsChanged();
 
 protected:
+    void setErrorMessage(const QString &errorMessage) { m_errorMessage = errorMessage; }
+
     virtual void setupTimers();
 
     virtual void applyFilterOffSeconds();
@@ -107,8 +109,6 @@ protected:
     virtual void setupDefaultPresetRules(bool isNewConf);
 
 private:
-    void setErrorMessage(const QString &errorMessage) { m_errorMessage = errorMessage; }
-
     void switchFilterOff();
     void switchAutoLearn();
 

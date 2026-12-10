@@ -20,6 +20,8 @@ public:
     Control::Command resultCommand() const { return m_resultCommand; }
     QVariantList resultArgs() const { return m_resultArgs; }
 
+    QString errorMessage() const { return m_errorMessage; }
+
     ControlWorker *client() const { return m_client; }
 
     void setUp() override;
@@ -30,6 +32,9 @@ public:
 
     bool invokeOnServer(Control::Command cmd, const QVariantList &args = {});
     bool doOnServer(
+            Control::Command cmd, const QVariantList &args = {}, QVariantList *resArgs = nullptr);
+    // Unlike doOnServer(), leaves the errorMessage() to the caller
+    bool callOnServer(
             Control::Command cmd, const QVariantList &args = {}, QVariantList *resArgs = nullptr);
 
     void invokeOnClients(Control::Command cmd, const QVariantList &args = {});
@@ -53,6 +58,8 @@ private:
     void setupClient();
     void closeClient();
 
+    bool sendToServer(Control::Command cmd, const QVariantList &args);
+
     bool checkClientValidated(ControlWorker *w) const;
     void initClientOnServer(ControlWorker *w) const;
 
@@ -62,6 +69,8 @@ private:
     Control::Command m_resultCommand = Control::CommandNone;
     quint32 m_resultRequestId = 0;
     QVariantList m_resultArgs;
+
+    QString m_errorMessage;
 
     ControlWorker *m_client = nullptr;
 };

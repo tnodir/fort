@@ -40,6 +40,9 @@ const QLoggingCategory LC("rpc");
 
 void showErrorBox(const QString &text)
 {
+    if (text.isEmpty())
+        return;
+
     auto windowManager = Fort::windowManager();
 
     QMetaObject::invokeMethod(
@@ -144,17 +147,25 @@ void RpcManager::sendResult(ControlWorker *w, quint32 requestId, bool ok, const 
 
 bool RpcManager::invokeOnServer(Control::Command cmd, const QVariantList &args)
 {
-    if (!client()->isConnected() && !client()->reconnectToServer()) {
-        showErrorBox(tr("Service isn't available."));
-        return false;
-    }
+    if (sendToServer(cmd, args))
+        return true;
 
-    return client()->sendCommand(cmd, args);
+    showErrorBox(errorMessage());
+    return false;
 }
 
 bool RpcManager::doOnServer(Control::Command cmd, const QVariantList &args, QVariantList *resArgs)
 {
-    if (!invokeOnServer(cmd, args))
+    if (callOnServer(cmd, args, resArgs))
+        return true;
+
+    showErrorBox(errorMessage());
+    return false;
+}
+
+bool RpcManager::callOnServer(Control::Command cmd, const QVariantList &args, QVariantList *resArgs)
+{
+    if (!sendToServer(cmd, args))
         return false;
 
     m_resultRequestId = client()->lastRequestId();
@@ -170,9 +181,7 @@ bool RpcManager::doOnServer(Control::Command cmd, const QVariantList &args, QVar
     // May call the server again
     client()->processDeferredRequests();
 
-    if (!waited) {
-        showErrorBox(tr("Service isn't responding."));
-    }
+    m_errorMessage = waited ? QString() : tr("Service isn't responding.");
 
     return ok;
 }
@@ -194,6 +203,18 @@ void RpcManager::invokeOnClients(Control::Command cmd, const QVariantList &args)
     if (!sendCommandDataToClients(buffer, clients)) {
         qCWarning(LC) << "Invoke on clients error:" << cmd << args;
     }
+}
+
+bool RpcManager::sendToServer(Control::Command cmd, const QVariantList &args)
+{
+    m_errorMessage.clear();
+
+    if (!client()->isConnected() && !client()->reconnectToServer()) {
+        m_errorMessage = tr("Service isn't available.");
+        return false;
+    }
+
+    return client()->sendCommand(cmd, args);
 }
 
 bool RpcManager::checkClientValidated(ControlWorker *w) const

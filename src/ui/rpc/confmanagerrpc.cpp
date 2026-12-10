@@ -107,7 +107,11 @@ bool ConfManagerRpc::saveConf(FirewallConf &conf, IniOptions &ini)
 
 bool ConfManagerRpc::saveVariant(const QVariant &confVar)
 {
-    return rpcManager()->doOnServer(Control::Rpc_ConfManager_saveVariant, { confVar });
+    if (rpcManager()->callOnServer(Control::Rpc_ConfManager_saveVariant, { confVar }))
+        return true;
+
+    setErrorMessage(rpcManager()->errorMessage());
+    return false;
 }
 
 bool ConfManagerRpc::exportMasterBackup(const QString &path)
