@@ -1337,8 +1337,24 @@ Make sure that you have a fresh backup.</source>
         <translation>Результат драйвера может отличаться: он зависит от имён хостов удалённого IP (фильтров host() и Зон хостов). Введите имя хоста, чтобы смоделировать их.</translation>
     </message>
     <message>
+        <source>Not checked</source>
+        <translation>Не проверен</translation>
+    </message>
+    <message>
+        <source>No publisher</source>
+        <translation>Нет издателя</translation>
+    </message>
+    <message>
+        <source>Changed</source>
+        <translation>Изменён</translation>
+    </message>
+    <message>
         <source>Not found</source>
         <translation>Не найдена</translation>
+    </message>
+    <message>
+        <source>Rejected</source>
+        <translation>Отклонена</translation>
     </message>
     <message>
         <source>Connection</source>
@@ -1351,6 +1367,22 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Select File</source>
         <translation>Выбрать файл</translation>
+    </message>
+    <message>
+        <source>Publisher:</source>
+        <translation>Издатель:</translation>
+    </message>
+    <message>
+        <source>The publisher of the process&apos;s file. By default it&apos;s of the file&apos;s signature, as the Service checks it.</source>
+        <translation>Издатель файла процесса. По умолчанию берётся из подписи файла, как его проверяет Служба.</translation>
+    </message>
+    <message>
+        <source>File Changed:</source>
+        <translation>Файл изменён:</translation>
+    </message>
+    <message>
+        <source>Whether the process&apos;s file differs from its Program&apos;s snapshot. By default it&apos;s checked as by the Service.</source>
+        <translation>Отличается ли файл процесса от снимка его Программы. По умолчанию проверяется так же, как Службой.</translation>
     </message>
     <message>
         <source>Direction:</source>
@@ -1433,6 +1465,10 @@ Make sure that you have a fresh backup.</source>
         <translation>Зона:</translation>
     </message>
     <message>
+        <source>File:</source>
+        <translation>Файл:</translation>
+    </message>
+    <message>
         <source>Program:</source>
         <translation>Программа:</translation>
     </message>
@@ -1443,6 +1479,22 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Filter Simulator</source>
         <translation>Симулятор фильтра</translation>
+    </message>
+    <message>
+        <source>The File&apos;s</source>
+        <translation>По файлу</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Нет</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Нет</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Да</translation>
     </message>
     <message>
         <source>Inbound</source>

@@ -1337,8 +1337,24 @@ Prepričajte se, da imate svežo varnostno kopijo.</translation>
         <translation>Rezultat gonilnika se lahko razlikuje: odvisen je od imen gostiteljev oddaljenega IP (filtrov host() in Področij gostiteljev). Vnesite ime gostitelja, da jih simulirate.</translation>
     </message>
     <message>
+        <source>Not checked</source>
+        <translation>Ni preverjeno</translation>
+    </message>
+    <message>
+        <source>No publisher</source>
+        <translation>Brez izdajatelja</translation>
+    </message>
+    <message>
+        <source>Changed</source>
+        <translation>Spremenjeno</translation>
+    </message>
+    <message>
         <source>Not found</source>
         <translation>Ni najdeno</translation>
+    </message>
+    <message>
+        <source>Rejected</source>
+        <translation>Zavrnjen</translation>
     </message>
     <message>
         <source>Connection</source>
@@ -1351,6 +1367,22 @@ Prepričajte se, da imate svežo varnostno kopijo.</translation>
     <message>
         <source>Select File</source>
         <translation>Izberi datoteko</translation>
+    </message>
+    <message>
+        <source>Publisher:</source>
+        <translation>Izdajatelj:</translation>
+    </message>
+    <message>
+        <source>The publisher of the process&apos;s file. By default it&apos;s of the file&apos;s signature, as the Service checks it.</source>
+        <translation>Izdajatelj datoteke procesa. Privzeto je iz podpisa datoteke, kot ga preveri Storitev.</translation>
+    </message>
+    <message>
+        <source>File Changed:</source>
+        <translation>Datoteka spremenjena:</translation>
+    </message>
+    <message>
+        <source>Whether the process&apos;s file differs from its Program&apos;s snapshot. By default it&apos;s checked as by the Service.</source>
+        <translation>Ali se datoteka procesa razlikuje od posnetka njegovega Programa. Privzeto se preveri kot s strani Storitve.</translation>
     </message>
     <message>
         <source>Direction:</source>
@@ -1433,6 +1465,10 @@ Prepričajte se, da imate svežo varnostno kopijo.</translation>
         <translation>Področje:</translation>
     </message>
     <message>
+        <source>File:</source>
+        <translation>Datoteka:</translation>
+    </message>
+    <message>
         <source>Program:</source>
         <translation>Program:</translation>
     </message>
@@ -1443,6 +1479,22 @@ Prepričajte se, da imate svežo varnostno kopijo.</translation>
     <message>
         <source>Filter Simulator</source>
         <translation>Simulator filtra</translation>
+    </message>
+    <message>
+        <source>The File&apos;s</source>
+        <translation>Iz datoteke</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Brez</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Ne</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Da</translation>
     </message>
     <message>
         <source>Inbound</source>

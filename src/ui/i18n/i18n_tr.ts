@@ -1337,8 +1337,24 @@ Yeni bir yedeğin olduğundan emin ol.</translation>
         <translation>Sürücünün sonucu farklı olabilir: uzak IP&apos;nin host adlarına (host() filtreleri ve Host Bölgeleri) bağlıdır. Bunları simüle etmek için Host Adı&apos;nı girin.</translation>
     </message>
     <message>
+        <source>Not checked</source>
+        <translation>Denetlenmedi</translation>
+    </message>
+    <message>
+        <source>No publisher</source>
+        <translation>Yayımcı yok</translation>
+    </message>
+    <message>
+        <source>Changed</source>
+        <translation>Değişti</translation>
+    </message>
+    <message>
         <source>Not found</source>
         <translation>Bulunamadı</translation>
+    </message>
+    <message>
+        <source>Rejected</source>
+        <translation>Reddedildi</translation>
     </message>
     <message>
         <source>Connection</source>
@@ -1351,6 +1367,22 @@ Yeni bir yedeğin olduğundan emin ol.</translation>
     <message>
         <source>Select File</source>
         <translation>Dosya Seç</translation>
+    </message>
+    <message>
+        <source>Publisher:</source>
+        <translation>Yayımcı:</translation>
+    </message>
+    <message>
+        <source>The publisher of the process&apos;s file. By default it&apos;s of the file&apos;s signature, as the Service checks it.</source>
+        <translation>İşlemin dosyasının yayımcısı. Varsayılan olarak, Hizmet&apos;in denetlediği gibi dosyanın imzasındakidir.</translation>
+    </message>
+    <message>
+        <source>File Changed:</source>
+        <translation>Dosya Değişti:</translation>
+    </message>
+    <message>
+        <source>Whether the process&apos;s file differs from its Program&apos;s snapshot. By default it&apos;s checked as by the Service.</source>
+        <translation>İşlemin dosyasının Programının anlık görüntüsünden farklı olup olmadığı. Varsayılan olarak Hizmet&apos;in yaptığı gibi denetlenir.</translation>
     </message>
     <message>
         <source>Direction:</source>
@@ -1433,6 +1465,10 @@ Yeni bir yedeğin olduğundan emin ol.</translation>
         <translation>Bölge:</translation>
     </message>
     <message>
+        <source>File:</source>
+        <translation>Dosya:</translation>
+    </message>
+    <message>
         <source>Program:</source>
         <translation>Program:</translation>
     </message>
@@ -1443,6 +1479,22 @@ Yeni bir yedeğin olduğundan emin ol.</translation>
     <message>
         <source>Filter Simulator</source>
         <translation>Filtre Simülatörü</translation>
+    </message>
+    <message>
+        <source>The File&apos;s</source>
+        <translation>Dosyanın</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Yok</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Hayır</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Evet</translation>
     </message>
     <message>
         <source>Inbound</source>

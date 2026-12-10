@@ -1337,8 +1337,24 @@ Make sure that you have a fresh backup.</source>
         <translation>드라이버의 결과는 다를 수 있습니다: 원격 IP의 호스트 이름(host() 필터와 호스트 영역)에 따라 달라집니다. 이를 시뮬레이션하려면 호스트 이름을 입력하세요.</translation>
     </message>
     <message>
+        <source>Not checked</source>
+        <translation>확인 안 됨</translation>
+    </message>
+    <message>
+        <source>No publisher</source>
+        <translation>게시자 없음</translation>
+    </message>
+    <message>
+        <source>Changed</source>
+        <translation>변경됨</translation>
+    </message>
+    <message>
         <source>Not found</source>
         <translation>찾을 수 없음</translation>
+    </message>
+    <message>
+        <source>Rejected</source>
+        <translation>거부됨</translation>
     </message>
     <message>
         <source>Connection</source>
@@ -1351,6 +1367,22 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Select File</source>
         <translation>파일 선택</translation>
+    </message>
+    <message>
+        <source>Publisher:</source>
+        <translation>게시자:</translation>
+    </message>
+    <message>
+        <source>The publisher of the process&apos;s file. By default it&apos;s of the file&apos;s signature, as the Service checks it.</source>
+        <translation>프로세스 파일의 게시자입니다. 기본값은 서비스가 확인하는 대로 파일 서명의 게시자입니다.</translation>
+    </message>
+    <message>
+        <source>File Changed:</source>
+        <translation>파일 변경됨:</translation>
+    </message>
+    <message>
+        <source>Whether the process&apos;s file differs from its Program&apos;s snapshot. By default it&apos;s checked as by the Service.</source>
+        <translation>프로세스 파일이 해당 프로그램의 스냅샷과 다른지 여부입니다. 기본값은 서비스와 같은 방식으로 확인합니다.</translation>
     </message>
     <message>
         <source>Direction:</source>
@@ -1433,6 +1465,10 @@ Make sure that you have a fresh backup.</source>
         <translation>구역:</translation>
     </message>
     <message>
+        <source>File:</source>
+        <translation>파일:</translation>
+    </message>
+    <message>
         <source>Program:</source>
         <translation>프로그램:</translation>
     </message>
@@ -1443,6 +1479,22 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Filter Simulator</source>
         <translation>필터 시뮬레이터</translation>
+    </message>
+    <message>
+        <source>The File&apos;s</source>
+        <translation>파일 기준</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>없음</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>아니요</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>예</translation>
     </message>
     <message>
         <source>Inbound</source>

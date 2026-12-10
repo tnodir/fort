@@ -1337,8 +1337,24 @@ Upewnij się, że masz świeżą kopię zapasową.</translation>
         <translation>Wynik sterownika może się różnić: zależy od nazw hostów zdalnego IP (filtrów host() i Stref hostów). Wpisz nazwę hosta, aby je zasymulować.</translation>
     </message>
     <message>
+        <source>Not checked</source>
+        <translation>Nie sprawdzono</translation>
+    </message>
+    <message>
+        <source>No publisher</source>
+        <translation>Brak wydawcy</translation>
+    </message>
+    <message>
+        <source>Changed</source>
+        <translation>Zmieniony</translation>
+    </message>
+    <message>
         <source>Not found</source>
         <translation>Nie znaleziono</translation>
+    </message>
+    <message>
+        <source>Rejected</source>
+        <translation>Odrzucony</translation>
     </message>
     <message>
         <source>Connection</source>
@@ -1351,6 +1367,22 @@ Upewnij się, że masz świeżą kopię zapasową.</translation>
     <message>
         <source>Select File</source>
         <translation>Wybierz plik</translation>
+    </message>
+    <message>
+        <source>Publisher:</source>
+        <translation>Wydawca:</translation>
+    </message>
+    <message>
+        <source>The publisher of the process&apos;s file. By default it&apos;s of the file&apos;s signature, as the Service checks it.</source>
+        <translation>Wydawca pliku procesu. Domyślnie z podpisu pliku, tak jak sprawdza go Usługa.</translation>
+    </message>
+    <message>
+        <source>File Changed:</source>
+        <translation>Plik zmieniony:</translation>
+    </message>
+    <message>
+        <source>Whether the process&apos;s file differs from its Program&apos;s snapshot. By default it&apos;s checked as by the Service.</source>
+        <translation>Czy plik procesu różni się od migawki jego Programu. Domyślnie jest sprawdzany tak jak przez Usługę.</translation>
     </message>
     <message>
         <source>Direction:</source>
@@ -1433,6 +1465,10 @@ Upewnij się, że masz świeżą kopię zapasową.</translation>
         <translation>Strefa:</translation>
     </message>
     <message>
+        <source>File:</source>
+        <translation>Plik:</translation>
+    </message>
+    <message>
         <source>Program:</source>
         <translation>Program:</translation>
     </message>
@@ -1443,6 +1479,22 @@ Upewnij się, że masz świeżą kopię zapasową.</translation>
     <message>
         <source>Filter Simulator</source>
         <translation>Symulator filtrów</translation>
+    </message>
+    <message>
+        <source>The File&apos;s</source>
+        <translation>Z pliku</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Brak</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Nie</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Tak</translation>
     </message>
     <message>
         <source>Inbound</source>

@@ -1337,8 +1337,24 @@ Make sure that you have a fresh backup.</source>
         <translation>قد تختلف نتيجة برنامج التشغيل: فهي تعتمد على أسماء المضيفين لعنوان IP البعيد (مرشّحات host() ومناطق المضيفين). أدخل اسم المضيف لمحاكاتها.</translation>
     </message>
     <message>
+        <source>Not checked</source>
+        <translation>لم يتم الفحص</translation>
+    </message>
+    <message>
+        <source>No publisher</source>
+        <translation>لا ناشر</translation>
+    </message>
+    <message>
+        <source>Changed</source>
+        <translation>تغيّر</translation>
+    </message>
+    <message>
         <source>Not found</source>
         <translation>غير موجود</translation>
+    </message>
+    <message>
+        <source>Rejected</source>
+        <translation>مرفوض</translation>
     </message>
     <message>
         <source>Connection</source>
@@ -1351,6 +1367,22 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Select File</source>
         <translation>اختيار ملف برنامج</translation>
+    </message>
+    <message>
+        <source>Publisher:</source>
+        <translation>الناشر:</translation>
+    </message>
+    <message>
+        <source>The publisher of the process&apos;s file. By default it&apos;s of the file&apos;s signature, as the Service checks it.</source>
+        <translation>ناشر ملف العملية. افتراضيًا يُؤخذ من توقيع الملف، كما تتحقق منه الخدمة.</translation>
+    </message>
+    <message>
+        <source>File Changed:</source>
+        <translation>تغيّر الملف:</translation>
+    </message>
+    <message>
+        <source>Whether the process&apos;s file differs from its Program&apos;s snapshot. By default it&apos;s checked as by the Service.</source>
+        <translation>هل يختلف ملف العملية عن لقطة برنامجه. افتراضيًا يُفحص كما تفحصه الخدمة.</translation>
     </message>
     <message>
         <source>Direction:</source>
@@ -1433,6 +1465,10 @@ Make sure that you have a fresh backup.</source>
         <translation>المنطقة:</translation>
     </message>
     <message>
+        <source>File:</source>
+        <translation>الملف:</translation>
+    </message>
+    <message>
         <source>Program:</source>
         <translation>البرنامج:</translation>
     </message>
@@ -1443,6 +1479,22 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Filter Simulator</source>
         <translation>محاكي المرشّح</translation>
+    </message>
+    <message>
+        <source>The File&apos;s</source>
+        <translation>حسب الملف</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>لا شيء</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>لا</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>نعم</translation>
     </message>
     <message>
         <source>Inbound</source>

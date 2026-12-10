@@ -1337,8 +1337,24 @@ Make sure that you have a fresh backup.</source>
         <translation>نتیجه درایور ممکن است متفاوت باشد: به نام‌های میزبان IP راه دور (فیلترهای host() و مناطق میزبان‌ها) بستگی دارد. برای شبیه‌سازی آن‌ها، نام میزبان را وارد کنید.</translation>
     </message>
     <message>
+        <source>Not checked</source>
+        <translation>بررسی نشده</translation>
+    </message>
+    <message>
+        <source>No publisher</source>
+        <translation>بدون ناشر</translation>
+    </message>
+    <message>
+        <source>Changed</source>
+        <translation>تغییر کرده</translation>
+    </message>
+    <message>
         <source>Not found</source>
         <translation>یافت نشد</translation>
+    </message>
+    <message>
+        <source>Rejected</source>
+        <translation>رد شده</translation>
     </message>
     <message>
         <source>Connection</source>
@@ -1351,6 +1367,22 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Select File</source>
         <translation>انتخاب فایل</translation>
+    </message>
+    <message>
+        <source>Publisher:</source>
+        <translation>ناشر:</translation>
+    </message>
+    <message>
+        <source>The publisher of the process&apos;s file. By default it&apos;s of the file&apos;s signature, as the Service checks it.</source>
+        <translation>ناشر فایل فرایند. به‌طور پیش‌فرض از امضای فایل گرفته می‌شود، همان‌طور که سرویس بررسی می‌کند.</translation>
+    </message>
+    <message>
+        <source>File Changed:</source>
+        <translation>فایل تغییر کرده:</translation>
+    </message>
+    <message>
+        <source>Whether the process&apos;s file differs from its Program&apos;s snapshot. By default it&apos;s checked as by the Service.</source>
+        <translation>آیا فایل فرایند با تصویر لحظه‌ای برنامه‌اش تفاوت دارد. به‌طور پیش‌فرض مانند سرویس بررسی می‌شود.</translation>
     </message>
     <message>
         <source>Direction:</source>
@@ -1433,6 +1465,10 @@ Make sure that you have a fresh backup.</source>
         <translation>منطقه:</translation>
     </message>
     <message>
+        <source>File:</source>
+        <translation>فایل:</translation>
+    </message>
+    <message>
         <source>Program:</source>
         <translation>برنامه:</translation>
     </message>
@@ -1443,6 +1479,22 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Filter Simulator</source>
         <translation>شبیه‌ساز فیلتر</translation>
+    </message>
+    <message>
+        <source>The File&apos;s</source>
+        <translation>طبق فایل</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>هیچ‌کدام</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>خیر</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>بله</translation>
     </message>
     <message>
         <source>Inbound</source>

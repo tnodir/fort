@@ -1337,8 +1337,24 @@ Make sure that you have a fresh backup.</source>
         <translation>驱动的结果可能不同：它取决于远程 IP 的主机名（host() 过滤器和主机区域）。输入主机名以模拟它们。</translation>
     </message>
     <message>
+        <source>Not checked</source>
+        <translation>未检查</translation>
+    </message>
+    <message>
+        <source>No publisher</source>
+        <translation>无发布者</translation>
+    </message>
+    <message>
+        <source>Changed</source>
+        <translation>已更改</translation>
+    </message>
+    <message>
         <source>Not found</source>
         <translation>未找到</translation>
+    </message>
+    <message>
+        <source>Rejected</source>
+        <translation>已拒绝</translation>
     </message>
     <message>
         <source>Connection</source>
@@ -1351,6 +1367,22 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Select File</source>
         <translation>选择文件</translation>
+    </message>
+    <message>
+        <source>Publisher:</source>
+        <translation>发布者：</translation>
+    </message>
+    <message>
+        <source>The publisher of the process&apos;s file. By default it&apos;s of the file&apos;s signature, as the Service checks it.</source>
+        <translation>进程文件的发布者。默认取自文件的签名，与服务的检查方式相同。</translation>
+    </message>
+    <message>
+        <source>File Changed:</source>
+        <translation>文件已更改：</translation>
+    </message>
+    <message>
+        <source>Whether the process&apos;s file differs from its Program&apos;s snapshot. By default it&apos;s checked as by the Service.</source>
+        <translation>进程的文件是否与其应用程序的快照不同。默认按服务的方式检查。</translation>
     </message>
     <message>
         <source>Direction:</source>
@@ -1433,6 +1465,10 @@ Make sure that you have a fresh backup.</source>
         <translation>区域：</translation>
     </message>
     <message>
+        <source>File:</source>
+        <translation>文件：</translation>
+    </message>
+    <message>
         <source>Program:</source>
         <translation>应用程序：</translation>
     </message>
@@ -1443,6 +1479,22 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Filter Simulator</source>
         <translation>过滤器模拟器</translation>
+    </message>
+    <message>
+        <source>The File&apos;s</source>
+        <translation>按文件</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>无</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>否</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>是</translation>
     </message>
     <message>
         <source>Inbound</source>

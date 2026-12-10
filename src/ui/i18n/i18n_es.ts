@@ -1337,8 +1337,24 @@ Asegúrese de tener una copia de seguridad reciente.</translation>
         <translation>El resultado del controlador puede diferir: depende de los nombres de host de la IP remota (los filtros host() y las Zonas de hosts). Introduzca el nombre de host para simularlos.</translation>
     </message>
     <message>
+        <source>Not checked</source>
+        <translation>No comprobado</translation>
+    </message>
+    <message>
+        <source>No publisher</source>
+        <translation>Sin editor</translation>
+    </message>
+    <message>
+        <source>Changed</source>
+        <translation>Cambiado</translation>
+    </message>
+    <message>
         <source>Not found</source>
         <translation>No encontrado</translation>
+    </message>
+    <message>
+        <source>Rejected</source>
+        <translation>Rechazado</translation>
     </message>
     <message>
         <source>Connection</source>
@@ -1351,6 +1367,22 @@ Asegúrese de tener una copia de seguridad reciente.</translation>
     <message>
         <source>Select File</source>
         <translation>Seleccionar archivo</translation>
+    </message>
+    <message>
+        <source>Publisher:</source>
+        <translation>Editor:</translation>
+    </message>
+    <message>
+        <source>The publisher of the process&apos;s file. By default it&apos;s of the file&apos;s signature, as the Service checks it.</source>
+        <translation>El editor del archivo del proceso. De forma predeterminada es el de la firma del archivo, como lo comprueba el Servicio.</translation>
+    </message>
+    <message>
+        <source>File Changed:</source>
+        <translation>Archivo cambiado:</translation>
+    </message>
+    <message>
+        <source>Whether the process&apos;s file differs from its Program&apos;s snapshot. By default it&apos;s checked as by the Service.</source>
+        <translation>Si el archivo del proceso difiere de la instantánea de su Programa. De forma predeterminada se comprueba como lo hace el Servicio.</translation>
     </message>
     <message>
         <source>Direction:</source>
@@ -1433,6 +1465,10 @@ Asegúrese de tener una copia de seguridad reciente.</translation>
         <translation>Zona:</translation>
     </message>
     <message>
+        <source>File:</source>
+        <translation>Archivo:</translation>
+    </message>
+    <message>
         <source>Program:</source>
         <translation>Programa:</translation>
     </message>
@@ -1443,6 +1479,22 @@ Asegúrese de tener una copia de seguridad reciente.</translation>
     <message>
         <source>Filter Simulator</source>
         <translation>Simulador de filtros</translation>
+    </message>
+    <message>
+        <source>The File&apos;s</source>
+        <translation>Del archivo</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Ninguno</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>No</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Sí</translation>
     </message>
     <message>
         <source>Inbound</source>

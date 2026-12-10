@@ -1337,8 +1337,24 @@ Stellen Sie sicher, dass Sie eine neue Sicherung haben.</translation>
         <translation>Das Ergebnis des Treibers kann abweichen: Es hängt von den Hostnamen der entfernten IP ab (den host()-Filtern und den Hosts-Zonen). Geben Sie den Hostnamen ein, um sie zu simulieren.</translation>
     </message>
     <message>
+        <source>Not checked</source>
+        <translation>Nicht geprüft</translation>
+    </message>
+    <message>
+        <source>No publisher</source>
+        <translation>Kein Herausgeber</translation>
+    </message>
+    <message>
+        <source>Changed</source>
+        <translation>Geändert</translation>
+    </message>
+    <message>
         <source>Not found</source>
         <translation>Nicht gefunden</translation>
+    </message>
+    <message>
+        <source>Rejected</source>
+        <translation>Abgelehnt</translation>
     </message>
     <message>
         <source>Connection</source>
@@ -1351,6 +1367,22 @@ Stellen Sie sicher, dass Sie eine neue Sicherung haben.</translation>
     <message>
         <source>Select File</source>
         <translation>Datei auswählen</translation>
+    </message>
+    <message>
+        <source>Publisher:</source>
+        <translation>Herausgeber:</translation>
+    </message>
+    <message>
+        <source>The publisher of the process&apos;s file. By default it&apos;s of the file&apos;s signature, as the Service checks it.</source>
+        <translation>Der Herausgeber der Datei des Prozesses. Standardmäßig der aus der Signatur der Datei, wie ihn der Dienst prüft.</translation>
+    </message>
+    <message>
+        <source>File Changed:</source>
+        <translation>Datei geändert:</translation>
+    </message>
+    <message>
+        <source>Whether the process&apos;s file differs from its Program&apos;s snapshot. By default it&apos;s checked as by the Service.</source>
+        <translation>Ob sich die Datei des Prozesses von der Momentaufnahme ihres Programms unterscheidet. Standardmäßig wird dies wie vom Dienst geprüft.</translation>
     </message>
     <message>
         <source>Direction:</source>
@@ -1433,6 +1465,10 @@ Stellen Sie sicher, dass Sie eine neue Sicherung haben.</translation>
         <translation>Zone:</translation>
     </message>
     <message>
+        <source>File:</source>
+        <translation>Datei:</translation>
+    </message>
+    <message>
         <source>Program:</source>
         <translation>Programm:</translation>
     </message>
@@ -1443,6 +1479,22 @@ Stellen Sie sicher, dass Sie eine neue Sicherung haben.</translation>
     <message>
         <source>Filter Simulator</source>
         <translation>Filtersimulator</translation>
+    </message>
+    <message>
+        <source>The File&apos;s</source>
+        <translation>Laut Datei</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Keiner</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Nein</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Ja</translation>
     </message>
     <message>
         <source>Inbound</source>

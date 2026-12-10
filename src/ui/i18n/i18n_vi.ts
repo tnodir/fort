@@ -1337,8 +1337,24 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
         <translation>Kết quả của trình điều khiển có thể khác: nó phụ thuộc vào tên máy của IP từ xa (các bộ lọc host() và các Vùng tên máy). Nhập tên máy để mô phỏng chúng.</translation>
     </message>
     <message>
+        <source>Not checked</source>
+        <translation>Chưa kiểm tra</translation>
+    </message>
+    <message>
+        <source>No publisher</source>
+        <translation>Không có nhà phát hành</translation>
+    </message>
+    <message>
+        <source>Changed</source>
+        <translation>Đã thay đổi</translation>
+    </message>
+    <message>
         <source>Not found</source>
         <translation>Không tìm thấy</translation>
+    </message>
+    <message>
+        <source>Rejected</source>
+        <translation>Bị từ chối</translation>
     </message>
     <message>
         <source>Connection</source>
@@ -1351,6 +1367,22 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
     <message>
         <source>Select File</source>
         <translation>Chọn tệp</translation>
+    </message>
+    <message>
+        <source>Publisher:</source>
+        <translation>Nhà phát hành:</translation>
+    </message>
+    <message>
+        <source>The publisher of the process&apos;s file. By default it&apos;s of the file&apos;s signature, as the Service checks it.</source>
+        <translation>Nhà phát hành của tệp tiến trình. Mặc định lấy từ chữ ký của tệp, như Dịch vụ kiểm tra.</translation>
+    </message>
+    <message>
+        <source>File Changed:</source>
+        <translation>Tệp đã thay đổi:</translation>
+    </message>
+    <message>
+        <source>Whether the process&apos;s file differs from its Program&apos;s snapshot. By default it&apos;s checked as by the Service.</source>
+        <translation>Tệp của tiến trình có khác với ảnh chụp của Chương trình hay không. Mặc định được kiểm tra như Dịch vụ.</translation>
     </message>
     <message>
         <source>Direction:</source>
@@ -1433,6 +1465,10 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
         <translation>Vùng:</translation>
     </message>
     <message>
+        <source>File:</source>
+        <translation>Tệp:</translation>
+    </message>
+    <message>
         <source>Program:</source>
         <translation>Chương trình:</translation>
     </message>
@@ -1443,6 +1479,22 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
     <message>
         <source>Filter Simulator</source>
         <translation>Trình mô phỏng bộ lọc</translation>
+    </message>
+    <message>
+        <source>The File&apos;s</source>
+        <translation>Theo tệp</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Không có</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Không</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Có</translation>
     </message>
     <message>
         <source>Inbound</source>

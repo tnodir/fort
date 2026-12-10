@@ -1337,8 +1337,24 @@ Make sure that you have a fresh backup.</source>
         <translation>ドライバーの結果は異なる場合があります: リモート IP のホスト名 (host() フィルターとホストゾーン) に依存します。それらをシミュレートするにはホスト名を入力してください。</translation>
     </message>
     <message>
+        <source>Not checked</source>
+        <translation>未確認</translation>
+    </message>
+    <message>
+        <source>No publisher</source>
+        <translation>発行元なし</translation>
+    </message>
+    <message>
+        <source>Changed</source>
+        <translation>変更あり</translation>
+    </message>
+    <message>
         <source>Not found</source>
         <translation>見つかりません</translation>
+    </message>
+    <message>
+        <source>Rejected</source>
+        <translation>拒否</translation>
     </message>
     <message>
         <source>Connection</source>
@@ -1351,6 +1367,22 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Select File</source>
         <translation>ファイルの選択</translation>
+    </message>
+    <message>
+        <source>Publisher:</source>
+        <translation>発行元:</translation>
+    </message>
+    <message>
+        <source>The publisher of the process&apos;s file. By default it&apos;s of the file&apos;s signature, as the Service checks it.</source>
+        <translation>プロセスのファイルの発行元。既定では、サービスが確認するとおり、ファイルの署名から取得されます。</translation>
+    </message>
+    <message>
+        <source>File Changed:</source>
+        <translation>ファイルの変更:</translation>
+    </message>
+    <message>
+        <source>Whether the process&apos;s file differs from its Program&apos;s snapshot. By default it&apos;s checked as by the Service.</source>
+        <translation>プロセスのファイルが、そのプログラムのスナップショットと異なるかどうか。既定ではサービスと同様に確認されます。</translation>
     </message>
     <message>
         <source>Direction:</source>
@@ -1433,6 +1465,10 @@ Make sure that you have a fresh backup.</source>
         <translation>ゾーン :</translation>
     </message>
     <message>
+        <source>File:</source>
+        <translation>ファイル:</translation>
+    </message>
+    <message>
         <source>Program:</source>
         <translation>プログラム :</translation>
     </message>
@@ -1443,6 +1479,22 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Filter Simulator</source>
         <translation>フィルターシミュレーター</translation>
+    </message>
+    <message>
+        <source>The File&apos;s</source>
+        <translation>ファイルに従う</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>なし</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>いいえ</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>はい</translation>
     </message>
     <message>
         <source>Inbound</source>

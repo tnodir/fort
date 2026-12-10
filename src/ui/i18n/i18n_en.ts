@@ -1335,7 +1335,23 @@ Make sure that you have a fresh backup.</source>
         <translation></translation>
     </message>
     <message>
+        <source>Not checked</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>No publisher</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Changed</source>
+        <translation></translation>
+    </message>
+    <message>
         <source>Not found</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Rejected</source>
         <translation></translation>
     </message>
     <message>
@@ -1348,6 +1364,22 @@ Make sure that you have a fresh backup.</source>
     </message>
     <message>
         <source>Select File</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Publisher:</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>The publisher of the process&apos;s file. By default it&apos;s of the file&apos;s signature, as the Service checks it.</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>File Changed:</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Whether the process&apos;s file differs from its Program&apos;s snapshot. By default it&apos;s checked as by the Service.</source>
         <translation></translation>
     </message>
     <message>
@@ -1431,6 +1463,10 @@ Make sure that you have a fresh backup.</source>
         <translation></translation>
     </message>
     <message>
+        <source>File:</source>
+        <translation></translation>
+    </message>
+    <message>
         <source>Program:</source>
         <translation></translation>
     </message>
@@ -1440,6 +1476,22 @@ Make sure that you have a fresh backup.</source>
     </message>
     <message>
         <source>Filter Simulator</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>The File&apos;s</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Yes</source>
         <translation></translation>
     </message>
     <message>

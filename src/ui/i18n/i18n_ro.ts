@@ -1337,8 +1337,24 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
         <translation>Rezultatul driverului poate diferi: depinde de numele gazdelor IP-ului la distanță (filtrele host() și Zonele de gazde). Introduceți numele gazdei pentru a le simula.</translation>
     </message>
     <message>
+        <source>Not checked</source>
+        <translation>Neverificat</translation>
+    </message>
+    <message>
+        <source>No publisher</source>
+        <translation>Fără editor</translation>
+    </message>
+    <message>
+        <source>Changed</source>
+        <translation>Modificat</translation>
+    </message>
+    <message>
         <source>Not found</source>
         <translation>Negăsit</translation>
+    </message>
+    <message>
+        <source>Rejected</source>
+        <translation>Respins</translation>
     </message>
     <message>
         <source>Connection</source>
@@ -1351,6 +1367,22 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
     <message>
         <source>Select File</source>
         <translation>Selectează fișierul</translation>
+    </message>
+    <message>
+        <source>Publisher:</source>
+        <translation>Editor:</translation>
+    </message>
+    <message>
+        <source>The publisher of the process&apos;s file. By default it&apos;s of the file&apos;s signature, as the Service checks it.</source>
+        <translation>Editorul fișierului procesului. Implicit este cel din semnătura fișierului, așa cum îl verifică Serviciul.</translation>
+    </message>
+    <message>
+        <source>File Changed:</source>
+        <translation>Fișier modificat:</translation>
+    </message>
+    <message>
+        <source>Whether the process&apos;s file differs from its Program&apos;s snapshot. By default it&apos;s checked as by the Service.</source>
+        <translation>Dacă fișierul procesului diferă de instantaneul Programului său. Implicit se verifică ca de către Serviciu.</translation>
     </message>
     <message>
         <source>Direction:</source>
@@ -1433,6 +1465,10 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
         <translation>Zonă:</translation>
     </message>
     <message>
+        <source>File:</source>
+        <translation>Fișier:</translation>
+    </message>
+    <message>
         <source>Program:</source>
         <translation>Program:</translation>
     </message>
@@ -1443,6 +1479,22 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
     <message>
         <source>Filter Simulator</source>
         <translation>Simulator de filtrare</translation>
+    </message>
+    <message>
+        <source>The File&apos;s</source>
+        <translation>Al fișierului</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Niciunul</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Nu</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Da</translation>
     </message>
     <message>
         <source>Inbound</source>

@@ -1336,8 +1336,24 @@ Certifique-se de que possui um backup recente.</translation>
         <translation>O resultado do driver pode ser diferente: ele depende dos nomes de host do IP remoto (os filtros host() e as Zonas de Hosts). Digite o Nome do Host para simulá-los.</translation>
     </message>
     <message>
+        <source>Not checked</source>
+        <translation>Não verificado</translation>
+    </message>
+    <message>
+        <source>No publisher</source>
+        <translation>Sem editor</translation>
+    </message>
+    <message>
+        <source>Changed</source>
+        <translation>Alterado</translation>
+    </message>
+    <message>
         <source>Not found</source>
         <translation>Não encontrado</translation>
+    </message>
+    <message>
+        <source>Rejected</source>
+        <translation>Rejeitado</translation>
     </message>
     <message>
         <source>Connection</source>
@@ -1350,6 +1366,22 @@ Certifique-se de que possui um backup recente.</translation>
     <message>
         <source>Select File</source>
         <translation>Selecionar Arquivo</translation>
+    </message>
+    <message>
+        <source>Publisher:</source>
+        <translation>Editor:</translation>
+    </message>
+    <message>
+        <source>The publisher of the process&apos;s file. By default it&apos;s of the file&apos;s signature, as the Service checks it.</source>
+        <translation>O editor do arquivo do processo. Por padrão, é o da assinatura do arquivo, como o Serviço verifica.</translation>
+    </message>
+    <message>
+        <source>File Changed:</source>
+        <translation>Arquivo alterado:</translation>
+    </message>
+    <message>
+        <source>Whether the process&apos;s file differs from its Program&apos;s snapshot. By default it&apos;s checked as by the Service.</source>
+        <translation>Se o arquivo do processo difere do instantâneo do seu Programa. Por padrão, é verificado como pelo Serviço.</translation>
     </message>
     <message>
         <source>Direction:</source>
@@ -1432,6 +1464,10 @@ Certifique-se de que possui um backup recente.</translation>
         <translation>Zona:</translation>
     </message>
     <message>
+        <source>File:</source>
+        <translation>Arquivo:</translation>
+    </message>
+    <message>
         <source>Program:</source>
         <translation>Programa:</translation>
     </message>
@@ -1442,6 +1478,22 @@ Certifique-se de que possui um backup recente.</translation>
     <message>
         <source>Filter Simulator</source>
         <translation>Simulador de Filtro</translation>
+    </message>
+    <message>
+        <source>The File&apos;s</source>
+        <translation>Do arquivo</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Nenhum</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Não</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Sim</translation>
     </message>
     <message>
         <source>Inbound</source>

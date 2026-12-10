@@ -1337,8 +1337,24 @@ Assurez-vous que vous avez une nouvelle sauvegarde.</translation>
         <translation>Le résultat du pilote peut différer : il dépend des noms d&apos;hôtes de l&apos;IP distante (les filtres host() et les Zones d&apos;hôtes). Saisissez le nom d&apos;hôte pour les simuler.</translation>
     </message>
     <message>
+        <source>Not checked</source>
+        <translation>Non vérifié</translation>
+    </message>
+    <message>
+        <source>No publisher</source>
+        <translation>Aucun éditeur</translation>
+    </message>
+    <message>
+        <source>Changed</source>
+        <translation>Modifié</translation>
+    </message>
+    <message>
         <source>Not found</source>
         <translation>Introuvable</translation>
+    </message>
+    <message>
+        <source>Rejected</source>
+        <translation>Rejeté</translation>
     </message>
     <message>
         <source>Connection</source>
@@ -1351,6 +1367,22 @@ Assurez-vous que vous avez une nouvelle sauvegarde.</translation>
     <message>
         <source>Select File</source>
         <translation>Choisir un fichier</translation>
+    </message>
+    <message>
+        <source>Publisher:</source>
+        <translation>Éditeur :</translation>
+    </message>
+    <message>
+        <source>The publisher of the process&apos;s file. By default it&apos;s of the file&apos;s signature, as the Service checks it.</source>
+        <translation>L&apos;éditeur du fichier du processus. Par défaut, c&apos;est celui de la signature du fichier, comme le vérifie le Service.</translation>
+    </message>
+    <message>
+        <source>File Changed:</source>
+        <translation>Fichier modifié :</translation>
+    </message>
+    <message>
+        <source>Whether the process&apos;s file differs from its Program&apos;s snapshot. By default it&apos;s checked as by the Service.</source>
+        <translation>Indique si le fichier du processus diffère de l&apos;instantané de son Programme. Par défaut, il est vérifié comme le fait le Service.</translation>
     </message>
     <message>
         <source>Direction:</source>
@@ -1433,6 +1465,10 @@ Assurez-vous que vous avez une nouvelle sauvegarde.</translation>
         <translation>Zone :</translation>
     </message>
     <message>
+        <source>File:</source>
+        <translation>Fichier :</translation>
+    </message>
+    <message>
         <source>Program:</source>
         <translation>Programme :</translation>
     </message>
@@ -1443,6 +1479,22 @@ Assurez-vous que vous avez une nouvelle sauvegarde.</translation>
     <message>
         <source>Filter Simulator</source>
         <translation>Simulateur de filtre</translation>
+    </message>
+    <message>
+        <source>The File&apos;s</source>
+        <translation>Selon le fichier</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Aucun</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Non</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Oui</translation>
     </message>
     <message>
         <source>Inbound</source>

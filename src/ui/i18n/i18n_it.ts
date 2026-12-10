@@ -1337,8 +1337,24 @@ Assicurati di avere un nuovo backup.</translation>
         <translation>Il risultato del driver può differire: dipende dai nomi host dell&apos;IP remoto (i filtri host() e le Zone host). Inserisci il nome host per simularli.</translation>
     </message>
     <message>
+        <source>Not checked</source>
+        <translation>Non verificato</translation>
+    </message>
+    <message>
+        <source>No publisher</source>
+        <translation>Nessun autore</translation>
+    </message>
+    <message>
+        <source>Changed</source>
+        <translation>Modificato</translation>
+    </message>
+    <message>
         <source>Not found</source>
         <translation>Non trovato</translation>
+    </message>
+    <message>
+        <source>Rejected</source>
+        <translation>Rifiutato</translation>
     </message>
     <message>
         <source>Connection</source>
@@ -1351,6 +1367,22 @@ Assicurati di avere un nuovo backup.</translation>
     <message>
         <source>Select File</source>
         <translation>Seleziona file</translation>
+    </message>
+    <message>
+        <source>Publisher:</source>
+        <translation>Autore:</translation>
+    </message>
+    <message>
+        <source>The publisher of the process&apos;s file. By default it&apos;s of the file&apos;s signature, as the Service checks it.</source>
+        <translation>L&apos;autore del file del processo. Per impostazione predefinita è quello della firma del file, come lo verifica il Servizio.</translation>
+    </message>
+    <message>
+        <source>File Changed:</source>
+        <translation>File modificato:</translation>
+    </message>
+    <message>
+        <source>Whether the process&apos;s file differs from its Program&apos;s snapshot. By default it&apos;s checked as by the Service.</source>
+        <translation>Indica se il file del processo differisce dallo snapshot del suo Programma. Per impostazione predefinita è verificato come dal Servizio.</translation>
     </message>
     <message>
         <source>Direction:</source>
@@ -1433,6 +1465,10 @@ Assicurati di avere un nuovo backup.</translation>
         <translation>Zona:</translation>
     </message>
     <message>
+        <source>File:</source>
+        <translation>File:</translation>
+    </message>
+    <message>
         <source>Program:</source>
         <translation>Programma:</translation>
     </message>
@@ -1443,6 +1479,22 @@ Assicurati di avere un nuovo backup.</translation>
     <message>
         <source>Filter Simulator</source>
         <translation>Simulatore filtro</translation>
+    </message>
+    <message>
+        <source>The File&apos;s</source>
+        <translation>Del file</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Nessuno</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>No</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Sì</translation>
     </message>
     <message>
         <source>Inbound</source>
