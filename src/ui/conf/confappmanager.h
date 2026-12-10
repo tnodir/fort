@@ -36,7 +36,7 @@ public:
     virtual bool addOrUpdateAppPath(const QString &appOriginPath, App::Action action);
 
     virtual bool addOrUpdateApp(App &app, bool onlyUpdate = false);
-    virtual bool updateApp(App &app);
+    bool updateApp(App &app);
     virtual bool updateAppName(qint64 appId, const QString &appName);
     virtual bool deleteApps(const QVector<qint64> &appIdList);
     /* Alerts the Program in the driver too */
@@ -57,6 +57,10 @@ public:
 
     virtual bool canUpdateDriverConf() const { return true; }
     virtual bool updateDriverConf(bool onlyFlags = false);
+
+    /* By the columns: file_version, file_signer, signer_subject, sign_status, file_hash,
+     * accept_time, prev_version, prev_hash, update_time */
+    static void fillAppFileSnapshot(AppFileSnapshot &snapshot, const SqliteStmt &stmt, int column);
 
 signals:
     void appAlerted(bool alerted = true);
@@ -80,6 +84,11 @@ private:
 
     void beginAddOrUpdateApp(App &app, bool onlyUpdate, bool &ok);
     void endAddOrUpdateApp(const App &app, bool onlyUpdate);
+
+    void saveAppFiles(App &app, bool &ok);
+    void saveAppFile(qint64 appId, const QString &normPath, AppFileSnapshot &snapshot, bool &ok);
+    void deleteUnmatchedAppFiles(const App &app, bool &ok);
+    QStringList appFilePaths(qint64 appId);
 
     bool deleteApp(qint64 appId, bool &isWildcard);
 

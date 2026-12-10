@@ -1,8 +1,12 @@
 #include "confutil.h"
 
+#include <algorithm>
+
 #include <common/fortconf.h>
 
 #include <conf/rule.h>
+#include <driver/drivercommon.h>
+#include <util/fileutil.h>
 #include <util/net/actionrange.h>
 #include <util/net/optionrange.h>
 #include <util/stringutil.h>
@@ -16,6 +20,22 @@ inline constexpr char terminatingRuleComment[] = "# Terminating";
 
 // The line between the filters of the Program's filters' text: a filter may be of several lines
 inline constexpr QLatin1String appFiltersSeparator("\n;\n", 3);
+
+// As the driver finds the Program by the path
+bool appLinePathMatched(const QString &line, const QString &normPath)
+{
+    bool isWild = false;
+    bool isPrefix = false;
+    const QString path = FileUtil::normalizePath(ConfUtil::parseAppPath(line, isWild, isPrefix));
+    if (path.isEmpty())
+        return false;
+
+    if (isWild) {
+        return DriverCommon::wildMatch(path, normPath);
+    }
+
+    return isPrefix ? normPath.startsWith(path) : (normPath == path);
+}
 
 void parseFilterRange(const RuleFilter *filter, ValueRange &range)
 {
@@ -147,6 +167,31 @@ QString ConfUtil::parseAppPath(const QStringView line, bool &isWild, bool &isPre
     }
 
     return path.toString();
+}
+
+QStringList ConfUtil::appTextLines(const QString &text)
+{
+    QStringList list;
+
+    const auto lines = StringUtil::tokenizeView(text, QLatin1Char('\n'));
+
+    for (const auto &line : lines) {
+        const auto lineTrimmed = line.trimmed();
+        if (lineTrimmed.isEmpty() || lineTrimmed.startsWith('#')) // commented line
+            continue;
+
+        list.append(lineTrimmed.toString());
+    }
+
+    return list;
+}
+
+bool ConfUtil::appTextPathMatched(const QString &text, const QString &normPath)
+{
+    const QStringList lines = appTextLines(text);
+
+    return std::any_of(lines.begin(), lines.end(),
+            [&](const QString &line) { return appLinePathMatched(line, normPath); });
 }
 
 void ConfUtil::parseAppFiltersText(const QString &filtersText, Rule &rule)

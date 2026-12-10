@@ -28,14 +28,6 @@ bool processConfAppManager_addOrUpdateApp(
     return confAppManager->addOrUpdateApp(app, p.args.value(1).toBool());
 }
 
-bool processConfAppManager_updateApp(
-        ConfAppManager *confAppManager, const ProcessCommandArgs &p, ProcessCommandResult & /*r*/)
-{
-    App app = ConfAppManagerRpc::varListToApp(p.args.value(0).toList());
-
-    return confAppManager->updateApp(app);
-}
-
 bool processConfAppManager_updateAppName(
         ConfAppManager *confAppManager, const ProcessCommandArgs &p, ProcessCommandResult & /*r*/)
 {
@@ -99,7 +91,6 @@ using processConfAppManager_func = bool (*)(
 static const processConfAppManager_func processConfAppManager_funcList[] = {
     &processConfAppManager_addOrUpdateAppPath, // Rpc_ConfAppManager_addOrUpdateAppPath,
     &processConfAppManager_addOrUpdateApp, // Rpc_ConfAppManager_addOrUpdateApp,
-    &processConfAppManager_updateApp, // Rpc_ConfAppManager_updateApp,
     &processConfAppManager_updateAppName, // Rpc_ConfAppManager_updateAppName,
     &processConfAppManager_deleteApps, // Rpc_ConfAppManager_deleteApps,
     &processConfAppManager_clearAlerts, // Rpc_ConfAppManager_clearAlerts,
@@ -134,12 +125,6 @@ bool ConfAppManagerRpc::addOrUpdateApp(App &app, bool onlyUpdate)
 {
     return rpcManager()->doOnServer(
             Control::Rpc_ConfAppManager_addOrUpdateApp, { appToVarList(app), onlyUpdate });
-}
-
-bool ConfAppManagerRpc::updateApp(App &app)
-{
-    return rpcManager()->doOnServer(
-            Control::Rpc_ConfAppManager_updateApp, { QVariant(appToVarList(app)) });
 }
 
 bool ConfAppManagerRpc::updateAppName(qint64 appId, const QString &appName)
@@ -213,7 +198,11 @@ QVariantList ConfAppManagerRpc::appToVarList(const App &app)
         app.inLimitEnabled, app.outLimitEnabled, app.groups, app.speedLimits.in_limit_id,
         app.speedLimits.out_limit_id, app.proxyId, app.zones.accept_mask, app.zones.reject_mask,
         app.appId, app.appOriginPath, app.appPath, app.iconPath, app.appName, app.notes,
-        app.scheduleAction, app.scheduleTime, app.filtersText, ruleSetList };
+        app.scheduleAction, app.scheduleTime, app.filtersText, app.publisherId,
+        app.checkFileChanges, app.fileSnapshot.version, app.fileSnapshot.signer,
+        app.fileSnapshot.subject, app.fileSnapshot.signStatus, app.fileSnapshot.hash,
+        app.fileSnapshot.acceptTime, app.fileSnapshot.prevVersion, app.fileSnapshot.prevHash,
+        app.fileSnapshot.updateTime, ruleSetList };
 }
 
 App ConfAppManagerRpc::varListToApp(const QVariantList &v)
@@ -251,7 +240,18 @@ App ConfAppManagerRpc::varListToApp(const QVariantList &v)
     app.scheduleAction = v.value(29).toInt();
     app.scheduleTime = v.value(30).toDateTime();
     app.filtersText = v.value(31).toString();
-    VariantUtil::listToVector(v.value(32).toList(), app.ruleSet);
+    app.publisherId = v.value(32).toUInt();
+    app.checkFileChanges = v.value(33).toBool();
+    app.fileSnapshot.version = v.value(34).toString();
+    app.fileSnapshot.signer = v.value(35).toString();
+    app.fileSnapshot.subject = v.value(36).toString();
+    app.fileSnapshot.signStatus = v.value(37).toInt();
+    app.fileSnapshot.hash = v.value(38).toByteArray();
+    app.fileSnapshot.acceptTime = v.value(39).toDateTime();
+    app.fileSnapshot.prevVersion = v.value(40).toString();
+    app.fileSnapshot.prevHash = v.value(41).toByteArray();
+    app.fileSnapshot.updateTime = v.value(42).toDateTime();
+    VariantUtil::listToVector(v.value(43).toList(), app.ruleSet);
     return app;
 }
 

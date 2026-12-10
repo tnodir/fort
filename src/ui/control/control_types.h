@@ -59,7 +59,6 @@ enum Command : quint8 {
 
     Rpc_ConfAppManager_addOrUpdateAppPath,
     Rpc_ConfAppManager_addOrUpdateApp,
-    Rpc_ConfAppManager_updateApp,
     Rpc_ConfAppManager_updateAppName,
     Rpc_ConfAppManager_deleteApps,
     Rpc_ConfAppManager_clearAlerts,

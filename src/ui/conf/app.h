@@ -10,6 +10,24 @@
 #include <conf/rule.h>
 #include <util/conf/connapp.h>
 
+// The Program's file as the user accepted it
+struct AppFileSnapshot
+{
+    bool operator==(const AppFileSnapshot &o) const = default;
+
+    qint8 signStatus = 0; // AppInfo::SignStatus
+
+    QDateTime acceptTime; // null - accepted on the save
+    QDateTime updateTime; // of the same publisher's update; null - none
+
+    QString version;
+    QString prevVersion; // replaced by the update
+    QString signer; // the signing certificate's subject: CN, O, C; empty - not signed validly
+    QString subject; // the signing certificate's full subject
+    QByteArray hash; // Authenticode digest
+    QByteArray prevHash; // replaced by the update: its still running processes
+};
+
 class App
 {
 public:
@@ -30,7 +48,7 @@ public:
     bool isZonesEqual(const App &o) const;
     bool isSpeedLimitsEqual(const App &o) const;
     bool isLinksEqual(const App &o) const; // to the other conf objects
-    bool isPathsEqual(const App &o) const;
+    bool isFileEqual(const App &o) const;
     bool isScheduleEqual(const App &o) const;
     bool isTextsEqual(const App &o) const;
     bool isOptionsEqual(const App &o) const;
@@ -83,12 +101,15 @@ public:
     bool alerted : 1 = false;
     bool inLimitEnabled : 1 = true;
     bool outLimitEnabled : 1 = true;
+    bool checkFileChanges : 1 = true;
 
     qint8 scheduleAction : 4 = ActionBlock;
 
     quint8 proxyId = 0;
 
     FORT_SPEED_LIMIT_IDS speedLimits = {};
+
+    quint16 publisherId = 0; // the file must be signed by the publisher, 0 - any file
 
     quint32 groups = 0;
 
@@ -102,6 +123,8 @@ public:
     QString appName;
     QString notes;
     QString filtersText;
+
+    AppFileSnapshot fileSnapshot; // the exact path's file's one; a mask's files have their own
 
     RuleSetList ruleSet;
 
