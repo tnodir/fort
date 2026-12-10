@@ -11,6 +11,7 @@ QT_FORWARD_DECLARE_CLASS(QAbstractButton)
 struct ProgramFileOptions;
 
 class AppPathChecker;
+class FileChangeField;
 class GroupsSelector;
 class LineEdit;
 class NetworkPathField;
@@ -57,6 +58,7 @@ private:
     void initializeFormFields(bool isSingleSelection = true);
     void initializePathField(bool isSingleSelection);
     void initializePublisherField(bool isSingleSelection);
+    void initializeFileChangeField();
     void initializeNameField(bool isSingleSelection);
     void initializeNotesField(bool isSingleSelection);
     void initializeFocus();
@@ -146,6 +148,7 @@ private:
     NetworkPathField *m_networkPathField = nullptr;
     QLabel *m_labelPublisher = nullptr;
     PublisherField *m_publisherField = nullptr;
+    FileChangeField *m_fileChangeField = nullptr;
     QLabel *m_labelEditName = nullptr;
     LineEdit *m_editName = nullptr;
     QToolButton *m_btGetName = nullptr;

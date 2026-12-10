@@ -2,6 +2,8 @@
 
 #include <QLoggingCategory>
 
+#include <utility>
+
 #include <conf/app.h>
 #include <conf/confappmanager.h>
 #include <conf/confmanager.h>
@@ -17,6 +19,7 @@
 #include <util/fileutil.h>
 
 #include "appinfomanager.h"
+#include "appinfoutil.h"
 
 using namespace Fort;
 
@@ -72,6 +75,12 @@ bool isFileSignerMissed(const AppFileSnapshot &file, const App &app, bool change
         return false;
 
     return changed || !(app.isValid() && app.publisherId == 0);
+}
+
+// The process's file can be accepted by the user: it's read and its signature is checked
+bool isProcFileAcceptable(const AppFileProc &proc)
+{
+    return !proc.unread && proc.file.signStatus != AppInfo::SignError;
 }
 
 IniOptions::FileChangeAskMode iniFileChangeAskMode()
@@ -173,7 +182,7 @@ void AppFileManager::setUp()
 
     connect(confAppManager, &ConfAppManager::appsChanged, this, &AppFileManager::handleConfChanged);
     connect(confAppManager, &ConfAppManager::appsDriverUpdated, this,
-            &AppFileManager::handleConfChanged);
+            &AppFileManager::handleAppsUpdated);
     connect(confPublisherManager, &ConfPublisherManager::publishersChanged, this,
             &AppFileManager::handleConfChanged);
     connect(confManager, &ConfManager::imported, this, &AppFileManager::handleConfChanged);
@@ -253,6 +262,15 @@ void AppFileManager::handleFinishedInfoLookup(const QString &appPath, const AppI
     }
 }
 
+void AppFileManager::handleAppsUpdated(const QVector<qint64> &appIdList)
+{
+    for (const qint64 appId : appIdList) {
+        m_updatedAppIds.insert(appId);
+    }
+
+    handleConfChanged();
+}
+
 void AppFileManager::handleConfChanged()
 {
     m_checkFileAppPathsLoaded = false;
@@ -302,6 +320,8 @@ void AppFileManager::checkTimeouts()
 
 void AppFileManager::recheckProcs()
 {
+    const QSet<qint64> updatedAppIds = std::exchange(m_updatedAppIds, {});
+
     QHash<quint32, App> apps; // by the processes' Programs
 
     for (auto it = m_procs.begin(); it != m_procs.end(); ++it) {
@@ -315,6 +335,10 @@ void AppFileManager::recheckProcs()
         }
 
         App app = procCheckedApp(pathApp(appIt.value(), proc.path), proc.inherited);
+
+        if (updatedAppIds.contains(proc.appId) && isAlertedAgain(proc, app)) {
+            proc.alerted = false;
+        }
 
         checkProc(it.key(), proc, app);
     }
@@ -457,6 +481,30 @@ bool AppFileManager::isAppMismatched(const App &app, FORT_APP_FILE answer) const
     appData.publisher_id = app.publisherId;
 
     return DriverCommon::confAppFileMismatch(appData, answer);
+}
+
+// The Program's update (e.g. its Allow) deletes the alert, but doesn't accept the file: the
+// Program not blocked by the user is alerted again. A file not read or with a failed signature's
+// check can't be accepted.
+bool AppFileManager::isAlertedAgain(const AppFileProc &proc, const App &app) const
+{
+    if (!proc.alerted || !isProcFileAcceptable(proc))
+        return false;
+
+    return !app.blocked && !isPathFileAccepted(proc.path, app);
+}
+
+// Nothing to accept: the mismatched process is of the path's former file
+bool AppFileManager::isPathFileAccepted(const QString &path, const App &app) const
+{
+    if (!AppInfoUtil::fileExists(path))
+        return true;
+
+    AppInfo appInfo;
+    if (!appInfoManager()->loadFreshInfoFromDb(path, appInfo) || !appInfo.isSignChecked())
+        return false;
+
+    return !isAppMismatched(app, fileAnswer(appInfo.fileSnapshot(), path, app));
 }
 
 // The process's mismatch is alerted once, till its file confirms the Program

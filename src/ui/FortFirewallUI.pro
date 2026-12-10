@@ -242,6 +242,7 @@ SOURCES += \
     form/prog/appgroupsmenu.cpp \
     form/prog/appoptionmenu.cpp \
     form/prog/pages/progbasepage.cpp \
+    form/prog/pages/general/filechangefield.cpp \
     form/prog/pages/general/filesignaturefield.cpp \
     form/prog/pages/general/networkpathfield.cpp \
     form/prog/pages/general/publisherfield.cpp \
@@ -767,6 +768,7 @@ HEADERS += \
     form/prog/appgroupsmenu.h \
     form/prog/appoptionmenu.h \
     form/prog/pages/progbasepage.h \
+    form/prog/pages/general/filechangefield.h \
     form/prog/pages/general/filesignaturefield.h \
     form/prog/pages/general/networkpathfield.h \
     form/prog/pages/general/publisherfield.h \

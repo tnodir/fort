@@ -79,6 +79,15 @@ void ProgramEditController::saveChanges()
     }
 }
 
+// The Service may update the snapshot while the window is open
+void ProgramEditController::updateFileSnapshot()
+{
+    if (isNew() || m_app.isWildcard)
+        return;
+
+    m_app.fileSnapshot = confAppManager()->appFileSnapshot(m_app.appId, m_app.appPath);
+}
+
 bool ProgramEditController::save()
 {
     const bool isSingleSelection = this->isSingleSelection();
@@ -86,6 +95,8 @@ bool ProgramEditController::save()
     if (isSingleSelection && !checkValidateFields()) {
         return false;
     }
+
+    updateFileSnapshot();
 
     App app;
     app.appId = m_app.appId;
@@ -97,6 +108,7 @@ bool ProgramEditController::save()
         return saveMulti(app);
     }
 
+    // By the file checks' option filled
     ProgramFileOptions opt;
     emit fillAppFile(app, opt);
 
@@ -109,6 +121,20 @@ bool ProgramEditController::save()
 
     if (!saveSingle(app)) {
         revertAppPublisher(knownPublisher, opt.publisher);
+        return false;
+    }
+
+    return saveFileOptions(app, opt);
+}
+
+bool ProgramEditController::saveFileOptions(const App &app, const ProgramFileOptions &opt)
+{
+    // A new Program has no files' snapshots
+    if (isNew())
+        return true;
+
+    if (opt.acceptFileChanges && !confAppManager()->acceptAppFileChanges(app.appId)) {
+        showSaveAppError();
         return false;
     }
 

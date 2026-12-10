@@ -58,6 +58,9 @@ App alertApp(const App &savedApp)
 
 ProgramAlertWindow::ProgramAlertWindow(QWidget *parent) : ProgramEditDialog(parent, {})
 {
+    // The alerted file is accepted by saving
+    ctrl()->setAcceptFileChange(true);
+
     setupUi();
 
     setupFormWindow();

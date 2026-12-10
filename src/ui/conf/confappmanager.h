@@ -45,6 +45,8 @@ public:
     virtual bool addOrUpdateApp(App &app, bool onlyUpdate = false);
     bool updateApp(App &app);
     virtual bool updateAppName(qint64 appId, const QString &appName);
+    /* Forgets the snapshots of all the Program's files and its alert: their next ones are taken */
+    virtual bool acceptAppFileChanges(qint64 appId);
     virtual bool deleteApps(const QVector<qint64> &appIdList);
     /* Alerts the Program in the driver too */
     virtual bool addAlertedApp(qint64 appId);
