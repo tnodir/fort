@@ -295,6 +295,35 @@ A server program on the Localhost needs to be allowed as well.</source>
     </message>
 </context>
 <context>
+    <name>AppInfo</name>
+    <message>
+        <source>Unsigned</source>
+        <translation>未签名</translation>
+    </message>
+    <message>
+        <source>Valid Signature</source>
+        <translation>有效签名</translation>
+    </message>
+    <message>
+        <source>Invalid Signature</source>
+        <translation>无效签名</translation>
+    </message>
+    <message>
+        <source>Untrusted Signature</source>
+        <translation>不受信任的签名</translation>
+    </message>
+    <message>
+        <source>Signature Error</source>
+        <translation>签名错误</translation>
+    </message>
+    <message>
+        <source>On a drive without the NTFS change journal (e.g. a USB flash drive),
+an overwritten file of the same size and modification time isn&apos;t noticed.</source>
+        <translation>在没有 NTFS 更改日志的驱动器（例如 U 盘）上，
+大小和修改时间不变的文件覆盖不会被发现。</translation>
+    </message>
+</context>
+<context>
     <name>AppInfoRow</name>
     <message>
         <source>Copy Path</source>
@@ -391,8 +420,16 @@ A server program on the Localhost needs to be allowed as well.</source>
         <translation>区域</translation>
     </message>
     <message>
+        <source>Publisher</source>
+        <translation>发布者</translation>
+    </message>
+    <message>
         <source>Notes</source>
         <translation>注意</translation>
+    </message>
+    <message>
+        <source>By the trusted publisher, else asked</source>
+        <translation>按受信任的发布者允许，否则询问</translation>
     </message>
     <message>
         <source>Allowed Zones:</source>
@@ -510,16 +547,16 @@ A server program on the Localhost needs to be allowed as well.</source>
         <translation>无法导入备份</translation>
     </message>
     <message>
+        <source>Only new Programs will be added after successful import. Continue?</source>
+        <translation>导入成功后才会添加新的应用程序。是否继续？</translation>
+    </message>
+    <message>
         <source>All Options, Programs and Statistics (if exported) will be replaced after successful import. Continue?
 
 Make sure that you have a fresh backup.</source>
         <translation>所有选项、应用程序和统计数据（如已导出）都将在成功导入后被替换。是否继续？
 
 请确保您有进行完整的备份。</translation>
-    </message>
-    <message>
-        <source>Only new Programs will be added after successful import. Continue?</source>
-        <translation>导入成功后才会添加新的应用程序。是否继续？</translation>
     </message>
 </context>
 <context>
@@ -1121,6 +1158,22 @@ When off, the programs&apos; UDP connections to the Internet are blocked.</sourc
         <translation>未知应用程序的代理中继</translation>
     </message>
     <message>
+        <source>Program&apos;s publisher mismatch</source>
+        <translation>应用程序的发布者不匹配</translation>
+    </message>
+    <message>
+        <source>Program&apos;s file changed</source>
+        <translation>应用程序的文件已更改</translation>
+    </message>
+    <message>
+        <source>Program&apos;s file unverified</source>
+        <translation>应用程序的文件无法验证</translation>
+    </message>
+    <message>
+        <source>Paused till the process&apos;s file is checked</source>
+        <translation>已暂停，等待检查进程的文件</translation>
+    </message>
+    <message>
         <source>Not bound to its interface</source>
         <translation>未绑定到其接口</translation>
     </message>
@@ -1187,6 +1240,26 @@ When off, the programs&apos; UDP connections to the Internet are blocked.</sourc
     <message>
         <source>IPv6 isn&apos;t proxied with the &quot;Proxy IPv6&quot; option off</source>
         <translation>“代理 IPv6”选项关闭时，IPv6 不经过代理</translation>
+    </message>
+    <message>
+        <source>Accept the file&apos;s change in the Program&apos;s window to allow it</source>
+        <translation>请在应用程序的窗口中接受文件的更改以允许该应用程序</translation>
+    </message>
+    <message>
+        <source>The process&apos;s file can&apos;t be verified: it&apos;s open for writing, replaced, not readable by the Service, its signature can&apos;t be checked or its check timed out</source>
+        <translation>进程的文件无法验证：它已打开用于写入、已被替换、服务无法读取、无法检查其签名或其检查已超时</translation>
+    </message>
+    <message>
+        <source>Restart the program to check its file again</source>
+        <translation>请重启应用程序以重新检查其文件</translation>
+    </message>
+    <message>
+        <source>Expected publisher: %1</source>
+        <translation>预期的发布者：%1</translation>
+    </message>
+    <message>
+        <source>The file isn&apos;t signed, is signed by another publisher or by the same one with another root certificate</source>
+        <translation>文件未签名、由其他发布者签名，或由同一发布者使用另一个根证书签名</translation>
     </message>
     <message>
         <source>E.g. the connection came to the address of another interface, the program&apos;s
@@ -1703,6 +1776,48 @@ Fort Firewall 服务在过滤 DNS 时设置 DNS 客户端的“AllowUnqualifiedQ
     </message>
 </context>
 <context>
+    <name>FileChangeField</name>
+    <message>
+        <source>Accept the change</source>
+        <translation>接受更改</translation>
+    </message>
+    <message>
+        <source>not signed</source>
+        <translation>未签名</translation>
+    </message>
+    <message>
+        <source>publisher changed</source>
+        <translation>发布者已更改</translation>
+    </message>
+    <message>
+        <source>File changed</source>
+        <translation>文件已更改</translation>
+    </message>
+    <message>
+        <source>File changed: %1</source>
+        <translation>文件已更改：%1</translation>
+    </message>
+    <message>
+        <source>Updated: %1 → %2, %3</source>
+        <translation>已更新：%1 → %2，%3</translation>
+    </message>
+</context>
+<context>
+    <name>FileSignatureField</name>
+    <message>
+        <source>Add the publisher…</source>
+        <translation>添加发布者…</translation>
+    </message>
+    <message>
+        <source>%1 (another root)</source>
+        <translation>%1（另一个根）</translation>
+    </message>
+    <message>
+        <source>Root Certificate: %1</source>
+        <translation>根证书：%1</translation>
+    </message>
+</context>
+<context>
     <name>FilterEditDialog</name>
     <message>
         <source>Action:</source>
@@ -1953,8 +2068,44 @@ a path with spaces or symbols in quotes</source>
         <translation>驱动的结果可能不同：它取决于远程 IP 的主机名（host() 过滤器和主机区域）。输入主机名以模拟它们。</translation>
     </message>
     <message>
+        <source>The Publisher and File Changed aren&apos;t taken into account: the driver doesn&apos;t check the file in this case.</source>
+        <translation>发布者和文件更改未被考虑：在这种情况下驱动不检查文件。</translation>
+    </message>
+    <message>
+        <source>The file is being checked: simulate again to get the result by its check.</source>
+        <translation>正在检查文件：请重新模拟以获得检查后的结果。</translation>
+    </message>
+    <message>
+        <source>Not checked</source>
+        <translation>未检查</translation>
+    </message>
+    <message>
+        <source>Not checked yet</source>
+        <translation>尚未检查</translation>
+    </message>
+    <message>
+        <source>Unverified</source>
+        <translation>无法验证</translation>
+    </message>
+    <message>
+        <source>No publisher</source>
+        <translation>无发布者</translation>
+    </message>
+    <message>
+        <source>Changed</source>
+        <translation>已更改</translation>
+    </message>
+    <message>
+        <source>Trusted publisher: %1</source>
+        <translation>受信任的发布者：%1</translation>
+    </message>
+    <message>
         <source>Not found</source>
         <translation>未找到</translation>
+    </message>
+    <message>
+        <source>Rejected</source>
+        <translation>已拒绝</translation>
     </message>
     <message>
         <source>Connection</source>
@@ -1975,6 +2126,22 @@ a path with spaces or symbols in quotes</source>
     <message>
         <source>Program with &quot;Rules inheritance&quot;</source>
         <translation>启用了“规则继承”的应用程序</translation>
+    </message>
+    <message>
+        <source>Publisher:</source>
+        <translation>发布者：</translation>
+    </message>
+    <message>
+        <source>The publisher of the process&apos;s file. By default it&apos;s of the file&apos;s signature, as the Service checks it.</source>
+        <translation>进程文件的发布者。默认取自文件的签名，与服务的检查方式相同。</translation>
+    </message>
+    <message>
+        <source>File Changed:</source>
+        <translation>文件已更改：</translation>
+    </message>
+    <message>
+        <source>Whether the process&apos;s file differs from its Program&apos;s snapshot or can&apos;t be verified (e.g. it&apos;s open for writing). By default it&apos;s checked as by the Service.</source>
+        <translation>进程的文件是否与其应用程序的快照不同或无法验证（例如已打开用于写入）。默认按服务的方式检查。</translation>
     </message>
     <message>
         <source>Direction:</source>
@@ -2065,12 +2232,32 @@ Without the Service it&apos;s filtered as the other programs&apos; ones.</source
         <translation>区域：</translation>
     </message>
     <message>
+        <source>File:</source>
+        <translation>文件：</translation>
+    </message>
+    <message>
         <source>Program:</source>
         <translation>应用程序：</translation>
     </message>
     <message>
         <source>Filter Simulator</source>
         <translation>过滤器模拟器</translation>
+    </message>
+    <message>
+        <source>The File&apos;s</source>
+        <translation>按文件</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>无</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>否</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>是</translation>
     </message>
     <message>
         <source>Inbound</source>
@@ -3711,6 +3898,26 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <translation>不删除当前未挂载的驱动器上的应用程序</translation>
     </message>
     <message>
+        <source>Ask again on a file&apos;s change:</source>
+        <translation>文件更改时再次询问：</translation>
+    </message>
+    <message>
+        <source>Ask again, when a Program&apos;s file differs from the saved one</source>
+        <translation>当应用程序的文件与保存的文件不同时再次询问</translation>
+    </message>
+    <message>
+        <source>Never</source>
+        <translation>从不</translation>
+    </message>
+    <message>
+        <source>On the publisher&apos;s change</source>
+        <translation>发布者更改时</translation>
+    </message>
+    <message>
+        <source>On any change</source>
+        <translation>任何更改时</translation>
+    </message>
+    <message>
         <source>Write the driver&apos;s configuration changes to the System event log</source>
         <translation>将驱动程序的配置更改写入系统事件日志</translation>
     </message>
@@ -3960,6 +4167,10 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <translation>切换通配符</translation>
     </message>
     <message>
+        <source>Publisher:</source>
+        <translation>发布者：</translation>
+    </message>
+    <message>
         <source>Name:</source>
         <translation>名称：</translation>
     </message>
@@ -4196,6 +4407,34 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
     <message>
         <source>Don&apos;t purge as obsolete</source>
         <translation>不清理过时的数据</translation>
+    </message>
+    <message>
+        <source>Check the file&apos;s changes</source>
+        <translation>检查文件的更改</translation>
+    </message>
+    <message>
+        <source>Ask again, when a Program&apos;s file differs from the saved one
+
+No effect, when the option &quot;Ask again on a file&apos;s change&quot; is &quot;Never&quot;,
+and for a wildcard program with a publisher.
+
+A wildcard program&apos;s file which can&apos;t be read is allowed, until it&apos;s read once and saved.</source>
+        <translation>当应用程序的文件与保存的文件不同时再次询问
+
+当选项“文件更改时再次询问”为“从不”时，
+以及对于设有发布者的通配符应用程序，此项无效。
+
+通配符应用程序中无法读取的文件会被允许，直到其被读取一次并保存。</translation>
+    </message>
+    <message>
+        <source>Accept all the files&apos; changes</source>
+        <translation>接受所有文件的更改</translation>
+    </message>
+    <message>
+        <source>Forget the saved files of the wildcard program:
+their next checked files are saved as they are</source>
+        <translation>忘记通配符应用程序已保存的文件：
+其下次检查的文件将按原样保存</translation>
     </message>
     <message>
         <source>Collect allowed connections</source>
@@ -4439,6 +4678,10 @@ It isn&apos;t used, when the program has a proxy.</source>
 </context>
 <context>
     <name>ProgramEditController</name>
+    <message>
+        <source>Failed to add the publisher!</source>
+        <translation>添加发布者失败！</translation>
+    </message>
     <message>
         <source>Attention: This option is very dangerous!!!
 
@@ -4935,6 +5178,186 @@ Clear &quot;Proxy UDP&quot; in the proxy&apos;s settings to block them instead.<
     <message>
         <source>Change Time</source>
         <translation>更改时间</translation>
+    </message>
+</context>
+<context>
+    <name>PublisherEditDialog</name>
+    <message>
+        <source>Publisher:</source>
+        <translation>发布者：</translation>
+    </message>
+    <message>
+        <source>Root Certificates:</source>
+        <translation>根证书：</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>删除</translation>
+    </message>
+    <message>
+        <source>The files signed by a removed root certificate aren&apos;t the publisher&apos;s anymore: its trust doesn&apos;t allow them, and the Programs with this publisher reject them (&quot;%1&quot;).
+
+The built-in root certificates of Microsoft and the last one can&apos;t be removed.</source>
+        <translation>使用已删除的根证书签名的文件不再属于该发布者：对其的信任不再允许这些文件，使用此发布者的应用程序会拒绝它们（“%1”）。
+
+无法删除 Microsoft 的内置根证书和最后一个根证书。</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>确定</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Edit Publisher</source>
+        <translation>编辑发布者</translation>
+    </message>
+</context>
+<context>
+    <name>PublisherField</name>
+    <message>
+        <source>Trust</source>
+        <extracomment>Trust the publisher</extracomment>
+        <translation>信任</translation>
+    </message>
+    <message>
+        <source>With the Ask action: allow the connections without asking,
+while the publisher is enabled in the Publishers window</source>
+        <translation>当操作为“询问”时：只要发布者在“发布者”窗口中处于启用状态，
+即直接允许连接而不询问</translation>
+    </message>
+    <message>
+        <source>The publisher is enabled now</source>
+        <translation>该发布者当前已启用</translation>
+    </message>
+    <message>
+        <source>The publisher isn&apos;t enabled now</source>
+        <translation>该发布者当前未启用</translation>
+    </message>
+</context>
+<context>
+    <name>PublisherListModel</name>
+    <message>
+        <source>Publisher</source>
+        <translation>发布者</translation>
+    </message>
+    <message>
+        <source>Subject</source>
+        <translation>使用者</translation>
+    </message>
+    <message>
+        <source>Root Certificates</source>
+        <translation>根证书</translation>
+    </message>
+    <message>
+        <source>The programs already in the Programs list keep their action,
+the ones blocked automatically too.
+Remove such a program from the list to allow it by the trusted publisher.
+
+The trusted publisher&apos;s files are proxied by the Default Proxy for All Programs only:
+add a program or a wildcard with this publisher and its own proxy for another one.</source>
+        <translation>已在应用程序列表中的应用程序保留其操作，自动阻止的应用程序也是如此。
+要通过受信任的发布者允许此类应用程序，请将其从列表中删除。
+
+受信任的发布者的文件仅经过“所有程序使用默认代理”所设的代理：
+如需使用其他代理，请添加设有此发布者及其自身代理的应用程序或通配符。</translation>
+    </message>
+    <message>
+        <source>The new programs allowed by the publisher are added to the Programs list,
+without showing the alert window.
+They are asked in any filter mode, when the publisher is disabled or removed.</source>
+        <translation>按发布者允许的新应用程序会添加到应用程序列表，
+且不显示提示窗口。
+当发布者被禁用或移除时，在任何过滤模式下都会询问这些应用程序。</translation>
+    </message>
+</context>
+<context>
+    <name>PublisherSelector</name>
+    <message>
+        <source>Publisher</source>
+        <translation>发布者</translation>
+    </message>
+    <message>
+        <source>The file must be signed by the publisher</source>
+        <translation>文件必须由发布者签名</translation>
+    </message>
+    <message>
+        <source>Other publishers&apos; files are blocked or asked,
+the blocked ones are shown in Connections only</source>
+        <translation>其他发布者的文件会被阻止或询问，
+被阻止的文件仅显示在“连接”中</translation>
+    </message>
+    <message>
+        <source>Select Publisher</source>
+        <translation>选择发布者</translation>
+    </message>
+</context>
+<context>
+    <name>PublishersController</name>
+    <message>
+        <source>Publisher Configuration Error</source>
+        <translation>发布者配置错误</translation>
+    </message>
+    <message>
+        <source>Failed to trust the publisher!</source>
+        <translation>信任发布者失败！</translation>
+    </message>
+    <message>
+        <source>Cannot edit the publisher</source>
+        <translation>无法编辑发布者</translation>
+    </message>
+    <message>
+        <source>Cannot delete the publisher</source>
+        <translation>无法删除发布者</translation>
+    </message>
+</context>
+<context>
+    <name>PublishersWindow</name>
+    <message>
+        <source>Add the publisher &quot;%1&quot;?</source>
+        <translation>添加发布者 &quot;%1&quot;？</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected publisher?</source>
+        <translation>您确定要删除所选的发布者吗？</translation>
+    </message>
+    <message>
+        <source>Select a file signed by the publisher</source>
+        <translation>选择由发布者签名的文件</translation>
+    </message>
+    <message>
+        <source>Programs (*.exe);;All files (*.*)</source>
+        <translation>应用程序 (*.exe);;所有文件 (*.*)</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>确定</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Publishers</source>
+        <translation>发布者</translation>
+    </message>
+    <message>
+        <source>Select Publisher</source>
+        <translation>选择发布者</translation>
+    </message>
+    <message>
+        <source>The file has no valid signature: %1</source>
+        <translation>文件没有有效的签名：%1</translation>
+    </message>
+    <message>
+        <source>Trust this publisher (another root)?
+
+The publisher &quot;%1&quot; is known by another root certificate: the file&apos;s root certificate is added to it.</source>
+        <translation>信任此发布者（另一个根）？
+
+发布者“%1”已由另一个根证书识别：文件的根证书将添加到其中。</translation>
     </message>
 </context>
 <context>
@@ -6625,6 +7048,10 @@ A path added as a Program of its own stays apart.</source>
     <message>
         <source>Graphs</source>
         <translation>图表</translation>
+    </message>
+    <message>
+        <source>Publishers</source>
+        <translation>发布者</translation>
     </message>
     <message>
         <source>Connections History</source>

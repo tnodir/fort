@@ -295,6 +295,35 @@ Program serwerowy działający na Localhost również musi być dozwolony.</tran
     </message>
 </context>
 <context>
+    <name>AppInfo</name>
+    <message>
+        <source>Unsigned</source>
+        <translation>Niepodpisany</translation>
+    </message>
+    <message>
+        <source>Valid Signature</source>
+        <translation>Prawidłowy podpis</translation>
+    </message>
+    <message>
+        <source>Invalid Signature</source>
+        <translation>Nieprawidłowy podpis</translation>
+    </message>
+    <message>
+        <source>Untrusted Signature</source>
+        <translation>Niezaufany podpis</translation>
+    </message>
+    <message>
+        <source>Signature Error</source>
+        <translation>Błąd podpisu</translation>
+    </message>
+    <message>
+        <source>On a drive without the NTFS change journal (e.g. a USB flash drive),
+an overwritten file of the same size and modification time isn&apos;t noticed.</source>
+        <translation>Na dysku bez dziennika zmian NTFS (np. na pendrivie)
+nadpisanie pliku z zachowaniem rozmiaru i czasu modyfikacji nie jest wykrywane.</translation>
+    </message>
+</context>
+<context>
     <name>AppInfoRow</name>
     <message>
         <source>Copy Path</source>
@@ -391,8 +420,16 @@ Program serwerowy działający na Localhost również musi być dozwolony.</tran
         <translation>Strefy</translation>
     </message>
     <message>
+        <source>Publisher</source>
+        <translation>Wydawca</translation>
+    </message>
+    <message>
         <source>Notes</source>
         <translation>Uwagi</translation>
+    </message>
+    <message>
+        <source>By the trusted publisher, else asked</source>
+        <translation>Przez zaufanego wydawcę, w przeciwnym razie pytanie</translation>
     </message>
     <message>
         <source>Allowed Zones:</source>
@@ -510,16 +547,16 @@ Program serwerowy działający na Localhost również musi być dozwolony.</tran
         <translation>Nie można zaimportować kopii zapasowej</translation>
     </message>
     <message>
+        <source>Only new Programs will be added after successful import. Continue?</source>
+        <translation>Tylko nowe programy zostaną dodane po udanym importowaniu. Kontynuować?</translation>
+    </message>
+    <message>
         <source>All Options, Programs and Statistics (if exported) will be replaced after successful import. Continue?
 
 Make sure that you have a fresh backup.</source>
         <translation>Wszystkie opcje, programy i statystyki (jeśli wyeksportowano) zostaną zastąpione po pomyślnym zaimportowaniu. Kontynuować?
 
 Upewnij się, że masz świeżą kopię zapasową.</translation>
-    </message>
-    <message>
-        <source>Only new Programs will be added after successful import. Continue?</source>
-        <translation>Tylko nowe programy zostaną dodane po udanym importowaniu. Kontynuować?</translation>
     </message>
 </context>
 <context>
@@ -1121,6 +1158,22 @@ Gdy wyłączone, połączenia UDP programów z Internetem są blokowane.</transl
         <translation>Przekaźnik proxy nieznanego programu</translation>
     </message>
     <message>
+        <source>Program&apos;s publisher mismatch</source>
+        <translation>Niezgodny wydawca Programu</translation>
+    </message>
+    <message>
+        <source>Program&apos;s file changed</source>
+        <translation>Zmieniony plik Programu</translation>
+    </message>
+    <message>
+        <source>Program&apos;s file unverified</source>
+        <translation>Nie można zweryfikować pliku Programu</translation>
+    </message>
+    <message>
+        <source>Paused till the process&apos;s file is checked</source>
+        <translation>Wstrzymane do sprawdzenia pliku procesu</translation>
+    </message>
+    <message>
         <source>Not bound to its interface</source>
         <translation>Niepowiązane ze swoim interfejsem</translation>
     </message>
@@ -1187,6 +1240,26 @@ Gdy wyłączone, połączenia UDP programów z Internetem są blokowane.</transl
     <message>
         <source>IPv6 isn&apos;t proxied with the &quot;Proxy IPv6&quot; option off</source>
         <translation>IPv6 nie przechodzi przez proxy przy wyłączonej opcji &quot;Proxy dla IPv6&quot;</translation>
+    </message>
+    <message>
+        <source>Accept the file&apos;s change in the Program&apos;s window to allow it</source>
+        <translation>Zaakceptuj zmianę pliku w oknie Programu, aby na niego zezwolić</translation>
+    </message>
+    <message>
+        <source>The process&apos;s file can&apos;t be verified: it&apos;s open for writing, replaced, not readable by the Service, its signature can&apos;t be checked or its check timed out</source>
+        <translation>Nie można zweryfikować pliku procesu: jest otwarty do zapisu, zastąpiony, Usługa nie może go odczytać, nie można sprawdzić jego podpisu lub upłynął limit czasu jego sprawdzania</translation>
+    </message>
+    <message>
+        <source>Restart the program to check its file again</source>
+        <translation>Uruchom program ponownie, aby jeszcze raz sprawdzić jego plik</translation>
+    </message>
+    <message>
+        <source>Expected publisher: %1</source>
+        <translation>Oczekiwany wydawca: %1</translation>
+    </message>
+    <message>
+        <source>The file isn&apos;t signed, is signed by another publisher or by the same one with another root certificate</source>
+        <translation>Plik nie jest podpisany, jest podpisany przez innego wydawcę lub przez tego samego z innym certyfikatem głównym</translation>
     </message>
     <message>
         <source>E.g. the connection came to the address of another interface, the program&apos;s
@@ -1703,6 +1776,48 @@ Tylko z regułą NRPT powyżej</translation>
     </message>
 </context>
 <context>
+    <name>FileChangeField</name>
+    <message>
+        <source>Accept the change</source>
+        <translation>Zaakceptuj zmianę</translation>
+    </message>
+    <message>
+        <source>not signed</source>
+        <translation>niepodpisany</translation>
+    </message>
+    <message>
+        <source>publisher changed</source>
+        <translation>zmieniony wydawca</translation>
+    </message>
+    <message>
+        <source>File changed</source>
+        <translation>Plik zmieniony</translation>
+    </message>
+    <message>
+        <source>File changed: %1</source>
+        <translation>Plik zmieniony: %1</translation>
+    </message>
+    <message>
+        <source>Updated: %1 → %2, %3</source>
+        <translation>Zaktualizowano: %1 → %2, %3</translation>
+    </message>
+</context>
+<context>
+    <name>FileSignatureField</name>
+    <message>
+        <source>Add the publisher…</source>
+        <translation>Dodaj wydawcę…</translation>
+    </message>
+    <message>
+        <source>%1 (another root)</source>
+        <translation>%1 (inny certyfikat główny)</translation>
+    </message>
+    <message>
+        <source>Root Certificate: %1</source>
+        <translation>Certyfikat główny: %1</translation>
+    </message>
+</context>
+<context>
     <name>FilterEditDialog</name>
     <message>
         <source>Action:</source>
@@ -1953,8 +2068,44 @@ a path with spaces or symbols in quotes</source>
         <translation>Wynik sterownika może się różnić: zależy od nazw hostów zdalnego IP (filtrów host() i Stref hostów). Wpisz nazwę hosta, aby je zasymulować.</translation>
     </message>
     <message>
+        <source>The Publisher and File Changed aren&apos;t taken into account: the driver doesn&apos;t check the file in this case.</source>
+        <translation>Wydawca i zmiana pliku nie są uwzględniane: w tym przypadku sterownik nie sprawdza pliku.</translation>
+    </message>
+    <message>
+        <source>The file is being checked: simulate again to get the result by its check.</source>
+        <translation>Plik jest sprawdzany: powtórz symulację, aby uzyskać wynik według jego sprawdzenia.</translation>
+    </message>
+    <message>
+        <source>Not checked</source>
+        <translation>Nie sprawdzono</translation>
+    </message>
+    <message>
+        <source>Not checked yet</source>
+        <translation>Jeszcze nie sprawdzono</translation>
+    </message>
+    <message>
+        <source>Unverified</source>
+        <translation>Nie do zweryfikowania</translation>
+    </message>
+    <message>
+        <source>No publisher</source>
+        <translation>Brak wydawcy</translation>
+    </message>
+    <message>
+        <source>Changed</source>
+        <translation>Zmieniony</translation>
+    </message>
+    <message>
+        <source>Trusted publisher: %1</source>
+        <translation>Zaufany wydawca: %1</translation>
+    </message>
+    <message>
         <source>Not found</source>
         <translation>Nie znaleziono</translation>
+    </message>
+    <message>
+        <source>Rejected</source>
+        <translation>Odrzucony</translation>
     </message>
     <message>
         <source>Connection</source>
@@ -1975,6 +2126,22 @@ a path with spaces or symbols in quotes</source>
     <message>
         <source>Program with &quot;Rules inheritance&quot;</source>
         <translation>Program z &quot;Reguły dziedziczenia&quot;</translation>
+    </message>
+    <message>
+        <source>Publisher:</source>
+        <translation>Wydawca:</translation>
+    </message>
+    <message>
+        <source>The publisher of the process&apos;s file. By default it&apos;s of the file&apos;s signature, as the Service checks it.</source>
+        <translation>Wydawca pliku procesu. Domyślnie z podpisu pliku, tak jak sprawdza go Usługa.</translation>
+    </message>
+    <message>
+        <source>File Changed:</source>
+        <translation>Plik zmieniony:</translation>
+    </message>
+    <message>
+        <source>Whether the process&apos;s file differs from its Program&apos;s snapshot or can&apos;t be verified (e.g. it&apos;s open for writing). By default it&apos;s checked as by the Service.</source>
+        <translation>Czy plik procesu różni się od migawki jego Programu lub nie można go zweryfikować (np. jest otwarty do zapisu). Domyślnie jest sprawdzany tak jak przez Usługę.</translation>
     </message>
     <message>
         <source>Direction:</source>
@@ -2065,12 +2232,32 @@ Bez Usługi jest filtrowane jak połączenia innych programów.</translation>
         <translation>Strefa:</translation>
     </message>
     <message>
+        <source>File:</source>
+        <translation>Plik:</translation>
+    </message>
+    <message>
         <source>Program:</source>
         <translation>Program:</translation>
     </message>
     <message>
         <source>Filter Simulator</source>
         <translation>Symulator filtrów</translation>
+    </message>
+    <message>
+        <source>The File&apos;s</source>
+        <translation>Z pliku</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Brak</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Nie</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Tak</translation>
     </message>
     <message>
         <source>Inbound</source>
@@ -3711,6 +3898,26 @@ aby ruch był blokowany przed startem zapory i gdy jest zatrzymana</translation>
         <translation>Nie usuwaj programów z dysków, które nie są teraz zamontowane</translation>
     </message>
     <message>
+        <source>Ask again on a file&apos;s change:</source>
+        <translation>Zapytaj ponownie przy zmianie pliku:</translation>
+    </message>
+    <message>
+        <source>Ask again, when a Program&apos;s file differs from the saved one</source>
+        <translation>Zapytaj ponownie, gdy plik Programu różni się od zapisanego</translation>
+    </message>
+    <message>
+        <source>Never</source>
+        <translation>Nigdy</translation>
+    </message>
+    <message>
+        <source>On the publisher&apos;s change</source>
+        <translation>Przy zmianie wydawcy</translation>
+    </message>
+    <message>
+        <source>On any change</source>
+        <translation>Przy każdej zmianie</translation>
+    </message>
+    <message>
         <source>Write the driver&apos;s configuration changes to the System event log</source>
         <translation>Zapisuj zmiany konfiguracji sterownika w dzienniku zdarzeń systemu</translation>
     </message>
@@ -3960,6 +4167,10 @@ aby ruch był blokowany przed startem zapory i gdy jest zatrzymana</translation>
         <translation>Przełącz symbol wieloznaczny(Wildcard)</translation>
     </message>
     <message>
+        <source>Publisher:</source>
+        <translation>Wydawca:</translation>
+    </message>
+    <message>
         <source>Name:</source>
         <translation>Nazwa:</translation>
     </message>
@@ -4196,6 +4407,35 @@ aby ruch był blokowany przed startem zapory i gdy jest zatrzymana</translation>
     <message>
         <source>Don&apos;t purge as obsolete</source>
         <translation>Nie czyść jako przestarzałe</translation>
+    </message>
+    <message>
+        <source>Check the file&apos;s changes</source>
+        <translation>Sprawdzaj zmiany pliku</translation>
+    </message>
+    <message>
+        <source>Ask again, when a Program&apos;s file differs from the saved one
+
+No effect, when the option &quot;Ask again on a file&apos;s change&quot; is &quot;Never&quot;,
+and for a wildcard program with a publisher.
+
+A wildcard program&apos;s file which can&apos;t be read is allowed, until it&apos;s read once and saved.</source>
+        <translation>Zapytaj ponownie, gdy plik Programu różni się od zapisanego
+
+Nie działa, gdy opcja &quot;Zapytaj ponownie przy zmianie pliku&quot; ma wartość &quot;Nigdy&quot;,
+oraz dla programu wieloznacznego z wydawcą.
+
+Plik programu wieloznacznego, którego nie można odczytać, jest dozwolony,
+dopóki nie zostanie raz odczytany i zapisany.</translation>
+    </message>
+    <message>
+        <source>Accept all the files&apos; changes</source>
+        <translation>Zaakceptuj zmiany wszystkich plików</translation>
+    </message>
+    <message>
+        <source>Forget the saved files of the wildcard program:
+their next checked files are saved as they are</source>
+        <translation>Zapomnij zapisane pliki programu wieloznacznego:
+jego następne sprawdzone pliki zostaną zapisane takie, jakie są</translation>
     </message>
     <message>
         <source>Collect allowed connections</source>
@@ -4439,6 +4679,10 @@ Nie jest używany, gdy program ma proxy.</translation>
 </context>
 <context>
     <name>ProgramEditController</name>
+    <message>
+        <source>Failed to add the publisher!</source>
+        <translation>Nie udało się dodać wydawcy!</translation>
+    </message>
     <message>
         <source>Attention: This option is very dangerous!!!
 
@@ -4937,6 +5181,187 @@ Odznacz &quot;Proxy dla UDP&quot; w ustawieniach proxy, aby je zablokować.</tra
     <message>
         <source>Change Time</source>
         <translation>Czas zmiany</translation>
+    </message>
+</context>
+<context>
+    <name>PublisherEditDialog</name>
+    <message>
+        <source>Publisher:</source>
+        <translation>Wydawca:</translation>
+    </message>
+    <message>
+        <source>Root Certificates:</source>
+        <translation>Certyfikaty główne:</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Usuń</translation>
+    </message>
+    <message>
+        <source>The files signed by a removed root certificate aren&apos;t the publisher&apos;s anymore: its trust doesn&apos;t allow them, and the Programs with this publisher reject them (&quot;%1&quot;).
+
+The built-in root certificates of Microsoft and the last one can&apos;t be removed.</source>
+        <translation>Pliki podpisane usuniętym certyfikatem głównym nie są już plikami wydawcy: zaufanie do niego na nie nie zezwala, a Programy z tym wydawcą je odrzucają (&quot;%1&quot;).
+
+Wbudowanych certyfikatów głównych Microsoft i ostatniego certyfikatu nie można usunąć.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Anuluj</translation>
+    </message>
+    <message>
+        <source>Edit Publisher</source>
+        <translation>Edytuj wydawcę</translation>
+    </message>
+</context>
+<context>
+    <name>PublisherField</name>
+    <message>
+        <source>Trust</source>
+        <extracomment>Trust the publisher</extracomment>
+        <translation>Ufaj</translation>
+    </message>
+    <message>
+        <source>With the Ask action: allow the connections without asking,
+while the publisher is enabled in the Publishers window</source>
+        <translation>Z działaniem „Zapytaj”: zezwalaj na połączenia bez pytania,
+dopóki wydawca jest włączony w oknie „Wydawcy”</translation>
+    </message>
+    <message>
+        <source>The publisher is enabled now</source>
+        <translation>Wydawca jest teraz włączony</translation>
+    </message>
+    <message>
+        <source>The publisher isn&apos;t enabled now</source>
+        <translation>Wydawca nie jest teraz włączony</translation>
+    </message>
+</context>
+<context>
+    <name>PublisherListModel</name>
+    <message>
+        <source>Publisher</source>
+        <translation>Wydawca</translation>
+    </message>
+    <message>
+        <source>Subject</source>
+        <translation>Podmiot</translation>
+    </message>
+    <message>
+        <source>Root Certificates</source>
+        <translation>Certyfikaty główne</translation>
+    </message>
+    <message>
+        <source>The programs already in the Programs list keep their action,
+the ones blocked automatically too.
+Remove such a program from the list to allow it by the trusted publisher.
+
+The trusted publisher&apos;s files are proxied by the Default Proxy for All Programs only:
+add a program or a wildcard with this publisher and its own proxy for another one.</source>
+        <translation>Programy będące już na liście programów zachowują swoje działanie,
+także te zablokowane automatycznie.
+Usuń taki program z listy, aby zezwolić na niego przez zaufanego wydawcę.
+
+Pliki zaufanego wydawcy są kierowane tylko przez „Domyślne proxy dla wszystkich programów”:
+aby użyć innego, dodaj program lub program wieloznaczny z tym wydawcą i własnym serwerem proxy.</translation>
+    </message>
+    <message>
+        <source>The new programs allowed by the publisher are added to the Programs list,
+without showing the alert window.
+They are asked in any filter mode, when the publisher is disabled or removed.</source>
+        <translation>Nowe programy dozwolone przez wydawcę są dodawane do listy Programów
+bez wyświetlania okna alertu.
+Gdy wydawca zostanie wyłączony lub usunięty, pytania o nie są zadawane w każdym Trybie filtrowania.</translation>
+    </message>
+</context>
+<context>
+    <name>PublisherSelector</name>
+    <message>
+        <source>Publisher</source>
+        <translation>Wydawca</translation>
+    </message>
+    <message>
+        <source>The file must be signed by the publisher</source>
+        <translation>Plik musi być podpisany przez wydawcę</translation>
+    </message>
+    <message>
+        <source>Other publishers&apos; files are blocked or asked,
+the blocked ones are shown in Connections only</source>
+        <translation>Pliki innych wydawców są blokowane lub wymagają pytania,
+zablokowane są widoczne tylko w oknie „Połączenia”</translation>
+    </message>
+    <message>
+        <source>Select Publisher</source>
+        <translation>Wybierz wydawcę</translation>
+    </message>
+</context>
+<context>
+    <name>PublishersController</name>
+    <message>
+        <source>Publisher Configuration Error</source>
+        <translation>Błąd konfiguracji wydawcy</translation>
+    </message>
+    <message>
+        <source>Failed to trust the publisher!</source>
+        <translation>Nie udało się zaufać wydawcy!</translation>
+    </message>
+    <message>
+        <source>Cannot edit the publisher</source>
+        <translation>Nie można edytować wydawcy</translation>
+    </message>
+    <message>
+        <source>Cannot delete the publisher</source>
+        <translation>Nie można usunąć wydawcy</translation>
+    </message>
+</context>
+<context>
+    <name>PublishersWindow</name>
+    <message>
+        <source>Add the publisher &quot;%1&quot;?</source>
+        <translation>Dodać wydawcę &quot;%1&quot;?</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected publisher?</source>
+        <translation>Na pewno chcesz usunąć wybranego wydawcę?</translation>
+    </message>
+    <message>
+        <source>Select a file signed by the publisher</source>
+        <translation>Wybierz plik podpisany przez wydawcę</translation>
+    </message>
+    <message>
+        <source>Programs (*.exe);;All files (*.*)</source>
+        <translation>Programy (*.exe);;Wszystkie pliki (*.*)</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Anuluj</translation>
+    </message>
+    <message>
+        <source>Publishers</source>
+        <translation>Wydawcy</translation>
+    </message>
+    <message>
+        <source>Select Publisher</source>
+        <translation>Wybierz wydawcę</translation>
+    </message>
+    <message>
+        <source>The file has no valid signature: %1</source>
+        <translation>Plik nie ma prawidłowego podpisu: %1</translation>
+    </message>
+    <message>
+        <source>Trust this publisher (another root)?
+
+The publisher &quot;%1&quot; is known by another root certificate: the file&apos;s root certificate is added to it.</source>
+        <translation>Ufać temu wydawcy (inny certyfikat główny)?
+
+Wydawca &quot;%1&quot; jest znany z innego certyfikatu głównego: certyfikat główny pliku zostanie do niego dodany.</translation>
     </message>
 </context>
 <context>
@@ -6627,6 +7052,10 @@ A path added as a Program of its own stays apart.</source>
     <message>
         <source>Graphs</source>
         <translation>Wykresy</translation>
+    </message>
+    <message>
+        <source>Publishers</source>
+        <translation>Wydawcy</translation>
     </message>
     <message>
         <source>Connections History</source>

@@ -295,6 +295,35 @@ Un program server de pe Localhost trebuie și el permis.</translation>
     </message>
 </context>
 <context>
+    <name>AppInfo</name>
+    <message>
+        <source>Unsigned</source>
+        <translation>Nesemnat</translation>
+    </message>
+    <message>
+        <source>Valid Signature</source>
+        <translation>Semnătură validă</translation>
+    </message>
+    <message>
+        <source>Invalid Signature</source>
+        <translation>Semnătură nevalidă</translation>
+    </message>
+    <message>
+        <source>Untrusted Signature</source>
+        <translation>Semnătură nesigură</translation>
+    </message>
+    <message>
+        <source>Signature Error</source>
+        <translation>Eroare de semnătură</translation>
+    </message>
+    <message>
+        <source>On a drive without the NTFS change journal (e.g. a USB flash drive),
+an overwritten file of the same size and modification time isn&apos;t noticed.</source>
+        <translation>Pe o unitate fără jurnalul de modificări NTFS (de ex. un stick USB),
+un fișier suprascris cu aceeași dimensiune și aceeași oră a modificării nu este detectat.</translation>
+    </message>
+</context>
+<context>
     <name>AppInfoRow</name>
     <message>
         <source>Copy Path</source>
@@ -391,8 +420,16 @@ Un program server de pe Localhost trebuie și el permis.</translation>
         <translation>Zone</translation>
     </message>
     <message>
+        <source>Publisher</source>
+        <translation>Editor</translation>
+    </message>
+    <message>
         <source>Notes</source>
         <translation>Note</translation>
+    </message>
+    <message>
+        <source>By the trusted publisher, else asked</source>
+        <translation>Prin editorul de încredere, altfel se întreabă</translation>
     </message>
     <message>
         <source>Allowed Zones:</source>
@@ -510,16 +547,16 @@ Un program server de pe Localhost trebuie și el permis.</translation>
         <translation>Copia de rezervă nu poate fi importată</translation>
     </message>
     <message>
+        <source>Only new Programs will be added after successful import. Continue?</source>
+        <translation>Doar programele noi vor fi adăugate după importul reușit. Continuați?</translation>
+    </message>
+    <message>
         <source>All Options, Programs and Statistics (if exported) will be replaced after successful import. Continue?
 
 Make sure that you have a fresh backup.</source>
         <translation>Toate opțiunile, programele și statisticile (dacă au fost exportate) vor fi înlocuite după importul reușit. Continuați?
 
 Asigurați-vă că aveți o copie de rezervă recentă.</translation>
-    </message>
-    <message>
-        <source>Only new Programs will be added after successful import. Continue?</source>
-        <translation>Doar programele noi vor fi adăugate după importul reușit. Continuați?</translation>
     </message>
 </context>
 <context>
@@ -1121,6 +1158,22 @@ Când este dezactivat, conexiunile UDP ale programelor la Internet sunt blocate.
         <translation>Releu proxy al unui program necunoscut</translation>
     </message>
     <message>
+        <source>Program&apos;s publisher mismatch</source>
+        <translation>Editorul Programului nu corespunde</translation>
+    </message>
+    <message>
+        <source>Program&apos;s file changed</source>
+        <translation>Fișierul Programului s-a modificat</translation>
+    </message>
+    <message>
+        <source>Program&apos;s file unverified</source>
+        <translation>Fișierul Programului nu poate fi verificat</translation>
+    </message>
+    <message>
+        <source>Paused till the process&apos;s file is checked</source>
+        <translation>Suspendată până la verificarea fișierului procesului</translation>
+    </message>
+    <message>
         <source>Not bound to its interface</source>
         <translation>Nelegată de interfața sa</translation>
     </message>
@@ -1187,6 +1240,26 @@ Când este dezactivat, conexiunile UDP ale programelor la Internet sunt blocate.
     <message>
         <source>IPv6 isn&apos;t proxied with the &quot;Proxy IPv6&quot; option off</source>
         <translation>IPv6 nu trece prin proxy cu opțiunea „Proxy pentru IPv6” dezactivată</translation>
+    </message>
+    <message>
+        <source>Accept the file&apos;s change in the Program&apos;s window to allow it</source>
+        <translation>Acceptați modificarea fișierului în fereastra Programului pentru a-l permite</translation>
+    </message>
+    <message>
+        <source>The process&apos;s file can&apos;t be verified: it&apos;s open for writing, replaced, not readable by the Service, its signature can&apos;t be checked or its check timed out</source>
+        <translation>Fișierul procesului nu poate fi verificat: este deschis pentru scriere, înlocuit, nu poate fi citit de Serviciu, semnătura lui nu poate fi verificată sau verificarea lui a expirat</translation>
+    </message>
+    <message>
+        <source>Restart the program to check its file again</source>
+        <translation>Reporniți programul pentru a-i verifica din nou fișierul</translation>
+    </message>
+    <message>
+        <source>Expected publisher: %1</source>
+        <translation>Editor așteptat: %1</translation>
+    </message>
+    <message>
+        <source>The file isn&apos;t signed, is signed by another publisher or by the same one with another root certificate</source>
+        <translation>Fișierul nu este semnat, este semnat de alt editor sau de același cu alt certificat rădăcină</translation>
     </message>
     <message>
         <source>E.g. the connection came to the address of another interface, the program&apos;s
@@ -1703,6 +1776,48 @@ Doar cu regula NRPT de mai sus</translation>
     </message>
 </context>
 <context>
+    <name>FileChangeField</name>
+    <message>
+        <source>Accept the change</source>
+        <translation>Acceptă modificarea</translation>
+    </message>
+    <message>
+        <source>not signed</source>
+        <translation>nesemnat</translation>
+    </message>
+    <message>
+        <source>publisher changed</source>
+        <translation>editor schimbat</translation>
+    </message>
+    <message>
+        <source>File changed</source>
+        <translation>Fișier modificat</translation>
+    </message>
+    <message>
+        <source>File changed: %1</source>
+        <translation>Fișier modificat: %1</translation>
+    </message>
+    <message>
+        <source>Updated: %1 → %2, %3</source>
+        <translation>Actualizat: %1 → %2, %3</translation>
+    </message>
+</context>
+<context>
+    <name>FileSignatureField</name>
+    <message>
+        <source>Add the publisher…</source>
+        <translation>Adaugă editorul…</translation>
+    </message>
+    <message>
+        <source>%1 (another root)</source>
+        <translation>%1 (altă rădăcină)</translation>
+    </message>
+    <message>
+        <source>Root Certificate: %1</source>
+        <translation>Certificat rădăcină: %1</translation>
+    </message>
+</context>
+<context>
     <name>FilterEditDialog</name>
     <message>
         <source>Action:</source>
@@ -1953,8 +2068,44 @@ o cale cu spații sau simboluri între ghilimele</translation>
         <translation>Rezultatul driverului poate diferi: depinde de numele gazdelor IP-ului la distanță (filtrele host() și Zonele de gazde). Introduceți numele gazdei pentru a le simula.</translation>
     </message>
     <message>
+        <source>The Publisher and File Changed aren&apos;t taken into account: the driver doesn&apos;t check the file in this case.</source>
+        <translation>Editorul și modificarea fișierului nu sunt luate în considerare: driverul nu verifică fișierul în acest caz.</translation>
+    </message>
+    <message>
+        <source>The file is being checked: simulate again to get the result by its check.</source>
+        <translation>Fișierul este în curs de verificare: simulați din nou pentru a obține rezultatul după verificarea lui.</translation>
+    </message>
+    <message>
+        <source>Not checked</source>
+        <translation>Neverificat</translation>
+    </message>
+    <message>
+        <source>Not checked yet</source>
+        <translation>Încă neverificat</translation>
+    </message>
+    <message>
+        <source>Unverified</source>
+        <translation>Neverificabil</translation>
+    </message>
+    <message>
+        <source>No publisher</source>
+        <translation>Fără editor</translation>
+    </message>
+    <message>
+        <source>Changed</source>
+        <translation>Modificat</translation>
+    </message>
+    <message>
+        <source>Trusted publisher: %1</source>
+        <translation>Editor de încredere: %1</translation>
+    </message>
+    <message>
         <source>Not found</source>
         <translation>Negăsit</translation>
+    </message>
+    <message>
+        <source>Rejected</source>
+        <translation>Respins</translation>
     </message>
     <message>
         <source>Connection</source>
@@ -1975,6 +2126,22 @@ o cale cu spații sau simboluri între ghilimele</translation>
     <message>
         <source>Program with &quot;Rules inheritance&quot;</source>
         <translation>Program cu „Moștenirea regulilor”</translation>
+    </message>
+    <message>
+        <source>Publisher:</source>
+        <translation>Editor:</translation>
+    </message>
+    <message>
+        <source>The publisher of the process&apos;s file. By default it&apos;s of the file&apos;s signature, as the Service checks it.</source>
+        <translation>Editorul fișierului procesului. Implicit este cel din semnătura fișierului, așa cum îl verifică Serviciul.</translation>
+    </message>
+    <message>
+        <source>File Changed:</source>
+        <translation>Fișier modificat:</translation>
+    </message>
+    <message>
+        <source>Whether the process&apos;s file differs from its Program&apos;s snapshot or can&apos;t be verified (e.g. it&apos;s open for writing). By default it&apos;s checked as by the Service.</source>
+        <translation>Dacă fișierul procesului diferă de instantaneul Programului său sau nu poate fi verificat (de ex. este deschis pentru scriere). Implicit se verifică ca de către Serviciu.</translation>
     </message>
     <message>
         <source>Direction:</source>
@@ -2065,12 +2232,32 @@ Fără Serviciu, este filtrată ca ale celorlalte programe.</translation>
         <translation>Zonă:</translation>
     </message>
     <message>
+        <source>File:</source>
+        <translation>Fișier:</translation>
+    </message>
+    <message>
         <source>Program:</source>
         <translation>Program:</translation>
     </message>
     <message>
         <source>Filter Simulator</source>
         <translation>Simulator de filtrare</translation>
+    </message>
+    <message>
+        <source>The File&apos;s</source>
+        <translation>Al fișierului</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Niciunul</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Nu</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Da</translation>
     </message>
     <message>
         <source>Inbound</source>
@@ -3711,6 +3898,26 @@ astfel încât traficul să fie blocat înainte de pornirea firewall-ului și c�
         <translation>Nu șterge programele de pe unitățile care nu sunt montate acum</translation>
     </message>
     <message>
+        <source>Ask again on a file&apos;s change:</source>
+        <translation>Întreabă din nou la modificarea unui fișier:</translation>
+    </message>
+    <message>
+        <source>Ask again, when a Program&apos;s file differs from the saved one</source>
+        <translation>Întreabă din nou, când fișierul unui Program diferă de cel salvat</translation>
+    </message>
+    <message>
+        <source>Never</source>
+        <translation>Niciodată</translation>
+    </message>
+    <message>
+        <source>On the publisher&apos;s change</source>
+        <translation>La schimbarea editorului</translation>
+    </message>
+    <message>
+        <source>On any change</source>
+        <translation>La orice modificare</translation>
+    </message>
+    <message>
         <source>Write the driver&apos;s configuration changes to the System event log</source>
         <translation>Scrie modificările configurației driverului în jurnalul de evenimente al sistemului</translation>
     </message>
@@ -3960,6 +4167,10 @@ astfel încât traficul să fie blocat înainte de pornirea firewall-ului și c�
         <translation>Comută șablonul</translation>
     </message>
     <message>
+        <source>Publisher:</source>
+        <translation>Editor:</translation>
+    </message>
+    <message>
         <source>Name:</source>
         <translation>Nume:</translation>
     </message>
@@ -4196,6 +4407,35 @@ astfel încât traficul să fie blocat înainte de pornirea firewall-ului și c�
     <message>
         <source>Don&apos;t purge as obsolete</source>
         <translation>Nu curăța ca învechit</translation>
+    </message>
+    <message>
+        <source>Check the file&apos;s changes</source>
+        <translation>Verifică modificările fișierului</translation>
+    </message>
+    <message>
+        <source>Ask again, when a Program&apos;s file differs from the saved one
+
+No effect, when the option &quot;Ask again on a file&apos;s change&quot; is &quot;Never&quot;,
+and for a wildcard program with a publisher.
+
+A wildcard program&apos;s file which can&apos;t be read is allowed, until it&apos;s read once and saved.</source>
+        <translation>Întreabă din nou, când fișierul unui Program diferă de cel salvat
+
+Fără efect când opțiunea „Întreabă din nou la modificarea unui fișier” este „Niciodată”
+și pentru un program cu șablon care are un editor.
+
+Fișierul unui program cu șablon care nu poate fi citit este permis,
+până când este citit o dată și salvat.</translation>
+    </message>
+    <message>
+        <source>Accept all the files&apos; changes</source>
+        <translation>Acceptă modificările tuturor fișierelor</translation>
+    </message>
+    <message>
+        <source>Forget the saved files of the wildcard program:
+their next checked files are saved as they are</source>
+        <translation>Uită fișierele salvate ale programului cu șablon:
+următoarele lui fișiere verificate se salvează așa cum sunt</translation>
     </message>
     <message>
         <source>Collect allowed connections</source>
@@ -4439,6 +4679,10 @@ Nu este folosită când programul are un proxy.</translation>
 </context>
 <context>
     <name>ProgramEditController</name>
+    <message>
+        <source>Failed to add the publisher!</source>
+        <translation>Adăugarea editorului a eșuat!</translation>
+    </message>
     <message>
         <source>Attention: This option is very dangerous!!!
 
@@ -4937,6 +5181,187 @@ Debifați „Proxy pentru UDP” în setările proxy-ului pentru a le bloca în 
     <message>
         <source>Change Time</source>
         <translation>Ora modificării</translation>
+    </message>
+</context>
+<context>
+    <name>PublisherEditDialog</name>
+    <message>
+        <source>Publisher:</source>
+        <translation>Editor:</translation>
+    </message>
+    <message>
+        <source>Root Certificates:</source>
+        <translation>Certificate rădăcină:</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Elimină</translation>
+    </message>
+    <message>
+        <source>The files signed by a removed root certificate aren&apos;t the publisher&apos;s anymore: its trust doesn&apos;t allow them, and the Programs with this publisher reject them (&quot;%1&quot;).
+
+The built-in root certificates of Microsoft and the last one can&apos;t be removed.</source>
+        <translation>Fișierele semnate cu un certificat rădăcină eliminat nu mai sunt ale editorului: încrederea în el nu le permite, iar Programele cu acest editor le resping („%1”).
+
+Certificatele rădăcină încorporate ale Microsoft și ultimul certificat nu pot fi eliminate.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Anulează</translation>
+    </message>
+    <message>
+        <source>Edit Publisher</source>
+        <translation>Editează editorul</translation>
+    </message>
+</context>
+<context>
+    <name>PublisherField</name>
+    <message>
+        <source>Trust</source>
+        <extracomment>Trust the publisher</extracomment>
+        <translation>Încredere</translation>
+    </message>
+    <message>
+        <source>With the Ask action: allow the connections without asking,
+while the publisher is enabled in the Publishers window</source>
+        <translation>Cu acțiunea „Întreabă”: permite conexiunile fără a întreba,
+cât timp editorul este activat în fereastra „Editori”</translation>
+    </message>
+    <message>
+        <source>The publisher is enabled now</source>
+        <translation>Editorul este activat acum</translation>
+    </message>
+    <message>
+        <source>The publisher isn&apos;t enabled now</source>
+        <translation>Editorul nu este activat acum</translation>
+    </message>
+</context>
+<context>
+    <name>PublisherListModel</name>
+    <message>
+        <source>Publisher</source>
+        <translation>Editor</translation>
+    </message>
+    <message>
+        <source>Subject</source>
+        <translation>Subiect</translation>
+    </message>
+    <message>
+        <source>Root Certificates</source>
+        <translation>Certificate rădăcină</translation>
+    </message>
+    <message>
+        <source>The programs already in the Programs list keep their action,
+the ones blocked automatically too.
+Remove such a program from the list to allow it by the trusted publisher.
+
+The trusted publisher&apos;s files are proxied by the Default Proxy for All Programs only:
+add a program or a wildcard with this publisher and its own proxy for another one.</source>
+        <translation>Programele aflate deja în lista de programe își păstrează acțiunea,
+inclusiv cele blocate automat.
+Eliminați un astfel de program din listă pentru a-l permite prin editorul de încredere.
+
+Fișierele editorului de încredere trec doar prin „Proxy implicit pentru toate programele”:
+pentru alt proxy adăugați un program sau un program cu șablon cu acest editor și propriul proxy.</translation>
+    </message>
+    <message>
+        <source>The new programs allowed by the publisher are added to the Programs list,
+without showing the alert window.
+They are asked in any filter mode, when the publisher is disabled or removed.</source>
+        <translation>Programele noi permise prin editor sunt adăugate în lista Programe,
+fără a afișa fereastra de alertă.
+Când editorul este dezactivat sau eliminat, se întreabă despre ele în orice Mod de filtrare.</translation>
+    </message>
+</context>
+<context>
+    <name>PublisherSelector</name>
+    <message>
+        <source>Publisher</source>
+        <translation>Editor</translation>
+    </message>
+    <message>
+        <source>The file must be signed by the publisher</source>
+        <translation>Fișierul trebuie să fie semnat de editor</translation>
+    </message>
+    <message>
+        <source>Other publishers&apos; files are blocked or asked,
+the blocked ones are shown in Connections only</source>
+        <translation>Fișierele altor editori sunt blocate sau se întreabă despre ele,
+cele blocate sunt afișate numai în „Conexiuni”</translation>
+    </message>
+    <message>
+        <source>Select Publisher</source>
+        <translation>Selectați editorul</translation>
+    </message>
+</context>
+<context>
+    <name>PublishersController</name>
+    <message>
+        <source>Publisher Configuration Error</source>
+        <translation>Eroare de configurare a editorului</translation>
+    </message>
+    <message>
+        <source>Failed to trust the publisher!</source>
+        <translation>Editorul nu a putut fi marcat ca de încredere!</translation>
+    </message>
+    <message>
+        <source>Cannot edit the publisher</source>
+        <translation>Editorul nu poate fi editat</translation>
+    </message>
+    <message>
+        <source>Cannot delete the publisher</source>
+        <translation>Editorul nu poate fi șters</translation>
+    </message>
+</context>
+<context>
+    <name>PublishersWindow</name>
+    <message>
+        <source>Add the publisher &quot;%1&quot;?</source>
+        <translation>Adăugați editorul &quot;%1&quot;?</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected publisher?</source>
+        <translation>Sigur doriți să eliminați editorul selectat?</translation>
+    </message>
+    <message>
+        <source>Select a file signed by the publisher</source>
+        <translation>Selectați un fișier semnat de editor</translation>
+    </message>
+    <message>
+        <source>Programs (*.exe);;All files (*.*)</source>
+        <translation>Programe (*.exe);;Toate fișierele (*.*)</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Anulează</translation>
+    </message>
+    <message>
+        <source>Publishers</source>
+        <translation>Editori</translation>
+    </message>
+    <message>
+        <source>Select Publisher</source>
+        <translation>Selectați editorul</translation>
+    </message>
+    <message>
+        <source>The file has no valid signature: %1</source>
+        <translation>Fișierul nu are o semnătură validă: %1</translation>
+    </message>
+    <message>
+        <source>Trust this publisher (another root)?
+
+The publisher &quot;%1&quot; is known by another root certificate: the file&apos;s root certificate is added to it.</source>
+        <translation>Aveți încredere în acest editor (altă rădăcină)?
+
+Editorul „%1” este cunoscut după alt certificat rădăcină: certificatul rădăcină al fișierului i se adaugă.</translation>
     </message>
 </context>
 <context>
@@ -6627,6 +7052,10 @@ O cale adăugată ca program propriu rămâne separată.</translation>
     <message>
         <source>Graphs</source>
         <translation>Grafice</translation>
+    </message>
+    <message>
+        <source>Publishers</source>
+        <translation>Editori</translation>
     </message>
     <message>
         <source>Connections History</source>
