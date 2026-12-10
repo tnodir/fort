@@ -45,6 +45,7 @@ public:
     static QString reasonText(FortConnReason reason);
     static QString reasonIconPath(FortConnReason reason);
     static QString reasonDetailsText(const Conn &conn);
+    // The reason with its cause on the next line
     static QString reasonCauseText(const Conn &conn);
     static QString terminatedText();
     static QString inheritedText(const Conn &conn);
@@ -52,6 +53,7 @@ public:
     static QString proxyText(quint8 proxyId, bool proxyOrigin, FortConnReason reason);
     static QString proxyBlockedText(
             FortConnReason reason, quint8 ipProto, quint16 remotePort, bool isIPv6);
+    static QString appMismatchText(FortConnReason reason, const QString &appPath);
 
     // The country's flag; a local address without a country by its area's icon
     static QString countryIconPath(const Conn &conn);
