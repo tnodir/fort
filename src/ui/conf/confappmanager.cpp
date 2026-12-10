@@ -767,6 +767,30 @@ bool ConfAppManager::updateAppName(qint64 appId, const QString &appName)
     return true;
 }
 
+bool ConfAppManager::acceptAppFileChanges(qint64 appId)
+{
+    const QVariantList vars = { appId };
+
+    bool ok = false;
+
+    beginWriteTransaction();
+
+    DbQuery(sqliteDb(), &ok).sql(sqlDeleteAppFiles).vars(vars).executeOk();
+
+    if (ok) {
+        DbQuery(sqliteDb(), &ok).sql(sqlDeleteAppAlert).vars(vars).executeOk();
+    }
+
+    endTransaction(ok);
+
+    if (!ok)
+        return false;
+
+    endAddOrUpdateApp(appById(appId), /*onlyUpdate=*/true);
+
+    return true;
+}
+
 bool ConfAppManager::deleteApps(const QVector<qint64> &appIdList)
 {
     bool ok = true;

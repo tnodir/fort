@@ -50,6 +50,12 @@ bool processConfAppManager_updateAppName(
     return confAppManager->updateAppName(p.args.value(0).toLongLong(), p.args.value(1).toString());
 }
 
+bool processConfAppManager_acceptAppFileChanges(
+        ConfAppManager *confAppManager, const ProcessCommandArgs &p, ProcessCommandResult & /*r*/)
+{
+    return confAppManager->acceptAppFileChanges(p.args.value(0).toLongLong());
+}
+
 bool processConfAppManager_deleteApps(
         ConfAppManager *confAppManager, const ProcessCommandArgs &p, ProcessCommandResult & /*r*/)
 {
@@ -110,6 +116,7 @@ static const processConfAppManager_func processConfAppManager_funcList[] = {
     &processConfAppManager_addOrUpdateAppPath, // Rpc_ConfAppManager_addOrUpdateAppPath,
     &processConfAppManager_addOrUpdateApp, // Rpc_ConfAppManager_addOrUpdateApp,
     &processConfAppManager_updateAppName, // Rpc_ConfAppManager_updateAppName,
+    &processConfAppManager_acceptAppFileChanges, // Rpc_ConfAppManager_acceptAppFileChanges,
     &processConfAppManager_deleteApps, // Rpc_ConfAppManager_deleteApps,
     &processConfAppManager_clearAlerts, // Rpc_ConfAppManager_clearAlerts,
     &processConfAppManager_purgeApps, // Rpc_ConfAppManager_purgeApps,
@@ -166,6 +173,11 @@ bool ConfAppManagerRpc::addOrUpdateApp(App &app, bool onlyUpdate)
 bool ConfAppManagerRpc::updateAppName(qint64 appId, const QString &appName)
 {
     return rpcManager()->doOnServer(Control::Rpc_ConfAppManager_updateAppName, { appId, appName });
+}
+
+bool ConfAppManagerRpc::acceptAppFileChanges(qint64 appId)
+{
+    return rpcManager()->doOnServer(Control::Rpc_ConfAppManager_acceptAppFileChanges, { appId });
 }
 
 bool ConfAppManagerRpc::deleteApps(const QVector<qint64> &appIdList)

@@ -33,6 +33,7 @@
 #include <util/textareautil.h>
 #include <util/variantutil.h>
 
+#include "general/filechangefield.h"
 #include "general/publisherfield.h"
 
 using namespace Fort;
@@ -91,6 +92,7 @@ void ProgGeneralPage::initializeFormFields(bool isSingleSelection)
 {
     initializePathField(isSingleSelection);
     initializePublisherField(isSingleSelection);
+    initializeFileChangeField();
     initializeNameField(isSingleSelection);
     initializeNotesField(isSingleSelection);
 }
@@ -110,6 +112,11 @@ void ProgGeneralPage::initializePublisherField(bool isSingleSelection)
 {
     m_publisherField->initialize(isSingleSelection ? app().publisherId : 0);
     m_publisherField->setEnabled(isSingleSelection);
+}
+
+void ProgGeneralPage::initializeFileChangeField()
+{
+    m_fileChangeField->initialize(ctrl()->acceptFileChange());
 }
 
 void ProgGeneralPage::initializeNameField(bool isSingleSelection)
@@ -160,6 +167,7 @@ void ProgGeneralPage::onRetranslateUi()
 
     m_labelPublisher->setText(tr("Publisher:"));
     m_publisherField->retranslateUi();
+    m_fileChangeField->retranslateUi();
 
     m_labelEditName->setText(tr("Name:"));
     m_btGetName->setToolTip(tr("Get Program Name"));
@@ -362,6 +370,11 @@ QLayout *ProgGeneralPage::setupFormLayout()
 
     layout->addRow("Publisher:", m_publisherField);
     m_labelPublisher = ControlUtil::formRowLabel(layout, m_publisherField);
+
+    // File Change
+    m_fileChangeField = new FileChangeField();
+
+    layout->addRow(nullptr, m_fileChangeField);
 
     // Name
     auto nameLayout = setupNameLayout();
@@ -874,6 +887,7 @@ void ProgGeneralPage::updateAppFileInfo()
     const AppInfo appInfo = appFileInfo();
 
     m_publisherField->setAppInfo(appInfo);
+    m_fileChangeField->setAppInfo(appInfo, savedFileSnapshot());
 }
 
 QString ProgGeneralPage::appFilePath() const
@@ -1025,7 +1039,9 @@ void ProgGeneralPage::fillAppFile(App &app, ProgramFileOptions &opt) const
     if (app.isWildcard)
         return;
 
-    app.fileSnapshot = savedFileSnapshot();
+    // Without the checks the file's snapshot isn't taken
+    app.fileSnapshot =
+            app.checkFileChanges ? m_fileChangeField->fileSnapshot() : savedFileSnapshot();
 }
 
 void ProgGeneralPage::fillAppPath(App &app) const

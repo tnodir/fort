@@ -8,6 +8,8 @@
 // The dialog's options of the Program's file, saved apart from the Program
 struct ProgramFileOptions
 {
+    bool acceptFileChanges = false; // the mask's files' snapshots are forgotten
+
     Publisher publisher;
 };
 
@@ -23,6 +25,10 @@ public:
     bool isWildcard() const { return m_isWildcard; }
     bool isNew() const { return !m_app.isValid(); }
     bool isSingleSelection() const { return m_appIdList.size() <= 1; }
+
+    // The file's change (a mask's files' changes) is accepted by default
+    bool acceptFileChange() const { return m_acceptFileChange; }
+    void setAcceptFileChange(bool v) { m_acceptFileChange = v; }
 
     void initialize(const App &app, const QVector<qint64> &appIdList = {});
 
@@ -59,6 +65,7 @@ private:
 
     bool addAppPublisher(App &app, Publisher &publisher);
 
+    bool saveFileOptions(const App &app, const ProgramFileOptions &opt);
     bool saveSingle(App &app);
     bool saveApp(App &app);
     bool saveMulti(App &app);
@@ -69,6 +76,7 @@ private:
 
 private:
     bool m_isWildcard = false;
+    bool m_acceptFileChange = false;
 
     App m_app;
     QVector<qint64> m_appIdList;

@@ -83,6 +83,7 @@ bool ProgramEditController::save()
         return saveMulti(app);
     }
 
+    // By the file checks' option filled
     ProgramFileOptions opt;
     emit fillAppFile(app, opt);
 
@@ -90,15 +91,29 @@ bool ProgramEditController::save()
     if (!addAppPublisher(app, opt.publisher))
         return false;
 
-    if (saveSingle(app))
-        return true;
-
-    // The publisher added for the Program isn't kept
-    if (isNewPublisher) {
-        confAppManager()->deletePublisher(app.publisherId);
+    if (!saveSingle(app)) {
+        // The publisher added for the Program isn't kept
+        if (isNewPublisher) {
+            confAppManager()->deletePublisher(app.publisherId);
+        }
+        return false;
     }
 
-    return false;
+    return saveFileOptions(app, opt);
+}
+
+bool ProgramEditController::saveFileOptions(const App &app, const ProgramFileOptions &opt)
+{
+    // A new Program has no files' snapshots
+    if (isNew())
+        return true;
+
+    if (opt.acceptFileChanges && !confAppManager()->acceptAppFileChanges(app.appId)) {
+        showSaveAppError();
+        return false;
+    }
+
+    return true;
 }
 
 bool ProgramEditController::addAppPublisher(App &app, Publisher &publisher)
