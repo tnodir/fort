@@ -265,6 +265,7 @@ void IfacePage::retranslateComboHotKey()
         TrayIcon::tr("Zones"),
         TrayIcon::tr("Groups"),
         TrayIcon::tr("Speed Limits"),
+        TrayIcon::tr("Proxies"),
         TrayIcon::tr("Time Periods"),
         TrayIcon::tr("Services"),
         TrayIcon::tr("Traffic"),

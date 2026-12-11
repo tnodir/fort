@@ -16,6 +16,7 @@ const char *const list[] = {
     zones,
     groups,
     speedLimits,
+    proxies,
     timePeriods,
     services,
     traffic,
