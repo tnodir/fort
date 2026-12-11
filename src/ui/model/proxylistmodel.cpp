@@ -6,6 +6,7 @@
 
 #include <conf/confmanager.h>
 #include <conf/confproxymanager.h>
+#include <conf/firewallconf.h>
 #include <fortglobal.h>
 #include <proxy/proxymanager.h>
 #include <util/iconcache.h>
@@ -145,6 +146,15 @@ const ProxyRow &ProxyListModel::proxyRowAt(int row) const
     updateRowCache(row);
 
     return m_proxyRow;
+}
+
+QString ProxyListModel::defaultProxyText()
+{
+    const quint8 defaultProxyId = Fort::conf().defaultProxyId();
+    const QString proxyName =
+            (defaultProxyId != 0) ? confProxyManager()->proxyNameById(defaultProxyId) : tr("Off");
+
+    return tr("Default (%1)").arg(proxyName);
 }
 
 QString ProxyListModel::columnName(const ProxyListColumn column)

@@ -39,6 +39,8 @@ public:
 
     const ProxyRow &proxyRowAt(int row) const;
 
+    static QString defaultProxyText();
+
     static QString columnName(const ProxyListColumn column);
 
 protected:
