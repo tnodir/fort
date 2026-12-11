@@ -36,6 +36,15 @@ public:
         return true;
     }
 
+    bool datagramRedirect(
+            const char *control, int controlSize, ProxyRedirect &redirect) const override
+    {
+        Q_UNUSED(control);
+        Q_UNUSED(controlSize);
+
+        return queryRedirect(qintptr(INVALID_SOCKET), redirect);
+    }
+
 private:
     mutable int m_acceptSocketsCount = 0;
 
@@ -50,6 +59,7 @@ protected:
     void TearDown() override
     {
         ProxyRelayUtil::closeSocket(m_client);
+        ProxyRelayUtil::closeSocket(m_udpClient);
         m_relay.stop();
     }
 
@@ -81,6 +91,23 @@ protected:
 
         m_client = TestSocket::connectTo(m_relay.tcpListenPort(/*isIPv6=*/false));
         ASSERT_NE(m_client, INVALID_SOCKET);
+    }
+
+    void startUdpRelay(const ProxyServer &proxy)
+    {
+        m_relay.setProxies({ proxy });
+
+        ASSERT_TRUE(m_relay.listenUdp(/*isIPv6=*/false));
+        ASSERT_TRUE(m_relay.start());
+
+        m_udpClient = TestSocket::bindUdp();
+        ASSERT_NE(m_udpClient, INVALID_SOCKET);
+    }
+
+    void checkUdpEcho(const QByteArray &data)
+    {
+        ASSERT_TRUE(TestSocket::sendTo(m_udpClient, m_relay.udpListenPort(/*isIPv6=*/false), data));
+        ASSERT_EQ(TestSocket::recvDatagram(m_udpClient), data);
     }
 
     // Sends the data, half-closes, receives the echo till its end
@@ -125,6 +152,7 @@ protected:
 
 protected:
     SOCKET m_client = INVALID_SOCKET;
+    SOCKET m_udpClient = INVALID_SOCKET;
 
     TestProxyRelay m_relay;
 };
@@ -271,6 +299,43 @@ TEST_F(ProxyRelayTest, largeTransfer)
     ASSERT_EQ(error, 0);
     ASSERT_EQ(received.size(), data.size());
     ASSERT_TRUE(received == data);
+}
+
+TEST_F(ProxyRelayTest, udpEcho)
+{
+    FakeProxy fakeProxy({});
+    ASSERT_TRUE(fakeProxy.start());
+
+    startUdpRelay(proxyServer(fakeProxy));
+
+    // The second datagram goes through the same association
+    checkUdpEcho("ping");
+    checkUdpEcho("pong");
+
+    // Closes the association's control connection
+    m_relay.stop();
+    fakeProxy.wait();
+
+    ASSERT_EQ(fakeProxy.request(), QByteArray::fromHex("000000000000"));
+    ASSERT_EQ(fakeProxy.udpHeader(), QByteArray::fromHex("000000010a01020301bb"));
+}
+
+TEST_F(ProxyRelayTest, udpFragmentDropped)
+{
+    FakeProxy fakeProxy({ .udpFragment = true });
+    ASSERT_TRUE(fakeProxy.start());
+
+    startUdpRelay(proxyServer(fakeProxy));
+
+    // The fragment is sent before the first echo
+    checkUdpEcho("ping");
+    checkUdpEcho("pong");
+
+    m_relay.stop();
+    fakeProxy.wait();
+
+    // Through the same association
+    ASSERT_EQ(fakeProxy.udpDatagramsCount(), 2);
 }
 
 TEST(ProxyRelayUtilTest, linkLocalScopeId)

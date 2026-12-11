@@ -16,14 +16,21 @@ public:
 
     static void setTimeout(SOCKET socket);
 
+    // Bound to the loopback address
+    static SOCKET bindUdp();
+
     static bool sendAll(SOCKET socket, const QByteArray &data);
     static QByteArray recvExact(SOCKET socket, int size);
 
     // Receives till the end of data; the error is WSAGetLastError()'s
     static QByteArray recvAll(SOCKET socket, int &error);
+
+    static bool sendTo(SOCKET socket, quint16 port, const QByteArray &data);
+    static QByteArray recvDatagram(SOCKET socket);
 };
 
 // Serves one connection: the handshake, then echoes the data till its end
+// or the UDP association's datagrams till the control connection's end
 class FakeProxy
 {
 public:
@@ -33,6 +40,7 @@ public:
 
         bool resetAfterHandshake = false;
         bool silent = false; // no handshake's reply
+        bool udpFragment = false; // a fragment is sent before the first datagram's echo
 
         QByteArray userName;
         QByteArray password;
@@ -50,6 +58,12 @@ public:
     // The SOCKS5 connect's address and port, the HTTP request's headers
     const QByteArray &request() const { return m_request; }
 
+    // The first datagram's SOCKS5 UDP header of an IPv4 address
+    const QByteArray &udpHeader() const { return m_udpHeader; }
+
+    // The UDP association's received datagrams
+    int udpDatagramsCount() const { return m_udpDatagramsCount; }
+
     bool start();
     void wait();
 
@@ -62,19 +76,27 @@ private:
     bool socks5Handshake(SOCKET socket);
     bool socks5Auth(SOCKET socket);
     bool socks5Connect(SOCKET socket);
+    bool socks5UdpAssociate(SOCKET socket);
 
     bool httpHandshake(SOCKET socket);
 
     static void echo(SOCKET socket);
 
+    void udpEcho(SOCKET socket);
+    void udpEchoDatagram(const QByteArray &datagram, const SOCKADDR_STORAGE &from, int fromLen);
+
 private:
     quint16 m_port = 0;
 
+    int m_udpDatagramsCount = 0;
+
     SOCKET m_socket = INVALID_SOCKET;
+    SOCKET m_udpSocket = INVALID_SOCKET;
 
     Options m_options;
 
     QByteArray m_request;
+    QByteArray m_udpHeader;
 
     std::thread m_thread;
 };

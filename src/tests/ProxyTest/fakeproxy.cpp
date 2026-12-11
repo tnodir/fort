@@ -5,9 +5,20 @@ namespace {
 inline constexpr DWORD timeoutMsec = 10 * 1000;
 inline constexpr int httpHeadersMaxSize = 8 * 1024;
 
+inline constexpr char socks5CommandUdpAssociate = 0x03;
+inline constexpr int socks5UdpHeaderIPv4Size = 10;
+
 QByteArray bytes(std::initializer_list<char> list)
 {
     return QByteArray(list.begin(), qsizetype(list.size()));
+}
+
+// Don't hang: waits for any of the sockets' data
+bool waitRead(fd_set &readSet)
+{
+    const timeval timeout = { .tv_sec = timeoutMsec / 1000, .tv_usec = 0 };
+
+    return select(0, &readSet, nullptr, nullptr, &timeout) > 0;
 }
 
 }
@@ -33,6 +44,20 @@ void TestSocket::setTimeout(SOCKET socket)
 {
     setsockopt(socket, SOL_SOCKET, SO_RCVTIMEO, reinterpret_cast<const char *>(&timeoutMsec),
             sizeof(timeoutMsec));
+}
+
+SOCKET TestSocket::bindUdp()
+{
+    SOCKET socket = ::socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP);
+
+    if (!ProxyRelayUtil::bindAddress(socket, QHostAddress::LocalHost)) {
+        ProxyRelayUtil::closeSocket(socket);
+        return INVALID_SOCKET;
+    }
+
+    setTimeout(socket);
+
+    return socket;
 }
 
 bool TestSocket::sendAll(SOCKET socket, const QByteArray &data)
@@ -89,6 +114,27 @@ QByteArray TestSocket::recvAll(SOCKET socket, int &error)
     return data;
 }
 
+bool TestSocket::sendTo(SOCKET socket, quint16 port, const QByteArray &data)
+{
+    SOCKADDR_STORAGE sa;
+    const int saLen = ProxyRelayUtil::toSockAddr(QHostAddress::LocalHost, port, sa);
+
+    return sendto(socket, data.constData(), int(data.size()), 0,
+                   reinterpret_cast<const SOCKADDR *>(&sa), saLen)
+            == data.size();
+}
+
+QByteArray TestSocket::recvDatagram(SOCKET socket)
+{
+    char buf[64 * 1024];
+
+    const int n = recv(socket, buf, sizeof(buf), 0);
+    if (n <= 0)
+        return {};
+
+    return QByteArray(buf, n);
+}
+
 FakeProxy::FakeProxy(const Options &options) : m_options(options) { }
 
 FakeProxy::~FakeProxy()
@@ -96,6 +142,7 @@ FakeProxy::~FakeProxy()
     wait();
 
     ProxyRelayUtil::closeSocket(m_socket);
+    ProxyRelayUtil::closeSocket(m_udpSocket);
 }
 
 bool FakeProxy::start()
@@ -126,8 +173,7 @@ void FakeProxy::serve()
     FD_ZERO(&readSet);
     FD_SET(m_socket, &readSet);
 
-    const timeval timeout = { .tv_sec = timeoutMsec / 1000, .tv_usec = 0 };
-    if (select(0, &readSet, nullptr, nullptr, &timeout) != 1)
+    if (!waitRead(readSet))
         return;
 
     SOCKET socket = accept(m_socket, nullptr, nullptr);
@@ -144,7 +190,11 @@ void FakeProxy::serve()
             return;
         }
 
-        echo(socket);
+        if (m_udpSocket != INVALID_SOCKET) {
+            udpEcho(socket);
+        } else {
+            echo(socket);
+        }
     }
 
     ProxyRelayUtil::closeSocket(socket);
@@ -205,8 +255,25 @@ bool FakeProxy::socks5Connect(SOCKET socket)
 
     m_request = TestSocket::recvExact(socket, addressSize + 2);
 
+    if (header.at(1) == socks5CommandUdpAssociate) {
+        return socks5UdpAssociate(socket);
+    }
+
     return TestSocket::sendAll(
             socket, bytes({ 0x05, 0x00, 0x00, 0x01, 0, 0, 0, 0, 0, 0 }) + m_options.greeting);
+}
+
+bool FakeProxy::socks5UdpAssociate(SOCKET socket)
+{
+    m_udpSocket = TestSocket::bindUdp();
+    if (m_udpSocket == INVALID_SOCKET)
+        return false;
+
+    const quint16 port = ProxyRelayUtil::localPort(m_udpSocket);
+
+    // The unspecified address is of the control connection
+    return TestSocket::sendAll(
+            socket, bytes({ 0x05, 0x00, 0x00, 0x01, 0, 0, 0, 0, char(port >> 8), char(port) }));
 }
 
 bool FakeProxy::httpHandshake(SOCKET socket)
@@ -246,4 +313,51 @@ void FakeProxy::echo(SOCKET socket)
     }
 
     shutdown(socket, SD_SEND);
+}
+
+void FakeProxy::udpEcho(SOCKET socket)
+{
+    char buf[64 * 1024];
+
+    for (;;) {
+        fd_set readSet;
+        FD_ZERO(&readSet);
+        FD_SET(socket, &readSet);
+        FD_SET(m_udpSocket, &readSet);
+
+        // The association ends with its control connection
+        if (!waitRead(readSet) || FD_ISSET(socket, &readSet))
+            break;
+
+        SOCKADDR_STORAGE from;
+        int fromLen = sizeof(from);
+
+        const int n = recvfrom(
+                m_udpSocket, buf, sizeof(buf), 0, reinterpret_cast<SOCKADDR *>(&from), &fromLen);
+        if (n <= 0)
+            break;
+
+        udpEchoDatagram(QByteArray(buf, n), from, fromLen);
+    }
+}
+
+void FakeProxy::udpEchoDatagram(
+        const QByteArray &datagram, const SOCKADDR_STORAGE &from, int fromLen)
+{
+    const auto to = reinterpret_cast<const SOCKADDR *>(&from);
+
+    ++m_udpDatagramsCount;
+
+    if (m_udpHeader.isEmpty()) {
+        m_udpHeader = datagram.left(socks5UdpHeaderIPv4Size);
+
+        if (m_options.udpFragment) {
+            const QByteArray fragment = bytes({ 0, 0, 0x01 }) + m_udpHeader.mid(3) + "fragment";
+
+            sendto(m_udpSocket, fragment.constData(), int(fragment.size()), 0, to, fromLen);
+        }
+    }
+
+    // The destination's header is the reply's source one
+    sendto(m_udpSocket, datagram.constData(), int(datagram.size()), 0, to, fromLen);
 }
