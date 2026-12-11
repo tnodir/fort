@@ -70,7 +70,8 @@ void ProgNetworkPage::onRetranslateUi()
     m_cbLanOnly->setToolTip(tr("Block Internet Traffic"));
     m_btZones->retranslateUi();
 
-    m_comboProxy->setToolTip(tr("Proxy"));
+    m_comboProxy->setToolTip(tr("Proxy: the connections that can't be proxied (QUIC, UDP by an "
+                                "HTTP proxy) are blocked"));
     m_btProxies->setToolTip(tr("Proxies"));
     retranslateProxyFields();
 

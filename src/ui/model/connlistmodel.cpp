@@ -761,7 +761,14 @@ QString ConnListModel::reasonIconPath(FortConnReason reason)
 
 QString ConnListModel::reasonDetailsText(const Conn &conn)
 {
-    QStringList list = { reasonText(FortConnReason(conn.reason)) };
+    const auto reason = FortConnReason(conn.reason);
+
+    QStringList list = { reasonText(reason) };
+
+    const QString proxyBlocked = proxyBlockedText(reason, conn.ipProto, conn.remotePort);
+    if (!proxyBlocked.isEmpty()) {
+        list << proxyBlocked;
+    }
 
     if (conn.ruleId != 0) {
         const QString ruleName = confRuleManager()->ruleNameById(conn.ruleId);
@@ -823,6 +830,20 @@ QString ConnListModel::injectedText()
 QString ConnListModel::proxiedText()
 {
     return tr("Proxied");
+}
+
+QString ConnListModel::proxyBlockedText(FortConnReason reason, quint8 ipProto, quint16 remotePort)
+{
+    if (reason != FORT_CONN_REASON_PROXY_BLOCKED || ipProto != NetUtil::ProtoUdp)
+        return {};
+
+    if (remotePort == 443) {
+        return tr("QUIC isn't proxied: the browsers fall back to TCP");
+    }
+
+    return tr("UDP isn't proxied by an HTTP proxy or with the Proxy UDP option off; otherwise e.g. "
+              "too many new UDP connections, redirected by another program or the proxy relay "
+              "isn't listening");
 }
 
 QString ConnListModel::countryText(quint16 country)
