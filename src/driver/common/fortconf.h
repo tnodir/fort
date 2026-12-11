@@ -24,6 +24,7 @@
 #define FORT_CONF_ZONE_MAX              32
 #define FORT_CONF_GROUP_MAX             32
 #define FORT_CONF_SPEED_LIMIT_MAX       32
+#define FORT_CONF_PROXY_MAX             32
 #define FORT_CONF_PERIOD_MAX            64
 #define FORT_CONF_APPS_LEN_MAX          (64 * 1024 * 1024)
 #define FORT_CONF_APP_PATH_MAX          (2 * 1024)
@@ -57,6 +58,7 @@ typedef struct fort_conf_flags
             UINT32 group_blocked : 1;
             UINT32 speed_limiter_enabled : 1;
             UINT32 dns_forwarder_enabled : 1;
+            UINT32 proxy_enabled : 1;
 
             UINT32 app_block_all : 1;
             UINT32 app_allow_all : 1;
@@ -72,7 +74,7 @@ typedef struct fort_conf_flags
             UINT32 log_blocked_conn : 1;
             UINT32 log_alerted_conn : 1;
 
-            UINT32 reserved_flags : 5; /* not used */
+            UINT32 reserved_flags : 4; /* not used */
         };
     };
 } FORT_CONF_FLAGS, *PFORT_CONF_FLAGS;
@@ -440,6 +442,8 @@ typedef struct fort_app_data
 
     FORT_SPEED_LIMIT_IDS speed_limits;
 
+    UCHAR proxy_id; /* 0 - no Proxy */
+
     UINT32 groups; /* Group ids bit mask, 0 - no Group */
 
     UINT32 app_id;
@@ -644,6 +648,44 @@ typedef struct fort_speed_limits_status
 
 typedef const FORT_SPEED_LIMITS_STATUS *PCFORT_SPEED_LIMITS_STATUS;
 
+typedef struct fort_conf_relay_ports
+{
+    union {
+        UINT32 v;
+
+        struct
+        {
+            UINT16 port4; /* 0 - no relay: the proxied connections are blocked */
+            UINT16 port6;
+        };
+    };
+} FORT_CONF_RELAY_PORTS, *PFORT_CONF_RELAY_PORTS;
+
+typedef struct fort_conf_proxies
+{
+    FORT_CONF_RELAY_PORTS relay_ports;
+
+    UINT32 locals_mask; /* Proxy ids bit mask: proxy the local addresses too */
+} FORT_CONF_PROXIES, *PFORT_CONF_PROXIES;
+
+typedef const FORT_CONF_PROXIES *PCFORT_CONF_PROXIES;
+
+/* The redirected connection's context for the relay (SIO_QUERY_WFP_CONNECTION_REDIRECT_CONTEXT) */
+typedef struct fort_proxy_redirect_context
+{
+    UCHAR is_ipv6 : 1;
+
+    UCHAR proxy_id;
+
+    UINT16 remote_port; /* the original destination */
+
+    UINT32 process_id;
+
+    ip_addr_t remote_ip;
+} FORT_PROXY_REDIRECT_CONTEXT, *PFORT_PROXY_REDIRECT_CONTEXT;
+
+typedef const FORT_PROXY_REDIRECT_CONTEXT *PCFORT_PROXY_REDIRECT_CONTEXT;
+
 typedef struct fort_conf
 {
     FORT_CONF_FLAGS flags;
@@ -660,6 +702,8 @@ typedef struct fort_conf
     UINT32 wild_apps_off;
     UINT32 prefix_apps_off;
     UINT32 exe_apps_off;
+
+    FORT_CONF_PROXIES proxies;
 
     char data[4];
 } FORT_CONF, *PFORT_CONF;
@@ -806,6 +850,10 @@ FORT_API BOOL fort_conf_zones_conn_filtered(PCFORT_CONF_ZONES zones, PCFORT_CONF
         PFORT_CONF_ZONES_CONN_FILTERED_OPT opt, BOOL fast_check);
 
 FORT_API BOOL fort_conf_groups_mask_blocked(PCFORT_CONF_GROUPS groups, UINT32 groups_mask);
+
+FORT_API UINT16 fort_conf_relay_port(const FORT_CONF_RELAY_PORTS relay_ports, BOOL isIPv6);
+
+FORT_API BOOL fort_conf_proxy_locals(PCFORT_CONF_PROXIES proxies, UCHAR proxy_id);
 
 FORT_API BOOL fort_conf_groups_rules_conn_filtered(PCFORT_CONF_GROUPS groups,
         PCFORT_CONF_RULES_RT rules_rt, PFORT_CONF_META_CONN conn, UINT32 groups_mask);
