@@ -83,6 +83,17 @@ QByteArrayView findCmsgData(const char *control, int controlSize, int type)
     return {};
 }
 
+// Of the new proxies' ids absent in the old ones
+bool hasAddedProxies(const QList<ProxyServer> &oldProxies, const QList<ProxyServer> &proxies)
+{
+    for (const ProxyServer &proxy : proxies) {
+        if (ProxyServer::indexById(oldProxies, proxy.id) < 0)
+            return true;
+    }
+
+    return false;
+}
+
 // Of the old proxies: removed or with another server
 bool hasChangedServers(const QList<ProxyServer> &oldProxies, const QList<ProxyServer> &proxies)
 {
@@ -188,7 +199,10 @@ bool ProxyRelay::replaceProxies(const QList<ProxyServer> &proxies)
 {
     QMutexLocker locker(&m_proxiesMutex);
 
-    const bool changed = hasChangedServers(m_proxies, proxies);
+    // An added proxy may be of the refused UDP associations; the refreshed addresses of the same
+    // server aren't a change by isSameServer(): its connections are kept
+    const bool changed =
+            hasAddedProxies(m_proxies, proxies) || hasChangedServers(m_proxies, proxies);
 
     m_proxies = proxies;
 

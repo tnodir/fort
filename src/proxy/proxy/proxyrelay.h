@@ -49,7 +49,8 @@ public:
     bool start();
     void stop();
 
-    // Closes the connections of the removed proxies and of the ones with another server
+    // Closes the connections of the removed proxies and of the ones with another server,
+    // forgets the refused UDP associations
     void setProxies(const QList<ProxyServer> &proxies);
     bool proxyById(quint8 id, ProxyServer &proxy) const;
 
@@ -65,7 +66,7 @@ public:
     static QByteArray datagramRecords(const char *control, int controlSize);
 
 private:
-    // Returns whether a proxy was removed or got another server
+    // Returns whether a proxy was added, removed or got another server
     bool replaceProxies(const QList<ProxyServer> &proxies);
 
 private:

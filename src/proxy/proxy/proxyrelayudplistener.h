@@ -18,7 +18,11 @@ public:
     // From the listener's address to the client's one
     void sendTo(const char *data, int size, const SOCKADDR_INET &address);
 
-    void removeAssoc(const ProxyRelayUdpAssocKey &key);
+    // The refused association's datagrams are dropped for a while
+    void removeAssoc(const ProxyRelayUdpAssocKey &key, bool refused);
+
+    // Forgets the refusals
+    void proxiesChangeDone() override;
 
     // Detaches the associations: the loop closes them
     void close() override;
@@ -40,8 +44,13 @@ private:
 
     void processDatagram(const WSAMSG &msg, const char *data, int size);
 
-    // Its records are parsed for a new association only
+    // Its records are parsed for a new association only; null of a refused one
     ProxyRelayUdpAssoc *assocOf(const ProxyRelayUdpAssocKey &key, const WSAMSG &msg);
+
+    bool isRefused(const ProxyRelayUdpAssocKey &key);
+    void addRefusal(const ProxyRelayUdpAssocKey &key);
+    // Removes the expired refusals, else the earliest expiring one, to add a refusal
+    void limitRefusals(quint64 now);
 
     // Each association holds its control connection to the proxy
     void closeLeastActiveAssoc();
@@ -50,6 +59,7 @@ private:
     bool m_recvPending = false;
 
     QHash<ProxyRelayUdpAssocKey, ProxyRelayUdpAssoc *> m_assocs;
+    QHash<ProxyRelayUdpAssocKey, quint64> m_refusals; // their expiry: GetTickCount64()'s msec
 
     ProxyRelayOp m_recvOp;
 };

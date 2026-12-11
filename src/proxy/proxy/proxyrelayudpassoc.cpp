@@ -84,12 +84,14 @@ void ProxyRelayUdpAssoc::sendUp(const ProxyTarget &target, const char *data, int
 
 void ProxyRelayUdpAssoc::close()
 {
+    const bool refused = (m_udpSocket == INVALID_SOCKET);
+
     closeProxyConn(/*reset=*/false);
 
     ProxyRelayUtil::closeSocket(m_udpSocket);
 
     if (ProxyRelayUdpListener *listener = std::exchange(m_listener, nullptr)) {
-        listener->removeAssoc(m_key);
+        listener->removeAssoc(m_key, refused);
     }
 }
 
@@ -133,6 +135,9 @@ bool ProxyRelayUdpAssoc::startTunnel()
 
     if (!setupUdpSocket(socks5->bound())) {
         qCWarning(LC) << "Proxy UDP relay error:" << proxy().id << WSAGetLastError();
+
+        // Refused
+        ProxyRelayUtil::closeSocket(m_udpSocket);
         return false;
     }
 

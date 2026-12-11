@@ -11,6 +11,8 @@ namespace {
 
 const QLoggingCategory LC("proxy.relayUdpListener");
 
+inline constexpr int refusalTimeout = 5 * 1000;
+
 }
 
 ProxyRelayUdpListener::ProxyRelayUdpListener(ProxyRelayLoop *loop) : ProxyRelayListener(loop) { }
@@ -29,9 +31,18 @@ void ProxyRelayUdpListener::sendTo(const char *data, int size, const SOCKADDR_IN
     }
 }
 
-void ProxyRelayUdpListener::removeAssoc(const ProxyRelayUdpAssocKey &key)
+void ProxyRelayUdpListener::removeAssoc(const ProxyRelayUdpAssocKey &key, bool refused)
 {
     m_assocs.remove(key);
+
+    if (refused) {
+        addRefusal(key);
+    }
+}
+
+void ProxyRelayUdpListener::proxiesChangeDone()
+{
+    m_refusals.clear();
 }
 
 void ProxyRelayUdpListener::close()
@@ -117,6 +128,8 @@ void ProxyRelayUdpListener::processDatagram(const WSAMSG &msg, const char *data,
     const auto key = ProxyRelayUdpAssocKey::make(msg.name, msg.namelen, redirect.proxyId);
 
     ProxyRelayUdpAssoc *assoc = assocOf(key, msg);
+    if (!assoc)
+        return;
 
     assoc->sendUp(redirect.target, data, size);
 
@@ -129,6 +142,9 @@ ProxyRelayUdpAssoc *ProxyRelayUdpListener::assocOf(
     ProxyRelayUdpAssoc *assoc = m_assocs.value(key);
     if (assoc)
         return assoc;
+
+    if (isRefused(key))
+        return nullptr;
 
     if (m_assocs.size() >= loop()->udpAssocsMaxCount()) {
         closeLeastActiveAssoc();
@@ -156,8 +172,54 @@ void ProxyRelayUdpListener::closeLeastActiveAssoc()
 
     ProxyRelayUdpAssoc *assoc = *it;
 
-    // Removes itself
+    m_assocs.erase(it);
+
+    // Not a refusal
+    assoc->detachListener();
     assoc->close();
 
     loop()->checkIoDone(assoc);
+}
+
+bool ProxyRelayUdpListener::isRefused(const ProxyRelayUdpAssocKey &key)
+{
+    const auto it = m_refusals.constFind(key);
+    if (it == m_refusals.cend())
+        return false;
+
+    if (GetTickCount64() < it.value())
+        return true;
+
+    m_refusals.erase(it);
+
+    return false;
+}
+
+void ProxyRelayUdpListener::addRefusal(const ProxyRelayUdpAssocKey &key)
+{
+    const quint64 now = GetTickCount64();
+
+    limitRefusals(now);
+
+    m_refusals.insert(key, now + refusalTimeout);
+
+    qCDebug(LC) << "Refused association's datagrams are dropped:" << key.proxyId;
+}
+
+void ProxyRelayUdpListener::limitRefusals(quint64 now)
+{
+    const int maxCount = loop()->udpAssocsMaxCount();
+    if (m_refusals.size() < maxCount)
+        return;
+
+    m_refusals.removeIf([&](const auto &it) { return now >= it.value(); });
+    if (m_refusals.size() < maxCount)
+        return;
+
+    // The earliest expiring
+    const auto it = std::min_element(m_refusals.cbegin(), m_refusals.cend());
+    if (it == m_refusals.cend())
+        return;
+
+    m_refusals.erase(it);
 }
