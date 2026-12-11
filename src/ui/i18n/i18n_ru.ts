@@ -2,6 +2,21 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ru_RU" sourcelanguage="en_US">
 <context>
+    <name>AboutDialog</name>
+    <message>
+        <source>IP to Country Lite database by %1, licensed under %2.</source>
+        <translation>База данных IP to Country Lite от %1, лицензия %2.</translation>
+    </message>
+    <message>
+        <source>Icons by %1, licensed under %2.</source>
+        <translation>Значки от %1, лицензия %2.</translation>
+    </message>
+    <message>
+        <source>About</source>
+        <translation>О программе</translation>
+    </message>
+</context>
+<context>
     <name>ActionRange</name>
     <message>
         <source>Allow</source>
@@ -116,6 +131,10 @@
     <message>
         <source>Expand All</source>
         <translation>Развернуть все</translation>
+    </message>
+    <message>
+        <source>Add Program</source>
+        <translation>Добавить программу</translation>
     </message>
     <message>
         <source>Copy as Filter</source>
@@ -4955,14 +4974,6 @@ Packet loss: %2</source>
 </context>
 <context>
     <name>WindowManager</name>
-    <message>
-        <source>IP to Country Lite database by %1, licensed under %2.</source>
-        <translation>База данных IP to Country Lite от %1, лицензия %2.</translation>
-    </message>
-    <message>
-        <source>About</source>
-        <translation>О программе</translation>
-    </message>
     <message>
         <source>Restart Now?</source>
         <translation>Перезапустить сейчас?</translation>

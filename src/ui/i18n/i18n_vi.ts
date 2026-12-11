@@ -2,6 +2,21 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="vi_VN">
 <context>
+    <name>AboutDialog</name>
+    <message>
+        <source>IP to Country Lite database by %1, licensed under %2.</source>
+        <translation>Cơ sở dữ liệu IP to Country Lite của %1, theo giấy phép %2.</translation>
+    </message>
+    <message>
+        <source>Icons by %1, licensed under %2.</source>
+        <translation>Biểu tượng của %1, theo giấy phép %2.</translation>
+    </message>
+    <message>
+        <source>About</source>
+        <translation>Giới thiệu</translation>
+    </message>
+</context>
+<context>
     <name>ActionRange</name>
     <message>
         <source>Allow</source>
@@ -116,6 +131,10 @@
     <message>
         <source>Expand All</source>
         <translation>Mở rộng tất cả</translation>
+    </message>
+    <message>
+        <source>Add Program</source>
+        <translation>Thêm chương trình</translation>
     </message>
     <message>
         <source>Copy as Filter</source>
@@ -4955,14 +4974,6 @@ Mất gói tin: %2</translation>
 </context>
 <context>
     <name>WindowManager</name>
-    <message>
-        <source>IP to Country Lite database by %1, licensed under %2.</source>
-        <translation>Cơ sở dữ liệu IP to Country Lite của %1, theo giấy phép %2.</translation>
-    </message>
-    <message>
-        <source>About</source>
-        <translation>Giới thiệu</translation>
-    </message>
     <message>
         <source>Restart Now?</source>
         <translation>Khởi động lại ngay bây giờ?</translation>

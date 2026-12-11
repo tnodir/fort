@@ -2,6 +2,21 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ko_KR" sourcelanguage="en_US">
 <context>
+    <name>AboutDialog</name>
+    <message>
+        <source>IP to Country Lite database by %1, licensed under %2.</source>
+        <translation>%1의 IP to Country Lite 데이터베이스, %2 라이선스.</translation>
+    </message>
+    <message>
+        <source>Icons by %1, licensed under %2.</source>
+        <translation>%1의 아이콘, %2 라이선스.</translation>
+    </message>
+    <message>
+        <source>About</source>
+        <translation>정보</translation>
+    </message>
+</context>
+<context>
     <name>ActionRange</name>
     <message>
         <source>Allow</source>
@@ -116,6 +131,10 @@
     <message>
         <source>Expand All</source>
         <translation>모두 펼치기</translation>
+    </message>
+    <message>
+        <source>Add Program</source>
+        <translation>프로그램 추가</translation>
     </message>
     <message>
         <source>Copy as Filter</source>
@@ -4955,14 +4974,6 @@ Packet loss: %2</source>
 </context>
 <context>
     <name>WindowManager</name>
-    <message>
-        <source>IP to Country Lite database by %1, licensed under %2.</source>
-        <translation>%1의 IP to Country Lite 데이터베이스, %2 라이선스.</translation>
-    </message>
-    <message>
-        <source>About</source>
-        <translation>정보</translation>
-    </message>
     <message>
         <source>Restart Now?</source>
         <translation>지금 재시작?</translation>

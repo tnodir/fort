@@ -2,6 +2,21 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="pt_BR" sourcelanguage="en_US">
 <context>
+    <name>AboutDialog</name>
+    <message>
+        <source>IP to Country Lite database by %1, licensed under %2.</source>
+        <translation>Banco de dados IP to Country Lite por %1, licenciado sob %2.</translation>
+    </message>
+    <message>
+        <source>Icons by %1, licensed under %2.</source>
+        <translation>Ícones por %1, licenciados sob %2.</translation>
+    </message>
+    <message>
+        <source>About</source>
+        <translation>Sobre</translation>
+    </message>
+</context>
+<context>
     <name>ActionRange</name>
     <message>
         <source>Allow</source>
@@ -116,6 +131,10 @@
     <message>
         <source>Expand All</source>
         <translation>Expandir tudo</translation>
+    </message>
+    <message>
+        <source>Add Program</source>
+        <translation>Adicionar Programa</translation>
     </message>
     <message>
         <source>Copy as Filter</source>
@@ -4954,14 +4973,6 @@ Perda de pacotes: %2</translation>
 </context>
 <context>
     <name>WindowManager</name>
-    <message>
-        <source>IP to Country Lite database by %1, licensed under %2.</source>
-        <translation>Banco de dados IP to Country Lite por %1, licenciado sob %2.</translation>
-    </message>
-    <message>
-        <source>About</source>
-        <translation>Sobre</translation>
-    </message>
     <message>
         <source>Restart Now?</source>
         <translation>Reinicia Agora?</translation>

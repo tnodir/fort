@@ -2,6 +2,21 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="zh_CN" sourcelanguage="en_US">
 <context>
+    <name>AboutDialog</name>
+    <message>
+        <source>IP to Country Lite database by %1, licensed under %2.</source>
+        <translation>IP to Country Lite 数据库由 %1 提供，采用 %2 许可。</translation>
+    </message>
+    <message>
+        <source>Icons by %1, licensed under %2.</source>
+        <translation>图标由 %1 提供，采用 %2 许可。</translation>
+    </message>
+    <message>
+        <source>About</source>
+        <translation>关于</translation>
+    </message>
+</context>
+<context>
     <name>ActionRange</name>
     <message>
         <source>Allow</source>
@@ -116,6 +131,10 @@
     <message>
         <source>Expand All</source>
         <translation>全部展开</translation>
+    </message>
+    <message>
+        <source>Add Program</source>
+        <translation>添加应用程序</translation>
     </message>
     <message>
         <source>Copy as Filter</source>
@@ -4955,14 +4974,6 @@ Packet loss: %2</source>
 </context>
 <context>
     <name>WindowManager</name>
-    <message>
-        <source>IP to Country Lite database by %1, licensed under %2.</source>
-        <translation>IP to Country Lite 数据库由 %1 提供，采用 %2 许可。</translation>
-    </message>
-    <message>
-        <source>About</source>
-        <translation>关于</translation>
-    </message>
     <message>
         <source>Restart Now?</source>
         <translation>立即重启？</translation>

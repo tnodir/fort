@@ -2,6 +2,21 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="tr_TR" sourcelanguage="en_US">
 <context>
+    <name>AboutDialog</name>
+    <message>
+        <source>IP to Country Lite database by %1, licensed under %2.</source>
+        <translation>%1 tarafından sağlanan IP to Country Lite veritabanı, %2 lisansı altında.</translation>
+    </message>
+    <message>
+        <source>Icons by %1, licensed under %2.</source>
+        <translation>%1 tarafından sağlanan simgeler, %2 lisansı altında.</translation>
+    </message>
+    <message>
+        <source>About</source>
+        <translation>Hakkında</translation>
+    </message>
+</context>
+<context>
     <name>ActionRange</name>
     <message>
         <source>Allow</source>
@@ -116,6 +131,10 @@
     <message>
         <source>Expand All</source>
         <translation>Tümünü genişlet</translation>
+    </message>
+    <message>
+        <source>Add Program</source>
+        <translation>Program Ekle</translation>
     </message>
     <message>
         <source>Copy as Filter</source>
@@ -4954,14 +4973,6 @@ Paket kaybı: %2</translation>
 </context>
 <context>
     <name>WindowManager</name>
-    <message>
-        <source>IP to Country Lite database by %1, licensed under %2.</source>
-        <translation>%1 tarafından sağlanan IP to Country Lite veritabanı, %2 lisansı altında.</translation>
-    </message>
-    <message>
-        <source>About</source>
-        <translation>Hakkında</translation>
-    </message>
     <message>
         <source>Restart Now?</source>
         <translation>Yeniden Başlatılsın Mı?</translation>

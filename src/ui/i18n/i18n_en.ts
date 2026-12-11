@@ -2,6 +2,21 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="en_US">
 <context>
+    <name>AboutDialog</name>
+    <message>
+        <source>IP to Country Lite database by %1, licensed under %2.</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Icons by %1, licensed under %2.</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>About</source>
+        <translation></translation>
+    </message>
+</context>
+<context>
     <name>ActionRange</name>
     <message>
         <source>Allow</source>
@@ -115,6 +130,10 @@
     </message>
     <message>
         <source>Expand All</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Add Program</source>
         <translation></translation>
     </message>
     <message>
@@ -4942,14 +4961,6 @@ Packet loss: %2</source>
 </context>
 <context>
     <name>WindowManager</name>
-    <message>
-        <source>IP to Country Lite database by %1, licensed under %2.</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>About</source>
-        <translation></translation>
-    </message>
     <message>
         <source>Restart Now?</source>
         <translation></translation>
