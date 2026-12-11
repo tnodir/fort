@@ -47,6 +47,7 @@
 #include <rpc/drivermanagerrpc.h>
 #include <rpc/logmanagerrpc.h>
 #include <rpc/pendingconnmanagerrpc.h>
+#include <rpc/proxymanagerrpc.h>
 #include <rpc/quotamanagerrpc.h>
 #include <rpc/reportmanagerrpc.h>
 #include <rpc/rpcmanager.h>
@@ -142,6 +143,9 @@ inline void setupClientServices(IocContainer *ioc, const FortSettings *settings)
     ioc->setService<StatManager>(new StatManagerRpc(settings->statFilePath()));
     ioc->setService<StatConnManager>(new StatConnManagerRpc(settings->statConnFilePath()));
     ioc->setService<PendingConnManager>(new PendingConnManagerRpc(settings->pendingConnFilePath()));
+#if !defined(FORT_WIN7_COMPAT)
+    ioc->setService<ProxyManager>(new ProxyManagerRpc());
+#endif
     ioc->setService<AutoUpdateManager>(new AutoUpdateManagerRpc(settings->updatePath()));
     ioc->setService<DriverManager>(new DriverManagerRpc());
     ioc->setService<AppInfoManager>(
@@ -884,11 +888,12 @@ void FortManager::updateStatManager(bool active)
     statManager()->setActive(active);
 }
 
-bool FortManager::startProxyRelay()
+void FortManager::startProxyRelay()
 {
-    auto proxyManager = Fort::proxyManager(); // of a master, but on Windows 7
-
-    return proxyManager && proxyManager->startRelay();
+    auto proxyManager = Fort::proxyManager(); // none on Windows 7
+    if (proxyManager) {
+        proxyManager->startRelay();
+    }
 }
 
 void FortManager::stopProxyRelay()

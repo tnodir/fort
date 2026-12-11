@@ -159,6 +159,8 @@ enum Command : quint8 {
     Rpc_PendingConnManager_connCleared,
     Rpc_PendingConnManager_connHostsChanged,
 
+    Rpc_ProxyManager_updateState,
+
     Rpc_ServiceInfoManager_trackService,
     Rpc_ServiceInfoManager_revertService,
     Rpc_ServiceInfoManager_restartService,
@@ -204,6 +206,7 @@ enum RpcManager : qint8 {
     Rpc_StatManager,
     Rpc_StatConnManager,
     Rpc_PendingConnManager,
+    Rpc_ProxyManager,
     Rpc_ServiceInfoManager,
     Rpc_TaskManager,
     Rpc_ReportManager,

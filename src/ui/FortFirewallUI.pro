@@ -311,6 +311,7 @@ SOURCES += \
     rpc/drivermanagerrpc.cpp \
     rpc/logmanagerrpc.cpp \
     rpc/pendingconnmanagerrpc.cpp \
+    rpc/proxymanagerrpc.cpp \
     rpc/quotamanagerrpc.cpp \
     rpc/reportmanagerrpc.cpp \
     rpc/rpcmanager.cpp \
@@ -759,6 +760,7 @@ HEADERS += \
     rpc/drivermanagerrpc.h \
     rpc/logmanagerrpc.h \
     rpc/pendingconnmanagerrpc.h \
+    rpc/proxymanagerrpc.h \
     rpc/quotamanagerrpc.h \
     rpc/reportmanagerrpc.h \
     rpc/rpcmanager.h \

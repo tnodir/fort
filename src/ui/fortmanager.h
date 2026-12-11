@@ -91,7 +91,7 @@ private:
 
     void updateLogManager(bool active);
     void updateStatManager(bool active);
-    bool startProxyRelay();
+    void startProxyRelay();
     void stopProxyRelay();
 
 private:

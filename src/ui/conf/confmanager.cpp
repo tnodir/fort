@@ -105,7 +105,7 @@ bool loadAddressGroups(SqliteDb *db, const QList<AddressGroup *> &addressGroups,
 
 FORT_CONF_RELAY_PORTS proxyRelayPorts()
 {
-    const auto proxyManager = Fort::proxyManager(); // of a master, but on Windows 7
+    const auto proxyManager = Fort::proxyManager(); // none on Windows 7
 
     return proxyManager ? proxyManager->relayPorts() : FORT_CONF_RELAY_PORTS {};
 }
