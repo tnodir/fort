@@ -264,6 +264,10 @@
         <translation>حدود السرعة</translation>
     </message>
     <message>
+        <source>Proxy</source>
+        <translation>الوكيل</translation>
+    </message>
+    <message>
         <source>File Path</source>
         <translation>مسار الملف</translation>
     </message>
@@ -556,6 +560,10 @@ Make sure that you have a fresh backup.</source>
         <translation>البرنامج</translation>
     </message>
     <message>
+        <source>Only TCP and UDP are proxied: the other protocols (e.g. ICMP) are blocked, except to the LAN addresses with the &quot;Proxy local addresses&quot; option off</source>
+        <translation>يمر TCP وUDP فقط عبر الوكيل: تُحظر البروتوكولات الأخرى (مثل ICMP)، إلا إلى عناوين LAN عند إيقاف خيار &quot;تمرير العناوين المحلية عبر الوكيل&quot;</translation>
+    </message>
+    <message>
         <source>Protocol</source>
         <translation>البروتوكول</translation>
     </message>
@@ -578,6 +586,10 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Block Internet</source>
         <translation>حظر الإنترنت</translation>
+    </message>
+    <message>
+        <source>UDP isn&apos;t proxied by an HTTP proxy or with the &quot;Proxy UDP&quot; option off; otherwise e.g. the program&apos;s proxy was changed, removed or disabled, too many new UDP connections, redirected by another program, the proxy relay isn&apos;t listening or the driver&apos;s redirect failed (see the System event log)</source>
+        <translation>لا يمر UDP عبر وكيل HTTP ولا عند إيقاف خيار &quot;وكيل UDP&quot;؛ وإلا فمثلًا تغيير وكيل البرنامج أو إزالته أو تعطيله، أو كثرة اتصالات UDP الجديدة، أو أُعيد توجيهه بواسطة برنامج آخر، أو مُرحِّل الوكيل لا يستمع، أو فشلت إعادة التوجيه بواسطة برنامج التشغيل (راجع سجل أحداث النظام)</translation>
     </message>
     <message>
         <source>Country</source>
@@ -648,6 +660,18 @@ Make sure that you have a fresh backup.</source>
         <translation>محظور بسبب انتهاء مهلة &quot;نبهني عند محاولة الاتصال&quot;</translation>
     </message>
     <message>
+        <source>Proxy</source>
+        <translation>الوكيل</translation>
+    </message>
+    <message>
+        <source>Not proxied</source>
+        <translation>غير ممرَّر عبر الوكيل</translation>
+    </message>
+    <message>
+        <source>Proxy relay of unknown program</source>
+        <translation>مُرحِّل الوكيل لبرنامج غير معروف</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>مجهول</translation>
     </message>
@@ -674,6 +698,18 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Injected Packets</source>
         <translation>الحزم المحقونة</translation>
+    </message>
+    <message>
+        <source>Proxied</source>
+        <translation>عبر الوكيل</translation>
+    </message>
+    <message>
+        <source>E.g. the program&apos;s proxy was changed, removed or disabled, redirected by another program, the proxy relay isn&apos;t listening or the driver&apos;s redirect failed (see the System event log)</source>
+        <translation>مثلًا تغيير وكيل البرنامج أو إزالته أو تعطيله، أو أُعيد توجيهه بواسطة برنامج آخر، أو مُرحِّل الوكيل لا يستمع، أو فشلت إعادة التوجيه بواسطة برنامج التشغيل (راجع سجل أحداث النظام)</translation>
+    </message>
+    <message>
+        <source>QUIC isn&apos;t proxied: the browsers fall back to TCP</source>
+        <translation>لا يمر QUIC عبر الوكيل: تعود المتصفحات إلى TCP</translation>
     </message>
     <message>
         <source>Dropped</source>
@@ -2812,6 +2848,14 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
         <translation>حظر حركة مرور البرامج في مجموعة معطلة</translation>
     </message>
     <message>
+        <source>Proxy Enabled</source>
+        <translation>تفعيل الوكيل</translation>
+    </message>
+    <message>
+        <source>Redirect the programs&apos; connections to their proxies through the local relay</source>
+        <translation>إعادة توجيه اتصالات البرامج إلى وكلائها عبر المُرحِّل المحلي</translation>
+    </message>
+    <message>
         <source>Filter Off duration:</source>
         <translation>مدة إيقاف المرشّح:</translation>
     </message>
@@ -3379,6 +3423,14 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
         <translation>إيقاف حركة الإنترنت</translation>
     </message>
     <message>
+        <source>Proxy: the connections that can&apos;t be proxied (QUIC, UDP by an HTTP proxy) are blocked</source>
+        <translation>الوكيل: تُحظر الاتصالات التي لا يمكن تمريرها عبر الوكيل (QUIC، وUDP عبر وكيل HTTP)</translation>
+    </message>
+    <message>
+        <source>Proxies</source>
+        <translation>الوكلاء</translation>
+    </message>
+    <message>
         <source>Download:</source>
         <translation>التنزيل:</translation>
     </message>
@@ -3389,6 +3441,10 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
     <message>
         <source>No Limit</source>
         <translation>بدون حد</translation>
+    </message>
+    <message>
+        <source>No Proxy</source>
+        <translation>بلا وكيل</translation>
     </message>
     <message>
         <source>Add Filter</source>
@@ -3638,6 +3694,148 @@ Please check other program with the same path.</source>
     <message>
         <source>Custom</source>
         <translation>مخصص</translation>
+    </message>
+</context>
+<context>
+    <name>ProxiesController</name>
+    <message>
+        <source>Proxy Configuration Error</source>
+        <translation>خطأ في إعدادات الوكيل</translation>
+    </message>
+    <message>
+        <source>Cannot edit Proxy</source>
+        <translation>لا يمكن تعديل الوكيل</translation>
+    </message>
+    <message>
+        <source>Cannot delete Proxy</source>
+        <translation>لا يمكن حذف الوكيل</translation>
+    </message>
+    <message>
+        <source>Cannot update Proxy&apos;s name</source>
+        <translation>لا يمكن تحديث اسم الوكيل</translation>
+    </message>
+</context>
+<context>
+    <name>ProxiesWindow</name>
+    <message>
+        <source>Proxies</source>
+        <translation>الوكلاء</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected proxy?</source>
+        <translation>هل تريد حذف الوكيل المحدد؟</translation>
+    </message>
+    <message>
+        <source>Relay is running</source>
+        <translation>المُرحِّل يعمل</translation>
+    </message>
+    <message>
+        <source>Relay is running with errors: TCP %1; UDP %2</source>
+        <translation>المُرحِّل يعمل مع أخطاء: TCP %1؛ UDP %2</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>إيقاف</translation>
+    </message>
+    <message>
+        <source>Relay is stopped</source>
+        <translation>المُرحِّل متوقف</translation>
+    </message>
+    <message>
+        <source>Relay error</source>
+        <translation>خطأ في المُرحِّل</translation>
+    </message>
+</context>
+<context>
+    <name>ProxyEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>الاسم:</translation>
+    </message>
+    <message>
+        <source>Notes:</source>
+        <translation>ملاحظات:</translation>
+    </message>
+    <message>
+        <source>Type:</source>
+        <translation>النوع:</translation>
+    </message>
+    <message>
+        <source>Host:</source>
+        <translation>المضيف:</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>المنفذ:</translation>
+    </message>
+    <message>
+        <source>User Name:</source>
+        <translation>اسم المستخدم:</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>كلمة المرور:</translation>
+    </message>
+    <message>
+        <source>Proxy local addresses</source>
+        <translation>تمرير العناوين المحلية عبر الوكيل</translation>
+    </message>
+    <message>
+        <source>Proxy the connections to the LAN addresses too</source>
+        <translation>تمرير الاتصالات بعناوين LAN عبر الوكيل أيضًا</translation>
+    </message>
+    <message>
+        <source>Proxy UDP</source>
+        <translation>وكيل UDP</translation>
+    </message>
+    <message>
+        <source>Proxy the UDP connections too (SOCKS5 only), else they&apos;re blocked.
+QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall back to TCP</source>
+        <translation>تمرير اتصالات UDP عبر الوكيل أيضًا (SOCKS5 فقط)، وإلا فإنها تُحظر.
+لا يمر QUIC (منفذ UDP 443) عبر الوكيل: إنه يُحظر، وتعود المتصفحات إلى TCP</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>موافق</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>إلغاء</translation>
+    </message>
+    <message>
+        <source>Edit Proxy</source>
+        <translation>تعديل الوكيل</translation>
+    </message>
+</context>
+<context>
+    <name>ProxyListModel</name>
+    <message>
+        <source>Host is not resolved</source>
+        <translation>لم يتم تحليل المضيف</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>إيقاف</translation>
+    </message>
+    <message>
+        <source>Default (%1)</source>
+        <translation>الافتراضي (%1)</translation>
+    </message>
+    <message>
+        <source>Proxy</source>
+        <translation>الوكيل</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>النوع</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>العنوان</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>تغيير الوقت</translation>
     </message>
 </context>
 <context>
@@ -4757,6 +4955,10 @@ Packet loss: %2</source>
         <translation>حدود السرعة</translation>
     </message>
     <message>
+        <source>Proxies</source>
+        <translation>الوكلاء</translation>
+    </message>
+    <message>
         <source>Time Periods</source>
         <translation>الفترات الزمنية</translation>
     </message>
@@ -4791,6 +4993,14 @@ Packet loss: %2</source>
     <message>
         <source>Graphs</source>
         <translation>المخططات</translation>
+    </message>
+    <message>
+        <source>Proxy</source>
+        <translation>الوكيل</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>إيقاف</translation>
     </message>
     <message>
         <source>New program(s) request network access</source>

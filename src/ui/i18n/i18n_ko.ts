@@ -264,6 +264,10 @@
         <translation>속도 제한</translation>
     </message>
     <message>
+        <source>Proxy</source>
+        <translation>프록시</translation>
+    </message>
+    <message>
         <source>File Path</source>
         <translation>파일 경로</translation>
     </message>
@@ -556,6 +560,10 @@ Make sure that you have a fresh backup.</source>
         <translation>프로그램</translation>
     </message>
     <message>
+        <source>Only TCP and UDP are proxied: the other protocols (e.g. ICMP) are blocked, except to the LAN addresses with the &quot;Proxy local addresses&quot; option off</source>
+        <translation>TCP와 UDP만 프록시를 거칩니다. 다른 프로토콜(예: ICMP)은 차단되며, &quot;로컬 주소 프록시&quot; 옵션이 꺼져 있을 때의 LAN 주소는 예외입니다</translation>
+    </message>
+    <message>
         <source>Protocol</source>
         <translation>프로토콜</translation>
     </message>
@@ -578,6 +586,10 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Block Internet</source>
         <translation>인터넷 차단</translation>
+    </message>
+    <message>
+        <source>UDP isn&apos;t proxied by an HTTP proxy or with the &quot;Proxy UDP&quot; option off; otherwise e.g. the program&apos;s proxy was changed, removed or disabled, too many new UDP connections, redirected by another program, the proxy relay isn&apos;t listening or the driver&apos;s redirect failed (see the System event log)</source>
+        <translation>UDP는 HTTP 프록시를 통하거나 &quot;UDP 프록시&quot; 옵션이 꺼져 있으면 프록시를 거치지 않습니다. 그 외의 경우 예: 프로그램의 프록시가 변경, 제거 또는 비활성화되었거나 새 UDP 연결이 너무 많거나 다른 프로그램이 리디렉션했거나 프록시 릴레이가 수신 대기하지 않거나 드라이버의 리디렉션이 실패함 (시스템 이벤트 로그 참조)</translation>
     </message>
     <message>
         <source>Country</source>
@@ -648,6 +660,18 @@ Make sure that you have a fresh backup.</source>
         <translation>&quot;연결 요청&quot; 시간 초과로 차단됨</translation>
     </message>
     <message>
+        <source>Proxy</source>
+        <translation>프록시</translation>
+    </message>
+    <message>
+        <source>Not proxied</source>
+        <translation>프록시 불가</translation>
+    </message>
+    <message>
+        <source>Proxy relay of unknown program</source>
+        <translation>알 수 없는 프로그램의 프록시 릴레이</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>알 수 없음</translation>
     </message>
@@ -674,6 +698,18 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Injected Packets</source>
         <translation>주입된 패킷</translation>
+    </message>
+    <message>
+        <source>Proxied</source>
+        <translation>프록시 경유</translation>
+    </message>
+    <message>
+        <source>E.g. the program&apos;s proxy was changed, removed or disabled, redirected by another program, the proxy relay isn&apos;t listening or the driver&apos;s redirect failed (see the System event log)</source>
+        <translation>예: 프로그램의 프록시가 변경, 제거 또는 비활성화되었거나 다른 프로그램이 리디렉션했거나 프록시 릴레이가 수신 대기하지 않거나 드라이버의 리디렉션이 실패함 (시스템 이벤트 로그 참조)</translation>
+    </message>
+    <message>
+        <source>QUIC isn&apos;t proxied: the browsers fall back to TCP</source>
+        <translation>QUIC은 프록시를 거치지 않습니다: 브라우저는 TCP로 대체합니다</translation>
     </message>
     <message>
         <source>Dropped</source>
@@ -2812,6 +2848,14 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
         <translation>비활성화된 그룹에 속한 프로그램의 트래픽 차단</translation>
     </message>
     <message>
+        <source>Proxy Enabled</source>
+        <translation>프록시 사용</translation>
+    </message>
+    <message>
+        <source>Redirect the programs&apos; connections to their proxies through the local relay</source>
+        <translation>프로그램의 연결을 로컬 릴레이를 통해 해당 프록시로 리디렉션합니다</translation>
+    </message>
+    <message>
         <source>Filter Off duration:</source>
         <translation>필터 끄기 지속 시간:</translation>
     </message>
@@ -3379,6 +3423,14 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
         <translation>인터넷 트래픽 차단</translation>
     </message>
     <message>
+        <source>Proxy: the connections that can&apos;t be proxied (QUIC, UDP by an HTTP proxy) are blocked</source>
+        <translation>프록시: 프록시를 거칠 수 없는 연결(QUIC, HTTP 프록시를 통한 UDP)은 차단됩니다</translation>
+    </message>
+    <message>
+        <source>Proxies</source>
+        <translation>프록시</translation>
+    </message>
+    <message>
         <source>Download:</source>
         <translation>다운로드:</translation>
     </message>
@@ -3389,6 +3441,10 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
     <message>
         <source>No Limit</source>
         <translation>제한 없음</translation>
+    </message>
+    <message>
+        <source>No Proxy</source>
+        <translation>프록시 없음</translation>
     </message>
     <message>
         <source>Add Filter</source>
@@ -3638,6 +3694,148 @@ Please check other program with the same path.</source>
     <message>
         <source>Custom</source>
         <translation>사용자 지정</translation>
+    </message>
+</context>
+<context>
+    <name>ProxiesController</name>
+    <message>
+        <source>Proxy Configuration Error</source>
+        <translation>프록시 구성 오류</translation>
+    </message>
+    <message>
+        <source>Cannot edit Proxy</source>
+        <translation>프록시를 편집할 수 없습니다</translation>
+    </message>
+    <message>
+        <source>Cannot delete Proxy</source>
+        <translation>프록시를 삭제할 수 없습니다</translation>
+    </message>
+    <message>
+        <source>Cannot update Proxy&apos;s name</source>
+        <translation>프록시 이름을 업데이트할 수 없습니다</translation>
+    </message>
+</context>
+<context>
+    <name>ProxiesWindow</name>
+    <message>
+        <source>Proxies</source>
+        <translation>프록시</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected proxy?</source>
+        <translation>선택한 프록시를 제거하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>Relay is running</source>
+        <translation>릴레이 실행 중</translation>
+    </message>
+    <message>
+        <source>Relay is running with errors: TCP %1; UDP %2</source>
+        <translation>릴레이가 오류와 함께 실행 중: TCP %1; UDP %2</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>끄기</translation>
+    </message>
+    <message>
+        <source>Relay is stopped</source>
+        <translation>릴레이 중지됨</translation>
+    </message>
+    <message>
+        <source>Relay error</source>
+        <translation>릴레이 오류</translation>
+    </message>
+</context>
+<context>
+    <name>ProxyEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>이름:</translation>
+    </message>
+    <message>
+        <source>Notes:</source>
+        <translation>참고:</translation>
+    </message>
+    <message>
+        <source>Type:</source>
+        <translation>유형:</translation>
+    </message>
+    <message>
+        <source>Host:</source>
+        <translation>호스트:</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>포트:</translation>
+    </message>
+    <message>
+        <source>User Name:</source>
+        <translation>사용자 이름:</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>암호:</translation>
+    </message>
+    <message>
+        <source>Proxy local addresses</source>
+        <translation>로컬 주소 프록시</translation>
+    </message>
+    <message>
+        <source>Proxy the connections to the LAN addresses too</source>
+        <translation>LAN 주소로의 연결도 프록시를 거치게 합니다</translation>
+    </message>
+    <message>
+        <source>Proxy UDP</source>
+        <translation>UDP 프록시</translation>
+    </message>
+    <message>
+        <source>Proxy the UDP connections too (SOCKS5 only), else they&apos;re blocked.
+QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall back to TCP</source>
+        <translation>UDP 연결도 프록시를 거치게 합니다(SOCKS5만). 그렇지 않으면 차단됩니다.
+QUIC(UDP 포트 443)은 프록시를 거치지 않습니다: 차단되며, 브라우저는 TCP로 대체합니다</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>확인</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>취소</translation>
+    </message>
+    <message>
+        <source>Edit Proxy</source>
+        <translation>프록시 편집</translation>
+    </message>
+</context>
+<context>
+    <name>ProxyListModel</name>
+    <message>
+        <source>Host is not resolved</source>
+        <translation>호스트를 확인할 수 없음</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>끄기</translation>
+    </message>
+    <message>
+        <source>Default (%1)</source>
+        <translation>기본값 (%1)</translation>
+    </message>
+    <message>
+        <source>Proxy</source>
+        <translation>프록시</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>유형</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>주소</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>시간 변경</translation>
     </message>
 </context>
 <context>
@@ -4757,6 +4955,10 @@ Packet loss: %2</source>
         <translation>제한 속도</translation>
     </message>
     <message>
+        <source>Proxies</source>
+        <translation>프록시</translation>
+    </message>
+    <message>
         <source>Time Periods</source>
         <translation>기간</translation>
     </message>
@@ -4791,6 +4993,14 @@ Packet loss: %2</source>
     <message>
         <source>Graphs</source>
         <translation>그래프 목록</translation>
+    </message>
+    <message>
+        <source>Proxy</source>
+        <translation>프록시</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>끄기</translation>
     </message>
     <message>
         <source>New program(s) request network access</source>

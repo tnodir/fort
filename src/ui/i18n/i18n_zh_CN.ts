@@ -264,6 +264,10 @@
         <translation>速度限制</translation>
     </message>
     <message>
+        <source>Proxy</source>
+        <translation>代理</translation>
+    </message>
+    <message>
         <source>File Path</source>
         <translation>文件路径</translation>
     </message>
@@ -556,6 +560,10 @@ Make sure that you have a fresh backup.</source>
         <translation>应用程序</translation>
     </message>
     <message>
+        <source>Only TCP and UDP are proxied: the other protocols (e.g. ICMP) are blocked, except to the LAN addresses with the &quot;Proxy local addresses&quot; option off</source>
+        <translation>仅 TCP 和 UDP 经过代理：其他协议（例如 ICMP）会被阻止，但在“代理本地地址”选项关闭时发往局域网地址的除外</translation>
+    </message>
+    <message>
         <source>Protocol</source>
         <translation>协议</translation>
     </message>
@@ -578,6 +586,10 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Block Internet</source>
         <translation>阻止互联网</translation>
+    </message>
+    <message>
+        <source>UDP isn&apos;t proxied by an HTTP proxy or with the &quot;Proxy UDP&quot; option off; otherwise e.g. the program&apos;s proxy was changed, removed or disabled, too many new UDP connections, redirected by another program, the proxy relay isn&apos;t listening or the driver&apos;s redirect failed (see the System event log)</source>
+        <translation>UDP 不经过 HTTP 代理，或在“代理 UDP”选项关闭时不经过代理；否则，例如程序的代理被更改、删除或禁用、新的 UDP 连接过多、被其他程序重定向、代理中继未在监听，或驱动程序的重定向失败（请参阅系统事件日志）</translation>
     </message>
     <message>
         <source>Country</source>
@@ -648,6 +660,18 @@ Make sure that you have a fresh backup.</source>
         <translation>因“请求连接”超时而阻止</translation>
     </message>
     <message>
+        <source>Proxy</source>
+        <translation>代理</translation>
+    </message>
+    <message>
+        <source>Not proxied</source>
+        <translation>未代理</translation>
+    </message>
+    <message>
+        <source>Proxy relay of unknown program</source>
+        <translation>未知应用程序的代理中继</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>未知</translation>
     </message>
@@ -674,6 +698,18 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Injected Packets</source>
         <translation>注入的数据包</translation>
+    </message>
+    <message>
+        <source>Proxied</source>
+        <translation>已代理</translation>
+    </message>
+    <message>
+        <source>E.g. the program&apos;s proxy was changed, removed or disabled, redirected by another program, the proxy relay isn&apos;t listening or the driver&apos;s redirect failed (see the System event log)</source>
+        <translation>例如程序的代理被更改、删除或禁用、被其他程序重定向、代理中继未在监听，或驱动程序的重定向失败（请参阅系统事件日志）</translation>
+    </message>
+    <message>
+        <source>QUIC isn&apos;t proxied: the browsers fall back to TCP</source>
+        <translation>QUIC 不经过代理：浏览器会回退到 TCP</translation>
     </message>
     <message>
         <source>Dropped</source>
@@ -2812,6 +2848,14 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
         <translation>阻止已禁用群组中应用程序的流量</translation>
     </message>
     <message>
+        <source>Proxy Enabled</source>
+        <translation>代理已启用</translation>
+    </message>
+    <message>
+        <source>Redirect the programs&apos; connections to their proxies through the local relay</source>
+        <translation>通过本地中继将应用程序的连接重定向到其代理</translation>
+    </message>
+    <message>
         <source>Filter Off duration:</source>
         <translation>过滤器关闭时长：</translation>
     </message>
@@ -3379,6 +3423,14 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
         <translation>阻止互联网流量</translation>
     </message>
     <message>
+        <source>Proxy: the connections that can&apos;t be proxied (QUIC, UDP by an HTTP proxy) are blocked</source>
+        <translation>代理：无法代理的连接（QUIC、经 HTTP 代理的 UDP）将被阻止</translation>
+    </message>
+    <message>
+        <source>Proxies</source>
+        <translation>代理</translation>
+    </message>
+    <message>
         <source>Download:</source>
         <translation>下载：</translation>
     </message>
@@ -3389,6 +3441,10 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
     <message>
         <source>No Limit</source>
         <translation>无限制</translation>
+    </message>
+    <message>
+        <source>No Proxy</source>
+        <translation>不使用代理</translation>
     </message>
     <message>
         <source>Add Filter</source>
@@ -3638,6 +3694,148 @@ Please check other program with the same path.</source>
     <message>
         <source>Custom</source>
         <translation>自定义</translation>
+    </message>
+</context>
+<context>
+    <name>ProxiesController</name>
+    <message>
+        <source>Proxy Configuration Error</source>
+        <translation>代理配置错误</translation>
+    </message>
+    <message>
+        <source>Cannot edit Proxy</source>
+        <translation>无法编辑代理</translation>
+    </message>
+    <message>
+        <source>Cannot delete Proxy</source>
+        <translation>无法删除代理</translation>
+    </message>
+    <message>
+        <source>Cannot update Proxy&apos;s name</source>
+        <translation>无法更新代理名称</translation>
+    </message>
+</context>
+<context>
+    <name>ProxiesWindow</name>
+    <message>
+        <source>Proxies</source>
+        <translation>代理</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected proxy?</source>
+        <translation>您确定要删除所选的代理吗？</translation>
+    </message>
+    <message>
+        <source>Relay is running</source>
+        <translation>中继正在运行</translation>
+    </message>
+    <message>
+        <source>Relay is running with errors: TCP %1; UDP %2</source>
+        <translation>中继正在运行但有错误：TCP %1；UDP %2</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>关闭</translation>
+    </message>
+    <message>
+        <source>Relay is stopped</source>
+        <translation>中继已停止</translation>
+    </message>
+    <message>
+        <source>Relay error</source>
+        <translation>中继错误</translation>
+    </message>
+</context>
+<context>
+    <name>ProxyEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>名称：</translation>
+    </message>
+    <message>
+        <source>Notes:</source>
+        <translation>注意：</translation>
+    </message>
+    <message>
+        <source>Type:</source>
+        <translation>类型：</translation>
+    </message>
+    <message>
+        <source>Host:</source>
+        <translation>主机：</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>端口：</translation>
+    </message>
+    <message>
+        <source>User Name:</source>
+        <translation>用户名：</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>密码：</translation>
+    </message>
+    <message>
+        <source>Proxy local addresses</source>
+        <translation>代理本地地址</translation>
+    </message>
+    <message>
+        <source>Proxy the connections to the LAN addresses too</source>
+        <translation>也代理到局域网地址的连接</translation>
+    </message>
+    <message>
+        <source>Proxy UDP</source>
+        <translation>代理 UDP</translation>
+    </message>
+    <message>
+        <source>Proxy the UDP connections too (SOCKS5 only), else they&apos;re blocked.
+QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall back to TCP</source>
+        <translation>也代理 UDP 连接（仅 SOCKS5），否则将被阻止。
+QUIC（UDP 端口 443）不经过代理：它会被阻止，浏览器会回退到 TCP</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>确定</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Edit Proxy</source>
+        <translation>编辑代理</translation>
+    </message>
+</context>
+<context>
+    <name>ProxyListModel</name>
+    <message>
+        <source>Host is not resolved</source>
+        <translation>主机未解析</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>关闭</translation>
+    </message>
+    <message>
+        <source>Default (%1)</source>
+        <translation>默认（%1）</translation>
+    </message>
+    <message>
+        <source>Proxy</source>
+        <translation>代理</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>类型</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>地址</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>更改时间</translation>
     </message>
 </context>
 <context>
@@ -4757,6 +4955,10 @@ Packet loss: %2</source>
         <translation>速度限制</translation>
     </message>
     <message>
+        <source>Proxies</source>
+        <translation>代理</translation>
+    </message>
+    <message>
         <source>Time Periods</source>
         <translation>时间段</translation>
     </message>
@@ -4791,6 +4993,14 @@ Packet loss: %2</source>
     <message>
         <source>Graphs</source>
         <translation>图表</translation>
+    </message>
+    <message>
+        <source>Proxy</source>
+        <translation>代理</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>关闭</translation>
     </message>
     <message>
         <source>New program(s) request network access</source>

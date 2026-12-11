@@ -264,6 +264,10 @@
         <translation>محدودیت‌های سرعت</translation>
     </message>
     <message>
+        <source>Proxy</source>
+        <translation>پروکسی</translation>
+    </message>
+    <message>
         <source>File Path</source>
         <translation>مسیر فایل</translation>
     </message>
@@ -556,6 +560,10 @@ Make sure that you have a fresh backup.</source>
         <translation>برنامه</translation>
     </message>
     <message>
+        <source>Only TCP and UDP are proxied: the other protocols (e.g. ICMP) are blocked, except to the LAN addresses with the &quot;Proxy local addresses&quot; option off</source>
+        <translation>فقط TCP و UDP از طریق پروکسی می‌روند: پروتکل‌های دیگر (برای مثال ICMP) مسدود می‌شوند، مگر به آدرس‌های شبکه محلی با خاموش بودن گزینه «پروکسی برای آدرس‌های محلی»</translation>
+    </message>
+    <message>
         <source>Protocol</source>
         <translation>پروتکل</translation>
     </message>
@@ -578,6 +586,10 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Block Internet</source>
         <translation>مسدود کردن اینترنت</translation>
+    </message>
+    <message>
+        <source>UDP isn&apos;t proxied by an HTTP proxy or with the &quot;Proxy UDP&quot; option off; otherwise e.g. the program&apos;s proxy was changed, removed or disabled, too many new UDP connections, redirected by another program, the proxy relay isn&apos;t listening or the driver&apos;s redirect failed (see the System event log)</source>
+        <translation>UDP از طریق پروکسی HTTP یا با خاموش بودن گزینه «پروکسی UDP» از طریق پروکسی نمی‌رود؛ در غیر این صورت برای مثال پروکسی برنامه تغییر کرده، حذف یا غیرفعال شده، اتصال‌های جدید UDP بیش از حد، توسط برنامه دیگری تغییر مسیر داده شده، رله پروکسی گوش نمی‌دهد یا تغییر مسیر توسط درایور ناموفق بوده است (گزارش رویدادهای سیستم را ببینید)</translation>
     </message>
     <message>
         <source>Country</source>
@@ -648,6 +660,18 @@ Make sure that you have a fresh backup.</source>
         <translation>مسدودشده با پایان مهلت «پرسش برای اتصال»</translation>
     </message>
     <message>
+        <source>Proxy</source>
+        <translation>پروکسی</translation>
+    </message>
+    <message>
+        <source>Not proxied</source>
+        <translation>بدون پروکسی</translation>
+    </message>
+    <message>
+        <source>Proxy relay of unknown program</source>
+        <translation>رله پروکسی برنامه ناشناخته</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>ناشناخته</translation>
     </message>
@@ -674,6 +698,18 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Injected Packets</source>
         <translation>بسته‌های تزریق‌شده</translation>
+    </message>
+    <message>
+        <source>Proxied</source>
+        <translation>از طریق پروکسی</translation>
+    </message>
+    <message>
+        <source>E.g. the program&apos;s proxy was changed, removed or disabled, redirected by another program, the proxy relay isn&apos;t listening or the driver&apos;s redirect failed (see the System event log)</source>
+        <translation>برای مثال پروکسی برنامه تغییر کرده، حذف یا غیرفعال شده، توسط برنامه دیگری تغییر مسیر داده شده، رله پروکسی گوش نمی‌دهد یا تغییر مسیر توسط درایور ناموفق بوده است (گزارش رویدادهای سیستم را ببینید)</translation>
+    </message>
+    <message>
+        <source>QUIC isn&apos;t proxied: the browsers fall back to TCP</source>
+        <translation>QUIC از طریق پروکسی نمی‌رود: مرورگرها به TCP برمی‌گردند</translation>
     </message>
     <message>
         <source>Dropped</source>
@@ -2812,6 +2848,14 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
         <translation>مسدود کردن ترافیک برنامه‌های یک گروه غیرفعال</translation>
     </message>
     <message>
+        <source>Proxy Enabled</source>
+        <translation>پروکسی فعال</translation>
+    </message>
+    <message>
+        <source>Redirect the programs&apos; connections to their proxies through the local relay</source>
+        <translation>تغییر مسیر اتصال‌های برنامه‌ها به پروکسی‌هایشان از طریق رله محلی</translation>
+    </message>
+    <message>
         <source>Filter Off duration:</source>
         <translation>مدت خاموش بودن فیلتر:</translation>
     </message>
@@ -3379,6 +3423,14 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
         <translation>مسدود کردن ترافیک اینترنت</translation>
     </message>
     <message>
+        <source>Proxy: the connections that can&apos;t be proxied (QUIC, UDP by an HTTP proxy) are blocked</source>
+        <translation>پروکسی: اتصال‌هایی که نمی‌توانند از طریق پروکسی بروند (QUIC، UDP از طریق پروکسی HTTP) مسدود می‌شوند</translation>
+    </message>
+    <message>
+        <source>Proxies</source>
+        <translation>پروکسی‌ها</translation>
+    </message>
+    <message>
         <source>Download:</source>
         <translation>دریافت:</translation>
     </message>
@@ -3389,6 +3441,10 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
     <message>
         <source>No Limit</source>
         <translation>بدون محدودیت</translation>
+    </message>
+    <message>
+        <source>No Proxy</source>
+        <translation>بدون پروکسی</translation>
     </message>
     <message>
         <source>Add Filter</source>
@@ -3638,6 +3694,148 @@ Please check other program with the same path.</source>
     <message>
         <source>Custom</source>
         <translation>سفارشی</translation>
+    </message>
+</context>
+<context>
+    <name>ProxiesController</name>
+    <message>
+        <source>Proxy Configuration Error</source>
+        <translation>خطای پیکربندی پروکسی</translation>
+    </message>
+    <message>
+        <source>Cannot edit Proxy</source>
+        <translation>ویرایش پروکسی ممکن نیست</translation>
+    </message>
+    <message>
+        <source>Cannot delete Proxy</source>
+        <translation>حذف پروکسی ممکن نیست</translation>
+    </message>
+    <message>
+        <source>Cannot update Proxy&apos;s name</source>
+        <translation>به‌روزرسانی نام پروکسی ممکن نیست</translation>
+    </message>
+</context>
+<context>
+    <name>ProxiesWindow</name>
+    <message>
+        <source>Proxies</source>
+        <translation>پروکسی‌ها</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected proxy?</source>
+        <translation>آیا از حذف پروکسی انتخاب‌شده اطمینان دارید؟</translation>
+    </message>
+    <message>
+        <source>Relay is running</source>
+        <translation>رله در حال اجرا است</translation>
+    </message>
+    <message>
+        <source>Relay is running with errors: TCP %1; UDP %2</source>
+        <translation>رله با خطا در حال اجرا است: TCP %1؛ UDP %2</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>خاموش</translation>
+    </message>
+    <message>
+        <source>Relay is stopped</source>
+        <translation>رله متوقف است</translation>
+    </message>
+    <message>
+        <source>Relay error</source>
+        <translation>خطای رله</translation>
+    </message>
+</context>
+<context>
+    <name>ProxyEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>نام:</translation>
+    </message>
+    <message>
+        <source>Notes:</source>
+        <translation>یادداشت‌ها:</translation>
+    </message>
+    <message>
+        <source>Type:</source>
+        <translation>نوع:</translation>
+    </message>
+    <message>
+        <source>Host:</source>
+        <translation>میزبان:</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>پورت:</translation>
+    </message>
+    <message>
+        <source>User Name:</source>
+        <translation>نام کاربری:</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>گذرواژه:</translation>
+    </message>
+    <message>
+        <source>Proxy local addresses</source>
+        <translation>پروکسی برای آدرس‌های محلی</translation>
+    </message>
+    <message>
+        <source>Proxy the connections to the LAN addresses too</source>
+        <translation>اتصال‌ها به آدرس‌های شبکه محلی نیز از طریق پروکسی بروند</translation>
+    </message>
+    <message>
+        <source>Proxy UDP</source>
+        <translation>پروکسی UDP</translation>
+    </message>
+    <message>
+        <source>Proxy the UDP connections too (SOCKS5 only), else they&apos;re blocked.
+QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall back to TCP</source>
+        <translation>اتصال‌های UDP نیز از طریق پروکسی بروند (فقط SOCKS5)، وگرنه مسدود می‌شوند.
+QUIC (پورت UDP 443) از طریق پروکسی نمی‌رود: مسدود می‌شود، مرورگرها به TCP برمی‌گردند</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>تأیید</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>انصراف</translation>
+    </message>
+    <message>
+        <source>Edit Proxy</source>
+        <translation>ویرایش پروکسی</translation>
+    </message>
+</context>
+<context>
+    <name>ProxyListModel</name>
+    <message>
+        <source>Host is not resolved</source>
+        <translation>میزبان تفکیک نشده است</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>خاموش</translation>
+    </message>
+    <message>
+        <source>Default (%1)</source>
+        <translation>پیش‌فرض (%1)</translation>
+    </message>
+    <message>
+        <source>Proxy</source>
+        <translation>پروکسی</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>نوع</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>آدرس</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>زمان تغییر</translation>
     </message>
 </context>
 <context>
@@ -4757,6 +4955,10 @@ Packet loss: %2</source>
         <translation>محدودیت‌های سرعت</translation>
     </message>
     <message>
+        <source>Proxies</source>
+        <translation>پروکسی‌ها</translation>
+    </message>
+    <message>
         <source>Time Periods</source>
         <translation>بازه‌های زمانی</translation>
     </message>
@@ -4791,6 +4993,14 @@ Packet loss: %2</source>
     <message>
         <source>Graphs</source>
         <translation>نمودارها</translation>
+    </message>
+    <message>
+        <source>Proxy</source>
+        <translation>پروکسی</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>خاموش</translation>
     </message>
     <message>
         <source>New program(s) request network access</source>

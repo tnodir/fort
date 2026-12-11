@@ -264,6 +264,10 @@
         <translation>Hız Sınırları</translation>
     </message>
     <message>
+        <source>Proxy</source>
+        <translation>Proxy</translation>
+    </message>
+    <message>
         <source>File Path</source>
         <translation>Dosya Yolu </translation>
     </message>
@@ -556,6 +560,10 @@ Yeni bir yedeğin olduğundan emin ol.</translation>
         <translation>Program</translation>
     </message>
     <message>
+        <source>Only TCP and UDP are proxied: the other protocols (e.g. ICMP) are blocked, except to the LAN addresses with the &quot;Proxy local addresses&quot; option off</source>
+        <translation>Yalnızca TCP ve UDP proxy üzerinden geçer: diğer protokoller (örn. ICMP) engellenir, &quot;Yerel Adresler için Proxy&quot; seçeneği kapalıyken LAN adresleri hariç</translation>
+    </message>
+    <message>
         <source>Protocol</source>
         <translation>Protokol</translation>
     </message>
@@ -578,6 +586,10 @@ Yeni bir yedeğin olduğundan emin ol.</translation>
     <message>
         <source>Block Internet</source>
         <translation>İnterneti Engelle</translation>
+    </message>
+    <message>
+        <source>UDP isn&apos;t proxied by an HTTP proxy or with the &quot;Proxy UDP&quot; option off; otherwise e.g. the program&apos;s proxy was changed, removed or disabled, too many new UDP connections, redirected by another program, the proxy relay isn&apos;t listening or the driver&apos;s redirect failed (see the System event log)</source>
+        <translation>UDP, HTTP proxy üzerinden veya &quot;UDP için Proxy&quot; seçeneği kapalıyken proxy üzerinden geçmez; aksi takdirde örn. programın proxy&apos;si değiştirildi, kaldırıldı veya devre dışı bırakıldı, çok fazla yeni UDP bağlantısı, başka bir program tarafından yönlendirildi, proxy aktarıcısı dinlemiyor veya sürücünün yönlendirmesi başarısız oldu (Sistem olay günlüğüne bakın)</translation>
     </message>
     <message>
         <source>Country</source>
@@ -648,6 +660,18 @@ Yeni bir yedeğin olduğundan emin ol.</translation>
         <translation>&quot;Bağlantı Kurmayı İste&quot; zaman aşımı ile engellendi</translation>
     </message>
     <message>
+        <source>Proxy</source>
+        <translation>Proxy</translation>
+    </message>
+    <message>
+        <source>Not proxied</source>
+        <translation>Proxy Üzerinden Değil</translation>
+    </message>
+    <message>
+        <source>Proxy relay of unknown program</source>
+        <translation>Bilinmeyen Programın Proxy Aktarıcısı</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>Bilinmeyen</translation>
     </message>
@@ -674,6 +698,18 @@ Yeni bir yedeğin olduğundan emin ol.</translation>
     <message>
         <source>Injected Packets</source>
         <translation>Enjekte edilen paketler</translation>
+    </message>
+    <message>
+        <source>Proxied</source>
+        <translation>Proxy Üzerinden</translation>
+    </message>
+    <message>
+        <source>E.g. the program&apos;s proxy was changed, removed or disabled, redirected by another program, the proxy relay isn&apos;t listening or the driver&apos;s redirect failed (see the System event log)</source>
+        <translation>Örn. programın proxy&apos;si değiştirildi, kaldırıldı veya devre dışı bırakıldı, başka bir program tarafından yönlendirildi, proxy aktarıcısı dinlemiyor veya sürücünün yönlendirmesi başarısız oldu (Sistem olay günlüğüne bakın)</translation>
+    </message>
+    <message>
+        <source>QUIC isn&apos;t proxied: the browsers fall back to TCP</source>
+        <translation>QUIC proxy üzerinden geçmez: tarayıcılar TCP&apos;ye geri döner</translation>
     </message>
     <message>
         <source>Dropped</source>
@@ -2812,6 +2848,14 @@ Veya bir pencereyi menüsündeki &quot;Fort&apos;a Yerleştir&quot; öğesiyle b
         <translation>Devre dışı bir Gruptaki programların trafiğini engelle</translation>
     </message>
     <message>
+        <source>Proxy Enabled</source>
+        <translation>Proxy Etkin</translation>
+    </message>
+    <message>
+        <source>Redirect the programs&apos; connections to their proxies through the local relay</source>
+        <translation>Programların bağlantılarını yerel aktarıcı üzerinden proxy&apos;lerine yönlendir</translation>
+    </message>
+    <message>
         <source>Filter Off duration:</source>
         <translation>Filtre Kapalı Süresi:</translation>
     </message>
@@ -3379,6 +3423,14 @@ Veya bir pencereyi menüsündeki &quot;Fort&apos;a Yerleştir&quot; öğesiyle b
         <translation>İnternet Trafiğini Engelle </translation>
     </message>
     <message>
+        <source>Proxy: the connections that can&apos;t be proxied (QUIC, UDP by an HTTP proxy) are blocked</source>
+        <translation>Proxy: proxy üzerinden geçemeyen bağlantılar (QUIC, HTTP proxy üzerinden UDP) engellenir</translation>
+    </message>
+    <message>
+        <source>Proxies</source>
+        <translation>Proxy&apos;ler</translation>
+    </message>
+    <message>
         <source>Download:</source>
         <translation>İndir:</translation>
     </message>
@@ -3389,6 +3441,10 @@ Veya bir pencereyi menüsündeki &quot;Fort&apos;a Yerleştir&quot; öğesiyle b
     <message>
         <source>No Limit</source>
         <translation>Sınır Yok</translation>
+    </message>
+    <message>
+        <source>No Proxy</source>
+        <translation>Proxy Yok</translation>
     </message>
     <message>
         <source>Add Filter</source>
@@ -3637,6 +3693,148 @@ Lütfen aynı yolu kullanan başka bir programı dene.</translation>
     <message>
         <source>Custom</source>
         <translation>Özel</translation>
+    </message>
+</context>
+<context>
+    <name>ProxiesController</name>
+    <message>
+        <source>Proxy Configuration Error</source>
+        <translation>Proxy Yapılandırma Hatası</translation>
+    </message>
+    <message>
+        <source>Cannot edit Proxy</source>
+        <translation>Proxy Düzenlenemiyor</translation>
+    </message>
+    <message>
+        <source>Cannot delete Proxy</source>
+        <translation>Proxy Silinemiyor</translation>
+    </message>
+    <message>
+        <source>Cannot update Proxy&apos;s name</source>
+        <translation>Proxy&apos;nin Adı Güncellenemiyor</translation>
+    </message>
+</context>
+<context>
+    <name>ProxiesWindow</name>
+    <message>
+        <source>Proxies</source>
+        <translation>Proxy&apos;ler</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected proxy?</source>
+        <translation>Seçilen proxy&apos;yi kaldırmak istediğinizden emin misiniz?</translation>
+    </message>
+    <message>
+        <source>Relay is running</source>
+        <translation>Aktarıcı Çalışıyor</translation>
+    </message>
+    <message>
+        <source>Relay is running with errors: TCP %1; UDP %2</source>
+        <translation>Aktarıcı Hatalarla Çalışıyor: TCP %1; UDP %2</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Kapalı</translation>
+    </message>
+    <message>
+        <source>Relay is stopped</source>
+        <translation>Aktarıcı Durduruldu</translation>
+    </message>
+    <message>
+        <source>Relay error</source>
+        <translation>Aktarıcı Hatası</translation>
+    </message>
+</context>
+<context>
+    <name>ProxyEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>Ad:</translation>
+    </message>
+    <message>
+        <source>Notes:</source>
+        <translation>Notlar:</translation>
+    </message>
+    <message>
+        <source>Type:</source>
+        <translation>Tür:</translation>
+    </message>
+    <message>
+        <source>Host:</source>
+        <translation>Host:</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>Port:</translation>
+    </message>
+    <message>
+        <source>User Name:</source>
+        <translation>Kullanıcı Adı:</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>Parola:</translation>
+    </message>
+    <message>
+        <source>Proxy local addresses</source>
+        <translation>Yerel Adresler için Proxy</translation>
+    </message>
+    <message>
+        <source>Proxy the connections to the LAN addresses too</source>
+        <translation>LAN adreslerine olan bağlantıları da proxy üzerinden geçir</translation>
+    </message>
+    <message>
+        <source>Proxy UDP</source>
+        <translation>UDP için Proxy</translation>
+    </message>
+    <message>
+        <source>Proxy the UDP connections too (SOCKS5 only), else they&apos;re blocked.
+QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall back to TCP</source>
+        <translation>UDP bağlantılarını da proxy üzerinden geçir (yalnızca SOCKS5), aksi halde engellenirler.
+QUIC (UDP bağlantı noktası 443) proxy üzerinden geçmez: engellenir, tarayıcılar TCP&apos;ye geri döner</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>Tamam</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>İptal Et</translation>
+    </message>
+    <message>
+        <source>Edit Proxy</source>
+        <translation>Proxy&apos;yi Düzenle</translation>
+    </message>
+</context>
+<context>
+    <name>ProxyListModel</name>
+    <message>
+        <source>Host is not resolved</source>
+        <translation>Sunucu çözümlenemedi</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Kapalı</translation>
+    </message>
+    <message>
+        <source>Default (%1)</source>
+        <translation>Varsayılan (%1)</translation>
+    </message>
+    <message>
+        <source>Proxy</source>
+        <translation>Proxy</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Tür</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Adres</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>Zamanı Değiştir</translation>
     </message>
 </context>
 <context>
@@ -4756,6 +4954,10 @@ Paket kaybı: %2</translation>
         <translation>Hız Sınırları</translation>
     </message>
     <message>
+        <source>Proxies</source>
+        <translation>Proxy&apos;ler</translation>
+    </message>
+    <message>
         <source>Time Periods</source>
         <translation>Zaman Dilimleri</translation>
     </message>
@@ -4790,6 +4992,14 @@ Paket kaybı: %2</translation>
     <message>
         <source>Graphs</source>
         <translation>Tablolar</translation>
+    </message>
+    <message>
+        <source>Proxy</source>
+        <translation>Proxy</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Kapalı</translation>
     </message>
     <message>
         <source>New program(s) request network access</source>

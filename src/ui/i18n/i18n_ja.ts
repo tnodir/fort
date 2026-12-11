@@ -264,6 +264,10 @@
         <translation>速度制限</translation>
     </message>
     <message>
+        <source>Proxy</source>
+        <translation>プロキシ</translation>
+    </message>
+    <message>
         <source>File Path</source>
         <translation>ファイルのパス</translation>
     </message>
@@ -556,6 +560,10 @@ Make sure that you have a fresh backup.</source>
         <translation>プログラム</translation>
     </message>
     <message>
+        <source>Only TCP and UDP are proxied: the other protocols (e.g. ICMP) are blocked, except to the LAN addresses with the &quot;Proxy local addresses&quot; option off</source>
+        <translation>プロキシを経由するのは TCP と UDP のみです。その他のプロトコル (例: ICMP) はブロックされます。ただし、「ローカルアドレスをプロキシ経由にする」オプションがオフの場合の LAN アドレスへの接続は除きます</translation>
+    </message>
+    <message>
         <source>Protocol</source>
         <translation>プロトコル</translation>
     </message>
@@ -578,6 +586,10 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Block Internet</source>
         <translation>インターネットをブロック</translation>
+    </message>
+    <message>
+        <source>UDP isn&apos;t proxied by an HTTP proxy or with the &quot;Proxy UDP&quot; option off; otherwise e.g. the program&apos;s proxy was changed, removed or disabled, too many new UDP connections, redirected by another program, the proxy relay isn&apos;t listening or the driver&apos;s redirect failed (see the System event log)</source>
+        <translation>UDP は HTTP プロキシ経由、または「UDP をプロキシ経由にする」オプションがオフの場合はプロキシを経由しません。それ以外の場合、例: プログラムのプロキシが変更、削除、無効化されたか、新しい UDP 接続が多すぎるか、別のプログラムによってリダイレクトされたか、プロキシリレーが待ち受けていないか、ドライバーのリダイレクトが失敗しました (システム イベント ログを参照)</translation>
     </message>
     <message>
         <source>Country</source>
@@ -648,6 +660,18 @@ Make sure that you have a fresh backup.</source>
         <translation>「接続を確認する」のタイムアウトによりブロック</translation>
     </message>
     <message>
+        <source>Proxy</source>
+        <translation>プロキシ</translation>
+    </message>
+    <message>
+        <source>Not proxied</source>
+        <translation>プロキシ経由不可</translation>
+    </message>
+    <message>
+        <source>Proxy relay of unknown program</source>
+        <translation>不明なプログラムのプロキシリレー</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>不明</translation>
     </message>
@@ -674,6 +698,18 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Injected Packets</source>
         <translation>挿入されたパケット</translation>
+    </message>
+    <message>
+        <source>Proxied</source>
+        <translation>プロキシ経由</translation>
+    </message>
+    <message>
+        <source>E.g. the program&apos;s proxy was changed, removed or disabled, redirected by another program, the proxy relay isn&apos;t listening or the driver&apos;s redirect failed (see the System event log)</source>
+        <translation>例: プログラムのプロキシが変更、削除、無効化されたか、別のプログラムによってリダイレクトされたか、プロキシリレーが待ち受けていないか、ドライバーのリダイレクトが失敗しました (システム イベント ログを参照)</translation>
+    </message>
+    <message>
+        <source>QUIC isn&apos;t proxied: the browsers fall back to TCP</source>
+        <translation>QUIC はプロキシを経由しません: ブラウザーは TCP にフォールバックします</translation>
     </message>
     <message>
         <source>Dropped</source>
@@ -2812,6 +2848,14 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
         <translation>無効なグループのプログラムのトラフィックをブロック</translation>
     </message>
     <message>
+        <source>Proxy Enabled</source>
+        <translation>プロキシを有効にする</translation>
+    </message>
+    <message>
+        <source>Redirect the programs&apos; connections to their proxies through the local relay</source>
+        <translation>プログラムの接続をローカルリレー経由でそれぞれのプロキシにリダイレクトします</translation>
+    </message>
+    <message>
         <source>Filter Off duration:</source>
         <translation>フィルターオフの継続時間 :</translation>
     </message>
@@ -3379,6 +3423,14 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
         <translation>インターネット トラフィックをブロック</translation>
     </message>
     <message>
+        <source>Proxy: the connections that can&apos;t be proxied (QUIC, UDP by an HTTP proxy) are blocked</source>
+        <translation>プロキシ: プロキシを経由できない接続 (QUIC、HTTP プロキシ経由の UDP) はブロックされます</translation>
+    </message>
+    <message>
+        <source>Proxies</source>
+        <translation>プロキシ</translation>
+    </message>
+    <message>
         <source>Download:</source>
         <translation>ダウンロード :</translation>
     </message>
@@ -3389,6 +3441,10 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
     <message>
         <source>No Limit</source>
         <translation>制限なし</translation>
+    </message>
+    <message>
+        <source>No Proxy</source>
+        <translation>プロキシなし</translation>
     </message>
     <message>
         <source>Add Filter</source>
@@ -3638,6 +3694,148 @@ Please check other program with the same path.</source>
     <message>
         <source>Custom</source>
         <translation>カスタム</translation>
+    </message>
+</context>
+<context>
+    <name>ProxiesController</name>
+    <message>
+        <source>Proxy Configuration Error</source>
+        <translation>プロキシの設定エラー</translation>
+    </message>
+    <message>
+        <source>Cannot edit Proxy</source>
+        <translation>プロキシを編集できません</translation>
+    </message>
+    <message>
+        <source>Cannot delete Proxy</source>
+        <translation>プロキシを削除できません</translation>
+    </message>
+    <message>
+        <source>Cannot update Proxy&apos;s name</source>
+        <translation>プロキシの名前を更新できません</translation>
+    </message>
+</context>
+<context>
+    <name>ProxiesWindow</name>
+    <message>
+        <source>Proxies</source>
+        <translation>プロキシ</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected proxy?</source>
+        <translation>選択したプロキシを削除しますか?</translation>
+    </message>
+    <message>
+        <source>Relay is running</source>
+        <translation>リレーは実行中です</translation>
+    </message>
+    <message>
+        <source>Relay is running with errors: TCP %1; UDP %2</source>
+        <translation>リレーはエラーありで実行中です : TCP %1; UDP %2</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>オフ</translation>
+    </message>
+    <message>
+        <source>Relay is stopped</source>
+        <translation>リレーは停止しています</translation>
+    </message>
+    <message>
+        <source>Relay error</source>
+        <translation>リレーのエラー</translation>
+    </message>
+</context>
+<context>
+    <name>ProxyEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>名前 :</translation>
+    </message>
+    <message>
+        <source>Notes:</source>
+        <translation>備考 :</translation>
+    </message>
+    <message>
+        <source>Type:</source>
+        <translation>種類 :</translation>
+    </message>
+    <message>
+        <source>Host:</source>
+        <translation>ホスト:</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>ポート :</translation>
+    </message>
+    <message>
+        <source>User Name:</source>
+        <translation>ユーザー名 :</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>パスワード :</translation>
+    </message>
+    <message>
+        <source>Proxy local addresses</source>
+        <translation>ローカルアドレスをプロキシ経由にする</translation>
+    </message>
+    <message>
+        <source>Proxy the connections to the LAN addresses too</source>
+        <translation>LAN アドレスへの接続もプロキシを経由させます</translation>
+    </message>
+    <message>
+        <source>Proxy UDP</source>
+        <translation>UDP をプロキシ経由にする</translation>
+    </message>
+    <message>
+        <source>Proxy the UDP connections too (SOCKS5 only), else they&apos;re blocked.
+QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall back to TCP</source>
+        <translation>UDP 接続もプロキシを経由させます (SOCKS5 のみ)。それ以外はブロックされます。
+QUIC (UDP ポート 443) はプロキシを経由しません: ブロックされ、ブラウザーは TCP にフォールバックします</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>キャンセル</translation>
+    </message>
+    <message>
+        <source>Edit Proxy</source>
+        <translation>プロキシの編集</translation>
+    </message>
+</context>
+<context>
+    <name>ProxyListModel</name>
+    <message>
+        <source>Host is not resolved</source>
+        <translation>ホストが解決されていません</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>オフ</translation>
+    </message>
+    <message>
+        <source>Default (%1)</source>
+        <translation>デフォルト (%1)</translation>
+    </message>
+    <message>
+        <source>Proxy</source>
+        <translation>プロキシ</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>種類</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>アドレス</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>時間の変更</translation>
     </message>
 </context>
 <context>
@@ -4757,6 +4955,10 @@ Packet loss: %2</source>
         <translation>速度制限</translation>
     </message>
     <message>
+        <source>Proxies</source>
+        <translation>プロキシ</translation>
+    </message>
+    <message>
         <source>Time Periods</source>
         <translation>時間帯</translation>
     </message>
@@ -4791,6 +4993,14 @@ Packet loss: %2</source>
     <message>
         <source>Graphs</source>
         <translation>グラフ一覧</translation>
+    </message>
+    <message>
+        <source>Proxy</source>
+        <translation>プロキシ</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>オフ</translation>
     </message>
     <message>
         <source>New program(s) request network access</source>

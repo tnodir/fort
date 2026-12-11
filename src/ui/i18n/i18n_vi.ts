@@ -264,6 +264,10 @@
         <translation>Giới hạn tốc độ</translation>
     </message>
     <message>
+        <source>Proxy</source>
+        <translation>Proxy</translation>
+    </message>
+    <message>
         <source>File Path</source>
         <translation>Đường dẫn tệp</translation>
     </message>
@@ -556,6 +560,10 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
         <translation>Chương trình</translation>
     </message>
     <message>
+        <source>Only TCP and UDP are proxied: the other protocols (e.g. ICMP) are blocked, except to the LAN addresses with the &quot;Proxy local addresses&quot; option off</source>
+        <translation>Chỉ TCP và UDP đi qua proxy: các giao thức khác (ví dụ: ICMP) bị chặn, trừ đến các địa chỉ LAN khi tùy chọn &quot;Proxy cho địa chỉ cục bộ&quot; bị tắt</translation>
+    </message>
+    <message>
         <source>Protocol</source>
         <translation>Giao thức</translation>
     </message>
@@ -578,6 +586,10 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
     <message>
         <source>Block Internet</source>
         <translation>Chặn Internet</translation>
+    </message>
+    <message>
+        <source>UDP isn&apos;t proxied by an HTTP proxy or with the &quot;Proxy UDP&quot; option off; otherwise e.g. the program&apos;s proxy was changed, removed or disabled, too many new UDP connections, redirected by another program, the proxy relay isn&apos;t listening or the driver&apos;s redirect failed (see the System event log)</source>
+        <translation>UDP không đi qua proxy HTTP hoặc khi tùy chọn &quot;Proxy cho UDP&quot; bị tắt; nếu không thì ví dụ: proxy của chương trình bị thay đổi, xóa hoặc tắt, quá nhiều kết nối UDP mới, bị chương trình khác chuyển hướng, bộ trung chuyển proxy không lắng nghe hoặc trình điều khiển chuyển hướng thất bại (xem nhật ký sự kiện hệ thống)</translation>
     </message>
     <message>
         <source>Country</source>
@@ -648,6 +660,18 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
         <translation>Bị chặn do hết thời gian chờ của &quot;Hỏi khi kết nối&quot;</translation>
     </message>
     <message>
+        <source>Proxy</source>
+        <translation>Proxy</translation>
+    </message>
+    <message>
+        <source>Not proxied</source>
+        <translation>Không qua proxy</translation>
+    </message>
+    <message>
+        <source>Proxy relay of unknown program</source>
+        <translation>Bộ trung chuyển proxy của chương trình không xác định</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>Không rõ</translation>
     </message>
@@ -674,6 +698,18 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
     <message>
         <source>Injected Packets</source>
         <translation>Gói tin được chèn</translation>
+    </message>
+    <message>
+        <source>Proxied</source>
+        <translation>Qua proxy</translation>
+    </message>
+    <message>
+        <source>E.g. the program&apos;s proxy was changed, removed or disabled, redirected by another program, the proxy relay isn&apos;t listening or the driver&apos;s redirect failed (see the System event log)</source>
+        <translation>Ví dụ: proxy của chương trình bị thay đổi, xóa hoặc tắt, bị chương trình khác chuyển hướng, bộ trung chuyển proxy không lắng nghe hoặc trình điều khiển chuyển hướng thất bại (xem nhật ký sự kiện hệ thống)</translation>
+    </message>
+    <message>
+        <source>QUIC isn&apos;t proxied: the browsers fall back to TCP</source>
+        <translation>QUIC không đi qua proxy: các trình duyệt chuyển sang TCP</translation>
     </message>
     <message>
         <source>Dropped</source>
@@ -2812,6 +2848,14 @@ Hoặc chuyển một cửa sổ vào đây bằng mục &quot;Gắn vào Fort c
         <translation>Chặn lưu lượng của các chương trình trong nhóm đã tắt</translation>
     </message>
     <message>
+        <source>Proxy Enabled</source>
+        <translation>Đã bật proxy</translation>
+    </message>
+    <message>
+        <source>Redirect the programs&apos; connections to their proxies through the local relay</source>
+        <translation>Chuyển hướng kết nối của các chương trình đến proxy của chúng qua bộ trung chuyển cục bộ</translation>
+    </message>
+    <message>
         <source>Filter Off duration:</source>
         <translation>Thời lượng tắt bộ lọc:</translation>
     </message>
@@ -3379,6 +3423,14 @@ Hoặc chuyển một cửa sổ vào đây bằng mục &quot;Gắn vào Fort c
         <translation>Chặn lưu lượng Internet</translation>
     </message>
     <message>
+        <source>Proxy: the connections that can&apos;t be proxied (QUIC, UDP by an HTTP proxy) are blocked</source>
+        <translation>Proxy: các kết nối không thể đi qua proxy (QUIC, UDP qua proxy HTTP) bị chặn</translation>
+    </message>
+    <message>
+        <source>Proxies</source>
+        <translation>Các proxy</translation>
+    </message>
+    <message>
         <source>Download:</source>
         <translation>Tải xuống:</translation>
     </message>
@@ -3389,6 +3441,10 @@ Hoặc chuyển một cửa sổ vào đây bằng mục &quot;Gắn vào Fort c
     <message>
         <source>No Limit</source>
         <translation>Không giới hạn</translation>
+    </message>
+    <message>
+        <source>No Proxy</source>
+        <translation>Không dùng proxy</translation>
     </message>
     <message>
         <source>Add Filter</source>
@@ -3638,6 +3694,148 @@ Vui lòng kiểm tra chương trình khác có cùng đường dẫn.</translati
     <message>
         <source>Custom</source>
         <translation>Tùy chỉnh</translation>
+    </message>
+</context>
+<context>
+    <name>ProxiesController</name>
+    <message>
+        <source>Proxy Configuration Error</source>
+        <translation>Lỗi cấu hình proxy</translation>
+    </message>
+    <message>
+        <source>Cannot edit Proxy</source>
+        <translation>Không thể chỉnh sửa proxy</translation>
+    </message>
+    <message>
+        <source>Cannot delete Proxy</source>
+        <translation>Không thể xóa proxy</translation>
+    </message>
+    <message>
+        <source>Cannot update Proxy&apos;s name</source>
+        <translation>Không thể cập nhật tên proxy</translation>
+    </message>
+</context>
+<context>
+    <name>ProxiesWindow</name>
+    <message>
+        <source>Proxies</source>
+        <translation>Các proxy</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected proxy?</source>
+        <translation>Bạn có chắc chắn muốn gỡ bỏ proxy đã chọn không?</translation>
+    </message>
+    <message>
+        <source>Relay is running</source>
+        <translation>Bộ trung chuyển đang chạy</translation>
+    </message>
+    <message>
+        <source>Relay is running with errors: TCP %1; UDP %2</source>
+        <translation>Bộ trung chuyển đang chạy với lỗi: TCP %1; UDP %2</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Tắt</translation>
+    </message>
+    <message>
+        <source>Relay is stopped</source>
+        <translation>Bộ trung chuyển đã dừng</translation>
+    </message>
+    <message>
+        <source>Relay error</source>
+        <translation>Lỗi bộ trung chuyển</translation>
+    </message>
+</context>
+<context>
+    <name>ProxyEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>Tên:</translation>
+    </message>
+    <message>
+        <source>Notes:</source>
+        <translation>Ghi chú:</translation>
+    </message>
+    <message>
+        <source>Type:</source>
+        <translation>Loại:</translation>
+    </message>
+    <message>
+        <source>Host:</source>
+        <translation>Tên máy:</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>Cổng:</translation>
+    </message>
+    <message>
+        <source>User Name:</source>
+        <translation>Tên người dùng:</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>Mật khẩu:</translation>
+    </message>
+    <message>
+        <source>Proxy local addresses</source>
+        <translation>Proxy cho địa chỉ cục bộ</translation>
+    </message>
+    <message>
+        <source>Proxy the connections to the LAN addresses too</source>
+        <translation>Cho cả các kết nối đến địa chỉ LAN đi qua proxy</translation>
+    </message>
+    <message>
+        <source>Proxy UDP</source>
+        <translation>Proxy cho UDP</translation>
+    </message>
+    <message>
+        <source>Proxy the UDP connections too (SOCKS5 only), else they&apos;re blocked.
+QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall back to TCP</source>
+        <translation>Cho cả các kết nối UDP đi qua proxy (chỉ SOCKS5), nếu không chúng bị chặn.
+QUIC (cổng UDP 443) không đi qua proxy: nó bị chặn, các trình duyệt chuyển sang TCP</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Hủy</translation>
+    </message>
+    <message>
+        <source>Edit Proxy</source>
+        <translation>Chỉnh sửa proxy</translation>
+    </message>
+</context>
+<context>
+    <name>ProxyListModel</name>
+    <message>
+        <source>Host is not resolved</source>
+        <translation>Không phân giải được tên máy</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Tắt</translation>
+    </message>
+    <message>
+        <source>Default (%1)</source>
+        <translation>Mặc định (%1)</translation>
+    </message>
+    <message>
+        <source>Proxy</source>
+        <translation>Proxy</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Loại</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Địa chỉ</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>Thời gian thay đổi</translation>
     </message>
 </context>
 <context>
@@ -4757,6 +4955,10 @@ Mất gói tin: %2</translation>
         <translation>Giới hạn tốc độ</translation>
     </message>
     <message>
+        <source>Proxies</source>
+        <translation>Các proxy</translation>
+    </message>
+    <message>
         <source>Time Periods</source>
         <translation>Khoảng thời gian</translation>
     </message>
@@ -4791,6 +4993,14 @@ Mất gói tin: %2</translation>
     <message>
         <source>Graphs</source>
         <translation>Các biểu đồ</translation>
+    </message>
+    <message>
+        <source>Proxy</source>
+        <translation>Proxy</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Tắt</translation>
     </message>
     <message>
         <source>New program(s) request network access</source>

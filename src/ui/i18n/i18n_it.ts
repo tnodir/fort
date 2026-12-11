@@ -264,6 +264,10 @@
         <translation>Limiti di velocità</translation>
     </message>
     <message>
+        <source>Proxy</source>
+        <translation>Proxy</translation>
+    </message>
+    <message>
         <source>File Path</source>
         <translation>Percorso file</translation>
     </message>
@@ -556,6 +560,10 @@ Assicurati di avere un nuovo backup.</translation>
         <translation>Programma</translation>
     </message>
     <message>
+        <source>Only TCP and UDP are proxied: the other protocols (e.g. ICMP) are blocked, except to the LAN addresses with the &quot;Proxy local addresses&quot; option off</source>
+        <translation>Solo TCP e UDP passano dal proxy: gli altri protocolli (ad es. ICMP) sono bloccati, tranne verso gli indirizzi LAN con l&apos;opzione &quot;Proxy per indirizzi locali&quot; disattivata</translation>
+    </message>
+    <message>
         <source>Protocol</source>
         <translation>Protocollo</translation>
     </message>
@@ -578,6 +586,10 @@ Assicurati di avere un nuovo backup.</translation>
     <message>
         <source>Block Internet</source>
         <translation>Blocca Internet</translation>
+    </message>
+    <message>
+        <source>UDP isn&apos;t proxied by an HTTP proxy or with the &quot;Proxy UDP&quot; option off; otherwise e.g. the program&apos;s proxy was changed, removed or disabled, too many new UDP connections, redirected by another program, the proxy relay isn&apos;t listening or the driver&apos;s redirect failed (see the System event log)</source>
+        <translation>UDP non passa da un proxy HTTP né con l&apos;opzione &quot;Proxy UDP&quot; disattivata; altrimenti ad es. proxy del programma modificato, rimosso o disattivato, troppi nuovi collegamenti UDP, reindirizzata da un altro programma, il relay proxy non è in ascolto o il reindirizzamento del driver non è riuscito (vedi il registro eventi di sistema)</translation>
     </message>
     <message>
         <source>Country</source>
@@ -648,6 +660,18 @@ Assicurati di avere un nuovo backup.</translation>
         <translation>Bloccata dal timeout di &quot;Chiedi connessione&quot;</translation>
     </message>
     <message>
+        <source>Proxy</source>
+        <translation>Proxy</translation>
+    </message>
+    <message>
+        <source>Not proxied</source>
+        <translation>Non tramite proxy</translation>
+    </message>
+    <message>
+        <source>Proxy relay of unknown program</source>
+        <translation>Relay proxy di un programma sconosciuto</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>Sconosciuto</translation>
     </message>
@@ -674,6 +698,18 @@ Assicurati di avere un nuovo backup.</translation>
     <message>
         <source>Injected Packets</source>
         <translation>Pacchetti iniettati</translation>
+    </message>
+    <message>
+        <source>Proxied</source>
+        <translation>Tramite proxy</translation>
+    </message>
+    <message>
+        <source>E.g. the program&apos;s proxy was changed, removed or disabled, redirected by another program, the proxy relay isn&apos;t listening or the driver&apos;s redirect failed (see the System event log)</source>
+        <translation>Ad es. proxy del programma modificato, rimosso o disattivato, reindirizzata da un altro programma, il relay proxy non è in ascolto o il reindirizzamento del driver non è riuscito (vedi il registro eventi di sistema)</translation>
+    </message>
+    <message>
+        <source>QUIC isn&apos;t proxied: the browsers fall back to TCP</source>
+        <translation>QUIC non passa dal proxy: i browser ripiegano su TCP</translation>
     </message>
     <message>
         <source>Dropped</source>
@@ -2812,6 +2848,14 @@ O sposta qui una finestra con la voce &quot;Aggancia a Il mio forte&quot; del su
         <translation>Blocca il traffico dei programmi di un gruppo disabilitato</translation>
     </message>
     <message>
+        <source>Proxy Enabled</source>
+        <translation>Proxy abilitato</translation>
+    </message>
+    <message>
+        <source>Redirect the programs&apos; connections to their proxies through the local relay</source>
+        <translation>Reindirizza le connessioni dei programmi ai loro proxy tramite il relay locale</translation>
+    </message>
+    <message>
         <source>Filter Off duration:</source>
         <translation>Durata del filtro spento:</translation>
     </message>
@@ -3379,6 +3423,14 @@ O sposta qui una finestra con la voce &quot;Aggancia a Il mio forte&quot; del su
         <translation>Blocca traffico internet</translation>
     </message>
     <message>
+        <source>Proxy: the connections that can&apos;t be proxied (QUIC, UDP by an HTTP proxy) are blocked</source>
+        <translation>Proxy: le connessioni che non possono passare dal proxy (QUIC, UDP tramite un proxy HTTP) vengono bloccate</translation>
+    </message>
+    <message>
+        <source>Proxies</source>
+        <translation>Proxy</translation>
+    </message>
+    <message>
         <source>Download:</source>
         <translation>Scarica:</translation>
     </message>
@@ -3389,6 +3441,10 @@ O sposta qui una finestra con la voce &quot;Aggancia a Il mio forte&quot; del su
     <message>
         <source>No Limit</source>
         <translation>Nessun limite</translation>
+    </message>
+    <message>
+        <source>No Proxy</source>
+        <translation>Nessun proxy</translation>
     </message>
     <message>
         <source>Add Filter</source>
@@ -3638,6 +3694,148 @@ Controllare un altro programma con lo stesso percorso.</translation>
     <message>
         <source>Custom</source>
         <translation>Personalizzato</translation>
+    </message>
+</context>
+<context>
+    <name>ProxiesController</name>
+    <message>
+        <source>Proxy Configuration Error</source>
+        <translation>Errore configurazione proxy</translation>
+    </message>
+    <message>
+        <source>Cannot edit Proxy</source>
+        <translation>Impossibile modificare il proxy</translation>
+    </message>
+    <message>
+        <source>Cannot delete Proxy</source>
+        <translation>Impossibile eliminare il proxy</translation>
+    </message>
+    <message>
+        <source>Cannot update Proxy&apos;s name</source>
+        <translation>Impossibile aggiornare nome proxy</translation>
+    </message>
+</context>
+<context>
+    <name>ProxiesWindow</name>
+    <message>
+        <source>Proxies</source>
+        <translation>Proxy</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected proxy?</source>
+        <translation>Sei sicuro di rimuovere il proxy selezionato?</translation>
+    </message>
+    <message>
+        <source>Relay is running</source>
+        <translation>Il relay è in esecuzione</translation>
+    </message>
+    <message>
+        <source>Relay is running with errors: TCP %1; UDP %2</source>
+        <translation>Il relay è in esecuzione con errori: TCP %1; UDP %2</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Disattivato</translation>
+    </message>
+    <message>
+        <source>Relay is stopped</source>
+        <translation>Il relay è fermo</translation>
+    </message>
+    <message>
+        <source>Relay error</source>
+        <translation>Errore del relay</translation>
+    </message>
+</context>
+<context>
+    <name>ProxyEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>Nome:</translation>
+    </message>
+    <message>
+        <source>Notes:</source>
+        <translation>Note:</translation>
+    </message>
+    <message>
+        <source>Type:</source>
+        <translation>Tipo:</translation>
+    </message>
+    <message>
+        <source>Host:</source>
+        <translation>Host:</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>Porta:</translation>
+    </message>
+    <message>
+        <source>User Name:</source>
+        <translation>Nome utente:</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>Password:</translation>
+    </message>
+    <message>
+        <source>Proxy local addresses</source>
+        <translation>Proxy per indirizzi locali</translation>
+    </message>
+    <message>
+        <source>Proxy the connections to the LAN addresses too</source>
+        <translation>Fai passare dal proxy anche le connessioni agli indirizzi LAN</translation>
+    </message>
+    <message>
+        <source>Proxy UDP</source>
+        <translation>Proxy UDP</translation>
+    </message>
+    <message>
+        <source>Proxy the UDP connections too (SOCKS5 only), else they&apos;re blocked.
+QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall back to TCP</source>
+        <translation>Fai passare dal proxy anche le connessioni UDP (solo SOCKS5), altrimenti vengono bloccate.
+QUIC (porta UDP 443) non passa dal proxy: viene bloccato, i browser ripiegano su TCP</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>Ok</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annulla</translation>
+    </message>
+    <message>
+        <source>Edit Proxy</source>
+        <translation>Modifica proxy</translation>
+    </message>
+</context>
+<context>
+    <name>ProxyListModel</name>
+    <message>
+        <source>Host is not resolved</source>
+        <translation>L&apos;host non è risolto</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Disattivato</translation>
+    </message>
+    <message>
+        <source>Default (%1)</source>
+        <translation>Predefinito (%1)</translation>
+    </message>
+    <message>
+        <source>Proxy</source>
+        <translation>Proxy</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Tipo</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Indirizzo</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>Cambia ora</translation>
     </message>
 </context>
 <context>
@@ -4757,6 +4955,10 @@ Perdita pacchetti: %2</translation>
         <translation>Limiti di velocità</translation>
     </message>
     <message>
+        <source>Proxies</source>
+        <translation>Proxy</translation>
+    </message>
+    <message>
         <source>Time Periods</source>
         <translation>Periodi di tempo</translation>
     </message>
@@ -4791,6 +4993,14 @@ Perdita pacchetti: %2</translation>
     <message>
         <source>Graphs</source>
         <translation>Grafici</translation>
+    </message>
+    <message>
+        <source>Proxy</source>
+        <translation>Proxy</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Disattivato</translation>
     </message>
     <message>
         <source>New program(s) request network access</source>
