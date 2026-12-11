@@ -95,7 +95,7 @@ void AppInfoManager::loadAppInfo(const QString &appPath, AppInfo &appInfo)
     bool loadedFromDb = loadInfoFromDb(appPath, appInfo);
 
     // Was the file modified?
-    if (loadedFromDb && appInfo.checkFileChanged(appPath)) {
+    if (loadedFromDb && appInfo.checkFileModified(appPath)) {
         loadedFromDb = false;
         deleteAppInfo(appPath, appInfo);
         appInfo = AppInfo();

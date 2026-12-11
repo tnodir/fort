@@ -173,15 +173,10 @@ bool importFile(const QString &filePath, const QString &path)
 
 void showErrorMessage(const QString &errorMessage)
 {
-    windowManager()->showErrorBox(errorMessage);
-}
+    if (errorMessage.isEmpty())
+        return;
 
-bool checkSaved(bool ok, const QString &errorMessage)
-{
-    if (!ok && !errorMessage.isEmpty()) {
-        showErrorMessage(errorMessage);
-    }
-    return ok;
+    windowManager()->showErrorBox(errorMessage);
 }
 }
 
@@ -432,27 +427,19 @@ bool ConfManager::saveFlags()
 {
     conf().setFlagsEdited(FirewallConf::AllFlagGroups);
 
-    const bool ok = save(conf(), ini());
-
-    return checkSaved(ok, errorMessage());
+    return checkSaved(save(conf(), ini()));
 }
 
 void ConfManager::saveIni()
 {
-    conf().setIniEdited();
-
-    const bool ok = saveConf(conf(), ini());
-    checkSaved(ok, errorMessage());
+    saveIniEdited();
 
     conf().resetEdited();
 }
 
 void ConfManager::saveIniChanged()
 {
-    conf().setIniEdited();
-
-    const bool ok = saveConf(conf(), ini());
-    checkSaved(ok, errorMessage());
+    saveIniEdited();
 
     applySavedConf(conf());
 }
@@ -732,6 +719,21 @@ bool ConfManager::saveToDb(const FirewallConf &conf)
 
     endTransaction(ok);
 
+    return ok;
+}
+
+void ConfManager::saveIniEdited()
+{
+    conf().setIniEdited();
+
+    checkSaved(saveConf(conf(), ini()));
+}
+
+bool ConfManager::checkSaved(bool ok)
+{
+    if (!ok) {
+        showErrorMessage(errorMessage());
+    }
     return ok;
 }
 

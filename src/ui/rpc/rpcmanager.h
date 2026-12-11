@@ -59,6 +59,7 @@ private:
     void closeClient();
 
     bool sendToServer(Control::Command cmd, const QVariantList &args);
+    bool checkErrorBox(bool ok) const;
 
     bool checkClientValidated(ControlWorker *w) const;
     void initClientOnServer(ControlWorker *w) const;

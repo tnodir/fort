@@ -147,20 +147,12 @@ void RpcManager::sendResult(ControlWorker *w, quint32 requestId, bool ok, const 
 
 bool RpcManager::invokeOnServer(Control::Command cmd, const QVariantList &args)
 {
-    if (sendToServer(cmd, args))
-        return true;
-
-    showErrorBox(errorMessage());
-    return false;
+    return checkErrorBox(sendToServer(cmd, args));
 }
 
 bool RpcManager::doOnServer(Control::Command cmd, const QVariantList &args, QVariantList *resArgs)
 {
-    if (callOnServer(cmd, args, resArgs))
-        return true;
-
-    showErrorBox(errorMessage());
-    return false;
+    return checkErrorBox(callOnServer(cmd, args, resArgs));
 }
 
 bool RpcManager::callOnServer(Control::Command cmd, const QVariantList &args, QVariantList *resArgs)
@@ -215,6 +207,14 @@ bool RpcManager::sendToServer(Control::Command cmd, const QVariantList &args)
     }
 
     return client()->sendCommand(cmd, args);
+}
+
+bool RpcManager::checkErrorBox(bool ok) const
+{
+    if (!ok) {
+        showErrorBox(errorMessage());
+    }
+    return ok;
 }
 
 bool RpcManager::checkClientValidated(ControlWorker *w) const

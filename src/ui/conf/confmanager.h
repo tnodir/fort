@@ -127,6 +127,9 @@ private:
     bool loadFromDb(FirewallConf &conf, bool &isNew);
     bool saveToDb(const FirewallConf &conf);
 
+    void saveIniEdited();
+    bool checkSaved(bool ok);
+
     void saveTasksByIni(const IniOptions &ini);
 
     bool loadTask(TaskInfo *taskInfo);
