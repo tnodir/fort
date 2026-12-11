@@ -765,24 +765,22 @@ void TrayIcon::updateRuleActions()
 void TrayIcon::updateProxyActions()
 {
     const auto proxyListModel = Fort::proxyListModel();
-    const int proxiesCount = proxyListModel->rowCount();
 
     m_proxyMenu->clear();
 
     addAction(m_proxyMenu, { QString(), nullptr, nullptr, /*userData=*/0 });
 
-    for (int row = 0; row < proxiesCount; ++row) {
-        const auto &proxyRow = proxyListModel->proxyRowAt(row);
-
-        QAction *a = addAction(m_proxyMenu, { QString(), nullptr, nullptr, int(proxyRow.proxyId) });
-        a->setText(proxyRow.name);
-    }
+    proxyListModel->addProxyItems([&](const QString &name, int proxyId) {
+        QAction *a = addAction(m_proxyMenu, { QString(), nullptr, nullptr, proxyId });
+        a->setText(name);
+    });
 
     retranslateProxyMenu();
 
 #if defined(FORT_WIN7_COMPAT)
     const bool isProxyVisible = false; // no Proxy relay
 #else
+    const int proxiesCount = proxyListModel->rowCount();
     const bool isProxyVisible = (proxiesCount > 0);
 #endif
 

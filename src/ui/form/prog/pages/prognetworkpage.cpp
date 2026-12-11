@@ -355,14 +355,8 @@ void ProgNetworkPage::updateProxyCombo()
         m_comboProxy->addItem(QString(), 0);
         m_comboProxy->addItem(QString(), App::ProxyIdDefault);
 
-        const auto proxyListModel = Fort::proxyListModel();
-
-        const int proxiesCount = proxyListModel->rowCount();
-        for (int row = 0; row < proxiesCount; ++row) {
-            const auto &proxyRow = proxyListModel->proxyRowAt(row);
-
-            m_comboProxy->addItem(proxyRow.name, int(proxyRow.proxyId));
-        }
+        Fort::proxyListModel()->addProxyItems(
+                [&](const QString &name, int proxyId) { m_comboProxy->addItem(name, proxyId); });
 
         retranslateProxyFields();
     });

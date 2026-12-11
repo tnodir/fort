@@ -1,6 +1,8 @@
 #ifndef PROXYLISTMODEL_H
 #define PROXYLISTMODEL_H
 
+#include <functional>
+
 #include <sqlite/sqlite_types.h>
 
 #include <conf/proxy.h>
@@ -38,6 +40,9 @@ public:
     QVariant data(const QModelIndex &index, int role = Qt::DisplayRole) const override;
 
     const ProxyRow &proxyRowAt(int row) const;
+
+    // Adds the proxies' items to a combo box or a menu
+    void addProxyItems(const std::function<void(const QString &name, int proxyId)> &addItem) const;
 
     static QString defaultProxyText();
 
