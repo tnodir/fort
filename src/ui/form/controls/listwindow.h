@@ -24,6 +24,22 @@ protected:
 
     void initialize();
 
+    void saveListWindowState(const QString &headerName, int headerVersion);
+    void restoreListWindowState(
+            const QString &headerName, int headerVersion, const QSize &defaultSize);
+
+    template<typename Dialog, typename Controller, typename Row>
+    void openItemEditDialog(Dialog *&dialog, Controller *ctrl, const Row &row)
+    {
+        if (!dialog) {
+            dialog = new Dialog(ctrl, this);
+        }
+
+        dialog->initialize(row);
+
+        WidgetWindow::showWidget(dialog);
+    }
+
     virtual int listMaxCount() const = 0;
     virtual bool isItemRemovable(int /*row*/) const { return true; }
     virtual QString removeConfirmText() const = 0;

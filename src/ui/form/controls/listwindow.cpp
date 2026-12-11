@@ -1,15 +1,18 @@
 #include "listwindow.h"
 
+#include <QHeaderView>
 #include <QMenu>
 #include <QPushButton>
 #include <QVBoxLayout>
 
+#include <conf/confmanager.h>
 #include <form/basecontroller.h>
 #include <form/controls/controlutil.h>
 #include <form/controls/headerbuttons.h>
 #include <form/controls/tableview.h>
 #include <fortglobal.h>
 #include <manager/windowmanager.h>
+#include <user/iniuser.h>
 #include <util/iconcache.h>
 #include <util/model/tableitemmodel.h>
 
@@ -38,6 +41,32 @@ void ListWindow::initialize()
     setupListModelChanged();
 
     emit ctrl()->retranslateUi();
+}
+
+void ListWindow::saveListWindowState(const QString &headerName, int headerVersion)
+{
+    auto &iniUser = Fort::iniUser();
+
+    saveIniWindowGeometry();
+
+    auto header = listView()->horizontalHeader();
+    iniUser.setWindowHeader(iniGroup(), headerName, header->saveState());
+    iniUser.setWindowHeaderVersion(iniGroup(), headerName, headerVersion);
+
+    confManager()->saveIniUser();
+}
+
+void ListWindow::restoreListWindowState(
+        const QString &headerName, int headerVersion, const QSize &defaultSize)
+{
+    const auto &iniUser = Fort::iniUser();
+
+    restoreIniWindowGeometry(defaultSize);
+
+    if (iniUser.windowHeaderVersion(iniGroup(), headerName) == headerVersion) {
+        auto header = listView()->horizontalHeader();
+        header->restoreState(iniUser.windowHeader(iniGroup(), headerName));
+    }
 }
 
 void ListWindow::setupController()

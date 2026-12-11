@@ -8,8 +8,6 @@ QT_FORWARD_DECLARE_CLASS(QTimer)
 class SpeedLimitEditDialog;
 class SpeedLimitsController;
 
-struct SpeedLimitRow;
-
 class SpeedLimitsWindow : public ListWindow
 {
     Q_OBJECT
@@ -44,8 +42,6 @@ private:
     void setupStatusTimer();
 
     void updateStatusTimer();
-
-    void openSpeedLimitEditForm(const SpeedLimitRow &speedLimitRow);
 
 private:
     QTimer *m_statusTimer = nullptr;

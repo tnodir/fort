@@ -3,7 +3,6 @@
 #include <QHeaderView>
 #include <QTimer>
 
-#include <conf/confmanager.h>
 #include <form/controls/progressitemdelegate.h>
 #include <form/controls/tableview.h>
 #include <fortglobal.h>
@@ -50,27 +49,12 @@ SpeedLimitsController *SpeedLimitsWindow::ctrl() const
 
 void SpeedLimitsWindow::saveWindowState(bool /*wasVisible*/)
 {
-    auto &iniUser = Fort::iniUser();
-
-    saveIniWindowGeometry();
-
-    auto header = listView()->horizontalHeader();
-    iniUser.setSpeedLimitsHeader(header->saveState());
-    iniUser.setSpeedLimitsHeaderVersion(SPEED_LIMITS_HEADER_VERSION);
-
-    confManager()->saveIniUser();
+    saveListWindowState("speedLimitsHeader", SPEED_LIMITS_HEADER_VERSION);
 }
 
 void SpeedLimitsWindow::restoreWindowState()
 {
-    const auto &iniUser = Fort::iniUser();
-
-    restoreIniWindowGeometry(QSize(700, 600));
-
-    if (iniUser.speedLimitsHeaderVersion() == SPEED_LIMITS_HEADER_VERSION) {
-        auto header = listView()->horizontalHeader();
-        header->restoreState(iniUser.speedLimitsHeader());
-    }
+    restoreListWindowState("speedLimitsHeader", SPEED_LIMITS_HEADER_VERSION, QSize(700, 600));
 }
 
 int SpeedLimitsWindow::listMaxCount() const
@@ -85,14 +69,14 @@ QString SpeedLimitsWindow::removeConfirmText() const
 
 void SpeedLimitsWindow::addNewItem()
 {
-    openSpeedLimitEditForm({});
+    openItemEditDialog(m_formSpeedLimitEdit, ctrl(), SpeedLimitRow());
 }
 
 void SpeedLimitsWindow::editItem(int row)
 {
     const auto &speedLimitRow = speedLimitListModel()->speedLimitRowAt(row);
 
-    openSpeedLimitEditForm(speedLimitRow);
+    openItemEditDialog(m_formSpeedLimitEdit, ctrl(), speedLimitRow);
 }
 
 void SpeedLimitsWindow::deleteItem(int row)
@@ -159,15 +143,4 @@ void SpeedLimitsWindow::updateStatusTimer()
         m_statusTimer->stop();
         ctrl()->clearSpeedLimitStatus();
     }
-}
-
-void SpeedLimitsWindow::openSpeedLimitEditForm(const SpeedLimitRow &speedLimitRow)
-{
-    if (!m_formSpeedLimitEdit) {
-        m_formSpeedLimitEdit = new SpeedLimitEditDialog(ctrl(), this);
-    }
-
-    m_formSpeedLimitEdit->initialize(speedLimitRow);
-
-    WidgetWindow::showWidget(m_formSpeedLimitEdit);
 }
