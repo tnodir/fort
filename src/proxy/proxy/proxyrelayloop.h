@@ -4,6 +4,7 @@
 #include <QString>
 #include <QThread>
 
+#include <atomic>
 #include <map>
 #include <unordered_set>
 
@@ -32,6 +33,9 @@ public:
     const QString &errorString() const { return m_errorString; }
 
     bool isRunning() const { return m_thread != nullptr; }
+
+    // The running loop has stopped on its completion port's error
+    bool isFailed() const { return m_failed; }
 
     int handshakeTimeout() const { return m_handshakeTimeout; }
     void setHandshakeTimeout(int msec) { m_handshakeTimeout = msec; }
@@ -83,6 +87,7 @@ private:
     bool startListeners();
 
     void run();
+    int processCompletions();
     quint64 nextDeadline() const;
     DWORD waitTimeout() const;
     void processCompletion(OVERLAPPED *overlapped, DWORD bytes, int error);
@@ -92,10 +97,13 @@ private:
     void shutdownIos();
 
     void deleteIos();
+    void clearIos();
 
     void setErrorString(const QString &text);
 
 private:
+    std::atomic<bool> m_failed = false;
+
     int m_handshakeTimeout;
 
     quint64 m_postRetryDeadline; // GetTickCount64()'s msec

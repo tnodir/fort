@@ -12,11 +12,10 @@ bool processProxyManager_updateState(const ProcessCommandArgs &p)
 {
     if (auto proxyManager = qobject_cast<ProxyManagerRpc *>(Fort::proxyManager())) {
         ProxyRelayStatus status = {
-            .running = p.args.value(0).toBool(),
-            .unresolvedMask = p.args.value(1).toUInt(),
-            .errorMessage = p.args.value(3).toString(),
+            .unresolvedMask = p.args.value(0).toUInt(),
+            .errorMessage = p.args.value(2).toString(),
         };
-        status.relayPorts.v = p.args.value(2).toULongLong();
+        status.relayPorts.v = p.args.value(1).toULongLong();
 
         proxyManager->updateState(status);
     }
@@ -31,8 +30,7 @@ QVariantList ProxyManagerRpc::updateState_args()
 {
     const ProxyRelayStatus &status = Fort::proxyManager()->status();
 
-    return { status.running, status.unresolvedMask, qulonglong(status.relayPorts.v),
-        status.errorMessage };
+    return { status.unresolvedMask, qulonglong(status.relayPorts.v), status.errorMessage };
 }
 
 bool ProxyManagerRpc::processInitClient(ControlWorker *w)

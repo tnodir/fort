@@ -7,6 +7,8 @@
 #include <QObject>
 #include <QTimer>
 
+#include <memory>
+
 #include <common/fortconf.h>
 
 #include <proxy/proxyrelay.h>
@@ -34,8 +36,6 @@ struct ProxyRelayStatus
     // Of the relayPorts
     int listenersCount() const;
     bool isListeningAll() const;
-
-    bool running = false;
 
     quint32 unresolvedMask = 0; // the Proxies without addresses after their hosts' failed lookups
 
@@ -71,7 +71,7 @@ public:
     const ProxyRelayStatus &status() const { return m_status; }
 
     // Of the running relay's listeners, for the driver's conf
-    FORT_CONF_RELAY_PORTS relayPorts() const;
+    FORT_CONF_RELAY_PORTS relayPorts() const { return m_status.relayPorts; }
 
     void setUp() override;
     void tearDown() override;
@@ -82,11 +82,25 @@ public:
 signals:
     void statusChanged();
 
+    // Stopped by the loop's error: the driver's conf blocks its connections
+    void relayFailed();
+
+    // After the failed relay's delay: the driver's conf restarts it
+    void relayRestartRequested();
+
 protected:
     void setStatus(const ProxyRelayStatus &status);
 
 private:
+    // Of the running relay's listeners
+    FORT_CONF_RELAY_PORTS relayListenPorts() const;
+
+    void setupRelay();
+
+    bool listenAndStartRelay(QString &errorMessage);
     bool listenRelay(bool isIPv6, bool isUdp, QString &errorMessage);
+    void onRelayFailed();
+    void scheduleRelayRestart();
     void updateStatus(const QString &errorMessage = {});
     void updateUnresolvedStatus();
     quint32 unresolvedProxiesMask() const;
@@ -112,9 +126,15 @@ private:
 
     QTimer m_hostsLookupTimer; // of the m_proxyHosts' next lookup
 
+    int m_relayRestartSecs = 0; // of the failed relay, doubled by its repeated failures
+
+    QDeadlineTimer m_relayRestartReset; // of the running relay: its failure after restarts it soon
+
+    QTimer m_relayRestartTimer; // of the failed relay
+
     ProxyRelayStatus m_status;
 
-    ProxyRelay m_relay;
+    std::unique_ptr<ProxyRelay> m_relay; // of the master only
 };
 
 #endif // PROXYMANAGER_H

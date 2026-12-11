@@ -20,6 +20,9 @@ inline constexpr int proxyHostRetryMinSecs = 5;
 inline constexpr int proxyHostRetryMaxSecs = 5 * 60;
 inline constexpr int proxyHostRefreshSecs = 10 * 60;
 
+inline constexpr int relayRestartMinSecs = 1;
+inline constexpr int relayRestartMaxSecs = 30;
+
 ProxyServer toProxyServer(const Proxy &proxy)
 {
     ProxyServer server;
@@ -84,17 +87,21 @@ ProxyManager::ProxyManager(QObject *parent) : QObject(parent)
     m_hostsLookupTimer.setSingleShot(true);
 
     connect(&m_hostsLookupTimer, &QTimer::timeout, this, &ProxyManager::lookupProxyHosts);
+
+    m_relayRestartTimer.setSingleShot(true);
+
+    connect(&m_relayRestartTimer, &QTimer::timeout, this, &ProxyManager::relayRestartRequested);
 }
 
-FORT_CONF_RELAY_PORTS ProxyManager::relayPorts() const
+FORT_CONF_RELAY_PORTS ProxyManager::relayListenPorts() const
 {
     FORT_CONF_RELAY_PORTS ports = {};
 
-    if (m_relay.isRunning()) {
-        ports.tcp_port4 = m_relay.tcpListenPort(/*isIPv6=*/false);
-        ports.tcp_port6 = m_relay.tcpListenPort(/*isIPv6=*/true);
-        ports.udp_port4 = m_relay.udpListenPort(/*isIPv6=*/false);
-        ports.udp_port6 = m_relay.udpListenPort(/*isIPv6=*/true);
+    if (m_relay && m_relay->isRunning()) {
+        ports.tcp_port4 = m_relay->tcpListenPort(/*isIPv6=*/false);
+        ports.tcp_port6 = m_relay->tcpListenPort(/*isIPv6=*/true);
+        ports.udp_port4 = m_relay->udpListenPort(/*isIPv6=*/false);
+        ports.udp_port6 = m_relay->udpListenPort(/*isIPv6=*/true);
     }
 
     return ports;
@@ -102,6 +109,8 @@ FORT_CONF_RELAY_PORTS ProxyManager::relayPorts() const
 
 void ProxyManager::setUp()
 {
+    setupRelay();
+
     setupConfManagers();
 
     loadProxies();
@@ -118,20 +127,19 @@ void ProxyManager::tearDown()
 
 void ProxyManager::startRelay()
 {
-    if (m_relay.isRunning())
-        return;
+    if (m_relay->isRunning() || m_relayRestartTimer.isActive())
+        return; // the failed one restarts after its delay
 
     QString errorMessage;
 
-    // A listener's error leaves its IP version's and protocol's proxied connections blocked
-    listenRelay(/*isIPv6=*/false, /*isUdp=*/false, errorMessage);
-    listenRelay(/*isIPv6=*/true, /*isUdp=*/false, errorMessage);
-    listenRelay(/*isIPv6=*/false, /*isUdp=*/true, errorMessage);
-    listenRelay(/*isIPv6=*/true, /*isUdp=*/true, errorMessage);
+    if (listenAndStartRelay(errorMessage)) {
+        m_relayRestartReset = QDeadlineTimer(relayRestartMaxSecs * 1000);
+    } else {
+        // The driver's conf being written gets no ports, as by a failure of the running relay
+        m_relay->stop();
 
-    if (!m_relay.start()) {
-        appendError(errorMessage, "Relay start error: " + m_relay.errorString());
-        m_relay.stop(); // close the listeners to retry on the next driver's conf
+        m_relayRestartReset = QDeadlineTimer(QDeadlineTimer::Forever); // not running
+        scheduleRelayRestart();
     }
 
     updateStatus(errorMessage);
@@ -139,7 +147,10 @@ void ProxyManager::startRelay()
 
 void ProxyManager::stopRelay()
 {
-    m_relay.stop();
+    m_relayRestartTimer.stop();
+    m_relayRestartSecs = 0;
+
+    m_relay->stop();
 
     updateStatus();
 }
@@ -154,25 +165,84 @@ void ProxyManager::setStatus(const ProxyRelayStatus &status)
     emit statusChanged();
 }
 
+void ProxyManager::setupRelay()
+{
+    m_relay = std::make_unique<ProxyRelay>();
+
+    m_relay->setFailedHandler([this] {
+        QMetaObject::invokeMethod(this, &ProxyManager::onRelayFailed, Qt::QueuedConnection);
+    });
+}
+
+bool ProxyManager::listenAndStartRelay(QString &errorMessage)
+{
+    // A listener's error leaves its IP version's and protocol's proxied connections blocked till
+    // the relay's restart
+    const int listenCount = int(listenRelay(/*isIPv6=*/false, /*isUdp=*/false, errorMessage))
+            + int(listenRelay(/*isIPv6=*/true, /*isUdp=*/false, errorMessage))
+            + int(listenRelay(/*isIPv6=*/false, /*isUdp=*/true, errorMessage))
+            + int(listenRelay(/*isIPv6=*/true, /*isUdp=*/true, errorMessage));
+
+    if (listenCount == 0)
+        return false; // restarted as by the start's error
+
+    if (!m_relay->start()) {
+        appendError(errorMessage, "Relay start error: " + m_relay->errorString());
+        return false;
+    }
+
+    return true;
+}
+
 bool ProxyManager::listenRelay(bool isIPv6, bool isUdp, QString &errorMessage)
 {
-    const bool ok = isUdp ? m_relay.listenUdp(isIPv6) : m_relay.listenTcp(isIPv6);
+    const bool ok = isUdp ? m_relay->listenUdp(isIPv6) : m_relay->listenTcp(isIPv6);
     if (ok)
         return true;
 
     appendError(errorMessage,
             QString("%1 %2 relay error: %3")
-                    .arg(isIPv6 ? "IPv6" : "IPv4", isUdp ? "UDP" : "TCP", m_relay.errorString()));
+                    .arg(isIPv6 ? "IPv6" : "IPv4", isUdp ? "UDP" : "TCP", m_relay->errorString()));
 
     return false;
+}
+
+void ProxyManager::onRelayFailed()
+{
+    if (!m_relay->isFailed())
+        return; // restarted since
+
+    // The driver's conf gets no ports and blocks its redirected connections till the restart, so
+    // no other socket gets them on its freed ports
+    m_relay->stop();
+
+    scheduleRelayRestart();
+
+    QString errorMessage;
+    appendError(errorMessage, "Relay error: " + m_relay->errorString());
+
+    updateStatus(errorMessage);
+
+    emit relayFailed();
+}
+
+void ProxyManager::scheduleRelayRestart()
+{
+    if (m_relayRestartReset.hasExpired()) {
+        m_relayRestartSecs = 0;
+    }
+
+    m_relayRestartSecs =
+            std::clamp(m_relayRestartSecs * 2, relayRestartMinSecs, relayRestartMaxSecs);
+
+    m_relayRestartTimer.start(m_relayRestartSecs * 1000);
 }
 
 void ProxyManager::updateStatus(const QString &errorMessage)
 {
     setStatus({
-            .running = m_relay.isRunning(),
             .unresolvedMask = unresolvedProxiesMask(),
-            .relayPorts = relayPorts(),
+            .relayPorts = relayListenPorts(),
             .errorMessage = errorMessage,
     });
 }
@@ -223,7 +293,7 @@ void ProxyManager::loadProxies()
         return true;
     });
 
-    m_relay.setProxies(m_proxies);
+    m_relay->setProxies(m_proxies);
 
     lookupProxyHosts();
 
@@ -306,7 +376,7 @@ bool ProxyManager::setProxyAddresses(quint8 proxyId, const QHostInfo &info)
     if (index >= 0) {
         m_proxies[index].addresses = addresses;
 
-        m_relay.setProxies(m_proxies);
+        m_relay->setProxies(m_proxies);
     }
 
     return true;

@@ -4,6 +4,7 @@
 
 #include <algorithm>
 
+#include "proxyrelay.h"
 #include "proxyrelayconn.h"
 #include "proxyrelaytcplistener.h"
 #include "proxyrelayudplistener.h"
@@ -98,6 +99,8 @@ bool ProxyRelayLoop::start()
         closeIocp();
         return false;
     }
+
+    m_failed = false;
 
     m_thread.reset(QThread::create([this] { run(); }));
     m_thread->start();
@@ -248,6 +251,21 @@ bool ProxyRelayLoop::startListeners()
 
 void ProxyRelayLoop::run()
 {
+    const int error = processCompletions();
+
+    shutdownIos();
+
+    if (error != 0) {
+        setErrorString(QString("Completion error: %1").arg(error));
+
+        m_failed = true;
+        m_relay->loopFailed();
+    }
+}
+
+// Returns the completion port's error, 0 when stopped
+int ProxyRelayLoop::processCompletions()
+{
     for (;;) {
         DWORD bytes = 0;
         ULONG_PTR key = 0;
@@ -259,18 +277,13 @@ void ProxyRelayLoop::run()
         if (overlapped) {
             processCompletion(overlapped, bytes, error);
         } else if (error != WAIT_TIMEOUT) {
-            if (key != stopKey) {
-                qCWarning(LC) << "Completion error:" << error;
-            }
-            break;
+            return error; // 0 of the stopKey's
         }
 
         // Steady completions may never let the wait time out
         expireTimers();
         retryPosts();
     }
-
-    shutdownIos();
 }
 
 quint64 ProxyRelayLoop::nextDeadline() const
@@ -350,8 +363,15 @@ void ProxyRelayLoop::shutdownIos()
 
         const bool ok = GetQueuedCompletionStatus(m_iocp, &bytes, &key, &overlapped, INFINITE);
 
+        // Posted by stop() or postProxiesChanged() while shutting down the failed loop
+        if (ok && !overlapped)
+            continue;
+
         if (!overlapped) {
             qCWarning(LC) << "Completion error on shutdown:" << GetLastError();
+
+            // Leaked: their pending operations may still complete into them
+            clearIos();
             break;
         }
 
@@ -364,6 +384,12 @@ void ProxyRelayLoop::deleteIos()
     for (ProxyRelayIo *io : m_ios) {
         delete io;
     }
+
+    clearIos();
+}
+
+void ProxyRelayLoop::clearIos()
+{
     m_ios.clear();
 
     std::fill(std::begin(m_listeners), std::end(m_listeners), nullptr);

@@ -5,6 +5,7 @@
 #include <QMutex>
 #include <QString>
 
+#include <functional>
 #include <memory>
 
 #include "proxyredirect.h"
@@ -23,6 +24,9 @@ public:
 
     bool isRunning() const;
 
+    // The running relay has stopped on its error: stop() it
+    bool isFailed() const;
+
     QString errorString() const;
 
     // Before each start(): listens on the loopback address, port 0 for any free one
@@ -35,6 +39,9 @@ public:
     // Before start(): from the first connect to the proxy till its handshake's end
     void setHandshakeTimeout(int msec);
 
+    // Before start(): called from the relay's thread, when it has failed
+    void setFailedHandler(const std::function<void()> &handler) { m_failedHandler = handler; }
+
     bool start();
     void stop();
 
@@ -42,6 +49,8 @@ public:
     bool proxyById(quint8 id, ProxyServer &proxy) const;
 
     // Called from the relay's thread
+    void loopFailed() const;
+
     virtual qintptr createAcceptSocket(int family) const;
     virtual bool queryRedirect(qintptr socket, ProxyRedirect &redirect) const;
 
@@ -54,6 +63,8 @@ private:
     mutable QMutex m_proxiesMutex;
 
     QList<ProxyServer> m_proxies;
+
+    std::function<void()> m_failedHandler;
 
     std::unique_ptr<ProxyRelayLoop> m_loop;
 };
