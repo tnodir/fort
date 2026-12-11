@@ -137,6 +137,7 @@ QVariantMap simConnFields(const FilterSimConn &simConn)
 
     return {
         { "result", resultNames().value(simConn.result) },
+        { "proxied", bool(conn.proxied) },
         { "hostName", hostNameResultNames().value(simConn.hostNameResult) },
         { "hostDependent", simConn.hostDependent },
         { "reason", int(conn.reason) },
