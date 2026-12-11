@@ -74,6 +74,9 @@ public:
 
     // The rule's text is valid, else its error message
     static bool validateRuleText(ProcessCommandResult &r, const QString &ruleText);
+
+    // The Proxy of the id exists
+    static bool proxyExists(uint proxyId);
 };
 
 #endif // CONTROLCOMMANDUTIL_H

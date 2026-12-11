@@ -5,6 +5,7 @@
 
 #include <algorithm>
 
+#include <conf/confproxymanager.h>
 #include <conf/confrulemanager.h>
 #include <conf/rule.h>
 #include <fortglobal.h>
@@ -12,6 +13,7 @@
 #include <manager/windowmanager.h>
 #include <qtcompat.h>
 #include <util/conf/confbuffer.h>
+#include <util/conf/confutil.h>
 #include <util/fileutil.h>
 #include <util/variantutil.h>
 
@@ -334,4 +336,12 @@ bool ControlCommandUtil::validateRuleText(ProcessCommandResult &r, const QString
     }
 
     return true;
+}
+
+bool ControlCommandUtil::proxyExists(uint proxyId)
+{
+    if (proxyId == 0 || proxyId > uint(ConfUtil::proxyMaxCount()))
+        return false;
+
+    return !confProxyManager()->proxyNameById(proxyId).isEmpty();
 }
