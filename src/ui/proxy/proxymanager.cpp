@@ -44,8 +44,6 @@ ProxyServer toProxyServer(const Proxy &proxy)
 
 void appendError(QString &errorMessage, const QString &error)
 {
-    qCWarning(LC) << error;
-
     if (!errorMessage.isEmpty()) {
         errorMessage += '\n';
     }
@@ -91,7 +89,7 @@ ProxyManager::ProxyManager(QObject *parent) : QObject(parent)
 
     m_relayRestartTimer.setSingleShot(true);
 
-    connect(&m_relayRestartTimer, &QTimer::timeout, this, &ProxyManager::relayRestartRequested);
+    connect(&m_relayRestartTimer, &QTimer::timeout, this, &ProxyManager::restartRelay);
 }
 
 FORT_CONF_RELAY_PORTS ProxyManager::relayListenPorts() const
@@ -128,22 +126,27 @@ void ProxyManager::tearDown()
 
 void ProxyManager::startRelay()
 {
-    if (m_relay->isRunning() || m_relayRestartTimer.isActive())
-        return; // the failed one restarts after its delay
+    if (m_relayRestartTimer.isActive())
+        return; // the failed relay or listeners restart after its delay
+
+    if (m_status.isListeningAll())
+        return;
 
     QString errorMessage;
 
-    if (listenAndStartRelay(errorMessage)) {
-        m_relayRestartReset = QDeadlineTimer(relayRestartMaxSecs * 1000);
-    } else {
+    if (!listenAndStartRelay(errorMessage)) {
         // The driver's conf being written gets no ports, as by a failure of the running relay
         m_relay->stop();
-
-        m_relayRestartReset = QDeadlineTimer(QDeadlineTimer::Forever); // not running
-        scheduleRelayRestart();
     }
 
     updateStatus(errorMessage);
+
+    if (m_status.isListeningAll()) {
+        m_relayRestartReset = QDeadlineTimer(relayRestartMaxSecs * 1000);
+    } else {
+        m_relayRestartReset = QDeadlineTimer(QDeadlineTimer::Forever); // not running or listening
+        scheduleRelayRestart();
+    }
 }
 
 void ProxyManager::stopRelay()
@@ -178,7 +181,7 @@ void ProxyManager::setupRelay()
 bool ProxyManager::listenAndStartRelay(QString &errorMessage)
 {
     // A listener's error leaves its IP version's and protocol's proxied connections blocked till
-    // the relay's restart
+    // its restart
     const int listenCount = int(listenRelay(/*isIPv6=*/false, /*isUdp=*/false, errorMessage))
             + int(listenRelay(/*isIPv6=*/true, /*isUdp=*/false, errorMessage))
             + int(listenRelay(/*isIPv6=*/false, /*isUdp=*/true, errorMessage))
@@ -197,6 +200,10 @@ bool ProxyManager::listenAndStartRelay(QString &errorMessage)
 
 bool ProxyManager::listenRelay(bool isIPv6, bool isUdp, QString &errorMessage)
 {
+    const quint16 port = isUdp ? m_relay->udpListenPort(isIPv6) : m_relay->tcpListenPort(isIPv6);
+    if (port != 0)
+        return true; // of the running relay
+
     const bool ok = isUdp ? m_relay->listenUdp(isIPv6) : m_relay->listenTcp(isIPv6);
     if (ok)
         return true;
@@ -211,7 +218,10 @@ bool ProxyManager::listenRelay(bool isIPv6, bool isUdp, QString &errorMessage)
 void ProxyManager::onRelayFailed()
 {
     if (!m_relay->isFailed())
-        return; // restarted since
+        return; // stopped or restarted since
+
+    QString errorMessage;
+    appendError(errorMessage, "Relay error: " + m_relay->errorString());
 
     // The driver's conf gets no ports and blocks its redirected connections till the restart, so
     // no other socket gets them on its freed ports
@@ -219,12 +229,9 @@ void ProxyManager::onRelayFailed()
 
     scheduleRelayRestart();
 
-    QString errorMessage;
-    appendError(errorMessage, "Relay error: " + m_relay->errorString());
-
     updateStatus(errorMessage);
 
-    emit relayFailed();
+    emit relayPortsChanged();
 }
 
 void ProxyManager::scheduleRelayRestart()
@@ -239,8 +246,25 @@ void ProxyManager::scheduleRelayRestart()
     m_relayRestartTimer.start(m_relayRestartSecs * 1000);
 }
 
+void ProxyManager::restartRelay()
+{
+    const quint64 oldPorts = relayPorts().v;
+
+    startRelay();
+
+    // Else the driver's conf has them: no ports of the failed relay
+    if (relayPorts().v != oldPorts) {
+        emit relayPortsChanged();
+    }
+}
+
 void ProxyManager::updateStatus(const QString &errorMessage)
 {
+    // The restarts repeat the same errors
+    if (!errorMessage.isEmpty() && errorMessage != m_status.errorMessage) {
+        qCWarning(LC).noquote() << errorMessage;
+    }
+
     setStatus({
             .unresolvedMask = unresolvedProxiesMask(),
             .relayPorts = relayListenPorts(),

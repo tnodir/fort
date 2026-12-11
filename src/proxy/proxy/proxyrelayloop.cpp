@@ -15,6 +15,7 @@ const QLoggingCategory LC("proxy.relayLoop");
 
 inline constexpr ULONG_PTR stopKey = 1;
 inline constexpr ULONG_PTR proxiesChangedKey = 2;
+inline constexpr ULONG_PTR listenerAddedKey = 3; // the completion's bytes: the listener's index
 
 inline constexpr int defaultHandshakeTimeout = 30 * 1000;
 inline constexpr int postRetryTimeout = 1000;
@@ -66,31 +67,39 @@ int ProxyRelayLoop::recvRelay(SOCKET socket, int maxSize)
 
 bool ProxyRelayLoop::listen(bool isIPv6, bool isUdp, quint16 port)
 {
-    ProxyRelayListener *&listener = m_listeners[listenerIndex(isIPv6, isUdp)];
+    if (isFailed())
+        return false; // its thread has exited: errorString() is of the failure
 
-    if (isRunning() || listener) {
+    const int index = listenerIndex(isIPv6, isUdp);
+
+    if (m_listenPorts[index] != 0) {
         setErrorString("Already listening");
         return false;
     }
 
-    std::unique_ptr<ProxyRelayListener> newListener(createListener(isUdp));
+    std::unique_ptr<ProxyRelayListener> listener(createListener(isUdp));
 
-    if (!newListener->listen(isIPv6, port)) {
+    if (!listener->listen(isIPv6, port)) {
         setErrorString(QString("Listen error: %1").arg(WSAGetLastError()));
         return false;
     }
 
-    listener = newListener.release();
-    m_ios.insert(listener);
+    if (isRunning()) {
+        if (!postListener(index, listener.get()))
+            return false;
+    } else {
+        addListener(index, listener.get());
+    }
+
+    m_listenPorts[index] = listener->port();
+    listener.release();
 
     return true;
 }
 
 quint16 ProxyRelayLoop::listenPort(bool isIPv6, bool isUdp) const
 {
-    const ProxyRelayListener *listener = m_listeners[listenerIndex(isIPv6, isUdp)];
-
-    return listener ? listener->port() : 0;
+    return m_listenPorts[listenerIndex(isIPv6, isUdp)];
 }
 
 bool ProxyRelayLoop::start()
@@ -103,8 +112,6 @@ bool ProxyRelayLoop::start()
         closeIocp();
         return false;
     }
-
-    m_failed = false;
 
     m_thread.reset(QThread::create([this] { run(); }));
     m_thread->start();
@@ -125,6 +132,10 @@ void ProxyRelayLoop::stop()
 
     deleteIos();
     closeIocp();
+
+    std::fill(std::begin(m_listenPorts), std::end(m_listenPorts), 0);
+
+    m_failed = false;
 
     m_postRetryDeadline = noDeadline;
 }
@@ -248,6 +259,33 @@ ProxyRelayListener *ProxyRelayLoop::createListener(bool isUdp)
     return new ProxyRelayTcpListener(this);
 }
 
+void ProxyRelayLoop::addListener(int index, ProxyRelayListener *listener)
+{
+    m_listeners[index] = listener;
+
+    addIo(listener);
+}
+
+// The listener of the running loop: added by processListenerAdded()
+bool ProxyRelayLoop::postListener(int index, ProxyRelayListener *listener)
+{
+    if (!associate(listener->socket())) {
+        setErrorString(QString("Listener association error: %1").arg(GetLastError()));
+        return false;
+    }
+
+    m_addedListeners[index] = listener;
+
+    if (!PostQueuedCompletionStatus(m_iocp, DWORD(index), listenerAddedKey, nullptr)) {
+        m_addedListeners[index] = nullptr;
+
+        setErrorString(QString("Listener post error: %1").arg(GetLastError()));
+        return false;
+    }
+
+    return true;
+}
+
 bool ProxyRelayLoop::startListeners()
 {
     for (ProxyRelayListener *listener : m_listeners) {
@@ -270,7 +308,8 @@ void ProxyRelayLoop::run()
     shutdownIos();
 
     if (error != 0) {
-        setErrorString(QString("Completion error: %1").arg(error));
+        m_failedErrorString = QString("Completion error: %1").arg(error);
+        qCWarning(LC) << m_failedErrorString;
 
         m_failed = true;
         m_relay->loopFailed();
@@ -292,6 +331,8 @@ int ProxyRelayLoop::processCompletions()
             processCompletion(overlapped, bytes, error);
         } else if (key == proxiesChangedKey) {
             processProxiesChanged();
+        } else if (key == listenerAddedKey) {
+            processListenerAdded(int(bytes));
         } else if (error != WAIT_TIMEOUT) {
             return error; // 0 of the stopKey's
         }
@@ -338,6 +379,16 @@ void ProxyRelayLoop::processProxiesChanged()
         io->proxiesChanged();
         checkIoDone(io);
     }
+}
+
+void ProxyRelayLoop::processListenerAdded(int index)
+{
+    ProxyRelayListener *listener = std::exchange(m_addedListeners[index], nullptr);
+
+    addListener(index, listener);
+
+    // Its failed posts are retried
+    listener->start();
 }
 
 void ProxyRelayLoop::expireTimers()
@@ -389,7 +440,7 @@ void ProxyRelayLoop::shutdownIos()
 
         const bool ok = GetQueuedCompletionStatus(m_iocp, &bytes, &key, &overlapped, INFINITE);
 
-        // Posted by stop() or postProxiesChanged() while shutting down the failed loop
+        // Posted by stop(), postProxiesChanged() or listen() while shutting down the failed loop
         if (ok && !overlapped)
             continue;
 
@@ -409,6 +460,11 @@ void ProxyRelayLoop::deleteIos()
 {
     for (ProxyRelayIo *io : m_ios) {
         delete io;
+    }
+
+    // Posted to the failed loop
+    for (ProxyRelayListener *&listener : m_addedListeners) {
+        delete std::exchange(listener, nullptr);
     }
 
     clearIos();

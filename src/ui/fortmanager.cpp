@@ -697,8 +697,8 @@ void FortManager::setupProxyManager()
     if (!proxyManager)
         return;
 
-    connect(proxyManager, &ProxyManager::relayFailed, this, [&] { updateDriverConf(); });
-    connect(proxyManager, &ProxyManager::relayRestartRequested, this, [&] { updateDriverConf(); });
+    // The changed relay ports are written with the whole conf
+    connect(proxyManager, &ProxyManager::relayPortsChanged, this, [&] { updateDriverConf(); });
 }
 
 void FortManager::setupConfZoneManager()

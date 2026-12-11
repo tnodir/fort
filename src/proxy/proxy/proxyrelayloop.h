@@ -30,11 +30,12 @@ public:
 
     ProxyRelay *relay() const { return m_relay; }
 
-    const QString &errorString() const { return m_errorString; }
+    // Of the failed loop, else of the last failed call
+    const QString &errorString() const { return m_failed ? m_failedErrorString : m_errorString; }
 
     bool isRunning() const { return m_thread != nullptr; }
 
-    // The running loop has stopped on its completion port's error
+    // The running loop has stopped on its completion port's error: till stop()
     bool isFailed() const { return m_failed; }
 
     int handshakeTimeout() const { return m_handshakeTimeout; }
@@ -54,6 +55,7 @@ public:
     // Receives into the relay buffer: recv()'s result
     int recvRelay(SOCKET socket, int maxSize = INT_MAX);
 
+    // Also of the running loop, which adds the listener in its thread
     bool listen(bool isIPv6, bool isUdp, quint16 port);
     quint16 listenPort(bool isIPv6, bool isUdp) const;
 
@@ -89,6 +91,8 @@ private:
     bool loadExtensions();
 
     ProxyRelayListener *createListener(bool isUdp);
+    void addListener(int index, ProxyRelayListener *listener);
+    bool postListener(int index, ProxyRelayListener *listener);
 
     bool startListeners();
 
@@ -98,6 +102,7 @@ private:
     DWORD waitTimeout() const;
     void processCompletion(OVERLAPPED *overlapped, DWORD bytes, int error);
     void processProxiesChanged();
+    void processListenerAdded(int index);
     void expireTimers();
     void retryPosts();
 
@@ -114,6 +119,8 @@ private:
     int m_handshakeTimeout;
     int m_udpAssocsMaxCount;
 
+    quint16 m_listenPorts[4] = {}; // of the m_listeners, read by the other threads
+
     quint64 m_postRetryDeadline; // GetTickCount64()'s msec
 
     HANDLE m_iocp = nullptr;
@@ -126,6 +133,8 @@ private:
 
     ProxyRelayListener *m_listeners[4] = {}; // TCP IPv4, IPv6, UDP IPv4, IPv6
 
+    ProxyRelayListener *m_addedListeners[4] = {}; // posted to the running loop by listen()
+
     std::unique_ptr<QThread> m_thread;
 
     std::unordered_set<ProxyRelayIo *> m_ios;
@@ -134,7 +143,9 @@ private:
 
     QByteArray m_relayBuffer;
 
-    QString m_errorString;
+    QString m_errorString; // of the calls' failures
+
+    QString m_failedErrorString; // of the loop's thread, read when m_failed is set
 };
 
 #endif // PROXYRELAYLOOP_H
