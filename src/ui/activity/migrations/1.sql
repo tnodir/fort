@@ -14,6 +14,7 @@ CREATE TABLE flow(
   terminated BOOLEAN NOT NULL, -- by the Terminating Rule
   inherited BOOLEAN NOT NULL,
   injected BOOLEAN NOT NULL DEFAULT 0, -- the System's packets injected by the process
+  proxied BOOLEAN NOT NULL DEFAULT 0, -- to the proxy's relay: by its original remote
   inbound BOOLEAN NOT NULL,
   loopback BOOLEAN NOT NULL,
   local_net BOOLEAN NOT NULL, -- the remote address is of the LAN addresses

@@ -500,29 +500,30 @@ void ConnListModel::fillConnRow(ConnRow &connRow, const SqliteStmt &stmt)
     connRow.terminated = stmt.columnBool(8);
     connRow.inherited = stmt.columnBool(9);
     connRow.injected = stmt.columnBool(10);
-    connRow.inbound = stmt.columnBool(11);
-    connRow.ipProto = stmt.columnInt(12);
-    connRow.localPort = stmt.columnInt(13);
-    connRow.remotePort = stmt.columnInt(14);
+    connRow.proxied = stmt.columnBool(11);
+    connRow.inbound = stmt.columnBool(12);
+    connRow.ipProto = stmt.columnInt(13);
+    connRow.localPort = stmt.columnInt(14);
+    connRow.remotePort = stmt.columnInt(15);
 
-    const bool isIPv6 = NetDbUtil::columnIsIPv6(stmt, 15);
+    const bool isIPv6 = NetDbUtil::columnIsIPv6(stmt, 16);
 
     connRow.isIPv6 = isIPv6;
-    connRow.localIp = NetDbUtil::columnIp(stmt, 15, 17, isIPv6);
-    connRow.remoteIp = NetDbUtil::columnIp(stmt, 16, 18, isIPv6);
+    connRow.localIp = NetDbUtil::columnIp(stmt, 16, 18, isIPv6);
+    connRow.remoteIp = NetDbUtil::columnIp(stmt, 17, 19, isIPv6);
 
-    connRow.remoteHost = stmt.columnText(19);
+    connRow.remoteHost = stmt.columnText(20);
 
-    connRow.country = stmt.columnInt(20);
+    connRow.country = stmt.columnInt(21);
 
-    connRow.zoneId = stmt.columnInt(21);
-    connRow.ruleId = stmt.columnInt(22);
+    connRow.zoneId = stmt.columnInt(22);
+    connRow.ruleId = stmt.columnInt(23);
 
-    connRow.loopback = stmt.columnBool(23);
+    connRow.loopback = stmt.columnBool(24);
 
-    connRow.confAppId = stmt.columnInt64(24);
-    connRow.appPath = stmt.columnText(25);
-    connRow.inheritAppPath = stmt.columnText(26);
+    connRow.confAppId = stmt.columnInt64(25);
+    connRow.appPath = stmt.columnText(26);
+    connRow.inheritAppPath = stmt.columnText(27);
 }
 
 StatConnManager *ConnListModel::connManager() const
@@ -593,6 +594,7 @@ QString ConnListModel::sqlBase() const
            "    t.terminated,"
            "    t.inherited,"
            "    t.injected,"
+           "    t.proxied,"
            "    t.inbound,"
            "    t.ip_proto,"
            "    t.local_port,"
@@ -789,6 +791,10 @@ QString ConnListModel::reasonDetailsText(const Conn &conn)
         list << injectedText();
     }
 
+    if (conn.proxied) {
+        list << proxiedText();
+    }
+
     return list.join('\n');
 }
 
@@ -812,6 +818,11 @@ QString ConnListModel::inheritedText(const Conn &conn)
 QString ConnListModel::injectedText()
 {
     return tr("Injected Packets");
+}
+
+QString ConnListModel::proxiedText()
+{
+    return tr("Proxied");
 }
 
 QString ConnListModel::countryText(quint16 country)

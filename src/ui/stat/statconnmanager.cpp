@@ -27,7 +27,7 @@ namespace {
 
 const QLoggingCategory LC("statConn");
 
-inline constexpr int DATABASE_USER_VERSION = 14;
+inline constexpr int DATABASE_USER_VERSION = 15;
 
 // The DNS Client's answers' events come later than their connections' log
 inline constexpr qint64 hostWaitMsecs = 5 * 1000;

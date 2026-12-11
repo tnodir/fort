@@ -17,6 +17,7 @@ public:
     bool terminated : 1 = false; // by the Terminating Rule
     bool inherited : 1 = false;
     bool injected : 1 = false; // the System's packets injected by the process
+    bool proxied : 1 = false; // to the proxy's relay: by its original remote
     bool inbound : 1 = false;
     bool loopback : 1 = false;
 

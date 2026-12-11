@@ -22,6 +22,7 @@ void FilterSimConn::setConn(const Conn &v)
     // The Service's connection is known by its reason only, the System's is of its HTTP/3 servers
     conn.is_fort_service =
             (v.reason == FORT_CONN_REASON_DNS_FORWARDER && !FileUtil::isSystemApp(v.appPath));
+    conn.proxied = v.proxied;
     conn.ip_proto = v.ipProto;
     conn.local_port = v.localPort;
     conn.remote_port = v.remotePort;
