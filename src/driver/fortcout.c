@@ -7,6 +7,7 @@
 
 #include "fortcout_ale.h"
 #include "fortcout_pkt.h"
+#include "fortcout_redir.h"
 #include "fortdbg.h"
 #include "fortdev.h"
 #include "forttrace.h"
@@ -136,7 +137,21 @@ FORT_API NTSTATUS fort_callout_install(PDEVICE_OBJECT device)
         }
     }
 
+#if !defined(FORT_WIN7_COMPAT)
+    fort_callout_redir_install(&fort_device()->redirect, device);
+#endif
+
     return STATUS_SUCCESS;
+}
+
+FORT_API void fort_callout_unregister(PUINT32 calloutId)
+{
+    /* Wait for the asynchronously deleting flow contexts */
+    while (FwpsCalloutUnregisterById0(*calloutId) == STATUS_DEVICE_BUSY) {
+        fort_thread_delay(/*msecs=*/50);
+    }
+
+    *calloutId = 0;
 }
 
 FORT_API void fort_callout_remove(void)
@@ -145,17 +160,12 @@ FORT_API void fort_callout_remove(void)
 
     PFORT_STAT stat = &fort_device()->stat;
 
-    const PUINT32 calloutIds = stat->callout_ids;
+#if !defined(FORT_WIN7_COMPAT)
+    fort_callout_redir_remove(&fort_device()->redirect);
+#endif
 
     for (int i = 0; i < FORT_STAT_CALLOUT_IDS_COUNT; ++i) {
-        PUINT32 calloutId = &calloutIds[i];
-
-        /* Wait for the asynchronously deleting flow contexts */
-        while (FwpsCalloutUnregisterById0(*calloutId) == STATUS_DEVICE_BUSY) {
-            fort_thread_delay(/*msecs=*/50);
-        }
-
-        *calloutId = 0;
+        fort_callout_unregister(&stat->callout_ids[i]);
     }
 }
 

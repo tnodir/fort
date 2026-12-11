@@ -9,6 +9,15 @@ NTSTATUS NTAPI FwpsCalloutRegister0(
     return STATUS_SUCCESS;
 }
 
+NTSTATUS NTAPI FwpsCalloutRegister1(
+        void *deviceObject, const FWPS_CALLOUT1 *callout, UINT32 *calloutId)
+{
+    UNUSED(deviceObject);
+    UNUSED(callout);
+    UNUSED(calloutId);
+    return STATUS_SUCCESS;
+}
+
 NTSTATUS NTAPI FwpsCalloutUnregisterById0(const UINT32 calloutId)
 {
     UNUSED(calloutId);
@@ -203,4 +212,18 @@ void FwpsCompleteOperation0(HANDLE completionContext, PNET_BUFFER_LIST netBuffer
 {
     UNUSED(completionContext);
     UNUSED(netBufferList);
+}
+
+NTSTATUS NTAPI FwpsRedirectHandleCreate0(
+        const GUID *providerGuid, UINT32 flags, HANDLE *redirectHandle)
+{
+    UNUSED(providerGuid);
+    UNUSED(flags);
+    *redirectHandle = NULL;
+    return STATUS_SUCCESS;
+}
+
+void NTAPI FwpsRedirectHandleDestroy0(HANDLE redirectHandle)
+{
+    UNUSED(redirectHandle);
 }
