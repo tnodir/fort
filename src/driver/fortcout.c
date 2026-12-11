@@ -174,19 +174,25 @@ inline static NTSTATUS fort_callout_force_reauth_prov_recreate(
     return fort_prov_reregister(engine, boot_conf);
 }
 
-inline static NTSTATUS fort_callout_force_reauth_prov_flow_filters(
+inline static NTSTATUS fort_callout_force_reauth_prov_conf_filters(
         HANDLE engine, const FORT_CONF_FLAGS conf_flags, UINT16 changed_flags)
 {
-    /* The provider's re-registration deletes the flow filters too */
+    /* The provider's re-registration deletes the conf's filters too */
     if (changed_flags == 0)
         return STATUS_SUCCESS;
 
     fort_prov_flow_unregister(engine);
+    fort_prov_redirect_unregister(engine);
 
-    if (!conf_flags.log_stat)
-        return STATUS_SUCCESS;
+    NTSTATUS status;
 
-    return fort_prov_flow_register(engine);
+    if (conf_flags.log_stat && (status = fort_prov_flow_register(engine)))
+        return status;
+
+    if (conf_flags.proxy_enabled && (status = fort_prov_redirect_register(engine)))
+        return status;
+
+    return STATUS_SUCCESS;
 }
 
 inline static NTSTATUS fort_callout_force_reauth_prov_filters(
@@ -199,8 +205,8 @@ inline static NTSTATUS fort_callout_force_reauth_prov_filters(
     if (status != 0)
         return status;
 
-    /* Check flow filter */
-    status = fort_callout_force_reauth_prov_flow_filters(engine, conf_flags, changed_flags);
+    /* Check the conf's filters */
+    status = fort_callout_force_reauth_prov_conf_filters(engine, conf_flags, changed_flags);
     if (status != 0)
         return status;
 
