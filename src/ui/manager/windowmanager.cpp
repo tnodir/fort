@@ -15,6 +15,7 @@
 #include <form/controls/nativewindow.h>
 #include <form/controls/tableview.h>
 #include <form/controls/treeview.h>
+#include <form/dialog/aboutdialog.h>
 #include <form/dialog/dialogutil.h>
 #include <form/dialog/passworddialog.h>
 #include <form/dialog/splashscreen.h>
@@ -33,7 +34,6 @@
 #include <form/traf/trafficwindow.h>
 #include <form/tray/trayicon.h>
 #include <form/zone/zoneswindow.h>
-#include <fort_version.h>
 #include <fortglobal.h>
 #include <fortsettings.h>
 #include <stat/statmanager.h>
@@ -42,10 +42,7 @@
 #include <util/bitutil.h>
 #include <util/fileutil.h>
 #include <util/guiutil.h>
-#include <util/iconcache.h>
-#include <util/iconutil.h>
 #include <util/osutil.h>
-#include <util/stringutil.h>
 
 #include "nativeeventfilter.h"
 
@@ -60,9 +57,6 @@ bool g_isArgStyleSheet = false;
 #if QT_VERSION < QT_VERSION_CHECK(6, 8, 0)
 bool g_isDarkTheme = false;
 #endif
-
-inline constexpr char dbIpUrl[] = "https://db-ip.com";
-inline constexpr char ccBy4Url[] = "https://creativecommons.org/licenses/by/4.0/";
 
 QFont &defaultFontRef()
 {
@@ -594,26 +588,7 @@ bool WindowManager::exposeMainWindow()
 
 void WindowManager::showAboutBox()
 {
-    const QString appName = QApplication::applicationDisplayName();
-    const QString dbIpText = tr("IP to Country Lite database by %1, licensed under %2.")
-                                     .arg(StringUtil::linkText(dbIpUrl, "DB-IP"),
-                                             StringUtil::linkText(ccBy4Url, "CC BY 4.0"));
-    const QString text = QString("<b>%1</b><br>%2<br><br>%3<br><br>%4")
-                                 .arg(appName, APP_LEGALCOPYRIGHT,
-                                         StringUtil::linkText(APP_URL, APP_URL), dbIpText);
-
-    auto box = DialogUtil::createMessageBox({
-            .icon = QMessageBox::NoIcon,
-            .buttons = QMessageBox::Ok,
-            .text = text,
-            .title = tr("About"),
-    });
-
-    box->setWindowIcon(IconUtil::overlayIcon(":/icons/fort.png", ":/icons/information.png"));
-    box->setIconPixmap(IconCache::pixmap(":/icons/fort-96.png"));
-    box->setTextFormat(Qt::RichText);
-
-    DialogUtil::showDialog(box);
+    AboutDialog::show();
 }
 
 bool WindowManager::showProgramEditForm(const QString &appPath)
