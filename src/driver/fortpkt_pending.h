@@ -27,7 +27,7 @@ typedef struct fort_pending_packet
 
     PFORT_PSNAME_NODE ps_name; /* the App's referenced path for its limits */
 
-    FORT_FLOW_ORIGIN origin; /* the System's connection's sender */
+    FORT_FLOW_ORIGIN origin; /* the System's connection's sender, the proxied one's remote */
 } FORT_PENDING_PACKET, *PFORT_PENDING_PACKET;
 
 typedef const FORT_PENDING_PACKET *PCFORT_PENDING_PACKET;
