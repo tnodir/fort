@@ -71,6 +71,7 @@ private:
     QComboBox *m_comboFilterMode = nullptr;
     QCheckBox *m_cbGroupBlocked = nullptr;
     QCheckBox *m_cbSpeedLimiterEnabled = nullptr;
+    QCheckBox *m_cbProxyEnabled = nullptr;
     LabelSpinCombo *m_lscFilterOffSeconds = nullptr;
     LabelSpinCombo *m_lscAutoLearnSeconds = nullptr;
     LabelSpinCombo *m_lscAskToConnectSeconds = nullptr;

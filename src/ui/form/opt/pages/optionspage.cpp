@@ -66,6 +66,7 @@ void OptionsPage::onResetToDefault()
     changeFilterMode(0);
     m_cbGroupBlocked->setChecked(true);
     m_cbSpeedLimiterEnabled->setChecked(true);
+    m_cbProxyEnabled->setChecked(false);
     m_lscFilterOffSeconds->spinBox()->setValue(DEFAULT_FILTER_OFF_SECONDS);
     m_lscAutoLearnSeconds->spinBox()->setValue(ini().initialAutoLearnSeconds());
     m_lscAskToConnectSeconds->spinBox()->setValue(DEFAULT_ASK_TO_CONNECT_SECONDS);
@@ -135,6 +136,9 @@ void OptionsPage::onRetranslateUi()
     m_cbGroupBlocked->setText(tr("Block traffic for disabled Groups"));
     m_cbGroupBlocked->setToolTip(tr("Block the traffic of programs in a disabled Group"));
     m_cbSpeedLimiterEnabled->setText(tr("Speed Limiter Enabled"));
+    m_cbProxyEnabled->setText(tr("Proxy Enabled"));
+    m_cbProxyEnabled->setToolTip(
+            tr("Redirect the programs' connections to their proxies through the local relay"));
 
     m_lscFilterOffSeconds->label()->setText(tr("Filter Off duration:"));
     m_lscFilterOffSeconds->setToolTip(
@@ -317,6 +321,16 @@ void OptionsPage::setupTrafficBox()
             });
     m_cbSpeedLimiterEnabled->setObjectName("cbSpeedLimiterEnabled");
 
+    // Proxy Enabled
+    m_cbProxyEnabled = ControlUtil::createCheckBox(conf().proxyEnabled(), [&](bool checked) {
+        conf().setProxyEnabled(checked);
+        ctrl()->setFlagsEdited();
+    });
+    m_cbProxyEnabled->setObjectName("cbProxyEnabled");
+#if defined(FORT_WIN7_COMPAT)
+    m_cbProxyEnabled->setEnabled(false); // no Proxy relay
+#endif
+
     // Timed Options
     setupTimedOptions();
 
@@ -326,6 +340,7 @@ void OptionsPage::setupTrafficBox()
     layout->addLayout(filterModeLayout);
     layout->addWidget(m_cbGroupBlocked);
     layout->addWidget(m_cbSpeedLimiterEnabled);
+    layout->addWidget(m_cbProxyEnabled);
     layout->addWidget(ControlUtil::createSeparator());
     layout->addWidget(m_lscFilterOffSeconds);
     layout->addWidget(m_lscAutoLearnSeconds);

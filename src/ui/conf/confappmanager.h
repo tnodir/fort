@@ -111,6 +111,8 @@ private:
 private:
     bool m_alerted = false;
 
+    quint32 m_driverRelayPorts = 0; // the Proxies' relay ports, last written to the driver
+
     TriggerTimer m_appAlertedTimer;
     TriggerTimer m_appsChangedTimer;
     TriggerTimer m_appUpdatedTimer;

@@ -141,6 +141,9 @@ public:
     bool speedLimiterEnabled() const { return m_speedLimiterEnabled; }
     void setSpeedLimiterEnabled(bool v) { m_speedLimiterEnabled = v; }
 
+    bool proxyEnabled() const { return m_proxyEnabled; }
+    void setProxyEnabled(bool v) { m_proxyEnabled = v; }
+
     bool dnsForwarderEnabled() const { return m_dnsForwarderEnabled; }
     void setDnsForwarderEnabled(bool v) { m_dnsForwarderEnabled = v; }
 
@@ -253,6 +256,7 @@ private:
     uint m_askToConnect : 1 = false;
     uint m_groupBlocked : 1 = true;
     uint m_speedLimiterEnabled : 1 = true;
+    uint m_proxyEnabled : 1 = false;
     uint m_dnsForwarderEnabled : 1 = false;
 
     uint m_logStat : 1 = false;

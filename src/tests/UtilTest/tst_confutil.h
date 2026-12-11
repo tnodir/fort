@@ -121,6 +121,50 @@ TEST_F(ConfUtilTest, confWriteRead)
     ASSERT_EQ(firefoxData.data.groups, 0u); // in no Group
 }
 
+TEST_F(ConfUtilTest, proxiesWrite)
+{
+#if defined(FORT_WIN7_COMPAT)
+    constexpr bool proxyEnabled = false; // no Proxy relay
+#else
+    constexpr bool proxyEnabled = true;
+#endif
+
+    EnvManager envManager;
+    FirewallConf conf;
+
+    const TestApps testApps(QList<App> {});
+
+    conf.resetEdited(FirewallConf::AllEdited);
+    conf.setProxyEnabled(true);
+
+    const ConfDriverState state = {
+        .proxies = { .relay_ports = { .port4 = 1080, .port6 = 1081 }, .locals_mask = 0x5 },
+    };
+
+    ConfBuffer confBuf;
+    ASSERT_TRUE(confBuf.writeConf(conf, &testApps, &envManager, state));
+
+    const auto drvConf = PCFORT_CONF(confBuf.data() + DriverCommon::confIoConfOff());
+
+    ASSERT_FALSE(drvConf->proxy_apps); // no Apps
+
+    ASSERT_EQ(bool(drvConf->flags.proxy_enabled), proxyEnabled);
+    ASSERT_EQ(drvConf->proxies.relay_ports.port4, 1080);
+    ASSERT_EQ(drvConf->proxies.relay_ports.port6, 1081);
+    ASSERT_EQ(drvConf->proxies.locals_mask, 0x5u);
+
+    // Flags only
+    ConfBuffer flagsBuf;
+    flagsBuf.writeFlags(conf, state);
+
+    ASSERT_EQ(bool(PCFORT_CONF_FLAGS(flagsBuf.data())->proxy_enabled), proxyEnabled);
+
+    conf.setProxyEnabled(false);
+    flagsBuf.writeFlags(conf, state);
+
+    ASSERT_FALSE(PCFORT_CONF_FLAGS(flagsBuf.data())->proxy_enabled);
+}
+
 TEST_F(ConfUtilTest, stringCmp)
 {
     const auto stringCmp = [](const wchar_t *s1, int n1, const wchar_t *s2, int n2,
