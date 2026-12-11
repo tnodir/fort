@@ -10,14 +10,14 @@ inline constexpr char authVersion = 0x01;
 inline constexpr char methodNoAuth = 0x00;
 inline constexpr char methodUserPassword = 0x02;
 
-inline constexpr char commandConnect = 0x01;
-
 inline constexpr char addressIPv4 = 0x01;
 inline constexpr char addressDomain = 0x03;
 inline constexpr char addressIPv6 = 0x04;
 
-inline constexpr int replyHeaderSize = 4; // VER, REP, RSV, ATYP
-inline constexpr int replyPortSize = 2;
+inline constexpr int requestHeaderSize = 3; // VER, CMD, RSV
+inline constexpr int replyHeaderSize = 3; // VER, REP, RSV
+inline constexpr int portSize = 2;
+inline constexpr int udpHeaderPrefixSize = 3; // RSV, FRAG
 
 quint8 byteAt(const QByteArray &data, int index)
 {
@@ -40,18 +40,55 @@ bool isFieldTooLong(const QByteArray &data)
     return data.size() > socks5FieldMaxSize;
 }
 
-// The connect reply's size by its address type, 0 if unknown
-int connectReplySize(const QByteArray &input)
+// The address field's size by its type, -1 if unknown
+int addressFieldSize(const char *data)
 {
-    switch (input.at(3)) {
+    switch (data[0]) {
     case addressIPv4:
-        return replyHeaderSize + 4 + replyPortSize;
+        return 4;
     case addressIPv6:
-        return replyHeaderSize + 16 + replyPortSize;
+        return 16;
     case addressDomain:
-        return replyHeaderSize + 1 + byteAt(input, 4) + replyPortSize;
+        return 1 + quint8(data[1]);
     default:
-        return 0;
+        return -1;
+    }
+}
+
+// Returns the size written with the type
+int writeAddressField(const ProxyTarget &target, char *data)
+{
+    if (!target.hostName.isEmpty()) {
+        const int nameSize = int(target.hostName.size());
+        data[0] = addressDomain;
+        data[1] = char(nameSize);
+        memcpy(data + 2, target.hostName.constData(), nameSize);
+        return 2 + nameSize;
+    }
+
+    if (target.address.protocol() == QAbstractSocket::IPv4Protocol) {
+        data[0] = addressIPv4;
+        qToBigEndian(target.address.toIPv4Address(), data + 1);
+        return 1 + 4;
+    }
+
+    const Q_IPV6ADDR ip = target.address.toIPv6Address();
+    data[0] = addressIPv6;
+    memcpy(data + 1, ip.c, sizeof(ip.c));
+    return 1 + int(sizeof(ip.c));
+}
+
+void readAddressField(char type, const char *field, ProxyTarget &target)
+{
+    switch (type) {
+    case addressIPv4:
+        target.address = QHostAddress(qFromBigEndian<quint32>(field));
+        break;
+    case addressIPv6:
+        target.address = QHostAddress(reinterpret_cast<const quint8 *>(field));
+        break;
+    default:
+        target.hostName = QByteArray(field + 1, quint8(field[0]));
     }
 }
 
@@ -76,6 +113,12 @@ QString replyErrorString(quint8 code)
     return QStringLiteral("SOCKS reply code %1").arg(code);
 }
 
+}
+
+Socks5Handshake::Socks5Handshake(
+        const ProxyServer &proxy, const ProxyTarget &target, Command command) :
+    ProxyHandshake(proxy, target), m_command(command)
+{
 }
 
 void Socks5Handshake::start()
@@ -117,8 +160,8 @@ int Socks5Handshake::processReply()
         return processMethodReply();
     case StateAuth:
         return processAuthReply();
-    case StateConnect:
-        return processConnectReply();
+    case StateRequest:
+        return processRequestReply();
     }
 
     return 0;
@@ -139,7 +182,7 @@ int Socks5Handshake::processMethodReply()
     if (method == methodUserPassword && !userName().isEmpty()) {
         writeAuthRequest();
     } else if (method == methodNoAuth) {
-        writeConnectRequest();
+        writeRequest();
     } else {
         setFailed("No acceptable SOCKS5 authentication method");
         return 0;
@@ -165,14 +208,14 @@ int Socks5Handshake::processAuthReply()
         return 0;
     }
 
-    writeConnectRequest();
+    writeRequest();
 
     return 2;
 }
 
-int Socks5Handshake::processConnectReply()
+int Socks5Handshake::processRequestReply()
 {
-    if (input().size() < replyHeaderSize + 1)
+    if (input().size() < replyHeaderSize)
         return 0;
 
     if (input().at(0) != socksVersion || input().at(2) != 0x00) {
@@ -186,18 +229,19 @@ int Socks5Handshake::processConnectReply()
         return 0;
     }
 
-    const int replySize = connectReplySize(input());
-    if (replySize == 0) {
+    const int addressSize = readAddress(
+            input().constData() + replyHeaderSize, input().size() - replyHeaderSize, m_bound);
+    if (addressSize < 0) {
         setFailed("Unknown SOCKS5 address type");
         return 0;
     }
 
-    if (input().size() < replySize)
+    if (addressSize == 0)
         return 0;
 
     setDone();
 
-    return replySize;
+    return replyHeaderSize + addressSize;
 }
 
 void Socks5Handshake::writeAuthRequest()
@@ -207,26 +251,63 @@ void Socks5Handshake::writeAuthRequest()
     writeOutput(authVersion + lengthPrefixed(userName()) + lengthPrefixed(password()));
 }
 
-void Socks5Handshake::writeConnectRequest()
+void Socks5Handshake::writeRequest()
 {
-    m_state = StateConnect;
+    m_state = StateRequest;
 
-    QByteArray request = bytes({ socksVersion, commandConnect, 0x00 });
+    char request[requestHeaderSize + addressMaxSize] = { socksVersion, m_command, 0x00 };
+    const int addressSize = writeAddress(target(), request + requestHeaderSize);
 
-    const ProxyTarget &t = target();
+    writeOutput(QByteArray(request, requestHeaderSize + addressSize));
+}
 
-    if (!t.hostName.isEmpty()) {
-        request += addressDomain + lengthPrefixed(t.hostName);
-    } else if (t.address.protocol() == QAbstractSocket::IPv4Protocol) {
-        const quint32 ip = qToBigEndian(t.address.toIPv4Address());
-        request += addressIPv4 + QByteArray(reinterpret_cast<const char *>(&ip), sizeof(ip));
-    } else {
-        const Q_IPV6ADDR ip = t.address.toIPv6Address();
-        request += addressIPv6 + QByteArray(reinterpret_cast<const char *>(ip.c), sizeof(ip.c));
-    }
+int Socks5Handshake::writeAddress(const ProxyTarget &target, char *data)
+{
+    const int fieldSize = writeAddressField(target, data);
 
-    const quint16 port = qToBigEndian(t.port);
-    request += QByteArray(reinterpret_cast<const char *>(&port), sizeof(port));
+    qToBigEndian(target.port, data + fieldSize);
 
-    writeOutput(request);
+    return fieldSize + portSize;
+}
+
+int Socks5Handshake::readAddress(const char *data, int size, ProxyTarget &target)
+{
+    // The type and the domain's length
+    if (size < 2)
+        return 0;
+
+    const int fieldSize = addressFieldSize(data);
+    if (fieldSize < 0)
+        return -1;
+
+    const int addressSize = 1 + fieldSize + portSize;
+    if (size < addressSize)
+        return 0;
+
+    readAddressField(data[0], data + 1, target);
+
+    target.port = qFromBigEndian<quint16>(data + 1 + fieldSize);
+
+    return addressSize;
+}
+
+int Socks5Handshake::writeUdpHeader(const ProxyTarget &target, char *data)
+{
+    memset(data, 0, udpHeaderPrefixSize);
+
+    return udpHeaderPrefixSize + writeAddress(target, data + udpHeaderPrefixSize);
+}
+
+int Socks5Handshake::readUdpHeader(const char *data, int size, ProxyTarget &target)
+{
+    // The fragments aren't reassembled
+    if (size < udpHeaderPrefixSize || data[2] != 0)
+        return -1;
+
+    const int addressSize =
+            readAddress(data + udpHeaderPrefixSize, size - udpHeaderPrefixSize, target);
+    if (addressSize <= 0)
+        return -1;
+
+    return udpHeaderPrefixSize + addressSize;
 }

@@ -7,9 +7,37 @@
 class Socks5Handshake : public ProxyHandshake
 {
 public:
-    using ProxyHandshake::ProxyHandshake;
+    enum Command : qint8 {
+        CommandConnect = 0x01,
+        CommandUdpAssociate = 0x03,
+    };
+
+    explicit Socks5Handshake(
+            const ProxyServer &proxy, const ProxyTarget &target, Command command = CommandConnect);
+
+    // The reply's address: of the proxy's UDP relay for the UDP association
+    const ProxyTarget &bound() const { return m_bound; }
 
     void start() override;
+
+    // ATYP, DST.ADDR (a domain prefixed by its length) and DST.PORT
+    static constexpr int addressMaxSize = 1 + 1 + socks5FieldMaxSize + 2;
+
+    // RSV, FRAG, then the address
+    static constexpr int udpHeaderMaxSize = 3 + addressMaxSize;
+
+    // The address of the request and of the UDP datagram's header, its host name of up to
+    // socks5FieldMaxSize bytes. Returns the size written
+    static int writeAddress(const ProxyTarget &target, char *data);
+
+    // Returns the address' size: 0 if incomplete, -1 if of an unknown type
+    static int readAddress(const char *data, int size, ProxyTarget &target);
+
+    // The UDP datagram's header. Returns the size written
+    static int writeUdpHeader(const ProxyTarget &target, char *data);
+
+    // Returns the header's size, -1 if invalid or of a fragment
+    static int readUdpHeader(const char *data, int size, ProxyTarget &target);
 
 protected:
     int processReply() override;
@@ -20,18 +48,21 @@ private:
     enum State : qint8 {
         StateMethod = 0,
         StateAuth,
-        StateConnect,
+        StateRequest,
     };
 
     int processMethodReply();
     int processAuthReply();
-    int processConnectReply();
+    int processRequestReply();
 
     void writeAuthRequest();
-    void writeConnectRequest();
+    void writeRequest();
 
 private:
     State m_state = StateMethod;
+    Command m_command = CommandConnect;
+
+    ProxyTarget m_bound;
 };
 
 #endif // SOCKS5HANDSHAKE_H
