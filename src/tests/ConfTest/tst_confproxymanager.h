@@ -167,3 +167,32 @@ TEST_F(ConfProxyManagerTest, deleteProxy)
     ASSERT_EQ(newProxy.proxyId, proxy.proxyId);
     ASSERT_EQ(confProxyManager.proxyNameById(newProxy.proxyId), "New");
 }
+
+TEST_F(ConfProxyManagerTest, validate)
+{
+    Proxy proxy;
+    ASSERT_EQ(proxy.validate(), Proxy::FieldName);
+
+    proxy.name = "Proxy";
+    ASSERT_EQ(proxy.validate(), Proxy::FieldHost);
+
+    proxy.host = "127.0.0.1";
+    ASSERT_EQ(proxy.validate(), Proxy::FieldPort);
+
+    proxy.port = 1080;
+    proxy.userName = QString(255, 'u');
+    proxy.password = QString(127, QChar(0x0436)); // 254 bytes in UTF-8
+    ASSERT_EQ(proxy.validate(), Proxy::FieldNone);
+
+    proxy.password += QChar(0x0436); // 256 bytes
+    ASSERT_EQ(proxy.validate(), Proxy::FieldPassword);
+
+    // HTTP sends them in Base64
+    proxy.type = ProxyTypeHttp;
+    ASSERT_EQ(proxy.validate(), Proxy::FieldNone);
+
+    proxy.type = ProxyTypeSocks5;
+    proxy.password.clear();
+    proxy.userName += 'u';
+    ASSERT_EQ(proxy.validate(), Proxy::FieldUserName);
+}

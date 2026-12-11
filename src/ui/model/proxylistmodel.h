@@ -1,0 +1,59 @@
+#ifndef PROXYLISTMODEL_H
+#define PROXYLISTMODEL_H
+
+#include <sqlite/sqlite_types.h>
+
+#include <conf/proxy.h>
+#include <util/ioc/iocservice.h>
+#include <util/model/tablesqlmodel.h>
+
+enum class ProxyListColumn : qint8 {
+    Name = 0,
+    Type,
+    Address,
+    ModTime,
+    Count,
+};
+
+// The password isn't read: ConfProxyManager::proxyPasswordById() reads it on edit
+struct ProxyRow : TableRow, public Proxy
+{
+};
+
+class ProxyListModel : public TableSqlModel, public IocService
+{
+    Q_OBJECT
+
+public:
+    explicit ProxyListModel(QObject *parent = nullptr);
+
+    SqliteDb *sqliteDb() const override;
+
+    void setUp() override;
+
+    int columnCount(const QModelIndex &parent = QModelIndex()) const override;
+
+    QVariant headerData(
+            int section, Qt::Orientation orientation, int role = Qt::DisplayRole) const override;
+    QVariant data(const QModelIndex &index, int role = Qt::DisplayRole) const override;
+
+    const ProxyRow &proxyRowAt(int row) const;
+
+    static QString columnName(const ProxyListColumn column);
+
+protected:
+    bool updateTableRow(const QVariantHash &vars, int row) const override;
+    TableRow &tableRow() const override { return m_proxyRow; }
+
+    bool updateProxyRow(const QString &sql, const QVariantHash &vars, ProxyRow &proxyRow) const;
+
+    QString sqlBase() const override;
+
+private:
+    QVariant dataDisplay(const QModelIndex &index) const;
+
+private:
+    mutable ProxyRow m_proxyRow;
+};
+
+#endif // PROXYLISTMODEL_H
