@@ -677,8 +677,14 @@ void FortManager::setupConfProxyManager()
 {
     auto confProxyManager = Fort::confProxyManager();
 
-    // The deleted Proxy's id can be reused: clear it from the driver's apps
-    connect(confProxyManager, &ConfProxyManager::proxyRemoved, this, [&] { updateDriverConf(); });
+    // The deleted Proxy's id can be reused: clear it from the driver's apps, unless the default
+    // Proxy's reset did it
+    connect(confProxyManager, &ConfProxyManager::proxyRemoved, this,
+            [&](quint8 /*proxyId*/, bool defaultReset) {
+                if (!defaultReset) {
+                    updateDriverConf();
+                }
+            });
 
     connect(confProxyManager, &ConfProxyManager::proxyLocalsMaskChanged, this,
             [&] { updateDriverConf(); });

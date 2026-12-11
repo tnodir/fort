@@ -165,6 +165,66 @@ TEST_F(ConfUtilTest, proxiesWrite)
     ASSERT_FALSE(PCFORT_CONF_FLAGS(flagsBuf.data())->proxy_enabled);
 }
 
+TEST_F(ConfUtilTest, defaultProxyWrite)
+{
+    EnvManager envManager;
+    FirewallConf conf;
+
+    App defaultApp;
+    defaultApp.appPath = "C:\\App\\default.exe";
+    defaultApp.proxyId = App::ProxyIdDefault;
+
+    App ownApp;
+    ownApp.appPath = "C:\\App\\own.exe";
+    ownApp.proxyId = 3;
+
+    const TestApps testApps({ defaultApp, ownApp });
+
+    const auto appProxyId = [&](const ConfBuffer &confBuf, const char *appPath) {
+        const char *data = confBuf.data() + DriverCommon::confIoConfOff();
+        return DriverCommon::confAppFind(data, appPath).data.proxy_id;
+    };
+
+    const auto proxyApps = [](const ConfBuffer &confBuf) {
+        return bool(PCFORT_CONF(confBuf.data() + DriverCommon::confIoConfOff())->proxy_apps);
+    };
+
+    conf.resetEdited(FirewallConf::AllEdited);
+    conf.setDefaultProxyId(2);
+
+    ConfBuffer confBuf;
+    ASSERT_TRUE(confBuf.writeConf(conf, &testApps, &envManager));
+
+    ASSERT_EQ(appProxyId(confBuf, "C:\\App\\default.exe"), 2);
+    ASSERT_EQ(appProxyId(confBuf, "C:\\App\\own.exe"), 3);
+    ASSERT_TRUE(proxyApps(confBuf));
+
+    // Without the default Proxy
+    conf.setDefaultProxyId(0);
+
+    ConfBuffer offBuf;
+    ASSERT_TRUE(offBuf.writeConf(conf, &testApps, &envManager));
+
+    ASSERT_EQ(appProxyId(offBuf, "C:\\App\\default.exe"), 0);
+    ASSERT_EQ(appProxyId(offBuf, "C:\\App\\own.exe"), 3);
+    ASSERT_TRUE(proxyApps(offBuf)); // by the own Proxy
+
+    // The default Proxy's App only
+    const TestApps defaultApps({ defaultApp });
+
+    ConfBuffer noProxyBuf;
+    ASSERT_TRUE(noProxyBuf.writeConf(conf, &defaultApps, &envManager));
+
+    ASSERT_FALSE(proxyApps(noProxyBuf));
+
+    conf.setDefaultProxyId(2);
+
+    ConfBuffer defaultBuf;
+    ASSERT_TRUE(defaultBuf.writeConf(conf, &defaultApps, &envManager));
+
+    ASSERT_TRUE(proxyApps(defaultBuf));
+}
+
 TEST_F(ConfUtilTest, stringCmp)
 {
     const auto stringCmp = [](const wchar_t *s1, int n1, const wchar_t *s2, int n2,
@@ -1451,7 +1511,7 @@ TEST_F(ConfUtilTest, flagsToSave)
 
     const QStringList groupsKeys = { "activePeriodEnabled", "activePeriodId", "allowAllNew",
         "appAllowAll", "appBlockAll", "askToConnect", "blockInetTraffic", "blockLanTraffic",
-        "blockTraffic", "filterEnabled" };
+        "blockTraffic", "defaultProxyId", "filterEnabled" };
 
     QStringList otherKeys = allKeys;
     for (const auto &key : groupsKeys) {

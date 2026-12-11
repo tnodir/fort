@@ -151,6 +151,7 @@ TEST_F(ConfProxyManagerTest, deleteProxy)
 
     ASSERT_TRUE(confProxyManager.deleteProxy(proxy.proxyId));
     ASSERT_EQ(removedSpy.count(), 1);
+    ASSERT_FALSE(removedSpy.at(0).at(1).toBool()); // not the default Proxy
 
     // The Program has no Proxy
     ASSERT_TRUE(

@@ -895,10 +895,11 @@ bool ConfAppManager::updateDriverConf(bool onlyFlags)
 
     const auto &conf = Fort::conf();
     const ConfDriverState state = Fort::confManager()->driverConfState();
+    const quint8 defaultProxyId = conf.defaultProxyId();
     const quint32 relayPorts = state.proxies.relay_ports.v;
 
-    // The relay's ports aren't in the flags
-    if (relayPorts != m_driverRelayPorts) {
+    // The default Proxy (in the Apps' data) and the Proxies' relay ports aren't in the flags
+    if (defaultProxyId != m_driverDefaultProxyId || relayPorts != m_driverRelayPorts) {
         onlyFlags = false;
     }
 
@@ -919,6 +920,7 @@ bool ConfAppManager::updateDriverConf(bool onlyFlags)
         return false;
     }
 
+    m_driverDefaultProxyId = defaultProxyId;
     m_driverRelayPorts = relayPorts;
 
     return true;
@@ -984,6 +986,7 @@ bool ConfAppManager::updateDriverDeleteApp(const QString &appPath)
 bool ConfAppManager::updateDriverUpdateApp(const App &app, bool remove)
 {
     ConfBuffer confBuf;
+    confBuf.setDefaultProxyId(Fort::conf().defaultProxyId());
 
     const bool ok = Fort::confManager()->writeConfBuffer(
             confBuf, [&] { return confBuf.writeAppEntry(app); });

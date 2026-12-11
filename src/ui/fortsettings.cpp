@@ -552,6 +552,7 @@ void FortSettings::readConfIni(FirewallConf &conf) const
     conf.setGroupBlocked(iniBool("groupBlocked", true));
     conf.setSpeedLimiterEnabled(iniBool("speedLimiterEnabled", true));
     conf.setProxyEnabled(iniBool("proxyEnabled", false));
+    conf.setDefaultProxyId(iniUInt("defaultProxyId"));
     conf.setDnsForwarderEnabled(iniBool("dnsForwarderEnabled", false));
     conf.setLogStat(iniBool("logStat", true));
     conf.setLogStatNoFilter(iniBool("logStatNoFilter", true));
@@ -603,6 +604,7 @@ void FortSettings::writeConfIni(const FirewallConf &conf, IniOptions &iniOpt)
         setIniValue("groupBlocked", conf.groupBlocked());
         setIniValue("speedLimiterEnabled", conf.speedLimiterEnabled());
         setIniValue("proxyEnabled", conf.proxyEnabled());
+        setIniValue("defaultProxyId", conf.defaultProxyId());
         setIniValue("dnsForwarderEnabled", conf.dnsForwarderEnabled());
         setIniValue("logStat", conf.logStat());
         setIniValue("logStatNoFilter", conf.logStatNoFilter());

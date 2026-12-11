@@ -24,6 +24,7 @@ inline constexpr FlagGroupKey flagGroupKeys[] = {
     { FirewallConf::FlagFilterMode, "appAllowAll" },
     { FirewallConf::FlagActivePeriod, "activePeriodEnabled" },
     { FirewallConf::FlagActivePeriod, "activePeriodId" },
+    { FirewallConf::FlagDefaultProxy, "defaultProxyId" },
 };
 
 int addressListGroupIndex(FirewallConf::AddressList list)
@@ -231,6 +232,7 @@ void FirewallConf::copyFlags(const FirewallConf &o)
     m_groupBlocked = o.groupBlocked();
     m_speedLimiterEnabled = o.speedLimiterEnabled();
     m_proxyEnabled = o.proxyEnabled();
+    m_defaultProxyId = o.defaultProxyId();
     m_dnsForwarderEnabled = o.dnsForwarderEnabled();
 
     m_logStat = o.logStat();
@@ -293,6 +295,7 @@ QVariant FirewallConf::flagsToVariant() const
     map["groupBlocked"] = groupBlocked();
     map["speedLimiterEnabled"] = speedLimiterEnabled();
     map["proxyEnabled"] = proxyEnabled();
+    map["defaultProxyId"] = defaultProxyId();
     map["dnsForwarderEnabled"] = dnsForwarderEnabled();
 
     map["logStat"] = logStat();
@@ -333,6 +336,7 @@ void FirewallConf::flagsFromVariant(const QVariant &v)
     m_groupBlocked = map["groupBlocked"].toBool();
     m_speedLimiterEnabled = map["speedLimiterEnabled"].toBool();
     m_proxyEnabled = map["proxyEnabled"].toBool();
+    m_defaultProxyId = map["defaultProxyId"].toUInt();
     m_dnsForwarderEnabled = map["dnsForwarderEnabled"].toBool();
 
     m_logApp = map["logApp"].toBool();
