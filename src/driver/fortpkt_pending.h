@@ -23,6 +23,8 @@ typedef struct fort_pending_packet
 
     UINT64 flow_id; /* the connection's id to decide it by the user or the timeout */
 
+    UINT64 endpoint_handle; /* the proxied UDP socket's: its reauthorization has none */
+
     HANDLE completion_context;
 
     PFORT_PSNAME_NODE ps_name; /* the App's referenced path for its limits */
@@ -52,6 +54,8 @@ typedef struct fort_pending_decided_flow
     /* The decision for its first reauthorization: FORT_CONN_REASON_ASK_ALLOWED (allowed once by
      * the user), FORT_CONN_REASON_ASK_BLOCKED or FORT_CONN_REASON_ASK_TIMEOUT, else 0 */
     UCHAR reason;
+
+    UINT64 endpoint_handle; /* the proxied UDP socket's: for the connection's reauthorizations */
 
     FORT_FLOW_ORIGIN origin; /* for the connection's reauthorizations till the expiration */
 
@@ -127,7 +131,7 @@ FORT_API UCHAR fort_pending_flow_take_reason(PFORT_PENDING pending, UINT64 flow_
 
 /* The reauthorized connection's kept origin: its flow has no context yet; FALSE when it has none */
 FORT_API BOOL fort_pending_flow_origin(
-        PFORT_PENDING pending, UINT64 flow_id, PFORT_FLOW_ORIGIN origin);
+        PFORT_PENDING pending, UINT64 flow_id, PFORT_FLOW_ORIGIN origin, PUINT64 endpoint_handle);
 
 FORT_API BOOL fort_pending_conn_pended(PFORT_PENDING pending, PCFORT_CONF_META_CONN conn);
 
@@ -139,7 +143,7 @@ FORT_API void fort_pending_block_unlogged(PFORT_PENDING pending);
 
 /* STATUS_ALREADY_REGISTERED: the connection's repeated packet or the App's one over its limit */
 FORT_API NTSTATUS fort_pending_add_packet(
-        PFORT_PENDING pending, PCFORT_CALLOUT_ARG ca, PCFORT_CONF_META_CONN conn, BOOL log_conn);
+        PFORT_PENDING pending, PCFORT_CALLOUT_ARG ca, PCFORT_CALLOUT_ALE_EXTRA cx, BOOL log_conn);
 
 #ifdef __cplusplus
 } // extern "C"

@@ -558,6 +558,8 @@ typedef struct fort_conf_meta_conn
 
     UCHAR ip_proto;
 
+    UCHAR proxy_id; /* the proxied or relay's connection's proxy: of its origin */
+
     UCHAR sub_rule_ids_count;
 
     UINT16 rule_id; /* the top filtered rule: of the Program's Rules, a Group's or Global one */

@@ -433,6 +433,7 @@ static void fort_pending_decided_flows_add(PFORT_PENDING_DECIDED_CTX dc, PCFORT_
         const FORT_PENDING_DECIDED_FLOW flow = {
             .flow_id = pkt->flow_id,
             .reason = walk->reason,
+            .endpoint_handle = pkt->endpoint_handle,
             .origin = pkt->origin,
             .expire_time = expire_time,
         };
@@ -723,7 +724,7 @@ FORT_API UCHAR fort_pending_flow_take_reason(PFORT_PENDING pending, UINT64 flow_
 }
 
 FORT_API BOOL fort_pending_flow_origin(
-        PFORT_PENDING pending, UINT64 flow_id, PFORT_FLOW_ORIGIN origin)
+        PFORT_PENDING pending, UINT64 flow_id, PFORT_FLOW_ORIGIN origin, PUINT64 endpoint_handle)
 {
     if (!fort_pending_has_decided_flows(pending))
         return FALSE;
@@ -739,6 +740,7 @@ FORT_API BOOL fort_pending_flow_origin(
 
         if (flow != NULL) {
             *origin = flow->origin;
+            *endpoint_handle = flow->endpoint_handle;
             kept = fort_flow_origin_kept(origin);
         }
     }
@@ -855,9 +857,11 @@ FORT_API void fort_pending_block_unlogged(PFORT_PENDING pending)
 }
 
 FORT_API NTSTATUS fort_pending_add_packet(
-        PFORT_PENDING pending, PCFORT_CALLOUT_ARG ca, PCFORT_CONF_META_CONN conn, BOOL log_conn)
+        PFORT_PENDING pending, PCFORT_CALLOUT_ARG ca, PCFORT_CALLOUT_ALE_EXTRA cx, BOOL log_conn)
 {
     NTSTATUS status;
+
+    PCFORT_CONF_META_CONN conn = &cx->conn;
 
     if (!FWPS_IS_METADATA_FIELD_PRESENT(ca->inMetaValues, FWPS_METADATA_FIELD_COMPLETION_HANDLE))
         return STATUS_NOT_SUPPORTED;
@@ -868,6 +872,8 @@ FORT_API NTSTATUS fort_pending_add_packet(
         return STATUS_INSUFFICIENT_RESOURCES;
 
     fort_pending_packet_conn_set(pkt, conn);
+
+    pkt->endpoint_handle = cx->endpoint_handle;
 
     const UCHAR ipsec_flag = fort_packet_is_ipsec_protected(ca) ? FORT_PACKET_IPSEC_PROTECTED : 0;
 

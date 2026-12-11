@@ -171,4 +171,11 @@ FORT_API void fort_callout_proxy_fill_meta(
     }
 
     fort_callout_proxy_set_origin(&cx->conn, &origin);
+
+    /* The other destinations of the socket are decided at the redirect by its flow's origin */
+    if (origin.proxied && cx->conn.ip_proto == IpProto_UDP) {
+        const UINT64 endpoint_handle = fort_redirect_endpoint_handle(ca->inMetaValues);
+
+        cx->endpoint_handle = (endpoint_handle != 0) ? endpoint_handle : cx->reauth_endpoint_handle;
+    }
 }

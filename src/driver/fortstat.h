@@ -239,6 +239,9 @@ FORT_API NTSTATUS fort_flow_associate(
 /* The flow allowed once by the user */
 FORT_API BOOL fort_flow_ask_allowed(PFORT_STAT stat, UINT64 flow_id);
 
+/* The connection's origin to keep in its flow or pending packet */
+FORT_API void fort_flow_conn_origin(PCFORT_CONF_META_CONN conn, PFORT_FLOW_ORIGIN origin);
+
 /* The associated flow's kept origin: FALSE when it has none */
 FORT_API BOOL fort_flow_origin(PFORT_STAT stat, UINT64 flow_id, PFORT_FLOW_ORIGIN origin);
 

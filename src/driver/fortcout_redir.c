@@ -7,6 +7,7 @@
 #include "common/fortconf_proxy.h"
 #include "common/fortguid.h"
 
+#include "fortbuf.h"
 #include "fortcnf.h"
 #include "fortcnf_conf.h"
 #include "fortcout.h"
@@ -22,6 +23,7 @@
 typedef struct fort_redirect_field_index
 {
     UCHAR flags;
+    UCHAR localIp;
     UCHAR remoteIp;
     UCHAR localPort;
     UCHAR remotePort;
@@ -33,6 +35,7 @@ typedef const FORT_REDIRECT_FIELD_INDEX *PCFORT_REDIRECT_FIELD_INDEX;
 
 static const FORT_REDIRECT_FIELD_INDEX g_redirFieldsV4 = {
     .flags = FWPS_FIELD_ALE_CONNECT_REDIRECT_V4_FLAGS,
+    .localIp = FWPS_FIELD_ALE_CONNECT_REDIRECT_V4_IP_LOCAL_ADDRESS,
     .remoteIp = FWPS_FIELD_ALE_CONNECT_REDIRECT_V4_IP_REMOTE_ADDRESS,
     .localPort = FWPS_FIELD_ALE_CONNECT_REDIRECT_V4_IP_LOCAL_PORT,
     .remotePort = FWPS_FIELD_ALE_CONNECT_REDIRECT_V4_IP_REMOTE_PORT,
@@ -42,6 +45,7 @@ static const FORT_REDIRECT_FIELD_INDEX g_redirFieldsV4 = {
 
 static const FORT_REDIRECT_FIELD_INDEX g_redirFieldsV6 = {
     .flags = FWPS_FIELD_ALE_CONNECT_REDIRECT_V6_FLAGS,
+    .localIp = FWPS_FIELD_ALE_CONNECT_REDIRECT_V6_IP_LOCAL_ADDRESS,
     .remoteIp = FWPS_FIELD_ALE_CONNECT_REDIRECT_V6_IP_REMOTE_ADDRESS,
     .localPort = FWPS_FIELD_ALE_CONNECT_REDIRECT_V6_IP_LOCAL_PORT,
     .remotePort = FWPS_FIELD_ALE_CONNECT_REDIRECT_V6_IP_REMOTE_PORT,
@@ -61,9 +65,20 @@ typedef struct fort_redirect_arg
 
 typedef const FORT_REDIRECT_ARG *PCFORT_REDIRECT_ARG;
 
-/* 0 - absent: the connection has no kept origin then */
-inline static UINT64 fort_redirect_endpoint_handle(
-        const FWPS_INCOMING_METADATA_VALUES0 *inMetaValues)
+typedef enum FORT_REDIRECT_AUTH {
+    FORT_REDIRECT_AUTH_ALE = 0, /* decided by ALE auth */
+    FORT_REDIRECT_AUTH_ALLOWED, /* the UDP socket's other destination: no ALE auth of it */
+    FORT_REDIRECT_AUTH_BLOCKED, /* not redirected: blocked by its ALE auth */
+} FORT_REDIRECT_AUTH;
+
+/* The program's UDP connection's destination at its redirect */
+typedef enum FORT_REDIRECT_DEST {
+    FORT_REDIRECT_DEST_FIRST = 0, /* authorized by ALE auth */
+    FORT_REDIRECT_DEST_OTHER, /* the socket is bound to another one: no ALE auth of it */
+    FORT_REDIRECT_DEST_NONE, /* no room for the socket's endpoint, or the socket isn't known */
+} FORT_REDIRECT_DEST;
+
+FORT_API UINT64 fort_redirect_endpoint_handle(const FWPS_INCOMING_METADATA_VALUES0 *inMetaValues)
 {
     return FWPS_IS_METADATA_FIELD_PRESENT(
                    inMetaValues, FWPS_METADATA_FIELD_TRANSPORT_ENDPOINT_HANDLE)
@@ -71,8 +86,7 @@ inline static UINT64 fort_redirect_endpoint_handle(
             : 0;
 }
 
-#define fort_redirect_endpoint_hash(endpoint_handle)                                               \
-    ((tommy_hash_t) tommy_inthash_u64(endpoint_handle))
+#define fort_redirect_endpoint_hash(id) ((tommy_hash_t) tommy_inthash_u64(id))
 
 static int fort_redirect_endpoint_cmp(const void *arg, const void *elem)
 {
@@ -82,48 +96,15 @@ static int fort_redirect_endpoint_cmp(const void *arg, const void *elem)
     return endpoint->endpoint_handle != endpoint_handle;
 }
 
-/* The connection's endpoint, NULL when absent or expired */
-static PFORT_REDIRECT_ENDPOINT fort_redirect_endpoint_find(
-        PFORT_REDIRECT redirect, UINT64 endpoint_handle, tommy_hash_t hash, INT64 now)
-{
-    PFORT_REDIRECT_ENDPOINT endpoint = tommy_hashdyn_search(
-            &redirect->endpoints_map, &fort_redirect_endpoint_cmp, &endpoint_handle, hash);
-
-    if (endpoint == NULL || endpoint->expire_time <= now)
-        return NULL;
-
-    return endpoint;
-}
-
-/* The connection's endpoint, NULL when absent or expired. Found, it's returned under the redirect's
- * lock: the caller releases it */
-static PFORT_REDIRECT_ENDPOINT fort_redirect_endpoint_lock_find(PFORT_REDIRECT redirect,
-        const FWPS_INCOMING_METADATA_VALUES0 *inMetaValues, PKLOCK_QUEUE_HANDLE lock_queue)
-{
-    const UINT64 endpoint_handle = fort_redirect_endpoint_handle(inMetaValues);
-    if (endpoint_handle == 0)
-        return NULL;
-
-    const tommy_hash_t hash = fort_redirect_endpoint_hash(endpoint_handle);
-    const INT64 now = (INT64) KeQueryInterruptTime();
-
-    KeAcquireInStackQueuedSpinLock(&redirect->lock, lock_queue);
-
-    PFORT_REDIRECT_ENDPOINT endpoint =
-            fort_redirect_endpoint_find(redirect, endpoint_handle, hash, now);
-    if (endpoint == NULL) {
-        KeReleaseInStackQueuedSpinLock(lock_queue);
-    }
-
-    return endpoint;
-}
-
 static void fort_redirect_endpoint_del(PFORT_REDIRECT redirect, PFORT_REDIRECT_ENDPOINT endpoint)
 {
     tommy_hashdyn_remove_existing(&redirect->endpoints_map, &endpoint->node);
-    tommy_list_remove_existing(&redirect->expire_endpoints, &endpoint->expire_node);
 
-    --redirect->endpoints_counts[endpoint->origin.proxy_relay];
+    if (!endpoint->bound) {
+        tommy_list_remove_existing(&redirect->expire_endpoints, &endpoint->expire_node);
+    }
+
+    --redirect->endpoints_counts[endpoint->relay];
 
     fort_tommy_list_insert_tail(&redirect->free_endpoints, &endpoint->node);
 }
@@ -142,23 +123,26 @@ static void fort_redirect_endpoints_purge(PFORT_REDIRECT redirect, INT64 now)
     }
 }
 
-/* Replaces the connection's endpoint: NULL when the endpoints of its kind are too many, so the
- * connection isn't known to ALE auth and is blocked */
-static PFORT_REDIRECT_ENDPOINT fort_redirect_endpoint_new(
-        PFORT_REDIRECT redirect, UINT64 endpoint_handle, BOOL relay, INT64 now)
+/* The connection's endpoint, NULL when absent. It's returned under the redirect's lock, the expired
+ * endpoints purged: the caller releases the lock */
+static PFORT_REDIRECT_ENDPOINT fort_redirect_endpoint_lock_find(
+        PFORT_REDIRECT redirect, UINT64 endpoint_handle, PKLOCK_QUEUE_HANDLE lock_queue)
 {
-    fort_redirect_endpoints_purge(redirect, now);
-
     const tommy_hash_t hash = fort_redirect_endpoint_hash(endpoint_handle);
 
-    PFORT_REDIRECT_ENDPOINT endpoint =
-            fort_redirect_endpoint_find(redirect, endpoint_handle, hash, now);
-    if (endpoint != NULL) {
-        fort_redirect_endpoint_del(redirect, endpoint);
-    }
+    KeAcquireInStackQueuedSpinLock(&redirect->lock, lock_queue);
 
-    if (redirect->endpoints_counts[relay] >= FORT_REDIRECT_ENDPOINTS_MAX)
-        return NULL;
+    fort_redirect_endpoints_purge(redirect, (INT64) KeQueryInterruptTime());
+
+    return tommy_hashdyn_search(
+            &redirect->endpoints_map, &fort_redirect_endpoint_cmp, &endpoint_handle, hash);
+}
+
+/* The socket's new endpoint, neither expiring nor bound yet */
+static PFORT_REDIRECT_ENDPOINT fort_redirect_endpoint_new(
+        PFORT_REDIRECT redirect, UINT64 endpoint_handle, BOOL relay)
+{
+    PFORT_REDIRECT_ENDPOINT endpoint;
 
     tommy_node *node = tommy_list_tail(&redirect->free_endpoints);
     if (node != NULL) {
@@ -168,8 +152,13 @@ static PFORT_REDIRECT_ENDPOINT fort_redirect_endpoint_new(
         endpoint = tommy_arrayof_insert_tail(&redirect->endpoints);
     }
 
-    tommy_hashdyn_insert(&redirect->endpoints_map, &endpoint->node, endpoint, hash);
-    tommy_list_insert_tail(&redirect->expire_endpoints, &endpoint->expire_node, endpoint);
+    RtlZeroMemory(endpoint, sizeof(FORT_REDIRECT_ENDPOINT));
+
+    endpoint->relay = (UCHAR) relay;
+    endpoint->endpoint_handle = endpoint_handle;
+
+    tommy_hashdyn_insert(&redirect->endpoints_map, &endpoint->node, endpoint,
+            fort_redirect_endpoint_hash(endpoint_handle));
 
     ++redirect->endpoints_counts[relay];
 
@@ -245,52 +234,119 @@ inline static BOOL fort_redirect_origin_equal(
             origin->remote_ip6, origin->remote_port, &origin->remote_ip, conn);
 }
 
-/* Another destination of the program's unconnected UDP socket replaces its origin.
+/* The program's UDP socket's bound endpoint keeps its first destination's origin */
+static FORT_REDIRECT_DEST fort_redirect_endpoint_dest(PFORT_REDIRECT redirect,
+        const FWPS_INCOMING_METADATA_VALUES0 *inMetaValues, PCFORT_CONF_META_CONN conn)
+{
+    const UINT64 endpoint_handle = fort_redirect_endpoint_handle(inMetaValues);
+    if (endpoint_handle == 0)
+        return FORT_REDIRECT_DEST_NONE;
+
+    FORT_REDIRECT_DEST dest = FORT_REDIRECT_DEST_FIRST;
+
+    KLOCK_QUEUE_HANDLE lock_queue;
+    PCFORT_REDIRECT_ENDPOINT endpoint =
+            fort_redirect_endpoint_lock_find(redirect, endpoint_handle, &lock_queue);
+
+    if (endpoint == NULL) {
+        if (redirect->endpoints_counts[/*relay=*/0] >= FORT_REDIRECT_ENDPOINTS_MAX) {
+            dest = FORT_REDIRECT_DEST_NONE;
+        }
+    } else if (endpoint->bound && !fort_redirect_origin_equal(&endpoint->origin, conn)) {
+        dest = FORT_REDIRECT_DEST_OTHER;
+    }
+
+    KeReleaseInStackQueuedSpinLock(&lock_queue);
+
+    return dest;
+}
+
+/* Replaces the socket's expiring endpoint: NULL when it's bound to the socket, or when the
+ * endpoints of its kind are too many */
+static PFORT_REDIRECT_ENDPOINT fort_redirect_endpoint_expiring(PFORT_REDIRECT redirect,
+        PFORT_REDIRECT_ENDPOINT endpoint, UINT64 endpoint_handle, BOOL relay)
+{
+    if (endpoint != NULL) {
+        if (endpoint->bound)
+            return NULL;
+
+        fort_redirect_endpoint_del(redirect, endpoint);
+    }
+
+    if (redirect->endpoints_counts[relay] >= FORT_REDIRECT_ENDPOINTS_MAX)
+        return NULL;
+
+    endpoint = fort_redirect_endpoint_new(redirect, endpoint_handle, relay);
+
+    endpoint->expire_time =
+            (INT64) KeQueryInterruptTime() + (INT64) FORT_REDIRECT_ENDPOINT_SECONDS * 10000000;
+    tommy_list_insert_tail(&redirect->expire_endpoints, &endpoint->expire_node, endpoint);
+
+    return endpoint;
+}
+
+/* The socket's endpoint till ALE auth binds it to the socket.
  * relay_port: the program's connection's redirect target, 0 for the relay's own connection.
- * Returns FALSE when not added: the connection isn't known to ALE auth then */
-static BOOL fort_redirect_endpoint_add(PCFORT_REDIRECT_ARG ra, PCFORT_CONF_META_CONN conn,
+ * Not added, the connection isn't known to ALE auth and is blocked */
+static void fort_redirect_endpoint_add(PCFORT_REDIRECT_ARG ra, PCFORT_CONF_META_CONN conn,
         PCFORT_PROXY_REDIRECT_CONTEXT ctx, UINT16 relay_port)
 {
     const UINT64 endpoint_handle = fort_redirect_endpoint_handle(ra->inMetaValues);
     if (endpoint_handle == 0)
-        return FALSE;
+        return;
 
     PFORT_REDIRECT redirect = &fort_device()->redirect;
 
-    KLOCK_QUEUE_HANDLE lock_queue;
-    KeAcquireInStackQueuedSpinLock(&redirect->lock, &lock_queue);
-
-    const INT64 now = (INT64) KeQueryInterruptTime();
-
     const BOOL relay = (relay_port == 0);
 
+    KLOCK_QUEUE_HANDLE lock_queue;
     PFORT_REDIRECT_ENDPOINT endpoint =
-            fort_redirect_endpoint_new(redirect, endpoint_handle, relay, now);
-    if (endpoint != NULL) {
-        endpoint->endpoint_handle = endpoint_handle;
-        endpoint->expire_time = now + (INT64) FORT_REDIRECT_ENDPOINT_SECONDS * 10000000;
+            fort_redirect_endpoint_lock_find(redirect, endpoint_handle, &lock_queue);
 
+    endpoint = fort_redirect_endpoint_expiring(redirect, endpoint, endpoint_handle, relay);
+    if (endpoint != NULL) {
         fort_redirect_endpoint_remote(endpoint, conn, relay_port);
         fort_redirect_context_origin(ctx, relay, &endpoint->origin);
     }
 
     KeReleaseInStackQueuedSpinLock(&lock_queue);
-
-    return (endpoint != NULL);
 }
 
-/* The program's UDP connection's origin, unless replaced by another destination meanwhile */
-static void fort_redirect_endpoint_remove(PCFORT_REDIRECT_ARG ra, PCFORT_CONF_META_CONN conn)
+FORT_API void fort_redirect_endpoint_bind(
+        PFORT_REDIRECT redirect, UINT64 endpoint_handle, PCFORT_CONF_META_CONN conn)
 {
-    PFORT_REDIRECT redirect = &fort_device()->redirect;
+    FORT_FLOW_ORIGIN origin;
+    fort_flow_conn_origin(conn, &origin);
 
     KLOCK_QUEUE_HANDLE lock_queue;
     PFORT_REDIRECT_ENDPOINT endpoint =
-            fort_redirect_endpoint_lock_find(redirect, ra->inMetaValues, &lock_queue);
-    if (endpoint == NULL)
+            fort_redirect_endpoint_lock_find(redirect, endpoint_handle, &lock_queue);
+
+    if (endpoint == NULL) {
+        /* Expired by a long Ask: of no remote, its flow's reauthorization has the origin */
+        endpoint = fort_redirect_endpoint_new(redirect, endpoint_handle, /*relay=*/FALSE);
+    } else if (!endpoint->bound) {
+        tommy_list_remove_existing(&redirect->expire_endpoints, &endpoint->expire_node);
+    }
+
+    endpoint->bound = TRUE;
+    endpoint->origin = origin;
+
+    KeReleaseInStackQueuedSpinLock(&lock_queue);
+}
+
+/* The closed socket's endpoint, bound or expiring: its handle may be reused by another socket */
+static void fort_redirect_endpoint_close(PFORT_REDIRECT redirect, UINT64 endpoint_handle)
+{
+    /* Most sockets are closed while no endpoints */
+    if ((redirect->endpoints_counts[0] | redirect->endpoints_counts[1]) == 0)
         return;
 
-    if (fort_redirect_origin_equal(&endpoint->origin, conn)) {
+    KLOCK_QUEUE_HANDLE lock_queue;
+    PFORT_REDIRECT_ENDPOINT endpoint =
+            fort_redirect_endpoint_lock_find(redirect, endpoint_handle, &lock_queue);
+
+    if (endpoint != NULL) {
         fort_redirect_endpoint_del(redirect, endpoint);
     }
 
@@ -302,13 +358,15 @@ FORT_API BOOL fort_redirect_endpoint_origin(PFORT_REDIRECT redirect,
         const FWPS_INCOMING_METADATA_VALUES0 *inMetaValues, PCFORT_CONF_META_CONN conn,
         PFORT_FLOW_ORIGIN origin)
 {
-    KLOCK_QUEUE_HANDLE lock_queue;
-    PCFORT_REDIRECT_ENDPOINT endpoint =
-            fort_redirect_endpoint_lock_find(redirect, inMetaValues, &lock_queue);
-    if (endpoint == NULL)
+    const UINT64 endpoint_handle = fort_redirect_endpoint_handle(inMetaValues);
+    if (endpoint_handle == 0)
         return FALSE;
 
-    const BOOL found = fort_redirect_endpoint_equal(endpoint, conn);
+    KLOCK_QUEUE_HANDLE lock_queue;
+    PCFORT_REDIRECT_ENDPOINT endpoint =
+            fort_redirect_endpoint_lock_find(redirect, endpoint_handle, &lock_queue);
+
+    const BOOL found = (endpoint != NULL && fort_redirect_endpoint_equal(endpoint, conn));
     if (found) {
         *origin = endpoint->origin;
     }
@@ -364,19 +422,18 @@ static void fort_callout_redir_fill_conn(PCFORT_REDIRECT_ARG ra, PFORT_CONF_META
     conn->local_port = values[fi->localPort].value.uint16;
     conn->remote_port = values[fi->remotePort].value.uint16;
 
-    const FWP_VALUE0 remoteIp = values[fi->remoteIp].value;
+    const FORT_CALLOUT_ARG ca = {
+        .inFixedValues = ra->inFixedValues,
+        .inMetaValues = ra->inMetaValues,
+        .isIPv6 = (UCHAR) conn->isIPv6,
+    };
 
-    if (conn->isIPv6) {
-        RtlCopyMemory(conn->remote_ip.v6.data, remoteIp.byteArray16, sizeof(ip6_addr_t));
-    } else {
-        conn->remote_ip.v4 = remoteIp.uint32;
-    }
+    fort_callout_fill_meta_ip(&ca, fi->localIp, &conn->local_ip);
+    fort_callout_fill_meta_ip(&ca, fi->remoteIp, &conn->remote_ip);
 
     const UINT32 classify_flags = values[fi->flags].value.uint32;
 
     conn->is_loopback = (UINT16) fort_callout_redir_is_loopback(conn, classify_flags);
-
-    const FORT_CALLOUT_ARG ca = { .inMetaValues = ra->inMetaValues };
 
     fort_callout_ale_fill_meta_conn_proc(&ca, conn);
 }
@@ -401,13 +458,7 @@ static UCHAR fort_callout_redir_app_proxy_id(
     if (appId == NULL)
         return 0;
 
-    FWPS_INCOMING_METADATA_VALUES0 meta = *ra->inMetaValues;
-    meta.currentMetadataValues |= FWPS_METADATA_FIELD_PROCESS_PATH;
-    meta.processPath = (FWP_BYTE_BLOB *) appId;
-
-    const FORT_CALLOUT_ARG ca = { .inMetaValues = &meta };
-
-    const FORT_APP_DATA app_data = fort_callout_ale_conf_app_data(&ca, conn, conf_ref);
+    const FORT_APP_DATA app_data = fort_callout_ale_conf_path_app_data(conn, appId, conf_ref);
 
     return app_data.proxy_id;
 }
@@ -437,72 +488,123 @@ static NTSTATUS fort_callout_redir_request(PCFORT_REDIRECT_ARG ra, UINT64 classi
 {
     FWPS_CONNECT_REQUEST0 *req = NULL;
 
-    const NTSTATUS status = FwpsAcquireWritableLayerDataPointer0(
+    NTSTATUS status = FwpsAcquireWritableLayerDataPointer0(
             classifyHandle, ra->filter->filterId, 0, (PVOID *) &req, ra->classifyOut);
     if (!NT_SUCCESS(status))
         return status;
 
     PFORT_PROXY_REDIRECT_CONTEXT req_ctx =
             fort_mem_alloc(sizeof(FORT_PROXY_REDIRECT_CONTEXT), FORT_REDIRECT_POOL_TAG);
-    if (req_ctx == NULL) {
-        FwpsApplyModifiedLayerData0(classifyHandle, req, 0);
-        return STATUS_INSUFFICIENT_RESOURCES;
+
+    if (req_ctx != NULL) {
+        RtlCopyMemory(req_ctx, ctx, sizeof(FORT_PROXY_REDIRECT_CONTEXT));
+
+        fort_callout_redir_set_relay_address(&req->remoteAddressAndPort, ctx->is_ipv6, relay_port);
+
+        req->localRedirectTargetPID = fort_device()->client_process_id;
+        req->localRedirectHandle = fort_device()->redirect.handle;
+        req->localRedirectContext = req_ctx;
+        req->localRedirectContextSize = sizeof(FORT_PROXY_REDIRECT_CONTEXT);
+    } else {
+        status = STATUS_INSUFFICIENT_RESOURCES;
     }
-
-    RtlCopyMemory(req_ctx, ctx, sizeof(FORT_PROXY_REDIRECT_CONTEXT));
-
-    fort_callout_redir_set_relay_address(&req->remoteAddressAndPort, ctx->is_ipv6, relay_port);
-
-    req->localRedirectTargetPID = fort_device()->client_process_id;
-    req->localRedirectHandle = fort_device()->redirect.handle;
-    req->localRedirectContext = req_ctx;
-    req->localRedirectContextSize = sizeof(FORT_PROXY_REDIRECT_CONTEXT);
 
     FwpsApplyModifiedLayerData0(classifyHandle, req, 0);
 
-    FWPS_CLASSIFY_OUT0 *classifyOut = ra->classifyOut;
-    classifyOut->actionType = FWP_ACTION_PERMIT;
-    classifyOut->rights &= ~FWPS_RIGHT_ACTION_WRITE;
+    return status;
+}
 
-    return STATUS_SUCCESS;
+static NTSTATUS fort_callout_redir_apply(
+        PCFORT_REDIRECT_ARG ra, PCFORT_PROXY_REDIRECT_CONTEXT ctx, UINT16 relay_port)
+{
+    UINT64 classifyHandle = 0;
+    NTSTATUS status = FwpsAcquireClassifyHandle0((void *) ra->classifyContext, 0, &classifyHandle);
+    if (!NT_SUCCESS(status))
+        return status;
+
+    status = fort_callout_redir_request(ra, classifyHandle, ctx, relay_port);
+
+    FwpsReleaseClassifyHandle0(classifyHandle);
+
+    if (NT_SUCCESS(status)) {
+        FWPS_CLASSIFY_OUT0 *classifyOut = ra->classifyOut;
+        classifyOut->actionType = FWP_ACTION_PERMIT;
+        classifyOut->rights &= ~FWPS_RIGHT_ACTION_WRITE;
+    }
+
+    return status;
 }
 
 /* Redirect the connection to the master's proxy relay: a failed one is blocked by ALE auth */
-static BOOL fort_callout_redir_connect(
-        PCFORT_REDIRECT_ARG ra, PCFORT_CONF_META_CONN conn, UCHAR proxy_id, UINT16 relay_port)
+static BOOL fort_callout_redir_connect(PCFORT_REDIRECT_ARG ra, PCFORT_CONF_META_CONN conn,
+        FORT_REDIRECT_AUTH auth, UINT16 relay_port)
 {
     FORT_PROXY_REDIRECT_CONTEXT ctx;
     RtlZeroMemory(&ctx, sizeof(ctx)); /* its padding is copied to the relay */
 
     ctx.is_ipv6 = (UCHAR) conn->isIPv6;
-    ctx.proxy_id = proxy_id;
+    ctx.proxy_id = conn->proxy_id;
     ctx.remote_port = conn->remote_port;
     ctx.process_id = conn->process_id;
     ctx.remote_ip = conn->remote_ip;
 
-    /* ALE auth doesn't see the UDP connection's redirect state: its origin is known before */
-    const BOOL is_udp = (conn->ip_proto == IpProto_UDP);
-    if (is_udp && !fort_redirect_endpoint_add(ra, conn, &ctx, relay_port))
+    const NTSTATUS status = fort_callout_redir_apply(ra, &ctx, relay_port);
+    if (!NT_SUCCESS(status)) {
+        LOG("Redirect: Error: %x\n", status);
         return FALSE;
-
-    UINT64 classifyHandle = 0;
-    NTSTATUS status = FwpsAcquireClassifyHandle0((void *) ra->classifyContext, 0, &classifyHandle);
-
-    if (NT_SUCCESS(status)) {
-        status = fort_callout_redir_request(ra, classifyHandle, &ctx, relay_port);
-
-        FwpsReleaseClassifyHandle0(classifyHandle);
     }
 
-    if (NT_SUCCESS(status))
-        return TRUE;
-
-    if (is_udp) {
-        fort_redirect_endpoint_remove(ra, conn);
+    /* ALE auth doesn't see the UDP connection's redirect state: its origin is known before */
+    if (auth == FORT_REDIRECT_AUTH_ALE && conn->ip_proto == IpProto_UDP) {
+        fort_redirect_endpoint_add(ra, conn, &ctx, relay_port);
     }
 
-    LOG("Redirect: Error: %x\n", status);
-    return FALSE;
+    return TRUE;
+}
+
+/* The UDP socket's other destination is decided by its original remote here */
+static FORT_REDIRECT_AUTH fort_callout_redir_auth(PCFORT_CALLOUT_ARG ca, PFORT_CONF_META_CONN conn,
+        PFORT_CONF_REF conf_ref, PCFORT_CONF_CONN_FILTER filter)
+{
+    if (conn->ip_proto != IpProto_UDP)
+        return FORT_REDIRECT_AUTH_ALE;
+
+    const FORT_REDIRECT_DEST dest =
+            fort_redirect_endpoint_dest(&fort_device()->redirect, ca->inMetaValues, conn);
+    if (dest == FORT_REDIRECT_DEST_NONE)
+        return FORT_REDIRECT_AUTH_BLOCKED;
+
+    const BOOL other = (dest == FORT_REDIRECT_DEST_OTHER);
+
+    conn->proxied = TRUE;
+
+    fort_callout_ale_conn_decide(ca, conn, conf_ref, filter);
+
+    if (!conn->act.blocked) {
+        return other ? FORT_REDIRECT_AUTH_ALLOWED : FORT_REDIRECT_AUTH_ALE;
+    }
+
+    if (other)
+        return FORT_REDIRECT_AUTH_BLOCKED;
+
+    /* The first destination is asked or ignored by ALE auth */
+    const BOOL asked = conn->ask_to_connect || conn->ignore;
+
+    return asked ? FORT_REDIRECT_AUTH_ALE : FORT_REDIRECT_AUTH_BLOCKED;
+}
+
+/* The allowed other destination has no ALE auth to log it */
+static void fort_callout_redir_log_conn(PCFORT_CALLOUT_ARG ca, PFORT_CONF_META_CONN conn,
+        PFORT_CONF_REF conf_ref, const FORT_CONF_FLAGS conf_flags)
+{
+    if (!fort_callout_ale_log_conn_check(ca, conn, conf_ref, conf_flags))
+        return;
+
+    FORT_IRP_INFO irp_info = { 0 };
+
+    fort_buffer_conn_write(&fort_device()->buffer, conn, &irp_info, FORT_BUFFER_CONN_WRITE_CONN);
+
+    fort_buffer_irp_complete(&irp_info, STATUS_SUCCESS);
 }
 
 static void fort_callout_redir_check_conf(PCFORT_REDIRECT_ARG ra, PFORT_CONF_META_CONN conn,
@@ -516,7 +618,21 @@ static void fort_callout_redir_check_conf(PCFORT_REDIRECT_ARG ra, PFORT_CONF_MET
     if (relay_port == 0)
         return;
 
-    fort_callout_redir_connect(ra, conn, proxy_id, relay_port);
+    conn->proxy_id = proxy_id; /* of the connection redirected as proxied */
+
+    /* The App's data is found by fort_callout_redir_app_proxy_id() already: no process path */
+    const FORT_CALLOUT_ARG ca = { .inMetaValues = ra->inMetaValues };
+
+    const FORT_REDIRECT_AUTH auth = fort_callout_redir_auth(&ca, conn, conf_ref, &filter);
+    if (auth == FORT_REDIRECT_AUTH_BLOCKED)
+        return; /* blocked by its ALE auth */
+
+    if (!fort_callout_redir_connect(ra, conn, auth, relay_port))
+        return;
+
+    if (auth == FORT_REDIRECT_AUTH_ALLOWED) {
+        fort_callout_redir_log_conn(&ca, conn, conf_ref, conf_flags);
+    }
 }
 
 static void fort_callout_redir_by_conf(PCFORT_REDIRECT_ARG ra, PFORT_CONF_META_CONN conn)
@@ -605,6 +721,31 @@ static void NTAPI fort_callout_redir_classify(const FWPS_INCOMING_VALUES0 *inFix
     fort_callout_ale_conn_free(&conn);
 }
 
+// @CodeScene(disable:"Excess Number of Function Arguments")
+static void NTAPI fort_callout_redir_closure_classify(const FWPS_INCOMING_VALUES0 *inFixedValues,
+        const FWPS_INCOMING_METADATA_VALUES0 *inMetaValues, void *layerData,
+        const void *classifyContext, const FWPS_FILTER1 *filter, UINT64 flowContext,
+        FWPS_CLASSIFY_OUT0 *classifyOut)
+{
+    FORT_CHECK_STACK(FORT_CALLOUT_REDIR_CLOSURE_CLASSIFY);
+
+    UNUSED(inFixedValues);
+    UNUSED(layerData);
+    UNUSED(classifyContext);
+    UNUSED(filter);
+    UNUSED(flowContext);
+
+    if ((classifyOut->rights & FWPS_RIGHT_ACTION_WRITE) != 0) {
+        fort_callout_classify_continue(classifyOut);
+    }
+
+    const UINT64 endpoint_handle = fort_redirect_endpoint_handle(inMetaValues);
+    if (endpoint_handle == 0)
+        return;
+
+    fort_redirect_endpoint_close(&fort_device()->redirect, endpoint_handle);
+}
+
 static NTSTATUS NTAPI fort_callout_redir_notify(
         FWPS_CALLOUT_NOTIFY_TYPE notifyType, const GUID *filterKey, FWPS_FILTER1 *filter)
 {
@@ -615,17 +756,29 @@ static NTSTATUS NTAPI fort_callout_redir_notify(
     return STATUS_SUCCESS;
 }
 
-static const GUID *const g_redirCalloutKeys[FORT_REDIRECT_CALLOUT_IDS_COUNT] = {
-    [FORT_REDIRECT_CONNECT4_ID] = &FORT_GUID_CALLOUT_CONNECT_REDIRECT_V4,
-    [FORT_REDIRECT_CONNECT6_ID] = &FORT_GUID_CALLOUT_CONNECT_REDIRECT_V6,
+typedef struct fort_redirect_callout
+{
+    const GUID *key;
+    FWPS_CALLOUT_CLASSIFY_FN1 classifyFn;
+} FORT_REDIRECT_CALLOUT;
+
+static const FORT_REDIRECT_CALLOUT g_redirCallouts[FORT_REDIRECT_CALLOUT_IDS_COUNT] = {
+    [FORT_REDIRECT_CONNECT4_ID] = { &FORT_GUID_CALLOUT_CONNECT_REDIRECT_V4,
+            &fort_callout_redir_classify },
+    [FORT_REDIRECT_CONNECT6_ID] = { &FORT_GUID_CALLOUT_CONNECT_REDIRECT_V6,
+            &fort_callout_redir_classify },
+    [FORT_REDIRECT_CLOSURE4_ID] = { &FORT_GUID_CALLOUT_ENDPOINT_CLOSURE_V4,
+            &fort_callout_redir_closure_classify },
+    [FORT_REDIRECT_CLOSURE6_ID] = { &FORT_GUID_CALLOUT_ENDPOINT_CLOSURE_V6,
+            &fort_callout_redir_closure_classify },
 };
 
 static NTSTATUS fort_callout_redir_register(PFORT_REDIRECT redirect, PDEVICE_OBJECT device)
 {
     for (int i = 0; i < FORT_REDIRECT_CALLOUT_IDS_COUNT; ++i) {
         const FWPS_CALLOUT1 callout = {
-            .calloutKey = *g_redirCalloutKeys[i],
-            .classifyFn = &fort_callout_redir_classify,
+            .calloutKey = *g_redirCallouts[i].key,
+            .classifyFn = g_redirCallouts[i].classifyFn,
             .notifyFn = &fort_callout_redir_notify,
         };
 

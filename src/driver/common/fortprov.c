@@ -177,7 +177,7 @@ static const FORT_PROV_GROUP_ARGS g_provDiscardCallouts = {
     },
 };
 
-/* The redirect layers exist since Windows 8: the group is empty for Windows 7 */
+/* The redirect and closure layers exist since Windows 8: the group is empty for Windows 7 */
 static const FORT_PROV_GROUP_ARGS g_provRedirectCallouts = {
     .add_func = &fort_prov_add_callout,
 #if !defined(FORT_WIN7_COMPAT)
@@ -188,6 +188,12 @@ static const FORT_PROV_GROUP_ARGS g_provRedirectCallouts = {
         /* rcallout6 */
         { &FORT_GUID_CALLOUT_CONNECT_REDIRECT_V6, &FWPM_LAYER_ALE_CONNECT_REDIRECT_V6,
                 L"FortCalloutConnectRedirect6", L"Fort Firewall Callout Connect Redirect V6" },
+        /* ccallout4 */
+        { &FORT_GUID_CALLOUT_ENDPOINT_CLOSURE_V4, &FWPM_LAYER_ALE_ENDPOINT_CLOSURE_V4,
+                L"FortCalloutEndpointClosure4", L"Fort Firewall Callout Endpoint Closure V4" },
+        /* ccallout6 */
+        { &FORT_GUID_CALLOUT_ENDPOINT_CLOSURE_V6, &FWPM_LAYER_ALE_ENDPOINT_CLOSURE_V6,
+                L"FortCalloutEndpointClosure6", L"Fort Firewall Callout Endpoint Closure V6" },
     },
 #endif
 };
@@ -327,6 +333,26 @@ static const FORT_PROV_GROUP_ARGS g_provRedirectFilters = {
         { &FORT_GUID_FILTER_CONNECT_REDIRECT_V6, &FWPM_LAYER_ALE_CONNECT_REDIRECT_V6,
                 L"FortFilterConnectRedirect6", L"Fort Firewall Filter Connect Redirect V6",
                 &FORT_GUID_CALLOUT_CONNECT_REDIRECT_V6 },
+    },
+#endif
+};
+
+/* The redirected sockets' endpoints are removed at their closure: the filters are added with the
+ * proxy's first enabling and stay till the driver's unload */
+static const FORT_PROV_GROUP_ARGS g_provClosureFilters = {
+    .actionType = FWP_ACTION_CALLOUT_INSPECTION,
+    .add_func = &fort_prov_add_filter,
+    .subLayerKey = &FORT_GUID_SUBLAYER,
+#if !defined(FORT_WIN7_COMPAT)
+    .objects = {
+        /* cfilter4 */
+        { &FORT_GUID_FILTER_ENDPOINT_CLOSURE_V4, &FWPM_LAYER_ALE_ENDPOINT_CLOSURE_V4,
+                L"FortFilterEndpointClosure4", L"Fort Firewall Filter Endpoint Closure V4",
+                &FORT_GUID_CALLOUT_ENDPOINT_CLOSURE_V4 },
+        /* cfilter6 */
+        { &FORT_GUID_FILTER_ENDPOINT_CLOSURE_V6, &FWPM_LAYER_ALE_ENDPOINT_CLOSURE_V6,
+                L"FortFilterEndpointClosure6", L"Fort Firewall Filter Endpoint Closure V6",
+                &FORT_GUID_CALLOUT_ENDPOINT_CLOSURE_V6 },
     },
 #endif
 };
@@ -471,6 +497,8 @@ static void fort_prov_unregister_callouts(HANDLE engine)
 
     FwpmCalloutDeleteByKey0(engine, (GUID *) &FORT_GUID_CALLOUT_CONNECT_REDIRECT_V4);
     FwpmCalloutDeleteByKey0(engine, (GUID *) &FORT_GUID_CALLOUT_CONNECT_REDIRECT_V6);
+    FwpmCalloutDeleteByKey0(engine, (GUID *) &FORT_GUID_CALLOUT_ENDPOINT_CLOSURE_V4);
+    FwpmCalloutDeleteByKey0(engine, (GUID *) &FORT_GUID_CALLOUT_ENDPOINT_CLOSURE_V6);
 
     // TODO: COMPAT: Remove after v4.1.0 (via v4.0.0)
     FwpmCalloutDeleteByKey0(engine, (GUID *) &FORT_GUID_CALLOUT_STREAM_V4);
@@ -514,10 +542,17 @@ FORT_API void fort_prov_redirect_unregister(HANDLE engine)
     FwpmFilterDeleteByKey0(engine, (GUID *) &FORT_GUID_FILTER_CONNECT_REDIRECT_V6);
 }
 
+FORT_API void fort_prov_closure_unregister(HANDLE engine)
+{
+    FwpmFilterDeleteByKey0(engine, (GUID *) &FORT_GUID_FILTER_ENDPOINT_CLOSURE_V4);
+    FwpmFilterDeleteByKey0(engine, (GUID *) &FORT_GUID_FILTER_ENDPOINT_CLOSURE_V6);
+}
+
 FORT_API void fort_prov_unregister(HANDLE engine)
 {
     fort_prov_flow_unregister(engine);
     fort_prov_redirect_unregister(engine);
+    fort_prov_closure_unregister(engine);
     fort_prov_unregister_provider(engine);
 }
 
@@ -687,6 +722,11 @@ FORT_API DWORD fort_prov_flow_register(HANDLE engine)
 FORT_API DWORD fort_prov_redirect_register(HANDLE engine)
 {
     return fort_prov_add_group(engine, &g_provRedirectFilters);
+}
+
+FORT_API DWORD fort_prov_closure_register(HANDLE engine)
+{
+    return fort_prov_add_group(engine, &g_provClosureFilters);
 }
 
 FORT_API void fort_prov_reauth(HANDLE engine)

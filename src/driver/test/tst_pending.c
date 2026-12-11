@@ -75,7 +75,7 @@ static void test_pending_alloc_watch(void (*func)(void))
 }
 
 /* The pended connection's packet */
-static void test_pending_add_conn(PFORT_PENDING pending, PCFORT_CONF_META_CONN conn)
+static PFORT_PENDING_PACKET test_pending_add_conn(PFORT_PENDING pending, PCFORT_CONF_META_CONN conn)
 {
     PFORT_PENDING_PACKET pkt = fort_mem_alloc(sizeof(FORT_PENDING_PACKET), FORT_PACKET_POOL_TAG);
     assert(pkt != NULL);
@@ -87,6 +87,8 @@ static void test_pending_add_conn(PFORT_PENDING pending, PCFORT_CONF_META_CONN c
     pkt->next = pending->packets_head;
     pending->packets_head = pkt;
     pending->packet_count++;
+
+    return pkt;
 }
 
 static void test_pending_add(PFORT_PENDING pending, UINT64 flow_id, UINT32 sender_proc_id)
@@ -110,7 +112,9 @@ static void test_pending_add_proxied(PFORT_PENDING pending, UINT64 flow_id, UINT
     };
     conn.remote_ip.v4 = remote_ip;
 
-    test_pending_add_conn(pending, &conn);
+    PFORT_PENDING_PACKET pkt = test_pending_add_conn(pending, &conn);
+
+    pkt->endpoint_handle = remote_ip;
 }
 
 static void test_pending_decided_flow_check(
@@ -127,7 +131,8 @@ static void test_pending_decided_flow_check(
 static UINT32 test_pending_sender_proc_id(PFORT_PENDING pending, UINT64 flow_id)
 {
     FORT_FLOW_ORIGIN origin = { 0 };
-    fort_pending_flow_origin(pending, flow_id, &origin);
+    UINT64 endpoint_handle = 0;
+    fort_pending_flow_origin(pending, flow_id, &origin, &endpoint_handle);
 
     return origin.sender_process_id;
 }
@@ -239,15 +244,17 @@ static void test_pending_proxied_origin_check(
         PFORT_PENDING pending, UINT64 flow_id, UINT32 remote_ip)
 {
     FORT_FLOW_ORIGIN origin = { 0 };
-    assert(fort_pending_flow_origin(pending, flow_id, &origin));
+    UINT64 endpoint_handle = 0;
+    assert(fort_pending_flow_origin(pending, flow_id, &origin, &endpoint_handle));
 
     assert(origin.proxied);
     assert(!origin.remote_ip6);
     assert(origin.remote_port == 443);
     assert(origin.remote_ip.v4 == remote_ip);
+    assert(endpoint_handle == remote_ip);
 }
 
-/* The proxied connections keep their original remote for their reauthorizations */
+/* The proxied connections keep their original remote and socket for their reauthorizations */
 static void test_pending_proxied(void)
 {
     PFORT_PENDING pending = test_pending_open();

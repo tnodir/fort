@@ -4,6 +4,7 @@
 
 #include <assert.h>
 
+#include "common/fortconf_proxy.h"
 #include "common/fortdef.h"
 #include "common/fortlog.h"
 
@@ -414,6 +415,23 @@ inline static UINT16 fort_flow_conn_flags(PCFORT_CONF_META_CONN conn)
             | (conn->inbound ? FORT_FLOW_INBOUND : 0)
             | (conn->reason == FORT_CONN_REASON_ASK_ALLOWED ? FORT_FLOW_ASK_ALLOWED : 0)
             | (conn->sent_by_proc ? FORT_FLOW_SENT_BY_PROC : 0) | fort_flow_conn_proxy_flags(conn);
+}
+
+/* The proxied or relay's connection's remote is the original one */
+FORT_API void fort_flow_conn_origin(PCFORT_CONF_META_CONN conn, PFORT_FLOW_ORIGIN origin)
+{
+    *origin = (FORT_FLOW_ORIGIN) {
+        .sender_process_id = (conn->sent_by_proc || conn->proxy_relay) ? conn->process_id : 0,
+    };
+
+    if (!fort_conf_conn_proxy_origin(conn))
+        return;
+
+    origin->proxied = (UCHAR) conn->proxied;
+    origin->proxy_relay = (UCHAR) conn->proxy_relay;
+    origin->remote_ip6 = (UCHAR) conn->isIPv6;
+    origin->remote_port = conn->remote_port;
+    origin->remote_ip = conn->remote_ip;
 }
 
 inline static void fort_flow_origin_set(PFORT_FLOW flow, PCFORT_CONF_META_CONN conn)
