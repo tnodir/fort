@@ -62,11 +62,6 @@ TEST_F(ConnListFilterTest, app)
 
     // The program is matched by the search's SQL
     ASSERT_TRUE(filter.isMatched(Conn()));
-
-    filter.clear();
-
-    ASSERT_TRUE(filter.isEmpty());
-    ASSERT_TRUE(filter == ConnListFilter());
 }
 
 TEST_F(ConnListFilterTest, reset)
@@ -84,8 +79,4 @@ TEST_F(ConnListFilterTest, reset)
     filter.setFilterValue(ConnListFilter::FilterTerminated, Qt::PartiallyChecked);
     ASSERT_TRUE(filter.isEmpty());
     ASSERT_TRUE(filter.isMatched(conn));
-
-    filter.setFilterValue(ConnListFilter::FilterAlerted, Qt::Checked);
-    filter.clear();
-    ASSERT_TRUE(filter == ConnListFilter());
 }

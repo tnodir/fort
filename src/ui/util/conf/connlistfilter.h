@@ -30,8 +30,6 @@ public:
     const ConnApp &app() const { return m_app; }
     void setApp(const ConnApp &v) { m_app = v; }
 
-    void clear();
-
     bool isMatched(const Conn &conn) const;
 
     bool operator==(const ConnListFilter &o) const = default;
