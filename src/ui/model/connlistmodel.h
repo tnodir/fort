@@ -45,6 +45,7 @@ public:
     static QString reasonText(FortConnReason reason);
     static QString reasonIconPath(FortConnReason reason);
     static QString reasonDetailsText(const Conn &conn);
+    static QString reasonCauseText(const Conn &conn);
     static QString terminatedText();
     static QString inheritedText(const Conn &conn);
     static QString injectedText();
