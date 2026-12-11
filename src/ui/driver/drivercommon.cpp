@@ -664,7 +664,8 @@ bool confConnRedirected(
     if (!fort_conf_conn_proxy_redirectable(conn, filter.conf_flags))
         return false;
 
-    return fort_conf_conn_proxy_relay_port(&filter, conn, appData.proxy_id) != 0;
+    return fort_conf_conn_proxy_relayed(&filter, conn)
+            && fort_conf_conn_proxy_relay_port(&filter, conn, appData.proxy_id) != 0;
 }
 
 ConnFilterResult confConnFilter(

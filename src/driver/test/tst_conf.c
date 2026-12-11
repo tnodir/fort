@@ -45,40 +45,14 @@ static void test_conf_groups(void)
 #undef TEST_BLOCKED
 }
 
-static void test_conf_proxy_locals(void)
+static void test_conf_proxy_id_mask(void)
 {
-    const FORT_CONF_PROXIES proxies = {
-        .locals_mask = TEST_ID_BIT(1) | TEST_ID_BIT(32),
-    };
-
-#define TEST_LOCALS(id) fort_conf_proxy_locals(&proxies, (id))
-
-    assert(!TEST_LOCALS(0)); /* no Proxy */
-    assert(TEST_LOCALS(1));
-    assert(!TEST_LOCALS(2));
-    assert(TEST_LOCALS(32)); /* the last Proxy id */
-    assert(!TEST_LOCALS(33)); /* out of range */
-    assert(!TEST_LOCALS(255));
-
-#undef TEST_LOCALS
-}
-
-static void test_conf_proxy_udp(void)
-{
-    const FORT_CONF_PROXIES proxies = {
-        .locals_mask = TEST_ID_BIT(1),
-        .udp_mask = TEST_ID_BIT(2) | TEST_ID_BIT(32),
-    };
-
-#define TEST_UDP(id) fort_conf_proxy_udp(&proxies, (id))
-
-    assert(!TEST_UDP(0)); /* no Proxy */
-    assert(!TEST_UDP(1)); /* the locals only */
-    assert(TEST_UDP(2));
-    assert(TEST_UDP(32)); /* the last Proxy id */
-    assert(!TEST_UDP(33)); /* out of range */
-
-#undef TEST_UDP
+    assert(fort_conf_proxy_id_mask(0) == 0); /* no Proxy */
+    assert(fort_conf_proxy_id_mask(1) == TEST_ID_BIT(1));
+    assert(fort_conf_proxy_id_mask(2) == TEST_ID_BIT(2));
+    assert(fort_conf_proxy_id_mask(32) == TEST_ID_BIT(32)); /* the last Proxy id */
+    assert(fort_conf_proxy_id_mask(33) == 0); /* out of range */
+    assert(fort_conf_proxy_id_mask(255) == 0);
 }
 
 static void test_conf_relay_port(void)
@@ -107,7 +81,6 @@ static void test_conf_relay_port(void)
 static void tst_conf_main(void)
 {
     test_conf_groups();
-    test_conf_proxy_locals();
-    test_conf_proxy_udp();
+    test_conf_proxy_id_mask();
     test_conf_relay_port();
 }

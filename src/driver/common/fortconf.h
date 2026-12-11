@@ -867,9 +867,8 @@ FORT_API BOOL fort_conf_groups_mask_blocked(PCFORT_CONF_GROUPS groups, UINT32 gr
 FORT_API UINT16 fort_conf_relay_port(
         const FORT_CONF_RELAY_PORTS relay_ports, PCFORT_CONF_META_CONN conn);
 
-FORT_API BOOL fort_conf_proxy_locals(PCFORT_CONF_PROXIES proxies, UCHAR proxy_id);
-
-FORT_API BOOL fort_conf_proxy_udp(PCFORT_CONF_PROXIES proxies, UCHAR proxy_id);
+/* Of the proxies' masks: 0 for no proxy */
+FORT_API UINT32 fort_conf_proxy_id_mask(UCHAR proxy_id);
 
 FORT_API BOOL fort_conf_groups_rules_conn_filtered(PCFORT_CONF_GROUPS groups,
         PCFORT_CONF_RULES_RT rules_rt, PFORT_CONF_META_CONN conn, UINT32 groups_mask);

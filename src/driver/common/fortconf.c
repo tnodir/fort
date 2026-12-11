@@ -341,22 +341,12 @@ FORT_API UINT16 fort_conf_relay_port(
     return conn->isIPv6 ? relay_ports.tcp_port6 : relay_ports.tcp_port4;
 }
 
-inline static BOOL fort_conf_proxy_id_masked(UINT32 proxies_mask, UCHAR proxy_id)
+FORT_API UINT32 fort_conf_proxy_id_mask(UCHAR proxy_id)
 {
     if (proxy_id == 0 || proxy_id > FORT_CONF_PROXY_MAX)
-        return FALSE;
+        return 0;
 
-    return (proxies_mask & (1u << (proxy_id - 1))) != 0;
-}
-
-FORT_API BOOL fort_conf_proxy_locals(PCFORT_CONF_PROXIES proxies, UCHAR proxy_id)
-{
-    return fort_conf_proxy_id_masked(proxies->locals_mask, proxy_id);
-}
-
-FORT_API BOOL fort_conf_proxy_udp(PCFORT_CONF_PROXIES proxies, UCHAR proxy_id)
-{
-    return fort_conf_proxy_id_masked(proxies->udp_mask, proxy_id);
+    return 1u << (proxy_id - 1);
 }
 
 FORT_API BOOL fort_conf_groups_rules_conn_filtered(PCFORT_CONF_GROUPS groups,

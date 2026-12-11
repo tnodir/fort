@@ -15,32 +15,35 @@ FORT_API BOOL fort_conf_conn_is_relay_accept(
     return relay_port != 0 && conn->local_port == relay_port;
 }
 
+/* The proxies_mask: of the App's proxy, or of all the proxies before the App's lookup */
+#define FORT_CONF_PROXIES_MASK_ALL 0xFFFFFFFF
+
 inline static BOOL fort_conf_conn_proxy_skipped_net(
-        PCFORT_CONF_CONN_FILTER filter, PCFORT_CONF_META_CONN conn, UCHAR proxy_id)
+        PCFORT_CONF_CONN_FILTER filter, PCFORT_CONF_META_CONN conn, UINT32 proxies_mask)
 {
     if (conn->inbound || conn->is_loopback)
         return TRUE;
 
-    return conn->is_local_net && !fort_conf_proxy_locals(&filter->conf->proxies, proxy_id);
+    return conn->is_local_net && (filter->conf->proxies.locals_mask & proxies_mask) == 0;
 }
 
 /* QUIC drops the replies from the relay's address: blocked, it falls back to TCP */
 inline static BOOL fort_conf_conn_proxy_udp(
-        PCFORT_CONF_PROXIES proxies, PCFORT_CONF_META_CONN conn, UCHAR proxy_id)
+        PCFORT_CONF_PROXIES proxies, PCFORT_CONF_META_CONN conn, UINT32 proxies_mask)
 {
-    return conn->remote_port != FORT_CONF_HTTPS_PORT && fort_conf_proxy_udp(proxies, proxy_id);
+    return conn->remote_port != FORT_CONF_HTTPS_PORT && (proxies->udp_mask & proxies_mask) != 0;
 }
 
 /* The relay's port of the connection's protocol, before the check of its LAN address */
 inline static UINT16 fort_conf_conn_proxy_port(
-        PCFORT_CONF_CONN_FILTER filter, PCFORT_CONF_META_CONN conn, UCHAR proxy_id)
+        PCFORT_CONF_CONN_FILTER filter, PCFORT_CONF_META_CONN conn, UINT32 proxies_mask)
 {
-    if (proxy_id == 0)
+    if (proxies_mask == 0)
         return 0;
 
     PCFORT_CONF_PROXIES proxies = &filter->conf->proxies;
 
-    if (conn->ip_proto == IpProto_UDP && !fort_conf_conn_proxy_udp(proxies, conn, proxy_id))
+    if (conn->ip_proto == IpProto_UDP && !fort_conf_conn_proxy_udp(proxies, conn, proxies_mask))
         return 0; /* the proxy doesn't take the UDP: blocked by ALE auth */
 
     /* No relay: blocked by ALE auth */
@@ -72,7 +75,8 @@ inline static BOOL fort_conf_conn_proxy_kept(
         return proxy_id != 0 && proxy_id == conn->proxy_id;
     }
 
-    if (proxy_id == 0 || fort_conf_conn_proxy_skipped_net(filter, conn, proxy_id))
+    if (proxy_id == 0
+            || fort_conf_conn_proxy_skipped_net(filter, conn, fort_conf_proxy_id_mask(proxy_id)))
         return TRUE;
 
     /* QUIC isn't proxied: the System's one to the DNS Forwarder's HTTP/3 servers is kept */
@@ -144,15 +148,26 @@ FORT_API BOOL fort_conf_conn_proxy_redirectable(
     return !conn->is_fort_service;
 }
 
-FORT_API UINT16 fort_conf_conn_proxy_relay_port(
-        PCFORT_CONF_CONN_FILTER filter, PFORT_CONF_META_CONN conn, UCHAR proxy_id)
+FORT_API BOOL fort_conf_conn_proxy_relayed(
+        PCFORT_CONF_CONN_FILTER filter, PFORT_CONF_META_CONN conn)
 {
-    const UINT16 relay_port = fort_conf_conn_proxy_port(filter, conn, proxy_id);
-    if (relay_port == 0)
-        return 0;
+    if (fort_conf_conn_proxy_port(filter, conn, FORT_CONF_PROXIES_MASK_ALL) == 0)
+        return FALSE;
 
     /* LAN addresses */
     fort_conf_conn_set_local_net(filter, conn);
 
-    return fort_conf_conn_proxy_skipped_net(filter, conn, proxy_id) ? 0 : relay_port;
+    return !fort_conf_conn_proxy_skipped_net(filter, conn, FORT_CONF_PROXIES_MASK_ALL);
+}
+
+FORT_API UINT16 fort_conf_conn_proxy_relay_port(
+        PCFORT_CONF_CONN_FILTER filter, PCFORT_CONF_META_CONN conn, UCHAR proxy_id)
+{
+    const UINT32 proxies_mask = fort_conf_proxy_id_mask(proxy_id);
+
+    const UINT16 relay_port = fort_conf_conn_proxy_port(filter, conn, proxies_mask);
+    if (relay_port == 0)
+        return 0;
+
+    return fort_conf_conn_proxy_skipped_net(filter, conn, proxies_mask) ? 0 : relay_port;
 }
