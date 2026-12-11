@@ -696,6 +696,9 @@ typedef struct fort_conf
     FORT_CONF_FLAGS flags;
 
     UCHAR proc_wild : 1; /* check also wildcard paths on process creation */
+    /* an App has a Proxy, the default one too: check the redirects;
+       stays set after the App's removal until the next whole conf's write */
+    UCHAR proxy_apps : 1;
 
     UINT16 wild_apps_n;
     UINT16 prefix_apps_n;

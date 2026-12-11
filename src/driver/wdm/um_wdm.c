@@ -454,6 +454,16 @@ NTSTATUS RtlGetVersion(PRTL_OSVERSIONINFOW versionInformation)
     return STATUS_SUCCESS;
 }
 
+USHORT RtlUshortByteSwap(USHORT source)
+{
+    return _byteswap_ushort(source);
+}
+
+ULONG RtlUlongByteSwap(ULONG source)
+{
+    return _byteswap_ulong(source);
+}
+
 NTSTATUS ZwOpenKey(
         PHANDLE keyHandle, ACCESS_MASK desiredAccess, POBJECT_ATTRIBUTES objectAttributes)
 {

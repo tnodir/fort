@@ -1,0 +1,134 @@
+/* Fort Firewall Callouts: ALE: Proxy */
+
+#include "fortcout_proxy.h"
+
+#include "fortcout_ale.h"
+#include "fortcout_redir.h"
+#include "fortdev.h"
+#include "fortps.h"
+
+/* The proxied or relay's flow keeps its origin, the decided proxied connection before its flow */
+inline static BOOL fort_callout_proxy_reauth_origin(
+        PFORT_CALLOUT_ALE_EXTRA cx, PFORT_FLOW_ORIGIN origin)
+{
+    if (!(fort_stat_has_proxy_flows(&fort_device()->stat)
+                || fort_pending_has_decided_flows(&fort_device()->pending)))
+        return FALSE;
+
+    *origin = *fort_callout_ale_reauth_origin(cx);
+
+    return fort_flow_origin_is_proxy(origin);
+}
+
+/* The program's connection redirected to the master's proxy relay */
+static BOOL fort_callout_proxy_proxied_origin(PCFORT_CALLOUT_ARG ca, PFORT_FLOW_ORIGIN origin)
+{
+    PCFORT_PROXY_REDIRECT_CONTEXT ctx;
+    const FWPS_CONNECTION_REDIRECT_STATE state =
+            fort_redirect_state(&fort_device()->redirect, ca->inMetaValues, &ctx);
+
+    if (state != FWPS_CONNECTION_REDIRECTED_BY_SELF || ctx == NULL)
+        return FALSE;
+
+    *origin = (FORT_FLOW_ORIGIN) {
+        .proxied = TRUE,
+        .remote_ip6 = ctx->is_ipv6,
+        .remote_port = ctx->remote_port,
+        .remote_ip = ctx->remote_ip,
+    };
+
+    return TRUE;
+}
+
+/* The Service's connection with the redirect records: of the relay */
+inline static BOOL fort_callout_proxy_is_relay(PCFORT_CALLOUT_ARG ca, PCFORT_CONF_META_CONN conn)
+{
+    if (conn->inbound || !conn->is_fort_service)
+        return FALSE;
+
+    return (fort_callout_ale_classify_flags(ca) & FWP_CONDITION_FLAG_IS_PROXY_CONNECTION) != 0;
+}
+
+/* The proxied connection is to the loopback, the relay's one is the Service's proxy connection */
+inline static BOOL fort_callout_proxy_side(PCFORT_CALLOUT_ARG ca, PCFORT_CONF_META_CONN conn)
+{
+    return conn->is_loopback || fort_callout_proxy_is_relay(ca, conn);
+}
+
+static BOOL fort_callout_proxy_origin(PCFORT_CALLOUT_ARG ca, PFORT_CALLOUT_ALE_EXTRA cx,
+        const FORT_CONF_FLAGS conf_flags, PFORT_FLOW_ORIGIN origin)
+{
+    PCFORT_CONF_META_CONN conn = &cx->conn;
+
+    if (conn->inbound)
+        return FALSE;
+
+    /* Not by the flags: the flow outlives the proxy's disabling */
+    if (conn->is_reauth && fort_callout_proxy_side(ca, conn)) {
+        return fort_callout_proxy_reauth_origin(cx, origin);
+    }
+
+    if (!conf_flags.proxy_enabled)
+        return FALSE;
+
+    /* The relays' table is keyed by the endpoint handle: of the relay's socket only */
+    if (fort_callout_proxy_is_relay(ca, conn)) {
+        return fort_redirect_relay_origin(&fort_device()->redirect, ca->inMetaValues, origin);
+    }
+
+    /* Redirected to the loopback only */
+    return conn->is_loopback && fort_callout_proxy_proxied_origin(ca, origin);
+}
+
+static void fort_callout_proxy_set_relay(PFORT_CONF_META_CONN conn, UINT32 process_id)
+{
+    /* The reauthorization comes by the flow's kept origin only */
+    conn->relay_reauth = conn->is_reauth;
+
+    conn->image_name = fort_pstree_get_proc_image_name(&fort_device()->ps_tree, process_id);
+
+    if (conn->image_name == NULL) {
+        conn->relay_unknown = TRUE;
+        return; /* the client's process has exited */
+    }
+
+    conn->process_id = process_id;
+    conn->is_fort_service = FALSE;
+    conn->proxy_relay = TRUE;
+    conn->relay_ip6 = conn->isIPv6;
+}
+
+/* The proxied or relay's connection is filtered by its original remote */
+static void fort_callout_proxy_set_origin(PFORT_CONF_META_CONN conn, PCFORT_FLOW_ORIGIN origin)
+{
+    if (origin->proxy_relay) {
+        fort_callout_proxy_set_relay(conn, origin->sender_process_id);
+        if (!conn->proxy_relay)
+            return;
+    } else {
+        conn->proxied = TRUE;
+    }
+
+    if (conn->isIPv6 != origin->remote_ip6) {
+        conn->isIPv6 = origin->remote_ip6;
+        /* Of another IP version */
+        RtlZeroMemory(&conn->local_ip, sizeof(conn->local_ip));
+    }
+
+    conn->is_loopback = FALSE;
+    conn->remote_port = origin->remote_port;
+    conn->remote_ip = origin->remote_ip;
+}
+
+FORT_API void fort_callout_proxy_fill_meta(
+        PCFORT_CALLOUT_ARG ca, PFORT_CALLOUT_ALE_EXTRA cx, const FORT_CONF_FLAGS conf_flags)
+{
+    FORT_FLOW_ORIGIN origin;
+
+    if (!fort_callout_proxy_origin(ca, cx, conf_flags, &origin)) {
+        cx->conn.relay_unknown = (UINT16) fort_callout_proxy_is_relay(ca, &cx->conn);
+        return;
+    }
+
+    fort_callout_proxy_set_origin(&cx->conn, &origin);
+}

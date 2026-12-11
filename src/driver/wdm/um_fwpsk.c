@@ -227,3 +227,44 @@ void NTAPI FwpsRedirectHandleDestroy0(HANDLE redirectHandle)
 {
     UNUSED(redirectHandle);
 }
+
+NTSTATUS NTAPI FwpsAcquireClassifyHandle0(
+        void *classifyContext, UINT32 flags, UINT64 *classifyHandle)
+{
+    UNUSED(classifyContext);
+    UNUSED(flags);
+    *classifyHandle = 0;
+    return STATUS_SUCCESS;
+}
+
+void NTAPI FwpsReleaseClassifyHandle0(UINT64 classifyHandle)
+{
+    UNUSED(classifyHandle);
+}
+
+NTSTATUS NTAPI FwpsAcquireWritableLayerDataPointer0(UINT64 classifyHandle, UINT64 filterId,
+        UINT32 flags, PVOID *writableLayerData, FWPS_CLASSIFY_OUT0 *classifyOut)
+{
+    UNUSED(classifyHandle);
+    UNUSED(filterId);
+    UNUSED(flags);
+    UNUSED(classifyOut);
+    *writableLayerData = NULL;
+    return STATUS_NOT_SUPPORTED;
+}
+
+void NTAPI FwpsApplyModifiedLayerData0(UINT64 classifyHandle, PVOID modifiedLayerData, UINT32 flags)
+{
+    UNUSED(classifyHandle);
+    UNUSED(modifiedLayerData);
+    UNUSED(flags);
+}
+
+FWPS_CONNECTION_REDIRECT_STATE NTAPI FwpsQueryConnectionRedirectState0(
+        HANDLE redirectRecords, HANDLE redirectHandle, void **redirectContext)
+{
+    UNUSED(redirectRecords);
+    UNUSED(redirectHandle);
+    *redirectContext = NULL;
+    return FWPS_CONNECTION_NOT_REDIRECTED;
+}

@@ -243,6 +243,10 @@ inline static NTSTATUS fort_device_control_app_conf(
         PFORT_CONF_REF conf_ref, PCFORT_APP_ENTRY app_entry, BOOL is_adding)
 {
     if (is_adding) {
+        if (app_entry->app_data.proxy_id != 0) {
+            conf_ref->conf.proxy_apps = TRUE;
+        }
+
         return fort_conf_ref_exe_add_entry(conf_ref, app_entry, /*locked=*/FALSE);
     } else {
         return fort_conf_ref_exe_del_entry(conf_ref, app_entry);

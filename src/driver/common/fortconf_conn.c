@@ -9,9 +9,6 @@
 #define FORT_CONF_DOT_PORT   853 /* DNS over TLS (TCP) and over QUIC (UDP) */
 #define FORT_CONF_HTTPS_PORT 443 /* DNS over HTTP/3 (UDP) */
 
-#define FORT_CONF_LOOPBACK_IP4      0x7F000001 /* 127.0.0.1 */
-#define FORT_CONF_LOOPBACK_IP6_HI64 0x0100000000000000ULL /* [::1]: its last byte */
-
 inline static BOOL fort_conf_conn_is_local_broadcast(PCFORT_CONF_META_CONN conn)
 {
     if (conn->isIPv6) {
