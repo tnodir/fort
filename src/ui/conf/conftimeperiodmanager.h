@@ -1,7 +1,6 @@
 #ifndef CONFTIMEPERIODMANAGER_H
 #define CONFTIMEPERIODMANAGER_H
 
-#include <QHash>
 #include <QObject>
 #include <QTimer>
 
@@ -9,6 +8,7 @@
 #include <util/ioc/iocservice.h>
 
 #include "confmanagerbase.h"
+#include "confnamescache.h"
 #include "timeperiod.h"
 
 class ConfTimePeriodManager : public ConfManagerBase, public IocService
@@ -53,7 +53,6 @@ private:
     void stopPeriodsTimer();
 
     void setupTimePeriodNamesCache();
-    void clearTimePeriodNamesCache();
 
     void resetActivePeriods();
 
@@ -66,7 +65,7 @@ private:
 
     quint64 m_activeMask = 0;
 
-    mutable QHash<quint8, QString> m_timePeriodNamesCache;
+    ConfNamesCache m_timePeriodNamesCache;
 
     QTimer m_periodsTimer;
 };

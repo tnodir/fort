@@ -88,19 +88,17 @@ bool driverWriteSpeedLimits(ConfBuffer &confBuf, bool onlyFlags = false)
 
 }
 
-ConfSpeedLimitManager::ConfSpeedLimitManager(QObject *parent) : ConfManagerBase(parent)
+ConfSpeedLimitManager::ConfSpeedLimitManager(QObject *parent) :
+    ConfManagerBase(parent), m_speedLimitNamesCache(sqlSelectSpeedLimitNameById)
 {
     setupSpeedLimitNamesCache();
 }
 
 void ConfSpeedLimitManager::setUp()
 {
-    auto confManager = Fort::dependency<ConfManager>();
     auto confTimePeriodManager = Fort::dependency<ConfTimePeriodManager>();
 
-    // The imported DB may reuse the ids
-    connect(confManager, &ConfManager::imported, this,
-            &ConfSpeedLimitManager::clearSpeedLimitNamesCache);
+    m_speedLimitNamesCache.setUp();
 
     connect(confTimePeriodManager, &ConfTimePeriodManager::activePeriodsChanged, this,
             &ConfSpeedLimitManager::updateDriverSpeedLimitFlags);
@@ -108,22 +106,7 @@ void ConfSpeedLimitManager::setUp()
 
 QString ConfSpeedLimitManager::speedLimitNameById(quint8 limitId)
 {
-    if (limitId == 0)
-        return {};
-
-    QString name = m_speedLimitNamesCache.value(limitId);
-
-    if (name.isEmpty()) {
-        name = DbQuery(sqliteDb())
-                       .sql(sqlSelectSpeedLimitNameById)
-                       .vars({ limitId })
-                       .execute()
-                       .toString();
-
-        m_speedLimitNamesCache.insert(limitId, name);
-    }
-
-    return name;
+    return m_speedLimitNamesCache.nameById(limitId);
 }
 
 bool ConfSpeedLimitManager::addOrUpdateSpeedLimit(SpeedLimit &limit)
@@ -295,15 +278,12 @@ quint32 ConfSpeedLimitManager::activeSpeedLimitsMask() const
 
 void ConfSpeedLimitManager::setupSpeedLimitNamesCache()
 {
-    connect(this, &ConfSpeedLimitManager::speedLimitRemoved, this,
-            &ConfSpeedLimitManager::clearSpeedLimitNamesCache);
-    connect(this, &ConfSpeedLimitManager::speedLimitUpdated, this,
-            &ConfSpeedLimitManager::clearSpeedLimitNamesCache);
-}
+    auto cache = &m_speedLimitNamesCache;
 
-void ConfSpeedLimitManager::clearSpeedLimitNamesCache()
-{
-    m_speedLimitNamesCache.clear();
+    // A cached missing Speed Limit's id may be reused
+    connect(this, &ConfSpeedLimitManager::speedLimitAdded, cache, &ConfNamesCache::clear);
+    connect(this, &ConfSpeedLimitManager::speedLimitRemoved, cache, &ConfNamesCache::clear);
+    connect(this, &ConfSpeedLimitManager::speedLimitUpdated, cache, &ConfNamesCache::clear);
 }
 
 void ConfSpeedLimitManager::fillSpeedLimit(SpeedLimit &limit, const SqliteStmt &stmt)

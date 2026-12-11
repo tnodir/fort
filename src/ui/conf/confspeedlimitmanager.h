@@ -1,7 +1,6 @@
 #ifndef CONFSPEEDLIMITMANAGER_H
 #define CONFSPEEDLIMITMANAGER_H
 
-#include <QHash>
 #include <QObject>
 
 #include <util/classhelpers.h>
@@ -9,6 +8,7 @@
 #include <util/ioc/iocservice.h>
 
 #include "confmanagerbase.h"
+#include "confnamescache.h"
 
 class SpeedLimit;
 
@@ -45,14 +45,13 @@ private:
     quint32 activeSpeedLimitsMask() const;
 
     void setupSpeedLimitNamesCache();
-    void clearSpeedLimitNamesCache();
 
     static void fillSpeedLimit(SpeedLimit &limit, const SqliteStmt &stmt);
 
 private:
     quint32 m_driverActiveMask = 0; // last written to the driver
 
-    mutable QHash<quint8, QString> m_speedLimitNamesCache;
+    ConfNamesCache m_speedLimitNamesCache;
 };
 
 #endif // CONFSPEEDLIMITMANAGER_H

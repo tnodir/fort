@@ -25,6 +25,7 @@ SOURCES += \
     conf/confgroupmanager.cpp \
     conf/confmanager.cpp \
     conf/confmanagerbase.cpp \
+    conf/confnamescache.cpp \
     conf/confmigration.cpp \
     conf/confrulemanager.cpp \
     conf/confspeedlimitmanager.cpp \
@@ -447,6 +448,7 @@ HEADERS += \
     conf/confgroupmanager.h \
     conf/confmanager.h \
     conf/confmanagerbase.h \
+    conf/confnamescache.h \
     conf/confmigration.h \
     conf/confrulemanager.h \
     conf/confspeedlimitmanager.h \

@@ -94,7 +94,8 @@ bool isTimePeriodRowActive(const SqliteStmt &stmt, int dayOfWeek, QTime time)
 
 }
 
-ConfTimePeriodManager::ConfTimePeriodManager(QObject *parent) : ConfManagerBase(parent)
+ConfTimePeriodManager::ConfTimePeriodManager(QObject *parent) :
+    ConfManagerBase(parent), m_timePeriodNamesCache(sqlSelectTimePeriodNameById)
 {
     setupPeriodsTimer();
     setupTimePeriodNamesCache();
@@ -104,31 +105,15 @@ void ConfTimePeriodManager::setUp()
 {
     auto confManager = Fort::dependency<ConfManager>();
 
+    m_timePeriodNamesCache.setUp();
+
     // The imported DB may reuse the ids
-    connect(confManager, &ConfManager::imported, this, [&] {
-        clearTimePeriodNamesCache();
-        resetActivePeriods();
-    });
+    connect(confManager, &ConfManager::imported, this, &ConfTimePeriodManager::resetActivePeriods);
 }
 
 QString ConfTimePeriodManager::timePeriodNameById(quint8 periodId)
 {
-    if (periodId == 0)
-        return {};
-
-    QString name = m_timePeriodNamesCache.value(periodId);
-
-    if (name.isEmpty()) {
-        name = DbQuery(sqliteDb())
-                       .sql(sqlSelectTimePeriodNameById)
-                       .vars({ periodId })
-                       .execute()
-                       .toString();
-
-        m_timePeriodNamesCache.insert(periodId, name);
-    }
-
-    return name;
+    return m_timePeriodNamesCache.nameById(periodId);
 }
 
 bool ConfTimePeriodManager::addOrUpdateTimePeriod(TimePeriod &period)
@@ -363,15 +348,12 @@ void ConfTimePeriodManager::stopPeriodsTimer()
 
 void ConfTimePeriodManager::setupTimePeriodNamesCache()
 {
-    connect(this, &ConfTimePeriodManager::timePeriodRemoved, this,
-            &ConfTimePeriodManager::clearTimePeriodNamesCache);
-    connect(this, &ConfTimePeriodManager::timePeriodUpdated, this,
-            &ConfTimePeriodManager::clearTimePeriodNamesCache);
-}
+    auto cache = &m_timePeriodNamesCache;
 
-void ConfTimePeriodManager::clearTimePeriodNamesCache()
-{
-    m_timePeriodNamesCache.clear();
+    // A cached missing Time Period's id may be reused
+    connect(this, &ConfTimePeriodManager::timePeriodAdded, cache, &ConfNamesCache::clear);
+    connect(this, &ConfTimePeriodManager::timePeriodRemoved, cache, &ConfNamesCache::clear);
+    connect(this, &ConfTimePeriodManager::timePeriodUpdated, cache, &ConfNamesCache::clear);
 }
 
 void ConfTimePeriodManager::resetActivePeriods()
