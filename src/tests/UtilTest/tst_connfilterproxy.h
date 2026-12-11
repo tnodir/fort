@@ -552,6 +552,15 @@ TEST_F(ConnFilterProxyTest, simulateRedirect)
     simConn = connSimulated("C:\\App\\allowed.exe", conn, 1);
     ASSERT_EQ(simConn.conn.reason, FORT_CONN_REASON_PROGRAM);
 
+    // ... not of QUIC: blocked as not proxied
+    FORT_CONF_META_CONN quicConn = conn;
+    quicConn.remote_port = 443;
+    ASSERT_NO_FATAL_FAILURE(checkSimNotRedirected(quicConn));
+
+    simConn = connSimulated("C:\\App\\allowed.exe", quicConn, 1);
+    ASSERT_EQ(simConn.result, DriverCommon::ConnFilterBlocked);
+    ASSERT_EQ(simConn.conn.reason, FORT_CONN_REASON_PROXY_BLOCKED);
+
     // ... not without the relay's UDP port: blocked as not proxied
     drvConf()->proxies.relay_ports.udp_port4 = 0;
     ASSERT_NO_FATAL_FAILURE(checkSimNotRedirected(conn));

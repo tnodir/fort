@@ -125,6 +125,13 @@ FORT_API BOOL fort_conf_conn_proxy_redirectable(
     return !conn->is_fort_service;
 }
 
+/* QUIC drops the replies from the relay's address: blocked, it falls back to TCP */
+inline static BOOL fort_conf_conn_proxy_udp(
+        PCFORT_CONF_PROXIES proxies, PCFORT_CONF_META_CONN conn, UCHAR proxy_id)
+{
+    return conn->remote_port != FORT_CONF_HTTPS_PORT && fort_conf_proxy_udp(proxies, proxy_id);
+}
+
 FORT_API UINT16 fort_conf_conn_proxy_relay_port(
         PCFORT_CONF_CONN_FILTER filter, PFORT_CONF_META_CONN conn, UCHAR proxy_id)
 {
@@ -133,8 +140,8 @@ FORT_API UINT16 fort_conf_conn_proxy_relay_port(
 
     PCFORT_CONF_PROXIES proxies = &filter->conf->proxies;
 
-    if (conn->ip_proto == IpProto_UDP && !fort_conf_proxy_udp(proxies, proxy_id))
-        return 0; /* the proxy doesn't take UDP: blocked by ALE auth */
+    if (conn->ip_proto == IpProto_UDP && !fort_conf_conn_proxy_udp(proxies, conn, proxy_id))
+        return 0; /* the proxy doesn't take the UDP: blocked by ALE auth */
 
     const UINT16 relay_port = fort_conf_relay_port(proxies->relay_ports, conn);
     if (relay_port == 0)

@@ -5,10 +5,6 @@
 #include "fortconf_proxy.h"
 #include "fortdef.h"
 
-#define FORT_CONF_DNS_PORT   53
-#define FORT_CONF_DOT_PORT   853 /* DNS over TLS (TCP) and over QUIC (UDP) */
-#define FORT_CONF_HTTPS_PORT 443 /* DNS over HTTP/3 (UDP) */
-
 inline static BOOL fort_conf_conn_is_local_broadcast(PCFORT_CONF_META_CONN conn)
 {
     if (conn->isIPv6) {

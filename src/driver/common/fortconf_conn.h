@@ -6,6 +6,10 @@
 #define FORT_CONF_LOOPBACK_IP4      0x7F000001 /* 127.0.0.1 */
 #define FORT_CONF_LOOPBACK_IP6_HI64 0x0100000000000000ULL /* [::1]: its last byte */
 
+#define FORT_CONF_DNS_PORT   53
+#define FORT_CONF_DOT_PORT   853 /* DNS over TLS (TCP) and over QUIC (UDP) */
+#define FORT_CONF_HTTPS_PORT 443 /* HTTP/3 (QUIC): DNS over it too */
+
 typedef BOOL fort_conf_zones_conn_filtered_func(
         void *ctx, PCFORT_CONF_META_CONN conn, PFORT_CONF_ZONES_CONN_FILTERED_OPT opt);
 
