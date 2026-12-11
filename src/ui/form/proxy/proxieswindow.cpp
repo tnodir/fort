@@ -156,17 +156,31 @@ void ProxiesWindow::updateRelayStatus()
 
 QString ProxiesWindow::relayStatusText(const ProxyRelayStatus &status)
 {
-    if (status.listening4 && status.listening6) {
+    if (status.listenersCount() == 0) {
+        return status.errorMessage.isEmpty() ? tr("Relay is stopped") : tr("Relay error");
+    }
+
+    if (status.isListeningAll() && status.errorMessage.isEmpty()) {
         return tr("Relay is running");
     }
 
-    if (status.listening4) {
-        return tr("Relay is running for IPv4 only");
-    }
+    const FORT_CONF_RELAY_PORTS &ports = status.relayPorts;
 
-    if (status.listening6) {
-        return tr("Relay is running for IPv6 only");
-    }
+    return tr("Relay is running with errors: TCP %1; UDP %2")
+            .arg(relayListenersText(ports.tcp_port4 != 0, ports.tcp_port6 != 0),
+                    relayListenersText(ports.udp_port4 != 0, ports.udp_port6 != 0));
+}
 
-    return status.errorMessage.isEmpty() ? tr("Relay is stopped") : tr("Relay error");
+QString ProxiesWindow::relayListenersText(bool listening4, bool listening6)
+{
+    if (listening4 && listening6)
+        return "IPv4, IPv6";
+
+    if (listening4)
+        return "IPv4";
+
+    if (listening6)
+        return "IPv6";
+
+    return tr("Off");
 }

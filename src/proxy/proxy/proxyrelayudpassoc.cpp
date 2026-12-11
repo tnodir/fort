@@ -19,12 +19,22 @@ inline constexpr int pendingDatagramsMaxSize = 64 * 1024;
 
 }
 
-ProxyRelayUdpAssoc::ProxyRelayUdpAssoc(ProxyRelayLoop *loop, ProxyRelayUdpListener *listener,
-        const QByteArray &clientAddress, quint8 proxyId) :
-    ProxyRelayProxyConn(loop, downHeldBufferSize),
-    m_proxyId(proxyId),
-    m_listener(listener),
-    m_clientAddress(clientAddress)
+ProxyRelayUdpAssocKey ProxyRelayUdpAssocKey::make(
+        const SOCKADDR *address, int addressSize, quint8 proxyId)
+{
+    // The unused bytes are compared too
+    ProxyRelayUdpAssocKey key;
+    memset(&key, 0, sizeof(key));
+
+    key.proxyId = proxyId;
+    memcpy(&key.clientAddress, address, qMin(size_t(addressSize), sizeof(key.clientAddress)));
+
+    return key;
+}
+
+ProxyRelayUdpAssoc::ProxyRelayUdpAssoc(
+        ProxyRelayLoop *loop, ProxyRelayUdpListener *listener, const ProxyRelayUdpAssocKey &key) :
+    ProxyRelayProxyConn(loop, downHeldBufferSize), m_listener(listener), m_key(key)
 {
     m_udpRecvOp.type = OpUdpRecv;
 }
@@ -34,24 +44,19 @@ ProxyRelayUdpAssoc::~ProxyRelayUdpAssoc()
     ProxyRelayUtil::closeSocket(m_udpSocket);
 }
 
-QByteArray ProxyRelayUdpAssoc::makeKey(const QByteArray &clientAddress, quint8 proxyId)
-{
-    return clientAddress + char(proxyId);
-}
-
 void ProxyRelayUdpAssoc::start(const QByteArray &records)
 {
     m_records = records;
 
     // The control connection is the proxy's own one
-    if (!setupProxy(m_proxyId, /*records=*/ {})) {
+    if (!setupProxy(m_key.proxyId, /*records=*/ {})) {
         close();
         return;
     }
 
     // The proxy's type changed after the driver redirected the datagram
     if (proxy().type != ProxyTypeSocks5) {
-        qCWarning(LC) << "Proxy without UDP:" << m_proxyId;
+        qCWarning(LC) << "Proxy without UDP:" << m_key.proxyId;
         close();
         return;
     }
@@ -84,7 +89,7 @@ void ProxyRelayUdpAssoc::close()
     ProxyRelayUtil::closeSocket(m_udpSocket);
 
     if (ProxyRelayUdpListener *listener = std::exchange(m_listener, nullptr)) {
-        listener->removeAssoc(key());
+        listener->removeAssoc(m_key);
     }
 }
 
@@ -173,7 +178,8 @@ bool ProxyRelayUdpAssoc::setupUdpSocket(const ProxyTarget &bound)
         return false;
 
     // Exempts the datagrams from the redirection
-    m_recordsControl = ProxyRelayUtil::redirectRecordsControl(sa.ss_family, m_records);
+    m_recordsControl =
+            ProxyRelayUtil::redirectRecordsControl(sa.ss_family, std::exchange(m_records, {}));
 
     if (!(ProxyRelayUtil::setNonBlocking(m_udpSocket)
                 && ProxyRelayUtil::disableUdpConnReset(m_udpSocket)))
@@ -193,11 +199,9 @@ bool ProxyRelayUdpAssoc::postUdpRecv()
 
 bool ProxyRelayUdpAssoc::udpReceived()
 {
-    QByteArray &buffer = loop()->relayBuffer();
-
-    const int size = recv(m_udpSocket, buffer.data(), int(buffer.size()), 0);
+    const int size = loop()->recvRelay(m_udpSocket);
     if (size != SOCKET_ERROR) {
-        sendDown(buffer.constData(), size);
+        sendDown(loop()->relayData(), size);
     } else if (WSAGetLastError() != WSAEWOULDBLOCK) {
         return false;
     }
@@ -214,7 +218,7 @@ void ProxyRelayUdpAssoc::sendDown(const char *data, int size)
     if (headerSize >= 0 && m_listener) {
         m_lastActivity = GetTickCount64();
 
-        m_listener->sendTo(data + headerSize, size - headerSize, m_clientAddress);
+        m_listener->sendTo(data + headerSize, size - headerSize, m_key.clientAddress);
     }
 }
 

@@ -17,6 +17,11 @@ class QHostInfo;
 
 class Proxy;
 
+inline bool operator==(const FORT_CONF_RELAY_PORTS &l, const FORT_CONF_RELAY_PORTS &r)
+{
+    return l.v == r.v;
+}
+
 struct ProxyRelayStatus
 {
     bool operator==(const ProxyRelayStatus &o) const = default;
@@ -26,11 +31,16 @@ struct ProxyRelayStatus
         return proxyId != 0 && (unresolvedMask & (quint32(1) << (proxyId - 1))) != 0;
     }
 
+    // Of the relayPorts
+    int listenersCount() const;
+    bool isListeningAll() const;
+
     bool running = false;
-    bool listening4 = false; // the IPv4 connections are relayed
-    bool listening6 = false; // the IPv6 connections are relayed
 
     quint32 unresolvedMask = 0; // the Proxies without addresses after their hosts' failed lookups
+
+    // Of the listeners: their IP versions' and protocols' connections are relayed
+    FORT_CONF_RELAY_PORTS relayPorts = {};
 
     // Of the last start
     QString errorMessage;
@@ -76,7 +86,7 @@ protected:
     void setStatus(const ProxyRelayStatus &status);
 
 private:
-    bool listenRelay(bool isIPv6, QString &errorMessage);
+    bool listenRelay(bool isIPv6, bool isUdp, QString &errorMessage);
     void updateStatus(const QString &errorMessage = {});
     void updateUnresolvedStatus();
     quint32 unresolvedProxiesMask() const;

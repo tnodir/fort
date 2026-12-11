@@ -11,13 +11,14 @@ namespace {
 bool processProxyManager_updateState(const ProcessCommandArgs &p)
 {
     if (auto proxyManager = qobject_cast<ProxyManagerRpc *>(Fort::proxyManager())) {
-        proxyManager->updateState({
-                .running = p.args.value(0).toBool(),
-                .listening4 = p.args.value(1).toBool(),
-                .listening6 = p.args.value(2).toBool(),
-                .unresolvedMask = p.args.value(3).toUInt(),
-                .errorMessage = p.args.value(4).toString(),
-        });
+        ProxyRelayStatus status = {
+            .running = p.args.value(0).toBool(),
+            .unresolvedMask = p.args.value(1).toUInt(),
+            .errorMessage = p.args.value(3).toString(),
+        };
+        status.relayPorts.v = p.args.value(2).toULongLong();
+
+        proxyManager->updateState(status);
     }
     return true;
 }
@@ -30,7 +31,7 @@ QVariantList ProxyManagerRpc::updateState_args()
 {
     const ProxyRelayStatus &status = Fort::proxyManager()->status();
 
-    return { status.running, status.listening4, status.listening6, status.unresolvedMask,
+    return { status.running, status.unresolvedMask, qulonglong(status.relayPorts.v),
         status.errorMessage };
 }
 

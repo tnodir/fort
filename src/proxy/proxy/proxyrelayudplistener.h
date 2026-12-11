@@ -3,10 +3,8 @@
 
 #include <QHash>
 
-#include "proxyredirect.h"
 #include "proxyrelaylistener.h"
-
-class ProxyRelayUdpAssoc;
+#include "proxyrelayudpassoc.h"
 
 // Receives the redirected datagrams: relays them by the client address' associations
 class ProxyRelayUdpListener : public ProxyRelayListener
@@ -14,13 +12,13 @@ class ProxyRelayUdpListener : public ProxyRelayListener
 public:
     explicit ProxyRelayUdpListener(ProxyRelayLoop *loop);
 
-    // Posts the receives
+    // Posts the receive
     int postIdleOps() override;
 
     // From the listener's address to the client's one
-    void sendTo(const char *data, int size, const QByteArray &address);
+    void sendTo(const char *data, int size, const SOCKADDR_INET &address);
 
-    void removeAssoc(const QByteArray &key);
+    void removeAssoc(const ProxyRelayUdpAssocKey &key);
 
     // Detaches the associations: the loop closes them
     void close() override;
@@ -33,31 +31,24 @@ protected:
     void opCompleted(ProxyRelayOp *op, DWORD bytes, int error) override;
 
 private:
-    static constexpr int recvOpsCount = 4;
     // The redirect records and context
     static constexpr int controlSize = ProxyRelayUtil::redirectRecordsMaxSize + 256;
-    static constexpr int dataSize = 64 * 1024;
 
-    struct RecvOp : ProxyRelayOp
-    {
-        bool pending = false;
-        WSAMSG msg;
-        WSABUF buf;
-        SOCKADDR_STORAGE from;
-        char control[controlSize];
-        char data[dataSize];
-    };
+    // Peeks the next datagram: received into the loop's buffer by recvDatagram()
+    bool postRecv();
+    void recvDatagram();
 
-    bool postRecv(RecvOp &op);
+    void processDatagram(const WSAMSG &msg, const char *data, int size);
 
-    void processDatagram(const RecvOp &op, DWORD bytes);
-
-    ProxyRelayUdpAssoc *assocOf(const QByteArray &clientAddress, const ProxyRedirect &redirect);
+    // Its records are parsed for a new association only
+    ProxyRelayUdpAssoc *assocOf(const ProxyRelayUdpAssocKey &key, const WSAMSG &msg);
 
 private:
-    QHash<QByteArray, ProxyRelayUdpAssoc *> m_assocs;
+    bool m_recvPending = false;
 
-    RecvOp m_recvOps[recvOpsCount];
+    QHash<ProxyRelayUdpAssocKey, ProxyRelayUdpAssoc *> m_assocs;
+
+    ProxyRelayOp m_recvOp;
 };
 
 #endif // PROXYRELAYUDPLISTENER_H

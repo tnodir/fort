@@ -4,16 +4,10 @@
 
 #include "proxyrelay.h"
 #include "proxyrelayloop.h"
-#include "proxyrelayudpassoc.h"
 
 namespace {
 
 const QLoggingCategory LC("proxy.relayUdpListener");
-
-int sockAddrSize(const SOCKADDR_STORAGE &sa)
-{
-    return (sa.ss_family == AF_INET6) ? sizeof(SOCKADDR_IN6) : sizeof(SOCKADDR_IN);
-}
 
 }
 
@@ -21,27 +15,19 @@ ProxyRelayUdpListener::ProxyRelayUdpListener(ProxyRelayLoop *loop) : ProxyRelayL
 
 int ProxyRelayUdpListener::postIdleOps()
 {
-    int pendingCount = 0;
-
-    for (RecvOp &op : m_recvOps) {
-        if (op.pending || postRecv(op)) {
-            ++pendingCount;
-        }
-    }
-
-    return pendingCount;
+    return (m_recvPending || postRecv()) ? 1 : 0;
 }
 
-void ProxyRelayUdpListener::sendTo(const char *data, int size, const QByteArray &address)
+void ProxyRelayUdpListener::sendTo(const char *data, int size, const SOCKADDR_INET &address)
 {
-    if (::sendto(socket(), data, size, 0, reinterpret_cast<const SOCKADDR *>(address.constData()),
-                address.size())
+    if (::sendto(socket(), data, size, 0, reinterpret_cast<const SOCKADDR *>(&address),
+                ProxyRelayUtil::sockAddrSize(address))
             == SOCKET_ERROR) {
         qCDebug(LC) << "Send error:" << WSAGetLastError();
     }
 }
 
-void ProxyRelayUdpListener::removeAssoc(const QByteArray &key)
+void ProxyRelayUdpListener::removeAssoc(const ProxyRelayUdpAssocKey &key)
 {
     m_assocs.remove(key);
 }
@@ -64,37 +50,23 @@ bool ProxyRelayUdpListener::setupSocket()
             && ProxyRelayUtil::disableUdpConnReset(s);
 }
 
-void ProxyRelayUdpListener::opCompleted(ProxyRelayOp *op, DWORD bytes, int error)
+void ProxyRelayUdpListener::opCompleted(ProxyRelayOp * /*op*/, DWORD /*bytes*/, int error)
 {
-    RecvOp &recvOp = static_cast<RecvOp &>(*op);
-    recvOp.pending = false;
+    m_recvPending = false;
 
     if (error == 0) {
-        processDatagram(recvOp, bytes);
+        recvDatagram();
     }
 
-    if (!postRecv(recvOp)) {
+    if (!postRecv()) {
         qCWarning(LC) << "Receive error:" << WSAGetLastError();
     }
 }
 
-bool ProxyRelayUdpListener::postRecv(RecvOp &op)
+bool ProxyRelayUdpListener::postRecv()
 {
-    op.buf = { .len = sizeof(op.data), .buf = op.data };
-
-    op.msg = {};
-    op.msg.name = reinterpret_cast<SOCKADDR *>(&op.from);
-    op.msg.namelen = sizeof(op.from);
-    op.msg.lpBuffers = &op.buf;
-    op.msg.dwBufferCount = 1;
-    op.msg.Control = { .len = sizeof(op.control), .buf = op.control };
-
-    beginOp(op);
-
-    const bool ok = loop()->wsaRecvMsg()(socket(), &op.msg, nullptr, &op, nullptr) == 0;
-
-    op.pending = checkPosted(ok);
-    if (op.pending)
+    m_recvPending = postPeek(socket(), m_recvOp);
+    if (m_recvPending)
         return true;
 
     // Retried by the loop: else the datagrams are dropped
@@ -103,44 +75,66 @@ bool ProxyRelayUdpListener::postRecv(RecvOp &op)
     return false;
 }
 
-void ProxyRelayUdpListener::processDatagram(const RecvOp &op, DWORD bytes)
+void ProxyRelayUdpListener::recvDatagram()
 {
-    if ((op.msg.dwFlags & MSG_CTRUNC) != 0) {
+    QByteArray &buffer = loop()->relayBuffer();
+    WSABUF buf = { .len = ULONG(buffer.size()), .buf = buffer.data() };
+
+    SOCKADDR_STORAGE from;
+    char control[controlSize];
+
+    WSAMSG msg = {};
+    msg.name = reinterpret_cast<SOCKADDR *>(&from);
+    msg.namelen = sizeof(from);
+    msg.lpBuffers = &buf;
+    msg.dwBufferCount = 1;
+    msg.Control = { .len = sizeof(control), .buf = control };
+
+    DWORD bytes = 0;
+    if (loop()->wsaRecvMsg()(socket(), &msg, &bytes, nullptr, nullptr) != 0) {
+        qCDebug(LC) << "Datagram receive error:" << WSAGetLastError();
+        return;
+    }
+
+    processDatagram(msg, buffer.constData(), int(bytes));
+}
+
+void ProxyRelayUdpListener::processDatagram(const WSAMSG &msg, const char *data, int size)
+{
+    if ((msg.dwFlags & MSG_CTRUNC) != 0) {
         qCDebug(LC) << "Truncated control data";
         return;
     }
 
     ProxyRedirect redirect;
-    if (!loop()->relay()->datagramRedirect(op.control, int(op.msg.Control.len), redirect)) {
+    if (!loop()->relay()->datagramRedirect(msg.Control.buf, int(msg.Control.len), redirect)) {
         qCDebug(LC) << "Datagram without the redirect context";
         return;
     }
 
-    const QByteArray clientAddress(reinterpret_cast<const char *>(&op.from), sockAddrSize(op.from));
+    const auto key = ProxyRelayUdpAssocKey::make(msg.name, msg.namelen, redirect.proxyId);
 
-    ProxyRelayUdpAssoc *assoc = assocOf(clientAddress, redirect);
+    ProxyRelayUdpAssoc *assoc = assocOf(key, msg);
 
-    assoc->sendUp(redirect.target, op.data, int(bytes));
+    assoc->sendUp(redirect.target, data, size);
 
     loop()->checkIoDone(assoc);
 }
 
 ProxyRelayUdpAssoc *ProxyRelayUdpListener::assocOf(
-        const QByteArray &clientAddress, const ProxyRedirect &redirect)
+        const ProxyRelayUdpAssocKey &key, const WSAMSG &msg)
 {
-    const QByteArray key = ProxyRelayUdpAssoc::makeKey(clientAddress, redirect.proxyId);
-
     ProxyRelayUdpAssoc *assoc = m_assocs.value(key);
     if (assoc)
         return assoc;
 
-    assoc = new ProxyRelayUdpAssoc(loop(), this, clientAddress, redirect.proxyId);
+    assoc = new ProxyRelayUdpAssoc(loop(), this, key);
     m_assocs.insert(key, assoc);
 
     loop()->addIo(assoc);
 
     // Removes itself on a failure
-    assoc->start(redirect.records);
+    assoc->start(ProxyRelay::datagramRecords(msg.Control.buf, int(msg.Control.len)));
 
     return assoc;
 }

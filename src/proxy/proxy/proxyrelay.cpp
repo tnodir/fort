@@ -51,26 +51,36 @@ void fillRedirect(const FORT_PROXY_REDIRECT_CONTEXT &ctx, ProxyRedirect &redirec
     redirect.target.address = redirectAddress(ctx);
 }
 
-// Returns whether it's the redirect context
-bool readRedirectCmsg(const WSACMSGHDR *cmsg, FORT_PROXY_REDIRECT_CONTEXT &ctx, QByteArray &records)
+// The IPV6_* redirect messages have the same types
+bool isIpCmsg(const WSACMSGHDR *cmsg, int type)
 {
     if (cmsg->cmsg_level != IPPROTO_IP && cmsg->cmsg_level != IPPROTO_IPV6)
         return false;
 
-    const auto data = reinterpret_cast<const char *>(WSA_CMSG_DATA(cmsg));
-    const int size = int(cmsg->cmsg_len) - int(data - reinterpret_cast<const char *>(cmsg));
+    return cmsg->cmsg_type == type;
+}
 
-    if (cmsg->cmsg_type == IP_WFP_REDIRECT_RECORDS) {
-        records = QByteArray(data, size);
-        return false;
+// Of the control data's message of the type: empty when there is none
+QByteArrayView findCmsgData(const char *control, int controlSize, int type)
+{
+    WSAMSG msg = {};
+    msg.Control = { .len = ULONG(controlSize), .buf = const_cast<char *>(control) };
+
+    for (WSACMSGHDR *cmsg = WSA_CMSG_FIRSTHDR(&msg); cmsg; cmsg = WSA_CMSG_NXTHDR(&msg, cmsg)) {
+        // Else the loop doesn't advance
+        if (cmsg->cmsg_len < WSA_CMSG_LEN(0))
+            break;
+
+        if (!isIpCmsg(cmsg, type))
+            continue;
+
+        const auto data = reinterpret_cast<const char *>(WSA_CMSG_DATA(cmsg));
+        const int size = int(cmsg->cmsg_len) - int(data - reinterpret_cast<const char *>(cmsg));
+
+        return QByteArrayView(data, size);
     }
 
-    if (cmsg->cmsg_type != IP_WFP_REDIRECT_CONTEXT || size != sizeof(ctx))
-        return false;
-
-    memcpy(&ctx, data, sizeof(ctx));
-
-    return true;
+    return {};
 }
 
 }
@@ -166,24 +176,20 @@ bool ProxyRelay::queryRedirect(qintptr socket, ProxyRedirect &redirect) const
 bool ProxyRelay::datagramRedirect(
         const char *control, int controlSize, ProxyRedirect &redirect) const
 {
-    WSAMSG msg = {};
-    msg.Control = { .len = ULONG(controlSize), .buf = const_cast<char *>(control) };
+    const QByteArrayView data = findCmsgData(control, controlSize, IP_WFP_REDIRECT_CONTEXT);
 
     FORT_PROXY_REDIRECT_CONTEXT ctx;
-    bool hasContext = false;
-
-    for (WSACMSGHDR *cmsg = WSA_CMSG_FIRSTHDR(&msg); cmsg; cmsg = WSA_CMSG_NXTHDR(&msg, cmsg)) {
-        // Else the loop doesn't advance
-        if (cmsg->cmsg_len < WSA_CMSG_LEN(0))
-            break;
-
-        hasContext |= readRedirectCmsg(cmsg, ctx, redirect.records);
-    }
-
-    if (!hasContext)
+    if (data.size() != qsizetype(sizeof(ctx)))
         return false;
+
+    memcpy(&ctx, data.constData(), sizeof(ctx));
 
     fillRedirect(ctx, redirect);
 
     return true;
+}
+
+QByteArray ProxyRelay::datagramRecords(const char *control, int controlSize)
+{
+    return findCmsgData(control, controlSize, IP_WFP_REDIRECT_RECORDS).toByteArray();
 }

@@ -22,6 +22,10 @@ public:
 
     // Returns the address' size, 0 for an invalid address
     static int toSockAddr(const QHostAddress &address, quint16 port, SOCKADDR_STORAGE &sa);
+    static int sockAddrSize(const SOCKADDR_INET &sa)
+    {
+        return (sa.si_family == AF_INET6) ? sizeof(SOCKADDR_IN6) : sizeof(SOCKADDR_IN);
+    }
 
     // Before the bind: no other socket binds the port, even with SO_REUSEADDR
     static bool setExclusiveAddrUse(SOCKET socket);

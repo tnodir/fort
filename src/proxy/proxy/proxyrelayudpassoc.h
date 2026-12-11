@@ -1,9 +1,32 @@
 #ifndef PROXYRELAYUDPASSOC_H
 #define PROXYRELAYUDPASSOC_H
 
+#include <QHashFunctions>
+
 #include "proxyrelayproxyconn.h"
 
 class ProxyRelayUdpListener;
+
+// Of the client's address and the proxy
+struct ProxyRelayUdpAssocKey
+{
+    quint8 proxyId;
+
+    SOCKADDR_INET clientAddress;
+
+    static ProxyRelayUdpAssocKey make(const SOCKADDR *address, int addressSize, quint8 proxyId);
+
+    bool operator==(const ProxyRelayUdpAssocKey &other) const
+    {
+        return proxyId == other.proxyId
+                && memcmp(&clientAddress, &other.clientAddress, sizeof(clientAddress)) == 0;
+    }
+};
+
+inline size_t qHash(const ProxyRelayUdpAssocKey &key, size_t seed = 0)
+{
+    return qHashBits(&key.clientAddress, sizeof(key.clientAddress), seed ^ key.proxyId);
+}
 
 // A SOCKS5 UDP association of the client's address: relays its datagrams through the proxy's UDP
 // relay while the control connection is open; waits for the proxy's datagrams by a zero-length
@@ -12,11 +35,8 @@ class ProxyRelayUdpAssoc : public ProxyRelayProxyConn
 {
 public:
     explicit ProxyRelayUdpAssoc(ProxyRelayLoop *loop, ProxyRelayUdpListener *listener,
-            const QByteArray &clientAddress, quint8 proxyId);
+            const ProxyRelayUdpAssocKey &key);
     ~ProxyRelayUdpAssoc() override;
-
-    static QByteArray makeKey(const QByteArray &clientAddress, quint8 proxyId);
-    QByteArray key() const { return makeKey(m_clientAddress, m_proxyId); }
 
     // Of the closed listener
     void detachListener() { m_listener = nullptr; }
@@ -59,8 +79,6 @@ private:
     void sendDatagram(std::initializer_list<QByteArrayView> parts);
 
 private:
-    quint8 m_proxyId = 0;
-
     int m_pendingDatagramsSize = 0; // of m_pendingDatagrams
 
     SOCKET m_udpSocket = INVALID_SOCKET;
@@ -69,8 +87,9 @@ private:
 
     ProxyRelayUdpListener *m_listener = nullptr;
 
-    QByteArray m_clientAddress;
-    QByteArray m_records;
+    ProxyRelayUdpAssocKey m_key;
+
+    QByteArray m_records; // till the UDP socket's set up
     QByteArray m_recordsControl;
 
     QList<QByteArray> m_pendingDatagrams;

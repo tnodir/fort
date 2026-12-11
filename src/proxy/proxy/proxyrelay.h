@@ -45,9 +45,10 @@ public:
     virtual qintptr createAcceptSocket(int family) const;
     virtual bool queryRedirect(qintptr socket, ProxyRedirect &redirect) const;
 
-    // Of the received datagram's control data
+    // Of the received datagram's control data: without the records
     virtual bool datagramRedirect(
             const char *control, int controlSize, ProxyRedirect &redirect) const;
+    static QByteArray datagramRecords(const char *control, int controlSize);
 
 private:
     mutable QMutex m_proxiesMutex;
