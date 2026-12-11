@@ -73,6 +73,19 @@ CREATE TABLE speed_limit(
   mod_time INTEGER NOT NULL
 );
 
+CREATE TABLE proxy(
+  proxy_id INTEGER PRIMARY KEY,
+  proxy_type INTEGER NOT NULL DEFAULT 0, -- 0: SOCKS5, 1: HTTP
+  proxy_locals BOOLEAN NOT NULL DEFAULT 0,
+  name TEXT NOT NULL,
+  notes TEXT,
+  host TEXT NOT NULL,
+  port INTEGER NOT NULL,
+  user_name TEXT,
+  password TEXT,
+  mod_time INTEGER NOT NULL
+);
+
 CREATE TABLE app(
   app_id INTEGER PRIMARY KEY AUTOINCREMENT, -- not reused: the driver's log refers to the ids
   origin_path TEXT,
@@ -100,6 +113,7 @@ CREATE TABLE app(
   out_limit_enabled BOOLEAN NOT NULL DEFAULT 1,
   in_limit_id INTEGER,
   out_limit_id INTEGER,
+  proxy_id INTEGER,
   accept_zones INTEGER NOT NULL DEFAULT 0, -- zone ids bit mask
   reject_zones INTEGER NOT NULL DEFAULT 0, -- zone ids bit mask
   filters_text TEXT,
@@ -112,6 +126,7 @@ CREATE UNIQUE INDEX app_path_uk ON app(path);
 CREATE INDEX app_name_idx ON app(lower(name));
 CREATE INDEX app_in_limit_id_idx ON app(in_limit_id);
 CREATE INDEX app_out_limit_id_idx ON app(out_limit_id);
+CREATE INDEX app_proxy_id_idx ON app(proxy_id);
 CREATE INDEX app_end_time_idx ON app(end_time);
 
 CREATE TABLE app_alert(
