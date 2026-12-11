@@ -1,0 +1,284 @@
+#pragma once
+
+#include <googletest.h>
+
+#include <proxy/proxyrelay.h>
+#include <proxy/proxyrelayutil.h>
+
+#include "fakeproxy.h"
+
+namespace {
+
+class TestProxyRelay : public ProxyRelay
+{
+public:
+    // Fails the accept sockets' creations by their numbers, from 1
+    void setFailedAcceptSockets(const QList<int> &numbers) { m_failedAcceptSockets = numbers; }
+
+    qintptr createAcceptSocket(int family) const override
+    {
+        if (m_failedAcceptSockets.contains(++m_acceptSocketsCount)) {
+            WSASetLastError(WSAENOBUFS);
+            return qintptr(INVALID_SOCKET);
+        }
+
+        return ProxyRelay::createAcceptSocket(family);
+    }
+
+    bool queryRedirect(qintptr socket, ProxyRedirect &redirect) const override
+    {
+        Q_UNUSED(socket);
+
+        redirect.proxyId = 1;
+        redirect.processId = 1234;
+        redirect.target.address = QHostAddress("10.1.2.3");
+        redirect.target.port = 443;
+        return true;
+    }
+
+private:
+    mutable int m_acceptSocketsCount = 0;
+
+    QList<int> m_failedAcceptSockets;
+};
+
+}
+
+class ProxyRelayTest : public Test
+{
+protected:
+    void TearDown() override
+    {
+        ProxyRelayUtil::closeSocket(m_client);
+        m_relay.stop();
+    }
+
+    static ProxyServer proxyServer(const FakeProxy &fakeProxy)
+    {
+        ProxyServer proxy;
+        proxy.type = fakeProxy.options().type;
+        proxy.id = 1;
+        proxy.port = fakeProxy.port();
+        proxy.addresses = { QHostAddress::LocalHost };
+        proxy.userName = fakeProxy.options().userName;
+        proxy.password = fakeProxy.options().password;
+        return proxy;
+    }
+
+    void startRelay(const ProxyServer &proxy)
+    {
+        m_relay.setProxies({ proxy });
+
+        ASSERT_TRUE(m_relay.listenTcp(/*isIPv6=*/false));
+        ASSERT_TRUE(m_relay.start());
+
+        connectClient();
+    }
+
+    void connectClient()
+    {
+        ProxyRelayUtil::closeSocket(m_client);
+
+        m_client = TestSocket::connectTo(m_relay.tcpListenPort(/*isIPv6=*/false));
+        ASSERT_NE(m_client, INVALID_SOCKET);
+    }
+
+    // Sends the data, half-closes, receives the echo till its end
+    QByteArray echo(const QByteArray &data, int &error)
+    {
+        std::thread sender([&] {
+            TestSocket::sendAll(m_client, data);
+            shutdown(m_client, SD_SEND);
+        });
+
+        const QByteArray received = TestSocket::recvAll(m_client, error);
+
+        sender.join();
+
+        return received;
+    }
+
+    void checkEcho(const QByteArray &prefix = {})
+    {
+        int error = -1;
+        ASSERT_EQ(echo("ping", error), prefix + "ping");
+        ASSERT_EQ(error, 0);
+    }
+
+    void checkReset()
+    {
+        int error = -1;
+        TestSocket::recvAll(m_client, error);
+        ASSERT_EQ(error, WSAECONNRESET);
+    }
+
+    void checkClosedPortReset(quint8 proxyId)
+    {
+        ProxyServer proxy;
+        proxy.id = proxyId;
+        proxy.port = 1;
+        proxy.addresses = { QHostAddress::LocalHost };
+
+        startRelay(proxy);
+        checkReset();
+    }
+
+protected:
+    SOCKET m_client = INVALID_SOCKET;
+
+    TestProxyRelay m_relay;
+};
+
+TEST_F(ProxyRelayTest, socks5Echo)
+{
+    FakeProxy fakeProxy({});
+    ASSERT_TRUE(fakeProxy.start());
+
+    startRelay(proxyServer(fakeProxy));
+    checkEcho();
+
+    fakeProxy.wait();
+    ASSERT_EQ(fakeProxy.request(), QByteArray::fromHex("0a01020301bb"));
+}
+
+TEST_F(ProxyRelayTest, socks5Auth)
+{
+    FakeProxy fakeProxy({ .userName = "user", .password = "pass" });
+    ASSERT_TRUE(fakeProxy.start());
+
+    startRelay(proxyServer(fakeProxy));
+    checkEcho();
+}
+
+TEST_F(ProxyRelayTest, socks5WrongPassword)
+{
+    FakeProxy fakeProxy({ .userName = "user", .password = "pass" });
+    ASSERT_TRUE(fakeProxy.start());
+
+    ProxyServer proxy = proxyServer(fakeProxy);
+    proxy.password = "wrong";
+
+    startRelay(proxy);
+    checkReset();
+}
+
+TEST_F(ProxyRelayTest, httpAuthGreeting)
+{
+    FakeProxy fakeProxy({ .type = ProxyTypeHttp,
+            .userName = "user",
+            .password = "pass",
+            .greeting = "hello:" });
+    ASSERT_TRUE(fakeProxy.start());
+
+    startRelay(proxyServer(fakeProxy));
+    checkEcho("hello:");
+
+    fakeProxy.wait();
+    ASSERT_TRUE(fakeProxy.request().startsWith("CONNECT 10.1.2.3:443 HTTP/1.1\r\n"));
+}
+
+TEST_F(ProxyRelayTest, httpRejected)
+{
+    FakeProxy fakeProxy({ .type = ProxyTypeHttp, .userName = "user" });
+    ASSERT_TRUE(fakeProxy.start());
+
+    ProxyServer proxy = proxyServer(fakeProxy);
+    proxy.userName.clear();
+
+    startRelay(proxy);
+    checkReset();
+}
+
+TEST_F(ProxyRelayTest, proxyReset)
+{
+    FakeProxy fakeProxy({ .resetAfterHandshake = true });
+    ASSERT_TRUE(fakeProxy.start());
+
+    startRelay(proxyServer(fakeProxy));
+    checkReset();
+}
+
+TEST_F(ProxyRelayTest, proxySilent)
+{
+    FakeProxy fakeProxy({ .silent = true });
+    ASSERT_TRUE(fakeProxy.start());
+
+    m_relay.setHandshakeTimeout(100);
+
+    startRelay(proxyServer(fakeProxy));
+    checkReset();
+}
+
+TEST_F(ProxyRelayTest, proxyNextAddress)
+{
+    FakeProxy fakeProxy({});
+    ASSERT_TRUE(fakeProxy.start());
+
+    // Nothing listens on 127.0.0.2
+    ProxyServer proxy = proxyServer(fakeProxy);
+    proxy.addresses = { QHostAddress("127.0.0.2"), QHostAddress::LocalHost };
+
+    startRelay(proxy);
+    checkEcho();
+}
+
+TEST_F(ProxyRelayTest, proxyRefused)
+{
+    checkClosedPortReset(/*proxyId=*/1);
+}
+
+TEST_F(ProxyRelayTest, proxyNotFound)
+{
+    checkClosedPortReset(/*proxyId=*/2);
+}
+
+TEST_F(ProxyRelayTest, acceptRetry)
+{
+    // 3 of 4 accepts aren't posted on start, the 4th isn't re-posted after its connection
+    m_relay.setFailedAcceptSockets({ 1, 2, 3, 5 });
+
+    FakeProxy fakeProxy({});
+    ASSERT_TRUE(fakeProxy.start());
+
+    startRelay(proxyServer(fakeProxy));
+    checkEcho();
+
+    // The next connection waits for the retried accepts
+    FakeProxy nextFakeProxy({});
+    ASSERT_TRUE(nextFakeProxy.start());
+
+    m_relay.setProxies({ proxyServer(nextFakeProxy) });
+
+    connectClient();
+    checkEcho();
+}
+
+TEST_F(ProxyRelayTest, largeTransfer)
+{
+    FakeProxy fakeProxy({});
+    ASSERT_TRUE(fakeProxy.start());
+
+    startRelay(proxyServer(fakeProxy));
+
+    QByteArray data(4 * 1024 * 1024, Qt::Uninitialized);
+    for (int i = 0; i < data.size(); ++i) {
+        data[i] = char(i * 7 + i / 251);
+    }
+
+    int error = -1;
+    const QByteArray received = echo(data, error);
+
+    ASSERT_EQ(error, 0);
+    ASSERT_EQ(received.size(), data.size());
+    ASSERT_TRUE(received == data);
+}
+
+TEST(ProxyRelayUtilTest, linkLocalScopeId)
+{
+    SOCKADDR_STORAGE sa;
+    ASSERT_EQ(ProxyRelayUtil::toSockAddr(QHostAddress("fe80::1%5"), 1080, sa),
+            int(sizeof(SOCKADDR_IN6)));
+
+    const auto sin6 = reinterpret_cast<const SOCKADDR_IN6 *>(&sa);
+    ASSERT_EQ(sin6->sin6_scope_id, 5);
+}
