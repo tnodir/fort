@@ -34,11 +34,6 @@ FORT_API BOOL fort_conf_conn_lan_proxied(
  * the connection's decision; the flow keeps its context and its CONN isn't logged again. */
 FORT_API BOOL fort_conf_conn_relay_kept(PFORT_CONF_META_CONN conn);
 
-/* Returns TRUE, when the App's connection isn't redirected to its proxy: inbound, loopback, of the
- * LAN addresses (when the proxy doesn't take them). Sets the conn's is_local_net. */
-FORT_API BOOL fort_conf_conn_proxy_skipped(
-        PCFORT_CONF_CONN_FILTER filter, PFORT_CONF_META_CONN conn, UCHAR proxy_id);
-
 /* Returns TRUE, when the connection may be redirected to a proxy: the proxies are enabled, of TCP
  * or UDP, not loopback, not the Service's. Check it before fort_conf_conn_proxy_relay_port(). */
 FORT_API BOOL fort_conf_conn_proxy_redirectable(

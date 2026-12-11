@@ -68,21 +68,6 @@ inline static char *fort_pending_packet_conn_log(PFORT_PENDING_PACKET pkt)
     return (char *) (pkt + 1);
 }
 
-/* The proxied connection's remote is the original one */
-inline static void fort_pending_packet_origin_set(
-        PFORT_FLOW_ORIGIN origin, PCFORT_CONF_META_CONN conn)
-{
-    origin->sender_process_id = conn->sent_by_proc ? conn->process_id : 0;
-
-    if (!conn->proxied)
-        return;
-
-    origin->proxied = TRUE;
-    origin->remote_ip6 = (UCHAR) conn->isIPv6;
-    origin->remote_port = conn->remote_port;
-    origin->remote_ip = conn->remote_ip;
-}
-
 FORT_API void fort_pending_packet_conn_set(PFORT_PENDING_PACKET pkt, PCFORT_CONF_META_CONN conn)
 {
     pkt->app_asked = (UCHAR) conn->app_asked;
@@ -90,7 +75,7 @@ FORT_API void fort_pending_packet_conn_set(PFORT_PENDING_PACKET pkt, PCFORT_CONF
     pkt->process_id = conn->process_id;
     pkt->flow_id = conn->flow_id;
 
-    fort_pending_packet_origin_set(&pkt->origin, conn);
+    fort_flow_conn_origin(conn, &pkt->origin);
 }
 
 static PFORT_PENDING_PACKET fort_pending_packet_new(PCFORT_CONF_META_CONN conn, BOOL log_conn)

@@ -25,7 +25,7 @@ bool ConnFilterProxyTest::connProxySkipped(FORT_CONF_META_CONN &conn, quint8 pro
 {
     const FORT_CONF_CONN_FILTER filter = confConnFilter();
 
-    return fort_conf_conn_proxy_skipped(&filter, &conn, proxyId);
+    return fort_conf_conn_proxy_relay_port(&filter, &conn, proxyId) == 0;
 }
 
 FORT_CONF_APP_FIND_RESULT ConnFilterProxyTest::proxyAppFind(const QString &appPath, quint8 proxyId)
@@ -114,6 +114,7 @@ TEST_F(ConnFilterProxyTest, connections)
     // The proxied one is filtered by the App
     conn = connFilterConn("8.8.8.8");
     conn.proxied = true;
+    conn.proxy_id = 1;
     ASSERT_EQ(connProxyFilter("C:\\App\\allowed.exe", conn, 1), DriverCommon::ConnFilterAllowed);
     ASSERT_EQ(conn.reason, FORT_CONN_REASON_PROGRAM);
     ASSERT_FALSE(conn.act.permit_hard);
@@ -121,6 +122,7 @@ TEST_F(ConnFilterProxyTest, connections)
     // The relay's one is permitted hard
     conn = connFilterConn("8.8.8.8");
     conn.proxy_relay = true;
+    conn.proxy_id = 1;
     ASSERT_EQ(connProxyFilter("C:\\App\\allowed.exe", conn, 1), DriverCommon::ConnFilterAllowed);
     ASSERT_EQ(conn.reason, FORT_CONN_REASON_PROXY);
     ASSERT_TRUE(conn.act.permit_hard);
@@ -128,6 +130,7 @@ TEST_F(ConnFilterProxyTest, connections)
     // The proxied ones of the App without a proxy are blocked
     conn = connFilterConn("8.8.8.8");
     conn.proxy_relay = true;
+    conn.proxy_id = 1;
     ASSERT_EQ(connProxyFilter("C:\\App\\allowed.exe", conn, 0), DriverCommon::ConnFilterBlocked);
     ASSERT_EQ(conn.reason, FORT_CONN_REASON_PROXY_BLOCKED);
 
@@ -142,8 +145,41 @@ TEST_F(ConnFilterProxyTest, connections)
 
     confFlags()->dns_forwarder_enabled = false;
 
-    // Not redirected: the inbound, loopback and LAN ones
+    // The proxied connection is asked, the relay's one is permitted hard
     conn = connFilterConn("8.8.8.8");
+    conn.proxied = true;
+    conn.proxy_id = 1;
+    ASSERT_EQ(connProxyFilter("C:\\App\\ask.exe", conn, 1), DriverCommon::ConnFilterAsk);
+    ASSERT_EQ(conn.reason, FORT_CONN_REASON_PROGRAM);
+    ASSERT_TRUE(conn.app_asked);
+
+    conn = connFilterConn("8.8.8.8");
+    conn.proxy_relay = true;
+    conn.proxy_id = 1;
+    ASSERT_EQ(connProxyFilter("C:\\App\\ask.exe", conn, 1), DriverCommon::ConnFilterAllowed);
+    ASSERT_EQ(conn.reason, FORT_CONN_REASON_PROXY);
+    ASSERT_TRUE(conn.act.permit_hard);
+    ASSERT_FALSE(conn.app_asked);
+
+    // Disabled proxies: the App's proxy isn't used
+    confFlags()->proxy_enabled = false;
+
+    conn = connFilterConn("8.8.8.8");
+    ASSERT_EQ(connProxyFilter("C:\\App\\allowed.exe", conn, 1), DriverCommon::ConnFilterAllowed);
+
+    conn = connFilterConn("8.8.8.8");
+    conn.proxied = true;
+    conn.proxy_id = 1;
+    ASSERT_EQ(connProxyFilter("C:\\App\\allowed.exe", conn, 1), DriverCommon::ConnFilterBlocked);
+    ASSERT_EQ(conn.reason, FORT_CONN_REASON_PROXY_BLOCKED);
+}
+
+TEST_F(ConnFilterProxyTest, skipped)
+{
+    drvConf()->proxies.relay_ports.tcp_port4 = 1080;
+
+    // Not redirected: the inbound, loopback and LAN ones
+    FORT_CONF_META_CONN conn = connFilterConn("8.8.8.8");
     ASSERT_FALSE(connProxySkipped(conn, 1));
 
     conn = connFilterConn("8.8.8.8", /*inbound=*/true);
@@ -164,31 +200,6 @@ TEST_F(ConnFilterProxyTest, connections)
 
     conn = connFilterConn("192.168.1.1");
     ASSERT_FALSE(connProxySkipped(conn, 2));
-
-    // The proxied connection is asked, the relay's one is permitted hard
-    conn = connFilterConn("8.8.8.8");
-    conn.proxied = true;
-    ASSERT_EQ(connProxyFilter("C:\\App\\ask.exe", conn, 1), DriverCommon::ConnFilterAsk);
-    ASSERT_EQ(conn.reason, FORT_CONN_REASON_PROGRAM);
-    ASSERT_TRUE(conn.app_asked);
-
-    conn = connFilterConn("8.8.8.8");
-    conn.proxy_relay = true;
-    ASSERT_EQ(connProxyFilter("C:\\App\\ask.exe", conn, 1), DriverCommon::ConnFilterAllowed);
-    ASSERT_EQ(conn.reason, FORT_CONN_REASON_PROXY);
-    ASSERT_TRUE(conn.act.permit_hard);
-    ASSERT_FALSE(conn.app_asked);
-
-    // Disabled proxies: the App's proxy isn't used
-    confFlags()->proxy_enabled = false;
-
-    conn = connFilterConn("8.8.8.8");
-    ASSERT_EQ(connProxyFilter("C:\\App\\allowed.exe", conn, 1), DriverCommon::ConnFilterAllowed);
-
-    conn = connFilterConn("8.8.8.8");
-    conn.proxied = true;
-    ASSERT_EQ(connProxyFilter("C:\\App\\allowed.exe", conn, 1), DriverCommon::ConnFilterBlocked);
-    ASSERT_EQ(conn.reason, FORT_CONN_REASON_PROXY_BLOCKED);
 }
 
 TEST_F(ConnFilterProxyTest, filterDisabled)
@@ -206,14 +217,17 @@ TEST_F(ConnFilterProxyTest, filterDisabled)
 
     conn = connFilterConn("8.8.8.8");
     conn.proxied = true;
+    conn.proxy_id = 1;
     ASSERT_FALSE(connFlagsFiltered(conn));
 
     conn = connFilterConn("8.8.8.8");
     conn.proxy_relay = true;
+    conn.proxy_id = 1;
     ASSERT_FALSE(connFlagsFiltered(conn));
 
     conn = connFilterConn("8.8.8.8");
     conn.proxy_relay = true;
+    conn.proxy_id = 1;
     ASSERT_EQ(connProxyFilter("C:\\App\\allowed.exe", conn, 1), DriverCommon::ConnFilterAllowed);
 }
 
@@ -271,16 +285,19 @@ TEST_F(ConnFilterProxyTest, localNetwork)
     // The relay's LAN one is decided by the App's proxy, not allowed as Local Network
     FORT_CONF_META_CONN conn = connFilterConn("192.168.1.1");
     conn.proxy_relay = true;
+    conn.proxy_id = 1;
     ASSERT_FALSE(connFlagsFiltered(conn));
 
     conn = connFilterConn("192.168.1.1");
     conn.proxy_relay = true;
+    conn.proxy_id = 1;
     ASSERT_EQ(connProxyFilter("C:\\App\\allowed.exe", conn, 1), DriverCommon::ConnFilterAllowed);
     ASSERT_EQ(conn.reason, FORT_CONN_REASON_PROXY);
     ASSERT_TRUE(conn.act.permit_hard);
 
     conn = connFilterConn("192.168.1.1");
     conn.proxy_relay = true;
+    conn.proxy_id = 1;
     ASSERT_EQ(connProxyFilter("C:\\App\\allowed.exe", conn, 0), DriverCommon::ConnFilterBlocked);
     ASSERT_EQ(conn.reason, FORT_CONN_REASON_PROXY_BLOCKED);
 
@@ -294,20 +311,24 @@ TEST_F(ConnFilterProxyTest, localNetwork)
     // The proxied LAN one is filtered by its App, not by the INET addresses
     conn = connFilterConn("192.168.1.1");
     conn.proxied = true;
+    conn.proxy_id = 1;
     ASSERT_FALSE(connFlagsFiltered(conn));
 
     conn = connFilterConn("192.168.1.1");
     conn.proxied = true;
+    conn.proxy_id = 1;
     ASSERT_EQ(connProxyFilter("C:\\App\\allowed.exe", conn, 1), DriverCommon::ConnFilterAllowed);
     ASSERT_EQ(conn.reason, FORT_CONN_REASON_PROGRAM);
 
     conn = connFilterConn("192.168.1.1");
     conn.proxied = true;
+    conn.proxy_id = 1;
     ASSERT_EQ(connProxyFilter("C:\\App\\blocked.exe", conn, 1), DriverCommon::ConnFilterBlocked);
     ASSERT_EQ(conn.reason, FORT_CONN_REASON_PROGRAM);
 
     conn = connFilterConn("192.168.1.1");
     conn.proxied = true;
+    conn.proxy_id = 1;
     ASSERT_EQ(connProxyFilter("C:\\App\\allowed.exe", conn, 0), DriverCommon::ConnFilterBlocked);
     ASSERT_EQ(conn.reason, FORT_CONN_REASON_PROXY_BLOCKED);
 
@@ -316,6 +337,7 @@ TEST_F(ConnFilterProxyTest, localNetwork)
 
     conn = connFilterConn("192.168.1.1");
     conn.proxy_relay = true;
+    conn.proxy_id = 1;
     ASSERT_EQ(connProxyFilter("C:\\App\\allowed.exe", conn, 1), DriverCommon::ConnFilterBlocked);
 
     confFlags()->block_lan_traffic = false;
@@ -482,6 +504,7 @@ TEST_F(ConnFilterProxyTest, askAllowed)
     // The proxied one is allowed
     conn = connFilterConn("8.8.8.8");
     conn.proxied = true;
+    conn.proxy_id = 1;
     ASSERT_EQ(connProxyFilter("C:\\App\\ask.exe", conn, 1), DriverCommon::ConnFilterAsk);
     ASSERT_TRUE(connAskAllowed("C:\\App\\ask.exe", conn, 1, FORT_CONN_REASON_ASK_ALLOWED));
     ASSERT_FALSE(conn.act.blocked);
@@ -506,6 +529,7 @@ TEST_F(ConnFilterProxyTest, relayReauth)
 
     FORT_CONF_META_CONN relayConn = connFilterConn("8.8.8.8");
     relayConn.proxy_relay = true;
+    relayConn.proxy_id = 1;
 
     // The reauthorized relay's flow isn't blocked: of the blocked App
     ASSERT_NO_FATAL_FAILURE(checkRelayReauthKept("C:\\App\\blocked.exe", relayConn, 1));
@@ -527,6 +551,31 @@ TEST_F(ConnFilterProxyTest, relayReauth)
     // ... with Block All
     confFlags()->block_traffic = true;
     ASSERT_NO_FATAL_FAILURE(checkRelayReauthKept("C:\\App\\allowed.exe", relayConn, 1));
+}
+
+TEST_F(ConnFilterProxyTest, proxyChanged)
+{
+    confFlags()->proxy_enabled = true;
+
+    // The proxied flow of another proxy than the App's one is blocked
+    FORT_CONF_META_CONN conn = connFilterConn("8.8.8.8");
+    conn.proxied = true;
+    conn.proxy_id = 1;
+    ASSERT_EQ(connProxyFilter("C:\\App\\allowed.exe", conn, 2), DriverCommon::ConnFilterBlocked);
+    ASSERT_EQ(conn.reason, FORT_CONN_REASON_PROXY_BLOCKED);
+
+    // ... the relay's one too, but its reauthorized flow is kept till its close
+    FORT_CONF_META_CONN relayConn = connFilterConn("8.8.8.8");
+    relayConn.proxy_relay = true;
+    relayConn.proxy_id = 1;
+    ASSERT_NO_FATAL_FAILURE(checkRelayReauthKept("C:\\App\\allowed.exe", relayConn, 2));
+
+    // The logged proxied connection is simulated by the App's current proxy
+    conn = connFilterConn("8.8.8.8");
+    conn.proxied = true;
+    const FilterSimConn simConn = connSimulated("C:\\App\\allowed.exe", conn, 2);
+    ASSERT_EQ(simConn.conn.proxy_id, 2);
+    ASSERT_EQ(simConn.result, DriverCommon::ConnFilterAllowed);
 }
 
 TEST_F(ConnFilterProxyTest, fortServiceHttp3)
@@ -638,6 +687,7 @@ TEST_F(ConnFilterProxyTest, simulateRedirect)
     // The proxied flow stays proxied: blocked by the disabled proxies
     conn = connFilterConn("8.8.8.8");
     conn.proxied = true;
+    conn.proxy_id = 1;
     simConn = connSimulated("C:\\App\\allowed.exe", conn, 1);
     ASSERT_TRUE(simConn.conn.proxied);
     ASSERT_EQ(simConn.result, DriverCommon::ConnFilterBlocked);

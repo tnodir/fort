@@ -107,6 +107,7 @@ static void test_pending_add_proxied(PFORT_PENDING pending, UINT64 flow_id, UINT
 {
     FORT_CONF_META_CONN conn = {
         .proxied = TRUE,
+        .proxy_id = 2,
         .remote_port = 443,
         .flow_id = flow_id,
     };
@@ -249,8 +250,9 @@ static void test_pending_proxied_origin_check(
 
     assert(origin.proxied);
     assert(!origin.remote_ip6);
-    assert(origin.remote_port == 443);
-    assert(origin.remote_ip.v4 == remote_ip);
+    assert(origin.remote.proxy_id == 2);
+    assert(origin.remote.port == 443);
+    assert(origin.remote.ip.v4 == remote_ip);
     assert(endpoint_handle == remote_ip);
 }
 

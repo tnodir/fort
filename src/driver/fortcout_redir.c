@@ -172,9 +172,12 @@ FORT_API void fort_redirect_context_origin(
         .proxied = !relay,
         .proxy_relay = relay,
         .remote_ip6 = ctx->is_ipv6,
-        .remote_port = ctx->remote_port,
         .sender_process_id = relay ? ctx->process_id : 0,
-        .remote_ip = ctx->remote_ip,
+        .remote = {
+            .proxy_id = ctx->proxy_id,
+            .port = ctx->remote_port,
+            .ip = ctx->remote_ip,
+        },
     };
 }
 
@@ -231,7 +234,7 @@ inline static BOOL fort_redirect_origin_equal(
         const FORT_FLOW_ORIGIN *origin, PCFORT_CONF_META_CONN conn)
 {
     return fort_redirect_remote_equal(
-            origin->remote_ip6, origin->remote_port, &origin->remote_ip, conn);
+            origin->remote_ip6, origin->remote.port, &origin->remote.ip, conn);
 }
 
 /* The program's UDP socket's bound endpoint keeps its first destination's origin */

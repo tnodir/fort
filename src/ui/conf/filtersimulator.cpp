@@ -95,14 +95,16 @@ void simulateConnHostName(DriverCommon::ConnFilterConf cf, FilterSimConn &simCon
     simConn.result = DriverCommon::confConnFilter(cf, &conn, app);
 }
 
-// The driver redirects the App's connection to its proxy's relay: it's filtered as proxied
+// The driver redirects the App's connection to its proxy's relay: it's filtered as proxied.
+// The logged proxied one is of the App's current proxy too.
 void simulateConnRedirect(const DriverCommon::ConnFilterConf &cf, FilterSimConn &simConn,
         const FORT_CONF_APP_FIND_RESULT &app)
 {
     FORT_CONF_META_CONN &conn = simConn.conn;
 
-    if (!conn.proxied && DriverCommon::confConnRedirected(cf, &conn, app.data)) {
+    if (conn.proxied || DriverCommon::confConnRedirected(cf, &conn, app.data)) {
         conn.proxied = true;
+        conn.proxy_id = app.data.proxy_id;
     }
 }
 

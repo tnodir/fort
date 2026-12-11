@@ -75,6 +75,16 @@ typedef struct fort_flow_opt
     };
 } FORT_FLOW_OPT, *PFORT_FLOW_OPT;
 
+/* The proxied or relay's flow's original remote */
+typedef struct fort_flow_remote
+{
+    UCHAR proxy_id; /* the proxied or relay's flow's proxy */
+
+    UINT16 port;
+
+    ip_addr_t ip;
+} FORT_FLOW_REMOTE, *PFORT_FLOW_REMOTE;
+
 /* Synchronize with tommy_hashdyn_node! */
 typedef struct fort_flow
 {
@@ -101,13 +111,11 @@ typedef struct fort_flow
     FORT_SPEED_LIMIT_IDS speed_limits;
     FORT_SPEED_LIMIT_IDS old_speed_limits; /* the previous queues may have the flow's packets */
 
-    UINT16 origin_port; /* the proxied or relay's flow's original remote port */
+    FORT_FLOW_REMOTE origin;
 
     FORT_TRAF traf; /* since the last flush, regardless of the process's stat */
 
     struct fort_flow *next_active;
-
-    ip_addr_t origin_ip; /* the proxied or relay's flow's original remote address */
 } FORT_FLOW, *PFORT_FLOW;
 
 typedef const FORT_FLOW *PCFORT_FLOW;
@@ -133,12 +141,10 @@ typedef struct fort_flow_origin
     UCHAR proxy_relay : 1; /* the relay's connection to the proxy for the sender's process */
     UCHAR remote_ip6 : 1; /* the original remote is IPv6 */
 
-    UINT16 remote_port; /* the proxied or relay's connection's original remote port */
-
     /* The process sending the System's packets of the flow or the relay's client, else 0 */
     UINT32 sender_process_id;
 
-    ip_addr_t remote_ip; /* the proxied or relay's connection's original remote address */
+    FORT_FLOW_REMOTE remote; /* of the proxied or relay's connection */
 } FORT_FLOW_ORIGIN, *PFORT_FLOW_ORIGIN;
 
 typedef const FORT_FLOW_ORIGIN *PCFORT_FLOW_ORIGIN;

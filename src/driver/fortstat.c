@@ -399,22 +399,13 @@ inline static BOOL fort_flow_conn_ip6(PCFORT_CONF_META_CONN conn)
     return conn->proxy_relay ? conn->relay_ip6 : conn->isIPv6;
 }
 
-inline static UINT16 fort_flow_conn_proxy_flags(PCFORT_CONF_META_CONN conn)
-{
-    if (!conn->proxied && !conn->proxy_relay)
-        return 0;
-
-    return (conn->proxied ? FORT_FLOW_PROXIED : FORT_FLOW_PROXY_RELAY)
-            | (conn->isIPv6 ? FORT_FLOW_ORIGIN_IP6 : 0);
-}
-
 inline static UINT16 fort_flow_conn_flags(PCFORT_CONF_META_CONN conn)
 {
     return (conn->ip_proto == IPPROTO_TCP ? FORT_FLOW_TCP : 0)
             | (fort_flow_conn_ip6(conn) ? FORT_FLOW_IP6 : 0)
             | (conn->inbound ? FORT_FLOW_INBOUND : 0)
             | (conn->reason == FORT_CONN_REASON_ASK_ALLOWED ? FORT_FLOW_ASK_ALLOWED : 0)
-            | (conn->sent_by_proc ? FORT_FLOW_SENT_BY_PROC : 0) | fort_flow_conn_proxy_flags(conn);
+            | (conn->sent_by_proc ? FORT_FLOW_SENT_BY_PROC : 0);
 }
 
 /* The proxied or relay's connection's remote is the original one */
@@ -430,15 +421,18 @@ FORT_API void fort_flow_conn_origin(PCFORT_CONF_META_CONN conn, PFORT_FLOW_ORIGI
     origin->proxied = (UCHAR) conn->proxied;
     origin->proxy_relay = (UCHAR) conn->proxy_relay;
     origin->remote_ip6 = (UCHAR) conn->isIPv6;
-    origin->remote_port = conn->remote_port;
-    origin->remote_ip = conn->remote_ip;
+    origin->remote = (FORT_FLOW_REMOTE) {
+        .proxy_id = conn->proxy_id,
+        .port = conn->remote_port,
+        .ip = conn->remote_ip,
+    };
 }
 
-inline static void fort_flow_origin_set(PFORT_FLOW flow, PCFORT_CONF_META_CONN conn)
+inline static UINT16 fort_flow_origin_flags(PCFORT_FLOW_ORIGIN origin)
 {
-    /* The connection's remote is the original one */
-    flow->origin_port = conn->remote_port;
-    flow->origin_ip = conn->remote_ip;
+    return (origin->proxied ? FORT_FLOW_PROXIED : 0)
+            | (origin->proxy_relay ? FORT_FLOW_PROXY_RELAY : 0)
+            | (origin->remote_ip6 ? FORT_FLOW_ORIGIN_IP6 : 0);
 }
 
 inline static void fort_flow_opt_set(PCFORT_FLOW_ADD_ARG faa, UINT16 old_flags)
@@ -450,7 +444,10 @@ inline static void fort_flow_opt_set(PCFORT_FLOW_ADD_ARG faa, UINT16 old_flags)
 
     const UCHAR speed_limit = fort_flow_speed_limit_flags(speed_limits);
 
-    flow->opt.flags = speed_limit | fort_flow_conn_flags(conn)
+    FORT_FLOW_ORIGIN origin;
+    fort_flow_conn_origin(conn, &origin);
+
+    flow->opt.flags = speed_limit | fort_flow_conn_flags(conn) | fort_flow_origin_flags(&origin)
             | (old_flags & FORT_FLOW_ASK_ALLOWED) /* till its blocked reauthorization */
             | (old_flags & FORT_FLOW_TRAF_PENDING) /* in the active list */
             | FORT_FLOW_CONN_LOGGED;
@@ -461,9 +458,7 @@ inline static void fort_flow_opt_set(PCFORT_FLOW_ADD_ARG faa, UINT16 old_flags)
 
     flow->speed_limits = speed_limits;
 
-    if (conn->proxied || conn->proxy_relay) {
-        fort_flow_origin_set(flow, conn);
-    }
+    flow->origin = origin.remote; /* the sender's process is the flow's one */
 }
 
 inline static NTSTATUS fort_flow_add_new(PFORT_STAT stat, PFORT_FLOW_ADD_ARG faa)
@@ -756,8 +751,7 @@ static BOOL fort_flow_origin_locked(PFORT_STAT stat, UINT64 flow_id, PFORT_FLOW_
         origin->proxied = (flow_flags & FORT_FLOW_PROXIED) != 0;
         origin->proxy_relay = (flow_flags & FORT_FLOW_PROXY_RELAY) != 0;
         origin->remote_ip6 = (flow_flags & FORT_FLOW_ORIGIN_IP6) != 0;
-        origin->remote_port = flow->origin_port;
-        origin->remote_ip = flow->origin_ip;
+        origin->remote = flow->origin;
     }
 
     return fort_flow_origin_kept(origin);
