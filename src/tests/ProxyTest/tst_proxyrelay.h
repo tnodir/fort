@@ -27,6 +27,9 @@ public:
 
     void setRedirectProxyId(quint8 proxyId) { m_redirectProxyId = proxyId; }
 
+    // The next datagrams' proxies, then the redirect's one
+    void setDatagramProxyIds(const QList<quint8> &proxyIds) { m_datagramProxyIds = proxyIds; }
+
     bool queryRedirect(qintptr socket, ProxyRedirect &redirect) const override
     {
         Q_UNUSED(socket);
@@ -44,7 +47,14 @@ public:
         Q_UNUSED(control);
         Q_UNUSED(controlSize);
 
-        return queryRedirect(qintptr(INVALID_SOCKET), redirect);
+        if (!queryRedirect(qintptr(INVALID_SOCKET), redirect))
+            return false;
+
+        if (!m_datagramProxyIds.isEmpty()) {
+            redirect.proxyId = m_datagramProxyIds.takeFirst();
+        }
+
+        return true;
     }
 
 private:
@@ -53,6 +63,8 @@ private:
     mutable int m_acceptSocketsCount = 0;
 
     QList<int> m_failedAcceptSockets;
+
+    mutable QList<quint8> m_datagramProxyIds;
 };
 
 }
@@ -108,10 +120,15 @@ protected:
         ASSERT_NE(m_udpClient, INVALID_SOCKET);
     }
 
-    void checkUdpEcho(const QByteArray &data)
+    void sendUdp(const QByteArray &data)
     {
         ASSERT_TRUE(TestSocket::sendTo(
                 m_udpClient, m_relay.listenPort(/*isIPv6=*/false, /*isUdp=*/true), data));
+    }
+
+    void checkUdpEcho(const QByteArray &data)
+    {
+        sendUdp(data);
         ASSERT_EQ(TestSocket::recvDatagram(m_udpClient), data);
     }
 
@@ -445,6 +462,65 @@ TEST_F(ProxyRelayTest, udpFragmentDropped)
 
     // Through the same association
     ASSERT_EQ(fakeProxy.udpDatagramsCount(), 2);
+}
+
+TEST_F(ProxyRelayTest, udpProxyWithoutUdp)
+{
+    FakeProxy fakeProxy({});
+    ASSERT_TRUE(fakeProxy.start());
+
+    FakeProxy nextFakeProxy({});
+    ASSERT_TRUE(nextFakeProxy.start());
+
+    // Of the SOCKS5 server: its datagram must not reach it
+    ProxyServer httpProxy = proxyServer(fakeProxy);
+    httpProxy.type = ProxyTypeHttp;
+
+    startUdpRelay(httpProxy);
+
+    m_relay.setProxies({ httpProxy, proxyServer(nextFakeProxy, /*id=*/2) });
+    m_relay.setDatagramProxyIds({ 1, 2 });
+
+    // The datagrams are relayed in order: the dropped one's echo would be received first
+    sendUdp("dropped");
+    checkUdpEcho("ping");
+
+    // The server is free for its SOCKS5 proxy
+    m_relay.setProxies({ proxyServer(fakeProxy), proxyServer(nextFakeProxy, /*id=*/2) });
+    checkUdpEcho("pong");
+
+    m_relay.stop();
+    fakeProxy.wait();
+    nextFakeProxy.wait();
+
+    ASSERT_EQ(fakeProxy.udpDatagramsCount(), 1);
+}
+
+TEST_F(ProxyRelayTest, udpDomainBoundRefused)
+{
+    FakeProxy fakeProxy({ .udpDomainBound = true });
+    ASSERT_TRUE(fakeProxy.start());
+
+    FakeProxy nextFakeProxy({});
+    ASSERT_TRUE(nextFakeProxy.start());
+
+    startUdpRelay(proxyServer(fakeProxy));
+
+    m_relay.setProxies({ proxyServer(fakeProxy), proxyServer(nextFakeProxy, /*id=*/2) });
+    m_relay.setDatagramProxyIds({ 1, 1, 2 });
+
+    // The association without a UDP relay closes its control connection
+    sendUdp("refused");
+    fakeProxy.wait();
+
+    // The datagrams are relayed in order: the refused association's one is dropped
+    sendUdp("dropped");
+    checkUdpEcho("ping");
+
+    ASSERT_FALSE(fakeProxy.hasPendingConn());
+
+    m_relay.stop();
+    nextFakeProxy.wait();
 }
 
 TEST_F(ProxyRelayTest, listenRunning)

@@ -41,6 +41,7 @@ public:
         bool resetAfterHandshake = false;
         bool silent = false; // no handshake's reply
         bool udpFragment = false; // a fragment is sent before the first datagram's echo
+        bool udpDomainBound = false; // the UDP association's reply has a domain name
 
         QByteArray userName;
         QByteArray password;
@@ -66,6 +67,9 @@ public:
 
     // The UDP association's received datagrams
     int udpDatagramsCount() const { return m_udpDatagramsCount; }
+
+    // Another connection waits to be accepted
+    bool hasPendingConn() const;
 
     bool start();
     void wait();

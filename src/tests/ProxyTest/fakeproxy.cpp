@@ -166,6 +166,17 @@ void FakeProxy::wait()
     }
 }
 
+bool FakeProxy::hasPendingConn() const
+{
+    fd_set readSet;
+    FD_ZERO(&readSet);
+    FD_SET(m_socket, &readSet);
+
+    const timeval timeout = {};
+
+    return select(0, &readSet, nullptr, nullptr, &timeout) > 0;
+}
+
 void FakeProxy::serve()
 {
     // Don't hang without a connection
@@ -265,6 +276,11 @@ bool FakeProxy::socks5Connect(SOCKET socket)
 
 bool FakeProxy::socks5UdpAssociate(SOCKET socket)
 {
+    if (m_options.udpDomainBound) {
+        return TestSocket::sendAll(
+                socket, bytes({ 0x05, 0x00, 0x00, 0x03, 9 }) + "localhost" + bytes({ 0, 53 }));
+    }
+
     m_udpSocket = TestSocket::bindUdp();
     if (m_udpSocket == INVALID_SOCKET)
         return false;
