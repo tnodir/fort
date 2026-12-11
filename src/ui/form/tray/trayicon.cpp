@@ -28,8 +28,8 @@
 #include <theme/iniicon.h>
 #include <user/inigraph.h>
 #include <user/iniuser.h>
-#include <util/guiutil.h>
 #include <util/iconcache.h>
+#include <util/iconutil.h>
 #include <util/osutil.h>
 #include <util/window/widgetwindow.h>
 
@@ -469,7 +469,7 @@ void TrayIcon::setupTrayMenuTopActions()
             { QString(), this, SLOT(switchTrayFlag(bool)), tray::ActionSwitchSnoozeAlerts,
                     /*checkable=*/true });
     m_snoozeAlertsAction->setObjectName("snoozeAlertsAction");
-    m_snoozeAlertsAction->setIcon(ControlUtil::checkableIcon(
+    m_snoozeAlertsAction->setIcon(IconUtil::checkableIcon(
             snoozeAlertsIconPath(/*snoozed=*/false), snoozeAlertsIconPath(/*snoozed=*/true)));
     addHotKey(m_snoozeAlertsAction, HotKey::snoozeAlerts);
 
@@ -811,14 +811,14 @@ void TrayIcon::updateTrayIconShape()
 QIcon TrayIcon::getTrayIcon() const
 {
     if (!m_driverFiltering && iniUser().trayShowDisabled()) {
-        return GuiUtil::overlayIcon(m_trayIconPath, ":/icons/cancel.png");
+        return IconUtil::overlayIcon(m_trayIconPath, ":/icons/cancel.png");
     }
 
     if (m_alerted) {
         const QString alertIconPath = ":/icons/error.png";
 
         return m_animatedAlert ? IconCache::icon(alertIconPath)
-                               : GuiUtil::overlayIcon(m_trayIconPath, alertIconPath);
+                               : IconUtil::overlayIcon(m_trayIconPath, alertIconPath);
     }
 
     return IconCache::icon(m_trayIconPath);

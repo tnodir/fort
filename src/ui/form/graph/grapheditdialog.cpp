@@ -14,7 +14,7 @@
 #include <user/inigraph.h>
 #include <user/iniuser.h>
 #include <user/usersettings.h>
-#include <util/guiutil.h>
+#include <util/iconutil.h>
 
 #include "graph_types.h"
 #include "graphoptionsarea.h"
@@ -97,7 +97,7 @@ void GraphEditDialog::setupUi(int graphId)
     this->setWindowModality(Qt::WindowModal);
 
     // Icon
-    this->setWindowIcon(GuiUtil::overlayIcon(":/icons/fort.png", ":/icons/action_log.png"));
+    this->setWindowIcon(IconUtil::overlayIcon(":/icons/fort.png", ":/icons/action_log.png"));
 
     // Help
     ControlUtil::setupHelpShortcut(this, "traffic-graph");

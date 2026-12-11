@@ -10,8 +10,8 @@
 #include <stat/pendingconnmanager.h>
 #include <stat/statsql.h>
 #include <util/dateutil.h>
-#include <util/guiutil.h>
 #include <util/iconcache.h>
+#include <util/iconutil.h>
 #include <util/net/actionrange.h>
 
 namespace {
@@ -217,7 +217,7 @@ QIcon AppPendingConnSearchModel::actionIcon(int row) const
     }
 
     // The pending connection's timeout
-    return GuiUtil::progressIcon(
+    return IconUtil::progressIcon(
             ":/icons/pause.png", timeoutPercent(row), QColor(0xf0, 0xa0, 0x30));
 }
 

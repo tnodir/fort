@@ -19,6 +19,7 @@
 #include <util/dateutil.h>
 #include <util/guiutil.h>
 #include <util/iconcache.h>
+#include <util/iconutil.h>
 #include <util/net/actionrange.h>
 #include <util/net/countryrange.h>
 #include <util/net/netdbutil.h>
@@ -401,7 +402,7 @@ QVariant ConnListModel::dataDecorationAction(const ConnRow &connRow) const
 {
     const auto iconPath = actionIconPath(connRow);
 
-    return connRow.alerted ? GuiUtil::overlayIcon(iconPath, ":/icons/error.png")
+    return connRow.alerted ? IconUtil::overlayIcon(iconPath, ":/icons/error.png")
                            : IconCache::icon(iconPath);
 }
 

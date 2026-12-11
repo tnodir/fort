@@ -17,7 +17,7 @@
 #include <manager/windowmanager.h>
 #include <model/grouplistmodel.h>
 #include <user/iniuser.h>
-#include <util/guiutil.h>
+#include <util/iconutil.h>
 
 #include "groupscontroller.h"
 
@@ -99,7 +99,7 @@ void GroupEditDialog::setupUi()
     this->setWindowModality(Qt::WindowModal);
 
     // Icon
-    this->setWindowIcon(GuiUtil::overlayIcon(":/icons/fort.png", ":/icons/application_double.png"));
+    this->setWindowIcon(IconUtil::overlayIcon(":/icons/fort.png", ":/icons/application_double.png"));
 
     // Help
     ControlUtil::setupHelpShortcut(this, "groups");

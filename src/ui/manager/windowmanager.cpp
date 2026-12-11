@@ -43,6 +43,7 @@
 #include <util/fileutil.h>
 #include <util/guiutil.h>
 #include <util/iconcache.h>
+#include <util/iconutil.h>
 #include <util/osutil.h>
 #include <util/stringutil.h>
 
@@ -608,7 +609,7 @@ void WindowManager::showAboutBox()
             .title = tr("About"),
     });
 
-    box->setWindowIcon(GuiUtil::overlayIcon(":/icons/fort.png", ":/icons/information.png"));
+    box->setWindowIcon(IconUtil::overlayIcon(":/icons/fort.png", ":/icons/information.png"));
     box->setIconPixmap(IconCache::pixmap(":/icons/fort-96.png"));
     box->setTextFormat(Qt::RichText);
 

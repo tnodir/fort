@@ -27,8 +27,8 @@
 #include <model/rulesetmodel.h>
 #include <user/iniuser.h>
 #include <util/conf/confbuffer.h>
-#include <util/guiutil.h>
 #include <util/iconcache.h>
+#include <util/iconutil.h>
 #include <util/net/actionrange.h>
 #include <util/stringutil.h>
 #include <util/textareautil.h>
@@ -248,7 +248,7 @@ void RuleEditDialog::setupUi()
     this->setWindowModality(Qt::WindowModal);
 
     // Icon
-    this->setWindowIcon(GuiUtil::overlayIcon(":/icons/fort.png", ":/icons/script.png"));
+    this->setWindowIcon(IconUtil::overlayIcon(":/icons/fort.png", ":/icons/script.png"));
 
     // Help
     ControlUtil::setupHelpShortcut(this, "edit-rule-dialog");

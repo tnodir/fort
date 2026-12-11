@@ -13,7 +13,6 @@ QT_FORWARD_DECLARE_CLASS(QComboBox)
 QT_FORWARD_DECLARE_CLASS(QFormLayout)
 QT_FORWARD_DECLARE_CLASS(QFrame)
 QT_FORWARD_DECLARE_CLASS(QHeaderView)
-QT_FORWARD_DECLARE_CLASS(QIcon)
 QT_FORWARD_DECLARE_CLASS(QLabel)
 QT_FORWARD_DECLARE_CLASS(QLayout)
 QT_FORWARD_DECLARE_CLASS(QLineEdit)
@@ -89,15 +88,11 @@ public:
             const QString &iconPath, const std::function<void()> &onClicked);
     static QToolButton *createCheckableIconToolButton(
             const QString &iconPath, const QString &checkedIconPath);
-    static QIcon checkableIcon(const QString &iconPath, const QString &checkedIconPath);
-    static QIcon grayUncheckedIcon(const QString &iconPath, const QSize &size);
 
     // As the line edits' Clear button
     static QToolButton *createClearButton(const std::function<void()> &onClicked);
-    static QIcon clearIcon();
 
     static QToolButton *createCloseButton(const std::function<void()> &onClicked);
-    static QIcon closeIcon();
 
     static QToolButton *createSplitterButton(
             const QString &iconPath, const std::function<void()> &onClicked);

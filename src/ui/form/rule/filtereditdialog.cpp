@@ -28,6 +28,7 @@
 #include <util/conf/ruletextparser.h>
 #include <util/guiutil.h>
 #include <util/iconcache.h>
+#include <util/iconutil.h>
 #include <util/net/actionrange.h>
 #include <util/net/dirrange.h>
 #include <util/textareautil.h>
@@ -283,7 +284,7 @@ void FilterEditDialog::setupUi()
     this->setWindowModality(Qt::WindowModal);
 
     // Icon
-    this->setWindowIcon(GuiUtil::overlayIcon(":/icons/fort.png", ":/icons/filter.png"));
+    this->setWindowIcon(IconUtil::overlayIcon(":/icons/fort.png", ":/icons/filter.png"));
 
     // Help
     ControlUtil::setupHelpShortcut(this, "filter-dialog");

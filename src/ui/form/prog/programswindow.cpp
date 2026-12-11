@@ -29,8 +29,8 @@
 #include <manager/windowmanager.h>
 #include <model/applistmodel.h>
 #include <user/iniuser.h>
-#include <util/guiutil.h>
 #include <util/iconcache.h>
+#include <util/iconutil.h>
 #include <util/net/actionrange.h>
 #include <util/window/widgetwindowstatewatcher.h>
 
@@ -471,16 +471,12 @@ void ProgramsWindow::setupFilter()
 
     auto menu = ControlUtil::createMenuByLayout(layout, this);
 
-    m_btFilter = ControlUtil::createButton(":/icons/table_tab_search.png");
+    m_btFilter = ControlUtil::createButton(QString());
     m_btFilter->setObjectName("btFilter");
     m_btFilter->setMenu(menu);
 
     const auto refreshFilter = [&] {
-        const auto isEmpty = !appListModel()->hasFilters();
-
-        m_btFilter->setIcon(isEmpty
-                        ? IconCache::icon(":/icons/table_tab_search.png")
-                        : GuiUtil::overlayIcon(":/icons/table_tab_search.png", ":/icons/tick.png"));
+        m_btFilter->setIcon(IconUtil::filterIcon(appListModel()->hasFilters()));
     };
 
     refreshFilter();

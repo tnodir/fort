@@ -7,6 +7,7 @@
 #include <manager/translationmanager.h>
 #include <manager/windowmanager.h>
 #include <util/iconcache.h>
+#include <util/iconutil.h>
 #include <util/osutil.h>
 
 #include "applinks.h"
@@ -63,7 +64,7 @@ void WindowMenuButton::setupMenu()
     m_actHelp = menu->addAction(IconCache::icon(AppLinks::iconPath(AppLinks::LinkHelp)), QString());
     m_actHelp->setObjectName("actHelp");
 
-    m_actClose = menu->addAction(ControlUtil::closeIcon(), QString());
+    m_actClose = menu->addAction(IconUtil::closeIcon(), QString());
     m_actClose->setObjectName("actClose");
 
     connect(m_actDock, &QAction::triggered, this, &WindowMenuButton::onDockTriggered);

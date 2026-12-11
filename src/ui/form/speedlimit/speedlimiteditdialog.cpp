@@ -19,8 +19,8 @@
 #include <model/connlistmodel.h>
 #include <user/iniuser.h>
 #include <util/formatutil.h>
-#include <util/guiutil.h>
 #include <util/iconcache.h>
+#include <util/iconutil.h>
 
 #include "speedlimitscontroller.h"
 
@@ -140,7 +140,7 @@ void SpeedLimitEditDialog::setupUi()
     this->setWindowModality(Qt::WindowModal);
 
     // Icon
-    this->setWindowIcon(GuiUtil::overlayIcon(":/icons/fort.png", ":/icons/speedometer.png"));
+    this->setWindowIcon(IconUtil::overlayIcon(":/icons/fort.png", ":/icons/speedometer.png"));
 
     // Help
     ControlUtil::setupHelpShortcut(this, "speed-limits");

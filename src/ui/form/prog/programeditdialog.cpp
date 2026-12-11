@@ -40,8 +40,8 @@
 #include <stat/pendingconnmanager.h>
 #include <util/dateutil.h>
 #include <util/fileutil.h>
-#include <util/guiutil.h>
 #include <util/iconcache.h>
+#include <util/iconutil.h>
 #include <util/ioc/ioccontainer.h>
 #include <util/osutil.h>
 #include <util/stringutil.h>
@@ -113,7 +113,7 @@ void ProgramEditDialog::setupUi()
     this->setFont(WindowManager::defaultFont());
 
     // Icon
-    this->setWindowIcon(GuiUtil::overlayIcon(":/icons/fort.png", ":/icons/application.png"));
+    this->setWindowIcon(IconUtil::overlayIcon(":/icons/fort.png", ":/icons/application.png"));
 
     // Modality
     this->setWindowModality(Qt::WindowModal);

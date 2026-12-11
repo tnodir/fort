@@ -10,7 +10,7 @@
 #include <fortglobal.h>
 #include <manager/windowmanager.h>
 #include <user/iniuser.h>
-#include <util/guiutil.h>
+#include <util/iconutil.h>
 #include <util/window/widgetwindowstatewatcher.h>
 
 using namespace Fort;
@@ -124,7 +124,7 @@ void FormWindow::changeEvent(QEvent *event)
 void FormWindow::setupWindowIcon(IniUser &iniUser)
 {
     const auto refreshWindowIcon = [&](const QString &iconPath) {
-        this->setWindowIcon(GuiUtil::overlayIcon(iconPath, windowIconPath()));
+        this->setWindowIcon(IconUtil::overlayIcon(iconPath, windowIconPath()));
     };
 
     QString iconPath;

@@ -20,7 +20,7 @@
 #include <model/zonelistmodel.h>
 #include <model/zonesourcewrapper.h>
 #include <user/iniuser.h>
-#include <util/guiutil.h>
+#include <util/iconutil.h>
 #include <util/json/jsonfilter.h>
 
 #include "zonescontroller.h"
@@ -172,7 +172,7 @@ void ZoneEditDialog::setupUi()
     this->setWindowModality(Qt::WindowModal);
 
     // Icon
-    this->setWindowIcon(GuiUtil::overlayIcon(":/icons/fort.png", ":/icons/ip_class.png"));
+    this->setWindowIcon(IconUtil::overlayIcon(":/icons/fort.png", ":/icons/ip_class.png"));
 
     // Help
     ControlUtil::setupHelpShortcut(this, "zones");

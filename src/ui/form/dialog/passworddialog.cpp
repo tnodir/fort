@@ -10,7 +10,7 @@
 #include <form/controls/controlutil.h>
 #include <fortsettings.h>
 #include <manager/windowmanager.h>
-#include <util/guiutil.h>
+#include <util/iconutil.h>
 #include <util/window/widgetwindow.h>
 
 PasswordDialog::PasswordDialog(QWidget *parent) : QDialog(parent)
@@ -76,7 +76,7 @@ void PasswordDialog::setupUi()
     this->setFont(WindowManager::defaultFont());
 
     // Icon
-    this->setWindowIcon(GuiUtil::overlayIcon(":/icons/fort.png", ":/icons/key.png"));
+    this->setWindowIcon(IconUtil::overlayIcon(":/icons/fort.png", ":/icons/key.png"));
 
     // Help
     ControlUtil::setupHelpShortcut(this, "password");

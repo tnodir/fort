@@ -13,7 +13,7 @@
 #include <form/dialog/dialogsizekeeper.h>
 #include <manager/windowmanager.h>
 #include <user/iniuser.h>
-#include <util/guiutil.h>
+#include <util/iconutil.h>
 
 #include "timeperiodintervaledit.h"
 #include "timeperiodscontroller.h"
@@ -102,7 +102,7 @@ void TimePeriodEditDialog::setupUi()
     this->setWindowModality(Qt::WindowModal);
 
     // Icon
-    this->setWindowIcon(GuiUtil::overlayIcon(":/icons/fort.png", ":/icons/clock.png"));
+    this->setWindowIcon(IconUtil::overlayIcon(":/icons/fort.png", ":/icons/clock.png"));
 
     // Help
     ControlUtil::setupHelpShortcut(this, "time-periods");

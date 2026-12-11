@@ -27,6 +27,7 @@
 #include <user/iniuser.h>
 #include <util/guiutil.h>
 #include <util/iconcache.h>
+#include <util/iconutil.h>
 #include <util/net/actionrange.h>
 #include <util/net/netformatutil.h>
 #include <util/osutil.h>
@@ -55,7 +56,7 @@ QToolButton *createLogConnButton(quint8 actionTypeId, const std::function<void()
 
     auto c = ControlUtil::createIconToolButton(QString(), onClicked);
     c->setCheckable(true);
-    c->setIcon(ControlUtil::grayUncheckedIcon(iconPath, iconSize));
+    c->setIcon(IconUtil::grayUncheckedIcon(iconPath, iconSize));
 
     return c;
 }

@@ -366,6 +366,7 @@ SOURCES += \
     util/gziputil.cpp \
     util/guiutil.cpp \
     util/iconcache.cpp \
+    util/iconutil.cpp \
     util/ini/mapsettings.cpp \
     util/ini/settings.cpp \
     util/ioc/ioccontainer.cpp \
@@ -815,6 +816,7 @@ HEADERS += \
     util/gziputil.h \
     util/guiutil.h \
     util/iconcache.h \
+    util/iconutil.h \
     util/ini/inisetter.h \
     util/ini/mapsettings.h \
     util/ini/settings.h \

@@ -16,13 +16,11 @@
 #include <form/controls/controlutil.h>
 #include <form/controls/labelspincombo.h>
 #include <model/connlistmodel.h>
-#include <util/guiutil.h>
 #include <util/iconcache.h>
+#include <util/iconutil.h>
 #include <util/net/actionrange.h>
 
 namespace {
-
-inline constexpr auto filterIconPath = ":/icons/table_tab_search.png";
 
 inline constexpr int connsLimitMax = 9999;
 
@@ -126,7 +124,7 @@ void ConnFilterArea::setupFilterButton()
 
     auto menu = ControlUtil::createMenuByLayout(layout, this);
 
-    m_btFilter = ControlUtil::createButton(filterIconPath);
+    m_btFilter = ControlUtil::createButton(QString());
     m_btFilter->setObjectName("btFilter");
     m_btFilter->setMenu(menu);
 }
@@ -253,6 +251,5 @@ void ConnFilterArea::updateFilterIcon()
             || std::ranges::any_of(menuFlagBoxes(),
                     [](QCheckBox *cb) { return cb->checkState() != Qt::PartiallyChecked; });
 
-    m_btFilter->setIcon(isMenuFiltered ? GuiUtil::overlayIcon(filterIconPath, ":/icons/tick.png")
-                                       : IconCache::icon(filterIconPath));
+    m_btFilter->setIcon(IconUtil::filterIcon(isMenuFiltered));
 }
