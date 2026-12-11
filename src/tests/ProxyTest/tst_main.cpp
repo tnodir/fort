@@ -1,3 +1,4 @@
+#include "tst_proxybench.h"
 #include "tst_proxyhandshake.h"
 #include "tst_proxyrelay.h"
 
