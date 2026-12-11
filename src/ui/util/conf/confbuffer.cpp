@@ -402,6 +402,10 @@ bool ConfBuffer::parseExeApps(
         return true;
 
     return confAppsWalker->walkApps([&](App &app) -> bool {
+        if (app.proxyId != 0) {
+            opt.proxyApps = true;
+        }
+
         if (app.isWildcard) {
             return parseAppsText(envManager, app, opt);
         } else {
@@ -498,6 +502,7 @@ bool ConfBuffer::addApp(const App &app, bool isNew, appdata_map_t &appsMap, quin
         },
         .zones = app.zones,
         .speed_limits = app.activeSpeedLimits(),
+        .proxy_id = app.proxyId,
         .groups = app.groups,
         .app_id = quint32(app.appId),
     };

@@ -26,6 +26,7 @@ public:
     bool isExtraFlagsEqual(const App &o) const;
     bool isZonesEqual(const App &o) const;
     bool isSpeedLimitsEqual(const App &o) const;
+    bool isLinksEqual(const App &o) const; // to the other conf objects
     bool isPathsEqual(const App &o) const;
     bool isScheduleEqual(const App &o) const;
     bool isTextsEqual(const App &o) const;
@@ -78,6 +79,8 @@ public:
     bool outLimitEnabled : 1 = true;
 
     qint8 scheduleAction : 4 = ActionBlock;
+
+    quint8 proxyId = 0;
 
     FORT_SPEED_LIMIT_IDS speedLimits = {};
 

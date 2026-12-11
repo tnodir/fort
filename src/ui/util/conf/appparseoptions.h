@@ -27,6 +27,7 @@ public:
 
 public:
     bool procWild = false;
+    bool proxyApps = false;
 
     quint32 wildAppsSize = 0;
     quint32 prefixAppsSize = 0;
