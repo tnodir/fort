@@ -35,6 +35,7 @@
 #include <rpc/confappmanagerrpc.h>
 #include <rpc/confgroupmanagerrpc.h>
 #include <rpc/confmanagerrpc.h>
+#include <rpc/confproxymanagerrpc.h>
 #include <rpc/confrulemanagerrpc.h>
 #include <rpc/confspeedlimitmanagerrpc.h>
 #include <rpc/conftimeperiodmanagerrpc.h>
@@ -105,6 +106,7 @@ inline void setupMasterServices(IocContainer *ioc, const FortSettings *settings)
     ioc->setService(new ConfTimePeriodManager());
     ioc->setService(new ConfGroupManager());
     ioc->setService(new ConfSpeedLimitManager());
+    ioc->setService(new ConfProxyManager());
     ioc->setService(new QuotaManager());
     ioc->setService(new StatManager(settings->statFilePath()));
     ioc->setService(new StatConnManager(settings->statConnFilePath()));
@@ -130,6 +132,7 @@ inline void setupClientServices(IocContainer *ioc, const FortSettings *settings)
     ioc->setService<ConfTimePeriodManager>(new ConfTimePeriodManagerRpc());
     ioc->setService<ConfGroupManager>(new ConfGroupManagerRpc());
     ioc->setService<ConfSpeedLimitManager>(new ConfSpeedLimitManagerRpc());
+    ioc->setService<ConfProxyManager>(new ConfProxyManagerRpc());
     ioc->setService<QuotaManager>(new QuotaManagerRpc());
     ioc->setService<StatManager>(new StatManagerRpc(settings->statFilePath()));
     ioc->setService<StatConnManager>(new StatConnManagerRpc(settings->statConnFilePath()));
@@ -237,6 +240,7 @@ void FortManager::initialize()
     setupConfRuleManager();
     setupConfGroupManager();
     setupConfSpeedLimitManager();
+    setupConfProxyManager();
     setupConfZoneManager();
     setupDnsManager();
     setupQuotaManager();
@@ -656,6 +660,17 @@ void FortManager::setupConfSpeedLimitManager()
 {
     // The deleted Speed Limit's id can be reused: clear it from the driver's apps
     connect(confSpeedLimitManager(), &ConfSpeedLimitManager::speedLimitRemoved, this,
+            [&] { updateDriverConf(); });
+}
+
+void FortManager::setupConfProxyManager()
+{
+    auto confProxyManager = Fort::confProxyManager();
+
+    // The deleted Proxy's id can be reused: clear it from the driver's apps
+    connect(confProxyManager, &ConfProxyManager::proxyRemoved, this, [&] { updateDriverConf(); });
+
+    connect(confProxyManager, &ConfProxyManager::proxyLocalsMaskChanged, this,
             [&] { updateDriverConf(); });
 }
 

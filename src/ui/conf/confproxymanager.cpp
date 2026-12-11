@@ -1,0 +1,229 @@
+#include "confproxymanager.h"
+
+#include <sqlite/dbquery.h>
+#include <sqlite/dbvar.h>
+#include <sqlite/sqlitedb.h>
+#include <sqlite/sqlitestmt.h>
+
+#include <conf/proxy.h>
+#include <fortglobal.h>
+#include <util/conf/confutil.h>
+#include <util/dateutil.h>
+
+#include "confmanager.h"
+
+namespace {
+
+#define SELECT_PROXY_FIELDS                                                                        \
+    "    t.proxy_id,"                                                                              \
+    "    t.proxy_type,"                                                                            \
+    "    t.proxy_locals,"                                                                          \
+    "    t.name,"                                                                                  \
+    "    t.notes,"                                                                                 \
+    "    t.host,"                                                                                  \
+    "    t.port,"                                                                                  \
+    "    t.user_name,"                                                                             \
+    "    t.mod_time,"                                                                              \
+    "    t.password"
+
+const char *const sqlSelectProxies = "SELECT" SELECT_PROXY_FIELDS "  FROM proxy t"
+                                     "  ORDER BY t.proxy_id;";
+
+const char *const sqlInsertProxy = "INSERT INTO proxy(proxy_id, proxy_type, proxy_locals,"
+                                   "    name, notes, host, port, user_name, password, mod_time)"
+                                   "  VALUES(?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10);";
+
+const char *const sqlUpdateProxy = "UPDATE proxy"
+                                   "  SET proxy_type = ?2, proxy_locals = ?3, name = ?4,"
+                                   "    notes = ?5, host = ?6, port = ?7, user_name = ?8,"
+                                   "    password = ?9, mod_time = ?10"
+                                   "  WHERE proxy_id = ?1;";
+
+const char *const sqlSelectProxyNameById = "SELECT name FROM proxy WHERE proxy_id = ?1;";
+
+const char *const sqlSelectProxyIds = "SELECT proxy_id FROM proxy"
+                                      "  WHERE proxy_id <= ?1 ORDER BY proxy_id;";
+
+const char *const sqlSelectProxyLocalsIds = "SELECT proxy_id FROM proxy WHERE proxy_locals = 1;";
+
+const char *const sqlDeleteProxy = "DELETE FROM proxy WHERE proxy_id = ?1;";
+
+const char *const sqlDeleteAppProxy = "UPDATE app SET proxy_id = NULL WHERE proxy_id = ?1;";
+
+const char *const sqlUpdateProxyName = "UPDATE proxy SET name = ?2 WHERE proxy_id = ?1;";
+
+}
+
+ConfProxyManager::ConfProxyManager(QObject *parent) :
+    ConfManagerBase(parent), m_proxyNamesCache(sqlSelectProxyNameById)
+{
+    setupProxyNamesCache();
+}
+
+void ConfProxyManager::setUp()
+{
+    m_proxyNamesCache.setUp();
+}
+
+QString ConfProxyManager::proxyNameById(quint8 proxyId)
+{
+    return m_proxyNamesCache.nameById(proxyId);
+}
+
+bool ConfProxyManager::addOrUpdateProxy(Proxy &proxy)
+{
+    const quint32 oldLocalsMask = proxyLocalsMask();
+
+    const bool isNew = (proxy.proxyId == 0);
+
+    if (!saveProxy(proxy, isNew))
+        return false;
+
+    if (isNew) {
+        emit proxyAdded();
+    } else {
+        emit proxyUpdated();
+    }
+
+    if (proxyLocalsMask() != oldLocalsMask) {
+        emit proxyLocalsMaskChanged();
+    }
+
+    return true;
+}
+
+bool ConfProxyManager::deleteProxy(quint8 proxyId)
+{
+    bool ok = false;
+
+    beginWriteTransaction();
+
+    const QVariantList vars = { proxyId };
+
+    if (DbQuery(sqliteDb(), &ok).sql(sqlDeleteProxy).vars(vars).executeOk()) {
+        // Delete the Proxy from Programs
+        DbQuery(sqliteDb(), &ok).sql(sqlDeleteAppProxy).vars(vars).executeOk();
+    }
+
+    endTransaction(ok);
+
+    if (ok) {
+        emit proxyRemoved(proxyId);
+    }
+
+    return ok;
+}
+
+bool ConfProxyManager::updateProxyName(quint8 proxyId, const QString &name)
+{
+    if (!executeWrite(sqlUpdateProxyName, { proxyId, name }))
+        return false;
+
+    emit proxyRenamed();
+
+    return true;
+}
+
+bool ConfProxyManager::walkProxies(const std::function<walkProxiesCallback> &func) const
+{
+    SqliteStmt stmt;
+    if (!DbQuery(sqliteDb()).sql(sqlSelectProxies).prepare(stmt))
+        return false;
+
+    while (stmt.step() == SqliteStmt::StepRow) {
+        Proxy proxy;
+        fillProxy(proxy, stmt);
+        proxy.passwordError = !decryptPassword(stmt.columnBlob(9), proxy.password);
+        proxy.password = stmt.columnText(10);
+
+        if (!func(proxy))
+            return false;
+    }
+
+    return true;
+}
+
+quint32 ConfProxyManager::proxyLocalsMask() const
+{
+    SqliteStmt stmt;
+    if (!DbQuery(sqliteDb()).sql(sqlSelectProxyLocalsIds).prepare(stmt))
+        return 0;
+
+    quint32 mask = 0;
+
+    while (stmt.step() == SqliteStmt::StepRow) {
+        const int proxyId = stmt.columnInt(0);
+
+        if (Q_UNLIKELY(proxyId <= 0 || proxyId > ConfUtil::proxyMaxCount()))
+            continue; // skip an out of range Proxy
+
+        mask |= (quint32(1) << (proxyId - 1));
+    }
+
+    return mask;
+}
+
+void ConfProxyManager::setupProxyNamesCache()
+{
+    auto cache = &m_proxyNamesCache;
+
+    // A cached missing Proxy's id may be reused
+    connect(this, &ConfProxyManager::proxyAdded, cache, &ConfNamesCache::clear);
+    connect(this, &ConfProxyManager::proxyRemoved, cache, &ConfNamesCache::clear);
+    connect(this, &ConfProxyManager::proxyUpdated, cache, &ConfNamesCache::clear);
+    connect(this, &ConfProxyManager::proxyRenamed, cache, &ConfNamesCache::clear);
+}
+
+bool ConfProxyManager::saveProxy(Proxy &proxy, bool isNew)
+{
+    bool ok = true;
+
+    beginWriteTransaction();
+
+    if (isNew) {
+        proxy.proxyId = DbQuery(sqliteDb(), &ok)
+                                .sql(sqlSelectProxyIds)
+                                .vars({ ConfUtil::proxyMaxCount() })
+                                .getFreeId(/*maxId=*/ConfUtil::proxyMaxCount());
+    }
+
+    if (ok) {
+        const QVariantList vars = {
+            proxy.proxyId,
+            proxy.type,
+            bool(proxy.proxyLocals),
+            proxy.name,
+            proxy.notes,
+            proxy.host,
+            proxy.port,
+            DbVar::nullable(proxy.userName),
+            DbVar::nullable(proxy.password),
+            DateUtil::now(),
+        };
+
+        DbQuery(sqliteDb(), &ok)
+                .sql(isNew ? sqlInsertProxy : sqlUpdateProxy)
+                .vars(vars)
+                .executeOk();
+
+        // The updated Proxy may be deleted
+        ok = ok && sqliteDb()->changes() != 0;
+    }
+
+    endTransaction(ok);
+
+    return ok;
+}
+
+void ConfProxyManager::fillProxy(Proxy &proxy, const SqliteStmt &stmt)
+{
+    proxy.proxyId = stmt.columnInt(0);
+    proxy.type = ProxyType(stmt.columnInt(1));
+    proxy.proxyLocals = stmt.columnBool(2);
+    proxy.name = stmt.columnText(3);
+    proxy.notes = stmt.columnText(4);
+    proxy.host = stmt.columnText(5);
+    proxy.port = stmt.columnUInt(6);
+    proxy.userName = stmt.columnText(7);
+    proxy.modTime = stmt.columnDateTime(8);
+}

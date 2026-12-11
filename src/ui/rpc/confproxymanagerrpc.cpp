@@ -1,0 +1,143 @@
+#include "confproxymanagerrpc.h"
+
+#include <conf/proxy.h>
+#include <fortglobal.h>
+#include <rpc/rpcmanager.h>
+
+using namespace Fort;
+
+namespace {
+
+bool processConfProxyManager_addOrUpdateProxy(
+        ConfProxyManager *confProxyManager, const ProcessCommandArgs &p, ProcessCommandResult &r)
+{
+    Proxy proxy = ConfProxyManagerRpc::varListToProxy(p.args);
+
+    const bool ok = confProxyManager->addOrUpdateProxy(proxy);
+    r.args = { proxy.proxyId };
+    return ok;
+}
+
+bool processConfProxyManager_deleteProxy(ConfProxyManager *confProxyManager,
+        const ProcessCommandArgs &p, ProcessCommandResult & /*r*/)
+{
+    return confProxyManager->deleteProxy(p.args.value(0).toUInt());
+}
+
+bool processConfProxyManager_updateProxyName(ConfProxyManager *confProxyManager,
+        const ProcessCommandArgs &p, ProcessCommandResult & /*r*/)
+{
+    return confProxyManager->updateProxyName(p.args.value(0).toUInt(), p.args.value(1).toString());
+}
+
+using processConfProxyManager_func = bool (*)(
+        ConfProxyManager *confProxyManager, const ProcessCommandArgs &p, ProcessCommandResult &r);
+
+static const processConfProxyManager_func processConfProxyManager_funcList[] = {
+    &processConfProxyManager_addOrUpdateProxy, // Rpc_ConfProxyManager_addOrUpdateProxy,
+    &processConfProxyManager_deleteProxy, // Rpc_ConfProxyManager_deleteProxy,
+    &processConfProxyManager_updateProxyName, // Rpc_ConfProxyManager_updateProxyName,
+};
+
+inline bool processConfProxyManagerRpcResult(
+        ConfProxyManager *confProxyManager, const ProcessCommandArgs &p, ProcessCommandResult &r)
+{
+    const processConfProxyManager_func func = RpcManager::getProcessFunc(p.command,
+            processConfProxyManager_funcList, Control::Rpc_ConfProxyManager_addOrUpdateProxy,
+            Control::Rpc_ConfProxyManager_updateProxyName);
+
+    return func ? func(confProxyManager, p, r) : false;
+}
+
+}
+
+ConfProxyManagerRpc::ConfProxyManagerRpc(QObject *parent) : ConfProxyManager(parent) { }
+
+bool ConfProxyManagerRpc::addOrUpdateProxy(Proxy &proxy)
+{
+    QVariantList resArgs;
+
+    if (!rpcManager()->doOnServer(
+                Control::Rpc_ConfProxyManager_addOrUpdateProxy, proxyToVarList(proxy), &resArgs))
+        return false;
+
+    proxy.proxyId = resArgs.value(0).toUInt();
+
+    return true;
+}
+
+bool ConfProxyManagerRpc::deleteProxy(quint8 proxyId)
+{
+    return rpcManager()->doOnServer(Control::Rpc_ConfProxyManager_deleteProxy, { proxyId });
+}
+
+bool ConfProxyManagerRpc::updateProxyName(quint8 proxyId, const QString &name)
+{
+    return rpcManager()->doOnServer(
+            Control::Rpc_ConfProxyManager_updateProxyName, { proxyId, name });
+}
+
+QVariantList ConfProxyManagerRpc::proxyToVarList(const Proxy &proxy)
+{
+    return { bool(proxy.proxyLocals), proxy.type, proxy.proxyId, proxy.port, proxy.name,
+        proxy.notes, proxy.host, proxy.userName, proxy.password };
+}
+
+Proxy ConfProxyManagerRpc::varListToProxy(const QVariantList &v)
+{
+    Proxy proxy;
+    proxy.proxyLocals = v.value(0).toBool();
+    proxy.type = ProxyType(v.value(1).toInt());
+    proxy.proxyId = v.value(2).toUInt();
+    proxy.port = v.value(3).toUInt();
+    proxy.name = v.value(4).toString();
+    proxy.notes = v.value(5).toString();
+    proxy.host = v.value(6).toString();
+    proxy.userName = v.value(7).toString();
+    proxy.password = v.value(8).toString();
+    return proxy;
+}
+
+bool ConfProxyManagerRpc::processServerCommand(const ProcessCommandArgs &p, ProcessCommandResult &r)
+{
+    auto confProxyManager = Fort::confProxyManager();
+
+    switch (p.command) {
+    case Control::Rpc_ConfProxyManager_proxyAdded: {
+        emit confProxyManager->proxyAdded();
+        return true;
+    }
+    case Control::Rpc_ConfProxyManager_proxyRemoved: {
+        emit confProxyManager->proxyRemoved(p.args.value(0).toUInt());
+        return true;
+    }
+    case Control::Rpc_ConfProxyManager_proxyUpdated: {
+        emit confProxyManager->proxyUpdated();
+        return true;
+    }
+    case Control::Rpc_ConfProxyManager_proxyRenamed: {
+        emit confProxyManager->proxyRenamed();
+        return true;
+    }
+    default: {
+        r.ok = processConfProxyManagerRpcResult(confProxyManager, p, r);
+        r.isSendResult = true;
+        return true;
+    }
+    }
+}
+
+void ConfProxyManagerRpc::setupServerSignals(RpcManager *rpcManager)
+{
+    auto confProxyManager = Fort::confProxyManager();
+
+    connect(confProxyManager, &ConfProxyManager::proxyAdded, rpcManager,
+            [=] { rpcManager->invokeOnClients(Control::Rpc_ConfProxyManager_proxyAdded); });
+    connect(confProxyManager, &ConfProxyManager::proxyRemoved, rpcManager, [=](quint8 proxyId) {
+        rpcManager->invokeOnClients(Control::Rpc_ConfProxyManager_proxyRemoved, { proxyId });
+    });
+    connect(confProxyManager, &ConfProxyManager::proxyUpdated, rpcManager,
+            [=] { rpcManager->invokeOnClients(Control::Rpc_ConfProxyManager_proxyUpdated); });
+    connect(confProxyManager, &ConfProxyManager::proxyRenamed, rpcManager,
+            [=] { rpcManager->invokeOnClients(Control::Rpc_ConfProxyManager_proxyRenamed); });
+}
