@@ -15,7 +15,8 @@ bool processProxyManager_updateState(const ProcessCommandArgs &p)
                 .running = p.args.value(0).toBool(),
                 .listening4 = p.args.value(1).toBool(),
                 .listening6 = p.args.value(2).toBool(),
-                .errorMessage = p.args.value(3).toString(),
+                .unresolvedMask = p.args.value(3).toUInt(),
+                .errorMessage = p.args.value(4).toString(),
         });
     }
     return true;
@@ -29,7 +30,8 @@ QVariantList ProxyManagerRpc::updateState_args()
 {
     const ProxyRelayStatus &status = Fort::proxyManager()->status();
 
-    return { status.running, status.listening4, status.listening6, status.errorMessage };
+    return { status.running, status.listening4, status.listening6, status.unresolvedMask,
+        status.errorMessage };
 }
 
 bool ProxyManagerRpc::processInitClient(ControlWorker *w)

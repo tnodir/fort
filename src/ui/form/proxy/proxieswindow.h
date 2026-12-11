@@ -3,8 +3,12 @@
 
 #include <form/controls/listwindow.h>
 
+class QLabel;
+
 class ProxiesController;
 class ProxyEditDialog;
+
+struct ProxyRelayStatus;
 
 class ProxiesWindow : public ListWindow
 {
@@ -32,12 +36,22 @@ protected:
     void deleteItem(int row) override;
 
 protected slots:
+    void retranslateUi() override;
     void retranslateWindowTitle() override;
 
 private:
+    void setupHeader();
+    void setupRelayStatus();
     void setupTableProxiesHeader();
 
+    void updateRelayStatus();
+
+    static QString relayStatusText(const ProxyRelayStatus &status);
+
 private:
+    QLabel *m_iconRelayError = nullptr;
+    QLabel *m_labelRelayStatus = nullptr;
+
     ProxyEditDialog *m_formProxyEdit = nullptr;
 };
 

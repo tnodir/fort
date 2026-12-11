@@ -50,7 +50,13 @@ protected:
     QString sqlBase() const override;
 
 private:
+    void refreshStatus();
+
     QVariant dataDisplay(const QModelIndex &index) const;
+    QVariant dataToolTip(const QModelIndex &index) const;
+    QVariant dataDecoration(const QModelIndex &index) const;
+
+    bool isHostUnresolved(const QModelIndex &index) const;
 
 private:
     mutable ProxyRow m_proxyRow;

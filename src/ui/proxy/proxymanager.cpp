@@ -158,8 +158,31 @@ void ProxyManager::updateStatus(const QString &errorMessage)
             .running = m_relay.isRunning(),
             .listening4 = (ports.port4 != 0),
             .listening6 = (ports.port6 != 0),
+            .unresolvedMask = unresolvedProxiesMask(),
             .errorMessage = errorMessage,
     });
+}
+
+void ProxyManager::updateUnresolvedStatus()
+{
+    ProxyRelayStatus status = m_status;
+    status.unresolvedMask = unresolvedProxiesMask();
+
+    setStatus(status);
+}
+
+quint32 ProxyManager::unresolvedProxiesMask() const
+{
+    quint32 mask = 0;
+
+    for (const ProxyServer &proxy : m_proxies) {
+        // The failed lookups keep the old addresses
+        if (proxy.addresses.isEmpty() && m_proxyHosts.value(proxy.id).retrySecs != 0) {
+            mask |= (quint32(1) << (proxy.id - 1));
+        }
+    }
+
+    return mask;
 }
 
 void ProxyManager::setupConfManagers()
@@ -189,6 +212,8 @@ void ProxyManager::loadProxies()
     m_relay.setProxies(m_proxies);
 
     lookupProxyHosts();
+
+    updateUnresolvedStatus();
 }
 
 void ProxyManager::addProxy(const Proxy &proxy, const QList<ProxyServer> &oldProxies,
@@ -250,6 +275,8 @@ void ProxyManager::onProxyHostLookedUp(quint32 generation, quint8 proxyId, const
     host.nextLookup = QDeadlineTimer((ok ? proxyHostRefreshSecs : host.retrySecs) * 1000);
 
     scheduleProxyHostsLookup();
+
+    updateUnresolvedStatus();
 }
 
 bool ProxyManager::setProxyAddresses(quint8 proxyId, const QHostInfo &info)

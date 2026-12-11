@@ -21,9 +21,16 @@ struct ProxyRelayStatus
 {
     bool operator==(const ProxyRelayStatus &o) const = default;
 
+    bool isHostUnresolved(quint8 proxyId) const
+    {
+        return proxyId != 0 && (unresolvedMask & (quint32(1) << (proxyId - 1))) != 0;
+    }
+
     bool running = false;
     bool listening4 = false; // the IPv4 connections are relayed
     bool listening6 = false; // the IPv6 connections are relayed
+
+    quint32 unresolvedMask = 0; // the Proxies without addresses after their hosts' failed lookups
 
     // Of the last start
     QString errorMessage;
@@ -71,6 +78,8 @@ protected:
 private:
     bool listenRelay(bool isIPv6, QString &errorMessage);
     void updateStatus(const QString &errorMessage = {});
+    void updateUnresolvedStatus();
+    quint32 unresolvedProxiesMask() const;
 
     void setupConfManagers();
 
