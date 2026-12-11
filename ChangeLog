@@ -1,5 +1,13 @@
 Fort Firewall ChangeLog
 
+v3.21.9, 2026-12-11:
+- UI: Activity: Add the Program action to the context menu (#82).
+- UI: Connections: Use the direction icons; Move the Action and Direction filters out of the Filters menu.
+- UI: Main Window: Show a context menu by the docks' tabs buttons.
+- UI: Options: Change the defaults: Purge Obsolete only on mounted drives: on; System Notifications for New Programs: off; Countries Downloader: every 7 days.
+- UI: Report: Add the installer's SetupLog.txt.
+- Installer: Write the driver scripts' logs only into FORT_DRIVER_LOG_DIR.
+
 v3.21.8, 2026-12-09:
 - UI: DNS Forwarder: Add the DNS over HTTP/3 resolver (#827).
 - UI: DNS Forwarder: Time out a DNS over HTTPS server's slow answer to fail over to the next one.
