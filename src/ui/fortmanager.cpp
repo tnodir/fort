@@ -686,7 +686,7 @@ void FortManager::setupConfProxyManager()
                 }
             });
 
-    connect(confProxyManager, &ConfProxyManager::proxyLocalsMaskChanged, this,
+    connect(confProxyManager, &ConfProxyManager::proxyMasksChanged, this,
             [&] { updateDriverConf(); });
 }
 

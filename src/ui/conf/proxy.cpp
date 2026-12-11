@@ -4,8 +4,9 @@
 
 bool Proxy::isOptionsEqual(const Proxy &o) const
 {
-    return proxyLocals == o.proxyLocals && type == o.type && port == o.port && notes == o.notes
-            && host == o.host && userName == o.userName && password == o.password;
+    return proxyLocals == o.proxyLocals && proxyUdp == o.proxyUdp && type == o.type
+            && port == o.port && notes == o.notes && host == o.host && userName == o.userName
+            && password == o.password;
 }
 
 bool Proxy::isNameEqual(const Proxy &o) const

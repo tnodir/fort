@@ -18,6 +18,7 @@ namespace {
     "    t.proxy_id,"                                                                              \
     "    t.proxy_type,"                                                                            \
     "    t.proxy_locals,"                                                                          \
+    "    t.proxy_udp,"                                                                             \
     "    t.name,"                                                                                  \
     "    t.notes,"                                                                                 \
     "    t.host,"                                                                                  \
@@ -30,13 +31,14 @@ const char *const sqlSelectProxies = "SELECT" SELECT_PROXY_FIELDS "  FROM proxy 
                                      "  ORDER BY t.proxy_id;";
 
 const char *const sqlInsertProxy = "INSERT INTO proxy(proxy_id, proxy_type, proxy_locals,"
-                                   "    name, notes, host, port, user_name, password, mod_time)"
-                                   "  VALUES(?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10);";
+                                   "    proxy_udp, name, notes, host, port, user_name, password,"
+                                   "    mod_time)"
+                                   "  VALUES(?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11);";
 
 const char *const sqlUpdateProxy = "UPDATE proxy"
-                                   "  SET proxy_type = ?2, proxy_locals = ?3, name = ?4,"
-                                   "    notes = ?5, host = ?6, port = ?7, user_name = ?8,"
-                                   "    password = ?9, mod_time = ?10"
+                                   "  SET proxy_type = ?2, proxy_locals = ?3, proxy_udp = ?4,"
+                                   "    name = ?5, notes = ?6, host = ?7, port = ?8,"
+                                   "    user_name = ?9, password = ?10, mod_time = ?11"
                                    "  WHERE proxy_id = ?1;";
 
 const char *const sqlSelectProxyNameById = "SELECT name FROM proxy WHERE proxy_id = ?1;";
@@ -47,6 +49,9 @@ const char *const sqlSelectProxyIds = "SELECT proxy_id FROM proxy"
                                       "  WHERE proxy_id <= ?1 ORDER BY proxy_id;";
 
 const char *const sqlSelectProxyLocalsIds = "SELECT proxy_id FROM proxy WHERE proxy_locals = 1;";
+
+const char *const sqlSelectProxyUdpIds = "SELECT proxy_id FROM proxy"
+                                         "  WHERE proxy_udp = 1 AND proxy_type = ?1;";
 
 const char *const sqlDeleteProxy = "DELETE FROM proxy WHERE proxy_id = ?1;";
 
@@ -64,7 +69,12 @@ ConfProxyManager::ConfProxyManager(QObject *parent) :
 
 void ConfProxyManager::setUp()
 {
+    auto confManager = Fort::dependency<ConfManager>();
+
     m_proxyNamesCache.setUp();
+
+    // The imported DB may reuse the ids
+    connect(confManager, &ConfManager::imported, this, &ConfProxyManager::resetProxyMasks);
 }
 
 QString ConfProxyManager::proxyNameById(quint8 proxyId)
@@ -84,11 +94,14 @@ QString ConfProxyManager::proxyPasswordById(quint8 proxyId) const
 bool ConfProxyManager::addOrUpdateProxy(Proxy &proxy)
 {
     const quint32 oldLocalsMask = proxyLocalsMask();
+    const quint32 oldUdpMask = proxyUdpMask();
 
     const bool isNew = (proxy.proxyId == 0);
 
     if (!saveProxy(proxy, isNew))
         return false;
+
+    resetProxyMasks();
 
     if (isNew) {
         emit proxyAdded();
@@ -96,8 +109,8 @@ bool ConfProxyManager::addOrUpdateProxy(Proxy &proxy)
         emit proxyUpdated();
     }
 
-    if (proxyLocalsMask() != oldLocalsMask) {
-        emit proxyLocalsMaskChanged();
+    if (proxyLocalsMask() != oldLocalsMask || proxyUdpMask() != oldUdpMask) {
+        emit proxyMasksChanged();
     }
 
     return true;
@@ -119,6 +132,8 @@ bool ConfProxyManager::deleteProxy(quint8 proxyId)
     endTransaction(ok);
 
     if (ok) {
+        resetProxyMasks();
+
         const bool defaultReset = resetDefaultProxy(proxyId);
 
         emit proxyRemoved(proxyId, defaultReset);
@@ -156,7 +171,6 @@ bool ConfProxyManager::walkProxies(const std::function<walkProxiesCallback> &fun
     while (stmt.step() == SqliteStmt::StepRow) {
         Proxy proxy;
         fillProxy(proxy, stmt);
-        proxy.passwordError = !decryptPassword(stmt.columnBlob(9), proxy.password);
         proxy.password = stmt.columnText(10);
 
         if (!func(proxy))
@@ -166,10 +180,35 @@ bool ConfProxyManager::walkProxies(const std::function<walkProxiesCallback> &fun
     return true;
 }
 
-quint32 ConfProxyManager::proxyLocalsMask() const
+quint32 ConfProxyManager::proxyLocalsMask()
+{
+    checkProxyMasks();
+
+    return m_proxyLocalsMask;
+}
+
+quint32 ConfProxyManager::proxyUdpMask()
+{
+    checkProxyMasks();
+
+    return m_proxyUdpMask;
+}
+
+void ConfProxyManager::checkProxyMasks()
+{
+    if (m_proxyMasksValid)
+        return;
+
+    m_proxyLocalsMask = proxyIdsMask(sqlSelectProxyLocalsIds);
+    m_proxyUdpMask = proxyIdsMask(sqlSelectProxyUdpIds, { ProxyTypeSocks5 });
+
+    m_proxyMasksValid = true;
+}
+
+quint32 ConfProxyManager::proxyIdsMask(const char *sql, const QVariantList &vars) const
 {
     SqliteStmt stmt;
-    if (!DbQuery(sqliteDb()).sql(sqlSelectProxyLocalsIds).prepare(stmt))
+    if (!DbQuery(sqliteDb()).sql(sql).vars(vars).prepare(stmt))
         return 0;
 
     quint32 mask = 0;
@@ -215,6 +254,7 @@ bool ConfProxyManager::saveProxy(Proxy &proxy, bool isNew)
             proxy.proxyId,
             proxy.type,
             bool(proxy.proxyLocals),
+            bool(proxy.proxyUdp),
             proxy.name,
             proxy.notes,
             proxy.host,
@@ -257,10 +297,11 @@ void ConfProxyManager::fillProxy(Proxy &proxy, const SqliteStmt &stmt)
     proxy.proxyId = stmt.columnInt(0);
     proxy.type = ProxyType(stmt.columnInt(1));
     proxy.proxyLocals = stmt.columnBool(2);
-    proxy.name = stmt.columnText(3);
-    proxy.notes = stmt.columnText(4);
-    proxy.host = stmt.columnText(5);
-    proxy.port = stmt.columnUInt(6);
-    proxy.userName = stmt.columnText(7);
-    proxy.modTime = stmt.columnDateTime(8);
+    proxy.proxyUdp = stmt.columnBool(3);
+    proxy.name = stmt.columnText(4);
+    proxy.notes = stmt.columnText(5);
+    proxy.host = stmt.columnText(6);
+    proxy.port = stmt.columnUInt(7);
+    proxy.userName = stmt.columnText(8);
+    proxy.modTime = stmt.columnDateTime(9);
 }

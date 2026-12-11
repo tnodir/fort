@@ -193,6 +193,7 @@ QString ProxyListModel::sqlBase() const
            "    proxy_id,"
            "    proxy_type,"
            "    proxy_locals,"
+           "    proxy_udp,"
            "    name,"
            "    notes,"
            "    host,"

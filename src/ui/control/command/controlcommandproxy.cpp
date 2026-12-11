@@ -60,6 +60,7 @@ bool fillProxyFields(ProcessCommandResult &r, Proxy &proxy, const QVariantList &
         { "userName", proxy.userName },
         { "password", proxy.password },
         { "proxyLocals", bool(proxy.proxyLocals) },
+        { "proxyUdp", bool(proxy.proxyUdp) },
         { "notes", proxy.notes },
     };
 
@@ -74,6 +75,7 @@ bool fillProxyFields(ProcessCommandResult &r, Proxy &proxy, const QVariantList &
     proxy.userName = fields["userName"].toString();
     proxy.password = fields["password"].toString();
     proxy.proxyLocals = fields["proxyLocals"].toBool();
+    proxy.proxyUdp = fields["proxyUdp"].toBool();
     proxy.notes = fields["notes"].toString();
 
     return true;
@@ -150,7 +152,8 @@ bool ControlCommandProxy::processCommand(const ProcessCommandArgs &p, ProcessCom
     if (proxyAction == ProxyActionInvalid || p.args.size() < proxyActionArgsCount(proxyAction)) {
         r.errorMessage = "Usage: proxy add <proxy-name> <host> <port> [<key>=<value>...]"
                          " | proxy del <proxy-id>;"
-                         " <key>: type (socks5|http), userName, password, proxyLocals, notes";
+                         " <key>: type (socks5|http), userName, password, proxyLocals, proxyUdp,"
+                         " notes";
         return false;
     }
 
