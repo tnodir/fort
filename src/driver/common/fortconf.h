@@ -541,6 +541,11 @@ typedef struct fort_conf_meta_conn
     UINT16 proc_logged : 1; /* the process's PROC_NEW is logged */
     UINT16 flow_logging : 1; /* the CONN logs the flow */
     UINT16 activity_only : 1; /* the CONN isn't logged by the flags, only for the Activity */
+    UINT16 proxied : 1; /* the program's connection to the proxy's relay: by its original remote */
+    UINT16 proxy_relay : 1; /* the relay's connection to the proxy: of the program of process_id */
+    UINT16 relay_unknown : 1; /* the Service's proxy connection without its relay's program */
+    UINT16 relay_reauth : 1; /* the reauthorized relay's flow by its kept origin: not blocked */
+    UINT16 relay_ip6 : 1; /* the relay's connection's own IP version: isIPv6 is of its remote */
 
     FORT_CONF_CONN_ACTIONS act;
 
