@@ -529,6 +529,26 @@ TEST_F(ConnFilterProxyTest, relayReauth)
     ASSERT_NO_FATAL_FAILURE(checkRelayReauthKept("C:\\App\\allowed.exe", relayConn, 1));
 }
 
+TEST_F(ConnFilterProxyTest, fortServiceHttp3)
+{
+    writeConf({ .dnsHttp3Ips = { "8.8.8.8" } });
+
+    confFlags()->proxy_enabled = true;
+    confFlags()->dns_forwarder_enabled = true;
+
+    // The System's QUIC to the DNS Forwarder's HTTP/3 servers isn't blocked by its proxy
+    FORT_CONF_META_CONN conn = connFilterSystemConn("8.8.8.8");
+    ASSERT_EQ(connProxyFilter("System", conn, 1), DriverCommon::ConnFilterAllowed);
+    ASSERT_EQ(conn.reason, FORT_CONN_REASON_DNS_FORWARDER);
+
+    // ... its other QUIC allowed by the Filter Mode is
+    setFilterMode(FirewallConf::ModeAllowAll);
+
+    conn = connFilterSystemConn("8.8.4.4");
+    ASSERT_EQ(connProxyFilter("System", conn, 1), DriverCommon::ConnFilterBlocked);
+    ASSERT_EQ(conn.reason, FORT_CONN_REASON_PROXY_BLOCKED);
+}
+
 TEST_F(ConnFilterProxyTest, simulateRedirect)
 {
     confFlags()->proxy_enabled = true;

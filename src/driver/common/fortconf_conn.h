@@ -74,6 +74,10 @@ FORT_API BOOL fort_conf_conn_app_allowed(
 FORT_API BOOL fort_conf_conn_ask_allowed(PCFORT_CONF_CONN_FILTER filter, PFORT_CONF_META_CONN conn,
         const FORT_APP_DATA app_data, UCHAR reason);
 
+/* WinHTTP's HTTP/3 is sent by the System's thread (the kernel's QUIC), not by the Service's */
+FORT_API BOOL fort_conf_conn_dns_http3_allowed(
+        PCFORT_CONF_CONN_FILTER filter, PCFORT_CONF_META_CONN conn);
+
 FORT_API BOOL fort_conf_conn_is_tcp_udp(PCFORT_CONF_META_CONN conn);
 
 /* Sets the conn's is_local_net by the LAN addresses */

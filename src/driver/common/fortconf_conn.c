@@ -295,8 +295,7 @@ inline static BOOL fort_conf_conn_asked_by_app(PCFORT_CONF_META_CONN conn)
     return conn->reason == FORT_CONN_REASON_FILTER_MODE || conn->reason == FORT_CONN_REASON_PROGRAM;
 }
 
-/* WinHTTP's HTTP/3 is sent by the System's thread (the kernel's QUIC), not by the Service's */
-inline static BOOL fort_conf_conn_dns_http3_allowed(
+FORT_API BOOL fort_conf_conn_dns_http3_allowed(
         PCFORT_CONF_CONN_FILTER filter, PCFORT_CONF_META_CONN conn)
 {
     if (conn->process_id != FORT_SYSTEM_PROCESS_ID || conn->inbound)
