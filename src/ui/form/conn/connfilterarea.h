@@ -3,6 +3,8 @@
 
 #include <QWidget>
 
+#include <array>
+
 #include <util/conf/connlistfilter.h>
 
 QT_FORWARD_DECLARE_CLASS(QCheckBox)
@@ -46,7 +48,10 @@ private:
     QMenu *createFlagMenu(const QStringList &iconPaths);
 
     void onFilterEdited();
-    void clearFilter();
+    void clearMenuFilters(); // of the Filters button's menu only
+
+    // The Filters button's menu's check boxes of the flags
+    std::array<QCheckBox *, 2> menuFlagBoxes() const;
 
     /* Returns whether the filter is changed */
     bool updateFilter();
