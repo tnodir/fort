@@ -1,0 +1,56 @@
+#ifndef FORTCONF_PROXY_H
+#define FORTCONF_PROXY_H
+
+#include "fortconf_conn.h"
+
+#if defined(__cplusplus)
+extern "C" {
+#endif
+
+/* The master's proxy relay accepts the redirected connections on its port */
+FORT_API BOOL fort_conf_conn_is_relay_accept(
+        PCFORT_CONF_META_CONN conn, const FORT_CONF_RELAY_PORTS relay_ports);
+
+/* The proxied or relay's connection is filtered by its origin */
+FORT_API BOOL fort_conf_conn_proxy_origin(PCFORT_CONF_META_CONN conn);
+
+/* Returns TRUE, when the App's connection isn't proxied as its App's proxy requires: blocks it */
+FORT_API BOOL fort_conf_conn_proxy_blocked(
+        PCFORT_CONF_CONN_FILTER filter, PFORT_CONF_META_CONN conn, const FORT_APP_DATA app_data);
+
+/* Permits hard the relay's connection by the Proxy reason */
+FORT_API void fort_conf_conn_permit_proxy(PFORT_CONF_META_CONN conn);
+
+/* Returns TRUE for the proxied or relay's connection, the relay's program known or not */
+FORT_API BOOL fort_conf_conn_is_proxy(PCFORT_CONF_META_CONN conn);
+
+/* Returns TRUE, when the LAN connection allowed by fort_conf_conn_flags_filtered() may be required
+ * to be proxied: check it by fort_conf_conn_proxy_blocked() with the App's data. */
+FORT_API BOOL fort_conf_conn_lan_proxied(
+        PCFORT_CONF_CONN_FILTER filter, PCFORT_CONF_META_CONN conn);
+
+/* Returns TRUE, when the reauthorized relay's flow, blocked by the decision, is permitted hard
+ * instead: the client's side is cut anyway, the relay's close reaches the proxy. Call it after
+ * the connection's decision; the flow keeps its context and its CONN isn't logged again. */
+FORT_API BOOL fort_conf_conn_relay_kept(PFORT_CONF_META_CONN conn);
+
+/* Returns TRUE, when the App's connection isn't redirected to its proxy: inbound, loopback, of the
+ * LAN addresses (when the proxy doesn't take them). Sets the conn's is_local_net. */
+FORT_API BOOL fort_conf_conn_proxy_skipped(
+        PCFORT_CONF_CONN_FILTER filter, PFORT_CONF_META_CONN conn, UCHAR proxy_id);
+
+/* Returns TRUE, when the connection may be redirected to a proxy: the proxies are enabled, of TCP,
+ * not loopback, not the Service's. Check it before fort_conf_conn_proxy_relay_port(). */
+FORT_API BOOL fort_conf_conn_proxy_redirectable(
+        PCFORT_CONF_META_CONN conn, const FORT_CONF_FLAGS conf_flags);
+
+/* Returns the relay's port, when the App's connection is redirected to its proxy's relay; else 0.
+ * Sets the conn's is_local_net. */
+FORT_API UINT16 fort_conf_conn_proxy_relay_port(
+        PCFORT_CONF_CONN_FILTER filter, PFORT_CONF_META_CONN conn, UCHAR proxy_id);
+
+#ifdef __cplusplus
+} // extern "C"
+#endif
+
+#endif // FORTCONF_PROXY_H

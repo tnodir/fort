@@ -11,6 +11,7 @@
 #include "common/fortcmnutl.c"
 #include "common/fortconf.c"
 #include "common/fortconf_conn.c"
+#include "common/fortconf_proxy.c"
 #include "common/fortconf_valid.c"
 #include "common/fortcountry.c"
 #include "common/fortlog.c"

@@ -95,6 +95,17 @@ void simulateConnHostName(DriverCommon::ConnFilterConf cf, FilterSimConn &simCon
     simConn.result = DriverCommon::confConnFilter(cf, &conn, app);
 }
 
+// The driver redirects the App's connection to its proxy's relay: it's filtered as proxied
+void simulateConnRedirect(const DriverCommon::ConnFilterConf &cf, FilterSimConn &simConn,
+        const FORT_CONF_APP_FIND_RESULT &app)
+{
+    FORT_CONF_META_CONN &conn = simConn.conn;
+
+    if (!conn.proxied && DriverCommon::confConnRedirected(cf, &conn, app.data)) {
+        conn.proxied = true;
+    }
+}
+
 // The remote IP's names aren't known
 void simulateConnUnknownHost(const DriverCommon::ConnFilterConf &cf, FilterSimConn &simConn,
         const FORT_CONF_APP_FIND_RESULT &app, const HostMatch &allHostMatch)
@@ -170,13 +181,21 @@ void FilterSimulator::simulate(FilterSimConn &simConn) const
     simConn.conn.country = connCountry(simConn.conn);
     simConn.conn.process_id = FileUtil::isSystemApp(simConn.appPath) ? FORT_SYSTEM_PROCESS_ID : 0;
 
+    simulateConn(cf, simConn, app, m_allHostMatch);
+
+    simConn.conn.app.rule = nullptr; // points into the conf buffer
+}
+
+void FilterSimulator::simulateConn(const DriverCommon::ConnFilterConf &cf, FilterSimConn &simConn,
+        const FORT_CONF_APP_FIND_RESULT &app, const HostMatch &allHostMatch)
+{
+    simulateConnRedirect(cf, simConn, app);
+
     if (!simConn.hostName.isEmpty()) {
         simulateConnHostName(cf, simConn, app);
     } else {
-        simulateConnUnknownHost(cf, simConn, app, m_allHostMatch);
+        simulateConnUnknownHost(cf, simConn, app, allHostMatch);
     }
-
-    simConn.conn.app.rule = nullptr; // points into the conf buffer
 }
 
 bool FilterSimulator::isConnHostDependent(DriverCommon::ConnFilterConf cf,

@@ -2,6 +2,7 @@
 #include "tst_confutil.h"
 #include "tst_connfilter.h"
 #include "tst_connfiltercountry.h"
+#include "tst_connfilterproxy.h"
 #include "tst_connlistfilter.h"
 #include "tst_controlcommandutil.h"
 #include "tst_countrytable.h"
