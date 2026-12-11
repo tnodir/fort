@@ -877,12 +877,14 @@ static void fort_callout_ale_classify_conn(PFORT_CALLOUT_ARG ca)
     PFORT_DEVICE_CONF device_conf = &fort_device()->conf;
     const FORT_CONF_FLAGS conf_flags = fort_device_conf_flags(device_conf);
 
+    if (conf_flags.proxy_enabled) {
+        cx.relay_ports = fort_device_relay_ports(device_conf);
+    }
+
     fort_callout_ale_fill_meta(ca, conn);
     fort_callout_proxy_fill_meta(ca, &cx, conf_flags);
 
-    const FORT_CONF_RELAY_PORTS relay_ports = fort_device_relay_ports(device_conf);
-
-    if (fort_conf_conn_local_allowed(conn, conf_flags, relay_ports)) {
+    if (fort_conf_conn_local_allowed(conn, conf_flags, cx.relay_ports)) {
         fort_callout_ale_classify_permit(ca, conn);
     } else {
         fort_callout_ale_by_conf(ca, &cx, device_conf, conf_flags);

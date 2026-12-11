@@ -45,6 +45,8 @@ typedef const FORT_CALLOUT_ARG *PCFORT_CALLOUT_ARG;
 
 typedef struct fort_callout_ale_extra
 {
+    FORT_CONF_RELAY_PORTS relay_ports; /* zeros while the proxies are disabled */
+
     FORT_FLOW_ORIGIN origin; /* the reauthorized flow's one, filled on demand */
 
     FORT_CONF_META_CONN conn;

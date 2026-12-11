@@ -21,38 +21,78 @@ inline static BOOL fort_callout_proxy_reauth_origin(
 }
 
 /* The program's connection redirected to the master's proxy relay */
-static BOOL fort_callout_proxy_proxied_origin(PCFORT_CALLOUT_ARG ca, PFORT_FLOW_ORIGIN origin)
+static BOOL fort_callout_proxy_proxied_origin(
+        PCFORT_CALLOUT_ARG ca, PCFORT_CALLOUT_ALE_EXTRA cx, PFORT_FLOW_ORIGIN origin)
 {
-    PCFORT_PROXY_REDIRECT_CONTEXT ctx;
-    const FWPS_CONNECTION_REDIRECT_STATE state =
-            fort_redirect_state(&fort_device()->redirect, ca->inMetaValues, &ctx);
+    PCFORT_CONF_META_CONN conn = &cx->conn;
 
-    if (state != FWPS_CONNECTION_REDIRECTED_BY_SELF || ctx == NULL)
+    /* Redirected to the relay's port only: else no need to query the redirect state */
+    if (conn->remote_port != fort_conf_relay_port(cx->relay_ports, conn))
         return FALSE;
 
-    *origin = (FORT_FLOW_ORIGIN) {
-        .proxied = TRUE,
-        .remote_ip6 = ctx->is_ipv6,
-        .remote_port = ctx->remote_port,
-        .remote_ip = ctx->remote_ip,
-    };
+    PFORT_REDIRECT redirect = &fort_device()->redirect;
 
-    return TRUE;
+    PCFORT_PROXY_REDIRECT_CONTEXT ctx;
+    const FWPS_CONNECTION_REDIRECT_STATE state =
+            fort_redirect_state(redirect, ca->inMetaValues, &ctx);
+
+    if (state == FWPS_CONNECTION_REDIRECTED_BY_SELF && ctx != NULL) {
+        fort_redirect_context_origin(ctx, /*relay=*/FALSE, origin);
+        return TRUE;
+    }
+
+    /* The redirected UDP connection has no redirect state to query: its reauthorization has the
+     * redirected flag, its origin is in the endpoints' table */
+    if ((fort_callout_ale_classify_flags(ca) & FWP_CONDITION_FLAG_IS_CONNECTION_REDIRECTED) == 0)
+        return FALSE;
+
+    return fort_redirect_endpoint_origin(redirect, ca->inMetaValues, conn, origin)
+            && origin->proxied;
+}
+
+inline static BOOL fort_callout_proxy_is_proxy_conn(PCFORT_CALLOUT_ARG ca)
+{
+    return (fort_callout_ale_classify_flags(ca) & FWP_CONDITION_FLAG_IS_PROXY_CONNECTION) != 0;
+}
+
+inline static BOOL fort_callout_proxy_is_service_out(PCFORT_CONF_META_CONN conn)
+{
+    return !conn->inbound && conn->is_fort_service;
+}
+
+/* The relay's UDP connection has no proxy connection's flag */
+inline static BOOL fort_callout_proxy_may_be_relay(
+        PCFORT_CALLOUT_ARG ca, PCFORT_CONF_META_CONN conn)
+{
+    if (!fort_callout_proxy_is_service_out(conn))
+        return FALSE;
+
+    return conn->ip_proto == IpProto_UDP || fort_callout_proxy_is_proxy_conn(ca);
+}
+
+/* The relay's connection by its endpoint: most of the Service's UDP is checked while none */
+static BOOL fort_callout_proxy_relay_origin(
+        PCFORT_CALLOUT_ARG ca, PCFORT_CONF_META_CONN conn, PFORT_FLOW_ORIGIN origin)
+{
+    PFORT_REDIRECT redirect = &fort_device()->redirect;
+
+    if (!fort_redirect_has_endpoints(redirect, /*relay=*/TRUE))
+        return FALSE;
+
+    return fort_redirect_endpoint_origin(redirect, ca->inMetaValues, conn, origin)
+            && origin->proxy_relay;
 }
 
 /* The Service's connection with the redirect records: of the relay */
 inline static BOOL fort_callout_proxy_is_relay(PCFORT_CALLOUT_ARG ca, PCFORT_CONF_META_CONN conn)
 {
-    if (conn->inbound || !conn->is_fort_service)
-        return FALSE;
-
-    return (fort_callout_ale_classify_flags(ca) & FWP_CONDITION_FLAG_IS_PROXY_CONNECTION) != 0;
+    return fort_callout_proxy_is_service_out(conn) && fort_callout_proxy_is_proxy_conn(ca);
 }
 
 /* The proxied connection is to the loopback, the relay's one is the Service's proxy connection */
 inline static BOOL fort_callout_proxy_side(PCFORT_CALLOUT_ARG ca, PCFORT_CONF_META_CONN conn)
 {
-    return conn->is_loopback || fort_callout_proxy_is_relay(ca, conn);
+    return conn->is_loopback || fort_callout_proxy_may_be_relay(ca, conn);
 }
 
 static BOOL fort_callout_proxy_origin(PCFORT_CALLOUT_ARG ca, PFORT_CALLOUT_ALE_EXTRA cx,
@@ -71,13 +111,13 @@ static BOOL fort_callout_proxy_origin(PCFORT_CALLOUT_ARG ca, PFORT_CALLOUT_ALE_E
     if (!conf_flags.proxy_enabled)
         return FALSE;
 
-    /* The relays' table is keyed by the endpoint handle: of the relay's socket only */
-    if (fort_callout_proxy_is_relay(ca, conn)) {
-        return fort_redirect_relay_origin(&fort_device()->redirect, ca->inMetaValues, origin);
+    /* The Service isn't redirected: its endpoint in the table is of the relay's socket */
+    if (fort_callout_proxy_may_be_relay(ca, conn)) {
+        return fort_callout_proxy_relay_origin(ca, conn, origin);
     }
 
     /* Redirected to the loopback only */
-    return conn->is_loopback && fort_callout_proxy_proxied_origin(ca, origin);
+    return conn->is_loopback && fort_callout_proxy_proxied_origin(ca, cx, origin);
 }
 
 static void fort_callout_proxy_set_relay(PFORT_CONF_META_CONN conn, UINT32 process_id)
