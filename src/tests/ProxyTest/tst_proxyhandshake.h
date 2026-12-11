@@ -3,6 +3,7 @@
 #include <googletest.h>
 
 #include <proxy/proxyhandshake.h>
+#include <proxy/socks5handshake.h>
 
 class ProxyHandshakeTest : public Test
 {
@@ -185,6 +186,92 @@ TEST_F(ProxyHandshakeTest, socks5ConnectBadReserved)
     feed(*handshake, hex("05000101000000000000"));
 
     ASSERT_TRUE(handshake->isFailed());
+}
+
+TEST_F(ProxyHandshakeTest, socks5UdpAssociate)
+{
+    Socks5Handshake handshake(proxyServer(ProxyTypeSocks5), proxyTarget("0.0.0.0", 0),
+            Socks5Handshake::CommandUdpAssociate);
+
+    handshake.start();
+    handshake.takeOutput();
+
+    feed(handshake, hex("0500"));
+    ASSERT_EQ(handshake.takeOutput(), hex("05030001000000000000"));
+
+    ASSERT_EQ(feed(handshake, hex("050000017f000001") + hex("04d2")), 10);
+    ASSERT_TRUE(handshake.isDone());
+    ASSERT_EQ(handshake.bound().address, QHostAddress::LocalHost);
+    ASSERT_EQ(handshake.bound().port, 1234);
+}
+
+TEST_F(ProxyHandshakeTest, socks5BoundIPv6)
+{
+    Socks5Handshake handshake(proxyServer(ProxyTypeSocks5), proxyTarget());
+
+    handshake.start();
+    feed(handshake, hex("0500"));
+
+    feed(handshake, hex("05000004") + hex("20010db8000000000000000000000001"));
+    ASSERT_FALSE(handshake.isDone());
+
+    feed(handshake, hex("0050"));
+    ASSERT_TRUE(handshake.isDone());
+    ASSERT_EQ(handshake.bound().address, QHostAddress("2001:db8::1"));
+    ASSERT_EQ(handshake.bound().port, 80);
+}
+
+TEST_F(ProxyHandshakeTest, socks5BadAddressType)
+{
+    auto handshake = ProxyHandshake::create(proxyServer(ProxyTypeSocks5), proxyTarget());
+
+    handshake->start();
+    feed(*handshake, hex("0500"));
+    feed(*handshake, hex("0500000200"));
+
+    ASSERT_TRUE(handshake->isFailed());
+    ASSERT_EQ(handshake->errorString(), "Unknown SOCKS5 address type");
+}
+
+TEST_F(ProxyHandshakeTest, socks5ReadDomainAddress)
+{
+    const QByteArray data = hex("03") + hex("03") + "abc" + hex("0050");
+
+    ProxyTarget target;
+    ASSERT_EQ(Socks5Handshake::readAddress(data.constData(), data.size() - 1, target), 0);
+    ASSERT_EQ(Socks5Handshake::readAddress(data.constData(), data.size(), target), 7);
+    ASSERT_EQ(target.hostName, "abc");
+    ASSERT_EQ(target.port, 80);
+
+    char address[Socks5Handshake::addressMaxSize];
+    const int addressSize = Socks5Handshake::writeAddress(target, address);
+    ASSERT_EQ(QByteArray(address, addressSize), data);
+}
+
+TEST_F(ProxyHandshakeTest, socks5UdpHeader)
+{
+    char headerData[Socks5Handshake::udpHeaderMaxSize];
+    const int headerSize = Socks5Handshake::writeUdpHeader(proxyTarget(), headerData);
+
+    const QByteArray header(headerData, headerSize);
+    ASSERT_EQ(header, hex("000000010a01020301bb"));
+
+    const QByteArray data = header + "ping";
+
+    ProxyTarget target;
+    ASSERT_EQ(Socks5Handshake::readUdpHeader(data.constData(), data.size(), target), 10);
+    ASSERT_EQ(target.address, QHostAddress("10.1.2.3"));
+    ASSERT_EQ(target.port, 443);
+
+    ASSERT_EQ(Socks5Handshake::readUdpHeader(data.constData(), 9, target), -1);
+}
+
+TEST_F(ProxyHandshakeTest, socks5UdpFragment)
+{
+    const QByteArray data = hex("000001010a01020301bb") + "ping";
+
+    ProxyTarget target;
+    ASSERT_EQ(Socks5Handshake::readUdpHeader(data.constData(), data.size(), target), -1);
 }
 
 TEST_F(ProxyHandshakeTest, httpConnectAuth)
