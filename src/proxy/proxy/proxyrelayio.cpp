@@ -9,17 +9,24 @@ void ProxyRelayIo::completeOp(ProxyRelayOp *op, DWORD bytes, int error)
     if (m_closed)
         return;
 
+    // A datagram longer than the peek's zero length: the datagrams are received by peeks only
+    if (op->peek && error == ERROR_MORE_DATA) {
+        error = 0;
+    }
+
     opCompleted(op, bytes, error);
 }
 
-bool ProxyRelayIo::postRecv(SOCKET socket, ProxyRelayOp &op, char *data, int size)
+bool ProxyRelayIo::postZeroRecv(SOCKET socket, ProxyRelayOp &op)
 {
-    WSABUF buf = { .len = ULONG(size), .buf = data };
-    DWORD flags = 0;
+    return postRecvFlags(socket, op, {}, 0);
+}
 
-    beginOp(op);
+bool ProxyRelayIo::postPeek(SOCKET socket, ProxyRelayOp &op)
+{
+    op.peek = true;
 
-    return checkPosted(WSARecv(socket, &buf, 1, nullptr, &flags, &op, nullptr) == 0);
+    return postRecvFlags(socket, op, {}, MSG_PEEK);
 }
 
 bool ProxyRelayIo::postSend(SOCKET socket, ProxyRelayOp &op, const char *data, int size)
@@ -29,6 +36,13 @@ bool ProxyRelayIo::postSend(SOCKET socket, ProxyRelayOp &op, const char *data, i
     beginOp(op);
 
     return checkPosted(WSASend(socket, &buf, 1, nullptr, 0, &op, nullptr) == 0);
+}
+
+bool ProxyRelayIo::postRecvFlags(SOCKET socket, ProxyRelayOp &op, WSABUF buf, DWORD flags)
+{
+    beginOp(op);
+
+    return checkPosted(WSARecv(socket, &buf, 1, nullptr, &flags, &op, nullptr) == 0);
 }
 
 void ProxyRelayIo::beginOp(ProxyRelayOp &op)

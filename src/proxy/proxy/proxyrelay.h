@@ -29,6 +29,9 @@ public:
     bool listenTcp(bool isIPv6, quint16 port = 0);
     quint16 tcpListenPort(bool isIPv6) const;
 
+    bool listenUdp(bool isIPv6, quint16 port = 0);
+    quint16 udpListenPort(bool isIPv6) const;
+
     // Before start(): from the first connect to the proxy till its handshake's end
     void setHandshakeTimeout(int msec);
 
@@ -41,6 +44,10 @@ public:
     // Called from the relay's thread
     virtual qintptr createAcceptSocket(int family) const;
     virtual bool queryRedirect(qintptr socket, ProxyRedirect &redirect) const;
+
+    // Of the received datagram's control data
+    virtual bool datagramRedirect(
+            const char *control, int controlSize, ProxyRedirect &redirect) const;
 
 private:
     mutable QMutex m_proxiesMutex;

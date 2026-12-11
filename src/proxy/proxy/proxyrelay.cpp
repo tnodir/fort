@@ -42,6 +42,37 @@ bool queryRedirectRecords(SOCKET socket, QByteArray &records)
     return true;
 }
 
+void fillRedirect(const FORT_PROXY_REDIRECT_CONTEXT &ctx, ProxyRedirect &redirect)
+{
+    redirect.proxyId = ctx.proxy_id;
+    redirect.processId = ctx.process_id;
+
+    redirect.target.port = ctx.remote_port;
+    redirect.target.address = redirectAddress(ctx);
+}
+
+// Returns whether it's the redirect context
+bool readRedirectCmsg(const WSACMSGHDR *cmsg, FORT_PROXY_REDIRECT_CONTEXT &ctx, QByteArray &records)
+{
+    if (cmsg->cmsg_level != IPPROTO_IP && cmsg->cmsg_level != IPPROTO_IPV6)
+        return false;
+
+    const auto data = reinterpret_cast<const char *>(WSA_CMSG_DATA(cmsg));
+    const int size = int(cmsg->cmsg_len) - int(data - reinterpret_cast<const char *>(cmsg));
+
+    if (cmsg->cmsg_type == IP_WFP_REDIRECT_RECORDS) {
+        records = QByteArray(data, size);
+        return false;
+    }
+
+    if (cmsg->cmsg_type != IP_WFP_REDIRECT_CONTEXT || size != sizeof(ctx))
+        return false;
+
+    memcpy(&ctx, data, sizeof(ctx));
+
+    return true;
+}
+
 }
 
 ProxyRelay::ProxyRelay() : m_loop(new ProxyRelayLoop(this)) { }
@@ -60,12 +91,22 @@ QString ProxyRelay::errorString() const
 
 bool ProxyRelay::listenTcp(bool isIPv6, quint16 port)
 {
-    return m_loop->listen(isIPv6, port);
+    return m_loop->listen(isIPv6, /*isUdp=*/false, port);
 }
 
 quint16 ProxyRelay::tcpListenPort(bool isIPv6) const
 {
-    return m_loop->listenPort(isIPv6);
+    return m_loop->listenPort(isIPv6, /*isUdp=*/false);
+}
+
+bool ProxyRelay::listenUdp(bool isIPv6, quint16 port)
+{
+    return m_loop->listen(isIPv6, /*isUdp=*/true, port);
+}
+
+quint16 ProxyRelay::udpListenPort(bool isIPv6) const
+{
+    return m_loop->listenPort(isIPv6, /*isUdp=*/true);
 }
 
 void ProxyRelay::setHandshakeTimeout(int msec)
@@ -117,11 +158,32 @@ bool ProxyRelay::queryRedirect(qintptr socket, ProxyRedirect &redirect) const
             || !queryRedirectRecords(SOCKET(socket), redirect.records))
         return false;
 
-    redirect.proxyId = ctx.proxy_id;
-    redirect.processId = ctx.process_id;
+    fillRedirect(ctx, redirect);
 
-    redirect.target.port = ctx.remote_port;
-    redirect.target.address = redirectAddress(ctx);
+    return true;
+}
+
+bool ProxyRelay::datagramRedirect(
+        const char *control, int controlSize, ProxyRedirect &redirect) const
+{
+    WSAMSG msg = {};
+    msg.Control = { .len = ULONG(controlSize), .buf = const_cast<char *>(control) };
+
+    FORT_PROXY_REDIRECT_CONTEXT ctx;
+    bool hasContext = false;
+
+    for (WSACMSGHDR *cmsg = WSA_CMSG_FIRSTHDR(&msg); cmsg; cmsg = WSA_CMSG_NXTHDR(&msg, cmsg)) {
+        // Else the loop doesn't advance
+        if (cmsg->cmsg_len < WSA_CMSG_LEN(0))
+            break;
+
+        hasContext |= readRedirectCmsg(cmsg, ctx, redirect.records);
+    }
+
+    if (!hasContext)
+        return false;
+
+    fillRedirect(ctx, redirect);
 
     return true;
 }

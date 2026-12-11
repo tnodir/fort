@@ -2,8 +2,11 @@
 
 #include <QLoggingCategory>
 
+#include <algorithm>
+
 #include "proxyrelayconn.h"
 #include "proxyrelaytcplistener.h"
+#include "proxyrelayudplistener.h"
 
 namespace {
 
@@ -17,6 +20,11 @@ inline constexpr int postRetryTimeout = 1000;
 inline constexpr int relayBufferSize = 64 * 1024;
 
 inline constexpr quint64 noDeadline = ~quint64(0);
+
+int listenerIndex(bool isIPv6, bool isUdp)
+{
+    return (isUdp ? 2 : 0) + (isIPv6 ? 1 : 0);
+}
 
 bool loadExtension(SOCKET socket, GUID guid, void *func, int funcSize)
 {
@@ -51,16 +59,16 @@ int ProxyRelayLoop::recvRelay(SOCKET socket, int maxSize)
     return recv(socket, m_relayBuffer.data(), qMin(maxSize, int(m_relayBuffer.size())), 0);
 }
 
-bool ProxyRelayLoop::listen(bool isIPv6, quint16 port)
+bool ProxyRelayLoop::listen(bool isIPv6, bool isUdp, quint16 port)
 {
-    ProxyRelayListener *&listener = m_listeners[isIPv6 ? 1 : 0];
+    ProxyRelayListener *&listener = m_listeners[listenerIndex(isIPv6, isUdp)];
 
     if (isRunning() || listener) {
         setErrorString("Already listening");
         return false;
     }
 
-    auto newListener = std::make_unique<ProxyRelayTcpListener>(this);
+    std::unique_ptr<ProxyRelayListener> newListener(createListener(isUdp));
 
     if (!newListener->listen(isIPv6, port)) {
         setErrorString(QString("Listen error: %1").arg(WSAGetLastError()));
@@ -73,9 +81,9 @@ bool ProxyRelayLoop::listen(bool isIPv6, quint16 port)
     return true;
 }
 
-quint16 ProxyRelayLoop::listenPort(bool isIPv6) const
+quint16 ProxyRelayLoop::listenPort(bool isIPv6, bool isUdp) const
 {
-    const ProxyRelayListener *listener = m_listeners[isIPv6 ? 1 : 0];
+    const ProxyRelayListener *listener = m_listeners[listenerIndex(isIPv6, isUdp)];
 
     return listener ? listener->port() : 0;
 }
@@ -119,14 +127,35 @@ bool ProxyRelayLoop::associate(SOCKET socket)
     return CreateIoCompletionPort(HANDLE(socket), m_iocp, 0, 0) != nullptr;
 }
 
+void ProxyRelayLoop::addIo(ProxyRelayIo *io)
+{
+    m_ios.insert(io);
+}
+
 void ProxyRelayLoop::addConn(SOCKET client)
 {
     auto conn = new ProxyRelayConn(this, client);
-    m_ios.insert(conn);
+    addIo(conn);
 
     conn->start();
 
     checkIoDone(conn);
+}
+
+void ProxyRelayLoop::checkIoDone(ProxyRelayIo *io)
+{
+    if (!io->isDone())
+        return;
+
+    m_ios.erase(io);
+
+    for (ProxyRelayListener *&listener : m_listeners) {
+        if (listener == io) {
+            listener = nullptr;
+        }
+    }
+
+    delete io;
 }
 
 ProxyRelayLoop::Timers::iterator ProxyRelayLoop::startTimer(ProxyRelayProxyConn *conn, int msec)
@@ -176,18 +205,30 @@ void ProxyRelayLoop::closeIocp()
 
 bool ProxyRelayLoop::loadExtensions()
 {
-    SOCKET socket = ProxyRelayUtil::createSocket(AF_INET);
+    SOCKET tcpSocket = ProxyRelayUtil::createSocket(AF_INET);
+    SOCKET udpSocket = ProxyRelayUtil::createSocket(AF_INET, SOCK_DGRAM);
 
-    const bool ok = loadExtension(socket, WSAID_ACCEPTEX, &m_acceptEx, sizeof(m_acceptEx))
-            && loadExtension(socket, WSAID_CONNECTEX, &m_connectEx, sizeof(m_connectEx));
+    const bool ok = loadExtension(tcpSocket, WSAID_ACCEPTEX, &m_acceptEx, sizeof(m_acceptEx))
+            && loadExtension(tcpSocket, WSAID_CONNECTEX, &m_connectEx, sizeof(m_connectEx))
+            && loadExtension(udpSocket, WSAID_WSARECVMSG, &m_wsaRecvMsg, sizeof(m_wsaRecvMsg));
 
     if (!ok) {
         setErrorString(QString("Extensions error: %1").arg(WSAGetLastError()));
     }
 
-    ProxyRelayUtil::closeSocket(socket);
+    ProxyRelayUtil::closeSocket(tcpSocket);
+    ProxyRelayUtil::closeSocket(udpSocket);
 
     return ok;
+}
+
+ProxyRelayListener *ProxyRelayLoop::createListener(bool isUdp)
+{
+    if (isUdp) {
+        return new ProxyRelayUdpListener(this);
+    }
+
+    return new ProxyRelayTcpListener(this);
 }
 
 bool ProxyRelayLoop::startListeners()
@@ -318,22 +359,6 @@ void ProxyRelayLoop::shutdownIos()
     }
 }
 
-void ProxyRelayLoop::checkIoDone(ProxyRelayIo *io)
-{
-    if (!io->isDone())
-        return;
-
-    m_ios.erase(io);
-
-    for (ProxyRelayListener *&listener : m_listeners) {
-        if (listener == io) {
-            listener = nullptr;
-        }
-    }
-
-    delete io;
-}
-
 void ProxyRelayLoop::deleteIos()
 {
     for (ProxyRelayIo *io : m_ios) {
@@ -341,7 +366,7 @@ void ProxyRelayLoop::deleteIos()
     }
     m_ios.clear();
 
-    m_listeners[0] = m_listeners[1] = nullptr;
+    std::fill(std::begin(m_listeners), std::end(m_listeners), nullptr);
 }
 
 void ProxyRelayLoop::setErrorString(const QString &text)

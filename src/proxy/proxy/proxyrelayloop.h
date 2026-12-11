@@ -38,24 +38,31 @@ public:
 
     LPFN_ACCEPTEX acceptEx() const { return m_acceptEx; }
     LPFN_CONNECTEX connectEx() const { return m_connectEx; }
+    LPFN_WSARECVMSG wsaRecvMsg() const { return m_wsaRecvMsg; }
 
-    // Of the pipes' receives in turn: each pipe sends the received data at once
+    // Of the pipes' and the datagrams' receives in turn: each sends the received data at once
     QByteArray &relayBuffer() { return m_relayBuffer; }
     const char *relayData() const { return m_relayBuffer.constData(); }
 
     // Receives into the relay buffer: recv()'s result
     int recvRelay(SOCKET socket, int maxSize = INT_MAX);
 
-    bool listen(bool isIPv6, quint16 port);
-    quint16 listenPort(bool isIPv6) const;
+    bool listen(bool isIPv6, bool isUdp, quint16 port);
+    quint16 listenPort(bool isIPv6, bool isUdp) const;
 
     bool start();
     void stop();
 
     bool associate(SOCKET socket);
 
+    // Takes the object: deleted when done
+    void addIo(ProxyRelayIo *io);
+
     // Takes the accepted socket
     void addConn(SOCKET client);
+
+    // Deletes the done object
+    void checkIoDone(ProxyRelayIo *io);
 
     Timers::iterator startTimer(ProxyRelayProxyConn *conn, int msec);
     void stopTimer(Timers::iterator timer);
@@ -71,6 +78,8 @@ private:
 
     bool loadExtensions();
 
+    ProxyRelayListener *createListener(bool isUdp);
+
     bool startListeners();
 
     void run();
@@ -82,7 +91,6 @@ private:
 
     void shutdownIos();
 
-    void checkIoDone(ProxyRelayIo *io);
     void deleteIos();
 
     void setErrorString(const QString &text);
@@ -96,10 +104,11 @@ private:
 
     LPFN_ACCEPTEX m_acceptEx = nullptr;
     LPFN_CONNECTEX m_connectEx = nullptr;
+    LPFN_WSARECVMSG m_wsaRecvMsg = nullptr;
 
     ProxyRelay *m_relay = nullptr;
 
-    ProxyRelayListener *m_listeners[2] = {}; // IPv4, IPv6
+    ProxyRelayListener *m_listeners[4] = {}; // TCP IPv4, IPv6, UDP IPv4, IPv6
 
     std::unique_ptr<QThread> m_thread;
 

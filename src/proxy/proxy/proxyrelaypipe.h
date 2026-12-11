@@ -4,22 +4,25 @@
 #include "proxyrelayio.h"
 
 // One direction of a relayed connection: waits for data by a zero-length receive, so has no buffer
-// while idle till a partial send; then receives into the loop's relay buffer and sends at once,
-// both non-blocking. The unsent rest is copied into an own buffer, kept for the next ones, and sent
-// by an overlapped send before receiving again. A held pipe receives up to heldBufferSize and keeps
-// a copy, but sends nothing till released.
+// while idle; then receives into the loop's relay buffer and sends at once, both non-blocking. The
+// unsent rest is copied into an own buffer, sent by an overlapped send and freed before receiving
+// again. A held pipe receives up to heldBufferSize and keeps a copy, but sends nothing till
+// released.
 class ProxyRelayPipe
 {
 public:
-    explicit ProxyRelayPipe(ProxyRelayIo *io, qint8 recvOpType, qint8 sendOpType);
+    static constexpr int defaultHeldBufferSize = 64 * 1024;
+
+    explicit ProxyRelayPipe(ProxyRelayIo *io, qint8 recvOpType, qint8 sendOpType,
+            int heldBufferSize = defaultHeldBufferSize);
 
     bool isEof() const { return m_eof; }
 
     // The end of data is sent
     bool isFinished() const { return m_shutdown; }
 
-    const char *data() const { return m_buffer + m_sent; }
-    int dataSize() const { return m_size - m_sent; }
+    const char *data() const { return m_buffer.constData() + m_sent; }
+    int dataSize() const { return m_buffer.size() - m_sent; }
     void skip(int size) { m_sent += size; }
 
     // Of non-blocking sockets
@@ -56,7 +59,6 @@ private:
     bool m_shutdown = false;
     bool m_error = false;
 
-    int m_size = 0;
     int m_sent = 0;
     int m_heldBufferSize = 0;
 
@@ -68,7 +70,7 @@ private:
     ProxyRelayOp m_recvOp;
     ProxyRelayOp m_sendOp;
 
-    char m_buffer[64 * 1024];
+    QByteArray m_buffer;
 };
 
 #endif // PROXYRELAYPIPE_H

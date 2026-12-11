@@ -2,7 +2,9 @@
 
 #include "proxyrelayloop.h"
 
-ProxyRelayPipe::ProxyRelayPipe(ProxyRelayIo *io, qint8 recvOpType, qint8 sendOpType) : m_io(io)
+ProxyRelayPipe::ProxyRelayPipe(
+        ProxyRelayIo *io, qint8 recvOpType, qint8 sendOpType, int heldBufferSize) :
+    m_heldBufferSize(heldBufferSize), m_io(io)
 {
     m_recvOp.type = recvOpType;
     m_sendOp.type = sendOpType;
@@ -23,9 +25,12 @@ bool ProxyRelayPipe::pump()
     if (m_error)
         return false;
 
-    if (m_sent < m_size) {
+    if (dataSize() > 0) {
         return m_held || postSend();
     }
+
+    m_buffer.clear();
+    m_sent = 0;
 
     if (m_eof) {
         if (!m_held) {
@@ -33,8 +38,6 @@ bool ProxyRelayPipe::pump()
         }
         return true;
     }
-
-    m_size = m_sent = 0;
 
     return postRecv();
 }
@@ -61,7 +64,7 @@ bool ProxyRelayPipe::postRecv()
 {
     m_busy = true;
 
-    return m_io->postRecv(m_from, m_recvOp, m_buffer, sizeof(m_buffer));
+    return m_io->postZeroRecv(m_from, m_recvOp);
 }
 
 bool ProxyRelayPipe::postSend()
@@ -108,12 +111,7 @@ void ProxyRelayPipe::recvRelayed()
 
 void ProxyRelayPipe::keepData(const char *data, int size)
 {
-    if (m_buffer.size() < size) {
-        m_buffer.resize(size);
-    }
-
-    memcpy(m_buffer.data(), data, size);
-    m_size = size;
+    m_buffer = QByteArray(data, size);
 }
 
 bool ProxyRelayPipe::checkReceived(int n)

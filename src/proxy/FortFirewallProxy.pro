@@ -19,6 +19,8 @@ SOURCES += \
     proxy/proxyrelaypipe.cpp \
     proxy/proxyrelayproxyconn.cpp \
     proxy/proxyrelaytcplistener.cpp \
+    proxy/proxyrelayudpassoc.cpp \
+    proxy/proxyrelayudplistener.cpp \
     proxy/proxyrelayutil.cpp \
     proxy/socks5handshake.cpp
 
@@ -35,6 +37,8 @@ HEADERS += \
     proxy/proxyrelaypipe.h \
     proxy/proxyrelayproxyconn.h \
     proxy/proxyrelaytcplistener.h \
+    proxy/proxyrelayudpassoc.h \
+    proxy/proxyrelayudplistener.h \
     proxy/proxyrelayutil.h \
     proxy/proxyserver.h \
     proxy/socks5handshake.h

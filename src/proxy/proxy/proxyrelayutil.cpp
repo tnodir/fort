@@ -1,13 +1,28 @@
 #include "proxyrelayutil.h"
 
 #include <QNetworkInterface>
+#include <QVarLengthArray>
 
 #include <mstcpip.h>
+#include <mswsock.h>
 
 namespace {
 
 inline constexpr ULONG keepAliveTimeMsec = 30 * 1000;
 inline constexpr ULONG keepAliveIntervalMsec = 5 * 1000;
+
+// The IPV6_* redirect options have the same values
+int ipLevel(int family)
+{
+    return (family == AF_INET6) ? IPPROTO_IPV6 : IPPROTO_IP;
+}
+
+bool setIpOption(SOCKET socket, int family, int option, DWORD value)
+{
+    return setsockopt(socket, ipLevel(family), option, reinterpret_cast<const char *>(&value),
+                   sizeof(value))
+            == 0;
+}
 
 }
 
@@ -130,4 +145,69 @@ bool ProxyRelayUtil::setRedirectRecords(SOCKET socket, const QByteArray &records
                    const_cast<char *>(records.constData()), DWORD(records.size()), nullptr, 0,
                    &bytes, nullptr, nullptr)
             == 0;
+}
+
+bool ProxyRelayUtil::setNonBlocking(SOCKET socket)
+{
+    u_long on = 1;
+
+    return ioctlsocket(socket, FIONBIO, &on) == 0;
+}
+
+bool ProxyRelayUtil::disableUdpConnReset(SOCKET socket)
+{
+    BOOL on = FALSE;
+    DWORD bytes = 0;
+
+    return WSAIoctl(
+                   socket, SIO_UDP_CONNRESET, &on, sizeof(on), nullptr, 0, &bytes, nullptr, nullptr)
+            == 0;
+}
+
+bool ProxyRelayUtil::setRecvRedirect(SOCKET socket, int family)
+{
+    return setIpOption(socket, family, IP_WFP_REDIRECT_CONTEXT, 1)
+            && setIpOption(socket, family, IP_WFP_REDIRECT_RECORDS, 1);
+}
+
+QByteArray ProxyRelayUtil::redirectRecordsControl(int family, const QByteArray &records)
+{
+    if (records.isEmpty())
+        return {};
+
+    const ULONG recordsSize = ULONG(records.size());
+
+    QByteArray control(int(WSA_CMSG_SPACE(recordsSize)), '\0');
+
+    auto cmsg = reinterpret_cast<WSACMSGHDR *>(control.data());
+    cmsg->cmsg_len = WSA_CMSG_LEN(recordsSize);
+    cmsg->cmsg_level = ipLevel(family);
+    cmsg->cmsg_type = IP_WFP_REDIRECT_RECORDS;
+
+    memcpy(WSA_CMSG_DATA(cmsg), records.constData(), recordsSize);
+
+    return control;
+}
+
+bool ProxyRelayUtil::sendMsg(
+        SOCKET socket, std::initializer_list<QByteArrayView> parts, const QByteArray &control)
+{
+    QVarLengthArray<WSABUF, 2> bufs;
+    for (const QByteArrayView part : parts) {
+        bufs.append({ .len = ULONG(part.size()), .buf = const_cast<char *>(part.data()) });
+    }
+
+    WSAMSG msg = {};
+    msg.lpBuffers = bufs.data();
+    msg.dwBufferCount = DWORD(bufs.size());
+
+    // WSASendMsg() fails with WSAEFAULT on an empty control buffer
+    if (!control.isEmpty()) {
+        msg.Control = { .len = ULONG(control.size()),
+            .buf = const_cast<char *>(control.constData()) };
+    }
+
+    DWORD bytes = 0;
+
+    return WSASendMsg(socket, &msg, 0, &bytes, nullptr, nullptr) == 0;
 }

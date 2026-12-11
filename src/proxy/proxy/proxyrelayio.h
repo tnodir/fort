@@ -8,6 +8,7 @@ class ProxyRelayLoop;
 
 struct ProxyRelayOp : OVERLAPPED
 {
+    bool peek = false; // of a datagram socket, by postPeek()
     qint8 type = 0;
 
     ProxyRelayIo *io = nullptr;
@@ -31,7 +32,12 @@ public:
 
     void completeOp(ProxyRelayOp *op, DWORD bytes, int error);
 
-    bool postRecv(SOCKET socket, ProxyRelayOp &op, char *data, int size);
+    // A zero-length receive of a stream socket: completes on the data's arrival or the end
+    bool postZeroRecv(SOCKET socket, ProxyRelayOp &op);
+    // A zero-length receive of a datagram socket: completes on a datagram's arrival, leaving it
+    // queued (without MSG_PEEK the datagram would be dequeued and lost); a non-empty datagram's
+    // completion has ERROR_MORE_DATA, completed as a success
+    bool postPeek(SOCKET socket, ProxyRelayOp &op);
     bool postSend(SOCKET socket, ProxyRelayOp &op, const char *data, int size);
 
     // Closes the sockets: their pending operations complete with an error
@@ -39,6 +45,8 @@ public:
 
 protected:
     void setClosed() { m_closed = true; }
+
+    bool postRecvFlags(SOCKET socket, ProxyRelayOp &op, WSABUF buf, DWORD flags);
 
     void beginOp(ProxyRelayOp &op);
     bool checkPosted(bool ok);

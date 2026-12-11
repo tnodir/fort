@@ -1,6 +1,7 @@
 #ifndef PROXYRELAYUTIL_H
 #define PROXYRELAYUTIL_H
 
+#include <QByteArrayView>
 #include <QHostAddress>
 
 #ifndef WIN32_LEAN_AND_MEAN
@@ -37,6 +38,21 @@ public:
     static bool setKeepAlive(SOCKET socket);
 
     static bool setRedirectRecords(SOCKET socket, const QByteArray &records);
+
+    static bool setNonBlocking(SOCKET socket);
+
+    // Else an ICMP "Port Unreachable" fails the next receive
+    static bool disableUdpConnReset(SOCKET socket);
+
+    // The received datagrams' control data gets their redirect context and records
+    static bool setRecvRedirect(SOCKET socket, int family);
+
+    // The control data of a datagram to send, empty for no records
+    static QByteArray redirectRecordsControl(int family, const QByteArray &records);
+
+    // A datagram of the parts by a non-blocking socket
+    static bool sendMsg(
+            SOCKET socket, std::initializer_list<QByteArrayView> parts, const QByteArray &control);
 };
 
 #endif // PROXYRELAYUTIL_H
