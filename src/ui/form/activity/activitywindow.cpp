@@ -149,9 +149,10 @@ QLayout *ActivityWindow::setupHeader()
 
     // Header buttons
     m_headerButtons = new HeaderButtons(OptMainPage::TabStatistics);
+    m_headerButtons->setSeparatorVisible(true);
 
     return ControlUtil::createHLayoutByWidgets(
-            { m_editSearch, m_cbAllProcs, m_cbExpandAll, /*stretch*/ nullptr, m_headerButtons });
+            { m_editSearch, /*stretch*/ nullptr, m_cbAllProcs, m_cbExpandAll, m_headerButtons });
 }
 
 void ActivityWindow::setupEditSearch()

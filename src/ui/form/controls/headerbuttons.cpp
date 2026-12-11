@@ -18,6 +18,14 @@ void HeaderButtons::setSeparatorVisible(bool visible)
     m_separator->setVisible(visible);
 }
 
+void HeaderButtons::setButtonsVisible(bool visible)
+{
+    m_btOptions->setVisible(visible);
+    m_btStatistics->setVisible(visible);
+    m_btMenu->setVisible(visible);
+    m_btWindowMenu->setVisible(visible && m_btWindowMenu->formWindow());
+}
+
 void HeaderButtons::setupUi(int optionsTabIndex)
 {
     // Separator: shown after the window's own controls

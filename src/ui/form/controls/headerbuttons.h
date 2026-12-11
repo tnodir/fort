@@ -22,6 +22,7 @@ public:
     WindowMenuButton *windowMenuButton() const { return m_btWindowMenu; }
 
     void setSeparatorVisible(bool visible);
+    void setButtonsVisible(bool visible);
 
 private:
     void setupUi(int optionsTabIndex);

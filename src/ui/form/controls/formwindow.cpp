@@ -179,7 +179,7 @@ void FormWindow::updateDocked()
 
     // The Main window's menu has them
     if (m_headerButtons) {
-        m_headerButtons->setVisible(!docked);
+        m_headerButtons->setButtonsVisible(!docked);
     }
 
     updateDockedMinimumSize(docked);
