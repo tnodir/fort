@@ -131,8 +131,8 @@ public:
     bool progRemoveLearntApps() const { return valueBool("prog/removeLearntApps"); }
     void setProgRemoveLearntApps(bool v) { setValue("prog/removeLearntApps", v); }
 
-    bool progPurgeOnMounted() const { return valueBool("prog/purgeOnMounted"); }
-    void setProgPurgeOnMounted(bool v) { setValue("prog/purgeOnMounted", v); }
+    bool progPurgeOnMounted() const { return valueBool("prog/purgeOnMounted", true); }
+    void setProgPurgeOnMounted(bool v) { setValue("prog/purgeOnMounted", v, true); }
 
     // The Hosts Zones, whose names aren't found
     quint32 dnsBlockZones() const { return valueUInt("dns/blockZones"); }

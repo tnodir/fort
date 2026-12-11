@@ -17,6 +17,8 @@ const QLoggingCategory LC("task.countryDownloader");
 
 inline constexpr int TASK_INFO_VERSION = 1;
 
+inline constexpr int DEFAULT_INTERVAL_MINUTES = 7 * 24 * 60;
+
 QDataStream &operator<<(QDataStream &stream, const CountryDbInfo &info)
 {
     return stream << info.url << info.month << info.eTag << info.lastModified << info.sourceModTime;
@@ -49,6 +51,8 @@ QDataStream &operator>>(QDataStream &stream, CountryDbError &error)
 TaskInfoCountryDownloader::TaskInfoCountryDownloader(TaskManager &taskManager) :
     TaskInfo(CountryDownloader, taskManager)
 {
+    setEnabled(true);
+    setIntervalMinutes(DEFAULT_INTERVAL_MINUTES);
 }
 
 QByteArray TaskInfoCountryDownloader::data() const

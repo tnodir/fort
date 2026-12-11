@@ -108,8 +108,8 @@ public:
     bool updateWindowIcons() const { return valueBool("splashWindow/updateWindowIcons"); }
     void setUpdateWindowIcons(bool on) { setValue("splashWindow/updateWindowIcons", on); }
 
-    bool progNotifyMessage() const { return valueBool("prog/notifyMessage", true); }
-    void setProgNotifyMessage(bool v) { setValue("prog/notifyMessage", v, true); }
+    bool progNotifyMessage() const { return valueBool("prog/notifyMessage"); }
+    void setProgNotifyMessage(bool v) { setValue("prog/notifyMessage", v); }
 
     bool progAlertSound() const { return valueBool("prog/soundAlert", true); }
     void setProgAlertSound(bool v) { setValue("prog/soundAlert", v, true); }

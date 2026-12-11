@@ -79,7 +79,7 @@ void OptionsPage::onResetToDefault()
 
     m_cbLogApp->setChecked(true);
     m_cbRemoveLearntApps->setChecked(false);
-    m_cbPurgeOnMounted->setChecked(false);
+    m_cbPurgeOnMounted->setChecked(true);
 
     m_cbUpdateKeepCurrentVersion->setChecked(false);
     m_cbUpdateAutoDownload->setChecked(false);

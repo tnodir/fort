@@ -78,7 +78,7 @@ void IfacePage::onResetToDefault()
     m_cbSplashVisible->setChecked(true);
     m_cbUpdateWindowIcons->setChecked(false);
 
-    m_cbAppNotifyMessage->setChecked(true);
+    m_cbAppNotifyMessage->setChecked(false);
     m_cbAppAlertAutoShow->setChecked(true);
     m_cbAppAlertAutoLearn->setChecked(false);
     m_cbAppAlertBlockAll->setChecked(true);
