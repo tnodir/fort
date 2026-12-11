@@ -35,7 +35,8 @@ public:
 
     bool isRunning() const { return m_thread != nullptr; }
 
-    // The running loop has stopped on its completion port's error: till stop()
+    // The running loop has stopped on its completion port's error or the listeners' failed post
+    // retries: till stop()
     bool isFailed() const { return m_failed; }
 
     int handshakeTimeout() const { return m_handshakeTimeout; }
@@ -97,24 +98,28 @@ private:
     bool startListeners();
 
     void run();
-    int processCompletions();
+    QString processCompletions();
     quint64 nextDeadline() const;
     DWORD waitTimeout() const;
     void processCompletion(OVERLAPPED *overlapped, DWORD bytes, int error);
     void processProxiesChanged();
     void processListenerAdded(int index);
     void expireTimers();
-    void retryPosts();
+    bool retryPosts();
+
+    void stopThread();
 
     void shutdownIos();
 
     void deleteIos();
-    void clearIos();
+    void deleteAddedListeners();
 
     void setErrorString(const QString &text);
 
 private:
     std::atomic<bool> m_failed = false;
+
+    quint8 m_postRetryCount = 0; // of the consecutive failed retries
 
     int m_handshakeTimeout;
     int m_udpAssocsMaxCount;
