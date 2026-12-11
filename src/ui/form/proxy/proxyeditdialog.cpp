@@ -49,6 +49,7 @@ void ProxyEditDialog::initialize(const Proxy &proxy)
     m_editUserName->setText(m_proxy.userName);
     m_editPassword->setText(m_proxy.password);
     m_cbProxyLocals->setChecked(m_proxy.proxyLocals);
+    m_cbProxyUdp->setChecked(m_proxy.proxyUdp);
 
     initializeFocus();
 }
@@ -73,6 +74,11 @@ void ProxyEditDialog::retranslateUi()
 
     m_cbProxyLocals->setText(tr("Proxy local addresses"));
     m_cbProxyLocals->setToolTip(tr("Proxy the connections to the LAN addresses too"));
+
+    m_cbProxyUdp->setText(tr("Proxy UDP"));
+    m_cbProxyUdp->setToolTip(
+            tr("Proxy the UDP connections too (SOCKS5 only), else they're blocked.\n"
+               "QUIC (UDP port 443) isn't proxied: it's blocked, the browsers fall back to TCP"));
 
     m_btOk->setText(tr("OK"));
     m_btCancel->setText(tr("Cancel"));
@@ -216,8 +222,16 @@ QLayout *ProxyEditDialog::setupOptionsLayout()
     m_cbProxyLocals = new QCheckBox();
     m_cbProxyLocals->setObjectName("cbProxyLocals");
 
+    // Proxy UDP
+    m_cbProxyUdp = new QCheckBox();
+    m_cbProxyUdp->setObjectName("cbProxyUdp");
+
+    connect(m_comboType, &QComboBox::currentIndexChanged, this,
+            &ProxyEditDialog::updateProxyUdpEnabled);
+
     auto layout = new QVBoxLayout();
     layout->addWidget(m_cbProxyLocals);
+    layout->addWidget(m_cbProxyUdp);
 
     return layout;
 }
@@ -243,6 +257,13 @@ QLayout *ProxyEditDialog::setupButtons()
     layout->addWidget(m_btCancel);
 
     return layout;
+}
+
+void ProxyEditDialog::updateProxyUdpEnabled()
+{
+    const bool isSocks5 = (ProxyType(m_comboType->currentIndex()) == ProxyTypeSocks5);
+
+    m_cbProxyUdp->setEnabled(isSocks5);
 }
 
 bool ProxyEditDialog::checkFields(const Proxy &proxy)
@@ -307,4 +328,5 @@ void ProxyEditDialog::fillProxy(Proxy &proxy) const
     proxy.userName = m_editUserName->text();
     proxy.password = m_editPassword->text();
     proxy.proxyLocals = m_cbProxyLocals->isChecked();
+    proxy.proxyUdp = m_cbProxyUdp->isChecked();
 }
