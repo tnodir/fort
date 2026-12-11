@@ -12,6 +12,9 @@ class SpeedLimitsController : public BaseController
 public:
     explicit SpeedLimitsController(QObject *parent = nullptr);
 
+protected:
+    QString errorTitle() const override;
+
 public slots:
     bool addOrUpdateSpeedLimit(SpeedLimit &limit);
     void deleteSpeedLimit(int limitId);

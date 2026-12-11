@@ -12,6 +12,11 @@ public:
 
 signals:
     void retranslateUi();
+
+protected:
+    virtual QString errorTitle() const { return {}; }
+
+    bool checkResult(bool ok, const QString &errorMessage) const;
 };
 
 #endif // BASECONTROLLER_H
