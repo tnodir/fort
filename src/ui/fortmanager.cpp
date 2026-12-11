@@ -29,6 +29,7 @@
 #include <model/speedlimitlistmodel.h>
 #include <model/timeperiodlistmodel.h>
 #include <model/zonelistmodel.h>
+#include <proxy/proxymanager.h>
 #include <rpc/activitymanagerrpc.h>
 #include <rpc/appinfomanagerrpc.h>
 #include <rpc/autoupdatemanagerrpc.h>
@@ -115,6 +116,9 @@ inline void setupMasterServices(IocContainer *ioc, const FortSettings *settings)
     ioc->setService(new DriverManager());
     ioc->setService(new AppInfoManager(settings->cacheFilePath()));
     ioc->setService(new DnsClientManager(settings->dnsHostsFilePath()));
+#if !defined(FORT_WIN7_COMPAT)
+    ioc->setService(new ProxyManager());
+#endif
     ioc->setService(new ActivityManager(settings->activityFilePath()));
     ioc->setService(new LogManager());
     ioc->setService(new ServiceInfoManager());
@@ -850,9 +854,19 @@ void FortManager::updateDriverConf(bool onlyFlags)
 
     updateLogManager(false);
 
+    // The relay listens before the driver redirects to it and stops after
+    const bool proxyEnabled = Fort::conf().proxyEnabled();
+    if (proxyEnabled) {
+        startProxyRelay();
+    }
+
     const bool ok = confAppManager->updateDriverConf(onlyFlags);
     if (ok) {
         updateStatManager(true);
+    }
+
+    if (!proxyEnabled) {
+        stopProxyRelay();
     }
 
     updateLogManager(true);
@@ -866,6 +880,21 @@ void FortManager::updateLogManager(bool active)
 void FortManager::updateStatManager(bool active)
 {
     statManager()->setActive(active);
+}
+
+bool FortManager::startProxyRelay()
+{
+    auto proxyManager = Fort::proxyManager(); // of a master, but on Windows 7
+
+    return proxyManager && proxyManager->startRelay();
+}
+
+void FortManager::stopProxyRelay()
+{
+    auto proxyManager = Fort::proxyManager();
+    if (proxyManager) {
+        proxyManager->stopRelay();
+    }
 }
 
 void FortManager::setupPortableResource()

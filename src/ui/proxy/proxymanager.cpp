@@ -1,0 +1,249 @@
+#include "proxymanager.h"
+
+#include <QHostInfo>
+#include <QLoggingCategory>
+
+#include <algorithm>
+
+#include <conf/confmanager.h>
+#include <conf/confproxymanager.h>
+#include <conf/proxy.h>
+#include <fortglobal.h>
+
+using namespace Fort;
+
+namespace {
+
+const QLoggingCategory LC("proxy.manager");
+
+inline constexpr int proxyHostRetryMinSecs = 5;
+inline constexpr int proxyHostRetryMaxSecs = 5 * 60;
+inline constexpr int proxyHostRefreshSecs = 10 * 60;
+
+ProxyServer toProxyServer(const Proxy &proxy)
+{
+    ProxyServer server;
+
+    server.type = proxy.type;
+    server.id = proxy.proxyId;
+    server.port = proxy.port;
+    server.userName = proxy.userName.toUtf8();
+    server.password = proxy.password.toUtf8();
+
+    QHostAddress address;
+    if (address.setAddress(proxy.host)) {
+        server.addresses = { address };
+    }
+
+    return server;
+    errorMessage += error;
+}
+
+// The same host keeps its lookups' state, another one is looked up at once
+ProxyHostLookup proxyHostLookup(const QString &hostName, const ProxyHostLookup &oldHost)
+{
+    if (oldHost.name != hostName) {
+        return { .nextLookup = QDeadlineTimer(0), .name = hostName };
+    }
+
+    ProxyHostLookup host = oldHost;
+
+    if (host.lookingUp) {
+        // The reload drops its pending lookup's result
+        host.lookingUp = false;
+        host.nextLookup = QDeadlineTimer(0);
+    }
+
+    return host;
+}
+
+}
+
+ProxyManager::ProxyManager(QObject *parent) : QObject(parent)
+{
+    m_hostsLookupTimer.setSingleShot(true);
+
+    connect(&m_hostsLookupTimer, &QTimer::timeout, this, &ProxyManager::lookupProxyHosts);
+}
+
+FORT_CONF_RELAY_PORTS ProxyManager::relayPorts() const
+{
+    FORT_CONF_RELAY_PORTS ports = {};
+
+    if (m_relay.isRunning()) {
+        ports.port4 = m_relay.listenPort(/*isIPv6=*/false);
+        ports.port6 = m_relay.listenPort(/*isIPv6=*/true);
+    }
+
+    return ports;
+}
+
+void ProxyManager::setUp()
+{
+    setupConfManagers();
+
+    loadProxies();
+}
+
+void ProxyManager::tearDown()
+{
+    ++m_proxiesGeneration; // drop the pending lookups
+
+    m_hostsLookupTimer.stop();
+
+    stopRelay();
+}
+
+bool ProxyManager::startRelay()
+{
+    if (m_relay.isRunning())
+        return false;
+
+    // A listener's error leaves its IP version's proxied connections blocked
+    if (!m_relay.listen(/*isIPv6=*/false)) {
+        qCWarning(LC) << "IPv4 relay error:" << m_relay.errorString();
+    }
+
+    if (!m_relay.listen(/*isIPv6=*/true)) {
+        qCWarning(LC) << "IPv6 relay error:" << m_relay.errorString();
+    }
+
+    if (!m_relay.start()) {
+        qCWarning(LC) << "Relay start error:" << m_relay.errorString();
+        m_relay.stop(); // close the listeners to retry on the next driver's conf
+        return false;
+    }
+
+    return true;
+}
+
+void ProxyManager::stopRelay()
+{
+    m_relay.stop();
+}
+
+void ProxyManager::setupConfManagers()
+{
+    auto confManager = Fort::dependency<ConfManager>();
+    auto confProxyManager = Fort::dependency<ConfProxyManager>();
+
+    connect(confManager, &ConfManager::imported, this, &ProxyManager::loadProxies);
+
+    connect(confProxyManager, &ConfProxyManager::proxyAdded, this, &ProxyManager::loadProxies);
+    connect(confProxyManager, &ConfProxyManager::proxyRemoved, this, &ProxyManager::loadProxies);
+    connect(confProxyManager, &ConfProxyManager::proxyUpdated, this, &ProxyManager::loadProxies);
+}
+
+void ProxyManager::loadProxies()
+{
+    ++m_proxiesGeneration;
+
+    const QList<ProxyServer> oldProxies = std::exchange(m_proxies, {});
+    const QHash<quint8, ProxyHostLookup> oldHosts = std::exchange(m_proxyHosts, {});
+
+    confProxyManager()->walkProxies([&](const Proxy &proxy) {
+        addProxy(proxy, oldProxies, oldHosts);
+        return true;
+    });
+
+    m_relay.setProxies(m_proxies);
+
+    lookupProxyHosts();
+}
+
+void ProxyManager::addProxy(const Proxy &proxy, const QList<ProxyServer> &oldProxies,
+        const QHash<quint8, ProxyHostLookup> &oldHosts)
+{
+    ProxyServer server = toProxyServer(proxy);
+
+    if (server.addresses.isEmpty()) {
+        const ProxyHostLookup oldHost = oldHosts.value(proxy.proxyId);
+
+        // The same host's addresses serve till its next lookup
+        if (oldHost.name == proxy.host) {
+            const int oldIndex = ProxyServer::indexById(oldProxies, proxy.proxyId);
+            server.addresses = oldProxies.value(oldIndex).addresses;
+        }
+
+        m_proxyHosts.insert(proxy.proxyId, proxyHostLookup(proxy.host, oldHost));
+    }
+
+    m_proxies.append(server);
+}
+
+void ProxyManager::lookupProxyHosts()
+{
+    for (auto it = m_proxyHosts.begin(); it != m_proxyHosts.end(); ++it) {
+        ProxyHostLookup &host = it.value();
+
+        if (!host.lookingUp && host.nextLookup.hasExpired()) {
+            lookupProxyHost(it.key(), host);
+        }
+    }
+
+    scheduleProxyHostsLookup();
+}
+
+void ProxyManager::lookupProxyHost(quint8 proxyId, ProxyHostLookup &host)
+{
+    const quint32 generation = m_proxiesGeneration;
+
+    host.lookingUp = true;
+
+    QHostInfo::lookupHost(host.name, this,
+            [=, this](const QHostInfo &info) { onProxyHostLookedUp(generation, proxyId, info); });
+}
+
+void ProxyManager::onProxyHostLookedUp(quint32 generation, quint8 proxyId, const QHostInfo &info)
+{
+    if (generation != m_proxiesGeneration)
+        return; // the Proxies are reloaded
+
+    ProxyHostLookup &host = m_proxyHosts[proxyId];
+    host.lookingUp = false;
+
+    // The failed lookup keeps the old addresses till its retry
+    const bool ok = setProxyAddresses(proxyId, info);
+
+    host.retrySecs =
+            ok ? 0 : std::clamp(host.retrySecs * 2, proxyHostRetryMinSecs, proxyHostRetryMaxSecs);
+    host.nextLookup = QDeadlineTimer((ok ? proxyHostRefreshSecs : host.retrySecs) * 1000);
+
+    scheduleProxyHostsLookup();
+}
+
+bool ProxyManager::setProxyAddresses(quint8 proxyId, const QHostInfo &info)
+{
+    const QList<QHostAddress> addresses = info.addresses();
+
+    if (info.error() != QHostInfo::NoError || addresses.isEmpty()) {
+        qCWarning(LC) << "Proxy host lookup error:" << info.hostName() << info.errorString();
+        return false;
+    }
+
+    const int index = ProxyServer::indexById(m_proxies, proxyId);
+    if (index >= 0) {
+        m_proxies[index].addresses = addresses;
+
+        m_relay.setProxies(m_proxies);
+    }
+
+    return true;
+}
+
+void ProxyManager::scheduleProxyHostsLookup()
+{
+    QDeadlineTimer nextLookup(QDeadlineTimer::Forever);
+
+    for (const ProxyHostLookup &host : std::as_const(m_proxyHosts)) {
+        if (!host.lookingUp) {
+            nextLookup = qMin(nextLookup, host.nextLookup);
+        }
+    }
+
+    if (nextLookup.isForever()) {
+        m_hostsLookupTimer.stop();
+    } else {
+        m_hostsLookupTimer.start(int(nextLookup.remainingTime()));
+    }
+}

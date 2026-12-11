@@ -11,6 +11,17 @@ struct ProxyServer
 {
     bool isValid() const { return id != 0 && port != 0 && !addresses.isEmpty(); }
 
+    // Of the Proxy with the id: -1 when none
+    static int indexById(const QList<ProxyServer> &proxies, quint8 id)
+    {
+        const int count = int(proxies.size());
+        for (int i = 0; i < count; ++i) {
+            if (proxies[i].id == id)
+                return i;
+        }
+        return -1;
+    }
+
     bool hasAuth() const { return !userName.isEmpty(); }
 
     ProxyType type = ProxyTypeSocks5;
