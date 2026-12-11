@@ -38,18 +38,22 @@ private:
     void initializeFilters(bool isSingleSelection);
 
     void retranslateSpeedLimitFields();
+    void retranslateProxyFields();
     void retranslateFilters();
 
     void setupUi();
     QLayout *setupZonesLayout();
     QLayout *setupSpeedLimitsLayout();
     void setupSpeedLimitsChanged();
+    QLayout *setupProxyLayout();
+    void setupProxyChanged();
     QLayout *setupFiltersHeaderLayout();
     void setupFilterListView();
     void setupFilterListViewChanged();
 
     void updateSpeedLimitCombos();
     void fillSpeedLimitCombos();
+    void updateProxyCombo();
 
     int filterListCurrentIndex() const;
 
@@ -66,6 +70,8 @@ private:
     QCheckBox *m_cbBlockOutbound = nullptr;
     QCheckBox *m_cbLanOnly = nullptr;
     ZonesSelector *m_btZones = nullptr;
+    QComboBox *m_comboProxy = nullptr;
+    QToolButton *m_btProxies = nullptr;
     QCheckBox *m_cbSpeedLimitIn = nullptr;
     QComboBox *m_comboSpeedLimitIn = nullptr;
     QCheckBox *m_cbSpeedLimitOut = nullptr;

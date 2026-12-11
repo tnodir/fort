@@ -151,6 +151,8 @@ public slots:
 
     bool showSpeedLimitsWindow() { return showWindowByCode(WindowSpeedLimits); }
 
+    bool showProxiesWindow() { return showWindowByCode(WindowProxies); }
+
     bool showTimePeriodsWindow() { return showWindowByCode(WindowTimePeriods); }
 
     bool showFilterSimWindow() { return showWindowByCode(WindowFilterSim); }

@@ -34,6 +34,7 @@ public:
     QIcon appRuleIcon() const;
     QIcon appGroupsIcon() const;
     QIcon appSpeedLimitsIcon() const;
+    QIcon appProxyIcon() const;
     QIcon appScheduledIcon() const;
     QIcon appActionIcon() const;
 

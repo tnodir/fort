@@ -54,6 +54,7 @@ public:
     bool hasZone() const;
     bool hasFilters() const;
     bool hasSpeedLimit() const;
+    bool hasProxy() const;
     bool hasRule() const;
 
     FORT_SPEED_LIMIT_IDS activeSpeedLimits() const;

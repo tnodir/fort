@@ -15,7 +15,9 @@
 #include <form/dialog/dialogutil.h>
 #include <form/rule/filtereditdialog.h>
 #include <fortglobal.h>
+#include <manager/windowmanager.h>
 #include <model/connlistmodel.h>
+#include <model/proxylistmodel.h>
 #include <model/speedlimitlistmodel.h>
 #include <util/conf/confutil.h>
 #include <util/model/stringlistmodel.h>
@@ -50,6 +52,7 @@ void ProgNetworkPage::onPageInitialize(const App &app)
     m_cbLanOnly->setChecked(app.lanOnly);
     m_btZones->setMask(app.zones.accept_mask);
     m_btZones->setUncheckedMask(app.zones.reject_mask);
+    ControlUtil::selectComboBoxData(m_comboProxy, int(app.proxyId));
 
     initializeSpeedLimitFields();
     initializeFilters(isSingleSelection());
@@ -65,6 +68,10 @@ void ProgNetworkPage::onRetranslateUi()
     m_cbLanOnly->setText(tr("Internet"));
     m_cbLanOnly->setToolTip(tr("Block Internet Traffic"));
     m_btZones->retranslateUi();
+
+    m_comboProxy->setToolTip(tr("Proxy"));
+    m_btProxies->setToolTip(tr("Proxies"));
+    retranslateProxyFields();
 
     m_cbSpeedLimitIn->setText(tr("Download:"));
     m_cbSpeedLimitOut->setText(tr("Upload:"));
@@ -103,6 +110,11 @@ void ProgNetworkPage::retranslateSpeedLimitFields()
 
     m_comboSpeedLimitIn->setItemText(0, noLimitText);
     m_comboSpeedLimitOut->setItemText(0, noLimitText);
+}
+
+void ProgNetworkPage::retranslateProxyFields()
+{
+    m_comboProxy->setItemText(0, tr("No Proxy"));
 }
 
 void ProgNetworkPage::retranslateFilters()
@@ -165,6 +177,9 @@ QLayout *ProgNetworkPage::setupZonesLayout()
     m_btZones->setObjectName("btZones");
     m_btZones->setIsTristate(true);
 
+    // Proxy
+    auto proxyLayout = setupProxyLayout();
+
     auto layout = new QHBoxLayout();
     layout->addWidget(m_labelBlock);
     layout->addWidget(m_cbBlockInbound);
@@ -172,6 +187,8 @@ QLayout *ProgNetworkPage::setupZonesLayout()
     layout->addWidget(m_cbLanOnly);
     layout->addWidget(ControlUtil::createVSeparator());
     layout->addWidget(m_btZones);
+    layout->addWidget(ControlUtil::createVSeparator());
+    layout->addLayout(proxyLayout);
     layout->addStretch();
 
     return layout;
@@ -208,6 +225,34 @@ void ProgNetworkPage::setupSpeedLimitsChanged()
     // Skip the queues' status updates
     Fort::speedLimitListModel()->connectColumnChanged(
             int(SpeedLimitListColumn::Name), this, [this] { updateSpeedLimitCombos(); });
+}
+
+QLayout *ProgNetworkPage::setupProxyLayout()
+{
+    m_comboProxy = ControlUtil::createComboBox();
+    m_comboProxy->setObjectName("comboProxy");
+    m_comboProxy->setMinimumWidth(120);
+
+    setupProxyChanged();
+
+    // Proxies Window
+    m_btProxies = ControlUtil::createIconToolButton(
+            ":/icons/link.png", [] { windowManager()->showProxiesWindow(); });
+    m_btProxies->setObjectName("btProxies");
+
+    auto layout = ControlUtil::createHLayoutByWidgets({ m_comboProxy, m_btProxies }, /*margin=*/0);
+    layout->setSpacing(0);
+
+    return layout;
+}
+
+void ProgNetworkPage::setupProxyChanged()
+{
+    updateProxyCombo();
+
+    // Skip the hosts' status updates
+    Fort::proxyListModel()->connectColumnChanged(
+            int(ProxyListColumn::Name), this, [this] { updateProxyCombo(); });
 }
 
 QLayout *ProgNetworkPage::setupFiltersHeaderLayout()
@@ -296,6 +341,24 @@ void ProgNetworkPage::fillSpeedLimitCombos()
     }
 }
 
+void ProgNetworkPage::updateProxyCombo()
+{
+    ControlUtil::refillComboBoxes({ m_comboProxy }, [&] {
+        m_comboProxy->addItem(QString(), 0);
+
+        const auto proxyListModel = Fort::proxyListModel();
+
+        const int proxiesCount = proxyListModel->rowCount();
+        for (int row = 0; row < proxiesCount; ++row) {
+            const auto &proxyRow = proxyListModel->proxyRowAt(row);
+
+            m_comboProxy->addItem(proxyRow.name, int(proxyRow.proxyId));
+        }
+
+        retranslateProxyFields();
+    });
+}
+
 void ProgNetworkPage::fillApp(App &app) const
 {
     app.blockInbound = m_cbBlockInbound->isChecked();
@@ -304,6 +367,8 @@ void ProgNetworkPage::fillApp(App &app) const
 
     app.zones.accept_mask = m_btZones->mask();
     app.zones.reject_mask = m_btZones->uncheckedMask();
+
+    app.proxyId = m_comboProxy->currentData().toUInt();
 
     app.inLimitEnabled = m_cbSpeedLimitIn->isChecked();
     app.outLimitEnabled = m_cbSpeedLimitOut->isChecked();

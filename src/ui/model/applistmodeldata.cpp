@@ -4,6 +4,7 @@
 #include <conf/app.h>
 #include <conf/confappmanager.h>
 #include <conf/confgroupmanager.h>
+#include <conf/confproxymanager.h>
 #include <conf/confrulemanager.h>
 #include <conf/confspeedlimitmanager.h>
 #include <conf/confzonemanager.h>
@@ -164,6 +165,17 @@ QVariant dataDisplaySpeedLimits(const App &app, int role)
     return list.join('\n');
 }
 
+QVariant dataDisplayProxy(const App &app, int role)
+{
+    if (role != Qt::ToolTipRole)
+        return {};
+
+    if (!app.hasProxy())
+        return {};
+
+    return confProxyManager()->proxyNameById(app.proxyId);
+}
+
 QVariant dataDisplayFilePath(const App &app, int /*role*/)
 {
     return app.appOriginPath;
@@ -189,6 +201,7 @@ static const dataDisplay_func dataDisplay_funcList[] = {
     &dataDisplayGroups,
     &dataDisplayGroup,
     &dataDisplaySpeedLimits,
+    &dataDisplayProxy,
     &dataDisplayScheduled,
     &dataDisplayAction,
     &dataDisplayFilePath,
@@ -289,6 +302,11 @@ QIcon AppListModelData::appSpeedLimitsIcon() const
     return app().hasSpeedLimit() ? IconCache::icon(":/icons/speedometer.png") : QIcon();
 }
 
+QIcon AppListModelData::appProxyIcon() const
+{
+    return app().hasProxy() ? IconCache::icon(":/icons/link.png") : QIcon();
+}
+
 QIcon AppListModelData::appScheduledIcon() const
 {
     if (!app().scheduleTime.isNull()) {
@@ -315,6 +333,7 @@ QVariant AppListModelData::dataDecorationIcon() const
         &AppListModelData::appGroupsIcon, // Groups
         nullptr, // Group
         &AppListModelData::appSpeedLimitsIcon, // Speed Limits
+        &AppListModelData::appProxyIcon, // Proxy
         &AppListModelData::appScheduledIcon, // Scheduled
         &AppListModelData::appActionIcon, // Action
         nullptr, // File Path

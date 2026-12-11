@@ -127,6 +127,11 @@ bool App::hasSpeedLimit() const
     return limits.in_limit_id != 0 || limits.out_limit_id != 0;
 }
 
+bool App::hasProxy() const
+{
+    return proxyId != 0;
+}
+
 bool App::hasRule() const
 {
     return !ruleSet.isEmpty();
