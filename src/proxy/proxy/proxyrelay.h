@@ -1,0 +1,53 @@
+#ifndef PROXYRELAY_H
+#define PROXYRELAY_H
+
+#include <QList>
+#include <QMutex>
+#include <QString>
+
+#include <memory>
+
+#include "proxyredirect.h"
+#include "proxyserver.h"
+
+class ProxyRelayLoop;
+
+// Relays the connections, redirected by the driver, through their proxies
+class ProxyRelay
+{
+public:
+    explicit ProxyRelay();
+    virtual ~ProxyRelay();
+
+    Q_DISABLE_COPY_MOVE(ProxyRelay)
+
+    bool isRunning() const;
+
+    QString errorString() const;
+
+    // Before each start(): listens on the loopback address, port 0 for any free one
+    bool listenTcp(bool isIPv6, quint16 port = 0);
+    quint16 tcpListenPort(bool isIPv6) const;
+
+    // Before start(): from the first connect to the proxy till its handshake's end
+    void setHandshakeTimeout(int msec);
+
+    bool start();
+    void stop();
+
+    void setProxies(const QList<ProxyServer> &proxies);
+    bool proxyById(quint8 id, ProxyServer &proxy) const;
+
+    // Called from the relay's thread
+    virtual qintptr createAcceptSocket(int family) const;
+    virtual bool queryRedirect(qintptr socket, ProxyRedirect &redirect) const;
+
+private:
+    mutable QMutex m_proxiesMutex;
+
+    QList<ProxyServer> m_proxies;
+
+    std::unique_ptr<ProxyRelayLoop> m_loop;
+};
+
+#endif // PROXYRELAY_H

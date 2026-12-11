@@ -1,0 +1,51 @@
+#include "proxyrelayio.h"
+
+ProxyRelayIo::ProxyRelayIo(ProxyRelayLoop *loop) : m_loop(loop) { }
+
+void ProxyRelayIo::completeOp(ProxyRelayOp *op, DWORD bytes, int error)
+{
+    --m_pendingCount;
+
+    if (m_closed)
+        return;
+
+    opCompleted(op, bytes, error);
+}
+
+bool ProxyRelayIo::postRecv(SOCKET socket, ProxyRelayOp &op, char *data, int size)
+{
+    WSABUF buf = { .len = ULONG(size), .buf = data };
+    DWORD flags = 0;
+
+    beginOp(op);
+
+    return checkPosted(WSARecv(socket, &buf, 1, nullptr, &flags, &op, nullptr) == 0);
+}
+
+bool ProxyRelayIo::postSend(SOCKET socket, ProxyRelayOp &op, const char *data, int size)
+{
+    WSABUF buf = { .len = ULONG(size), .buf = const_cast<char *>(data) };
+
+    beginOp(op);
+
+    return checkPosted(WSASend(socket, &buf, 1, nullptr, 0, &op, nullptr) == 0);
+}
+
+void ProxyRelayIo::beginOp(ProxyRelayOp &op)
+{
+    static_cast<OVERLAPPED &>(op) = {};
+    op.io = this;
+
+    ++m_pendingCount;
+}
+
+bool ProxyRelayIo::checkPosted(bool ok)
+{
+    // A completion is queued on success too
+    if (ok || WSAGetLastError() == WSA_IO_PENDING)
+        return true;
+
+    --m_pendingCount;
+
+    return false;
+}
