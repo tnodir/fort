@@ -2,6 +2,8 @@
 
 #include <QLoggingCategory>
 
+#include <algorithm>
+
 #include "proxyrelay.h"
 #include "proxyrelayloop.h"
 
@@ -128,6 +130,10 @@ ProxyRelayUdpAssoc *ProxyRelayUdpListener::assocOf(
     if (assoc)
         return assoc;
 
+    if (m_assocs.size() >= loop()->udpAssocsMaxCount()) {
+        closeLeastActiveAssoc();
+    }
+
     assoc = new ProxyRelayUdpAssoc(loop(), this, key);
     m_assocs.insert(key, assoc);
 
@@ -137,4 +143,21 @@ ProxyRelayUdpAssoc *ProxyRelayUdpListener::assocOf(
     assoc->start(ProxyRelay::datagramRecords(msg.Control.buf, int(msg.Control.len)));
 
     return assoc;
+}
+
+void ProxyRelayUdpListener::closeLeastActiveAssoc()
+{
+    const auto it = std::min_element(m_assocs.cbegin(), m_assocs.cend(),
+            [](const ProxyRelayUdpAssoc *a, const ProxyRelayUdpAssoc *b) {
+                return a->lastActivity() < b->lastActivity();
+            });
+    if (it == m_assocs.cend())
+        return;
+
+    ProxyRelayUdpAssoc *assoc = *it;
+
+    // Removes itself
+    assoc->close();
+
+    loop()->checkIoDone(assoc);
 }

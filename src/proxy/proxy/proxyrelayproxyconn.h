@@ -16,6 +16,9 @@ public:
     // Called by the loop
     void timerExpired();
 
+    // Closes the connection of a removed proxy or of its old server
+    void proxiesChanged() override;
+
 protected:
     enum OpType : qint8 {
         OpConnect = 0,

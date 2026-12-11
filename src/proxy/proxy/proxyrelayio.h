@@ -43,6 +43,9 @@ public:
     // Closes the sockets: their pending operations complete with an error
     virtual void close() = 0;
 
+    // Of the relay's proxies: called by the loop
+    virtual void proxiesChanged() { }
+
 protected:
     void setClosed() { m_closed = true; }
 

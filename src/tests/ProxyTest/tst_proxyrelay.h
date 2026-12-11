@@ -25,11 +25,13 @@ public:
         return ProxyRelay::createAcceptSocket(family);
     }
 
+    void setRedirectProxyId(quint8 proxyId) { m_redirectProxyId = proxyId; }
+
     bool queryRedirect(qintptr socket, ProxyRedirect &redirect) const override
     {
         Q_UNUSED(socket);
 
-        redirect.proxyId = 1;
+        redirect.proxyId = m_redirectProxyId;
         redirect.processId = 1234;
         redirect.target.address = QHostAddress("10.1.2.3");
         redirect.target.port = 443;
@@ -46,6 +48,8 @@ public:
     }
 
 private:
+    quint8 m_redirectProxyId = 1;
+
     mutable int m_acceptSocketsCount = 0;
 
     QList<int> m_failedAcceptSockets;
@@ -63,11 +67,11 @@ protected:
         m_relay.stop();
     }
 
-    static ProxyServer proxyServer(const FakeProxy &fakeProxy)
+    static ProxyServer proxyServer(const FakeProxy &fakeProxy, quint8 id = 1)
     {
         ProxyServer proxy;
         proxy.type = fakeProxy.options().type;
-        proxy.id = 1;
+        proxy.id = id;
         proxy.port = fakeProxy.port();
         proxy.addresses = { QHostAddress::LocalHost };
         proxy.userName = fakeProxy.options().userName;
@@ -123,6 +127,13 @@ protected:
         sender.join();
 
         return received;
+    }
+
+    // Of the open tunnel
+    void checkPing()
+    {
+        ASSERT_TRUE(TestSocket::sendAll(m_client, "ping"));
+        ASSERT_EQ(TestSocket::recvExact(m_client, 4), "ping");
     }
 
     void checkEcho(const QByteArray &prefix = {})
@@ -226,6 +237,34 @@ TEST_F(ProxyRelayTest, proxyReset)
     checkReset();
 }
 
+TEST_F(ProxyRelayTest, proxyChanged)
+{
+    FakeProxy fakeProxy({});
+    ASSERT_TRUE(fakeProxy.start());
+
+    ProxyServer proxy = proxyServer(fakeProxy);
+
+    startRelay(proxy);
+    checkPing();
+
+    // The same server's refreshed addresses keep the tunnel
+    proxy.addresses.append(QHostAddress("127.0.0.2"));
+    m_relay.setProxies({ proxy });
+    checkPing();
+
+    FakeProxy nextFakeProxy({});
+    ASSERT_TRUE(nextFakeProxy.start());
+
+    m_relay.setProxies({ proxyServer(nextFakeProxy) });
+    checkReset();
+    fakeProxy.wait();
+
+    // A new tunnel goes to the new server
+    connectClient();
+    checkEcho();
+    nextFakeProxy.wait();
+}
+
 TEST_F(ProxyRelayTest, proxySilent)
 {
     FakeProxy fakeProxy({ .silent = true });
@@ -318,6 +357,60 @@ TEST_F(ProxyRelayTest, udpEcho)
 
     ASSERT_EQ(fakeProxy.request(), QByteArray::fromHex("000000000000"));
     ASSERT_EQ(fakeProxy.udpHeader(), QByteArray::fromHex("000000010a01020301bb"));
+}
+
+TEST_F(ProxyRelayTest, udpAssocEvicted)
+{
+    FakeProxy fakeProxy({});
+    ASSERT_TRUE(fakeProxy.start());
+
+    m_relay.setUdpAssocsMaxCount(1);
+
+    startUdpRelay(proxyServer(fakeProxy));
+    checkUdpEcho("ping");
+
+    // Another client's association closes the least recently active one
+    FakeProxy nextFakeProxy({});
+    ASSERT_TRUE(nextFakeProxy.start());
+
+    // Another proxy: the first one's change would close its association too
+    m_relay.setProxies({ proxyServer(fakeProxy), proxyServer(nextFakeProxy, /*id=*/2) });
+    m_relay.setRedirectProxyId(2);
+
+    SOCKET firstClient = std::exchange(m_udpClient, TestSocket::bindUdp());
+    ProxyRelayUtil::closeSocket(firstClient);
+    ASSERT_NE(m_udpClient, INVALID_SOCKET);
+
+    checkUdpEcho("pong");
+
+    fakeProxy.wait();
+    ASSERT_TRUE(fakeProxy.udpAssocClosed());
+
+    m_relay.stop();
+}
+
+TEST_F(ProxyRelayTest, udpProxyChanged)
+{
+    FakeProxy fakeProxy({});
+    ASSERT_TRUE(fakeProxy.start());
+
+    startUdpRelay(proxyServer(fakeProxy));
+    checkUdpEcho("ping");
+
+    FakeProxy nextFakeProxy({});
+    ASSERT_TRUE(nextFakeProxy.start());
+
+    m_relay.setProxies({ proxyServer(nextFakeProxy) });
+
+    fakeProxy.wait();
+    ASSERT_TRUE(fakeProxy.udpAssocClosed());
+
+    // A new association goes to the new server
+    checkUdpEcho("pong");
+
+    m_relay.stop();
+    nextFakeProxy.wait();
+    ASSERT_TRUE(nextFakeProxy.udpAssocClosed());
 }
 
 TEST_F(ProxyRelayTest, udpFragmentDropped)

@@ -83,6 +83,19 @@ QByteArrayView findCmsgData(const char *control, int controlSize, int type)
     return {};
 }
 
+// Of the old proxies: removed or with another server
+bool hasChangedServers(const QList<ProxyServer> &oldProxies, const QList<ProxyServer> &proxies)
+{
+    for (const ProxyServer &oldProxy : oldProxies) {
+        const int index = ProxyServer::indexById(proxies, oldProxy.id);
+
+        if (index < 0 || !proxies[index].isSameServer(oldProxy))
+            return true;
+    }
+
+    return false;
+}
+
 }
 
 ProxyRelay::ProxyRelay() : m_loop(new ProxyRelayLoop(this)) { }
@@ -129,6 +142,11 @@ void ProxyRelay::setHandshakeTimeout(int msec)
     m_loop->setHandshakeTimeout(msec);
 }
 
+void ProxyRelay::setUdpAssocsMaxCount(int count)
+{
+    m_loop->setUdpAssocsMaxCount(count);
+}
+
 bool ProxyRelay::start()
 {
     return m_loop->start();
@@ -141,23 +159,22 @@ void ProxyRelay::stop()
 
 void ProxyRelay::setProxies(const QList<ProxyServer> &proxies)
 {
-    QMutexLocker locker(&m_proxiesMutex);
-
-    m_proxies = proxies;
+    if (replaceProxies(proxies)) {
+        m_loop->postProxiesChanged();
+    }
 }
 
 bool ProxyRelay::proxyById(quint8 id, ProxyServer &proxy) const
 {
     QMutexLocker locker(&m_proxiesMutex);
 
-    for (const ProxyServer &p : m_proxies) {
-        if (p.id == id) {
-            proxy = p;
-            return true;
-        }
-    }
+    const int index = ProxyServer::indexById(m_proxies, id);
+    if (index < 0)
+        return false;
 
-    return false;
+    proxy = m_proxies[index];
+
+    return true;
 }
 
 void ProxyRelay::loopFailed() const
@@ -165,6 +182,17 @@ void ProxyRelay::loopFailed() const
     if (m_failedHandler) {
         m_failedHandler();
     }
+}
+
+bool ProxyRelay::replaceProxies(const QList<ProxyServer> &proxies)
+{
+    QMutexLocker locker(&m_proxiesMutex);
+
+    const bool changed = hasChangedServers(m_proxies, proxies);
+
+    m_proxies = proxies;
+
+    return changed;
 }
 
 qintptr ProxyRelay::createAcceptSocket(int family) const

@@ -40,6 +40,9 @@ public:
     int handshakeTimeout() const { return m_handshakeTimeout; }
     void setHandshakeTimeout(int msec) { m_handshakeTimeout = msec; }
 
+    int udpAssocsMaxCount() const { return m_udpAssocsMaxCount; }
+    void setUdpAssocsMaxCount(int count) { m_udpAssocsMaxCount = count; }
+
     LPFN_ACCEPTEX acceptEx() const { return m_acceptEx; }
     LPFN_CONNECTEX connectEx() const { return m_connectEx; }
     LPFN_WSARECVMSG wsaRecvMsg() const { return m_wsaRecvMsg; }
@@ -56,6 +59,9 @@ public:
 
     bool start();
     void stop();
+
+    // Of the relay's proxies, from any thread
+    void postProxiesChanged();
 
     bool associate(SOCKET socket);
 
@@ -91,6 +97,7 @@ private:
     quint64 nextDeadline() const;
     DWORD waitTimeout() const;
     void processCompletion(OVERLAPPED *overlapped, DWORD bytes, int error);
+    void processProxiesChanged();
     void expireTimers();
     void retryPosts();
 
@@ -105,6 +112,7 @@ private:
     std::atomic<bool> m_failed = false;
 
     int m_handshakeTimeout;
+    int m_udpAssocsMaxCount;
 
     quint64 m_postRetryDeadline; // GetTickCount64()'s msec
 

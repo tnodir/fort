@@ -38,6 +38,9 @@ public:
             const ProxyRelayUdpAssocKey &key);
     ~ProxyRelayUdpAssoc() override;
 
+    // Of the last datagram: GetTickCount64()'s msec
+    quint64 lastActivity() const { return m_lastActivity; }
+
     // Of the closed listener
     void detachListener() { m_listener = nullptr; }
 

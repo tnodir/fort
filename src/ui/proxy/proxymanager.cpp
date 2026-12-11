@@ -30,6 +30,7 @@ ProxyServer toProxyServer(const Proxy &proxy)
     server.type = proxy.type;
     server.id = proxy.proxyId;
     server.port = proxy.port;
+    server.host = proxy.host;
     server.userName = proxy.userName.toUtf8();
     server.password = proxy.password.toUtf8();
 

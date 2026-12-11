@@ -39,12 +39,16 @@ public:
     // Before start(): from the first connect to the proxy till its handshake's end
     void setHandshakeTimeout(int msec);
 
+    // Before start(): of each UDP listener, over it the least recently active one is closed
+    void setUdpAssocsMaxCount(int count);
+
     // Before start(): called from the relay's thread, when it has failed
     void setFailedHandler(const std::function<void()> &handler) { m_failedHandler = handler; }
 
     bool start();
     void stop();
 
+    // Closes the connections of the removed proxies and of the ones with another server
     void setProxies(const QList<ProxyServer> &proxies);
     bool proxyById(quint8 id, ProxyServer &proxy) const;
 
@@ -58,6 +62,10 @@ public:
     virtual bool datagramRedirect(
             const char *control, int controlSize, ProxyRedirect &redirect) const;
     static QByteArray datagramRecords(const char *control, int controlSize);
+
+private:
+    // Returns whether a proxy was removed or got another server
+    bool replaceProxies(const QList<ProxyServer> &proxies);
 
 private:
     mutable QMutex m_proxiesMutex;

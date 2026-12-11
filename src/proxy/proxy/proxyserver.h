@@ -4,13 +4,12 @@
 #include <QByteArray>
 #include <QHostAddress>
 #include <QList>
+#include <QString>
 
 #include "proxy_types.h"
 
 struct ProxyServer
 {
-    bool isValid() const { return id != 0 && port != 0 && !addresses.isEmpty(); }
-
     // Of the Proxy with the id: -1 when none
     static int indexById(const QList<ProxyServer> &proxies, quint8 id)
     {
@@ -22,13 +21,20 @@ struct ProxyServer
         return -1;
     }
 
-    bool hasAuth() const { return !userName.isEmpty(); }
+    // Ignores the addresses: they are refreshed by the owner for the same host
+    bool isSameServer(const ProxyServer &other) const
+    {
+        return type == other.type && port == other.port && host == other.host
+                && userName == other.userName && password == other.password;
+    }
 
     ProxyType type = ProxyTypeSocks5;
 
     quint8 id = 0; // 1...FORT_CONF_PROXY_MAX
 
     quint16 port = 0;
+
+    QString host;
 
     // The proxy host's addresses, resolved by the owner
     QList<QHostAddress> addresses;

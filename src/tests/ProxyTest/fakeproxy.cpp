@@ -325,9 +325,14 @@ void FakeProxy::udpEcho(SOCKET socket)
         FD_SET(socket, &readSet);
         FD_SET(m_udpSocket, &readSet);
 
-        // The association ends with its control connection
-        if (!waitRead(readSet) || FD_ISSET(socket, &readSet))
+        if (!waitRead(readSet))
             break;
+
+        // The association ends with its control connection
+        if (FD_ISSET(socket, &readSet)) {
+            m_udpAssocClosed = true;
+            break;
+        }
 
         SOCKADDR_STORAGE from;
         int fromLen = sizeof(from);
