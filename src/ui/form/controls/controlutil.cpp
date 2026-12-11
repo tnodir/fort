@@ -209,6 +209,31 @@ void ControlUtil::setComboBoxItemsEnabled(QComboBox *c, bool enabled, int fromIn
     }
 }
 
+void ControlUtil::selectComboBoxData(QComboBox *c, const QVariant &data)
+{
+    const int index = c->findData(data);
+
+    c->setCurrentIndex(index < 0 ? 0 : index);
+}
+
+void ControlUtil::refillComboBoxes(
+        const QList<QComboBox *> &comboBoxes, const std::function<void()> &fill)
+{
+    QVariantList dataList;
+    dataList.reserve(comboBoxes.size());
+
+    for (QComboBox *c : comboBoxes) {
+        dataList.append(c->currentData());
+        c->clear();
+    }
+
+    fill();
+
+    for (int i = 0; i < comboBoxes.size(); ++i) {
+        selectComboBoxData(comboBoxes[i], dataList[i]);
+    }
+}
+
 QPushButton *ControlUtil::createButton(const QString &iconPath, const QString &text)
 {
     auto c = new PushButton(IconCache::icon(iconPath), text);

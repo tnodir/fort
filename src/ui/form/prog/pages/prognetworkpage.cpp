@@ -24,13 +24,6 @@ using namespace Fort;
 
 namespace {
 
-void selectComboSpeedLimit(QComboBox *combo, quint8 limitId)
-{
-    const int index = combo->findData(int(limitId));
-
-    combo->setCurrentIndex(index < 0 ? 0 : index); // the deleted Speed Limit is "No Limit"
-}
-
 QComboBox *createComboSpeedLimit(QCheckBox *cb)
 {
     auto c = ControlUtil::createComboBox();
@@ -89,8 +82,8 @@ void ProgNetworkPage::initializeSpeedLimitFields()
     m_cbSpeedLimitIn->setChecked(app.inLimitEnabled);
     m_cbSpeedLimitOut->setChecked(app.outLimitEnabled);
 
-    selectComboSpeedLimit(m_comboSpeedLimitIn, speedLimits.in_limit_id);
-    selectComboSpeedLimit(m_comboSpeedLimitOut, speedLimits.out_limit_id);
+    ControlUtil::selectComboBoxData(m_comboSpeedLimitIn, int(speedLimits.in_limit_id));
+    ControlUtil::selectComboBoxData(m_comboSpeedLimitOut, int(speedLimits.out_limit_id));
 }
 
 void ProgNetworkPage::initializeFilters(bool isSingleSelection)
@@ -279,15 +272,18 @@ void ProgNetworkPage::setupFilterListViewChanged()
 
 void ProgNetworkPage::updateSpeedLimitCombos()
 {
-    const quint8 inLimitId = m_comboSpeedLimitIn->currentData().toUInt();
-    const quint8 outLimitId = m_comboSpeedLimitOut->currentData().toUInt();
+    ControlUtil::refillComboBoxes({ m_comboSpeedLimitIn, m_comboSpeedLimitOut }, [&] {
+        m_comboSpeedLimitIn->addItem(QString(), 0);
+        m_comboSpeedLimitOut->addItem(QString(), 0);
 
-    m_comboSpeedLimitIn->clear();
-    m_comboSpeedLimitOut->clear();
+        fillSpeedLimitCombos();
 
-    m_comboSpeedLimitIn->addItem(QString(), 0);
-    m_comboSpeedLimitOut->addItem(QString(), 0);
+        retranslateSpeedLimitFields();
+    });
+}
 
+void ProgNetworkPage::fillSpeedLimitCombos()
+{
     const auto speedLimitListModel = Fort::speedLimitListModel();
 
     const int speedLimitsCount = speedLimitListModel->rowCount();
@@ -298,11 +294,6 @@ void ProgNetworkPage::updateSpeedLimitCombos()
 
         combo->addItem(SpeedLimitListModel::menuLabel(speedLimitRow), int(speedLimitRow.limitId));
     }
-
-    retranslateSpeedLimitFields();
-
-    selectComboSpeedLimit(m_comboSpeedLimitIn, inLimitId);
-    selectComboSpeedLimit(m_comboSpeedLimitOut, outLimitId);
 }
 
 void ProgNetworkPage::fillApp(App &app) const

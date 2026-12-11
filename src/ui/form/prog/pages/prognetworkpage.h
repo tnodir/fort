@@ -49,6 +49,7 @@ private:
     void setupFilterListViewChanged();
 
     void updateSpeedLimitCombos();
+    void fillSpeedLimitCombos();
 
     int filterListCurrentIndex() const;
 
