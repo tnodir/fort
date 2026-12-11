@@ -73,7 +73,7 @@ FORT_API void fort_device_conf_flags_set(PFORT_DEVICE_CONF device_conf, FORT_CON
 FORT_API FORT_CONF_RELAY_PORTS fort_device_relay_ports(PFORT_DEVICE_CONF device_conf)
 {
     const FORT_CONF_RELAY_PORTS relay_ports = {
-        .v = InterlockedCompareExchange(&device_conf->relay_ports.v, 0, 0),
+        .v = InterlockedCompareExchange64(&device_conf->relay_ports.v, 0, 0),
     };
 
     return relay_ports;
@@ -82,5 +82,5 @@ FORT_API FORT_CONF_RELAY_PORTS fort_device_relay_ports(PFORT_DEVICE_CONF device_
 FORT_API void fort_device_relay_ports_set(
         PFORT_DEVICE_CONF device_conf, FORT_CONF_RELAY_PORTS relay_ports)
 {
-    InterlockedExchange(&device_conf->relay_ports.v, relay_ports.v);
+    InterlockedExchange64(&device_conf->relay_ports.v, relay_ports.v);
 }

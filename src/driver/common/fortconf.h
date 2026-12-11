@@ -656,12 +656,14 @@ typedef const FORT_SPEED_LIMITS_STATUS *PCFORT_SPEED_LIMITS_STATUS;
 typedef struct fort_conf_relay_ports
 {
     union {
-        UINT32 v;
+        UINT64 v;
 
         struct
         {
-            UINT16 port4; /* 0 - no relay: the proxied connections are blocked */
-            UINT16 port6;
+            UINT16 tcp_port4; /* 0 - no relay: the proxied connections are blocked */
+            UINT16 tcp_port6;
+            UINT16 udp_port4;
+            UINT16 udp_port6;
         };
     };
 } FORT_CONF_RELAY_PORTS, *PFORT_CONF_RELAY_PORTS;
@@ -671,6 +673,7 @@ typedef struct fort_conf_proxies
     FORT_CONF_RELAY_PORTS relay_ports;
 
     UINT32 locals_mask; /* Proxy ids bit mask: proxy the local addresses too */
+    UINT32 udp_mask; /* Proxy ids bit mask: proxy UDP too */
 } FORT_CONF_PROXIES, *PFORT_CONF_PROXIES;
 
 typedef const FORT_CONF_PROXIES *PCFORT_CONF_PROXIES;
@@ -859,9 +862,12 @@ FORT_API BOOL fort_conf_zones_conn_filtered(PCFORT_CONF_ZONES zones, PCFORT_CONF
 
 FORT_API BOOL fort_conf_groups_mask_blocked(PCFORT_CONF_GROUPS groups, UINT32 groups_mask);
 
-FORT_API UINT16 fort_conf_relay_port(const FORT_CONF_RELAY_PORTS relay_ports, BOOL isIPv6);
+FORT_API UINT16 fort_conf_relay_port(
+        const FORT_CONF_RELAY_PORTS relay_ports, PCFORT_CONF_META_CONN conn);
 
 FORT_API BOOL fort_conf_proxy_locals(PCFORT_CONF_PROXIES proxies, UCHAR proxy_id);
+
+FORT_API BOOL fort_conf_proxy_udp(PCFORT_CONF_PROXIES proxies, UCHAR proxy_id);
 
 FORT_API BOOL fort_conf_groups_rules_conn_filtered(PCFORT_CONF_GROUPS groups,
         PCFORT_CONF_RULES_RT rules_rt, PFORT_CONF_META_CONN conn, UINT32 groups_mask);

@@ -80,8 +80,8 @@ FORT_CONF_RELAY_PORTS ProxyManager::relayPorts() const
     FORT_CONF_RELAY_PORTS ports = {};
 
     if (m_relay.isRunning()) {
-        ports.port4 = m_relay.listenPort(/*isIPv6=*/false);
-        ports.port6 = m_relay.listenPort(/*isIPv6=*/true);
+        ports.tcp_port4 = m_relay.tcpListenPort(/*isIPv6=*/false);
+        ports.tcp_port6 = m_relay.tcpListenPort(/*isIPv6=*/true);
     }
 
     return ports;
@@ -156,8 +156,8 @@ void ProxyManager::updateStatus(const QString &errorMessage)
 
     setStatus({
             .running = m_relay.isRunning(),
-            .listening4 = (ports.port4 != 0),
-            .listening6 = (ports.port6 != 0),
+            .listening4 = (ports.tcp_port4 != 0),
+            .listening6 = (ports.tcp_port6 != 0),
             .unresolvedMask = unresolvedProxiesMask(),
             .errorMessage = errorMessage,
     });

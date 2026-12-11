@@ -444,7 +444,7 @@ inline static BOOL fort_conf_conn_net_flags_filtered(
     }
 }
 
-inline static BOOL fort_conf_conn_is_dns_proto(PCFORT_CONF_META_CONN conn)
+FORT_API BOOL fort_conf_conn_is_tcp_udp(PCFORT_CONF_META_CONN conn)
 {
     return conn->ip_proto == IpProto_UDP || conn->ip_proto == IpProto_TCP;
 }
@@ -472,7 +472,7 @@ inline static BOOL fort_conf_conn_dns_blocked(
     if (conn->is_fort_service || conn->is_loopback)
         return FALSE;
 
-    if (conn->inbound || !fort_conf_conn_is_dns_proto(conn))
+    if (conn->inbound || !fort_conf_conn_is_tcp_udp(conn))
         return FALSE;
 
     const UCHAR reason = fort_conf_conn_dns_port_reason(conn);

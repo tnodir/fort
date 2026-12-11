@@ -63,8 +63,51 @@ static void test_conf_proxy_locals(void)
 #undef TEST_LOCALS
 }
 
+static void test_conf_proxy_udp(void)
+{
+    const FORT_CONF_PROXIES proxies = {
+        .locals_mask = TEST_ID_BIT(1),
+        .udp_mask = TEST_ID_BIT(2) | TEST_ID_BIT(32),
+    };
+
+#define TEST_UDP(id) fort_conf_proxy_udp(&proxies, (id))
+
+    assert(!TEST_UDP(0)); /* no Proxy */
+    assert(!TEST_UDP(1)); /* the locals only */
+    assert(TEST_UDP(2));
+    assert(TEST_UDP(32)); /* the last Proxy id */
+    assert(!TEST_UDP(33)); /* out of range */
+
+#undef TEST_UDP
+}
+
+static void test_conf_relay_port(void)
+{
+    const FORT_CONF_RELAY_PORTS relay_ports = {
+        .tcp_port4 = 1080,
+        .tcp_port6 = 1081,
+        .udp_port4 = 1090,
+        .udp_port6 = 1091,
+    };
+
+    FORT_CONF_META_CONN conn = { .ip_proto = IpProto_TCP };
+
+    assert(fort_conf_relay_port(relay_ports, &conn) == 1080);
+
+    conn.isIPv6 = TRUE;
+    assert(fort_conf_relay_port(relay_ports, &conn) == 1081);
+
+    conn.ip_proto = IpProto_UDP;
+    assert(fort_conf_relay_port(relay_ports, &conn) == 1091);
+
+    conn.isIPv6 = FALSE;
+    assert(fort_conf_relay_port(relay_ports, &conn) == 1090);
+}
+
 static void tst_conf_main(void)
 {
     test_conf_groups();
     test_conf_proxy_locals();
+    test_conf_proxy_udp();
+    test_conf_relay_port();
 }

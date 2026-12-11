@@ -331,17 +331,32 @@ FORT_API BOOL fort_conf_groups_mask_blocked(PCFORT_CONF_GROUPS groups, UINT32 gr
     return enabled_mask == 0;
 }
 
-FORT_API UINT16 fort_conf_relay_port(const FORT_CONF_RELAY_PORTS relay_ports, BOOL isIPv6)
+FORT_API UINT16 fort_conf_relay_port(
+        const FORT_CONF_RELAY_PORTS relay_ports, PCFORT_CONF_META_CONN conn)
 {
-    return isIPv6 ? relay_ports.port6 : relay_ports.port4;
+    if (conn->ip_proto == IpProto_UDP) {
+        return conn->isIPv6 ? relay_ports.udp_port6 : relay_ports.udp_port4;
+    }
+
+    return conn->isIPv6 ? relay_ports.tcp_port6 : relay_ports.tcp_port4;
 }
 
-FORT_API BOOL fort_conf_proxy_locals(PCFORT_CONF_PROXIES proxies, UCHAR proxy_id)
+inline static BOOL fort_conf_proxy_id_masked(UINT32 proxies_mask, UCHAR proxy_id)
 {
     if (proxy_id == 0 || proxy_id > FORT_CONF_PROXY_MAX)
         return FALSE;
 
-    return (proxies->locals_mask & (1u << (proxy_id - 1))) != 0;
+    return (proxies_mask & (1u << (proxy_id - 1))) != 0;
+}
+
+FORT_API BOOL fort_conf_proxy_locals(PCFORT_CONF_PROXIES proxies, UCHAR proxy_id)
+{
+    return fort_conf_proxy_id_masked(proxies->locals_mask, proxy_id);
+}
+
+FORT_API BOOL fort_conf_proxy_udp(PCFORT_CONF_PROXIES proxies, UCHAR proxy_id)
+{
+    return fort_conf_proxy_id_masked(proxies->udp_mask, proxy_id);
 }
 
 FORT_API BOOL fort_conf_groups_rules_conn_filtered(PCFORT_CONF_GROUPS groups,

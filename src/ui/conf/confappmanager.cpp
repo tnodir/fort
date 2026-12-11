@@ -896,7 +896,7 @@ bool ConfAppManager::updateDriverConf(bool onlyFlags)
     const auto &conf = Fort::conf();
     const ConfDriverState state = Fort::confManager()->driverConfState();
     const quint8 defaultProxyId = conf.defaultProxyId();
-    const quint32 relayPorts = state.proxies.relay_ports.v;
+    const quint64 relayPorts = state.proxies.relay_ports.v;
 
     // The default Proxy (in the Apps' data) and the Proxies' relay ports aren't in the flags
     if (defaultProxyId != m_driverDefaultProxyId || relayPorts != m_driverRelayPorts) {

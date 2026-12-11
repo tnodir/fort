@@ -221,7 +221,8 @@ TEST_F(ConnFilterProxyTest, relayAccept)
 {
     confFlags()->proxy_enabled = true;
     confFlags()->filter_locals = true;
-    drvConf()->proxies.relay_ports.port4 = 1080;
+    drvConf()->proxies.relay_ports.tcp_port4 = 1080;
+    drvConf()->proxies.relay_ports.udp_port4 = 1090;
 
     // The relay accepts the redirected ones on its port, even with the locals filtered
     FORT_CONF_META_CONN conn = connFilterConn("127.0.0.1", /*inbound=*/true);
@@ -236,8 +237,22 @@ TEST_F(ConnFilterProxyTest, relayAccept)
     connAllowed("C:\\App\\allowed.exe", conn);
     ASSERT_FALSE(conn.act.permit_hard);
 
-    // ... nor of another IP version
+    // ... nor of another protocol
+    conn.local_port = 1090;
+    connAllowed("C:\\App\\allowed.exe", conn);
+    ASSERT_FALSE(conn.act.permit_hard);
+
+    // ... the UDP ones on its UDP port
+    conn.ip_proto = IpProto_UDP;
+    ASSERT_TRUE(connAllowed("C:\\App\\allowed.exe", conn));
+    ASSERT_TRUE(conn.act.permit_hard);
+
     conn.local_port = 1080;
+    connAllowed("C:\\App\\allowed.exe", conn);
+    ASSERT_FALSE(conn.act.permit_hard);
+
+    // ... nor of another IP version
+    conn.ip_proto = IpProto_TCP;
     conn.isIPv6 = true;
     connAllowed("C:\\App\\allowed.exe", conn);
     ASSERT_FALSE(conn.act.permit_hard);
@@ -325,6 +340,30 @@ TEST_F(ConnFilterProxyTest, localNetwork)
 
     conn = connFilterConn("192.168.1.1", /*inbound=*/true);
     ASSERT_EQ(connProxyFilter("C:\\App\\allowed.exe", conn, 2), DriverCommon::ConnFilterAllowed);
+}
+
+TEST_F(ConnFilterProxyTest, icmp)
+{
+    confFlags()->proxy_enabled = true;
+    drvConf()->proxies.relay_ports.tcp_port4 = 1080;
+    drvConf()->proxies.relay_ports.udp_port4 = 1090;
+    drvConf()->proxies.udp_mask = (1u << 0);
+
+    // The App's ICMP one isn't redirected: blocked as not proxied
+    FORT_CONF_META_CONN conn = connFilterConn("8.8.8.8");
+    conn.ip_proto = IpProto_ICMP;
+    conn.remote_port = 8;
+    ASSERT_NO_FATAL_FAILURE(checkSimNotRedirected(conn));
+
+    const FilterSimConn simConn = connSimulated("C:\\App\\allowed.exe", conn, 1);
+    ASSERT_EQ(simConn.result, DriverCommon::ConnFilterBlocked);
+    ASSERT_EQ(simConn.conn.reason, FORT_CONN_REASON_PROXY_BLOCKED);
+
+    // ... its LAN one is allowed, when the proxy doesn't take the LAN
+    conn = connFilterConn("192.168.1.1");
+    conn.ip_proto = IpProto_ICMP;
+    conn.remote_port = 8;
+    ASSERT_EQ(connProxyFilter("C:\\App\\allowed.exe", conn, 1), DriverCommon::ConnFilterAllowed);
 }
 
 TEST_F(ConnFilterProxyTest, decidedFirst)
@@ -493,7 +532,8 @@ TEST_F(ConnFilterProxyTest, relayReauth)
 TEST_F(ConnFilterProxyTest, simulateRedirect)
 {
     confFlags()->proxy_enabled = true;
-    drvConf()->proxies.relay_ports.port4 = 1080;
+    drvConf()->proxies.relay_ports.tcp_port4 = 1080;
+    drvConf()->proxies.relay_ports.udp_port4 = 1090;
 
     // The App's outbound TCP connection is redirected: proxied, filtered by the App
     FORT_CONF_META_CONN conn = connFilterConn("8.8.8.8");
@@ -502,9 +542,28 @@ TEST_F(ConnFilterProxyTest, simulateRedirect)
     FilterSimConn simConn = connSimulated("C:\\App\\allowed.exe", conn, 1);
     ASSERT_EQ(simConn.conn.reason, FORT_CONN_REASON_PROGRAM);
 
-    // Not redirected: of UDP, blocked as not proxied
+    // The UDP one is redirected, when the proxy takes UDP
     conn = connFilterConn("8.8.8.8");
     conn.ip_proto = IpProto_UDP;
+
+    drvConf()->proxies.udp_mask = (1u << 0);
+    ASSERT_NO_FATAL_FAILURE(checkSimRedirected(conn));
+
+    simConn = connSimulated("C:\\App\\allowed.exe", conn, 1);
+    ASSERT_EQ(simConn.conn.reason, FORT_CONN_REASON_PROGRAM);
+
+    // ... not without the relay's UDP port: blocked as not proxied
+    drvConf()->proxies.relay_ports.udp_port4 = 0;
+    ASSERT_NO_FATAL_FAILURE(checkSimNotRedirected(conn));
+
+    simConn = connSimulated("C:\\App\\allowed.exe", conn, 1);
+    ASSERT_EQ(simConn.result, DriverCommon::ConnFilterBlocked);
+    ASSERT_EQ(simConn.conn.reason, FORT_CONN_REASON_PROXY_BLOCKED);
+
+    drvConf()->proxies.relay_ports.udp_port4 = 1090;
+
+    // Not redirected: of UDP, when the proxy doesn't take it; blocked as not proxied
+    drvConf()->proxies.udp_mask = 0;
     ASSERT_NO_FATAL_FAILURE(checkSimNotRedirected(conn));
 
     simConn = connSimulated("C:\\App\\allowed.exe", conn, 1);
@@ -539,9 +598,9 @@ TEST_F(ConnFilterProxyTest, simulateRedirect)
     conn.isIPv6 = true;
     ASSERT_NO_FATAL_FAILURE(checkSimNotRedirected(conn));
 
-    drvConf()->proxies.relay_ports.port4 = 0;
+    drvConf()->proxies.relay_ports.tcp_port4 = 0;
     ASSERT_NO_FATAL_FAILURE(checkSimNotRedirected(connFilterConn("8.8.8.8")));
-    drvConf()->proxies.relay_ports.port4 = 1080;
+    drvConf()->proxies.relay_ports.tcp_port4 = 1080;
 
     // ... with the proxies disabled
     confFlags()->proxy_enabled = false;

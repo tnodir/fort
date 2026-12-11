@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-/* The master's proxy relay accepts the redirected connections on its port */
+/* The master's proxy relay accepts the redirected connections on its port of their protocol */
 FORT_API BOOL fort_conf_conn_is_relay_accept(
         PCFORT_CONF_META_CONN conn, const FORT_CONF_RELAY_PORTS relay_ports);
 
@@ -39,13 +39,14 @@ FORT_API BOOL fort_conf_conn_relay_kept(PFORT_CONF_META_CONN conn);
 FORT_API BOOL fort_conf_conn_proxy_skipped(
         PCFORT_CONF_CONN_FILTER filter, PFORT_CONF_META_CONN conn, UCHAR proxy_id);
 
-/* Returns TRUE, when the connection may be redirected to a proxy: the proxies are enabled, of TCP,
- * not loopback, not the Service's. Check it before fort_conf_conn_proxy_relay_port(). */
+/* Returns TRUE, when the connection may be redirected to a proxy: the proxies are enabled, of TCP
+ * or UDP, not loopback, not the Service's. Check it before fort_conf_conn_proxy_relay_port(). */
 FORT_API BOOL fort_conf_conn_proxy_redirectable(
         PCFORT_CONF_META_CONN conn, const FORT_CONF_FLAGS conf_flags);
 
-/* Returns the relay's port, when the App's connection is redirected to its proxy's relay; else 0.
- * Sets the conn's is_local_net. */
+/* Returns the relay's port of the connection's protocol, when the App's connection is redirected
+ * to its proxy's relay; else 0 (of UDP: also when the proxy doesn't take UDP).
+ * Sets the conn's is_local_net, when the connection has a relay's port. */
 FORT_API UINT16 fort_conf_conn_proxy_relay_port(
         PCFORT_CONF_CONN_FILTER filter, PFORT_CONF_META_CONN conn, UCHAR proxy_id);
 
