@@ -97,10 +97,10 @@ FORT_CONF_RELAY_PORTS ProxyManager::relayListenPorts() const
     FORT_CONF_RELAY_PORTS ports = {};
 
     if (m_relay && m_relay->isRunning()) {
-        ports.tcp_port4 = m_relay->tcpListenPort(/*isIPv6=*/false);
-        ports.tcp_port6 = m_relay->tcpListenPort(/*isIPv6=*/true);
-        ports.udp_port4 = m_relay->udpListenPort(/*isIPv6=*/false);
-        ports.udp_port6 = m_relay->udpListenPort(/*isIPv6=*/true);
+        ports.tcp_port4 = m_relay->listenPort(/*isIPv6=*/false, /*isUdp=*/false);
+        ports.tcp_port6 = m_relay->listenPort(/*isIPv6=*/true, /*isUdp=*/false);
+        ports.udp_port4 = m_relay->listenPort(/*isIPv6=*/false, /*isUdp=*/true);
+        ports.udp_port6 = m_relay->listenPort(/*isIPv6=*/true, /*isUdp=*/true);
     }
 
     return ports;
@@ -200,12 +200,10 @@ bool ProxyManager::listenAndStartRelay(QString &errorMessage)
 
 bool ProxyManager::listenRelay(bool isIPv6, bool isUdp, QString &errorMessage)
 {
-    const quint16 port = isUdp ? m_relay->udpListenPort(isIPv6) : m_relay->tcpListenPort(isIPv6);
-    if (port != 0)
+    if (m_relay->listenPort(isIPv6, isUdp) != 0)
         return true; // of the running relay
 
-    const bool ok = isUdp ? m_relay->listenUdp(isIPv6) : m_relay->listenTcp(isIPv6);
-    if (ok)
+    if (m_relay->listen(isIPv6, isUdp))
         return true;
 
     appendError(errorMessage,

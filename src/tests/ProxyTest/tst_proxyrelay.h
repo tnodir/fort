@@ -83,7 +83,7 @@ protected:
     {
         m_relay.setProxies({ proxy });
 
-        ASSERT_TRUE(m_relay.listenTcp(/*isIPv6=*/false));
+        ASSERT_TRUE(m_relay.listen(/*isIPv6=*/false, /*isUdp=*/false));
         ASSERT_TRUE(m_relay.start());
 
         connectClient();
@@ -93,7 +93,7 @@ protected:
     {
         ProxyRelayUtil::closeSocket(m_client);
 
-        m_client = TestSocket::connectTo(m_relay.tcpListenPort(/*isIPv6=*/false));
+        m_client = TestSocket::connectTo(m_relay.listenPort(/*isIPv6=*/false, /*isUdp=*/false));
         ASSERT_NE(m_client, INVALID_SOCKET);
     }
 
@@ -101,7 +101,7 @@ protected:
     {
         m_relay.setProxies({ proxy });
 
-        ASSERT_TRUE(m_relay.listenUdp(/*isIPv6=*/false));
+        ASSERT_TRUE(m_relay.listen(/*isIPv6=*/false, /*isUdp=*/true));
         ASSERT_TRUE(m_relay.start());
 
         m_udpClient = TestSocket::bindUdp();
@@ -110,7 +110,8 @@ protected:
 
     void checkUdpEcho(const QByteArray &data)
     {
-        ASSERT_TRUE(TestSocket::sendTo(m_udpClient, m_relay.udpListenPort(/*isIPv6=*/false), data));
+        ASSERT_TRUE(TestSocket::sendTo(
+                m_udpClient, m_relay.listenPort(/*isIPv6=*/false, /*isUdp=*/true), data));
         ASSERT_EQ(TestSocket::recvDatagram(m_udpClient), data);
     }
 
@@ -169,8 +170,8 @@ protected:
 
         startUdpRelay(proxyServer(fakeProxy));
 
-        ASSERT_TRUE(m_relay.listenTcp(/*isIPv6=*/false));
-        ASSERT_FALSE(m_relay.listenTcp(/*isIPv6=*/false));
+        ASSERT_TRUE(m_relay.listen(/*isIPv6=*/false, /*isUdp=*/false));
+        ASSERT_FALSE(m_relay.listen(/*isIPv6=*/false, /*isUdp=*/false));
 
         connectClient();
         checkEcho();

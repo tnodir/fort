@@ -298,7 +298,7 @@ protected:
 
         m_relay.setProxies({ proxy });
 
-        if (!m_relay.listenTcp(/*isIPv6=*/false))
+        if (!m_relay.listen(/*isIPv6=*/false, /*isUdp=*/false))
             return 0;
 
         const std::vector<DWORD> idsBefore = processThreadIds();
@@ -316,7 +316,7 @@ protected:
             m_relayThread = OpenThread(THREAD_QUERY_LIMITED_INFORMATION, FALSE, newIds.front());
         }
 
-        return m_relay.tcpListenPort(/*isIPv6=*/false);
+        return m_relay.listenPort(/*isIPv6=*/false, /*isUdp=*/false);
     }
 
     bool connectClients(quint16 port, int count)

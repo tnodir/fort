@@ -128,24 +128,14 @@ QString ProxyRelay::errorString() const
     return m_loop->errorString();
 }
 
-bool ProxyRelay::listenTcp(bool isIPv6, quint16 port)
+bool ProxyRelay::listen(bool isIPv6, bool isUdp, quint16 port)
 {
-    return m_loop->listen(isIPv6, /*isUdp=*/false, port);
+    return m_loop->listen(isIPv6, isUdp, port);
 }
 
-quint16 ProxyRelay::tcpListenPort(bool isIPv6) const
+quint16 ProxyRelay::listenPort(bool isIPv6, bool isUdp) const
 {
-    return m_loop->listenPort(isIPv6, /*isUdp=*/false);
-}
-
-bool ProxyRelay::listenUdp(bool isIPv6, quint16 port)
-{
-    return m_loop->listen(isIPv6, /*isUdp=*/true, port);
-}
-
-quint16 ProxyRelay::udpListenPort(bool isIPv6) const
-{
-    return m_loop->listenPort(isIPv6, /*isUdp=*/true);
+    return m_loop->listenPort(isIPv6, isUdp);
 }
 
 void ProxyRelay::setHandshakeTimeout(int msec)

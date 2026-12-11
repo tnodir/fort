@@ -31,11 +31,8 @@ public:
 
     // Listens on the loopback address, port 0 for any free one: before each start() or of the
     // running relay
-    bool listenTcp(bool isIPv6, quint16 port = 0);
-    quint16 tcpListenPort(bool isIPv6) const;
-
-    bool listenUdp(bool isIPv6, quint16 port = 0);
-    quint16 udpListenPort(bool isIPv6) const;
+    bool listen(bool isIPv6, bool isUdp, quint16 port = 0);
+    quint16 listenPort(bool isIPv6, bool isUdp) const;
 
     // Before start(): from the first connect to the proxy till its handshake's end
     void setHandshakeTimeout(int msec);
