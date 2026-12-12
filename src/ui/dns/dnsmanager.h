@@ -16,7 +16,7 @@
 #include <util/triggertimer.h>
 
 #include "dnslocalnames.h"
-#include "dnsnrptcheck.h"
+#include "dnssystemqueriescheck.h"
 #include "hostzonesdb.h"
 #include "hostzonesfill.h"
 #include "hostzonessync.h"
@@ -139,10 +139,10 @@ private:
 
     void updateHttp3ServerIps();
 
-    void startNrptCheck();
-    void recheckNrpt();
+    void startQueriesCheck();
+    void recheckQueries();
     void recheckQueriesNotReceived();
-    void onNrptChecked(bool received);
+    void onQueriesChecked(bool received);
 
     DnsForwarderStatus receivingStatus() const;
     void updateReceivingStatus();
@@ -198,7 +198,7 @@ private:
     bool m_loopLogged = false;
     bool m_redirectByNrpt = true;
     bool m_nrptAdded = false;
-    bool m_nrptChecked = false; // the first check after the rule's change finished
+    bool m_queriesChecked = false; // the first check after the rule's change finished
 
     // An enabled Block Zone's names failed to be loaded: the queries fail
     bool m_blockZonesFailed = false;
@@ -240,7 +240,7 @@ private:
 
     HostZonesDb m_hostZonesDb;
     HostZonesFill m_hostZonesFill { m_hostZonesDb };
-    DnsNrptCheck m_nrptCheck;
+    DnsSystemQueriesCheck m_queriesCheck;
     DnsLocalNames m_localNames;
     HostMatcher m_hostFiltersMatcher;
 

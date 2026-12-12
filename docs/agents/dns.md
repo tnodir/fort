@@ -21,7 +21,7 @@ The service's DNS forwarder, its Hosts Zones' DB and the Connections' host names
 
 ### NRPT check
 
-After the start `DnsNrptCheck` resolves a unique name under `.invalid` by `QHostInfo` (the Dnscache), its query to the listener answered `NXDOMAIN`; the status is checking till the lookup's end, then started or `StatusQueriesNotReceived` (with or without the rule: the check sees whether the Dnscache's queries reach the listener).
+After the start `DnsSystemQueriesCheck` resolves a unique name under `.invalid` by `QHostInfo` (the Dnscache), its query to the listener answered `NXDOMAIN`; the status is checking till the lookup's end, then started or `StatusQueriesNotReceived` (with or without the rule: the check sees whether the Dnscache's queries reach the listener).
 
 - A failed check is repeated on a query received by the listener, at most once a minute, the status staying not received meanwhile (`DnsManager::recheckQueriesNotReceived()`): the rule may be applied, the adapters' DNS servers set or the blocking filter removed later (a user's Windows 10 1809 with Kaspersky; Windows 10 22H2 applies the rule at once).
 - A servers' test (`createServersTest()`: the DNS tab's Test, its "System's DNS queries" line shows the status, and `dns test`) checks again in any started state, the status checking meanwhile (the Filter Simulator's host name is `noForwarder` then).

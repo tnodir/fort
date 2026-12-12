@@ -1,5 +1,5 @@
-#ifndef DNSNRPTCHECK_H
-#define DNSNRPTCHECK_H
+#ifndef DNSSYSTEMQUERIESCHECK_H
+#define DNSSYSTEMQUERIESCHECK_H
 
 #include <QElapsedTimer>
 #include <QObject>
@@ -11,15 +11,16 @@ class DnsQuery;
 class QHostInfo;
 
 // Whether the system resolver's queries reach the listener: its rule of the Name Resolution Policy
-// Table may be overridden, e.g. by the Group Policy's ones, or the connections to the listener may
-// be blocked, e.g. by a VPN's DNS leak protection
-class DnsNrptCheck : public QObject
+// Table may be overridden, e.g. by the Group Policy's ones, the adapters' DNS servers may be not
+// set to it without the rule, or the connections to the listener may be blocked, e.g. by a VPN's
+// DNS leak protection
+class DnsSystemQueriesCheck : public QObject
 {
     Q_OBJECT
 
 public:
-    explicit DnsNrptCheck(QObject *parent = nullptr);
-    CLASS_DELETE_COPY_MOVE(DnsNrptCheck)
+    explicit DnsSystemQueriesCheck(QObject *parent = nullptr);
+    CLASS_DELETE_COPY_MOVE(DnsSystemQueriesCheck)
 
     // Looking up or waiting for a retry
     bool isRunning() const { return isLookingUp() || m_retryTimer.isActive(); }
@@ -63,4 +64,4 @@ private:
     QString m_name;
 };
 
-#endif // DNSNRPTCHECK_H
+#endif // DNSSYSTEMQUERIESCHECK_H

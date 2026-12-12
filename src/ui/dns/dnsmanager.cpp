@@ -33,7 +33,7 @@ const QLoggingCategory LC("dns.manager");
 // The programs connect after the answer and may keep the addresses a bit longer, e.g. of a TTL of 0
 inline constexpr quint32 ttlMargin = 60; // seconds
 
-inline constexpr int nrptRecheckInterval = 60 * 1000; // msecs
+inline constexpr int queriesRecheckInterval = 60 * 1000; // msecs
 
 // The Name Resolution Policy Table's rule sends the Dnscache's queries of all names to the listener
 inline constexpr char nrptPolicyKey[] =
@@ -73,7 +73,7 @@ HostZonesSource hostZonesSource()
 DnsManager::DnsManager(QObject *parent) : QObject(parent)
 {
     connect(&m_listener, &DnsListener::queryReceived, this, &DnsManager::processQuery);
-    connect(&m_nrptCheck, &DnsNrptCheck::finished, this, &DnsManager::onNrptChecked);
+    connect(&m_queriesCheck, &DnsSystemQueriesCheck::finished, this, &DnsManager::onQueriesChecked);
     connect(&m_zonesTimer, &QTimer::timeout, this, &DnsManager::loadZones);
 }
 
@@ -131,7 +131,7 @@ DnsServersTest *DnsManager::createServersTest(const QStringList &servers, QObjec
 
     updateHttp3ServerIps();
 
-    recheckNrpt();
+    recheckQueries();
 
     return test;
 }
@@ -219,7 +219,7 @@ void DnsManager::setupRedirectByNrpt(bool redirect)
 
     closeNrptRule();
     setStatus(openNrptRule());
-    startNrptCheck();
+    startQueriesCheck();
 }
 
 void DnsManager::setupUnqualifiedQuery(bool allowed)
@@ -247,7 +247,7 @@ void DnsManager::start(const QStringList &servers)
 
     updateHttp3ServerIps();
 
-    startNrptCheck();
+    startQueriesCheck();
 }
 
 void DnsManager::stop()
@@ -289,7 +289,7 @@ void DnsManager::closeForwarder()
 {
     closeNrptRule();
 
-    m_nrptCheck.abort();
+    m_queriesCheck.abort();
 
     m_listener.close();
     closeResolver();
@@ -300,7 +300,7 @@ void DnsManager::closeForwarder()
 // Without the rule the adapters' DNS servers are set to the forwarder by the user
 DnsForwarderStatus DnsManager::openNrptRule()
 {
-    m_nrptChecked = false;
+    m_queriesChecked = false;
 
     if (m_redirectByNrpt) {
         m_nrptAdded = addNrptRule();
@@ -356,16 +356,16 @@ void DnsManager::updateHttp3ServerIps()
 
 // Its query would wait in the paused listener. Only the first check after the rule's change is
 // retried: the rechecks' rule is applied already
-void DnsManager::startNrptCheck()
+void DnsManager::startQueriesCheck()
 {
     if (m_status.status != DnsForwarderStatus::StatusChecking || m_listener.isPaused())
         return;
 
-    m_nrptCheck.start(!m_nrptChecked);
+    m_queriesCheck.start(!m_queriesChecked);
 }
 
 // The system's queries may be blocked or sent to it since the last check
-void DnsManager::recheckNrpt()
+void DnsManager::recheckQueries()
 {
     if (!(m_status.isReceiving()
                 || m_status.status == DnsForwarderStatus::StatusQueriesNotReceived))
@@ -373,7 +373,7 @@ void DnsManager::recheckNrpt()
 
     setStatus({ .status = DnsForwarderStatus::StatusChecking });
 
-    startNrptCheck();
+    startQueriesCheck();
 }
 
 // A query received may be the system's one: e.g. the rule applied, the adapters' DNS servers set
@@ -383,15 +383,15 @@ void DnsManager::recheckQueriesNotReceived()
     if (m_status.status != DnsForwarderStatus::StatusQueriesNotReceived)
         return;
 
-    if (m_nrptCheck.isRunning() || m_nrptCheck.isStartedWithin(nrptRecheckInterval))
+    if (m_queriesCheck.isRunning() || m_queriesCheck.isStartedWithin(queriesRecheckInterval))
         return;
 
-    m_nrptCheck.start();
+    m_queriesCheck.start();
 }
 
-void DnsManager::onNrptChecked(bool received)
+void DnsManager::onQueriesChecked(bool received)
 {
-    m_nrptChecked = true;
+    m_queriesChecked = true;
 
     const bool wasNotReceived = (m_status.status == DnsForwarderStatus::StatusQueriesNotReceived);
 
@@ -679,9 +679,9 @@ void DnsManager::setQueriesPaused(bool paused)
     m_listener.setPaused(paused);
 
     if (paused) {
-        m_nrptCheck.abort();
+        m_queriesCheck.abort();
     } else {
-        startNrptCheck();
+        startQueriesCheck();
     }
 }
 
@@ -887,7 +887,7 @@ quint8 DnsManager::checkQuery(const DnsRequest &request)
     if (query.errorRcode() != ARES_RCODE_NOERROR)
         return query.errorRcode();
 
-    if (m_nrptCheck.checkQuery(query))
+    if (m_queriesCheck.checkQuery(query))
         return ARES_RCODE_NXDOMAIN;
 
     if (checkLoopQuery(request))

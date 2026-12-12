@@ -1,4 +1,4 @@
-#include "dnsnrptcheck.h"
+#include "dnssystemqueriescheck.h"
 
 #include <QHostInfo>
 #include <QRandomGenerator>
@@ -25,15 +25,15 @@ QString uniqueCheckName()
 
 }
 
-DnsNrptCheck::DnsNrptCheck(QObject *parent) : QObject(parent)
+DnsSystemQueriesCheck::DnsSystemQueriesCheck(QObject *parent) : QObject(parent)
 {
     m_retryTimer.setSingleShot(true);
     m_retryTimer.setInterval(retryInterval);
 
-    connect(&m_retryTimer, &QTimer::timeout, this, &DnsNrptCheck::lookup);
+    connect(&m_retryTimer, &QTimer::timeout, this, &DnsSystemQueriesCheck::lookup);
 }
 
-void DnsNrptCheck::start(bool retry)
+void DnsSystemQueriesCheck::start(bool retry)
 {
     abort();
 
@@ -44,7 +44,7 @@ void DnsNrptCheck::start(bool retry)
     lookup();
 }
 
-void DnsNrptCheck::abort()
+void DnsSystemQueriesCheck::abort()
 {
     m_retryTimer.stop();
 
@@ -56,7 +56,7 @@ void DnsNrptCheck::abort()
     endLookup();
 }
 
-bool DnsNrptCheck::checkQuery(const DnsQuery &query)
+bool DnsSystemQueriesCheck::checkQuery(const DnsQuery &query)
 {
     if (m_name.isEmpty() || query.name().compare(m_name, Qt::CaseInsensitive) != 0)
         return false;
@@ -66,21 +66,21 @@ bool DnsNrptCheck::checkQuery(const DnsQuery &query)
     return true;
 }
 
-void DnsNrptCheck::lookup()
+void DnsSystemQueriesCheck::lookup()
 {
     m_received = false;
     m_name = uniqueCheckName();
 
-    m_lookupId = QHostInfo::lookupHost(m_name, this, &DnsNrptCheck::onLookedUp);
+    m_lookupId = QHostInfo::lookupHost(m_name, this, &DnsSystemQueriesCheck::onLookedUp);
 }
 
-void DnsNrptCheck::endLookup()
+void DnsSystemQueriesCheck::endLookup()
 {
     m_lookupId = -1;
     m_name.clear();
 }
 
-void DnsNrptCheck::onLookedUp(const QHostInfo &info)
+void DnsSystemQueriesCheck::onLookedUp(const QHostInfo &info)
 {
     // Of an aborted lookup
     if (info.lookupId() != m_lookupId)
