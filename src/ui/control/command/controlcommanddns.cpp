@@ -26,7 +26,7 @@ inline constexpr const char *statusNames[] = {
     "started",
     "checking",
     "nrpt-error",
-    "nrpt-ignored",
+    "queries-not-received",
     "mixed-servers",
     "invalid-servers",
     "listen-error",

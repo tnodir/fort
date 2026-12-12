@@ -29,7 +29,9 @@ struct DnsForwarderStatus
         StatusStarted,
         StatusChecking, // started, the system's queries aren't known to be sent to it yet
         StatusNrptError, // started, but the system's queries aren't sent to it
-        StatusNrptIgnored, // started, but its NRPT rule is overridden or its port is blocked
+        // started, but the system's queries aren't received: its NRPT rule is overridden, the
+        // adapters' DNS servers aren't set to it without the rule, or its port is blocked
+        StatusQueriesNotReceived,
         StatusMixedServers, // not started: the servers of different protocols are mixed
         StatusInvalidServers, // not started: the resolver can't take the servers
         StatusListenError, // not started: the port 53 can't be listened, e.g. it's busy
@@ -111,6 +113,7 @@ private:
     void setupByConf();
     void setupByConfIni();
     void setupBlockZones(quint32 zonesMask);
+    void setupRedirectByNrpt(bool redirect);
     void setupUnqualifiedQuery(bool allowed);
 
     void start(const QStringList &servers);
@@ -119,13 +122,16 @@ private:
     DnsForwarderStatus openForwarder(const QStringList &servers);
     void closeForwarder();
 
+    DnsForwarderStatus openNrptRule();
+    void closeNrptRule();
+
     void updateUnqualifiedQuery(bool allowed);
 
     void updateHttp3ServerIps();
 
     void startNrptCheck();
     void recheckNrpt();
-    void recheckNrptIgnored();
+    void recheckQueriesNotReceived();
     void onNrptChecked(bool received);
 
     DnsForwarderStatus receivingStatus() const;
@@ -180,8 +186,9 @@ private:
 
 private:
     bool m_loopLogged = false;
+    bool m_redirectByNrpt = true;
     bool m_nrptAdded = false;
-    bool m_nrptChecked = false; // the forwarder's first check finished
+    bool m_nrptChecked = false; // the first check after the rule's change finished
 
     // An enabled Block Zone's names failed to be loaded: the queries fail
     bool m_blockZonesFailed = false;

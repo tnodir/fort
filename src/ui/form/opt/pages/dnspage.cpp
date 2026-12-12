@@ -34,6 +34,7 @@ void DnsPage::onResetToDefault()
 {
     m_cbDnsFilterEnabled->setChecked(false);
     m_editServers->clear();
+    m_cbRedirectByNrpt->setChecked(true);
     m_cbAllowUnqualifiedQuery->setChecked(true);
     m_cbBlockPorts->setChecked(false);
 
@@ -74,13 +75,22 @@ void DnsPage::onRetranslateUi()
 #endif
     m_labelMixedServers->setText(mixedServersText());
     updateTestResults();
+    m_cbRedirectByNrpt->setText(tr("Redirect the system's DNS queries by an NRPT rule"));
+    m_cbRedirectByNrpt->setToolTip(
+            tr("Send the system's DNS queries to the DNS Forwarder by a rule of the Name "
+               "Resolution Policy Table. With any such rule Chrome and Edge resolve the names by "
+               "the system instead of their own DNS client: they don't get the HTTPS records and "
+               "don't use Encrypted Client Hello. Without the rule set the network adapters' DNS "
+               "servers to 127.0.0.1 and ::1, and the upstream DNS servers here: then no name is "
+               "resolved while the DNS Forwarder doesn't work, e.g. DNS isn't filtered or Fort "
+               "Firewall's Service is stopped"));
     m_cbAllowUnqualifiedQuery->setText(tr("Resolve the single-label names without a DNS suffix"));
     m_cbAllowUnqualifiedQuery->setToolTip(
             tr("Send the names without a dot, e.g. \"nas\", to the DNS Forwarder even if no "
                "network adapter has a DNS suffix: it finds them by the upstream DNS servers, "
                "LLMNR and mDNS. Fort Firewall's Service sets the DNS Client's "
                "\"AllowUnqualifiedQuery\" registry value while DNS is filtered and then restores "
-               "the previous one"));
+               "the previous one. Only with the NRPT rule above"));
     m_cbBlockPorts->setText(tr("Block ports 53 and 853 for other programs"));
     m_cbBlockPorts->setToolTip(
             tr("Block the connections of the programs other than Fort Firewall's Service to the "
@@ -143,6 +153,12 @@ void DnsPage::setupForwarderBox()
     // Servers Row
     auto serversLayout = setupServersLayout();
 
+    m_cbRedirectByNrpt = ControlUtil::createCheckBox(ini().dnsRedirectByNrpt(), [&](bool checked) {
+        ini().setDnsRedirectByNrpt(checked);
+        ctrl()->setIniEdited();
+    });
+    m_cbRedirectByNrpt->setObjectName("cbRedirectByNrpt");
+
     m_cbAllowUnqualifiedQuery =
             ControlUtil::createCheckBox(ini().dnsAllowUnqualifiedQuery(), [&](bool checked) {
                 ini().setDnsAllowUnqualifiedQuery(checked);
@@ -163,6 +179,7 @@ void DnsPage::setupForwarderBox()
     layout->addWidget(m_cbDnsFilterEnabled);
     layout->addLayout(serversLayout);
     layout->addWidget(ControlUtil::createHSeparator());
+    layout->addWidget(m_cbRedirectByNrpt);
     layout->addWidget(m_cbAllowUnqualifiedQuery);
     layout->addWidget(m_cbBlockPorts);
     layout->addLayout(blockZonesLayout);
@@ -354,7 +371,7 @@ QString DnsPage::systemQueriesText(const DnsForwarderStatus &status)
     case DnsForwarderStatus::StatusChecking:
         return tr("Testing...");
     case DnsForwarderStatus::StatusNrptError:
-    case DnsForwarderStatus::StatusNrptIgnored:
+    case DnsForwarderStatus::StatusQueriesNotReceived:
         return tr("Not sent to the DNS Forwarder");
     default:
         return {};
@@ -382,9 +399,10 @@ QString DnsPage::forwarderErrorText(const DnsForwarderStatus &status)
 
     switch (status.status) {
     case DnsForwarderStatus::StatusNrptError:
-        return nrptErrorText(tr("the rule of the Name Resolution Policy Table can't be added"));
-    case DnsForwarderStatus::StatusNrptIgnored:
-        return nrptErrorText(nrptIgnoredCause());
+        return queriesNotSentText(
+                tr("the rule of the Name Resolution Policy Table can't be added"));
+    case DnsForwarderStatus::StatusQueriesNotReceived:
+        return queriesNotSentText(queriesNotReceivedCause());
     default:
         return notStartedErrorText(status);
     }
@@ -438,22 +456,30 @@ QString DnsPage::blockZonesErrorText(const QString &errorMessage)
     return text + ": " + errorMessage;
 }
 
-QString DnsPage::nrptErrorText(const QString &cause)
+QString DnsPage::queriesNotSentText(const QString &cause)
 {
     return tr("The system's DNS queries aren't sent to the DNS Forwarder: %1").arg(cause);
 }
 
-// Windows 7's Dnscache doesn't apply the rule: the adapters' DNS servers are set to the listener
-QString DnsPage::nrptIgnoredCause()
+// Of the saved option, as the Service's one
+QString DnsPage::queriesNotReceivedCause()
 {
-    if (QOperatingSystemVersion::current() < QOperatingSystemVersion::Windows8) {
+    const bool redirectByNrpt = Fort::ini().dnsRedirectByNrpt();
+
+    // Windows 7's Dnscache doesn't apply the rule: the adapters' DNS servers are set to it
+    if (redirectByNrpt && QOperatingSystemVersion::current() < QOperatingSystemVersion::Windows8) {
         return tr("Windows 7 ignores the rule of the Name Resolution Policy Table, so set the "
                   "network adapters' DNS servers to 127.0.0.1");
     }
 
-    return tr("the rule of the Name Resolution Policy Table is overridden, e.g. by the Group "
-              "Policy's rules, or the connections to the port 53 of the loopback are blocked, "
-              "e.g. by a VPN's DNS leak protection");
+    const QString cause = redirectByNrpt
+            ? tr("the rule of the Name Resolution Policy Table is overridden, e.g. by the Group "
+                 "Policy's rules")
+            : tr("the network adapters' DNS servers aren't set to 127.0.0.1 and ::1");
+
+    return tr("%1, or the connections to the port 53 of the loopback are blocked, e.g. by a VPN's "
+              "DNS leak protection")
+            .arg(cause);
 }
 
 QString DnsPage::serverResultText(const DnsServerResult &result)

@@ -138,6 +138,11 @@ public:
     quint32 dnsBlockZones() const { return valueUInt("dns/blockZones"); }
     void setDnsBlockZones(quint32 v) { setValue("dns/blockZones", v); }
 
+    // The system's queries are sent to the forwarder by an NRPT rule, else by the adapters' DNS
+    // servers set to it
+    bool dnsRedirectByNrpt() const { return valueBool("dns/redirectByNrpt", true); }
+    void setDnsRedirectByNrpt(bool v) { setValue("dns/redirectByNrpt", v, true); }
+
     // The single-label names are sent to the forwarder without an adapter's DNS suffix
     bool dnsAllowUnqualifiedQuery() const { return valueBool("dns/allowUnqualifiedQuery", true); }
     void setDnsAllowUnqualifiedQuery(bool v) { setValue("dns/allowUnqualifiedQuery", v); }
