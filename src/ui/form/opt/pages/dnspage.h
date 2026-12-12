@@ -50,7 +50,8 @@ private:
     static QString forwarderWarningText(const DnsForwarderStatus &status);
     static QString forwarderErrorText(const DnsForwarderStatus &status);
     static QString notStartedErrorText(const DnsForwarderStatus &status);
-    static QString zonesErrorText(const DnsForwarderStatus &status);
+    static QString receivingErrorText(const DnsForwarderStatus &status);
+    static QString noAdaptersServersText();
     static QString blockZonesErrorText(const QString &errorMessage);
     static QString queriesNotSentText(const QString &cause);
     static QString queriesNotReceivedCause();

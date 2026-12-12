@@ -16,6 +16,7 @@
 
 #include <googletest.h>
 
+#include <dns/aresprivate.h>
 #include <dns/dnsanswer.h>
 #include <dns/dnsclientanswer.h>
 #include <dns/dnshostsfile.h>
@@ -699,6 +700,39 @@ TEST_F(DnsTest, resolverOwnQuery)
     ASSERT_EQ(ares_dns_record_get_id(record.get()), 0x1111);
     ASSERT_EQ(ares_dns_record_get_rcode(record.get()), ARES_RCODE_NXDOMAIN);
     ASSERT_EQ(resolvedAnswer.rcode(), ARES_RCODE_NXDOMAIN);
+}
+
+TEST_F(DnsTest, aresRemoveLoopbackServers)
+{
+    ares_library_init(ARES_LIB_INIT_ALL);
+
+    ares_channel_t *channel = nullptr;
+    ares_options options = {};
+    ASSERT_EQ(ares_init_options(&channel, &options, 0), ARES_SUCCESS);
+
+    ASSERT_EQ(ares_set_servers_csv(
+                      channel, "127.0.0.1,192.0.2.1:5353,[::1]:53,127.5.5.5,[2001:db8::1]"),
+            ARES_SUCCESS);
+
+    size_t generation = 0;
+    ASSERT_EQ(ares_channel_remove_loopback_servers(channel, &generation), 2);
+    ASSERT_NE(generation, 0);
+
+    char *csv = ares_get_servers_csv(channel);
+    ASSERT_STREQ(csv, "192.0.2.1:5353,[2001:db8::1]:53");
+    ares_free_string(csv);
+
+    // Unchanged servers aren't updated
+    const size_t removedGeneration = generation;
+    ASSERT_EQ(ares_channel_remove_loopback_servers(channel, &generation), 2);
+    ASSERT_EQ(generation, removedGeneration);
+
+    // No servers left
+    ASSERT_EQ(ares_set_servers_csv(channel, "127.0.0.1,[::1]"), ARES_SUCCESS);
+    ASSERT_EQ(ares_channel_remove_loopback_servers(channel, &generation), 0);
+
+    ares_destroy(channel);
+    ares_library_cleanup();
 }
 
 TEST_F(DnsTest, clientAnswerQueryResults)

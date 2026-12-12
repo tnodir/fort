@@ -410,6 +410,11 @@ void DnsManager::onNrptChecked(bool received)
 
 DnsForwarderStatus DnsManager::receivingStatus() const
 {
+    // The adapters' resolver resolves all names without the servers
+    if (!(m_upstreamResolver || m_adaptersResolver->hasServers())) {
+        return { .status = DnsForwarderStatus::StatusNoAdaptersServers };
+    }
+
     if (m_blockZonesFailed) {
         return {
             .status = DnsForwarderStatus::StatusBlockZonesError,
@@ -529,6 +534,8 @@ bool DnsManager::openAdaptersResolver()
     }
 
     connect(resolver.get(), &DnsResolver::resolved, this, &DnsManager::processAnswer);
+    connect(resolver.get(), &DnsPlainResolver::hasServersChanged, this,
+            &DnsManager::updateReceivingStatus);
 
     m_adaptersResolver = std::move(resolver);
 

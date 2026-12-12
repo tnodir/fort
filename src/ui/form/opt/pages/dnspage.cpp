@@ -25,6 +25,16 @@
 
 using namespace Fort;
 
+namespace {
+
+// Windows 7's Dnscache doesn't apply the rule of the Name Resolution Policy Table
+bool isNrptRuleIgnored()
+{
+    return QOperatingSystemVersion::current() < QOperatingSystemVersion::Windows8;
+}
+
+}
+
 DnsPage::DnsPage(OptionsController *ctrl, QWidget *parent) : OptBasePage(ctrl, parent)
 {
     setupUi();
@@ -394,7 +404,7 @@ QString DnsPage::forwarderWarningText(const DnsForwarderStatus &status)
 QString DnsPage::forwarderErrorText(const DnsForwarderStatus &status)
 {
     if (status.isReceiving()) {
-        return zonesErrorText(status);
+        return receivingErrorText(status);
     }
 
     switch (status.status) {
@@ -428,9 +438,11 @@ QString DnsPage::notStartedErrorText(const DnsForwarderStatus &status)
 }
 
 // The errors of the forwarder receiving the system's queries
-QString DnsPage::zonesErrorText(const DnsForwarderStatus &status)
+QString DnsPage::receivingErrorText(const DnsForwarderStatus &status)
 {
     switch (status.status) {
+    case DnsForwarderStatus::StatusNoAdaptersServers:
+        return noAdaptersServersText();
     case DnsForwarderStatus::StatusZonesError:
         return tr("The DNS Forwarder doesn't match the Hosts Zones' names or matches the outdated "
                   "ones: their database can't be opened or written: %1")
@@ -443,6 +455,19 @@ QString DnsPage::zonesErrorText(const DnsForwarderStatus &status)
     default:
         return {};
     }
+}
+
+QString DnsPage::noAdaptersServersText()
+{
+    const QString text = tr("The DNS Forwarder doesn't resolve the names: the network adapters "
+                            "have only the loopback DNS servers, so set the upstream DNS servers");
+
+    if (isNrptRuleIgnored())
+        return text;
+
+    return tr("%1, or redirect the system's DNS queries by the NRPT rule and set the adapters' "
+              "other DNS servers")
+            .arg(text);
 }
 
 // The cache file being rewritten by the Zone's download has no error message
@@ -466,10 +491,10 @@ QString DnsPage::queriesNotReceivedCause()
 {
     const bool redirectByNrpt = Fort::ini().dnsRedirectByNrpt();
 
-    // Windows 7's Dnscache doesn't apply the rule: the adapters' DNS servers are set to it
-    if (redirectByNrpt && QOperatingSystemVersion::current() < QOperatingSystemVersion::Windows8) {
+    // The adapters' DNS servers are set to it instead, so the upstream ones are needed
+    if (redirectByNrpt && isNrptRuleIgnored()) {
         return tr("Windows 7 ignores the rule of the Name Resolution Policy Table, so set the "
-                  "network adapters' DNS servers to 127.0.0.1");
+                  "network adapters' DNS servers to 127.0.0.1 and the upstream DNS servers here");
     }
 
     const QString cause = redirectByNrpt

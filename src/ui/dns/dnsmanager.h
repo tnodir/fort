@@ -40,6 +40,8 @@ struct DnsForwarderStatus
         StatusBlockZonesError, // started, but no name is resolved: a Block Zone isn't loaded
         StatusBlockZonesNotUpdated, // started, but a Block Zone isn't updated: its names resolved
         StatusUnsupportedServers, // not started: the system doesn't support the servers' protocol
+        // started, but no name is resolved: no servers and the adapters' ones are loopback only
+        StatusNoAdaptersServers,
         StatusCount
     };
 
@@ -50,7 +52,15 @@ struct DnsForwarderStatus
 
     bool isReceivingError() const
     {
-        return status >= StatusZonesError && status <= StatusBlockZonesNotUpdated;
+        switch (status) {
+        case StatusZonesError:
+        case StatusBlockZonesError:
+        case StatusBlockZonesNotUpdated:
+        case StatusNoAdaptersServers:
+            return true;
+        default:
+            return false;
+        }
     }
 
     bool operator==(const DnsForwarderStatus &o) const = default;

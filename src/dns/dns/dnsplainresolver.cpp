@@ -6,7 +6,7 @@
 
 #include <ares.h>
 
-#include "aresdomains.h"
+#include "aresprivate.h"
 #include "dnsutil.h"
 
 struct DnsResolveContext
@@ -38,8 +38,12 @@ bool DnsPlainResolver::open(const QStringList &servers)
 {
     close();
 
-    if (initChannel() && setServers(servers))
+    m_systemServers = servers.isEmpty();
+
+    if (initChannel() && setServers(servers)) {
+        removeLoopbackServers();
         return true;
+    }
 
     close();
     return false;
@@ -53,6 +57,9 @@ void DnsPlainResolver::close()
     // Calls back the pending queries with ARES_EDESTRUCTION
     ares_destroy(m_channel);
     m_channel = nullptr;
+
+    m_hasServers = true;
+    m_serversGeneration = 0;
 
     m_pendingQueries.clear();
 }
@@ -80,6 +87,9 @@ QStringList DnsPlainResolver::searchDomains() const
 
 void DnsPlainResolver::resolve(const DnsRequest &request)
 {
+    // The system's servers are re-read on the network's changes
+    removeLoopbackServers();
+
     auto context = new DnsResolveContext { .resolver = this, .request = request };
 
     // Calls back on errors too
@@ -125,6 +135,25 @@ bool DnsPlainResolver::setServers(const QStringList &servers)
     }
 
     return true;
+}
+
+void DnsPlainResolver::removeLoopbackServers()
+{
+    if (!m_systemServers)
+        return;
+
+    const bool hasServers =
+            ares_channel_remove_loopback_servers(m_channel, &m_serversGeneration) != 0;
+    if (m_hasServers == hasServers)
+        return;
+
+    m_hasServers = hasServers;
+
+    if (!hasServers) {
+        qCWarning(LC) << "No adapters' DNS servers but the loopback ones";
+    }
+
+    emit hasServersChanged();
 }
 
 void DnsPlainResolver::removePendingQuery(const DnsResolveContext *context)

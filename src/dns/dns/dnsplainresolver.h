@@ -21,6 +21,9 @@ public:
 
     bool isOpened() const { return m_channel != nullptr; }
 
+    // The channel has servers: the adapters' ones may be the loopback ones only, removed
+    bool hasServers() const { return m_hasServers; }
+
     // The servers' addresses, empty for the adapters' DNS servers
     bool open(const QStringList &servers) override;
     void close();
@@ -33,9 +36,15 @@ public:
 
     void resolve(const DnsRequest &request) override;
 
+signals:
+    void hasServersChanged();
+
 private:
     bool initChannel();
     bool setServers(const QStringList &servers);
+
+    // The adapters' loopback servers would send the queries back to the forwarder
+    void removeLoopbackServers();
 
     void removePendingQuery(const DnsResolveContext *context);
 
@@ -43,6 +52,12 @@ private:
     static void onResolved(void *arg, int status, const ares_dns_record *record);
 
 private:
+    bool m_systemServers = false;
+    bool m_hasServers = true;
+
+    // The generation of the channel's servers, when their loopback ones were removed
+    size_t m_serversGeneration = 0;
+
     ares_channeldata *m_channel = nullptr;
 
     // The sent queries by their ids
