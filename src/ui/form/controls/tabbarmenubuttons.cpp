@@ -1,7 +1,6 @@
 #include "tabbarmenubuttons.h"
 
 #include <QEvent>
-#include <QPainter>
 #include <QStyle>
 #include <QTabBar>
 #include <QToolButton>
@@ -25,34 +24,26 @@ QTabBar::ButtonPosition closeSide(const QTabBar *tabBar)
             tabBar->style()->styleHint(QStyle::SH_TabBar_CloseButtonPosition, nullptr, tabBar));
 }
 
-void setButtonActive(QWidget *button, bool active)
+QSize closeButtonSize(const QTabBar *tabBar)
 {
-    button->setEnabled(active);
+    const auto style = tabBar->style();
 
-    // A click on the inactive tab's button place selects the tab
-    button->setAttribute(Qt::WA_TransparentForMouseEvents, !active);
+    return { style->pixelMetric(QStyle::PM_TabCloseIndicatorWidth, nullptr, tabBar),
+        style->pixelMetric(QStyle::PM_TabCloseIndicatorHeight, nullptr, tabBar) };
 }
 
-// The inactive tab's button is more transparent than a disabled one
-QIcon tabMenuIcon(const QSize &size)
+void replaceTabButton(QTabBar *tabBar, int index, QTabBar::ButtonPosition side, QWidget *button)
 {
-    constexpr qreal disabledOpacity = 0.3;
+    QWidget *oldButton = tabBar->tabButton(index, side);
+    if (oldButton == button)
+        return;
 
-    QIcon icon = IconCache::icon(":/icons/bullet_blue.png");
+    tabBar->setTabButton(index, side, button);
 
-    const QPixmap grayPixmap = icon.pixmap(size, QIcon::Disabled);
-
-    QPixmap pixmap(grayPixmap.size());
-    pixmap.setDevicePixelRatio(grayPixmap.devicePixelRatio());
-    pixmap.fill(Qt::transparent);
-
-    QPainter p(&pixmap);
-    p.setOpacity(disabledOpacity);
-    p.drawPixmap(0, 0, grayPixmap);
-    p.end();
-
-    icon.addPixmap(pixmap, QIcon::Disabled);
-    return icon;
+    // The replaced button is only hidden
+    if (oldButton) {
+        oldButton->deleteLater();
+    }
 }
 
 }
@@ -105,40 +96,41 @@ void TabBarMenuButtons::updateButtons()
     const auto side = closeSide(tabBar);
     const int currentIndex = tabBar->currentIndex();
 
+    // Only the current tab has the button
     const int n = tabBar->count();
     for (int i = 0; i < n; ++i) {
-        QWidget *button = tabBar->tabButton(i, side);
-        if (!button)
-            continue;
-
-        if (!isMenuButton(button)) {
-            QWidget *qtButton = button;
-
-            button = createButton(qtButton->size());
-            tabBar->setTabButton(i, side, button);
-
-            // The replaced button is only hidden
-            qtButton->deleteLater();
+        if (i != currentIndex) {
+            replaceTabButton(tabBar, i, side, nullptr);
         }
+    }
 
-        setButtonActive(button, i == currentIndex);
+    if (currentIndex >= 0) {
+        updateCurrentButton(currentIndex);
     }
 }
 
-QToolButton *TabBarMenuButtons::createButton(const QSize &size)
+void TabBarMenuButtons::updateCurrentButton(int index)
 {
-    if (m_menuIcon.isNull()) {
-        m_menuIcon = tabMenuIcon(size);
-    }
+    const auto tabBar = this->tabBar();
+    const auto side = closeSide(tabBar);
 
-    auto c = ControlUtil::createIconToolButton(QString());
+    const QWidget *button = tabBar->tabButton(index, side);
+    if (button && isMenuButton(button))
+        return;
+
+    replaceTabButton(tabBar, index, side, createButton());
+}
+
+QToolButton *TabBarMenuButtons::createButton()
+{
+    const QSize size = closeButtonSize(tabBar());
+
+    auto c = ControlUtil::createIconToolButton(":/icons/bullet_blue.png");
     c->setObjectName(menuButtonName);
     c->setFocusPolicy(Qt::NoFocus);
-    c->setIcon(m_menuIcon);
     c->setFixedSize(size);
     c->setIconSize(size);
 
-    // Only the current tab's button is clickable
     connect(c, &QToolButton::clicked, this, [=, this] {
         emit menuRequested(tabBar()->currentIndex(), c->mapToGlobal(c->rect().bottomLeft()));
     });
