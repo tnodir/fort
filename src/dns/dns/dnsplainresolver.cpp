@@ -20,6 +20,13 @@ namespace {
 
 const QLoggingCategory LC("dns.plainResolver");
 
+// Each try sends the query to every server with a timeout up to queryMaxTimeoutMs: fail the query
+// unanswered by a server in up to 2 s instead of c-ares's 3 tries of 2, 4 and 8 s
+inline constexpr int queryTries = 2;
+
+// Also limits the first query's timeout, 2 s by default, while the server has no metrics
+inline constexpr int queryMaxTimeoutMs = 1000;
+
 }
 
 DnsPlainResolver::DnsPlainResolver(QObject *parent) : DnsResolver(parent)
@@ -111,9 +118,11 @@ bool DnsPlainResolver::initChannel()
     options.evsys = ARES_EVSYS_DEFAULT;
     // Without the cache: the clients cache themselves, and a cached answer has no query id
     options.qcache_max_ttl = 0;
+    options.tries = queryTries;
+    options.maxtimeout = queryMaxTimeoutMs;
 
-    const int status =
-            ares_init_options(&m_channel, &options, ARES_OPT_EVENT_THREAD | ARES_OPT_QUERY_CACHE);
+    const int status = ares_init_options(&m_channel, &options,
+            ARES_OPT_EVENT_THREAD | ARES_OPT_QUERY_CACHE | ARES_OPT_TRIES | ARES_OPT_MAXTIMEOUTMS);
     if (status != ARES_SUCCESS) {
         qCWarning(LC) << "Channel init error:" << ares_strerror(status);
         m_channel = nullptr;
