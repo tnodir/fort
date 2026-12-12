@@ -255,7 +255,7 @@ public:
     void setWindowAutoScroll(const QString &group, bool on) { setValue(group + "/autoScroll", on); }
 
     bool progAlertWindowAutoShow() const { return valueBool("progAlertWindow/autoShow", true); }
-    void setProgAlertWindowAutoShow(bool on) { setValue("progAlertWindow/autoShow", on); }
+    void setProgAlertWindowAutoShow(bool on) { setValue("progAlertWindow/autoShow", on, true); }
 
     bool progAlertWindowAutoLearn() const { return valueBool("progAlertWindow/modeAutoLearn"); }
     void setProgAlertWindowAutoLearn(bool on) { setValue("progAlertWindow/modeAutoLearn", on); }
@@ -270,7 +270,10 @@ public:
     {
         return valueBool("progAlertWindow/alwaysOnTop", true);
     }
-    void setProgAlertWindowAlwaysOnTop(bool on) { setValue("progAlertWindow/alwaysOnTop", on); }
+    void setProgAlertWindowAlwaysOnTop(bool on)
+    {
+        setValue("progAlertWindow/alwaysOnTop", on, true);
+    }
 
     bool progAlertWindowAutoActive() const { return valueBool("progAlertWindow/autoActive"); }
     void setProgAlertWindowAutoActive(bool on) { setValue("progAlertWindow/autoActive", on); }

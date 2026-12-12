@@ -111,7 +111,7 @@ public:
     void setTrafMonthKeepMonths(int v) { setValue("stat/trafMonthKeepMonths", v); }
 
     bool connClearOnExit() const { return valueBool("stat/connClearOnExit", true); }
-    void setConnClearOnExit(bool v) { setValue("stat/connClearOnExit", v); }
+    void setConnClearOnExit(bool v) { setValue("stat/connClearOnExit", v, true); }
 
     int connKeepCount() const
     {
@@ -145,7 +145,7 @@ public:
 
     // The single-label names are sent to the forwarder without an adapter's DNS suffix
     bool dnsAllowUnqualifiedQuery() const { return valueBool("dns/allowUnqualifiedQuery", true); }
-    void setDnsAllowUnqualifiedQuery(bool v) { setValue("dns/allowUnqualifiedQuery", v); }
+    void setDnsAllowUnqualifiedQuery(bool v) { setValue("dns/allowUnqualifiedQuery", v, true); }
 
     // Empty for the adapters' DNS servers
     QStringList dnsServers() const { return valueList("dns/servers"); }
