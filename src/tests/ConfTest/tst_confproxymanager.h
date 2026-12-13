@@ -1,13 +1,16 @@
 #pragma once
 
 #include <QSignalSpy>
+#include <QTemporaryDir>
 
 #include <googletest.h>
+#include <inifilesettings.h>
 
 #include <sqlite/dbquery.h>
 
 #include <conf/confmanager.h>
 #include <conf/confproxymanager.h>
+#include <conf/firewallconf.h>
 #include <conf/proxy.h>
 #include <util/ioc/ioccontainer.h>
 
@@ -220,6 +223,64 @@ TEST_F(ConfProxyManagerTest, deleteProxy)
     ASSERT_TRUE(confProxyManager.addOrUpdateProxy(newProxy));
     ASSERT_EQ(newProxy.proxyId, proxy.proxyId);
     ASSERT_EQ(confProxyManager.proxyNameById(newProxy.proxyId), "New");
+}
+
+TEST_F(ConfProxyManagerTest, resetDefaultProxy)
+{
+    QTemporaryDir tempDir;
+    IniFileSettings settings(tempDir.filePath("test.ini"));
+
+    IocContainer ioc;
+    ioc.pinToThread();
+
+    ConfManager confManager(":memory:");
+    ConfProxyManager confProxyManager;
+
+    ioc.set<FortSettings>(settings);
+    ioc.set<ConfManager>(confManager);
+    ioc.set<ConfProxyManager>(confProxyManager);
+
+    confManager.setUp();
+
+    Proxy proxy;
+    proxy.name = "Proxy";
+    proxy.host = "127.0.0.1";
+    proxy.port = 1080;
+
+    ASSERT_TRUE(confProxyManager.addOrUpdateProxy(proxy));
+
+    const auto savedDefaultProxyId = [&] {
+        FirewallConf savedConf;
+        settings.readConfIni(savedConf);
+        return savedConf.defaultProxyId();
+    };
+
+    FirewallConf &conf = confManager.conf();
+    conf.setDefaultProxyId(proxy.proxyId);
+    ASSERT_TRUE(confManager.saveFlags());
+    ASSERT_EQ(savedDefaultProxyId(), proxy.proxyId);
+
+    // The existing default Proxy stays
+    confProxyManager.resetMissingDefaultProxy();
+    ASSERT_EQ(conf.defaultProxyId(), proxy.proxyId);
+
+    QSignalSpy removedSpy(&confProxyManager, &ConfProxyManager::proxyRemoved);
+
+    ASSERT_TRUE(confProxyManager.deleteProxy(proxy.proxyId));
+    ASSERT_EQ(removedSpy.count(), 1);
+    ASSERT_TRUE(removedSpy.at(0).at(1).toBool()); // the default Proxy
+
+    // The default Proxy is reset and saved
+    ASSERT_EQ(conf.defaultProxyId(), 0);
+    ASSERT_EQ(savedDefaultProxyId(), 0);
+
+    // The missing default Proxy is reset and saved
+    conf.setDefaultProxyId(proxy.proxyId);
+    ASSERT_TRUE(confManager.saveFlags());
+
+    confProxyManager.resetMissingDefaultProxy();
+    ASSERT_EQ(conf.defaultProxyId(), 0);
+    ASSERT_EQ(savedDefaultProxyId(), 0);
 }
 
 TEST_F(ConfProxyManagerTest, validate)
