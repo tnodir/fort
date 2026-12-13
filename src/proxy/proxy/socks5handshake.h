@@ -9,12 +9,13 @@ class Socks5Handshake : public ProxyHandshake
 public:
     enum Command : qint8 {
         CommandConnect = 0x01,
+        CommandUdpAssociate = 0x03,
     };
 
     explicit Socks5Handshake(
             const ProxyServer &proxy, const ProxyTarget &target, Command command = CommandConnect);
 
-    // The reply's address
+    // The reply's address: of the proxy's UDP relay for the UDP association
     const ProxyTarget &bound() const { return m_bound; }
 
     void start() override;
@@ -22,12 +23,21 @@ public:
     // ATYP, DST.ADDR (a domain prefixed by its length) and DST.PORT
     static constexpr int addressMaxSize = 1 + 1 + socks5FieldMaxSize + 2;
 
-    // The address of the request, its host name of up to socks5FieldMaxSize bytes. Returns the
-    // size written
+    // RSV, FRAG, then the address
+    static constexpr int udpHeaderMaxSize = 3 + addressMaxSize;
+
+    // The address of the request and of the UDP datagram's header, its host name of up to
+    // socks5FieldMaxSize bytes. Returns the size written
     static int writeAddress(const ProxyTarget &target, char *data);
 
     // Returns the address' size: 0 if incomplete, -1 if of an unknown type
     static int readAddress(const char *data, int size, ProxyTarget &target);
+
+    // The UDP datagram's header. Returns the size written
+    static int writeUdpHeader(const ProxyTarget &target, char *data);
+
+    // Returns the header's size, -1 if invalid or of a fragment
+    static int readUdpHeader(const char *data, int size, ProxyTarget &target);
 
 protected:
     int processReply() override;

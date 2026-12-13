@@ -17,6 +17,7 @@ inline constexpr char addressIPv6 = 0x04;
 inline constexpr int requestHeaderSize = 3; // VER, CMD, RSV
 inline constexpr int replyHeaderSize = 3; // VER, REP, RSV
 inline constexpr int portSize = 2;
+inline constexpr int udpHeaderPrefixSize = 3; // RSV, FRAG
 
 quint8 byteAt(const QByteArray &data, int index)
 {
@@ -288,4 +289,25 @@ int Socks5Handshake::readAddress(const char *data, int size, ProxyTarget &target
     target.port = qFromBigEndian<quint16>(data + 1 + fieldSize);
 
     return addressSize;
+}
+
+int Socks5Handshake::writeUdpHeader(const ProxyTarget &target, char *data)
+{
+    memset(data, 0, udpHeaderPrefixSize);
+
+    return udpHeaderPrefixSize + writeAddress(target, data + udpHeaderPrefixSize);
+}
+
+int Socks5Handshake::readUdpHeader(const char *data, int size, ProxyTarget &target)
+{
+    // The fragments aren't reassembled
+    if (size < udpHeaderPrefixSize || data[2] != 0)
+        return -1;
+
+    const int addressSize =
+            readAddress(data + udpHeaderPrefixSize, size - udpHeaderPrefixSize, target);
+    if (addressSize <= 0)
+        return -1;
+
+    return udpHeaderPrefixSize + addressSize;
 }
