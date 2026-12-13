@@ -35,6 +35,8 @@ struct ConfDriverState
 {
     bool isService = false; // the driver's client is the Service
 
+    FORT_CONF_PROXIES proxies = {};
+
     quint64 activePeriodsMask = 0;
 
     QStringList dnsHttp3Ips; // the DNS Forwarder's HTTP/3 servers: their QUIC is the System's
