@@ -81,6 +81,7 @@ private:
     void setupController();
 
     void retranslateUi();
+    void retranslateProxyMenu();
 
     void setupUi();
     void setupTrayMenu();
@@ -90,6 +91,7 @@ private:
     void setupTrayMenuGraphs();
     void setupTrayMenuBottomActions();
 
+    QMenu *addSelectMenu();
     QMenu *addSelectMenu(const QList<const char *> &iniKeys, const QStringList &iconPaths);
     QAction *addMenuPopupAction(QMenu *menu, tray::ActionType actionType);
     QList<QAction *> addFlagActions(int count, const char *member, const char *modifierIniKey);
@@ -100,6 +102,7 @@ private:
     void updateTrayMenuFlags();
     void updateGroupFlagActions();
     void updateRuleActions();
+    void updateProxyActions();
     void updateGraphActions();
 
     void selectTrayFlag(QMenu *menu, QAction *action);
@@ -176,6 +179,7 @@ private:
     QMenu *m_blockTrafficMenu = nullptr;
     QAction *m_filterModeMenuAction = nullptr;
     QMenu *m_filterModeMenu = nullptr;
+    QMenu *m_proxyMenu = nullptr;
     QAction *m_quitAction = nullptr;
     QAction *m_trayMenuAction = nullptr;
     QList<QAction *> m_groupFlagActions;
