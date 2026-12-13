@@ -243,6 +243,10 @@ inline static NTSTATUS fort_device_control_app_conf(
         PFORT_CONF_REF conf_ref, PCFORT_APP_ENTRY app_entry, BOOL is_adding)
 {
     if (is_adding) {
+        if (app_entry->app_data.proxy_id != 0) {
+            conf_ref->conf.proxy_apps = TRUE;
+        }
+
         return fort_conf_ref_exe_add_entry(conf_ref, app_entry, /*locked=*/FALSE);
     } else {
         return fort_conf_ref_exe_del_entry(conf_ref, app_entry);
@@ -698,6 +702,9 @@ FORT_API NTSTATUS fort_device_load(PVOID device_param)
     fort_host_ips_open(&fort_device()->host_ips);
     fort_buffer_open(&fort_device()->buffer);
     fort_stat_open(&fort_device()->stat);
+#if !defined(FORT_WIN7_COMPAT)
+    fort_redirect_open(&fort_device()->redirect);
+#endif
     fort_pending_open(&fort_device()->pending);
     fort_shaper_open(&fort_device()->shaper);
     fort_timer_open(
@@ -766,6 +773,10 @@ FORT_API void fort_device_unload(void)
     /* Stop packets shaper & pending */
     fort_shaper_close(&fort_device()->shaper);
     fort_pending_close(&fort_device()->pending);
+
+#if !defined(FORT_WIN7_COMPAT)
+    fort_redirect_close(&fort_device()->redirect);
+#endif
 
     /* The process monitor still uses the names on its removal error */
     if (ps_tree_closed) {

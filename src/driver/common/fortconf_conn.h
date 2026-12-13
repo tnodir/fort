@@ -3,6 +3,9 @@
 
 #include "fortconf.h"
 
+#define FORT_CONF_LOOPBACK_IP4      0x7F000001 /* 127.0.0.1 */
+#define FORT_CONF_LOOPBACK_IP6_HI64 0x0100000000000000ULL /* [::1]: its last byte */
+
 typedef BOOL fort_conf_zones_conn_filtered_func(
         void *ctx, PCFORT_CONF_META_CONN conn, PFORT_CONF_ZONES_CONN_FILTERED_OPT opt);
 
