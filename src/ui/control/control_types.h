@@ -108,6 +108,14 @@ enum Command : quint8 {
     Rpc_ConfSpeedLimitManager_speedLimitRemoved,
     Rpc_ConfSpeedLimitManager_speedLimitUpdated,
 
+    Rpc_ConfProxyManager_addOrUpdateProxy,
+    Rpc_ConfProxyManager_deleteProxy,
+    Rpc_ConfProxyManager_updateProxyName,
+    Rpc_ConfProxyManager_proxyAdded,
+    Rpc_ConfProxyManager_proxyRemoved,
+    Rpc_ConfProxyManager_proxyUpdated,
+    Rpc_ConfProxyManager_proxyRenamed,
+
     Rpc_ConfTimePeriodManager_addOrUpdateTimePeriod,
     Rpc_ConfTimePeriodManager_deleteTimePeriod,
     Rpc_ConfTimePeriodManager_updateTimePeriodName,
@@ -187,6 +195,7 @@ enum RpcManager : qint8 {
     Rpc_ConfZoneManager,
     Rpc_ConfGroupManager,
     Rpc_ConfSpeedLimitManager,
+    Rpc_ConfProxyManager,
     Rpc_ConfTimePeriodManager,
     Rpc_DnsManager,
     Rpc_DriverManager,

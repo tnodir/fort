@@ -8,6 +8,7 @@
 #include <conf/confappmanager.h>
 #include <conf/confgroupmanager.h>
 #include <conf/confmanager.h>
+#include <conf/confproxymanager.h>
 #include <conf/confspeedlimitmanager.h>
 #include <fortglobal.h>
 #include <manager/translationmanager.h>
@@ -106,6 +107,8 @@ void AppListModel::initialize()
             &TableItemModel::reset);
     connect(confSpeedLimitManager(), &ConfSpeedLimitManager::speedLimitUpdated, this,
             &TableItemModel::refresh);
+
+    connect(confProxyManager(), &ConfProxyManager::proxyRemoved, this, &TableItemModel::reset);
 
     connect(appInfoCache(), &AppInfoCache::cacheChanged, this, &AppListModel::refresh);
 }
