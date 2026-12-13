@@ -60,6 +60,8 @@ void ConfData::writeConf(const WriteConfArgs &wca, AppParseOptions &opt)
     drvConf->wild_apps_off = wildAppsOff;
     drvConf->prefix_apps_off = prefixAppsOff;
     drvConf->exe_apps_off = exeAppsOff;
+
+    drvConf->proxies = {};
 }
 
 void ConfData::writeConfFlags(const FirewallConf &conf, const ConfDriverState &state)
@@ -83,6 +85,7 @@ void ConfData::writeConfFlags(const FirewallConf &conf, const ConfDriverState &s
     confFlags->group_blocked = conf.groupBlocked();
     confFlags->speed_limiter_enabled = conf.speedLimiterEnabled();
     confFlags->dns_forwarder_enabled = conf.dnsForwarderEnabled() && state.isService;
+    confFlags->proxy_enabled = false;
 
     confFlags->app_block_all = conf.appBlockAll();
     confFlags->app_allow_all = conf.appAllowAll();
