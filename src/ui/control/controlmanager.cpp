@@ -122,6 +122,7 @@ bool ControlManager::processCommandClient(ProcessCommandResult &r)
         { "addr", Control::CommandAddr },
         { "dns", Control::CommandDns },
         { "period", Control::CommandPeriod },
+        { "proxy", Control::CommandProxy },
         { "simulate", Control::CommandSimulate },
         { "conn", Control::CommandConn },
         { "traffic", Control::CommandTraffic },
