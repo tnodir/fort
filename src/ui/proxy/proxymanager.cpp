@@ -68,6 +68,17 @@ ProxyHostLookup proxyHostLookup(const QString &hostName, const ProxyHostLookup &
 
 }
 
+int ProxyRelayStatus::listenersCount() const
+{
+    return int(relayPorts.tcp_port4 != 0) + int(relayPorts.tcp_port6 != 0)
+            + int(relayPorts.udp_port4 != 0) + int(relayPorts.udp_port6 != 0);
+}
+
+bool ProxyRelayStatus::isListeningAll() const
+{
+    return listenersCount() == 2; // TCP of IPv4 and IPv6
+}
+
 ProxyManager::ProxyManager(QObject *parent) : QObject(parent)
 {
     m_hostsLookupTimer.setSingleShot(true);
@@ -116,11 +127,25 @@ void ProxyManager::startRelay()
         // Closes the listeners to retry on the next driver's conf
         m_relay->stop();
     }
+
+    updateStatus(errorMessage);
 }
 
 void ProxyManager::stopRelay()
 {
     m_relay->stop();
+
+    updateStatus();
+}
+
+void ProxyManager::setStatus(const ProxyRelayStatus &status)
+{
+    if (m_status == status)
+        return;
+
+    m_status = status;
+
+    emit statusChanged();
 }
 
 void ProxyManager::setupRelay()
@@ -155,6 +180,14 @@ bool ProxyManager::listenRelay(bool isIPv6, QString &errorMessage)
             QString("%1 relay error: %2").arg(isIPv6 ? "IPv6" : "IPv4", m_relay->errorString()));
 
     return false;
+}
+
+void ProxyManager::updateStatus(const QString &errorMessage)
+{
+    setStatus({
+            .relayPorts = relayListenPorts(),
+            .errorMessage = errorMessage,
+    });
 }
 
 void ProxyManager::setupConfManagers()

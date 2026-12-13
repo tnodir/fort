@@ -24,6 +24,7 @@
 #include <rpc/dnsmanagerrpc.h>
 #include <rpc/drivermanagerrpc.h>
 #include <rpc/pendingconnmanagerrpc.h>
+#include <rpc/proxymanagerrpc.h>
 #include <rpc/quotamanagerrpc.h>
 #include <rpc/reportmanagerrpc.h>
 #include <rpc/serviceinfomanagerrpc.h>
@@ -109,6 +110,7 @@ void RpcManager::setupServerSignals()
     StatManagerRpc::setupServerSignals(this);
     StatConnManagerRpc::setupServerSignals(this);
     PendingConnManagerRpc::setupServerSignals(this);
+    ProxyManagerRpc::setupServerSignals(this);
     TaskManagerRpc::setupServerSignals(this);
     ReportManagerRpc::setupServerSignals(this);
 }
@@ -231,6 +233,7 @@ void RpcManager::initClientOnServer(ControlWorker *w) const
     AutoUpdateManagerRpc::processInitClient(w);
     DnsManagerRpc::processInitClient(w);
     DriverManagerRpc::processInitClient(w);
+    ProxyManagerRpc::processInitClient(w);
 }
 
 bool RpcManager::processCommandRpc(const ProcessCommandArgs &p, ProcessCommandResult &r)
@@ -272,6 +275,7 @@ static const processCommand_func processManager_funcList[] = {
     &StatManagerRpc::processServerCommand, // Control::Rpc_StatManager,
     &StatConnManagerRpc::processServerCommand, // Control::Rpc_StatConnManager,
     &PendingConnManagerRpc::processServerCommand, // Control::Rpc_PendingConnManager,
+    &ProxyManagerRpc::processServerCommand, // Control::Rpc_ProxyManager,
     &ServiceInfoManagerRpc::processServerCommand, // Control::Rpc_ServiceInfoManager,
     &TaskManagerRpc::processServerCommand, // Control::Rpc_TaskManager,
     &ReportManagerRpc::processServerCommand, // Control::Rpc_ReportManager,

@@ -19,6 +19,26 @@ class QHostInfo;
 
 class Proxy;
 
+inline bool operator==(const FORT_CONF_RELAY_PORTS &l, const FORT_CONF_RELAY_PORTS &r)
+{
+    return l.v == r.v;
+}
+
+struct ProxyRelayStatus
+{
+    bool operator==(const ProxyRelayStatus &o) const = default;
+
+    // Of the relayPorts
+    int listenersCount() const;
+    bool isListeningAll() const;
+
+    // Of the listeners: their IP versions' and protocols' connections are relayed
+    FORT_CONF_RELAY_PORTS relayPorts = {};
+
+    // Of the last start
+    QString errorMessage;
+};
+
 struct ProxyHostLookup
 {
     bool lookingUp = false;
@@ -40,14 +60,23 @@ public:
     explicit ProxyManager(QObject *parent = nullptr);
     CLASS_DELETE_COPY_MOVE(ProxyManager)
 
+    // Of the relay, set by the service
+    const ProxyRelayStatus &status() const { return m_status; }
+
     // Of the running relay's listeners, for the driver's conf
-    FORT_CONF_RELAY_PORTS relayPorts() const { return relayListenPorts(); }
+    FORT_CONF_RELAY_PORTS relayPorts() const { return m_status.relayPorts; }
 
     void setUp() override;
     void tearDown() override;
 
     void startRelay();
     void stopRelay();
+
+signals:
+    void statusChanged();
+
+protected:
+    void setStatus(const ProxyRelayStatus &status);
 
 private:
     // Of the running relay's listeners
@@ -57,6 +86,7 @@ private:
 
     bool listenAndStartRelay(QString &errorMessage);
     bool listenRelay(bool isIPv6, QString &errorMessage);
+    void updateStatus(const QString &errorMessage = {});
 
     void setupConfManagers();
 
@@ -78,6 +108,8 @@ private:
     QHash<quint8, ProxyHostLookup> m_proxyHosts; // the m_proxies' host names to look up, by id
 
     QTimer m_hostsLookupTimer; // of the m_proxyHosts' next lookup
+
+    ProxyRelayStatus m_status;
 
     std::unique_ptr<ProxyRelay> m_relay; // of the master only
 };
