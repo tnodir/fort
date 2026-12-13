@@ -30,6 +30,7 @@ enum FortLogConnFlag {
     FORT_LOG_CONN_ACTIVITY = (1 << 9), /* for the Activity only, not for the connections' DB */
     FORT_LOG_CONN_FLOW_LOGGING = (1 << 10), /* the flow's bytes and FLOW_CLOSED follow */
     FORT_LOG_CONN_LOCAL_NET = (1 << 11), /* the remote address is of the LAN addresses */
+    FORT_LOG_CONN_PROXIED = (1 << 12), /* to the proxy's relay: logged by its original remote */
 };
 
 enum FortConnReason {
@@ -57,6 +58,9 @@ enum FortConnReason {
     FORT_CONN_REASON_BLOCK_DNS,
     FORT_CONN_REASON_BLOCK_DOT,
     FORT_CONN_REASON_ASK_TIMEOUT, /* the pending connection is timed out */
+    FORT_CONN_REASON_PROXY, /* the proxy's relay connects to the proxy for the program */
+    FORT_CONN_REASON_PROXY_BLOCKED, /* the program's connection isn't redirected to its proxy */
+    FORT_CONN_REASON_PROXY_RELAY_UNKNOWN, /* the relay's connection without its program */
     FORT_CONN_REASON_COUNT,
 };
 

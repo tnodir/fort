@@ -67,6 +67,7 @@ inline static UINT32 fort_log_conn_proc_flags(PCFORT_CONF_META_CONN conn)
 {
     return (conn->inherited ? FORT_LOG_CONN_INHERITED : 0)
             | (conn->injected ? FORT_LOG_CONN_INJECTED : 0)
+            | (conn->proxied ? FORT_LOG_CONN_PROXIED : 0)
             | (conn->app_asked ? FORT_LOG_CONN_APP_ASKED : 0)
             | (conn->proc_logged ? FORT_LOG_CONN_PROC_PATH : 0);
 }
@@ -146,6 +147,7 @@ FORT_API void fort_log_conn_header_read(
     conn->is_local_net = (v & FORT_LOG_CONN_LOCAL_NET) != 0;
     conn->inherited = (v & FORT_LOG_CONN_INHERITED) != 0;
     conn->injected = (v & FORT_LOG_CONN_INJECTED) != 0;
+    conn->proxied = (v & FORT_LOG_CONN_PROXIED) != 0;
     conn->act.conn_alert = (v & FORT_LOG_CONN_ALERTED) != 0;
     conn->act.terminated = (v & FORT_LOG_CONN_TERMINATED) != 0;
     conn->app_asked = (v & FORT_LOG_CONN_APP_ASKED) != 0;
