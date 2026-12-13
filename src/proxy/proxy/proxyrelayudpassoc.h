@@ -50,7 +50,7 @@ public:
     // Queued till the association is started
     void sendUp(const ProxyTarget &target, const char *data, int size);
 
-    // Removes itself from the listener
+    // Removes itself from the listener: refused before its UDP relay is set up
     void close() override;
 
 protected:

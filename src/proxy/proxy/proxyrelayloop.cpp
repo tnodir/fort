@@ -401,6 +401,12 @@ void ProxyRelayLoop::processProxiesChanged()
         io->proxiesChanged();
         checkIoDone(io);
     }
+
+    for (ProxyRelayListener *listener : m_listeners) {
+        if (listener) {
+            listener->proxiesChangeDone();
+        }
+    }
 }
 
 void ProxyRelayLoop::processListenerAdded(int index)

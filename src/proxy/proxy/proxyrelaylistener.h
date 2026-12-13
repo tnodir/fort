@@ -22,6 +22,9 @@ public:
     // Posts the receives, which failed to be posted; returns the pending ones' count
     virtual int postIdleOps() = 0;
 
+    // After the connections' proxiesChanged()
+    virtual void proxiesChangeDone() { }
+
     void close() override;
 
 protected:
