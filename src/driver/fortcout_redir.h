@@ -13,6 +13,8 @@
 typedef enum FORT_REDIRECT_CALLOUT_ID_TYPE {
     FORT_REDIRECT_CONNECT4_ID = 0,
     FORT_REDIRECT_CONNECT6_ID,
+    FORT_REDIRECT_CLOSURE4_ID,
+    FORT_REDIRECT_CLOSURE6_ID,
     FORT_REDIRECT_CALLOUT_IDS_COUNT,
 } FORT_REDIRECT_CALLOUT_ID_TYPE;
 
@@ -21,10 +23,11 @@ typedef enum FORT_REDIRECT_CALLOUT_ID_TYPE {
 typedef struct fort_redirect_endpoint
 {
     tommy_hashdyn_node node; /* in the map, or in the free list */
-    tommy_node expire_node;
+    tommy_node expire_node; /* in the expire list, when not bound */
 
     UCHAR remote_ip6 : 1;
-    UCHAR relay : 1; /* counted as the relay's */
+    UCHAR bound : 1; /* to the program's UDP socket: lives till the socket's closure */
+    UCHAR relay : 1; /* counted as the relay's: the binding replaces the origin */
 
     UINT16 remote_port; /* the remote seen by ALE auth: of the proxy or the relay */
 
@@ -98,6 +101,10 @@ inline static BOOL fort_redirect_has_endpoints(PFORT_REDIRECT redirect, BOOL rel
 FORT_API BOOL fort_redirect_endpoint_origin(PFORT_REDIRECT redirect,
         const FWPS_INCOMING_METADATA_VALUES0 *inMetaValues, PCFORT_CONF_META_CONN conn,
         PFORT_FLOW_ORIGIN origin);
+
+/* The program's redirected UDP socket's endpoint lives till the socket's closure */
+FORT_API void fort_redirect_endpoint_bind(
+        PFORT_REDIRECT redirect, UINT64 endpoint_handle, PCFORT_CONF_META_CONN conn);
 
 #endif
 

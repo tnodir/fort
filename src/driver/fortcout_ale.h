@@ -26,6 +26,9 @@ FORT_API FORT_APP_DATA fort_callout_ale_conf_path_app_data(
 FORT_API FORT_APP_DATA fort_callout_ale_conf_app_data(
         PCFORT_CALLOUT_ARG ca, PFORT_CONF_META_CONN conn, PFORT_CONF_REF conf_ref);
 
+FORT_API BOOL fort_callout_ale_log_conn_check(PCFORT_CALLOUT_ARG ca, PFORT_CONF_META_CONN conn,
+        PFORT_CONF_REF conf_ref, const FORT_CONF_FLAGS conf_flags);
+
 FORT_API FORT_CONF_CONN_FILTER fort_callout_ale_conn_filter(
         PFORT_CONF_REF conf_ref, const FORT_CONF_FLAGS conf_flags);
 

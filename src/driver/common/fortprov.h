@@ -44,6 +44,8 @@ FORT_API void fort_prov_flow_unregister(HANDLE engine);
 
 FORT_API void fort_prov_redirect_unregister(HANDLE engine);
 
+FORT_API void fort_prov_closure_unregister(HANDLE engine);
+
 FORT_API void fort_prov_unregister(HANDLE engine);
 
 FORT_API void fort_prov_trans_unregister(void);
@@ -59,6 +61,8 @@ FORT_API BOOL fort_prov_get_boot_conf(HANDLE engine, PFORT_PROV_BOOT_CONF boot_c
 FORT_API DWORD fort_prov_flow_register(HANDLE engine);
 
 FORT_API DWORD fort_prov_redirect_register(HANDLE engine);
+
+FORT_API DWORD fort_prov_closure_register(HANDLE engine);
 
 FORT_API void fort_prov_reauth(HANDLE engine);
 

@@ -678,7 +678,7 @@ static NTSTATUS fort_device_register_provider(void)
     status = fort_prov_trans_close(engine, status);
 
     if (NT_SUCCESS(status)) {
-        const UINT16 prov_flags = fort_device_prov_flags_by_conf(conf_flags);
+        const UINT16 prov_flags = fort_device_prov_flags_by_conf(&fort_device()->conf, conf_flags);
 
         fort_device_prov_flags_set(&fort_device()->conf, prov_flags);
     }

@@ -193,6 +193,7 @@ inline static NTSTATUS fort_callout_force_reauth_prov_conf_filters(
 
     fort_prov_flow_unregister(engine);
     fort_prov_redirect_unregister(engine);
+    fort_prov_closure_unregister(engine);
 
     NTSTATUS status;
 
@@ -201,6 +202,9 @@ inline static NTSTATUS fort_callout_force_reauth_prov_conf_filters(
 
     if ((prov_flags & FORT_DEVICE_REDIRECT_FILTERS)
             && (status = fort_prov_redirect_register(engine)))
+        return status;
+
+    if ((prov_flags & FORT_DEVICE_CLOSURE_FILTERS) && (status = fort_prov_closure_register(engine)))
         return status;
 
     return STATUS_SUCCESS;
@@ -234,7 +238,7 @@ inline static NTSTATUS fort_callout_force_reauth_prov(const FORT_CONF_FLAGS conf
     PFORT_DEVICE_CONF device_conf = &fort_device()->conf;
 
     /* Compare with the registered provider's state, so the failed changes are retried */
-    const UINT16 prov_flags = fort_device_prov_flags_by_conf(conf_flags);
+    const UINT16 prov_flags = fort_device_prov_flags_by_conf(device_conf, conf_flags);
     const UINT16 changed_flags =
             (fort_device_flags(device_conf) & FORT_DEVICE_PROV_MASK) ^ prov_flags;
 

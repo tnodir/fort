@@ -245,7 +245,8 @@ static void fort_callout_ale_flow_origin(PFORT_CALLOUT_ALE_EXTRA cx)
     if (fort_flow_origin(&fort_device()->stat, flow_id, &cx->origin))
         return;
 
-    fort_pending_flow_origin(&fort_device()->pending, flow_id, &cx->origin);
+    fort_pending_flow_origin(
+            &fort_device()->pending, flow_id, &cx->origin, &cx->reauth_endpoint_handle);
 }
 
 FORT_API PCFORT_FLOW_ORIGIN fort_callout_ale_reauth_origin(PFORT_CALLOUT_ALE_EXTRA cx)
@@ -378,6 +379,12 @@ inline static BOOL fort_callout_ale_associate_flow(
     conn->proc_logged =
             (UINT16) fort_callout_ale_associate_flow_proc_logged(cx, conn, assoc.proc_log);
 
+#if !defined(FORT_WIN7_COMPAT)
+    if (cx->endpoint_handle != 0) {
+        fort_redirect_endpoint_bind(&fort_device()->redirect, cx->endpoint_handle, conn);
+    }
+#endif
+
     return FALSE;
 }
 
@@ -439,7 +446,7 @@ inline static BOOL fort_callout_ale_log_conn_check_app(
     return log_alert && !conn->act.conn_nolog;
 }
 
-inline static BOOL fort_callout_ale_log_conn_check(PCFORT_CALLOUT_ARG ca, PFORT_CONF_META_CONN conn,
+FORT_API BOOL fort_callout_ale_log_conn_check(PCFORT_CALLOUT_ARG ca, PFORT_CONF_META_CONN conn,
         PFORT_CONF_REF conf_ref, const FORT_CONF_FLAGS conf_flags)
 {
     if (conn->ignore || conn->reason == FORT_CONN_REASON_UNKNOWN)
@@ -484,14 +491,16 @@ inline static BOOL fort_callout_ale_log_conn_pending_check(
 }
 
 inline static void fort_callout_ale_add_pending(
-        PCFORT_CALLOUT_ARG ca, PFORT_CONF_META_CONN conn, const FORT_CONF_FLAGS conf_flags)
+        PCFORT_CALLOUT_ARG ca, PFORT_CALLOUT_ALE_EXTRA cx, const FORT_CONF_FLAGS conf_flags)
 {
+    PFORT_CONF_META_CONN conn = &cx->conn;
+
     /* The check's conn_alert is for the kept CONN only */
     const UCHAR conn_alert = conn->act.conn_alert;
 
     const BOOL log_conn = fort_callout_ale_log_conn_pending_check(conn, conf_flags);
 
-    const NTSTATUS status = fort_pending_add_packet(&fort_device()->pending, ca, conn, log_conn);
+    const NTSTATUS status = fort_pending_add_packet(&fort_device()->pending, ca, cx, log_conn);
 
     conn->act.conn_alert = conn_alert;
 
@@ -584,7 +593,7 @@ inline static void fort_callout_ale_ask(PCFORT_CALLOUT_ARG ca, PFORT_CALLOUT_ALE
         return;
     }
 
-    fort_callout_ale_add_pending(ca, conn, filter->conf_flags);
+    fort_callout_ale_add_pending(ca, cx, filter->conf_flags);
 }
 
 /* The connection decided by its App */
