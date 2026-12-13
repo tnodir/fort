@@ -32,6 +32,9 @@ public:
     virtual bool deleteProxy(quint8 proxyId);
     virtual bool updateProxyName(quint8 proxyId, const QString &name);
 
+    // The ini's default Proxy may be missing: by a failed save or an imported DB
+    void resetMissingDefaultProxy();
+
     bool walkProxies(const std::function<walkProxiesCallback> &func) const;
 
     quint32 proxyLocalsMask();
@@ -41,7 +44,7 @@ public:
 
 signals:
     void proxyAdded();
-    void proxyRemoved(quint8 proxyId);
+    void proxyRemoved(quint8 proxyId, bool defaultReset);
     void proxyUpdated();
     void proxyRenamed();
 
@@ -58,6 +61,8 @@ private:
     void setupProxyNamesCache();
 
     bool saveProxy(Proxy &proxy, bool isNew);
+
+    bool resetDefaultProxy(quint8 proxyId);
 
 private:
     bool m_proxyMasksValid = false;

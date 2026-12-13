@@ -172,12 +172,23 @@ bool fillAppAction(ProcessCommandResult &r, App &app, const QVariantMap &fields)
     return true;
 }
 
+bool isAppProxyIdValid(uint proxyId)
+{
+    if (proxyId == 0 || proxyId == App::ProxyIdDefault)
+        return true;
+
+    return ControlCommandUtil::proxyExists(proxyId);
+}
+
 bool fillAppProxy(ProcessCommandResult &r, App &app, const QVariantMap &fields)
 {
-    const uint proxyId = fields["proxy"].toUInt();
+    const QVariant proxyValue = fields["proxy"];
 
-    if (proxyId != 0 && !ControlCommandUtil::proxyExists(proxyId)) {
-        r.errorMessage = QString("Proxy not found: %1").arg(proxyId);
+    bool ok = false;
+    const uint proxyId = proxyValue.toUInt(&ok);
+
+    if (!ok || !isAppProxyIdValid(proxyId)) {
+        r.errorMessage = QString("Proxy not found: %1").arg(proxyValue.toString());
         return false;
     }
 

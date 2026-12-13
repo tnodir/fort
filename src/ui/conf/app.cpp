@@ -132,6 +132,11 @@ bool App::hasProxy() const
     return proxyId != 0;
 }
 
+bool App::hasDefaultProxy() const
+{
+    return proxyId == ProxyIdDefault;
+}
+
 bool App::hasRule() const
 {
     return !ruleSet.isEmpty();
@@ -143,4 +148,9 @@ FORT_SPEED_LIMIT_IDS App::activeSpeedLimits() const
         .in_limit_id = quint8(inLimitEnabled ? speedLimits.in_limit_id : 0),
         .out_limit_id = quint8(outLimitEnabled ? speedLimits.out_limit_id : 0),
     };
+}
+
+quint8 App::activeProxyId(quint8 defaultProxyId) const
+{
+    return hasDefaultProxy() ? defaultProxyId : proxyId;
 }

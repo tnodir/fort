@@ -153,6 +153,8 @@ bool ConfBuffer::writeConf(const FirewallConf &conf, const ConfAppsWalker *confA
     quint32 addressGroupsSize = 0;
     AppParseOptions opt;
 
+    setDefaultProxyId(conf.defaultProxyId());
+
     m_hostRefs->beginSource(HostRefs::SourceConf);
 
     const bool ok = parseAddressGroups(conf.addressGroups(), wca.ad, addressGroupsSize)
@@ -402,7 +404,7 @@ bool ConfBuffer::parseExeApps(
         return true;
 
     return confAppsWalker->walkApps([&](App &app) -> bool {
-        if (app.proxyId != 0) {
+        if (app.activeProxyId(m_defaultProxyId) != 0) {
             opt.proxyApps = true;
         }
 
@@ -502,7 +504,7 @@ bool ConfBuffer::addApp(const App &app, bool isNew, appdata_map_t &appsMap, quin
         },
         .zones = app.zones,
         .speed_limits = app.activeSpeedLimits(),
-        .proxy_id = app.proxyId,
+        .proxy_id = app.activeProxyId(m_defaultProxyId),
         .groups = app.groups,
         .app_id = quint32(app.appId),
     };

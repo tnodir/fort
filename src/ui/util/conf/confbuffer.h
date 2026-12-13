@@ -40,6 +40,9 @@ public:
     // Without the references set the buffer's own ones are used: only to validate the text
     void setHostRefs(HostRefs *v) { m_hostRefs = v; }
 
+    // The id of the Apps' default Proxy: writeConf() sets it by the conf
+    void setDefaultProxyId(quint8 v) { m_defaultProxyId = v; }
+
 public slots:
     void writeVersion();
 
@@ -101,6 +104,8 @@ private:
     bool writeRuleFilterValues(const RuleFilter &ruleFilter);
 
 private:
+    quint8 m_defaultProxyId = 0;
+
     HostRefs *m_hostRefs = &m_ownHostRefs;
 
     QString m_errorMessage;

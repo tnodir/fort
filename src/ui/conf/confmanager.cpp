@@ -354,6 +354,10 @@ void ConfManager::load()
     m_savedAutoLearn = false; // a loaded mode doesn't leave Auto-Learn
 
     applySavedConf(conf());
+
+    if (settings()->isMaster()) {
+        confProxyManager()->resetMissingDefaultProxy();
+    }
 }
 
 void ConfManager::reload()

@@ -13,6 +13,9 @@
 class App
 {
 public:
+    // The proxyId of the conf's default Proxy
+    static constexpr quint8 ProxyIdDefault = 0xFF;
+
     enum Action : qint8 {
         ActionBlock = 0,
         ActionAllow,
@@ -55,9 +58,11 @@ public:
     bool hasFilters() const;
     bool hasSpeedLimit() const;
     bool hasProxy() const;
+    bool hasDefaultProxy() const;
     bool hasRule() const;
 
     FORT_SPEED_LIMIT_IDS activeSpeedLimits() const;
+    quint8 activeProxyId(quint8 defaultProxyId) const;
 
 public:
     bool isWildcard : 1 = false;
