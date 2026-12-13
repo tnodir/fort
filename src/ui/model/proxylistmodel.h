@@ -44,6 +44,8 @@ public:
     // Adds the proxies' items to a combo box or a menu
     void addProxyItems(const std::function<void(const QString &name, int proxyId)> &addItem) const;
 
+    static QString defaultProxyText();
+
     static QString columnName(const ProxyListColumn column);
 
 protected:

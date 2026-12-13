@@ -8,6 +8,7 @@
 #include <common/fortconf.h>
 
 #include <conf/app.h>
+#include <conf/confmanager.h>
 #include <conf/rule.h>
 #include <form/controls/controlutil.h>
 #include <form/controls/listview.h>
@@ -115,6 +116,8 @@ void ProgNetworkPage::retranslateSpeedLimitFields()
 void ProgNetworkPage::retranslateProxyFields()
 {
     m_comboProxy->setItemText(0, tr("No Proxy"));
+
+    updateDefaultProxyItem();
 }
 
 void ProgNetworkPage::retranslateFilters()
@@ -253,6 +256,10 @@ void ProgNetworkPage::setupProxyChanged()
     // Skip the hosts' status updates
     Fort::proxyListModel()->connectColumnChanged(
             int(ProxyListColumn::Name), this, [this] { updateProxyCombo(); });
+
+    // The Default Proxy switched from the tray
+    connect(confManager(), &ConfManager::confChanged, this,
+            &ProgNetworkPage::updateDefaultProxyItem);
 }
 
 QLayout *ProgNetworkPage::setupFiltersHeaderLayout()
@@ -345,12 +352,18 @@ void ProgNetworkPage::updateProxyCombo()
 {
     ControlUtil::refillComboBoxes({ m_comboProxy }, [&] {
         m_comboProxy->addItem(QString(), 0);
+        m_comboProxy->addItem(QString(), App::ProxyIdDefault);
 
         Fort::proxyListModel()->addProxyItems(
                 [&](const QString &name, int proxyId) { m_comboProxy->addItem(name, proxyId); });
 
         retranslateProxyFields();
     });
+}
+
+void ProgNetworkPage::updateDefaultProxyItem()
+{
+    m_comboProxy->setItemText(1, ProxyListModel::defaultProxyText());
 }
 
 void ProgNetworkPage::fillApp(App &app) const

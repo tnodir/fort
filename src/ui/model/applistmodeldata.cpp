@@ -8,7 +8,9 @@
 #include <conf/confrulemanager.h>
 #include <conf/confspeedlimitmanager.h>
 #include <conf/confzonemanager.h>
+#include <conf/firewallconf.h>
 #include <fortglobal.h>
+#include <model/proxylistmodel.h>
 #include <util/bitutil.h>
 #include <util/dateutil.h>
 #include <util/guiutil.h>
@@ -173,7 +175,11 @@ QVariant dataDisplayProxy(const App &app, int role)
     if (!app.hasProxy())
         return {};
 
-    return confProxyManager()->proxyNameById(app.proxyId);
+    if (!app.hasDefaultProxy()) {
+        return confProxyManager()->proxyNameById(app.proxyId);
+    }
+
+    return ProxyListModel::defaultProxyText();
 }
 
 QVariant dataDisplayFilePath(const App &app, int /*role*/)
@@ -304,7 +310,14 @@ QIcon AppListModelData::appSpeedLimitsIcon() const
 
 QIcon AppListModelData::appProxyIcon() const
 {
-    return app().hasProxy() ? IconCache::icon(":/icons/link.png") : QIcon();
+    if (!app().hasProxy())
+        return {};
+
+    // The Default one is off
+    if (app().hasDefaultProxy() && Fort::conf().defaultProxyId() == 0)
+        return {};
+
+    return IconCache::icon(":/icons/link.png");
 }
 
 QIcon AppListModelData::appScheduledIcon() const
