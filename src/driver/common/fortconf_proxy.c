@@ -24,6 +24,13 @@ inline static BOOL fort_conf_conn_proxy_skipped_net(
     return conn->is_local_net && (filter->conf->proxies.locals_mask & proxies_mask) == 0;
 }
 
+/* QUIC drops the replies from the relay's address: blocked, it falls back to TCP */
+inline static BOOL fort_conf_conn_proxy_udp(
+        PCFORT_CONF_PROXIES proxies, PCFORT_CONF_META_CONN conn, UINT32 proxies_mask)
+{
+    return conn->remote_port != FORT_CONF_HTTPS_PORT && (proxies->udp_mask & proxies_mask) != 0;
+}
+
 /* The relay's port of the connection's protocol, before the check of its LAN address */
 inline static UINT16 fort_conf_conn_proxy_port(
         PCFORT_CONF_CONN_FILTER filter, PCFORT_CONF_META_CONN conn, UINT32 proxies_mask)
@@ -33,7 +40,7 @@ inline static UINT16 fort_conf_conn_proxy_port(
 
     PCFORT_CONF_PROXIES proxies = &filter->conf->proxies;
 
-    if (conn->ip_proto == IpProto_UDP && (proxies->udp_mask & proxies_mask) == 0)
+    if (conn->ip_proto == IpProto_UDP && !fort_conf_conn_proxy_udp(proxies, conn, proxies_mask))
         return 0; /* the proxy doesn't take the UDP: blocked by ALE auth */
 
     /* No relay: blocked by ALE auth */
