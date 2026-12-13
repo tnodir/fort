@@ -17,6 +17,7 @@ SOURCES += \
     fortcout.c \
     fortcout_ale.c \
     fortcout_pkt.c \
+    fortcout_redir.c \
     fortdbg.c \
     fortdev.c \
     fortdrv.c \
@@ -66,6 +67,7 @@ HEADERS += \
     fortcout.h \
     fortcout_ale.h \
     fortcout_pkt.h \
+    fortcout_redir.h \
     fortcoutarg.h \
     fortdbg.h \
     fortdev.h \

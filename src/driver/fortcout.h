@@ -22,6 +22,8 @@ FORT_API void fort_callout_classify_continue(FWPS_CLASSIFY_OUT0 *classifyOut);
 
 FORT_API NTSTATUS fort_callout_install(PDEVICE_OBJECT device);
 
+FORT_API void fort_callout_unregister(PUINT32 calloutId);
+
 FORT_API void fort_callout_remove(void);
 
 FORT_API NTSTATUS fort_callout_force_reauth(void);

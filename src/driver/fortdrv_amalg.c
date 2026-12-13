@@ -50,5 +50,8 @@
 #include "fortcout.c"
 #include "fortcout_ale.c"
 #include "fortcout_pkt.c"
+#if !defined(FORT_WIN7_COMPAT)
+#    include "fortcout_redir.c"
+#endif
 #include "fortdev.c"
 #include "fortdrv.c"
