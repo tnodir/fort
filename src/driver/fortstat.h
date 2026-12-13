@@ -78,6 +78,8 @@ typedef struct fort_flow_opt
 /* The proxied or relay's flow's original remote */
 typedef struct fort_flow_remote
 {
+    UCHAR proxy_id; /* the proxied or relay's flow's proxy */
+
     UINT16 port;
 
     ip_addr_t ip;

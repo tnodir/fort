@@ -422,6 +422,7 @@ FORT_API void fort_flow_conn_origin(PCFORT_CONF_META_CONN conn, PFORT_FLOW_ORIGI
     origin->proxy_relay = (UCHAR) conn->proxy_relay;
     origin->remote_ip6 = (UCHAR) conn->isIPv6;
     origin->remote = (FORT_FLOW_REMOTE) {
+        .proxy_id = conn->proxy_id,
         .port = conn->remote_port,
         .ip = conn->remote_ip,
     };

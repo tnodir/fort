@@ -59,7 +59,7 @@ FORT_API BOOL fort_conf_conn_proxy_origin(PCFORT_CONF_META_CONN conn)
     return conn->proxied || conn->proxy_relay;
 }
 
-/* The proxied connection's App keeps a proxy, the App's other one is skipped by its proxy */
+/* The proxied connection's App keeps its proxy, the App's other one is skipped by its proxy */
 inline static BOOL fort_conf_conn_proxy_kept(
         PCFORT_CONF_CONN_FILTER filter, PCFORT_CONF_META_CONN conn, const FORT_APP_DATA app_data)
 {
@@ -69,7 +69,7 @@ inline static BOOL fort_conf_conn_proxy_kept(
     const UCHAR proxy_id = fort_conf_conn_app_proxy_id(filter, app_data);
 
     if (fort_conf_conn_proxy_origin(conn)) {
-        return proxy_id != 0;
+        return proxy_id != 0 && proxy_id == conn->proxy_id;
     }
 
     if (proxy_id == 0

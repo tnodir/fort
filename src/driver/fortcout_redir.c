@@ -174,6 +174,7 @@ FORT_API void fort_redirect_context_origin(
         .remote_ip6 = ctx->is_ipv6,
         .sender_process_id = relay ? ctx->process_id : 0,
         .remote = {
+            .proxy_id = ctx->proxy_id,
             .port = ctx->remote_port,
             .ip = ctx->remote_ip,
         },
