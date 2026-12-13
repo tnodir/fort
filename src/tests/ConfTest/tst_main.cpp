@@ -1,4 +1,5 @@
 #include "tst_confappmanager.h"
+#include "tst_confproxymanager.h"
 #include "tst_confrulemanager.h"
 
 #include <QCoreApplication>
