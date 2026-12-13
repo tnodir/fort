@@ -43,6 +43,9 @@ private:
     // Its records are parsed for a new association only
     ProxyRelayUdpAssoc *assocOf(const ProxyRelayUdpAssocKey &key, const WSAMSG &msg);
 
+    // Each association holds its control connection to the proxy
+    void closeLeastActiveAssoc();
+
 private:
     bool m_recvPending = false;
 

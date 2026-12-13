@@ -31,6 +31,20 @@ void ProxyRelayProxyConn::timerExpired()
     timedOut();
 }
 
+void ProxyRelayProxyConn::proxiesChanged()
+{
+    if (isClosed())
+        return;
+
+    ProxyServer proxy;
+    if (loop()->relay()->proxyById(m_proxy.id, proxy) && proxy.isSameServer(m_proxy))
+        return;
+
+    qCDebug(LC) << "Proxy changed:" << m_proxy.id;
+
+    close();
+}
+
 bool ProxyRelayProxyConn::setupProxy(quint8 proxyId, const QByteArray &records)
 {
     if (!loop()->relay()->proxyById(proxyId, m_proxy)) {

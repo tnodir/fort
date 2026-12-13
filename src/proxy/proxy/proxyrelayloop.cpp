@@ -14,9 +14,12 @@ namespace {
 const QLoggingCategory LC("proxy.relayLoop");
 
 inline constexpr ULONG_PTR stopKey = 1;
+inline constexpr ULONG_PTR proxiesChangedKey = 2;
 
 inline constexpr int defaultHandshakeTimeout = 30 * 1000;
 inline constexpr int postRetryTimeout = 1000;
+
+inline constexpr int defaultUdpAssocsMaxCount = 512;
 
 inline constexpr int relayBufferSize = 64 * 1024;
 
@@ -49,6 +52,7 @@ bool loadExtension(SOCKET socket, GUID guid, void *func, int funcSize)
 
 ProxyRelayLoop::ProxyRelayLoop(ProxyRelay *relay) :
     m_handshakeTimeout(defaultHandshakeTimeout),
+    m_udpAssocsMaxCount(defaultUdpAssocsMaxCount),
     m_postRetryDeadline(noDeadline),
     m_relay(relay),
     m_relayBuffer(relayBufferSize, Qt::Uninitialized)
@@ -142,6 +146,16 @@ void ProxyRelayLoop::stopThread()
 
     m_thread->wait();
     m_thread.reset();
+}
+
+void ProxyRelayLoop::postProxiesChanged()
+{
+    if (!m_thread)
+        return;
+
+    if (!PostQueuedCompletionStatus(m_iocp, 0, proxiesChangedKey, nullptr)) {
+        qCWarning(LC) << "Proxies change post error:" << GetLastError();
+    }
 }
 
 bool ProxyRelayLoop::associate(SOCKET socket)
@@ -303,6 +317,8 @@ QString ProxyRelayLoop::processCompletions()
 
         if (overlapped) {
             processCompletion(overlapped, bytes, error);
+        } else if (key == proxiesChangedKey) {
+            processProxiesChanged();
         } else if (error != WAIT_TIMEOUT) {
             return completionErrorString(error); // empty of the stopKey's
         }
@@ -339,6 +355,16 @@ void ProxyRelayLoop::processCompletion(OVERLAPPED *overlapped, DWORD bytes, int 
     io->completeOp(op, bytes, error);
 
     checkIoDone(io);
+}
+
+void ProxyRelayLoop::processProxiesChanged()
+{
+    const auto ios = m_ios;
+
+    for (ProxyRelayIo *io : ios) {
+        io->proxiesChanged();
+        checkIoDone(io);
+    }
 }
 
 void ProxyRelayLoop::expireTimers()
@@ -390,7 +416,7 @@ void ProxyRelayLoop::shutdownIos()
 
         const bool ok = GetQueuedCompletionStatus(m_iocp, &bytes, &key, &overlapped, INFINITE);
 
-        // Posted by stop() while shutting down the failed loop
+        // Posted by stop() or postProxiesChanged() while shutting down the failed loop
         if (ok && !overlapped)
             continue;
 

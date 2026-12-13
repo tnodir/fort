@@ -61,6 +61,9 @@ public:
     // The first datagram's SOCKS5 UDP header of an IPv4 address
     const QByteArray &udpHeader() const { return m_udpHeader; }
 
+    // The UDP association's control connection was closed by the relay
+    bool udpAssocClosed() const { return m_udpAssocClosed; }
+
     // The UDP association's received datagrams
     int udpDatagramsCount() const { return m_udpDatagramsCount; }
 
@@ -86,6 +89,8 @@ private:
     void udpEchoDatagram(const QByteArray &datagram, const SOCKADDR_STORAGE &from, int fromLen);
 
 private:
+    bool m_udpAssocClosed = false;
+
     quint16 m_port = 0;
 
     int m_udpDatagramsCount = 0;
