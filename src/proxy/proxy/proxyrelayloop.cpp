@@ -6,6 +6,7 @@
 
 #include "proxyrelayconn.h"
 #include "proxyrelaytcplistener.h"
+#include "proxyrelayudplistener.h"
 
 namespace {
 
@@ -19,6 +20,11 @@ inline constexpr int postRetryTimeout = 1000;
 inline constexpr int relayBufferSize = 64 * 1024;
 
 inline constexpr quint64 noDeadline = ~quint64(0);
+
+int listenerIndex(bool isIPv6, bool isUdp)
+{
+    return (isUdp ? 2 : 0) + (isIPv6 ? 1 : 0);
+}
 
 bool loadExtension(SOCKET socket, GUID guid, void *func, int funcSize)
 {
@@ -53,16 +59,16 @@ int ProxyRelayLoop::recvRelay(SOCKET socket, int maxSize)
     return recv(socket, m_relayBuffer.data(), qMin(maxSize, int(m_relayBuffer.size())), 0);
 }
 
-bool ProxyRelayLoop::listen(bool isIPv6, quint16 port)
+bool ProxyRelayLoop::listen(bool isIPv6, bool isUdp, quint16 port)
 {
-    const int index = isIPv6 ? 1 : 0;
+    const int index = listenerIndex(isIPv6, isUdp);
 
     if (isRunning() || m_listenPorts[index] != 0) {
         setErrorString("Already listening");
         return false;
     }
 
-    auto listener = std::make_unique<ProxyRelayTcpListener>(this);
+    std::unique_ptr<ProxyRelayListener> listener(createListener(isUdp));
 
     if (!listener->listen(isIPv6, port)) {
         setErrorString(QString("Listen error: %1").arg(WSAGetLastError()));
@@ -77,9 +83,9 @@ bool ProxyRelayLoop::listen(bool isIPv6, quint16 port)
     return true;
 }
 
-quint16 ProxyRelayLoop::listenPort(bool isIPv6) const
+quint16 ProxyRelayLoop::listenPort(bool isIPv6, bool isUdp) const
 {
-    return m_listenPorts[isIPv6 ? 1 : 0];
+    return m_listenPorts[listenerIndex(isIPv6, isUdp)];
 }
 
 bool ProxyRelayLoop::start()
@@ -210,17 +216,29 @@ void ProxyRelayLoop::closeIocp()
 bool ProxyRelayLoop::loadExtensions()
 {
     SOCKET tcpSocket = ProxyRelayUtil::createSocket(AF_INET);
+    SOCKET udpSocket = ProxyRelayUtil::createSocket(AF_INET, SOCK_DGRAM);
 
     const bool ok = loadExtension(tcpSocket, WSAID_ACCEPTEX, &m_acceptEx, sizeof(m_acceptEx))
-            && loadExtension(tcpSocket, WSAID_CONNECTEX, &m_connectEx, sizeof(m_connectEx));
+            && loadExtension(tcpSocket, WSAID_CONNECTEX, &m_connectEx, sizeof(m_connectEx))
+            && loadExtension(udpSocket, WSAID_WSARECVMSG, &m_wsaRecvMsg, sizeof(m_wsaRecvMsg));
 
     if (!ok) {
         setErrorString(QString("Extensions error: %1").arg(WSAGetLastError()));
     }
 
     ProxyRelayUtil::closeSocket(tcpSocket);
+    ProxyRelayUtil::closeSocket(udpSocket);
 
     return ok;
+}
+
+ProxyRelayListener *ProxyRelayLoop::createListener(bool isUdp)
+{
+    if (isUdp) {
+        return new ProxyRelayUdpListener(this);
+    }
+
+    return new ProxyRelayTcpListener(this);
 }
 
 void ProxyRelayLoop::addListener(int index, ProxyRelayListener *listener)

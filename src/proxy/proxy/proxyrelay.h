@@ -26,8 +26,8 @@ public:
     QString errorString() const;
 
     // Before each start(): listens on the loopback address, port 0 for any free one
-    bool listenTcp(bool isIPv6, quint16 port = 0);
-    quint16 tcpListenPort(bool isIPv6) const;
+    bool listen(bool isIPv6, bool isUdp, quint16 port = 0);
+    quint16 listenPort(bool isIPv6, bool isUdp) const;
 
     // Before start(): from the first connect to the proxy till its handshake's end
     void setHandshakeTimeout(int msec);
@@ -41,6 +41,11 @@ public:
     // Called from the relay's thread
     virtual qintptr createAcceptSocket(int family) const;
     virtual bool queryRedirect(qintptr socket, ProxyRedirect &redirect) const;
+
+    // Of the received datagram's control data: without the records
+    virtual bool datagramRedirect(
+            const char *control, int controlSize, ProxyRedirect &redirect) const;
+    static QByteArray datagramRecords(const char *control, int controlSize);
 
 private:
     mutable QMutex m_proxiesMutex;

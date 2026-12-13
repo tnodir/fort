@@ -9,7 +9,8 @@
 class ProxyRelayProxyConn : public ProxyRelayIo
 {
 public:
-    explicit ProxyRelayProxyConn(ProxyRelayLoop *loop);
+    explicit ProxyRelayProxyConn(
+            ProxyRelayLoop *loop, int downHeldBufferSize = ProxyRelayPipe::defaultHeldBufferSize);
     ~ProxyRelayProxyConn() override;
 
     // Called by the loop
@@ -25,6 +26,9 @@ protected:
     };
 
     const ProxyServer &proxy() const { return m_proxy; }
+
+    // Of the connected proxy socket
+    const QHostAddress &proxyAddress() const { return m_proxy.addresses.at(m_addressIndex - 1); }
 
     SOCKET proxySocket() const { return m_proxySocket; }
 

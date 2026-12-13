@@ -69,7 +69,7 @@ protected:
     {
         m_relay.setProxies({ proxy });
 
-        ASSERT_TRUE(m_relay.listenTcp(/*isIPv6=*/false));
+        ASSERT_TRUE(m_relay.listen(/*isIPv6=*/false, /*isUdp=*/false));
         ASSERT_TRUE(m_relay.start());
 
         connectClient();
@@ -79,7 +79,7 @@ protected:
     {
         ProxyRelayUtil::closeSocket(m_client);
 
-        m_client = TestSocket::connectTo(m_relay.tcpListenPort(/*isIPv6=*/false));
+        m_client = TestSocket::connectTo(m_relay.listenPort(/*isIPv6=*/false, /*isUdp=*/false));
         ASSERT_NE(m_client, INVALID_SOCKET);
     }
 

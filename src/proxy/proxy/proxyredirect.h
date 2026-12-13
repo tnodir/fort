@@ -5,7 +5,7 @@
 
 #include "proxyserver.h"
 
-// The redirected connection's data from the driver
+// The redirected connection's or datagram's data from the driver
 struct ProxyRedirect
 {
     quint8 proxyId = 0;

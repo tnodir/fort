@@ -91,8 +91,8 @@ FORT_CONF_RELAY_PORTS ProxyManager::relayListenPorts() const
     FORT_CONF_RELAY_PORTS ports = {};
 
     if (m_relay && m_relay->isRunning()) {
-        ports.tcp_port4 = m_relay->tcpListenPort(/*isIPv6=*/false);
-        ports.tcp_port6 = m_relay->tcpListenPort(/*isIPv6=*/true);
+        ports.tcp_port4 = m_relay->listenPort(/*isIPv6=*/false, /*isUdp=*/false);
+        ports.tcp_port6 = m_relay->listenPort(/*isIPv6=*/true, /*isUdp=*/false);
     }
 
     return ports;
@@ -173,7 +173,7 @@ bool ProxyManager::listenAndStartRelay(QString &errorMessage)
 
 bool ProxyManager::listenRelay(bool isIPv6, QString &errorMessage)
 {
-    if (m_relay->listenTcp(isIPv6))
+    if (m_relay->listen(isIPv6, /*isUdp=*/false))
         return true;
 
     appendError(errorMessage,

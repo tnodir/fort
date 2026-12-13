@@ -12,8 +12,8 @@ const QLoggingCategory LC("proxy.relayProxyConn");
 
 }
 
-ProxyRelayProxyConn::ProxyRelayProxyConn(ProxyRelayLoop *loop) :
-    ProxyRelayIo(loop), m_down(this, OpDownRecv, OpDownSend)
+ProxyRelayProxyConn::ProxyRelayProxyConn(ProxyRelayLoop *loop, int downHeldBufferSize) :
+    ProxyRelayIo(loop), m_down(this, OpDownRecv, OpDownSend, downHeldBufferSize)
 {
     m_connectOp.type = OpConnect;
     m_handshakeSendOp.type = OpHandshakeSend;

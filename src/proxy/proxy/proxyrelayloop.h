@@ -38,16 +38,17 @@ public:
 
     LPFN_ACCEPTEX acceptEx() const { return m_acceptEx; }
     LPFN_CONNECTEX connectEx() const { return m_connectEx; }
+    LPFN_WSARECVMSG wsaRecvMsg() const { return m_wsaRecvMsg; }
 
-    // Of the pipes' receives in turn: each pipe sends the received data at once
+    // Of the pipes' and the datagrams' receives in turn: each sends the received data at once
     QByteArray &relayBuffer() { return m_relayBuffer; }
     const char *relayData() const { return m_relayBuffer.constData(); }
 
     // Receives into the relay buffer: recv()'s result
     int recvRelay(SOCKET socket, int maxSize = INT_MAX);
 
-    bool listen(bool isIPv6, quint16 port);
-    quint16 listenPort(bool isIPv6) const;
+    bool listen(bool isIPv6, bool isUdp, quint16 port);
+    quint16 listenPort(bool isIPv6, bool isUdp) const;
 
     bool start();
     void stop();
@@ -77,6 +78,7 @@ private:
 
     bool loadExtensions();
 
+    ProxyRelayListener *createListener(bool isUdp);
     void addListener(int index, ProxyRelayListener *listener);
 
     bool startListeners();
@@ -99,7 +101,7 @@ private:
 private:
     int m_handshakeTimeout;
 
-    quint16 m_listenPorts[2] = {}; // of the m_listeners, read by the other threads
+    quint16 m_listenPorts[4] = {}; // of the m_listeners, read by the other threads
 
     quint64 m_postRetryDeadline; // GetTickCount64()'s msec
 
@@ -107,10 +109,11 @@ private:
 
     LPFN_ACCEPTEX m_acceptEx = nullptr;
     LPFN_CONNECTEX m_connectEx = nullptr;
+    LPFN_WSARECVMSG m_wsaRecvMsg = nullptr;
 
     ProxyRelay *m_relay = nullptr;
 
-    ProxyRelayListener *m_listeners[2] = {}; // IPv4, IPv6
+    ProxyRelayListener *m_listeners[4] = {}; // TCP IPv4, IPv6, UDP IPv4, IPv6
 
     std::unique_ptr<QThread> m_thread;
 
