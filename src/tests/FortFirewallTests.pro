@@ -7,6 +7,7 @@ SUBDIRS = \
     DnsTest \
     LogBufferTest \
     LogReaderTest \
+    ProxyTest \
     StatTest \
     UtilTest
 
@@ -15,5 +16,6 @@ ConfTest.depends = Common
 DnsTest.depends = Common
 LogBufferTest.depends = Common
 LogReaderTest.depends = Common
+ProxyTest.depends = Common
 StatTest.depends = Common
 UtilTest.depends = Common
