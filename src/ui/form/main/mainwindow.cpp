@@ -46,6 +46,7 @@ inline constexpr DockWindow dockWindows[] = {
     { WindowZones, &IniUser::zoneWindowGroup },
     { WindowGroups, &IniUser::groupWindowGroup },
     { WindowSpeedLimits, &IniUser::speedLimitWindowGroup },
+    { WindowProxies, &IniUser::proxyWindowGroup },
     { WindowTimePeriods, &IniUser::timePeriodWindowGroup },
     { WindowServices, &IniUser::serviceWindowGroup },
     { WindowActivity, &IniUser::activityWindowGroup },

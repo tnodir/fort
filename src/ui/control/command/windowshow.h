@@ -28,6 +28,7 @@ inline constexpr WindowShow windowShows[] = {
     { .code = WindowZones, .name = "zones" },
     { .code = WindowGroups, .name = "groups" },
     { .code = WindowSpeedLimits, .name = "speed-limits" },
+    { .code = WindowProxies, .name = "proxies" },
     { .code = WindowTimePeriods, .name = "time-periods" },
     { .code = WindowActivity, .name = "activity" },
     { .code = WindowConnections, .name = "connections" },
