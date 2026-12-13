@@ -1,0 +1,41 @@
+#pragma once
+
+#include <googletest.h>
+
+#include <proxy/proxymanager.h>
+
+TEST(ProxyRelayStatusTest, state)
+{
+    ProxyRelayStatus status;
+    ASSERT_EQ(status.state(), ProxyRelayStatus::StateStopped);
+
+    status.errorMessage = "Relay error";
+    ASSERT_EQ(status.state(), ProxyRelayStatus::StateError);
+
+    status.relayPorts.tcp_port4 = 1001;
+    ASSERT_EQ(status.state(), ProxyRelayStatus::StateRunningWithErrors);
+
+    status.relayPorts.tcp_port6 = 1002;
+    status.relayPorts.udp_port4 = 1003;
+    status.relayPorts.udp_port6 = 1004;
+    status.errorMessage.clear();
+    ASSERT_EQ(status.state(), ProxyRelayStatus::StateRunning);
+}
+
+TEST(ProxyRelayStatusTest, offListenersText)
+{
+    ProxyRelayStatus status;
+    ASSERT_EQ(status.offListenersText(), "TCP IPv4, IPv6; UDP IPv4, IPv6");
+
+    status.relayPorts.tcp_port4 = 1001;
+    status.relayPorts.tcp_port6 = 1002;
+    status.relayPorts.udp_port4 = 1003;
+    ASSERT_EQ(status.offListenersText(), "UDP IPv6");
+
+    status.relayPorts.tcp_port4 = 0;
+    ASSERT_EQ(status.offListenersText(), "TCP IPv4; UDP IPv6");
+
+    status.relayPorts.udp_port6 = 1004;
+    status.relayPorts.tcp_port4 = 1001;
+    ASSERT_EQ(status.offListenersText(), QString());
+}

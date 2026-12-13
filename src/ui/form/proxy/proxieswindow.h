@@ -47,7 +47,6 @@ private:
     void updateRelayStatus();
 
     static QString relayStatusText(const ProxyRelayStatus &status);
-    static QString relayListenersText(bool listening4, bool listening6);
 
 private:
     QLabel *m_iconRelayError = nullptr;

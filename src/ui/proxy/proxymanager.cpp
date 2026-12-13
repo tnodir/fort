@@ -48,6 +48,23 @@ void appendError(QString &errorMessage, const QString &error)
     errorMessage += error;
 }
 
+void appendOffListeners(QStringList &list, const char *protocol, quint16 port4, quint16 port6)
+{
+    QStringList versions;
+
+    if (port4 == 0) {
+        versions.append("IPv4");
+    }
+    if (port6 == 0) {
+        versions.append("IPv6");
+    }
+
+    if (versions.isEmpty())
+        return;
+
+    list.append(QLatin1String(protocol) + ' ' + versions.join(", "));
+}
+
 // The same host keeps its lookups' state, another one is looked up at once
 ProxyHostLookup proxyHostLookup(const QString &hostName, const ProxyHostLookup &oldHost)
 {
@@ -68,6 +85,15 @@ ProxyHostLookup proxyHostLookup(const QString &hostName, const ProxyHostLookup &
 
 }
 
+ProxyRelayStatus::State ProxyRelayStatus::state() const
+{
+    if (listenersCount() == 0) {
+        return errorMessage.isEmpty() ? StateStopped : StateError;
+    }
+
+    return isListeningAll() ? StateRunning : StateRunningWithErrors;
+}
+
 int ProxyRelayStatus::listenersCount() const
 {
     return int(relayPorts.tcp_port4 != 0) + int(relayPorts.tcp_port6 != 0)
@@ -76,7 +102,17 @@ int ProxyRelayStatus::listenersCount() const
 
 bool ProxyRelayStatus::isListeningAll() const
 {
-    return listenersCount() == 2; // TCP of IPv4 and IPv6
+    return listenersCount() == 4; // TCP and UDP of IPv4 and IPv6
+}
+
+QString ProxyRelayStatus::offListenersText() const
+{
+    QStringList list;
+
+    appendOffListeners(list, "TCP", relayPorts.tcp_port4, relayPorts.tcp_port6);
+    appendOffListeners(list, "UDP", relayPorts.udp_port4, relayPorts.udp_port6);
+
+    return list.join("; ");
 }
 
 ProxyManager::ProxyManager(QObject *parent) : QObject(parent)
@@ -93,6 +129,8 @@ FORT_CONF_RELAY_PORTS ProxyManager::relayListenPorts() const
     if (m_relay && m_relay->isRunning()) {
         ports.tcp_port4 = m_relay->listenPort(/*isIPv6=*/false, /*isUdp=*/false);
         ports.tcp_port6 = m_relay->listenPort(/*isIPv6=*/true, /*isUdp=*/false);
+        ports.udp_port4 = m_relay->listenPort(/*isIPv6=*/false, /*isUdp=*/true);
+        ports.udp_port6 = m_relay->listenPort(/*isIPv6=*/true, /*isUdp=*/true);
     }
 
     return ports;
@@ -155,10 +193,12 @@ void ProxyManager::setupRelay()
 
 bool ProxyManager::listenAndStartRelay(QString &errorMessage)
 {
-    // A listener's error leaves its IP version's proxied connections blocked till
+    // A listener's error leaves its IP version's and protocol's proxied connections blocked till
     // the relay's restart
-    const int listenCount = int(listenRelay(/*isIPv6=*/false, errorMessage))
-            + int(listenRelay(/*isIPv6=*/true, errorMessage));
+    const int listenCount = int(listenRelay(/*isIPv6=*/false, /*isUdp=*/false, errorMessage))
+            + int(listenRelay(/*isIPv6=*/true, /*isUdp=*/false, errorMessage))
+            + int(listenRelay(/*isIPv6=*/false, /*isUdp=*/true, errorMessage))
+            + int(listenRelay(/*isIPv6=*/true, /*isUdp=*/true, errorMessage));
 
     if (listenCount == 0)
         return false; // restarted as by the start's error
@@ -171,13 +211,14 @@ bool ProxyManager::listenAndStartRelay(QString &errorMessage)
     return true;
 }
 
-bool ProxyManager::listenRelay(bool isIPv6, QString &errorMessage)
+bool ProxyManager::listenRelay(bool isIPv6, bool isUdp, QString &errorMessage)
 {
-    if (m_relay->listen(isIPv6, /*isUdp=*/false))
+    if (m_relay->listen(isIPv6, isUdp))
         return true;
 
     appendError(errorMessage,
-            QString("%1 relay error: %2").arg(isIPv6 ? "IPv6" : "IPv4", m_relay->errorString()));
+            QString("%1 %2 relay error: %3")
+                    .arg(isIPv6 ? "IPv6" : "IPv4", isUdp ? "UDP" : "TCP", m_relay->errorString()));
 
     return false;
 }

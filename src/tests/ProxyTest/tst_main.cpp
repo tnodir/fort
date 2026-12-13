@@ -1,5 +1,6 @@
 #include "tst_proxyhandshake.h"
 #include "tst_proxyrelay.h"
+#include "tst_proxyrelaystatus.h"
 
 #include <QCoreApplication>
 

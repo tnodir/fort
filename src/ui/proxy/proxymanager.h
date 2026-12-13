@@ -26,6 +26,14 @@ inline bool operator==(const FORT_CONF_RELAY_PORTS &l, const FORT_CONF_RELAY_POR
 
 struct ProxyRelayStatus
 {
+    enum State : qint8 {
+        StateStopped = 0,
+        StateRunning,
+        StateRunningWithErrors, // some listeners failed
+        StateError,
+        StateCount
+    };
+
     bool operator==(const ProxyRelayStatus &o) const = default;
 
     bool isHostUnresolved(quint8 proxyId) const
@@ -33,9 +41,14 @@ struct ProxyRelayStatus
         return proxyId != 0 && (unresolvedMask & (quint32(1) << (proxyId - 1))) != 0;
     }
 
+    State state() const;
+
     // Of the relayPorts
     int listenersCount() const;
     bool isListeningAll() const;
+
+    // Of the relayPorts' zero ones, e.g. "TCP IPv6; UDP IPv4, IPv6"
+    QString offListenersText() const;
 
     quint32 unresolvedMask = 0; // the Proxies without addresses after their hosts' failed lookups
 
@@ -92,7 +105,7 @@ private:
     void setupRelay();
 
     bool listenAndStartRelay(QString &errorMessage);
-    bool listenRelay(bool isIPv6, QString &errorMessage);
+    bool listenRelay(bool isIPv6, bool isUdp, QString &errorMessage);
     void updateStatus(const QString &errorMessage = {});
     void updateUnresolvedStatus();
     quint32 unresolvedProxiesMask() const;

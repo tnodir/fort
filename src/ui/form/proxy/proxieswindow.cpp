@@ -151,35 +151,20 @@ void ProxiesWindow::updateRelayStatus()
     m_labelRelayStatus->setText(relayStatusText(status));
     m_labelRelayStatus->setToolTip(status.errorMessage);
 
+    m_iconRelayError->setToolTip(status.errorMessage);
     m_iconRelayError->setVisible(!status.errorMessage.isEmpty());
 }
 
 QString ProxiesWindow::relayStatusText(const ProxyRelayStatus &status)
 {
-    if (status.listenersCount() == 0) {
-        return status.errorMessage.isEmpty() ? tr("Relay is stopped") : tr("Relay error");
-    }
-
-    if (status.isListeningAll() && status.errorMessage.isEmpty()) {
+    switch (status.state()) {
+    case ProxyRelayStatus::StateStopped:
+        return tr("Relay is stopped");
+    case ProxyRelayStatus::StateRunning:
         return tr("Relay is running");
+    case ProxyRelayStatus::StateRunningWithErrors:
+        return tr("Relay is running with errors. Not listening: %1").arg(status.offListenersText());
+    default:
+        return tr("Relay error");
     }
-
-    const FORT_CONF_RELAY_PORTS &ports = status.relayPorts;
-
-    return tr("Relay is running with errors: TCP %1")
-            .arg(relayListenersText(ports.tcp_port4 != 0, ports.tcp_port6 != 0));
-}
-
-QString ProxiesWindow::relayListenersText(bool listening4, bool listening6)
-{
-    if (listening4 && listening6)
-        return "IPv4, IPv6";
-
-    if (listening4)
-        return "IPv4";
-
-    if (listening6)
-        return "IPv6";
-
-    return tr("Off");
 }
