@@ -72,8 +72,12 @@ inline static BOOL fort_conf_conn_proxy_kept(
         return proxy_id != 0;
     }
 
-    return proxy_id == 0
-            || fort_conf_conn_proxy_skipped_net(filter, conn, fort_conf_proxy_id_mask(proxy_id));
+    if (proxy_id == 0
+            || fort_conf_conn_proxy_skipped_net(filter, conn, fort_conf_proxy_id_mask(proxy_id)))
+        return TRUE;
+
+    /* QUIC isn't proxied: the System's one to the DNS Forwarder's HTTP/3 servers is kept */
+    return fort_conf_conn_dns_http3_allowed(filter, conn);
 }
 
 FORT_API BOOL fort_conf_conn_proxy_blocked(

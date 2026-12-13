@@ -36,6 +36,19 @@ FORT_CONF_META_CONN connFilterConn(const char *ip, bool inbound = false)
     };
 }
 
+FORT_CONF_META_CONN connFilterSystemConn(
+        const char *ip, UCHAR ipProto = IpProto_UDP, UINT16 port = 443)
+{
+    FORT_CONF_META_CONN conn = connFilterConn(ip);
+    bool isIPv6 = false;
+    NetFormatUtil::textToIp(ip, conn.remote_ip, isIPv6);
+    conn.isIPv6 = isIPv6;
+    conn.process_id = FORT_SYSTEM_PROCESS_ID;
+    conn.ip_proto = ipProto;
+    conn.remote_port = port;
+    return conn;
+}
+
 }
 
 class ConnFilterTest : public Test
@@ -484,51 +497,40 @@ TEST_F(ConnFilterTest, fortService)
 
 TEST_F(ConnFilterTest, fortServiceHttp3)
 {
-    const auto systemConn = [](const char *ip, UCHAR ipProto = IpProto_UDP, UINT16 port = 443) {
-        FORT_CONF_META_CONN conn = connFilterConn(ip);
-        bool isIPv6 = false;
-        NetFormatUtil::textToIp(ip, conn.remote_ip, isIPv6);
-        conn.isIPv6 = isIPv6;
-        conn.process_id = FORT_SYSTEM_PROCESS_ID;
-        conn.ip_proto = ipProto;
-        conn.remote_port = port;
-        return conn;
-    };
-
     writeConf({ .dnsHttp3Ips = { "2606:4700:4700::1111", "8.8.8.8" } });
 
     confFlags()->dns_forwarder_enabled = true;
     setFilterMode(FirewallConf::ModeBlockAll);
 
     // Allowed: the System's QUIC to the DNS Forwarder's HTTP/3 servers
-    FORT_CONF_META_CONN conn = systemConn("8.8.8.8");
+    FORT_CONF_META_CONN conn = connFilterSystemConn("8.8.8.8");
     ASSERT_TRUE(connAllowed("System", conn));
     ASSERT_EQ(conn.reason, FORT_CONN_REASON_DNS_FORWARDER);
 
-    conn = systemConn("2606:4700:4700::1111");
+    conn = connFilterSystemConn("2606:4700:4700::1111");
     ASSERT_TRUE(connAllowed("System", conn));
     ASSERT_EQ(conn.reason, FORT_CONN_REASON_DNS_FORWARDER);
 
     // Filtered: not the servers' QUIC
-    conn = systemConn("8.8.4.4");
+    conn = connFilterSystemConn("8.8.4.4");
     ASSERT_FALSE(connAllowed("System", conn));
     ASSERT_EQ(conn.reason, FORT_CONN_REASON_FILTER_MODE);
 
-    conn = systemConn("8.8.8.8", IpProto_TCP);
+    conn = connFilterSystemConn("8.8.8.8", IpProto_TCP);
     ASSERT_FALSE(connAllowed("System", conn));
     ASSERT_EQ(conn.reason, FORT_CONN_REASON_FILTER_MODE);
 
-    conn = systemConn("8.8.8.8", IpProto_UDP, 853);
+    conn = connFilterSystemConn("8.8.8.8", IpProto_UDP, 853);
     ASSERT_FALSE(connAllowed("System", conn));
     ASSERT_EQ(conn.reason, FORT_CONN_REASON_FILTER_MODE);
 
-    conn = systemConn("8.8.8.8");
+    conn = connFilterSystemConn("8.8.8.8");
     conn.inbound = true;
     ASSERT_FALSE(connAllowed("System", conn));
     ASSERT_EQ(conn.reason, FORT_CONN_REASON_FILTER_MODE);
 
     // Filtered: not the System
-    conn = systemConn("8.8.8.8");
+    conn = connFilterSystemConn("8.8.8.8");
     conn.process_id = 1000;
     ASSERT_FALSE(connAllowed("C:\\App\\unknown.exe", conn));
     ASSERT_EQ(conn.reason, FORT_CONN_REASON_FILTER_MODE);
@@ -536,7 +538,7 @@ TEST_F(ConnFilterTest, fortServiceHttp3)
     // Allowed: without the DNS Forwarder, the servers' tests
     confFlags()->dns_forwarder_enabled = false;
 
-    conn = systemConn("8.8.8.8");
+    conn = connFilterSystemConn("8.8.8.8");
     ASSERT_TRUE(connAllowed("System", conn));
     ASSERT_EQ(conn.reason, FORT_CONN_REASON_DNS_FORWARDER);
 }
