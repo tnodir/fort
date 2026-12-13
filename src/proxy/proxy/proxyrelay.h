@@ -29,7 +29,8 @@ public:
 
     QString errorString() const;
 
-    // Before each start(): listens on the loopback address, port 0 for any free one
+    // Listens on the loopback address, port 0 for any free one: before each start() or of the
+    // running relay
     bool listen(bool isIPv6, bool isUdp, quint16 port = 0);
     quint16 listenPort(bool isIPv6, bool isUdp) const;
 

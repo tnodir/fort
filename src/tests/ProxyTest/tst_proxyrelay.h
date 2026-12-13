@@ -167,6 +167,21 @@ protected:
         checkReset();
     }
 
+    // The TCP listener added to the relay running with the UDP one
+    void checkListenRunning()
+    {
+        FakeProxy fakeProxy({});
+        ASSERT_TRUE(fakeProxy.start());
+
+        startUdpRelay(proxyServer(fakeProxy));
+
+        ASSERT_TRUE(m_relay.listen(/*isIPv6=*/false, /*isUdp=*/false));
+        ASSERT_FALSE(m_relay.listen(/*isIPv6=*/false, /*isUdp=*/false));
+
+        connectClient();
+        checkEcho();
+    }
+
 protected:
     SOCKET m_client = INVALID_SOCKET;
     SOCKET m_udpClient = INVALID_SOCKET;
@@ -435,6 +450,20 @@ TEST_F(ProxyRelayTest, udpFragmentDropped)
 
     // Through the same association
     ASSERT_EQ(fakeProxy.udpDatagramsCount(), 2);
+}
+
+TEST_F(ProxyRelayTest, listenRunning)
+{
+    checkListenRunning();
+}
+
+TEST_F(ProxyRelayTest, listenRunningRetry)
+{
+    // No accept of the added listener is posted on its start: the connection waits for the
+    // retried ones
+    m_relay.setFailedAcceptSockets({ 1, 2, 3, 4 });
+
+    checkListenRunning();
 }
 
 TEST(ProxyRelayUtilTest, linkLocalScopeId)

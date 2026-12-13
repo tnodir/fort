@@ -96,7 +96,7 @@ signals:
     void statusChanged();
 
     // By the loop's error (zero ports: the driver's conf blocks its connections) or the restart
-    // of the failed relay: for the driver's conf
+    // of the failed relay or listeners: for the driver's conf
     void relayPortsChanged();
 
 protected:
@@ -138,11 +138,12 @@ private:
 
     QTimer m_hostsLookupTimer; // of the m_proxyHosts' next lookup
 
-    int m_relayRestartSecs = 0; // of the failed relay, doubled by its repeated failures
+    int m_relayRestartSecs = 0; // of the failed relay or listeners, doubled by repeated failures
 
-    QDeadlineTimer m_relayRestartReset; // of the running relay: its failure after restarts it soon
+    // Of the relay listening on all: its failure after restarts it soon
+    QDeadlineTimer m_relayRestartReset;
 
-    QTimer m_relayRestartTimer; // of the failed relay
+    QTimer m_relayRestartTimer; // of the failed relay or listeners
 
     ProxyRelayStatus m_status;
 

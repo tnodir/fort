@@ -35,7 +35,8 @@ public:
 
     bool isRunning() const { return m_thread != nullptr; }
 
-    // The running loop has stopped on its completion port's error
+    // The running loop has stopped on its completion port's error or the listeners' failed post
+    // retries: till stop()
     bool isFailed() const { return m_failed; }
 
     int handshakeTimeout() const { return m_handshakeTimeout; }
@@ -55,6 +56,7 @@ public:
     // Receives into the relay buffer: recv()'s result
     int recvRelay(SOCKET socket, int maxSize = INT_MAX);
 
+    // Also of the running loop, which adds the listener in its thread
     bool listen(bool isIPv6, bool isUdp, quint16 port);
     quint16 listenPort(bool isIPv6, bool isUdp) const;
 
@@ -91,6 +93,7 @@ private:
 
     ProxyRelayListener *createListener(bool isUdp);
     void addListener(int index, ProxyRelayListener *listener);
+    bool postListener(int index, ProxyRelayListener *listener);
 
     bool startListeners();
 
@@ -100,19 +103,23 @@ private:
     DWORD waitTimeout() const;
     void processCompletion(OVERLAPPED *overlapped, DWORD bytes, int error);
     void processProxiesChanged();
+    void processListenerAdded(int index);
     void expireTimers();
-    void retryPosts();
+    bool retryPosts();
 
     void stopThread();
 
     void shutdownIos();
 
     void abandonIos();
+    void deleteAddedListeners();
 
     void setErrorString(const QString &text);
 
 private:
     std::atomic<bool> m_failed = false;
+
+    quint8 m_postRetryCount = 0; // of the consecutive failed retries
 
     int m_handshakeTimeout;
     int m_udpAssocsMaxCount;
@@ -130,6 +137,8 @@ private:
     ProxyRelay *m_relay = nullptr;
 
     ProxyRelayListener *m_listeners[4] = {}; // TCP IPv4, IPv6, UDP IPv4, IPv6
+
+    ProxyRelayListener *m_addedListeners[4] = {}; // posted to the running loop by listen()
 
     std::unique_ptr<QThread> m_thread;
 

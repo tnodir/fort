@@ -44,8 +44,6 @@ ProxyServer toProxyServer(const Proxy &proxy)
 
 void appendError(QString &errorMessage, const QString &error)
 {
-    qCWarning(LC) << error;
-
     if (!errorMessage.isEmpty()) {
         errorMessage += '\n';
     }
@@ -165,9 +163,9 @@ void ProxyManager::tearDown()
 void ProxyManager::startRelay()
 {
     if (m_relayRestartTimer.isActive())
-        return; // the failed relay restarts after its delay
+        return; // the failed relay or listeners restart after its delay
 
-    if (m_relay->isRunning())
+    if (m_status.isListeningAll())
         return;
 
     QString errorMessage;
@@ -179,10 +177,10 @@ void ProxyManager::startRelay()
 
     updateStatus(errorMessage);
 
-    if (m_relay->isRunning()) {
+    if (m_status.isListeningAll()) {
         m_relayRestartReset = QDeadlineTimer(relayRestartMaxSecs * 1000);
     } else {
-        m_relayRestartReset = QDeadlineTimer(QDeadlineTimer::Forever); // not running
+        m_relayRestartReset = QDeadlineTimer(QDeadlineTimer::Forever); // not running or listening
         scheduleRelayRestart();
     }
 }
@@ -219,7 +217,7 @@ void ProxyManager::setupRelay()
 bool ProxyManager::listenAndStartRelay(QString &errorMessage)
 {
     // A listener's error leaves its IP version's and protocol's proxied connections blocked till
-    // the relay's restart
+    // its restart
     const int listenCount = int(listenRelay(/*isIPv6=*/false, /*isUdp=*/false, errorMessage))
             + int(listenRelay(/*isIPv6=*/true, /*isUdp=*/false, errorMessage))
             + int(listenRelay(/*isIPv6=*/false, /*isUdp=*/true, errorMessage))
@@ -238,6 +236,9 @@ bool ProxyManager::listenAndStartRelay(QString &errorMessage)
 
 bool ProxyManager::listenRelay(bool isIPv6, bool isUdp, QString &errorMessage)
 {
+    if (m_relay->listenPort(isIPv6, isUdp) != 0)
+        return true; // of the running relay
+
     if (m_relay->listen(isIPv6, isUdp))
         return true;
 
@@ -293,6 +294,11 @@ void ProxyManager::restartRelay()
 
 void ProxyManager::updateStatus(const QString &errorMessage)
 {
+    // The restarts repeat the same errors
+    if (!errorMessage.isEmpty() && errorMessage != m_status.errorMessage) {
+        qCWarning(LC).noquote() << errorMessage;
+    }
+
     setStatus({
             .unresolvedMask = unresolvedProxiesMask(),
             .relayPorts = relayListenPorts(),
