@@ -42,10 +42,12 @@ typedef struct fort_conf_ref
 #define FORT_DEVICE_PS_ENUMERATED       0x0400
 #define FORT_DEVICE_PROVIDER            0x0800
 #define FORT_DEVICE_FLOW_FILTERS        0x1000
+#define FORT_DEVICE_REDIRECT_FILTERS    0x2000
 
-/* The registered provider's state: its objects, their boot conf and the flow filters */
+/* The registered provider's state: its objects, their boot conf and the conf's filters */
 #define FORT_DEVICE_PROV_MASK                                                                      \
-    (FORT_DEVICE_BOOT_CONF_MASK | FORT_DEVICE_PROVIDER | FORT_DEVICE_FLOW_FILTERS)
+    (FORT_DEVICE_BOOT_CONF_MASK | FORT_DEVICE_PROVIDER | FORT_DEVICE_FLOW_FILTERS                  \
+            | FORT_DEVICE_REDIRECT_FILTERS)
 
 typedef struct fort_device_conf
 {

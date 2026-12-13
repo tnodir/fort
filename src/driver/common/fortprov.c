@@ -10,7 +10,7 @@
 #    define TRACE(event_code, status, error_value, sequence)
 #endif
 
-/* A group's objects: e.g. Connect V4, V6 and Accept V4, V6 */
+/* A group's objects: e.g. Connect V4, V6 and Accept V4, V6; a shorter group ends by a null key */
 #define FORT_PROV_GROUP_SIZE 4
 
 static struct
@@ -107,7 +107,11 @@ static DWORD fort_prov_add_filter(
 static DWORD fort_prov_add_group(HANDLE engine, PCFORT_PROV_GROUP_ARGS ga)
 {
     for (int i = 0; i < FORT_PROV_GROUP_SIZE; ++i) {
-        const DWORD status = ga->add_func(engine, ga, &ga->objects[i]);
+        PCFORT_PROV_OBJECT_ARGS oa = &ga->objects[i];
+        if (oa->key == NULL)
+            break;
+
+        const DWORD status = ga->add_func(engine, ga, oa);
         if (status)
             return status;
     }
@@ -171,6 +175,21 @@ static const FORT_PROV_GROUP_ARGS g_provDiscardCallouts = {
                 L"FortCalloutInIpPacketDiscard6",
                 L"Fort Firewall Callout Inbound IpPacket Discard V6" },
     },
+};
+
+/* The redirect layers exist since Windows 8: the group is empty for Windows 7 */
+static const FORT_PROV_GROUP_ARGS g_provRedirectCallouts = {
+    .add_func = &fort_prov_add_callout,
+#if !defined(FORT_WIN7_COMPAT)
+    .objects = {
+        /* rcallout4 */
+        { &FORT_GUID_CALLOUT_CONNECT_REDIRECT_V4, &FWPM_LAYER_ALE_CONNECT_REDIRECT_V4,
+                L"FortCalloutConnectRedirect4", L"Fort Firewall Callout Connect Redirect V4" },
+        /* rcallout6 */
+        { &FORT_GUID_CALLOUT_CONNECT_REDIRECT_V6, &FWPM_LAYER_ALE_CONNECT_REDIRECT_V6,
+                L"FortCalloutConnectRedirect6", L"Fort Firewall Callout Connect Redirect V6" },
+    },
+#endif
 };
 
 static const FORT_PROV_GROUP_ARGS g_provBootFilters = {
@@ -289,6 +308,27 @@ static const FORT_PROV_GROUP_ARGS g_provDiscardFilters = {
                 L"Fort Firewall Filter Inbound IpPacket Discard V6",
                 &FORT_GUID_CALLOUT_IN_IPPACKET_DISCARD_V6 },
     },
+};
+
+static const FORT_PROV_GROUP_ARGS g_provRedirectFilters = {
+    .flags = FWPM_FILTER_FLAG_PERMIT_IF_CALLOUT_UNREGISTERED,
+    .actionType = FWP_ACTION_CALLOUT_UNKNOWN,
+    .add_func = &fort_prov_add_filter,
+    .subLayerKey = &FORT_GUID_SUBLAYER,
+    /* high weight */
+    .weight = { .type = FWP_UINT8, .uint8 = 9 },
+#if !defined(FORT_WIN7_COMPAT)
+    .objects = {
+        /* rfilter4 */
+        { &FORT_GUID_FILTER_CONNECT_REDIRECT_V4, &FWPM_LAYER_ALE_CONNECT_REDIRECT_V4,
+                L"FortFilterConnectRedirect4", L"Fort Firewall Filter Connect Redirect V4",
+                &FORT_GUID_CALLOUT_CONNECT_REDIRECT_V4 },
+        /* rfilter6 */
+        { &FORT_GUID_FILTER_CONNECT_REDIRECT_V6, &FWPM_LAYER_ALE_CONNECT_REDIRECT_V6,
+                L"FortFilterConnectRedirect6", L"Fort Firewall Filter Connect Redirect V6",
+                &FORT_GUID_CALLOUT_CONNECT_REDIRECT_V6 },
+    },
+#endif
 };
 
 static const FORT_PROV_GROUP_ARGS g_provReauthFilters = {
@@ -429,6 +469,9 @@ static void fort_prov_unregister_callouts(HANDLE engine)
     FwpmCalloutDeleteByKey0(engine, (GUID *) &FORT_GUID_CALLOUT_IN_IPPACKET_DISCARD_V4);
     FwpmCalloutDeleteByKey0(engine, (GUID *) &FORT_GUID_CALLOUT_IN_IPPACKET_DISCARD_V6);
 
+    FwpmCalloutDeleteByKey0(engine, (GUID *) &FORT_GUID_CALLOUT_CONNECT_REDIRECT_V4);
+    FwpmCalloutDeleteByKey0(engine, (GUID *) &FORT_GUID_CALLOUT_CONNECT_REDIRECT_V6);
+
     // TODO: COMPAT: Remove after v4.1.0 (via v4.0.0)
     FwpmCalloutDeleteByKey0(engine, (GUID *) &FORT_GUID_CALLOUT_STREAM_V4);
     FwpmCalloutDeleteByKey0(engine, (GUID *) &FORT_GUID_CALLOUT_STREAM_V6);
@@ -465,9 +508,16 @@ FORT_API void fort_prov_flow_unregister(HANDLE engine)
     FwpmFilterDeleteByKey0(engine, (GUID *) &FORT_GUID_FILTER_DATAGRAM_V6);
 }
 
+FORT_API void fort_prov_redirect_unregister(HANDLE engine)
+{
+    FwpmFilterDeleteByKey0(engine, (GUID *) &FORT_GUID_FILTER_CONNECT_REDIRECT_V4);
+    FwpmFilterDeleteByKey0(engine, (GUID *) &FORT_GUID_FILTER_CONNECT_REDIRECT_V6);
+}
+
 FORT_API void fort_prov_unregister(HANDLE engine)
 {
     fort_prov_flow_unregister(engine);
+    fort_prov_redirect_unregister(engine);
     fort_prov_unregister_provider(engine);
 }
 
@@ -569,6 +619,9 @@ FORT_API DWORD fort_prov_register(HANDLE engine, const FORT_PROV_BOOT_CONF boot_
     if ((status = fort_prov_add_group(engine, &g_provDiscardCallouts)))
         return status;
 
+    if ((status = fort_prov_add_group(engine, &g_provRedirectCallouts)))
+        return status;
+
     if ((status = fort_prov_register_filters(engine, boot_conf)))
         return status;
 
@@ -629,6 +682,11 @@ FORT_API BOOL fort_prov_get_boot_conf(HANDLE engine, PFORT_PROV_BOOT_CONF boot_c
 FORT_API DWORD fort_prov_flow_register(HANDLE engine)
 {
     return fort_prov_add_group(engine, &g_provPacketFilters);
+}
+
+FORT_API DWORD fort_prov_redirect_register(HANDLE engine)
+{
+    return fort_prov_add_group(engine, &g_provRedirectFilters);
 }
 
 FORT_API void fort_prov_reauth(HANDLE engine)

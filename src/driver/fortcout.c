@@ -174,23 +174,30 @@ inline static NTSTATUS fort_callout_force_reauth_prov_recreate(
     return fort_prov_reregister(engine, boot_conf);
 }
 
-inline static NTSTATUS fort_callout_force_reauth_prov_flow_filters(
-        HANDLE engine, const FORT_CONF_FLAGS conf_flags, UINT16 changed_flags)
+inline static NTSTATUS fort_callout_force_reauth_prov_conf_filters(
+        HANDLE engine, UINT16 prov_flags, UINT16 changed_flags)
 {
-    /* The provider's re-registration deletes the flow filters too */
+    /* The provider's re-registration deletes the conf's filters too */
     if (changed_flags == 0)
         return STATUS_SUCCESS;
 
     fort_prov_flow_unregister(engine);
+    fort_prov_redirect_unregister(engine);
 
-    if (!conf_flags.log_stat)
-        return STATUS_SUCCESS;
+    NTSTATUS status;
 
-    return fort_prov_flow_register(engine);
+    if ((prov_flags & FORT_DEVICE_FLOW_FILTERS) && (status = fort_prov_flow_register(engine)))
+        return status;
+
+    if ((prov_flags & FORT_DEVICE_REDIRECT_FILTERS)
+            && (status = fort_prov_redirect_register(engine)))
+        return status;
+
+    return STATUS_SUCCESS;
 }
 
 inline static NTSTATUS fort_callout_force_reauth_prov_filters(
-        HANDLE engine, const FORT_CONF_FLAGS conf_flags, UINT16 changed_flags)
+        HANDLE engine, const FORT_CONF_FLAGS conf_flags, UINT16 prov_flags, UINT16 changed_flags)
 {
     NTSTATUS status;
 
@@ -199,8 +206,8 @@ inline static NTSTATUS fort_callout_force_reauth_prov_filters(
     if (status != 0)
         return status;
 
-    /* Check flow filter */
-    status = fort_callout_force_reauth_prov_flow_filters(engine, conf_flags, changed_flags);
+    /* Check the conf's filters */
+    status = fort_callout_force_reauth_prov_conf_filters(engine, prov_flags, changed_flags);
     if (status != 0)
         return status;
 
@@ -226,7 +233,7 @@ inline static NTSTATUS fort_callout_force_reauth_prov(const FORT_CONF_FLAGS conf
     if (!NT_SUCCESS(status))
         return status;
 
-    status = fort_callout_force_reauth_prov_filters(engine, conf_flags, changed_flags);
+    status = fort_callout_force_reauth_prov_filters(engine, conf_flags, prov_flags, changed_flags);
 
     status = fort_prov_trans_close(engine, status);
 

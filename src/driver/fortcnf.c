@@ -46,7 +46,8 @@ FORT_API UINT16 fort_device_prov_flags_by_conf(const FORT_CONF_FLAGS conf_flags)
     return FORT_DEVICE_PROVIDER | (conf_flags.boot_filter ? FORT_DEVICE_BOOT_FILTER : 0)
             | (conf_flags.stealth_mode ? FORT_DEVICE_STEALTH_MODE : 0)
             | (conf_flags.filter_locals ? FORT_DEVICE_FILTER_LOCALS : 0)
-            | (conf_flags.log_stat ? FORT_DEVICE_FLOW_FILTERS : 0);
+            | (conf_flags.log_stat ? FORT_DEVICE_FLOW_FILTERS : 0)
+            | (conf_flags.proxy_enabled ? FORT_DEVICE_REDIRECT_FILTERS : 0);
 }
 
 FORT_API void fort_device_prov_flags_set(PFORT_DEVICE_CONF device_conf, UINT16 prov_flags)
