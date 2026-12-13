@@ -37,6 +37,7 @@ SOURCES += \
     conf/group.cpp \
     conf/inioptions.cpp \
     conf/presetrulesmanager.cpp \
+    conf/proxy.cpp \
     conf/rule.cpp \
     conf/speedlimit.cpp \
     conf/timeperiod.cpp \
@@ -463,6 +464,7 @@ HEADERS += \
     conf/group.h \
     conf/inioptions.h \
     conf/presetrulesmanager.h \
+    conf/proxy.h \
     conf/rule.h \
     conf/speedlimit.h \
     conf/timeperiod.h \
