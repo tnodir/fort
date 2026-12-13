@@ -85,22 +85,23 @@ bool ConfProxyManagerRpc::updateProxyName(quint8 proxyId, const QString &name)
 
 QVariantList ConfProxyManagerRpc::proxyToVarList(const Proxy &proxy)
 {
-    return { bool(proxy.proxyLocals), proxy.type, proxy.proxyId, proxy.port, proxy.name,
-        proxy.notes, proxy.host, proxy.userName, proxy.password };
+    return { bool(proxy.proxyLocals), bool(proxy.proxyUdp), proxy.type, proxy.proxyId, proxy.port,
+        proxy.name, proxy.notes, proxy.host, proxy.userName, proxy.password };
 }
 
 Proxy ConfProxyManagerRpc::varListToProxy(const QVariantList &v)
 {
     Proxy proxy;
     proxy.proxyLocals = v.value(0).toBool();
-    proxy.type = ProxyType(v.value(1).toInt());
-    proxy.proxyId = v.value(2).toUInt();
-    proxy.port = v.value(3).toUInt();
-    proxy.name = v.value(4).toString();
-    proxy.notes = v.value(5).toString();
-    proxy.host = v.value(6).toString();
-    proxy.userName = v.value(7).toString();
-    proxy.password = v.value(8).toString();
+    proxy.proxyUdp = v.value(1).toBool();
+    proxy.type = ProxyType(v.value(2).toInt());
+    proxy.proxyId = v.value(3).toUInt();
+    proxy.port = v.value(4).toUInt();
+    proxy.name = v.value(5).toString();
+    proxy.notes = v.value(6).toString();
+    proxy.host = v.value(7).toString();
+    proxy.userName = v.value(8).toString();
+    proxy.password = v.value(9).toString();
     return proxy;
 }
 

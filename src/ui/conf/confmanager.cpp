@@ -645,7 +645,8 @@ ConfDriverState ConfManager::driverConfState() const
     return {
         .isService = settings()->isService(),
         .proxies = { .relay_ports = proxyRelayPorts(),
-                .locals_mask = confProxyManager()->proxyLocalsMask() },
+                .locals_mask = confProxyManager()->proxyLocalsMask(),
+                .udp_mask = confProxyManager()->proxyUdpMask() },
         .activePeriodsMask = confTimePeriodManager()->activePeriodsMask(),
         .dnsHttp3Ips = dnsManager ? dnsManager->http3ServerIps() : QStringList(),
     };

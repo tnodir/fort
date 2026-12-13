@@ -38,6 +38,7 @@ public:
     bool walkProxies(const std::function<walkProxiesCallback> &func) const;
 
     quint32 proxyLocalsMask();
+    quint32 proxyUdpMask(); // of the SOCKS5 Proxies only
 
     // From a SELECT's first columns: the Proxy's fields but the password
     static void fillProxy(Proxy &proxy, const SqliteStmt &stmt);
@@ -68,6 +69,7 @@ private:
     bool m_proxyMasksValid = false;
 
     quint32 m_proxyLocalsMask = 0;
+    quint32 m_proxyUdpMask = 0;
 
     ConfNamesCache m_proxyNamesCache;
 };

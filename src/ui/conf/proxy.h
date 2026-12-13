@@ -33,6 +33,7 @@ private:
 
 public:
     bool proxyLocals : 1 = false; // proxy the local addresses too
+    bool proxyUdp : 1 = true; // proxy UDP too (SOCKS5 only)
 
     ProxyType type = ProxyTypeSocks5;
 

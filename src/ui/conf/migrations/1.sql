@@ -77,6 +77,7 @@ CREATE TABLE proxy(
   proxy_id INTEGER PRIMARY KEY,
   proxy_type INTEGER NOT NULL DEFAULT 0, -- 0: SOCKS5, 1: HTTP
   proxy_locals BOOLEAN NOT NULL DEFAULT 0,
+  proxy_udp BOOLEAN NOT NULL DEFAULT 1,
   name TEXT NOT NULL,
   notes TEXT,
   host TEXT NOT NULL,
