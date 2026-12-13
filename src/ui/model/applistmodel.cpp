@@ -384,6 +384,7 @@ QString AppListModel::sqlOrderColumn() const
         "t.groups_mask%1", // Groups
         "t.groups_mask%1", // Group
         "t.in_limit_id%1, t.out_limit_id%1", // Speed Limits
+        "t.proxy_id%1", // Proxy
         "t.end_action%1, t.end_time%1", // Scheduled
         "t.blocked%1, t.ask%1", // Action
         pathColumn + "%1", // File Path
@@ -399,6 +400,7 @@ QString AppListModel::sqlOrderColumn() const
         nameColumn, // Groups
         nameColumn, // Group
         nameColumn, // Speed Limits
+        nameColumn, // Proxy
         nameColumn, // Scheduled
         nameColumn, // Action
         nameColumn, // File Path
@@ -478,6 +480,7 @@ QString AppListModel::columnName(const AppListColumn column)
             tr("Groups"),
             tr("Group"),
             tr("Speed Limits"),
+            tr("Proxy"),
             tr("Scheduled"),
             tr("Action"),
             tr("File Path"),

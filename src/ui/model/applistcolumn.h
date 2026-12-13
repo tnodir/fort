@@ -9,6 +9,7 @@ enum class AppListColumn : qint8 {
     Groups,
     Group,
     SpeedLimits,
+    Proxy,
     Scheduled,
     Action,
     FilePath,

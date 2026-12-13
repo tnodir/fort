@@ -92,6 +92,17 @@ const ProxyRow &ProxyListModel::proxyRowAt(int row) const
     return m_proxyRow;
 }
 
+void ProxyListModel::addProxyItems(
+        const std::function<void(const QString &name, int proxyId)> &addItem) const
+{
+    const int proxiesCount = rowCount();
+    for (int row = 0; row < proxiesCount; ++row) {
+        const auto &proxyRow = proxyRowAt(row);
+
+        addItem(proxyRow.name, proxyRow.proxyId);
+    }
+}
+
 QString ProxyListModel::columnName(const ProxyListColumn column)
 {
     const QStringList columnNames = {
