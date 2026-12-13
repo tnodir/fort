@@ -615,6 +615,9 @@ static void fort_callout_redir_check_conf(PCFORT_REDIRECT_ARG ra, PFORT_CONF_MET
 {
     const FORT_CONF_CONN_FILTER filter = fort_callout_ale_conn_filter(conf_ref, conf_flags);
 
+    if (!fort_conf_conn_proxy_relayed(&filter, conn))
+        return; /* no proxy takes it: without the App's lookup */
+
     const UCHAR proxy_id = fort_callout_redir_app_proxy_id(ra, conn, conf_ref);
 
     const UINT16 relay_port = fort_conf_conn_proxy_relay_port(&filter, conn, proxy_id);

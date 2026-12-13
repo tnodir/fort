@@ -25,7 +25,8 @@ bool ConnFilterProxyTest::connProxySkipped(FORT_CONF_META_CONN &conn, quint8 pro
 {
     const FORT_CONF_CONN_FILTER filter = confConnFilter();
 
-    return fort_conf_conn_proxy_relay_port(&filter, &conn, proxyId) == 0;
+    return !fort_conf_conn_proxy_relayed(&filter, &conn)
+            || fort_conf_conn_proxy_relay_port(&filter, &conn, proxyId) == 0;
 }
 
 FORT_CONF_APP_FIND_RESULT ConnFilterProxyTest::proxyAppFind(const QString &appPath, quint8 proxyId)

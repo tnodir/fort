@@ -15,6 +15,9 @@ FORT_API BOOL fort_conf_conn_is_relay_accept(
     return relay_port != 0 && conn->local_port == relay_port;
 }
 
+/* The proxies_mask: of the App's proxy, or of all the proxies before the App's lookup */
+#define FORT_CONF_PROXIES_MASK_ALL 0xFFFFFFFF
+
 inline static BOOL fort_conf_conn_proxy_skipped_net(
         PCFORT_CONF_CONN_FILTER filter, PCFORT_CONF_META_CONN conn, UINT32 proxies_mask)
 {
@@ -145,17 +148,26 @@ FORT_API BOOL fort_conf_conn_proxy_redirectable(
     return !conn->is_fort_service;
 }
 
+FORT_API BOOL fort_conf_conn_proxy_relayed(
+        PCFORT_CONF_CONN_FILTER filter, PFORT_CONF_META_CONN conn)
+{
+    if (fort_conf_conn_proxy_port(filter, conn, FORT_CONF_PROXIES_MASK_ALL) == 0)
+        return FALSE;
+
+    /* LAN addresses */
+    fort_conf_conn_set_local_net(filter, conn);
+
+    return !fort_conf_conn_proxy_skipped_net(filter, conn, FORT_CONF_PROXIES_MASK_ALL);
+}
+
 FORT_API UINT16 fort_conf_conn_proxy_relay_port(
-        PCFORT_CONF_CONN_FILTER filter, PFORT_CONF_META_CONN conn, UCHAR proxy_id)
+        PCFORT_CONF_CONN_FILTER filter, PCFORT_CONF_META_CONN conn, UCHAR proxy_id)
 {
     const UINT32 proxies_mask = fort_conf_proxy_id_mask(proxy_id);
 
     const UINT16 relay_port = fort_conf_conn_proxy_port(filter, conn, proxies_mask);
     if (relay_port == 0)
         return 0;
-
-    /* LAN addresses */
-    fort_conf_conn_set_local_net(filter, conn);
 
     return fort_conf_conn_proxy_skipped_net(filter, conn, proxies_mask) ? 0 : relay_port;
 }
