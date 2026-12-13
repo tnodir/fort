@@ -44,6 +44,8 @@ private:
     QLayout *setupOptionsLayout();
     QLayout *setupButtons();
 
+    void updateProxyUdpEnabled();
+
     bool checkFields(const Proxy &proxy);
 
     bool save();
@@ -69,6 +71,7 @@ private:
     QLabel *m_labelPassword = nullptr;
     QLineEdit *m_editPassword = nullptr;
     QCheckBox *m_cbProxyLocals = nullptr;
+    QCheckBox *m_cbProxyUdp = nullptr;
     QPushButton *m_btOk = nullptr;
     QPushButton *m_btCancel = nullptr;
 
