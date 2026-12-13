@@ -20,6 +20,9 @@ inline constexpr int proxyHostRetryMinSecs = 5;
 inline constexpr int proxyHostRetryMaxSecs = 5 * 60;
 inline constexpr int proxyHostRefreshSecs = 10 * 60;
 
+inline constexpr int relayRestartMinSecs = 1;
+inline constexpr int relayRestartMaxSecs = 30;
+
 ProxyServer toProxyServer(const Proxy &proxy)
 {
     ProxyServer server;
@@ -120,6 +123,10 @@ ProxyManager::ProxyManager(QObject *parent) : QObject(parent)
     m_hostsLookupTimer.setSingleShot(true);
 
     connect(&m_hostsLookupTimer, &QTimer::timeout, this, &ProxyManager::lookupProxyHosts);
+
+    m_relayRestartTimer.setSingleShot(true);
+
+    connect(&m_relayRestartTimer, &QTimer::timeout, this, &ProxyManager::restartRelay);
 }
 
 FORT_CONF_RELAY_PORTS ProxyManager::relayListenPorts() const
@@ -156,21 +163,34 @@ void ProxyManager::tearDown()
 
 void ProxyManager::startRelay()
 {
+    if (m_relayRestartTimer.isActive())
+        return; // the failed relay restarts after its delay
+
     if (m_relay->isRunning())
         return;
 
     QString errorMessage;
 
     if (!listenAndStartRelay(errorMessage)) {
-        // Closes the listeners to retry on the next driver's conf
+        // The driver's conf being written gets no ports, as by a failure of the running relay
         m_relay->stop();
     }
 
     updateStatus(errorMessage);
+
+    if (m_relay->isRunning()) {
+        m_relayRestartReset = QDeadlineTimer(relayRestartMaxSecs * 1000);
+    } else {
+        m_relayRestartReset = QDeadlineTimer(QDeadlineTimer::Forever); // not running
+        scheduleRelayRestart();
+    }
 }
 
 void ProxyManager::stopRelay()
 {
+    m_relayRestartTimer.stop();
+    m_relayRestartSecs = 0;
+
     m_relay->stop();
 
     updateStatus();
@@ -189,6 +209,10 @@ void ProxyManager::setStatus(const ProxyRelayStatus &status)
 void ProxyManager::setupRelay()
 {
     m_relay = std::make_unique<ProxyRelay>();
+
+    m_relay->setFailedHandler([this] {
+        QMetaObject::invokeMethod(this, &ProxyManager::onRelayFailed, Qt::QueuedConnection);
+    });
 }
 
 bool ProxyManager::listenAndStartRelay(QString &errorMessage)
@@ -221,6 +245,49 @@ bool ProxyManager::listenRelay(bool isIPv6, bool isUdp, QString &errorMessage)
                     .arg(isIPv6 ? "IPv6" : "IPv4", isUdp ? "UDP" : "TCP", m_relay->errorString()));
 
     return false;
+}
+
+void ProxyManager::onRelayFailed()
+{
+    if (!m_relay->isFailed())
+        return; // stopped or restarted since
+
+    QString errorMessage;
+    appendError(errorMessage, "Relay error: " + m_relay->errorString());
+
+    // The driver's conf gets no ports and blocks its redirected connections till the restart, so
+    // no other socket gets them on its freed ports
+    m_relay->stop();
+
+    scheduleRelayRestart();
+
+    updateStatus(errorMessage);
+
+    emit relayPortsChanged();
+}
+
+void ProxyManager::scheduleRelayRestart()
+{
+    if (m_relayRestartReset.hasExpired()) {
+        m_relayRestartSecs = 0;
+    }
+
+    m_relayRestartSecs =
+            std::clamp(m_relayRestartSecs * 2, relayRestartMinSecs, relayRestartMaxSecs);
+
+    m_relayRestartTimer.start(m_relayRestartSecs * 1000);
+}
+
+void ProxyManager::restartRelay()
+{
+    const quint64 oldPorts = relayPorts().v;
+
+    startRelay();
+
+    // Else the driver's conf has them: no ports of the failed relay
+    if (relayPorts().v != oldPorts) {
+        emit relayPortsChanged();
+    }
 }
 
 void ProxyManager::updateStatus(const QString &errorMessage)

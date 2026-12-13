@@ -4,6 +4,7 @@
 
 #include <algorithm>
 
+#include "proxyrelay.h"
 #include "proxyrelayconn.h"
 #include "proxyrelaytcplistener.h"
 #include "proxyrelayudplistener.h"
@@ -20,6 +21,15 @@ inline constexpr int postRetryTimeout = 1000;
 inline constexpr int relayBufferSize = 64 * 1024;
 
 inline constexpr quint64 noDeadline = ~quint64(0);
+
+// Empty when stopped: of the stopKey's or of the port closed by stop()
+QString completionErrorString(int error)
+{
+    if (error == 0 || error == ERROR_ABANDONED_WAIT_0)
+        return {};
+
+    return QString("Completion error: %1").arg(error);
+}
 
 int listenerIndex(bool isIPv6, bool isUdp)
 {
@@ -115,6 +125,8 @@ void ProxyRelayLoop::stop()
     closeIocp();
 
     std::fill(std::begin(m_listenPorts), std::end(m_listenPorts), 0);
+
+    m_failed = false;
 
     m_postRetryDeadline = noDeadline;
 }
@@ -265,6 +277,22 @@ bool ProxyRelayLoop::startListeners()
 
 void ProxyRelayLoop::run()
 {
+    const QString errorString = processCompletions();
+
+    shutdownIos();
+
+    if (!errorString.isEmpty()) {
+        m_failedErrorString = errorString;
+        qCWarning(LC) << m_failedErrorString;
+
+        m_failed = true;
+        m_relay->loopFailed();
+    }
+}
+
+// Returns the failure's text, empty when stopped
+QString ProxyRelayLoop::processCompletions()
+{
     for (;;) {
         DWORD bytes = 0;
         ULONG_PTR key = 0;
@@ -276,18 +304,13 @@ void ProxyRelayLoop::run()
         if (overlapped) {
             processCompletion(overlapped, bytes, error);
         } else if (error != WAIT_TIMEOUT) {
-            if (key != stopKey) {
-                qCWarning(LC) << "Completion error:" << error;
-            }
-            break;
+            return completionErrorString(error); // empty of the stopKey's
         }
 
         // Steady completions may never let the wait time out
         expireTimers();
         retryPosts();
     }
-
-    shutdownIos();
 }
 
 quint64 ProxyRelayLoop::nextDeadline() const
@@ -366,6 +389,10 @@ void ProxyRelayLoop::shutdownIos()
         OVERLAPPED *overlapped = nullptr;
 
         const bool ok = GetQueuedCompletionStatus(m_iocp, &bytes, &key, &overlapped, INFINITE);
+
+        // Posted by stop() while shutting down the failed loop
+        if (ok && !overlapped)
+            continue;
 
         if (!overlapped) {
             qCWarning(LC) << "Completion error on shutdown:" << GetLastError();

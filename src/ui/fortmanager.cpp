@@ -251,6 +251,7 @@ void FortManager::initialize()
     setupConfGroupManager();
     setupConfSpeedLimitManager();
     setupConfProxyManager();
+    setupProxyManager();
     setupConfZoneManager();
     setupDnsManager();
     setupQuotaManager();
@@ -688,6 +689,16 @@ void FortManager::setupConfProxyManager()
 
     connect(confProxyManager, &ConfProxyManager::proxyMasksChanged, this,
             [&] { updateDriverConf(); });
+}
+
+void FortManager::setupProxyManager()
+{
+    auto proxyManager = Fort::proxyManager(); // none on Windows 7
+    if (!proxyManager)
+        return;
+
+    // The changed relay ports are written with the whole conf
+    connect(proxyManager, &ProxyManager::relayPortsChanged, this, [&] { updateDriverConf(); });
 }
 
 void FortManager::setupConfZoneManager()

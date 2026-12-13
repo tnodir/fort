@@ -4,6 +4,7 @@
 #include <QString>
 #include <QThread>
 
+#include <atomic>
 #include <map>
 #include <unordered_set>
 
@@ -29,9 +30,13 @@ public:
 
     ProxyRelay *relay() const { return m_relay; }
 
-    const QString &errorString() const { return m_errorString; }
+    // Of the failed loop, else of the last failed call
+    const QString &errorString() const { return m_failed ? m_failedErrorString : m_errorString; }
 
     bool isRunning() const { return m_thread != nullptr; }
+
+    // The running loop has stopped on its completion port's error
+    bool isFailed() const { return m_failed; }
 
     int handshakeTimeout() const { return m_handshakeTimeout; }
     void setHandshakeTimeout(int msec) { m_handshakeTimeout = msec; }
@@ -84,6 +89,7 @@ private:
     bool startListeners();
 
     void run();
+    QString processCompletions();
     quint64 nextDeadline() const;
     DWORD waitTimeout() const;
     void processCompletion(OVERLAPPED *overlapped, DWORD bytes, int error);
@@ -99,6 +105,8 @@ private:
     void setErrorString(const QString &text);
 
 private:
+    std::atomic<bool> m_failed = false;
+
     int m_handshakeTimeout;
 
     quint16 m_listenPorts[4] = {}; // of the m_listeners, read by the other threads
@@ -124,6 +132,8 @@ private:
     QByteArray m_relayBuffer;
 
     QString m_errorString; // of the calls' failures
+
+    QString m_failedErrorString; // of the loop's thread, read when m_failed is set
 };
 
 #endif // PROXYRELAYLOOP_H

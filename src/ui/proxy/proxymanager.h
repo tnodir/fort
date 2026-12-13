@@ -95,6 +95,10 @@ public:
 signals:
     void statusChanged();
 
+    // By the loop's error (zero ports: the driver's conf blocks its connections) or the restart
+    // of the failed relay: for the driver's conf
+    void relayPortsChanged();
+
 protected:
     void setStatus(const ProxyRelayStatus &status);
 
@@ -106,6 +110,9 @@ private:
 
     bool listenAndStartRelay(QString &errorMessage);
     bool listenRelay(bool isIPv6, bool isUdp, QString &errorMessage);
+    void onRelayFailed();
+    void scheduleRelayRestart();
+    void restartRelay();
     void updateStatus(const QString &errorMessage = {});
     void updateUnresolvedStatus();
     quint32 unresolvedProxiesMask() const;
@@ -130,6 +137,12 @@ private:
     QHash<quint8, ProxyHostLookup> m_proxyHosts; // the m_proxies' host names to look up, by id
 
     QTimer m_hostsLookupTimer; // of the m_proxyHosts' next lookup
+
+    int m_relayRestartSecs = 0; // of the failed relay, doubled by its repeated failures
+
+    QDeadlineTimer m_relayRestartReset; // of the running relay: its failure after restarts it soon
+
+    QTimer m_relayRestartTimer; // of the failed relay
 
     ProxyRelayStatus m_status;
 

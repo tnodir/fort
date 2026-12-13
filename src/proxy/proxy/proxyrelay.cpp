@@ -94,6 +94,11 @@ bool ProxyRelay::isRunning() const
     return m_loop->isRunning();
 }
 
+bool ProxyRelay::isFailed() const
+{
+    return m_loop->isFailed();
+}
+
 QString ProxyRelay::errorString() const
 {
     return m_loop->errorString();
@@ -142,6 +147,13 @@ bool ProxyRelay::proxyById(quint8 id, ProxyServer &proxy) const
     proxy = m_proxies[index];
 
     return true;
+}
+
+void ProxyRelay::loopFailed() const
+{
+    if (m_failedHandler) {
+        m_failedHandler();
+    }
 }
 
 qintptr ProxyRelay::createAcceptSocket(int family) const
