@@ -6,6 +6,7 @@ HEADERS += \
     tst_confutil.h \
     tst_connfilter.h \
     tst_connfiltercountry.h \
+    tst_connfilterproxy.h \
     tst_connlistfilter.h \
     tst_controlcommandutil.h \
     tst_countrytable.h \

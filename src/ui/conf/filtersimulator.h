@@ -20,6 +20,10 @@ public:
 
     void simulate(FilterSimConn &simConn) const;
 
+    // Filters the App's connection as the driver redirects and filters it
+    static void simulateConn(const DriverCommon::ConnFilterConf &cf, FilterSimConn &simConn,
+            const FORT_CONF_APP_FIND_RESULT &app, const HostMatch &allHostMatch);
+
     // Whether the result changes when the remote IP is of all host() filters' names and Hosts
     // Zones
     static bool isConnHostDependent(DriverCommon::ConnFilterConf cf, const FilterSimConn &simConn,

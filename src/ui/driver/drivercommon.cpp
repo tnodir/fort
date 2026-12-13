@@ -3,6 +3,7 @@
 #include <common/fort_wildmatch.h>
 #include <common/fortconf.h>
 #include <common/fortconf_conn.h>
+#include <common/fortconf_proxy.h>
 #include <common/fortconf_valid.h>
 #include <common/fortioctl.h>
 #include <common/fortlog.h>
@@ -119,6 +120,10 @@ FORT_CONF_META_CONN connFilterInput(PCFORT_CONF_META_CONN conn)
         .profile_id = conn->profile_id,
         .is_loopback = conn->is_loopback,
         .is_fort_service = conn->is_fort_service,
+        .proxied = conn->proxied,
+        .proxy_relay = conn->proxy_relay,
+        .relay_unknown = conn->relay_unknown,
+        .relay_reauth = conn->relay_reauth,
         .ip_proto = conn->ip_proto,
         .local_port = conn->local_port,
         .remote_port = conn->remote_port,
@@ -139,6 +144,18 @@ DriverCommon::ConnFilterResult connFilterResult(PCFORT_CONF_META_CONN conn)
         return DriverCommon::ConnFilterAsk;
 
     return conn->act.blocked ? DriverCommon::ConnFilterBlocked : DriverCommon::ConnFilterAllowed;
+}
+
+FORT_CONF_CONN_FILTER connFilter(const DriverCommon::ConnFilterConf &cf)
+{
+    PCFORT_CONF conf = &PCFORT_CONF_IO(cf.drvConfIo)->conf;
+
+    return {
+        .conf_flags = conf->flags,
+        .conf = conf,
+        .funcs = &connFilterFuncs,
+        .ctx = const_cast<DriverCommon::ConnFilterConf *>(&cf),
+    };
 }
 
 }
@@ -638,6 +655,17 @@ bool confRulesConnBlocked(const void *drvRules, PFORT_CONF_META_CONN conn, quint
     return confRulesConnFiltered(drvRules, conn, ruleId) && conn->act.blocked;
 }
 
+bool confConnRedirected(
+        const ConnFilterConf &cf, PFORT_CONF_META_CONN conn, const FORT_APP_DATA &appData)
+{
+    const FORT_CONF_CONN_FILTER filter = connFilter(cf);
+
+    if (!fort_conf_conn_proxy_redirectable(conn, filter.conf_flags))
+        return false;
+
+    return fort_conf_conn_proxy_relay_port(&filter, conn, appData.proxy_id) != 0;
+}
+
 ConnFilterResult confConnFilter(
         const ConnFilterConf &cf, PFORT_CONF_META_CONN conn, const FORT_CONF_APP_FIND_RESULT &app)
 {
@@ -647,21 +675,18 @@ ConnFilterResult confConnFilter(
     conn->host_ip_included = cf.hostNameIds ? &connHostIpIncluded : nullptr;
     conn->host_ip_ctx = const_cast<QVector<quint64> *>(cf.hostNameIds);
 
-    PCFORT_CONF conf = &PCFORT_CONF_IO(cf.drvConfIo)->conf;
+    const FORT_CONF_CONN_FILTER filter = connFilter(cf);
 
-    if (fort_conf_conn_local_allowed(conn, conf->flags))
+    if (fort_conf_conn_local_allowed(conn, filter.conf_flags, filter.conf->proxies.relay_ports))
         return ConnFilterAllowed;
-
-    const FORT_CONF_CONN_FILTER filter = {
-        .conf_flags = conf->flags,
-        .conf = conf,
-        .funcs = &connFilterFuncs,
-        .ctx = const_cast<ConnFilterConf *>(&cf),
-    };
 
     if (!fort_conf_conn_flags_filtered(&filter, conn)) {
         fort_conf_conn_app_allowed(&filter, conn, app.data);
+    } else if (fort_conf_conn_lan_proxied(&filter, conn)) {
+        fort_conf_conn_proxy_blocked(&filter, conn, app.data);
     }
+
+    fort_conf_conn_relay_kept(conn);
 
     return connFilterResult(conn);
 }

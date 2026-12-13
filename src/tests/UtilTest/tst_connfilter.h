@@ -24,6 +24,8 @@ namespace {
 
 inline constexpr quint32 connFilterZone1 = (1u << 0);
 
+inline constexpr FORT_CONF_CONN_FILTER_FUNCS connFilterNoFuncs = {}; // without Zones
+
 FORT_CONF_META_CONN connFilterConn(const char *ip, bool inbound = false)
 {
     return {
@@ -44,6 +46,7 @@ protected:
     void TearDown();
 
 protected:
+    PFORT_CONF drvConf();
     PFORT_CONF_FLAGS confFlags();
 
     void setFilterMode(FirewallConf::FilterMode mode);
@@ -53,6 +56,7 @@ protected:
     void writeGroups(const QList<Group> &groups, quint32 activeMask);
     void writeZone1(const QString &text);
 
+    FORT_CONF_CONN_FILTER confConnFilter();
     bool connFlagsFiltered(FORT_CONF_META_CONN &conn);
     DriverCommon::ConnFilterConf connFilterConf(
             const QVector<quint64> *hostNameIds = nullptr) const;
@@ -87,9 +91,14 @@ void ConnFilterTest::SetUp()
 
 void ConnFilterTest::TearDown() { }
 
+PFORT_CONF ConnFilterTest::drvConf()
+{
+    return PFORT_CONF(m_confBuf.data() + DriverCommon::confIoConfOff());
+}
+
 PFORT_CONF_FLAGS ConnFilterTest::confFlags()
 {
-    return &PFORT_CONF(m_confBuf.data() + DriverCommon::confIoConfOff())->flags;
+    return &drvConf()->flags;
 }
 
 void ConnFilterTest::setFilterMode(FirewallConf::FilterMode mode)
@@ -144,15 +153,18 @@ void ConnFilterTest::writeZone1(const QString &text)
     m_zonesBuf.writeZones(connFilterZone1, connFilterZone1, zoneBuf.buffer().size(), zonesData);
 }
 
+FORT_CONF_CONN_FILTER ConnFilterTest::confConnFilter()
+{
+    return {
+        .conf_flags = *confFlags(),
+        .conf = drvConf(),
+        .funcs = &connFilterNoFuncs,
+    };
+}
+
 bool ConnFilterTest::connFlagsFiltered(FORT_CONF_META_CONN &conn)
 {
-    const FORT_CONF_CONN_FILTER_FUNCS funcs = {}; // without Zones
-
-    const FORT_CONF_CONN_FILTER filter = {
-        .conf_flags = *confFlags(),
-        .conf = PCFORT_CONF(m_confBuf.data() + DriverCommon::confIoConfOff()),
-        .funcs = &funcs,
-    };
+    const FORT_CONF_CONN_FILTER filter = confConnFilter();
 
     return fort_conf_conn_flags_filtered(&filter, &conn);
 }

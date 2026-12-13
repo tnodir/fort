@@ -156,6 +156,10 @@ bool confRulesConnFiltered(const void *drvRules, PFORT_CONF_META_CONN conn, quin
         const void *drvZones = nullptr);
 bool confRulesConnBlocked(const void *drvRules, PFORT_CONF_META_CONN conn, quint16 ruleId);
 
+// The App's connection is redirected to its proxy's relay by the driver: then the conn's proxied
+bool confConnRedirected(
+        const ConnFilterConf &cf, PFORT_CONF_META_CONN conn, const FORT_APP_DATA &appData);
+
 // The conn's input: direction, IP version, profile, loopback, protocol, addresses and ports; the
 // remote IP's Hosts Zones
 ConnFilterResult confConnFilter(

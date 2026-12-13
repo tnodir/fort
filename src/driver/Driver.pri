@@ -4,6 +4,7 @@ SOURCES += \
     $$PWD/common/fortcmnutl.c \
     $$PWD/common/fortconf.c \
     $$PWD/common/fortconf_conn.c \
+    $$PWD/common/fortconf_proxy.c \
     $$PWD/common/fortconf_valid.c \
     $$PWD/common/fortcountry.c \
     $$PWD/common/fortlog.c \
@@ -16,6 +17,7 @@ HEADERS += \
     $$PWD/common/fortcmnutl.h \
     $$PWD/common/fortconf.h \
     $$PWD/common/fortconf_conn.h \
+    $$PWD/common/fortconf_proxy.h \
     $$PWD/common/fortconf_valid.h \
     $$PWD/common/fortcountry.h \
     $$PWD/common/fortdef.h \

@@ -387,6 +387,7 @@ FORT_API void fort_conf_ref_set(PFORT_DEVICE_CONF device_conf, PFORT_CONF_REF co
 {
     FORT_CONF_FLAGS old_conf_flags;
     FORT_CONF_FLAGS conf_flags;
+    FORT_CONF_RELAY_PORTS relay_ports = { 0 };
 
     KLOCK_QUEUE_HANDLE lock_queue;
     KeAcquireInStackQueuedSpinLock(&device_conf->ref_lock, &lock_queue);
@@ -408,6 +409,7 @@ FORT_API void fort_conf_ref_set(PFORT_DEVICE_CONF device_conf, PFORT_CONF_REF co
             PFORT_CONF conf = &conf_ref->conf;
 
             conf_flags = conf->flags;
+            relay_ports = conf->proxies.relay_ports;
 
             fort_device_flag_set(device_conf, FORT_DEVICE_TRACE_EVENTS, conf_flags.trace_events);
         } else {
@@ -419,6 +421,7 @@ FORT_API void fort_conf_ref_set(PFORT_DEVICE_CONF device_conf, PFORT_CONF_REF co
         }
 
         fort_device_conf_flags_set(device_conf, conf_flags);
+        fort_device_relay_ports_set(device_conf, relay_ports);
 
         if (old_conf_ref != NULL) {
             fort_conf_ref_put_locked(device_conf, old_conf_ref);
