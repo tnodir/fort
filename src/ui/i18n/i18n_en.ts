@@ -869,11 +869,18 @@ Make sure that you have a fresh backup.</source>
         <translation></translation>
     </message>
     <message>
-        <source>Resolve the host names by the upstream DNS servers, adding the addresses of the Hosts Zones used by the IP Addresses, Programs and Rules and of the host() filters before answering; the names of the Block Zones are not found (only with the Service). The programs resolving the names by DNS over HTTPS themselves, e.g. the browsers with Secure DNS, bypass the DNS Forwarder</source>
+        <source>Resolve the host names by the upstream DNS servers,
+adding the addresses of the Hosts Zones used by the IP Addresses, Programs and Rules
+and of the host() filters before answering;
+the names of the Block Zones are not found (only with the Service).
+
+The programs resolving the names by DNS over HTTPS themselves,
+e.g. the browsers with Secure DNS, bypass the DNS Forwarder</source>
         <translation></translation>
     </message>
     <message>
-        <source>Ask each server for &quot;example.com&quot; and check that the system&apos;s DNS queries are sent to the DNS Forwarder (only with the Service)</source>
+        <source>Ask each server for &quot;example.com&quot; and check that the system&apos;s DNS queries
+are sent to the DNS Forwarder (only with the Service)</source>
         <translation></translation>
     </message>
     <message>
@@ -881,7 +888,8 @@ Make sure that you have a fresh backup.</source>
         <translation></translation>
     </message>
     <message>
-        <source>The names of the enabled Hosts Zones are not found, even if a host() filter lists them</source>
+        <source>The names of the enabled Hosts Zones are not found,
+even if a host() filter lists them</source>
         <translation></translation>
     </message>
     <message>
@@ -890,10 +898,6 @@ Make sure that you have a fresh backup.</source>
     </message>
     <message>
         <source>Upstream DNS servers:</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>the rule of the Name Resolution Policy Table is overridden, e.g. by the Group Policy&apos;s rules, or the connections to the port 53 of the loopback are blocked, e.g. by a VPN&apos;s DNS leak protection</source>
         <translation></translation>
     </message>
     <message>
@@ -909,7 +913,18 @@ Make sure that you have a fresh backup.</source>
         <translation></translation>
     </message>
     <message>
-        <source>Block the connections of the programs other than Fort Firewall&apos;s Service to the DNS servers&apos; port 53 and to the DNS over TLS and over QUIC servers&apos; port 853, while DNS is filtered: they can&apos;t resolve the names past the DNS Forwarder by these protocols. The programs using their own DNS resolver instead of the system&apos;s one can&apos;t resolve the names at all. Turn it on after checking that the names are resolved with DNS filtered: while the DNS Forwarder fails, e.g. its port is blocked by a VPN, no name is resolved. DNS over HTTPS goes to the port 443 of the web sites, which isn&apos;t blocked</source>
+        <source>Block the connections of the programs other than Fort Firewall&apos;s Service
+to the DNS servers&apos; port 53 and to the DNS over TLS and over QUIC servers&apos; port 853,
+while DNS is filtered:
+they can&apos;t resolve the names past the DNS Forwarder by these protocols.
+The programs using their own DNS resolver instead of the system&apos;s one
+can&apos;t resolve the names at all.
+
+Turn it on after checking that the names are resolved with DNS filtered:
+while the DNS Forwarder fails, e.g. its port is blocked by a VPN,
+no name is resolved.
+
+DNS over HTTPS goes to the port 443 of the web sites, which isn&apos;t blocked</source>
         <translation></translation>
     </message>
     <message>
@@ -917,19 +932,22 @@ Make sure that you have a fresh backup.</source>
         <translation></translation>
     </message>
     <message>
-        <source>A server per line: addresses, e.g. &quot;1.1.1.1&quot;, or DNS over HTTPS URLs with the server&apos;s address, e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;</source>
+        <source>A server per line:
+addresses, e.g. &quot;1.1.1.1&quot;,
+or DNS over HTTPS URLs with the server&apos;s address,
+e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;</source>
         <translation></translation>
     </message>
     <message>
-        <source>A server per line, all of one protocol: addresses, e.g. &quot;1.1.1.1&quot;, DNS over HTTPS URLs with the server&apos;s address, e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;, or DNS over HTTP/3 ones, e.g. &quot;h3://dns.example/dns-query?ip=192.0.2.1&quot;</source>
+        <source>A server per line, all of one protocol:
+addresses, e.g. &quot;1.1.1.1&quot;,
+DNS over HTTPS URLs with the server&apos;s address,
+e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;,
+or DNS over HTTP/3 ones, e.g. &quot;h3://dns.example/dns-query?ip=192.0.2.1&quot;</source>
         <translation></translation>
     </message>
     <message>
         <source>Resolve the single-label names without a DNS suffix</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Send the names without a dot, e.g. &quot;nas&quot;, to the DNS Forwarder even if no network adapter has a DNS suffix: it finds them by the upstream DNS servers, LLMNR and mDNS. Fort Firewall&apos;s Service sets the DNS Client&apos;s &quot;AllowUnqualifiedQuery&quot; registry value while DNS is filtered and then restores the previous one</source>
         <translation></translation>
     </message>
     <message>
@@ -977,11 +995,15 @@ Make sure that you have a fresh backup.</source>
         <translation></translation>
     </message>
     <message>
-        <source>The DNS Forwarder doesn&apos;t resolve the names: the names of the enabled Block Zones aren&apos;t loaded</source>
+        <source>The DNS Forwarder doesn&apos;t resolve the names: the network adapters have only the loopback DNS servers, so set the upstream DNS servers</source>
         <translation></translation>
     </message>
     <message>
-        <source>Windows 7 ignores the rule of the Name Resolution Policy Table, so set the network adapters&apos; DNS servers to 127.0.0.1</source>
+        <source>%1, or redirect the system&apos;s DNS queries by the NRPT rule and set the adapters&apos; other DNS servers</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder doesn&apos;t resolve the names: the names of the enabled Block Zones aren&apos;t loaded</source>
         <translation></translation>
     </message>
     <message>
@@ -990,6 +1012,51 @@ Make sure that you have a fresh backup.</source>
     </message>
     <message>
         <source>Testing...</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Redirect the system&apos;s DNS queries by an NRPT rule</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Send the system&apos;s DNS queries to the DNS Forwarder
+by a rule of the Name Resolution Policy Table.
+
+With any such rule Chrome and Edge resolve the names by the system
+instead of their own DNS client:
+they don&apos;t get the HTTPS records and don&apos;t use Encrypted Client Hello.
+
+Without the rule set the network adapters&apos; DNS servers to 127.0.0.1 and ::1,
+and the upstream DNS servers here:
+then no name is resolved while the DNS Forwarder doesn&apos;t work,
+e.g. DNS isn&apos;t filtered or Fort Firewall&apos;s Service is stopped</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Send the names without a dot, e.g. &quot;nas&quot;, to the DNS Forwarder
+even if no network adapter has a DNS suffix:
+it finds them by the upstream DNS servers, LLMNR and mDNS.
+
+Fort Firewall&apos;s Service sets the DNS Client&apos;s &quot;AllowUnqualifiedQuery&quot; registry value
+while DNS is filtered and then restores the previous one.
+
+Only with the NRPT rule above</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Windows 7 ignores the rule of the Name Resolution Policy Table, so set the network adapters&apos; DNS servers to 127.0.0.1 and the upstream DNS servers here</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>the rule of the Name Resolution Policy Table is overridden, e.g. by the Group Policy&apos;s rules</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>the network adapters&apos; DNS servers aren&apos;t set to 127.0.0.1 and ::1</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>%1, or the connections to the port 53 of the loopback are blocked, e.g. by a VPN&apos;s DNS leak protection</source>
         <translation></translation>
     </message>
     <message>
@@ -1088,7 +1155,8 @@ Make sure that you have a fresh backup.</source>
         <translation></translation>
     </message>
     <message>
-        <source>Two-letter codes of the remote addresses&apos; countries (ISO 3166-1 alpha-2); XL: local network, ZZ: unknown</source>
+        <source>Two-letter codes of the remote addresses&apos; countries (ISO 3166-1 alpha-2);
+XL: local network, ZZ: unknown</source>
         <translation></translation>
     </message>
     <message>
@@ -1294,7 +1362,9 @@ Make sure that you have a fresh backup.</source>
         <translation></translation>
     </message>
     <message>
-        <source>The name, which the program resolved to the remote IP: the IP is of the host() filters&apos; and the Hosts Zones&apos; names, which the DNS Forwarder matches the name by.</source>
+        <source>The name, which the program resolved to the remote IP:
+the IP is of the host() filters&apos; and the Hosts Zones&apos; names,
+which the DNS Forwarder matches the name by.</source>
         <translation></translation>
     </message>
     <message>
@@ -1310,7 +1380,8 @@ Make sure that you have a fresh backup.</source>
         <translation></translation>
     </message>
     <message>
-        <source>The connection to an address of this computer. The addresses 127.0.0.0/8 and ::1 are always loopback.</source>
+        <source>The connection to an address of this computer.
+The addresses 127.0.0.0/8 and ::1 are always loopback.</source>
         <translation></translation>
     </message>
     <message>
@@ -1318,7 +1389,8 @@ Make sure that you have a fresh backup.</source>
         <translation></translation>
     </message>
     <message>
-        <source>The connection of Fort Firewall&apos;s Service, allowed while DNS is filtered. Without the Service it&apos;s filtered as the other programs&apos; ones.</source>
+        <source>The connection of Fort Firewall&apos;s Service, allowed while DNS is filtered.
+Without the Service it&apos;s filtered as the other programs&apos; ones.</source>
         <translation></translation>
     </message>
     <message>
@@ -1915,7 +1987,8 @@ Make sure that you have a fresh backup.</source>
         <translation></translation>
     </message>
     <message>
-        <source>A program is enabled only if ANY of its exclusive groups is enabled, or, without exclusive groups, ANY of its groups is enabled.</source>
+        <source>A program is enabled only if ANY of its exclusive groups is enabled,
+or, without exclusive groups, ANY of its groups is enabled.</source>
         <translation></translation>
     </message>
     <message>
@@ -1923,7 +1996,8 @@ Make sure that you have a fresh backup.</source>
         <translation></translation>
     </message>
     <message>
-        <source>The Rule is applied to the Group&apos;s programs before their own Rule, while the Group is active.</source>
+        <source>The Rule is applied to the Group&apos;s programs before their own Rule,
+while the Group is active.</source>
         <translation></translation>
     </message>
     <message>
@@ -1977,7 +2051,8 @@ Make sure that you have a fresh backup.</source>
     <name>GroupsSelector</name>
     <message>
         <source>Select Groups.
-A program is enabled only if ANY of its exclusive groups is enabled, or, without exclusive groups, ANY of its groups is enabled.</source>
+A program is enabled only if ANY of its exclusive groups is enabled,
+or, without exclusive groups, ANY of its groups is enabled.</source>
         <translation></translation>
     </message>
     <message>
@@ -2820,7 +2895,8 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
         <translation></translation>
     </message>
     <message>
-        <source>How long the Auto-Learn Filter Mode lasts, then it switches to &quot;Ask to Connect&quot; (Disabled: no limit)</source>
+        <source>How long the Auto-Learn Filter Mode lasts,
+then it switches to &quot;Ask to Connect&quot; (Disabled: no limit)</source>
         <translation></translation>
     </message>
     <message>
@@ -2832,7 +2908,8 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
         <translation></translation>
     </message>
     <message>
-        <source>Keep the boot-time filter, so the traffic is blocked before the firewall starts and while it is stopped</source>
+        <source>Keep the boot-time filter,
+so the traffic is blocked before the firewall starts and while it is stopped</source>
         <translation></translation>
     </message>
     <message>
@@ -3320,7 +3397,8 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
         <translation></translation>
     </message>
     <message>
-        <source>Stop the program from starting new child processes (restart the program after changing this option)</source>
+        <source>Stop the program from starting new child processes
+(restart the program after changing this option)</source>
         <translation></translation>
     </message>
     <message>
@@ -3705,7 +3783,8 @@ Please check other program with the same path.</source>
         <translation></translation>
     </message>
     <message>
-        <source>Test the zones only by the &quot;zones&quot; filter of the Rule&apos;s text, not as the Rule&apos;s own condition</source>
+        <source>Test the zones only by the &quot;zones&quot; filter of the Rule&apos;s text,
+not as the Rule&apos;s own condition</source>
         <translation></translation>
     </message>
     <message>
@@ -4134,7 +4213,8 @@ Save the changes?</source>
         <translation></translation>
     </message>
     <message>
-        <source>Run the service in its own process, so Fort can see it separately from the other services</source>
+        <source>Run the service in its own process,
+so Fort can see it separately from the other services</source>
         <translation></translation>
     </message>
     <message>

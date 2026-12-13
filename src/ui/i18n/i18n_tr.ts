@@ -871,20 +871,36 @@ Yeni bir yedeğin olduğundan emin ol.</translation>
         <translation>DNS&apos;i Filtrele</translation>
     </message>
     <message>
-        <source>Resolve the host names by the upstream DNS servers, adding the addresses of the Hosts Zones used by the IP Addresses, Programs and Rules and of the host() filters before answering; the names of the Block Zones are not found (only with the Service). The programs resolving the names by DNS over HTTPS themselves, e.g. the browsers with Secure DNS, bypass the DNS Forwarder</source>
-        <translation>Host adlarını üst DNS sunucuları üzerinden çözümle; yanıtlamadan önce IP Adresleri, Programlar ve Kurallar tarafından kullanılan Host Bölgelerinin ve host() filtrelerinin adreslerini ekle; Engelleme Bölgelerinin adları bulunmaz (yalnızca Hizmet ile). Adları DNS over HTTPS ile kendileri çözümleyen programlar, ör. Güvenli DNS kullanan tarayıcılar, DNS Yönlendiriciyi atlar</translation>
+        <source>Resolve the host names by the upstream DNS servers,
+adding the addresses of the Hosts Zones used by the IP Addresses, Programs and Rules
+and of the host() filters before answering;
+the names of the Block Zones are not found (only with the Service).
+
+The programs resolving the names by DNS over HTTPS themselves,
+e.g. the browsers with Secure DNS, bypass the DNS Forwarder</source>
+        <translation>Host adlarını üst DNS sunucuları üzerinden çözümle;
+yanıtlamadan önce IP Adresleri, Programlar ve Kurallar tarafından kullanılan
+Host Bölgelerinin ve host() filtrelerinin adreslerini ekle;
+Engelleme Bölgelerinin adları bulunmaz (yalnızca Hizmet ile).
+
+Adları DNS over HTTPS ile kendileri çözümleyen programlar,
+ör. Güvenli DNS kullanan tarayıcılar, DNS Yönlendiriciyi atlar</translation>
     </message>
     <message>
-        <source>Ask each server for &quot;example.com&quot; and check that the system&apos;s DNS queries are sent to the DNS Forwarder (only with the Service)</source>
-        <translation>Her sunucuya &quot;example.com&quot; için sorun ve sistemin DNS sorgularının DNS Yönlendiriciye gönderildiğini denetleyin (yalnızca Hizmet ile)</translation>
+        <source>Ask each server for &quot;example.com&quot; and check that the system&apos;s DNS queries
+are sent to the DNS Forwarder (only with the Service)</source>
+        <translation>Her sunucuya &quot;example.com&quot; için sorun ve sistemin DNS sorgularının
+DNS Yönlendiriciye gönderildiğini denetleyin (yalnızca Hizmet ile)</translation>
     </message>
     <message>
         <source>Block Zones:</source>
         <translation>Engelleme Bölgeleri:</translation>
     </message>
     <message>
-        <source>The names of the enabled Hosts Zones are not found, even if a host() filter lists them</source>
-        <translation>Etkin Host Bölgelerinin adları, bir host() filtresi listelese bile bulunmaz</translation>
+        <source>The names of the enabled Hosts Zones are not found,
+even if a host() filter lists them</source>
+        <translation>Etkin Host Bölgelerinin adları,
+bir host() filtresi listelese bile bulunmaz</translation>
     </message>
     <message>
         <source>Block ports 53 and 853 for other programs</source>
@@ -893,10 +909,6 @@ Yeni bir yedeğin olduğundan emin ol.</translation>
     <message>
         <source>Upstream DNS servers:</source>
         <translation>Üst DNS Sunucuları:</translation>
-    </message>
-    <message>
-        <source>the rule of the Name Resolution Policy Table is overridden, e.g. by the Group Policy&apos;s rules, or the connections to the port 53 of the loopback are blocked, e.g. by a VPN&apos;s DNS leak protection</source>
-        <translation>Ad Çözümleme İlkesi Tablosu&apos;nun kuralı geçersiz kılınıyor, ör. Grup İlkesi&apos;nin kurallarıyla, ya da geri döngünün 53 portuna bağlantılar engelleniyor, ör. bir VPN&apos;in DNS sızıntısı korumasıyla</translation>
     </message>
     <message>
         <source>The system&apos;s DNS queries aren&apos;t sent to the DNS Forwarder: %1</source>
@@ -911,28 +923,60 @@ Yeni bir yedeğin olduğundan emin ol.</translation>
         <translation>Özel</translation>
     </message>
     <message>
-        <source>Block the connections of the programs other than Fort Firewall&apos;s Service to the DNS servers&apos; port 53 and to the DNS over TLS and over QUIC servers&apos; port 853, while DNS is filtered: they can&apos;t resolve the names past the DNS Forwarder by these protocols. The programs using their own DNS resolver instead of the system&apos;s one can&apos;t resolve the names at all. Turn it on after checking that the names are resolved with DNS filtered: while the DNS Forwarder fails, e.g. its port is blocked by a VPN, no name is resolved. DNS over HTTPS goes to the port 443 of the web sites, which isn&apos;t blocked</source>
-        <translation>DNS filtrelenirken Fort Firewall Hizmeti dışındaki programların DNS sunucularının 53 portuna ve DNS over TLS ve over QUIC sunucularının 853 portuna bağlantılarını engelle: bu programlar adları bu protokollerle DNS Yönlendiriciyi atlayarak çözümleyemez. Sistemin yerine kendi DNS çözümleyicisini kullanan programlar adları hiç çözümleyemez. Adların DNS filtrelenirken çözümlendiğini denetledikten sonra açın: DNS Yönlendirici çalışmadığı sürece, ör. portu bir VPN tarafından engellendiğinde, hiçbir ad çözümlenmez. DNS over HTTPS, web sitelerinin engellenmeyen 443 portuna gider</translation>
+        <source>Block the connections of the programs other than Fort Firewall&apos;s Service
+to the DNS servers&apos; port 53 and to the DNS over TLS and over QUIC servers&apos; port 853,
+while DNS is filtered:
+they can&apos;t resolve the names past the DNS Forwarder by these protocols.
+The programs using their own DNS resolver instead of the system&apos;s one
+can&apos;t resolve the names at all.
+
+Turn it on after checking that the names are resolved with DNS filtered:
+while the DNS Forwarder fails, e.g. its port is blocked by a VPN,
+no name is resolved.
+
+DNS over HTTPS goes to the port 443 of the web sites, which isn&apos;t blocked</source>
+        <translation>DNS filtrelenirken Fort Firewall Hizmeti dışındaki programların
+DNS sunucularının 53 portuna ve DNS over TLS ve over QUIC sunucularının 853 portuna
+bağlantılarını engelle:
+bu programlar adları bu protokollerle DNS Yönlendiriciyi atlayarak çözümleyemez.
+Sistemin yerine kendi DNS çözümleyicisini kullanan programlar
+adları hiç çözümleyemez.
+
+Adların DNS filtrelenirken çözümlendiğini denetledikten sonra açın:
+DNS Yönlendirici çalışmadığı sürece, ör. portu bir VPN tarafından engellendiğinde,
+hiçbir ad çözümlenmez.
+
+DNS over HTTPS, web sitelerinin engellenmeyen 443 portuna gider</translation>
     </message>
     <message>
         <source>Test</source>
         <translation>Test Et</translation>
     </message>
     <message>
-        <source>A server per line: addresses, e.g. &quot;1.1.1.1&quot;, or DNS over HTTPS URLs with the server&apos;s address, e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;</source>
-        <translation>Satır başına bir sunucu: adresler, ör. &quot;1.1.1.1&quot; veya sunucunun adresini içeren DNS over HTTPS URL&apos;leri, ör. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;</translation>
+        <source>A server per line:
+addresses, e.g. &quot;1.1.1.1&quot;,
+or DNS over HTTPS URLs with the server&apos;s address,
+e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;</source>
+        <translation>Satır başına bir sunucu:
+adresler, ör. &quot;1.1.1.1&quot;
+veya sunucunun adresini içeren DNS over HTTPS URL&apos;leri,
+ör. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;</translation>
     </message>
     <message>
-        <source>A server per line, all of one protocol: addresses, e.g. &quot;1.1.1.1&quot;, DNS over HTTPS URLs with the server&apos;s address, e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;, or DNS over HTTP/3 ones, e.g. &quot;h3://dns.example/dns-query?ip=192.0.2.1&quot;</source>
-        <translation>Satır başına bir sunucu, tümü aynı protokolde: adresler, ör. &quot;1.1.1.1&quot;, sunucunun adresini içeren DNS over HTTPS URL&apos;leri, ör. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;, veya DNS over HTTP/3 URL&apos;leri, ör. &quot;h3://dns.example/dns-query?ip=192.0.2.1&quot;</translation>
+        <source>A server per line, all of one protocol:
+addresses, e.g. &quot;1.1.1.1&quot;,
+DNS over HTTPS URLs with the server&apos;s address,
+e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;,
+or DNS over HTTP/3 ones, e.g. &quot;h3://dns.example/dns-query?ip=192.0.2.1&quot;</source>
+        <translation>Satır başına bir sunucu, tümü aynı protokolde:
+adresler, ör. &quot;1.1.1.1&quot;,
+sunucunun adresini içeren DNS over HTTPS URL&apos;leri,
+ör. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;,
+veya DNS over HTTP/3 URL&apos;leri, ör. &quot;h3://dns.example/dns-query?ip=192.0.2.1&quot;</translation>
     </message>
     <message>
         <source>Resolve the single-label names without a DNS suffix</source>
         <translation>DNS Soneki Olmayan Tek Etiketli Adları Çözümle</translation>
-    </message>
-    <message>
-        <source>Send the names without a dot, e.g. &quot;nas&quot;, to the DNS Forwarder even if no network adapter has a DNS suffix: it finds them by the upstream DNS servers, LLMNR and mDNS. Fort Firewall&apos;s Service sets the DNS Client&apos;s &quot;AllowUnqualifiedQuery&quot; registry value while DNS is filtered and then restores the previous one</source>
-        <translation>Noktasız adları, örn. &quot;nas&quot;, hiçbir ağ bağdaştırıcısının DNS soneki olmasa bile DNS Yönlendiriciye gönder: onları üst DNS sunucuları, LLMNR ve mDNS üzerinden bulur. Fort Firewall Hizmeti, DNS filtrelenirken DNS İstemcisinin &quot;AllowUnqualifiedQuery&quot; kayıt defteri değerini ayarlar ve ardından önceki değeri geri yükler</translation>
     </message>
     <message>
         <source>System&apos;s DNS queries</source>
@@ -979,12 +1023,16 @@ Yeni bir yedeğin olduğundan emin ol.</translation>
         <translation>DNS Yönlendirici, henüz güncellenmemiş etkin Engelleme Bölgelerinin adlarını engellemiyor: bunları Bölgeler penceresinde güncelleyin</translation>
     </message>
     <message>
-        <source>The DNS Forwarder doesn&apos;t resolve the names: the names of the enabled Block Zones aren&apos;t loaded</source>
-        <translation>DNS Yönlendirici adları çözümlemiyor: etkin Engelleme Bölgelerinin adları yüklenmedi</translation>
+        <source>The DNS Forwarder doesn&apos;t resolve the names: the network adapters have only the loopback DNS servers, so set the upstream DNS servers</source>
+        <translation>DNS Yönlendirici adları çözümlemiyor: ağ bağdaştırıcılarında yalnızca geri döngü DNS sunucuları var, bu nedenle üst DNS sunucularını ayarlayın</translation>
     </message>
     <message>
-        <source>Windows 7 ignores the rule of the Name Resolution Policy Table, so set the network adapters&apos; DNS servers to 127.0.0.1</source>
-        <translation>Windows 7, Ad Çözümleme İlkesi Tablosu&apos;nun kuralını yok sayar; bu nedenle ağ bağdaştırıcılarının DNS sunucularını 127.0.0.1 olarak ayarlayın</translation>
+        <source>%1, or redirect the system&apos;s DNS queries by the NRPT rule and set the adapters&apos; other DNS servers</source>
+        <translation>%1 ya da sistemin DNS sorgularını NRPT kuralıyla yönlendirin ve bağdaştırıcıların diğer DNS sunucularını ayarlayın</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder doesn&apos;t resolve the names: the names of the enabled Block Zones aren&apos;t loaded</source>
+        <translation>DNS Yönlendirici adları çözümlemiyor: etkin Engelleme Bölgelerinin adları yüklenmedi</translation>
     </message>
     <message>
         <source>Error: %1</source>
@@ -993,6 +1041,68 @@ Yeni bir yedeğin olduğundan emin ol.</translation>
     <message>
         <source>Testing...</source>
         <translation>Test Ediliyor...</translation>
+    </message>
+    <message>
+        <source>Redirect the system&apos;s DNS queries by an NRPT rule</source>
+        <translation>Sistemin DNS sorgularını bir NRPT kuralıyla yönlendir</translation>
+    </message>
+    <message>
+        <source>Send the system&apos;s DNS queries to the DNS Forwarder
+by a rule of the Name Resolution Policy Table.
+
+With any such rule Chrome and Edge resolve the names by the system
+instead of their own DNS client:
+they don&apos;t get the HTTPS records and don&apos;t use Encrypted Client Hello.
+
+Without the rule set the network adapters&apos; DNS servers to 127.0.0.1 and ::1,
+and the upstream DNS servers here:
+then no name is resolved while the DNS Forwarder doesn&apos;t work,
+e.g. DNS isn&apos;t filtered or Fort Firewall&apos;s Service is stopped</source>
+        <translation>Sistemin DNS sorgularını Ad Çözümleme İlkesi Tablosu&apos;nun
+bir kuralıyla DNS Yönlendiriciye gönder.
+
+Böyle herhangi bir kuralla Chrome ve Edge adları
+kendi DNS istemcileri yerine sistem üzerinden çözümler:
+HTTPS kayıtlarını almazlar ve Encrypted Client Hello kullanmazlar.
+
+Kural olmadan ağ bağdaştırıcılarının DNS sunucularını 127.0.0.1 ve ::1 olarak,
+üst DNS sunucularını da burada ayarlayın:
+o zaman DNS Yönlendirici çalışmadığı sürece hiçbir ad çözümlenmez,
+ör. DNS filtrelenmiyorsa veya Fort Firewall Hizmeti durdurulmuşsa</translation>
+    </message>
+    <message>
+        <source>Send the names without a dot, e.g. &quot;nas&quot;, to the DNS Forwarder
+even if no network adapter has a DNS suffix:
+it finds them by the upstream DNS servers, LLMNR and mDNS.
+
+Fort Firewall&apos;s Service sets the DNS Client&apos;s &quot;AllowUnqualifiedQuery&quot; registry value
+while DNS is filtered and then restores the previous one.
+
+Only with the NRPT rule above</source>
+        <translation>Noktasız adları, örn. &quot;nas&quot;, DNS Yönlendiriciye gönder,
+hiçbir ağ bağdaştırıcısının DNS soneki olmasa bile:
+onları üst DNS sunucuları, LLMNR ve mDNS üzerinden bulur.
+
+Fort Firewall Hizmeti, DNS filtrelenirken DNS İstemcisinin &quot;AllowUnqualifiedQuery&quot; kayıt defteri değerini ayarlar
+ve ardından önceki değeri geri yükler.
+
+Yalnızca yukarıdaki NRPT kuralıyla</translation>
+    </message>
+    <message>
+        <source>Windows 7 ignores the rule of the Name Resolution Policy Table, so set the network adapters&apos; DNS servers to 127.0.0.1 and the upstream DNS servers here</source>
+        <translation>Windows 7, Ad Çözümleme İlkesi Tablosu&apos;nun kuralını yok sayar; bu nedenle ağ bağdaştırıcılarının DNS sunucularını 127.0.0.1 olarak, üst DNS sunucularını da burada ayarlayın</translation>
+    </message>
+    <message>
+        <source>the rule of the Name Resolution Policy Table is overridden, e.g. by the Group Policy&apos;s rules</source>
+        <translation>Ad Çözümleme İlkesi Tablosu&apos;nun kuralı geçersiz kılınıyor, ör. Grup İlkesi&apos;nin kurallarıyla</translation>
+    </message>
+    <message>
+        <source>the network adapters&apos; DNS servers aren&apos;t set to 127.0.0.1 and ::1</source>
+        <translation>ağ bağdaştırıcılarının DNS sunucuları 127.0.0.1 ve ::1 olarak ayarlanmamış</translation>
+    </message>
+    <message>
+        <source>%1, or the connections to the port 53 of the loopback are blocked, e.g. by a VPN&apos;s DNS leak protection</source>
+        <translation>%1 ya da geri döngünün 53 portuna bağlantılar engelleniyor, ör. bir VPN&apos;in DNS sızıntısı korumasıyla</translation>
     </message>
     <message>
         <source>Timeout</source>
@@ -1090,8 +1200,10 @@ Yeni bir yedeğin olduğundan emin ol.</translation>
         <translation>Ülke:</translation>
     </message>
     <message>
-        <source>Two-letter codes of the remote addresses&apos; countries (ISO 3166-1 alpha-2); XL: local network, ZZ: unknown</source>
-        <translation>Uzak adreslerin ülkelerinin iki harfli kodları (ISO 3166-1 alpha-2); XL: yerel ağ, ZZ: bilinmeyen</translation>
+        <source>Two-letter codes of the remote addresses&apos; countries (ISO 3166-1 alpha-2);
+XL: local network, ZZ: unknown</source>
+        <translation>Uzak adreslerin ülkelerinin iki harfli kodları (ISO 3166-1 alpha-2);
+XL: yerel ağ, ZZ: bilinmeyen</translation>
     </message>
     <message>
         <source>Host:</source>
@@ -1296,8 +1408,12 @@ Yeni bir yedeğin olduğundan emin ol.</translation>
         <translation>Bilinmeyen</translation>
     </message>
     <message>
-        <source>The name, which the program resolved to the remote IP: the IP is of the host() filters&apos; and the Hosts Zones&apos; names, which the DNS Forwarder matches the name by.</source>
-        <translation>Programın uzak IP&apos;ye çözümlediği ad: IP, DNS Yönlendiricinin bu adı eşleştirdiği host() filtrelerinin ve Host Bölgelerinin adlarına ait sayılır.</translation>
+        <source>The name, which the program resolved to the remote IP:
+the IP is of the host() filters&apos; and the Hosts Zones&apos; names,
+which the DNS Forwarder matches the name by.</source>
+        <translation>Programın uzak IP&apos;ye çözümlediği ad:
+IP, DNS Yönlendiricinin bu adı eşleştirdiği
+host() filtrelerinin ve Host Bölgelerinin adlarına ait sayılır.</translation>
     </message>
     <message>
         <source>Local IP:</source>
@@ -1312,16 +1428,20 @@ Yeni bir yedeğin olduğundan emin ol.</translation>
         <translation>Geri Döngü</translation>
     </message>
     <message>
-        <source>The connection to an address of this computer. The addresses 127.0.0.0/8 and ::1 are always loopback.</source>
-        <translation>Bu bilgisayarın bir adresine bağlantı. 127.0.0.0/8 ve ::1 adresleri her zaman geri döngüdür.</translation>
+        <source>The connection to an address of this computer.
+The addresses 127.0.0.0/8 and ::1 are always loopback.</source>
+        <translation>Bu bilgisayarın bir adresine bağlantı.
+127.0.0.0/8 ve ::1 adresleri her zaman geri döngüdür.</translation>
     </message>
     <message>
         <source>DNS Forwarder</source>
         <translation>DNS Yönlendirici</translation>
     </message>
     <message>
-        <source>The connection of Fort Firewall&apos;s Service, allowed while DNS is filtered. Without the Service it&apos;s filtered as the other programs&apos; ones.</source>
-        <translation>Fort Firewall Hizmetinin DNS filtrelenirken izin verilen bağlantısı. Hizmet olmadan diğer programlarınkiler gibi filtrelenir.</translation>
+        <source>The connection of Fort Firewall&apos;s Service, allowed while DNS is filtered.
+Without the Service it&apos;s filtered as the other programs&apos; ones.</source>
+        <translation>Fort Firewall Hizmetinin DNS filtrelenirken izin verilen bağlantısı.
+Hizmet olmadan diğer programlarınkiler gibi filtrelenir.</translation>
     </message>
     <message>
         <source>Network Profile:</source>
@@ -1917,16 +2037,20 @@ Yeni bir yedeğin olduğundan emin ol.</translation>
         <translation>Ayrıcalıklı</translation>
     </message>
     <message>
-        <source>A program is enabled only if ANY of its exclusive groups is enabled, or, without exclusive groups, ANY of its groups is enabled.</source>
-        <translation>Bir program yalnızca özel gruplarından HERHANGİ BİRİ etkinse veya özel grubu yoksa gruplarından HERHANGİ BİRİ etkinse etkindir.</translation>
+        <source>A program is enabled only if ANY of its exclusive groups is enabled,
+or, without exclusive groups, ANY of its groups is enabled.</source>
+        <translation>Bir program yalnızca özel gruplarından HERHANGİ BİRİ etkinse veya
+özel grubu yoksa gruplarından HERHANGİ BİRİ etkinse etkindir.</translation>
     </message>
     <message>
         <source>Rule:</source>
         <translation>Kural:</translation>
     </message>
     <message>
-        <source>The Rule is applied to the Group&apos;s programs before their own Rule, while the Group is active.</source>
-        <translation>Kural, Grup etkinken Grubun programlarına kendi Kurallarından önce uygulanır.</translation>
+        <source>The Rule is applied to the Group&apos;s programs before their own Rule,
+while the Group is active.</source>
+        <translation>Kural, Grup etkinken
+Grubun programlarına kendi Kurallarından önce uygulanır.</translation>
     </message>
     <message>
         <source>The Group is active only in this Time Period.</source>
@@ -1979,9 +2103,11 @@ Yeni bir yedeğin olduğundan emin ol.</translation>
     <name>GroupsSelector</name>
     <message>
         <source>Select Groups.
-A program is enabled only if ANY of its exclusive groups is enabled, or, without exclusive groups, ANY of its groups is enabled.</source>
+A program is enabled only if ANY of its exclusive groups is enabled,
+or, without exclusive groups, ANY of its groups is enabled.</source>
         <translation>Grupları seç.
-Bir program yalnızca özel gruplarından HERHANGİ BİRİ etkinse veya özel grubu yoksa gruplarından HERHANGİ BİRİ etkinse etkindir.</translation>
+Bir program yalnızca özel gruplarından HERHANGİ BİRİ etkinse veya
+özel grubu yoksa gruplarından HERHANGİ BİRİ etkinse etkindir.</translation>
     </message>
     <message>
         <source>Groups</source>
@@ -2824,8 +2950,10 @@ Veya bir pencereyi menüsündeki &quot;Fort&apos;a Yerleştir&quot; öğesiyle b
         <translation>Otomatik Öğrenme Süresi:</translation>
     </message>
     <message>
-        <source>How long the Auto-Learn Filter Mode lasts, then it switches to &quot;Ask to Connect&quot; (Disabled: no limit)</source>
-        <translation>Otomatik Öğren Filtreleme Modunun ne kadar süreceği, sonra &quot;Bağlantı Kurmayı İste&quot; moduna geçer (Devre Dışı: sınırsız)</translation>
+        <source>How long the Auto-Learn Filter Mode lasts,
+then it switches to &quot;Ask to Connect&quot; (Disabled: no limit)</source>
+        <translation>Otomatik Öğren Filtreleme Modunun ne kadar süreceği,
+sonra &quot;Bağlantı Kurmayı İste&quot; moduna geçer (Devre Dışı: sınırsız)</translation>
     </message>
     <message>
         <source>Ask to Connect timeout:</source>
@@ -2836,8 +2964,10 @@ Veya bir pencereyi menüsündeki &quot;Fort&apos;a Yerleştir&quot; öğesiyle b
         <translation>Bir bağlantının kararınızı ne kadar bekleyeceği, sonra engellenir</translation>
     </message>
     <message>
-        <source>Keep the boot-time filter, so the traffic is blocked before the firewall starts and while it is stopped</source>
-        <translation>Önyükleme filtresini koru; böylece trafik güvenlik duvarı başlamadan önce ve durdurulmuşken engellenir</translation>
+        <source>Keep the boot-time filter,
+so the traffic is blocked before the firewall starts and while it is stopped</source>
+        <translation>Önyükleme filtresini koru;
+böylece trafik güvenlik duvarı başlamadan önce ve durdurulmuşken engellenir</translation>
     </message>
     <message>
         <source>Don&apos;t answer the incoming connection attempts to the closed ports</source>
@@ -3324,8 +3454,10 @@ Veya bir pencereyi menüsündeki &quot;Fort&apos;a Yerleştir&quot; öğesiyle b
         <translation>Alt Süreçleri Sonlandır</translation>
     </message>
     <message>
-        <source>Stop the program from starting new child processes (restart the program after changing this option)</source>
-        <translation>Programın yeni alt süreçler başlatmasını engelle (bu seçeneği değiştirdikten sonra programı yeniden başlatın)</translation>
+        <source>Stop the program from starting new child processes
+(restart the program after changing this option)</source>
+        <translation>Programın yeni alt süreçler başlatmasını engelle
+(bu seçeneği değiştirdikten sonra programı yeniden başlatın)</translation>
     </message>
     <message>
         <source>Parked</source>
@@ -3714,8 +3846,10 @@ Lütfen aynı yolu kullanan başka bir programı dene.</translation>
         <translation>İzin Kuralı: Önceden Ayarlanmış Kuralları yalnızca kendi bölgeleri ve metni eşleştiğinde denetlenir</translation>
     </message>
     <message>
-        <source>Test the zones only by the &quot;zones&quot; filter of the Rule&apos;s text, not as the Rule&apos;s own condition</source>
-        <translation>Bölgeleri Kuralın kendi koşulu olarak değil, yalnızca Kural metnindeki &quot;zones&quot; filtresiyle sına</translation>
+        <source>Test the zones only by the &quot;zones&quot; filter of the Rule&apos;s text,
+not as the Rule&apos;s own condition</source>
+        <translation>Bölgeleri Kuralın kendi koşulu olarak değil,
+yalnızca Kural metnindeki &quot;zones&quot; filtresiyle sına</translation>
     </message>
     <message>
         <source>Add Filter</source>
@@ -4145,8 +4279,10 @@ Değişiklikler kaydedilsin mi?</translation>
         <translation>Bul</translation>
     </message>
     <message>
-        <source>Run the service in its own process, so Fort can see it separately from the other services</source>
-        <translation>Hizmeti kendi sürecinde çalıştır; böylece Fort onu diğer hizmetlerden ayrı görebilir</translation>
+        <source>Run the service in its own process,
+so Fort can see it separately from the other services</source>
+        <translation>Hizmeti kendi sürecinde çalıştır;
+böylece Fort onu diğer hizmetlerden ayrı görebilir</translation>
     </message>
     <message>
         <source>Restore the original configuration of the service</source>

@@ -871,20 +871,36 @@ Make sure that you have a fresh backup.</source>
         <translation>فیلتر کردن DNS</translation>
     </message>
     <message>
-        <source>Resolve the host names by the upstream DNS servers, adding the addresses of the Hosts Zones used by the IP Addresses, Programs and Rules and of the host() filters before answering; the names of the Block Zones are not found (only with the Service). The programs resolving the names by DNS over HTTPS themselves, e.g. the browsers with Secure DNS, bypass the DNS Forwarder</source>
-        <translation>نام میزبان‌ها را از طریق سرورهای DNS بالادستی تفکیک می‌کند و پیش از پاسخ، آدرس‌های مناطق میزبان‌ها که در آدرس‌های IP، برنامه‌ها و قوانین استفاده شده‌اند و آدرس‌های فیلترهای host() را اضافه می‌کند؛ نام‌های مناطق مسدودسازی پیدا نمی‌شوند (فقط با سرویس). برنامه‌هایی که خودشان نام‌ها را با DNS over HTTPS تفکیک می‌کنند، مثلاً مرورگرهایی با DNS امن، بازارسال‌کننده DNS را دور می‌زنند</translation>
+        <source>Resolve the host names by the upstream DNS servers,
+adding the addresses of the Hosts Zones used by the IP Addresses, Programs and Rules
+and of the host() filters before answering;
+the names of the Block Zones are not found (only with the Service).
+
+The programs resolving the names by DNS over HTTPS themselves,
+e.g. the browsers with Secure DNS, bypass the DNS Forwarder</source>
+        <translation>نام میزبان‌ها را از طریق سرورهای DNS بالادستی تفکیک می‌کند و پیش از پاسخ،
+آدرس‌های مناطق میزبان‌ها که در آدرس‌های IP، برنامه‌ها و قوانین
+استفاده شده‌اند و آدرس‌های فیلترهای host() را اضافه می‌کند؛
+نام‌های مناطق مسدودسازی پیدا نمی‌شوند (فقط با سرویس).
+
+برنامه‌هایی که خودشان نام‌ها را با DNS over HTTPS تفکیک می‌کنند،
+مثلاً مرورگرهایی با DNS امن، بازارسال‌کننده DNS را دور می‌زنند</translation>
     </message>
     <message>
-        <source>Ask each server for &quot;example.com&quot; and check that the system&apos;s DNS queries are sent to the DNS Forwarder (only with the Service)</source>
-        <translation>پرسیدن «example.com» از هر سرور و بررسی ارسال پرس‌وجوهای DNS سیستم به بازارسال‌کننده DNS (فقط با سرویس)</translation>
+        <source>Ask each server for &quot;example.com&quot; and check that the system&apos;s DNS queries
+are sent to the DNS Forwarder (only with the Service)</source>
+        <translation>پرسیدن «example.com» از هر سرور و بررسی ارسال پرس‌وجوهای DNS
+سیستم به بازارسال‌کننده DNS (فقط با سرویس)</translation>
     </message>
     <message>
         <source>Block Zones:</source>
         <translation>مناطق مسدودسازی:</translation>
     </message>
     <message>
-        <source>The names of the enabled Hosts Zones are not found, even if a host() filter lists them</source>
-        <translation>نام‌های مناطق میزبان‌های فعال پیدا نمی‌شوند، حتی اگر یک فیلتر host() آن‌ها را فهرست کند</translation>
+        <source>The names of the enabled Hosts Zones are not found,
+even if a host() filter lists them</source>
+        <translation>نام‌های مناطق میزبان‌های فعال پیدا نمی‌شوند،
+حتی اگر یک فیلتر host() آن‌ها را فهرست کند</translation>
     </message>
     <message>
         <source>Block ports 53 and 853 for other programs</source>
@@ -893,10 +909,6 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Upstream DNS servers:</source>
         <translation>سرورهای DNS بالادستی:</translation>
-    </message>
-    <message>
-        <source>the rule of the Name Resolution Policy Table is overridden, e.g. by the Group Policy&apos;s rules, or the connections to the port 53 of the loopback are blocked, e.g. by a VPN&apos;s DNS leak protection</source>
-        <translation>قانون جدول خط‌مشی تفکیک نام بازنویسی شده است، مثلاً با قوانین خط‌مشی گروه، یا اتصال‌ها به پورت 53 حلقه‌بازگشت مسدود می‌شوند، مثلاً با محافظت VPN در برابر نشت DNS</translation>
     </message>
     <message>
         <source>The system&apos;s DNS queries aren&apos;t sent to the DNS Forwarder: %1</source>
@@ -911,28 +923,60 @@ Make sure that you have a fresh backup.</source>
         <translation>سفارشی</translation>
     </message>
     <message>
-        <source>Block the connections of the programs other than Fort Firewall&apos;s Service to the DNS servers&apos; port 53 and to the DNS over TLS and over QUIC servers&apos; port 853, while DNS is filtered: they can&apos;t resolve the names past the DNS Forwarder by these protocols. The programs using their own DNS resolver instead of the system&apos;s one can&apos;t resolve the names at all. Turn it on after checking that the names are resolved with DNS filtered: while the DNS Forwarder fails, e.g. its port is blocked by a VPN, no name is resolved. DNS over HTTPS goes to the port 443 of the web sites, which isn&apos;t blocked</source>
-        <translation>مسدود کردن اتصال‌های برنامه‌های غیر از سرویس Fort Firewall به پورت 53 سرورهای DNS و پورت 853 سرورهای DNS over TLS و over QUIC، هنگامی که DNS فیلتر می‌شود: آن‌ها نمی‌توانند نام‌ها را با این پروتکل‌ها و با دور زدن بازارسال‌کننده DNS تفکیک کنند. برنامه‌هایی که به جای تفکیک‌کننده سیستم از تفکیک‌کننده DNS خودشان استفاده می‌کنند، اصلاً نمی‌توانند نام‌ها را تفکیک کنند. آن را پس از بررسی اینکه نام‌ها با فیلتر شدن DNS تفکیک می‌شوند روشن کنید: تا زمانی که بازارسال‌کننده DNS از کار افتاده است، مثلاً پورت آن با یک VPN مسدود شده است، هیچ نامی تفکیک نمی‌شود. DNS over HTTPS به پورت 443 وب‌سایت‌ها می‌رود که مسدود نمی‌شود</translation>
+        <source>Block the connections of the programs other than Fort Firewall&apos;s Service
+to the DNS servers&apos; port 53 and to the DNS over TLS and over QUIC servers&apos; port 853,
+while DNS is filtered:
+they can&apos;t resolve the names past the DNS Forwarder by these protocols.
+The programs using their own DNS resolver instead of the system&apos;s one
+can&apos;t resolve the names at all.
+
+Turn it on after checking that the names are resolved with DNS filtered:
+while the DNS Forwarder fails, e.g. its port is blocked by a VPN,
+no name is resolved.
+
+DNS over HTTPS goes to the port 443 of the web sites, which isn&apos;t blocked</source>
+        <translation>مسدود کردن اتصال‌های برنامه‌های غیر از سرویس Fort Firewall
+به پورت 53 سرورهای DNS و پورت 853 سرورهای DNS over TLS و over QUIC،
+هنگامی که DNS فیلتر می‌شود:
+آن‌ها نمی‌توانند نام‌ها را با این پروتکل‌ها و با دور زدن بازارسال‌کننده DNS تفکیک کنند.
+برنامه‌هایی که به جای تفکیک‌کننده سیستم از تفکیک‌کننده DNS خودشان استفاده می‌کنند،
+اصلاً نمی‌توانند نام‌ها را تفکیک کنند.
+
+آن را پس از بررسی اینکه نام‌ها با فیلتر شدن DNS تفکیک می‌شوند روشن کنید:
+تا زمانی که بازارسال‌کننده DNS از کار افتاده است، مثلاً پورت آن با یک VPN مسدود شده است،
+هیچ نامی تفکیک نمی‌شود.
+
+DNS over HTTPS به پورت 443 وب‌سایت‌ها می‌رود که مسدود نمی‌شود</translation>
     </message>
     <message>
         <source>Test</source>
         <translation>آزمایش</translation>
     </message>
     <message>
-        <source>A server per line: addresses, e.g. &quot;1.1.1.1&quot;, or DNS over HTTPS URLs with the server&apos;s address, e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;</source>
-        <translation>یک سرور در هر خط: آدرس‌ها، مثلاً «1.1.1.1»، یا URLهای DNS over HTTPS با آدرس سرور، مثلاً «https://dns.example/dns-query?ip=192.0.2.1»</translation>
+        <source>A server per line:
+addresses, e.g. &quot;1.1.1.1&quot;,
+or DNS over HTTPS URLs with the server&apos;s address,
+e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;</source>
+        <translation>یک سرور در هر خط:
+آدرس‌ها، مثلاً «1.1.1.1»،
+یا URLهای DNS over HTTPS با آدرس سرور،
+مثلاً «https://dns.example/dns-query?ip=192.0.2.1»</translation>
     </message>
     <message>
-        <source>A server per line, all of one protocol: addresses, e.g. &quot;1.1.1.1&quot;, DNS over HTTPS URLs with the server&apos;s address, e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;, or DNS over HTTP/3 ones, e.g. &quot;h3://dns.example/dns-query?ip=192.0.2.1&quot;</source>
-        <translation>یک سرور در هر خط، همه با یک پروتکل: آدرس‌ها، مثلاً «1.1.1.1»، URLهای DNS over HTTPS با آدرس سرور، مثلاً «https://dns.example/dns-query?ip=192.0.2.1»، یا URLهای DNS over HTTP/3، مثلاً «h3://dns.example/dns-query?ip=192.0.2.1»</translation>
+        <source>A server per line, all of one protocol:
+addresses, e.g. &quot;1.1.1.1&quot;,
+DNS over HTTPS URLs with the server&apos;s address,
+e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;,
+or DNS over HTTP/3 ones, e.g. &quot;h3://dns.example/dns-query?ip=192.0.2.1&quot;</source>
+        <translation>یک سرور در هر خط، همه با یک پروتکل:
+آدرس‌ها، مثلاً «1.1.1.1»،
+URLهای DNS over HTTPS با آدرس سرور،
+مثلاً «https://dns.example/dns-query?ip=192.0.2.1»،
+یا URLهای DNS over HTTP/3، مثلاً «h3://dns.example/dns-query?ip=192.0.2.1»</translation>
     </message>
     <message>
         <source>Resolve the single-label names without a DNS suffix</source>
         <translation>تفکیک نام‌های تک‌برچسبی بدون پسوند DNS</translation>
-    </message>
-    <message>
-        <source>Send the names without a dot, e.g. &quot;nas&quot;, to the DNS Forwarder even if no network adapter has a DNS suffix: it finds them by the upstream DNS servers, LLMNR and mDNS. Fort Firewall&apos;s Service sets the DNS Client&apos;s &quot;AllowUnqualifiedQuery&quot; registry value while DNS is filtered and then restores the previous one</source>
-        <translation>ارسال نام‌های بدون نقطه، مانند «nas»، به بازارسال‌کننده DNS حتی اگر هیچ آداپتور شبکه‌ای پسوند DNS نداشته باشد: آن‌ها را از طریق سرورهای DNS بالادستی، LLMNR و mDNS پیدا می‌کند. سرویس Fort Firewall هنگام فیلتر شدن DNS مقدار رجیستری «AllowUnqualifiedQuery» کلاینت DNS را تنظیم می‌کند و سپس مقدار قبلی را بازمی‌گرداند</translation>
     </message>
     <message>
         <source>System&apos;s DNS queries</source>
@@ -979,12 +1023,16 @@ Make sure that you have a fresh backup.</source>
         <translation>بازارسال‌کننده DNS نام‌های مناطق مسدودسازی فعال را که هنوز به‌روزرسانی نشده‌اند مسدود نمی‌کند: آن‌ها را در پنجره مناطق به‌روزرسانی کنید</translation>
     </message>
     <message>
-        <source>The DNS Forwarder doesn&apos;t resolve the names: the names of the enabled Block Zones aren&apos;t loaded</source>
-        <translation>بازارسال‌کننده DNS نام‌ها را تفکیک نمی‌کند: نام‌های مناطق مسدودسازی فعال بارگذاری نشده‌اند</translation>
+        <source>The DNS Forwarder doesn&apos;t resolve the names: the network adapters have only the loopback DNS servers, so set the upstream DNS servers</source>
+        <translation>بازارسال‌کننده DNS نام‌ها را تفکیک نمی‌کند: آداپتورهای شبکه فقط سرورهای DNS حلقه‌بازگشت دارند، پس سرورهای DNS بالادستی را تنظیم کنید</translation>
     </message>
     <message>
-        <source>Windows 7 ignores the rule of the Name Resolution Policy Table, so set the network adapters&apos; DNS servers to 127.0.0.1</source>
-        <translation>Windows 7 قانون جدول خط‌مشی تفکیک نام را نادیده می‌گیرد، پس سرورهای DNS آداپتورهای شبکه را روی 127.0.0.1 تنظیم کنید</translation>
+        <source>%1, or redirect the system&apos;s DNS queries by the NRPT rule and set the adapters&apos; other DNS servers</source>
+        <translation>%1، یا مسیر پرس‌وجوهای DNS سیستم را با قانون NRPT تغییر دهید و سرورهای DNS دیگری برای آداپتورها تنظیم کنید</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder doesn&apos;t resolve the names: the names of the enabled Block Zones aren&apos;t loaded</source>
+        <translation>بازارسال‌کننده DNS نام‌ها را تفکیک نمی‌کند: نام‌های مناطق مسدودسازی فعال بارگذاری نشده‌اند</translation>
     </message>
     <message>
         <source>Error: %1</source>
@@ -993,6 +1041,68 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Testing...</source>
         <translation>در حال آزمایش...</translation>
+    </message>
+    <message>
+        <source>Redirect the system&apos;s DNS queries by an NRPT rule</source>
+        <translation>تغییر مسیر پرس‌وجوهای DNS سیستم با یک قانون NRPT</translation>
+    </message>
+    <message>
+        <source>Send the system&apos;s DNS queries to the DNS Forwarder
+by a rule of the Name Resolution Policy Table.
+
+With any such rule Chrome and Edge resolve the names by the system
+instead of their own DNS client:
+they don&apos;t get the HTTPS records and don&apos;t use Encrypted Client Hello.
+
+Without the rule set the network adapters&apos; DNS servers to 127.0.0.1 and ::1,
+and the upstream DNS servers here:
+then no name is resolved while the DNS Forwarder doesn&apos;t work,
+e.g. DNS isn&apos;t filtered or Fort Firewall&apos;s Service is stopped</source>
+        <translation>ارسال پرس‌وجوهای DNS سیستم به بازارسال‌کننده DNS
+با یک قانون جدول خط‌مشی تفکیک نام.
+
+با هر قانونی از این نوع، Chrome و Edge نام‌ها را از طریق سیستم تفکیک می‌کنند
+به جای کلاینت DNS خودشان:
+رکوردهای HTTPS را دریافت نمی‌کنند و از Encrypted Client Hello استفاده نمی‌کنند.
+
+بدون این قانون، سرورهای DNS آداپتورهای شبکه را روی 127.0.0.1 و ::1
+و سرورهای DNS بالادستی را اینجا تنظیم کنید:
+آنگاه تا زمانی که بازارسال‌کننده DNS کار نمی‌کند، هیچ نامی تفکیک نمی‌شود،
+مثلاً DNS فیلتر نمی‌شود یا سرویس Fort Firewall متوقف شده است</translation>
+    </message>
+    <message>
+        <source>Send the names without a dot, e.g. &quot;nas&quot;, to the DNS Forwarder
+even if no network adapter has a DNS suffix:
+it finds them by the upstream DNS servers, LLMNR and mDNS.
+
+Fort Firewall&apos;s Service sets the DNS Client&apos;s &quot;AllowUnqualifiedQuery&quot; registry value
+while DNS is filtered and then restores the previous one.
+
+Only with the NRPT rule above</source>
+        <translation>ارسال نام‌های بدون نقطه، مانند «nas»، به بازارسال‌کننده DNS
+حتی اگر هیچ آداپتور شبکه‌ای پسوند DNS نداشته باشد:
+آن‌ها را از طریق سرورهای DNS بالادستی، LLMNR و mDNS پیدا می‌کند.
+
+سرویس Fort Firewall مقدار رجیستری «AllowUnqualifiedQuery» کلاینت DNS را
+هنگام فیلتر شدن DNS تنظیم می‌کند و سپس مقدار قبلی را بازمی‌گرداند.
+
+فقط با قانون NRPT بالا</translation>
+    </message>
+    <message>
+        <source>Windows 7 ignores the rule of the Name Resolution Policy Table, so set the network adapters&apos; DNS servers to 127.0.0.1 and the upstream DNS servers here</source>
+        <translation>Windows 7 قانون جدول خط‌مشی تفکیک نام را نادیده می‌گیرد، پس سرورهای DNS آداپتورهای شبکه را روی 127.0.0.1 و سرورهای DNS بالادستی را اینجا تنظیم کنید</translation>
+    </message>
+    <message>
+        <source>the rule of the Name Resolution Policy Table is overridden, e.g. by the Group Policy&apos;s rules</source>
+        <translation>قانون جدول خط‌مشی تفکیک نام بازنویسی شده است، مثلاً با قوانین خط‌مشی گروه</translation>
+    </message>
+    <message>
+        <source>the network adapters&apos; DNS servers aren&apos;t set to 127.0.0.1 and ::1</source>
+        <translation>سرورهای DNS آداپتورهای شبکه روی 127.0.0.1 و ::1 تنظیم نشده‌اند</translation>
+    </message>
+    <message>
+        <source>%1, or the connections to the port 53 of the loopback are blocked, e.g. by a VPN&apos;s DNS leak protection</source>
+        <translation>%1، یا اتصال‌ها به پورت 53 حلقه‌بازگشت مسدود می‌شوند، مثلاً با محافظت VPN در برابر نشت DNS</translation>
     </message>
     <message>
         <source>Timeout</source>
@@ -1090,8 +1200,10 @@ Make sure that you have a fresh backup.</source>
         <translation>کشور:</translation>
     </message>
     <message>
-        <source>Two-letter codes of the remote addresses&apos; countries (ISO 3166-1 alpha-2); XL: local network, ZZ: unknown</source>
-        <translation>کدهای دوحرفی کشورهای نشانی‌های راه دور (ISO 3166-1 alpha-2)؛ XL: شبکه محلی، ZZ: ناشناخته</translation>
+        <source>Two-letter codes of the remote addresses&apos; countries (ISO 3166-1 alpha-2);
+XL: local network, ZZ: unknown</source>
+        <translation>کدهای دوحرفی کشورهای نشانی‌های راه دور (ISO 3166-1 alpha-2)؛
+XL: شبکه محلی، ZZ: ناشناخته</translation>
     </message>
     <message>
         <source>Host:</source>
@@ -1296,8 +1408,12 @@ Make sure that you have a fresh backup.</source>
         <translation>ناشناخته</translation>
     </message>
     <message>
-        <source>The name, which the program resolved to the remote IP: the IP is of the host() filters&apos; and the Hosts Zones&apos; names, which the DNS Forwarder matches the name by.</source>
-        <translation>نامی که برنامه به IP راه دور تفکیک کرد: این IP متعلق به نام‌های فیلترهای host() و مناطق میزبان‌ها در نظر گرفته می‌شود که بازارسال‌کننده DNS این نام را با آن‌ها تطبیق می‌دهد.</translation>
+        <source>The name, which the program resolved to the remote IP:
+the IP is of the host() filters&apos; and the Hosts Zones&apos; names,
+which the DNS Forwarder matches the name by.</source>
+        <translation>نامی که برنامه به IP راه دور تفکیک کرد:
+این IP متعلق به نام‌های فیلترهای host() و مناطق میزبان‌ها در نظر گرفته می‌شود
+که بازارسال‌کننده DNS این نام را با آن‌ها تطبیق می‌دهد.</translation>
     </message>
     <message>
         <source>Local IP:</source>
@@ -1312,16 +1428,20 @@ Make sure that you have a fresh backup.</source>
         <translation>حلقه‌بازگشت</translation>
     </message>
     <message>
-        <source>The connection to an address of this computer. The addresses 127.0.0.0/8 and ::1 are always loopback.</source>
-        <translation>اتصال به یکی از آدرس‌های همین رایانه. آدرس‌های 127.0.0.0/8 و ::1 همیشه حلقه‌بازگشت هستند.</translation>
+        <source>The connection to an address of this computer.
+The addresses 127.0.0.0/8 and ::1 are always loopback.</source>
+        <translation>اتصال به یکی از آدرس‌های همین رایانه.
+آدرس‌های 127.0.0.0/8 و ::1 همیشه حلقه‌بازگشت هستند.</translation>
     </message>
     <message>
         <source>DNS Forwarder</source>
         <translation>بازارسال‌کننده DNS</translation>
     </message>
     <message>
-        <source>The connection of Fort Firewall&apos;s Service, allowed while DNS is filtered. Without the Service it&apos;s filtered as the other programs&apos; ones.</source>
-        <translation>اتصال سرویس Fort Firewall، که هنگام فیلتر شدن DNS مجاز است. بدون سرویس، مانند اتصال‌های برنامه‌های دیگر فیلتر می‌شود.</translation>
+        <source>The connection of Fort Firewall&apos;s Service, allowed while DNS is filtered.
+Without the Service it&apos;s filtered as the other programs&apos; ones.</source>
+        <translation>اتصال سرویس Fort Firewall، که هنگام فیلتر شدن DNS مجاز است.
+بدون سرویس، مانند اتصال‌های برنامه‌های دیگر فیلتر می‌شود.</translation>
     </message>
     <message>
         <source>Network Profile:</source>
@@ -1917,16 +2037,20 @@ Make sure that you have a fresh backup.</source>
         <translation>انحصاری</translation>
     </message>
     <message>
-        <source>A program is enabled only if ANY of its exclusive groups is enabled, or, without exclusive groups, ANY of its groups is enabled.</source>
-        <translation>یک برنامه فقط زمانی فعال است که دست‌کم یکی از گروه‌های انحصاری‌اش فعال باشد، یا اگر گروه انحصاری ندارد، دست‌کم یکی از گروه‌هایش فعال باشد.</translation>
+        <source>A program is enabled only if ANY of its exclusive groups is enabled,
+or, without exclusive groups, ANY of its groups is enabled.</source>
+        <translation>یک برنامه فقط زمانی فعال است که دست‌کم یکی از گروه‌های انحصاری‌اش فعال باشد،
+یا اگر گروه انحصاری ندارد، دست‌کم یکی از گروه‌هایش فعال باشد.</translation>
     </message>
     <message>
         <source>Rule:</source>
         <translation>قانون:</translation>
     </message>
     <message>
-        <source>The Rule is applied to the Group&apos;s programs before their own Rule, while the Group is active.</source>
-        <translation>تا زمانی که گروه فعال است، قانون آن پیش از قانون خودِ برنامه‌های گروه بر آن‌ها اعمال می‌شود.</translation>
+        <source>The Rule is applied to the Group&apos;s programs before their own Rule,
+while the Group is active.</source>
+        <translation>تا زمانی که گروه فعال است،
+قانون آن پیش از قانون خودِ برنامه‌های گروه بر آن‌ها اعمال می‌شود.</translation>
     </message>
     <message>
         <source>The Group is active only in this Time Period.</source>
@@ -1979,9 +2103,11 @@ Make sure that you have a fresh backup.</source>
     <name>GroupsSelector</name>
     <message>
         <source>Select Groups.
-A program is enabled only if ANY of its exclusive groups is enabled, or, without exclusive groups, ANY of its groups is enabled.</source>
+A program is enabled only if ANY of its exclusive groups is enabled,
+or, without exclusive groups, ANY of its groups is enabled.</source>
         <translation>انتخاب گروه‌ها.
-یک برنامه فقط زمانی فعال است که دست‌کم یکی از گروه‌های انحصاری‌اش فعال باشد، یا اگر گروه انحصاری ندارد، دست‌کم یکی از گروه‌هایش فعال باشد.</translation>
+یک برنامه فقط زمانی فعال است که دست‌کم یکی از گروه‌های انحصاری‌اش فعال باشد،
+یا اگر گروه انحصاری ندارد، دست‌کم یکی از گروه‌هایش فعال باشد.</translation>
     </message>
     <message>
         <source>Groups</source>
@@ -2824,8 +2950,10 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
         <translation>مدت یادگیری خودکار:</translation>
     </message>
     <message>
-        <source>How long the Auto-Learn Filter Mode lasts, then it switches to &quot;Ask to Connect&quot; (Disabled: no limit)</source>
-        <translation>مدتی که حالت فیلتر یادگیری خودکار ادامه دارد و سپس به «پرسش برای اتصال» تغییر می‌کند (غیرفعال: بدون محدودیت)</translation>
+        <source>How long the Auto-Learn Filter Mode lasts,
+then it switches to &quot;Ask to Connect&quot; (Disabled: no limit)</source>
+        <translation>مدتی که حالت فیلتر یادگیری خودکار ادامه دارد
+و سپس به «پرسش برای اتصال» تغییر می‌کند (غیرفعال: بدون محدودیت)</translation>
     </message>
     <message>
         <source>Ask to Connect timeout:</source>
@@ -2836,8 +2964,10 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
         <translation>مدتی که یک اتصال منتظر تصمیم شما می‌ماند و سپس مسدود می‌شود</translation>
     </message>
     <message>
-        <source>Keep the boot-time filter, so the traffic is blocked before the firewall starts and while it is stopped</source>
-        <translation>حفظ فیلتر زمان بوت تا ترافیک پیش از شروع فایروال و در زمان توقف آن مسدود شود</translation>
+        <source>Keep the boot-time filter,
+so the traffic is blocked before the firewall starts and while it is stopped</source>
+        <translation>حفظ فیلتر زمان بوت
+تا ترافیک پیش از شروع فایروال و در زمان توقف آن مسدود شود</translation>
     </message>
     <message>
         <source>Don&apos;t answer the incoming connection attempts to the closed ports</source>
@@ -3324,8 +3454,10 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
         <translation>خاتمه فرایندهای فرزند</translation>
     </message>
     <message>
-        <source>Stop the program from starting new child processes (restart the program after changing this option)</source>
-        <translation>جلوگیری از شروع فرایندهای فرزند جدید توسط برنامه (پس از تغییر این گزینه برنامه را دوباره راه‌اندازی کنید)</translation>
+        <source>Stop the program from starting new child processes
+(restart the program after changing this option)</source>
+        <translation>جلوگیری از شروع فرایندهای فرزند جدید توسط برنامه
+(پس از تغییر این گزینه برنامه را دوباره راه‌اندازی کنید)</translation>
     </message>
     <message>
         <source>Parked</source>
@@ -3715,8 +3847,10 @@ Please check other program with the same path.</source>
         <translation>قانون مجاز: قوانین از پیش تعیین‌شده آن فقط وقتی بررسی می‌شوند که مناطق و متن خودش مطابقت داشته باشد</translation>
     </message>
     <message>
-        <source>Test the zones only by the &quot;zones&quot; filter of the Rule&apos;s text, not as the Rule&apos;s own condition</source>
-        <translation>آزمایش مناطق فقط با فیلتر «zones» در متن قانون، نه به‌عنوان شرط خود قانون</translation>
+        <source>Test the zones only by the &quot;zones&quot; filter of the Rule&apos;s text,
+not as the Rule&apos;s own condition</source>
+        <translation>آزمایش مناطق فقط با فیلتر «zones» در متن قانون،
+نه به‌عنوان شرط خود قانون</translation>
     </message>
     <message>
         <source>Add Filter</source>
@@ -4146,8 +4280,10 @@ Save the changes?</source>
         <translation>یافتن</translation>
     </message>
     <message>
-        <source>Run the service in its own process, so Fort can see it separately from the other services</source>
-        <translation>اجرای سرویس در فرایند جداگانه خودش تا Fort بتواند آن را جدا از سرویس‌های دیگر ببیند</translation>
+        <source>Run the service in its own process,
+so Fort can see it separately from the other services</source>
+        <translation>اجرای سرویس در فرایند جداگانه خودش
+تا Fort بتواند آن را جدا از سرویس‌های دیگر ببیند</translation>
     </message>
     <message>
         <source>Restore the original configuration of the service</source>

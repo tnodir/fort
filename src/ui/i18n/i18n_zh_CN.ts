@@ -871,20 +871,36 @@ Make sure that you have a fresh backup.</source>
         <translation>过滤 DNS</translation>
     </message>
     <message>
-        <source>Resolve the host names by the upstream DNS servers, adding the addresses of the Hosts Zones used by the IP Addresses, Programs and Rules and of the host() filters before answering; the names of the Block Zones are not found (only with the Service). The programs resolving the names by DNS over HTTPS themselves, e.g. the browsers with Secure DNS, bypass the DNS Forwarder</source>
-        <translation>通过上游 DNS 服务器解析主机名，并在应答前添加 IP 地址、应用程序和规则所用的主机区域以及 host() 过滤器的地址；阻止区域的名称将找不到（仅限有服务时）。自行通过 DNS over HTTPS 解析名称的应用程序（例如启用了安全 DNS 的浏览器）会绕过 DNS 转发器</translation>
+        <source>Resolve the host names by the upstream DNS servers,
+adding the addresses of the Hosts Zones used by the IP Addresses, Programs and Rules
+and of the host() filters before answering;
+the names of the Block Zones are not found (only with the Service).
+
+The programs resolving the names by DNS over HTTPS themselves,
+e.g. the browsers with Secure DNS, bypass the DNS Forwarder</source>
+        <translation>通过上游 DNS 服务器解析主机名，
+并在应答前添加 IP 地址、应用程序和规则所用的主机区域以及
+host() 过滤器的地址；
+阻止区域的名称将找不到（仅限有服务时）。
+
+自行通过 DNS over HTTPS 解析名称的应用程序
+（例如启用了安全 DNS 的浏览器）会绕过 DNS 转发器</translation>
     </message>
     <message>
-        <source>Ask each server for &quot;example.com&quot; and check that the system&apos;s DNS queries are sent to the DNS Forwarder (only with the Service)</source>
-        <translation>向每个服务器查询“example.com”，并检查系统的 DNS 查询是否发送到 DNS 转发器（仅在使用服务时）</translation>
+        <source>Ask each server for &quot;example.com&quot; and check that the system&apos;s DNS queries
+are sent to the DNS Forwarder (only with the Service)</source>
+        <translation>向每个服务器查询“example.com”，
+并检查系统的 DNS 查询是否发送到 DNS 转发器（仅在使用服务时）</translation>
     </message>
     <message>
         <source>Block Zones:</source>
         <translation>阻止区域：</translation>
     </message>
     <message>
-        <source>The names of the enabled Hosts Zones are not found, even if a host() filter lists them</source>
-        <translation>已启用的主机区域的名称将找不到，即使 host() 过滤器列出了它们</translation>
+        <source>The names of the enabled Hosts Zones are not found,
+even if a host() filter lists them</source>
+        <translation>已启用的主机区域的名称将找不到，
+即使 host() 过滤器列出了它们</translation>
     </message>
     <message>
         <source>Block ports 53 and 853 for other programs</source>
@@ -893,10 +909,6 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Upstream DNS servers:</source>
         <translation>上游 DNS 服务器：</translation>
-    </message>
-    <message>
-        <source>the rule of the Name Resolution Policy Table is overridden, e.g. by the Group Policy&apos;s rules, or the connections to the port 53 of the loopback are blocked, e.g. by a VPN&apos;s DNS leak protection</source>
-        <translation>名称解析策略表的规则被覆盖，例如被组策略的规则覆盖，或者到回环端口 53 的连接被阻止，例如被 VPN 的 DNS 泄漏保护阻止</translation>
     </message>
     <message>
         <source>The system&apos;s DNS queries aren&apos;t sent to the DNS Forwarder: %1</source>
@@ -911,28 +923,60 @@ Make sure that you have a fresh backup.</source>
         <translation>自定义</translation>
     </message>
     <message>
-        <source>Block the connections of the programs other than Fort Firewall&apos;s Service to the DNS servers&apos; port 53 and to the DNS over TLS and over QUIC servers&apos; port 853, while DNS is filtered: they can&apos;t resolve the names past the DNS Forwarder by these protocols. The programs using their own DNS resolver instead of the system&apos;s one can&apos;t resolve the names at all. Turn it on after checking that the names are resolved with DNS filtered: while the DNS Forwarder fails, e.g. its port is blocked by a VPN, no name is resolved. DNS over HTTPS goes to the port 443 of the web sites, which isn&apos;t blocked</source>
-        <translation>在过滤 DNS 时，阻止除 Fort Firewall 服务以外的应用程序连接 DNS 服务器的端口 53 以及 DNS over TLS 和 DNS over QUIC 服务器的端口 853：它们无法通过这些协议绕过 DNS 转发器解析名称。使用自带 DNS 解析器而非系统解析器的应用程序完全无法解析名称。请在确认过滤 DNS 时名称能够解析后再启用：DNS 转发器失败时（例如其端口被 VPN 阻止），任何名称都无法解析。DNS over HTTPS 使用网站的端口 443，该端口不会被阻止</translation>
+        <source>Block the connections of the programs other than Fort Firewall&apos;s Service
+to the DNS servers&apos; port 53 and to the DNS over TLS and over QUIC servers&apos; port 853,
+while DNS is filtered:
+they can&apos;t resolve the names past the DNS Forwarder by these protocols.
+The programs using their own DNS resolver instead of the system&apos;s one
+can&apos;t resolve the names at all.
+
+Turn it on after checking that the names are resolved with DNS filtered:
+while the DNS Forwarder fails, e.g. its port is blocked by a VPN,
+no name is resolved.
+
+DNS over HTTPS goes to the port 443 of the web sites, which isn&apos;t blocked</source>
+        <translation>在过滤 DNS 时，
+阻止除 Fort Firewall 服务以外的应用程序
+连接 DNS 服务器的端口 53 以及 DNS over TLS 和 DNS over QUIC 服务器的端口 853：
+它们无法通过这些协议绕过 DNS 转发器解析名称。
+使用自带 DNS 解析器而非系统解析器的应用程序
+完全无法解析名称。
+
+请在确认过滤 DNS 时名称能够解析后再启用：
+DNS 转发器失败时（例如其端口被 VPN 阻止），
+任何名称都无法解析。
+
+DNS over HTTPS 使用网站的端口 443，该端口不会被阻止</translation>
     </message>
     <message>
         <source>Test</source>
         <translation>测试</translation>
     </message>
     <message>
-        <source>A server per line: addresses, e.g. &quot;1.1.1.1&quot;, or DNS over HTTPS URLs with the server&apos;s address, e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;</source>
-        <translation>每行一个服务器：地址，例如“1.1.1.1”，或带服务器地址的 DNS over HTTPS URL，例如“https://dns.example/dns-query?ip=192.0.2.1”</translation>
+        <source>A server per line:
+addresses, e.g. &quot;1.1.1.1&quot;,
+or DNS over HTTPS URLs with the server&apos;s address,
+e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;</source>
+        <translation>每行一个服务器：
+地址，例如“1.1.1.1”，
+或带服务器地址的 DNS over HTTPS URL，
+例如“https://dns.example/dns-query?ip=192.0.2.1”</translation>
     </message>
     <message>
-        <source>A server per line, all of one protocol: addresses, e.g. &quot;1.1.1.1&quot;, DNS over HTTPS URLs with the server&apos;s address, e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;, or DNS over HTTP/3 ones, e.g. &quot;h3://dns.example/dns-query?ip=192.0.2.1&quot;</source>
-        <translation>每行一个服务器，全部使用同一协议：地址，例如“1.1.1.1”，带服务器地址的 DNS over HTTPS URL，例如“https://dns.example/dns-query?ip=192.0.2.1”，或 DNS over HTTP/3 URL，例如“h3://dns.example/dns-query?ip=192.0.2.1”</translation>
+        <source>A server per line, all of one protocol:
+addresses, e.g. &quot;1.1.1.1&quot;,
+DNS over HTTPS URLs with the server&apos;s address,
+e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;,
+or DNS over HTTP/3 ones, e.g. &quot;h3://dns.example/dns-query?ip=192.0.2.1&quot;</source>
+        <translation>每行一个服务器，全部使用同一协议：
+地址，例如“1.1.1.1”，
+带服务器地址的 DNS over HTTPS URL，
+例如“https://dns.example/dns-query?ip=192.0.2.1”，
+或 DNS over HTTP/3 URL，例如“h3://dns.example/dns-query?ip=192.0.2.1”</translation>
     </message>
     <message>
         <source>Resolve the single-label names without a DNS suffix</source>
         <translation>解析不带 DNS 后缀的单标签名称</translation>
-    </message>
-    <message>
-        <source>Send the names without a dot, e.g. &quot;nas&quot;, to the DNS Forwarder even if no network adapter has a DNS suffix: it finds them by the upstream DNS servers, LLMNR and mDNS. Fort Firewall&apos;s Service sets the DNS Client&apos;s &quot;AllowUnqualifiedQuery&quot; registry value while DNS is filtered and then restores the previous one</source>
-        <translation>即使没有网络适配器具有 DNS 后缀，也将不带点的名称（例如“nas”）发送到 DNS 转发器：它通过上游 DNS 服务器、LLMNR 和 mDNS 查找这些名称。Fort Firewall 服务在过滤 DNS 时设置 DNS 客户端的“AllowUnqualifiedQuery”注册表值，之后恢复先前的值</translation>
     </message>
     <message>
         <source>System&apos;s DNS queries</source>
@@ -979,12 +1023,16 @@ Make sure that you have a fresh backup.</source>
         <translation>DNS 转发器不阻止尚未更新的已启用阻止区域的名称：请在区域窗口中更新它们</translation>
     </message>
     <message>
-        <source>The DNS Forwarder doesn&apos;t resolve the names: the names of the enabled Block Zones aren&apos;t loaded</source>
-        <translation>DNS 转发器不解析名称：已启用的阻止区域的名称未加载</translation>
+        <source>The DNS Forwarder doesn&apos;t resolve the names: the network adapters have only the loopback DNS servers, so set the upstream DNS servers</source>
+        <translation>DNS 转发器不解析名称：网络适配器只有回环 DNS 服务器，因此请设置上游 DNS 服务器</translation>
     </message>
     <message>
-        <source>Windows 7 ignores the rule of the Name Resolution Policy Table, so set the network adapters&apos; DNS servers to 127.0.0.1</source>
-        <translation>Windows 7 会忽略名称解析策略表的规则，因此请将网络适配器的 DNS 服务器设置为 127.0.0.1</translation>
+        <source>%1, or redirect the system&apos;s DNS queries by the NRPT rule and set the adapters&apos; other DNS servers</source>
+        <translation>%1，或者通过 NRPT 规则重定向系统的 DNS 查询，并为适配器设置其他 DNS 服务器</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder doesn&apos;t resolve the names: the names of the enabled Block Zones aren&apos;t loaded</source>
+        <translation>DNS 转发器不解析名称：已启用的阻止区域的名称未加载</translation>
     </message>
     <message>
         <source>Error: %1</source>
@@ -993,6 +1041,68 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Testing...</source>
         <translation>正在测试...</translation>
+    </message>
+    <message>
+        <source>Redirect the system&apos;s DNS queries by an NRPT rule</source>
+        <translation>通过 NRPT 规则重定向系统的 DNS 查询</translation>
+    </message>
+    <message>
+        <source>Send the system&apos;s DNS queries to the DNS Forwarder
+by a rule of the Name Resolution Policy Table.
+
+With any such rule Chrome and Edge resolve the names by the system
+instead of their own DNS client:
+they don&apos;t get the HTTPS records and don&apos;t use Encrypted Client Hello.
+
+Without the rule set the network adapters&apos; DNS servers to 127.0.0.1 and ::1,
+and the upstream DNS servers here:
+then no name is resolved while the DNS Forwarder doesn&apos;t work,
+e.g. DNS isn&apos;t filtered or Fort Firewall&apos;s Service is stopped</source>
+        <translation>通过名称解析策略表的规则
+将系统的 DNS 查询发送到 DNS 转发器。
+
+只要存在此类规则，Chrome 和 Edge 就会通过系统解析名称，
+而不是使用自带的 DNS 客户端：
+它们不会获取 HTTPS 记录，也不会使用 Encrypted Client Hello。
+
+没有该规则时，请将网络适配器的 DNS 服务器设置为 127.0.0.1 和 ::1，
+并在此处设置上游 DNS 服务器：
+这样在 DNS 转发器不工作时任何名称都无法解析，
+例如未过滤 DNS 或 Fort Firewall 服务已停止</translation>
+    </message>
+    <message>
+        <source>Send the names without a dot, e.g. &quot;nas&quot;, to the DNS Forwarder
+even if no network adapter has a DNS suffix:
+it finds them by the upstream DNS servers, LLMNR and mDNS.
+
+Fort Firewall&apos;s Service sets the DNS Client&apos;s &quot;AllowUnqualifiedQuery&quot; registry value
+while DNS is filtered and then restores the previous one.
+
+Only with the NRPT rule above</source>
+        <translation>即使没有网络适配器具有 DNS 后缀，
+也将不带点的名称（例如“nas”）发送到 DNS 转发器：
+它通过上游 DNS 服务器、LLMNR 和 mDNS 查找这些名称。
+
+Fort Firewall 服务在过滤 DNS 时设置 DNS 客户端的“AllowUnqualifiedQuery”注册表值，
+之后恢复先前的值。
+
+仅在使用上面的 NRPT 规则时</translation>
+    </message>
+    <message>
+        <source>Windows 7 ignores the rule of the Name Resolution Policy Table, so set the network adapters&apos; DNS servers to 127.0.0.1 and the upstream DNS servers here</source>
+        <translation>Windows 7 会忽略名称解析策略表的规则，因此请将网络适配器的 DNS 服务器设置为 127.0.0.1，并在此处设置上游 DNS 服务器</translation>
+    </message>
+    <message>
+        <source>the rule of the Name Resolution Policy Table is overridden, e.g. by the Group Policy&apos;s rules</source>
+        <translation>名称解析策略表的规则被覆盖，例如被组策略的规则覆盖</translation>
+    </message>
+    <message>
+        <source>the network adapters&apos; DNS servers aren&apos;t set to 127.0.0.1 and ::1</source>
+        <translation>网络适配器的 DNS 服务器未设置为 127.0.0.1 和 ::1</translation>
+    </message>
+    <message>
+        <source>%1, or the connections to the port 53 of the loopback are blocked, e.g. by a VPN&apos;s DNS leak protection</source>
+        <translation>%1，或者到回环端口 53 的连接被阻止，例如被 VPN 的 DNS 泄漏保护阻止</translation>
     </message>
     <message>
         <source>Timeout</source>
@@ -1090,8 +1200,10 @@ Make sure that you have a fresh backup.</source>
         <translation>国家：</translation>
     </message>
     <message>
-        <source>Two-letter codes of the remote addresses&apos; countries (ISO 3166-1 alpha-2); XL: local network, ZZ: unknown</source>
-        <translation>远程地址所属国家的两字母代码（ISO 3166-1 alpha-2）；XL：局域网，ZZ：未知</translation>
+        <source>Two-letter codes of the remote addresses&apos; countries (ISO 3166-1 alpha-2);
+XL: local network, ZZ: unknown</source>
+        <translation>远程地址所属国家的两字母代码（ISO 3166-1 alpha-2）；
+XL：局域网，ZZ：未知</translation>
     </message>
     <message>
         <source>Host:</source>
@@ -1296,8 +1408,12 @@ Make sure that you have a fresh backup.</source>
         <translation>未知</translation>
     </message>
     <message>
-        <source>The name, which the program resolved to the remote IP: the IP is of the host() filters&apos; and the Hosts Zones&apos; names, which the DNS Forwarder matches the name by.</source>
-        <translation>应用程序解析为远程 IP 的名称：该 IP 被视为 DNS 转发器用于匹配此名称的 host() 过滤器和主机区域的名称的地址。</translation>
+        <source>The name, which the program resolved to the remote IP:
+the IP is of the host() filters&apos; and the Hosts Zones&apos; names,
+which the DNS Forwarder matches the name by.</source>
+        <translation>应用程序解析为远程 IP 的名称：
+该 IP 被视为 DNS 转发器用于匹配此名称的
+host() 过滤器和主机区域的名称的地址。</translation>
     </message>
     <message>
         <source>Local IP:</source>
@@ -1312,16 +1428,20 @@ Make sure that you have a fresh backup.</source>
         <translation>回环</translation>
     </message>
     <message>
-        <source>The connection to an address of this computer. The addresses 127.0.0.0/8 and ::1 are always loopback.</source>
-        <translation>连接到本计算机的地址。地址 127.0.0.0/8 和 ::1 始终是回环地址。</translation>
+        <source>The connection to an address of this computer.
+The addresses 127.0.0.0/8 and ::1 are always loopback.</source>
+        <translation>连接到本计算机的地址。
+地址 127.0.0.0/8 和 ::1 始终是回环地址。</translation>
     </message>
     <message>
         <source>DNS Forwarder</source>
         <translation>DNS 转发器</translation>
     </message>
     <message>
-        <source>The connection of Fort Firewall&apos;s Service, allowed while DNS is filtered. Without the Service it&apos;s filtered as the other programs&apos; ones.</source>
-        <translation>Fort Firewall 服务的连接，在过滤 DNS 时被允许。没有服务时，它会像其他应用程序的连接一样被过滤。</translation>
+        <source>The connection of Fort Firewall&apos;s Service, allowed while DNS is filtered.
+Without the Service it&apos;s filtered as the other programs&apos; ones.</source>
+        <translation>Fort Firewall 服务的连接，在过滤 DNS 时被允许。
+没有服务时，它会像其他应用程序的连接一样被过滤。</translation>
     </message>
     <message>
         <source>Network Profile:</source>
@@ -1917,16 +2037,20 @@ Make sure that you have a fresh backup.</source>
         <translation>独有的</translation>
     </message>
     <message>
-        <source>A program is enabled only if ANY of its exclusive groups is enabled, or, without exclusive groups, ANY of its groups is enabled.</source>
-        <translation>程序只有在以下情况下才会启用：它的任意一个独占组已启用；或者，在它没有独占组时，它的任意一个组已启用。</translation>
+        <source>A program is enabled only if ANY of its exclusive groups is enabled,
+or, without exclusive groups, ANY of its groups is enabled.</source>
+        <translation>程序只有在以下情况下才会启用：它的任意一个独占组已启用；
+或者，在它没有独占组时，它的任意一个组已启用。</translation>
     </message>
     <message>
         <source>Rule:</source>
         <translation>规则:</translation>
     </message>
     <message>
-        <source>The Rule is applied to the Group&apos;s programs before their own Rule, while the Group is active.</source>
-        <translation>当组处于活动状态时，该组的规则将优先于组内程序自身的规则执行。</translation>
+        <source>The Rule is applied to the Group&apos;s programs before their own Rule,
+while the Group is active.</source>
+        <translation>当组处于活动状态时，
+该组的规则将优先于组内程序自身的规则执行。</translation>
     </message>
     <message>
         <source>The Group is active only in this Time Period.</source>
@@ -1979,9 +2103,11 @@ Make sure that you have a fresh backup.</source>
     <name>GroupsSelector</name>
     <message>
         <source>Select Groups.
-A program is enabled only if ANY of its exclusive groups is enabled, or, without exclusive groups, ANY of its groups is enabled.</source>
+A program is enabled only if ANY of its exclusive groups is enabled,
+or, without exclusive groups, ANY of its groups is enabled.</source>
         <translation>选择组。
-程序只有在以下情况下才会启用：它的任意一个独占组已启用；或者，在它没有独占组时，它的任意一个组已启用。</translation>
+程序只有在以下情况下才会启用：它的任意一个独占组已启用；
+或者，在它没有独占组时，它的任意一个组已启用。</translation>
     </message>
     <message>
         <source>Groups</source>
@@ -2824,8 +2950,10 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
         <translation>自动学习时长：</translation>
     </message>
     <message>
-        <source>How long the Auto-Learn Filter Mode lasts, then it switches to &quot;Ask to Connect&quot; (Disabled: no limit)</source>
-        <translation>自动学习过滤模式持续多久，之后切换为“请求连接”（已禁用：无限制）</translation>
+        <source>How long the Auto-Learn Filter Mode lasts,
+then it switches to &quot;Ask to Connect&quot; (Disabled: no limit)</source>
+        <translation>自动学习过滤模式持续多久，
+之后切换为“请求连接”（已禁用：无限制）</translation>
     </message>
     <message>
         <source>Ask to Connect timeout:</source>
@@ -2836,8 +2964,10 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
         <translation>连接等待您的决定多久，之后被阻止</translation>
     </message>
     <message>
-        <source>Keep the boot-time filter, so the traffic is blocked before the firewall starts and while it is stopped</source>
-        <translation>保留开机过滤器，使流量在防火墙启动前及其停止期间被阻止</translation>
+        <source>Keep the boot-time filter,
+so the traffic is blocked before the firewall starts and while it is stopped</source>
+        <translation>保留开机过滤器，
+使流量在防火墙启动前及其停止期间被阻止</translation>
     </message>
     <message>
         <source>Don&apos;t answer the incoming connection attempts to the closed ports</source>
@@ -3324,8 +3454,10 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
         <translation>终止子进程</translation>
     </message>
     <message>
-        <source>Stop the program from starting new child processes (restart the program after changing this option)</source>
-        <translation>阻止应用程序启动新的子进程（更改此选项后请重启应用程序）</translation>
+        <source>Stop the program from starting new child processes
+(restart the program after changing this option)</source>
+        <translation>阻止应用程序启动新的子进程
+（更改此选项后请重启应用程序）</translation>
     </message>
     <message>
         <source>Parked</source>
@@ -3715,8 +3847,10 @@ Please check other program with the same path.</source>
         <translation>允许规则：仅当其自身的区域和文本匹配时，才检查其预置规则</translation>
     </message>
     <message>
-        <source>Test the zones only by the &quot;zones&quot; filter of the Rule&apos;s text, not as the Rule&apos;s own condition</source>
-        <translation>仅通过规则文本中的“zones”过滤器测试区域，而不将其作为规则自身的条件</translation>
+        <source>Test the zones only by the &quot;zones&quot; filter of the Rule&apos;s text,
+not as the Rule&apos;s own condition</source>
+        <translation>仅通过规则文本中的“zones”过滤器测试区域，
+而不将其作为规则自身的条件</translation>
     </message>
     <message>
         <source>Add Filter</source>
@@ -4146,8 +4280,10 @@ Save the changes?</source>
         <translation>查找</translation>
     </message>
     <message>
-        <source>Run the service in its own process, so Fort can see it separately from the other services</source>
-        <translation>在独立进程中运行服务，使 Fort 能将其与其他服务分开查看</translation>
+        <source>Run the service in its own process,
+so Fort can see it separately from the other services</source>
+        <translation>在独立进程中运行服务，
+使 Fort 能将其与其他服务分开查看</translation>
     </message>
     <message>
         <source>Restore the original configuration of the service</source>

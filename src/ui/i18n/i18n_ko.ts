@@ -871,20 +871,36 @@ Make sure that you have a fresh backup.</source>
         <translation>DNS 필터링</translation>
     </message>
     <message>
-        <source>Resolve the host names by the upstream DNS servers, adding the addresses of the Hosts Zones used by the IP Addresses, Programs and Rules and of the host() filters before answering; the names of the Block Zones are not found (only with the Service). The programs resolving the names by DNS over HTTPS themselves, e.g. the browsers with Secure DNS, bypass the DNS Forwarder</source>
-        <translation>업스트림 DNS 서버로 호스트 이름을 확인하고, 응답하기 전에 IP 주소, 프로그램, 규칙에서 사용하는 호스트 영역과 host() 필터의 주소를 추가합니다. 차단 영역의 이름은 찾을 수 없습니다(서비스가 있는 경우에만). DNS over HTTPS로 직접 이름을 확인하는 프로그램(예: 보안 DNS를 사용하는 브라우저)은 DNS 전달자를 우회합니다</translation>
+        <source>Resolve the host names by the upstream DNS servers,
+adding the addresses of the Hosts Zones used by the IP Addresses, Programs and Rules
+and of the host() filters before answering;
+the names of the Block Zones are not found (only with the Service).
+
+The programs resolving the names by DNS over HTTPS themselves,
+e.g. the browsers with Secure DNS, bypass the DNS Forwarder</source>
+        <translation>업스트림 DNS 서버로 호스트 이름을 확인하고,
+응답하기 전에 IP 주소, 프로그램, 규칙에서 사용하는 호스트 영역과
+host() 필터의 주소를 추가합니다.
+차단 영역의 이름은 찾을 수 없습니다(서비스가 있는 경우에만).
+
+DNS over HTTPS로 직접 이름을 확인하는
+프로그램(예: 보안 DNS를 사용하는 브라우저)은 DNS 전달자를 우회합니다</translation>
     </message>
     <message>
-        <source>Ask each server for &quot;example.com&quot; and check that the system&apos;s DNS queries are sent to the DNS Forwarder (only with the Service)</source>
-        <translation>각 서버에 &quot;example.com&quot;을 질의하고 시스템의 DNS 쿼리가 DNS 전달자로 전송되는지 확인합니다(서비스 사용 시에만)</translation>
+        <source>Ask each server for &quot;example.com&quot; and check that the system&apos;s DNS queries
+are sent to the DNS Forwarder (only with the Service)</source>
+        <translation>각 서버에 &quot;example.com&quot;을 질의하고 시스템의 DNS 쿼리가
+DNS 전달자로 전송되는지 확인합니다(서비스 사용 시에만)</translation>
     </message>
     <message>
         <source>Block Zones:</source>
         <translation>차단 영역:</translation>
     </message>
     <message>
-        <source>The names of the enabled Hosts Zones are not found, even if a host() filter lists them</source>
-        <translation>활성화된 호스트 영역의 이름은 host() 필터에 나열되어 있어도 찾을 수 없습니다</translation>
+        <source>The names of the enabled Hosts Zones are not found,
+even if a host() filter lists them</source>
+        <translation>활성화된 호스트 영역의 이름은
+host() 필터에 나열되어 있어도 찾을 수 없습니다</translation>
     </message>
     <message>
         <source>Block ports 53 and 853 for other programs</source>
@@ -893,10 +909,6 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Upstream DNS servers:</source>
         <translation>업스트림 DNS 서버:</translation>
-    </message>
-    <message>
-        <source>the rule of the Name Resolution Policy Table is overridden, e.g. by the Group Policy&apos;s rules, or the connections to the port 53 of the loopback are blocked, e.g. by a VPN&apos;s DNS leak protection</source>
-        <translation>이름 확인 정책 테이블의 규칙이 재정의되었거나(예: 그룹 정책의 규칙에 의해) 루프백의 포트 53에 대한 연결이 차단됨(예: VPN의 DNS 누출 방지에 의해)</translation>
     </message>
     <message>
         <source>The system&apos;s DNS queries aren&apos;t sent to the DNS Forwarder: %1</source>
@@ -911,28 +923,60 @@ Make sure that you have a fresh backup.</source>
         <translation>사용자 지정</translation>
     </message>
     <message>
-        <source>Block the connections of the programs other than Fort Firewall&apos;s Service to the DNS servers&apos; port 53 and to the DNS over TLS and over QUIC servers&apos; port 853, while DNS is filtered: they can&apos;t resolve the names past the DNS Forwarder by these protocols. The programs using their own DNS resolver instead of the system&apos;s one can&apos;t resolve the names at all. Turn it on after checking that the names are resolved with DNS filtered: while the DNS Forwarder fails, e.g. its port is blocked by a VPN, no name is resolved. DNS over HTTPS goes to the port 443 of the web sites, which isn&apos;t blocked</source>
-        <translation>DNS를 필터링하는 동안 Fort Firewall 서비스 이외의 프로그램이 DNS 서버의 포트 53 및 DNS over TLS와 DNS over QUIC 서버의 포트 853에 연결하는 것을 차단합니다. 이 프로그램들은 이 프로토콜들로 DNS 전달자를 우회하여 이름을 확인할 수 없습니다. 시스템 리졸버 대신 자체 DNS 리졸버를 사용하는 프로그램은 이름을 전혀 확인할 수 없습니다. DNS를 필터링할 때 이름이 확인되는지 점검한 후에 켜세요. DNS 전달자가 실패하는 동안(예: VPN이 해당 포트를 차단하는 경우) 어떤 이름도 확인되지 않습니다. DNS over HTTPS는 웹 사이트의 포트 443으로 가며, 이 포트는 차단되지 않습니다</translation>
+        <source>Block the connections of the programs other than Fort Firewall&apos;s Service
+to the DNS servers&apos; port 53 and to the DNS over TLS and over QUIC servers&apos; port 853,
+while DNS is filtered:
+they can&apos;t resolve the names past the DNS Forwarder by these protocols.
+The programs using their own DNS resolver instead of the system&apos;s one
+can&apos;t resolve the names at all.
+
+Turn it on after checking that the names are resolved with DNS filtered:
+while the DNS Forwarder fails, e.g. its port is blocked by a VPN,
+no name is resolved.
+
+DNS over HTTPS goes to the port 443 of the web sites, which isn&apos;t blocked</source>
+        <translation>DNS를 필터링하는 동안
+Fort Firewall 서비스 이외의 프로그램이
+DNS 서버의 포트 53 및 DNS over TLS와 DNS over QUIC 서버의 포트 853에 연결하는 것을 차단합니다.
+이 프로그램들은 이 프로토콜들로 DNS 전달자를 우회하여 이름을 확인할 수 없습니다.
+시스템 리졸버 대신 자체 DNS 리졸버를 사용하는 프로그램은
+이름을 전혀 확인할 수 없습니다.
+
+DNS를 필터링할 때 이름이 확인되는지 점검한 후에 켜세요.
+DNS 전달자가 실패하는 동안(예: VPN이 해당 포트를 차단하는 경우)
+어떤 이름도 확인되지 않습니다.
+
+DNS over HTTPS는 웹 사이트의 포트 443으로 가며, 이 포트는 차단되지 않습니다</translation>
     </message>
     <message>
         <source>Test</source>
         <translation>테스트</translation>
     </message>
     <message>
-        <source>A server per line: addresses, e.g. &quot;1.1.1.1&quot;, or DNS over HTTPS URLs with the server&apos;s address, e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;</source>
-        <translation>한 줄에 서버 하나: 주소(예: &quot;1.1.1.1&quot;) 또는 서버 주소가 포함된 DNS over HTTPS URL(예: &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;)</translation>
+        <source>A server per line:
+addresses, e.g. &quot;1.1.1.1&quot;,
+or DNS over HTTPS URLs with the server&apos;s address,
+e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;</source>
+        <translation>한 줄에 서버 하나:
+주소(예: &quot;1.1.1.1&quot;)
+또는 서버 주소가 포함된 DNS over HTTPS URL(예:
+&quot;https://dns.example/dns-query?ip=192.0.2.1&quot;)</translation>
     </message>
     <message>
-        <source>A server per line, all of one protocol: addresses, e.g. &quot;1.1.1.1&quot;, DNS over HTTPS URLs with the server&apos;s address, e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;, or DNS over HTTP/3 ones, e.g. &quot;h3://dns.example/dns-query?ip=192.0.2.1&quot;</source>
-        <translation>한 줄에 서버 하나, 모두 같은 프로토콜: 주소(예: &quot;1.1.1.1&quot;), 서버 주소가 포함된 DNS over HTTPS URL(예: &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;) 또는 DNS over HTTP/3 URL(예: &quot;h3://dns.example/dns-query?ip=192.0.2.1&quot;)</translation>
+        <source>A server per line, all of one protocol:
+addresses, e.g. &quot;1.1.1.1&quot;,
+DNS over HTTPS URLs with the server&apos;s address,
+e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;,
+or DNS over HTTP/3 ones, e.g. &quot;h3://dns.example/dns-query?ip=192.0.2.1&quot;</source>
+        <translation>한 줄에 서버 하나, 모두 같은 프로토콜:
+주소(예: &quot;1.1.1.1&quot;),
+서버 주소가 포함된 DNS over HTTPS URL(예:
+&quot;https://dns.example/dns-query?ip=192.0.2.1&quot;)
+또는 DNS over HTTP/3 URL(예: &quot;h3://dns.example/dns-query?ip=192.0.2.1&quot;)</translation>
     </message>
     <message>
         <source>Resolve the single-label names without a DNS suffix</source>
         <translation>DNS 접미사가 없는 단일 레이블 이름 확인</translation>
-    </message>
-    <message>
-        <source>Send the names without a dot, e.g. &quot;nas&quot;, to the DNS Forwarder even if no network adapter has a DNS suffix: it finds them by the upstream DNS servers, LLMNR and mDNS. Fort Firewall&apos;s Service sets the DNS Client&apos;s &quot;AllowUnqualifiedQuery&quot; registry value while DNS is filtered and then restores the previous one</source>
-        <translation>네트워크 어댑터에 DNS 접미사가 없어도 점이 없는 이름(예: &quot;nas&quot;)을 DNS 전달자로 보냅니다. DNS 전달자는 업스트림 DNS 서버, LLMNR 및 mDNS로 이름을 찾습니다. Fort Firewall 서비스는 DNS를 필터링하는 동안 DNS 클라이언트의 &quot;AllowUnqualifiedQuery&quot; 레지스트리 값을 설정하고 이후 이전 값으로 복원합니다</translation>
     </message>
     <message>
         <source>System&apos;s DNS queries</source>
@@ -979,12 +1023,16 @@ Make sure that you have a fresh backup.</source>
         <translation>DNS 전달자가 아직 업데이트되지 않은 사용하는 차단 영역의 이름을 차단하지 않습니다: 영역 창에서 업데이트하세요</translation>
     </message>
     <message>
-        <source>The DNS Forwarder doesn&apos;t resolve the names: the names of the enabled Block Zones aren&apos;t loaded</source>
-        <translation>DNS 전달자가 이름을 확인하지 않습니다: 사용하는 차단 영역의 이름이 로드되지 않았습니다</translation>
+        <source>The DNS Forwarder doesn&apos;t resolve the names: the network adapters have only the loopback DNS servers, so set the upstream DNS servers</source>
+        <translation>DNS 전달자가 이름을 확인하지 않습니다: 네트워크 어댑터에 루프백 DNS 서버만 있으므로 업스트림 DNS 서버를 설정하세요</translation>
     </message>
     <message>
-        <source>Windows 7 ignores the rule of the Name Resolution Policy Table, so set the network adapters&apos; DNS servers to 127.0.0.1</source>
-        <translation>Windows 7은 이름 확인 정책 테이블의 규칙을 무시하므로 네트워크 어댑터의 DNS 서버를 127.0.0.1로 설정하세요</translation>
+        <source>%1, or redirect the system&apos;s DNS queries by the NRPT rule and set the adapters&apos; other DNS servers</source>
+        <translation>%1. 또는 NRPT 규칙으로 시스템의 DNS 쿼리를 리디렉션하고 어댑터에 다른 DNS 서버를 설정하세요</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder doesn&apos;t resolve the names: the names of the enabled Block Zones aren&apos;t loaded</source>
+        <translation>DNS 전달자가 이름을 확인하지 않습니다: 사용하는 차단 영역의 이름이 로드되지 않았습니다</translation>
     </message>
     <message>
         <source>Error: %1</source>
@@ -993,6 +1041,68 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Testing...</source>
         <translation>테스트 중...</translation>
+    </message>
+    <message>
+        <source>Redirect the system&apos;s DNS queries by an NRPT rule</source>
+        <translation>NRPT 규칙으로 시스템의 DNS 쿼리 리디렉션</translation>
+    </message>
+    <message>
+        <source>Send the system&apos;s DNS queries to the DNS Forwarder
+by a rule of the Name Resolution Policy Table.
+
+With any such rule Chrome and Edge resolve the names by the system
+instead of their own DNS client:
+they don&apos;t get the HTTPS records and don&apos;t use Encrypted Client Hello.
+
+Without the rule set the network adapters&apos; DNS servers to 127.0.0.1 and ::1,
+and the upstream DNS servers here:
+then no name is resolved while the DNS Forwarder doesn&apos;t work,
+e.g. DNS isn&apos;t filtered or Fort Firewall&apos;s Service is stopped</source>
+        <translation>이름 확인 정책 테이블의 규칙으로
+시스템의 DNS 쿼리를 DNS 전달자로 보냅니다.
+
+이러한 규칙이 있으면 Chrome과 Edge는
+자체 DNS 클라이언트 대신 시스템으로 이름을 확인합니다.
+HTTPS 레코드를 받지 않으며 Encrypted Client Hello를 사용하지 않습니다.
+
+규칙이 없으면 네트워크 어댑터의 DNS 서버를 127.0.0.1 및 ::1로 설정하고
+여기에 업스트림 DNS 서버를 설정하세요.
+그러면 DNS 전달자가 작동하지 않는 동안(예: DNS를 필터링하지 않거나
+Fort Firewall 서비스가 중지된 경우) 어떤 이름도 확인되지 않습니다</translation>
+    </message>
+    <message>
+        <source>Send the names without a dot, e.g. &quot;nas&quot;, to the DNS Forwarder
+even if no network adapter has a DNS suffix:
+it finds them by the upstream DNS servers, LLMNR and mDNS.
+
+Fort Firewall&apos;s Service sets the DNS Client&apos;s &quot;AllowUnqualifiedQuery&quot; registry value
+while DNS is filtered and then restores the previous one.
+
+Only with the NRPT rule above</source>
+        <translation>네트워크 어댑터에 DNS 접미사가 없어도
+점이 없는 이름(예: &quot;nas&quot;)을 DNS 전달자로 보냅니다.
+DNS 전달자는 업스트림 DNS 서버, LLMNR 및 mDNS로 이름을 찾습니다.
+
+Fort Firewall 서비스는 DNS를 필터링하는 동안 DNS 클라이언트의 &quot;AllowUnqualifiedQuery&quot; 레지스트리 값을 설정하고
+이후 이전 값으로 복원합니다.
+
+위의 NRPT 규칙이 있는 경우에만</translation>
+    </message>
+    <message>
+        <source>Windows 7 ignores the rule of the Name Resolution Policy Table, so set the network adapters&apos; DNS servers to 127.0.0.1 and the upstream DNS servers here</source>
+        <translation>Windows 7은 이름 확인 정책 테이블의 규칙을 무시하므로 네트워크 어댑터의 DNS 서버를 127.0.0.1로 설정하고 여기에 업스트림 DNS 서버를 설정하세요</translation>
+    </message>
+    <message>
+        <source>the rule of the Name Resolution Policy Table is overridden, e.g. by the Group Policy&apos;s rules</source>
+        <translation>이름 확인 정책 테이블의 규칙이 재정의됨(예: 그룹 정책의 규칙에 의해)</translation>
+    </message>
+    <message>
+        <source>the network adapters&apos; DNS servers aren&apos;t set to 127.0.0.1 and ::1</source>
+        <translation>네트워크 어댑터의 DNS 서버가 127.0.0.1 및 ::1로 설정되지 않음</translation>
+    </message>
+    <message>
+        <source>%1, or the connections to the port 53 of the loopback are blocked, e.g. by a VPN&apos;s DNS leak protection</source>
+        <translation>%1. 또는 루프백의 포트 53에 대한 연결이 차단됨(예: VPN의 DNS 누출 방지에 의해)</translation>
     </message>
     <message>
         <source>Timeout</source>
@@ -1090,8 +1200,10 @@ Make sure that you have a fresh backup.</source>
         <translation>국가:</translation>
     </message>
     <message>
-        <source>Two-letter codes of the remote addresses&apos; countries (ISO 3166-1 alpha-2); XL: local network, ZZ: unknown</source>
-        <translation>원격 주소 국가의 두 글자 코드(ISO 3166-1 alpha-2); XL: 로컬 네트워크, ZZ: 알 수 없음</translation>
+        <source>Two-letter codes of the remote addresses&apos; countries (ISO 3166-1 alpha-2);
+XL: local network, ZZ: unknown</source>
+        <translation>원격 주소 국가의 두 글자 코드(ISO 3166-1 alpha-2);
+XL: 로컬 네트워크, ZZ: 알 수 없음</translation>
     </message>
     <message>
         <source>Host:</source>
@@ -1296,8 +1408,12 @@ Make sure that you have a fresh backup.</source>
         <translation>알 수 없음</translation>
     </message>
     <message>
-        <source>The name, which the program resolved to the remote IP: the IP is of the host() filters&apos; and the Hosts Zones&apos; names, which the DNS Forwarder matches the name by.</source>
-        <translation>프로그램이 원격 IP로 확인한 이름: 이 IP는 DNS 전달자가 이 이름을 대조하는 host() 필터와 호스트 영역의 이름들의 주소로 간주됩니다.</translation>
+        <source>The name, which the program resolved to the remote IP:
+the IP is of the host() filters&apos; and the Hosts Zones&apos; names,
+which the DNS Forwarder matches the name by.</source>
+        <translation>프로그램이 원격 IP로 확인한 이름:
+이 IP는 DNS 전달자가 이 이름을 대조하는 host() 필터와
+호스트 영역의 이름들의 주소로 간주됩니다.</translation>
     </message>
     <message>
         <source>Local IP:</source>
@@ -1312,16 +1428,20 @@ Make sure that you have a fresh backup.</source>
         <translation>루프백</translation>
     </message>
     <message>
-        <source>The connection to an address of this computer. The addresses 127.0.0.0/8 and ::1 are always loopback.</source>
-        <translation>이 컴퓨터의 주소와의 연결입니다. 127.0.0.0/8 및 ::1 주소는 항상 루프백입니다.</translation>
+        <source>The connection to an address of this computer.
+The addresses 127.0.0.0/8 and ::1 are always loopback.</source>
+        <translation>이 컴퓨터의 주소와의 연결입니다.
+127.0.0.0/8 및 ::1 주소는 항상 루프백입니다.</translation>
     </message>
     <message>
         <source>DNS Forwarder</source>
         <translation>DNS 전달자</translation>
     </message>
     <message>
-        <source>The connection of Fort Firewall&apos;s Service, allowed while DNS is filtered. Without the Service it&apos;s filtered as the other programs&apos; ones.</source>
-        <translation>DNS를 필터링하는 동안 허용되는 Fort Firewall 서비스의 연결. 서비스가 없으면 다른 프로그램의 연결처럼 필터링됩니다.</translation>
+        <source>The connection of Fort Firewall&apos;s Service, allowed while DNS is filtered.
+Without the Service it&apos;s filtered as the other programs&apos; ones.</source>
+        <translation>DNS를 필터링하는 동안 허용되는 Fort Firewall 서비스의 연결.
+서비스가 없으면 다른 프로그램의 연결처럼 필터링됩니다.</translation>
     </message>
     <message>
         <source>Network Profile:</source>
@@ -1917,16 +2037,20 @@ Make sure that you have a fresh backup.</source>
         <translation>독점</translation>
     </message>
     <message>
-        <source>A program is enabled only if ANY of its exclusive groups is enabled, or, without exclusive groups, ANY of its groups is enabled.</source>
-        <translation>프로그램은 고유 그룹 중 어느 하나라도 활성화되어 있거나, 고유 그룹이 없을 경우 모든 그룹 중 어느 하나라도 활성화되어 있을 때에만 활성화됩니다.</translation>
+        <source>A program is enabled only if ANY of its exclusive groups is enabled,
+or, without exclusive groups, ANY of its groups is enabled.</source>
+        <translation>프로그램은 고유 그룹 중 어느 하나라도 활성화되어 있거나,
+고유 그룹이 없을 경우 모든 그룹 중 어느 하나라도 활성화되어 있을 때에만 활성화됩니다.</translation>
     </message>
     <message>
         <source>Rule:</source>
         <translation>규칙:</translation>
     </message>
     <message>
-        <source>The Rule is applied to the Group&apos;s programs before their own Rule, while the Group is active.</source>
-        <translation>그룹이 활성화되어 있는 동안, 해당 규칙은 그룹의 자체 규칙보다 먼저 그룹 프로그램에 적용됩니다.</translation>
+        <source>The Rule is applied to the Group&apos;s programs before their own Rule,
+while the Group is active.</source>
+        <translation>그룹이 활성화되어 있는 동안,
+해당 규칙은 그룹의 자체 규칙보다 먼저 그룹 프로그램에 적용됩니다.</translation>
     </message>
     <message>
         <source>The Group is active only in this Time Period.</source>
@@ -1979,9 +2103,11 @@ Make sure that you have a fresh backup.</source>
     <name>GroupsSelector</name>
     <message>
         <source>Select Groups.
-A program is enabled only if ANY of its exclusive groups is enabled, or, without exclusive groups, ANY of its groups is enabled.</source>
+A program is enabled only if ANY of its exclusive groups is enabled,
+or, without exclusive groups, ANY of its groups is enabled.</source>
         <translation>그룹 선택.
-프로그램은 고유 그룹 중 어느 하나라도 활성화되어 있거나, 고유 그룹이 없을 경우 모든 그룹 중 어느 하나라도 활성화되어 있을 때에만 활성화됩니다.</translation>
+프로그램은 고유 그룹 중 어느 하나라도 활성화되어 있거나,
+고유 그룹이 없을 경우 모든 그룹 중 어느 하나라도 활성화되어 있을 때에만 활성화됩니다.</translation>
     </message>
     <message>
         <source>Groups</source>
@@ -2824,8 +2950,10 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
         <translation>자동 학습 지속 시간:</translation>
     </message>
     <message>
-        <source>How long the Auto-Learn Filter Mode lasts, then it switches to &quot;Ask to Connect&quot; (Disabled: no limit)</source>
-        <translation>자동 학습 필터 모드가 지속되는 시간, 그 후 &quot;연결 요청&quot;으로 전환됨 (비활성화: 제한 없음)</translation>
+        <source>How long the Auto-Learn Filter Mode lasts,
+then it switches to &quot;Ask to Connect&quot; (Disabled: no limit)</source>
+        <translation>자동 학습 필터 모드가 지속되는 시간,
+그 후 &quot;연결 요청&quot;으로 전환됨 (비활성화: 제한 없음)</translation>
     </message>
     <message>
         <source>Ask to Connect timeout:</source>
@@ -2836,8 +2964,10 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
         <translation>연결이 사용자의 결정을 기다리는 시간, 그 후 차단됨</translation>
     </message>
     <message>
-        <source>Keep the boot-time filter, so the traffic is blocked before the firewall starts and while it is stopped</source>
-        <translation>부팅 시 필터를 유지하여 방화벽이 시작되기 전과 중지된 동안 트래픽을 차단</translation>
+        <source>Keep the boot-time filter,
+so the traffic is blocked before the firewall starts and while it is stopped</source>
+        <translation>부팅 시 필터를 유지하여
+방화벽이 시작되기 전과 중지된 동안 트래픽을 차단</translation>
     </message>
     <message>
         <source>Don&apos;t answer the incoming connection attempts to the closed ports</source>
@@ -3324,8 +3454,10 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
         <translation>하위 프로세스 종료</translation>
     </message>
     <message>
-        <source>Stop the program from starting new child processes (restart the program after changing this option)</source>
-        <translation>프로그램이 새 하위 프로세스를 시작하지 못하게 함 (이 옵션을 변경한 후 프로그램을 다시 시작하세요)</translation>
+        <source>Stop the program from starting new child processes
+(restart the program after changing this option)</source>
+        <translation>프로그램이 새 하위 프로세스를 시작하지 못하게 함
+(이 옵션을 변경한 후 프로그램을 다시 시작하세요)</translation>
     </message>
     <message>
         <source>Parked</source>
@@ -3715,8 +3847,10 @@ Please check other program with the same path.</source>
         <translation>허용 규칙: 자체 구역과 텍스트가 일치할 때만 사전 설정 규칙을 확인</translation>
     </message>
     <message>
-        <source>Test the zones only by the &quot;zones&quot; filter of the Rule&apos;s text, not as the Rule&apos;s own condition</source>
-        <translation>규칙 자체의 조건이 아니라 규칙 텍스트의 &quot;zones&quot; 필터로만 구역을 검사</translation>
+        <source>Test the zones only by the &quot;zones&quot; filter of the Rule&apos;s text,
+not as the Rule&apos;s own condition</source>
+        <translation>규칙 자체의 조건이 아니라
+규칙 텍스트의 &quot;zones&quot; 필터로만 구역을 검사</translation>
     </message>
     <message>
         <source>Add Filter</source>
@@ -4146,8 +4280,10 @@ Save the changes?</source>
         <translation>찾기</translation>
     </message>
     <message>
-        <source>Run the service in its own process, so Fort can see it separately from the other services</source>
-        <translation>서비스를 자체 프로세스에서 실행하여 Fort가 다른 서비스와 별도로 볼 수 있게 함</translation>
+        <source>Run the service in its own process,
+so Fort can see it separately from the other services</source>
+        <translation>서비스를 자체 프로세스에서 실행하여
+Fort가 다른 서비스와 별도로 볼 수 있게 함</translation>
     </message>
     <message>
         <source>Restore the original configuration of the service</source>

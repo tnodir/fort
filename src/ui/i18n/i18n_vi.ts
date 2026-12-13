@@ -871,20 +871,36 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
         <translation>Lọc DNS</translation>
     </message>
     <message>
-        <source>Resolve the host names by the upstream DNS servers, adding the addresses of the Hosts Zones used by the IP Addresses, Programs and Rules and of the host() filters before answering; the names of the Block Zones are not found (only with the Service). The programs resolving the names by DNS over HTTPS themselves, e.g. the browsers with Secure DNS, bypass the DNS Forwarder</source>
-        <translation>Phân giải tên máy qua các máy chủ DNS thượng nguồn, thêm địa chỉ của các Vùng tên máy được dùng bởi Địa chỉ IP, Chương trình và Quy tắc và của các bộ lọc host() trước khi trả lời; tên của các Vùng chặn không được tìm thấy (chỉ khi có Dịch vụ). Các chương trình tự phân giải tên bằng DNS over HTTPS, ví dụ trình duyệt có DNS bảo mật, sẽ bỏ qua Bộ chuyển tiếp DNS</translation>
+        <source>Resolve the host names by the upstream DNS servers,
+adding the addresses of the Hosts Zones used by the IP Addresses, Programs and Rules
+and of the host() filters before answering;
+the names of the Block Zones are not found (only with the Service).
+
+The programs resolving the names by DNS over HTTPS themselves,
+e.g. the browsers with Secure DNS, bypass the DNS Forwarder</source>
+        <translation>Phân giải tên máy qua các máy chủ DNS thượng nguồn,
+thêm địa chỉ của các Vùng tên máy được dùng bởi Địa chỉ IP, Chương trình và Quy tắc
+và của các bộ lọc host() trước khi trả lời;
+tên của các Vùng chặn không được tìm thấy (chỉ khi có Dịch vụ).
+
+Các chương trình tự phân giải tên bằng DNS over HTTPS,
+ví dụ trình duyệt có DNS bảo mật, sẽ bỏ qua Bộ chuyển tiếp DNS</translation>
     </message>
     <message>
-        <source>Ask each server for &quot;example.com&quot; and check that the system&apos;s DNS queries are sent to the DNS Forwarder (only with the Service)</source>
-        <translation>Hỏi từng máy chủ về &quot;example.com&quot; và kiểm tra các truy vấn DNS của hệ thống có được gửi đến Bộ chuyển tiếp DNS không (chỉ khi có Dịch vụ)</translation>
+        <source>Ask each server for &quot;example.com&quot; and check that the system&apos;s DNS queries
+are sent to the DNS Forwarder (only with the Service)</source>
+        <translation>Hỏi từng máy chủ về &quot;example.com&quot; và kiểm tra các truy vấn DNS của hệ thống
+có được gửi đến Bộ chuyển tiếp DNS không (chỉ khi có Dịch vụ)</translation>
     </message>
     <message>
         <source>Block Zones:</source>
         <translation>Vùng chặn:</translation>
     </message>
     <message>
-        <source>The names of the enabled Hosts Zones are not found, even if a host() filter lists them</source>
-        <translation>Tên của các Vùng tên máy đã bật không được tìm thấy, ngay cả khi một bộ lọc host() liệt kê chúng</translation>
+        <source>The names of the enabled Hosts Zones are not found,
+even if a host() filter lists them</source>
+        <translation>Tên của các Vùng tên máy đã bật không được tìm thấy,
+ngay cả khi một bộ lọc host() liệt kê chúng</translation>
     </message>
     <message>
         <source>Block ports 53 and 853 for other programs</source>
@@ -893,10 +909,6 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
     <message>
         <source>Upstream DNS servers:</source>
         <translation>Máy chủ DNS thượng nguồn:</translation>
-    </message>
-    <message>
-        <source>the rule of the Name Resolution Policy Table is overridden, e.g. by the Group Policy&apos;s rules, or the connections to the port 53 of the loopback are blocked, e.g. by a VPN&apos;s DNS leak protection</source>
-        <translation>quy tắc của bảng chính sách phân giải tên bị ghi đè, ví dụ bởi các quy tắc của Chính sách nhóm, hoặc các kết nối đến cổng 53 của loopback bị chặn, ví dụ bởi tính năng chống rò rỉ DNS của VPN</translation>
     </message>
     <message>
         <source>The system&apos;s DNS queries aren&apos;t sent to the DNS Forwarder: %1</source>
@@ -911,28 +923,60 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
         <translation>Tùy chỉnh</translation>
     </message>
     <message>
-        <source>Block the connections of the programs other than Fort Firewall&apos;s Service to the DNS servers&apos; port 53 and to the DNS over TLS and over QUIC servers&apos; port 853, while DNS is filtered: they can&apos;t resolve the names past the DNS Forwarder by these protocols. The programs using their own DNS resolver instead of the system&apos;s one can&apos;t resolve the names at all. Turn it on after checking that the names are resolved with DNS filtered: while the DNS Forwarder fails, e.g. its port is blocked by a VPN, no name is resolved. DNS over HTTPS goes to the port 443 of the web sites, which isn&apos;t blocked</source>
-        <translation>Chặn các kết nối của các chương trình không phải Dịch vụ Fort Firewall đến cổng 53 của các máy chủ DNS và cổng 853 của các máy chủ DNS over TLS và over QUIC khi DNS đang được lọc: chúng không thể phân giải tên qua các giao thức này mà bỏ qua Bộ chuyển tiếp DNS. Các chương trình dùng trình phân giải DNS riêng thay vì của hệ thống hoàn toàn không thể phân giải tên. Hãy bật tùy chọn này sau khi kiểm tra rằng các tên được phân giải khi DNS được lọc: khi Bộ chuyển tiếp DNS gặp lỗi, ví dụ cổng của nó bị VPN chặn, không tên nào được phân giải. DNS over HTTPS đi đến cổng 443 của các trang web, cổng này không bị chặn</translation>
+        <source>Block the connections of the programs other than Fort Firewall&apos;s Service
+to the DNS servers&apos; port 53 and to the DNS over TLS and over QUIC servers&apos; port 853,
+while DNS is filtered:
+they can&apos;t resolve the names past the DNS Forwarder by these protocols.
+The programs using their own DNS resolver instead of the system&apos;s one
+can&apos;t resolve the names at all.
+
+Turn it on after checking that the names are resolved with DNS filtered:
+while the DNS Forwarder fails, e.g. its port is blocked by a VPN,
+no name is resolved.
+
+DNS over HTTPS goes to the port 443 of the web sites, which isn&apos;t blocked</source>
+        <translation>Chặn các kết nối của các chương trình không phải Dịch vụ Fort Firewall
+đến cổng 53 của các máy chủ DNS và cổng 853 của các máy chủ DNS over TLS và over QUIC
+khi DNS đang được lọc:
+chúng không thể phân giải tên qua các giao thức này mà bỏ qua Bộ chuyển tiếp DNS.
+Các chương trình dùng trình phân giải DNS riêng thay vì của hệ thống
+hoàn toàn không thể phân giải tên.
+
+Hãy bật tùy chọn này sau khi kiểm tra rằng các tên được phân giải khi DNS được lọc:
+khi Bộ chuyển tiếp DNS gặp lỗi, ví dụ cổng của nó bị VPN chặn,
+không tên nào được phân giải.
+
+DNS over HTTPS đi đến cổng 443 của các trang web, cổng này không bị chặn</translation>
     </message>
     <message>
         <source>Test</source>
         <translation>Kiểm tra</translation>
     </message>
     <message>
-        <source>A server per line: addresses, e.g. &quot;1.1.1.1&quot;, or DNS over HTTPS URLs with the server&apos;s address, e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;</source>
-        <translation>Mỗi dòng một máy chủ: địa chỉ, ví dụ &quot;1.1.1.1&quot;, hoặc URL DNS over HTTPS kèm địa chỉ máy chủ, ví dụ &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;</translation>
+        <source>A server per line:
+addresses, e.g. &quot;1.1.1.1&quot;,
+or DNS over HTTPS URLs with the server&apos;s address,
+e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;</source>
+        <translation>Mỗi dòng một máy chủ:
+địa chỉ, ví dụ &quot;1.1.1.1&quot;,
+hoặc URL DNS over HTTPS kèm địa chỉ máy chủ,
+ví dụ &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;</translation>
     </message>
     <message>
-        <source>A server per line, all of one protocol: addresses, e.g. &quot;1.1.1.1&quot;, DNS over HTTPS URLs with the server&apos;s address, e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;, or DNS over HTTP/3 ones, e.g. &quot;h3://dns.example/dns-query?ip=192.0.2.1&quot;</source>
-        <translation>Mỗi dòng một máy chủ, tất cả cùng một giao thức: địa chỉ, ví dụ &quot;1.1.1.1&quot;, URL DNS over HTTPS kèm địa chỉ máy chủ, ví dụ &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;, hoặc URL DNS over HTTP/3, ví dụ &quot;h3://dns.example/dns-query?ip=192.0.2.1&quot;</translation>
+        <source>A server per line, all of one protocol:
+addresses, e.g. &quot;1.1.1.1&quot;,
+DNS over HTTPS URLs with the server&apos;s address,
+e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;,
+or DNS over HTTP/3 ones, e.g. &quot;h3://dns.example/dns-query?ip=192.0.2.1&quot;</source>
+        <translation>Mỗi dòng một máy chủ, tất cả cùng một giao thức:
+địa chỉ, ví dụ &quot;1.1.1.1&quot;,
+URL DNS over HTTPS kèm địa chỉ máy chủ,
+ví dụ &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;,
+hoặc URL DNS over HTTP/3, ví dụ &quot;h3://dns.example/dns-query?ip=192.0.2.1&quot;</translation>
     </message>
     <message>
         <source>Resolve the single-label names without a DNS suffix</source>
         <translation>Phân giải các tên đơn nhãn không có hậu tố DNS</translation>
-    </message>
-    <message>
-        <source>Send the names without a dot, e.g. &quot;nas&quot;, to the DNS Forwarder even if no network adapter has a DNS suffix: it finds them by the upstream DNS servers, LLMNR and mDNS. Fort Firewall&apos;s Service sets the DNS Client&apos;s &quot;AllowUnqualifiedQuery&quot; registry value while DNS is filtered and then restores the previous one</source>
-        <translation>Gửi các tên không có dấu chấm, ví dụ &quot;nas&quot;, đến Bộ chuyển tiếp DNS ngay cả khi không bộ điều hợp mạng nào có hậu tố DNS: nó tìm chúng qua các máy chủ DNS thượng nguồn, LLMNR và mDNS. Dịch vụ Fort Firewall đặt giá trị sổ đăng ký &quot;AllowUnqualifiedQuery&quot; của Máy khách DNS trong khi DNS được lọc rồi khôi phục giá trị trước đó</translation>
     </message>
     <message>
         <source>System&apos;s DNS queries</source>
@@ -979,12 +1023,16 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
         <translation>Bộ chuyển tiếp DNS không chặn tên của các Vùng chặn đã bật nhưng chưa được cập nhật: hãy cập nhật chúng trong cửa sổ Vùng</translation>
     </message>
     <message>
-        <source>The DNS Forwarder doesn&apos;t resolve the names: the names of the enabled Block Zones aren&apos;t loaded</source>
-        <translation>Bộ chuyển tiếp DNS không phân giải tên: tên của các Vùng chặn đã bật chưa được tải</translation>
+        <source>The DNS Forwarder doesn&apos;t resolve the names: the network adapters have only the loopback DNS servers, so set the upstream DNS servers</source>
+        <translation>Bộ chuyển tiếp DNS không phân giải tên: các bộ điều hợp mạng chỉ có các máy chủ DNS loopback, vì vậy hãy đặt các máy chủ DNS thượng nguồn</translation>
     </message>
     <message>
-        <source>Windows 7 ignores the rule of the Name Resolution Policy Table, so set the network adapters&apos; DNS servers to 127.0.0.1</source>
-        <translation>Windows 7 bỏ qua quy tắc của bảng chính sách phân giải tên, vì vậy hãy đặt máy chủ DNS của các bộ điều hợp mạng là 127.0.0.1</translation>
+        <source>%1, or redirect the system&apos;s DNS queries by the NRPT rule and set the adapters&apos; other DNS servers</source>
+        <translation>%1, hoặc chuyển hướng các truy vấn DNS của hệ thống bằng quy tắc NRPT và đặt các máy chủ DNS khác cho các bộ điều hợp</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder doesn&apos;t resolve the names: the names of the enabled Block Zones aren&apos;t loaded</source>
+        <translation>Bộ chuyển tiếp DNS không phân giải tên: tên của các Vùng chặn đã bật chưa được tải</translation>
     </message>
     <message>
         <source>Error: %1</source>
@@ -993,6 +1041,68 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
     <message>
         <source>Testing...</source>
         <translation>Đang kiểm tra...</translation>
+    </message>
+    <message>
+        <source>Redirect the system&apos;s DNS queries by an NRPT rule</source>
+        <translation>Chuyển hướng các truy vấn DNS của hệ thống bằng một quy tắc NRPT</translation>
+    </message>
+    <message>
+        <source>Send the system&apos;s DNS queries to the DNS Forwarder
+by a rule of the Name Resolution Policy Table.
+
+With any such rule Chrome and Edge resolve the names by the system
+instead of their own DNS client:
+they don&apos;t get the HTTPS records and don&apos;t use Encrypted Client Hello.
+
+Without the rule set the network adapters&apos; DNS servers to 127.0.0.1 and ::1,
+and the upstream DNS servers here:
+then no name is resolved while the DNS Forwarder doesn&apos;t work,
+e.g. DNS isn&apos;t filtered or Fort Firewall&apos;s Service is stopped</source>
+        <translation>Gửi các truy vấn DNS của hệ thống tới Bộ chuyển tiếp DNS
+bằng một quy tắc của bảng chính sách phân giải tên.
+
+Với bất kỳ quy tắc nào như vậy, Chrome và Edge phân giải tên qua hệ thống
+thay vì máy khách DNS riêng của chúng:
+chúng không nhận các bản ghi HTTPS và không dùng Encrypted Client Hello.
+
+Không có quy tắc, hãy đặt máy chủ DNS của các bộ điều hợp mạng là 127.0.0.1 và ::1
+và các máy chủ DNS thượng nguồn ở đây:
+khi đó không tên nào được phân giải khi Bộ chuyển tiếp DNS không hoạt động,
+ví dụ DNS không được lọc hoặc Dịch vụ Fort Firewall bị dừng</translation>
+    </message>
+    <message>
+        <source>Send the names without a dot, e.g. &quot;nas&quot;, to the DNS Forwarder
+even if no network adapter has a DNS suffix:
+it finds them by the upstream DNS servers, LLMNR and mDNS.
+
+Fort Firewall&apos;s Service sets the DNS Client&apos;s &quot;AllowUnqualifiedQuery&quot; registry value
+while DNS is filtered and then restores the previous one.
+
+Only with the NRPT rule above</source>
+        <translation>Gửi các tên không có dấu chấm, ví dụ &quot;nas&quot;, đến Bộ chuyển tiếp DNS
+ngay cả khi không bộ điều hợp mạng nào có hậu tố DNS:
+nó tìm chúng qua các máy chủ DNS thượng nguồn, LLMNR và mDNS.
+
+Dịch vụ Fort Firewall đặt giá trị sổ đăng ký &quot;AllowUnqualifiedQuery&quot; của Máy khách DNS
+trong khi DNS được lọc rồi khôi phục giá trị trước đó.
+
+Chỉ với quy tắc NRPT ở trên</translation>
+    </message>
+    <message>
+        <source>Windows 7 ignores the rule of the Name Resolution Policy Table, so set the network adapters&apos; DNS servers to 127.0.0.1 and the upstream DNS servers here</source>
+        <translation>Windows 7 bỏ qua quy tắc của bảng chính sách phân giải tên, vì vậy hãy đặt máy chủ DNS của các bộ điều hợp mạng là 127.0.0.1 và các máy chủ DNS thượng nguồn ở đây</translation>
+    </message>
+    <message>
+        <source>the rule of the Name Resolution Policy Table is overridden, e.g. by the Group Policy&apos;s rules</source>
+        <translation>quy tắc của bảng chính sách phân giải tên bị ghi đè, ví dụ bởi các quy tắc của Chính sách nhóm</translation>
+    </message>
+    <message>
+        <source>the network adapters&apos; DNS servers aren&apos;t set to 127.0.0.1 and ::1</source>
+        <translation>máy chủ DNS của các bộ điều hợp mạng không được đặt là 127.0.0.1 và ::1</translation>
+    </message>
+    <message>
+        <source>%1, or the connections to the port 53 of the loopback are blocked, e.g. by a VPN&apos;s DNS leak protection</source>
+        <translation>%1, hoặc các kết nối đến cổng 53 của loopback bị chặn, ví dụ bởi tính năng chống rò rỉ DNS của VPN</translation>
     </message>
     <message>
         <source>Timeout</source>
@@ -1090,8 +1200,10 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
         <translation>Quốc gia:</translation>
     </message>
     <message>
-        <source>Two-letter codes of the remote addresses&apos; countries (ISO 3166-1 alpha-2); XL: local network, ZZ: unknown</source>
-        <translation>Mã hai chữ cái của quốc gia của các địa chỉ từ xa (ISO 3166-1 alpha-2); XL: mạng cục bộ, ZZ: không rõ</translation>
+        <source>Two-letter codes of the remote addresses&apos; countries (ISO 3166-1 alpha-2);
+XL: local network, ZZ: unknown</source>
+        <translation>Mã hai chữ cái của quốc gia của các địa chỉ từ xa (ISO 3166-1 alpha-2);
+XL: mạng cục bộ, ZZ: không rõ</translation>
     </message>
     <message>
         <source>Host:</source>
@@ -1296,8 +1408,12 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
         <translation>Không rõ</translation>
     </message>
     <message>
-        <source>The name, which the program resolved to the remote IP: the IP is of the host() filters&apos; and the Hosts Zones&apos; names, which the DNS Forwarder matches the name by.</source>
-        <translation>Tên mà chương trình đã phân giải thành IP từ xa: IP được coi là thuộc các tên của bộ lọc host() và các Vùng tên máy mà Bộ chuyển tiếp DNS so khớp tên này với chúng.</translation>
+        <source>The name, which the program resolved to the remote IP:
+the IP is of the host() filters&apos; and the Hosts Zones&apos; names,
+which the DNS Forwarder matches the name by.</source>
+        <translation>Tên mà chương trình đã phân giải thành IP từ xa:
+IP được coi là thuộc các tên của bộ lọc host() và các Vùng tên máy
+mà Bộ chuyển tiếp DNS so khớp tên này với chúng.</translation>
     </message>
     <message>
         <source>Local IP:</source>
@@ -1312,16 +1428,20 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
         <translation>Loopback</translation>
     </message>
     <message>
-        <source>The connection to an address of this computer. The addresses 127.0.0.0/8 and ::1 are always loopback.</source>
-        <translation>Kết nối đến địa chỉ của máy tính này. Các địa chỉ 127.0.0.0/8 và ::1 luôn là loopback.</translation>
+        <source>The connection to an address of this computer.
+The addresses 127.0.0.0/8 and ::1 are always loopback.</source>
+        <translation>Kết nối đến địa chỉ của máy tính này.
+Các địa chỉ 127.0.0.0/8 và ::1 luôn là loopback.</translation>
     </message>
     <message>
         <source>DNS Forwarder</source>
         <translation>Bộ chuyển tiếp DNS</translation>
     </message>
     <message>
-        <source>The connection of Fort Firewall&apos;s Service, allowed while DNS is filtered. Without the Service it&apos;s filtered as the other programs&apos; ones.</source>
-        <translation>Kết nối của Dịch vụ Fort Firewall, được cho phép khi DNS đang được lọc. Khi không có Dịch vụ, nó được lọc như kết nối của các chương trình khác.</translation>
+        <source>The connection of Fort Firewall&apos;s Service, allowed while DNS is filtered.
+Without the Service it&apos;s filtered as the other programs&apos; ones.</source>
+        <translation>Kết nối của Dịch vụ Fort Firewall, được cho phép khi DNS đang được lọc.
+Khi không có Dịch vụ, nó được lọc như kết nối của các chương trình khác.</translation>
     </message>
     <message>
         <source>Network Profile:</source>
@@ -1917,16 +2037,20 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
         <translation>Loại trừ</translation>
     </message>
     <message>
-        <source>A program is enabled only if ANY of its exclusive groups is enabled, or, without exclusive groups, ANY of its groups is enabled.</source>
-        <translation>Một chương trình chỉ được bật nếu BẤT KỲ nhóm loại trừ nào của nó được bật, hoặc nếu không có nhóm loại trừ, BẤT KỲ nhóm nào của nó được bật.</translation>
+        <source>A program is enabled only if ANY of its exclusive groups is enabled,
+or, without exclusive groups, ANY of its groups is enabled.</source>
+        <translation>Một chương trình chỉ được bật nếu BẤT KỲ nhóm loại trừ nào của nó được bật,
+hoặc nếu không có nhóm loại trừ, BẤT KỲ nhóm nào của nó được bật.</translation>
     </message>
     <message>
         <source>Rule:</source>
         <translation>Quy tắc:</translation>
     </message>
     <message>
-        <source>The Rule is applied to the Group&apos;s programs before their own Rule, while the Group is active.</source>
-        <translation>Quy tắc được áp dụng cho các chương trình của nhóm trước quy tắc riêng của chúng, trong khi nhóm đang hoạt động.</translation>
+        <source>The Rule is applied to the Group&apos;s programs before their own Rule,
+while the Group is active.</source>
+        <translation>Quy tắc được áp dụng cho các chương trình của nhóm trước quy tắc riêng của chúng,
+trong khi nhóm đang hoạt động.</translation>
     </message>
     <message>
         <source>The Group is active only in this Time Period.</source>
@@ -1979,9 +2103,11 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
     <name>GroupsSelector</name>
     <message>
         <source>Select Groups.
-A program is enabled only if ANY of its exclusive groups is enabled, or, without exclusive groups, ANY of its groups is enabled.</source>
+A program is enabled only if ANY of its exclusive groups is enabled,
+or, without exclusive groups, ANY of its groups is enabled.</source>
         <translation>Chọn các nhóm.
-Một chương trình chỉ được bật nếu BẤT KỲ nhóm độc quyền nào của nó được bật, hoặc nếu không có nhóm độc quyền, BẤT KỲ nhóm nào của nó được bật.</translation>
+Một chương trình chỉ được bật nếu BẤT KỲ nhóm độc quyền nào của nó được bật,
+hoặc nếu không có nhóm độc quyền, BẤT KỲ nhóm nào của nó được bật.</translation>
     </message>
     <message>
         <source>Groups</source>
@@ -2824,8 +2950,10 @@ Hoặc chuyển một cửa sổ vào đây bằng mục &quot;Gắn vào Fort c
         <translation>Thời lượng tự học:</translation>
     </message>
     <message>
-        <source>How long the Auto-Learn Filter Mode lasts, then it switches to &quot;Ask to Connect&quot; (Disabled: no limit)</source>
-        <translation>Chế độ lọc Tự học kéo dài bao lâu, sau đó chuyển sang &quot;Hỏi khi kết nối&quot; (Đã tắt: không giới hạn)</translation>
+        <source>How long the Auto-Learn Filter Mode lasts,
+then it switches to &quot;Ask to Connect&quot; (Disabled: no limit)</source>
+        <translation>Chế độ lọc Tự học kéo dài bao lâu,
+sau đó chuyển sang &quot;Hỏi khi kết nối&quot; (Đã tắt: không giới hạn)</translation>
     </message>
     <message>
         <source>Ask to Connect timeout:</source>
@@ -2836,8 +2964,10 @@ Hoặc chuyển một cửa sổ vào đây bằng mục &quot;Gắn vào Fort c
         <translation>Một kết nối chờ quyết định của bạn trong bao lâu, sau đó bị chặn</translation>
     </message>
     <message>
-        <source>Keep the boot-time filter, so the traffic is blocked before the firewall starts and while it is stopped</source>
-        <translation>Giữ bộ lọc lúc khởi động để lưu lượng bị chặn trước khi tường lửa khởi động và khi nó đã dừng</translation>
+        <source>Keep the boot-time filter,
+so the traffic is blocked before the firewall starts and while it is stopped</source>
+        <translation>Giữ bộ lọc lúc khởi động
+để lưu lượng bị chặn trước khi tường lửa khởi động và khi nó đã dừng</translation>
     </message>
     <message>
         <source>Don&apos;t answer the incoming connection attempts to the closed ports</source>
@@ -3324,8 +3454,10 @@ Hoặc chuyển một cửa sổ vào đây bằng mục &quot;Gắn vào Fort c
         <translation>Kết thúc các tiến trình con</translation>
     </message>
     <message>
-        <source>Stop the program from starting new child processes (restart the program after changing this option)</source>
-        <translation>Ngăn chương trình khởi chạy các tiến trình con mới (hãy khởi động lại chương trình sau khi đổi tùy chọn này)</translation>
+        <source>Stop the program from starting new child processes
+(restart the program after changing this option)</source>
+        <translation>Ngăn chương trình khởi chạy các tiến trình con mới
+(hãy khởi động lại chương trình sau khi đổi tùy chọn này)</translation>
     </message>
     <message>
         <source>Parked</source>
@@ -3715,8 +3847,10 @@ Vui lòng kiểm tra chương trình khác có cùng đường dẫn.</translati
         <translation>Quy tắc cho phép: các quy tắc cấu hình mẫu của nó chỉ được kiểm tra khi vùng và văn bản của chính nó khớp</translation>
     </message>
     <message>
-        <source>Test the zones only by the &quot;zones&quot; filter of the Rule&apos;s text, not as the Rule&apos;s own condition</source>
-        <translation>Chỉ kiểm tra các vùng bằng bộ lọc &quot;zones&quot; trong văn bản của quy tắc, không phải như điều kiện riêng của quy tắc</translation>
+        <source>Test the zones only by the &quot;zones&quot; filter of the Rule&apos;s text,
+not as the Rule&apos;s own condition</source>
+        <translation>Chỉ kiểm tra các vùng bằng bộ lọc &quot;zones&quot; trong văn bản của quy tắc,
+không phải như điều kiện riêng của quy tắc</translation>
     </message>
     <message>
         <source>Add Filter</source>
@@ -4146,8 +4280,10 @@ Lưu các thay đổi?</translation>
         <translation>Tìm</translation>
     </message>
     <message>
-        <source>Run the service in its own process, so Fort can see it separately from the other services</source>
-        <translation>Chạy dịch vụ trong tiến trình riêng để Fort thấy nó tách biệt với các dịch vụ khác</translation>
+        <source>Run the service in its own process,
+so Fort can see it separately from the other services</source>
+        <translation>Chạy dịch vụ trong tiến trình riêng
+để Fort thấy nó tách biệt với các dịch vụ khác</translation>
     </message>
     <message>
         <source>Restore the original configuration of the service</source>

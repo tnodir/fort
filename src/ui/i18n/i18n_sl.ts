@@ -871,20 +871,36 @@ Prepričajte se, da imate svežo varnostno kopijo.</translation>
         <translation>Filtriraj DNS</translation>
     </message>
     <message>
-        <source>Resolve the host names by the upstream DNS servers, adding the addresses of the Hosts Zones used by the IP Addresses, Programs and Rules and of the host() filters before answering; the names of the Block Zones are not found (only with the Service). The programs resolving the names by DNS over HTTPS themselves, e.g. the browsers with Secure DNS, bypass the DNS Forwarder</source>
-        <translation>Razreši imena gostiteljev prek nadrejenih strežnikov DNS in pred odgovorom dodaj naslove Področij gostiteljev, ki jih uporabljajo Naslovi IP, Programi in Pravila, ter filtrov host(); imena Področij blokiranja niso najdena (samo s Storitvijo). Programi, ki imena sami razrešujejo prek DNS over HTTPS, npr. brskalniki z varnim DNS, obidejo Posredovalnik DNS</translation>
+        <source>Resolve the host names by the upstream DNS servers,
+adding the addresses of the Hosts Zones used by the IP Addresses, Programs and Rules
+and of the host() filters before answering;
+the names of the Block Zones are not found (only with the Service).
+
+The programs resolving the names by DNS over HTTPS themselves,
+e.g. the browsers with Secure DNS, bypass the DNS Forwarder</source>
+        <translation>Razreši imena gostiteljev prek nadrejenih strežnikov DNS
+in pred odgovorom dodaj naslove Področij gostiteljev,
+ki jih uporabljajo Naslovi IP, Programi in Pravila, ter filtrov host();
+imena Področij blokiranja niso najdena (samo s Storitvijo).
+
+Programi, ki imena sami razrešujejo prek DNS over HTTPS,
+npr. brskalniki z varnim DNS, obidejo Posredovalnik DNS</translation>
     </message>
     <message>
-        <source>Ask each server for &quot;example.com&quot; and check that the system&apos;s DNS queries are sent to the DNS Forwarder (only with the Service)</source>
-        <translation>Vprašajte vsak strežnik za »example.com« in preverite, da se sistemske poizvedbe DNS pošiljajo Posredovalniku DNS (samo s Storitvijo)</translation>
+        <source>Ask each server for &quot;example.com&quot; and check that the system&apos;s DNS queries
+are sent to the DNS Forwarder (only with the Service)</source>
+        <translation>Vprašajte vsak strežnik za »example.com« in preverite, da se sistemske poizvedbe DNS
+pošiljajo Posredovalniku DNS (samo s Storitvijo)</translation>
     </message>
     <message>
         <source>Block Zones:</source>
         <translation>Področja blokiranja:</translation>
     </message>
     <message>
-        <source>The names of the enabled Hosts Zones are not found, even if a host() filter lists them</source>
-        <translation>Imena omogočenih Področij gostiteljev niso najdena, tudi če jih navaja filter host()</translation>
+        <source>The names of the enabled Hosts Zones are not found,
+even if a host() filter lists them</source>
+        <translation>Imena omogočenih Področij gostiteljev niso najdena,
+tudi če jih navaja filter host()</translation>
     </message>
     <message>
         <source>Block ports 53 and 853 for other programs</source>
@@ -893,10 +909,6 @@ Prepričajte se, da imate svežo varnostno kopijo.</translation>
     <message>
         <source>Upstream DNS servers:</source>
         <translation>Nadrejeni strežniki DNS:</translation>
-    </message>
-    <message>
-        <source>the rule of the Name Resolution Policy Table is overridden, e.g. by the Group Policy&apos;s rules, or the connections to the port 53 of the loopback are blocked, e.g. by a VPN&apos;s DNS leak protection</source>
-        <translation>pravilo tabele pravilnika za razreševanje imen je preglašeno, npr. s pravili pravilnika skupine, ali pa so povezave na vrata 53 povratne zanke blokirane, npr. z zaščito VPN pred uhajanjem DNS</translation>
     </message>
     <message>
         <source>The system&apos;s DNS queries aren&apos;t sent to the DNS Forwarder: %1</source>
@@ -911,28 +923,60 @@ Prepričajte se, da imate svežo varnostno kopijo.</translation>
         <translation>Po meri</translation>
     </message>
     <message>
-        <source>Block the connections of the programs other than Fort Firewall&apos;s Service to the DNS servers&apos; port 53 and to the DNS over TLS and over QUIC servers&apos; port 853, while DNS is filtered: they can&apos;t resolve the names past the DNS Forwarder by these protocols. The programs using their own DNS resolver instead of the system&apos;s one can&apos;t resolve the names at all. Turn it on after checking that the names are resolved with DNS filtered: while the DNS Forwarder fails, e.g. its port is blocked by a VPN, no name is resolved. DNS over HTTPS goes to the port 443 of the web sites, which isn&apos;t blocked</source>
-        <translation>Blokiraj povezave programov, razen Storitve Fort Firewall, na vrata 53 strežnikov DNS in na vrata 853 strežnikov DNS over TLS in over QUIC, medtem ko je DNS filtriran: imen ne morejo razreševati prek teh protokolov mimo Posredovalnika DNS. Programi, ki namesto sistemskega uporabljajo lasten razreševalnik DNS, sploh ne morejo razreševati imen. Vklopite ga, ko preverite, da se imena razrešujejo s filtriranim DNS: dokler Posredovalnik DNS ne deluje, npr. ker so njegova vrata blokirana z VPN, se nobeno ime ne razreši. DNS over HTTPS gre na vrata 443 spletnih mest, ki niso blokirana</translation>
+        <source>Block the connections of the programs other than Fort Firewall&apos;s Service
+to the DNS servers&apos; port 53 and to the DNS over TLS and over QUIC servers&apos; port 853,
+while DNS is filtered:
+they can&apos;t resolve the names past the DNS Forwarder by these protocols.
+The programs using their own DNS resolver instead of the system&apos;s one
+can&apos;t resolve the names at all.
+
+Turn it on after checking that the names are resolved with DNS filtered:
+while the DNS Forwarder fails, e.g. its port is blocked by a VPN,
+no name is resolved.
+
+DNS over HTTPS goes to the port 443 of the web sites, which isn&apos;t blocked</source>
+        <translation>Blokiraj povezave programov, razen Storitve Fort Firewall,
+na vrata 53 strežnikov DNS in na vrata 853 strežnikov DNS over TLS in over QUIC,
+medtem ko je DNS filtriran:
+imen ne morejo razreševati prek teh protokolov mimo Posredovalnika DNS.
+Programi, ki namesto sistemskega uporabljajo lasten razreševalnik DNS,
+sploh ne morejo razreševati imen.
+
+Vklopite ga, ko preverite, da se imena razrešujejo s filtriranim DNS:
+dokler Posredovalnik DNS ne deluje, npr. ker so njegova vrata blokirana z VPN,
+se nobeno ime ne razreši.
+
+DNS over HTTPS gre na vrata 443 spletnih mest, ki niso blokirana</translation>
     </message>
     <message>
         <source>Test</source>
         <translation>Preizkusi</translation>
     </message>
     <message>
-        <source>A server per line: addresses, e.g. &quot;1.1.1.1&quot;, or DNS over HTTPS URLs with the server&apos;s address, e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;</source>
-        <translation>En strežnik na vrstico: naslovi, npr. &quot;1.1.1.1&quot;, ali URL-ji DNS over HTTPS z naslovom strežnika, npr. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;</translation>
+        <source>A server per line:
+addresses, e.g. &quot;1.1.1.1&quot;,
+or DNS over HTTPS URLs with the server&apos;s address,
+e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;</source>
+        <translation>En strežnik na vrstico:
+naslovi, npr. &quot;1.1.1.1&quot;,
+ali URL-ji DNS over HTTPS z naslovom strežnika,
+npr. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;</translation>
     </message>
     <message>
-        <source>A server per line, all of one protocol: addresses, e.g. &quot;1.1.1.1&quot;, DNS over HTTPS URLs with the server&apos;s address, e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;, or DNS over HTTP/3 ones, e.g. &quot;h3://dns.example/dns-query?ip=192.0.2.1&quot;</source>
-        <translation>En strežnik na vrstico, vsi istega protokola: naslovi, npr. &quot;1.1.1.1&quot;, URL-ji DNS over HTTPS z naslovom strežnika, npr. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;, ali URL-ji DNS over HTTP/3, npr. &quot;h3://dns.example/dns-query?ip=192.0.2.1&quot;</translation>
+        <source>A server per line, all of one protocol:
+addresses, e.g. &quot;1.1.1.1&quot;,
+DNS over HTTPS URLs with the server&apos;s address,
+e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;,
+or DNS over HTTP/3 ones, e.g. &quot;h3://dns.example/dns-query?ip=192.0.2.1&quot;</source>
+        <translation>En strežnik na vrstico, vsi istega protokola:
+naslovi, npr. &quot;1.1.1.1&quot;,
+URL-ji DNS over HTTPS z naslovom strežnika,
+npr. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;,
+ali URL-ji DNS over HTTP/3, npr. &quot;h3://dns.example/dns-query?ip=192.0.2.1&quot;</translation>
     </message>
     <message>
         <source>Resolve the single-label names without a DNS suffix</source>
         <translation>Razreši enodelna imena brez pripone DNS</translation>
-    </message>
-    <message>
-        <source>Send the names without a dot, e.g. &quot;nas&quot;, to the DNS Forwarder even if no network adapter has a DNS suffix: it finds them by the upstream DNS servers, LLMNR and mDNS. Fort Firewall&apos;s Service sets the DNS Client&apos;s &quot;AllowUnqualifiedQuery&quot; registry value while DNS is filtered and then restores the previous one</source>
-        <translation>Pošlji imena brez pike, npr. &quot;nas&quot;, Posredovalniku DNS, tudi če noben omrežni vmesnik nima pripone DNS: najde jih prek nadrejenih strežnikov DNS, LLMNR in mDNS. Storitev Fort Firewall nastavi vrednost registra &quot;AllowUnqualifiedQuery&quot; Odjemalca DNS, medtem ko je DNS filtriran, nato pa obnovi prejšnjo</translation>
     </message>
     <message>
         <source>System&apos;s DNS queries</source>
@@ -979,12 +1023,16 @@ Prepričajte se, da imate svežo varnostno kopijo.</translation>
         <translation>Posredovalnik DNS ne blokira imen omogočenih Področij blokiranja, ki še niso posodobljena: posodobite jih v oknu Področja</translation>
     </message>
     <message>
-        <source>The DNS Forwarder doesn&apos;t resolve the names: the names of the enabled Block Zones aren&apos;t loaded</source>
-        <translation>Posredovalnik DNS ne razrešuje imen: imena omogočenih Področij blokiranja niso naložena</translation>
+        <source>The DNS Forwarder doesn&apos;t resolve the names: the network adapters have only the loopback DNS servers, so set the upstream DNS servers</source>
+        <translation>Posredovalnik DNS ne razrešuje imen: omrežni vmesniki imajo samo strežnike DNS povratne zanke, zato nastavite nadrejene strežnike DNS</translation>
     </message>
     <message>
-        <source>Windows 7 ignores the rule of the Name Resolution Policy Table, so set the network adapters&apos; DNS servers to 127.0.0.1</source>
-        <translation>Windows 7 prezre pravilo tabele pravilnika za razreševanje imen, zato nastavite 127.0.0.1 kot strežnik DNS omrežnih vmesnikov</translation>
+        <source>%1, or redirect the system&apos;s DNS queries by the NRPT rule and set the adapters&apos; other DNS servers</source>
+        <translation>%1 ali pa preusmerite sistemske poizvedbe DNS s pravilom NRPT in nastavite vmesnikom druge strežnike DNS</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder doesn&apos;t resolve the names: the names of the enabled Block Zones aren&apos;t loaded</source>
+        <translation>Posredovalnik DNS ne razrešuje imen: imena omogočenih Področij blokiranja niso naložena</translation>
     </message>
     <message>
         <source>Error: %1</source>
@@ -993,6 +1041,68 @@ Prepričajte se, da imate svežo varnostno kopijo.</translation>
     <message>
         <source>Testing...</source>
         <translation>Preizkušanje...</translation>
+    </message>
+    <message>
+        <source>Redirect the system&apos;s DNS queries by an NRPT rule</source>
+        <translation>Preusmeri sistemske poizvedbe DNS s pravilom NRPT</translation>
+    </message>
+    <message>
+        <source>Send the system&apos;s DNS queries to the DNS Forwarder
+by a rule of the Name Resolution Policy Table.
+
+With any such rule Chrome and Edge resolve the names by the system
+instead of their own DNS client:
+they don&apos;t get the HTTPS records and don&apos;t use Encrypted Client Hello.
+
+Without the rule set the network adapters&apos; DNS servers to 127.0.0.1 and ::1,
+and the upstream DNS servers here:
+then no name is resolved while the DNS Forwarder doesn&apos;t work,
+e.g. DNS isn&apos;t filtered or Fort Firewall&apos;s Service is stopped</source>
+        <translation>Pošlji sistemske poizvedbe DNS Posredovalniku DNS
+s pravilom tabele pravilnika za razreševanje imen.
+
+S katerim koli takim pravilom Chrome in Edge razrešujeta imena prek sistema
+namesto prek lastnega odjemalca DNS:
+ne prejmeta zapisov HTTPS in ne uporabljata Encrypted Client Hello.
+
+Brez pravila nastavite 127.0.0.1 in ::1 kot strežnika DNS omrežnih vmesnikov
+in tukaj nadrejene strežnike DNS:
+potem se nobeno ime ne razreši, dokler Posredovalnik DNS ne deluje,
+npr. DNS ni filtriran ali je Storitev Fort Firewall ustavljena</translation>
+    </message>
+    <message>
+        <source>Send the names without a dot, e.g. &quot;nas&quot;, to the DNS Forwarder
+even if no network adapter has a DNS suffix:
+it finds them by the upstream DNS servers, LLMNR and mDNS.
+
+Fort Firewall&apos;s Service sets the DNS Client&apos;s &quot;AllowUnqualifiedQuery&quot; registry value
+while DNS is filtered and then restores the previous one.
+
+Only with the NRPT rule above</source>
+        <translation>Pošlji imena brez pike, npr. &quot;nas&quot;, Posredovalniku DNS,
+tudi če noben omrežni vmesnik nima pripone DNS:
+najde jih prek nadrejenih strežnikov DNS, LLMNR in mDNS.
+
+Storitev Fort Firewall nastavi vrednost registra &quot;AllowUnqualifiedQuery&quot; Odjemalca DNS,
+medtem ko je DNS filtriran, nato pa obnovi prejšnjo.
+
+Samo s pravilom NRPT zgoraj</translation>
+    </message>
+    <message>
+        <source>Windows 7 ignores the rule of the Name Resolution Policy Table, so set the network adapters&apos; DNS servers to 127.0.0.1 and the upstream DNS servers here</source>
+        <translation>Windows 7 prezre pravilo tabele pravilnika za razreševanje imen, zato nastavite 127.0.0.1 kot strežnik DNS omrežnih vmesnikov in tukaj nadrejene strežnike DNS</translation>
+    </message>
+    <message>
+        <source>the rule of the Name Resolution Policy Table is overridden, e.g. by the Group Policy&apos;s rules</source>
+        <translation>pravilo tabele pravilnika za razreševanje imen je preglašeno, npr. s pravili pravilnika skupine</translation>
+    </message>
+    <message>
+        <source>the network adapters&apos; DNS servers aren&apos;t set to 127.0.0.1 and ::1</source>
+        <translation>strežniki DNS omrežnih vmesnikov niso nastavljeni na 127.0.0.1 in ::1</translation>
+    </message>
+    <message>
+        <source>%1, or the connections to the port 53 of the loopback are blocked, e.g. by a VPN&apos;s DNS leak protection</source>
+        <translation>%1 ali pa so povezave na vrata 53 povratne zanke blokirane, npr. z zaščito VPN pred uhajanjem DNS</translation>
     </message>
     <message>
         <source>Timeout</source>
@@ -1090,8 +1200,10 @@ Prepričajte se, da imate svežo varnostno kopijo.</translation>
         <translation>Država:</translation>
     </message>
     <message>
-        <source>Two-letter codes of the remote addresses&apos; countries (ISO 3166-1 alpha-2); XL: local network, ZZ: unknown</source>
-        <translation>Dvočrkovne kode držav oddaljenih naslovov (ISO 3166-1 alpha-2); XL: lokalno omrežje, ZZ: neznano</translation>
+        <source>Two-letter codes of the remote addresses&apos; countries (ISO 3166-1 alpha-2);
+XL: local network, ZZ: unknown</source>
+        <translation>Dvočrkovne kode držav oddaljenih naslovov (ISO 3166-1 alpha-2);
+XL: lokalno omrežje, ZZ: neznano</translation>
     </message>
     <message>
         <source>Host:</source>
@@ -1296,8 +1408,12 @@ Prepričajte se, da imate svežo varnostno kopijo.</translation>
         <translation>Neznano</translation>
     </message>
     <message>
-        <source>The name, which the program resolved to the remote IP: the IP is of the host() filters&apos; and the Hosts Zones&apos; names, which the DNS Forwarder matches the name by.</source>
-        <translation>Ime, ki ga je program razrešil v oddaljeni IP: IP velja za naslov imen filtrov host() in Področij gostiteljev, s katerimi Posredovalnik DNS primerja to ime.</translation>
+        <source>The name, which the program resolved to the remote IP:
+the IP is of the host() filters&apos; and the Hosts Zones&apos; names,
+which the DNS Forwarder matches the name by.</source>
+        <translation>Ime, ki ga je program razrešil v oddaljeni IP:
+IP velja za naslov imen filtrov host() in Področij gostiteljev,
+s katerimi Posredovalnik DNS primerja to ime.</translation>
     </message>
     <message>
         <source>Local IP:</source>
@@ -1312,16 +1428,20 @@ Prepričajte se, da imate svežo varnostno kopijo.</translation>
         <translation>Povratna zanka</translation>
     </message>
     <message>
-        <source>The connection to an address of this computer. The addresses 127.0.0.0/8 and ::1 are always loopback.</source>
-        <translation>Povezava na naslov tega računalnika. Naslovi 127.0.0.0/8 in ::1 so vedno povratna zanka.</translation>
+        <source>The connection to an address of this computer.
+The addresses 127.0.0.0/8 and ::1 are always loopback.</source>
+        <translation>Povezava na naslov tega računalnika.
+Naslovi 127.0.0.0/8 in ::1 so vedno povratna zanka.</translation>
     </message>
     <message>
         <source>DNS Forwarder</source>
         <translation>Posredovalnik DNS</translation>
     </message>
     <message>
-        <source>The connection of Fort Firewall&apos;s Service, allowed while DNS is filtered. Without the Service it&apos;s filtered as the other programs&apos; ones.</source>
-        <translation>Povezava Storitve Fort Firewall, dovoljena, medtem ko je DNS filtriran. Brez Storitve je filtrirana kot povezave drugih programov.</translation>
+        <source>The connection of Fort Firewall&apos;s Service, allowed while DNS is filtered.
+Without the Service it&apos;s filtered as the other programs&apos; ones.</source>
+        <translation>Povezava Storitve Fort Firewall, dovoljena, medtem ko je DNS filtriran.
+Brez Storitve je filtrirana kot povezave drugih programov.</translation>
     </message>
     <message>
         <source>Network Profile:</source>
@@ -1917,16 +2037,20 @@ Prepričajte se, da imate svežo varnostno kopijo.</translation>
         <translation>Izključno</translation>
     </message>
     <message>
-        <source>A program is enabled only if ANY of its exclusive groups is enabled, or, without exclusive groups, ANY of its groups is enabled.</source>
-        <translation>Program je omogočen samo, če je omogočena KATERAKOLI od njegovih ekskluzivnih skupin ali, brez ekskluzivnih skupin, KATERAKOLI od njegovih skupin.</translation>
+        <source>A program is enabled only if ANY of its exclusive groups is enabled,
+or, without exclusive groups, ANY of its groups is enabled.</source>
+        <translation>Program je omogočen samo, če je omogočena KATERAKOLI od njegovih ekskluzivnih skupin ali,
+brez ekskluzivnih skupin, KATERAKOLI od njegovih skupin.</translation>
     </message>
     <message>
         <source>Rule:</source>
         <translation>Pravilo:</translation>
     </message>
     <message>
-        <source>The Rule is applied to the Group&apos;s programs before their own Rule, while the Group is active.</source>
-        <translation>Pravilo se uporabi za programe skupine pred njihovim lastnim pravilom, dokler je skupina aktivna.</translation>
+        <source>The Rule is applied to the Group&apos;s programs before their own Rule,
+while the Group is active.</source>
+        <translation>Pravilo se uporabi za programe skupine pred njihovim lastnim pravilom,
+dokler je skupina aktivna.</translation>
     </message>
     <message>
         <source>The Group is active only in this Time Period.</source>
@@ -1979,9 +2103,11 @@ Prepričajte se, da imate svežo varnostno kopijo.</translation>
     <name>GroupsSelector</name>
     <message>
         <source>Select Groups.
-A program is enabled only if ANY of its exclusive groups is enabled, or, without exclusive groups, ANY of its groups is enabled.</source>
+A program is enabled only if ANY of its exclusive groups is enabled,
+or, without exclusive groups, ANY of its groups is enabled.</source>
         <translation>Izberi skupine.
-Program je omogočen samo, če je omogočena KATERAKOLI od njegovih ekskluzivnih skupin ali, brez ekskluzivnih skupin, KATERAKOLI od njegovih skupin.</translation>
+Program je omogočen samo, če je omogočena KATERAKOLI od njegovih ekskluzivnih skupin ali,
+brez ekskluzivnih skupin, KATERAKOLI od njegovih skupin.</translation>
     </message>
     <message>
         <source>Groups</source>
@@ -2824,8 +2950,10 @@ Ali premaknite okno sem z elementom &quot;Zasidraj v Mojo trdnjavo&quot; njegove
         <translation>Trajanje samodejnega učenja:</translation>
     </message>
     <message>
-        <source>How long the Auto-Learn Filter Mode lasts, then it switches to &quot;Ask to Connect&quot; (Disabled: no limit)</source>
-        <translation>Kako dolgo traja način filtra Samodejno učenje, nato preklopi na »Vprašaj za povezavo« (Onemogočeno: brez omejitve)</translation>
+        <source>How long the Auto-Learn Filter Mode lasts,
+then it switches to &quot;Ask to Connect&quot; (Disabled: no limit)</source>
+        <translation>Kako dolgo traja način filtra Samodejno učenje,
+nato preklopi na »Vprašaj za povezavo« (Onemogočeno: brez omejitve)</translation>
     </message>
     <message>
         <source>Ask to Connect timeout:</source>
@@ -2836,8 +2964,10 @@ Ali premaknite okno sem z elementom &quot;Zasidraj v Mojo trdnjavo&quot; njegove
         <translation>Kako dolgo povezava čaka na vašo odločitev, nato je blokirana</translation>
     </message>
     <message>
-        <source>Keep the boot-time filter, so the traffic is blocked before the firewall starts and while it is stopped</source>
-        <translation>Ohrani filter ob zagonu, da je promet blokiran pred zagonom požarnega zidu in medtem ko je ustavljen</translation>
+        <source>Keep the boot-time filter,
+so the traffic is blocked before the firewall starts and while it is stopped</source>
+        <translation>Ohrani filter ob zagonu,
+da je promet blokiran pred zagonom požarnega zidu in medtem ko je ustavljen</translation>
     </message>
     <message>
         <source>Don&apos;t answer the incoming connection attempts to the closed ports</source>
@@ -3324,8 +3454,10 @@ Ali premaknite okno sem z elementom &quot;Zasidraj v Mojo trdnjavo&quot; njegove
         <translation>Uniči podrejene procese</translation>
     </message>
     <message>
-        <source>Stop the program from starting new child processes (restart the program after changing this option)</source>
-        <translation>Programu prepreči zagon novih podrejenih procesov (po spremembi te možnosti znova zaženite program)</translation>
+        <source>Stop the program from starting new child processes
+(restart the program after changing this option)</source>
+        <translation>Programu prepreči zagon novih podrejenih procesov
+(po spremembi te možnosti znova zaženite program)</translation>
     </message>
     <message>
         <source>Parked</source>
@@ -3715,8 +3847,10 @@ Preverite drug program z isto potjo.</translation>
         <translation>Pravilo dovoljenja: njegova pravila prednastavitve se preverijo samo, ko se ujemajo njegova lastna področja in besedilo</translation>
     </message>
     <message>
-        <source>Test the zones only by the &quot;zones&quot; filter of the Rule&apos;s text, not as the Rule&apos;s own condition</source>
-        <translation>Preizkusi področja samo s filtrom »zones« v besedilu pravila, ne kot lasten pogoj pravila</translation>
+        <source>Test the zones only by the &quot;zones&quot; filter of the Rule&apos;s text,
+not as the Rule&apos;s own condition</source>
+        <translation>Preizkusi področja samo s filtrom »zones« v besedilu pravila,
+ne kot lasten pogoj pravila</translation>
     </message>
     <message>
         <source>Add Filter</source>
@@ -4146,8 +4280,10 @@ Shraniti spremembe?</translation>
         <translation>Poišči</translation>
     </message>
     <message>
-        <source>Run the service in its own process, so Fort can see it separately from the other services</source>
-        <translation>Zaženi storitev v lastnem procesu, da jo Fort vidi ločeno od drugih storitev</translation>
+        <source>Run the service in its own process,
+so Fort can see it separately from the other services</source>
+        <translation>Zaženi storitev v lastnem procesu,
+da jo Fort vidi ločeno od drugih storitev</translation>
     </message>
     <message>
         <source>Restore the original configuration of the service</source>

@@ -871,20 +871,36 @@ Assurez-vous que vous avez une nouvelle sauvegarde.</translation>
         <translation>Filtrer le DNS</translation>
     </message>
     <message>
-        <source>Resolve the host names by the upstream DNS servers, adding the addresses of the Hosts Zones used by the IP Addresses, Programs and Rules and of the host() filters before answering; the names of the Block Zones are not found (only with the Service). The programs resolving the names by DNS over HTTPS themselves, e.g. the browsers with Secure DNS, bypass the DNS Forwarder</source>
-        <translation>Résoudre les noms d&apos;hôtes par les serveurs DNS en amont, en ajoutant avant de répondre les adresses des Zones d&apos;hôtes utilisées par les Adresses IP, les Programmes et les Règles et des filtres host(); les noms des Zones de blocage ne sont pas trouvés (uniquement avec le Service). Les programmes qui résolvent eux-mêmes les noms par DNS over HTTPS, p. ex. les navigateurs avec le DNS sécurisé, contournent le Redirecteur DNS</translation>
+        <source>Resolve the host names by the upstream DNS servers,
+adding the addresses of the Hosts Zones used by the IP Addresses, Programs and Rules
+and of the host() filters before answering;
+the names of the Block Zones are not found (only with the Service).
+
+The programs resolving the names by DNS over HTTPS themselves,
+e.g. the browsers with Secure DNS, bypass the DNS Forwarder</source>
+        <translation>Résoudre les noms d&apos;hôtes par les serveurs DNS en amont,
+en ajoutant avant de répondre les adresses des Zones d&apos;hôtes utilisées par les Adresses IP,
+les Programmes et les Règles et des filtres host();
+les noms des Zones de blocage ne sont pas trouvés (uniquement avec le Service).
+
+Les programmes qui résolvent eux-mêmes les noms par DNS over HTTPS,
+p. ex. les navigateurs avec le DNS sécurisé, contournent le Redirecteur DNS</translation>
     </message>
     <message>
-        <source>Ask each server for &quot;example.com&quot; and check that the system&apos;s DNS queries are sent to the DNS Forwarder (only with the Service)</source>
-        <translation>Interroger chaque serveur sur « example.com » et vérifier que les requêtes DNS du système sont envoyées au Redirecteur DNS (uniquement avec le Service)</translation>
+        <source>Ask each server for &quot;example.com&quot; and check that the system&apos;s DNS queries
+are sent to the DNS Forwarder (only with the Service)</source>
+        <translation>Interroger chaque serveur sur « example.com » et vérifier que les requêtes DNS du système
+sont envoyées au Redirecteur DNS (uniquement avec le Service)</translation>
     </message>
     <message>
         <source>Block Zones:</source>
         <translation>Zones de blocage:</translation>
     </message>
     <message>
-        <source>The names of the enabled Hosts Zones are not found, even if a host() filter lists them</source>
-        <translation>Les noms des Zones d&apos;hôtes activées ne sont pas trouvés, même si un filtre host() les liste</translation>
+        <source>The names of the enabled Hosts Zones are not found,
+even if a host() filter lists them</source>
+        <translation>Les noms des Zones d&apos;hôtes activées ne sont pas trouvés,
+même si un filtre host() les liste</translation>
     </message>
     <message>
         <source>Block ports 53 and 853 for other programs</source>
@@ -893,10 +909,6 @@ Assurez-vous que vous avez une nouvelle sauvegarde.</translation>
     <message>
         <source>Upstream DNS servers:</source>
         <translation>Serveurs DNS en amont:</translation>
-    </message>
-    <message>
-        <source>the rule of the Name Resolution Policy Table is overridden, e.g. by the Group Policy&apos;s rules, or the connections to the port 53 of the loopback are blocked, e.g. by a VPN&apos;s DNS leak protection</source>
-        <translation>la règle de la table de stratégie de résolution de noms est remplacée, par exemple par les règles de la stratégie de groupe, ou les connexions au port 53 de la boucle de retour sont bloquées, par exemple par la protection contre les fuites DNS d&apos;un VPN</translation>
     </message>
     <message>
         <source>The system&apos;s DNS queries aren&apos;t sent to the DNS Forwarder: %1</source>
@@ -911,28 +923,60 @@ Assurez-vous que vous avez une nouvelle sauvegarde.</translation>
         <translation>Personnalisé</translation>
     </message>
     <message>
-        <source>Block the connections of the programs other than Fort Firewall&apos;s Service to the DNS servers&apos; port 53 and to the DNS over TLS and over QUIC servers&apos; port 853, while DNS is filtered: they can&apos;t resolve the names past the DNS Forwarder by these protocols. The programs using their own DNS resolver instead of the system&apos;s one can&apos;t resolve the names at all. Turn it on after checking that the names are resolved with DNS filtered: while the DNS Forwarder fails, e.g. its port is blocked by a VPN, no name is resolved. DNS over HTTPS goes to the port 443 of the web sites, which isn&apos;t blocked</source>
-        <translation>Bloquer les connexions des programmes autres que le Service de Fort Firewall au port 53 des serveurs DNS et au port 853 des serveurs DNS over TLS et over QUIC, pendant que le DNS est filtré : ils ne peuvent pas résoudre les noms par ces protocoles en contournant le Redirecteur DNS. Les programmes qui utilisent leur propre résolveur DNS au lieu de celui du système ne peuvent résoudre aucun nom. Activez-le après avoir vérifié que les noms sont résolus avec le DNS filtré : tant que le Redirecteur DNS est en échec, par exemple si son port est bloqué par un VPN, aucun nom n&apos;est résolu. Le DNS over HTTPS va au port 443 des sites web, qui n&apos;est pas bloqué</translation>
+        <source>Block the connections of the programs other than Fort Firewall&apos;s Service
+to the DNS servers&apos; port 53 and to the DNS over TLS and over QUIC servers&apos; port 853,
+while DNS is filtered:
+they can&apos;t resolve the names past the DNS Forwarder by these protocols.
+The programs using their own DNS resolver instead of the system&apos;s one
+can&apos;t resolve the names at all.
+
+Turn it on after checking that the names are resolved with DNS filtered:
+while the DNS Forwarder fails, e.g. its port is blocked by a VPN,
+no name is resolved.
+
+DNS over HTTPS goes to the port 443 of the web sites, which isn&apos;t blocked</source>
+        <translation>Bloquer les connexions des programmes autres que le Service de Fort Firewall
+au port 53 des serveurs DNS et au port 853 des serveurs DNS over TLS et over QUIC,
+pendant que le DNS est filtré :
+ils ne peuvent pas résoudre les noms par ces protocoles en contournant le Redirecteur DNS.
+Les programmes qui utilisent leur propre résolveur DNS au lieu de celui du système
+ne peuvent résoudre aucun nom.
+
+Activez-le après avoir vérifié que les noms sont résolus avec le DNS filtré :
+tant que le Redirecteur DNS est en échec, par exemple si son port est bloqué par un VPN,
+aucun nom n&apos;est résolu.
+
+Le DNS over HTTPS va au port 443 des sites web, qui n&apos;est pas bloqué</translation>
     </message>
     <message>
         <source>Test</source>
         <translation>Tester</translation>
     </message>
     <message>
-        <source>A server per line: addresses, e.g. &quot;1.1.1.1&quot;, or DNS over HTTPS URLs with the server&apos;s address, e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;</source>
-        <translation>Un serveur par ligne: des adresses, p. ex. &quot;1.1.1.1&quot;, ou des URL DNS over HTTPS avec l&apos;adresse du serveur, p. ex. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;</translation>
+        <source>A server per line:
+addresses, e.g. &quot;1.1.1.1&quot;,
+or DNS over HTTPS URLs with the server&apos;s address,
+e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;</source>
+        <translation>Un serveur par ligne:
+des adresses, p. ex. &quot;1.1.1.1&quot;,
+ou des URL DNS over HTTPS avec l&apos;adresse du serveur,
+p. ex. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;</translation>
     </message>
     <message>
-        <source>A server per line, all of one protocol: addresses, e.g. &quot;1.1.1.1&quot;, DNS over HTTPS URLs with the server&apos;s address, e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;, or DNS over HTTP/3 ones, e.g. &quot;h3://dns.example/dns-query?ip=192.0.2.1&quot;</source>
-        <translation>Un serveur par ligne, tous du même protocole : des adresses, p. ex. &quot;1.1.1.1&quot;, des URL DNS over HTTPS avec l&apos;adresse du serveur, p. ex. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;, ou des URL DNS over HTTP/3, p. ex. &quot;h3://dns.example/dns-query?ip=192.0.2.1&quot;</translation>
+        <source>A server per line, all of one protocol:
+addresses, e.g. &quot;1.1.1.1&quot;,
+DNS over HTTPS URLs with the server&apos;s address,
+e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;,
+or DNS over HTTP/3 ones, e.g. &quot;h3://dns.example/dns-query?ip=192.0.2.1&quot;</source>
+        <translation>Un serveur par ligne, tous du même protocole :
+des adresses, p. ex. &quot;1.1.1.1&quot;,
+des URL DNS over HTTPS avec l&apos;adresse du serveur,
+p. ex. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;,
+ou des URL DNS over HTTP/3, p. ex. &quot;h3://dns.example/dns-query?ip=192.0.2.1&quot;</translation>
     </message>
     <message>
         <source>Resolve the single-label names without a DNS suffix</source>
         <translation>Résoudre les noms à étiquette unique sans suffixe DNS</translation>
-    </message>
-    <message>
-        <source>Send the names without a dot, e.g. &quot;nas&quot;, to the DNS Forwarder even if no network adapter has a DNS suffix: it finds them by the upstream DNS servers, LLMNR and mDNS. Fort Firewall&apos;s Service sets the DNS Client&apos;s &quot;AllowUnqualifiedQuery&quot; registry value while DNS is filtered and then restores the previous one</source>
-        <translation>Envoyer les noms sans point, p. ex. &quot;nas&quot;, au Redirecteur DNS même si aucune carte réseau n&apos;a de suffixe DNS : il les trouve par les serveurs DNS en amont, LLMNR et mDNS. Le Service de Fort Firewall définit la valeur de registre &quot;AllowUnqualifiedQuery&quot; du Client DNS pendant que le DNS est filtré, puis restaure la précédente</translation>
     </message>
     <message>
         <source>System&apos;s DNS queries</source>
@@ -979,12 +1023,16 @@ Assurez-vous que vous avez une nouvelle sauvegarde.</translation>
         <translation>Le Redirecteur DNS ne bloque pas les noms des Zones de blocage activées pas encore mises à jour : mettez-les à jour dans la fenêtre Zones</translation>
     </message>
     <message>
-        <source>The DNS Forwarder doesn&apos;t resolve the names: the names of the enabled Block Zones aren&apos;t loaded</source>
-        <translation>Le Redirecteur DNS ne résout pas les noms : les noms des Zones de blocage activées ne sont pas chargés</translation>
+        <source>The DNS Forwarder doesn&apos;t resolve the names: the network adapters have only the loopback DNS servers, so set the upstream DNS servers</source>
+        <translation>Le Redirecteur DNS ne résout pas les noms : les cartes réseau n&apos;ont que les serveurs DNS de la boucle de retour, définissez donc les serveurs DNS en amont</translation>
     </message>
     <message>
-        <source>Windows 7 ignores the rule of the Name Resolution Policy Table, so set the network adapters&apos; DNS servers to 127.0.0.1</source>
-        <translation>Windows 7 ignore la règle de la table de stratégie de résolution de noms, définissez donc 127.0.0.1 comme serveur DNS des cartes réseau</translation>
+        <source>%1, or redirect the system&apos;s DNS queries by the NRPT rule and set the adapters&apos; other DNS servers</source>
+        <translation>%1, ou redirigez les requêtes DNS du système par la règle NRPT et définissez les autres serveurs DNS des cartes</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder doesn&apos;t resolve the names: the names of the enabled Block Zones aren&apos;t loaded</source>
+        <translation>Le Redirecteur DNS ne résout pas les noms : les noms des Zones de blocage activées ne sont pas chargés</translation>
     </message>
     <message>
         <source>Error: %1</source>
@@ -993,6 +1041,68 @@ Assurez-vous que vous avez une nouvelle sauvegarde.</translation>
     <message>
         <source>Testing...</source>
         <translation>Test en cours...</translation>
+    </message>
+    <message>
+        <source>Redirect the system&apos;s DNS queries by an NRPT rule</source>
+        <translation>Rediriger les requêtes DNS du système par une règle NRPT</translation>
+    </message>
+    <message>
+        <source>Send the system&apos;s DNS queries to the DNS Forwarder
+by a rule of the Name Resolution Policy Table.
+
+With any such rule Chrome and Edge resolve the names by the system
+instead of their own DNS client:
+they don&apos;t get the HTTPS records and don&apos;t use Encrypted Client Hello.
+
+Without the rule set the network adapters&apos; DNS servers to 127.0.0.1 and ::1,
+and the upstream DNS servers here:
+then no name is resolved while the DNS Forwarder doesn&apos;t work,
+e.g. DNS isn&apos;t filtered or Fort Firewall&apos;s Service is stopped</source>
+        <translation>Envoyer les requêtes DNS du système au Redirecteur DNS
+par une règle de la table de stratégie de résolution de noms.
+
+Avec toute règle de ce type, Chrome et Edge résolvent les noms par le système
+au lieu de leur propre client DNS :
+ils n&apos;obtiennent pas les enregistrements HTTPS et n&apos;utilisent pas Encrypted Client Hello.
+
+Sans la règle, définissez 127.0.0.1 et ::1 comme serveurs DNS des cartes réseau
+et les serveurs DNS en amont ici :
+alors aucun nom n&apos;est résolu tant que le Redirecteur DNS ne fonctionne pas,
+par exemple si le DNS n&apos;est pas filtré ou si le Service de Fort Firewall est arrêté</translation>
+    </message>
+    <message>
+        <source>Send the names without a dot, e.g. &quot;nas&quot;, to the DNS Forwarder
+even if no network adapter has a DNS suffix:
+it finds them by the upstream DNS servers, LLMNR and mDNS.
+
+Fort Firewall&apos;s Service sets the DNS Client&apos;s &quot;AllowUnqualifiedQuery&quot; registry value
+while DNS is filtered and then restores the previous one.
+
+Only with the NRPT rule above</source>
+        <translation>Envoyer les noms sans point, p. ex. &quot;nas&quot;, au Redirecteur DNS
+même si aucune carte réseau n&apos;a de suffixe DNS :
+il les trouve par les serveurs DNS en amont, LLMNR et mDNS.
+
+Le Service de Fort Firewall définit la valeur de registre &quot;AllowUnqualifiedQuery&quot; du Client DNS
+pendant que le DNS est filtré, puis restaure la précédente.
+
+Uniquement avec la règle NRPT ci-dessus</translation>
+    </message>
+    <message>
+        <source>Windows 7 ignores the rule of the Name Resolution Policy Table, so set the network adapters&apos; DNS servers to 127.0.0.1 and the upstream DNS servers here</source>
+        <translation>Windows 7 ignore la règle de la table de stratégie de résolution de noms, définissez donc 127.0.0.1 comme serveur DNS des cartes réseau et les serveurs DNS en amont ici</translation>
+    </message>
+    <message>
+        <source>the rule of the Name Resolution Policy Table is overridden, e.g. by the Group Policy&apos;s rules</source>
+        <translation>la règle de la table de stratégie de résolution de noms est remplacée, par exemple par les règles de la stratégie de groupe</translation>
+    </message>
+    <message>
+        <source>the network adapters&apos; DNS servers aren&apos;t set to 127.0.0.1 and ::1</source>
+        <translation>les serveurs DNS des cartes réseau ne sont pas définis sur 127.0.0.1 et ::1</translation>
+    </message>
+    <message>
+        <source>%1, or the connections to the port 53 of the loopback are blocked, e.g. by a VPN&apos;s DNS leak protection</source>
+        <translation>%1, ou les connexions au port 53 de la boucle de retour sont bloquées, par exemple par la protection contre les fuites DNS d&apos;un VPN</translation>
     </message>
     <message>
         <source>Timeout</source>
@@ -1090,8 +1200,10 @@ Assurez-vous que vous avez une nouvelle sauvegarde.</translation>
         <translation>Pays :</translation>
     </message>
     <message>
-        <source>Two-letter codes of the remote addresses&apos; countries (ISO 3166-1 alpha-2); XL: local network, ZZ: unknown</source>
-        <translation>Codes à deux lettres des pays des adresses distantes (ISO 3166-1 alpha-2) ; XL : réseau local, ZZ : inconnu</translation>
+        <source>Two-letter codes of the remote addresses&apos; countries (ISO 3166-1 alpha-2);
+XL: local network, ZZ: unknown</source>
+        <translation>Codes à deux lettres des pays des adresses distantes (ISO 3166-1 alpha-2) ;
+XL : réseau local, ZZ : inconnu</translation>
     </message>
     <message>
         <source>Host:</source>
@@ -1296,8 +1408,12 @@ Assurez-vous que vous avez une nouvelle sauvegarde.</translation>
         <translation>Inconnu</translation>
     </message>
     <message>
-        <source>The name, which the program resolved to the remote IP: the IP is of the host() filters&apos; and the Hosts Zones&apos; names, which the DNS Forwarder matches the name by.</source>
-        <translation>Le nom que le programme a résolu en l&apos;IP distante : l&apos;IP est considérée comme celle des noms des filtres host() et des Zones d&apos;hôtes auxquels le Redirecteur DNS compare ce nom.</translation>
+        <source>The name, which the program resolved to the remote IP:
+the IP is of the host() filters&apos; and the Hosts Zones&apos; names,
+which the DNS Forwarder matches the name by.</source>
+        <translation>Le nom que le programme a résolu en l&apos;IP distante :
+l&apos;IP est considérée comme celle des noms des filtres host() et des Zones d&apos;hôtes
+auxquels le Redirecteur DNS compare ce nom.</translation>
     </message>
     <message>
         <source>Local IP:</source>
@@ -1312,16 +1428,20 @@ Assurez-vous que vous avez une nouvelle sauvegarde.</translation>
         <translation>Boucle de retour</translation>
     </message>
     <message>
-        <source>The connection to an address of this computer. The addresses 127.0.0.0/8 and ::1 are always loopback.</source>
-        <translation>La connexion à une adresse de cet ordinateur. Les adresses 127.0.0.0/8 et ::1 sont toujours des bouclages.</translation>
+        <source>The connection to an address of this computer.
+The addresses 127.0.0.0/8 and ::1 are always loopback.</source>
+        <translation>La connexion à une adresse de cet ordinateur.
+Les adresses 127.0.0.0/8 et ::1 sont toujours des bouclages.</translation>
     </message>
     <message>
         <source>DNS Forwarder</source>
         <translation>Redirecteur DNS</translation>
     </message>
     <message>
-        <source>The connection of Fort Firewall&apos;s Service, allowed while DNS is filtered. Without the Service it&apos;s filtered as the other programs&apos; ones.</source>
-        <translation>La connexion du Service de Fort Firewall, autorisée pendant que le DNS est filtré. Sans le Service, elle est filtrée comme celles des autres programmes.</translation>
+        <source>The connection of Fort Firewall&apos;s Service, allowed while DNS is filtered.
+Without the Service it&apos;s filtered as the other programs&apos; ones.</source>
+        <translation>La connexion du Service de Fort Firewall, autorisée pendant que le DNS est filtré.
+Sans le Service, elle est filtrée comme celles des autres programmes.</translation>
     </message>
     <message>
         <source>Network Profile:</source>
@@ -1917,16 +2037,20 @@ Assurez-vous que vous avez une nouvelle sauvegarde.</translation>
         <translation>Exclusif</translation>
     </message>
     <message>
-        <source>A program is enabled only if ANY of its exclusive groups is enabled, or, without exclusive groups, ANY of its groups is enabled.</source>
-        <translation>Un programme n&apos;est activé que si l&apos;un de ses groupes exclusifs est activé, ou, sans groupes exclusifs, si l&apos;un de ses groupes est activé.</translation>
+        <source>A program is enabled only if ANY of its exclusive groups is enabled,
+or, without exclusive groups, ANY of its groups is enabled.</source>
+        <translation>Un programme n&apos;est activé que si l&apos;un de ses groupes exclusifs est activé,
+ou, sans groupes exclusifs, si l&apos;un de ses groupes est activé.</translation>
     </message>
     <message>
         <source>Rule:</source>
         <translation>Règle:</translation>
     </message>
     <message>
-        <source>The Rule is applied to the Group&apos;s programs before their own Rule, while the Group is active.</source>
-        <translation>La règle s&apos;applique aux programmes du Group&apos;s avant leur propre règle, tant que le Groupe est actif.</translation>
+        <source>The Rule is applied to the Group&apos;s programs before their own Rule,
+while the Group is active.</source>
+        <translation>La règle s&apos;applique aux programmes du Groupe avant leur propre règle,
+tant que le Groupe est actif.</translation>
     </message>
     <message>
         <source>The Group is active only in this Time Period.</source>
@@ -1979,9 +2103,11 @@ Assurez-vous que vous avez une nouvelle sauvegarde.</translation>
     <name>GroupsSelector</name>
     <message>
         <source>Select Groups.
-A program is enabled only if ANY of its exclusive groups is enabled, or, without exclusive groups, ANY of its groups is enabled.</source>
+A program is enabled only if ANY of its exclusive groups is enabled,
+or, without exclusive groups, ANY of its groups is enabled.</source>
         <translation>Choisir les groupes.
-Un programme n&apos;est activé que si l&apos;un de ses groupes exclusifs est activé ou, en l&apos;absence de groupes exclusifs, si l&apos;un de ses groupes est activé.</translation>
+Un programme n&apos;est activé que si l&apos;un de ses groupes exclusifs est activé ou,
+en l&apos;absence de groupes exclusifs, si l&apos;un de ses groupes est activé.</translation>
     </message>
     <message>
         <source>Groups</source>
@@ -2824,8 +2950,10 @@ Ou déplacez une fenêtre ici avec l&apos;élément &quot;Ancrer dans Mon Fort&q
         <translation>Durée de l&apos;auto-apprentissage :</translation>
     </message>
     <message>
-        <source>How long the Auto-Learn Filter Mode lasts, then it switches to &quot;Ask to Connect&quot; (Disabled: no limit)</source>
-        <translation>Durée du mode de filtrage Auto-apprentissage, puis il passe à « Demander à se connecter » (Désactivé : sans limite)</translation>
+        <source>How long the Auto-Learn Filter Mode lasts,
+then it switches to &quot;Ask to Connect&quot; (Disabled: no limit)</source>
+        <translation>Durée du mode de filtrage Auto-apprentissage,
+puis il passe à « Demander à se connecter » (Désactivé : sans limite)</translation>
     </message>
     <message>
         <source>Ask to Connect timeout:</source>
@@ -2836,8 +2964,10 @@ Ou déplacez une fenêtre ici avec l&apos;élément &quot;Ancrer dans Mon Fort&q
         <translation>Durée d&apos;attente de votre décision par une connexion, puis elle est bloquée</translation>
     </message>
     <message>
-        <source>Keep the boot-time filter, so the traffic is blocked before the firewall starts and while it is stopped</source>
-        <translation>Conserver le filtre de démarrage pour que le trafic soit bloqué avant le démarrage du pare-feu et pendant son arrêt</translation>
+        <source>Keep the boot-time filter,
+so the traffic is blocked before the firewall starts and while it is stopped</source>
+        <translation>Conserver le filtre de démarrage
+pour que le trafic soit bloqué avant le démarrage du pare-feu et pendant son arrêt</translation>
     </message>
     <message>
         <source>Don&apos;t answer the incoming connection attempts to the closed ports</source>
@@ -3324,8 +3454,10 @@ Ou déplacez une fenêtre ici avec l&apos;élément &quot;Ancrer dans Mon Fort&q
         <translation>Tuer les processus enfants</translation>
     </message>
     <message>
-        <source>Stop the program from starting new child processes (restart the program after changing this option)</source>
-        <translation>Empêcher le programme de lancer de nouveaux processus enfants (redémarrez le programme après avoir modifié cette option)</translation>
+        <source>Stop the program from starting new child processes
+(restart the program after changing this option)</source>
+        <translation>Empêcher le programme de lancer de nouveaux processus enfants
+(redémarrez le programme après avoir modifié cette option)</translation>
     </message>
     <message>
         <source>Parked</source>
@@ -3715,8 +3847,10 @@ Veuillez vérifier un autre programme avec le même chemin.</translation>
         <translation>Règle d&apos;autorisation : ses règles prédéfinies ne sont vérifiées que si ses propres zones et son texte correspondent</translation>
     </message>
     <message>
-        <source>Test the zones only by the &quot;zones&quot; filter of the Rule&apos;s text, not as the Rule&apos;s own condition</source>
-        <translation>Tester les zones uniquement par le filtre « zones » du texte de la règle, et non comme condition propre de la règle</translation>
+        <source>Test the zones only by the &quot;zones&quot; filter of the Rule&apos;s text,
+not as the Rule&apos;s own condition</source>
+        <translation>Tester les zones uniquement par le filtre « zones » du texte de la règle,
+et non comme condition propre de la règle</translation>
     </message>
     <message>
         <source>Add Filter</source>
@@ -4146,8 +4280,10 @@ Enregistrer les modifications ?</translation>
         <translation>Chercher</translation>
     </message>
     <message>
-        <source>Run the service in its own process, so Fort can see it separately from the other services</source>
-        <translation>Exécuter le service dans son propre processus pour que Fort le voie séparément des autres services</translation>
+        <source>Run the service in its own process,
+so Fort can see it separately from the other services</source>
+        <translation>Exécuter le service dans son propre processus
+pour que Fort le voie séparément des autres services</translation>
     </message>
     <message>
         <source>Restore the original configuration of the service</source>

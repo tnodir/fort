@@ -871,20 +871,36 @@ Make sure that you have a fresh backup.</source>
         <translation>DNS をフィルター</translation>
     </message>
     <message>
-        <source>Resolve the host names by the upstream DNS servers, adding the addresses of the Hosts Zones used by the IP Addresses, Programs and Rules and of the host() filters before answering; the names of the Block Zones are not found (only with the Service). The programs resolving the names by DNS over HTTPS themselves, e.g. the browsers with Secure DNS, bypass the DNS Forwarder</source>
-        <translation>上位 DNS サーバーでホスト名を解決し、応答する前に IPアドレス、プログラム、ルールで使用されているホストゾーンと host() フィルターのアドレスを追加します。ブロックゾーンの名前は見つかりません (サービスがある場合のみ)。DNS over HTTPS で自ら名前を解決するプログラム (セキュア DNS を使用するブラウザーなど) は DNS フォワーダーを迂回します</translation>
+        <source>Resolve the host names by the upstream DNS servers,
+adding the addresses of the Hosts Zones used by the IP Addresses, Programs and Rules
+and of the host() filters before answering;
+the names of the Block Zones are not found (only with the Service).
+
+The programs resolving the names by DNS over HTTPS themselves,
+e.g. the browsers with Secure DNS, bypass the DNS Forwarder</source>
+        <translation>上位 DNS サーバーでホスト名を解決し、
+応答する前に IPアドレス、プログラム、ルールで使用されているホストゾーンと
+host() フィルターのアドレスを追加します。
+ブロックゾーンの名前は見つかりません (サービスがある場合のみ)。
+
+DNS over HTTPS で自ら名前を解決するプログラム
+(セキュア DNS を使用するブラウザーなど) は DNS フォワーダーを迂回します</translation>
     </message>
     <message>
-        <source>Ask each server for &quot;example.com&quot; and check that the system&apos;s DNS queries are sent to the DNS Forwarder (only with the Service)</source>
-        <translation>各サーバーに「example.com」を問い合わせ、システムの DNS クエリが DNS フォワーダーに送られていることを確認します (サービス使用時のみ)</translation>
+        <source>Ask each server for &quot;example.com&quot; and check that the system&apos;s DNS queries
+are sent to the DNS Forwarder (only with the Service)</source>
+        <translation>各サーバーに「example.com」を問い合わせ、
+システムの DNS クエリが DNS フォワーダーに送られていることを確認します (サービス使用時のみ)</translation>
     </message>
     <message>
         <source>Block Zones:</source>
         <translation>ブロックゾーン:</translation>
     </message>
     <message>
-        <source>The names of the enabled Hosts Zones are not found, even if a host() filter lists them</source>
-        <translation>有効なホストゾーンの名前は、host() フィルターに記載されていても見つかりません</translation>
+        <source>The names of the enabled Hosts Zones are not found,
+even if a host() filter lists them</source>
+        <translation>有効なホストゾーンの名前は、
+host() フィルターに記載されていても見つかりません</translation>
     </message>
     <message>
         <source>Block ports 53 and 853 for other programs</source>
@@ -893,10 +909,6 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Upstream DNS servers:</source>
         <translation>上位 DNS サーバー:</translation>
-    </message>
-    <message>
-        <source>the rule of the Name Resolution Policy Table is overridden, e.g. by the Group Policy&apos;s rules, or the connections to the port 53 of the loopback are blocked, e.g. by a VPN&apos;s DNS leak protection</source>
-        <translation>名前解決ポリシーテーブルのルールが、グループポリシーのルールなどによって上書きされているか、ループバックのポート 53 への接続が VPN の DNS リーク保護などによってブロックされています</translation>
     </message>
     <message>
         <source>The system&apos;s DNS queries aren&apos;t sent to the DNS Forwarder: %1</source>
@@ -911,28 +923,60 @@ Make sure that you have a fresh backup.</source>
         <translation>カスタム</translation>
     </message>
     <message>
-        <source>Block the connections of the programs other than Fort Firewall&apos;s Service to the DNS servers&apos; port 53 and to the DNS over TLS and over QUIC servers&apos; port 853, while DNS is filtered: they can&apos;t resolve the names past the DNS Forwarder by these protocols. The programs using their own DNS resolver instead of the system&apos;s one can&apos;t resolve the names at all. Turn it on after checking that the names are resolved with DNS filtered: while the DNS Forwarder fails, e.g. its port is blocked by a VPN, no name is resolved. DNS over HTTPS goes to the port 443 of the web sites, which isn&apos;t blocked</source>
-        <translation>DNS のフィルター中、Fort Firewall のサービス以外のプログラムから DNS サーバーのポート 53 および DNS over TLS と DNS over QUIC サーバーのポート 853 への接続をブロックします。これらのプログラムはこれらのプロトコルで DNS フォワーダーを迂回して名前を解決できません。システムのリゾルバーではなく独自の DNS リゾルバーを使うプログラムは、名前をまったく解決できません。DNS のフィルター中に名前が解決されることを確認してからオンにしてください。DNS フォワーダーが失敗している間 (VPN によってそのポートがブロックされている場合など)、名前は解決されません。DNS over HTTPS はウェブサイトのポート 443 を使用し、これはブロックされません</translation>
+        <source>Block the connections of the programs other than Fort Firewall&apos;s Service
+to the DNS servers&apos; port 53 and to the DNS over TLS and over QUIC servers&apos; port 853,
+while DNS is filtered:
+they can&apos;t resolve the names past the DNS Forwarder by these protocols.
+The programs using their own DNS resolver instead of the system&apos;s one
+can&apos;t resolve the names at all.
+
+Turn it on after checking that the names are resolved with DNS filtered:
+while the DNS Forwarder fails, e.g. its port is blocked by a VPN,
+no name is resolved.
+
+DNS over HTTPS goes to the port 443 of the web sites, which isn&apos;t blocked</source>
+        <translation>DNS のフィルター中、
+Fort Firewall のサービス以外のプログラムから
+DNS サーバーのポート 53 および DNS over TLS と DNS over QUIC サーバーのポート 853 への接続をブロックします。
+これらのプログラムはこれらのプロトコルで DNS フォワーダーを迂回して名前を解決できません。
+システムのリゾルバーではなく独自の DNS リゾルバーを使うプログラムは、
+名前をまったく解決できません。
+
+DNS のフィルター中に名前が解決されることを確認してからオンにしてください。
+DNS フォワーダーが失敗している間 (VPN によってそのポートがブロックされている場合など)、
+名前は解決されません。
+
+DNS over HTTPS はウェブサイトのポート 443 を使用し、これはブロックされません</translation>
     </message>
     <message>
         <source>Test</source>
         <translation>テスト</translation>
     </message>
     <message>
-        <source>A server per line: addresses, e.g. &quot;1.1.1.1&quot;, or DNS over HTTPS URLs with the server&apos;s address, e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;</source>
-        <translation>1 行に 1 サーバー: アドレス (例:「1.1.1.1」) またはサーバーのアドレス付きの DNS over HTTPS の URL (例:「https://dns.example/dns-query?ip=192.0.2.1」)</translation>
+        <source>A server per line:
+addresses, e.g. &quot;1.1.1.1&quot;,
+or DNS over HTTPS URLs with the server&apos;s address,
+e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;</source>
+        <translation>1 行に 1 サーバー:
+アドレス (例:「1.1.1.1」)
+またはサーバーのアドレス付きの DNS over HTTPS の URL
+(例:「https://dns.example/dns-query?ip=192.0.2.1」)</translation>
     </message>
     <message>
-        <source>A server per line, all of one protocol: addresses, e.g. &quot;1.1.1.1&quot;, DNS over HTTPS URLs with the server&apos;s address, e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;, or DNS over HTTP/3 ones, e.g. &quot;h3://dns.example/dns-query?ip=192.0.2.1&quot;</source>
-        <translation>1 行に 1 サーバー (すべて同じプロトコル): アドレス (例:「1.1.1.1」)、サーバーのアドレス付きの DNS over HTTPS の URL (例:「https://dns.example/dns-query?ip=192.0.2.1」)、または DNS over HTTP/3 の URL (例:「h3://dns.example/dns-query?ip=192.0.2.1」)</translation>
+        <source>A server per line, all of one protocol:
+addresses, e.g. &quot;1.1.1.1&quot;,
+DNS over HTTPS URLs with the server&apos;s address,
+e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;,
+or DNS over HTTP/3 ones, e.g. &quot;h3://dns.example/dns-query?ip=192.0.2.1&quot;</source>
+        <translation>1 行に 1 サーバー (すべて同じプロトコル):
+アドレス (例:「1.1.1.1」)、
+サーバーのアドレス付きの DNS over HTTPS の URL
+(例:「https://dns.example/dns-query?ip=192.0.2.1」)、
+または DNS over HTTP/3 の URL (例:「h3://dns.example/dns-query?ip=192.0.2.1」)</translation>
     </message>
     <message>
         <source>Resolve the single-label names without a DNS suffix</source>
         <translation>DNS サフィックスのない単一ラベル名を解決</translation>
-    </message>
-    <message>
-        <source>Send the names without a dot, e.g. &quot;nas&quot;, to the DNS Forwarder even if no network adapter has a DNS suffix: it finds them by the upstream DNS servers, LLMNR and mDNS. Fort Firewall&apos;s Service sets the DNS Client&apos;s &quot;AllowUnqualifiedQuery&quot; registry value while DNS is filtered and then restores the previous one</source>
-        <translation>どのネットワークアダプターにも DNS サフィックスがない場合でも、ドットのない名前 (例:「nas」) を DNS フォワーダーに送信します。DNS フォワーダーは上位 DNS サーバー、LLMNR、mDNS でそれらを見つけます。Fort Firewall のサービスは DNS のフィルター中に DNS クライアントのレジストリ値「AllowUnqualifiedQuery」を設定し、その後以前の値に戻します</translation>
     </message>
     <message>
         <source>System&apos;s DNS queries</source>
@@ -979,12 +1023,16 @@ Make sure that you have a fresh backup.</source>
         <translation>DNS フォワーダーは、まだ更新されていない有効なブロックゾーンの名前をブロックしません: ゾーン ウィンドウで更新してください</translation>
     </message>
     <message>
-        <source>The DNS Forwarder doesn&apos;t resolve the names: the names of the enabled Block Zones aren&apos;t loaded</source>
-        <translation>DNS フォワーダーは名前を解決しません: 有効なブロックゾーンの名前が読み込まれていません</translation>
+        <source>The DNS Forwarder doesn&apos;t resolve the names: the network adapters have only the loopback DNS servers, so set the upstream DNS servers</source>
+        <translation>DNS フォワーダーは名前を解決しません: ネットワークアダプターにはループバックの DNS サーバーしかないため、上位 DNS サーバーを設定してください</translation>
     </message>
     <message>
-        <source>Windows 7 ignores the rule of the Name Resolution Policy Table, so set the network adapters&apos; DNS servers to 127.0.0.1</source>
-        <translation>Windows 7 は名前解決ポリシーテーブルのルールを無視するため、ネットワークアダプターの DNS サーバーを 127.0.0.1 に設定してください</translation>
+        <source>%1, or redirect the system&apos;s DNS queries by the NRPT rule and set the adapters&apos; other DNS servers</source>
+        <translation>%1。または、NRPT ルールでシステムの DNS クエリをリダイレクトし、アダプターに別の DNS サーバーを設定してください</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder doesn&apos;t resolve the names: the names of the enabled Block Zones aren&apos;t loaded</source>
+        <translation>DNS フォワーダーは名前を解決しません: 有効なブロックゾーンの名前が読み込まれていません</translation>
     </message>
     <message>
         <source>Error: %1</source>
@@ -993,6 +1041,68 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Testing...</source>
         <translation>テスト中...</translation>
+    </message>
+    <message>
+        <source>Redirect the system&apos;s DNS queries by an NRPT rule</source>
+        <translation>NRPT ルールでシステムの DNS クエリをリダイレクトする</translation>
+    </message>
+    <message>
+        <source>Send the system&apos;s DNS queries to the DNS Forwarder
+by a rule of the Name Resolution Policy Table.
+
+With any such rule Chrome and Edge resolve the names by the system
+instead of their own DNS client:
+they don&apos;t get the HTTPS records and don&apos;t use Encrypted Client Hello.
+
+Without the rule set the network adapters&apos; DNS servers to 127.0.0.1 and ::1,
+and the upstream DNS servers here:
+then no name is resolved while the DNS Forwarder doesn&apos;t work,
+e.g. DNS isn&apos;t filtered or Fort Firewall&apos;s Service is stopped</source>
+        <translation>名前解決ポリシーテーブルのルールによって、
+システムの DNS クエリを DNS フォワーダーに送信します。
+
+このようなルールがあると、Chrome と Edge は
+独自の DNS クライアントではなくシステムで名前を解決します。
+HTTPS レコードを取得せず、Encrypted Client Hello を使用しません。
+
+ルールなしの場合は、ネットワークアダプターの DNS サーバーを 127.0.0.1 と ::1 に設定し、
+ここで上位 DNS サーバーを設定してください。
+その場合、DNS フォワーダーが動作していない間 (DNS がフィルターされていない、
+Fort Firewall のサービスが停止しているなど) は名前が解決されません</translation>
+    </message>
+    <message>
+        <source>Send the names without a dot, e.g. &quot;nas&quot;, to the DNS Forwarder
+even if no network adapter has a DNS suffix:
+it finds them by the upstream DNS servers, LLMNR and mDNS.
+
+Fort Firewall&apos;s Service sets the DNS Client&apos;s &quot;AllowUnqualifiedQuery&quot; registry value
+while DNS is filtered and then restores the previous one.
+
+Only with the NRPT rule above</source>
+        <translation>どのネットワークアダプターにも DNS サフィックスがない場合でも、
+ドットのない名前 (例:「nas」) を DNS フォワーダーに送信します。
+DNS フォワーダーは上位 DNS サーバー、LLMNR、mDNS でそれらを見つけます。
+
+Fort Firewall のサービスは DNS のフィルター中に DNS クライアントのレジストリ値「AllowUnqualifiedQuery」を設定し、
+その後以前の値に戻します。
+
+上の NRPT ルールがある場合のみ</translation>
+    </message>
+    <message>
+        <source>Windows 7 ignores the rule of the Name Resolution Policy Table, so set the network adapters&apos; DNS servers to 127.0.0.1 and the upstream DNS servers here</source>
+        <translation>Windows 7 は名前解決ポリシーテーブルのルールを無視するため、ネットワークアダプターの DNS サーバーを 127.0.0.1 に設定し、ここで上位 DNS サーバーを設定してください</translation>
+    </message>
+    <message>
+        <source>the rule of the Name Resolution Policy Table is overridden, e.g. by the Group Policy&apos;s rules</source>
+        <translation>名前解決ポリシーテーブルのルールが、グループポリシーのルールなどによって上書きされています</translation>
+    </message>
+    <message>
+        <source>the network adapters&apos; DNS servers aren&apos;t set to 127.0.0.1 and ::1</source>
+        <translation>ネットワークアダプターの DNS サーバーが 127.0.0.1 と ::1 に設定されていません</translation>
+    </message>
+    <message>
+        <source>%1, or the connections to the port 53 of the loopback are blocked, e.g. by a VPN&apos;s DNS leak protection</source>
+        <translation>%1。または、ループバックのポート 53 への接続が VPN の DNS リーク保護などによってブロックされています</translation>
     </message>
     <message>
         <source>Timeout</source>
@@ -1090,8 +1200,10 @@ Make sure that you have a fresh backup.</source>
         <translation>国:</translation>
     </message>
     <message>
-        <source>Two-letter codes of the remote addresses&apos; countries (ISO 3166-1 alpha-2); XL: local network, ZZ: unknown</source>
-        <translation>リモート アドレスの国の 2 文字コード (ISO 3166-1 alpha-2)。XL: ローカル ネットワーク、ZZ: 不明</translation>
+        <source>Two-letter codes of the remote addresses&apos; countries (ISO 3166-1 alpha-2);
+XL: local network, ZZ: unknown</source>
+        <translation>リモート アドレスの国の 2 文字コード (ISO 3166-1 alpha-2)。
+XL: ローカル ネットワーク、ZZ: 不明</translation>
     </message>
     <message>
         <source>Host:</source>
@@ -1296,8 +1408,12 @@ Make sure that you have a fresh backup.</source>
         <translation>不明</translation>
     </message>
     <message>
-        <source>The name, which the program resolved to the remote IP: the IP is of the host() filters&apos; and the Hosts Zones&apos; names, which the DNS Forwarder matches the name by.</source>
-        <translation>プログラムがリモート IP に解決した名前です: この IP は、DNS フォワーダーがこの名前を照合する host() フィルターとホストゾーンの名前のアドレスとみなされます。</translation>
+        <source>The name, which the program resolved to the remote IP:
+the IP is of the host() filters&apos; and the Hosts Zones&apos; names,
+which the DNS Forwarder matches the name by.</source>
+        <translation>プログラムがリモート IP に解決した名前です:
+この IP は、DNS フォワーダーがこの名前を照合する
+host() フィルターとホストゾーンの名前のアドレスとみなされます。</translation>
     </message>
     <message>
         <source>Local IP:</source>
@@ -1312,16 +1428,20 @@ Make sure that you have a fresh backup.</source>
         <translation>ループバック</translation>
     </message>
     <message>
-        <source>The connection to an address of this computer. The addresses 127.0.0.0/8 and ::1 are always loopback.</source>
-        <translation>このコンピューターのアドレスへの接続。アドレス 127.0.0.0/8 と ::1 は常にループバックです。</translation>
+        <source>The connection to an address of this computer.
+The addresses 127.0.0.0/8 and ::1 are always loopback.</source>
+        <translation>このコンピューターのアドレスへの接続。
+アドレス 127.0.0.0/8 と ::1 は常にループバックです。</translation>
     </message>
     <message>
         <source>DNS Forwarder</source>
         <translation>DNS フォワーダー</translation>
     </message>
     <message>
-        <source>The connection of Fort Firewall&apos;s Service, allowed while DNS is filtered. Without the Service it&apos;s filtered as the other programs&apos; ones.</source>
-        <translation>Fort Firewall のサービスの接続で、DNS のフィルター中は許可されます。サービスがない場合、他のプログラムの接続と同様にフィルターされます。</translation>
+        <source>The connection of Fort Firewall&apos;s Service, allowed while DNS is filtered.
+Without the Service it&apos;s filtered as the other programs&apos; ones.</source>
+        <translation>Fort Firewall のサービスの接続で、DNS のフィルター中は許可されます。
+サービスがない場合、他のプログラムの接続と同様にフィルターされます。</translation>
     </message>
     <message>
         <source>Network Profile:</source>
@@ -1917,16 +2037,20 @@ Make sure that you have a fresh backup.</source>
         <translation>排他的</translation>
     </message>
     <message>
-        <source>A program is enabled only if ANY of its exclusive groups is enabled, or, without exclusive groups, ANY of its groups is enabled.</source>
-        <translation>プログラムは、排他的グループのいずれかが有効な場合にのみ有効になります。排他的グループがない場合は、いずれかのグループが有効であれば有効になります。</translation>
+        <source>A program is enabled only if ANY of its exclusive groups is enabled,
+or, without exclusive groups, ANY of its groups is enabled.</source>
+        <translation>プログラムは、排他的グループのいずれかが有効な場合にのみ有効になります。
+排他的グループがない場合は、いずれかのグループが有効であれば有効になります。</translation>
     </message>
     <message>
         <source>Rule:</source>
         <translation>ルール :</translation>
     </message>
     <message>
-        <source>The Rule is applied to the Group&apos;s programs before their own Rule, while the Group is active.</source>
-        <translation>グループがアクティブな間、グループのプログラムに対して独自のルールより先にこのルールが適用されます。</translation>
+        <source>The Rule is applied to the Group&apos;s programs before their own Rule,
+while the Group is active.</source>
+        <translation>グループがアクティブな間、
+グループのプログラムに対して独自のルールより先にこのルールが適用されます。</translation>
     </message>
     <message>
         <source>The Group is active only in this Time Period.</source>
@@ -1979,9 +2103,11 @@ Make sure that you have a fresh backup.</source>
     <name>GroupsSelector</name>
     <message>
         <source>Select Groups.
-A program is enabled only if ANY of its exclusive groups is enabled, or, without exclusive groups, ANY of its groups is enabled.</source>
+A program is enabled only if ANY of its exclusive groups is enabled,
+or, without exclusive groups, ANY of its groups is enabled.</source>
         <translation>グループを選択してください。
-プログラムは、排他的グループのいずれかが有効な場合にのみ有効になります。排他的グループがない場合は、いずれかのグループが有効であれば有効になります。</translation>
+プログラムは、排他的グループのいずれかが有効な場合にのみ有効になります。
+排他的グループがない場合は、いずれかのグループが有効であれば有効になります。</translation>
     </message>
     <message>
         <source>Groups</source>
@@ -2824,8 +2950,10 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
         <translation>自動学習の継続時間 :</translation>
     </message>
     <message>
-        <source>How long the Auto-Learn Filter Mode lasts, then it switches to &quot;Ask to Connect&quot; (Disabled: no limit)</source>
-        <translation>自動学習のフィルター モードが続く時間。その後「接続を確認する」に切り替わります (無効: 無制限)</translation>
+        <source>How long the Auto-Learn Filter Mode lasts,
+then it switches to &quot;Ask to Connect&quot; (Disabled: no limit)</source>
+        <translation>自動学習のフィルター モードが続く時間。
+その後「接続を確認する」に切り替わります (無効: 無制限)</translation>
     </message>
     <message>
         <source>Ask to Connect timeout:</source>
@@ -2836,8 +2964,10 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
         <translation>接続があなたの判断を待つ時間。その後ブロックされます</translation>
     </message>
     <message>
-        <source>Keep the boot-time filter, so the traffic is blocked before the firewall starts and while it is stopped</source>
-        <translation>起動時のフィルターを維持し、ファイアウォールの起動前および停止中もトラフィックをブロック</translation>
+        <source>Keep the boot-time filter,
+so the traffic is blocked before the firewall starts and while it is stopped</source>
+        <translation>起動時のフィルターを維持し、
+ファイアウォールの起動前および停止中もトラフィックをブロック</translation>
     </message>
     <message>
         <source>Don&apos;t answer the incoming connection attempts to the closed ports</source>
@@ -3324,8 +3454,10 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
         <translation>子プロセスの強制終了</translation>
     </message>
     <message>
-        <source>Stop the program from starting new child processes (restart the program after changing this option)</source>
-        <translation>プログラムが新しい子プロセスを開始しないようにする (このオプションを変更したらプログラムを再起動してください)</translation>
+        <source>Stop the program from starting new child processes
+(restart the program after changing this option)</source>
+        <translation>プログラムが新しい子プロセスを開始しないようにする
+(このオプションを変更したらプログラムを再起動してください)</translation>
     </message>
     <message>
         <source>Parked</source>
@@ -3715,8 +3847,10 @@ Please check other program with the same path.</source>
         <translation>許可ルール: プリセット ルールは、そのルール自身のゾーンとテキストが一致した場合のみ確認されます</translation>
     </message>
     <message>
-        <source>Test the zones only by the &quot;zones&quot; filter of the Rule&apos;s text, not as the Rule&apos;s own condition</source>
-        <translation>ルールのテキストの &quot;zones&quot; フィルターのみでゾーンを判定し、ルール自身の条件としては使用しない</translation>
+        <source>Test the zones only by the &quot;zones&quot; filter of the Rule&apos;s text,
+not as the Rule&apos;s own condition</source>
+        <translation>ルールのテキストの &quot;zones&quot; フィルターのみでゾーンを判定し、
+ルール自身の条件としては使用しない</translation>
     </message>
     <message>
         <source>Add Filter</source>
@@ -4146,8 +4280,10 @@ Save the changes?</source>
         <translation>検索</translation>
     </message>
     <message>
-        <source>Run the service in its own process, so Fort can see it separately from the other services</source>
-        <translation>サービスを独自のプロセスで実行し、Fort が他のサービスと区別して認識できるようにする</translation>
+        <source>Run the service in its own process,
+so Fort can see it separately from the other services</source>
+        <translation>サービスを独自のプロセスで実行し、
+Fort が他のサービスと区別して認識できるようにする</translation>
     </message>
     <message>
         <source>Restore the original configuration of the service</source>

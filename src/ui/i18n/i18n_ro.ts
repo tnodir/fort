@@ -871,20 +871,36 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
         <translation>Filtrează DNS</translation>
     </message>
     <message>
-        <source>Resolve the host names by the upstream DNS servers, adding the addresses of the Hosts Zones used by the IP Addresses, Programs and Rules and of the host() filters before answering; the names of the Block Zones are not found (only with the Service). The programs resolving the names by DNS over HTTPS themselves, e.g. the browsers with Secure DNS, bypass the DNS Forwarder</source>
-        <translation>Rezolvă numele gazdelor prin serverele DNS din amonte, adăugând înainte de răspuns adresele Zonelor de gazde folosite de Adresele IP, Programe și Reguli și ale filtrelor host(); numele Zonelor de blocare nu sunt găsite (doar cu Serviciul). Programele care rezolvă singure numele prin DNS over HTTPS, de ex. browserele cu DNS securizat, ocolesc Redirecționarea DNS</translation>
+        <source>Resolve the host names by the upstream DNS servers,
+adding the addresses of the Hosts Zones used by the IP Addresses, Programs and Rules
+and of the host() filters before answering;
+the names of the Block Zones are not found (only with the Service).
+
+The programs resolving the names by DNS over HTTPS themselves,
+e.g. the browsers with Secure DNS, bypass the DNS Forwarder</source>
+        <translation>Rezolvă numele gazdelor prin serverele DNS din amonte,
+adăugând înainte de răspuns adresele Zonelor de gazde folosite de Adresele IP,
+Programe și Reguli și ale filtrelor host();
+numele Zonelor de blocare nu sunt găsite (doar cu Serviciul).
+
+Programele care rezolvă singure numele prin DNS over HTTPS,
+de ex. browserele cu DNS securizat, ocolesc Redirecționarea DNS</translation>
     </message>
     <message>
-        <source>Ask each server for &quot;example.com&quot; and check that the system&apos;s DNS queries are sent to the DNS Forwarder (only with the Service)</source>
-        <translation>Interogați fiecare server pentru „example.com” și verificați că interogările DNS ale sistemului sunt trimise la Redirecționarea DNS (doar cu Serviciul)</translation>
+        <source>Ask each server for &quot;example.com&quot; and check that the system&apos;s DNS queries
+are sent to the DNS Forwarder (only with the Service)</source>
+        <translation>Interogați fiecare server pentru „example.com” și verificați că interogările DNS ale sistemului
+sunt trimise la Redirecționarea DNS (doar cu Serviciul)</translation>
     </message>
     <message>
         <source>Block Zones:</source>
         <translation>Zone de blocare:</translation>
     </message>
     <message>
-        <source>The names of the enabled Hosts Zones are not found, even if a host() filter lists them</source>
-        <translation>Numele Zonelor de gazde activate nu sunt găsite, chiar dacă un filtru host() le enumeră</translation>
+        <source>The names of the enabled Hosts Zones are not found,
+even if a host() filter lists them</source>
+        <translation>Numele Zonelor de gazde activate nu sunt găsite,
+chiar dacă un filtru host() le enumeră</translation>
     </message>
     <message>
         <source>Block ports 53 and 853 for other programs</source>
@@ -893,10 +909,6 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
     <message>
         <source>Upstream DNS servers:</source>
         <translation>Servere DNS din amonte:</translation>
-    </message>
-    <message>
-        <source>the rule of the Name Resolution Policy Table is overridden, e.g. by the Group Policy&apos;s rules, or the connections to the port 53 of the loopback are blocked, e.g. by a VPN&apos;s DNS leak protection</source>
-        <translation>regula tabelului de politici de rezolvare a numelor este suprascrisă, de ex. de regulile politicii de grup, sau conexiunile la portul 53 al loopback-ului sunt blocate, de ex. de protecția împotriva scurgerilor DNS a unui VPN</translation>
     </message>
     <message>
         <source>The system&apos;s DNS queries aren&apos;t sent to the DNS Forwarder: %1</source>
@@ -911,28 +923,60 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
         <translation>Personalizat</translation>
     </message>
     <message>
-        <source>Block the connections of the programs other than Fort Firewall&apos;s Service to the DNS servers&apos; port 53 and to the DNS over TLS and over QUIC servers&apos; port 853, while DNS is filtered: they can&apos;t resolve the names past the DNS Forwarder by these protocols. The programs using their own DNS resolver instead of the system&apos;s one can&apos;t resolve the names at all. Turn it on after checking that the names are resolved with DNS filtered: while the DNS Forwarder fails, e.g. its port is blocked by a VPN, no name is resolved. DNS over HTTPS goes to the port 443 of the web sites, which isn&apos;t blocked</source>
-        <translation>Blochează conexiunile programelor, altele decât Serviciul Fort Firewall, la portul 53 al serverelor DNS și la portul 853 al serverelor DNS over TLS și over QUIC, cât timp DNS este filtrat: ele nu pot rezolva numele prin aceste protocoale ocolind Redirecționarea DNS. Programele care folosesc propriul rezolvator DNS în loc de cel al sistemului nu pot rezolva niciun nume. Activați-o după ce verificați că numele sunt rezolvate cu DNS filtrat: cât timp Redirecționarea DNS eșuează, de ex. portul ei este blocat de un VPN, niciun nume nu este rezolvat. DNS over HTTPS merge la portul 443 al site-urilor web, care nu este blocat</translation>
+        <source>Block the connections of the programs other than Fort Firewall&apos;s Service
+to the DNS servers&apos; port 53 and to the DNS over TLS and over QUIC servers&apos; port 853,
+while DNS is filtered:
+they can&apos;t resolve the names past the DNS Forwarder by these protocols.
+The programs using their own DNS resolver instead of the system&apos;s one
+can&apos;t resolve the names at all.
+
+Turn it on after checking that the names are resolved with DNS filtered:
+while the DNS Forwarder fails, e.g. its port is blocked by a VPN,
+no name is resolved.
+
+DNS over HTTPS goes to the port 443 of the web sites, which isn&apos;t blocked</source>
+        <translation>Blochează conexiunile programelor, altele decât Serviciul Fort Firewall,
+la portul 53 al serverelor DNS și la portul 853 al serverelor DNS over TLS și over QUIC,
+cât timp DNS este filtrat:
+ele nu pot rezolva numele prin aceste protocoale ocolind Redirecționarea DNS.
+Programele care folosesc propriul rezolvator DNS în loc de cel al sistemului
+nu pot rezolva niciun nume.
+
+Activați-o după ce verificați că numele sunt rezolvate cu DNS filtrat:
+cât timp Redirecționarea DNS eșuează, de ex. portul ei este blocat de un VPN,
+niciun nume nu este rezolvat.
+
+DNS over HTTPS merge la portul 443 al site-urilor web, care nu este blocat</translation>
     </message>
     <message>
         <source>Test</source>
         <translation>Testează</translation>
     </message>
     <message>
-        <source>A server per line: addresses, e.g. &quot;1.1.1.1&quot;, or DNS over HTTPS URLs with the server&apos;s address, e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;</source>
-        <translation>Un server pe rând: adrese, de ex. „1.1.1.1”, sau URL-uri DNS over HTTPS cu adresa serverului, de ex. „https://dns.example/dns-query?ip=192.0.2.1”</translation>
+        <source>A server per line:
+addresses, e.g. &quot;1.1.1.1&quot;,
+or DNS over HTTPS URLs with the server&apos;s address,
+e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;</source>
+        <translation>Un server pe rând:
+adrese, de ex. „1.1.1.1”,
+sau URL-uri DNS over HTTPS cu adresa serverului,
+de ex. „https://dns.example/dns-query?ip=192.0.2.1”</translation>
     </message>
     <message>
-        <source>A server per line, all of one protocol: addresses, e.g. &quot;1.1.1.1&quot;, DNS over HTTPS URLs with the server&apos;s address, e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;, or DNS over HTTP/3 ones, e.g. &quot;h3://dns.example/dns-query?ip=192.0.2.1&quot;</source>
-        <translation>Un server pe rând, toate cu același protocol: adrese, de ex. „1.1.1.1”, URL-uri DNS over HTTPS cu adresa serverului, de ex. „https://dns.example/dns-query?ip=192.0.2.1”, sau URL-uri DNS over HTTP/3, de ex. „h3://dns.example/dns-query?ip=192.0.2.1”</translation>
+        <source>A server per line, all of one protocol:
+addresses, e.g. &quot;1.1.1.1&quot;,
+DNS over HTTPS URLs with the server&apos;s address,
+e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;,
+or DNS over HTTP/3 ones, e.g. &quot;h3://dns.example/dns-query?ip=192.0.2.1&quot;</source>
+        <translation>Un server pe rând, toate cu același protocol:
+adrese, de ex. „1.1.1.1”,
+URL-uri DNS over HTTPS cu adresa serverului,
+de ex. „https://dns.example/dns-query?ip=192.0.2.1”,
+sau URL-uri DNS over HTTP/3, de ex. „h3://dns.example/dns-query?ip=192.0.2.1”</translation>
     </message>
     <message>
         <source>Resolve the single-label names without a DNS suffix</source>
         <translation>Rezolvă numele cu o singură etichetă fără sufix DNS</translation>
-    </message>
-    <message>
-        <source>Send the names without a dot, e.g. &quot;nas&quot;, to the DNS Forwarder even if no network adapter has a DNS suffix: it finds them by the upstream DNS servers, LLMNR and mDNS. Fort Firewall&apos;s Service sets the DNS Client&apos;s &quot;AllowUnqualifiedQuery&quot; registry value while DNS is filtered and then restores the previous one</source>
-        <translation>Trimite numele fără punct, de ex. „nas”, la Redirecționarea DNS chiar dacă niciun adaptor de rețea nu are un sufix DNS: aceasta le găsește prin serverele DNS din amonte, LLMNR și mDNS. Serviciul Fort Firewall setează valoarea de registru „AllowUnqualifiedQuery” a Clientului DNS cât timp DNS este filtrat, apoi o restabilește pe cea anterioară</translation>
     </message>
     <message>
         <source>System&apos;s DNS queries</source>
@@ -979,12 +1023,16 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
         <translation>Redirecționarea DNS nu blochează numele Zonelor de blocare activate încă neactualizate: actualizați-le în fereastra Zone</translation>
     </message>
     <message>
-        <source>The DNS Forwarder doesn&apos;t resolve the names: the names of the enabled Block Zones aren&apos;t loaded</source>
-        <translation>Redirecționarea DNS nu rezolvă numele: numele Zonelor de blocare activate nu sunt încărcate</translation>
+        <source>The DNS Forwarder doesn&apos;t resolve the names: the network adapters have only the loopback DNS servers, so set the upstream DNS servers</source>
+        <translation>Redirecționarea DNS nu rezolvă numele: adaptoarele de rețea au doar serverele DNS de loopback, deci setați serverele DNS din amonte</translation>
     </message>
     <message>
-        <source>Windows 7 ignores the rule of the Name Resolution Policy Table, so set the network adapters&apos; DNS servers to 127.0.0.1</source>
-        <translation>Windows 7 ignoră regula tabelului de politici de rezolvare a numelor, deci setați 127.0.0.1 ca server DNS al adaptoarelor de rețea</translation>
+        <source>%1, or redirect the system&apos;s DNS queries by the NRPT rule and set the adapters&apos; other DNS servers</source>
+        <translation>%1 sau redirecționați interogările DNS ale sistemului prin regula NRPT și setați alte servere DNS ale adaptoarelor</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder doesn&apos;t resolve the names: the names of the enabled Block Zones aren&apos;t loaded</source>
+        <translation>Redirecționarea DNS nu rezolvă numele: numele Zonelor de blocare activate nu sunt încărcate</translation>
     </message>
     <message>
         <source>Error: %1</source>
@@ -993,6 +1041,68 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
     <message>
         <source>Testing...</source>
         <translation>Se testează...</translation>
+    </message>
+    <message>
+        <source>Redirect the system&apos;s DNS queries by an NRPT rule</source>
+        <translation>Redirecționează interogările DNS ale sistemului printr-o regulă NRPT</translation>
+    </message>
+    <message>
+        <source>Send the system&apos;s DNS queries to the DNS Forwarder
+by a rule of the Name Resolution Policy Table.
+
+With any such rule Chrome and Edge resolve the names by the system
+instead of their own DNS client:
+they don&apos;t get the HTTPS records and don&apos;t use Encrypted Client Hello.
+
+Without the rule set the network adapters&apos; DNS servers to 127.0.0.1 and ::1,
+and the upstream DNS servers here:
+then no name is resolved while the DNS Forwarder doesn&apos;t work,
+e.g. DNS isn&apos;t filtered or Fort Firewall&apos;s Service is stopped</source>
+        <translation>Trimite interogările DNS ale sistemului la Redirecționarea DNS
+printr-o regulă a tabelului de politici de rezolvare a numelor.
+
+Cu orice astfel de regulă, Chrome și Edge rezolvă numele prin sistem
+în loc de propriul client DNS:
+nu primesc înregistrările HTTPS și nu folosesc Encrypted Client Hello.
+
+Fără regulă, setați 127.0.0.1 și ::1 ca servere DNS ale adaptoarelor de rețea
+și serverele DNS din amonte aici:
+atunci niciun nume nu este rezolvat cât timp Redirecționarea DNS nu funcționează,
+de ex. DNS nu este filtrat sau Serviciul Fort Firewall este oprit</translation>
+    </message>
+    <message>
+        <source>Send the names without a dot, e.g. &quot;nas&quot;, to the DNS Forwarder
+even if no network adapter has a DNS suffix:
+it finds them by the upstream DNS servers, LLMNR and mDNS.
+
+Fort Firewall&apos;s Service sets the DNS Client&apos;s &quot;AllowUnqualifiedQuery&quot; registry value
+while DNS is filtered and then restores the previous one.
+
+Only with the NRPT rule above</source>
+        <translation>Trimite numele fără punct, de ex. „nas”, la Redirecționarea DNS
+chiar dacă niciun adaptor de rețea nu are un sufix DNS:
+aceasta le găsește prin serverele DNS din amonte, LLMNR și mDNS.
+
+Serviciul Fort Firewall setează valoarea de registru „AllowUnqualifiedQuery” a Clientului DNS
+cât timp DNS este filtrat, apoi o restabilește pe cea anterioară.
+
+Doar cu regula NRPT de mai sus</translation>
+    </message>
+    <message>
+        <source>Windows 7 ignores the rule of the Name Resolution Policy Table, so set the network adapters&apos; DNS servers to 127.0.0.1 and the upstream DNS servers here</source>
+        <translation>Windows 7 ignoră regula tabelului de politici de rezolvare a numelor, deci setați 127.0.0.1 ca server DNS al adaptoarelor de rețea și serverele DNS din amonte aici</translation>
+    </message>
+    <message>
+        <source>the rule of the Name Resolution Policy Table is overridden, e.g. by the Group Policy&apos;s rules</source>
+        <translation>regula tabelului de politici de rezolvare a numelor este suprascrisă, de ex. de regulile politicii de grup</translation>
+    </message>
+    <message>
+        <source>the network adapters&apos; DNS servers aren&apos;t set to 127.0.0.1 and ::1</source>
+        <translation>serverele DNS ale adaptoarelor de rețea nu sunt setate la 127.0.0.1 și ::1</translation>
+    </message>
+    <message>
+        <source>%1, or the connections to the port 53 of the loopback are blocked, e.g. by a VPN&apos;s DNS leak protection</source>
+        <translation>%1 sau conexiunile la portul 53 al loopback-ului sunt blocate, de ex. de protecția împotriva scurgerilor DNS a unui VPN</translation>
     </message>
     <message>
         <source>Timeout</source>
@@ -1090,8 +1200,10 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
         <translation>Țară:</translation>
     </message>
     <message>
-        <source>Two-letter codes of the remote addresses&apos; countries (ISO 3166-1 alpha-2); XL: local network, ZZ: unknown</source>
-        <translation>Codurile din două litere ale țărilor adreselor la distanță (ISO 3166-1 alpha-2); XL: rețea locală, ZZ: necunoscut</translation>
+        <source>Two-letter codes of the remote addresses&apos; countries (ISO 3166-1 alpha-2);
+XL: local network, ZZ: unknown</source>
+        <translation>Codurile din două litere ale țărilor adreselor la distanță (ISO 3166-1 alpha-2);
+XL: rețea locală, ZZ: necunoscut</translation>
     </message>
     <message>
         <source>Host:</source>
@@ -1296,8 +1408,12 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
         <translation>Necunoscut</translation>
     </message>
     <message>
-        <source>The name, which the program resolved to the remote IP: the IP is of the host() filters&apos; and the Hosts Zones&apos; names, which the DNS Forwarder matches the name by.</source>
-        <translation>Numele pe care programul l-a rezolvat în IP-ul la distanță: IP-ul este considerat al numelor filtrelor host() și ale Zonelor de gazde cu care Redirecționarea DNS compară acest nume.</translation>
+        <source>The name, which the program resolved to the remote IP:
+the IP is of the host() filters&apos; and the Hosts Zones&apos; names,
+which the DNS Forwarder matches the name by.</source>
+        <translation>Numele pe care programul l-a rezolvat în IP-ul la distanță:
+IP-ul este considerat al numelor filtrelor host() și ale Zonelor de gazde
+cu care Redirecționarea DNS compară acest nume.</translation>
     </message>
     <message>
         <source>Local IP:</source>
@@ -1312,16 +1428,20 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
         <translation>Loopback</translation>
     </message>
     <message>
-        <source>The connection to an address of this computer. The addresses 127.0.0.0/8 and ::1 are always loopback.</source>
-        <translation>Conexiunea către o adresă a acestui computer. Adresele 127.0.0.0/8 și ::1 sunt întotdeauna loopback.</translation>
+        <source>The connection to an address of this computer.
+The addresses 127.0.0.0/8 and ::1 are always loopback.</source>
+        <translation>Conexiunea către o adresă a acestui computer.
+Adresele 127.0.0.0/8 și ::1 sunt întotdeauna loopback.</translation>
     </message>
     <message>
         <source>DNS Forwarder</source>
         <translation>Redirecționare DNS</translation>
     </message>
     <message>
-        <source>The connection of Fort Firewall&apos;s Service, allowed while DNS is filtered. Without the Service it&apos;s filtered as the other programs&apos; ones.</source>
-        <translation>Conexiunea Serviciului Fort Firewall, permisă cât timp DNS este filtrat. Fără Serviciu, este filtrată ca ale celorlalte programe.</translation>
+        <source>The connection of Fort Firewall&apos;s Service, allowed while DNS is filtered.
+Without the Service it&apos;s filtered as the other programs&apos; ones.</source>
+        <translation>Conexiunea Serviciului Fort Firewall, permisă cât timp DNS este filtrat.
+Fără Serviciu, este filtrată ca ale celorlalte programe.</translation>
     </message>
     <message>
         <source>Network Profile:</source>
@@ -1917,16 +2037,20 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
         <translation>Exclusiv</translation>
     </message>
     <message>
-        <source>A program is enabled only if ANY of its exclusive groups is enabled, or, without exclusive groups, ANY of its groups is enabled.</source>
-        <translation>Un program este activat doar dacă ORICARE dintre grupurile sale exclusive este activat sau, fără grupuri exclusive, ORICARE dintre grupurile sale este activat.</translation>
+        <source>A program is enabled only if ANY of its exclusive groups is enabled,
+or, without exclusive groups, ANY of its groups is enabled.</source>
+        <translation>Un program este activat doar dacă ORICARE dintre grupurile sale exclusive este activat sau,
+fără grupuri exclusive, ORICARE dintre grupurile sale este activat.</translation>
     </message>
     <message>
         <source>Rule:</source>
         <translation>Regulă:</translation>
     </message>
     <message>
-        <source>The Rule is applied to the Group&apos;s programs before their own Rule, while the Group is active.</source>
-        <translation>Regula se aplică programelor grupului înaintea propriei lor reguli, cât timp grupul este activ.</translation>
+        <source>The Rule is applied to the Group&apos;s programs before their own Rule,
+while the Group is active.</source>
+        <translation>Regula se aplică programelor grupului înaintea propriei lor reguli,
+cât timp grupul este activ.</translation>
     </message>
     <message>
         <source>The Group is active only in this Time Period.</source>
@@ -1979,9 +2103,11 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
     <name>GroupsSelector</name>
     <message>
         <source>Select Groups.
-A program is enabled only if ANY of its exclusive groups is enabled, or, without exclusive groups, ANY of its groups is enabled.</source>
+A program is enabled only if ANY of its exclusive groups is enabled,
+or, without exclusive groups, ANY of its groups is enabled.</source>
         <translation>Selectați grupurile.
-Un program este activat doar dacă ORICARE dintre grupurile sale exclusive este activat sau, fără grupuri exclusive, ORICARE dintre grupurile sale este activat.</translation>
+Un program este activat doar dacă ORICARE dintre grupurile sale exclusive este activat sau,
+fără grupuri exclusive, ORICARE dintre grupurile sale este activat.</translation>
     </message>
     <message>
         <source>Groups</source>
@@ -2824,8 +2950,10 @@ Sau mutați aici o fereastră cu elementul &quot;Andochează în Fortul meu&quot
         <translation>Durata învățării automate:</translation>
     </message>
     <message>
-        <source>How long the Auto-Learn Filter Mode lasts, then it switches to &quot;Ask to Connect&quot; (Disabled: no limit)</source>
-        <translation>Cât durează modul de filtrare Învățare automată, apoi trece la „Întreabă la conectare” (Dezactivat: fără limită)</translation>
+        <source>How long the Auto-Learn Filter Mode lasts,
+then it switches to &quot;Ask to Connect&quot; (Disabled: no limit)</source>
+        <translation>Cât durează modul de filtrare Învățare automată,
+apoi trece la „Întreabă la conectare” (Dezactivat: fără limită)</translation>
     </message>
     <message>
         <source>Ask to Connect timeout:</source>
@@ -2836,8 +2964,10 @@ Sau mutați aici o fereastră cu elementul &quot;Andochează în Fortul meu&quot
         <translation>Cât așteaptă o conexiune decizia dvs., apoi este blocată</translation>
     </message>
     <message>
-        <source>Keep the boot-time filter, so the traffic is blocked before the firewall starts and while it is stopped</source>
-        <translation>Păstrează filtrul de la pornirea sistemului, astfel încât traficul să fie blocat înainte de pornirea firewall-ului și cât timp este oprit</translation>
+        <source>Keep the boot-time filter,
+so the traffic is blocked before the firewall starts and while it is stopped</source>
+        <translation>Păstrează filtrul de la pornirea sistemului,
+astfel încât traficul să fie blocat înainte de pornirea firewall-ului și cât timp este oprit</translation>
     </message>
     <message>
         <source>Don&apos;t answer the incoming connection attempts to the closed ports</source>
@@ -3324,8 +3454,10 @@ Sau mutați aici o fereastră cu elementul &quot;Andochează în Fortul meu&quot
         <translation>Termină procesele copil</translation>
     </message>
     <message>
-        <source>Stop the program from starting new child processes (restart the program after changing this option)</source>
-        <translation>Împiedică programul să pornească procese-copil noi (reporniți programul după modificarea acestei opțiuni)</translation>
+        <source>Stop the program from starting new child processes
+(restart the program after changing this option)</source>
+        <translation>Împiedică programul să pornească procese-copil noi
+(reporniți programul după modificarea acestei opțiuni)</translation>
     </message>
     <message>
         <source>Parked</source>
@@ -3715,8 +3847,10 @@ Verificați dacă există alt program cu aceeași cale.</translation>
         <translation>Regulă de permitere: regulile ei presetate sunt verificate doar când zonele și textul ei se potrivesc</translation>
     </message>
     <message>
-        <source>Test the zones only by the &quot;zones&quot; filter of the Rule&apos;s text, not as the Rule&apos;s own condition</source>
-        <translation>Testează zonele doar prin filtrul „zones” din textul regulii, nu ca o condiție proprie a regulii</translation>
+        <source>Test the zones only by the &quot;zones&quot; filter of the Rule&apos;s text,
+not as the Rule&apos;s own condition</source>
+        <translation>Testează zonele doar prin filtrul „zones” din textul regulii,
+nu ca o condiție proprie a regulii</translation>
     </message>
     <message>
         <source>Add Filter</source>
@@ -4146,8 +4280,10 @@ Salvați modificările?</translation>
         <translation>Caută</translation>
     </message>
     <message>
-        <source>Run the service in its own process, so Fort can see it separately from the other services</source>
-        <translation>Rulează serviciul în procesul său propriu, astfel încât Fort să îl vadă separat de celelalte servicii</translation>
+        <source>Run the service in its own process,
+so Fort can see it separately from the other services</source>
+        <translation>Rulează serviciul în procesul său propriu,
+astfel încât Fort să îl vadă separat de celelalte servicii</translation>
     </message>
     <message>
         <source>Restore the original configuration of the service</source>
