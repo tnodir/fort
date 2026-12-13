@@ -45,10 +45,12 @@ public:
     static QString reasonText(FortConnReason reason);
     static QString reasonIconPath(FortConnReason reason);
     static QString reasonDetailsText(const Conn &conn);
+    static QString reasonCauseText(const Conn &conn);
     static QString terminatedText();
     static QString inheritedText(const Conn &conn);
     static QString injectedText();
     static QString proxiedText();
+    static QString proxyBlockedText(FortConnReason reason, quint8 ipProto, quint16 remotePort);
 
     // The country's code is shown only for a country without a flag
     static QString countryText(quint16 country);

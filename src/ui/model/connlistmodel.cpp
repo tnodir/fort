@@ -8,6 +8,7 @@
 #include <sqlite/sqlitestmt.h>
 
 #include <appinfo/appinfocache.h>
+#include <common/fortconf_conn.h>
 #include <conf/confrulemanager.h>
 #include <conf/confzonemanager.h>
 #include <fortglobal.h>
@@ -761,7 +762,7 @@ QString ConnListModel::reasonIconPath(FortConnReason reason)
 
 QString ConnListModel::reasonDetailsText(const Conn &conn)
 {
-    QStringList list = { reasonText(FortConnReason(conn.reason)) };
+    QStringList list = { reasonCauseText(conn) };
 
     if (conn.ruleId != 0) {
         const QString ruleName = confRuleManager()->ruleNameById(conn.ruleId);
@@ -798,6 +799,19 @@ QString ConnListModel::reasonDetailsText(const Conn &conn)
     return list.join('\n');
 }
 
+// The reason with its cause on the next line
+QString ConnListModel::reasonCauseText(const Conn &conn)
+{
+    const auto reason = FortConnReason(conn.reason);
+    const QString text = reasonText(reason);
+
+    const QString proxyBlocked = proxyBlockedText(reason, conn.ipProto, conn.remotePort);
+    if (proxyBlocked.isEmpty())
+        return text;
+
+    return text + '\n' + proxyBlocked;
+}
+
 QString ConnListModel::terminatedText()
 {
     return tr("Terminating Rule");
@@ -823,6 +837,32 @@ QString ConnListModel::injectedText()
 QString ConnListModel::proxiedText()
 {
     return tr("Proxied");
+}
+
+QString ConnListModel::proxyBlockedText(FortConnReason reason, quint8 ipProto, quint16 remotePort)
+{
+    if (reason != FORT_CONN_REASON_PROXY_BLOCKED)
+        return {};
+
+    if (ipProto == NetUtil::ProtoTcp) {
+        return tr("E.g. the program's proxy was changed, removed or disabled, redirected by "
+                  "another program, the proxy relay isn't listening or the driver's redirect failed "
+                  "(see the System event log)");
+    }
+
+    if (ipProto != NetUtil::ProtoUdp) {
+        return tr("Only TCP and UDP are proxied: the other protocols (e.g. ICMP) are blocked, "
+                  "except to the LAN addresses with the \"Proxy local addresses\" option off");
+    }
+
+    if (remotePort == FORT_CONF_HTTPS_PORT) {
+        return tr("QUIC isn't proxied: the browsers fall back to TCP");
+    }
+
+    return tr("UDP isn't proxied by an HTTP proxy or with the \"Proxy UDP\" option off; otherwise "
+              "e.g. the program's proxy was changed, removed or disabled, too many new UDP "
+              "connections, redirected by another program, the proxy relay isn't listening or the "
+              "driver's redirect failed (see the System event log)");
 }
 
 QString ConnListModel::countryText(quint16 country)

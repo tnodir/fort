@@ -123,10 +123,13 @@ QString reasonText(const FilterSimConn &simConn)
 
     const FORT_CONF_META_CONN &conn = simConn.conn;
 
-    const QString reason = ConnListModel::reasonText(FortConnReason(conn.reason));
+    const auto reason = FortConnReason(conn.reason);
 
-    return StringUtil::textWithDetails(
-            reason, conn.act.terminated ? ConnListModel::terminatedText() : QString());
+    const QString details = conn.act.terminated
+            ? ConnListModel::terminatedText()
+            : ConnListModel::proxyBlockedText(reason, conn.ip_proto, conn.remote_port);
+
+    return StringUtil::textWithDetails(ConnListModel::reasonText(reason), details);
 }
 
 // E.g. "Top Rule → Sub-Rule → Filtered Rule"
