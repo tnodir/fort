@@ -216,7 +216,8 @@ void FilterEditDialog::retranslateUi()
     m_labelCountries->setText(tr("Country:"));
     m_editCountries->setPlaceholderText(anyText + ": FR, KZ");
     m_editCountries->setToolTip(tr("Two-letter codes of the remote addresses' countries"
-                                   " (ISO 3166-1 alpha-2); XL: local network, ZZ: unknown"));
+                                   " (ISO 3166-1 alpha-2);\n"
+                                   "XL: local network, ZZ: unknown"));
 
     m_labelHosts->setText(tr("Host:"));
     m_btHostsClear->setToolTip(tr("Clear"));

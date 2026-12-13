@@ -23,7 +23,7 @@ void ProgMorePage::onPageInitialize(const App &app)
 void ProgMorePage::onRetranslateUi()
 {
     m_cbKillChild->setText(tr("Kill child processes"));
-    m_cbKillChild->setToolTip(tr("Stop the program from starting new child processes "
+    m_cbKillChild->setToolTip(tr("Stop the program from starting new child processes\n"
                                  "(restart the program after changing this option)"));
 
     m_cbParked->setText(tr("Parked"));

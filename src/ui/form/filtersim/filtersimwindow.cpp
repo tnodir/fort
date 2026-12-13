@@ -247,19 +247,20 @@ void FilterSimWindow::retranslateUi()
     m_labelRemotePort->setText(tr("Port:"));
     m_labelHostName->setText(tr("Host Name:"));
     m_editHostName->setPlaceholderText(tr("Unknown"));
-    m_editHostName->setToolTip(tr("The name, which the program resolved to the remote IP: the IP is"
-                                  " of the host() filters' and the Hosts Zones' names, which the"
-                                  " DNS Forwarder matches the name by."));
+    m_editHostName->setToolTip(tr("The name, which the program resolved to the remote IP:\n"
+                                  "the IP is of the host() filters' and the Hosts Zones' names,\n"
+                                  "which the DNS Forwarder matches the name by."));
     m_labelLocalIp->setText(tr("Local IP:"));
     m_editLocalIp->setPlaceholderText(tr("Any"));
     m_labelLocalPort->setText(tr("Port:"));
     m_cbLoopback->setText(tr("Loopback"));
-    m_cbLoopback->setToolTip(tr("The connection to an address of this computer."
-                                " The addresses 127.0.0.0/8 and ::1 are always loopback."));
+    m_cbLoopback->setToolTip(tr("The connection to an address of this computer.\n"
+                                "The addresses 127.0.0.0/8 and ::1 are always loopback."));
     m_cbDnsForwarder->setText(tr("DNS Forwarder"));
     m_cbDnsForwarder->setToolTip(tr("The connection of Fort Firewall's Service, allowed while DNS"
-                                    " is filtered. Without the Service it's filtered as the other"
-                                    " programs' ones."));
+                                    " is filtered.\n"
+                                    "Without the Service it's filtered as the other programs'"
+                                    " ones."));
     m_labelProfile->setText(tr("Network Profile:"));
     retranslateComboProfile();
     m_btSimulate->setText(tr("Simulate"));

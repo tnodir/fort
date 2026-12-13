@@ -23,8 +23,8 @@ void GroupsSelector::retranslateUi()
 
     menuButton()->setToolTip(
             tr("Select Groups.\n"
-               "A program is enabled only if ANY of its exclusive groups is enabled,"
-               " or, without exclusive groups, ANY of its groups is enabled."));
+               "A program is enabled only if ANY of its exclusive groups is enabled,\n"
+               "or, without exclusive groups, ANY of its groups is enabled."));
 }
 
 QString GroupsSelector::titleText() const

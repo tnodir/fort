@@ -142,8 +142,8 @@ void OptionsPage::onRetranslateUi()
                "limit)"));
     m_lscAutoLearnSeconds->label()->setText(tr("Auto-learn duration:"));
     m_lscAutoLearnSeconds->setToolTip(
-            tr("How long the Auto-Learn Filter Mode lasts, then it switches to \"Ask to Connect\" "
-               "(Disabled: no limit)"));
+            tr("How long the Auto-Learn Filter Mode lasts,\n"
+               "then it switches to \"Ask to Connect\" (Disabled: no limit)"));
     m_lscAskToConnectSeconds->label()->setText(tr("Ask to Connect timeout:"));
     m_lscAskToConnectSeconds->setToolTip(
             tr("How long a connection waits for your decision, then it is blocked"));
@@ -151,8 +151,8 @@ void OptionsPage::onRetranslateUi()
 
     m_cbBootFilter->setText(tr("Block traffic when Fort Firewall is not running"));
     m_cbBootFilter->setToolTip(
-            tr("Keep the boot-time filter, so the traffic is blocked before the firewall starts "
-               "and while it is stopped"));
+            tr("Keep the boot-time filter,\n"
+               "so the traffic is blocked before the firewall starts and while it is stopped"));
     m_cbStealthMode->setText(tr("Stealth mode (Prevent port scanning)"));
     m_cbStealthMode->setToolTip(
             tr("Don't answer the incoming connection attempts to the closed ports"));

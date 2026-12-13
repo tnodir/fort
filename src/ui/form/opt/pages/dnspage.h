@@ -26,6 +26,8 @@ protected slots:
     void onRetranslateUi() override;
 
 private:
+    void retranslateServers();
+
     void setupUi();
     void setupForwarderBox();
     QLayout *setupServersLayout();

@@ -187,7 +187,8 @@ void RuleEditDialog::retranslateUi()
     m_btZones->retranslateUi();
     m_cbInlineZones->setText(tr("Inline Zones"));
     m_cbInlineZones->setToolTip(tr("Test the zones only by the \"zones\" filter of the "
-                                   "Rule's text, not as the Rule's own condition"));
+                                   "Rule's text,\n"
+                                   "not as the Rule's own condition"));
     m_btAddFilter->setToolTip(tr("Add Filter"));
 
     retranslateRulePlaceholderText();

@@ -64,13 +64,14 @@ void GroupEditDialog::retranslateUi()
     m_cbEnabled->setText(tr("Enabled"));
     m_cbExclusive->setText(tr("Exclusive"));
     m_cbExclusive->setToolTip(
-            tr("A program is enabled only if ANY of its exclusive groups is enabled,"
-               " or, without exclusive groups, ANY of its groups is enabled."));
+            tr("A program is enabled only if ANY of its exclusive groups is enabled,\n"
+               "or, without exclusive groups, ANY of its groups is enabled."));
 
     m_labelRule->setText(tr("Rule:"));
     m_ruleSelector->retranslateUi();
-    m_ruleSelector->setToolTip(tr("The Rule is applied to the Group's programs"
-                                  " before their own Rule, while the Group is active."));
+    m_ruleSelector->setToolTip(tr("The Rule is applied to the Group's programs before their own"
+                                  " Rule,\n"
+                                  "while the Group is active."));
 
     m_periodSelector->retranslateUi();
     m_periodSelector->setToolTip(tr("The Group is active only in this Time Period."));

@@ -60,63 +60,87 @@ void DnsPage::onRetranslateUi()
 
     m_cbDnsFilterEnabled->setText(tr("Filter DNS"));
     m_cbDnsFilterEnabled->setToolTip(
-            tr("Resolve the host names by the upstream DNS servers, adding the addresses of the "
-               "Hosts Zones used by the IP Addresses, Programs and Rules and of the host() "
-               "filters before answering; the names of the Block Zones are not found (only with "
-               "the Service). The programs resolving the names by DNS over HTTPS themselves, "
+            tr("Resolve the host names by the upstream DNS servers,\n"
+               "adding the addresses of the Hosts Zones "
+               "used by the IP Addresses, Programs and Rules\n"
+               "and of the host() filters before answering;\n"
+               "the names of the Block Zones are not found (only with the Service).\n"
+               "\n"
+               "The programs resolving the names by DNS over HTTPS themselves,\n"
                "e.g. the browsers with Secure DNS, bypass the DNS Forwarder"));
+    retranslateServers();
+    m_cbRedirectByNrpt->setText(tr("Redirect the system's DNS queries by an NRPT rule"));
+    m_cbRedirectByNrpt->setToolTip(
+            tr("Send the system's DNS queries to the DNS Forwarder\n"
+               "by a rule of the Name Resolution Policy Table.\n"
+               "\n"
+               "With any such rule Chrome and Edge resolve the names by the system\n"
+               "instead of their own DNS client:\n"
+               "they don't get the HTTPS records and don't use Encrypted Client Hello.\n"
+               "\n"
+               "Without the rule set the network adapters' DNS servers to 127.0.0.1 and ::1,\n"
+               "and the upstream DNS servers here:\n"
+               "then no name is resolved while the DNS Forwarder doesn't work,\n"
+               "e.g. DNS isn't filtered or Fort Firewall's Service is stopped"));
+    m_cbAllowUnqualifiedQuery->setText(tr("Resolve the single-label names without a DNS suffix"));
+    m_cbAllowUnqualifiedQuery->setToolTip(
+            tr("Send the names without a dot, e.g. \"nas\", to the DNS Forwarder\n"
+               "even if no network adapter has a DNS suffix:\n"
+               "it finds them by the upstream DNS servers, LLMNR and mDNS.\n"
+               "\n"
+               "Fort Firewall's Service sets the DNS Client's "
+               "\"AllowUnqualifiedQuery\" registry value\n"
+               "while DNS is filtered and then restores the previous one.\n"
+               "\n"
+               "Only with the NRPT rule above"));
+    m_cbBlockPorts->setText(tr("Block ports 53 and 853 for other programs"));
+    m_cbBlockPorts->setToolTip(
+            tr("Block the connections of the programs other than Fort Firewall's Service\n"
+               "to the DNS servers' port 53 "
+               "and to the DNS over TLS and over QUIC servers' port 853,\n"
+               "while DNS is filtered:\n"
+               "they can't resolve the names past the DNS Forwarder by these protocols.\n"
+               "The programs using their own DNS resolver instead of the system's one\n"
+               "can't resolve the names at all.\n"
+               "\n"
+               "Turn it on after checking that the names are resolved with DNS filtered:\n"
+               "while the DNS Forwarder fails, e.g. its port is blocked by a VPN,\n"
+               "no name is resolved.\n"
+               "\n"
+               "DNS over HTTPS goes to the port 443 of the web sites, which isn't blocked"));
+    m_labelBlockZones->setText(tr("Block Zones:"));
+    m_labelBlockZones->setToolTip(tr("The names of the enabled Hosts Zones are not found,\n"
+                                     "even if a host() filter lists them"));
+    m_btBlockZones->retranslateUi();
+
+    updateForwarderErrorWarning();
+}
+
+void DnsPage::retranslateServers()
+{
     m_labelServers->setText(tr("Upstream DNS servers:"));
     m_comboServers->setItemText(0, adaptersServersText());
     m_comboServers->setPlaceholderText(tr("Custom"));
     m_btTest->setText(tr("Test"));
-    m_btTest->setToolTip(tr("Ask each server for \"example.com\" and check that the system's DNS "
-                            "queries are sent to the DNS Forwarder (only with the Service)"));
+    m_btTest->setToolTip(tr("Ask each server for \"example.com\" and check "
+                            "that the system's DNS queries\n"
+                            "are sent to the DNS Forwarder (only with the Service)"));
     m_editServers->setPlaceholderText(adaptersServersText());
 #if defined(FORT_WIN7_COMPAT)
-    m_editServers->setToolTip(
-            tr("A server per line: addresses, e.g. \"1.1.1.1\", or DNS over HTTPS URLs with the "
-               "server's address, e.g. \"https://dns.example/dns-query?ip=192.0.2.1\""));
+    m_editServers->setToolTip(tr("A server per line:\n"
+                                 "addresses, e.g. \"1.1.1.1\",\n"
+                                 "or DNS over HTTPS URLs with the server's address,\n"
+                                 "e.g. \"https://dns.example/dns-query?ip=192.0.2.1\""));
 #else
     m_editServers->setToolTip(
-            tr("A server per line, all of one protocol: addresses, e.g. \"1.1.1.1\", DNS over "
-               "HTTPS URLs with the server's address, e.g. "
-               "\"https://dns.example/dns-query?ip=192.0.2.1\", or DNS over HTTP/3 ones, e.g. "
-               "\"h3://dns.example/dns-query?ip=192.0.2.1\""));
+            tr("A server per line, all of one protocol:\n"
+               "addresses, e.g. \"1.1.1.1\",\n"
+               "DNS over HTTPS URLs with the server's address,\n"
+               "e.g. \"https://dns.example/dns-query?ip=192.0.2.1\",\n"
+               "or DNS over HTTP/3 ones, e.g. \"h3://dns.example/dns-query?ip=192.0.2.1\""));
 #endif
     m_labelMixedServers->setText(mixedServersText());
     updateTestResults();
-    m_cbRedirectByNrpt->setText(tr("Redirect the system's DNS queries by an NRPT rule"));
-    m_cbRedirectByNrpt->setToolTip(
-            tr("Send the system's DNS queries to the DNS Forwarder by a rule of the Name "
-               "Resolution Policy Table. With any such rule Chrome and Edge resolve the names by "
-               "the system instead of their own DNS client: they don't get the HTTPS records and "
-               "don't use Encrypted Client Hello. Without the rule set the network adapters' DNS "
-               "servers to 127.0.0.1 and ::1, and the upstream DNS servers here: then no name is "
-               "resolved while the DNS Forwarder doesn't work, e.g. DNS isn't filtered or Fort "
-               "Firewall's Service is stopped"));
-    m_cbAllowUnqualifiedQuery->setText(tr("Resolve the single-label names without a DNS suffix"));
-    m_cbAllowUnqualifiedQuery->setToolTip(
-            tr("Send the names without a dot, e.g. \"nas\", to the DNS Forwarder even if no "
-               "network adapter has a DNS suffix: it finds them by the upstream DNS servers, "
-               "LLMNR and mDNS. Fort Firewall's Service sets the DNS Client's "
-               "\"AllowUnqualifiedQuery\" registry value while DNS is filtered and then restores "
-               "the previous one. Only with the NRPT rule above"));
-    m_cbBlockPorts->setText(tr("Block ports 53 and 853 for other programs"));
-    m_cbBlockPorts->setToolTip(
-            tr("Block the connections of the programs other than Fort Firewall's Service to the "
-               "DNS servers' port 53 and to the DNS over TLS and over QUIC servers' port 853, "
-               "while DNS is filtered: they can't resolve the names past the DNS Forwarder by "
-               "these protocols. The programs using their own DNS resolver instead of the "
-               "system's one can't resolve the names at all. Turn it on after checking that the "
-               "names are resolved with DNS filtered: while the DNS Forwarder fails, e.g. its "
-               "port is blocked by a VPN, no name is resolved. DNS over HTTPS goes to the port "
-               "443 of the web sites, which isn't blocked"));
-    m_labelBlockZones->setText(tr("Block Zones:"));
-    m_labelBlockZones->setToolTip(tr("The names of the enabled Hosts Zones are not found, even if "
-                                     "a host() filter lists them"));
-    m_btBlockZones->retranslateUi();
-
-    updateForwarderErrorWarning();
 }
 
 void DnsPage::setupUi()
