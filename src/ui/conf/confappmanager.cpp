@@ -83,6 +83,7 @@ QString appBackupColumnNames(SqliteDb *sqliteDb, const QString &schemaName)
     "    t.out_limit_enabled,"                                                                     \
     "    t.in_limit_id,"                                                                           \
     "    t.out_limit_id,"                                                                          \
+    "    t.proxy_id,"                                                                              \
     "    t.accept_zones,"                                                                          \
     "    t.reject_zones,"                                                                          \
     "    t.filters_text,"                                                                          \
@@ -123,12 +124,12 @@ const char *const sqlUpsertApp = "INSERT INTO app(origin_path, path,"
                                  "    block_inbound, block_outbound, lan_only, parked, log_stat,"
                                  "    log_allowed_conn, log_blocked_conn, blocked, ask,"
                                  "    kill_process, groups_mask, in_limit_enabled,"
-                                 "    out_limit_enabled, in_limit_id, out_limit_id,"
+                                 "    out_limit_enabled, in_limit_id, out_limit_id, proxy_id,"
                                  "    accept_zones, reject_zones, filters_text,"
                                  "    end_action, end_time, creat_time)"
                                  "  VALUES(?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13,"
                                  "    ?14, ?15, ?16, ?17, ?18, ?19, ?20, ?21, ?22, ?23, ?24, ?25,"
-                                 "    ?26, ?27, ?28, ?29, ?30, ?31, ?32)"
+                                 "    ?26, ?27, ?28, ?29, ?30, ?31, ?32, ?33)"
                                  "  ON CONFLICT(path) DO UPDATE"
                                  "  SET origin_path = ?2, icon_path = ?4,"
                                  "    name = ?5, notes = ?6, is_wildcard = ?7,"
@@ -139,10 +140,10 @@ const char *const sqlUpsertApp = "INSERT INTO app(origin_path, path,"
                                  "    log_blocked_conn = ?18, blocked = ?19, ask = ?20,"
                                  "    kill_process = ?21, groups_mask = ?22,"
                                  "    in_limit_enabled = ?23, out_limit_enabled = ?24,"
-                                 "    in_limit_id = ?25, out_limit_id = ?26,"
-                                 "    accept_zones = ?27, reject_zones = ?28,"
-                                 "    filters_text = ?29,"
-                                 "    end_action = ?30, end_time = ?31"
+                                 "    in_limit_id = ?25, out_limit_id = ?26, proxy_id = ?27,"
+                                 "    accept_zones = ?28, reject_zones = ?29,"
+                                 "    filters_text = ?30,"
+                                 "    end_action = ?31, end_time = ?32"
                                  "  RETURNING app_id;";
 
 const char *const sqlUpdateApp = "UPDATE app"
@@ -155,10 +156,10 @@ const char *const sqlUpdateApp = "UPDATE app"
                                  "    log_blocked_conn = ?18, blocked = ?19, ask = ?20,"
                                  "    kill_process = ?21, groups_mask = ?22,"
                                  "    in_limit_enabled = ?23, out_limit_enabled = ?24,"
-                                 "    in_limit_id = ?25, out_limit_id = ?26,"
-                                 "    accept_zones = ?27, reject_zones = ?28,"
-                                 "    filters_text = ?29,"
-                                 "    end_action = ?30, end_time = ?31"
+                                 "    in_limit_id = ?25, out_limit_id = ?26, proxy_id = ?27,"
+                                 "    accept_zones = ?28, reject_zones = ?29,"
+                                 "    filters_text = ?30,"
+                                 "    end_action = ?31, end_time = ?32"
                                  "  WHERE app_id = ?1"
                                  "  RETURNING app_id;";
 
@@ -317,6 +318,7 @@ void ConfAppManager::beginAddOrUpdateApp(App &app, bool onlyUpdate, bool &ok)
         app.outLimitEnabled,
         DbVar::nullable(app.speedLimits.in_limit_id),
         DbVar::nullable(app.speedLimits.out_limit_id),
+        DbVar::nullable(app.proxyId),
         app.zones.accept_mask,
         app.zones.reject_mask,
         DbVar::nullable(app.filtersText),
@@ -953,13 +955,14 @@ void ConfAppManager::fillApp(App &app, const SqliteStmt &stmt)
     app.outLimitEnabled = stmt.columnBool(23);
     app.speedLimits.in_limit_id = stmt.columnUInt(24);
     app.speedLimits.out_limit_id = stmt.columnUInt(25);
-    app.zones.accept_mask = stmt.columnUInt(26);
-    app.zones.reject_mask = stmt.columnUInt(27);
-    app.filtersText = stmt.columnText(28);
-    app.ruleSet = ConfUtil::parseRuleSetIds(stmt.columnText(29));
-    app.scheduleAction = stmt.columnInt(30);
-    app.scheduleTime = stmt.columnDateTime(31);
-    app.alerted = stmt.columnBool(32);
+    app.proxyId = stmt.columnUInt(26);
+    app.zones.accept_mask = stmt.columnUInt(27);
+    app.zones.reject_mask = stmt.columnUInt(28);
+    app.filtersText = stmt.columnText(29);
+    app.ruleSet = ConfUtil::parseRuleSetIds(stmt.columnText(30));
+    app.scheduleAction = stmt.columnInt(31);
+    app.scheduleTime = stmt.columnDateTime(32);
+    app.alerted = stmt.columnBool(33);
 }
 
 bool ConfAppManager::updateDriverDeleteApp(const QString &appPath)

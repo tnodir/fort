@@ -34,6 +34,12 @@ bool App::isSpeedLimitsEqual(const App &o) const
             && speedLimits.out_limit_id == o.speedLimits.out_limit_id;
 }
 
+bool App::isLinksEqual(const App &o) const
+{
+    return isZonesEqual(o) && isSpeedLimitsEqual(o) && proxyId == o.proxyId && groups == o.groups
+            && ruleSet == o.ruleSet;
+}
+
 bool App::isPathsEqual(const App &o) const
 {
     return appOriginPath == o.appOriginPath && appPath == o.appPath && iconPath == o.iconPath;
@@ -51,8 +57,8 @@ bool App::isTextsEqual(const App &o) const
 
 bool App::isOptionsEqual(const App &o) const
 {
-    return isFlagsEqual(o) && isZonesEqual(o) && isSpeedLimitsEqual(o) && groups == o.groups
-            && isTextsEqual(o) && ruleSet == o.ruleSet && isPathsEqual(o) && isScheduleEqual(o);
+    return isFlagsEqual(o) && isLinksEqual(o) && isTextsEqual(o) && isPathsEqual(o)
+            && isScheduleEqual(o);
 }
 
 bool App::isNameEqual(const App &o) const

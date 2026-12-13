@@ -266,14 +266,15 @@ bool AppListModel::updateTableRow(const QVariantHash &vars, int /*row*/) const
     m_appRow.outLimitEnabled = stmt.columnBool(23);
     m_appRow.speedLimits.in_limit_id = stmt.columnUInt(24);
     m_appRow.speedLimits.out_limit_id = stmt.columnUInt(25);
-    m_appRow.zones.accept_mask = stmt.columnUInt(26);
-    m_appRow.zones.reject_mask = stmt.columnUInt(27);
-    m_appRow.filtersText = stmt.columnText(28);
-    m_appRow.ruleSet = ConfUtil::parseRuleSetIds(stmt.columnText(29));
-    m_appRow.scheduleAction = stmt.columnInt(30);
-    m_appRow.scheduleTime = stmt.columnDateTime(31);
-    m_appRow.creatTime = stmt.columnDateTime(32);
-    m_appRow.alerted = stmt.columnBool(33);
+    m_appRow.proxyId = stmt.columnUInt(26);
+    m_appRow.zones.accept_mask = stmt.columnUInt(27);
+    m_appRow.zones.reject_mask = stmt.columnUInt(28);
+    m_appRow.filtersText = stmt.columnText(29);
+    m_appRow.ruleSet = ConfUtil::parseRuleSetIds(stmt.columnText(30));
+    m_appRow.scheduleAction = stmt.columnInt(31);
+    m_appRow.scheduleTime = stmt.columnDateTime(32);
+    m_appRow.creatTime = stmt.columnDateTime(33);
+    m_appRow.alerted = stmt.columnBool(34);
 
     return true;
 }
@@ -307,6 +308,7 @@ QString AppListModel::sqlBase() const
            "    t.out_limit_enabled,"
            "    t.in_limit_id,"
            "    t.out_limit_id,"
+           "    t.proxy_id,"
            "    t.accept_zones,"
            "    t.reject_zones,"
            "    t.filters_text,"
