@@ -32,6 +32,7 @@
 #include <model/speedlimitlistmodel.h>
 #include <model/timeperiodlistmodel.h>
 #include <model/zonelistmodel.h>
+#include <proxy/proxymanager.h>
 #include <report/reportmanager.h>
 #include <rpc/rpcmanager.h>
 #include <stat/pendingconnmanager.h>
@@ -197,6 +198,11 @@ NativeEventFilter *nativeEventFilter()
 PendingConnManager *pendingConnManager()
 {
     return IoC<PendingConnManager>();
+}
+
+ProxyManager *proxyManager()
+{
+    return IoC<ProxyManager>();
 }
 
 QuotaManager *quotaManager()
