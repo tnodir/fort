@@ -26,6 +26,7 @@
 #include <manager/servicemanager.h>
 #include <manager/translationmanager.h>
 #include <model/grouplistmodel.h>
+#include <model/proxylistmodel.h>
 #include <model/speedlimitlistmodel.h>
 #include <model/timeperiodlistmodel.h>
 #include <model/zonelistmodel.h>
@@ -187,6 +188,7 @@ inline void setupServices(IocContainer *ioc, const FortSettings *settings)
     ioc->setService(new ZoneListModel());
     ioc->setService(new GroupListModel());
     ioc->setService(new SpeedLimitListModel());
+    ioc->setService(new ProxyListModel());
     ioc->setService(new TimePeriodListModel());
 }
 

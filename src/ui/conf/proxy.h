@@ -9,8 +9,27 @@
 class Proxy
 {
 public:
+    enum Field : qint8 {
+        FieldNone = -1,
+        FieldName = 0,
+        FieldHost,
+        FieldPort,
+        FieldUserName,
+        FieldPassword,
+    };
+
     bool isOptionsEqual(const Proxy &o) const;
     bool isNameEqual(const Proxy &o) const;
+
+    QString hostPort() const;
+
+    // Returns the first invalid field
+    Field validate() const;
+
+    static QStringList typeNames();
+
+private:
+    static bool isCredentialTooLong(const QString &text);
 
 public:
     bool proxyLocals : 1 = false; // proxy the local addresses too
