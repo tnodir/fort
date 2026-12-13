@@ -7,7 +7,7 @@
 #include "fortstat.h"
 #include "forttds.h"
 
-#define FORT_REDIRECT_ENDPOINTS_MAX    4096 /* of each kind */
+#define FORT_REDIRECT_ENDPOINTS_MAX    4096 /* of each kind: the programs' and the relay's */
 #define FORT_REDIRECT_ENDPOINT_SECONDS 10
 
 typedef enum FORT_REDIRECT_CALLOUT_ID_TYPE {
@@ -16,17 +16,23 @@ typedef enum FORT_REDIRECT_CALLOUT_ID_TYPE {
     FORT_REDIRECT_CALLOUT_IDS_COUNT,
 } FORT_REDIRECT_CALLOUT_ID_TYPE;
 
-/* The relay's connection to the proxy for the redirected connection's process */
+/* The relay's connection to the proxy for the redirected connection's process, or the program's
+ * redirected UDP connection */
 typedef struct fort_redirect_endpoint
 {
     tommy_hashdyn_node node; /* in the map, or in the free list */
     tommy_node expire_node;
 
+    UCHAR remote_ip6 : 1;
     UCHAR relay : 1; /* counted as the relay's */
+
+    UINT16 remote_port; /* the remote seen by ALE auth: of the proxy or the relay */
 
     INT64 expire_time;
 
     UINT64 endpoint_handle; /* the socket's: equal at the redirect and ALE auth layers */
+
+    ip_addr_t remote_ip; /* the remote seen by ALE auth: of the proxy or the relay */
 
     FORT_FLOW_ORIGIN origin; /* the original remote; the relay's: and the client's process */
 } FORT_REDIRECT_ENDPOINT, *PFORT_REDIRECT_ENDPOINT;
@@ -43,7 +49,8 @@ typedef struct fort_redirect
     HANDLE handle; /* the provider's redirect handle */
 
     /* Filled by the redirect classify, taken by the ALE auth's one: it can't tell the relay's
-     * connection by itself, as the connection isn't redirected there */
+     * connection by itself, as the connection isn't redirected there, nor the program's redirected
+     * UDP connection, as its redirect state isn't seen there */
     tommy_list free_endpoints;
     tommy_list expire_endpoints; /* the oldest first: of the same lifetime */
     tommy_arrayof endpoints;
@@ -81,7 +88,13 @@ FORT_API UINT64 fort_redirect_endpoint_handle(const FWPS_INCOMING_METADATA_VALUE
 FORT_API void fort_redirect_context_origin(
         PCFORT_PROXY_REDIRECT_CONTEXT ctx, BOOL relay, PFORT_FLOW_ORIGIN origin);
 
-/* The relay's connection's origin: FALSE for another connection */
+/* Any endpoint of the kind, without the lock: the connection's one is added before its ALE auth */
+inline static BOOL fort_redirect_has_endpoints(PFORT_REDIRECT redirect, BOOL relay)
+{
+    return redirect->endpoints_counts[relay] != 0;
+}
+
+/* The relay's or the redirected UDP connection's origin: FALSE for another connection */
 FORT_API BOOL fort_redirect_endpoint_origin(PFORT_REDIRECT redirect,
         const FWPS_INCOMING_METADATA_VALUES0 *inMetaValues, PCFORT_CONF_META_CONN conn,
         PFORT_FLOW_ORIGIN origin);

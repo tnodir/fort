@@ -2,6 +2,7 @@
 
 #include "fortcout_redir.h"
 
+#include "common/fortcmnutl.h"
 #include "common/fortconf_conn.h"
 #include "common/fortconf_proxy.h"
 #include "common/fortguid.h"
@@ -171,6 +172,50 @@ static void fort_redirect_relay_ip(BOOL isIPv6, ip_addr_t *ip)
     }
 }
 
+/* The relay's connection goes to the proxy, the program's one is redirected to the relay_port */
+static void fort_redirect_endpoint_remote(
+        PFORT_REDIRECT_ENDPOINT endpoint, PCFORT_CONF_META_CONN conn, UINT16 relay_port)
+{
+    endpoint->remote_ip6 = (UCHAR) conn->isIPv6;
+
+    if (relay_port == 0) {
+        endpoint->remote_port = conn->remote_port;
+        endpoint->remote_ip = conn->remote_ip;
+    } else {
+        endpoint->remote_port = relay_port;
+        fort_redirect_relay_ip(conn->isIPv6, &endpoint->remote_ip);
+    }
+}
+
+/* The endpoint's or the origin's remote is the connection's */
+inline static BOOL fort_redirect_remote_equal(
+        BOOL remote_ip6, UINT16 remote_port, const ip_addr_t *remote_ip, PCFORT_CONF_META_CONN conn)
+{
+    if (remote_ip6 != conn->isIPv6 || remote_port != conn->remote_port)
+        return FALSE;
+
+    if (!remote_ip6) {
+        return remote_ip->v4 == conn->remote_ip.v4;
+    }
+
+    return fort_ip6_cmp(&remote_ip->v6, &conn->remote_ip.v6) == 0;
+}
+
+/* The remote tells another socket of a reused endpoint handle */
+inline static BOOL fort_redirect_endpoint_equal(
+        PCFORT_REDIRECT_ENDPOINT endpoint, PCFORT_CONF_META_CONN conn)
+{
+    return fort_redirect_remote_equal(
+            endpoint->remote_ip6, endpoint->remote_port, &endpoint->remote_ip, conn);
+}
+
+inline static BOOL fort_redirect_origin_equal(
+        const FORT_FLOW_ORIGIN *origin, PCFORT_CONF_META_CONN conn)
+{
+    return fort_redirect_remote_equal(
+            origin->remote_ip6, origin->remote.port, &origin->remote.ip, conn);
+}
+
 /* Replaces the socket's expiring endpoint: NULL when the endpoints of its kind are too many */
 static PFORT_REDIRECT_ENDPOINT fort_redirect_endpoint_expiring(PFORT_REDIRECT redirect,
         PFORT_REDIRECT_ENDPOINT endpoint, UINT64 endpoint_handle, BOOL relay)
@@ -191,9 +236,11 @@ static PFORT_REDIRECT_ENDPOINT fort_redirect_endpoint_expiring(PFORT_REDIRECT re
     return endpoint;
 }
 
-/* The relay's socket's endpoint for ALE auth till it expires.
+/* The socket's endpoint for ALE auth till it expires.
+ * relay_port: the program's connection's redirect target, 0 for the relay's own connection.
  * Not added, the connection isn't known to ALE auth and is blocked */
-static void fort_redirect_endpoint_add(PCFORT_REDIRECT_ARG ra, PCFORT_PROXY_REDIRECT_CONTEXT ctx)
+static void fort_redirect_endpoint_add(PCFORT_REDIRECT_ARG ra, PCFORT_CONF_META_CONN conn,
+        PCFORT_PROXY_REDIRECT_CONTEXT ctx, UINT16 relay_port)
 {
     const UINT64 endpoint_handle = fort_redirect_endpoint_handle(ra->inMetaValues);
     if (endpoint_handle == 0)
@@ -201,7 +248,7 @@ static void fort_redirect_endpoint_add(PCFORT_REDIRECT_ARG ra, PCFORT_PROXY_REDI
 
     PFORT_REDIRECT redirect = &fort_device()->redirect;
 
-    const BOOL relay = TRUE; /* the relay's own connection only */
+    const BOOL relay = (relay_port == 0);
 
     KLOCK_QUEUE_HANDLE lock_queue;
     PFORT_REDIRECT_ENDPOINT endpoint =
@@ -209,6 +256,7 @@ static void fort_redirect_endpoint_add(PCFORT_REDIRECT_ARG ra, PCFORT_PROXY_REDI
 
     endpoint = fort_redirect_endpoint_expiring(redirect, endpoint, endpoint_handle, relay);
     if (endpoint != NULL) {
+        fort_redirect_endpoint_remote(endpoint, conn, relay_port);
         fort_redirect_context_origin(ctx, relay, &endpoint->origin);
     }
 
@@ -220,8 +268,6 @@ FORT_API BOOL fort_redirect_endpoint_origin(PFORT_REDIRECT redirect,
         const FWPS_INCOMING_METADATA_VALUES0 *inMetaValues, PCFORT_CONF_META_CONN conn,
         PFORT_FLOW_ORIGIN origin)
 {
-    UNUSED(conn);
-
     const UINT64 endpoint_handle = fort_redirect_endpoint_handle(inMetaValues);
     if (endpoint_handle == 0)
         return FALSE;
@@ -230,7 +276,7 @@ FORT_API BOOL fort_redirect_endpoint_origin(PFORT_REDIRECT redirect,
     PCFORT_REDIRECT_ENDPOINT endpoint =
             fort_redirect_endpoint_lock_find(redirect, endpoint_handle, &lock_queue);
 
-    const BOOL found = (endpoint != NULL);
+    const BOOL found = (endpoint != NULL && fort_redirect_endpoint_equal(endpoint, conn));
     if (found) {
         *origin = endpoint->origin;
     }
@@ -417,6 +463,11 @@ static BOOL fort_callout_redir_connect(
         return FALSE;
     }
 
+    /* ALE auth doesn't see the UDP connection's redirect state: its origin is known before */
+    if (conn->ip_proto == IpProto_UDP) {
+        fort_redirect_endpoint_add(ra, conn, &ctx, relay_port);
+    }
+
     return TRUE;
 }
 
@@ -462,7 +513,7 @@ inline static void fort_callout_redir_redirected(
     if (ctx == NULL || !conn->is_fort_service)
         return;
 
-    fort_redirect_endpoint_add(ra, ctx);
+    fort_redirect_endpoint_add(ra, conn, ctx, /*relay_port=*/0);
 }
 
 static void fort_callout_redir_check(PCFORT_REDIRECT_ARG ra, PFORT_CONF_META_CONN conn)
