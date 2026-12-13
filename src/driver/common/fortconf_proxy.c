@@ -24,7 +24,7 @@ inline static BOOL fort_conf_conn_proxy_skipped_net(
     return conn->is_local_net && (filter->conf->proxies.locals_mask & proxies_mask) == 0;
 }
 
-/* The relay's port, before the check of its LAN address */
+/* The relay's port of the connection's protocol, before the check of its LAN address */
 inline static UINT16 fort_conf_conn_proxy_port(
         PCFORT_CONF_CONN_FILTER filter, PCFORT_CONF_META_CONN conn, UINT32 proxies_mask)
 {
@@ -32,6 +32,9 @@ inline static UINT16 fort_conf_conn_proxy_port(
         return 0;
 
     PCFORT_CONF_PROXIES proxies = &filter->conf->proxies;
+
+    if (conn->ip_proto == IpProto_UDP && (proxies->udp_mask & proxies_mask) == 0)
+        return 0; /* the proxy doesn't take the UDP: blocked by ALE auth */
 
     /* No relay: blocked by ALE auth */
     return fort_conf_relay_port(proxies->relay_ports, conn);
@@ -122,8 +125,8 @@ FORT_API BOOL fort_conf_conn_proxy_redirectable(
     if (!conf_flags.proxy_enabled)
         return FALSE;
 
-    if (conn->ip_proto != IpProto_TCP)
-        return FALSE; /* TCP only */
+    if (!fort_conf_conn_is_tcp_udp(conn))
+        return FALSE;
 
     if (conn->is_loopback)
         return FALSE;

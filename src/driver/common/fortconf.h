@@ -675,6 +675,7 @@ typedef struct fort_conf_proxies
     FORT_CONF_RELAY_PORTS relay_ports;
 
     UINT32 locals_mask; /* Proxy ids bit mask: proxy the local addresses too */
+    UINT32 udp_mask; /* Proxy ids bit mask: proxy UDP too */
 } FORT_CONF_PROXIES, *PFORT_CONF_PROXIES;
 
 typedef const FORT_CONF_PROXIES *PCFORT_CONF_PROXIES;

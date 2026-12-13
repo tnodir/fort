@@ -55,8 +55,32 @@ static void test_conf_proxy_id_mask(void)
     assert(fort_conf_proxy_id_mask(255) == 0);
 }
 
+static void test_conf_relay_port(void)
+{
+    const FORT_CONF_RELAY_PORTS relay_ports = {
+        .tcp_port4 = 1080,
+        .tcp_port6 = 1081,
+        .udp_port4 = 1090,
+        .udp_port6 = 1091,
+    };
+
+    FORT_CONF_META_CONN conn = { .ip_proto = IpProto_TCP };
+
+    assert(fort_conf_relay_port(relay_ports, &conn) == 1080);
+
+    conn.isIPv6 = TRUE;
+    assert(fort_conf_relay_port(relay_ports, &conn) == 1081);
+
+    conn.ip_proto = IpProto_UDP;
+    assert(fort_conf_relay_port(relay_ports, &conn) == 1091);
+
+    conn.isIPv6 = FALSE;
+    assert(fort_conf_relay_port(relay_ports, &conn) == 1090);
+}
+
 static void tst_conf_main(void)
 {
     test_conf_groups();
     test_conf_proxy_id_mask();
+    test_conf_relay_port();
 }
