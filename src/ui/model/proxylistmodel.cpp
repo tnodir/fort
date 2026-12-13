@@ -7,6 +7,8 @@
 #include <conf/confmanager.h>
 #include <conf/confproxymanager.h>
 #include <fortglobal.h>
+#include <proxy/proxymanager.h>
+#include <util/iconcache.h>
 
 using namespace Fort;
 
@@ -28,6 +30,11 @@ void ProxyListModel::setUp()
     connect(confProxyManager, &ConfProxyManager::proxyRemoved, this, &TableItemModel::reset);
     connect(confProxyManager, &ConfProxyManager::proxyUpdated, this, &TableItemModel::refresh);
     connect(confProxyManager, &ConfProxyManager::proxyRenamed, this, &TableItemModel::refresh);
+
+    // The hosts' lookups
+    if (auto proxyManager = Fort::proxyManager()) {
+        connect(proxyManager, &ProxyManager::statusChanged, this, &ProxyListModel::refreshStatus);
+    }
 }
 
 int ProxyListModel::columnCount(const QModelIndex & /*parent*/) const
@@ -58,11 +65,27 @@ QVariant ProxyListModel::data(const QModelIndex &index, int role) const
     switch (role) {
     // Label
     case Qt::DisplayRole:
-    case Qt::ToolTipRole:
         return dataDisplay(index);
+    case Qt::ToolTipRole:
+        return dataToolTip(index);
+
+    // Icon
+    case Qt::DecorationRole:
+        return dataDecoration(index);
     }
 
     return {};
+}
+
+void ProxyListModel::refreshStatus()
+{
+    const int rowCount = this->rowCount();
+    if (rowCount <= 0)
+        return;
+
+    const int column = int(ProxyListColumn::Address);
+
+    emit dataChanged(index(0, column), index(rowCount - 1, column));
 }
 
 QVariant ProxyListModel::dataDisplay(const QModelIndex &index) const
@@ -83,6 +106,38 @@ QVariant ProxyListModel::dataDisplay(const QModelIndex &index) const
     default:
         return {};
     }
+}
+
+QVariant ProxyListModel::dataToolTip(const QModelIndex &index) const
+{
+    if (isHostUnresolved(index)) {
+        return tr("Host is not resolved");
+    }
+
+    return dataDisplay(index);
+}
+
+QVariant ProxyListModel::dataDecoration(const QModelIndex &index) const
+{
+    if (isHostUnresolved(index)) {
+        return IconCache::icon(":/icons/error.png");
+    }
+
+    return {};
+}
+
+bool ProxyListModel::isHostUnresolved(const QModelIndex &index) const
+{
+    if (ProxyListColumn(index.column()) != ProxyListColumn::Address)
+        return false;
+
+    const auto proxyManager = Fort::proxyManager(); // none on Windows 7
+    if (!proxyManager)
+        return false;
+
+    const auto &proxyRow = proxyRowAt(index.row());
+
+    return proxyManager->status().isHostUnresolved(proxyRow.proxyId);
 }
 
 const ProxyRow &ProxyListModel::proxyRowAt(int row) const
