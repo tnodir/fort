@@ -37,6 +37,9 @@ public:
     bool injected() const { return m_injected; }
     void setInjected(bool v) { m_injected = v; }
 
+    bool proxied() const { return m_proxied; }
+    void setProxied(bool v) { m_proxied = v; }
+
     bool appAsked() const { return m_appAsked; }
     void setAppAsked(bool v) { m_appAsked = v; }
 
@@ -129,6 +132,7 @@ private:
     bool m_localNet : 1 = false;
     bool m_inherited : 1 = false;
     bool m_injected : 1 = false;
+    bool m_proxied : 1 = false;
     bool m_appAsked : 1 = false;
     bool m_procLogged : 1 = false;
     bool m_flowLogging : 1 = false;

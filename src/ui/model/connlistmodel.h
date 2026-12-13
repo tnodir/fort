@@ -48,6 +48,7 @@ public:
     static QString terminatedText();
     static QString inheritedText(const Conn &conn);
     static QString injectedText();
+    static QString proxiedText();
 
     // The country's code is shown only for a country without a flag
     static QString countryText(quint16 country);

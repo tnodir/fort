@@ -61,6 +61,8 @@ inline constexpr ConnFlag connFlags[] = {
             [](LogEntryConn &e, bool v) { e.setLocalNet(v); } },
     { [](const LogEntryConn &e) { return e.injected(); },
             [](LogEntryConn &e, bool v) { e.setInjected(v); } },
+    { [](const LogEntryConn &e) { return e.proxied(); },
+            [](LogEntryConn &e, bool v) { e.setProxied(v); } },
     { [](const LogEntryConn &e) { return e.appAsked(); },
             [](LogEntryConn &e, bool v) { e.setAppAsked(v); } },
     { [](const LogEntryConn &e) { return e.procLogged(); },

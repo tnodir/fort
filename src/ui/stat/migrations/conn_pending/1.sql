@@ -21,6 +21,7 @@ CREATE TABLE conn(
   terminated BOOLEAN NOT NULL DEFAULT 0,
   inherited BOOLEAN NOT NULL,
   injected BOOLEAN NOT NULL DEFAULT 0,
+  proxied BOOLEAN NOT NULL DEFAULT 0,
   inherit_app_id INTEGER,
   inbound BOOLEAN NOT NULL,
   loopback BOOLEAN NOT NULL DEFAULT 0,
