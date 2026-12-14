@@ -123,8 +123,7 @@ Socks5Handshake::Socks5Handshake(
 
 bool Socks5Handshake::isTargetFailed() const
 {
-    // The UDP association's target is any address
-    if (m_command != CommandConnect)
+    if (!hasTarget())
         return false;
 
     switch (m_replyCode) {
@@ -136,6 +135,11 @@ bool Socks5Handshake::isTargetFailed() const
     }
 
     return false;
+}
+
+bool Socks5Handshake::isTargetAwaited() const
+{
+    return hasTarget() && m_state == StateRequest;
 }
 
 void Socks5Handshake::start()

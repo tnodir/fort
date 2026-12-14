@@ -203,6 +203,15 @@ protected:
         ASSERT_EQ(state.tunnelsCount, 0);
     }
 
+    void checkTargetFailed(const QString &errorMessage)
+    {
+        const ProxyRelayProxyState state = takeProxyState();
+        ASSERT_FALSE(state.failed);
+        ASSERT_GT(state.errorTime, 0);
+        ASSERT_EQ(state.errorMessage, "Target error: " + errorMessage);
+        ASSERT_EQ(state.tunnelsCount, 0);
+    }
+
 protected:
     SOCKET m_client = INVALID_SOCKET;
     SOCKET m_udpClient = INVALID_SOCKET;
@@ -260,11 +269,7 @@ TEST_F(ProxyRelayTest, socks5TargetFailed)
     startRelay(fakeProxy.server());
     checkReset();
 
-    const ProxyRelayProxyState state = takeProxyState();
-    ASSERT_FALSE(state.failed);
-    ASSERT_GT(state.errorTime, 0);
-    ASSERT_EQ(state.errorMessage, "Target error: Connection refused");
-    ASSERT_EQ(state.tunnelsCount, 0);
+    checkTargetFailed("Connection refused");
 }
 
 TEST_F(ProxyRelayTest, socks5Failure)
@@ -341,9 +346,7 @@ TEST_F(ProxyRelayTest, httpTargetFailed)
     startRelay(fakeProxy.server());
     checkReset();
 
-    const ProxyRelayProxyState state = takeProxyState();
-    ASSERT_FALSE(state.failed);
-    ASSERT_EQ(state.errorMessage, "Target error: HTTP proxy reply: HTTP/1.1 502 Bad Gateway");
+    checkTargetFailed("HTTP proxy reply: HTTP/1.1 502 Bad Gateway");
 }
 
 TEST_F(ProxyRelayTest, proxyReset)
@@ -394,6 +397,20 @@ TEST_F(ProxyRelayTest, proxySilent)
     checkReset();
 
     checkProxyFailed("Proxy handshake timeout");
+}
+
+TEST_F(ProxyRelayTest, targetSilent)
+{
+    FakeProxy fakeProxy({ .silentRequest = true });
+    ASSERT_TRUE(fakeProxy.start());
+
+    m_relay.setHandshakeTimeout(100);
+
+    startRelay(fakeProxy.server());
+    checkReset();
+    fakeProxy.wait();
+
+    checkTargetFailed("Connection timeout");
 }
 
 TEST_F(ProxyRelayTest, proxyNextAddress)
@@ -680,6 +697,22 @@ TEST_F(ProxyRelayTest, udpTargetFailureCode)
     // The UDP association's target is any address
     checkProxyFailed("Connection refused");
     ASSERT_FALSE(m_relay.isProxyUdpRefused(1));
+}
+
+TEST_F(ProxyRelayTest, udpSilentReply)
+{
+    FakeProxy fakeProxy({ .silentRequest = true });
+    ASSERT_TRUE(fakeProxy.start());
+
+    m_relay.setHandshakeTimeout(100);
+
+    startUdpRelay(fakeProxy.server());
+
+    sendUdp("silent");
+    fakeProxy.wait();
+
+    // The UDP association's target is any address
+    checkProxyFailed("Proxy handshake timeout");
 }
 
 TEST_F(ProxyRelayTest, clearProxyErrors)

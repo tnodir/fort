@@ -35,6 +35,8 @@ public:
 
     bool isTargetFailed() const override;
 
+    bool isTargetAwaited() const override;
+
     void start() override;
 
     // Of the client's any address
@@ -63,6 +65,9 @@ protected:
     int processReply() override;
 
 private:
+    // The UDP association's target is any address
+    bool hasTarget() const { return m_command == CommandConnect; }
+
     bool checkFields();
 
     enum State : qint8 {

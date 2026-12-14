@@ -92,7 +92,12 @@ void ProxyRelayProxyConn::stopTimer()
 
 void ProxyRelayProxyConn::timedOut()
 {
-    connFailed(m_state == StateConnect ? "Proxy connection timeout" : "Proxy handshake timeout");
+    if (m_handshake && m_handshake->isTargetAwaited()) {
+        targetFailed("Connection timeout");
+    } else {
+        connFailed(
+                m_state == StateConnect ? "Proxy connection timeout" : "Proxy handshake timeout");
+    }
 
     close();
 }
@@ -158,6 +163,13 @@ void ProxyRelayProxyConn::connFailed(const QString &errorMessage)
     qCWarning(LC).noquote() << "Proxy" << m_proxy.id << "error:" << errorMessage;
 
     loop()->relay()->proxyConnFailed(m_proxy.id, errorMessage);
+}
+
+void ProxyRelayProxyConn::targetFailed(const QString &errorMessage)
+{
+    qCDebug(LC).noquote() << "Proxy" << m_proxy.id << "target error:" << errorMessage;
+
+    loop()->relay()->proxyTargetFailed(m_proxy.id, "Target error: " + errorMessage);
 }
 
 void ProxyRelayProxyConn::connectCompleted(int error)
@@ -327,11 +339,7 @@ bool ProxyRelayProxyConn::isHandshakeFailed()
 void ProxyRelayProxyConn::handshakeFailed()
 {
     if (m_handshake->isTargetFailed()) {
-        const QString errorMessage = "Target error: " + m_handshake->errorString();
-
-        qCDebug(LC).noquote() << "Proxy" << m_proxy.id << errorMessage;
-
-        loop()->relay()->proxyTargetFailed(m_proxy.id, errorMessage);
+        targetFailed(m_handshake->errorString());
         return;
     }
 

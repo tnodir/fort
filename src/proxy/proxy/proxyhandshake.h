@@ -33,6 +33,9 @@ public:
     // The proxy failed to connect to the target: not the proxy's error
     virtual bool isTargetFailed() const { return false; }
 
+    // The proxy connects to the target: the reply's delay is the target's
+    virtual bool isTargetAwaited() const { return false; }
+
     // Writes the first request to the output
     virtual void start() = 0;
 

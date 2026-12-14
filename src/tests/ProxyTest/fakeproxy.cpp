@@ -279,6 +279,11 @@ bool FakeProxy::socks5Connect(SOCKET socket)
 
     m_request = TestSocket::recvExact(socket, addressSize + 2);
 
+    if (m_options.silentRequest) {
+        waitClose(socket);
+        return false;
+    }
+
     if (m_options.socks5Reply != 0x00) {
         TestSocket::sendAll(
                 socket, bytes({ 0x05, char(m_options.socks5Reply), 0x00, 0x01, 0, 0, 0, 0, 0, 0 }));

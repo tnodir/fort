@@ -78,6 +78,9 @@ protected:
     // Sets the proxy's state's error: before the close()
     void connFailed(const QString &errorMessage);
 
+    // Sets the proxy's state's error of the target, clears its failure: before the close()
+    void targetFailed(const QString &errorMessage);
+
     // Sets the proxy's state by the failed handshake
     virtual void handshakeFailed();
 

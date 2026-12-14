@@ -40,6 +40,7 @@ public:
 
         bool resetAfterHandshake = false;
         bool silent = false; // no handshake's reply
+        bool silentRequest = false; // no SOCKS5 request's reply: of a silent target
         bool udpFragment = false; // a fragment is sent before the first datagram's echo
         bool udpDomainBound = false; // the UDP association's reply has a domain name
 
