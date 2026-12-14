@@ -27,6 +27,29 @@ inline static BOOL fort_conf_conn_proxy_skipped_net(
     return conn->is_local_net && (filter->conf->proxies.locals_mask & proxies_mask) == 0;
 }
 
+/* The proxy's Zones: only to the accepted ones, not to the rejected ones */
+inline static BOOL fort_conf_conn_proxy_skipped_zones(
+        PCFORT_CONF_CONN_FILTER filter, PCFORT_CONF_META_CONN conn, UCHAR proxy_id)
+{
+    if (!fort_conf_conn_proxy_zoned(filter, proxy_id))
+        return FALSE;
+
+    FORT_CONF_ZONES_CONN_FILTERED_OPT opt = {
+        .rule_zones = filter->conf->proxies.zones[proxy_id - 1],
+    };
+
+    return filter->funcs->zones_conn_filtered(filter->ctx, conn, &opt)
+            && fort_conf_zones_conn_rejected(&opt);
+}
+
+/* The App's proxy skips the connection by its network, then by its Zones */
+inline static BOOL fort_conf_conn_proxy_skipped(
+        PCFORT_CONF_CONN_FILTER filter, PCFORT_CONF_META_CONN conn, UCHAR proxy_id)
+{
+    return fort_conf_conn_proxy_skipped_net(filter, conn, fort_conf_proxy_id_mask(proxy_id))
+            || fort_conf_conn_proxy_skipped_zones(filter, conn, proxy_id);
+}
+
 /* QUIC drops the replies from the relay's address: blocked, it falls back to TCP */
 inline static BOOL fort_conf_conn_proxy_udp(
         PCFORT_CONF_PROXIES proxies, PCFORT_CONF_META_CONN conn, UINT32 proxies_mask)
@@ -75,8 +98,7 @@ inline static BOOL fort_conf_conn_proxy_kept(
         return proxy_id != 0 && proxy_id == conn->proxy_id;
     }
 
-    if (proxy_id == 0
-            || fort_conf_conn_proxy_skipped_net(filter, conn, fort_conf_proxy_id_mask(proxy_id)))
+    if (proxy_id == 0 || fort_conf_conn_proxy_skipped(filter, conn, proxy_id))
         return TRUE;
 
     /* QUIC isn't proxied: the System's one to the DNS Forwarder's HTTP/3 servers is kept */
@@ -169,5 +191,11 @@ FORT_API UINT16 fort_conf_conn_proxy_relay_port(
     if (relay_port == 0)
         return 0;
 
-    return fort_conf_conn_proxy_skipped_net(filter, conn, proxies_mask) ? 0 : relay_port;
+    return fort_conf_conn_proxy_skipped(filter, conn, proxy_id) ? 0 : relay_port;
+}
+
+FORT_API BOOL fort_conf_conn_proxy_zoned(PCFORT_CONF_CONN_FILTER filter, UCHAR proxy_id)
+{
+    return fort_conf_proxy_id_mask(proxy_id) != 0
+            && !fort_conf_rule_zones_empty(filter->conf->proxies.zones[proxy_id - 1]);
 }

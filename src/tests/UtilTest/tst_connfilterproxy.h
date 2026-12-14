@@ -203,6 +203,70 @@ TEST_F(ConnFilterProxyTest, skipped)
     ASSERT_FALSE(connProxySkipped(conn, 2));
 }
 
+TEST_F(ConnFilterProxyTest, zones)
+{
+    confFlags()->proxy_enabled = true;
+    drvConf()->proxies.relay_ports.tcp_port4 = 1080;
+
+    writeZone1("8.0.0.0/8");
+
+    FORT_CONF_RULE_ZONES &zones = drvConf()->proxies.zones[0];
+
+    // Only to the accepted Zones
+    zones = { .accept_mask = connFilterZone1 };
+
+    ASSERT_NO_FATAL_FAILURE(checkSimRedirected(connFilterConn("8.8.8.8")));
+    ASSERT_NO_FATAL_FAILURE(checkSimNotRedirected(connFilterConn("1.1.1.1")));
+
+    // ... the others aren't blocked as not proxied
+    FORT_CONF_META_CONN conn = connFilterConn("1.1.1.1");
+    ASSERT_EQ(connProxyFilter("C:\\App\\allowed.exe", conn, 1), DriverCommon::ConnFilterAllowed);
+    ASSERT_EQ(conn.reason, FORT_CONN_REASON_PROGRAM);
+
+    // ... the accepted one is
+    conn = connFilterConn("8.8.8.8");
+    ASSERT_EQ(connProxyFilter("C:\\App\\allowed.exe", conn, 1), DriverCommon::ConnFilterBlocked);
+    ASSERT_EQ(conn.reason, FORT_CONN_REASON_PROXY_BLOCKED);
+
+    // ... of the proxy's own Zones only
+    ASSERT_NO_FATAL_FAILURE(checkSimRedirected(connFilterConn("1.1.1.1"), 2));
+
+    // Not to the rejected Zones
+    zones = { .reject_mask = connFilterZone1 };
+
+    ASSERT_NO_FATAL_FAILURE(checkSimNotRedirected(connFilterConn("8.8.8.8")));
+    ASSERT_NO_FATAL_FAILURE(checkSimRedirected(connFilterConn("1.1.1.1")));
+
+    conn = connFilterConn("8.8.8.8");
+    ASSERT_EQ(connProxyFilter("C:\\App\\allowed.exe", conn, 1), DriverCommon::ConnFilterAllowed);
+    ASSERT_EQ(conn.reason, FORT_CONN_REASON_PROGRAM);
+
+    // ... the rejected one of both
+    zones = { .accept_mask = connFilterZone1, .reject_mask = connFilterZone1 };
+
+    ASSERT_NO_FATAL_FAILURE(checkSimNotRedirected(connFilterConn("8.8.8.8")));
+
+    // The Hosts Zone's IP
+    writeZone1(""); // the Hosts Zone's addresses are added at runtime
+
+    zones = { .accept_mask = connFilterZone1 };
+
+    conn = connFilterConn("9.9.9.9");
+    ASSERT_NO_FATAL_FAILURE(checkSimNotRedirected(conn));
+
+    conn.host_zones_mask = connFilterZone1;
+    ASSERT_NO_FATAL_FAILURE(checkSimRedirected(conn));
+
+    // The LAN is skipped before the Zones, unless the proxy takes it
+    writeZone1("192.168.0.0/16");
+
+    ASSERT_NO_FATAL_FAILURE(checkSimNotRedirected(connFilterConn("192.168.1.1")));
+
+    drvConf()->proxies.locals_mask = (1u << 0);
+    ASSERT_NO_FATAL_FAILURE(checkSimRedirected(connFilterConn("192.168.1.1")));
+    ASSERT_NO_FATAL_FAILURE(checkSimNotRedirected(connFilterConn("192.168.1.1"), 2));
+}
+
 TEST_F(ConnFilterProxyTest, filterDisabled)
 {
     confFlags()->proxy_enabled = true;

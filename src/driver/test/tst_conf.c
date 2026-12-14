@@ -3,6 +3,7 @@
 #include "test.h"
 
 #include "../common/fortconf.h"
+#include "../common/fortconf_proxy.h"
 
 #define TEST_ID_BIT(id) (1u << ((id) - 1))
 
@@ -78,9 +79,25 @@ static void test_conf_relay_port(void)
     assert(fort_conf_relay_port(relay_ports, &conn) == 1090);
 }
 
+static void test_conf_proxy_zoned(void)
+{
+    FORT_CONF conf = { 0 };
+    conf.proxies.zones[0].accept_mask = TEST_ID_BIT(1);
+    conf.proxies.zones[31].reject_mask = TEST_ID_BIT(2);
+
+    const FORT_CONF_CONN_FILTER filter = { .conf = &conf };
+
+    assert(!fort_conf_conn_proxy_zoned(&filter, 0)); /* no Proxy */
+    assert(fort_conf_conn_proxy_zoned(&filter, 1)); /* the accepted Zones */
+    assert(!fort_conf_conn_proxy_zoned(&filter, 2)); /* without Zones */
+    assert(fort_conf_conn_proxy_zoned(&filter, 32)); /* the rejected Zones of the last Proxy */
+    assert(!fort_conf_conn_proxy_zoned(&filter, 33)); /* out of range */
+}
+
 static void tst_conf_main(void)
 {
     test_conf_groups();
     test_conf_proxy_id_mask();
     test_conf_relay_port();
+    test_conf_proxy_zoned();
 }

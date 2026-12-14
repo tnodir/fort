@@ -676,6 +676,9 @@ typedef struct fort_conf_proxies
 
     UINT32 locals_mask; /* Proxy ids bit mask: proxy the local addresses too */
     UINT32 udp_mask; /* Proxy ids bit mask: proxy UDP too */
+
+    /* By Proxy id - 1: proxy only to the accepted Zones, not to the rejected ones */
+    FORT_CONF_RULE_ZONES zones[FORT_CONF_PROXY_MAX];
 } FORT_CONF_PROXIES, *PFORT_CONF_PROXIES;
 
 typedef const FORT_CONF_PROXIES *PCFORT_CONF_PROXIES;
@@ -861,6 +864,11 @@ FORT_API BOOL fort_conf_zones_ip_included(
 
 FORT_API BOOL fort_conf_zones_conn_filtered(PCFORT_CONF_ZONES zones, PCFORT_CONF_META_CONN conn,
         PFORT_CONF_ZONES_CONN_FILTERED_OPT opt, BOOL fast_check);
+
+FORT_API BOOL fort_conf_rule_zones_empty(const FORT_CONF_RULE_ZONES rule_zones);
+
+/* Of fort_conf_zones_conn_filtered(): not in the accepted Zones or in the rejected ones */
+FORT_API BOOL fort_conf_zones_conn_rejected(const FORT_CONF_ZONES_CONN_FILTERED_OPT *opt);
 
 FORT_API BOOL fort_conf_groups_mask_blocked(PCFORT_CONF_GROUPS groups, UINT32 groups_mask);
 

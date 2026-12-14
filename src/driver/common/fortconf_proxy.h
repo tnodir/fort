@@ -46,10 +46,14 @@ FORT_API BOOL fort_conf_conn_proxy_relayed(
         PCFORT_CONF_CONN_FILTER filter, PFORT_CONF_META_CONN conn);
 
 /* Returns the relay's port of the connection's protocol, when the App's connection is redirected
- * to its proxy's relay; else 0 (of UDP: also when the proxy doesn't take UDP).
- * Call it after fort_conf_conn_proxy_relayed(), which sets the conn's is_local_net. */
+ * to its proxy's relay; else 0 (of UDP: also when the proxy doesn't take UDP; also when the
+ * proxy's Zones skip it). Call it after fort_conf_conn_proxy_relayed(), which sets the conn's
+ * is_local_net, and with the conn's host_zones_mask of the proxy with Zones. */
 FORT_API UINT16 fort_conf_conn_proxy_relay_port(
         PCFORT_CONF_CONN_FILTER filter, PCFORT_CONF_META_CONN conn, UCHAR proxy_id);
+
+/* Returns TRUE, when the proxy has Zones: checked by the remote IP after its other conditions */
+FORT_API BOOL fort_conf_conn_proxy_zoned(PCFORT_CONF_CONN_FILTER filter, UCHAR proxy_id);
 
 #ifdef __cplusplus
 } // extern "C"

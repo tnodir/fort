@@ -10,6 +10,7 @@
 #include "fortbuf.h"
 #include "fortcnf.h"
 #include "fortcnf_conf.h"
+#include "fortcnf_host.h"
 #include "fortcout.h"
 #include "fortcout_ale.h"
 #include "fortcoutarg.h"
@@ -619,6 +620,10 @@ static void fort_callout_redir_check_conf(PCFORT_REDIRECT_ARG ra, PFORT_CONF_MET
         return; /* no proxy takes it: without the App's lookup */
 
     const UCHAR proxy_id = fort_callout_redir_app_proxy_id(ra, conn, conf_ref);
+
+    if (fort_conf_conn_proxy_zoned(&filter, proxy_id)) {
+        conn->host_zones_mask = fort_host_ips_zones_mask(&fort_device()->host_ips, conn);
+    }
 
     const UINT16 relay_port = fort_conf_conn_proxy_relay_port(&filter, conn, proxy_id);
     if (relay_port == 0)

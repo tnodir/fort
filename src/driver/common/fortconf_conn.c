@@ -79,7 +79,7 @@ FORT_API BOOL fort_conf_conn_local_allowed(PFORT_CONF_META_CONN conn,
 inline static BOOL fort_conf_conn_zone_filtered(
         PCFORT_CONF_CONN_FILTER filter, PFORT_CONF_META_CONN conn, const FORT_APP_DATA app_data)
 {
-    if (app_data.zones.accept_mask == 0 && app_data.zones.reject_mask == 0)
+    if (fort_conf_rule_zones_empty(app_data.zones))
         return FALSE;
 
     FORT_CONF_ZONES_CONN_FILTERED_OPT opt = {

@@ -311,6 +311,16 @@ FORT_API BOOL fort_conf_zones_conn_filtered(PCFORT_CONF_ZONES zones, PCFORT_CONF
     return reject_filtered || accept_filtered;
 }
 
+FORT_API BOOL fort_conf_rule_zones_empty(const FORT_CONF_RULE_ZONES rule_zones)
+{
+    return rule_zones.accept_mask == 0 && rule_zones.reject_mask == 0;
+}
+
+FORT_API BOOL fort_conf_zones_conn_rejected(const FORT_CONF_ZONES_CONN_FILTERED_OPT *opt)
+{
+    return opt->reject.included || (opt->accept.filtered && !opt->accept.included);
+}
+
 FORT_API BOOL fort_conf_groups_mask_blocked(PCFORT_CONF_GROUPS groups, UINT32 groups_mask)
 {
     /* Ignore the Groups which don't exist anymore */
@@ -554,26 +564,22 @@ FORT_API FORT_CONF_APP_FIND_RESULT fort_conf_app_find(PCFORT_CONF conf, PCFORT_A
 inline static BOOL fort_conf_rules_rt_conn_filtered_zones_result(PFORT_CONF_META_CONN conn,
         PCFORT_CONF_RULE rule, const FORT_CONF_ZONES_CONN_FILTERED_OPT opt)
 {
-    const BOOL accepted = (!opt.accept.filtered || opt.accept.included);
-    const BOOL rejected = (opt.reject.filtered && opt.reject.included);
-
     if (rule->inline_zones) {
         conn->zones_accept_filtered = opt.accept.filtered;
         conn->zones_reject_filtered = opt.reject.filtered;
-        conn->zones_accepted = (UCHAR) accepted;
-        conn->zones_rejected = (UCHAR) rejected;
+        conn->zones_accepted = (UCHAR) (!opt.accept.filtered || opt.accept.included);
+        conn->zones_rejected = (UCHAR) (opt.reject.filtered && opt.reject.included);
         return FALSE;
     }
 
-    if (accepted && !rejected) {
-        conn->act.zone_id = opt.accept.zone_id;
-        conn->act.blocked = (UCHAR) rule->blocked;
-        conn->act.drop_blocked = FALSE;
-        conn->act.ask = (UCHAR) rule->ask;
-        return TRUE;
-    }
+    if (fort_conf_zones_conn_rejected(&opt))
+        return FALSE;
 
-    return FALSE;
+    conn->act.zone_id = opt.accept.zone_id;
+    conn->act.blocked = (UCHAR) rule->blocked;
+    conn->act.drop_blocked = FALSE;
+    conn->act.ask = (UCHAR) rule->ask;
+    return TRUE;
 }
 
 inline static BOOL fort_conf_rules_rt_conn_filtered_zones(
