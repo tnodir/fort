@@ -3916,6 +3916,12 @@ Lütfen aynı yolu kullanan başka bir programı dene.</translation>
         <translation>LAN adreslerine olan bağlantıları da proxy üzerinden geçir</translation>
     </message>
     <message>
+        <source>Proxy only to the checked Zones, not to the unchecked ones.
+The addresses of the Hosts Zones are known by the DNS Forwarder only.</source>
+        <translation>Yalnızca işaretli Bölgelere olan bağlantıları proxy üzerinden geçir, işaretsiz olanlara değil.
+Host Bölgelerinin adreslerini yalnızca DNS Yönlendirici bilir.</translation>
+    </message>
+    <message>
         <source>Proxy UDP</source>
         <translation>UDP için Proxy</translation>
     </message>
@@ -5331,6 +5337,10 @@ Paket kaybı: %2</translation>
     <message>
         <source>Groups</source>
         <translation>Gruplar</translation>
+    </message>
+    <message>
+        <source>Proxies</source>
+        <translation>Proxy&apos;ler</translation>
     </message>
 </context>
 <context>

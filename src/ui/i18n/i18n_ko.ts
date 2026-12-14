@@ -3917,6 +3917,12 @@ Please check other program with the same path.</source>
         <translation>LAN 주소로의 연결도 프록시를 거치게 합니다</translation>
     </message>
     <message>
+        <source>Proxy only to the checked Zones, not to the unchecked ones.
+The addresses of the Hosts Zones are known by the DNS Forwarder only.</source>
+        <translation>선택한 영역으로의 연결만 프록시를 거치게 하고, 선택 해제한 영역으로의 연결은 거치지 않게 합니다.
+호스트 영역의 주소는 DNS 전달자만 알고 있습니다.</translation>
+    </message>
+    <message>
         <source>Proxy UDP</source>
         <translation>UDP 프록시</translation>
     </message>
@@ -5332,6 +5338,10 @@ Packet loss: %2</source>
     <message>
         <source>Groups</source>
         <translation>그룹</translation>
+    </message>
+    <message>
+        <source>Proxies</source>
+        <translation>프록시</translation>
     </message>
 </context>
 <context>

@@ -3917,6 +3917,12 @@ Sprawdź inny program o tej samej ścieżce.</translation>
         <translation>Przepuszczaj przez proxy także połączenia z adresami LAN</translation>
     </message>
     <message>
+        <source>Proxy only to the checked Zones, not to the unchecked ones.
+The addresses of the Hosts Zones are known by the DNS Forwarder only.</source>
+        <translation>Przepuszczaj przez proxy tylko połączenia do zaznaczonych Stref, nie do odznaczonych.
+Adresy Stref hostów zna tylko Przekazywanie DNS.</translation>
+    </message>
+    <message>
         <source>Proxy UDP</source>
         <translation>Proxy dla UDP</translation>
     </message>
@@ -5332,6 +5338,10 @@ Utrata pakietów: %2</translation>
     <message>
         <source>Groups</source>
         <translation>Grupy</translation>
+    </message>
+    <message>
+        <source>Proxies</source>
+        <translation>Serwery proxy</translation>
     </message>
 </context>
 <context>

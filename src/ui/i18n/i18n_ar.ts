@@ -3917,6 +3917,12 @@ Please check other program with the same path.</source>
         <translation>تمرير الاتصالات بعناوين LAN عبر الوكيل أيضًا</translation>
     </message>
     <message>
+        <source>Proxy only to the checked Zones, not to the unchecked ones.
+The addresses of the Hosts Zones are known by the DNS Forwarder only.</source>
+        <translation>تمرير الاتصالات عبر الوكيل إلى المناطق المحددة فقط، لا إلى غير المحددة.
+عناوين مناطق المضيفين لا يعرفها إلا مُعيد توجيه DNS.</translation>
+    </message>
+    <message>
         <source>Proxy UDP</source>
         <translation>وكيل UDP</translation>
     </message>
@@ -5332,6 +5338,10 @@ Packet loss: %2</source>
     <message>
         <source>Groups</source>
         <translation>المجموعات</translation>
+    </message>
+    <message>
+        <source>Proxies</source>
+        <translation>الوكلاء</translation>
     </message>
 </context>
 <context>

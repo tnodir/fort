@@ -3917,6 +3917,12 @@ Vui lòng kiểm tra chương trình khác có cùng đường dẫn.</translati
         <translation>Cho cả các kết nối đến địa chỉ LAN đi qua proxy</translation>
     </message>
     <message>
+        <source>Proxy only to the checked Zones, not to the unchecked ones.
+The addresses of the Hosts Zones are known by the DNS Forwarder only.</source>
+        <translation>Chỉ cho các kết nối đến các Vùng được chọn đi qua proxy, không cho các Vùng bỏ chọn.
+Địa chỉ của các Vùng tên máy chỉ Bộ chuyển tiếp DNS biết.</translation>
+    </message>
+    <message>
         <source>Proxy UDP</source>
         <translation>Proxy cho UDP</translation>
     </message>
@@ -5332,6 +5338,10 @@ Mất gói tin: %2</translation>
     <message>
         <source>Groups</source>
         <translation>Nhóm</translation>
+    </message>
+    <message>
+        <source>Proxies</source>
+        <translation>Các proxy</translation>
     </message>
 </context>
 <context>

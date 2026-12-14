@@ -3917,6 +3917,12 @@ Please check other program with the same path.</source>
         <translation>Проксировать и соединения с адресами локальной сети</translation>
     </message>
     <message>
+        <source>Proxy only to the checked Zones, not to the unchecked ones.
+The addresses of the Hosts Zones are known by the DNS Forwarder only.</source>
+        <translation>Проксировать только соединения с отмеченными Зонами, но не с неотмеченными.
+Адреса Зон хостов знает только DNS-ретранслятор.</translation>
+    </message>
+    <message>
         <source>Proxy UDP</source>
         <translation>Проксировать UDP</translation>
     </message>
@@ -5332,6 +5338,10 @@ Packet loss: %2</source>
     <message>
         <source>Groups</source>
         <translation>Группы</translation>
+    </message>
+    <message>
+        <source>Proxies</source>
+        <translation>Прокси</translation>
     </message>
 </context>
 <context>

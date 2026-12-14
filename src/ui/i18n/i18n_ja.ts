@@ -3917,6 +3917,12 @@ Please check other program with the same path.</source>
         <translation>LAN アドレスへの接続もプロキシを経由させます</translation>
     </message>
     <message>
+        <source>Proxy only to the checked Zones, not to the unchecked ones.
+The addresses of the Hosts Zones are known by the DNS Forwarder only.</source>
+        <translation>チェックしたゾーンへの接続のみプロキシを経由させ、チェックを外したゾーンへの接続は経由させません。
+ホストゾーンのアドレスは DNS フォワーダーだけが把握しています。</translation>
+    </message>
+    <message>
         <source>Proxy UDP</source>
         <translation>UDP をプロキシ経由にする</translation>
     </message>
@@ -5332,6 +5338,10 @@ Packet loss: %2</source>
     <message>
         <source>Groups</source>
         <translation>グループ</translation>
+    </message>
+    <message>
+        <source>Proxies</source>
+        <translation>プロキシ</translation>
     </message>
 </context>
 <context>

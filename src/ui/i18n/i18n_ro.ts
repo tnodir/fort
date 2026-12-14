@@ -3917,6 +3917,12 @@ Verificați dacă există alt program cu aceeași cale.</translation>
         <translation>Trece prin proxy și conexiunile către adresele LAN</translation>
     </message>
     <message>
+        <source>Proxy only to the checked Zones, not to the unchecked ones.
+The addresses of the Hosts Zones are known by the DNS Forwarder only.</source>
+        <translation>Trece prin proxy doar conexiunile către Zonele bifate, nu și către cele debifate.
+Adresele Zonelor de gazde sunt cunoscute doar de Redirecționarea DNS.</translation>
+    </message>
+    <message>
         <source>Proxy UDP</source>
         <translation>Proxy pentru UDP</translation>
     </message>
@@ -5332,6 +5338,10 @@ Pierdere de pachete: %2</translation>
     <message>
         <source>Groups</source>
         <translation>Grupuri</translation>
+    </message>
+    <message>
+        <source>Proxies</source>
+        <translation>Proxy-uri</translation>
     </message>
 </context>
 <context>

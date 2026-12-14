@@ -3920,6 +3920,12 @@ Por favor, verifica si hay otro programa con la misma ruta.</translation>
         <translation>Pasar también por el proxy las conexiones a las direcciones LAN</translation>
     </message>
     <message>
+        <source>Proxy only to the checked Zones, not to the unchecked ones.
+The addresses of the Hosts Zones are known by the DNS Forwarder only.</source>
+        <translation>Pasar por el proxy solo las conexiones a las Zonas marcadas, no a las desmarcadas.
+Las direcciones de las Zonas de hosts solo las conoce el Reenviador DNS.</translation>
+    </message>
+    <message>
         <source>Proxy UDP</source>
         <translation>Proxy para UDP</translation>
     </message>
@@ -5335,6 +5341,10 @@ Paquetes perdidos: %2</translation>
     <message>
         <source>Groups</source>
         <translation>Grupos</translation>
+    </message>
+    <message>
+        <source>Proxies</source>
+        <translation>Proxies</translation>
     </message>
 </context>
 <context>

@@ -3917,6 +3917,12 @@ Controllare un altro programma con lo stesso percorso.</translation>
         <translation>Fai passare dal proxy anche le connessioni agli indirizzi LAN</translation>
     </message>
     <message>
+        <source>Proxy only to the checked Zones, not to the unchecked ones.
+The addresses of the Hosts Zones are known by the DNS Forwarder only.</source>
+        <translation>Fai passare dal proxy solo le connessioni verso le Zone selezionate, non verso quelle deselezionate.
+Gli indirizzi delle Zone host sono noti solo all&apos;Inoltro DNS.</translation>
+    </message>
+    <message>
         <source>Proxy UDP</source>
         <translation>Proxy UDP</translation>
     </message>
@@ -5332,6 +5338,10 @@ Perdita pacchetti: %2</translation>
     <message>
         <source>Groups</source>
         <translation>Gruppi</translation>
+    </message>
+    <message>
+        <source>Proxies</source>
+        <translation>Proxy</translation>
     </message>
 </context>
 <context>

@@ -3917,6 +3917,12 @@ Please check other program with the same path.</source>
         <translation>也代理到局域网地址的连接</translation>
     </message>
     <message>
+        <source>Proxy only to the checked Zones, not to the unchecked ones.
+The addresses of the Hosts Zones are known by the DNS Forwarder only.</source>
+        <translation>仅代理到已勾选区域的连接，不代理到未勾选区域的连接。
+主机区域的地址只有 DNS 转发器知道。</translation>
+    </message>
+    <message>
         <source>Proxy UDP</source>
         <translation>代理 UDP</translation>
     </message>
@@ -5332,6 +5338,10 @@ Packet loss: %2</source>
     <message>
         <source>Groups</source>
         <translation>分组</translation>
+    </message>
+    <message>
+        <source>Proxies</source>
+        <translation>代理</translation>
     </message>
 </context>
 <context>

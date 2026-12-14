@@ -3917,6 +3917,12 @@ Preverite drug program z isto potjo.</translation>
         <translation>Prek proxyja usmeri tudi povezave na naslove LAN</translation>
     </message>
     <message>
+        <source>Proxy only to the checked Zones, not to the unchecked ones.
+The addresses of the Hosts Zones are known by the DNS Forwarder only.</source>
+        <translation>Prek proxyja usmeri samo povezave na označena Področja, ne na neoznačena.
+Naslove Področij gostiteljev pozna samo Posredovalnik DNS.</translation>
+    </message>
+    <message>
         <source>Proxy UDP</source>
         <translation>Proxy za UDP</translation>
     </message>
@@ -5332,6 +5338,10 @@ Izguba paketov: %2</translation>
     <message>
         <source>Groups</source>
         <translation>Skupine</translation>
+    </message>
+    <message>
+        <source>Proxies</source>
+        <translation>Proxyji</translation>
     </message>
 </context>
 <context>

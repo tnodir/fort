@@ -3853,6 +3853,11 @@ Please check other program with the same path.</source>
         <translation></translation>
     </message>
     <message>
+        <source>Proxy only to the checked Zones, not to the unchecked ones.
+The addresses of the Hosts Zones are known by the DNS Forwarder only.</source>
+        <translation></translation>
+    </message>
+    <message>
         <source>Proxy UDP</source>
         <translation></translation>
     </message>
@@ -5260,6 +5265,10 @@ Packet loss: %2</source>
     </message>
     <message>
         <source>Groups</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Proxies</source>
         <translation></translation>
     </message>
 </context>

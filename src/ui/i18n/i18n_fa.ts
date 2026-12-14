@@ -3917,6 +3917,12 @@ Please check other program with the same path.</source>
         <translation>اتصال‌ها به آدرس‌های شبکه محلی نیز از طریق پروکسی بروند</translation>
     </message>
     <message>
+        <source>Proxy only to the checked Zones, not to the unchecked ones.
+The addresses of the Hosts Zones are known by the DNS Forwarder only.</source>
+        <translation>فقط اتصال‌ها به مناطق علامت‌خورده از طریق پروکسی بروند، نه به مناطق بدون علامت.
+آدرس‌های مناطق میزبان‌ها را فقط بازارسال‌کننده DNS می‌شناسد.</translation>
+    </message>
+    <message>
         <source>Proxy UDP</source>
         <translation>پروکسی UDP</translation>
     </message>
@@ -5332,6 +5338,10 @@ Packet loss: %2</source>
     <message>
         <source>Groups</source>
         <translation>گروه‌ها</translation>
+    </message>
+    <message>
+        <source>Proxies</source>
+        <translation>پروکسی‌ها</translation>
     </message>
 </context>
 <context>
