@@ -64,6 +64,11 @@ void HostRefs::addZones(quint32 zonesMask)
     collectedRefs().zonesMask |= zonesMask;
 }
 
+void HostRefs::addRuleZones(const FORT_CONF_RULE_ZONES &zones)
+{
+    addZones(zones.accept_mask | zones.reject_mask);
+}
+
 HostMatcher HostRefs::hostMatcher() const
 {
     HostMatcher hostMatcher;

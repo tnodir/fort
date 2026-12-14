@@ -61,6 +61,12 @@ const char *const sqlDeleteRuleZone =
         "    reject_zones = reject_zones & ~?1"
         "  WHERE (accept_zones & ?1) <> 0 || (reject_zones & ?1) <> 0;";
 
+const char *const sqlDeleteProxyZone =
+        "UPDATE proxy"
+        "  SET accept_zones = accept_zones & ~?1,"
+        "    reject_zones = reject_zones & ~?1"
+        "  WHERE (accept_zones & ?1) <> 0 || (reject_zones & ?1) <> 0;";
+
 // The address lists' ids: FirewallConf::addressList()
 const char *const sqlSelectZoneUsages =
         "WITH addr_list(list_id, include_zones, exclude_zones) AS ("
@@ -81,7 +87,11 @@ const char *const sqlSelectZoneUsages =
         "    FROM app t"
         "    WHERE ((t.accept_zones | t.reject_zones) & ?1) <> 0"
         "  UNION ALL"
-        "  SELECT ?4 + t.rule_type, t.rule_id, t.name"
+        "  SELECT ?4, t.proxy_id, t.name"
+        "    FROM proxy t"
+        "    WHERE ((t.accept_zones | t.reject_zones) & ?1) <> 0"
+        "  UNION ALL"
+        "  SELECT ?5 + t.rule_type, t.rule_id, t.name"
         "    FROM rule t"
         "    WHERE ((t.accept_zones | t.reject_zones) & ?1) <> 0"
         ") ORDER BY category, lower(name), id;";
@@ -173,7 +183,7 @@ ConfUsages ConfZoneManager::zoneUsages(quint8 zoneId) const
 {
     return loadUsages(sqlSelectZoneUsages,
             { Zone::zoneBit(zoneId), ConfUsages::CategoryAddressLists, ConfUsages::CategoryApps,
-                    ConfUsages::CategoryRules });
+                    ConfUsages::CategoryProxies, ConfUsages::CategoryRules });
 }
 
 bool ConfZoneManager::addOrUpdateZone(Zone &zone)
@@ -242,6 +252,9 @@ bool ConfZoneManager::deleteZone(quint8 zoneId)
 
         // Delete the Zone from Rules
         DbQuery(sqliteDb(), &ok).sql(sqlDeleteRuleZone).vars(vars).executeOk();
+
+        // Delete the Zone from Proxies
+        DbQuery(sqliteDb(), &ok).sql(sqlDeleteProxyZone).vars(vars).executeOk();
     }
 
     endTransaction(ok);

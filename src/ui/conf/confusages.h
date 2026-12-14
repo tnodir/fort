@@ -21,6 +21,7 @@ struct ConfUsages
         CategoryAddressLists = 0, // id: FirewallConf::AddressList
         CategoryApps,
         CategoryGroups,
+        CategoryProxies,
         CategoryRules, // + Rule::RuleType
         CategoryCount = CategoryRules + Rule::RuleTypeCount,
     };

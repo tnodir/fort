@@ -137,7 +137,7 @@ TEST_F(ConfUtilTest, proxiesWrite)
     conf.resetEdited(FirewallConf::AllEdited);
     conf.setProxyEnabled(true);
 
-    const ConfDriverState state = {
+    ConfDriverState state = {
         .proxies = { .relay_ports = { .tcp_port4 = 1080,
                              .tcp_port6 = 1081,
                              .udp_port4 = 1090,
@@ -145,8 +145,12 @@ TEST_F(ConfUtilTest, proxiesWrite)
                 .locals_mask = 0x5,
                 .udp_mask = 0x6 },
     };
+    state.proxies.zones[1] = { .accept_mask = 0x8, .reject_mask = 0x10 };
+
+    HostRefs hostRefs;
 
     ConfBuffer confBuf;
+    confBuf.setHostRefs(&hostRefs);
     ASSERT_TRUE(confBuf.writeConf(conf, &testApps, &envManager, state));
 
     const auto drvConf = PCFORT_CONF(confBuf.data() + DriverCommon::confIoConfOff());
@@ -160,6 +164,11 @@ TEST_F(ConfUtilTest, proxiesWrite)
     ASSERT_EQ(drvConf->proxies.relay_ports.udp_port6, 1091);
     ASSERT_EQ(drvConf->proxies.locals_mask, 0x5u);
     ASSERT_EQ(drvConf->proxies.udp_mask, 0x6u);
+    ASSERT_EQ(drvConf->proxies.zones[1].accept_mask, 0x8u);
+    ASSERT_EQ(drvConf->proxies.zones[1].reject_mask, 0x10u);
+
+    // The Proxy's Zones aren't referenced without its Apps
+    ASSERT_EQ(hostRefs.zonesMask(), 0u);
 
     // Flags only
     ConfBuffer flagsBuf;
@@ -200,22 +209,35 @@ TEST_F(ConfUtilTest, defaultProxyWrite)
     conf.resetEdited(FirewallConf::AllEdited);
     conf.setDefaultProxyId(2);
 
+    ConfDriverState state;
+    state.proxies.zones[1] = { .accept_mask = 0x1 };
+    state.proxies.zones[2] = { .reject_mask = 0x2 };
+    state.proxies.zones[3] = { .accept_mask = 0x4 }; // of no App
+
+    HostRefs hostRefs;
+
     ConfBuffer confBuf;
-    ASSERT_TRUE(confBuf.writeConf(conf, &testApps, &envManager));
+    confBuf.setHostRefs(&hostRefs);
+    ASSERT_TRUE(confBuf.writeConf(conf, &testApps, &envManager, state));
 
     ASSERT_EQ(appProxyId(confBuf, "C:\\App\\default.exe"), 2);
     ASSERT_EQ(appProxyId(confBuf, "C:\\App\\own.exe"), 3);
     ASSERT_TRUE(proxyApps(confBuf));
 
+    // The DNS answers' IPs are added to the Zones of the Apps' Proxies
+    ASSERT_EQ(hostRefs.zonesMask(), 0x3u);
+
     // Without the default Proxy
     conf.setDefaultProxyId(0);
 
     ConfBuffer offBuf;
-    ASSERT_TRUE(offBuf.writeConf(conf, &testApps, &envManager));
+    offBuf.setHostRefs(&hostRefs);
+    ASSERT_TRUE(offBuf.writeConf(conf, &testApps, &envManager, state));
 
     ASSERT_EQ(appProxyId(offBuf, "C:\\App\\default.exe"), 0);
     ASSERT_EQ(appProxyId(offBuf, "C:\\App\\own.exe"), 3);
     ASSERT_TRUE(proxyApps(offBuf)); // by the own Proxy
+    ASSERT_EQ(hostRefs.zonesMask(), 0x2u);
 
     // The default Proxy's App only
     const TestApps defaultApps({ defaultApp });

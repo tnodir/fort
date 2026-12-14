@@ -6,9 +6,19 @@
 
 bool Proxy::isOptionsEqual(const Proxy &o) const
 {
-    return proxyLocals == o.proxyLocals && proxyUdp == o.proxyUdp && type == o.type
-            && port == o.port && notes == o.notes && host == o.host && userName == o.userName
+    return proxyLocals == o.proxyLocals && proxyUdp == o.proxyUdp && isServerEqual(o)
+            && isZonesEqual(o) && notes == o.notes;
+}
+
+bool Proxy::isServerEqual(const Proxy &o) const
+{
+    return type == o.type && port == o.port && host == o.host && userName == o.userName
             && password == o.password;
+}
+
+bool Proxy::isZonesEqual(const Proxy &o) const
+{
+    return zones.accept_mask == o.zones.accept_mask && zones.reject_mask == o.zones.reject_mask;
 }
 
 bool Proxy::isNameEqual(const Proxy &o) const

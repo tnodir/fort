@@ -14,6 +14,7 @@
 #include <conf/rule.h>
 #include <conf/speedlimit.h>
 #include <manager/envmanager.h>
+#include <proxy/proxyserver.h>
 #include <util/bitutil.h>
 #include <util/fileutil.h>
 #include <util/net/hostmatcher.h>
@@ -154,6 +155,7 @@ bool ConfBuffer::writeConf(const FirewallConf &conf, const ConfAppsWalker *confA
     AppParseOptions opt;
 
     setDefaultProxyId(conf.defaultProxyId());
+    setProxies(state.proxies);
 
     m_hostRefs->beginSource(HostRefs::SourceConf);
 
@@ -518,13 +520,23 @@ bool ConfBuffer::parseAppRefsRule(const App &app, const QString &appPath, QByteA
 {
     m_hostRefs->beginApp(appPath);
 
-    m_hostRefs->addZones(app.zones.accept_mask | app.zones.reject_mask);
+    m_hostRefs->addRuleZones(app.zones);
+    addAppProxyZones(app);
 
     const bool ok = parseAppRule(app, ruleData);
 
     m_hostRefs->endApp(ok);
 
     return ok;
+}
+
+void ConfBuffer::addAppProxyZones(const App &app)
+{
+    const quint8 proxyId = app.activeProxyId(m_defaultProxyId);
+    if (!ProxyServer::isIdValid(proxyId))
+        return;
+
+    m_hostRefs->addRuleZones(m_proxies.zones[proxyId - 1]);
 }
 
 bool ConfBuffer::parseAppRule(const App &app, QByteArray &ruleData)
@@ -656,7 +668,7 @@ bool ConfBuffer::writeRuleData(const Rule &rule, const QByteArray &ruleSet)
 
         data += sizeof(FORT_CONF_RULE_ZONES);
 
-        m_hostRefs->addZones(rule.zones.accept_mask | rule.zones.reject_mask);
+        m_hostRefs->addRuleZones(rule.zones);
     }
 
     // Write the rule's set

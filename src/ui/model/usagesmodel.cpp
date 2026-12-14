@@ -158,7 +158,8 @@ QString UsagesModel::usageDisplay(ConfUsages::Category category, const ConfUsage
 QString UsagesModel::categoryName(ConfUsages::Category category)
 {
     // Sync with enum ConfUsages::Category
-    const QStringList names = QStringList { tr("IP Addresses"), tr("Programs"), tr("Groups") }
+    const QStringList names =
+            QStringList { tr("IP Addresses"), tr("Programs"), tr("Groups"), tr("Proxies") }
             + RuleListModel::ruleTypeNames();
 
     return names.value(category);
@@ -167,9 +168,9 @@ QString UsagesModel::categoryName(ConfUsages::Category category)
 QString UsagesModel::categoryIconPath(ConfUsages::Category category)
 {
     // Sync with enum ConfUsages::Category
-    static const QStringList iconPaths = QStringList {
-        ":/icons/ip.png", ":/icons/application.png", ":/icons/application_double.png"
-    } + RuleListModel::ruleTypeIconPaths();
+    static const QStringList iconPaths = QStringList { ":/icons/ip.png", ":/icons/application.png",
+        ":/icons/application_double.png", ":/icons/link.png" }
+            + RuleListModel::ruleTypeIconPaths();
 
     return iconPaths.value(category);
 }

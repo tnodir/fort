@@ -4,8 +4,10 @@
 #include <QHeaderView>
 #include <QLabel>
 
+#include <conf/confproxymanager.h>
 #include <form/controls/controlutil.h>
 #include <form/controls/tableview.h>
+#include <form/dialog/dialogutil.h>
 #include <fortglobal.h>
 #include <model/proxylistmodel.h>
 #include <proxy/proxymanager.h>
@@ -52,6 +54,27 @@ void ProxiesWindow::saveWindowState(bool /*wasVisible*/)
 void ProxiesWindow::restoreWindowState()
 {
     restoreListWindowState("proxiesHeader", PROXIES_HEADER_VERSION, QSize(900, 600));
+}
+
+ProxyEditDialog *ProxiesWindow::showProxyEditDialog(int proxyId, QWidget *parent)
+{
+    auto ctrl = new ProxiesController();
+
+    auto w = new ProxyEditDialog(ctrl, parent);
+    ControlUtil::deleteOnClose(w);
+
+    ctrl->setParent(w);
+
+    // Initialize the Proxy edit dialog
+    {
+        Proxy proxy;
+        confProxyManager()->loadProxyById(proxy, proxyId);
+        w->initialize(proxy);
+    }
+
+    DialogUtil::showDialog(w);
+
+    return w;
 }
 
 int ProxiesWindow::listMaxCount() const

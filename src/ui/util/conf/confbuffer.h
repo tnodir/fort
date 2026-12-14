@@ -43,6 +43,9 @@ public:
     // The id of the Apps' default Proxy: writeConf() sets it by the conf
     void setDefaultProxyId(quint8 v) { m_defaultProxyId = v; }
 
+    // The Proxies' Zones referenced by their Apps: writeConf() sets them by the state
+    void setProxies(const FORT_CONF_PROXIES &v) { m_proxies = v; }
+
 public slots:
     void writeVersion();
 
@@ -81,6 +84,7 @@ private:
     void setErrorMessage(const QString &errorMessage) { m_errorMessage = errorMessage; }
 
     bool parseAddressList(IpRange &ipRange, const QString &text, FirewallConf::AddressList list);
+
     bool parseAddressGroups(const QList<AddressGroup *> &addressGroups, ParseAddressGroupsArgs &ad,
             quint32 &addressGroupsSize);
 
@@ -94,6 +98,7 @@ private:
     bool addApp(const App &app, bool isNew, appdata_map_t &appsMap, quint32 &appsSize);
 
     bool parseAppRefsRule(const App &app, const QString &appPath, QByteArray &ruleData);
+    void addAppProxyZones(const App &app);
     bool parseAppRule(const App &app, QByteArray &ruleData);
 
     bool writeRule(const Rule &rule, const WalkRulesArgs &wra);
@@ -113,6 +118,8 @@ private:
     QByteArray m_buffer;
 
     HostRefs m_ownHostRefs;
+
+    FORT_CONF_PROXIES m_proxies = {};
 };
 
 #endif // CONFBUFFER_H

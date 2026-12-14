@@ -4,6 +4,7 @@
 #include <QDateTime>
 #include <QObject>
 
+#include <common/common_types.h>
 #include <proxy/proxy_types.h>
 
 struct ProxyServer;
@@ -21,6 +22,8 @@ public:
     };
 
     bool isOptionsEqual(const Proxy &o) const;
+    bool isServerEqual(const Proxy &o) const;
+    bool isZonesEqual(const Proxy &o) const;
     bool isNameEqual(const Proxy &o) const;
 
     QString hostPort() const;
@@ -47,6 +50,8 @@ public:
     quint8 proxyId = 0;
 
     quint16 port = 0;
+
+    FORT_CONF_RULE_ZONES zones = {}; // proxy only to the accepted Zones, not to the rejected ones
 
     QString name;
     QString notes;

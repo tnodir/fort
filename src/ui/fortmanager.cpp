@@ -709,9 +709,10 @@ void FortManager::setupProxyManager()
 
 void FortManager::setupConfZoneManager()
 {
-    // The deleted Zone's id can be reused: clear it from the driver's address lists, apps, rules
-    // and Zones with their runtime IPs (ConfZoneManager's earlier connection clears the address
-    // lists in the conf, ZoneListModel's one removes the Zone from the model)
+    // The deleted Zone's id can be reused: clear it from the driver's address lists, apps, proxies,
+    // rules and Zones with their runtime IPs (ConfZoneManager's earlier connection clears the
+    // address lists in the conf, ConfProxyManager's one re-reads the proxies' masks,
+    // ZoneListModel's one removes the Zone from the model)
     connect(confZoneManager(), &ConfZoneManager::zoneRemoved, this, [&] {
         if (!confAppManager()->canUpdateDriverConf())
             return;

@@ -78,6 +78,8 @@ CREATE TABLE proxy(
   proxy_type INTEGER NOT NULL DEFAULT 0, -- 0: SOCKS5, 1: HTTP
   proxy_locals BOOLEAN NOT NULL DEFAULT 0,
   proxy_udp BOOLEAN NOT NULL DEFAULT 1,
+  accept_zones INTEGER NOT NULL DEFAULT 0, -- zone ids bit mask: proxy only to them
+  reject_zones INTEGER NOT NULL DEFAULT 0, -- zone ids bit mask: don't proxy to them
   name TEXT NOT NULL,
   notes TEXT,
   host TEXT NOT NULL,

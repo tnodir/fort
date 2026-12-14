@@ -71,8 +71,8 @@ TEST_F(ConfProxyManagerTest, addOrUpdateProxy)
     ASSERT_EQ(proxy.proxyId, 1);
     ASSERT_EQ(addedSpy.count(), 1);
     ASSERT_EQ(masksSpy.count(), 1);
-    ASSERT_EQ(confProxyManager.proxyLocalsMask(), 0x1u);
-    ASSERT_EQ(confProxyManager.proxyUdpMask(), 0x1u);
+    ASSERT_EQ(confProxyManager.proxyMasks().locals_mask, 0x1u);
+    ASSERT_EQ(confProxyManager.proxyMasks().udp_mask, 0x1u);
     ASSERT_TRUE(firstProxy(confProxyManager).proxyUdp);
 
     ASSERT_EQ(firstProxy(confProxyManager).password, "secret");
@@ -86,7 +86,7 @@ TEST_F(ConfProxyManagerTest, addOrUpdateProxy)
     ASSERT_EQ(updatedSpy.count(), 1);
     ASSERT_EQ(updatedSpy.at(0).at(0).toUInt(), proxy.proxyId);
     ASSERT_EQ(masksSpy.count(), 2);
-    ASSERT_EQ(confProxyManager.proxyLocalsMask(), 0u);
+    ASSERT_EQ(confProxyManager.proxyMasks().locals_mask, 0u);
 
     ASSERT_TRUE(DbQuery(confManager.sqliteDb())
                     .sql("SELECT password IS NULL FROM proxy;")
@@ -125,20 +125,65 @@ TEST_F(ConfProxyManagerTest, proxyUdpMask)
 
     // The HTTP Proxy doesn't take UDP
     ASSERT_EQ(masksSpy.count(), 1);
-    ASSERT_EQ(confProxyManager.proxyUdpMask(), 0x1u);
+    ASSERT_EQ(confProxyManager.proxyMasks().udp_mask, 0x1u);
 
     // Without UDP
     socks5.proxyUdp = false;
     ASSERT_TRUE(confProxyManager.addOrUpdateProxy(socks5));
     ASSERT_EQ(masksSpy.count(), 2);
-    ASSERT_EQ(confProxyManager.proxyUdpMask(), 0u);
+    ASSERT_EQ(confProxyManager.proxyMasks().udp_mask, 0u);
     ASSERT_FALSE(firstProxy(confProxyManager).proxyUdp);
 
     // The HTTP Proxy changed to SOCKS5
     http.type = ProxyTypeSocks5;
     ASSERT_TRUE(confProxyManager.addOrUpdateProxy(http));
     ASSERT_EQ(masksSpy.count(), 3);
-    ASSERT_EQ(confProxyManager.proxyUdpMask(), 0x2u);
+    ASSERT_EQ(confProxyManager.proxyMasks().udp_mask, 0x2u);
+}
+
+TEST_F(ConfProxyManagerTest, zones)
+{
+    IocContainer ioc;
+    ioc.pinToThread();
+
+    ConfManager confManager(":memory:");
+    ConfProxyManager confProxyManager;
+
+    ioc.set<ConfManager>(confManager);
+    ioc.set<ConfProxyManager>(confProxyManager);
+
+    confManager.setUp();
+
+    QSignalSpy masksSpy(&confProxyManager, &ConfProxyManager::proxyMasksChanged);
+
+    Proxy proxy;
+    proxy.name = "Proxy";
+    proxy.host = "127.0.0.1";
+    proxy.port = 1080;
+    proxy.zones = { .accept_mask = 0x3, .reject_mask = 0x4 };
+
+    ASSERT_TRUE(confProxyManager.addOrUpdateProxy(proxy));
+    ASSERT_EQ(masksSpy.count(), 1);
+    ASSERT_EQ(confProxyManager.proxyMasks().zones[0].accept_mask, 0x3u);
+    ASSERT_EQ(confProxyManager.proxyMasks().zones[0].reject_mask, 0x4u);
+
+    Proxy loaded;
+    ASSERT_TRUE(confProxyManager.loadProxyById(loaded, proxy.proxyId));
+    ASSERT_TRUE(loaded.isZonesEqual(proxy));
+    ASSERT_TRUE(firstProxy(confProxyManager).isZonesEqual(proxy));
+
+    // The changed Zones are the changed options
+    proxy.zones.reject_mask = 0;
+    ASSERT_FALSE(proxy.isOptionsEqual(loaded));
+
+    ASSERT_TRUE(confProxyManager.addOrUpdateProxy(proxy));
+    ASSERT_EQ(masksSpy.count(), 2);
+    ASSERT_EQ(confProxyManager.proxyMasks().zones[0].reject_mask, 0u);
+
+    // The unchanged ones aren't
+    proxy.notes = "Notes";
+    ASSERT_TRUE(confProxyManager.addOrUpdateProxy(proxy));
+    ASSERT_EQ(masksSpy.count(), 2);
 }
 
 TEST_F(ConfProxyManagerTest, updateProxyName)
@@ -201,14 +246,14 @@ TEST_F(ConfProxyManagerTest, deleteProxy)
 
     QSignalSpy removedSpy(&confProxyManager, &ConfProxyManager::proxyRemoved);
 
-    ASSERT_EQ(confProxyManager.proxyUdpMask(), 0x1u);
+    ASSERT_EQ(confProxyManager.proxyMasks().udp_mask, 0x1u);
 
     ASSERT_TRUE(confProxyManager.deleteProxy(proxy.proxyId));
     ASSERT_EQ(removedSpy.count(), 1);
     ASSERT_FALSE(removedSpy.at(0).at(1).toBool()); // not the default Proxy
 
     // The masks are re-read
-    ASSERT_EQ(confProxyManager.proxyUdpMask(), 0u);
+    ASSERT_EQ(confProxyManager.proxyMasks().udp_mask, 0u);
 
     // The Program has no Proxy
     ASSERT_TRUE(

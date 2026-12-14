@@ -81,6 +81,8 @@ bool fillProxyFields(ProcessCommandResult &r, Proxy &proxy, const QVariantList &
         { "password", proxy.password },
         { "proxyLocals", bool(proxy.proxyLocals) },
         { "proxyUdp", bool(proxy.proxyUdp) },
+        { "acceptZones", ControlCommandUtil::maskIds(proxy.zones.accept_mask) },
+        { "rejectZones", ControlCommandUtil::maskIds(proxy.zones.reject_mask) },
         { "notes", proxy.notes },
     };
 
@@ -96,6 +98,8 @@ bool fillProxyFields(ProcessCommandResult &r, Proxy &proxy, const QVariantList &
     proxy.password = fields["password"].toString();
     proxy.proxyLocals = fields["proxyLocals"].toBool();
     proxy.proxyUdp = fields["proxyUdp"].toBool();
+    proxy.zones.accept_mask = ControlCommandUtil::idsMask(fields["acceptZones"]);
+    proxy.zones.reject_mask = ControlCommandUtil::idsMask(fields["rejectZones"]);
     proxy.notes = fields["notes"].toString();
 
     return true;
@@ -262,7 +266,7 @@ bool ControlCommandProxy::processCommand(const ProcessCommandArgs &p, ProcessCom
         r.errorMessage = "Usage: proxy add <proxy-name> <host> <port> [<key>=<value>...]"
                          " | proxy del <proxy-id> | proxy report;"
                          " <key>: type (socks5|http), userName, password, proxyLocals, proxyUdp,"
-                         " notes";
+                         " acceptZones, rejectZones (<zone-id>,...), notes";
         return false;
     }
 

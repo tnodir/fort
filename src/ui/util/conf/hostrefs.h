@@ -5,6 +5,8 @@
 #include <QSet>
 #include <QString>
 
+#include <common/common_types.h>
+
 #include <util/net/hostmatcher.h>
 
 class HostRange;
@@ -50,6 +52,7 @@ public:
     void addHostFilter(const HostRange &hostRange);
 
     void addZones(quint32 zonesMask);
+    void addRuleZones(const FORT_CONF_RULE_ZONES &zones);
 
     // The host() filters' names with their ids
     HostMatcher hostMatcher() const;

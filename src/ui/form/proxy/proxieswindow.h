@@ -27,6 +27,8 @@ public:
     void saveWindowState(bool wasVisible) override;
     void restoreWindowState() override;
 
+    static ProxyEditDialog *showProxyEditDialog(int proxyId, QWidget *parent);
+
 protected:
     int listMaxCount() const override;
     QString removeConfirmText() const override;

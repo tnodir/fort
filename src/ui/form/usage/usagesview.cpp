@@ -2,6 +2,7 @@
 
 #include <form/group/groupswindow.h>
 #include <form/opt/pages/optmainpage.h>
+#include <form/proxy/proxieswindow.h>
 #include <form/rule/ruleswindow.h>
 #include <fortglobal.h>
 #include <manager/windowmanager.h>
@@ -67,6 +68,9 @@ void UsagesView::openUsage(const QModelIndex &index)
         break;
     case ConfUsages::CategoryGroups:
         GroupsWindow::showGroupEditDialog(usage.id, this);
+        break;
+    case ConfUsages::CategoryProxies:
+        ProxiesWindow::showProxyEditDialog(usage.id, this);
         break;
     default:
         RulesWindow::showRuleEditDialog(usage.id, this);

@@ -642,11 +642,12 @@ ConfDriverState ConfManager::driverConfState() const
 {
     const DnsManager *dnsManager = Fort::dnsManager();
 
+    FORT_CONF_PROXIES proxies = confProxyManager()->proxyMasks();
+    proxies.relay_ports = proxyRelayPorts();
+
     return {
         .isService = settings()->isService(),
-        .proxies = { .relay_ports = proxyRelayPorts(),
-                .locals_mask = confProxyManager()->proxyLocalsMask(),
-                .udp_mask = confProxyManager()->proxyUdpMask() },
+        .proxies = proxies,
         .activePeriodsMask = confTimePeriodManager()->activePeriodsMask(),
         .dnsHttp3Ips = dnsManager ? dnsManager->http3ServerIps() : QStringList(),
     };

@@ -12,6 +12,7 @@
 #include <conf/app.h>
 #include <conf/confappmanager.h>
 #include <conf/confmanager.h>
+#include <conf/confproxymanager.h>
 #include <util/ioc/ioccontainer.h>
 
 class ConfAppManagerTest : public Test
@@ -33,10 +34,12 @@ TEST_F(ConfAppManagerTest, addAlertedApp)
 
     ConfManager confManager(":memory:");
     ConfAppManager confAppManager;
+    ConfProxyManager confProxyManager;
     NiceMock<MockDriverManager> driverManager;
 
     ioc.set<ConfManager>(confManager);
     ioc.set<ConfAppManager>(confAppManager);
+    ioc.set<ConfProxyManager>(confProxyManager);
     ioc.set<DriverManager>(driverManager);
 
     confManager.setUp();

@@ -23,6 +23,7 @@
 #include <util/variantutil.h>
 
 #include "confmanager.h"
+#include "confproxymanager.h"
 #include "firewallconf.h"
 
 using namespace Fort;
@@ -987,6 +988,7 @@ bool ConfAppManager::updateDriverUpdateApp(const App &app, bool remove)
 {
     ConfBuffer confBuf;
     confBuf.setDefaultProxyId(Fort::conf().defaultProxyId());
+    confBuf.setProxies(Fort::confProxyManager()->proxyMasks());
 
     const bool ok = Fort::confManager()->writeConfBuffer(
             confBuf, [&] { return confBuf.writeAppEntry(app); });
