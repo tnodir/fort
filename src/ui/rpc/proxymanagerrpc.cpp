@@ -15,6 +15,7 @@ QVariantList proxyStatesToVarList(const QList<ProxyRelayProxyState> &proxyStates
     for (const ProxyRelayProxyState &state : proxyStates) {
         list.append(QVariant(QVariantList {
                 state.failed,
+                state.udpRefused,
                 state.proxyId,
                 state.tunnelsCount,
                 state.udpAssocsCount,
@@ -35,11 +36,12 @@ QList<ProxyRelayProxyState> proxyStatesFromVarList(const QVariantList &list)
 
         proxyStates.append({
                 .failed = vars.value(0).toBool(),
-                .proxyId = quint8(vars.value(1).toUInt()),
-                .tunnelsCount = quint16(vars.value(2).toUInt()),
-                .udpAssocsCount = quint16(vars.value(3).toUInt()),
-                .errorTime = vars.value(4).toLongLong(),
-                .errorMessage = vars.value(5).toString(),
+                .udpRefused = vars.value(1).toBool(),
+                .proxyId = quint8(vars.value(2).toUInt()),
+                .tunnelsCount = quint16(vars.value(3).toUInt()),
+                .udpAssocsCount = quint16(vars.value(4).toUInt()),
+                .errorTime = vars.value(5).toLongLong(),
+                .errorMessage = vars.value(6).toString(),
         });
     }
 

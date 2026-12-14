@@ -2,6 +2,7 @@
 
 #include <QLoggingCategory>
 
+#include "proxyrelay.h"
 #include "proxyrelayudplistener.h"
 #include "socks5handshake.h"
 
@@ -127,6 +128,18 @@ std::unique_ptr<ProxyHandshake> ProxyRelayUdpAssoc::createHandshake() const
     target.address = QHostAddress::AnyIPv4;
 
     return std::make_unique<Socks5Handshake>(proxy(), target, Socks5Handshake::CommandUdpAssociate);
+}
+
+void ProxyRelayUdpAssoc::handshakeFailed()
+{
+    if (!handshake()->isUdpRefused()) {
+        ProxyRelayProxyConn::handshakeFailed();
+        return;
+    }
+
+    qCWarning(LC) << "Proxy refuses UDP:" << proxy().id;
+
+    loop()->relay()->proxyUdpRefused(proxy().id);
 }
 
 bool ProxyRelayUdpAssoc::startTunnel()

@@ -276,6 +276,11 @@ bool FakeProxy::socks5Connect(SOCKET socket)
 
 bool FakeProxy::socks5UdpAssociate(SOCKET socket)
 {
+    if (m_options.udpRefused) {
+        TestSocket::sendAll(socket, bytes({ 0x05, 0x07, 0x00, 0x01, 0, 0, 0, 0, 0, 0 }));
+        return false;
+    }
+
     if (m_options.udpDomainBound) {
         return TestSocket::sendAll(
                 socket, bytes({ 0x05, 0x00, 0x00, 0x03, 9 }) + "localhost" + bytes({ 0, 53 }));

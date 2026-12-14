@@ -176,12 +176,17 @@ QString unresolvedProxiesText(const ProxyRelayStatus &status)
     return list.join(", ");
 }
 
-// "proxy 2: tcp 3, udp 1; failed: 2026-12-14 12:30:05 SOCKS5 authentication failed"
+// "proxy 2: tcp 3, udp 0; udp not supported; failed: 2026-12-14 12:30:05 SOCKS5 authentication
+// failed"
 QString proxyStateLine(const ProxyRelayProxyState &state)
 {
     QString line = QString("proxy %1: tcp %2, udp %3")
                            .arg(QString::number(state.proxyId), QString::number(state.tunnelsCount),
                                    QString::number(state.udpAssocsCount));
+
+    if (state.udpRefused) {
+        line += "; udp not supported";
+    }
 
     if (state.errorTime != 0) {
         const QString errorTime =

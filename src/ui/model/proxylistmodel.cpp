@@ -149,7 +149,8 @@ QVariant ProxyListModel::dataState(const QModelIndex &index, int role) const
     case Qt::ToolTipRole:
         return stateToolTip(state);
     case Qt::DecorationRole:
-        return state.failed ? IconCache::icon(":/icons/error.png") : QVariant();
+        return (state.failed || state.udpRefused) ? IconCache::icon(":/icons/error.png")
+                                                  : QVariant();
     }
 
     return {};
@@ -201,14 +202,35 @@ QString ProxyListModel::errorText(const QString &errorMessage)
     return tr("Error: %1").arg(errorMessage);
 }
 
+QString ProxyListModel::udpRefusedText()
+{
+    return tr("UDP is not supported");
+}
+
+QString ProxyListModel::udpRefusedHint()
+{
+    return tr("The proxy refuses UDP: the programs' UDP datagrams are dropped, though their "
+              "connections look allowed.\n"
+              "Clear \"Proxy UDP\" in the proxy's settings to block them instead.");
+}
+
+QString ProxyListModel::countsText(const ProxyRelayProxyState &state)
+{
+    return tr("TCP: %1, UDP: %2")
+            .arg(QString::number(state.tunnelsCount), QString::number(state.udpAssocsCount));
+}
+
 QString ProxyListModel::stateText(const ProxyRelayProxyState &state)
 {
     if (state.failed) {
         return errorText(state.errorMessage);
     }
 
-    return tr("TCP: %1, UDP: %2")
-            .arg(QString::number(state.tunnelsCount), QString::number(state.udpAssocsCount));
+    if (state.udpRefused) {
+        return udpRefusedText();
+    }
+
+    return countsText(state);
 }
 
 QString ProxyListModel::stateToolTip(const ProxyRelayProxyState &state)
@@ -217,7 +239,11 @@ QString ProxyListModel::stateToolTip(const ProxyRelayProxyState &state)
 
     // Else the error is displayed
     if (!state.failed) {
-        lines.append(stateText(state));
+        lines.append(countsText(state));
+    }
+
+    if (state.udpRefused) {
+        lines.append(udpRefusedHint());
     }
 
     if (state.errorTime != 0) {

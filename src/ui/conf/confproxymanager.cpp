@@ -106,7 +106,7 @@ bool ConfProxyManager::addOrUpdateProxy(Proxy &proxy)
     if (isNew) {
         emit proxyAdded();
     } else {
-        emit proxyUpdated();
+        emit proxyUpdated(proxy.proxyId);
     }
 
     if (proxyLocalsMask() != oldLocalsMask || proxyUdpMask() != oldUdpMask) {

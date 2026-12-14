@@ -223,9 +223,9 @@ int Socks5Handshake::processRequestReply()
         return 0;
     }
 
-    const quint8 code = byteAt(input(), 1);
-    if (code != 0) {
-        setFailed(replyErrorString(code));
+    m_replyCode = byteAt(input(), 1);
+    if (m_replyCode != ReplySucceeded) {
+        setFailed(replyErrorString(m_replyCode));
         return 0;
     }
 

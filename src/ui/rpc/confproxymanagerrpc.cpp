@@ -119,7 +119,7 @@ bool ConfProxyManagerRpc::processServerCommand(const ProcessCommandArgs &p, Proc
         return true;
     }
     case Control::Rpc_ConfProxyManager_proxyUpdated: {
-        emit confProxyManager->proxyUpdated();
+        emit confProxyManager->proxyUpdated(p.args.value(0).toUInt());
         return true;
     }
     case Control::Rpc_ConfProxyManager_proxyRenamed: {
@@ -145,8 +145,9 @@ void ConfProxyManagerRpc::setupServerSignals(RpcManager *rpcManager)
                 rpcManager->invokeOnClients(
                         Control::Rpc_ConfProxyManager_proxyRemoved, { proxyId, defaultReset });
             });
-    connect(confProxyManager, &ConfProxyManager::proxyUpdated, rpcManager,
-            [=] { rpcManager->invokeOnClients(Control::Rpc_ConfProxyManager_proxyUpdated); });
+    connect(confProxyManager, &ConfProxyManager::proxyUpdated, rpcManager, [=](quint8 proxyId) {
+        rpcManager->invokeOnClients(Control::Rpc_ConfProxyManager_proxyUpdated, { proxyId });
+    });
     connect(confProxyManager, &ConfProxyManager::proxyRenamed, rpcManager,
             [=] { rpcManager->invokeOnClients(Control::Rpc_ConfProxyManager_proxyRenamed); });
 }

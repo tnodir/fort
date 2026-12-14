@@ -205,6 +205,20 @@ TEST_F(ProxyHandshakeTest, socks5UdpAssociate)
     ASSERT_EQ(handshake.bound().port, 1234);
 }
 
+TEST_F(ProxyHandshakeTest, socks5UdpAssociateRefused)
+{
+    Socks5Handshake handshake(proxyServer(ProxyTypeSocks5), proxyTarget("0.0.0.0", 0),
+            Socks5Handshake::CommandUdpAssociate);
+
+    handshake.start();
+    feed(handshake, hex("0500"));
+    feed(handshake, hex("05070001000000000000"));
+
+    ASSERT_TRUE(handshake.isFailed());
+    ASSERT_TRUE(handshake.isUdpRefused());
+    ASSERT_EQ(handshake.errorString(), "Command not supported");
+}
+
 TEST_F(ProxyHandshakeTest, socks5BoundIPv6)
 {
     Socks5Handshake handshake(proxyServer(ProxyTypeSocks5), proxyTarget());

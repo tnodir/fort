@@ -319,9 +319,14 @@ bool ProxyRelayProxyConn::isHandshakeFailed()
     if (!m_handshake->isFailed())
         return false;
 
-    connFailed(m_handshake->errorString());
+    handshakeFailed();
 
     return true;
+}
+
+void ProxyRelayProxyConn::handshakeFailed()
+{
+    connFailed(m_handshake->errorString());
 }
 
 bool ProxyRelayProxyConn::tryStartTunnel()

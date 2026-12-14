@@ -61,6 +61,9 @@ protected:
     // The idle timeout in the tunnel
     void timedOut() override;
 
+    // The proxy's refusal of UDP isn't an error of its connection
+    void handshakeFailed() override;
+
     std::unique_ptr<ProxyHandshake> createHandshake() const override;
 
     bool startTunnel() override;

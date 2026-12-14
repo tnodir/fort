@@ -51,6 +51,10 @@ public:
 
     static QString errorText(const QString &errorMessage);
 
+    // The proxy's refusal of UDP ASSOCIATE
+    static QString udpRefusedText();
+    static QString udpRefusedHint();
+
     static QString columnName(const ProxyListColumn column);
 
 protected:
@@ -73,6 +77,7 @@ private:
 
     bool isHostUnresolved(const QModelIndex &index) const;
 
+    static QString countsText(const ProxyRelayProxyState &state);
     static QString stateText(const ProxyRelayProxyState &state);
     static QString stateToolTip(const ProxyRelayProxyState &state);
 

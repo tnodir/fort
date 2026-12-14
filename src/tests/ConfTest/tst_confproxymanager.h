@@ -84,6 +84,7 @@ TEST_F(ConfProxyManagerTest, addOrUpdateProxy)
 
     ASSERT_TRUE(confProxyManager.addOrUpdateProxy(proxy));
     ASSERT_EQ(updatedSpy.count(), 1);
+    ASSERT_EQ(updatedSpy.at(0).at(0).toUInt(), proxy.proxyId);
     ASSERT_EQ(masksSpy.count(), 2);
     ASSERT_EQ(confProxyManager.proxyLocalsMask(), 0u);
 

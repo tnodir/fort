@@ -8,17 +8,22 @@ struct ProxyRelayProxyState
 {
     bool operator==(const ProxyRelayProxyState &o) const = default;
 
-    bool isEmpty() const { return tunnelsCount == 0 && udpAssocsCount == 0 && errorTime == 0; }
+    bool isEmpty() const
+    {
+        return tunnelsCount == 0 && udpAssocsCount == 0 && errorTime == 0 && !udpRefused;
+    }
 
     // Of the old server: the counts stay till its connections close
     void clearErrors()
     {
         failed = false;
+        udpRefused = false;
         errorTime = 0;
         errorMessage.clear();
     }
 
     bool failed = false; // the last connection to the proxy failed, till a tunnel's start
+    bool udpRefused = false; // the proxy refused UDP ASSOCIATE, till its server's change
 
     quint8 proxyId = 0;
 

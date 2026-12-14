@@ -27,6 +27,9 @@ public:
 
     const QString &errorString() const { return m_errorString; }
 
+    // The SOCKS5 proxy refused the UDP association: "Command not supported"
+    virtual bool isUdpRefused() const { return false; }
+
     // Writes the first request to the output
     virtual void start() = 0;
 

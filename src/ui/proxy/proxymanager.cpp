@@ -214,6 +214,9 @@ void ProxyManager::stopRelay()
 
     m_relay->stop();
 
+    // The UDP refusals are learned again by the next start
+    m_relay->clearProxiesErrors();
+
     updateStatus();
 }
 
@@ -378,7 +381,7 @@ quint32 ProxyManager::unresolvedProxiesMask() const
     for (const ProxyServer &proxy : m_proxies) {
         // The failed lookups keep the old addresses
         if (proxy.addresses.isEmpty() && m_proxyHosts.value(proxy.id).retrySecs != 0) {
-            mask |= (quint32(1) << (proxy.id - 1));
+            mask |= ProxyServer::idBit(proxy.id);
         }
     }
 
@@ -394,7 +397,15 @@ void ProxyManager::setupConfManagers()
 
     connect(confProxyManager, &ConfProxyManager::proxyAdded, this, &ProxyManager::loadProxies);
     connect(confProxyManager, &ConfProxyManager::proxyRemoved, this, &ProxyManager::loadProxies);
-    connect(confProxyManager, &ConfProxyManager::proxyUpdated, this, &ProxyManager::loadProxies);
+    connect(confProxyManager, &ConfProxyManager::proxyUpdated, this, &ProxyManager::onProxyUpdated);
+}
+
+void ProxyManager::onProxyUpdated(quint8 proxyId)
+{
+    // Its UDP refusal may be fixed on the proxy's side: tried again
+    m_relay->clearProxyErrors(proxyId);
+
+    loadProxies();
 }
 
 void ProxyManager::loadProxies()

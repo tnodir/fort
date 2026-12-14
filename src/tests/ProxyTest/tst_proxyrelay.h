@@ -590,6 +590,70 @@ TEST_F(ProxyRelayTest, udpDomainBoundRefused)
     nextFakeProxy.wait();
 }
 
+TEST_F(ProxyRelayTest, udpRefused)
+{
+    FakeProxy fakeProxy({ .udpRefused = true });
+    ASSERT_TRUE(fakeProxy.start());
+
+    FakeProxy nextFakeProxy({});
+    ASSERT_TRUE(nextFakeProxy.start());
+
+    startUdpRelay(proxyServer(fakeProxy));
+
+    m_relay.setProxies({ proxyServer(fakeProxy), proxyServer(nextFakeProxy, /*id=*/2) });
+    m_relay.setDatagramProxyIds({ 1, 1, 2 });
+
+    sendUdp("refused");
+    fakeProxy.wait();
+
+    // Another client's datagram doesn't open the proxy's association
+    SOCKET firstClient = std::exchange(m_udpClient, TestSocket::bindUdp());
+    ProxyRelayUtil::closeSocket(firstClient);
+    ASSERT_NE(m_udpClient, INVALID_SOCKET);
+
+    // The datagrams are relayed in order: the refusing proxy's one is dropped
+    sendUdp("dropped");
+    checkUdpEcho("ping");
+
+    ASSERT_FALSE(fakeProxy.hasPendingConn());
+
+    const ProxyRelayProxyState state = takeProxyState();
+    ASSERT_TRUE(state.udpRefused);
+    ASSERT_FALSE(state.failed);
+    ASSERT_EQ(state.errorTime, 0);
+
+    // The refusal of the old server
+    FakeProxy udpFakeProxy({});
+    ASSERT_TRUE(udpFakeProxy.start());
+
+    m_relay.setProxies({ proxyServer(udpFakeProxy), proxyServer(nextFakeProxy, /*id=*/2) });
+    ASSERT_FALSE(takeProxyState().udpRefused);
+
+    checkUdpEcho("pong");
+
+    m_relay.stop();
+    nextFakeProxy.wait();
+    udpFakeProxy.wait();
+    ASSERT_EQ(udpFakeProxy.udpDatagramsCount(), 1);
+}
+
+TEST_F(ProxyRelayTest, clearProxyErrors)
+{
+    m_relay.proxyUdpRefused(1);
+    m_relay.proxyConnFailed(2, "Proxy closed the connection");
+    ASSERT_TRUE(m_relay.isProxyUdpRefused(1));
+
+    // The saved proxy
+    m_relay.clearProxyErrors(1);
+    ASSERT_FALSE(m_relay.isProxyUdpRefused(1));
+    ASSERT_TRUE(takeProxyState(1).isEmpty());
+    ASSERT_TRUE(takeProxyState(2).failed);
+
+    // The stopped relay
+    m_relay.clearProxiesErrors();
+    ASSERT_TRUE(m_relay.takeProxyStates().isEmpty());
+}
+
 TEST_F(ProxyRelayTest, listenRunning)
 {
     checkListenRunning();

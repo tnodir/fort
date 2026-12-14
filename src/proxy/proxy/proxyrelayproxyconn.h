@@ -78,6 +78,9 @@ protected:
     // Sets the proxy's state's error: before the close()
     void connFailed(const QString &errorMessage);
 
+    // Sets the proxy's state by the failed handshake
+    virtual void handshakeFailed();
+
 private:
     enum State : qint8 {
         StateConnect = 0,

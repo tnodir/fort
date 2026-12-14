@@ -38,7 +38,8 @@ struct ProxyRelayStatus
 
     bool isHostUnresolved(quint8 proxyId) const
     {
-        return proxyId != 0 && (unresolvedMask & (quint32(1) << (proxyId - 1))) != 0;
+        return ProxyServer::isIdValid(proxyId)
+                && (unresolvedMask & ProxyServer::idBit(proxyId)) != 0;
     }
 
     // Empty when the proxy has no connections nor errors
@@ -134,6 +135,7 @@ private:
     quint32 unresolvedProxiesMask() const;
 
     void setupConfManagers();
+    void onProxyUpdated(quint8 proxyId);
 
     void loadProxies();
     void addProxy(const Proxy &proxy, const QList<ProxyServer> &oldProxies,

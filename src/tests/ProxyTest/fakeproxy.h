@@ -42,6 +42,7 @@ public:
         bool silent = false; // no handshake's reply
         bool udpFragment = false; // a fragment is sent before the first datagram's echo
         bool udpDomainBound = false; // the UDP association's reply has a domain name
+        bool udpRefused = false; // the UDP association's reply is "Command not supported"
 
         QByteArray userName;
         QByteArray password;

@@ -46,7 +46,7 @@ public:
 signals:
     void proxyAdded();
     void proxyRemoved(quint8 proxyId, bool defaultReset);
-    void proxyUpdated();
+    void proxyUpdated(quint8 proxyId);
     void proxyRenamed();
 
     void proxyMasksChanged();

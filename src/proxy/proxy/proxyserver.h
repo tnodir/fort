@@ -6,10 +6,15 @@
 #include <QList>
 #include <QString>
 
+#include <common/fortconf.h>
+
 #include "proxy_types.h"
 
 struct ProxyServer
 {
+    // Of the proxies' masks
+    static constexpr quint32 idBit(quint8 id) { return quint32(1) << (id - 1); }
+
     // Of the Proxy with the id: -1 when none
     static int indexById(const QList<ProxyServer> &proxies, quint8 id)
     {
@@ -20,6 +25,8 @@ struct ProxyServer
         }
         return -1;
     }
+
+    static constexpr bool isIdValid(quint8 id) { return id != 0 && id <= FORT_CONF_PROXY_MAX; }
 
     // Ignores the addresses: they are refreshed by the owner for the same host
     bool isSameServer(const ProxyServer &other) const

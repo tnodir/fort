@@ -143,7 +143,7 @@ ProxyRelayUdpAssoc *ProxyRelayUdpListener::assocOf(
     if (assoc)
         return assoc;
 
-    if (isRefused(key))
+    if (isRefused(key) || loop()->relay()->isProxyUdpRefused(key.proxyId))
         return nullptr;
 
     if (m_assocs.size() >= loop()->udpAssocsMaxCount()) {

@@ -12,11 +12,21 @@ public:
         CommandUdpAssociate = 0x03,
     };
 
+    enum ReplyCode : quint8 {
+        ReplySucceeded = 0x00,
+        ReplyCommandNotSupported = 0x07,
+    };
+
     explicit Socks5Handshake(
             const ProxyServer &proxy, const ProxyTarget &target, Command command = CommandConnect);
 
     // The reply's address: of the proxy's UDP relay for the UDP association
     const ProxyTarget &bound() const { return m_bound; }
+
+    bool isUdpRefused() const override
+    {
+        return m_command == CommandUdpAssociate && m_replyCode == ReplyCommandNotSupported;
+    }
 
     void start() override;
 
@@ -61,6 +71,7 @@ private:
 private:
     State m_state = StateMethod;
     Command m_command = CommandConnect;
+    quint8 m_replyCode = ReplySucceeded;
 
     ProxyTarget m_bound;
 };

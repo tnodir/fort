@@ -5,6 +5,7 @@
 #include <QMutex>
 #include <QString>
 
+#include <atomic>
 #include <functional>
 #include <memory>
 
@@ -64,11 +65,19 @@ public:
     // Of the proxies with connections or errors, by id
     QList<ProxyRelayProxyState> takeProxyStates();
 
+    // Its UDP associations aren't opened till its server's change or clearProxyErrors()
+    bool isProxyUdpRefused(quint8 proxyId) const;
+
+    // Of the saved proxy: its UDP associations are tried again; the counts stay
+    void clearProxyErrors(quint8 proxyId);
+    void clearProxiesErrors();
+
     // Called from the relay's thread
     void loopFailed() const;
     void proxyTunnelStarted(quint8 proxyId, bool isUdp);
     void proxyTunnelClosed(quint8 proxyId, bool isUdp);
     void proxyConnFailed(quint8 proxyId, const QString &errorMessage);
+    void proxyUdpRefused(quint8 proxyId);
 
     virtual qintptr createAcceptSocket(int family) const;
     virtual bool queryRedirect(qintptr socket, ProxyRedirect &redirect) const;
@@ -82,7 +91,7 @@ private:
     // Returns whether a proxy was added, removed or got another server
     bool replaceProxies(const QList<ProxyServer> &proxies);
 
-    // The errors are of the old servers
+    // The errors and UDP refusals are of the old servers
     void clearChangedProxiesErrors(
             const QList<ProxyServer> &oldProxies, const QList<ProxyServer> &proxies);
 
@@ -91,6 +100,8 @@ private:
 
 private:
     bool m_proxyStatesChanged = false; // after the last takeProxyStates()
+
+    std::atomic<quint32> m_udpRefusedMask = 0; // of the proxies refusing UDP, by their ids' bits
 
     mutable QMutex m_proxiesMutex;
     QMutex m_proxyStatesMutex;

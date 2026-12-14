@@ -199,6 +199,28 @@ QList<ProxyRelayProxyState> ProxyRelay::takeProxyStates()
     return proxyStates;
 }
 
+bool ProxyRelay::isProxyUdpRefused(quint8 proxyId) const
+{
+    return ProxyServer::isIdValid(proxyId) && (m_udpRefusedMask & ProxyServer::idBit(proxyId)) != 0;
+}
+
+void ProxyRelay::clearProxyErrors(quint8 proxyId)
+{
+    if (!ProxyServer::isIdValid(proxyId))
+        return;
+
+    m_udpRefusedMask &= ~ProxyServer::idBit(proxyId);
+
+    updateProxyState(proxyId, [](ProxyRelayProxyState &state) { state.clearErrors(); });
+}
+
+void ProxyRelay::clearProxiesErrors()
+{
+    for (quint8 proxyId = 1; proxyId <= FORT_CONF_PROXY_MAX; ++proxyId) {
+        clearProxyErrors(proxyId);
+    }
+}
+
 void ProxyRelay::proxyTunnelStarted(quint8 proxyId, bool isUdp)
 {
     updateProxyState(proxyId, [&](ProxyRelayProxyState &state) {
@@ -223,6 +245,16 @@ void ProxyRelay::proxyConnFailed(quint8 proxyId, const QString &errorMessage)
         state.errorTime = now;
         state.errorMessage = errorMessage;
     });
+}
+
+void ProxyRelay::proxyUdpRefused(quint8 proxyId)
+{
+    if (!ProxyServer::isIdValid(proxyId))
+        return;
+
+    m_udpRefusedMask |= ProxyServer::idBit(proxyId);
+
+    updateProxyState(proxyId, [](ProxyRelayProxyState &state) { state.udpRefused = true; });
 }
 
 void ProxyRelay::loopFailed() const
@@ -255,7 +287,7 @@ void ProxyRelay::clearChangedProxiesErrors(
 {
     for (const ProxyServer &oldProxy : oldProxies) {
         if (isChangedServer(oldProxy, proxies)) {
-            updateProxyState(oldProxy.id, [](ProxyRelayProxyState &state) { state.clearErrors(); });
+            clearProxyErrors(oldProxy.id);
         }
     }
 }
@@ -263,7 +295,7 @@ void ProxyRelay::clearChangedProxiesErrors(
 void ProxyRelay::updateProxyState(
         quint8 proxyId, const std::function<void(ProxyRelayProxyState &state)> &update)
 {
-    if (proxyId == 0 || proxyId > FORT_CONF_PROXY_MAX)
+    if (!ProxyServer::isIdValid(proxyId))
         return;
 
     {
