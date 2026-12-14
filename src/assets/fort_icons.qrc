@@ -19,7 +19,6 @@
     <file>icons/bullet_blue_up.png</file>
     <file>icons/bullet_green.png</file>
     <file>icons/bullet_green_down.png</file>
-    <file>icons/bullet_up_down.png</file>
     <file>icons/cancel.png</file>
     <file>icons/chart_bar.png</file>
     <file>icons/clear.png</file>
@@ -39,6 +38,7 @@
     <file>icons/delete.png</file>
     <file>icons/deny.png</file>
     <file>icons/direction_in.png</file>
+    <file>icons/direction_in_out.png</file>
     <file>icons/direction_listen.png</file>
     <file>icons/direction_out.png</file>
     <file>icons/disconnect.png</file>

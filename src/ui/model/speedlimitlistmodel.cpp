@@ -188,7 +188,7 @@ QVariant SpeedLimitListModel::headerDataDisplay(int section, int role) const
 QVariant SpeedLimitListModel::headerDataDecoration(int section) const
 {
     if (SpeedLimitListColumn(section) == SpeedLimitListColumn::Direction) {
-        return IconCache::icon(":/icons/bullet_up_down.png");
+        return IconCache::icon(":/icons/direction_in_out.png");
     }
 
     return {};
