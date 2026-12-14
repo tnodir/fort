@@ -16,6 +16,7 @@ class LineEdit;
 class PlainTextEdit;
 class ProxiesController;
 class ProxyCheck;
+class ZonesSelector;
 
 class ProxyEditDialog : public QDialog
 {
@@ -84,6 +85,7 @@ private:
     QLabel *m_labelPassword = nullptr;
     QLineEdit *m_editPassword = nullptr;
     QCheckBox *m_cbProxyLocals = nullptr;
+    ZonesSelector *m_btZones = nullptr;
     QCheckBox *m_cbProxyUdp = nullptr;
     QPushButton *m_btCheck = nullptr;
     QLabel *m_labelCheck = nullptr;

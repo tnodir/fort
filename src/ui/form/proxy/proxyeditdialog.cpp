@@ -14,6 +14,8 @@
 #include <form/controls/controlutil.h>
 #include <form/controls/lineedit.h>
 #include <form/controls/plaintextedit.h>
+#include <form/controls/pushbutton.h>
+#include <form/controls/selector/zonesselector.h>
 #include <form/dialog/dialogsizekeeper.h>
 #include <fortglobal.h>
 #include <manager/windowmanager.h>
@@ -54,6 +56,8 @@ void ProxyEditDialog::initialize(const Proxy &proxy)
     m_editUserName->setText(m_proxy.userName);
     m_editPassword->setText(m_proxy.password);
     m_cbProxyLocals->setChecked(m_proxy.proxyLocals);
+    m_btZones->setMask(m_proxy.zones.accept_mask);
+    m_btZones->setUncheckedMask(m_proxy.zones.reject_mask);
     m_cbProxyUdp->setChecked(m_proxy.proxyUdp);
 
     m_proxyCheck->stop();
@@ -92,6 +96,11 @@ void ProxyEditDialog::retranslateUi()
 
     m_cbProxyLocals->setText(tr("Proxy local addresses"));
     m_cbProxyLocals->setToolTip(tr("Proxy the connections to the LAN addresses too"));
+
+    m_btZones->retranslateUi();
+    m_btZones->menuButton()->setToolTip(
+            tr("Proxy only to the checked Zones, not to the unchecked ones.\n"
+               "The addresses of the Hosts Zones are known by the DNS Forwarder only."));
 
     m_cbProxyUdp->setText(tr("Proxy UDP"));
     m_cbProxyUdp->setToolTip(
@@ -249,6 +258,11 @@ QLayout *ProxyEditDialog::setupOptionsLayout()
     m_cbProxyLocals = new QCheckBox();
     m_cbProxyLocals->setObjectName("cbProxyLocals");
 
+    // Zones
+    m_btZones = new ZonesSelector();
+    m_btZones->setObjectName("btZones");
+    m_btZones->setIsTristate(true);
+
     // Proxy UDP
     m_cbProxyUdp = new QCheckBox();
     m_cbProxyUdp->setObjectName("cbProxyUdp");
@@ -256,8 +270,11 @@ QLayout *ProxyEditDialog::setupOptionsLayout()
     connect(m_comboType, &QComboBox::currentIndexChanged, this,
             &ProxyEditDialog::updateProxyUdpEnabled);
 
+    auto zonesLayout = ControlUtil::createHLayoutByWidgets({ m_btZones, /*stretch*/ nullptr });
+
     auto layout = new QVBoxLayout();
     layout->addWidget(m_cbProxyLocals);
+    layout->addLayout(zonesLayout);
     layout->addWidget(m_cbProxyUdp);
 
     return layout;
@@ -410,5 +427,7 @@ void ProxyEditDialog::fillProxy(Proxy &proxy) const
     proxy.userName = m_editUserName->text();
     proxy.password = m_editPassword->text();
     proxy.proxyLocals = m_cbProxyLocals->isChecked();
+    proxy.zones.accept_mask = m_btZones->mask();
+    proxy.zones.reject_mask = m_btZones->uncheckedMask();
     proxy.proxyUdp = m_cbProxyUdp->isChecked();
 }
