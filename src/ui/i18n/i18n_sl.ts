@@ -3927,6 +3927,10 @@ QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall bac
 QUIC (vrata UDP 443) ne gre prek proxyja: je blokiran, brskalniki preklopijo na TCP</translation>
     </message>
     <message>
+        <source>Check</source>
+        <translation>Preveri</translation>
+    </message>
+    <message>
         <source>OK</source>
         <translation>Vredu</translation>
     </message>
@@ -3937,6 +3941,14 @@ QUIC (vrata UDP 443) ne gre prek proxyja: je blokiran, brskalniki preklopijo na 
     <message>
         <source>Edit Proxy</source>
         <translation>Uredi proxy</translation>
+    </message>
+    <message>
+        <source>Checking...</source>
+        <translation>Preverjanje...</translation>
+    </message>
+    <message>
+        <source>Proxy is working</source>
+        <translation>Proxy deluje</translation>
     </message>
 </context>
 <context>
@@ -3954,6 +3966,28 @@ QUIC (vrata UDP 443) ne gre prek proxyja: je blokiran, brskalniki preklopijo na 
         <translation>Privzeto (%1)</translation>
     </message>
     <message>
+        <source>Error: %1</source>
+        <translation>Napaka: %1</translation>
+    </message>
+    <message>
+        <source>UDP is not supported</source>
+        <translation>UDP ni podprt</translation>
+    </message>
+    <message>
+        <source>The proxy refuses UDP: the programs&apos; UDP datagrams are dropped, though their connections look allowed.
+Clear &quot;Proxy UDP&quot; in the proxy&apos;s settings to block them instead.</source>
+        <translation>Proxy zavrača UDP: datagrami UDP programov se zavržejo, čeprav so njihove povezave videti dovoljene.
+Odznačite &quot;Proxy za UDP&quot; v nastavitvah proxyja, da jih namesto tega blokirate.</translation>
+    </message>
+    <message>
+        <source>TCP: %1, UDP: %2</source>
+        <translation>TCP: %1, UDP: %2</translation>
+    </message>
+    <message>
+        <source>Last error at %1: %2</source>
+        <translation>Zadnja napaka ob %1: %2</translation>
+    </message>
+    <message>
         <source>Proxy</source>
         <translation>Proxy</translation>
     </message>
@@ -3964,6 +3998,10 @@ QUIC (vrata UDP 443) ne gre prek proxyja: je blokiran, brskalniki preklopijo na 
     <message>
         <source>Address</source>
         <translation>Naslov</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Stanje</translation>
     </message>
     <message>
         <source>Change Time</source>

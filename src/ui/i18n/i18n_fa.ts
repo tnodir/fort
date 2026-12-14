@@ -3927,6 +3927,10 @@ QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall bac
 QUIC (پورت UDP 443) از طریق پروکسی نمی‌رود: مسدود می‌شود، مرورگرها به TCP برمی‌گردند</translation>
     </message>
     <message>
+        <source>Check</source>
+        <translation>بررسی</translation>
+    </message>
+    <message>
         <source>OK</source>
         <translation>تأیید</translation>
     </message>
@@ -3937,6 +3941,14 @@ QUIC (پورت UDP 443) از طریق پروکسی نمی‌رود: مسدود �
     <message>
         <source>Edit Proxy</source>
         <translation>ویرایش پروکسی</translation>
+    </message>
+    <message>
+        <source>Checking...</source>
+        <translation>در حال بررسی...</translation>
+    </message>
+    <message>
+        <source>Proxy is working</source>
+        <translation>پروکسی کار می‌کند</translation>
     </message>
 </context>
 <context>
@@ -3954,6 +3966,28 @@ QUIC (پورت UDP 443) از طریق پروکسی نمی‌رود: مسدود �
         <translation>پیش‌فرض (%1)</translation>
     </message>
     <message>
+        <source>Error: %1</source>
+        <translation>خطا: %1</translation>
+    </message>
+    <message>
+        <source>UDP is not supported</source>
+        <translation>UDP پشتیبانی نمی‌شود</translation>
+    </message>
+    <message>
+        <source>The proxy refuses UDP: the programs&apos; UDP datagrams are dropped, though their connections look allowed.
+Clear &quot;Proxy UDP&quot; in the proxy&apos;s settings to block them instead.</source>
+        <translation>پروکسی UDP را رد می‌کند: دیتاگرام‌های UDP برنامه‌ها رها می‌شوند، هرچند اتصال‌های آن‌ها مجاز به نظر می‌رسند.
+برای مسدود کردن آن‌ها، تیک «پروکسی UDP» را در تنظیمات پروکسی بردارید.</translation>
+    </message>
+    <message>
+        <source>TCP: %1, UDP: %2</source>
+        <translation>TCP: %1، UDP: %2</translation>
+    </message>
+    <message>
+        <source>Last error at %1: %2</source>
+        <translation>آخرین خطا در %1: %2</translation>
+    </message>
+    <message>
         <source>Proxy</source>
         <translation>پروکسی</translation>
     </message>
@@ -3964,6 +3998,10 @@ QUIC (پورت UDP 443) از طریق پروکسی نمی‌رود: مسدود �
     <message>
         <source>Address</source>
         <translation>آدرس</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>وضعیت</translation>
     </message>
     <message>
         <source>Change Time</source>

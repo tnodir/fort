@@ -3927,6 +3927,10 @@ QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall bac
 QUIC (portul UDP 443) nu trece prin proxy: este blocat, browserele revin la TCP</translation>
     </message>
     <message>
+        <source>Check</source>
+        <translation>Verifică</translation>
+    </message>
+    <message>
         <source>OK</source>
         <translation>OK</translation>
     </message>
@@ -3937,6 +3941,14 @@ QUIC (portul UDP 443) nu trece prin proxy: este blocat, browserele revin la TCP<
     <message>
         <source>Edit Proxy</source>
         <translation>Editează proxy-ul</translation>
+    </message>
+    <message>
+        <source>Checking...</source>
+        <translation>Se verifică...</translation>
+    </message>
+    <message>
+        <source>Proxy is working</source>
+        <translation>Proxy-ul funcționează</translation>
     </message>
 </context>
 <context>
@@ -3954,6 +3966,28 @@ QUIC (portul UDP 443) nu trece prin proxy: este blocat, browserele revin la TCP<
         <translation>Implicit (%1)</translation>
     </message>
     <message>
+        <source>Error: %1</source>
+        <translation>Eroare: %1</translation>
+    </message>
+    <message>
+        <source>UDP is not supported</source>
+        <translation>UDP nu este acceptat</translation>
+    </message>
+    <message>
+        <source>The proxy refuses UDP: the programs&apos; UDP datagrams are dropped, though their connections look allowed.
+Clear &quot;Proxy UDP&quot; in the proxy&apos;s settings to block them instead.</source>
+        <translation>Proxy-ul refuză UDP: datagramele UDP ale programelor sunt abandonate, deși conexiunile lor par permise.
+Debifați „Proxy pentru UDP” în setările proxy-ului pentru a le bloca în schimb.</translation>
+    </message>
+    <message>
+        <source>TCP: %1, UDP: %2</source>
+        <translation>TCP: %1, UDP: %2</translation>
+    </message>
+    <message>
+        <source>Last error at %1: %2</source>
+        <translation>Ultima eroare la %1: %2</translation>
+    </message>
+    <message>
         <source>Proxy</source>
         <translation>Proxy</translation>
     </message>
@@ -3964,6 +3998,10 @@ QUIC (portul UDP 443) nu trece prin proxy: este blocat, browserele revin la TCP<
     <message>
         <source>Address</source>
         <translation>Adresă</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Stare</translation>
     </message>
     <message>
         <source>Change Time</source>

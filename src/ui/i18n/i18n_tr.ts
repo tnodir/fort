@@ -3926,6 +3926,10 @@ QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall bac
 QUIC (UDP bağlantı noktası 443) proxy üzerinden geçmez: engellenir, tarayıcılar TCP&apos;ye geri döner</translation>
     </message>
     <message>
+        <source>Check</source>
+        <translation>Kontrol Et</translation>
+    </message>
+    <message>
         <source>OK</source>
         <translation>Tamam</translation>
     </message>
@@ -3936,6 +3940,14 @@ QUIC (UDP bağlantı noktası 443) proxy üzerinden geçmez: engellenir, tarayı
     <message>
         <source>Edit Proxy</source>
         <translation>Proxy&apos;yi Düzenle</translation>
+    </message>
+    <message>
+        <source>Checking...</source>
+        <translation>Kontrol Ediliyor...</translation>
+    </message>
+    <message>
+        <source>Proxy is working</source>
+        <translation>Proxy çalışıyor</translation>
     </message>
 </context>
 <context>
@@ -3953,6 +3965,28 @@ QUIC (UDP bağlantı noktası 443) proxy üzerinden geçmez: engellenir, tarayı
         <translation>Varsayılan (%1)</translation>
     </message>
     <message>
+        <source>Error: %1</source>
+        <translation>Hata: %1</translation>
+    </message>
+    <message>
+        <source>UDP is not supported</source>
+        <translation>UDP desteklenmiyor</translation>
+    </message>
+    <message>
+        <source>The proxy refuses UDP: the programs&apos; UDP datagrams are dropped, though their connections look allowed.
+Clear &quot;Proxy UDP&quot; in the proxy&apos;s settings to block them instead.</source>
+        <translation>Proxy UDP&apos;yi reddediyor: programların UDP datagramları düşürülüyor, ancak bağlantıları izinli görünüyor.
+Bunun yerine engellemek için proxy ayarlarında &quot;UDP için Proxy&quot; seçeneğinin işaretini kaldırın.</translation>
+    </message>
+    <message>
+        <source>TCP: %1, UDP: %2</source>
+        <translation>TCP: %1, UDP: %2</translation>
+    </message>
+    <message>
+        <source>Last error at %1: %2</source>
+        <translation>%1 tarihindeki son hata: %2</translation>
+    </message>
+    <message>
         <source>Proxy</source>
         <translation>Proxy</translation>
     </message>
@@ -3963,6 +3997,10 @@ QUIC (UDP bağlantı noktası 443) proxy üzerinden geçmez: engellenir, tarayı
     <message>
         <source>Address</source>
         <translation>Adres</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Durum</translation>
     </message>
     <message>
         <source>Change Time</source>

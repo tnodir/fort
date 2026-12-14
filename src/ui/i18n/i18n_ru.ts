@@ -3927,6 +3927,10 @@ QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall bac
 QUIC (UDP-порт 443) не проксируется: он блокируется, браузеры переходят на TCP</translation>
     </message>
     <message>
+        <source>Check</source>
+        <translation>Проверить</translation>
+    </message>
+    <message>
         <source>OK</source>
         <translation>ОК</translation>
     </message>
@@ -3937,6 +3941,14 @@ QUIC (UDP-порт 443) не проксируется: он блокируетс
     <message>
         <source>Edit Proxy</source>
         <translation>Редактирование Прокси</translation>
+    </message>
+    <message>
+        <source>Checking...</source>
+        <translation>Проверка...</translation>
+    </message>
+    <message>
+        <source>Proxy is working</source>
+        <translation>Прокси работает</translation>
     </message>
 </context>
 <context>
@@ -3954,6 +3966,28 @@ QUIC (UDP-порт 443) не проксируется: он блокируетс
         <translation>По умолчанию (%1)</translation>
     </message>
     <message>
+        <source>Error: %1</source>
+        <translation>Ошибка: %1</translation>
+    </message>
+    <message>
+        <source>UDP is not supported</source>
+        <translation>UDP не поддерживается</translation>
+    </message>
+    <message>
+        <source>The proxy refuses UDP: the programs&apos; UDP datagrams are dropped, though their connections look allowed.
+Clear &quot;Proxy UDP&quot; in the proxy&apos;s settings to block them instead.</source>
+        <translation>Прокси отклоняет UDP: UDP-датаграммы программ отбрасываются, хотя их соединения выглядят разрешёнными.
+Снимите флажок &quot;Проксировать UDP&quot; в настройках прокси, чтобы вместо этого блокировать их.</translation>
+    </message>
+    <message>
+        <source>TCP: %1, UDP: %2</source>
+        <translation>TCP: %1, UDP: %2</translation>
+    </message>
+    <message>
+        <source>Last error at %1: %2</source>
+        <translation>Последняя ошибка в %1: %2</translation>
+    </message>
+    <message>
         <source>Proxy</source>
         <translation>Прокси</translation>
     </message>
@@ -3964,6 +3998,10 @@ QUIC (UDP-порт 443) не проксируется: он блокируетс
     <message>
         <source>Address</source>
         <translation>Адрес</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Состояние</translation>
     </message>
     <message>
         <source>Change Time</source>

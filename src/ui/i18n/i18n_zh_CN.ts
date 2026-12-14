@@ -3927,6 +3927,10 @@ QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall bac
 QUIC（UDP 端口 443）不经过代理：它会被阻止，浏览器会回退到 TCP</translation>
     </message>
     <message>
+        <source>Check</source>
+        <translation>检查</translation>
+    </message>
+    <message>
         <source>OK</source>
         <translation>确定</translation>
     </message>
@@ -3937,6 +3941,14 @@ QUIC（UDP 端口 443）不经过代理：它会被阻止，浏览器会回退�
     <message>
         <source>Edit Proxy</source>
         <translation>编辑代理</translation>
+    </message>
+    <message>
+        <source>Checking...</source>
+        <translation>正在检查...</translation>
+    </message>
+    <message>
+        <source>Proxy is working</source>
+        <translation>代理正常工作</translation>
     </message>
 </context>
 <context>
@@ -3954,6 +3966,28 @@ QUIC（UDP 端口 443）不经过代理：它会被阻止，浏览器会回退�
         <translation>默认（%1）</translation>
     </message>
     <message>
+        <source>Error: %1</source>
+        <translation>错误：%1</translation>
+    </message>
+    <message>
+        <source>UDP is not supported</source>
+        <translation>不支持 UDP</translation>
+    </message>
+    <message>
+        <source>The proxy refuses UDP: the programs&apos; UDP datagrams are dropped, though their connections look allowed.
+Clear &quot;Proxy UDP&quot; in the proxy&apos;s settings to block them instead.</source>
+        <translation>代理拒绝 UDP：应用程序的 UDP 数据报会被丢弃，尽管其连接看起来已被允许。
+请在代理设置中取消勾选“代理 UDP”，以改为阻止它们。</translation>
+    </message>
+    <message>
+        <source>TCP: %1, UDP: %2</source>
+        <translation>TCP：%1，UDP：%2</translation>
+    </message>
+    <message>
+        <source>Last error at %1: %2</source>
+        <translation>上次错误发生于 %1：%2</translation>
+    </message>
+    <message>
         <source>Proxy</source>
         <translation>代理</translation>
     </message>
@@ -3964,6 +3998,10 @@ QUIC（UDP 端口 443）不经过代理：它会被阻止，浏览器会回退�
     <message>
         <source>Address</source>
         <translation>地址</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>状态</translation>
     </message>
     <message>
         <source>Change Time</source>

@@ -3927,6 +3927,10 @@ QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall bac
 QUIC(UDP 포트 443)은 프록시를 거치지 않습니다: 차단되며, 브라우저는 TCP로 대체합니다</translation>
     </message>
     <message>
+        <source>Check</source>
+        <translation>검사</translation>
+    </message>
+    <message>
         <source>OK</source>
         <translation>확인</translation>
     </message>
@@ -3937,6 +3941,14 @@ QUIC(UDP 포트 443)은 프록시를 거치지 않습니다: 차단되며, 브�
     <message>
         <source>Edit Proxy</source>
         <translation>프록시 편집</translation>
+    </message>
+    <message>
+        <source>Checking...</source>
+        <translation>검사 중...</translation>
+    </message>
+    <message>
+        <source>Proxy is working</source>
+        <translation>프록시가 작동 중입니다</translation>
     </message>
 </context>
 <context>
@@ -3954,6 +3966,28 @@ QUIC(UDP 포트 443)은 프록시를 거치지 않습니다: 차단되며, 브�
         <translation>기본값 (%1)</translation>
     </message>
     <message>
+        <source>Error: %1</source>
+        <translation>오류: %1</translation>
+    </message>
+    <message>
+        <source>UDP is not supported</source>
+        <translation>UDP는 지원되지 않음</translation>
+    </message>
+    <message>
+        <source>The proxy refuses UDP: the programs&apos; UDP datagrams are dropped, though their connections look allowed.
+Clear &quot;Proxy UDP&quot; in the proxy&apos;s settings to block them instead.</source>
+        <translation>프록시가 UDP를 거부합니다: 프로그램의 UDP 데이터그램은 버려지지만 연결은 허용된 것처럼 보입니다.
+대신 차단하려면 프록시 설정에서 &quot;UDP 프록시&quot;를 해제하세요.</translation>
+    </message>
+    <message>
+        <source>TCP: %1, UDP: %2</source>
+        <translation>TCP: %1, UDP: %2</translation>
+    </message>
+    <message>
+        <source>Last error at %1: %2</source>
+        <translation>마지막 오류 (%1): %2</translation>
+    </message>
+    <message>
         <source>Proxy</source>
         <translation>프록시</translation>
     </message>
@@ -3964,6 +3998,10 @@ QUIC(UDP 포트 443)은 프록시를 거치지 않습니다: 차단되며, 브�
     <message>
         <source>Address</source>
         <translation>주소</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>상태</translation>
     </message>
     <message>
         <source>Change Time</source>

@@ -3927,6 +3927,10 @@ QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall bac
 QUIC (cổng UDP 443) không đi qua proxy: nó bị chặn, các trình duyệt chuyển sang TCP</translation>
     </message>
     <message>
+        <source>Check</source>
+        <translation>Kiểm tra</translation>
+    </message>
+    <message>
         <source>OK</source>
         <translation>OK</translation>
     </message>
@@ -3937,6 +3941,14 @@ QUIC (cổng UDP 443) không đi qua proxy: nó bị chặn, các trình duyệt
     <message>
         <source>Edit Proxy</source>
         <translation>Chỉnh sửa proxy</translation>
+    </message>
+    <message>
+        <source>Checking...</source>
+        <translation>Đang kiểm tra...</translation>
+    </message>
+    <message>
+        <source>Proxy is working</source>
+        <translation>Proxy đang hoạt động</translation>
     </message>
 </context>
 <context>
@@ -3954,6 +3966,28 @@ QUIC (cổng UDP 443) không đi qua proxy: nó bị chặn, các trình duyệt
         <translation>Mặc định (%1)</translation>
     </message>
     <message>
+        <source>Error: %1</source>
+        <translation>Lỗi: %1</translation>
+    </message>
+    <message>
+        <source>UDP is not supported</source>
+        <translation>Không hỗ trợ UDP</translation>
+    </message>
+    <message>
+        <source>The proxy refuses UDP: the programs&apos; UDP datagrams are dropped, though their connections look allowed.
+Clear &quot;Proxy UDP&quot; in the proxy&apos;s settings to block them instead.</source>
+        <translation>Proxy từ chối UDP: các gói datagram UDP của chương trình bị loại bỏ, dù các kết nối của chúng trông có vẻ được cho phép.
+Bỏ chọn &quot;Proxy cho UDP&quot; trong cài đặt của proxy để chặn chúng thay vào đó.</translation>
+    </message>
+    <message>
+        <source>TCP: %1, UDP: %2</source>
+        <translation>TCP: %1, UDP: %2</translation>
+    </message>
+    <message>
+        <source>Last error at %1: %2</source>
+        <translation>Lỗi cuối cùng lúc %1: %2</translation>
+    </message>
+    <message>
         <source>Proxy</source>
         <translation>Proxy</translation>
     </message>
@@ -3964,6 +3998,10 @@ QUIC (cổng UDP 443) không đi qua proxy: nó bị chặn, các trình duyệt
     <message>
         <source>Address</source>
         <translation>Địa chỉ</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Trạng thái</translation>
     </message>
     <message>
         <source>Change Time</source>

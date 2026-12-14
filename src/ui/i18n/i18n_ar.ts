@@ -3927,6 +3927,10 @@ QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall bac
 لا يمر QUIC (منفذ UDP 443) عبر الوكيل: إنه يُحظر، وتعود المتصفحات إلى TCP</translation>
     </message>
     <message>
+        <source>Check</source>
+        <translation>فحص</translation>
+    </message>
+    <message>
         <source>OK</source>
         <translation>موافق</translation>
     </message>
@@ -3937,6 +3941,14 @@ QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall bac
     <message>
         <source>Edit Proxy</source>
         <translation>تعديل الوكيل</translation>
+    </message>
+    <message>
+        <source>Checking...</source>
+        <translation>جارٍ الفحص...</translation>
+    </message>
+    <message>
+        <source>Proxy is working</source>
+        <translation>الوكيل يعمل</translation>
     </message>
 </context>
 <context>
@@ -3954,6 +3966,28 @@ QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall bac
         <translation>الافتراضي (%1)</translation>
     </message>
     <message>
+        <source>Error: %1</source>
+        <translation>خطأ: %1</translation>
+    </message>
+    <message>
+        <source>UDP is not supported</source>
+        <translation>UDP غير مدعوم</translation>
+    </message>
+    <message>
+        <source>The proxy refuses UDP: the programs&apos; UDP datagrams are dropped, though their connections look allowed.
+Clear &quot;Proxy UDP&quot; in the proxy&apos;s settings to block them instead.</source>
+        <translation>يرفض الوكيل UDP: تُسقَط حِزم UDP الخاصة بالبرامج، رغم أن اتصالاتها تبدو مسموحة.
+ألغِ تحديد &quot;وكيل UDP&quot; في إعدادات الوكيل لحظرها بدلًا من ذلك.</translation>
+    </message>
+    <message>
+        <source>TCP: %1, UDP: %2</source>
+        <translation>TCP: %1، UDP: %2</translation>
+    </message>
+    <message>
+        <source>Last error at %1: %2</source>
+        <translation>آخر خطأ في %1: %2</translation>
+    </message>
+    <message>
         <source>Proxy</source>
         <translation>الوكيل</translation>
     </message>
@@ -3964,6 +3998,10 @@ QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall bac
     <message>
         <source>Address</source>
         <translation>العنوان</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>الحالة</translation>
     </message>
     <message>
         <source>Change Time</source>

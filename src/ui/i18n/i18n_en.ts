@@ -3862,6 +3862,10 @@ QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall bac
         <translation></translation>
     </message>
     <message>
+        <source>Check</source>
+        <translation></translation>
+    </message>
+    <message>
         <source>OK</source>
         <translation></translation>
     </message>
@@ -3871,6 +3875,14 @@ QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall bac
     </message>
     <message>
         <source>Edit Proxy</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Checking...</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Proxy is working</source>
         <translation></translation>
     </message>
 </context>
@@ -3889,6 +3901,27 @@ QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall bac
         <translation></translation>
     </message>
     <message>
+        <source>Error: %1</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>UDP is not supported</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>The proxy refuses UDP: the programs&apos; UDP datagrams are dropped, though their connections look allowed.
+Clear &quot;Proxy UDP&quot; in the proxy&apos;s settings to block them instead.</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>TCP: %1, UDP: %2</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Last error at %1: %2</source>
+        <translation></translation>
+    </message>
+    <message>
         <source>Proxy</source>
         <translation></translation>
     </message>
@@ -3898,6 +3931,10 @@ QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall bac
     </message>
     <message>
         <source>Address</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>State</source>
         <translation></translation>
     </message>
     <message>

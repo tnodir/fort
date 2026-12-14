@@ -3930,6 +3930,10 @@ QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall bac
 QUIC (puerto UDP 443) no pasa por el proxy: se bloquea, los navegadores recurren a TCP</translation>
     </message>
     <message>
+        <source>Check</source>
+        <translation>Comprobar</translation>
+    </message>
+    <message>
         <source>OK</source>
         <translation>Aceptar</translation>
     </message>
@@ -3940,6 +3944,14 @@ QUIC (puerto UDP 443) no pasa por el proxy: se bloquea, los navegadores recurren
     <message>
         <source>Edit Proxy</source>
         <translation>Editar proxy</translation>
+    </message>
+    <message>
+        <source>Checking...</source>
+        <translation>Comprobando...</translation>
+    </message>
+    <message>
+        <source>Proxy is working</source>
+        <translation>El proxy funciona</translation>
     </message>
 </context>
 <context>
@@ -3957,6 +3969,28 @@ QUIC (puerto UDP 443) no pasa por el proxy: se bloquea, los navegadores recurren
         <translation>Predeterminado (%1)</translation>
     </message>
     <message>
+        <source>Error: %1</source>
+        <translation>Error: %1</translation>
+    </message>
+    <message>
+        <source>UDP is not supported</source>
+        <translation>UDP no es compatible</translation>
+    </message>
+    <message>
+        <source>The proxy refuses UDP: the programs&apos; UDP datagrams are dropped, though their connections look allowed.
+Clear &quot;Proxy UDP&quot; in the proxy&apos;s settings to block them instead.</source>
+        <translation>El proxy rechaza UDP: los datagramas UDP de los programas se descartan, aunque sus conexiones parecen permitidas.
+Desmarque &quot;Proxy para UDP&quot; en la configuración del proxy para bloquearlos en su lugar.</translation>
+    </message>
+    <message>
+        <source>TCP: %1, UDP: %2</source>
+        <translation>TCP: %1, UDP: %2</translation>
+    </message>
+    <message>
+        <source>Last error at %1: %2</source>
+        <translation>Último error el %1: %2</translation>
+    </message>
+    <message>
         <source>Proxy</source>
         <translation>Proxy</translation>
     </message>
@@ -3967,6 +4001,10 @@ QUIC (puerto UDP 443) no pasa por el proxy: se bloquea, los navegadores recurren
     <message>
         <source>Address</source>
         <translation>Dirección</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Estado</translation>
     </message>
     <message>
         <source>Change Time</source>
