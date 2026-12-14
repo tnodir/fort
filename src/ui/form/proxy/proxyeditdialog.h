@@ -62,6 +62,8 @@ private:
     bool save();
     bool saveProxy(Proxy &proxy);
 
+    bool hasProxyFailure() const;
+
     void fillProxy(Proxy &proxy) const;
 
 private:

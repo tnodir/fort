@@ -19,6 +19,7 @@
 #include <manager/windowmanager.h>
 #include <model/proxylistmodel.h>
 #include <proxy/proxycheck.h>
+#include <proxy/proxymanager.h>
 #include <user/iniuser.h>
 #include <util/iconutil.h>
 
@@ -374,7 +375,8 @@ bool ProxyEditDialog::save()
 
 bool ProxyEditDialog::saveProxy(Proxy &proxy)
 {
-    if (!proxy.isOptionsEqual(m_proxy)) {
+    // The saving clears the proxy's errors: its failure or UDP refusal may be fixed on its side
+    if (!proxy.isOptionsEqual(m_proxy) || hasProxyFailure()) {
         proxy.proxyId = m_proxy.proxyId;
 
         return ctrl()->addOrUpdateProxy(proxy);
@@ -385,6 +387,17 @@ bool ProxyEditDialog::saveProxy(Proxy &proxy)
     }
 
     return true;
+}
+
+bool ProxyEditDialog::hasProxyFailure() const
+{
+    const auto proxyManager = Fort::proxyManager(); // none on Windows 7
+    if (!proxyManager)
+        return false;
+
+    const ProxyRelayProxyState state = proxyManager->status().proxyState(m_proxy.proxyId);
+
+    return state.failed || state.udpRefused;
 }
 
 void ProxyEditDialog::fillProxy(Proxy &proxy) const

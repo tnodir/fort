@@ -8,10 +8,9 @@ struct ProxyRelayProxyState
 {
     bool operator==(const ProxyRelayProxyState &o) const = default;
 
-    bool isEmpty() const
-    {
-        return tunnelsCount == 0 && udpAssocsCount == 0 && errorTime == 0 && !udpRefused;
-    }
+    bool isEmpty() const { return tunnelsCount == 0 && udpAssocsCount == 0 && !hasErrors(); }
+
+    bool hasErrors() const { return errorTime != 0 || udpRefused; }
 
     // Of the old server: the counts stay till its connections close
     void clearErrors()
