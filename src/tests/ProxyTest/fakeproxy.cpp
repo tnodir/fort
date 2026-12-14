@@ -145,6 +145,19 @@ FakeProxy::~FakeProxy()
     ProxyRelayUtil::closeSocket(m_udpSocket);
 }
 
+ProxyServer FakeProxy::server(quint8 id) const
+{
+    ProxyServer proxy;
+    proxy.type = m_options.type;
+    proxy.id = id;
+    proxy.port = m_port;
+    proxy.host = "127.0.0.1";
+    proxy.addresses = { QHostAddress::LocalHost };
+    proxy.userName = m_options.userName;
+    proxy.password = m_options.password;
+    return proxy;
+}
+
 bool FakeProxy::start()
 {
     m_socket = ::socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);

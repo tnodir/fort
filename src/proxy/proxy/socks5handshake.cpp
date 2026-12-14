@@ -136,6 +136,14 @@ void Socks5Handshake::start()
     writeOutput(request);
 }
 
+std::unique_ptr<ProxyHandshake> Socks5Handshake::createUdpAssociate(const ProxyServer &proxy)
+{
+    ProxyTarget target;
+    target.address = QHostAddress::AnyIPv4;
+
+    return std::make_unique<Socks5Handshake>(proxy, target, CommandUdpAssociate);
+}
+
 bool Socks5Handshake::checkFields()
 {
     // RFC 1929: of 1...255 bytes
@@ -182,7 +190,7 @@ int Socks5Handshake::processMethodReply()
     if (method == methodUserPassword && !userName().isEmpty()) {
         writeAuthRequest();
     } else if (method == methodNoAuth) {
-        writeRequest();
+        startRequest();
     } else {
         setFailed("No acceptable SOCKS5 authentication method");
         return 0;
@@ -208,7 +216,7 @@ int Socks5Handshake::processAuthReply()
         return 0;
     }
 
-    writeRequest();
+    startRequest();
 
     return 2;
 }
@@ -249,6 +257,16 @@ void Socks5Handshake::writeAuthRequest()
     m_state = StateAuth;
 
     writeOutput(authVersion + lengthPrefixed(userName()) + lengthPrefixed(password()));
+}
+
+void Socks5Handshake::startRequest()
+{
+    if (m_command == CommandNone) {
+        setDone();
+        return;
+    }
+
+    writeRequest();
 }
 
 void Socks5Handshake::writeRequest()

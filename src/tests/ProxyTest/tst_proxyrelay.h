@@ -81,18 +81,6 @@ protected:
         m_relay.stop();
     }
 
-    static ProxyServer proxyServer(const FakeProxy &fakeProxy, quint8 id = 1)
-    {
-        ProxyServer proxy;
-        proxy.type = fakeProxy.options().type;
-        proxy.id = id;
-        proxy.port = fakeProxy.port();
-        proxy.addresses = { QHostAddress::LocalHost };
-        proxy.userName = fakeProxy.options().userName;
-        proxy.password = fakeProxy.options().password;
-        return proxy;
-    }
-
     void startRelay(const ProxyServer &proxy)
     {
         m_relay.setProxies({ proxy });
@@ -187,7 +175,7 @@ protected:
         FakeProxy fakeProxy({});
         ASSERT_TRUE(fakeProxy.start());
 
-        startUdpRelay(proxyServer(fakeProxy));
+        startUdpRelay(fakeProxy.server());
 
         ASSERT_TRUE(m_relay.listen(/*isIPv6=*/false, /*isUdp=*/false));
         ASSERT_FALSE(m_relay.listen(/*isIPv6=*/false, /*isUdp=*/false));
@@ -227,7 +215,7 @@ TEST_F(ProxyRelayTest, socks5Echo)
     FakeProxy fakeProxy({});
     ASSERT_TRUE(fakeProxy.start());
 
-    startRelay(proxyServer(fakeProxy));
+    startRelay(fakeProxy.server());
     checkEcho();
 
     fakeProxy.wait();
@@ -239,7 +227,7 @@ TEST_F(ProxyRelayTest, socks5Auth)
     FakeProxy fakeProxy({ .userName = "user", .password = "pass" });
     ASSERT_TRUE(fakeProxy.start());
 
-    startRelay(proxyServer(fakeProxy));
+    startRelay(fakeProxy.server());
     checkEcho();
 }
 
@@ -248,7 +236,7 @@ TEST_F(ProxyRelayTest, socks5WrongPassword)
     FakeProxy fakeProxy({ .userName = "user", .password = "pass" });
     ASSERT_TRUE(fakeProxy.start());
 
-    ProxyServer proxy = proxyServer(fakeProxy);
+    ProxyServer proxy = fakeProxy.server();
     proxy.password = "wrong";
 
     startRelay(proxy);
@@ -257,7 +245,7 @@ TEST_F(ProxyRelayTest, socks5WrongPassword)
     checkProxyFailed("SOCKS5 authentication failed");
 
     // The error of the old server
-    m_relay.setProxies({ proxyServer(fakeProxy) });
+    m_relay.setProxies({ fakeProxy.server() });
     ASSERT_TRUE(m_relay.takeProxyStates().isEmpty());
 }
 
@@ -269,7 +257,7 @@ TEST_F(ProxyRelayTest, proxyStates)
     std::atomic<int> changedCount = 0;
     m_relay.setProxyStatesChangedHandler([&] { ++changedCount; });
 
-    startRelay(proxyServer(fakeProxy));
+    startRelay(fakeProxy.server());
     checkPing();
 
     ASSERT_EQ(changedCount, 1);
@@ -297,7 +285,7 @@ TEST_F(ProxyRelayTest, httpAuthGreeting)
             .greeting = "hello:" });
     ASSERT_TRUE(fakeProxy.start());
 
-    startRelay(proxyServer(fakeProxy));
+    startRelay(fakeProxy.server());
     checkEcho("hello:");
 
     fakeProxy.wait();
@@ -309,7 +297,7 @@ TEST_F(ProxyRelayTest, httpRejected)
     FakeProxy fakeProxy({ .type = ProxyTypeHttp, .userName = "user" });
     ASSERT_TRUE(fakeProxy.start());
 
-    ProxyServer proxy = proxyServer(fakeProxy);
+    ProxyServer proxy = fakeProxy.server();
     proxy.userName.clear();
 
     startRelay(proxy);
@@ -321,7 +309,7 @@ TEST_F(ProxyRelayTest, proxyReset)
     FakeProxy fakeProxy({ .resetAfterHandshake = true });
     ASSERT_TRUE(fakeProxy.start());
 
-    startRelay(proxyServer(fakeProxy));
+    startRelay(fakeProxy.server());
     checkReset();
 }
 
@@ -330,7 +318,7 @@ TEST_F(ProxyRelayTest, proxyChanged)
     FakeProxy fakeProxy({});
     ASSERT_TRUE(fakeProxy.start());
 
-    ProxyServer proxy = proxyServer(fakeProxy);
+    ProxyServer proxy = fakeProxy.server();
 
     startRelay(proxy);
     checkPing();
@@ -343,7 +331,7 @@ TEST_F(ProxyRelayTest, proxyChanged)
     FakeProxy nextFakeProxy({});
     ASSERT_TRUE(nextFakeProxy.start());
 
-    m_relay.setProxies({ proxyServer(nextFakeProxy) });
+    m_relay.setProxies({ nextFakeProxy.server() });
     checkReset();
     fakeProxy.wait();
 
@@ -360,7 +348,7 @@ TEST_F(ProxyRelayTest, proxySilent)
 
     m_relay.setHandshakeTimeout(100);
 
-    startRelay(proxyServer(fakeProxy));
+    startRelay(fakeProxy.server());
     checkReset();
 
     checkProxyFailed("Proxy handshake timeout");
@@ -372,7 +360,7 @@ TEST_F(ProxyRelayTest, proxyNextAddress)
     ASSERT_TRUE(fakeProxy.start());
 
     // Nothing listens on 127.0.0.2
-    ProxyServer proxy = proxyServer(fakeProxy);
+    ProxyServer proxy = fakeProxy.server();
     proxy.addresses = { QHostAddress("127.0.0.2"), QHostAddress::LocalHost };
 
     startRelay(proxy);
@@ -403,14 +391,14 @@ TEST_F(ProxyRelayTest, acceptRetry)
     FakeProxy fakeProxy({});
     ASSERT_TRUE(fakeProxy.start());
 
-    startRelay(proxyServer(fakeProxy));
+    startRelay(fakeProxy.server());
     checkEcho();
 
     // The next connection waits for the retried accepts
     FakeProxy nextFakeProxy({});
     ASSERT_TRUE(nextFakeProxy.start());
 
-    m_relay.setProxies({ proxyServer(nextFakeProxy) });
+    m_relay.setProxies({ nextFakeProxy.server() });
 
     connectClient();
     checkEcho();
@@ -421,7 +409,7 @@ TEST_F(ProxyRelayTest, largeTransfer)
     FakeProxy fakeProxy({});
     ASSERT_TRUE(fakeProxy.start());
 
-    startRelay(proxyServer(fakeProxy));
+    startRelay(fakeProxy.server());
 
     QByteArray data(4 * 1024 * 1024, Qt::Uninitialized);
     for (int i = 0; i < data.size(); ++i) {
@@ -441,7 +429,7 @@ TEST_F(ProxyRelayTest, udpEcho)
     FakeProxy fakeProxy({});
     ASSERT_TRUE(fakeProxy.start());
 
-    startUdpRelay(proxyServer(fakeProxy));
+    startUdpRelay(fakeProxy.server());
 
     // The second datagram goes through the same association
     checkUdpEcho("ping");
@@ -466,7 +454,7 @@ TEST_F(ProxyRelayTest, udpAssocEvicted)
 
     m_relay.setUdpAssocsMaxCount(1);
 
-    startUdpRelay(proxyServer(fakeProxy));
+    startUdpRelay(fakeProxy.server());
     checkUdpEcho("ping");
 
     // Another client's association closes the least recently active one
@@ -474,7 +462,7 @@ TEST_F(ProxyRelayTest, udpAssocEvicted)
     ASSERT_TRUE(nextFakeProxy.start());
 
     // Another proxy: the first one's change would close its association too
-    m_relay.setProxies({ proxyServer(fakeProxy), proxyServer(nextFakeProxy, /*id=*/2) });
+    m_relay.setProxies({ fakeProxy.server(), nextFakeProxy.server(/*id=*/2) });
     m_relay.setRedirectProxyId(2);
 
     SOCKET firstClient = std::exchange(m_udpClient, TestSocket::bindUdp());
@@ -494,13 +482,13 @@ TEST_F(ProxyRelayTest, udpProxyChanged)
     FakeProxy fakeProxy({});
     ASSERT_TRUE(fakeProxy.start());
 
-    startUdpRelay(proxyServer(fakeProxy));
+    startUdpRelay(fakeProxy.server());
     checkUdpEcho("ping");
 
     FakeProxy nextFakeProxy({});
     ASSERT_TRUE(nextFakeProxy.start());
 
-    m_relay.setProxies({ proxyServer(nextFakeProxy) });
+    m_relay.setProxies({ nextFakeProxy.server() });
 
     fakeProxy.wait();
     ASSERT_TRUE(fakeProxy.udpAssocClosed());
@@ -518,7 +506,7 @@ TEST_F(ProxyRelayTest, udpFragmentDropped)
     FakeProxy fakeProxy({ .udpFragment = true });
     ASSERT_TRUE(fakeProxy.start());
 
-    startUdpRelay(proxyServer(fakeProxy));
+    startUdpRelay(fakeProxy.server());
 
     // The fragment is sent before the first echo
     checkUdpEcho("ping");
@@ -540,12 +528,12 @@ TEST_F(ProxyRelayTest, udpProxyWithoutUdp)
     ASSERT_TRUE(nextFakeProxy.start());
 
     // Of the SOCKS5 server: its datagram must not reach it
-    ProxyServer httpProxy = proxyServer(fakeProxy);
+    ProxyServer httpProxy = fakeProxy.server();
     httpProxy.type = ProxyTypeHttp;
 
     startUdpRelay(httpProxy);
 
-    m_relay.setProxies({ httpProxy, proxyServer(nextFakeProxy, /*id=*/2) });
+    m_relay.setProxies({ httpProxy, nextFakeProxy.server(/*id=*/2) });
     m_relay.setDatagramProxyIds({ 1, 2 });
 
     // The datagrams are relayed in order: the dropped one's echo would be received first
@@ -553,7 +541,7 @@ TEST_F(ProxyRelayTest, udpProxyWithoutUdp)
     checkUdpEcho("ping");
 
     // The server is free for its SOCKS5 proxy
-    m_relay.setProxies({ proxyServer(fakeProxy), proxyServer(nextFakeProxy, /*id=*/2) });
+    m_relay.setProxies({ fakeProxy.server(), nextFakeProxy.server(/*id=*/2) });
     checkUdpEcho("pong");
 
     m_relay.stop();
@@ -571,9 +559,9 @@ TEST_F(ProxyRelayTest, udpDomainBoundRefused)
     FakeProxy nextFakeProxy({});
     ASSERT_TRUE(nextFakeProxy.start());
 
-    startUdpRelay(proxyServer(fakeProxy));
+    startUdpRelay(fakeProxy.server());
 
-    m_relay.setProxies({ proxyServer(fakeProxy), proxyServer(nextFakeProxy, /*id=*/2) });
+    m_relay.setProxies({ fakeProxy.server(), nextFakeProxy.server(/*id=*/2) });
     m_relay.setDatagramProxyIds({ 1, 1, 2 });
 
     // The association without a UDP relay closes its control connection
@@ -598,9 +586,9 @@ TEST_F(ProxyRelayTest, udpRefused)
     FakeProxy nextFakeProxy({});
     ASSERT_TRUE(nextFakeProxy.start());
 
-    startUdpRelay(proxyServer(fakeProxy));
+    startUdpRelay(fakeProxy.server());
 
-    m_relay.setProxies({ proxyServer(fakeProxy), proxyServer(nextFakeProxy, /*id=*/2) });
+    m_relay.setProxies({ fakeProxy.server(), nextFakeProxy.server(/*id=*/2) });
     m_relay.setDatagramProxyIds({ 1, 1, 2 });
 
     sendUdp("refused");
@@ -626,7 +614,7 @@ TEST_F(ProxyRelayTest, udpRefused)
     FakeProxy udpFakeProxy({});
     ASSERT_TRUE(udpFakeProxy.start());
 
-    m_relay.setProxies({ proxyServer(udpFakeProxy), proxyServer(nextFakeProxy, /*id=*/2) });
+    m_relay.setProxies({ udpFakeProxy.server(), nextFakeProxy.server(/*id=*/2) });
     ASSERT_FALSE(takeProxyState().udpRefused);
 
     checkUdpEcho("pong");

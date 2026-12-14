@@ -10,6 +10,7 @@ TEMPLATE = lib
 
 SOURCES += \
     proxy/httpconnecthandshake.cpp \
+    proxy/proxycheck.cpp \
     proxy/proxyhandshake.cpp \
     proxy/proxyrelay.cpp \
     proxy/proxyrelayconn.cpp \
@@ -27,6 +28,7 @@ SOURCES += \
 HEADERS += \
     proxy/httpconnecthandshake.h \
     proxy/proxy_types.h \
+    proxy/proxycheck.h \
     proxy/proxyhandshake.h \
     proxy/proxyredirect.h \
     proxy/proxyrelay.h \

@@ -8,6 +8,7 @@ class Socks5Handshake : public ProxyHandshake
 {
 public:
     enum Command : qint8 {
+        CommandNone = 0x00, // the greeting and authentication only
         CommandConnect = 0x01,
         CommandUdpAssociate = 0x03,
     };
@@ -29,6 +30,9 @@ public:
     }
 
     void start() override;
+
+    // Of the client's any address
+    static std::unique_ptr<ProxyHandshake> createUdpAssociate(const ProxyServer &proxy);
 
     // ATYP, DST.ADDR (a domain prefixed by its length) and DST.PORT
     static constexpr int addressMaxSize = 1 + 1 + socks5FieldMaxSize + 2;
@@ -66,6 +70,7 @@ private:
     int processRequestReply();
 
     void writeAuthRequest();
+    void startRequest();
     void writeRequest();
 
 private:

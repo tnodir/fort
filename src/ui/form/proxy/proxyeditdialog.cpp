@@ -3,6 +3,7 @@
 #include <QCheckBox>
 #include <QComboBox>
 #include <QFormLayout>
+#include <QHideEvent>
 #include <QLabel>
 #include <QLineEdit>
 #include <QPushButton>
@@ -16,6 +17,8 @@
 #include <form/dialog/dialogsizekeeper.h>
 #include <fortglobal.h>
 #include <manager/windowmanager.h>
+#include <model/proxylistmodel.h>
+#include <proxy/proxycheck.h>
 #include <user/iniuser.h>
 #include <util/iconutil.h>
 
@@ -28,6 +31,7 @@ ProxyEditDialog::ProxyEditDialog(ProxiesController *ctrl, QWidget *parent) :
 {
     setupUi();
     setupController();
+    setupProxyCheck();
 }
 
 void ProxyEditDialog::initialize(const Proxy &proxy)
@@ -51,7 +55,20 @@ void ProxyEditDialog::initialize(const Proxy &proxy)
     m_cbProxyLocals->setChecked(m_proxy.proxyLocals);
     m_cbProxyUdp->setChecked(m_proxy.proxyUdp);
 
+    m_proxyCheck->stop();
+    setCheckText({});
+
     initializeFocus();
+}
+
+void ProxyEditDialog::hideEvent(QHideEvent *event)
+{
+    QDialog::hideEvent(event);
+
+    // Stop the check, but not on minimizing
+    if (!event->spontaneous()) {
+        m_proxyCheck->stop();
+    }
 }
 
 void ProxyEditDialog::initializeFocus()
@@ -80,6 +97,8 @@ void ProxyEditDialog::retranslateUi()
             tr("Proxy the UDP connections too (SOCKS5 only), else they're blocked.\n"
                "QUIC (UDP port 443) isn't proxied: it's blocked, the browsers fall back to TCP"));
 
+    m_btCheck->setText(tr("Check"));
+
     m_btOk->setText(tr("OK"));
     m_btCancel->setText(tr("Cancel"));
 
@@ -89,6 +108,13 @@ void ProxyEditDialog::retranslateUi()
 void ProxyEditDialog::setupController()
 {
     connect(ctrl(), &ProxiesController::retranslateUi, this, &ProxyEditDialog::retranslateUi);
+}
+
+void ProxyEditDialog::setupProxyCheck()
+{
+    m_proxyCheck = new ProxyCheck(this);
+
+    connect(m_proxyCheck, &ProxyCheck::finished, this, &ProxyEditDialog::onProxyCheckFinished);
 }
 
 void ProxyEditDialog::setupUi()
@@ -238,6 +264,13 @@ QLayout *ProxyEditDialog::setupOptionsLayout()
 
 QLayout *ProxyEditDialog::setupButtons()
 {
+    // Check
+    m_btCheck = ControlUtil::createButton(":/icons/play.png", [&] { checkProxy(); });
+    m_btCheck->setObjectName("btCheck");
+
+    m_labelCheck = ControlUtil::createLabel();
+    m_labelCheck->setWordWrap(true);
+
     // OK
     m_btOk = ControlUtil::createButton(QString(), [&] {
         if (save()) {
@@ -253,7 +286,9 @@ QLayout *ProxyEditDialog::setupButtons()
     connect(m_btCancel, &QAbstractButton::clicked, this, &QWidget::close);
 
     auto layout = new QHBoxLayout();
-    layout->addWidget(m_btOk, 1, Qt::AlignRight);
+    layout->addWidget(m_btCheck);
+    layout->addWidget(m_labelCheck, 1);
+    layout->addWidget(m_btOk);
     layout->addWidget(m_btCancel);
 
     return layout;
@@ -266,9 +301,8 @@ void ProxyEditDialog::updateProxyUdpEnabled()
     m_cbProxyUdp->setEnabled(isSocks5);
 }
 
-bool ProxyEditDialog::checkFields(const Proxy &proxy)
+bool ProxyEditDialog::checkField(Proxy::Field field)
 {
-    const Proxy::Field field = proxy.validate();
     if (field == Proxy::FieldNone)
         return true;
 
@@ -286,12 +320,47 @@ bool ProxyEditDialog::checkFields(const Proxy &proxy)
     return false;
 }
 
+void ProxyEditDialog::checkProxy()
+{
+    Proxy proxy;
+    fillProxy(proxy);
+
+    // Without the name
+    if (!checkField(proxy.validateServer()))
+        return;
+
+    setCheckText(tr("Checking..."));
+
+    m_proxyCheck->start(proxy.toServer(), proxy.proxyUdp);
+}
+
+void ProxyEditDialog::onProxyCheckFinished(bool ok)
+{
+    if (ok) {
+        setCheckText(tr("Proxy is working"));
+        return;
+    }
+
+    if (m_proxyCheck->isUdpRefused()) {
+        setCheckText(ProxyListModel::udpRefusedText(), ProxyListModel::udpRefusedHint());
+        return;
+    }
+
+    setCheckText(ProxyListModel::errorText(m_proxyCheck->errorMessage()));
+}
+
+void ProxyEditDialog::setCheckText(const QString &text, const QString &toolTip)
+{
+    m_labelCheck->setText(text);
+    m_labelCheck->setToolTip(toolTip);
+}
+
 bool ProxyEditDialog::save()
 {
     Proxy proxy;
     fillProxy(proxy);
 
-    if (!checkFields(proxy))
+    if (!checkField(proxy.validate()))
         return false;
 
     // Add new proxy

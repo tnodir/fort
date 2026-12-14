@@ -6,6 +6,8 @@
 
 #include <proxy/proxy_types.h>
 
+struct ProxyServer;
+
 class Proxy
 {
 public:
@@ -25,6 +27,11 @@ public:
 
     // Returns the first invalid field
     Field validate() const;
+    // Of the server's fields only
+    Field validateServer() const;
+
+    // The host's address when it's an IP address
+    ProxyServer toServer() const;
 
     static QStringList typeNames();
 

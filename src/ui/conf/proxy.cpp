@@ -2,6 +2,8 @@
 
 #include <QStringList>
 
+#include <proxy/proxyserver.h>
+
 bool Proxy::isOptionsEqual(const Proxy &o) const
 {
     return proxyLocals == o.proxyLocals && proxyUdp == o.proxyUdp && type == o.type
@@ -27,6 +29,11 @@ Proxy::Field Proxy::validate() const
     if (name.isEmpty())
         return FieldName;
 
+    return validateServer();
+}
+
+Proxy::Field Proxy::validateServer() const
+{
     if (host.isEmpty())
         return FieldHost;
 
@@ -44,6 +51,25 @@ Proxy::Field Proxy::validate() const
         return FieldPassword;
 
     return FieldNone;
+}
+
+ProxyServer Proxy::toServer() const
+{
+    ProxyServer server;
+
+    server.type = type;
+    server.id = proxyId;
+    server.port = port;
+    server.host = host;
+    server.userName = userName.toUtf8();
+    server.password = password.toUtf8();
+
+    QHostAddress address;
+    if (address.setAddress(host)) {
+        server.addresses = { address };
+    }
+
+    return server;
 }
 
 QStringList Proxy::typeNames()

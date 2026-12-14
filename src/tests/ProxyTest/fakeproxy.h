@@ -57,6 +57,9 @@ public:
 
     quint16 port() const { return m_port; }
 
+    // Of the loopback address and the options' credentials
+    ProxyServer server(quint8 id = 1) const;
+
     // The SOCKS5 connect's address and port, the HTTP request's headers
     const QByteArray &request() const { return m_request; }
 

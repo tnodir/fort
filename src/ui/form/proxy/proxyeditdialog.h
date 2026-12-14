@@ -15,6 +15,7 @@ QT_FORWARD_DECLARE_CLASS(QSpinBox)
 class LineEdit;
 class PlainTextEdit;
 class ProxiesController;
+class ProxyCheck;
 
 class ProxyEditDialog : public QDialog
 {
@@ -32,10 +33,14 @@ public:
 protected slots:
     void retranslateUi();
 
+protected:
+    void hideEvent(QHideEvent *event) override;
+
 private:
     void initializeFocus();
 
     void setupController();
+    void setupProxyCheck();
 
     void setupUi();
     QLayout *setupMainLayout();
@@ -46,7 +51,13 @@ private:
 
     void updateProxyUdpEnabled();
 
-    bool checkFields(const Proxy &proxy);
+    // Focuses the invalid field
+    bool checkField(Proxy::Field field);
+
+    // By the fields, not saved yet
+    void checkProxy();
+    void onProxyCheckFinished(bool ok);
+    void setCheckText(const QString &text, const QString &toolTip = {});
 
     bool save();
     bool saveProxy(Proxy &proxy);
@@ -72,8 +83,12 @@ private:
     QLineEdit *m_editPassword = nullptr;
     QCheckBox *m_cbProxyLocals = nullptr;
     QCheckBox *m_cbProxyUdp = nullptr;
+    QPushButton *m_btCheck = nullptr;
+    QLabel *m_labelCheck = nullptr;
     QPushButton *m_btOk = nullptr;
     QPushButton *m_btCancel = nullptr;
+
+    ProxyCheck *m_proxyCheck = nullptr;
 
     Proxy m_proxy;
 };

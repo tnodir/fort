@@ -25,25 +25,6 @@ inline constexpr int relayRestartMaxSecs = 30;
 
 inline constexpr int proxyStatesUpdateMsecs = 1000;
 
-ProxyServer toProxyServer(const Proxy &proxy)
-{
-    ProxyServer server;
-
-    server.type = proxy.type;
-    server.id = proxy.proxyId;
-    server.port = proxy.port;
-    server.host = proxy.host;
-    server.userName = proxy.userName.toUtf8();
-    server.password = proxy.password.toUtf8();
-
-    QHostAddress address;
-    if (address.setAddress(proxy.host)) {
-        server.addresses = { address };
-    }
-
-    return server;
-}
-
 void appendError(QString &errorMessage, const QString &error)
 {
     if (!errorMessage.isEmpty()) {
@@ -430,7 +411,7 @@ void ProxyManager::loadProxies()
 void ProxyManager::addProxy(const Proxy &proxy, const QList<ProxyServer> &oldProxies,
         const QHash<quint8, ProxyHostLookup> &oldHosts)
 {
-    ProxyServer server = toProxyServer(proxy);
+    ProxyServer server = proxy.toServer();
 
     if (server.addresses.isEmpty()) {
         const ProxyHostLookup oldHost = oldHosts.value(proxy.proxyId);

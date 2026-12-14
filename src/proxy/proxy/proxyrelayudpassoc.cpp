@@ -124,10 +124,7 @@ void ProxyRelayUdpAssoc::timedOut()
 
 std::unique_ptr<ProxyHandshake> ProxyRelayUdpAssoc::createHandshake() const
 {
-    ProxyTarget target;
-    target.address = QHostAddress::AnyIPv4;
-
-    return std::make_unique<Socks5Handshake>(proxy(), target, Socks5Handshake::CommandUdpAssociate);
+    return Socks5Handshake::createUdpAssociate(proxy());
 }
 
 void ProxyRelayUdpAssoc::handshakeFailed()
