@@ -264,6 +264,10 @@
         <translation>Limite de viteză</translation>
     </message>
     <message>
+        <source>Proxy</source>
+        <translation>Proxy</translation>
+    </message>
+    <message>
         <source>File Path</source>
         <translation>Calea fișierului</translation>
     </message>
@@ -556,6 +560,10 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
         <translation>Program</translation>
     </message>
     <message>
+        <source>Only TCP and UDP are proxied: the other protocols (e.g. ICMP) are blocked, except to the LAN addresses with the &quot;Proxy local addresses&quot; option off</source>
+        <translation>Doar TCP și UDP trec prin proxy: celelalte protocoale (de ex. ICMP) sunt blocate, cu excepția adreselor LAN cu opțiunea „Proxy pentru adresele locale” dezactivată</translation>
+    </message>
+    <message>
         <source>Protocol</source>
         <translation>Protocol</translation>
     </message>
@@ -578,6 +586,10 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
     <message>
         <source>Block Internet</source>
         <translation>Blochează internetul</translation>
+    </message>
+    <message>
+        <source>UDP isn&apos;t proxied by an HTTP proxy or with the &quot;Proxy UDP&quot; option off; otherwise e.g. the program&apos;s proxy was changed, removed or disabled, too many new UDP connections, redirected by another program, the proxy relay isn&apos;t listening or the driver&apos;s redirect failed (see the System event log)</source>
+        <translation>UDP nu trece printr-un proxy HTTP și nici cu opțiunea „Proxy pentru UDP” dezactivată; altfel, de ex. proxy-ul programului schimbat, eliminat sau dezactivat, prea multe conexiuni UDP noi, redirecționată de alt program, releul proxy nu ascultă sau redirecționarea de către driver a eșuat (vezi jurnalul de evenimente al sistemului)</translation>
     </message>
     <message>
         <source>Country</source>
@@ -648,6 +660,18 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
         <translation>Blocată la expirarea timpului de așteptare pentru „Întreabă la conectare”</translation>
     </message>
     <message>
+        <source>Proxy</source>
+        <translation>Proxy</translation>
+    </message>
+    <message>
+        <source>Not proxied</source>
+        <translation>Fără proxy</translation>
+    </message>
+    <message>
+        <source>Proxy relay of unknown program</source>
+        <translation>Releu proxy al unui program necunoscut</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>Necunoscut</translation>
     </message>
@@ -674,6 +698,18 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
     <message>
         <source>Injected Packets</source>
         <translation>Pachete injectate</translation>
+    </message>
+    <message>
+        <source>Proxied</source>
+        <translation>Prin proxy</translation>
+    </message>
+    <message>
+        <source>E.g. the program&apos;s proxy was changed, removed or disabled, redirected by another program, the proxy relay isn&apos;t listening or the driver&apos;s redirect failed (see the System event log)</source>
+        <translation>De ex. proxy-ul programului schimbat, eliminat sau dezactivat, redirecționată de alt program, releul proxy nu ascultă sau redirecționarea de către driver a eșuat (vezi jurnalul de evenimente al sistemului)</translation>
+    </message>
+    <message>
+        <source>QUIC isn&apos;t proxied: the browsers fall back to TCP</source>
+        <translation>QUIC nu trece prin proxy: browserele revin la TCP</translation>
     </message>
     <message>
         <source>Dropped</source>
@@ -1599,6 +1635,10 @@ Fără Serviciu, este filtrată ca ale celorlalte programe.</translation>
     <message>
         <source>Remove the Windows Service and the Driver before quitting?</source>
         <translation>Eliminați serviciul Windows și driverul înainte de închidere?</translation>
+    </message>
+    <message>
+        <source>Proxy relay error: %1</source>
+        <translation>Eroare a releului proxy: %1</translation>
     </message>
     <message>
         <source>Quota Alert</source>
@@ -2938,6 +2978,14 @@ Sau mutați aici o fereastră cu elementul &quot;Andochează în Fortul meu&quot
         <translation>Blochează traficul programelor dintr-un grup dezactivat</translation>
     </message>
     <message>
+        <source>Proxy Enabled</source>
+        <translation>Proxy activat</translation>
+    </message>
+    <message>
+        <source>Redirect the programs&apos; connections to their proxies through the local relay</source>
+        <translation>Redirecționează conexiunile programelor către proxy-urile lor prin releul local</translation>
+    </message>
+    <message>
         <source>Filter Off duration:</source>
         <translation>Durata filtrului oprit:</translation>
     </message>
@@ -3511,6 +3559,14 @@ astfel încât traficul să fie blocat înainte de pornirea firewall-ului și c�
         <translation>Blochează traficul de internet</translation>
     </message>
     <message>
+        <source>Proxy: the connections that can&apos;t be proxied (QUIC, UDP by an HTTP proxy) are blocked</source>
+        <translation>Proxy: conexiunile care nu pot trece prin proxy (QUIC, UDP printr-un proxy HTTP) sunt blocate</translation>
+    </message>
+    <message>
+        <source>Proxies</source>
+        <translation>Proxy-uri</translation>
+    </message>
+    <message>
         <source>Download:</source>
         <translation>Descărcare:</translation>
     </message>
@@ -3521,6 +3577,10 @@ astfel încât traficul să fie blocat înainte de pornirea firewall-ului și c�
     <message>
         <source>No Limit</source>
         <translation>Fără limită</translation>
+    </message>
+    <message>
+        <source>No Proxy</source>
+        <translation>Fără proxy</translation>
     </message>
     <message>
         <source>Add Filter</source>
@@ -3770,6 +3830,144 @@ Verificați dacă există alt program cu aceeași cale.</translation>
     <message>
         <source>Custom</source>
         <translation>Personalizat</translation>
+    </message>
+</context>
+<context>
+    <name>ProxiesController</name>
+    <message>
+        <source>Proxy Configuration Error</source>
+        <translation>Eroare de configurare a proxy-ului</translation>
+    </message>
+    <message>
+        <source>Cannot edit Proxy</source>
+        <translation>Proxy-ul nu poate fi editat</translation>
+    </message>
+    <message>
+        <source>Cannot delete Proxy</source>
+        <translation>Proxy-ul nu poate fi șters</translation>
+    </message>
+    <message>
+        <source>Cannot update Proxy&apos;s name</source>
+        <translation>Numele proxy-ului nu poate fi actualizat</translation>
+    </message>
+</context>
+<context>
+    <name>ProxiesWindow</name>
+    <message>
+        <source>Proxies</source>
+        <translation>Proxy-uri</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected proxy?</source>
+        <translation>Sigur doriți să eliminați proxy-ul selectat?</translation>
+    </message>
+    <message>
+        <source>Relay is running</source>
+        <translation>Releul rulează</translation>
+    </message>
+    <message>
+        <source>Relay is stopped</source>
+        <translation>Releul este oprit</translation>
+    </message>
+    <message>
+        <source>Relay is running with errors. Not listening: %1</source>
+        <translation>Releul rulează cu erori. Nu ascultă: %1</translation>
+    </message>
+    <message>
+        <source>Relay error</source>
+        <translation>Eroare a releului</translation>
+    </message>
+</context>
+<context>
+    <name>ProxyEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>Nume:</translation>
+    </message>
+    <message>
+        <source>Notes:</source>
+        <translation>Note:</translation>
+    </message>
+    <message>
+        <source>Type:</source>
+        <translation>Tip:</translation>
+    </message>
+    <message>
+        <source>Host:</source>
+        <translation>Gazdă:</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>Port:</translation>
+    </message>
+    <message>
+        <source>User Name:</source>
+        <translation>Nume utilizator:</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>Parolă:</translation>
+    </message>
+    <message>
+        <source>Proxy local addresses</source>
+        <translation>Proxy pentru adresele locale</translation>
+    </message>
+    <message>
+        <source>Proxy the connections to the LAN addresses too</source>
+        <translation>Trece prin proxy și conexiunile către adresele LAN</translation>
+    </message>
+    <message>
+        <source>Proxy UDP</source>
+        <translation>Proxy pentru UDP</translation>
+    </message>
+    <message>
+        <source>Proxy the UDP connections too (SOCKS5 only), else they&apos;re blocked.
+QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall back to TCP</source>
+        <translation>Trece prin proxy și conexiunile UDP (doar SOCKS5), altfel sunt blocate.
+QUIC (portul UDP 443) nu trece prin proxy: este blocat, browserele revin la TCP</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Anulează</translation>
+    </message>
+    <message>
+        <source>Edit Proxy</source>
+        <translation>Editează proxy-ul</translation>
+    </message>
+</context>
+<context>
+    <name>ProxyListModel</name>
+    <message>
+        <source>Host is not resolved</source>
+        <translation>Gazda nu este rezolvată</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Dezactivat</translation>
+    </message>
+    <message>
+        <source>Default (%1)</source>
+        <translation>Implicit (%1)</translation>
+    </message>
+    <message>
+        <source>Proxy</source>
+        <translation>Proxy</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Tip</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Adresă</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>Ora modificării</translation>
     </message>
 </context>
 <context>
@@ -4893,6 +5091,10 @@ Pierdere de pachete: %2</translation>
         <translation>Limite de viteză</translation>
     </message>
     <message>
+        <source>Proxies</source>
+        <translation>Proxy-uri</translation>
+    </message>
+    <message>
         <source>Time Periods</source>
         <translation>Perioade de timp</translation>
     </message>
@@ -4927,6 +5129,14 @@ Pierdere de pachete: %2</translation>
     <message>
         <source>Graphs</source>
         <translation>Grafice</translation>
+    </message>
+    <message>
+        <source>Proxy</source>
+        <translation>Proxy</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Dezactivat</translation>
     </message>
     <message>
         <source>New program(s) request network access</source>
