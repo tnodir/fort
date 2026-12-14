@@ -121,6 +121,23 @@ Socks5Handshake::Socks5Handshake(
 {
 }
 
+bool Socks5Handshake::isTargetFailed() const
+{
+    // The UDP association's target is any address
+    if (m_command != CommandConnect)
+        return false;
+
+    switch (m_replyCode) {
+    case ReplyNetworkUnreachable:
+    case ReplyHostUnreachable:
+    case ReplyConnectionRefused:
+    case ReplyTtlExpired:
+        return true;
+    }
+
+    return false;
+}
+
 void Socks5Handshake::start()
 {
     if (!checkFields())

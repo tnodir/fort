@@ -35,6 +35,16 @@ protected:
     {
         return handshake.processInput(data.constData(), data.size());
     }
+
+    // Started, given the greeting without authentication and the request's reply
+    static std::unique_ptr<ProxyHandshake> socks5Replied(
+            std::unique_ptr<ProxyHandshake> handshake, const char *reply)
+    {
+        handshake->start();
+        feed(*handshake, hex("0500"));
+        feed(*handshake, hex(reply));
+        return handshake;
+    }
 };
 
 TEST_F(ProxyHandshakeTest, socks5NoAuth)
@@ -183,14 +193,35 @@ TEST_F(ProxyHandshakeTest, socks5NoAcceptableMethod)
 
 TEST_F(ProxyHandshakeTest, socks5ConnectRefused)
 {
-    auto handshake = ProxyHandshake::create(proxyServer(ProxyTypeSocks5), proxyTarget());
-
-    handshake->start();
-    feed(*handshake, hex("0500"));
-    feed(*handshake, hex("05050001000000000000"));
+    const auto handshake = socks5Replied(
+            ProxyHandshake::create(proxyServer(ProxyTypeSocks5), proxyTarget()),
+            "05050001000000000000");
 
     ASSERT_TRUE(handshake->isFailed());
+    ASSERT_TRUE(handshake->isTargetFailed());
     ASSERT_EQ(handshake->errorString(), "Connection refused");
+}
+
+TEST_F(ProxyHandshakeTest, socks5ConnectTargetFailed)
+{
+    for (const char *reply :
+            { "05030001000000000000", "05040001000000000000", "05060001000000000000" }) {
+        const auto handshake = socks5Replied(
+                ProxyHandshake::create(proxyServer(ProxyTypeSocks5), proxyTarget()), reply);
+
+        ASSERT_TRUE(handshake->isFailed());
+        ASSERT_TRUE(handshake->isTargetFailed()) << reply;
+    }
+}
+
+TEST_F(ProxyHandshakeTest, socks5ConnectFailure)
+{
+    const auto handshake = socks5Replied(
+            ProxyHandshake::create(proxyServer(ProxyTypeSocks5), proxyTarget()),
+            "05010001000000000000");
+
+    ASSERT_TRUE(handshake->isFailed());
+    ASSERT_FALSE(handshake->isTargetFailed());
 }
 
 TEST_F(ProxyHandshakeTest, socks5ConnectBadReserved)
@@ -223,16 +254,24 @@ TEST_F(ProxyHandshakeTest, socks5UdpAssociate)
 
 TEST_F(ProxyHandshakeTest, socks5UdpAssociateRefused)
 {
-    Socks5Handshake handshake(proxyServer(ProxyTypeSocks5), proxyTarget("0.0.0.0", 0),
-            Socks5Handshake::CommandUdpAssociate);
+    const auto handshake = socks5Replied(
+            Socks5Handshake::createUdpAssociate(proxyServer(ProxyTypeSocks5)),
+            "05070001000000000000");
 
-    handshake.start();
-    feed(handshake, hex("0500"));
-    feed(handshake, hex("05070001000000000000"));
+    ASSERT_TRUE(handshake->isFailed());
+    ASSERT_TRUE(handshake->isUdpRefused());
+    ASSERT_EQ(handshake->errorString(), "Command not supported");
+}
 
-    ASSERT_TRUE(handshake.isFailed());
-    ASSERT_TRUE(handshake.isUdpRefused());
-    ASSERT_EQ(handshake.errorString(), "Command not supported");
+TEST_F(ProxyHandshakeTest, socks5UdpAssociateConnectionRefused)
+{
+    const auto handshake = socks5Replied(
+            Socks5Handshake::createUdpAssociate(proxyServer(ProxyTypeSocks5)),
+            "05050001000000000000");
+
+    ASSERT_TRUE(handshake->isFailed());
+    ASSERT_FALSE(handshake->isTargetFailed());
+    ASSERT_FALSE(handshake->isUdpRefused());
 }
 
 TEST_F(ProxyHandshakeTest, socks5BoundIPv6)
@@ -354,6 +393,20 @@ TEST_F(ProxyHandshakeTest, httpConnectRejected)
     feed(*handshake, "HTTP/1.1 407 Proxy Authentication Required\r\n\r\n");
 
     ASSERT_TRUE(handshake->isFailed());
+    ASSERT_FALSE(handshake->isTargetFailed());
+}
+
+TEST_F(ProxyHandshakeTest, httpConnectTargetFailed)
+{
+    for (const char *status : { "502 Bad Gateway", "503 Service Unavailable", "504 Timeout" }) {
+        auto handshake = ProxyHandshake::create(proxyServer(ProxyTypeHttp), proxyTarget());
+
+        handshake->start();
+        feed(*handshake, QByteArray("HTTP/1.1 ") + status + "\r\n\r\n");
+
+        ASSERT_TRUE(handshake->isFailed());
+        ASSERT_TRUE(handshake->isTargetFailed()) << status;
+    }
 }
 
 TEST_F(ProxyHandshakeTest, httpConnectBadStatusCode)

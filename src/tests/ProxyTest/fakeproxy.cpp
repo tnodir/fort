@@ -279,6 +279,12 @@ bool FakeProxy::socks5Connect(SOCKET socket)
 
     m_request = TestSocket::recvExact(socket, addressSize + 2);
 
+    if (m_options.socks5Reply != 0x00) {
+        TestSocket::sendAll(
+                socket, bytes({ 0x05, char(m_options.socks5Reply), 0x00, 0x01, 0, 0, 0, 0, 0, 0 }));
+        return false;
+    }
+
     if (header.at(1) == socks5CommandUdpAssociate) {
         return socks5UdpAssociate(socket);
     }
@@ -289,11 +295,6 @@ bool FakeProxy::socks5Connect(SOCKET socket)
 
 bool FakeProxy::socks5UdpAssociate(SOCKET socket)
 {
-    if (m_options.udpRefused) {
-        TestSocket::sendAll(socket, bytes({ 0x05, 0x07, 0x00, 0x01, 0, 0, 0, 0, 0, 0 }));
-        return false;
-    }
-
     if (m_options.udpDomainBound) {
         return TestSocket::sendAll(
                 socket, bytes({ 0x05, 0x00, 0x00, 0x03, 9 }) + "localhost" + bytes({ 0, 53 }));
@@ -329,8 +330,14 @@ bool FakeProxy::httpHandshake(SOCKET socket)
         return false;
     }
 
-    return TestSocket::sendAll(
-            socket, "HTTP/1.1 200 Connection established\r\n\r\n" + m_options.greeting);
+    const QByteArray reply = "HTTP/1.1 " + m_options.httpStatus + "\r\n\r\n";
+
+    if (!m_options.httpStatus.startsWith('2')) {
+        TestSocket::sendAll(socket, reply);
+        return false;
+    }
+
+    return TestSocket::sendAll(socket, reply + m_options.greeting);
 }
 
 void FakeProxy::echo(SOCKET socket)

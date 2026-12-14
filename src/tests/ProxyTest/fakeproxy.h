@@ -42,7 +42,10 @@ public:
         bool silent = false; // no handshake's reply
         bool udpFragment = false; // a fragment is sent before the first datagram's echo
         bool udpDomainBound = false; // the UDP association's reply has a domain name
-        bool udpRefused = false; // the UDP association's reply is "Command not supported"
+
+        quint8 socks5Reply = 0x00; // of the request: 07 "Command not supported" refuses UDP
+
+        QByteArray httpStatus = "200 Connection established"; // of the CONNECT's reply
 
         QByteArray userName;
         QByteArray password;

@@ -326,6 +326,15 @@ bool ProxyRelayProxyConn::isHandshakeFailed()
 
 void ProxyRelayProxyConn::handshakeFailed()
 {
+    if (m_handshake->isTargetFailed()) {
+        const QString errorMessage = "Target error: " + m_handshake->errorString();
+
+        qCDebug(LC).noquote() << "Proxy" << m_proxy.id << errorMessage;
+
+        loop()->relay()->proxyTargetFailed(m_proxy.id, errorMessage);
+        return;
+    }
+
     connFailed(m_handshake->errorString());
 }
 

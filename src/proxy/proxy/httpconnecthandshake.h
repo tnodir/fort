@@ -9,6 +9,8 @@ class HttpConnectHandshake : public ProxyHandshake
 public:
     using ProxyHandshake::ProxyHandshake;
 
+    bool isTargetFailed() const override;
+
     void start() override;
 
 protected:
@@ -16,6 +18,9 @@ protected:
 
 private:
     QByteArray targetAuthority() const;
+
+private:
+    quint16 m_statusCode = 0;
 };
 
 #endif // HTTPCONNECTHANDSHAKE_H

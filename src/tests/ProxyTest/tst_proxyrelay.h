@@ -249,6 +249,35 @@ TEST_F(ProxyRelayTest, socks5WrongPassword)
     ASSERT_TRUE(m_relay.takeProxyStates().isEmpty());
 }
 
+TEST_F(ProxyRelayTest, socks5TargetFailed)
+{
+    FakeProxy fakeProxy({ .socks5Reply = 0x05 });
+    ASSERT_TRUE(fakeProxy.start());
+
+    // The proxy's reply clears its failure
+    m_relay.proxyConnFailed(1, "Proxy handshake timeout");
+
+    startRelay(fakeProxy.server());
+    checkReset();
+
+    const ProxyRelayProxyState state = takeProxyState();
+    ASSERT_FALSE(state.failed);
+    ASSERT_GT(state.errorTime, 0);
+    ASSERT_EQ(state.errorMessage, "Target error: Connection refused");
+    ASSERT_EQ(state.tunnelsCount, 0);
+}
+
+TEST_F(ProxyRelayTest, socks5Failure)
+{
+    FakeProxy fakeProxy({ .socks5Reply = 0x01 });
+    ASSERT_TRUE(fakeProxy.start());
+
+    startRelay(fakeProxy.server());
+    checkReset();
+
+    checkProxyFailed("General SOCKS server failure");
+}
+
 TEST_F(ProxyRelayTest, proxyStates)
 {
     FakeProxy fakeProxy({});
@@ -302,6 +331,19 @@ TEST_F(ProxyRelayTest, httpRejected)
 
     startRelay(proxy);
     checkReset();
+}
+
+TEST_F(ProxyRelayTest, httpTargetFailed)
+{
+    FakeProxy fakeProxy({ .type = ProxyTypeHttp, .httpStatus = "502 Bad Gateway" });
+    ASSERT_TRUE(fakeProxy.start());
+
+    startRelay(fakeProxy.server());
+    checkReset();
+
+    const ProxyRelayProxyState state = takeProxyState();
+    ASSERT_FALSE(state.failed);
+    ASSERT_EQ(state.errorMessage, "Target error: HTTP proxy reply: HTTP/1.1 502 Bad Gateway");
 }
 
 TEST_F(ProxyRelayTest, proxyReset)
@@ -580,7 +622,7 @@ TEST_F(ProxyRelayTest, udpDomainBoundRefused)
 
 TEST_F(ProxyRelayTest, udpRefused)
 {
-    FakeProxy fakeProxy({ .udpRefused = true });
+    FakeProxy fakeProxy({ .socks5Reply = 0x07 });
     ASSERT_TRUE(fakeProxy.start());
 
     FakeProxy nextFakeProxy({});
@@ -623,6 +665,21 @@ TEST_F(ProxyRelayTest, udpRefused)
     nextFakeProxy.wait();
     udpFakeProxy.wait();
     ASSERT_EQ(udpFakeProxy.udpDatagramsCount(), 1);
+}
+
+TEST_F(ProxyRelayTest, udpTargetFailureCode)
+{
+    FakeProxy fakeProxy({ .socks5Reply = 0x05 });
+    ASSERT_TRUE(fakeProxy.start());
+
+    startUdpRelay(fakeProxy.server());
+
+    sendUdp("refused");
+    fakeProxy.wait();
+
+    // The UDP association's target is any address
+    checkProxyFailed("Connection refused");
+    ASSERT_FALSE(m_relay.isProxyUdpRefused(1));
 }
 
 TEST_F(ProxyRelayTest, clearProxyErrors)

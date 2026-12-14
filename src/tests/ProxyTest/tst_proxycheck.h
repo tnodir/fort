@@ -68,7 +68,7 @@ TEST_F(ProxyCheckTest, socks5Udp)
 
 TEST_F(ProxyCheckTest, socks5UdpRefused)
 {
-    FakeProxy fakeProxy({ .udpRefused = true });
+    FakeProxy fakeProxy({ .socks5Reply = 0x07 });
     ASSERT_TRUE(fakeProxy.start());
 
     ASSERT_FALSE(check(fakeProxy.server(), /*checkUdp=*/true));

@@ -77,6 +77,8 @@ public:
     void proxyTunnelStarted(quint8 proxyId, bool isUdp);
     void proxyTunnelClosed(quint8 proxyId, bool isUdp);
     void proxyConnFailed(quint8 proxyId, const QString &errorMessage);
+    // The proxy replied by its protocol: not failed, the error is kept as the last one
+    void proxyTargetFailed(quint8 proxyId, const QString &errorMessage);
     void proxyUdpRefused(quint8 proxyId);
 
     virtual qintptr createAcceptSocket(int family) const;
@@ -94,6 +96,8 @@ private:
     // The errors and UDP refusals are of the old servers
     void clearChangedProxiesErrors(
             const QList<ProxyServer> &oldProxies, const QList<ProxyServer> &proxies);
+
+    void setProxyError(quint8 proxyId, bool failed, const QString &errorMessage);
 
     void updateProxyState(
             quint8 proxyId, const std::function<void(ProxyRelayProxyState &state)> &update);

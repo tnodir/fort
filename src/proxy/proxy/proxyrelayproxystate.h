@@ -22,7 +22,8 @@ struct ProxyRelayProxyState
         errorMessage.clear();
     }
 
-    bool failed = false; // the last connection to the proxy failed, till a tunnel's start
+    bool failed = false; // the last connection to the proxy failed, till a tunnel's start or
+                         // the proxy's reply of the target's failure
     bool udpRefused = false; // the proxy refused UDP ASSOCIATE, till its server's change
 
     quint8 proxyId = 0;

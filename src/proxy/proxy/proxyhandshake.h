@@ -30,6 +30,9 @@ public:
     // The SOCKS5 proxy refused the UDP association: "Command not supported"
     virtual bool isUdpRefused() const { return false; }
 
+    // The proxy failed to connect to the target: not the proxy's error
+    virtual bool isTargetFailed() const { return false; }
+
     // Writes the first request to the output
     virtual void start() = 0;
 

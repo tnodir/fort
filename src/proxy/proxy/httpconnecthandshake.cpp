@@ -12,8 +12,8 @@ bool isStatusCode(const QByteArray &code)
             && std::all_of(code.begin(), code.end(), [](char c) { return c >= '0' && c <= '9'; });
 }
 
-// The status code's class digit of "HTTP/1.1 200 Connection established", 0 if invalid
-char statusClass(const QByteArray &line)
+// The status code of "HTTP/1.1 200 Connection established", 0 if invalid
+quint16 statusCode(const QByteArray &line)
 {
     const QList<QByteArray> parts = line.split(' ');
     if (parts.size() < 2 || !parts.at(0).startsWith("HTTP/1."))
@@ -21,9 +21,15 @@ char statusClass(const QByteArray &line)
 
     const QByteArray &code = parts.at(1);
 
-    return isStatusCode(code) ? code.at(0) : 0;
+    return isStatusCode(code) ? code.toUShort() : 0;
 }
 
+}
+
+bool HttpConnectHandshake::isTargetFailed() const
+{
+    // Bad Gateway, Service Unavailable (Squid's failed connect), Gateway Timeout
+    return m_statusCode >= 502 && m_statusCode <= 504;
 }
 
 void HttpConnectHandshake::start()
@@ -53,14 +59,16 @@ int HttpConnectHandshake::processReply()
     }
 
     const QByteArray statusLine = input().left(input().indexOf("\r\n"));
-    const char status = statusClass(statusLine);
+    m_statusCode = statusCode(statusLine);
+
+    const int statusClass = m_statusCode / 100;
 
     // An interim reply precedes the final one
-    if (status == '1') {
+    if (statusClass == 1) {
         return headersEnd + 4;
     }
 
-    if (status != '2') {
+    if (statusClass != 2) {
         setFailed("HTTP proxy reply: " + QString::fromLatin1(statusLine.left(128)));
         return 0;
     }

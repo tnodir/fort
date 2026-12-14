@@ -238,13 +238,12 @@ void ProxyRelay::proxyTunnelClosed(quint8 proxyId, bool isUdp)
 
 void ProxyRelay::proxyConnFailed(quint8 proxyId, const QString &errorMessage)
 {
-    const qint64 now = QDateTime::currentMSecsSinceEpoch();
+    setProxyError(proxyId, /*failed=*/true, errorMessage);
+}
 
-    updateProxyState(proxyId, [&](ProxyRelayProxyState &state) {
-        state.failed = true;
-        state.errorTime = now;
-        state.errorMessage = errorMessage;
-    });
+void ProxyRelay::proxyTargetFailed(quint8 proxyId, const QString &errorMessage)
+{
+    setProxyError(proxyId, /*failed=*/false, errorMessage);
 }
 
 void ProxyRelay::proxyUdpRefused(quint8 proxyId)
@@ -290,6 +289,17 @@ void ProxyRelay::clearChangedProxiesErrors(
             clearProxyErrors(oldProxy.id);
         }
     }
+}
+
+void ProxyRelay::setProxyError(quint8 proxyId, bool failed, const QString &errorMessage)
+{
+    const qint64 now = QDateTime::currentMSecsSinceEpoch();
+
+    updateProxyState(proxyId, [&](ProxyRelayProxyState &state) {
+        state.failed = failed;
+        state.errorTime = now;
+        state.errorMessage = errorMessage;
+    });
 }
 
 void ProxyRelay::updateProxyState(

@@ -15,6 +15,10 @@ public:
 
     enum ReplyCode : quint8 {
         ReplySucceeded = 0x00,
+        ReplyNetworkUnreachable = 0x03,
+        ReplyHostUnreachable = 0x04,
+        ReplyConnectionRefused = 0x05,
+        ReplyTtlExpired = 0x06,
         ReplyCommandNotSupported = 0x07,
     };
 
@@ -28,6 +32,8 @@ public:
     {
         return m_command == CommandUdpAssociate && m_replyCode == ReplyCommandNotSupported;
     }
+
+    bool isTargetFailed() const override;
 
     void start() override;
 
