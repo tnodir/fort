@@ -1,10 +1,12 @@
 #include "proxyrelay.h"
 
+#include <QDateTime>
+
+#include <algorithm>
+
 #include "proxyrelayloop.h"
 
 #include <mstcpip.h>
-
-#include <common/fortconf.h>
 
 namespace {
 
@@ -94,17 +96,19 @@ bool hasAddedProxies(const QList<ProxyServer> &oldProxies, const QList<ProxyServ
     return false;
 }
 
+// Of the old proxy: removed or with another server
+bool isChangedServer(const ProxyServer &oldProxy, const QList<ProxyServer> &proxies)
+{
+    const int index = ProxyServer::indexById(proxies, oldProxy.id);
+
+    return index < 0 || !proxies[index].isSameServer(oldProxy);
+}
+
 // Of the old proxies: removed or with another server
 bool hasChangedServers(const QList<ProxyServer> &oldProxies, const QList<ProxyServer> &proxies)
 {
-    for (const ProxyServer &oldProxy : oldProxies) {
-        const int index = ProxyServer::indexById(proxies, oldProxy.id);
-
-        if (index < 0 || !proxies[index].isSameServer(oldProxy))
-            return true;
-    }
-
-    return false;
+    return std::any_of(oldProxies.cbegin(), oldProxies.cend(),
+            [&](const ProxyServer &oldProxy) { return isChangedServer(oldProxy, proxies); });
 }
 
 }
@@ -178,6 +182,49 @@ bool ProxyRelay::proxyById(quint8 id, ProxyServer &proxy) const
     return true;
 }
 
+QList<ProxyRelayProxyState> ProxyRelay::takeProxyStates()
+{
+    QMutexLocker locker(&m_proxyStatesMutex);
+
+    m_proxyStatesChanged = false;
+
+    QList<ProxyRelayProxyState> proxyStates;
+
+    for (const ProxyRelayProxyState &state : m_proxyStates) {
+        if (!state.isEmpty()) {
+            proxyStates.append(state);
+        }
+    }
+
+    return proxyStates;
+}
+
+void ProxyRelay::proxyTunnelStarted(quint8 proxyId, bool isUdp)
+{
+    updateProxyState(proxyId, [&](ProxyRelayProxyState &state) {
+        state.failed = false;
+        ++(isUdp ? state.udpAssocsCount : state.tunnelsCount);
+    });
+}
+
+void ProxyRelay::proxyTunnelClosed(quint8 proxyId, bool isUdp)
+{
+    updateProxyState(proxyId, [&](ProxyRelayProxyState &state) {
+        --(isUdp ? state.udpAssocsCount : state.tunnelsCount);
+    });
+}
+
+void ProxyRelay::proxyConnFailed(quint8 proxyId, const QString &errorMessage)
+{
+    const qint64 now = QDateTime::currentMSecsSinceEpoch();
+
+    updateProxyState(proxyId, [&](ProxyRelayProxyState &state) {
+        state.failed = true;
+        state.errorTime = now;
+        state.errorMessage = errorMessage;
+    });
+}
+
 void ProxyRelay::loopFailed() const
 {
     if (m_failedHandler) {
@@ -194,9 +241,46 @@ bool ProxyRelay::replaceProxies(const QList<ProxyServer> &proxies)
     const bool changed =
             hasAddedProxies(m_proxies, proxies) || hasChangedServers(m_proxies, proxies);
 
+    if (changed) {
+        clearChangedProxiesErrors(m_proxies, proxies);
+    }
+
     m_proxies = proxies;
 
     return changed;
+}
+
+void ProxyRelay::clearChangedProxiesErrors(
+        const QList<ProxyServer> &oldProxies, const QList<ProxyServer> &proxies)
+{
+    for (const ProxyServer &oldProxy : oldProxies) {
+        if (isChangedServer(oldProxy, proxies)) {
+            updateProxyState(oldProxy.id, [](ProxyRelayProxyState &state) { state.clearErrors(); });
+        }
+    }
+}
+
+void ProxyRelay::updateProxyState(
+        quint8 proxyId, const std::function<void(ProxyRelayProxyState &state)> &update)
+{
+    if (proxyId == 0 || proxyId > FORT_CONF_PROXY_MAX)
+        return;
+
+    {
+        QMutexLocker locker(&m_proxyStatesMutex);
+
+        ProxyRelayProxyState &state = m_proxyStates[proxyId - 1];
+        state.proxyId = proxyId;
+
+        update(state);
+
+        if (std::exchange(m_proxyStatesChanged, true))
+            return; // not taken yet
+    }
+
+    if (m_proxyStatesChangedHandler) {
+        m_proxyStatesChangedHandler();
+    }
 }
 
 qintptr ProxyRelay::createAcceptSocket(int family) const

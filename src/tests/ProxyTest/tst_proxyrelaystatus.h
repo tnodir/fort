@@ -40,6 +40,18 @@ TEST(ProxyRelayStatusTest, offListenersText)
     ASSERT_EQ(status.offListenersText(), QString());
 }
 
+TEST(ProxyRelayStatusTest, proxyState)
+{
+    ProxyRelayStatus status;
+    ASSERT_TRUE(status.proxyState(1).isEmpty());
+
+    status.proxyStates = { { .proxyId = 1, .tunnelsCount = 2 },
+        { .proxyId = 3, .udpAssocsCount = 1 } };
+    ASSERT_EQ(status.proxyState(1).tunnelsCount, 2);
+    ASSERT_EQ(status.proxyState(3).udpAssocsCount, 1);
+    ASSERT_TRUE(status.proxyState(2).isEmpty());
+}
+
 TEST(ProxyRelayStatusTest, hasNewError)
 {
     ProxyRelayStatus oldStatus;

@@ -134,7 +134,7 @@ bool ProxyRelayUdpAssoc::startTunnel()
     const auto socks5 = static_cast<const Socks5Handshake *>(handshake());
 
     if (!setupUdpSocket(socks5->bound())) {
-        qCWarning(LC) << "Proxy UDP relay error:" << proxy().id << WSAGetLastError();
+        connFailed(QString("Proxy UDP relay error: %1").arg(WSAGetLastError()));
 
         // Refused
         ProxyRelayUtil::closeSocket(m_udpSocket);

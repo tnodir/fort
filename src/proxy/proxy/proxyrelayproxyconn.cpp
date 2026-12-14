@@ -10,6 +10,14 @@ namespace {
 
 const QLoggingCategory LC("proxy.relayProxyConn");
 
+QString connectErrorMessage(const ProxyServer &proxy, int error)
+{
+    if (proxy.addresses.isEmpty())
+        return "No proxy addresses";
+
+    return "Proxy connection error: " + qt_error_string(error);
+}
+
 }
 
 ProxyRelayProxyConn::ProxyRelayProxyConn(ProxyRelayLoop *loop, int downHeldBufferSize) :
@@ -84,7 +92,7 @@ void ProxyRelayProxyConn::stopTimer()
 
 void ProxyRelayProxyConn::timedOut()
 {
-    qCWarning(LC) << "Proxy handshake timeout:" << m_proxy.id;
+    connFailed(m_state == StateConnect ? "Proxy connection timeout" : "Proxy handshake timeout");
 
     close();
 }
@@ -96,9 +104,22 @@ void ProxyRelayProxyConn::opCompleted(ProxyRelayOp *op, DWORD bytes, int error)
         return;
     }
 
+    // The proxy's reset of the handshake
+    if (error != 0 && isHandshakeOp(op)) {
+        connFailed("Proxy connection error: " + qt_error_string(error));
+    }
+
     if (error != 0 || !processOp(op, bytes)) {
         close();
     }
+}
+
+bool ProxyRelayProxyConn::isHandshakeOp(const ProxyRelayOp *op) const
+{
+    if (isTunnel())
+        return false;
+
+    return op->type == OpHandshakeSend || op->type == OpDownRecv;
 }
 
 bool ProxyRelayProxyConn::processOp(ProxyRelayOp *op, DWORD bytes)
@@ -121,6 +142,10 @@ void ProxyRelayProxyConn::closeProxyConn(bool reset)
     stopTimer();
     setClosed();
 
+    if (std::exchange(m_tunnelCounted, false)) {
+        loop()->relay()->proxyTunnelClosed(m_proxy.id, isUdpAssoc());
+    }
+
     if (reset) {
         ProxyRelayUtil::resetSocket(m_proxySocket);
     } else {
@@ -128,9 +153,17 @@ void ProxyRelayProxyConn::closeProxyConn(bool reset)
     }
 }
 
+void ProxyRelayProxyConn::connFailed(const QString &errorMessage)
+{
+    qCWarning(LC).noquote() << "Proxy" << m_proxy.id << "error:" << errorMessage;
+
+    loop()->relay()->proxyConnFailed(m_proxy.id, errorMessage);
+}
+
 void ProxyRelayProxyConn::connectCompleted(int error)
 {
     if (error != 0) {
+        m_connectError = error;
         ProxyRelayUtil::closeSocket(m_proxySocket);
         connectNext();
         return;
@@ -177,10 +210,11 @@ void ProxyRelayProxyConn::connectNext()
         if (startConnect(address))
             return;
 
+        m_connectError = WSAGetLastError();
         ProxyRelayUtil::closeSocket(m_proxySocket);
     }
 
-    qCWarning(LC) << "Proxy connection error:" << m_proxy.id;
+    connFailed(connectErrorMessage(m_proxy, m_connectError));
 
     close();
 }
@@ -262,7 +296,7 @@ bool ProxyRelayProxyConn::sendHandshakeOutput()
 bool ProxyRelayProxyConn::processHandshakeReply()
 {
     if (m_down.isEof()) {
-        qCWarning(LC) << "Proxy closed the connection:" << m_proxy.id;
+        connFailed("Proxy closed the connection");
         return false;
     }
 
@@ -280,12 +314,12 @@ bool ProxyRelayProxyConn::processHandshakeReply()
     return m_handshake->isDone() ? tryStartTunnel() : m_down.pump();
 }
 
-bool ProxyRelayProxyConn::isHandshakeFailed() const
+bool ProxyRelayProxyConn::isHandshakeFailed()
 {
     if (!m_handshake->isFailed())
         return false;
 
-    qCWarning(LC) << "Proxy handshake error:" << m_proxy.id << m_handshake->errorString();
+    connFailed(m_handshake->errorString());
 
     return true;
 }
@@ -301,6 +335,11 @@ bool ProxyRelayProxyConn::tryStartTunnel()
     stopTimer();
 
     const bool ok = startTunnel();
+
+    if (ok) {
+        m_tunnelCounted = true;
+        loop()->relay()->proxyTunnelStarted(m_proxy.id, isUdpAssoc());
+    }
 
     m_handshake.reset();
 

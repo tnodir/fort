@@ -41,6 +41,9 @@ struct ProxyRelayStatus
         return proxyId != 0 && (unresolvedMask & (quint32(1) << (proxyId - 1))) != 0;
     }
 
+    // Empty when the proxy has no connections nor errors
+    ProxyRelayProxyState proxyState(quint8 proxyId) const;
+
     // Not repeated by the restarts
     bool hasNewError(const ProxyRelayStatus &old) const
     {
@@ -63,6 +66,8 @@ struct ProxyRelayStatus
 
     // Of the last start
     QString errorMessage;
+
+    QList<ProxyRelayProxyState> proxyStates; // of the relay's proxies with connections or errors
 };
 
 struct ProxyHostLookup
@@ -120,6 +125,8 @@ private:
     bool listenAndStartRelay(QString &errorMessage);
     bool listenRelay(bool isIPv6, bool isUdp, QString &errorMessage);
     void onRelayFailed();
+    void onProxyStatesChanged();
+    void updateProxyStates();
     void scheduleRelayRestart();
     void restartRelay();
     void updateStatus(const QString &errorMessage = {});
@@ -139,6 +146,8 @@ private:
     void scheduleProxyHostsLookup();
 
 private:
+    bool m_proxyStatesPending = false; // changed while m_proxyStatesTimer is active
+
     quint32 m_proxiesGeneration = 0; // of the loaded Proxies, to drop the stale lookups
 
     QList<ProxyServer> m_proxies;
@@ -153,6 +162,8 @@ private:
     QDeadlineTimer m_relayRestartReset;
 
     QTimer m_relayRestartTimer; // of the failed relay or listeners
+
+    QTimer m_proxyStatesTimer; // limits the status' updates by the proxies' states
 
     ProxyRelayStatus m_status;
 

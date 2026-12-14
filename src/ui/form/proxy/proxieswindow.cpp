@@ -19,7 +19,7 @@ using namespace Fort;
 
 namespace {
 
-inline constexpr int PROXIES_HEADER_VERSION = 1;
+inline constexpr int PROXIES_HEADER_VERSION = 2;
 
 }
 
@@ -51,7 +51,7 @@ void ProxiesWindow::saveWindowState(bool /*wasVisible*/)
 
 void ProxiesWindow::restoreWindowState()
 {
-    restoreListWindowState("proxiesHeader", PROXIES_HEADER_VERSION, QSize(700, 600));
+    restoreListWindowState("proxiesHeader", PROXIES_HEADER_VERSION, QSize(900, 600));
 }
 
 int ProxiesWindow::listMaxCount() const
@@ -131,12 +131,14 @@ void ProxiesWindow::setupTableProxiesHeader()
     header->setSectionResizeMode(int(ProxyListColumn::Name), QHeaderView::Interactive);
     header->setSectionResizeMode(int(ProxyListColumn::Type), QHeaderView::Interactive);
     header->setSectionResizeMode(int(ProxyListColumn::Address), QHeaderView::Interactive);
+    header->setSectionResizeMode(int(ProxyListColumn::State), QHeaderView::Interactive);
     header->setSectionResizeMode(int(ProxyListColumn::ModTime), QHeaderView::Interactive);
     header->setStretchLastSection(true);
 
     header->resizeSection(int(ProxyListColumn::Name), 250);
     header->resizeSection(int(ProxyListColumn::Type), 70);
     header->resizeSection(int(ProxyListColumn::Address), 200);
+    header->resizeSection(int(ProxyListColumn::State), 200);
     header->resizeSection(int(ProxyListColumn::ModTime), 130);
 }
 

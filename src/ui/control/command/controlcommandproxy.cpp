@@ -1,5 +1,7 @@
 #include "controlcommandproxy.h"
 
+#include <QDateTime>
+
 #include <conf/confproxymanager.h>
 #include <conf/proxy.h>
 #include <fortglobal.h>
@@ -174,6 +176,31 @@ QString unresolvedProxiesText(const ProxyRelayStatus &status)
     return list.join(", ");
 }
 
+// "proxy 2: tcp 3, udp 1; failed: 2026-12-14 12:30:05 SOCKS5 authentication failed"
+QString proxyStateLine(const ProxyRelayProxyState &state)
+{
+    QString line = QString("proxy %1: tcp %2, udp %3")
+                           .arg(QString::number(state.proxyId), QString::number(state.tunnelsCount),
+                                   QString::number(state.udpAssocsCount));
+
+    if (state.errorTime != 0) {
+        const QString errorTime =
+                QDateTime::fromMSecsSinceEpoch(state.errorTime).toString("yyyy-MM-dd hh:mm:ss");
+
+        line += QString("; %1: %2 %3")
+                        .arg(state.failed ? "failed" : "last error", errorTime, state.errorMessage);
+    }
+
+    return line;
+}
+
+void appendProxyStates(QStringList &lines, const ProxyRelayStatus &status)
+{
+    for (const ProxyRelayProxyState &state : status.proxyStates) {
+        lines.append(proxyStateLine(state));
+    }
+}
+
 bool reportStatus(ProcessCommandResult &r)
 {
     auto proxyManager = Fort::proxyManager();
@@ -196,6 +223,8 @@ bool reportStatus(ProcessCommandResult &r)
     if (status.unresolvedMask != 0) {
         lines.append("unresolved proxies: " + unresolvedProxiesText(status));
     }
+
+    appendProxyStates(lines, status);
 
     if (!status.errorMessage.isEmpty()) {
         lines.append(status.errorMessage);

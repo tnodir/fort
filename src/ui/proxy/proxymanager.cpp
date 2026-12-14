@@ -23,6 +23,8 @@ inline constexpr int proxyHostRefreshSecs = 10 * 60;
 inline constexpr int relayRestartMinSecs = 1;
 inline constexpr int relayRestartMaxSecs = 30;
 
+inline constexpr int proxyStatesUpdateMsecs = 1000;
+
 ProxyServer toProxyServer(const Proxy &proxy)
 {
     ProxyServer server;
@@ -96,6 +98,16 @@ ProxyRelayStatus::State ProxyRelayStatus::state() const
     return isListeningAll() ? StateRunning : StateRunningWithErrors;
 }
 
+ProxyRelayProxyState ProxyRelayStatus::proxyState(quint8 proxyId) const
+{
+    for (const ProxyRelayProxyState &state : proxyStates) {
+        if (state.proxyId == proxyId)
+            return state;
+    }
+
+    return {};
+}
+
 int ProxyRelayStatus::listenersCount() const
 {
     return int(relayPorts.tcp_port4 != 0) + int(relayPorts.tcp_port6 != 0)
@@ -126,6 +138,14 @@ ProxyManager::ProxyManager(QObject *parent) : QObject(parent)
     m_relayRestartTimer.setSingleShot(true);
 
     connect(&m_relayRestartTimer, &QTimer::timeout, this, &ProxyManager::restartRelay);
+
+    m_proxyStatesTimer.setSingleShot(true);
+
+    connect(&m_proxyStatesTimer, &QTimer::timeout, this, [&] {
+        if (std::exchange(m_proxyStatesPending, false)) {
+            updateProxyStates();
+        }
+    });
 }
 
 FORT_CONF_RELAY_PORTS ProxyManager::relayListenPorts() const
@@ -158,6 +178,8 @@ void ProxyManager::tearDown()
     m_hostsLookupTimer.stop();
 
     stopRelay();
+
+    m_proxyStatesTimer.stop();
 }
 
 void ProxyManager::startRelay()
@@ -218,6 +240,10 @@ void ProxyManager::setupRelay()
     m_relay->setFailedHandler([this] {
         QMetaObject::invokeMethod(this, &ProxyManager::onRelayFailed, Qt::QueuedConnection);
     });
+
+    m_relay->setProxyStatesChangedHandler([this] {
+        QMetaObject::invokeMethod(this, &ProxyManager::onProxyStatesChanged, Qt::QueuedConnection);
+    });
 }
 
 bool ProxyManager::listenAndStartRelay(QString &errorMessage)
@@ -274,6 +300,28 @@ void ProxyManager::onRelayFailed()
     emit relayPortsChanged();
 }
 
+void ProxyManager::onProxyStatesChanged()
+{
+    if (m_proxyStatesTimer.isActive()) {
+        m_proxyStatesPending = true;
+        return;
+    }
+
+    updateProxyStates();
+}
+
+// The connections' changes are taken at most once per proxyStatesUpdateMsecs: each status'
+// change is sent to the clients
+void ProxyManager::updateProxyStates()
+{
+    ProxyRelayStatus status = m_status;
+    status.proxyStates = m_relay->takeProxyStates();
+
+    setStatus(status);
+
+    m_proxyStatesTimer.start(proxyStatesUpdateMsecs);
+}
+
 void ProxyManager::scheduleRelayRestart()
 {
     if (m_relayRestartReset.hasExpired()) {
@@ -304,6 +352,7 @@ void ProxyManager::updateStatus(const QString &errorMessage)
         .unresolvedMask = unresolvedProxiesMask(),
         .relayPorts = relayListenPorts(),
         .errorMessage = errorMessage,
+        .proxyStates = m_relay->takeProxyStates(),
     };
 
     // The restarts repeat the same errors

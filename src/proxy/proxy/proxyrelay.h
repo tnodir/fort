@@ -8,7 +8,10 @@
 #include <functional>
 #include <memory>
 
+#include <common/fortconf.h>
+
 #include "proxyredirect.h"
+#include "proxyrelayproxystate.h"
 #include "proxyserver.h"
 
 class ProxyRelayLoop;
@@ -43,6 +46,13 @@ public:
     // Before start(): called from the relay's thread, when it has failed
     void setFailedHandler(const std::function<void()> &handler) { m_failedHandler = handler; }
 
+    // Before start(): called from any thread, when a proxy's state has changed after the last
+    // takeProxyStates()
+    void setProxyStatesChangedHandler(const std::function<void()> &handler)
+    {
+        m_proxyStatesChangedHandler = handler;
+    }
+
     bool start();
     void stop();
 
@@ -51,8 +61,14 @@ public:
     void setProxies(const QList<ProxyServer> &proxies);
     bool proxyById(quint8 id, ProxyServer &proxy) const;
 
+    // Of the proxies with connections or errors, by id
+    QList<ProxyRelayProxyState> takeProxyStates();
+
     // Called from the relay's thread
     void loopFailed() const;
+    void proxyTunnelStarted(quint8 proxyId, bool isUdp);
+    void proxyTunnelClosed(quint8 proxyId, bool isUdp);
+    void proxyConnFailed(quint8 proxyId, const QString &errorMessage);
 
     virtual qintptr createAcceptSocket(int family) const;
     virtual bool queryRedirect(qintptr socket, ProxyRedirect &redirect) const;
@@ -66,12 +82,25 @@ private:
     // Returns whether a proxy was added, removed or got another server
     bool replaceProxies(const QList<ProxyServer> &proxies);
 
+    // The errors are of the old servers
+    void clearChangedProxiesErrors(
+            const QList<ProxyServer> &oldProxies, const QList<ProxyServer> &proxies);
+
+    void updateProxyState(
+            quint8 proxyId, const std::function<void(ProxyRelayProxyState &state)> &update);
+
 private:
+    bool m_proxyStatesChanged = false; // after the last takeProxyStates()
+
     mutable QMutex m_proxiesMutex;
+    QMutex m_proxyStatesMutex;
 
     QList<ProxyServer> m_proxies;
 
+    ProxyRelayProxyState m_proxyStates[FORT_CONF_PROXY_MAX]; // by the proxy's id - 1
+
     std::function<void()> m_failedHandler;
+    std::function<void()> m_proxyStatesChangedHandler;
 
     std::unique_ptr<ProxyRelayLoop> m_loop;
 };

@@ -54,6 +54,8 @@ public:
     void close() override;
 
 protected:
+    bool isUdpAssoc() const override { return true; }
+
     bool processOp(ProxyRelayOp *op, DWORD bytes) override;
 
     // The idle timeout in the tunnel

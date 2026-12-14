@@ -2,6 +2,8 @@
 
 #include <googletest.h>
 
+#include <atomic>
+
 #include <proxy/proxyrelay.h>
 #include <proxy/proxyrelayutil.h>
 
@@ -194,6 +196,25 @@ protected:
         checkEcho();
     }
 
+    // Empty when none
+    ProxyRelayProxyState takeProxyState(quint8 proxyId = 1)
+    {
+        for (const ProxyRelayProxyState &state : m_relay.takeProxyStates()) {
+            if (state.proxyId == proxyId)
+                return state;
+        }
+        return {};
+    }
+
+    void checkProxyFailed(const QString &errorMessage)
+    {
+        const ProxyRelayProxyState state = takeProxyState();
+        ASSERT_TRUE(state.failed);
+        ASSERT_GT(state.errorTime, 0);
+        ASSERT_EQ(state.errorMessage, errorMessage);
+        ASSERT_EQ(state.tunnelsCount, 0);
+    }
+
 protected:
     SOCKET m_client = INVALID_SOCKET;
     SOCKET m_udpClient = INVALID_SOCKET;
@@ -232,6 +253,40 @@ TEST_F(ProxyRelayTest, socks5WrongPassword)
 
     startRelay(proxy);
     checkReset();
+
+    checkProxyFailed("SOCKS5 authentication failed");
+
+    // The error of the old server
+    m_relay.setProxies({ proxyServer(fakeProxy) });
+    ASSERT_TRUE(m_relay.takeProxyStates().isEmpty());
+}
+
+TEST_F(ProxyRelayTest, proxyStates)
+{
+    FakeProxy fakeProxy({});
+    ASSERT_TRUE(fakeProxy.start());
+
+    std::atomic<int> changedCount = 0;
+    m_relay.setProxyStatesChangedHandler([&] { ++changedCount; });
+
+    startRelay(proxyServer(fakeProxy));
+    checkPing();
+
+    ASSERT_EQ(changedCount, 1);
+
+    const ProxyRelayProxyState state = takeProxyState();
+    ASSERT_EQ(state.proxyId, 1);
+    ASSERT_FALSE(state.failed);
+    ASSERT_EQ(state.errorTime, 0);
+    ASSERT_EQ(state.tunnelsCount, 1);
+    ASSERT_EQ(state.udpAssocsCount, 0);
+
+    // Closes the tunnel
+    m_relay.stop();
+    fakeProxy.wait();
+
+    ASSERT_EQ(changedCount, 2);
+    ASSERT_TRUE(m_relay.takeProxyStates().isEmpty());
 }
 
 TEST_F(ProxyRelayTest, httpAuthGreeting)
@@ -307,6 +362,8 @@ TEST_F(ProxyRelayTest, proxySilent)
 
     startRelay(proxyServer(fakeProxy));
     checkReset();
+
+    checkProxyFailed("Proxy handshake timeout");
 }
 
 TEST_F(ProxyRelayTest, proxyNextAddress)
@@ -325,11 +382,17 @@ TEST_F(ProxyRelayTest, proxyNextAddress)
 TEST_F(ProxyRelayTest, proxyRefused)
 {
     checkClosedPortReset(/*proxyId=*/1);
+
+    const ProxyRelayProxyState state = takeProxyState();
+    ASSERT_TRUE(state.failed);
+    ASSERT_TRUE(state.errorMessage.startsWith("Proxy connection error: "));
 }
 
 TEST_F(ProxyRelayTest, proxyNotFound)
 {
     checkClosedPortReset(/*proxyId=*/2);
+
+    ASSERT_TRUE(m_relay.takeProxyStates().isEmpty());
 }
 
 TEST_F(ProxyRelayTest, acceptRetry)
@@ -383,6 +446,10 @@ TEST_F(ProxyRelayTest, udpEcho)
     // The second datagram goes through the same association
     checkUdpEcho("ping");
     checkUdpEcho("pong");
+
+    const ProxyRelayProxyState state = takeProxyState();
+    ASSERT_EQ(state.tunnelsCount, 0);
+    ASSERT_EQ(state.udpAssocsCount, 1);
 
     // Closes the association's control connection
     m_relay.stop();

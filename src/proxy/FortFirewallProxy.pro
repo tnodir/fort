@@ -36,6 +36,7 @@ HEADERS += \
     proxy/proxyrelayloop.h \
     proxy/proxyrelaypipe.h \
     proxy/proxyrelayproxyconn.h \
+    proxy/proxyrelayproxystate.h \
     proxy/proxyrelaytcplistener.h \
     proxy/proxyrelayudpassoc.h \
     proxy/proxyrelayudplistener.h \

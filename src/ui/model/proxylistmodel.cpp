@@ -9,6 +9,7 @@
 #include <conf/firewallconf.h>
 #include <fortglobal.h>
 #include <proxy/proxymanager.h>
+#include <util/dateutil.h>
 #include <util/iconcache.h>
 
 using namespace Fort;
@@ -63,6 +64,10 @@ QVariant ProxyListModel::data(const QModelIndex &index, int role) const
     if (!index.isValid())
         return {};
 
+    if (ProxyListColumn(index.column()) == ProxyListColumn::State) {
+        return dataState(index, role);
+    }
+
     switch (role) {
     // Label
     case Qt::DisplayRole:
@@ -84,9 +89,8 @@ void ProxyListModel::refreshStatus()
     if (rowCount <= 0)
         return;
 
-    const int column = int(ProxyListColumn::Address);
-
-    emit dataChanged(index(0, column), index(rowCount - 1, column));
+    emit dataChanged(index(0, int(ProxyListColumn::Address)),
+            index(rowCount - 1, int(ProxyListColumn::State)));
 }
 
 QVariant ProxyListModel::dataDisplay(const QModelIndex &index) const
@@ -122,6 +126,30 @@ QVariant ProxyListModel::dataDecoration(const QModelIndex &index) const
 {
     if (isHostUnresolved(index)) {
         return IconCache::icon(":/icons/error.png");
+    }
+
+    return {};
+}
+
+QVariant ProxyListModel::dataState(const QModelIndex &index, int role) const
+{
+    const auto proxyManager = Fort::proxyManager(); // none on Windows 7
+    if (!proxyManager)
+        return {};
+
+    const auto &proxyRow = proxyRowAt(index.row());
+    if (proxyRow.isNull())
+        return {};
+
+    const ProxyRelayProxyState state = proxyManager->status().proxyState(proxyRow.proxyId);
+
+    switch (role) {
+    case Qt::DisplayRole:
+        return stateText(state);
+    case Qt::ToolTipRole:
+        return stateToolTip(state);
+    case Qt::DecorationRole:
+        return state.failed ? IconCache::icon(":/icons/error.png") : QVariant();
     }
 
     return {};
@@ -168,12 +196,47 @@ QString ProxyListModel::defaultProxyText()
     return tr("Default (%1)").arg(proxyName);
 }
 
+QString ProxyListModel::errorText(const QString &errorMessage)
+{
+    return tr("Error: %1").arg(errorMessage);
+}
+
+QString ProxyListModel::stateText(const ProxyRelayProxyState &state)
+{
+    if (state.failed) {
+        return errorText(state.errorMessage);
+    }
+
+    return tr("TCP: %1, UDP: %2")
+            .arg(QString::number(state.tunnelsCount), QString::number(state.udpAssocsCount));
+}
+
+QString ProxyListModel::stateToolTip(const ProxyRelayProxyState &state)
+{
+    QStringList lines;
+
+    // Else the error is displayed
+    if (!state.failed) {
+        lines.append(stateText(state));
+    }
+
+    if (state.errorTime != 0) {
+        const QDateTime errorTime = QDateTime::fromMSecsSinceEpoch(state.errorTime);
+
+        lines.append(tr("Last error at %1: %2")
+                        .arg(DateUtil::localeDateTime(errorTime), state.errorMessage));
+    }
+
+    return lines.join('\n');
+}
+
 QString ProxyListModel::columnName(const ProxyListColumn column)
 {
     const QStringList columnNames = {
         tr("Proxy"),
         tr("Type"),
         tr("Address"),
+        tr("State"),
         tr("Change Time"),
     };
 

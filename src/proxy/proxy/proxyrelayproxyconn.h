@@ -43,6 +43,9 @@ protected:
 
     bool isTunnel() const { return m_state == StateTunnel; }
 
+    // Its started tunnel is counted as a UDP association in the proxy's state
+    virtual bool isUdpAssoc() const { return false; }
+
     bool setupProxy(quint8 proxyId, const QByteArray &records);
 
     void connectProxy();
@@ -54,6 +57,9 @@ protected:
     virtual void timedOut();
 
     void opCompleted(ProxyRelayOp *op, DWORD bytes, int error) override;
+
+    // Of the proxy's socket before the tunnel
+    bool isHandshakeOp(const ProxyRelayOp *op) const;
 
     // Of the derived classes' operations too: false on an error
     virtual bool processOp(ProxyRelayOp *op, DWORD bytes);
@@ -68,6 +74,9 @@ protected:
 
     // Marks closed, resets or closes the proxy's socket
     void closeProxyConn(bool reset);
+
+    // Sets the proxy's state's error: before the close()
+    void connFailed(const QString &errorMessage);
 
 private:
     enum State : qint8 {
@@ -88,7 +97,7 @@ private:
     bool startHandshake();
     bool sendHandshakeOutput();
     bool processHandshakeReply();
-    bool isHandshakeFailed() const;
+    bool isHandshakeFailed();
     bool tryStartTunnel();
 
 private:
@@ -96,8 +105,10 @@ private:
 
     bool m_handshakeSending = false;
     bool m_timerActive = false;
+    bool m_tunnelCounted = false; // in the proxy's state
 
     int m_addressIndex = 0;
+    int m_connectError = 0; // of the last address
 
     SOCKET m_proxySocket = INVALID_SOCKET;
 

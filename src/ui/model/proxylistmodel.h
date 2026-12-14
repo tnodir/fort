@@ -13,6 +13,7 @@ enum class ProxyListColumn : qint8 {
     Name = 0,
     Type,
     Address,
+    State,
     ModTime,
     Count,
 };
@@ -21,6 +22,8 @@ enum class ProxyListColumn : qint8 {
 struct ProxyRow : TableRow, public Proxy
 {
 };
+
+struct ProxyRelayProxyState;
 
 class ProxyListModel : public TableSqlModel, public IocService
 {
@@ -46,6 +49,8 @@ public:
 
     static QString defaultProxyText();
 
+    static QString errorText(const QString &errorMessage);
+
     static QString columnName(const ProxyListColumn column);
 
 protected:
@@ -63,7 +68,13 @@ private:
     QVariant dataToolTip(const QModelIndex &index) const;
     QVariant dataDecoration(const QModelIndex &index) const;
 
+    // Of the relay's connections through the proxy
+    QVariant dataState(const QModelIndex &index, int role) const;
+
     bool isHostUnresolved(const QModelIndex &index) const;
+
+    static QString stateText(const ProxyRelayProxyState &state);
+    static QString stateToolTip(const ProxyRelayProxyState &state);
 
 private:
     mutable ProxyRow m_proxyRow;
