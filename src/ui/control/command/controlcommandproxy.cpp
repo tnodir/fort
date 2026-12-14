@@ -3,6 +3,7 @@
 #include <conf/confproxymanager.h>
 #include <conf/proxy.h>
 #include <fortglobal.h>
+#include <proxy/proxymanager.h>
 
 #include "controlcommandutil.h"
 
@@ -14,12 +15,23 @@ enum ProxyAction : qint8 {
     ProxyActionInvalid = -1,
     ProxyActionAdd = 0,
     ProxyActionDel,
+    ProxyActionReport,
 };
+
+// By ProxyRelayStatus::State
+inline constexpr const char *relayStateNames[] = {
+    "stopped",
+    "running",
+    "running-with-errors",
+    "error",
+};
+
+static_assert(std::size(relayStateNames) == ProxyRelayStatus::StateCount);
 
 QStringList proxyActionNames()
 {
     // Sync with enum ProxyAction
-    return { "add", "del" };
+    return { "add", "del", "report" };
 }
 
 ProxyAction proxyActionByText(const QString &commandText)
@@ -29,8 +41,14 @@ ProxyAction proxyActionByText(const QString &commandText)
 
 int proxyActionArgsCount(ProxyAction proxyAction)
 {
-    // The add action has the <host> and <port> arguments
-    return (proxyAction == ProxyActionAdd) ? 4 : 2;
+    switch (proxyAction) {
+    case ProxyActionAdd:
+        return 4; // with the <host> and <port> arguments
+    case ProxyActionReport:
+        return 1;
+    default:
+        return 2;
+    }
 }
 
 QStringList proxyTypeNames()
@@ -143,6 +161,63 @@ bool deleteProxy(ProcessCommandResult &r, const QVariantList &args)
     return true;
 }
 
+QString unresolvedProxiesText(const ProxyRelayStatus &status)
+{
+    QStringList list;
+
+    for (int proxyId = 1; proxyId <= FORT_CONF_PROXY_MAX; ++proxyId) {
+        if (status.isHostUnresolved(proxyId)) {
+            list.append(QString::number(proxyId));
+        }
+    }
+
+    return list.join(", ");
+}
+
+bool reportStatus(ProcessCommandResult &r)
+{
+    auto proxyManager = Fort::proxyManager();
+    if (!proxyManager) {
+        r.errorMessage = "The Proxy relay isn't supported on Windows 7";
+        return false;
+    }
+
+    const ProxyRelayStatus &status = proxyManager->status();
+    const ProxyRelayStatus::State state = status.state();
+
+    r.commandResult = Control::CommandResult(Control::CommandResultBase + state);
+
+    QStringList lines = { relayStateNames[state] };
+
+    if (state == ProxyRelayStatus::StateRunningWithErrors) {
+        lines.append("not listening: " + status.offListenersText());
+    }
+
+    if (status.unresolvedMask != 0) {
+        lines.append("unresolved proxies: " + unresolvedProxiesText(status));
+    }
+
+    if (!status.errorMessage.isEmpty()) {
+        lines.append(status.errorMessage);
+    }
+
+    r.errorMessage = lines.join('\n');
+
+    return true;
+}
+
+bool processProxyAction(ProcessCommandResult &r, ProxyAction proxyAction, const QVariantList &args)
+{
+    switch (proxyAction) {
+    case ProxyActionAdd:
+        return addProxy(r, args);
+    case ProxyActionDel:
+        return deleteProxy(r, args);
+    default:
+        return reportStatus(r);
+    }
+}
+
 }
 
 bool ControlCommandProxy::processCommand(const ProcessCommandArgs &p, ProcessCommandResult &r) const
@@ -151,7 +226,7 @@ bool ControlCommandProxy::processCommand(const ProcessCommandArgs &p, ProcessCom
 
     if (proxyAction == ProxyActionInvalid || p.args.size() < proxyActionArgsCount(proxyAction)) {
         r.errorMessage = "Usage: proxy add <proxy-name> <host> <port> [<key>=<value>...]"
-                         " | proxy del <proxy-id>;"
+                         " | proxy del <proxy-id> | proxy report;"
                          " <key>: type (socks5|http), userName, password, proxyLocals, proxyUdp,"
                          " notes";
         return false;
@@ -160,5 +235,5 @@ bool ControlCommandProxy::processCommand(const ProcessCommandArgs &p, ProcessCom
     if (!ControlCommandUtil::checkCommandActionPassword(r, proxyAction))
         return false;
 
-    return (proxyAction == ProxyActionAdd) ? addProxy(r, p.args) : deleteProxy(r, p.args);
+    return processProxyAction(r, proxyAction, p.args);
 }
