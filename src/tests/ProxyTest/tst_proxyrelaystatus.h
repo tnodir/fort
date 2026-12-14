@@ -39,3 +39,20 @@ TEST(ProxyRelayStatusTest, offListenersText)
     status.relayPorts.tcp_port4 = 1001;
     ASSERT_EQ(status.offListenersText(), QString());
 }
+
+TEST(ProxyRelayStatusTest, hasNewError)
+{
+    ProxyRelayStatus oldStatus;
+    ProxyRelayStatus status;
+    ASSERT_FALSE(status.hasNewError(oldStatus));
+
+    status.errorMessage = "IPv6 UDP relay error";
+    ASSERT_TRUE(status.hasNewError(oldStatus));
+
+    // Repeated by a restart
+    oldStatus = status;
+    ASSERT_FALSE(status.hasNewError(oldStatus));
+
+    status.errorMessage = "Relay error";
+    ASSERT_TRUE(status.hasNewError(oldStatus));
+}

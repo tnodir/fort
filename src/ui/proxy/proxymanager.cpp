@@ -200,9 +200,15 @@ void ProxyManager::setStatus(const ProxyRelayStatus &status)
     if (m_status == status)
         return;
 
+    const bool isNewError = status.hasNewError(m_status);
+
     m_status = status;
 
     emit statusChanged();
+
+    if (isNewError) {
+        emit relayErrorOccurred();
+    }
 }
 
 void ProxyManager::setupRelay()
@@ -294,16 +300,18 @@ void ProxyManager::restartRelay()
 
 void ProxyManager::updateStatus(const QString &errorMessage)
 {
+    const ProxyRelayStatus status = {
+        .unresolvedMask = unresolvedProxiesMask(),
+        .relayPorts = relayListenPorts(),
+        .errorMessage = errorMessage,
+    };
+
     // The restarts repeat the same errors
-    if (!errorMessage.isEmpty() && errorMessage != m_status.errorMessage) {
+    if (status.hasNewError(m_status)) {
         qCWarning(LC).noquote() << errorMessage;
     }
 
-    setStatus({
-            .unresolvedMask = unresolvedProxiesMask(),
-            .relayPorts = relayListenPorts(),
-            .errorMessage = errorMessage,
-    });
+    setStatus(status);
 }
 
 void ProxyManager::updateUnresolvedStatus()

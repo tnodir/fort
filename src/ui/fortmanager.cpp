@@ -699,6 +699,12 @@ void FortManager::setupProxyManager()
 
     // The changed relay ports are written with the whole conf
     connect(proxyManager, &ProxyManager::relayPortsChanged, this, [&] { updateDriverConf(); });
+
+    connect(proxyManager, &ProxyManager::relayErrorOccurred, this, [proxyManager] {
+        windowManager()->showTrayMessage(
+                tr("Proxy relay error: %1").arg(proxyManager->status().errorMessage),
+                tray::MessageProxyRelay);
+    });
 }
 
 void FortManager::setupConfZoneManager()

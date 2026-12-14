@@ -39,6 +39,7 @@ enum MessageType : qint8 {
     MessageNewVersion,
     MessageZones,
     MessageAlert,
+    MessageProxyRelay,
 };
 
 QString clickNameByType(ClickType clickType);

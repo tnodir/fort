@@ -41,6 +41,12 @@ struct ProxyRelayStatus
         return proxyId != 0 && (unresolvedMask & (quint32(1) << (proxyId - 1))) != 0;
     }
 
+    // Not repeated by the restarts
+    bool hasNewError(const ProxyRelayStatus &old) const
+    {
+        return !errorMessage.isEmpty() && errorMessage != old.errorMessage;
+    }
+
     State state() const;
 
     // Of the relayPorts
@@ -94,6 +100,9 @@ public:
 
 signals:
     void statusChanged();
+
+    // Of the status' new error, after its statusChanged()
+    void relayErrorOccurred();
 
     // By the loop's error (zero ports: the driver's conf blocks its connections) or the restart
     // of the failed relay or listeners: for the driver's conf

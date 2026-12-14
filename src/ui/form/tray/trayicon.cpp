@@ -301,6 +301,9 @@ void TrayIcon::onTrayMessageClicked()
     case tray::MessageAlert: {
         windowManager->showProgramAlertWindow();
     } break;
+    case tray::MessageProxyRelay: {
+        windowManager->showProxiesWindow();
+    } break;
     default:
         windowManager->showOptionsWindow();
     }
