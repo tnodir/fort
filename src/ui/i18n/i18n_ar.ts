@@ -3853,6 +3853,10 @@ Please check other program with the same path.</source>
         <source>Cannot update Proxy&apos;s name</source>
         <translation>لا يمكن تحديث اسم الوكيل</translation>
     </message>
+    <message>
+        <source>Cannot set Default Proxy</source>
+        <translation>لا يمكن تعيين الوكيل الافتراضي</translation>
+    </message>
 </context>
 <context>
     <name>ProxiesWindow</name>
@@ -3871,6 +3875,14 @@ Please check other program with the same path.</source>
     <message>
         <source>Relay is stopped</source>
         <translation>المُرحِّل متوقف</translation>
+    </message>
+    <message>
+        <source>Set as Default Proxy</source>
+        <translation>تعيين كوكيل افتراضي</translation>
+    </message>
+    <message>
+        <source>Reset Default Proxy</source>
+        <translation>إعادة ضبط الوكيل الافتراضي</translation>
     </message>
     <message>
         <source>Relay is running with errors. Not listening: %1</source>
@@ -3965,6 +3977,10 @@ QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall bac
     <message>
         <source>Host is not resolved</source>
         <translation>لم يتم تحليل المضيف</translation>
+    </message>
+    <message>
+        <source>Default Proxy</source>
+        <translation>الوكيل الافتراضي</translation>
     </message>
     <message>
         <source>Off</source>

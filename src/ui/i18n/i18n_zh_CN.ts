@@ -3853,6 +3853,10 @@ Please check other program with the same path.</source>
         <source>Cannot update Proxy&apos;s name</source>
         <translation>无法更新代理名称</translation>
     </message>
+    <message>
+        <source>Cannot set Default Proxy</source>
+        <translation>无法设置默认代理</translation>
+    </message>
 </context>
 <context>
     <name>ProxiesWindow</name>
@@ -3871,6 +3875,14 @@ Please check other program with the same path.</source>
     <message>
         <source>Relay is stopped</source>
         <translation>中继已停止</translation>
+    </message>
+    <message>
+        <source>Set as Default Proxy</source>
+        <translation>设为默认代理</translation>
+    </message>
+    <message>
+        <source>Reset Default Proxy</source>
+        <translation>重置默认代理</translation>
     </message>
     <message>
         <source>Relay is running with errors. Not listening: %1</source>
@@ -3965,6 +3977,10 @@ QUIC（UDP 端口 443）不经过代理：它会被阻止，浏览器会回退�
     <message>
         <source>Host is not resolved</source>
         <translation>主机未解析</translation>
+    </message>
+    <message>
+        <source>Default Proxy</source>
+        <translation>默认代理</translation>
     </message>
     <message>
         <source>Off</source>

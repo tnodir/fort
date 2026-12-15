@@ -3853,6 +3853,10 @@ Please check other program with the same path.</source>
         <source>Cannot update Proxy&apos;s name</source>
         <translation>프록시 이름을 업데이트할 수 없습니다</translation>
     </message>
+    <message>
+        <source>Cannot set Default Proxy</source>
+        <translation>기본 프록시를 설정할 수 없습니다</translation>
+    </message>
 </context>
 <context>
     <name>ProxiesWindow</name>
@@ -3871,6 +3875,14 @@ Please check other program with the same path.</source>
     <message>
         <source>Relay is stopped</source>
         <translation>릴레이 중지됨</translation>
+    </message>
+    <message>
+        <source>Set as Default Proxy</source>
+        <translation>기본 프록시로 설정</translation>
+    </message>
+    <message>
+        <source>Reset Default Proxy</source>
+        <translation>기본 프록시 재설정</translation>
     </message>
     <message>
         <source>Relay is running with errors. Not listening: %1</source>
@@ -3965,6 +3977,10 @@ QUIC(UDP 포트 443)은 프록시를 거치지 않습니다: 차단되며, 브�
     <message>
         <source>Host is not resolved</source>
         <translation>호스트를 확인할 수 없음</translation>
+    </message>
+    <message>
+        <source>Default Proxy</source>
+        <translation>기본 프록시</translation>
     </message>
     <message>
         <source>Off</source>

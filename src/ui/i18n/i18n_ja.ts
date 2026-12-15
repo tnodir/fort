@@ -3853,6 +3853,10 @@ Please check other program with the same path.</source>
         <source>Cannot update Proxy&apos;s name</source>
         <translation>プロキシの名前を更新できません</translation>
     </message>
+    <message>
+        <source>Cannot set Default Proxy</source>
+        <translation>デフォルトのプロキシを設定できません</translation>
+    </message>
 </context>
 <context>
     <name>ProxiesWindow</name>
@@ -3871,6 +3875,14 @@ Please check other program with the same path.</source>
     <message>
         <source>Relay is stopped</source>
         <translation>リレーは停止しています</translation>
+    </message>
+    <message>
+        <source>Set as Default Proxy</source>
+        <translation>デフォルトのプロキシに設定</translation>
+    </message>
+    <message>
+        <source>Reset Default Proxy</source>
+        <translation>デフォルトのプロキシをリセット</translation>
     </message>
     <message>
         <source>Relay is running with errors. Not listening: %1</source>
@@ -3965,6 +3977,10 @@ QUIC (UDP ポート 443) はプロキシを経由しません: ブロックさ�
     <message>
         <source>Host is not resolved</source>
         <translation>ホストが解決されていません</translation>
+    </message>
+    <message>
+        <source>Default Proxy</source>
+        <translation>デフォルトのプロキシ</translation>
     </message>
     <message>
         <source>Off</source>

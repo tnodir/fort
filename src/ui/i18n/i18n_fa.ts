@@ -3853,6 +3853,10 @@ Please check other program with the same path.</source>
         <source>Cannot update Proxy&apos;s name</source>
         <translation>به‌روزرسانی نام پروکسی ممکن نیست</translation>
     </message>
+    <message>
+        <source>Cannot set Default Proxy</source>
+        <translation>تنظیم پروکسی پیش‌فرض ممکن نیست</translation>
+    </message>
 </context>
 <context>
     <name>ProxiesWindow</name>
@@ -3871,6 +3875,14 @@ Please check other program with the same path.</source>
     <message>
         <source>Relay is stopped</source>
         <translation>رله متوقف است</translation>
+    </message>
+    <message>
+        <source>Set as Default Proxy</source>
+        <translation>تنظیم به‌عنوان پروکسی پیش‌فرض</translation>
+    </message>
+    <message>
+        <source>Reset Default Proxy</source>
+        <translation>بازنشانی پروکسی پیش‌فرض</translation>
     </message>
     <message>
         <source>Relay is running with errors. Not listening: %1</source>
@@ -3965,6 +3977,10 @@ QUIC (پورت UDP 443) از طریق پروکسی نمی‌رود: مسدود �
     <message>
         <source>Host is not resolved</source>
         <translation>میزبان تفکیک نشده است</translation>
+    </message>
+    <message>
+        <source>Default Proxy</source>
+        <translation>پروکسی پیش‌فرض</translation>
     </message>
     <message>
         <source>Off</source>

@@ -3853,6 +3853,10 @@ Preverite drug program z isto potjo.</translation>
         <source>Cannot update Proxy&apos;s name</source>
         <translation>Imena proxyja ni mogoče posodobiti</translation>
     </message>
+    <message>
+        <source>Cannot set Default Proxy</source>
+        <translation>Privzetega proxyja ni mogoče nastaviti</translation>
+    </message>
 </context>
 <context>
     <name>ProxiesWindow</name>
@@ -3871,6 +3875,14 @@ Preverite drug program z isto potjo.</translation>
     <message>
         <source>Relay is stopped</source>
         <translation>Rele je ustavljen</translation>
+    </message>
+    <message>
+        <source>Set as Default Proxy</source>
+        <translation>Nastavi kot privzeti proxy</translation>
+    </message>
+    <message>
+        <source>Reset Default Proxy</source>
+        <translation>Ponastavi privzeti proxy</translation>
     </message>
     <message>
         <source>Relay is running with errors. Not listening: %1</source>
@@ -3965,6 +3977,10 @@ QUIC (vrata UDP 443) ne gre prek proxyja: je blokiran, brskalniki preklopijo na 
     <message>
         <source>Host is not resolved</source>
         <translation>Gostitelj ni razrešen</translation>
+    </message>
+    <message>
+        <source>Default Proxy</source>
+        <translation>Privzeti proxy</translation>
     </message>
     <message>
         <source>Off</source>

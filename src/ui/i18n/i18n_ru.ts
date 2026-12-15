@@ -3853,6 +3853,10 @@ Please check other program with the same path.</source>
         <source>Cannot update Proxy&apos;s name</source>
         <translation>Невозможно обновить наименование Прокси</translation>
     </message>
+    <message>
+        <source>Cannot set Default Proxy</source>
+        <translation>Невозможно установить прокси по умолчанию</translation>
+    </message>
 </context>
 <context>
     <name>ProxiesWindow</name>
@@ -3871,6 +3875,14 @@ Please check other program with the same path.</source>
     <message>
         <source>Relay is stopped</source>
         <translation>Ретранслятор остановлен</translation>
+    </message>
+    <message>
+        <source>Set as Default Proxy</source>
+        <translation>Сделать прокси по умолчанию</translation>
+    </message>
+    <message>
+        <source>Reset Default Proxy</source>
+        <translation>Сбросить прокси по умолчанию</translation>
     </message>
     <message>
         <source>Relay is running with errors. Not listening: %1</source>
@@ -3965,6 +3977,10 @@ QUIC (UDP-порт 443) не проксируется: он блокируетс
     <message>
         <source>Host is not resolved</source>
         <translation>Хост не разрешён</translation>
+    </message>
+    <message>
+        <source>Default Proxy</source>
+        <translation>Прокси по умолчанию</translation>
     </message>
     <message>
         <source>Off</source>

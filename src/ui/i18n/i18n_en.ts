@@ -3789,6 +3789,10 @@ Please check other program with the same path.</source>
         <source>Cannot update Proxy&apos;s name</source>
         <translation></translation>
     </message>
+    <message>
+        <source>Cannot set Default Proxy</source>
+        <translation></translation>
+    </message>
 </context>
 <context>
     <name>ProxiesWindow</name>
@@ -3806,6 +3810,14 @@ Please check other program with the same path.</source>
     </message>
     <message>
         <source>Relay is stopped</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Set as Default Proxy</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Reset Default Proxy</source>
         <translation></translation>
     </message>
     <message>
@@ -3898,6 +3910,10 @@ QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall bac
     <name>ProxyListModel</name>
     <message>
         <source>Host is not resolved</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Default Proxy</source>
         <translation></translation>
     </message>
     <message>

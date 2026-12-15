@@ -3852,6 +3852,10 @@ Lütfen aynı yolu kullanan başka bir programı dene.</translation>
         <source>Cannot update Proxy&apos;s name</source>
         <translation>Proxy&apos;nin Adı Güncellenemiyor</translation>
     </message>
+    <message>
+        <source>Cannot set Default Proxy</source>
+        <translation>Varsayılan Proxy Ayarlanamıyor</translation>
+    </message>
 </context>
 <context>
     <name>ProxiesWindow</name>
@@ -3870,6 +3874,14 @@ Lütfen aynı yolu kullanan başka bir programı dene.</translation>
     <message>
         <source>Relay is stopped</source>
         <translation>Aktarıcı Durduruldu</translation>
+    </message>
+    <message>
+        <source>Set as Default Proxy</source>
+        <translation>Varsayılan Proxy Olarak Ayarla</translation>
+    </message>
+    <message>
+        <source>Reset Default Proxy</source>
+        <translation>Varsayılan Proxy&apos;yi Sıfırla</translation>
     </message>
     <message>
         <source>Relay is running with errors. Not listening: %1</source>
@@ -3964,6 +3976,10 @@ QUIC (UDP bağlantı noktası 443) proxy üzerinden geçmez: engellenir, tarayı
     <message>
         <source>Host is not resolved</source>
         <translation>Sunucu çözümlenemedi</translation>
+    </message>
+    <message>
+        <source>Default Proxy</source>
+        <translation>Varsayılan Proxy</translation>
     </message>
     <message>
         <source>Off</source>

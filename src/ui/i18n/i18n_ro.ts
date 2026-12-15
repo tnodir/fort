@@ -3853,6 +3853,10 @@ Verificați dacă există alt program cu aceeași cale.</translation>
         <source>Cannot update Proxy&apos;s name</source>
         <translation>Numele proxy-ului nu poate fi actualizat</translation>
     </message>
+    <message>
+        <source>Cannot set Default Proxy</source>
+        <translation>Proxy-ul implicit nu poate fi setat</translation>
+    </message>
 </context>
 <context>
     <name>ProxiesWindow</name>
@@ -3871,6 +3875,14 @@ Verificați dacă există alt program cu aceeași cale.</translation>
     <message>
         <source>Relay is stopped</source>
         <translation>Releul este oprit</translation>
+    </message>
+    <message>
+        <source>Set as Default Proxy</source>
+        <translation>Setează ca proxy implicit</translation>
+    </message>
+    <message>
+        <source>Reset Default Proxy</source>
+        <translation>Resetează proxy-ul implicit</translation>
     </message>
     <message>
         <source>Relay is running with errors. Not listening: %1</source>
@@ -3965,6 +3977,10 @@ QUIC (portul UDP 443) nu trece prin proxy: este blocat, browserele revin la TCP<
     <message>
         <source>Host is not resolved</source>
         <translation>Gazda nu este rezolvată</translation>
+    </message>
+    <message>
+        <source>Default Proxy</source>
+        <translation>Proxy implicit</translation>
     </message>
     <message>
         <source>Off</source>

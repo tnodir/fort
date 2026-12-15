@@ -3856,6 +3856,10 @@ Por favor, verifica si hay otro programa con la misma ruta.</translation>
         <source>Cannot update Proxy&apos;s name</source>
         <translation>No se puede actualizar el nombre del proxy</translation>
     </message>
+    <message>
+        <source>Cannot set Default Proxy</source>
+        <translation>No se puede establecer el proxy predeterminado</translation>
+    </message>
 </context>
 <context>
     <name>ProxiesWindow</name>
@@ -3874,6 +3878,14 @@ Por favor, verifica si hay otro programa con la misma ruta.</translation>
     <message>
         <source>Relay is stopped</source>
         <translation>El relé está detenido</translation>
+    </message>
+    <message>
+        <source>Set as Default Proxy</source>
+        <translation>Establecer como proxy predeterminado</translation>
+    </message>
+    <message>
+        <source>Reset Default Proxy</source>
+        <translation>Restablecer proxy predeterminado</translation>
     </message>
     <message>
         <source>Relay is running with errors. Not listening: %1</source>
@@ -3968,6 +3980,10 @@ QUIC (puerto UDP 443) no pasa por el proxy: se bloquea, los navegadores recurren
     <message>
         <source>Host is not resolved</source>
         <translation>El host no está resuelto</translation>
+    </message>
+    <message>
+        <source>Default Proxy</source>
+        <translation>Proxy predeterminado</translation>
     </message>
     <message>
         <source>Off</source>
