@@ -22,6 +22,8 @@
 #include <util/fileutil.h>
 #include <util/variantutil.h>
 
+#include "confappbackup.h"
+#include "confappsql.h"
 #include "confmanager.h"
 #include "confproxymanager.h"
 #include "firewallconf.h"
@@ -34,267 +36,6 @@ const QLoggingCategory LC("confApp");
 
 inline constexpr int APP_END_TIMER_INTERVAL_MIN = 100;
 inline constexpr int APP_END_TIMER_INTERVAL_MAX = 24 * 60 * 60 * 1000; // 1 day
-
-inline constexpr const char *appBackupColumns[] = { "origin_path", "path", "name", "notes",
-    "is_wildcard", "apply_parent", "apply_child", "apply_spec_child", "kill_child", "block_inbound",
-    "block_outbound", "lan_only", "parked", "log_stat", "log_allowed_conn", "log_blocked_conn",
-    "blocked", "ask", "kill_process", "check_file_changes", "end_action", "end_time",
-    "creat_time" };
-
-struct AppBackupColumns
-{
-    QStringList names;
-    QStringList values; // of the backup's app "ba"
-};
-
-/* An older backup may have less columns */
-AppBackupColumns selectAppBackupColumns(const QStringList &backupColumns, const QString &schemaName)
-{
-    AppBackupColumns columns;
-
-    for (const char *name : appBackupColumns) {
-        const QLatin1String column(name);
-
-        if (backupColumns.contains(column)) {
-            columns.names.append(column);
-            columns.values.append("ba." + QString(column));
-        }
-    }
-
-    // The publishers are matched by their signers
-    if (backupColumns.contains(QLatin1String("publisher_id"))) {
-        columns.names.append("publisher_id");
-        columns.values.append("(SELECT p.publisher_id FROM publisher p"
-                              "  JOIN "
-                + SqliteDb::entityName(schemaName, "publisher")
-                + " bp ON bp.signer = p.signer"
-                  "  WHERE bp.publisher_id = ba.publisher_id)");
-    }
-
-    return columns;
-}
-
-bool importPublishersBackup(SqliteDb *sqliteDb, const QString &schemaName)
-{
-    const QString sql = "INSERT INTO publisher(signer, name, subject)"
-                        "  SELECT signer, name, subject FROM "
-            + SqliteDb::entityName(schemaName, "publisher")
-            + " bp WHERE NOT EXISTS (SELECT 1 FROM publisher WHERE signer = bp.signer);";
-
-    return DbQuery(sqliteDb).sql(sql).executeOk();
-}
-
-/* The imported Programs' files' snapshots, the Programs matched by their paths */
-bool importAppFilesBackup(SqliteDb *sqliteDb, const QString &schemaName, qint64 oldMaxAppId)
-{
-    const QString sql = "INSERT INTO app_file(app_id, path, file_version, file_signer,"
-                        "    signer_subject, sign_status, file_hash, accept_time, prev_version,"
-                        "    prev_hash, update_time)"
-                        "  SELECT a.app_id, bf.path, bf.file_version, bf.file_signer,"
-                        "    bf.signer_subject, bf.sign_status, bf.file_hash, bf.accept_time,"
-                        "    bf.prev_version, bf.prev_hash, bf.update_time"
-                        "  FROM "
-            + SqliteDb::entityName(schemaName, "app_file") + " bf JOIN "
-            + SqliteDb::entityName(schemaName, "app")
-            + " ba ON ba.app_id = bf.app_id"
-              "    JOIN app a ON a.path = ba.path"
-              "  WHERE a.app_id > ?1;";
-
-    return DbQuery(sqliteDb).sql(sql).vars({ oldMaxAppId }).executeOk();
-}
-
-#define SELECT_APP_FIELDS                                                                          \
-    "    t.app_id,"                                                                                \
-    "    t.origin_path,"                                                                           \
-    "    t.path,"                                                                                  \
-    "    t.icon_path,"                                                                             \
-    "    t.name,"                                                                                  \
-    "    t.notes,"                                                                                 \
-    "    t.is_wildcard,"                                                                           \
-    "    t.apply_parent,"                                                                          \
-    "    t.apply_child,"                                                                           \
-    "    t.apply_spec_child,"                                                                      \
-    "    t.kill_child,"                                                                            \
-    "    t.block_inbound,"                                                                         \
-    "    t.block_outbound,"                                                                        \
-    "    t.lan_only,"                                                                              \
-    "    t.parked,"                                                                                \
-    "    t.log_stat,"                                                                              \
-    "    t.log_allowed_conn,"                                                                      \
-    "    t.log_blocked_conn,"                                                                      \
-    "    t.blocked,"                                                                               \
-    "    t.ask,"                                                                                   \
-    "    t.kill_process,"                                                                          \
-    "    t.groups_mask,"                                                                           \
-    "    t.in_limit_enabled,"                                                                      \
-    "    t.out_limit_enabled,"                                                                     \
-    "    t.in_limit_id,"                                                                           \
-    "    t.out_limit_id,"                                                                          \
-    "    t.proxy_id,"                                                                              \
-    "    t.accept_zones,"                                                                          \
-    "    t.reject_zones,"                                                                          \
-    "    t.filters_text,"                                                                          \
-    "    t.publisher_id,"                                                                          \
-    "    t.check_file_changes,"                                                                    \
-    "    f.file_version,"                                                                          \
-    "    f.file_signer,"                                                                           \
-    "    f.signer_subject,"                                                                        \
-    "    f.sign_status,"                                                                           \
-    "    f.file_hash,"                                                                             \
-    "    f.accept_time,"                                                                           \
-    "    f.prev_version,"                                                                          \
-    "    f.prev_hash,"                                                                             \
-    "    f.update_time,"                                                                           \
-    "    (SELECT group_concat(r.rule_id ORDER BY r.order_index)"                                   \
-    "      FROM app_rule r WHERE r.app_id = t.app_id) AS rule_ids,"                                \
-    "    t.end_action,"                                                                            \
-    "    t.end_time,"                                                                              \
-    "    (alert.app_id IS NOT NULL) as alerted"
-
-// The snapshot of the exact path's file
-#define SELECT_APP_TABLES                                                                          \
-    "  FROM app t"                                                                                 \
-    "    LEFT JOIN app_alert alert ON alert.app_id = t.app_id"                                     \
-    "    LEFT JOIN app_file f ON f.app_id = t.app_id AND f.path = t.path AND t.is_wildcard = 0"
-
-const char *const sqlSelectAppById =
-        "SELECT" SELECT_APP_FIELDS SELECT_APP_TABLES "  WHERE t.app_id = ?1;";
-
-const char *const sqlSelectApps =
-        "SELECT" SELECT_APP_FIELDS SELECT_APP_TABLES "  ORDER BY t.is_wildcard, t.path;";
-
-const char *const sqlSelectAppsToPurge = "SELECT app_id, path FROM app"
-                                         "  WHERE is_wildcard = 0 AND parked = 0;";
-
-const char *const sqlSelectAppsWithParked = "SELECT app_id, path FROM app"
-                                            "  WHERE is_wildcard = 0;";
-
-const char *const sqlSelectMinEndApp = "SELECT MIN(end_time) FROM app"
-                                       "  WHERE end_time != 0;";
-
-const char *const sqlSelectMaxAlertAppId = "SELECT MAX(app_id) FROM app_alert;";
-
-const char *const sqlSelectEndedApps =
-        "SELECT" SELECT_APP_FIELDS SELECT_APP_TABLES "  WHERE end_time <= ?1;";
-
-const char *const sqlSelectAppIdByPath = "SELECT app_id FROM app WHERE path = ?1;";
-
-const char *const sqlSelectCheckFileAppPaths =
-        "SELECT t.path, (f.app_id IS NOT NULL) FROM app t"
-        "    LEFT JOIN app_file f ON f.app_id = t.app_id AND f.path = t.path"
-        "  WHERE t.is_wildcard = 0 AND t.check_file_changes = 1;";
-
-const char *const sqlSelectAppFile =
-        "SELECT file_version, file_signer, signer_subject, sign_status, file_hash, accept_time,"
-        "    prev_version, prev_hash, update_time"
-        "  FROM app_file WHERE app_id = ?1 AND path = ?2;";
-
-const char *const sqlSelectPublishers =
-        "SELECT publisher_id, signer, name, subject FROM publisher ORDER BY name, signer;";
-
-const char *const sqlSelectPublisherIdBySigner =
-        "SELECT publisher_id FROM publisher WHERE signer = ?1;";
-
-const char *const sqlSelectPublisherNameById =
-        "SELECT name FROM publisher WHERE publisher_id = ?1;";
-
-// The update of nothing returns the existing signer's id
-const char *const sqlInsertPublisher = "INSERT INTO publisher(signer, name, subject)"
-                                       "  VALUES(?1, ?2, ?3) ON CONFLICT(signer)"
-                                       "  DO UPDATE SET signer = excluded.signer"
-                                       "  RETURNING publisher_id;";
-
-const char *const sqlDeleteUnusedPublisher =
-        "DELETE FROM publisher WHERE publisher_id = ?1"
-        "  AND NOT EXISTS(SELECT 1 FROM app WHERE publisher_id = ?1);";
-
-const char *const sqlSelectAppFilePaths = "SELECT path FROM app_file WHERE app_id = ?1;";
-
-const char *const sqlUpsertApp = "INSERT INTO app(origin_path, path,"
-                                 "    icon_path, name, notes, is_wildcard,"
-                                 "    apply_parent, apply_child, apply_spec_child, kill_child,"
-                                 "    block_inbound, block_outbound, lan_only, parked, log_stat,"
-                                 "    log_allowed_conn, log_blocked_conn, blocked, ask,"
-                                 "    kill_process, groups_mask, in_limit_enabled,"
-                                 "    out_limit_enabled, in_limit_id, out_limit_id, proxy_id,"
-                                 "    accept_zones, reject_zones, filters_text, publisher_id,"
-                                 "    check_file_changes, end_action, end_time, creat_time)"
-                                 "  VALUES(?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13,"
-                                 "    ?14, ?15, ?16, ?17, ?18, ?19, ?20, ?21, ?22, ?23, ?24, ?25,"
-                                 "    ?26, ?27, ?28, ?29, ?30, ?31, ?32, ?33, ?34, ?35)"
-                                 "  ON CONFLICT(path) DO UPDATE"
-                                 "  SET origin_path = ?2, icon_path = ?4,"
-                                 "    name = ?5, notes = ?6, is_wildcard = ?7,"
-                                 "    apply_parent = ?8, apply_child = ?9, apply_spec_child = ?10,"
-                                 "    kill_child = ?11, block_inbound = ?12, block_outbound = ?13,"
-                                 "    lan_only = ?14, parked = ?15,"
-                                 "    log_stat = ?16, log_allowed_conn = ?17,"
-                                 "    log_blocked_conn = ?18, blocked = ?19, ask = ?20,"
-                                 "    kill_process = ?21, groups_mask = ?22,"
-                                 "    in_limit_enabled = ?23, out_limit_enabled = ?24,"
-                                 "    in_limit_id = ?25, out_limit_id = ?26, proxy_id = ?27,"
-                                 "    accept_zones = ?28, reject_zones = ?29,"
-                                 "    filters_text = ?30, publisher_id = ?31,"
-                                 "    check_file_changes = ?32, end_action = ?33, end_time = ?34"
-                                 "  RETURNING app_id;";
-
-const char *const sqlUpdateApp = "UPDATE app"
-                                 "  SET origin_path = ?2, path = ?3,"
-                                 "    icon_path = ?4, name = ?5, notes = ?6, is_wildcard = ?7,"
-                                 "    apply_parent = ?8, apply_child = ?9, apply_spec_child = ?10,"
-                                 "    kill_child = ?11, block_inbound = ?12, block_outbound = ?13,"
-                                 "    lan_only = ?14, parked = ?15,"
-                                 "    log_stat = ?16, log_allowed_conn = ?17,"
-                                 "    log_blocked_conn = ?18, blocked = ?19, ask = ?20,"
-                                 "    kill_process = ?21, groups_mask = ?22,"
-                                 "    in_limit_enabled = ?23, out_limit_enabled = ?24,"
-                                 "    in_limit_id = ?25, out_limit_id = ?26, proxy_id = ?27,"
-                                 "    accept_zones = ?28, reject_zones = ?29,"
-                                 "    filters_text = ?30, publisher_id = ?31,"
-                                 "    check_file_changes = ?32, end_action = ?33, end_time = ?34"
-                                 "  WHERE app_id = ?1"
-                                 "  RETURNING app_id;";
-
-const char *const sqlUpdateAppName = "UPDATE app SET name = ?2 WHERE app_id = ?1;";
-
-const char *const sqlUpsertAppFile =
-        "INSERT INTO app_file(app_id, path, file_version, file_signer, signer_subject,"
-        "    sign_status, file_hash, accept_time, prev_version, prev_hash, update_time)"
-        "  VALUES(?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11)"
-        "  ON CONFLICT(app_id, path) DO UPDATE"
-        "  SET file_version = ?3, file_signer = ?4, signer_subject = ?5,"
-        "    sign_status = ?6, file_hash = ?7, accept_time = ?8, prev_version = ?9,"
-        "    prev_hash = ?10, update_time = ?11;";
-
-const char *const sqlDeleteAppFile = "DELETE FROM app_file WHERE app_id = ?1 AND path = ?2;";
-
-const char *const sqlDeleteOtherAppFiles = "DELETE FROM app_file WHERE app_id = ?1 AND path != ?2;";
-
-const char *const sqlDeleteAppFiles = "DELETE FROM app_file WHERE app_id = ?1;";
-
-const char *const sqlDeleteApp = "DELETE FROM app WHERE app_id = ?1 RETURNING is_wildcard, path;";
-
-const char *const sqlInsertAppRule = "INSERT INTO app_rule(app_id, rule_id, order_index)"
-                                     "  VALUES(?1, ?2, ?3);";
-
-const char *const sqlDeleteAppRules = "DELETE FROM app_rule WHERE app_id = ?1;";
-
-const char *const sqlInsertAppAlert = "INSERT OR IGNORE INTO app_alert(app_id)"
-                                      "  SELECT app_id FROM app WHERE app_id = ?1;";
-
-const char *const sqlDeleteAppAlert = "DELETE FROM app_alert WHERE app_id = ?1;";
-
-const char *const sqlSelectAppAlertIds = "SELECT app_id FROM app_alert"
-                                         "  ORDER BY app_id DESC;";
-
-const char *const sqlDeleteAppAlerts = "DELETE FROM app_alert;";
-
-const char *const sqlUpdateAppBlocked = "UPDATE app SET blocked = ?2, ask = ?3, kill_process = ?4"
-                                        "  WHERE app_id = ?1;";
-
-const char *const sqlUpdateAppTimer = "UPDATE app SET blocked = ?2, ask = ?3, kill_process = ?4,"
-                                      "    end_action = ?5, end_time = ?6"
-                                      "  WHERE app_id = ?1;";
 
 using AppsMap = QHash<qint64, QString>;
 using AppIdsArray = QVector<qint64>;
@@ -359,7 +100,8 @@ void ConfAppManager::updateAppEndTimer()
 {
     m_appEndTimer.stop();
 
-    const qint64 endTimeMsecs = DbQuery(sqliteDb()).sql(sqlSelectMinEndApp).execute().toLongLong();
+    const qint64 endTimeMsecs =
+            DbQuery(sqliteDb()).sql(ConfAppSql::sqlSelectMinEndApp).execute().toLongLong();
     if (endTimeMsecs == 0)
         return;
 
@@ -436,7 +178,7 @@ void ConfAppManager::beginAddOrUpdateApp(App &app, bool onlyUpdate, bool &ok)
         DbVar::nullable(DateUtil::now(), onlyUpdate),
     };
 
-    const char *sql = onlyUpdate ? sqlUpdateApp : sqlUpsertApp;
+    const char *sql = onlyUpdate ? ConfAppSql::sqlUpdateApp : ConfAppSql::sqlUpsertApp;
     const auto appIdVar = DbQuery(sqliteDb(), &ok).sql(sql).vars(vars).execute();
 
     if (!onlyUpdate) {
@@ -470,7 +212,7 @@ void ConfAppManager::saveAppFiles(App &app, bool &ok)
 
     // The former paths' snapshots
     DbQuery(sqliteDb(), &ok)
-            .sql(sqlDeleteOtherAppFiles)
+            .sql(ConfAppSql::sqlDeleteOtherAppFiles)
             .vars({ app.appId, app.appPath })
             .executeOk();
 
@@ -483,7 +225,10 @@ void ConfAppManager::saveAppFile(
         qint64 appId, const QString &normPath, AppFileSnapshot &snapshot, bool &ok)
 {
     if (snapshot.isEmpty()) {
-        DbQuery(sqliteDb(), &ok).sql(sqlDeleteAppFile).vars({ appId, normPath }).executeOk();
+        DbQuery(sqliteDb(), &ok)
+                .sql(ConfAppSql::sqlDeleteAppFile)
+                .vars({ appId, normPath })
+                .executeOk();
         return;
     }
 
@@ -505,7 +250,7 @@ void ConfAppManager::saveAppFile(
         DbVar::nullable(snapshot.updateTime),
     };
 
-    DbQuery(sqliteDb(), &ok).sql(sqlUpsertAppFile).vars(vars).executeOk();
+    DbQuery(sqliteDb(), &ok).sql(ConfAppSql::sqlUpsertAppFile).vars(vars).executeOk();
 }
 
 // The snapshots of the files no longer listed by the mask's text
@@ -521,7 +266,10 @@ void ConfAppManager::deleteUnmatchedAppFiles(const App &app, bool &ok)
         if (ConfUtil::appTextPathMatched(text, path))
             continue;
 
-        DbQuery(sqliteDb(), &ok).sql(sqlDeleteAppFile).vars({ app.appId, path }).executeOk();
+        DbQuery(sqliteDb(), &ok)
+                .sql(ConfAppSql::sqlDeleteAppFile)
+                .vars({ app.appId, path })
+                .executeOk();
         if (!ok)
             return;
     }
@@ -532,7 +280,7 @@ QStringList ConfAppManager::appFilePaths(qint64 appId)
     QStringList paths;
 
     SqliteStmt stmt;
-    if (!DbQuery(sqliteDb()).sql(sqlSelectAppFilePaths).vars({ appId }).prepare(stmt))
+    if (!DbQuery(sqliteDb()).sql(ConfAppSql::sqlSelectAppFilePaths).vars({ appId }).prepare(stmt))
         return paths;
 
     while (stmt.step() == SqliteStmt::StepRow) {
@@ -607,7 +355,11 @@ qint64 ConfAppManager::appIdByPath(const QString &appOriginPath, QString &normPa
 {
     normPath = FileUtil::normalizePath(appOriginPath);
 
-    return DbQuery(sqliteDb()).sql(sqlSelectAppIdByPath).vars({ normPath }).execute().toLongLong();
+    return DbQuery(sqliteDb())
+            .sql(ConfAppSql::sqlSelectAppIdByPath)
+            .vars({ normPath })
+            .execute()
+            .toLongLong();
 }
 
 QHash<QString, bool> ConfAppManager::checkFileAppPaths()
@@ -615,7 +367,7 @@ QHash<QString, bool> ConfAppManager::checkFileAppPaths()
     QHash<QString, bool> appPaths;
 
     SqliteStmt stmt;
-    if (!DbQuery(sqliteDb()).sql(sqlSelectCheckFileAppPaths).prepare(stmt))
+    if (!DbQuery(sqliteDb()).sql(ConfAppSql::sqlSelectCheckFileAppPaths).prepare(stmt))
         return appPaths;
 
     while (stmt.step() == SqliteStmt::StepRow) {
@@ -630,7 +382,10 @@ AppFileSnapshot ConfAppManager::appFileSnapshot(qint64 appId, const QString &nor
     AppFileSnapshot snapshot;
 
     SqliteStmt stmt;
-    if (DbQuery(sqliteDb()).sql(sqlSelectAppFile).vars({ appId, normPath }).prepareRow(stmt)) {
+    if (DbQuery(sqliteDb())
+                    .sql(ConfAppSql::sqlSelectAppFile)
+                    .vars({ appId, normPath })
+                    .prepareRow(stmt)) {
         fillAppFileSnapshot(snapshot, stmt, 0);
     }
 
@@ -642,7 +397,7 @@ QVector<Publisher> ConfAppManager::publishers()
     QVector<Publisher> list;
 
     SqliteStmt stmt;
-    if (!DbQuery(sqliteDb()).sql(sqlSelectPublishers).prepare(stmt))
+    if (!DbQuery(sqliteDb()).sql(ConfAppSql::sqlSelectPublishers).prepare(stmt))
         return list;
 
     while (stmt.step() == SqliteStmt::StepRow) {
@@ -666,7 +421,7 @@ quint16 ConfAppManager::publisherIdBySigner(const QString &signer)
     }
 
     const quint16 publisherId = DbQuery(sqliteDb())
-                                        .sql(sqlSelectPublisherIdBySigner)
+                                        .sql(ConfAppSql::sqlSelectPublisherIdBySigner)
                                         .vars({ signer })
                                         .execute()
                                         .toUInt();
@@ -687,7 +442,7 @@ QString ConfAppManager::publisherNameById(quint16 publisherId)
     }
 
     const QString name = DbQuery(sqliteDb())
-                                 .sql(sqlSelectPublisherNameById)
+                                 .sql(ConfAppSql::sqlSelectPublisherNameById)
                                  .vars({ publisherId })
                                  .execute()
                                  .toString();
@@ -706,7 +461,7 @@ bool ConfAppManager::addPublisher(Publisher &publisher)
     };
 
     publisher.publisherId =
-            DbQuery(sqliteDb()).sql(sqlInsertPublisher).vars(vars).execute().toUInt();
+            DbQuery(sqliteDb()).sql(ConfAppSql::sqlInsertPublisher).vars(vars).execute().toUInt();
 
     if (!publisher.isValid())
         return false;
@@ -722,7 +477,10 @@ bool ConfAppManager::deletePublisher(quint16 publisherId)
             [&](QHash<QString, quint16>::iterator it) { return it.value() == publisherId; });
     m_publisherNamesCache.remove(publisherId);
 
-    return DbQuery(sqliteDb()).sql(sqlDeleteUnusedPublisher).vars({ publisherId }).executeOk();
+    return DbQuery(sqliteDb())
+            .sql(ConfAppSql::sqlDeleteUnusedPublisher)
+            .vars({ publisherId })
+            .executeOk();
 }
 
 bool ConfAppManager::addOrUpdateAppPath(const QString &appOriginPath, App::Action action)
@@ -756,12 +514,14 @@ bool ConfAppManager::addOrUpdateApp(App &app, bool onlyUpdate)
 
     if (ok) {
         // Alert
-        const char *sql = (app.alerted && !onlyUpdate) ? sqlInsertAppAlert : sqlDeleteAppAlert;
+        const char *sql = (app.alerted && !onlyUpdate) ? ConfAppSql::sqlInsertAppAlert
+                                                       : ConfAppSql::sqlDeleteAppAlert;
 
         DbQuery(sqliteDb()).sql(sql).vars({ app.appId }).executeOk();
 
         // Rules
-        saveRuleSetIds(sqlDeleteAppRules, sqlInsertAppRule, app.appId, app.ruleSet);
+        saveRuleSetIds(ConfAppSql::sqlDeleteAppRules, ConfAppSql::sqlInsertAppRule, app.appId,
+                app.ruleSet);
     }
 
     if (ok) {
@@ -784,7 +544,7 @@ bool ConfAppManager::updateApp(App &app)
 
 bool ConfAppManager::updateAppName(qint64 appId, const QString &appName)
 {
-    if (!executeWrite(sqlUpdateAppName, { appId, appName }))
+    if (!executeWrite(ConfAppSql::sqlUpdateAppName, { appId, appName }))
         return false;
 
     emitAppUpdated();
@@ -800,10 +560,10 @@ bool ConfAppManager::acceptAppFileChanges(qint64 appId)
 
     beginWriteTransaction();
 
-    DbQuery(sqliteDb(), &ok).sql(sqlDeleteAppFiles).vars(vars).executeOk();
+    DbQuery(sqliteDb(), &ok).sql(ConfAppSql::sqlDeleteAppFiles).vars(vars).executeOk();
 
     if (ok) {
-        DbQuery(sqliteDb(), &ok).sql(sqlDeleteAppAlert).vars(vars).executeOk();
+        DbQuery(sqliteDb(), &ok).sql(ConfAppSql::sqlDeleteAppAlert).vars(vars).executeOk();
     }
 
     endTransaction(ok);
@@ -860,7 +620,8 @@ bool ConfAppManager::deleteApps(const QVector<qint64> &appIdList)
 
 bool ConfAppManager::addAlertedApp(qint64 appId)
 {
-    const bool ok = DbQuery(sqliteDb()).sql(sqlInsertAppAlert).vars({ appId }).executeOk();
+    const bool ok =
+            DbQuery(sqliteDb()).sql(ConfAppSql::sqlInsertAppAlert).vars({ appId }).executeOk();
 
     // The already alerted or deleted app isn't alerted again
     if (!ok || sqliteDb()->changes() == 0)
@@ -890,7 +651,7 @@ bool ConfAppManager::clearAlerts()
 {
     const auto appIdList = alertedAppIds();
 
-    const bool ok = DbQuery(sqliteDb()).sql(sqlDeleteAppAlerts).executeOk();
+    const bool ok = DbQuery(sqliteDb()).sql(ConfAppSql::sqlDeleteAppAlerts).executeOk();
 
     if (ok) {
         // Reset the driver's alerted flags
@@ -910,18 +671,19 @@ bool ConfAppManager::deleteApp(qint64 appId, bool &isWildcard)
 
     const QVariantList vars = { appId };
 
-    const auto resList = DbQuery(sqliteDb(), &ok).sql(sqlDeleteApp).vars(vars).execute(2).toList();
+    const auto resList =
+            DbQuery(sqliteDb(), &ok).sql(ConfAppSql::sqlDeleteApp).vars(vars).execute(2).toList();
 
     if (ok) {
-        DbQuery(sqliteDb(), &ok).sql(sqlDeleteAppAlert).vars(vars).executeOk();
+        DbQuery(sqliteDb(), &ok).sql(ConfAppSql::sqlDeleteAppAlert).vars(vars).executeOk();
     }
 
     if (ok) {
-        DbQuery(sqliteDb(), &ok).sql(sqlDeleteAppRules).vars(vars).executeOk();
+        DbQuery(sqliteDb(), &ok).sql(ConfAppSql::sqlDeleteAppRules).vars(vars).executeOk();
     }
 
     if (ok) {
-        DbQuery(sqliteDb(), &ok).sql(sqlDeleteAppFiles).vars(vars).executeOk();
+        DbQuery(sqliteDb(), &ok).sql(ConfAppSql::sqlDeleteAppFiles).vars(vars).executeOk();
     }
 
     endTransaction(ok);
@@ -1057,7 +819,7 @@ QVector<qint64> ConfAppManager::alertedAppIds()
     QVector<qint64> appIdList;
 
     SqliteStmt stmt;
-    if (!DbQuery(sqliteDb()).sql(sqlSelectAppAlertIds).prepare(stmt))
+    if (!DbQuery(sqliteDb()).sql(ConfAppSql::sqlSelectAppAlertIds).prepare(stmt))
         return appIdList;
 
     while (stmt.step() == SqliteStmt::StepRow) {
@@ -1072,7 +834,8 @@ QVector<qint64> ConfAppManager::collectObsoleteApps(bool withParked)
 {
     QVector<qint64> appIdList;
 
-    const char *sql = withParked ? sqlSelectAppsWithParked : sqlSelectAppsToPurge;
+    const char *sql =
+            withParked ? ConfAppSql::sqlSelectAppsWithParked : ConfAppSql::sqlSelectAppsToPurge;
 
     SqliteStmt stmt;
     if (!DbQuery(sqliteDb()).sql(sql).prepare(stmt))
@@ -1101,7 +864,7 @@ QVector<qint64> ConfAppManager::collectObsoleteApps(bool withParked)
 bool ConfAppManager::walkApps(const std::function<walkAppsCallback> &func) const
 {
     SqliteStmt stmt;
-    if (!DbQuery(sqliteDb()).sql(sqlSelectApps).prepare(stmt))
+    if (!DbQuery(sqliteDb()).sql(ConfAppSql::sqlSelectApps).prepare(stmt))
         return false;
 
     while (stmt.step() == SqliteStmt::StepRow) {
@@ -1123,10 +886,10 @@ bool ConfAppManager::saveAppBlocked(const App &app)
 
     const QVariantList vars = { app.appId, app.blocked, app.ask, app.killProcess };
 
-    DbQuery(sqliteDb(), &ok).sql(sqlUpdateAppBlocked).vars(vars).executeOk();
+    DbQuery(sqliteDb(), &ok).sql(ConfAppSql::sqlUpdateAppBlocked).vars(vars).executeOk();
 
     if (ok) {
-        DbQuery(sqliteDb(), &ok).sql(sqlDeleteAppAlert).vars({ app.appId }).executeOk();
+        DbQuery(sqliteDb(), &ok).sql(ConfAppSql::sqlDeleteAppAlert).vars({ app.appId }).executeOk();
     }
 
     endTransaction(ok);
@@ -1153,10 +916,10 @@ bool ConfAppManager::saveAppTimer(const App &app)
 
     beginWriteTransaction();
 
-    DbQuery(sqliteDb(), &ok).sql(sqlUpdateAppTimer).vars(vars).executeOk();
+    DbQuery(sqliteDb(), &ok).sql(ConfAppSql::sqlUpdateAppTimer).vars(vars).executeOk();
 
     if (ok) {
-        DbQuery(sqliteDb(), &ok).sql(sqlDeleteAppAlert).vars({ app.appId }).executeOk();
+        DbQuery(sqliteDb(), &ok).sql(ConfAppSql::sqlDeleteAppAlert).vars({ app.appId }).executeOk();
     }
 
     endTransaction(ok);
@@ -1173,7 +936,7 @@ void ConfAppManager::updateAppEndTimes()
     QVector<qint64> appIdListToRemove;
 
     SqliteStmt stmt;
-    if (!stmt.prepare(sqliteDb(), sqlSelectEndedApps))
+    if (!stmt.prepare(sqliteDb(), ConfAppSql::sqlSelectEndedApps))
         return;
 
     stmt.bindDateTime(1, DateUtil::now());
@@ -1201,7 +964,7 @@ void ConfAppManager::updateAppEndTimes()
 
 qint64 ConfAppManager::getAlertAppId()
 {
-    return DbQuery(sqliteDb()).sql(sqlSelectMaxAlertAppId).execute().toLongLong();
+    return DbQuery(sqliteDb()).sql(ConfAppSql::sqlSelectMaxAlertAppId).execute().toLongLong();
 }
 
 bool ConfAppManager::importAppsBackup(const QString &path)
@@ -1216,43 +979,9 @@ bool ConfAppManager::importAppsBackup(const QString &path)
         return false;
     }
 
-    const QString schemaApp = SqliteDb::entityName(schemaName, "app");
-
-    const QStringList backupColumns = sqliteDb()->columnNames("app", schemaName);
-    const bool hasPublishers = backupColumns.contains(QLatin1String("publisher_id"));
-    const bool hasAppFiles = !sqliteDb()->columnNames("app_file", schemaName).isEmpty();
-
-    const AppBackupColumns columns = selectAppBackupColumns(backupColumns, schemaName);
-
-    const QString sql = "INSERT INTO app(" + columns.names.join(", ") + ") SELECT "
-            + columns.values.join(", ") + " FROM " + schemaApp
-            + " ba WHERE NOT EXISTS (SELECT 1 FROM app WHERE path = ba.path);";
-
     beginWriteTransaction();
 
-    const qint64 oldMaxAppId =
-            DbQuery(sqliteDb()).sql("SELECT MAX(app_id) FROM app;").execute().toLongLong();
-
-    // Import publishers
-    bool ok = !hasPublishers || importPublishersBackup(sqliteDb(), schemaName);
-
-    // Import apps
-    if (ok) {
-        DbQuery(sqliteDb(), &ok).sql(sql).executeOk();
-    }
-
-    // Import the files' snapshots
-    if (ok && hasAppFiles) {
-        ok = importAppFilesBackup(sqliteDb(), schemaName, oldMaxAppId);
-    }
-
-    // Add alerts
-    if (ok) {
-        DbQuery(sqliteDb(), &ok)
-                .sql("INSERT INTO app_alert(app_id) SELECT app_id FROM app WHERE app_id > ?1;")
-                .vars({ oldMaxAppId })
-                .executeOk();
-    }
+    bool ok = ConfAppBackup::importApps(sqliteDb(), schemaName);
 
     endTransaction(ok);
 
@@ -1312,7 +1041,7 @@ bool ConfAppManager::updateDriverConf(bool onlyFlags)
 bool ConfAppManager::loadAppById(App &app, qint64 appId)
 {
     SqliteStmt stmt;
-    if (!DbQuery(sqliteDb()).sql(sqlSelectAppById).vars({ appId }).prepareRow(stmt))
+    if (!DbQuery(sqliteDb()).sql(ConfAppSql::sqlSelectAppById).vars({ appId }).prepareRow(stmt))
         return false;
 
     fillApp(app, stmt);
