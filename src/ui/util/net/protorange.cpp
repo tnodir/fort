@@ -53,20 +53,10 @@ bool ProtoRange::fromList(const StringViewList &list, bool /*sort*/)
 
     RangeMap<proto_t> protoRangeMap;
 
-    int lineNo = 0;
-    for (const auto &line : list) {
-        ++lineNo;
-
-        const auto lineTrimmed = line.trimmed();
-        if (lineTrimmed.isEmpty() || lineTrimmed.startsWith('#')) // commented line
-            continue;
-
-        if (parseProtoLine(line, protoRangeMap) != ErrorOk) {
-            appendErrorDetails(QString("line='%1'").arg(line));
-            setErrorLineNo(lineNo);
-            return false;
-        }
-    }
+    const bool ok = parseLines(list,
+            [&](const QStringView line) { return parseProtoLine(line, protoRangeMap) == ErrorOk; });
+    if (!ok)
+        return false;
 
     fillRangeArrays<proto_t>({
             .rangeMap = protoRangeMap,

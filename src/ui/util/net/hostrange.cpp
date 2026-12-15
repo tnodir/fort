@@ -127,22 +127,8 @@ bool HostRange::fromList(const StringViewList &list, bool /*sort*/)
 {
     clear();
 
-    int lineNo = 0;
-    for (const auto &line : list) {
-        ++lineNo;
-
-        const auto lineTrimmed = line.trimmed();
-        if (lineTrimmed.isEmpty() || lineTrimmed.startsWith('#')) // commented line
-            continue;
-
-        if (parseName(lineTrimmed) != ErrorOk) {
-            appendErrorDetails(QString("line='%1'").arg(line));
-            setErrorLineNo(lineNo);
-            return false;
-        }
-    }
-
-    return true;
+    return parseLines(
+            list, [&](const QStringView line) { return parseName(line.trimmed()) == ErrorOk; });
 }
 
 void HostRange::write(ConfData &confData) const

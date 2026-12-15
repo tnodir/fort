@@ -147,20 +147,10 @@ bool IpRange::parseList(const StringViewList &list, bool sort, StringViewList *v
 
     RangeMap<ip4_t> ip4RangeMap;
 
-    int lineNo = 0;
-    for (const auto &line : list) {
-        ++lineNo;
-
-        const auto lineTrimmed = line.trimmed();
-        if (lineTrimmed.isEmpty() || lineTrimmed.startsWith('#')) // commented line
-            continue;
-
-        if (!parseListLine(line, ip4RangeMap, validList)) {
-            appendErrorDetails(QString("line='%1'").arg(line));
-            setErrorLineNo(lineNo);
-            return false;
-        }
-    }
+    const bool ok = parseLines(list,
+            [&](const QStringView line) { return parseListLine(line, ip4RangeMap, validList); });
+    if (!ok)
+        return false;
 
     fillArrays(ip4RangeMap, sort);
 

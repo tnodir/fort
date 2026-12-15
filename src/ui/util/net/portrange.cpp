@@ -53,20 +53,10 @@ bool PortRange::fromList(const StringViewList &list, bool /*sort*/)
 
     RangeMap<port_t> portRangeMap;
 
-    int lineNo = 0;
-    for (const auto &line : list) {
-        ++lineNo;
-
-        const auto lineTrimmed = line.trimmed();
-        if (lineTrimmed.isEmpty() || lineTrimmed.startsWith('#')) // commented line
-            continue;
-
-        if (parsePortLine(line, portRangeMap) != ErrorOk) {
-            appendErrorDetails(QString("line='%1'").arg(line));
-            setErrorLineNo(lineNo);
-            return false;
-        }
-    }
+    const bool ok = parseLines(list,
+            [&](const QStringView line) { return parsePortLine(line, portRangeMap) == ErrorOk; });
+    if (!ok)
+        return false;
 
     fillRangeArrays<port_t>({
             .rangeMap = portRangeMap,

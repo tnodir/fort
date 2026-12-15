@@ -5,6 +5,8 @@
 #include <QObject>
 #include <QVector>
 
+#include <functional>
+
 #include <qtcompat.h>
 #include <util/util_types.h>
 
@@ -50,6 +52,10 @@ protected:
     void setErrorDetails(const QString &errorDetails) { m_errorDetails = errorDetails; }
 
     void appendErrorDetails(const QString &errorDetails);
+
+    using ParseLineFunc = std::function<bool(const QStringView line)>;
+
+    bool parseLines(const StringViewList &list, const ParseLineFunc &parseLine);
 
     template<typename T>
     struct RangeMap

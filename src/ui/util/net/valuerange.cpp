@@ -34,3 +34,23 @@ void ValueRange::appendErrorDetails(const QString &errorDetails)
 {
     m_errorDetails += (m_errorDetails.isEmpty() ? QString() : QString(' ')) + errorDetails;
 }
+
+bool ValueRange::parseLines(const StringViewList &list, const ParseLineFunc &parseLine)
+{
+    int lineNo = 0;
+    for (const auto &line : list) {
+        ++lineNo;
+
+        const auto lineTrimmed = line.trimmed();
+        if (lineTrimmed.isEmpty() || lineTrimmed.startsWith('#')) // commented line
+            continue;
+
+        if (!parseLine(line)) {
+            appendErrorDetails(QString("line='%1'").arg(line));
+            setErrorLineNo(lineNo);
+            return false;
+        }
+    }
+
+    return true;
+}
