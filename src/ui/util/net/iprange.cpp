@@ -155,11 +155,7 @@ bool IpRange::parseList(const StringViewList &list, bool sort, StringViewList *v
         if (lineTrimmed.isEmpty() || lineTrimmed.startsWith('#')) // commented line
             continue;
 
-        if (parseIpLine(line, ip4RangeMap) == ErrorOk) {
-            if (validList) {
-                validList->append(line);
-            }
-        } else if (!validList) {
+        if (!parseListLine(line, ip4RangeMap, validList)) {
             appendErrorDetails(QString("line='%1'").arg(line));
             setErrorLineNo(lineNo);
             return false;
@@ -169,6 +165,20 @@ bool IpRange::parseList(const StringViewList &list, bool sort, StringViewList *v
     fillArrays(ip4RangeMap, sort);
 
     return true;
+}
+
+bool IpRange::parseListLine(
+        const QStringView line, RangeMap<ip4_t> &ip4RangeMap, StringViewList *validList)
+{
+    const bool ok = (parseIpLine(line, ip4RangeMap) == ErrorOk);
+    if (!validList)
+        return ok;
+
+    if (ok) {
+        validList->append(line);
+    }
+
+    return true; // skip the invalid line
 }
 
 void IpRange::fillArrays(const RangeMap<ip4_t> &ip4RangeMap, bool sort)

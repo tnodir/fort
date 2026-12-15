@@ -90,6 +90,8 @@ private:
 
     // A bad line fails the list, unless the valid lines are collected
     bool parseList(const StringViewList &list, bool sort, StringViewList *validList);
+    bool parseListLine(
+            const QStringView line, RangeMap<ip4_t> &ip4RangeMap, StringViewList *validList);
     void fillArrays(const RangeMap<ip4_t> &ip4RangeMap, bool sort);
 
     IpRange::ParseError parseIpLine(const QStringView line, RangeMap<ip4_t> &ip4RangeMap);
