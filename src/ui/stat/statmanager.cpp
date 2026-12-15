@@ -519,21 +519,19 @@ void StatManager::logAppTrafBytes(TrafLog &log, const QString &appPath, const Tr
 
 void StatManager::updateTrafficList(const TrafStmts &stmts, const TrafBytes &bytes, qint64 appId)
 {
-    int i = 0;
-    for (SqliteStmt *stmtUpdate : stmts.update) {
-        if (!updateTraffic(stmtUpdate, bytes, appId)) {
-            SqliteStmt *stmtInsert = stmts.insert.at(i);
-            if (!updateTraffic(stmtInsert, bytes, appId)) {
-                // SqliteDb has logged it
-                if (sqliteDb()->isProtocolBlocked())
-                    return;
+    const int count = stmts.update.size();
+    for (int i = 0; i < count; ++i) {
+        if (updateTraffic(stmts.update.at(i), bytes, appId)
+                || updateTraffic(stmts.insert.at(i), bytes, appId))
+            continue;
 
-                qCCritical(LC) << "Update traffic error:" << sqliteDb()->errorMessage()
-                               << "inBytes:" << bytes.inBytes << "outBytes:" << bytes.outBytes
-                               << "appId:" << appId << "index:" << i;
-            }
-        }
-        ++i;
+        // SqliteDb has logged it
+        if (sqliteDb()->isProtocolBlocked())
+            return;
+
+        qCCritical(LC) << "Update traffic error:" << sqliteDb()->errorMessage()
+                       << "inBytes:" << bytes.inBytes << "outBytes:" << bytes.outBytes
+                       << "appId:" << appId << "index:" << i;
     }
 }
 
