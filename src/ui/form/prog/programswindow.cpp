@@ -658,9 +658,8 @@ void ProgramsWindow::setupTableAppsHeader()
     header->setSortIndicatorShown(true);
     header->setSortIndicator(int(AppListColumn::CreationTime), Qt::DescendingOrder);
 
-    header->setContextMenuPolicy(Qt::CustomContextMenu);
-    connect(header, &QHeaderView::customContextMenuRequested, this,
-            &ProgramsWindow::showTableAppsHeaderMenu);
+    ControlUtil::setupHeaderMenu(
+            header, [](int column) { return AppListModel::columnName(AppListColumn(column)); });
 }
 
 void ProgramsWindow::setupAppInfoRow()
@@ -703,14 +702,6 @@ void ProgramsWindow::setupTableAppsChanged()
     refreshTableAppsChanged();
 
     connect(m_appListView, &TableView::currentIndexChanged, this, refreshTableAppsChanged);
-}
-
-void ProgramsWindow::showTableAppsHeaderMenu(const QPoint &pos)
-{
-    ControlUtil::showHeaderMenu(
-            m_appListView->horizontalHeader(), pos,
-            [](int column) { return AppListModel::columnName(AppListColumn(column)); },
-            tr("Stretch last column"));
 }
 
 void ProgramsWindow::onSortStateClicked(int sortState)

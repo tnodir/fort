@@ -1,5 +1,6 @@
 #include "controlutil.h"
 
+#include <QAbstractItemView>
 #include <QAction>
 #include <QCheckBox>
 #include <QFormLayout>
@@ -497,30 +498,65 @@ void addHeaderColumnActions(
     }
 }
 
-void addHeaderStretchAction(QMenu *menu, QHeaderView *header, const QString &text)
+void addHeaderStretchAction(QMenu *menu, QHeaderView *header)
 {
-    auto a = menu->addAction(text);
+    auto a = menu->addAction(ControlUtil::tr("Stretch last column"));
     a->setCheckable(true);
     a->setChecked(header->stretchLastSection());
 
     QObject::connect(a, &QAction::triggered, header, &QHeaderView::setStretchLastSection);
 }
 
+void resizeHeaderSectionToContents(QHeaderView *header, int column)
+{
+    const auto view = qobject_cast<QAbstractItemView *>(header->parentWidget());
+    const int size = qMax(view->sizeHintForColumn(column), header->sectionSizeHint(column));
+
+    header->resizeSection(column, size);
 }
 
-void ControlUtil::showHeaderMenu(QHeaderView *header, const QPoint &pos,
-        const std::function<QString(int column)> &columnName, const QString &stretchLastText)
+void addHeaderResizeActions(QMenu *menu, QHeaderView *header, int column)
 {
-    auto menu = createMenu();
-    deleteOnClose(menu);
+    auto a = menu->addAction(ControlUtil::tr("Resize column to contents"));
+    a->setEnabled(column >= 0);
+
+    QObject::connect(
+            a, &QAction::triggered, header, [=] { resizeHeaderSectionToContents(header, column); });
+
+    auto aAll = menu->addAction(ControlUtil::tr("Resize all columns to contents"));
+
+    QObject::connect(aAll, &QAction::triggered, header,
+            [=] { header->resizeSections(QHeaderView::ResizeToContents); });
+}
+
+void showHeaderMenu(QHeaderView *header, const QPoint &pos,
+        const std::function<QString(int column)> &columnName)
+{
+    auto menu = ControlUtil::createMenu();
+    ControlUtil::deleteOnClose(menu);
+
+    addHeaderResizeActions(menu, header, header->logicalIndexAt(pos));
+
+    menu->addSeparator();
 
     addHeaderColumnActions(menu, header, columnName);
 
     menu->addSeparator();
 
-    addHeaderStretchAction(menu, header, stretchLastText);
+    addHeaderStretchAction(menu, header);
 
     menu->popup(header->mapToGlobal(pos));
+}
+
+}
+
+void ControlUtil::setupHeaderMenu(
+        QHeaderView *header, const std::function<QString(int column)> &columnName)
+{
+    header->setContextMenuPolicy(Qt::CustomContextMenu);
+
+    QObject::connect(header, &QHeaderView::customContextMenuRequested, header,
+            [=](const QPoint &pos) { showHeaderMenu(header, pos, columnName); });
 }
 
 QMenu *ControlUtil::createMenuByLayout(QBoxLayout *layout, QWidget *parent)

@@ -2,6 +2,7 @@
 #define CONTROLUTIL_H
 
 #include <QBoxLayout>
+#include <QCoreApplication>
 #include <QObject>
 #include <QVector>
 
@@ -29,6 +30,8 @@ class LabelSpinCombo;
 
 class ControlUtil
 {
+    Q_DECLARE_TR_FUNCTIONS(ControlUtil)
+
 public:
     // A spin box's value and its range
     struct SpinValue
@@ -121,9 +124,10 @@ public:
     static void setSelectMenuTexts(QMenu *menu, const QString &title, const QStringList &texts);
     static QToolButton *createMenuToolButton(QMenu *menu);
 
-    // The header's context menu: the columns' visibility and the last section's stretch
-    static void showHeaderMenu(QHeaderView *header, const QPoint &pos,
-            const std::function<QString(int column)> &columnName, const QString &stretchLastText);
+    // The header's context menu: the columns' visibility, the last section's stretch and the
+    // sections' resizing to their contents
+    static void setupHeaderMenu(
+            QHeaderView *header, const std::function<QString(int column)> &columnName);
 
     static void setActionTexts(const QList<QAction *> &actions, const QStringList &texts);
 

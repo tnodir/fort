@@ -99,8 +99,6 @@ private:
     void setupAppInfoRow();
     void setupTableConnsChanged();
 
-    void showTableConnHeaderMenu(const QPoint &pos);
-
     void doAutoScroll();
 
     void saveTopRow();

@@ -74,8 +74,6 @@ private:
     void setupAppInfoRow();
     void setupTableAppsChanged();
 
-    void showTableAppsHeaderMenu(const QPoint &pos);
-
     void onSortStateClicked(int sortState);
     void updateSortStateCounts();
 

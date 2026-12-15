@@ -51,7 +51,6 @@ private:
     void setupTreeActivityHeader();
     void setupTreeActivityChanged();
     void updateTreeActivityExpanded();
-    void showTreeActivityHeaderMenu(const QPoint &pos);
 
 private:
     ActivityController *m_ctrl = nullptr;

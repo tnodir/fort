@@ -576,9 +576,8 @@ void ConnectionsWindow::setupTableConnListHeader()
 
     connect(header, &QHeaderView::sortIndicatorChanged, connListModel(), &ConnSearchModel::sort);
 
-    header->setContextMenuPolicy(Qt::CustomContextMenu);
-    connect(header, &QHeaderView::customContextMenuRequested, this,
-            &ConnectionsWindow::showTableConnHeaderMenu);
+    ControlUtil::setupHeaderMenu(
+            header, [](int column) { return ConnListModel::columnName(ConnListColumn(column)); });
 }
 
 void ConnectionsWindow::setupAppInfoRow()
@@ -635,14 +634,6 @@ void ConnectionsWindow::addConnFilter(const ConnRow &connRow)
     auto form = windowManager()->openProgramEditForm(conn.appPath, connRow.confAppId, this);
 
     form->addConnFilter(conn);
-}
-
-void ConnectionsWindow::showTableConnHeaderMenu(const QPoint &pos)
-{
-    ControlUtil::showHeaderMenu(
-            m_connListView->horizontalHeader(), pos,
-            [](int column) { return ConnListModel::columnName(ConnListColumn(column)); },
-            tr("Stretch last column"));
 }
 
 void ConnectionsWindow::doAutoScroll()

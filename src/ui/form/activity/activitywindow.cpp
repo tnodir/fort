@@ -328,9 +328,8 @@ void ActivityWindow::setupTreeActivityHeader()
         header->setSectionHidden(int(column), /*hide=*/true);
     }
 
-    header->setContextMenuPolicy(Qt::CustomContextMenu);
-    connect(header, &QHeaderView::customContextMenuRequested, this,
-            &ActivityWindow::showTreeActivityHeaderMenu);
+    ControlUtil::setupHeaderMenu(header,
+            [](int column) { return ActivityTreeModel::columnName(ActivityColumn(column)); });
 }
 
 void ActivityWindow::setupTreeActivityChanged()
@@ -357,12 +356,4 @@ void ActivityWindow::updateTreeActivityExpanded()
     } else {
         m_treeView->collapseAll();
     }
-}
-
-void ActivityWindow::showTreeActivityHeaderMenu(const QPoint &pos)
-{
-    ControlUtil::showHeaderMenu(
-            m_treeView->header(), pos,
-            [](int column) { return ActivityTreeModel::columnName(ActivityColumn(column)); },
-            tr("Stretch last column"));
 }
