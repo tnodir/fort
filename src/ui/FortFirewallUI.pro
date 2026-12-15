@@ -22,7 +22,9 @@ SOURCES += \
     appinfo/appnamecache.cpp \
     conf/addressgroup.cpp \
     conf/app.cpp \
+    conf/confappbackup.cpp \
     conf/confappmanager.cpp \
+    conf/confappsql.cpp \
     conf/confgroupmanager.cpp \
     conf/confmanager.cpp \
     conf/confmanagerbase.cpp \
@@ -482,7 +484,9 @@ HEADERS += \
     appinfo/appnamecache.h \
     conf/addressgroup.h \
     conf/app.h \
+    conf/confappbackup.h \
     conf/confappmanager.h \
+    conf/confappsql.h \
     conf/confgroupmanager.h \
     conf/confmanager.h \
     conf/confmanagerbase.h \
