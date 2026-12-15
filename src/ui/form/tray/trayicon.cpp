@@ -432,7 +432,7 @@ void TrayIcon::retranslateUi()
 
 void TrayIcon::retranslateProxyMenu()
 {
-    m_proxyMenu->setTitle(tr("Proxy"));
+    m_proxyMenu->setTitle(tr("Default Proxy"));
     m_proxyMenu->actions().constFirst()->setText(tr("Off"));
 }
 
