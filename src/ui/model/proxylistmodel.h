@@ -66,6 +66,7 @@ protected:
     QString sqlBase() const override;
 
 private:
+    void refreshDefaultProxy();
     void refreshStatus();
 
     QVariant dataDisplay(const QModelIndex &index) const;
@@ -75,6 +76,7 @@ private:
     // Of the relay's connections through the proxy
     QVariant dataState(const QModelIndex &index, int role) const;
 
+    bool isDefaultProxy(const QModelIndex &index) const;
     bool isHostUnresolved(const QModelIndex &index) const;
 
     static QString countsText(const ProxyRelayProxyState &state);
