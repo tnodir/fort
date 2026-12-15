@@ -254,6 +254,13 @@ QLayout *ProxyEditDialog::setupServerLayout()
 
 QLayout *ProxyEditDialog::setupOptionsLayout()
 {
+    // Proxy UDP
+    m_cbProxyUdp = new QCheckBox();
+    m_cbProxyUdp->setObjectName("cbProxyUdp");
+
+    connect(m_comboType, &QComboBox::currentIndexChanged, this,
+            &ProxyEditDialog::updateProxyUdpEnabled);
+
     // Proxy Local Addresses
     m_cbProxyLocals = new QCheckBox();
     m_cbProxyLocals->setObjectName("cbProxyLocals");
@@ -263,21 +270,8 @@ QLayout *ProxyEditDialog::setupOptionsLayout()
     m_btZones->setObjectName("btZones");
     m_btZones->setIsTristate(true);
 
-    // Proxy UDP
-    m_cbProxyUdp = new QCheckBox();
-    m_cbProxyUdp->setObjectName("cbProxyUdp");
-
-    connect(m_comboType, &QComboBox::currentIndexChanged, this,
-            &ProxyEditDialog::updateProxyUdpEnabled);
-
-    auto zonesLayout = ControlUtil::createHLayoutByWidgets({ m_btZones, /*stretch*/ nullptr });
-
-    auto layout = new QVBoxLayout();
-    layout->addWidget(m_cbProxyLocals);
-    layout->addLayout(zonesLayout);
-    layout->addWidget(m_cbProxyUdp);
-
-    return layout;
+    return ControlUtil::createHLayoutByWidgets({ m_cbProxyUdp, m_cbProxyLocals,
+            ControlUtil::createVSeparator(), m_btZones, /*stretch*/ nullptr });
 }
 
 QLayout *ProxyEditDialog::setupButtons()
