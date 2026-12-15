@@ -18,11 +18,40 @@ quint16 pathSize(const QString &path)
     return quint16(path.size()) * sizeof(wchar_t);
 }
 
+DriverCommon::LogAppHeader appHeader(const LogEntryApp *logEntry, quint16 pathLen)
+{
+    return {
+        .blocked = logEntry->blocked(),
+        .alerted = logEntry->alerted(),
+        .pathLen = pathLen,
+        .pid = logEntry->pid(),
+    };
+}
+
 FORT_LOG_PROC_HEADER procHeader(const LogEntryProcPath *logEntry, quint16 pathLen)
 {
     return {
         .path_len = pathLen,
         .process_id = logEntry->pid(),
+    };
+}
+
+FORT_LOG_PROC_START_HEADER procStartHeader(const LogEntryProcStart *logEntry, quint16 pathLen)
+{
+    return {
+        .parent_process_id = logEntry->parentPid(),
+        .create_time = logEntry->createTime(),
+        .proc = procHeader(logEntry, pathLen),
+    };
+}
+
+FORT_LOG_PROC_NEW_HEADER procNewHeader(
+        const LogEntryProcNew *logEntry, quint16 pathLen, quint16 inheritPathLen)
+{
+    return {
+        .inherit_path_len = inheritPathLen,
+        .app_id = logEntry->appId(),
+        .proc = procHeader(logEntry, pathLen),
     };
 }
 
@@ -130,14 +159,7 @@ void LogBuffer::writeEntryApp(const LogEntryApp *logEntry)
 
     char *output = appendEntry(DriverCommon::logAppSize(pathLen));
 
-    const DriverCommon::LogAppHeader header = {
-        .blocked = logEntry->blocked(),
-        .alerted = logEntry->alerted(),
-        .pathLen = pathLen,
-        .pid = logEntry->pid(),
-    };
-
-    DriverCommon::logAppHeaderWrite(output, header);
+    DriverCommon::logAppHeaderWrite(output, appHeader(logEntry, pathLen));
     writePath(output + DriverCommon::logAppHeaderSize(), path);
 }
 
@@ -263,13 +285,7 @@ void LogBuffer::writeEntryProcStart(const LogEntryProcStart *logEntry)
 
     char *output = appendEntry(DriverCommon::logProcStartSize(pathLen));
 
-    const FORT_LOG_PROC_START_HEADER header = {
-        .parent_process_id = logEntry->parentPid(),
-        .create_time = logEntry->createTime(),
-        .proc = procHeader(logEntry, pathLen),
-    };
-
-    DriverCommon::logProcStartHeaderWrite(output, header);
+    DriverCommon::logProcStartHeaderWrite(output, procStartHeader(logEntry, pathLen));
 
     writePath(output + DriverCommon::logProcStartHeaderSize(), path);
 }
@@ -301,13 +317,7 @@ void LogBuffer::writeEntryProcNew(const LogEntryProcNew *logEntry)
 
     char *output = appendEntry(DriverCommon::logProcNewSize(pathLen, inheritPathLen));
 
-    const FORT_LOG_PROC_NEW_HEADER header = {
-        .inherit_path_len = inheritPathLen,
-        .app_id = logEntry->appId(),
-        .proc = procHeader(logEntry, pathLen),
-    };
-
-    DriverCommon::logProcNewHeaderWrite(output, header);
+    DriverCommon::logProcNewHeaderWrite(output, procNewHeader(logEntry, pathLen, inheritPathLen));
 
     writePath(output + DriverCommon::logProcNewHeaderSize(), path);
     writePath(output + DriverCommon::logProcNewInheritPathOffset(pathLen), inheritPath);
@@ -336,15 +346,11 @@ void LogBuffer::readEntryStatTraf(LogEntryStatTraf *logEntry)
 {
     const char *input = entryInput();
 
-    quint16 procCount;
-    DriverCommon::logStatTrafHeaderRead(input, &procCount);
+    const quint16 procCount = DriverCommon::logStatTrafHeaderRead(input);
 
     logEntry->setProcCount(procCount);
-
-    if (procCount != 0) {
-        input += DriverCommon::logStatHeaderSize();
-        logEntry->setProcTrafBytes(reinterpret_cast<const quint32 *>(input));
-    }
+    logEntry->setProcTrafBytes(
+            reinterpret_cast<const quint32 *>(input + DriverCommon::logStatHeaderSize()));
 
     skipEntry(DriverCommon::logStatSize(procCount));
 }
@@ -403,15 +409,10 @@ void LogBuffer::readEntryFlowTraf(LogEntryFlowTraf *logEntry)
 {
     const char *input = entryInput();
 
-    quint16 flowCount;
-    DriverCommon::logFlowTrafHeaderRead(input, &flowCount);
+    const quint16 flowCount = DriverCommon::logFlowTrafHeaderRead(input);
 
     logEntry->setFlowCount(flowCount);
-
-    if (flowCount != 0) {
-        input += DriverCommon::logFlowTrafHeaderSize();
-        logEntry->setFlowsData(input);
-    }
+    logEntry->setFlowsData(input + DriverCommon::logFlowTrafHeaderSize());
 
     skipEntry(DriverCommon::logFlowTrafSize(flowCount));
 }

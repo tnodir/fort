@@ -122,7 +122,7 @@ FORT_LOG_PROC_START_HEADER logProcStartHeaderRead(const char *input);
 void logProcNewHeaderWrite(char *output, const FORT_LOG_PROC_NEW_HEADER &header);
 FORT_LOG_PROC_NEW_HEADER logProcNewHeaderRead(const char *input);
 
-void logStatTrafHeaderRead(const char *input, quint16 *procCount);
+quint16 logStatTrafHeaderRead(const char *input);
 
 void logTimeWrite(char *output, qint64 unixTime, int systemTimeChanged);
 void logTimeRead(const char *input, qint64 *unixTime, int *systemTimeChanged);
@@ -131,7 +131,7 @@ void logProcPidWrite(char *output, FortLogType type, quint32 pid);
 void logProcPidRead(const char *input, quint32 *pid);
 
 void logFlowTrafHeaderWrite(char *output, quint16 flowCount);
-void logFlowTrafHeaderRead(const char *input, quint16 *flowCount);
+quint16 logFlowTrafHeaderRead(const char *input);
 
 char *logFlowStatWrite(char *output, const FORT_FLOW_STAT &flowStat);
 FORT_FLOW_STAT logFlowStatRead(const char *input);

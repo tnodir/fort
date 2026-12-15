@@ -505,9 +505,13 @@ FORT_LOG_PROC_NEW_HEADER logProcNewHeaderRead(const char *input)
     return header;
 }
 
-void logStatTrafHeaderRead(const char *input, quint16 *procCount)
+quint16 logStatTrafHeaderRead(const char *input)
 {
-    fort_log_stat_traf_header_read(input, procCount);
+    quint16 procCount;
+
+    fort_log_stat_traf_header_read(input, &procCount);
+
+    return procCount;
 }
 
 void logTimeWrite(char *output, qint64 unixTime, int systemTimeChanged)
@@ -535,9 +539,13 @@ void logFlowTrafHeaderWrite(char *output, quint16 flowCount)
     fort_log_flow_traf_header_write(output, flowCount);
 }
 
-void logFlowTrafHeaderRead(const char *input, quint16 *flowCount)
+quint16 logFlowTrafHeaderRead(const char *input)
 {
-    fort_log_flow_traf_header_read(input, flowCount);
+    quint16 flowCount;
+
+    fort_log_flow_traf_header_read(input, &flowCount);
+
+    return flowCount;
 }
 
 char *logFlowStatWrite(char *output, const FORT_FLOW_STAT &flowStat)
