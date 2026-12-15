@@ -3,6 +3,7 @@
 
 #include <form/controls/listwindow.h>
 
+class QAction;
 class QLabel;
 
 class ProxiesController;
@@ -43,14 +44,24 @@ protected slots:
 
 private:
     void setupHeader();
+    void setupEditMenu();
     void setupRelayStatus();
     void setupTableProxiesHeader();
+
+    // 0: no Proxy at the row
+    quint8 proxyIdAt(int row) const;
+
+    void setDefaultSelectedProxy();
+    void resetDefaultProxy();
+    void updateDefaultProxyActions();
 
     void updateRelayStatus();
 
     static QString relayStatusText(const ProxyRelayStatus &status);
 
 private:
+    QAction *m_actSetDefault = nullptr;
+    QAction *m_actResetDefault = nullptr;
     QLabel *m_iconRelayError = nullptr;
     QLabel *m_labelRelayStatus = nullptr;
 

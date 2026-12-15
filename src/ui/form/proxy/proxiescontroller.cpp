@@ -27,3 +27,8 @@ bool ProxiesController::updateProxyName(int proxyId, const QString &name)
     return checkResult(
             confProxyManager()->updateProxyName(proxyId, name), tr("Cannot update Proxy's name"));
 }
+
+void ProxiesController::setDefaultProxy(int proxyId)
+{
+    checkResult(confProxyManager()->setDefaultProxy(proxyId), tr("Cannot set Default Proxy"));
+}

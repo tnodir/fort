@@ -19,6 +19,7 @@ public slots:
     bool addOrUpdateProxy(Proxy &proxy);
     void deleteProxy(int proxyId);
     bool updateProxyName(int proxyId, const QString &name);
+    void setDefaultProxy(int proxyId);
 };
 
 #endif // PROXIESCONTROLLER_H
