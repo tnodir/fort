@@ -1,5 +1,20 @@
 Fort Firewall ChangeLog
 
+v3.22.0, 2026-12-15:
+- UI: Proxies: Add the per-program SOCKS5 and HTTP CONNECT proxies by the local relay (Windows 8+) (#808).
+- UI: Proxies: Add the Proxies window: the relay's status, each proxy's state and last error; the Check button in the Edit dialog.
+- UI: Proxies: Add the Zones of the proxied remote addresses; the UDP option (SOCKS5 UDP ASSOCIATE).
+- UI: Programs: Add the Proxy selection of a program.
+- UI: Proxies: Add the Default Proxy: "Set as Default Proxy" in the Proxies window, the tray's Default Proxy menu (#814).
+- UI: Connections: Mark the proxied connections; Explain the proxy block's cause in the details.
+- UI: Filter Simulator: Show the proxied connection.
+- UI: Tables: Add resizing the columns to contents to the header's context menu (#835).
+- UI: Options: DNS: Add the option to redirect the system's queries by an NRPT rule.
+- UI: Main Window: Show the docks' tabs menu button on the current tab only.
+- UI: Update icons.
+- Driver: Redirect the proxied programs' TCP and UDP connections to the proxy relay.
+- Driver: Proxy: Block the proxied programs' QUIC, except the System's QUIC to the DNS Forwarder's HTTP/3 servers.
+
 v3.21.9, 2026-12-11:
 - UI: Activity: Add the Program action to the context menu (#82).
 - UI: Connections: Use the direction icons; Move the Action and Direction filters out of the Filters menu.
