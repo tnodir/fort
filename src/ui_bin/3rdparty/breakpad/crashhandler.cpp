@@ -35,6 +35,7 @@ void processMinidump(const CrashHandler *crashHandler, const QString &dumpFilePa
     logWarning() << "Crash dump created:" << newFilePath;
 }
 
+// @CodeScene(disable:"Excess Number of Function Arguments")
 bool minidumpCallback(const wchar_t *dumpPath, const wchar_t *minidumpId, void *context,
         EXCEPTION_POINTERS *exinfo, MDRawAssertionInfo *assertion, bool succeeded)
 {
