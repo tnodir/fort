@@ -5177,10 +5177,6 @@ Perda de pacotes: %2</translation>
         <translation>Gráficos</translation>
     </message>
     <message>
-        <source>Proxy</source>
-        <translation>Proxy</translation>
-    </message>
-    <message>
         <source>Off</source>
         <translation>Desativado</translation>
     </message>
@@ -5195,6 +5191,10 @@ Perda de pacotes: %2</translation>
     <message>
         <source>Filter Mode</source>
         <translation>Modo do Filtro</translation>
+    </message>
+    <message>
+        <source>Default Proxy</source>
+        <translation>Proxy Padrão</translation>
     </message>
     <message>
         <source>Are you sure to select the &quot;%1&quot;?</source>

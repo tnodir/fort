@@ -5178,10 +5178,6 @@ Packet loss: %2</source>
         <translation>المخططات</translation>
     </message>
     <message>
-        <source>Proxy</source>
-        <translation>الوكيل</translation>
-    </message>
-    <message>
         <source>Off</source>
         <translation>إيقاف</translation>
     </message>
@@ -5196,6 +5192,10 @@ Packet loss: %2</source>
     <message>
         <source>Filter Mode</source>
         <translation>نمط المرشّح</translation>
+    </message>
+    <message>
+        <source>Default Proxy</source>
+        <translation>الوكيل الافتراضي</translation>
     </message>
     <message>
         <source>Are you sure to select the &quot;%1&quot;?</source>

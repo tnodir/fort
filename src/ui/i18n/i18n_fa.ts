@@ -5178,10 +5178,6 @@ Packet loss: %2</source>
         <translation>نمودارها</translation>
     </message>
     <message>
-        <source>Proxy</source>
-        <translation>پروکسی</translation>
-    </message>
-    <message>
         <source>Off</source>
         <translation>خاموش</translation>
     </message>
@@ -5196,6 +5192,10 @@ Packet loss: %2</source>
     <message>
         <source>Filter Mode</source>
         <translation>حالت فیلتر</translation>
+    </message>
+    <message>
+        <source>Default Proxy</source>
+        <translation>پروکسی پیش‌فرض</translation>
     </message>
     <message>
         <source>Are you sure to select the &quot;%1&quot;?</source>

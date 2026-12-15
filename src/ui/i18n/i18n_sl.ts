@@ -5178,10 +5178,6 @@ Izguba paketov: %2</translation>
         <translation>Grafi</translation>
     </message>
     <message>
-        <source>Proxy</source>
-        <translation>Proxy</translation>
-    </message>
-    <message>
         <source>Off</source>
         <translation>Izklopljeno</translation>
     </message>
@@ -5196,6 +5192,10 @@ Izguba paketov: %2</translation>
     <message>
         <source>Filter Mode</source>
         <translation>Način filtra</translation>
+    </message>
+    <message>
+        <source>Default Proxy</source>
+        <translation>Privzeti proxy</translation>
     </message>
     <message>
         <source>Are you sure to select the &quot;%1&quot;?</source>

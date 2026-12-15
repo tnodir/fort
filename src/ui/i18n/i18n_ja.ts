@@ -5178,10 +5178,6 @@ Packet loss: %2</source>
         <translation>グラフ一覧</translation>
     </message>
     <message>
-        <source>Proxy</source>
-        <translation>プロキシ</translation>
-    </message>
-    <message>
         <source>Off</source>
         <translation>オフ</translation>
     </message>
@@ -5196,6 +5192,10 @@ Packet loss: %2</source>
     <message>
         <source>Filter Mode</source>
         <translation>フィルターモード</translation>
+    </message>
+    <message>
+        <source>Default Proxy</source>
+        <translation>デフォルトのプロキシ</translation>
     </message>
     <message>
         <source>Are you sure to select the &quot;%1&quot;?</source>

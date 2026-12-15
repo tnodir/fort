@@ -5106,10 +5106,6 @@ Packet loss: %2</source>
         <translation></translation>
     </message>
     <message>
-        <source>Proxy</source>
-        <translation></translation>
-    </message>
-    <message>
         <source>Off</source>
         <translation></translation>
     </message>
@@ -5123,6 +5119,10 @@ Packet loss: %2</source>
     </message>
     <message>
         <source>Filter Mode</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Default Proxy</source>
         <translation></translation>
     </message>
     <message>

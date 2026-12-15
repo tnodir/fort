@@ -5178,10 +5178,6 @@ Utrata pakietów: %2</translation>
         <translation>Wykresy</translation>
     </message>
     <message>
-        <source>Proxy</source>
-        <translation>Proxy</translation>
-    </message>
-    <message>
         <source>Off</source>
         <translation>Wyłączone</translation>
     </message>
@@ -5196,6 +5192,10 @@ Utrata pakietów: %2</translation>
     <message>
         <source>Filter Mode</source>
         <translation>Tryb filtrowania</translation>
+    </message>
+    <message>
+        <source>Default Proxy</source>
+        <translation>Domyślne proxy</translation>
     </message>
     <message>
         <source>Are you sure to select the &quot;%1&quot;?</source>

@@ -5178,10 +5178,6 @@ Mất gói tin: %2</translation>
         <translation>Các biểu đồ</translation>
     </message>
     <message>
-        <source>Proxy</source>
-        <translation>Proxy</translation>
-    </message>
-    <message>
         <source>Off</source>
         <translation>Tắt</translation>
     </message>
@@ -5196,6 +5192,10 @@ Mất gói tin: %2</translation>
     <message>
         <source>Filter Mode</source>
         <translation>Chế độ lọc</translation>
+    </message>
+    <message>
+        <source>Default Proxy</source>
+        <translation>Proxy mặc định</translation>
     </message>
     <message>
         <source>Are you sure to select the &quot;%1&quot;?</source>

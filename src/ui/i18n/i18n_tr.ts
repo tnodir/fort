@@ -5177,10 +5177,6 @@ Paket kaybı: %2</translation>
         <translation>Tablolar</translation>
     </message>
     <message>
-        <source>Proxy</source>
-        <translation>Proxy</translation>
-    </message>
-    <message>
         <source>Off</source>
         <translation>Kapalı</translation>
     </message>
@@ -5195,6 +5191,10 @@ Paket kaybı: %2</translation>
     <message>
         <source>Filter Mode</source>
         <translation>Filtreleme Modu </translation>
+    </message>
+    <message>
+        <source>Default Proxy</source>
+        <translation>Varsayılan Proxy</translation>
     </message>
     <message>
         <source>Are you sure to select the &quot;%1&quot;?</source>

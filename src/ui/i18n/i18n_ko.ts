@@ -5178,10 +5178,6 @@ Packet loss: %2</source>
         <translation>그래프 목록</translation>
     </message>
     <message>
-        <source>Proxy</source>
-        <translation>프록시</translation>
-    </message>
-    <message>
         <source>Off</source>
         <translation>끄기</translation>
     </message>
@@ -5196,6 +5192,10 @@ Packet loss: %2</source>
     <message>
         <source>Filter Mode</source>
         <translation>필터 모드</translation>
+    </message>
+    <message>
+        <source>Default Proxy</source>
+        <translation>기본 프록시</translation>
     </message>
     <message>
         <source>Are you sure to select the &quot;%1&quot;?</source>

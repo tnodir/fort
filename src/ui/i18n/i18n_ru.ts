@@ -5178,10 +5178,6 @@ Packet loss: %2</source>
         <translation>Графики</translation>
     </message>
     <message>
-        <source>Proxy</source>
-        <translation>Прокси</translation>
-    </message>
-    <message>
         <source>Off</source>
         <translation>Выкл.</translation>
     </message>
@@ -5196,6 +5192,10 @@ Packet loss: %2</source>
     <message>
         <source>Filter Mode</source>
         <translation>Режим фильтра</translation>
+    </message>
+    <message>
+        <source>Default Proxy</source>
+        <translation>Прокси по умолчанию</translation>
     </message>
     <message>
         <source>Are you sure to select the &quot;%1&quot;?</source>

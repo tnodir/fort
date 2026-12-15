@@ -5178,10 +5178,6 @@ Packet loss: %2</source>
         <translation>图表</translation>
     </message>
     <message>
-        <source>Proxy</source>
-        <translation>代理</translation>
-    </message>
-    <message>
         <source>Off</source>
         <translation>关闭</translation>
     </message>
@@ -5196,6 +5192,10 @@ Packet loss: %2</source>
     <message>
         <source>Filter Mode</source>
         <translation>过滤模式</translation>
+    </message>
+    <message>
+        <source>Default Proxy</source>
+        <translation>默认代理</translation>
     </message>
     <message>
         <source>Are you sure to select the &quot;%1&quot;?</source>
