@@ -287,6 +287,19 @@ FORT_API BOOL fort_svchost_path_check(PCFORT_APP_PATH path)
     return TRUE;
 }
 
+inline static USHORT fort_link_path_length(PCWSTR buffer, ULONG length)
+{
+    if (buffer[length / sizeof(WCHAR) - 1] == L'\0') {
+        length -= sizeof(WCHAR); /* chop terminating zero */
+    }
+
+    if (buffer[length / sizeof(WCHAR) - 1] == L'\\') {
+        length -= sizeof(WCHAR); /* chop terminating backslash */
+    }
+
+    return (USHORT) length;
+}
+
 inline static NTSTATUS fort_resolve_link_handle(HANDLE linkHandle, PUNICODE_STRING outPath)
 {
     NTSTATUS status;
@@ -303,15 +316,7 @@ inline static NTSTATUS fort_resolve_link_handle(HANDLE linkHandle, PUNICODE_STRI
     }
 
     if (NT_SUCCESS(status)) {
-        if (outPath->Buffer[outLength / sizeof(WCHAR) - 1] == L'\0') {
-            outLength -= sizeof(WCHAR); /* chop terminating zero */
-        }
-
-        if (outPath->Buffer[outLength / sizeof(WCHAR) - 1] == L'\\') {
-            outLength -= sizeof(WCHAR); /* chop terminating backslash */
-        }
-
-        outPath->Length = (USHORT) outLength;
+        outPath->Length = fort_link_path_length(outPath->Buffer, outLength);
     }
 
     return status;
