@@ -34,6 +34,9 @@ public:
     virtual bool deleteProxy(quint8 proxyId);
     virtual bool updateProxyName(quint8 proxyId, const QString &name);
 
+    // 0: Off
+    bool setDefaultProxy(quint8 proxyId);
+
     // The ini's default Proxy may be missing: by a failed save or an imported DB
     void resetMissingDefaultProxy();
 

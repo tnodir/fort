@@ -188,6 +188,14 @@ bool ConfProxyManager::updateProxyName(quint8 proxyId, const QString &name)
     return true;
 }
 
+bool ConfProxyManager::setDefaultProxy(quint8 proxyId)
+{
+    Fort::conf().setDefaultProxyId(proxyId);
+
+    // Writes the driver's whole conf: the Apps' Proxy is changed
+    return Fort::confManager()->saveFlags();
+}
+
 void ConfProxyManager::resetMissingDefaultProxy()
 {
     const quint8 proxyId = Fort::conf().defaultProxyId();
@@ -314,16 +322,11 @@ bool ConfProxyManager::saveProxy(Proxy &proxy, bool isNew)
 
 bool ConfProxyManager::resetDefaultProxy(quint8 proxyId)
 {
-    auto &conf = Fort::conf();
-
-    if (conf.defaultProxyId() != proxyId)
+    if (Fort::conf().defaultProxyId() != proxyId)
         return false;
 
     // The Proxy's id can be reused
-    conf.setDefaultProxyId(0);
-
-    // Writes the driver's whole conf: the Apps' Proxy is changed
-    return Fort::confManager()->saveFlags();
+    return setDefaultProxy(0);
 }
 
 void ConfProxyManager::fillProxy(Proxy &proxy, const SqliteStmt &stmt)

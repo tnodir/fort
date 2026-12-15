@@ -17,6 +17,7 @@ enum ProxyAction : qint8 {
     ProxyActionInvalid = -1,
     ProxyActionAdd = 0,
     ProxyActionDel,
+    ProxyActionDefault,
     ProxyActionReport,
 };
 
@@ -33,7 +34,7 @@ static_assert(std::size(relayStateNames) == ProxyRelayStatus::StateCount);
 QStringList proxyActionNames()
 {
     // Sync with enum ProxyAction
-    return { "add", "del", "report" };
+    return { "add", "del", "default", "report" };
 }
 
 ProxyAction proxyActionByText(const QString &commandText)
@@ -167,6 +168,25 @@ bool deleteProxy(ProcessCommandResult &r, const QVariantList &args)
     return true;
 }
 
+bool setDefaultProxy(ProcessCommandResult &r, const QVariantList &args)
+{
+    const QString proxyText = args.value(1).toString();
+    const bool isOff = (proxyText == "off");
+    const uint proxyId = isOff ? 0 : proxyText.toUInt();
+
+    if (!isOff && !ControlCommandUtil::proxyExists(proxyId)) {
+        ControlCommandUtil::setErrorResult(r, "Proxy not found");
+        return true;
+    }
+
+    if (!Fort::confProxyManager()->setDefaultProxy(proxyId)) {
+        r.errorMessage = "Cannot set the Default Proxy";
+        return false;
+    }
+
+    return true;
+}
+
 QString unresolvedProxiesText(const ProxyRelayStatus &status)
 {
     QStringList list;
@@ -251,6 +271,8 @@ bool processProxyAction(ProcessCommandResult &r, ProxyAction proxyAction, const 
         return addProxy(r, args);
     case ProxyActionDel:
         return deleteProxy(r, args);
+    case ProxyActionDefault:
+        return setDefaultProxy(r, args);
     default:
         return reportStatus(r);
     }
@@ -264,7 +286,7 @@ bool ControlCommandProxy::processCommand(const ProcessCommandArgs &p, ProcessCom
 
     if (proxyAction == ProxyActionInvalid || p.args.size() < proxyActionArgsCount(proxyAction)) {
         r.errorMessage = "Usage: proxy add <proxy-name> <host> <port> [<key>=<value>...]"
-                         " | proxy del <proxy-id> | proxy report;"
+                         " | proxy del <proxy-id> | proxy default <proxy-id>|off | proxy report;"
                          " <key>: type (socks5|http), userName, password, proxyLocals, proxyUdp,"
                          " acceptZones, rejectZones (<zone-id>,...), notes";
         return false;
