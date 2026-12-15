@@ -58,12 +58,7 @@ void ProxiesWindow::restoreWindowState()
 
 ProxyEditDialog *ProxiesWindow::showProxyEditDialog(int proxyId, QWidget *parent)
 {
-    auto ctrl = new ProxiesController();
-
-    auto w = new ProxyEditDialog(ctrl, parent);
-    ControlUtil::deleteOnClose(w);
-
-    ctrl->setParent(w);
+    auto w = DialogUtil::createEditDialog<ProxyEditDialog, ProxiesController>(parent);
 
     // Initialize the Proxy edit dialog
     {

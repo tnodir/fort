@@ -33,6 +33,20 @@ public:
     static QMessageBox *createMessageBox(const MessageBoxArg &ba, QWidget *parent = nullptr);
 
     static void showDialog(QWidget *box);
+
+    // The edit dialog with its own controller, deleted on close
+    template<class Dialog, class Controller>
+    static Dialog *createEditDialog(QWidget *parent)
+    {
+        auto ctrl = new Controller();
+
+        auto w = new Dialog(ctrl, parent);
+        w->setAttribute(Qt::WA_DeleteOnClose);
+
+        ctrl->setParent(w);
+
+        return w;
+    }
 };
 
 #endif // DIALOGUTIL_H

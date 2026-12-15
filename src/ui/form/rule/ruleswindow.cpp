@@ -455,16 +455,11 @@ RulesWindow *RulesWindow::showRulesDialog(quint8 selectRuleTypes, QWidget *paren
 
 RuleEditDialog *RulesWindow::showRuleEditDialog(int ruleId, QWidget *parent)
 {
-    auto ctrl = new RulesController();
-
-    auto w = new RuleEditDialog(ctrl, parent);
-    ControlUtil::deleteOnClose(w);
-
-    ctrl->setParent(w);
+    auto w = DialogUtil::createEditDialog<RuleEditDialog, RulesController>(parent);
 
     // Initialize the Rule edit dialog
     {
-        const auto ruleRow = ctrl->ruleListModel()->ruleRowById(ruleId);
+        const auto ruleRow = w->ctrl()->ruleListModel()->ruleRowById(ruleId);
         w->initialize(ruleRow);
     }
 

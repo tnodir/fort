@@ -4,7 +4,6 @@
 
 #include <conf/confgroupmanager.h>
 #include <conf/confmanager.h>
-#include <form/controls/controlutil.h>
 #include <form/controls/tableview.h>
 #include <form/dialog/dialogutil.h>
 #include <fortglobal.h>
@@ -70,12 +69,7 @@ void GroupsWindow::restoreWindowState()
 
 GroupEditDialog *GroupsWindow::showGroupEditDialog(int groupId, QWidget *parent)
 {
-    auto ctrl = new GroupsController();
-
-    auto w = new GroupEditDialog(ctrl, parent);
-    ControlUtil::deleteOnClose(w);
-
-    ctrl->setParent(w);
+    auto w = DialogUtil::createEditDialog<GroupEditDialog, GroupsController>(parent);
 
     // Initialize the Group edit dialog
     {
