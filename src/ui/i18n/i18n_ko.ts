@@ -156,10 +156,6 @@
         <source>Activity</source>
         <translation>활동</translation>
     </message>
-    <message>
-        <source>Stretch last column</source>
-        <translation>마지막 열 늘리기</translation>
-    </message>
 </context>
 <context>
     <name>AddressesPage</name>
@@ -843,16 +839,27 @@ Make sure that you have a fresh backup.</source>
         <translation>표시된 연결</translation>
     </message>
     <message>
-        <source>Stretch last column</source>
-        <translation>마지막 열 늘리기</translation>
-    </message>
-    <message>
         <source>Lookup IP</source>
         <translation>IP 조회</translation>
     </message>
     <message>
         <source>Connections</source>
         <translation>연결</translation>
+    </message>
+</context>
+<context>
+    <name>ControlUtil</name>
+    <message>
+        <source>Stretch last column</source>
+        <translation>마지막 열 늘리기</translation>
+    </message>
+    <message>
+        <source>Resize column to contents</source>
+        <translation>열 너비를 내용에 맞추기</translation>
+    </message>
+    <message>
+        <source>Resize all columns to contents</source>
+        <translation>모든 열 너비를 내용에 맞추기</translation>
     </message>
 </context>
 <context>
@@ -3740,10 +3747,6 @@ Please check other program with the same path.</source>
     <message>
         <source>Alerts</source>
         <translation>경고</translation>
-    </message>
-    <message>
-        <source>Stretch last column</source>
-        <translation>마지막 열 늘리기</translation>
     </message>
     <message>
         <source>Remove Alerted Programs</source>

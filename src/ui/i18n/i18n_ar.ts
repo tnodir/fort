@@ -156,10 +156,6 @@
         <source>Activity</source>
         <translation>النشاط</translation>
     </message>
-    <message>
-        <source>Stretch last column</source>
-        <translation>توسيع العمود الأخير</translation>
-    </message>
 </context>
 <context>
     <name>AddressesPage</name>
@@ -843,16 +839,27 @@ Make sure that you have a fresh backup.</source>
         <translation>الاتصالات المعروضة</translation>
     </message>
     <message>
-        <source>Stretch last column</source>
-        <translation>توسيع العمود الأخير</translation>
-    </message>
-    <message>
         <source>Lookup IP</source>
         <translation>البحث عن عنوان IP</translation>
     </message>
     <message>
         <source>Connections</source>
         <translation>الاتصالات</translation>
+    </message>
+</context>
+<context>
+    <name>ControlUtil</name>
+    <message>
+        <source>Stretch last column</source>
+        <translation>توسيع العمود الأخير</translation>
+    </message>
+    <message>
+        <source>Resize column to contents</source>
+        <translation>تغيير حجم العمود ليناسب المحتوى</translation>
+    </message>
+    <message>
+        <source>Resize all columns to contents</source>
+        <translation>تغيير حجم كل الأعمدة لتناسب المحتوى</translation>
     </message>
 </context>
 <context>
@@ -3740,10 +3747,6 @@ Please check other program with the same path.</source>
     <message>
         <source>Alerts</source>
         <translation>التنبيهات</translation>
-    </message>
-    <message>
-        <source>Stretch last column</source>
-        <translation>توسيع العمود الأخير</translation>
     </message>
     <message>
         <source>Remove Alerted Programs</source>

@@ -156,10 +156,6 @@
         <source>Activity</source>
         <translation>فعالیت</translation>
     </message>
-    <message>
-        <source>Stretch last column</source>
-        <translation>گسترش ستون آخر</translation>
-    </message>
 </context>
 <context>
     <name>AddressesPage</name>
@@ -843,16 +839,27 @@ Make sure that you have a fresh backup.</source>
         <translation>اتصال‌های نمایش‌داده‌شده</translation>
     </message>
     <message>
-        <source>Stretch last column</source>
-        <translation>گسترش ستون آخر</translation>
-    </message>
-    <message>
         <source>Lookup IP</source>
         <translation>جستجوی IP</translation>
     </message>
     <message>
         <source>Connections</source>
         <translation>اتصال‌ها</translation>
+    </message>
+</context>
+<context>
+    <name>ControlUtil</name>
+    <message>
+        <source>Stretch last column</source>
+        <translation>گسترش ستون آخر</translation>
+    </message>
+    <message>
+        <source>Resize column to contents</source>
+        <translation>تنظیم اندازه ستون بر اساس محتوا</translation>
+    </message>
+    <message>
+        <source>Resize all columns to contents</source>
+        <translation>تنظیم اندازه همه ستون‌ها بر اساس محتوا</translation>
     </message>
 </context>
 <context>
@@ -3740,10 +3747,6 @@ Please check other program with the same path.</source>
     <message>
         <source>Alerts</source>
         <translation>هشدارها</translation>
-    </message>
-    <message>
-        <source>Stretch last column</source>
-        <translation>گسترش ستون آخر</translation>
     </message>
     <message>
         <source>Remove Alerted Programs</source>

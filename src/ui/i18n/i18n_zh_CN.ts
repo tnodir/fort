@@ -156,10 +156,6 @@
         <source>Activity</source>
         <translation>活动</translation>
     </message>
-    <message>
-        <source>Stretch last column</source>
-        <translation>拉伸最后一列</translation>
-    </message>
 </context>
 <context>
     <name>AddressesPage</name>
@@ -843,16 +839,27 @@ Make sure that you have a fresh backup.</source>
         <translation>显示的连接</translation>
     </message>
     <message>
-        <source>Stretch last column</source>
-        <translation>拉伸最后一列</translation>
-    </message>
-    <message>
         <source>Lookup IP</source>
         <translation>查找IP</translation>
     </message>
     <message>
         <source>Connections</source>
         <translation>连接</translation>
+    </message>
+</context>
+<context>
+    <name>ControlUtil</name>
+    <message>
+        <source>Stretch last column</source>
+        <translation>拉伸最后一列</translation>
+    </message>
+    <message>
+        <source>Resize column to contents</source>
+        <translation>调整列宽以适应内容</translation>
+    </message>
+    <message>
+        <source>Resize all columns to contents</source>
+        <translation>调整所有列宽以适应内容</translation>
     </message>
 </context>
 <context>
@@ -3740,10 +3747,6 @@ Please check other program with the same path.</source>
     <message>
         <source>Alerts</source>
         <translation>提示</translation>
-    </message>
-    <message>
-        <source>Stretch last column</source>
-        <translation>拉伸最后一列</translation>
     </message>
     <message>
         <source>Remove Alerted Programs</source>

@@ -156,10 +156,6 @@
         <source>Activity</source>
         <translation>Attività</translation>
     </message>
-    <message>
-        <source>Stretch last column</source>
-        <translation>Allunga l&apos;ultima colonna</translation>
-    </message>
 </context>
 <context>
     <name>AddressesPage</name>
@@ -843,16 +839,27 @@ Assicurati di avere un nuovo backup.</translation>
         <translation>Connessioni mostrate</translation>
     </message>
     <message>
-        <source>Stretch last column</source>
-        <translation>Allunga l&apos;ultima colonna</translation>
-    </message>
-    <message>
         <source>Lookup IP</source>
         <translation>Ricerca IP</translation>
     </message>
     <message>
         <source>Connections</source>
         <translation>Collegamenti</translation>
+    </message>
+</context>
+<context>
+    <name>ControlUtil</name>
+    <message>
+        <source>Stretch last column</source>
+        <translation>Allunga l&apos;ultima colonna</translation>
+    </message>
+    <message>
+        <source>Resize column to contents</source>
+        <translation>Adatta la colonna al contenuto</translation>
+    </message>
+    <message>
+        <source>Resize all columns to contents</source>
+        <translation>Adatta tutte le colonne al contenuto</translation>
     </message>
 </context>
 <context>
@@ -3740,10 +3747,6 @@ Controllare un altro programma con lo stesso percorso.</translation>
     <message>
         <source>Alerts</source>
         <translation>Allerte</translation>
-    </message>
-    <message>
-        <source>Stretch last column</source>
-        <translation>Allunga l&apos;ultima colonna</translation>
     </message>
     <message>
         <source>Remove Alerted Programs</source>

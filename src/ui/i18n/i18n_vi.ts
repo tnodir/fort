@@ -156,10 +156,6 @@
         <source>Activity</source>
         <translation>Hoạt động</translation>
     </message>
-    <message>
-        <source>Stretch last column</source>
-        <translation>Kéo giãn cột cuối cùng</translation>
-    </message>
 </context>
 <context>
     <name>AddressesPage</name>
@@ -843,16 +839,27 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
         <translation>Các kết nối đang hiển thị</translation>
     </message>
     <message>
-        <source>Stretch last column</source>
-        <translation>Kéo giãn cột cuối cùng</translation>
-    </message>
-    <message>
         <source>Lookup IP</source>
         <translation>Tra cứu IP</translation>
     </message>
     <message>
         <source>Connections</source>
         <translation>Kết nối</translation>
+    </message>
+</context>
+<context>
+    <name>ControlUtil</name>
+    <message>
+        <source>Stretch last column</source>
+        <translation>Kéo giãn cột cuối cùng</translation>
+    </message>
+    <message>
+        <source>Resize column to contents</source>
+        <translation>Điều chỉnh cột vừa nội dung</translation>
+    </message>
+    <message>
+        <source>Resize all columns to contents</source>
+        <translation>Điều chỉnh tất cả các cột vừa nội dung</translation>
     </message>
 </context>
 <context>
@@ -3740,10 +3747,6 @@ Vui lòng kiểm tra chương trình khác có cùng đường dẫn.</translati
     <message>
         <source>Alerts</source>
         <translation>Cảnh báo</translation>
-    </message>
-    <message>
-        <source>Stretch last column</source>
-        <translation>Kéo giãn cột cuối cùng</translation>
     </message>
     <message>
         <source>Remove Alerted Programs</source>

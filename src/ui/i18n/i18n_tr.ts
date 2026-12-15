@@ -156,10 +156,6 @@
         <source>Activity</source>
         <translation>Etkinlik</translation>
     </message>
-    <message>
-        <source>Stretch last column</source>
-        <translation>Son Sütunu Uzat</translation>
-    </message>
 </context>
 <context>
     <name>AddressesPage</name>
@@ -843,16 +839,27 @@ Yeni bir yedeğin olduğundan emin ol.</translation>
         <translation>Gösterilen Bağlantılar</translation>
     </message>
     <message>
-        <source>Stretch last column</source>
-        <translation>Son Sütunu Uzat</translation>
-    </message>
-    <message>
         <source>Lookup IP</source>
         <translation>IP Adresini Sorgula </translation>
     </message>
     <message>
         <source>Connections</source>
         <translation>Bağlantılar</translation>
+    </message>
+</context>
+<context>
+    <name>ControlUtil</name>
+    <message>
+        <source>Stretch last column</source>
+        <translation>Son Sütunu Uzat</translation>
+    </message>
+    <message>
+        <source>Resize column to contents</source>
+        <translation>Sütunu İçeriğe Sığdır</translation>
+    </message>
+    <message>
+        <source>Resize all columns to contents</source>
+        <translation>Tüm Sütunları İçeriğe Sığdır</translation>
     </message>
 </context>
 <context>
@@ -3739,10 +3746,6 @@ Lütfen aynı yolu kullanan başka bir programı dene.</translation>
     <message>
         <source>Alerts</source>
         <translation>Uyarılar</translation>
-    </message>
-    <message>
-        <source>Stretch last column</source>
-        <translation>Son Sütunu Uzat </translation>
     </message>
     <message>
         <source>Remove Alerted Programs</source>

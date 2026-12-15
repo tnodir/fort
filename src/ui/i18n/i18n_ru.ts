@@ -156,10 +156,6 @@
         <source>Activity</source>
         <translation>Активность</translation>
     </message>
-    <message>
-        <source>Stretch last column</source>
-        <translation>Растянуть последнюю колонку</translation>
-    </message>
 </context>
 <context>
     <name>AddressesPage</name>
@@ -843,16 +839,27 @@ Make sure that you have a fresh backup.</source>
         <translation>Показанные соединения</translation>
     </message>
     <message>
-        <source>Stretch last column</source>
-        <translation>Растянуть последнюю колонку</translation>
-    </message>
-    <message>
         <source>Lookup IP</source>
         <translation>Поиск IP</translation>
     </message>
     <message>
         <source>Connections</source>
         <translation>Соединения</translation>
+    </message>
+</context>
+<context>
+    <name>ControlUtil</name>
+    <message>
+        <source>Stretch last column</source>
+        <translation>Растянуть последнюю колонку</translation>
+    </message>
+    <message>
+        <source>Resize column to contents</source>
+        <translation>Подогнать ширину колонки по содержимому</translation>
+    </message>
+    <message>
+        <source>Resize all columns to contents</source>
+        <translation>Подогнать ширину всех колонок по содержимому</translation>
     </message>
 </context>
 <context>
@@ -3740,10 +3747,6 @@ Please check other program with the same path.</source>
     <message>
         <source>Alerts</source>
         <translation>Оповещения</translation>
-    </message>
-    <message>
-        <source>Stretch last column</source>
-        <translation>Растянуть последнюю колонку</translation>
     </message>
     <message>
         <source>Remove Alerted Programs</source>

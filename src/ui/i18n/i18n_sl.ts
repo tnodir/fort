@@ -156,10 +156,6 @@
         <source>Activity</source>
         <translation>Dejavnost</translation>
     </message>
-    <message>
-        <source>Stretch last column</source>
-        <translation>Raztegnite zadnji stolpec</translation>
-    </message>
 </context>
 <context>
     <name>AddressesPage</name>
@@ -843,16 +839,27 @@ Prepričajte se, da imate svežo varnostno kopijo.</translation>
         <translation>Prikazane povezave</translation>
     </message>
     <message>
-        <source>Stretch last column</source>
-        <translation>Raztegnite zadnji stolpec</translation>
-    </message>
-    <message>
         <source>Lookup IP</source>
         <translation>Iskanje IP-ja</translation>
     </message>
     <message>
         <source>Connections</source>
         <translation>Povezave</translation>
+    </message>
+</context>
+<context>
+    <name>ControlUtil</name>
+    <message>
+        <source>Stretch last column</source>
+        <translation>Raztegnite zadnji stolpec</translation>
+    </message>
+    <message>
+        <source>Resize column to contents</source>
+        <translation>Prilagodite stolpec vsebini</translation>
+    </message>
+    <message>
+        <source>Resize all columns to contents</source>
+        <translation>Prilagodite vse stolpce vsebini</translation>
     </message>
 </context>
 <context>
@@ -3740,10 +3747,6 @@ Preverite drug program z isto potjo.</translation>
     <message>
         <source>Alerts</source>
         <translation>Opozorila</translation>
-    </message>
-    <message>
-        <source>Stretch last column</source>
-        <translation>Raztegnite zadnji stolpec</translation>
     </message>
     <message>
         <source>Remove Alerted Programs</source>

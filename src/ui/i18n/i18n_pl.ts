@@ -156,10 +156,6 @@
         <source>Activity</source>
         <translation>Aktywność</translation>
     </message>
-    <message>
-        <source>Stretch last column</source>
-        <translation>Rozciągnij ostatnią kolumnę</translation>
-    </message>
 </context>
 <context>
     <name>AddressesPage</name>
@@ -843,16 +839,27 @@ Upewnij się, że masz świeżą kopię zapasową.</translation>
         <translation>Pokazane połączenia</translation>
     </message>
     <message>
-        <source>Stretch last column</source>
-        <translation>Rozciągnij ostatnią kolumnę</translation>
-    </message>
-    <message>
         <source>Lookup IP</source>
         <translation>Wyszukaj IP</translation>
     </message>
     <message>
         <source>Connections</source>
         <translation>Połączenia</translation>
+    </message>
+</context>
+<context>
+    <name>ControlUtil</name>
+    <message>
+        <source>Stretch last column</source>
+        <translation>Rozciągnij ostatnią kolumnę</translation>
+    </message>
+    <message>
+        <source>Resize column to contents</source>
+        <translation>Dopasuj kolumnę do zawartości</translation>
+    </message>
+    <message>
+        <source>Resize all columns to contents</source>
+        <translation>Dopasuj wszystkie kolumny do zawartości</translation>
     </message>
 </context>
 <context>
@@ -3740,10 +3747,6 @@ Sprawdź inny program o tej samej ścieżce.</translation>
     <message>
         <source>Alerts</source>
         <translation>Alerty</translation>
-    </message>
-    <message>
-        <source>Stretch last column</source>
-        <translation>Rozciągnij ostatnią kolumnę</translation>
     </message>
     <message>
         <source>Remove Alerted Programs</source>

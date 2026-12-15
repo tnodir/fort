@@ -156,10 +156,6 @@
         <source>Activity</source>
         <translation>Aktivität</translation>
     </message>
-    <message>
-        <source>Stretch last column</source>
-        <translation>Letzte Spalte strecken</translation>
-    </message>
 </context>
 <context>
     <name>AddressesPage</name>
@@ -843,16 +839,27 @@ Stellen Sie sicher, dass Sie eine neue Sicherung haben.</translation>
         <translation>Angezeigte Verbindungen</translation>
     </message>
     <message>
-        <source>Stretch last column</source>
-        <translation>Letzte Spalte strecken</translation>
-    </message>
-    <message>
         <source>Lookup IP</source>
         <translation>IP nachschlagen</translation>
     </message>
     <message>
         <source>Connections</source>
         <translation>Verbindungen</translation>
+    </message>
+</context>
+<context>
+    <name>ControlUtil</name>
+    <message>
+        <source>Stretch last column</source>
+        <translation>Letzte Spalte strecken</translation>
+    </message>
+    <message>
+        <source>Resize column to contents</source>
+        <translation>Spaltenbreite an Inhalt anpassen</translation>
+    </message>
+    <message>
+        <source>Resize all columns to contents</source>
+        <translation>Breite aller Spalten an Inhalt anpassen</translation>
     </message>
 </context>
 <context>
@@ -3740,10 +3747,6 @@ Bitte prüfen Sie ein anderes Programm mit demselben Pfad.</translation>
     <message>
         <source>Alerts</source>
         <translation>Warnungen</translation>
-    </message>
-    <message>
-        <source>Stretch last column</source>
-        <translation>Letzte Spalte strecken</translation>
     </message>
     <message>
         <source>Remove Alerted Programs</source>

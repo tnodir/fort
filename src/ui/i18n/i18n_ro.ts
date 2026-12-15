@@ -156,10 +156,6 @@
         <source>Activity</source>
         <translation>Activitate</translation>
     </message>
-    <message>
-        <source>Stretch last column</source>
-        <translation>Extinde ultima coloană</translation>
-    </message>
 </context>
 <context>
     <name>AddressesPage</name>
@@ -843,16 +839,27 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
         <translation>Conexiuni afișate</translation>
     </message>
     <message>
-        <source>Stretch last column</source>
-        <translation>Extinde ultima coloană</translation>
-    </message>
-    <message>
         <source>Lookup IP</source>
         <translation>Caută IP-ul</translation>
     </message>
     <message>
         <source>Connections</source>
         <translation>Conexiuni</translation>
+    </message>
+</context>
+<context>
+    <name>ControlUtil</name>
+    <message>
+        <source>Stretch last column</source>
+        <translation>Extinde ultima coloană</translation>
+    </message>
+    <message>
+        <source>Resize column to contents</source>
+        <translation>Ajustează coloana la conținut</translation>
+    </message>
+    <message>
+        <source>Resize all columns to contents</source>
+        <translation>Ajustează toate coloanele la conținut</translation>
     </message>
 </context>
 <context>
@@ -3740,10 +3747,6 @@ Verificați dacă există alt program cu aceeași cale.</translation>
     <message>
         <source>Alerts</source>
         <translation>Alerte</translation>
-    </message>
-    <message>
-        <source>Stretch last column</source>
-        <translation>Extinde ultima coloană</translation>
     </message>
     <message>
         <source>Remove Alerted Programs</source>

@@ -156,10 +156,6 @@
         <source>Activity</source>
         <translation></translation>
     </message>
-    <message>
-        <source>Stretch last column</source>
-        <translation></translation>
-    </message>
 </context>
 <context>
     <name>AddressesPage</name>
@@ -841,15 +837,26 @@ Make sure that you have a fresh backup.</source>
         <translation></translation>
     </message>
     <message>
-        <source>Stretch last column</source>
-        <translation></translation>
-    </message>
-    <message>
         <source>Lookup IP</source>
         <translation></translation>
     </message>
     <message>
         <source>Connections</source>
+        <translation></translation>
+    </message>
+</context>
+<context>
+    <name>ControlUtil</name>
+    <message>
+        <source>Stretch last column</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Resize column to contents</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Resize all columns to contents</source>
         <translation></translation>
     </message>
 </context>
@@ -3675,10 +3682,6 @@ Please check other program with the same path.</source>
     </message>
     <message>
         <source>Alerts</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Stretch last column</source>
         <translation></translation>
     </message>
     <message>
