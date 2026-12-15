@@ -132,12 +132,9 @@ void AppPendingConnSearchModel::updateTimer()
 
 void AppPendingConnSearchModel::updateTimeoutsProgress()
 {
-    if (rowCount() == 0)
-        return;
-
     const int column = int(ConnListColumn::Action);
 
-    emit dataChanged(index(0, column), index(rowCount() - 1, column), { Qt::DecorationRole });
+    emitColumnsChanged(column, column, { Qt::DecorationRole });
 }
 
 bool AppPendingConnSearchModel::isListedApp() const

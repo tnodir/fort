@@ -98,14 +98,7 @@ void TableItemModel::refresh()
 {
     invalidateRowCache();
 
-    const int rowCount = this->rowCount();
-    if (rowCount <= 0)
-        return;
-
-    const auto firstCell = index(0, 0);
-    const auto lastCell = index(rowCount - 1, columnCount() - 1);
-
-    emit dataChanged(firstCell, lastCell);
+    emitColumnsChanged(0, columnCount() - 1);
 }
 
 void TableItemModel::refreshTexts()
@@ -135,6 +128,15 @@ void TableItemModel::updateRowCache(int row) const
     }
 
     tableRow().row = row;
+}
+
+void TableItemModel::emitColumnsChanged(int first, int last, const QList<int> &roles)
+{
+    const int rowCount = this->rowCount();
+    if (rowCount <= 0)
+        return;
+
+    emit dataChanged(index(0, first), index(rowCount - 1, last), roles);
 }
 
 void TableItemModel::fillQueryVars(QVariantHash & /*vars*/) const { }

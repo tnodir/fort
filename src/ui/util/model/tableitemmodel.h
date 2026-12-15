@@ -59,6 +59,9 @@ protected:
     virtual void invalidateRowCache() const;
     void updateRowCache(int row) const;
 
+    // Of all rows
+    void emitColumnsChanged(int first, int last, const QList<int> &roles = {});
+
     virtual void fillQueryVars(QVariantHash &vars) const;
     virtual void fillQueryVarsForRow(QVariantHash &vars, int row) const;
 

@@ -85,12 +85,7 @@ QVariant ProxyListModel::data(const QModelIndex &index, int role) const
 
 void ProxyListModel::refreshStatus()
 {
-    const int rowCount = this->rowCount();
-    if (rowCount <= 0)
-        return;
-
-    emit dataChanged(index(0, int(ProxyListColumn::Address)),
-            index(rowCount - 1, int(ProxyListColumn::State)));
+    emitColumnsChanged(int(ProxyListColumn::Address), int(ProxyListColumn::State));
 }
 
 QVariant ProxyListModel::dataDisplay(const QModelIndex &index) const

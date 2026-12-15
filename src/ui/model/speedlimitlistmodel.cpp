@@ -281,12 +281,7 @@ void SpeedLimitListModel::setStatusData(const QByteArray &v)
 
     m_statusData = v;
 
-    const int rowCount = this->rowCount();
-    if (rowCount <= 0)
-        return;
-
-    emit dataChanged(index(0, int(SpeedLimitListColumn::Queue)),
-            index(rowCount - 1, int(SpeedLimitListColumn::Dropped)));
+    emitColumnsChanged(int(SpeedLimitListColumn::Queue), int(SpeedLimitListColumn::Dropped));
 }
 
 QString SpeedLimitListModel::columnName(const SpeedLimitListColumn column)
