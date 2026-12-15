@@ -2,6 +2,15 @@
 
 #include <util/triggertimer.h>
 
+namespace {
+
+bool isDisplayChanged(const QList<int> &roles)
+{
+    return roles.isEmpty() || roles.contains(Qt::DisplayRole);
+}
+
+}
+
 TableItemModel::TableItemModel(QObject *parent) : QAbstractItemModel(parent) { }
 
 QModelIndex TableItemModel::index(int row, int column, const QModelIndex &parent) const
@@ -47,11 +56,13 @@ void TableItemModel::connectColumnChanged(
         int column, const QObject *context, const std::function<void()> &handler)
 {
     connect(this, &TableItemModel::modelReset, context, handler);
-    connect(this, &TableItemModel::dataChanged, context, [=](const QModelIndex &topLeft) {
-        if (topLeft.column() == column) {
-            handler();
-        }
-    });
+    connect(this, &TableItemModel::dataChanged, context,
+            [=](const QModelIndex &topLeft, const QModelIndex & /*bottomRight*/,
+                    const QList<int> &roles) {
+                if (topLeft.column() == column && isDisplayChanged(roles)) {
+                    handler();
+                }
+            });
 }
 
 void TableItemModel::resetLater()

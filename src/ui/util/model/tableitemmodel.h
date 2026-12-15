@@ -37,7 +37,7 @@ public:
 
     Qt::ItemFlags flags(const QModelIndex &index) const override;
 
-    // Calls the handler on the reset and on the change of the column's data
+    // Calls the handler on the reset and on the change of the column's texts
     void connectColumnChanged(
             int column, const QObject *context, const std::function<void()> &handler);
 
