@@ -11,6 +11,7 @@
 #include <util/textmatcher.h>
 #include <util/triggertimer.h>
 
+#include "activityservicenames.h"
 #include "activitysnapshot.h"
 
 enum class ActivityColumn : qint8 {
@@ -196,6 +197,8 @@ private:
     QString m_textFilter;
     TextMatcher m_textMatcher;
     TriggerTimer m_searchTimer;
+
+    ActivityServiceNames m_serviceNames;
 
     std::unique_ptr<ActivityGroupNode> m_root; // the invisible top
 

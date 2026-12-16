@@ -17,6 +17,7 @@ struct ActivityProcRow
     qint64 appId = 0; // 0 - unknown Program
     QString path;
     QString parentPath; // empty - unknown
+    QString serviceNames; // the running services of a svchost.exe process, not of the DB
 
     bool operator==(const ActivityProcRow &o) const = default;
 };

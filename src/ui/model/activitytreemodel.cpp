@@ -63,6 +63,9 @@ void ActivityTreeModel::setActive(bool active)
     } else {
         disconnect(activityManager(), &ActivityManager::activityChanged, this,
                 &ActivityTreeModel::refresh);
+
+        // The PIDs may be reused till the next read
+        m_serviceNames.clear();
     }
 }
 
@@ -473,6 +476,8 @@ void ActivityTreeModel::refresh()
     ActivitySnapshot snapshot;
     if (!snapshot.read(m_allProcs))
         return;
+
+    m_serviceNames.fill(snapshot.procs);
 
     // The sums are of all the flows of the shown Programs and processes
     ActivityShown shown = ActivityShown::build(snapshot);

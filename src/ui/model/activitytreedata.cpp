@@ -85,8 +85,19 @@ bool isAppExeProc(const ActivityProcNode &n)
     return !app.isWildcard && FileUtil::normalizePath(n.row.path) == app.appPath;
 }
 
+QString procSortNameOf(const ActivityProcNode &n)
+{
+    const QString &serviceNames = n.row.serviceNames;
+
+    return serviceNames.isEmpty() ? appInfoCache()->appName(n.row.path) : serviceNames;
+}
+
 QString procNameOf(const ActivityProcNode &n)
 {
+    if (!n.row.serviceNames.isEmpty()) {
+        return nameWithPid(n.row.serviceNames, n.row.pid);
+    }
+
     if (isAppExeProc(n)) {
         return ActivityTreeModel::tr("Process %1").arg(n.row.pid);
     }
@@ -366,8 +377,7 @@ const ActivityColumnFuncs columnFuncsList[] = {
                     },
             .procCompare =
                     [](const ActivityProcNode &a, const ActivityProcNode &b) {
-                        return compareTexts(appInfoCache()->appName(a.row.path),
-                                appInfoCache()->appName(b.row.path));
+                        return compareTexts(procSortNameOf(a), procSortNameOf(b));
                     },
             .flowCompare =
                     [](const ActivityFlowRow &a, const ActivityFlowRow &b) {
