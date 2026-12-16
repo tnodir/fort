@@ -507,6 +507,11 @@ void addHeaderStretchAction(QMenu *menu, QHeaderView *header)
     QObject::connect(a, &QAction::triggered, header, &QHeaderView::setStretchLastSection);
 }
 
+bool canResizeHeaderSection(QHeaderView *header, int column)
+{
+    return column >= 0 && header->sectionResizeMode(column) != QHeaderView::Fixed;
+}
+
 void resizeHeaderSectionToContents(QHeaderView *header, int column)
 {
     const auto view = qobject_cast<QAbstractItemView *>(header->parentWidget());
@@ -515,18 +520,30 @@ void resizeHeaderSectionToContents(QHeaderView *header, int column)
     header->resizeSection(column, size);
 }
 
+void resizeAllHeaderSectionsToContents(QHeaderView *header)
+{
+    const int count = header->count();
+
+    for (int i = 0; i < count; ++i) {
+        if (header->isSectionHidden(i) || !canResizeHeaderSection(header, i))
+            continue;
+
+        resizeHeaderSectionToContents(header, i);
+    }
+}
+
 void addHeaderResizeActions(QMenu *menu, QHeaderView *header, int column)
 {
     auto a = menu->addAction(ControlUtil::tr("Resize column to contents"));
-    a->setEnabled(column >= 0);
+    a->setEnabled(canResizeHeaderSection(header, column));
 
     QObject::connect(
             a, &QAction::triggered, header, [=] { resizeHeaderSectionToContents(header, column); });
 
     auto aAll = menu->addAction(ControlUtil::tr("Resize all columns to contents"));
 
-    QObject::connect(aAll, &QAction::triggered, header,
-            [=] { header->resizeSections(QHeaderView::ResizeToContents); });
+    QObject::connect(
+            aAll, &QAction::triggered, header, [=] { resizeAllHeaderSectionsToContents(header); });
 }
 
 void showHeaderMenu(QHeaderView *header, const QPoint &pos,
