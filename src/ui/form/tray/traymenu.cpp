@@ -179,8 +179,8 @@ void TrayMenu::updateMenu(bool onlyFlags)
     }
 
     updateMenuFlags();
-    updateActionHotKeys();
-    updateHotKeys();
+
+    hotKeyManager()->initialize(iniUser());
 }
 
 void TrayMenu::setupConnections()
@@ -245,12 +245,12 @@ void TrayMenu::setupTopActions()
     m_mainAction = MenuUtil::addAction(
             this, { ":/icons/fort.png", this, SLOT(onShowWindowAction()), WindowMain });
     m_mainAction->setObjectName("mainAction");
-    addHotKey(m_mainAction, HotKey::main);
+    hotKeyManager()->addAction(m_mainAction, HotKey::main);
 
     m_programsAction = MenuUtil::addAction(
             this, { ":/icons/application.png", this, SLOT(onShowWindowAction()), WindowPrograms });
     m_programsAction->setObjectName("programsAction");
-    addHotKey(m_programsAction, HotKey::programs);
+    hotKeyManager()->addAction(m_programsAction, HotKey::programs);
 
     m_programsOrAlertAction = MenuUtil::addAction(this, { QString() });
     m_programsOrAlertAction->setObjectName("programsOrAlertAction");
@@ -271,7 +271,7 @@ void TrayMenu::setupTopActions()
             { QString(), this, SLOT(switchTrayFlag(bool)), tray::ActionSwitchFilterEnabled,
                     /*checkable=*/true });
     m_filterEnabledAction->setObjectName("filterEnabledAction");
-    addHotKey(m_filterEnabledAction, HotKey::filter);
+    hotKeyManager()->addAction(m_filterEnabledAction, HotKey::filter);
 
     m_snoozeAlertsAction = MenuUtil::addAction(this,
             { QString(), this, SLOT(switchTrayFlag(bool)), tray::ActionSwitchSnoozeAlerts,
@@ -279,7 +279,7 @@ void TrayMenu::setupTopActions()
     m_snoozeAlertsAction->setObjectName("snoozeAlertsAction");
     m_snoozeAlertsAction->setIcon(IconUtil::checkableIcon(
             snoozeAlertsIconPath(/*snoozed=*/false), snoozeAlertsIconPath(/*snoozed=*/true)));
-    addHotKey(m_snoozeAlertsAction, HotKey::snoozeAlerts);
+    hotKeyManager()->addAction(m_snoozeAlertsAction, HotKey::snoozeAlerts);
 
     m_blockTrafficMenu = addSelectMenu(blockTrafficIniKeys, FirewallConf::blockTrafficIconPaths());
     m_blockTrafficMenuAction =
@@ -301,44 +301,44 @@ void TrayMenu::setupOptionsMenu()
     m_optionsAction = MenuUtil::addAction(
             m_optionsMenu, { ":/icons/cog.png", this, SLOT(onShowWindowAction()), WindowOptions });
     m_optionsAction->setObjectName("optionsAction");
-    addHotKey(m_optionsAction, HotKey::options);
+    hotKeyManager()->addAction(m_optionsAction, HotKey::options);
 
     m_rulesAction = MenuUtil::addAction(
             m_optionsMenu, { ":/icons/script.png", this, SLOT(onShowWindowAction()), WindowRules });
     m_rulesAction->setObjectName("rulesAction");
-    addHotKey(m_rulesAction, HotKey::rules);
+    hotKeyManager()->addAction(m_rulesAction, HotKey::rules);
 
     m_zonesAction = MenuUtil::addAction(m_optionsMenu,
             { ":/icons/ip_class.png", this, SLOT(onShowWindowAction()), WindowZones });
     m_zonesAction->setObjectName("zonesAction");
-    addHotKey(m_zonesAction, HotKey::zones);
+    hotKeyManager()->addAction(m_zonesAction, HotKey::zones);
 
     m_optionsMenu->addSeparator();
 
     m_groupsAction = MenuUtil::addAction(m_optionsMenu,
             { ":/icons/application_double.png", this, SLOT(onShowWindowAction()), WindowGroups });
     m_groupsAction->setObjectName("groupsAction");
-    addHotKey(m_groupsAction, HotKey::groups);
+    hotKeyManager()->addAction(m_groupsAction, HotKey::groups);
 
     m_speedLimitsAction = MenuUtil::addAction(m_optionsMenu,
             { ":/icons/speedometer.png", this, SLOT(onShowWindowAction()), WindowSpeedLimits });
     m_speedLimitsAction->setObjectName("speedLimitsAction");
-    addHotKey(m_speedLimitsAction, HotKey::speedLimits);
+    hotKeyManager()->addAction(m_speedLimitsAction, HotKey::speedLimits);
 
     m_proxiesAction = MenuUtil::addAction(
             m_optionsMenu, { ":/icons/link.png", this, SLOT(onShowWindowAction()), WindowProxies });
     m_proxiesAction->setObjectName("proxiesAction");
-    addHotKey(m_proxiesAction, HotKey::proxies);
+    hotKeyManager()->addAction(m_proxiesAction, HotKey::proxies);
 
     m_timePeriodsAction = MenuUtil::addAction(m_optionsMenu,
             { ":/icons/clock.png", this, SLOT(onShowWindowAction()), WindowTimePeriods });
     m_timePeriodsAction->setObjectName("timePeriodsAction");
-    addHotKey(m_timePeriodsAction, HotKey::timePeriods);
+    hotKeyManager()->addAction(m_timePeriodsAction, HotKey::timePeriods);
 
     m_servicesAction = MenuUtil::addAction(m_optionsMenu,
             { ":/icons/windows-48.png", this, SLOT(onShowWindowAction()), WindowServices });
     m_servicesAction->setObjectName("servicesAction");
-    addHotKey(m_servicesAction, HotKey::services);
+    hotKeyManager()->addAction(m_servicesAction, HotKey::services);
 
     m_servicesAction->setEnabled(settings()->hasMasterAdmin());
 }
@@ -351,23 +351,23 @@ void TrayMenu::setupStatisticsMenu()
     m_trafficAction = MenuUtil::addAction(m_statisticsMenu,
             { ":/icons/chart_bar.png", this, SLOT(onShowWindowAction()), WindowTraffic });
     m_trafficAction->setObjectName("trafficAction");
-    addHotKey(m_trafficAction, HotKey::traffic);
+    hotKeyManager()->addAction(m_trafficAction, HotKey::traffic);
 
     m_activityAction = MenuUtil::addAction(m_statisticsMenu,
             { ":/icons/document_tree.png", this, SLOT(onShowWindowAction()), WindowActivity });
-    addHotKey(m_activityAction, HotKey::activity);
+    hotKeyManager()->addAction(m_activityAction, HotKey::activity);
 
     m_connectionsAction = MenuUtil::addAction(m_statisticsMenu,
             { ":/icons/connect.png", this, SLOT(onShowWindowAction()), WindowConnections });
     m_connectionsAction->setObjectName("connectionsAction");
-    addHotKey(m_connectionsAction, HotKey::connections);
+    hotKeyManager()->addAction(m_connectionsAction, HotKey::connections);
 
     m_statisticsMenu->addSeparator();
 
     m_filterSimAction = MenuUtil::addAction(m_statisticsMenu,
             { ":/icons/filter.png", this, SLOT(onShowWindowAction()), WindowFilterSim });
     m_filterSimAction->setObjectName("filterSimAction");
-    addHotKey(m_filterSimAction, HotKey::filterSim);
+    hotKeyManager()->addAction(m_filterSimAction, HotKey::filterSim);
 }
 
 void TrayMenu::setupGraphsMenu()
@@ -379,7 +379,7 @@ void TrayMenu::setupGraphsMenu()
             { QString(), this, SLOT(onShowWindowAction()), WindowGraph, /*checkable=*/true,
                     windowManager()->isWindowOpen(WindowGraph) });
     m_graphAction->setObjectName("graphAction");
-    addHotKey(m_graphAction, HotKey::graph);
+    hotKeyManager()->addAction(m_graphAction, HotKey::graph);
 
     m_graphActions = addGraphActions();
 
@@ -395,7 +395,7 @@ void TrayMenu::setupBottomActions()
     m_quitAction = MenuUtil::addAction(
             this, { ":/icons/standby.png", windowManager(), SIGNAL(requestQuit()) });
     m_quitAction->setObjectName("quitAction");
-    addHotKey(m_quitAction, HotKey::quit);
+    hotKeyManager()->addAction(m_quitAction, HotKey::quit);
 
     m_trayMenuAction = addMenuPopupAction(this, tray::ActionShowTrayMenu);
     m_trayMenuAction->setObjectName("trayMenuAction");
@@ -421,7 +421,7 @@ QMenu *TrayMenu::addSelectMenu(const QList<const char *> &iniKeys, const QString
     for (const char *iniKey : iniKeys) {
         QAction *a = MenuUtil::addAction(menu, { iconPaths.at(index++) });
 
-        addHotKey(a, iniKey);
+        hotKeyManager()->addAction(a, iniKey);
     }
 
     return menu;
@@ -447,7 +447,7 @@ QList<QAction *> TrayMenu::addFlagActions(int count, const char *member, const c
                 this, { QString(), this, member, tray::ActionNone, /*checkable=*/true });
 
         if (i < MAX_FKEY_COUNT) {
-            addHotKey(a, modifierIniKey);
+            hotKeyManager()->addAction(a, modifierIniKey);
         }
 
         actions.append(a);
@@ -675,52 +675,6 @@ void TrayMenu::switchTrayRuleFlag(bool checked)
     const quint16 ruleId = action->data().toUInt();
 
     confRuleManager()->updateRuleEnabled(ruleId, checked);
-}
-
-void TrayMenu::updateActionHotKeys()
-{
-    // An action's shortcut works in the app's windows without the registered hot key
-    const bool enabled = iniUser().hotKeyEnabled();
-
-    int groupIndex = 0;
-    int ruleIndex = 0;
-    int index = 0;
-    for (auto action : hotKeyManager()->actions()) {
-        const auto &iniKey = m_actionIniKeys[index];
-
-        const QString shortcutText = enabled ? iniUser().hotKeyValue(iniKey) : QString();
-        QKeySequence shortcut = QKeySequence::fromString(shortcutText);
-
-        if (!shortcut.isEmpty() && iniKey == HotKey::appGroupModifier) {
-            const QKeyCombination key = shortcut[0];
-
-            shortcut = key.keyboardModifiers() | (Qt::Key_F1 + groupIndex);
-            ++groupIndex;
-        }
-
-        if (!shortcut.isEmpty() && iniKey == HotKey::ruleModifier) {
-            const QKeyCombination key = shortcut[0];
-
-            shortcut = key.keyboardModifiers() | (Qt::Key_F1 + ruleIndex);
-            ++ruleIndex;
-        }
-
-        action->setShortcut(shortcut);
-
-        ++index;
-    }
-}
-
-void TrayMenu::addHotKey(QAction *action, const char *iniKey)
-{
-    hotKeyManager()->addAction(action);
-
-    m_actionIniKeys.append(iniKey);
-}
-
-void TrayMenu::updateHotKeys()
-{
-    hotKeyManager()->initialize(iniUser().hotKeyGlobal());
 }
 
 void TrayMenu::onWindowVisibilityChanged(WindowCode code, bool isVisible)

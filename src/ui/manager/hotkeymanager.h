@@ -6,6 +6,7 @@
 
 #include <util/ioc/iocservice.h>
 
+class IniUser;
 class NativeEventFilter;
 
 class HotKeyManager : public QObject, public IocService
@@ -17,14 +18,13 @@ public:
 
     bool global() const { return m_global; }
 
-    const QList<QAction *> &actions() const { return m_actions; }
-
-    void initialize(bool global);
+    // Sets the actions' shortcuts by the user's ini keys and registers the global hot keys
+    void initialize(const IniUser &iniUser);
 
     void setUp() override;
     void tearDown() override;
 
-    bool addAction(QAction *action);
+    void addAction(QAction *action, const char *iniKey);
 
     void removeActions();
 
@@ -32,15 +32,22 @@ private slots:
     void onHotKeyPressed(int hotKeyId);
 
 private:
+    void updateShortcuts(const IniUser &iniUser);
     void updateActions();
 
     bool checkShortcutsChanged() const;
 
 private:
+    struct HotKeyAction
+    {
+        QKeyCombination key;
+        const char *iniKey = nullptr;
+        QAction *action = nullptr;
+    };
+
     bool m_global = false;
 
-    QList<QAction *> m_actions;
-    QVector<QKeyCombination> m_keys;
+    QList<HotKeyAction> m_hotKeyActions;
 };
 
 #endif // HOTKEYMANAGER_H

@@ -5,6 +5,7 @@
 
 #include <fortglobal.h>
 #include <manager/windowmanager.h>
+#include <user/iniuser.h>
 #include <util/osutil.h>
 
 #include "nativeeventfilter.h"
@@ -24,8 +25,12 @@ QKeyCombination getActionKey(QAction *action)
 
 HotKeyManager::HotKeyManager(QObject *parent) : QObject(parent) { }
 
-void HotKeyManager::initialize(bool global)
+void HotKeyManager::initialize(const IniUser &iniUser)
 {
+    updateShortcuts(iniUser);
+
+    const bool global = iniUser.hotKeyGlobal();
+
     if (m_global == global && !checkShortcutsChanged())
         return;
 
@@ -47,20 +52,45 @@ void HotKeyManager::tearDown()
     removeActions();
 }
 
-bool HotKeyManager::addAction(QAction *action)
+void HotKeyManager::addAction(QAction *action, const char *iniKey)
 {
-    m_actions.append(action);
-    m_keys.append(getActionKey(action));
-
-    return true;
+    m_hotKeyActions.append({ getActionKey(action), iniKey, action });
 }
 
 void HotKeyManager::removeActions()
 {
     nativeEventFilter()->unregisterHotKeys();
 
-    m_actions.clear();
-    m_keys.clear();
+    m_hotKeyActions.clear();
+}
+
+void HotKeyManager::updateShortcuts(const IniUser &iniUser)
+{
+    // An action's shortcut works in the app's windows without the registered hot key
+    const bool enabled = iniUser.hotKeyEnabled();
+
+    int groupIndex = 0;
+    int ruleIndex = 0;
+    for (const HotKeyAction &h : std::as_const(m_hotKeyActions)) {
+        const QString shortcutText = enabled ? iniUser.hotKeyValue(h.iniKey) : QString();
+        QKeySequence shortcut = QKeySequence::fromString(shortcutText);
+
+        if (!shortcut.isEmpty() && h.iniKey == HotKey::appGroupModifier) {
+            const QKeyCombination key = shortcut[0];
+
+            shortcut = key.keyboardModifiers() | (Qt::Key_F1 + groupIndex);
+            ++groupIndex;
+        }
+
+        if (!shortcut.isEmpty() && h.iniKey == HotKey::ruleModifier) {
+            const QKeyCombination key = shortcut[0];
+
+            shortcut = key.keyboardModifiers() | (Qt::Key_F1 + ruleIndex);
+            ++ruleIndex;
+        }
+
+        h.action->setShortcut(shortcut);
+    }
 }
 
 void HotKeyManager::updateActions()
@@ -70,12 +100,11 @@ void HotKeyManager::updateActions()
     nativeEventFilter->unregisterHotKeys();
 
     int hotKeyId = 0;
-    for (QAction *action : std::as_const(m_actions)) {
-        const auto key = getActionKey(action);
-        m_keys[hotKeyId] = key;
+    for (HotKeyAction &h : m_hotKeyActions) {
+        h.key = getActionKey(h.action);
 
         if (global()) {
-            nativeEventFilter->registerHotKey(hotKeyId, key);
+            nativeEventFilter->registerHotKey(hotKeyId, h.key);
         }
 
         ++hotKeyId;
@@ -84,15 +113,9 @@ void HotKeyManager::updateActions()
 
 bool HotKeyManager::checkShortcutsChanged() const
 {
-    int hotKeyId = 0;
-    for (QAction *action : std::as_const(m_actions)) {
-        const auto oldKey = getActionKey(action);
-        const auto key = m_keys[hotKeyId];
-
-        if (key != oldKey)
+    for (const HotKeyAction &h : m_hotKeyActions) {
+        if (h.key != getActionKey(h.action))
             return true;
-
-        ++hotKeyId;
     }
 
     return false;
@@ -103,7 +126,7 @@ void HotKeyManager::onHotKeyPressed(int hotKeyId)
     if (WindowManager::activateModalWidget())
         return;
 
-    QAction *action = m_actions.value(hotKeyId);
+    QAction *action = m_hotKeyActions.value(hotKeyId).action;
     if (action && action->isEnabled()) {
         action->trigger();
         OsUtil::beep();

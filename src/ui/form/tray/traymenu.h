@@ -75,11 +75,6 @@ private:
     void selectTrayFlag(QMenu *menu, QAction *action);
     void confirmSaveTrayFlags(const QString &question);
 
-    void updateActionHotKeys();
-
-    void addHotKey(QAction *action, const char *iniKey);
-    void updateHotKeys();
-
     void onWindowVisibilityChanged(WindowCode code, bool isVisible);
 
 private:
@@ -117,7 +112,6 @@ private:
     QList<QAction *> m_groupFlagActions;
     QList<QAction *> m_ruleActions;
     QList<QAction *> m_graphActions;
-    QVector<const char *> m_actionIniKeys;
 };
 
 #endif // TRAYMENU_H
