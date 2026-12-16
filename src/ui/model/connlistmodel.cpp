@@ -955,7 +955,7 @@ QString ConnListModel::columnIconPath(const ConnListColumn column)
 {
     switch (column) {
     case ConnListColumn::Country:
-        return ":/flags/zz.png";
+        return ":/icons/planet.png";
     case ConnListColumn::Direction:
         return ":/icons/direction_in_out.png";
     case ConnListColumn::Action:
