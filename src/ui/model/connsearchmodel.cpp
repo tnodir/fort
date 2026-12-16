@@ -1,61 +1,16 @@
 #include "connsearchmodel.h"
 
-#include <QHash>
-
 #include <algorithm>
 
 #include <sqlite/dbquery.h>
 #include <sqlite/dbvar.h>
 #include <sqlite/sqlitestmt.h>
 
-#include <appinfo/appinfocache.h>
-#include <fortglobal.h>
 #include <stat/statsql.h>
-#include <util/fileutil.h>
-#include <util/net/countryrange.h>
-#include <util/net/netformatutil.h>
-#include <util/net/netutil.h>
 
-using namespace Fort;
+#include "conntextmatcher.h"
 
 namespace {
-
-using AppTextHash = ConnSearchModel::AppTextHash;
-
-const QString &appSearchText(AppTextHash &appTexts, const QString &appPath)
-{
-    QString &text = appTexts[appPath];
-
-    if (text.isEmpty()) {
-        text = FileUtil::fileName(appPath) + '\n' + appInfoCache()->appName(appPath);
-    }
-
-    return text;
-}
-
-QString connSearchText(const Conn &conn, const QString &appText)
-{
-    const bool isIPv6 = conn.isIPv6;
-
-    const QStringList list = {
-        appText,
-        QString::number(conn.pid),
-        NetUtil::protocolName(conn.ipProto),
-        NetFormatUtil::ipToText(conn.localIp, isIPv6),
-        NetUtil::serviceName(conn.localPort),
-        QString::number(conn.localPort),
-        NetFormatUtil::ipToText(conn.remoteIp, isIPv6),
-        conn.remoteHost,
-        NetUtil::serviceName(conn.remotePort),
-        QString::number(conn.remotePort),
-        CountryRange::codeText(conn.country),
-        ConnListModel::directionText(conn.inbound),
-        ConnListModel::actionText(conn.blocked),
-        ConnListModel::reasonDetailsText(conn),
-    };
-
-    return list.join('\n');
-}
 
 bool isCachedTextColumn(ConnListColumn column)
 {
@@ -285,28 +240,6 @@ qint64 ConnSearchModel::lastConnsIdMin(qint64 idMax, int count) const
             .toLongLong();
 }
 
-bool ConnSearchModel::isConnMatched(
-        const TextMatcher &textMatcher, const Conn &conn, AppTextHash &appTexts)
-{
-    if (textMatcher.isEmpty())
-        return true;
-
-    const QString &appText = appSearchText(appTexts, conn.appPath);
-
-    return textMatcher.isMatched(connSearchText(conn, appText));
-}
-
-bool ConnSearchModel::isProcMatched(
-        const TextMatcher &textMatcher, const QString &appPath, quint32 pid, AppTextHash &appTexts)
-{
-    if (textMatcher.isEmpty())
-        return true;
-
-    const QString &appText = appSearchText(appTexts, appPath);
-
-    return textMatcher.isMatched(appText + '\n' + QString::number(pid));
-}
-
 void ConnSearchModel::applyFilters()
 {
     m_textMatcher.setFilter(m_textFilter);
@@ -320,11 +253,10 @@ QVector<ConnRow> ConnSearchModel::matchedConnRows(const QVector<ConnRow> &connRo
         return connRows;
 
     QVector<ConnRow> matchedRows;
-    AppTextHash appTexts;
+    ConnTextMatcher textMatcher(m_textMatcher);
 
     for (const auto &connRow : connRows) {
-        if (m_appliedConnFilter.isMatched(connRow)
-                && isConnMatched(m_textMatcher, connRow, appTexts)) {
+        if (m_appliedConnFilter.isMatched(connRow) && textMatcher.isConnMatched(connRow)) {
             matchedRows.append(connRow);
         }
     }
