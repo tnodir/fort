@@ -238,6 +238,15 @@ inline static BOOL fort_redirect_origin_equal(
             origin->remote_ip6, origin->remote.port, &origin->remote.ip, conn);
 }
 
+/* The relay's connection to a non-local proxy has the original remote at the ALE auth's pass
+ * honoring the policy (FWP_CONDITION_FLAG_IS_HONORING_POLICY_AUTHORIZE) */
+inline static BOOL fort_redirect_endpoint_conn_equal(
+        PCFORT_REDIRECT_ENDPOINT endpoint, PCFORT_CONF_META_CONN conn)
+{
+    return fort_redirect_endpoint_equal(endpoint, conn)
+            || (endpoint->relay && fort_redirect_origin_equal(&endpoint->origin, conn));
+}
+
 /* The program's UDP socket's bound endpoint keeps its first destination's origin */
 static FORT_REDIRECT_DEST fort_redirect_endpoint_dest(PFORT_REDIRECT redirect,
         const FWPS_INCOMING_METADATA_VALUES0 *inMetaValues, PCFORT_CONF_META_CONN conn)
@@ -370,7 +379,7 @@ FORT_API BOOL fort_redirect_endpoint_origin(PFORT_REDIRECT redirect,
     PCFORT_REDIRECT_ENDPOINT endpoint =
             fort_redirect_endpoint_lock_find(redirect, endpoint_handle, &lock_queue);
 
-    const BOOL found = (endpoint != NULL && fort_redirect_endpoint_equal(endpoint, conn));
+    const BOOL found = (endpoint != NULL && fort_redirect_endpoint_conn_equal(endpoint, conn));
     if (found) {
         *origin = endpoint->origin;
     }
