@@ -20,7 +20,7 @@ Fort is an effective firewall designed for Windows 7 and later versions, offerin
   - Flexible network rules per program or global by addresses, ports, protocols etc
   - Programs by wildcard paths, parent process or `SvcHost.exe` service names
   - Groups of programs, switchable from the tray or by Time Periods
-  - Per-program download/upload Speed Limits
+  - Per-program download/upload Speed Limits and SOCKS5/HTTP proxies
   - Blocklists via "Zones", auto-updated from URLs
   - DNS Forwarder with DNS-over-HTTPS upstream support; filter connections by wildcard host names
   - Connections log, traffic statistics and bandwidth graph
