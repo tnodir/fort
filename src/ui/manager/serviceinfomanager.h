@@ -21,6 +21,9 @@ public:
     static QVector<ServiceInfo> loadServiceInfoList(
             ServiceInfo::State state = ServiceInfo::StateAll, bool displayName = true);
 
+    // The running services' names by their processes' PIDs
+    static QHash<quint32, QStringList> loadProcessServiceNames();
+
     static QVector<ServiceInfo> ownProcessServices(
             const QVector<ServiceInfo> &serviceInfoList, int &processCount);
 

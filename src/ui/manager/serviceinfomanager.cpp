@@ -285,9 +285,26 @@ void updateServiceInfoListProcesses(ServiceInfoListArgs &ila)
     }
 }
 
-void getServiceInfoList(SC_HANDLE mngr, DWORD state, ServiceInfoListArgs &ila)
+void fillProcessServiceNames(QHash<quint32, QStringList> &processServices,
+        const ENUM_SERVICE_STATUS_PROCESSW *service, DWORD serviceCount)
 {
-    const RegKey servicesReg(RegKey::HKLM, servicesSubKey);
+    for (; serviceCount > 0; --serviceCount, ++service) {
+        const quint32 processId = service->ServiceStatusProcess.dwProcessId;
+        if (processId == 0)
+            continue;
+
+        processServices[processId].append(
+                QString::fromUtf16((const char16_t *) service->lpServiceName));
+    }
+}
+
+template<typename Func>
+void enumServices(DWORD state, Func handleServices)
+{
+    const SC_HANDLE mngr =
+            OpenSCManagerW(nullptr, nullptr, SC_MANAGER_CONNECT | SC_MANAGER_ENUMERATE_SERVICE);
+    if (!mngr)
+        return;
 
     constexpr DWORD bufferMaxSize = 32 * 1024;
     ENUM_SERVICE_STATUS_PROCESSW buffer[bufferMaxSize / sizeof(ENUM_SERVICE_STATUS_PROCESSW)];
@@ -299,13 +316,22 @@ void getServiceInfoList(SC_HANDLE mngr, DWORD state, ServiceInfoListArgs &ila)
                    sizeof(buffer), &bytesRemaining, &serviceCount, &resumePoint, nullptr)
             || GetLastError() == ERROR_MORE_DATA) {
 
-        const ENUM_SERVICE_STATUS_PROCESSW *service = &buffer[0];
-
-        fillServiceInfoList(ila, servicesReg, service, serviceCount);
+        handleServices(&buffer[0], serviceCount);
 
         if (bytesRemaining == 0)
             break;
     }
+
+    CloseServiceHandle(mngr);
+}
+
+void getServiceInfoList(DWORD state, ServiceInfoListArgs &ila)
+{
+    const RegKey servicesReg(RegKey::HKLM, servicesSubKey);
+
+    enumServices(state, [&](const ENUM_SERVICE_STATUS_PROCESSW *service, DWORD serviceCount) {
+        fillServiceInfoList(ila, servicesReg, service, serviceCount);
+    });
 
     updateServiceInfoListProcesses(ila);
 }
@@ -324,14 +350,20 @@ QVector<ServiceInfo> ServiceInfoManager::loadServiceInfoList(
 {
     ServiceInfoListArgs ila = { .displayName = displayName };
 
-    const SC_HANDLE mngr =
-            OpenSCManagerW(nullptr, nullptr, SC_MANAGER_CONNECT | SC_MANAGER_ENUMERATE_SERVICE);
-    if (mngr) {
-        getServiceInfoList(mngr, state, ila);
-        CloseServiceHandle(mngr);
-    }
+    getServiceInfoList(state, ila);
 
     return ila.infoList;
+}
+
+QHash<quint32, QStringList> ServiceInfoManager::loadProcessServiceNames()
+{
+    QHash<quint32, QStringList> processServices;
+
+    enumServices(SERVICE_ACTIVE, [&](const ENUM_SERVICE_STATUS_PROCESSW *service, DWORD count) {
+        fillProcessServiceNames(processServices, service, count);
+    });
+
+    return processServices;
 }
 
 QVector<ServiceInfo> ServiceInfoManager::ownProcessServices(
