@@ -72,7 +72,7 @@ void MainMenuBar::setupUi()
 
 void MainMenuBar::setupFileMenu()
 {
-    const auto trayIcon = windowManager()->trayIcon();
+    const auto trayMenu = windowManager()->trayIcon()->menu();
 
     m_fileMenu = addMenu(QString());
 
@@ -85,7 +85,7 @@ void MainMenuBar::setupFileMenu()
 
     m_fileMenu->addSeparator();
 
-    m_fileMenu->addAction(trayIcon->quitAction());
+    m_fileMenu->addAction(trayMenu->quitAction());
 }
 
 void MainMenuBar::setupBackupMenu()

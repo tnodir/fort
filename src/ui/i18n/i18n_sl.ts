@@ -5138,6 +5138,13 @@ Izguba paketov: %2</translation>
 <context>
     <name>TrayIcon</name>
     <message>
+        <source>New program(s) request network access</source>
+        <translation>Novi programi zahtevajo dostop do omrežja</translation>
+    </message>
+</context>
+<context>
+    <name>TrayMenu</name>
+    <message>
         <source>Programs</source>
         <translation>Programi</translation>
     </message>
@@ -5196,10 +5203,6 @@ Izguba paketov: %2</translation>
     <message>
         <source>Off</source>
         <translation>Izklopljeno</translation>
-    </message>
-    <message>
-        <source>New program(s) request network access</source>
-        <translation>Novi programi zahtevajo dostop do omrežja</translation>
     </message>
     <message>
         <source>Are you sure to switch the &quot;%1&quot;?</source>

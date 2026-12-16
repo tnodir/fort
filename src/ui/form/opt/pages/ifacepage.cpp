@@ -256,25 +256,25 @@ void IfacePage::retranslateComboStyle()
 
 void IfacePage::retranslateComboHotKey()
 {
-    // Sync with TrayIcon::retranslateUi() & HotKey::list[]
+    // Sync with TrayMenu::retranslateUi() & HotKey::list[]
     QStringList list = {
-        TrayIcon::tr("My Fort"),
-        TrayIcon::tr("Programs"),
-        TrayIcon::tr("Options"),
-        TrayIcon::tr("Rules"),
-        TrayIcon::tr("Zones"),
-        TrayIcon::tr("Groups"),
-        TrayIcon::tr("Speed Limits"),
-        TrayIcon::tr("Proxies"),
-        TrayIcon::tr("Time Periods"),
-        TrayIcon::tr("Services"),
-        TrayIcon::tr("Traffic"),
-        TrayIcon::tr("Activity"),
-        TrayIcon::tr("Connections"),
-        TrayIcon::tr("Filter Simulator"),
-        TrayIcon::tr("Traffic Graph"),
-        TrayIcon::tr("Filter Enabled"),
-        TrayIcon::tr("Snooze Alerts"),
+        TrayMenu::tr("My Fort"),
+        TrayMenu::tr("Programs"),
+        TrayMenu::tr("Options"),
+        TrayMenu::tr("Rules"),
+        TrayMenu::tr("Zones"),
+        TrayMenu::tr("Groups"),
+        TrayMenu::tr("Speed Limits"),
+        TrayMenu::tr("Proxies"),
+        TrayMenu::tr("Time Periods"),
+        TrayMenu::tr("Services"),
+        TrayMenu::tr("Traffic"),
+        TrayMenu::tr("Activity"),
+        TrayMenu::tr("Connections"),
+        TrayMenu::tr("Filter Simulator"),
+        TrayMenu::tr("Traffic Graph"),
+        TrayMenu::tr("Filter Enabled"),
+        TrayMenu::tr("Snooze Alerts"),
     };
 
     const auto blockTraffic = tr("Block Traffic:");
@@ -288,9 +288,9 @@ void IfacePage::retranslateComboHotKey()
     }
 
     list.append({
-            TrayIcon::tr("Group Modifier"),
-            TrayIcon::tr("Rule Modifier"),
-            TrayIcon::tr("Quit"),
+            TrayMenu::tr("Group Modifier"),
+            TrayMenu::tr("Rule Modifier"),
+            TrayMenu::tr("Quit"),
     });
 
     const int currentIndex = qMax(m_comboHotKey->currentIndex(), 0);

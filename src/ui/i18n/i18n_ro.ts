@@ -5138,6 +5138,13 @@ Pierdere de pachete: %2</translation>
 <context>
     <name>TrayIcon</name>
     <message>
+        <source>New program(s) request network access</source>
+        <translation>Programe noi solicită acces la rețea</translation>
+    </message>
+</context>
+<context>
+    <name>TrayMenu</name>
+    <message>
         <source>Programs</source>
         <translation>Programe</translation>
     </message>
@@ -5196,10 +5203,6 @@ Pierdere de pachete: %2</translation>
     <message>
         <source>Off</source>
         <translation>Dezactivat</translation>
-    </message>
-    <message>
-        <source>New program(s) request network access</source>
-        <translation>Programe noi solicită acces la rețea</translation>
     </message>
     <message>
         <source>Are you sure to switch the &quot;%1&quot;?</source>

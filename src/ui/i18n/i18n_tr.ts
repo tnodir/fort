@@ -5137,6 +5137,13 @@ Paket kaybı: %2</translation>
 <context>
     <name>TrayIcon</name>
     <message>
+        <source>New program(s) request network access</source>
+        <translation>Yeni programlar ağ erişimi istiyor</translation>
+    </message>
+</context>
+<context>
+    <name>TrayMenu</name>
+    <message>
         <source>Programs</source>
         <translation>Programlar</translation>
     </message>
@@ -5195,10 +5202,6 @@ Paket kaybı: %2</translation>
     <message>
         <source>Off</source>
         <translation>Kapalı</translation>
-    </message>
-    <message>
-        <source>New program(s) request network access</source>
-        <translation>Yeni programlar ağ erişimi istiyor</translation>
     </message>
     <message>
         <source>Are you sure to switch the &quot;%1&quot;?</source>

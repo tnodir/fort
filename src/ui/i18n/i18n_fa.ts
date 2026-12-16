@@ -5138,6 +5138,13 @@ Packet loss: %2</source>
 <context>
     <name>TrayIcon</name>
     <message>
+        <source>New program(s) request network access</source>
+        <translation>برنامه‌های جدید درخواست دسترسی به شبکه دارند</translation>
+    </message>
+</context>
+<context>
+    <name>TrayMenu</name>
+    <message>
         <source>Programs</source>
         <translation>برنامه‌ها</translation>
     </message>
@@ -5196,10 +5203,6 @@ Packet loss: %2</source>
     <message>
         <source>Off</source>
         <translation>خاموش</translation>
-    </message>
-    <message>
-        <source>New program(s) request network access</source>
-        <translation>برنامه‌های جدید درخواست دسترسی به شبکه دارند</translation>
     </message>
     <message>
         <source>Are you sure to switch the &quot;%1&quot;?</source>

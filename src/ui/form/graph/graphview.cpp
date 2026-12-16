@@ -67,7 +67,7 @@ void GraphView::setupUi()
     connect(m_plot, &GraphPlot::resized, this, &GraphView::updateGraph);
 
     connect(m_plot, &GraphPlot::mouseRightClick, this, [&](QMouseEvent *event) {
-        windowManager()->trayIcon()->showTrayMenu(GuiUtil::globalPos(event));
+        windowManager()->trayIcon()->menu()->popupAt(GuiUtil::globalPos(event));
     });
 
     auto layout = ControlUtil::createVLayoutByWidgets({ m_plot }, /*margin=*/0);

@@ -5138,6 +5138,13 @@ Perdita pacchetti: %2</translation>
 <context>
     <name>TrayIcon</name>
     <message>
+        <source>New program(s) request network access</source>
+        <translation>Nuovi programmi richiedono l&apos;accesso alla rete</translation>
+    </message>
+</context>
+<context>
+    <name>TrayMenu</name>
+    <message>
         <source>Programs</source>
         <translation>Programmi</translation>
     </message>
@@ -5196,10 +5203,6 @@ Perdita pacchetti: %2</translation>
     <message>
         <source>Off</source>
         <translation>Disattivato</translation>
-    </message>
-    <message>
-        <source>New program(s) request network access</source>
-        <translation>Nuovi programmi richiedono l&apos;accesso alla rete</translation>
     </message>
     <message>
         <source>Are you sure to switch the &quot;%1&quot;?</source>

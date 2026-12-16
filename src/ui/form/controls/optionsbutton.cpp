@@ -37,7 +37,7 @@ void OptionsButton::setupUi()
     setIcon(IconCache::icon(":/icons/cog.png"));
 
     setPopupMode(QToolButton::MenuButtonPopup);
-    setMenu(trayIcon()->optionsMenu());
+    setMenu(trayIcon()->menu()->optionsMenu());
 
     connect(translationManager(), &TranslationManager::languageChanged, this,
             &OptionsButton::retranslateUi);

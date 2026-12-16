@@ -5138,6 +5138,13 @@ Packet loss: %2</source>
 <context>
     <name>TrayIcon</name>
     <message>
+        <source>New program(s) request network access</source>
+        <translation>새 프로그램이 네트워크 액세스를 요청합니다</translation>
+    </message>
+</context>
+<context>
+    <name>TrayMenu</name>
+    <message>
         <source>Programs</source>
         <translation>프로그램</translation>
     </message>
@@ -5196,10 +5203,6 @@ Packet loss: %2</source>
     <message>
         <source>Off</source>
         <translation>끄기</translation>
-    </message>
-    <message>
-        <source>New program(s) request network access</source>
-        <translation>새 프로그램이 네트워크 액세스를 요청합니다</translation>
     </message>
     <message>
         <source>Are you sure to switch the &quot;%1&quot;?</source>

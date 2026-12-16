@@ -21,16 +21,16 @@ MainToolBar::MainToolBar(MainWindow *mainWindow) : QToolBar(mainWindow)
 
 void MainToolBar::setupUi(MainWindow *mainWindow)
 {
-    const auto trayIcon = windowManager()->trayIcon();
+    const auto trayMenu = windowManager()->trayIcon()->menu();
 
     setMovable(false);
     setIconSize(QSize(16, 16));
 
-    addCheckBox(trayIcon->filterEnabledAction());
-    addAction(trayIcon->snoozeAlertsAction());
+    addCheckBox(trayMenu->filterEnabledAction());
+    addAction(trayMenu->snoozeAlertsAction());
 
-    addMenu(trayIcon->blockTrafficMenu());
-    addMenu(trayIcon->filterModeMenu());
+    addMenu(trayMenu->blockTrafficMenu());
+    addMenu(trayMenu->filterModeMenu());
 
     addSeparator();
 

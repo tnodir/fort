@@ -213,7 +213,7 @@ void TrayStatusWindow::updateState()
 
     const bool snoozeAlerts = iniUser().progSnoozeAlerts();
     setRow(RowSnoozeAlerts, tr("Snooze Alerts"), enabledText(snoozeAlerts),
-            TrayIcon::snoozeAlertsIconPath(snoozeAlerts));
+            TrayMenu::snoozeAlertsIconPath(snoozeAlerts));
 
     updateMyIp();
 }

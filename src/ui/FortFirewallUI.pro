@@ -234,6 +234,7 @@ SOURCES += \
     form/tray/traycontroller.cpp \
     form/tray/trayicon.cpp \
     form/tray/trayicon_types.cpp \
+    form/tray/traymenu.cpp \
     form/tray/traystatuswindow.cpp \
     form/update/updateswindow.cpp \
     form/usage/usagesview.cpp \
@@ -672,6 +673,7 @@ HEADERS += \
     form/tray/traycontroller.h \
     form/tray/trayicon.h \
     form/tray/trayicon_types.h \
+    form/tray/traymenu.h \
     form/tray/traystatuswindow.h \
     form/update/updateswindow.h \
     form/usage/usagesview.h \

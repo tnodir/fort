@@ -27,7 +27,7 @@ void StatisticsButton::setupUi()
     setIcon(IconCache::icon(":/icons/chart_bar.png"));
 
     setPopupMode(QToolButton::MenuButtonPopup);
-    setMenu(windowManager()->trayIcon()->statisticsMenu());
+    setMenu(windowManager()->trayIcon()->menu()->statisticsMenu());
 
     connect(translationManager(), &TranslationManager::languageChanged, this,
             &StatisticsButton::retranslateUi);

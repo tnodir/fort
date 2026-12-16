@@ -5066,6 +5066,13 @@ Packet loss: %2</source>
 <context>
     <name>TrayIcon</name>
     <message>
+        <source>New program(s) request network access</source>
+        <translation></translation>
+    </message>
+</context>
+<context>
+    <name>TrayMenu</name>
+    <message>
         <source>Programs</source>
         <translation></translation>
     </message>
@@ -5123,10 +5130,6 @@ Packet loss: %2</source>
     </message>
     <message>
         <source>Off</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>New program(s) request network access</source>
         <translation></translation>
     </message>
     <message>
