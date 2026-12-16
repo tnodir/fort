@@ -9,6 +9,7 @@
 #include <conf/confmanager.h>
 #include <conf/confpublishermanager.h>
 #include <conf/inioptions.h>
+#include <conf/publisher.h>
 #include <driver/drivercommon.h>
 #include <driver/drivermanager.h>
 #include <fortglobal.h>
@@ -123,11 +124,7 @@ FORT_APP_FILE AppFileManager::fileAnswer(
     if (isFileSignerMissed(file, app, changed))
         return unverifiedFile;
 
-    // Another root's certificate of the publisher's signer isn't the publisher's
-    const Publisher publisher = confPublisherManager()->publisherBySigner(file.signer);
-    const quint16 publisherId = publisher.hasRoot(file.signerRoot) ? publisher.publisherId : 0;
-
-    return { .changed = changed, .publisher_id = publisherId };
+    return { .changed = changed, .publisher_id = filePublisherId(file, path, app) };
 }
 
 // A mask's new file isn't taken as the first one, when the Program knows its higher version by
@@ -155,6 +152,23 @@ FORT_APP_FILE AppFileManager::unreadFileAnswer(const App &app)
         return unverifiedFile;
 
     return app.fileSnapshot.isEmpty() ? FORT_APP_FILE {} : unverifiedFile;
+}
+
+// An excluded file is as unsigned for the trusted publishers and the publishers' masks, unless the
+// driver found a Program.
+// Another root's certificate of the publisher's signer isn't the publisher's.
+quint16 AppFileManager::filePublisherId(
+        const AppFileSnapshot &file, const QString &path, const App &app) const
+{
+    if (file.signer.isEmpty())
+        return 0;
+
+    if (!app.isValid() && Publisher::isExcludedFile(path))
+        return 0;
+
+    const Publisher publisher = confPublisherManager()->publisherBySigner(file.signer);
+
+    return publisher.hasRoot(file.signerRoot) ? publisher.publisherId : 0;
 }
 
 App AppFileManager::foundApp(quint32 appId) const

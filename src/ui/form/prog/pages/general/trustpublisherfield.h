@@ -21,8 +21,8 @@ public:
 
     void initialize(bool offered);
 
-    // Shown for the file with a valid signature
-    void setAppInfo(const AppInfo &appInfo);
+    // Shown for the file with a valid signature, not excluded from the trusted publishers
+    void setAppInfo(const AppInfo &appInfo, const QString &appPath);
 
 public slots:
     void retranslateUi();
@@ -34,7 +34,7 @@ private:
 
 private:
     bool m_offered = false;
-    bool m_isSignValid = false;
+    bool m_isCovered = false;
     bool m_isAnotherRoot = false; // the publisher is known by another root
 
     QCheckBox *m_cbTrust = nullptr;

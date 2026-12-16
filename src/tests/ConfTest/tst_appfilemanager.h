@@ -1048,6 +1048,37 @@ TEST_F(AppFileManagerTest, alertAfterCheckTimeout)
     ASSERT_TRUE(isAppAlerted(appId));
 }
 
+// The excluded files aren't covered by the trusted publishers and the publishers' masks
+TEST_F(AppFileManagerTest, excludedFilePublisher)
+{
+    const Publisher publisher = addTestPublisher();
+    ASSERT_TRUE(publisher.isValid());
+
+    const AppFileSnapshot file = { .signer = publisher.signer, .signerRoot = testRoot };
+
+    // By the Program the driver found for the file
+    const auto filePublisherId = [&](const QString &path, qint64 appId = 0) {
+        return m_appFileManager.fileAnswer(file, path, m_confAppManager.appById(appId))
+                .publisher_id;
+    };
+
+    ASSERT_EQ(filePublisherId("C:\\test\\app.exe"), publisher.publisherId);
+    ASSERT_EQ(filePublisherId("C:\\Windows\\System32\\RunDll32.exe"), 0);
+    ASSERT_EQ(filePublisherId("C:\\test\\rundll32.exe"), 0);
+
+    // The file's own Program
+    const qint64 appId = addApp(
+            FileUtil::normalizePath("C:\\Windows\\System32\\rundll32.exe"), publisher.publisherId);
+    ASSERT_NE(appId, 0);
+    ASSERT_EQ(filePublisherId("C:\\Windows\\System32\\RunDll32.exe", appId), publisher.publisherId);
+
+    // A path line of a Program's text; not a publisher's mask, not found by the path
+    const qint64 textAppId = addApp("C:\\tools\\**\nC:\\test\\rundll32.exe", publisher.publisherId);
+    ASSERT_NE(textAppId, 0);
+    ASSERT_EQ(filePublisherId("C:\\test\\rundll32.exe", textAppId), publisher.publisherId);
+    ASSERT_EQ(filePublisherId("C:\\tools\\rundll32.exe"), 0);
+}
+
 // A publisher only by its roots: another root's certificate of its signer isn't its
 TEST_F(AppFileManagerTest, publisherRoots)
 {

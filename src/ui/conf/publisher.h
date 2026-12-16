@@ -12,6 +12,10 @@ public:
     // Not added to the DB yet
     bool isNew() const { return publisherId == 0 && !signer.isEmpty(); }
 
+    // The file isn't covered by the trusted publishers: a tool running others' code or
+    // transferring files, by its name
+    static bool isExcludedFile(const QString &filePath);
+
     // Has a root: else no file is the publisher's
     bool isPinned() const;
 

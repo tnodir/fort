@@ -94,6 +94,8 @@ private slots:
 private:
     void unsendAnswers(const QVector<FORT_PROC_PUBLISHER> &procs);
 
+    quint16 filePublisherId(const AppFileSnapshot &file, const QString &path, const App &app) const;
+
     App foundApp(quint32 appId) const;
     App pathApp(App app, const QString &path) const;
     App procApp(const AppFileProc &proc) const;

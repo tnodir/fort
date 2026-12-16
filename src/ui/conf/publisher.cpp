@@ -2,7 +2,15 @@
 
 #include <algorithm>
 
+#include <util/fileutil.h>
+
 namespace {
+
+// The tools running others' code (LOLBins)
+inline constexpr const char *excludedFileNames[] = { "bitsadmin.exe", "certreq.exe", "certutil.exe",
+    "cscript.exe", "curl.exe", "finger.exe", "ftp.exe", "installutil.exe", "msbuild.exe",
+    "msiexec.exe", "mshta.exe", "powershell.exe", "pwsh.exe", "regsvr32.exe", "rundll32.exe",
+    "scp.exe", "sftp.exe", "ssh.exe", "tftp.exe", "wmic.exe", "wscript.exe" };
 
 struct KnownPublisher
 {
@@ -23,6 +31,18 @@ inline constexpr const char *microsoftRoots[] = {
     "CDD4EEAE6000AC7F40C3802C171E30148030C072", // Microsoft Root Certificate Authority (2001)
 };
 
+}
+
+bool Publisher::isExcludedFile(const QString &filePath)
+{
+    const QString fileName = FileUtil::fileName(filePath);
+
+    for (const char *name : excludedFileNames) {
+        if (fileName.compare(QLatin1String(name), Qt::CaseInsensitive) == 0)
+            return true;
+    }
+
+    return false;
 }
 
 bool Publisher::isPinned() const

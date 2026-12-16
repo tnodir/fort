@@ -935,7 +935,7 @@ void ProgGeneralPage::updateAppFileInfo()
     m_publisherField->setAppInfo(appInfo, isWildcard());
     m_fileSignatureField->setAppInfo(appInfo);
     m_fileChangeField->setAppInfo(appInfo, savedFileSnapshot());
-    m_trustPublisherField->setAppInfo(appInfo);
+    m_trustPublisherField->setAppInfo(appInfo, appFilePath());
 }
 
 QString ProgGeneralPage::appFilePath() const

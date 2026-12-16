@@ -4,6 +4,7 @@
 
 #include <appinfo/appinfo.h>
 #include <conf/confpublishermanager.h>
+#include <conf/publisher.h>
 #include <form/controls/controlutil.h>
 #include <fortglobal.h>
 #include <model/publisherlistmodel.h>
@@ -17,7 +18,7 @@ TrustPublisherField::TrustPublisherField(QWidget *parent) : QWidget(parent)
 
 bool TrustPublisherField::isChecked() const
 {
-    return m_offered && m_isSignValid && m_cbTrust->isChecked();
+    return m_offered && m_isCovered && m_cbTrust->isChecked();
 }
 
 void TrustPublisherField::initialize(bool offered)
@@ -29,11 +30,10 @@ void TrustPublisherField::initialize(bool offered)
     updateVisible();
 }
 
-void TrustPublisherField::setAppInfo(const AppInfo &appInfo)
+void TrustPublisherField::setAppInfo(const AppInfo &appInfo, const QString &appPath)
 {
-    m_isSignValid = appInfo.isSignValid();
-    m_isAnotherRoot =
-            m_isSignValid && confPublisherManager()->isAnotherRoot(appInfo.signPublisher());
+    m_isCovered = appInfo.isSignValid() && !Publisher::isExcludedFile(appPath);
+    m_isAnotherRoot = m_isCovered && confPublisherManager()->isAnotherRoot(appInfo.signPublisher());
 
     retranslateUi();
 
@@ -69,5 +69,5 @@ void TrustPublisherField::setupUi()
 
 void TrustPublisherField::updateVisible()
 {
-    this->setVisible(m_offered && m_isSignValid);
+    this->setVisible(m_offered && m_isCovered);
 }
