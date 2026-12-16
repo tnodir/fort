@@ -28,6 +28,7 @@ public:
     static QAction *addAction(QMenu *menu, const AddActionArgs &a);
     static void setActionCheckable(QAction *action, bool checked = false);
 
+    static QAction *actionByData(const QList<QAction *> &actions, const QVariant &data);
     static QAction *menuActionByData(QMenu *menu, const QVariant &data);
 
     // A select menu's default action is its selected one, the menu's icon is of it, its tool tip is

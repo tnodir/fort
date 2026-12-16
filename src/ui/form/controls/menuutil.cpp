@@ -97,16 +97,19 @@ void MenuUtil::setActionCheckable(QAction *action, bool checked)
     action->setChecked(checked);
 }
 
-QAction *MenuUtil::menuActionByData(QMenu *menu, const QVariant &data)
+QAction *MenuUtil::actionByData(const QList<QAction *> &actions, const QVariant &data)
 {
-    const auto actions = menu->actions();
-
     for (QAction *a : actions) {
         if (a->data() == data)
             return a;
     }
 
     return nullptr;
+}
+
+QAction *MenuUtil::menuActionByData(QMenu *menu, const QVariant &data)
+{
+    return actionByData(menu->actions(), data);
 }
 
 int MenuUtil::selectedActionIndex(QMenu *menu)

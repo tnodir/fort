@@ -42,6 +42,59 @@ const QList<const char *> filterModeIniKeys = {
     HotKey::filterModeIgnore,
 };
 
+struct WindowActionInfo
+{
+    WindowCode code;
+    const char *iconPath;
+    const char *objectName;
+    const char *hotKey; // nullptr: none
+    const char *text; // translated in the TrayMenu's context
+};
+
+const WindowActionInfo windowActionInfos[] = {
+    { WindowMain, ":/icons/fort.png", "mainAction", HotKey::main,
+            QT_TRANSLATE_NOOP("TrayMenu", "My Fort") },
+    { WindowPrograms, ":/icons/application.png", "programsAction", HotKey::programs,
+            QT_TRANSLATE_NOOP("TrayMenu", "Programs") },
+    { WindowOptions, ":/icons/cog.png", "optionsAction", HotKey::options,
+            QT_TRANSLATE_NOOP("TrayMenu", "Options") },
+    { WindowRules, ":/icons/script.png", "rulesAction", HotKey::rules,
+            QT_TRANSLATE_NOOP("TrayMenu", "Rules") },
+    { WindowZones, ":/icons/ip_class.png", "zonesAction", HotKey::zones,
+            QT_TRANSLATE_NOOP("TrayMenu", "Zones") },
+    { WindowGroups, ":/icons/application_double.png", "groupsAction", HotKey::groups,
+            QT_TRANSLATE_NOOP("TrayMenu", "Groups") },
+    { WindowSpeedLimits, ":/icons/speedometer.png", "speedLimitsAction", HotKey::speedLimits,
+            QT_TRANSLATE_NOOP("TrayMenu", "Speed Limits") },
+    { WindowProxies, ":/icons/link.png", "proxiesAction", HotKey::proxies,
+            QT_TRANSLATE_NOOP("TrayMenu", "Proxies") },
+    { WindowTimePeriods, ":/icons/clock.png", "timePeriodsAction", HotKey::timePeriods,
+            QT_TRANSLATE_NOOP("TrayMenu", "Time Periods") },
+    { WindowServices, ":/icons/windows-48.png", "servicesAction", HotKey::services,
+            QT_TRANSLATE_NOOP("TrayMenu", "Services") },
+    { WindowTraffic, ":/icons/chart_bar.png", "trafficAction", HotKey::traffic,
+            QT_TRANSLATE_NOOP("TrayMenu", "Traffic") },
+    { WindowActivity, ":/icons/document_tree.png", "activityAction", HotKey::activity,
+            QT_TRANSLATE_NOOP("TrayMenu", "Activity") },
+    { WindowConnections, ":/icons/connect.png", "connectionsAction", HotKey::connections,
+            QT_TRANSLATE_NOOP("TrayMenu", "Connections") },
+    { WindowFilterSim, ":/icons/filter.png", "filterSimAction", HotKey::filterSim,
+            QT_TRANSLATE_NOOP("TrayMenu", "Filter Simulator") },
+    { WindowGraph, /*iconPath=*/nullptr, "graphAction", HotKey::graph,
+            QT_TRANSLATE_NOOP("TrayMenu", "Traffic Graph") },
+    { WindowGraphs, ":/icons/action_log.png", "graphsAction", /*hotKey=*/nullptr,
+            QT_TRANSLATE_NOOP("TrayMenu", "Graphs") },
+};
+
+const WindowActionInfo &windowActionInfo(WindowCode code)
+{
+    const auto it = std::find_if(std::cbegin(windowActionInfos), std::cend(windowActionInfos),
+            [code](const WindowActionInfo &info) { return info.code == code; });
+    Q_ASSERT(it != std::cend(windowActionInfos));
+
+    return *it;
+}
+
 void setFlagAction(QAction *action, int id, bool checked, const QString &text)
 {
     action->setText(text);
@@ -97,14 +150,14 @@ TrayMenu::TrayMenu(QWidget *parent) : ClickableMenu(parent)
 QAction *TrayMenu::actionByType(tray::ActionType actionType) const
 {
     QAction *const actions[] = {
-        m_mainAction,
-        m_programsAction,
+        windowAction(WindowMain),
+        windowAction(WindowPrograms),
         m_programsOrAlertAction,
-        m_optionsAction,
-        m_trafficAction,
-        m_connectionsAction,
-        m_graphAction,
-        m_activityAction,
+        windowAction(WindowOptions),
+        windowAction(WindowTraffic),
+        windowAction(WindowConnections),
+        windowAction(WindowGraph),
+        windowAction(WindowActivity),
         m_filterEnabledAction,
         m_snoozeAlertsAction,
         m_blockTrafficMenuAction,
@@ -126,25 +179,11 @@ QString TrayMenu::snoozeAlertsIconPath(bool snoozed)
 
 void TrayMenu::retranslateUi()
 {
-    m_mainAction->setText(tr("My Fort"));
-    m_programsAction->setText(tr("Programs"));
+    retranslateWindowActions();
+
     m_optionsMenu->setTitle(tr("Options"));
-    m_optionsAction->setText(tr("Options"));
-    m_rulesAction->setText(tr("Rules"));
-    m_zonesAction->setText(tr("Zones"));
-    m_groupsAction->setText(tr("Groups"));
-    m_speedLimitsAction->setText(tr("Speed Limits"));
-    m_proxiesAction->setText(tr("Proxies"));
-    m_timePeriodsAction->setText(tr("Time Periods"));
-    m_servicesAction->setText(tr("Services"));
     m_statisticsMenu->setTitle(tr("Statistics"));
-    m_trafficAction->setText(tr("Traffic"));
-    m_activityAction->setText(tr("Activity"));
-    m_connectionsAction->setText(tr("Connections"));
-    m_filterSimAction->setText(tr("Filter Simulator"));
     m_graphsMenu->setTitle(tr("Graphs"));
-    m_graphAction->setText(tr("Traffic Graph"));
-    m_graphsAction->setText(tr("Graphs"));
 
     m_filterEnabledAction->setText(tr("Filter Enabled"));
     m_snoozeAlertsAction->setText(tr("Snooze Alerts"));
@@ -242,15 +281,7 @@ void TrayMenu::setupUi()
 
 void TrayMenu::setupTopActions()
 {
-    m_mainAction = MenuUtil::addAction(
-            this, { ":/icons/fort.png", this, SLOT(onShowWindowAction()), WindowMain });
-    m_mainAction->setObjectName("mainAction");
-    hotKeyManager()->addAction(m_mainAction, HotKey::main);
-
-    m_programsAction = MenuUtil::addAction(
-            this, { ":/icons/application.png", this, SLOT(onShowWindowAction()), WindowPrograms });
-    m_programsAction->setObjectName("programsAction");
-    hotKeyManager()->addAction(m_programsAction, HotKey::programs);
+    addWindowActions(this, { WindowMain, WindowPrograms });
 
     m_programsOrAlertAction = MenuUtil::addAction(this, { QString() });
     m_programsOrAlertAction->setObjectName("programsOrAlertAction");
@@ -298,49 +329,14 @@ void TrayMenu::setupOptionsMenu()
     m_optionsMenu = new QMenu(this);
     m_optionsMenu->setIcon(IconCache::icon(":/icons/cog.png"));
 
-    m_optionsAction = MenuUtil::addAction(
-            m_optionsMenu, { ":/icons/cog.png", this, SLOT(onShowWindowAction()), WindowOptions });
-    m_optionsAction->setObjectName("optionsAction");
-    hotKeyManager()->addAction(m_optionsAction, HotKey::options);
-
-    m_rulesAction = MenuUtil::addAction(
-            m_optionsMenu, { ":/icons/script.png", this, SLOT(onShowWindowAction()), WindowRules });
-    m_rulesAction->setObjectName("rulesAction");
-    hotKeyManager()->addAction(m_rulesAction, HotKey::rules);
-
-    m_zonesAction = MenuUtil::addAction(m_optionsMenu,
-            { ":/icons/ip_class.png", this, SLOT(onShowWindowAction()), WindowZones });
-    m_zonesAction->setObjectName("zonesAction");
-    hotKeyManager()->addAction(m_zonesAction, HotKey::zones);
+    addWindowActions(m_optionsMenu, { WindowOptions, WindowRules, WindowZones });
 
     m_optionsMenu->addSeparator();
 
-    m_groupsAction = MenuUtil::addAction(m_optionsMenu,
-            { ":/icons/application_double.png", this, SLOT(onShowWindowAction()), WindowGroups });
-    m_groupsAction->setObjectName("groupsAction");
-    hotKeyManager()->addAction(m_groupsAction, HotKey::groups);
+    addWindowActions(m_optionsMenu,
+            { WindowGroups, WindowSpeedLimits, WindowProxies, WindowTimePeriods, WindowServices });
 
-    m_speedLimitsAction = MenuUtil::addAction(m_optionsMenu,
-            { ":/icons/speedometer.png", this, SLOT(onShowWindowAction()), WindowSpeedLimits });
-    m_speedLimitsAction->setObjectName("speedLimitsAction");
-    hotKeyManager()->addAction(m_speedLimitsAction, HotKey::speedLimits);
-
-    m_proxiesAction = MenuUtil::addAction(
-            m_optionsMenu, { ":/icons/link.png", this, SLOT(onShowWindowAction()), WindowProxies });
-    m_proxiesAction->setObjectName("proxiesAction");
-    hotKeyManager()->addAction(m_proxiesAction, HotKey::proxies);
-
-    m_timePeriodsAction = MenuUtil::addAction(m_optionsMenu,
-            { ":/icons/clock.png", this, SLOT(onShowWindowAction()), WindowTimePeriods });
-    m_timePeriodsAction->setObjectName("timePeriodsAction");
-    hotKeyManager()->addAction(m_timePeriodsAction, HotKey::timePeriods);
-
-    m_servicesAction = MenuUtil::addAction(m_optionsMenu,
-            { ":/icons/windows-48.png", this, SLOT(onShowWindowAction()), WindowServices });
-    m_servicesAction->setObjectName("servicesAction");
-    hotKeyManager()->addAction(m_servicesAction, HotKey::services);
-
-    m_servicesAction->setEnabled(settings()->hasMasterAdmin());
+    windowAction(WindowServices)->setEnabled(settings()->hasMasterAdmin());
 }
 
 void TrayMenu::setupStatisticsMenu()
@@ -348,26 +344,11 @@ void TrayMenu::setupStatisticsMenu()
     m_statisticsMenu = new QMenu(this);
     m_statisticsMenu->setIcon(IconCache::icon(":/icons/chart_bar.png"));
 
-    m_trafficAction = MenuUtil::addAction(m_statisticsMenu,
-            { ":/icons/chart_bar.png", this, SLOT(onShowWindowAction()), WindowTraffic });
-    m_trafficAction->setObjectName("trafficAction");
-    hotKeyManager()->addAction(m_trafficAction, HotKey::traffic);
-
-    m_activityAction = MenuUtil::addAction(m_statisticsMenu,
-            { ":/icons/document_tree.png", this, SLOT(onShowWindowAction()), WindowActivity });
-    hotKeyManager()->addAction(m_activityAction, HotKey::activity);
-
-    m_connectionsAction = MenuUtil::addAction(m_statisticsMenu,
-            { ":/icons/connect.png", this, SLOT(onShowWindowAction()), WindowConnections });
-    m_connectionsAction->setObjectName("connectionsAction");
-    hotKeyManager()->addAction(m_connectionsAction, HotKey::connections);
+    addWindowActions(m_statisticsMenu, { WindowTraffic, WindowActivity, WindowConnections });
 
     m_statisticsMenu->addSeparator();
 
-    m_filterSimAction = MenuUtil::addAction(m_statisticsMenu,
-            { ":/icons/filter.png", this, SLOT(onShowWindowAction()), WindowFilterSim });
-    m_filterSimAction->setObjectName("filterSimAction");
-    hotKeyManager()->addAction(m_filterSimAction, HotKey::filterSim);
+    addWindowAction(m_statisticsMenu, WindowFilterSim);
 }
 
 void TrayMenu::setupGraphsMenu()
@@ -375,19 +356,14 @@ void TrayMenu::setupGraphsMenu()
     m_graphsMenu = new QMenu(this);
     m_graphsMenu->setIcon(IconCache::icon(":/icons/action_log.png"));
 
-    m_graphAction = MenuUtil::addAction(m_graphsMenu,
-            { QString(), this, SLOT(onShowWindowAction()), WindowGraph, /*checkable=*/true,
-                    windowManager()->isWindowOpen(WindowGraph) });
-    m_graphAction->setObjectName("graphAction");
-    hotKeyManager()->addAction(m_graphAction, HotKey::graph);
+    QAction *graphAction = addWindowAction(m_graphsMenu, WindowGraph);
+    MenuUtil::setActionCheckable(graphAction, windowManager()->isWindowOpen(WindowGraph));
 
     m_graphActions = addGraphActions();
 
     m_graphsMenu->addSeparator();
 
-    m_graphsAction = MenuUtil::addAction(m_graphsMenu,
-            { ":/icons/action_log.png", this, SLOT(onShowWindowAction()), WindowGraphs });
-    m_graphsAction->setObjectName("graphsAction");
+    addWindowAction(m_graphsMenu, WindowGraphs);
 }
 
 void TrayMenu::setupBottomActions()
@@ -399,6 +375,44 @@ void TrayMenu::setupBottomActions()
 
     m_trayMenuAction = addMenuPopupAction(this, tray::ActionShowTrayMenu);
     m_trayMenuAction->setObjectName("trayMenuAction");
+}
+
+QAction *TrayMenu::addWindowAction(QMenu *menu, WindowCode code)
+{
+    const WindowActionInfo &info = windowActionInfo(code);
+
+    QAction *a =
+            MenuUtil::addAction(menu, { info.iconPath, this, SLOT(onShowWindowAction()), code });
+    a->setObjectName(info.objectName);
+
+    if (info.hotKey) {
+        hotKeyManager()->addAction(a, info.hotKey);
+    }
+
+    m_windowActions.append(a);
+
+    return a;
+}
+
+void TrayMenu::addWindowActions(QMenu *menu, std::initializer_list<WindowCode> codes)
+{
+    for (const WindowCode code : codes) {
+        addWindowAction(menu, code);
+    }
+}
+
+QAction *TrayMenu::windowAction(WindowCode code) const
+{
+    return MenuUtil::actionByData(m_windowActions, code);
+}
+
+void TrayMenu::retranslateWindowActions()
+{
+    for (QAction *a : std::as_const(m_windowActions)) {
+        const auto code = WindowCode(a->data().toInt());
+
+        a->setText(tr(windowActionInfo(code).text));
+    }
 }
 
 QMenu *TrayMenu::addSelectMenu()
@@ -680,6 +694,6 @@ void TrayMenu::switchTrayRuleFlag(bool checked)
 void TrayMenu::onWindowVisibilityChanged(WindowCode code, bool isVisible)
 {
     if (code == WindowGraph) {
-        m_graphAction->setChecked(isVisible);
+        windowAction(WindowGraph)->setChecked(isVisible);
     }
 }
