@@ -20,6 +20,7 @@
 #include <form/controls/appinforow.h>
 #include <form/controls/controlutil.h>
 #include <form/controls/headerbuttons.h>
+#include <form/controls/menuutil.h>
 #include <form/controls/pushbutton.h>
 #include <form/controls/selector/groupsselector.h>
 #include <form/controls/tableview.h>
@@ -189,7 +190,7 @@ void ProgramsWindow::retranslateTimerMenuActions()
     const QStringList list = { tr("Disable"), tr("1 minute"), tr("5 minutes"), tr("10 minutes"),
         tr("30 minutes"), tr("1 hour"), tr("3 hours"), tr("6 hours") };
 
-    ControlUtil::setActionTexts(m_timerMenuActions->actions(), list);
+    MenuUtil::setActionTexts(m_timerMenuActions->actions(), list);
 }
 
 void ProgramsWindow::setupUi()
@@ -290,7 +291,7 @@ QLayout *ProgramsWindow::setupToolbarButtonsLayout()
 
 void ProgramsWindow::setupEditMenu()
 {
-    auto menu = ControlUtil::createMenu(this);
+    auto menu = MenuUtil::createMenu(this);
 
     setupEditMenuStateActions(menu);
     menu->addSeparator();
@@ -469,7 +470,7 @@ void ProgramsWindow::setupFilter()
     layout->addWidget(ControlUtil::createHSeparator());
     layout->addWidget(m_btClearFilter, 0, Qt::AlignCenter);
 
-    auto menu = ControlUtil::createMenuByLayout(layout, this);
+    auto menu = MenuUtil::createMenuByLayout(layout, this);
 
     m_btFilter = ControlUtil::createButton(QString());
     m_btFilter->setObjectName("btFilter");

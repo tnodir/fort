@@ -8,6 +8,7 @@
 
 #include <conf/timeperiod.h>
 #include <form/controls/controlutil.h>
+#include <form/controls/menuutil.h>
 
 WeekDaysSelector::WeekDaysSelector(QWidget *parent) : PushButton(parent)
 {
@@ -54,7 +55,7 @@ void WeekDaysSelector::setupUi()
 {
     this->setMinimumWidth(110);
 
-    auto menu = ControlUtil::createMenuByLayout(setupMenuLayout(), this);
+    auto menu = MenuUtil::createMenuByLayout(setupMenuLayout(), this);
     this->setMenu(menu);
 
     updateMenu();

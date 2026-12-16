@@ -16,6 +16,7 @@
 #include <form/controls/controlutil.h>
 #include <form/controls/labelspin.h>
 #include <form/controls/labelspincombo.h>
+#include <form/controls/menuutil.h>
 #include <form/controls/tableview.h>
 #include <form/opt/optionscontroller.h>
 #include <fortglobal.h>
@@ -240,7 +241,7 @@ void SchedulePage::setupTaskOptionsButton()
     auto layout = ControlUtil::createVLayoutByWidgets({ m_cbTaskRunOnStartup, m_cbTaskDelayStartup,
             ControlUtil::createHSeparator(), m_lsTaskMaxRetries, m_lscTaskRetrySeconds });
 
-    auto menu = ControlUtil::createMenuByLayout(layout, this);
+    auto menu = MenuUtil::createMenuByLayout(layout, this);
 
     m_btOptions = ControlUtil::createButton(":/icons/widgets.png");
     m_btOptions->setObjectName("btOptions");

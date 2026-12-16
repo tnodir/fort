@@ -12,6 +12,7 @@
 #include <conf/confmanager.h>
 #include <form/controls/controlutil.h>
 #include <form/controls/headerbuttons.h>
+#include <form/controls/menuutil.h>
 #include <form/controls/treeview.h>
 #include <form/dialog/dialogutil.h>
 #include <fortglobal.h>
@@ -160,7 +161,7 @@ void RulesWindow::setupUi()
 QLayout *RulesWindow::setupHeader()
 {
     // Edit Menu
-    auto editMenu = ControlUtil::createMenu(this);
+    auto editMenu = MenuUtil::createMenu(this);
 
     m_actAddRule = editMenu->addAction(IconCache::icon(":/icons/add.png"), QString());
     m_actAddRule->setObjectName("actAddRule");

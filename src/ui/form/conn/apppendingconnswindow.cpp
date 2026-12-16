@@ -6,6 +6,7 @@
 #include <QToolButton>
 
 #include <form/controls/controlutil.h>
+#include <form/controls/menuutil.h>
 #include <form/controls/tableview.h>
 #include <fortglobal.h>
 #include <model/apppendingconnsearchmodel.h>
@@ -80,7 +81,7 @@ void AppPendingConnsWindow::retranslateAllowProcessMenu()
     const QStringList list = { tr("10 seconds"), tr("30 seconds"), tr("1 minute"), tr("5 minutes"),
         tr("10 minutes"), tr("30 minutes"), tr("1 hour"), tr("3 hours"), tr("6 hours") };
 
-    ControlUtil::setActionTexts(m_btAllowProcess->menu()->actions(), list);
+    MenuUtil::setActionTexts(m_btAllowProcess->menu()->actions(), list);
 }
 
 void AppPendingConnsWindow::setupUi()
@@ -141,7 +142,7 @@ void AppPendingConnsWindow::setupDecideButtons()
 
 void AppPendingConnsWindow::setupAllowProcessButton()
 {
-    auto menu = ControlUtil::createMenu(this);
+    auto menu = MenuUtil::createMenu(this);
 
     for (const int seconds : allowProcessSecondValues) {
         auto a = menu->addAction(QString());

@@ -16,6 +16,7 @@
 #include <conf/firewallconf.h>
 #include <form/controls/controlutil.h>
 #include <form/controls/labelspin.h>
+#include <form/controls/menuutil.h>
 #include <form/controls/selector/fontselector.h>
 #include <form/dialog/dialogutil.h>
 #include <form/opt/optionscontroller.h>
@@ -792,7 +793,7 @@ void IfacePage::setupAlertModesButton()
     auto layout = ControlUtil::createVLayoutByWidgets(
             { m_cbAppAlertAutoLearn, m_cbAppAlertBlockAll, m_cbAppAlertAllowAll });
 
-    auto menu = ControlUtil::createMenuByLayout(layout, this);
+    auto menu = MenuUtil::createMenuByLayout(layout, this);
 
     m_btAlertModes = ControlUtil::createButton(":/icons/widgets.png");
     m_btAlertModes->setObjectName("btAlertModes");

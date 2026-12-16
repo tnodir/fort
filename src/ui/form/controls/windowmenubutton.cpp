@@ -13,6 +13,7 @@
 #include "applinks.h"
 #include "controlutil.h"
 #include "formwindow.h"
+#include "menuutil.h"
 
 using namespace Fort;
 
@@ -54,7 +55,7 @@ void WindowMenuButton::setupUi()
 
 void WindowMenuButton::setupMenu()
 {
-    auto menu = ControlUtil::createMenu(this);
+    auto menu = MenuUtil::createMenu(this);
 
     m_actDock = menu->addAction(QString());
     m_actDock->setObjectName("actDock");

@@ -8,6 +8,7 @@
 
 #include <form/controls/controlutil.h>
 #include <form/controls/lineedit.h>
+#include <form/controls/menuutil.h>
 #include <form/dialog/dialogsizekeeper.h>
 #include <fortglobal.h>
 #include <manager/windowmanager.h>
@@ -54,7 +55,7 @@ void GraphEditDialog::retranslateUi()
     m_graphOptions->retranslateUi();
 
     m_btDefaults->setText(tr("Defaults"));
-    ControlUtil::setActionTexts(m_btDefaults->menu()->actions(), GraphTypes::defaultsNames());
+    MenuUtil::setActionTexts(m_btDefaults->menu()->actions(), GraphTypes::defaultsNames());
     m_btOk->setText(tr("OK"));
     m_btApply->setText(tr("Apply"));
     m_btApply->setShortcut(QKeySequence::Save); // setText() resets it by the text's mnemonic
@@ -165,7 +166,7 @@ QLayout *GraphEditDialog::setupButtons()
 
 void GraphEditDialog::setupDefaultsButton()
 {
-    auto menu = ControlUtil::createMenu(this);
+    auto menu = MenuUtil::createMenu(this);
 
     for (int i = 0; i < GraphDefaultsCount; ++i) {
         auto a = menu->addAction(QString());

@@ -15,6 +15,7 @@
 #include <appinfo/appinfoutil.h>
 #include <form/controls/controlutil.h>
 #include <form/controls/lineedit.h>
+#include <form/controls/menuutil.h>
 #include <form/controls/plaintextedit.h>
 #include <form/controls/selector/groupsselector.h>
 #include <form/controls/spincombo.h>
@@ -627,7 +628,7 @@ QToolButton *ProgGeneralPage::createQuickActionButton(App::Action action)
 
 void ProgGeneralPage::setupTimedMenu()
 {
-    m_timedMenu = ControlUtil::createMenu(this);
+    m_timedMenu = MenuUtil::createMenu(this);
 
     m_timedMenuActions = new QActionGroup(m_timedMenu);
 

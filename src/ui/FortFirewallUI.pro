@@ -121,6 +121,7 @@ SOURCES += \
     form/controls/listwindow.cpp \
     form/controls/logowidget.cpp \
     form/controls/menubutton.cpp \
+    form/controls/menuutil.cpp \
     form/controls/menuwidget.cpp \
     form/controls/nativewindow.cpp \
     form/controls/optionsbutton.cpp \
@@ -559,6 +560,7 @@ HEADERS += \
     form/controls/listwindow.h \
     form/controls/logowidget.h \
     form/controls/menubutton.h \
+    form/controls/menuutil.h \
     form/controls/menuwidget.h \
     form/controls/nativewindow.h \
     form/controls/optionsbutton.h \

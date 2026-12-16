@@ -14,6 +14,7 @@
 #include <conf/confmanager.h>
 #include <form/controls/controlutil.h>
 #include <form/controls/headerbuttons.h>
+#include <form/controls/menuutil.h>
 #include <form/controls/tableview.h>
 #include <form/opt/optionscontroller.h>
 #include <fortglobal.h>
@@ -156,7 +157,7 @@ void ServicesWindow::setupUi()
 QLayout *ServicesWindow::setupHeader()
 {
     // Edit Menu
-    auto editMenu = ControlUtil::createMenu(this);
+    auto editMenu = MenuUtil::createMenu(this);
 
     m_actTrack = editMenu->addAction(IconCache::icon(":/icons/tick.png"), QString());
     m_actTrack->setObjectName("actTrack");

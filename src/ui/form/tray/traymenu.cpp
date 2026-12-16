@@ -9,7 +9,7 @@
 #include <conf/confmanager.h>
 #include <conf/confrulemanager.h>
 #include <conf/firewallconf.h>
-#include <form/controls/controlutil.h>
+#include <form/controls/menuutil.h>
 #include <form/controls/tooltipwidget.h>
 #include <fortglobal.h>
 #include <fortsettings.h>
@@ -117,7 +117,7 @@ void selectProxyMenuAction(QMenu *menu, int proxyId)
     const auto actions = menu->actions();
 
     QAction *offAction = actions.constFirst();
-    QAction *proxyAction = ControlUtil::menuActionByData(menu, proxyId);
+    QAction *proxyAction = MenuUtil::menuActionByData(menu, proxyId);
     if (!proxyAction) {
         proxyAction = offAction;
     }
@@ -128,7 +128,7 @@ void selectProxyMenuAction(QMenu *menu, int proxyId)
         a->setIcon((a == proxyAction && a != offAction) ? proxyIcon : QIcon());
     }
 
-    ControlUtil::selectMenuAction(menu, proxyAction);
+    MenuUtil::selectMenuAction(menu, proxyAction);
 }
 
 // Above the point, else below it, inside the screen, as a native menu: Qt moves a menu down to the
@@ -224,9 +224,9 @@ void TrayMenu::retranslateUi()
     m_filterEnabledAction->setText(tr("Filter Enabled"));
     m_snoozeAlertsAction->setText(tr("Snooze Alerts"));
 
-    ControlUtil::setSelectMenuTexts(
+    MenuUtil::setSelectMenuTexts(
             m_blockTrafficMenu, tr("Block Traffic"), FirewallConf::blockTrafficNames());
-    ControlUtil::setSelectMenuTexts(
+    MenuUtil::setSelectMenuTexts(
             m_filterModeMenu, tr("Filter Mode"), FirewallConf::filterModeNames());
 
     retranslateProxyMenu();
@@ -478,7 +478,7 @@ void TrayMenu::setupBottomActions()
 
 QMenu *TrayMenu::addSelectMenu()
 {
-    auto menu = ControlUtil::createMenu(this);
+    auto menu = MenuUtil::createMenu(this);
 
     connect(menu, &QMenu::triggered, this,
             [this, menu](QAction *action) { selectTrayFlag(menu, action); });
@@ -563,10 +563,10 @@ void TrayMenu::updateMenuFlags()
     m_snoozeAlertsAction->setChecked(iniUser().progSnoozeAlerts());
 
     m_blockTrafficMenu->setEnabled(editEnabled);
-    ControlUtil::selectMenuAction(m_blockTrafficMenu, conf().blockTrafficIndex());
+    MenuUtil::selectMenuAction(m_blockTrafficMenu, conf().blockTrafficIndex());
 
     m_filterModeMenu->setEnabled(editEnabled);
-    ControlUtil::selectMenuAction(m_filterModeMenu, conf().filterMode());
+    MenuUtil::selectMenuAction(m_filterModeMenu, conf().filterMode());
 
     m_proxyMenu->setEnabled(editEnabled);
     selectProxyMenuAction(m_proxyMenu, conf().defaultProxyId());
@@ -657,9 +657,8 @@ void TrayMenu::saveTrayFlags()
     conf().setFilterEnabled(m_filterEnabledAction->isChecked());
     iniUser().setProgSnoozeAlerts(m_snoozeAlertsAction->isChecked());
 
-    conf().setBlockTrafficIndex(ControlUtil::selectedActionIndex(m_blockTrafficMenu));
-    conf().setFilterMode(
-            FirewallConf::FilterMode(ControlUtil::selectedActionIndex(m_filterModeMenu)));
+    conf().setBlockTrafficIndex(MenuUtil::selectedActionIndex(m_blockTrafficMenu));
+    conf().setFilterMode(FirewallConf::FilterMode(MenuUtil::selectedActionIndex(m_filterModeMenu)));
 
     const QAction *proxyAction = m_proxyMenu->defaultAction();
     if (proxyAction) {

@@ -9,6 +9,7 @@
 #include <conf/confmanager.h>
 #include <form/controls/controlutil.h>
 #include <form/controls/headerbuttons.h>
+#include <form/controls/menuutil.h>
 #include <form/controls/treeview.h>
 #include <form/opt/pages/optmainpage.h>
 #include <fortglobal.h>
@@ -228,7 +229,7 @@ void ActivityWindow::setupTreeActivityExpand()
 
 void ActivityWindow::setupTreeActivityMenu()
 {
-    auto menu = ControlUtil::createMenu(this);
+    auto menu = MenuUtil::createMenu(this);
 
     m_actAddProgram = menu->addAction(IconCache::icon(":/icons/application.png"), QString());
     m_actAddProgram->setObjectName("actAddProgram");

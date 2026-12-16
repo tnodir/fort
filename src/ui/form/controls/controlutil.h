@@ -111,25 +111,12 @@ public:
     // The Find action focuses the search field and selects its text
     static void setupFindAction(QAction *action, QLineEdit *editSearch);
 
-    static QMenu *createMenu(QWidget *parent = nullptr);
-    static QMenu *createMenuByLayout(QBoxLayout *layout, QWidget *parent);
-
-    static QAction *menuActionByData(QMenu *menu, const QVariant &data);
-
-    // A select menu's default action is its selected one, the menu's icon is of it, its tool tip is
-    // "<title>: <action's tool tip>"
-    static int selectedActionIndex(QMenu *menu);
-    static void selectMenuAction(QMenu *menu, int index);
-    static void selectMenuAction(QMenu *menu, QAction *a);
-    static void setSelectMenuTexts(QMenu *menu, const QString &title, const QStringList &texts);
     static QToolButton *createMenuToolButton(QMenu *menu);
 
     // The header's context menu: the columns' visibility, the last section's stretch and the
     // sections' resizing to their contents
     static void setupHeaderMenu(
             QHeaderView *header, const std::function<QString(int column)> &columnName);
-
-    static void setActionTexts(const QList<QAction *> &actions, const QStringList &texts);
 
     static QBoxLayout *createLayout(QBoxLayout::Direction direction, int margin = 0);
     inline static QBoxLayout *createHLayout(int margin = 0)

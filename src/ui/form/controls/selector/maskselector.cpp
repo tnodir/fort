@@ -7,6 +7,7 @@
 #include <QVBoxLayout>
 
 #include <form/controls/controlutil.h>
+#include <form/controls/menuutil.h>
 #include <form/controls/pushbutton.h>
 #include <fortglobal.h>
 #include <manager/windowmanager.h>
@@ -116,7 +117,7 @@ void MaskSelector::setupUi(WindowCode listWindowCode, const QString &iconPath)
 
     m_listLayout = new QVBoxLayout();
 
-    m_menu = ControlUtil::createMenuByLayout(m_listLayout, m_btMenu);
+    m_menu = MenuUtil::createMenuByLayout(m_listLayout, m_btMenu);
     m_btMenu->setMenu(m_menu);
 
     connect(m_menu, &QMenu::aboutToShow, this, &MaskSelector::updateMenu);

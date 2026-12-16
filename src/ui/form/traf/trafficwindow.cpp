@@ -19,6 +19,7 @@
 #include <form/controls/appinforow.h>
 #include <form/controls/controlutil.h>
 #include <form/controls/headerbuttons.h>
+#include <form/controls/menuutil.h>
 #include <form/controls/tableview.h>
 #include <form/opt/pages/optmainpage.h>
 #include <fortglobal.h>
@@ -219,7 +220,7 @@ QLayout *TrafficWindow::setupHeader()
 
 void TrafficWindow::setupClearMenu()
 {
-    auto menu = ControlUtil::createMenu(this);
+    auto menu = MenuUtil::createMenu(this);
 
     m_actAddProgram = menu->addAction(IconCache::icon(":/icons/application.png"), QString());
     m_actAddProgram->setObjectName("actAddProgram");
@@ -545,7 +546,7 @@ void TrafficWindow::showTabBarMenu(const QPoint &pos)
     if (tabIndex < 0)
         return;
 
-    auto menu = ControlUtil::createMenu();
+    auto menu = MenuUtil::createMenu();
     ControlUtil::deleteOnClose(menu);
 
     auto a = new QAction(tr("Make Active When Window Opens"), menu);

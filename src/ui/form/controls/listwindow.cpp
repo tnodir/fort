@@ -9,6 +9,7 @@
 #include <form/basecontroller.h>
 #include <form/controls/controlutil.h>
 #include <form/controls/headerbuttons.h>
+#include <form/controls/menuutil.h>
 #include <form/controls/tableview.h>
 #include <fortglobal.h>
 #include <manager/windowmanager.h>
@@ -112,7 +113,7 @@ void ListWindow::setupUi()
 QLayout *ListWindow::setupHeader()
 {
     // Edit Menu
-    auto editMenu = ControlUtil::createMenu(this);
+    auto editMenu = MenuUtil::createMenu(this);
 
     m_actAdd = editMenu->addAction(IconCache::icon(":/icons/add.png"), QString());
     m_actAdd->setObjectName("actAdd");

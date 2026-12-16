@@ -18,6 +18,7 @@
 #include <form/controls/appinforow.h>
 #include <form/controls/controlutil.h>
 #include <form/controls/headerbuttons.h>
+#include <form/controls/menuutil.h>
 #include <form/controls/tableview.h>
 #include <form/opt/pages/optmainpage.h>
 #include <form/prog/programeditdialog.h>
@@ -289,7 +290,7 @@ QLayout *ConnectionsWindow::setupHeader()
     auto layout = new QHBoxLayout();
 
     // Edit Menu
-    auto menu = ControlUtil::createMenu(this);
+    auto menu = MenuUtil::createMenu(this);
 
     m_actAddFilter = menu->addAction(IconCache::icon(":/icons/filter_add.png"), QString());
     m_actAddFilter->setObjectName("actAddFilter");

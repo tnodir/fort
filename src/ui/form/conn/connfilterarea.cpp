@@ -15,6 +15,7 @@
 #include <conf/app.h>
 #include <form/controls/controlutil.h>
 #include <form/controls/labelspincombo.h>
+#include <form/controls/menuutil.h>
 #include <model/connlistmodel.h>
 #include <util/iconcache.h>
 #include <util/iconutil.h>
@@ -35,7 +36,7 @@ inline constexpr Qt::CheckState flagMenuCheckStates[] = {
 
 Qt::CheckState flagMenuCheckState(QMenu *menu)
 {
-    return flagMenuCheckStates[ControlUtil::selectedActionIndex(menu)];
+    return flagMenuCheckStates[MenuUtil::selectedActionIndex(menu)];
 }
 
 void setFlagMenuCheckState(QMenu *menu, Qt::CheckState v)
@@ -43,7 +44,7 @@ void setFlagMenuCheckState(QMenu *menu, Qt::CheckState v)
     const int index =
             int(std::ranges::find(flagMenuCheckStates, v) - std::begin(flagMenuCheckStates));
 
-    ControlUtil::selectMenuAction(menu, index);
+    MenuUtil::selectMenuAction(menu, index);
 }
 
 }
@@ -86,10 +87,10 @@ void ConnFilterArea::retranslateUi()
 
     m_btClearFilter->setText(tr("Clear Filters"));
 
-    ControlUtil::setSelectMenuTexts(m_actionMenu, ConnListModel::columnName(ConnListColumn::Action),
+    MenuUtil::setSelectMenuTexts(m_actionMenu, ConnListModel::columnName(ConnListColumn::Action),
             { allText, ConnListModel::actionText(/*blocked=*/false),
                     ConnListModel::actionText(/*blocked=*/true) });
-    ControlUtil::setSelectMenuTexts(m_directionMenu,
+    MenuUtil::setSelectMenuTexts(m_directionMenu,
             ConnListModel::columnName(ConnListColumn::Direction),
             { allText, ConnListModel::directionText(/*inbound=*/false),
                     ConnListModel::directionText(/*inbound=*/true) });
@@ -122,7 +123,7 @@ void ConnFilterArea::setupFilterButton()
                     m_appSeparator, m_cbApp, ControlUtil::createHSeparator() });
     layout->addWidget(m_btClearFilter, 0, Qt::AlignCenter);
 
-    auto menu = ControlUtil::createMenuByLayout(layout, this);
+    auto menu = MenuUtil::createMenuByLayout(layout, this);
 
     m_btFilter = ControlUtil::createButton(QString());
     m_btFilter->setObjectName("btFilter");
@@ -186,7 +187,7 @@ void ConnFilterArea::setupFlagMenus()
 
 QMenu *ConnFilterArea::createFlagMenu(const QStringList &iconPaths)
 {
-    auto menu = ControlUtil::createMenu(this);
+    auto menu = MenuUtil::createMenu(this);
 
     for (const auto &iconPath : iconPaths) {
         menu->addAction(IconCache::icon(iconPath), QString());
@@ -195,7 +196,7 @@ QMenu *ConnFilterArea::createFlagMenu(const QStringList &iconPaths)
     setFlagMenuCheckState(menu, Qt::PartiallyChecked);
 
     connect(menu, &QMenu::triggered, this, [=, this](QAction *a) {
-        ControlUtil::selectMenuAction(menu, a);
+        MenuUtil::selectMenuAction(menu, a);
 
         onFilterEdited();
     });

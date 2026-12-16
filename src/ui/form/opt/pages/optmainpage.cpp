@@ -10,6 +10,7 @@
 
 #include <conf/firewallconf.h>
 #include <form/controls/controlutil.h>
+#include <form/controls/menuutil.h>
 #include <form/opt/optionscontroller.h>
 #include <form/tray/trayicon.h>
 #include <fortsettings.h>
@@ -141,7 +142,7 @@ QLayout *OptMainPage::setupButtonsLayout()
 
 void OptMainPage::setupDefault()
 {
-    auto menu = ControlUtil::createMenu(this);
+    auto menu = MenuUtil::createMenu(this);
 
     m_actDefaultAll = menu->addAction(QString());
     m_actDefaultAll->setObjectName("actDefaultAll");
