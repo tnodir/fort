@@ -4,9 +4,16 @@
 
 #include <algorithm>
 
+#include <util/fileutil.h>
 #include <util/stringutil.h>
 
 namespace {
+
+// The tools running others' code (LOLBins)
+inline constexpr const char *excludedFileNames[] = { "bitsadmin.exe", "certreq.exe", "certutil.exe",
+    "cscript.exe", "curl.exe", "finger.exe", "ftp.exe", "installutil.exe", "msbuild.exe",
+    "msiexec.exe", "mshta.exe", "powershell.exe", "pwsh.exe", "regsvr32.exe", "rundll32.exe",
+    "scp.exe", "sftp.exe", "ssh.exe", "tftp.exe", "wmic.exe", "wscript.exe" };
 
 struct KnownPublisher
 {
@@ -71,6 +78,18 @@ bool Publisher::isSameName(const Publisher &other) const
 QString Publisher::nameWithOrg() const
 {
     return StringUtil::textWithDetails(name, signerOrgText(signer));
+}
+
+bool Publisher::isExcludedFile(const QString &filePath)
+{
+    const QString fileName = FileUtil::fileName(filePath);
+
+    for (const char *name : excludedFileNames) {
+        if (fileName.compare(QLatin1String(name), Qt::CaseInsensitive) == 0)
+            return true;
+    }
+
+    return false;
 }
 
 bool Publisher::isPinned() const

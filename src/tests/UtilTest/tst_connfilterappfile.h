@@ -151,6 +151,7 @@ TEST_F(ConnFilterAppFileTest, trustedPublisherApp)
 TEST_F(ConnFilterAppFileTest, trustedPublisherMask)
 {
     const FORT_APP_FILE file = { .publisher_id = 1 };
+    const FORT_APP_FILE untrustedFile = { .untrusted = 1, .publisher_id = 1 };
 
     // The mask of all the files has the same path as the trusted publisher's entry
     for (const char *mask : { "C:\\App\\**\n", "**\n" }) {
@@ -179,6 +180,12 @@ TEST_F(ConnFilterAppFileTest, trustedPublisherMask)
                 ASSERT_EQ(checkMask(App::ActionAsk, trustPublisher, trusted, file),
                         trustPublisher && trusted ? DriverCommon::ConnFilterAllowed
                                                   : DriverCommon::ConnFilterAsk);
+
+                // The file isn't covered by the trusted publishers
+                ASSERT_EQ(checkMask(App::ActionAllow, trustPublisher, trusted, untrustedFile),
+                        DriverCommon::ConnFilterAllowed);
+                ASSERT_EQ(checkMask(App::ActionAsk, trustPublisher, trusted, untrustedFile),
+                        DriverCommon::ConnFilterAsk);
             }
         }
     }

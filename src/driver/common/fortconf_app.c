@@ -316,6 +316,10 @@ static BOOL fort_conf_app_publisher_path_equal(PCFORT_APP_ENTRY app_entry, PCFOR
 static BOOL fort_conf_app_publisher_file_equal(
         PCFORT_APP_ENTRY app_entry, PCFORT_CONF_APP_PUBLISHER_FIND_OPT opt)
 {
+    /* The trusted publisher's entry has no Program */
+    if (opt->file.untrusted && app_entry->app_data.app_id == 0)
+        return FALSE;
+
     return fort_conf_app_publisher_path_equal(app_entry, opt->path);
 }
 
@@ -393,7 +397,9 @@ inline static FORT_CONF_APP_FIND_RESULT fort_conf_app_publisher_file_find(
 
     FORT_CONF_APP_FIND_RESULT app = fort_conf_app_entry_find_result(app_entry);
 
-    fort_conf_app_trust(conf, &app.data);
+    if (!file.untrusted) {
+        fort_conf_app_trust(conf, &app.data);
+    }
 
     return app;
 }

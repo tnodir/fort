@@ -543,6 +543,7 @@ typedef struct fort_app_file
     UCHAR changed : 1; /* does the file differ from its Program's snapshot? */
     UCHAR unverified : 1; /* can't the file be identified: open for writing, another file at the
                            * path or its check timed out */
+    UCHAR untrusted : 1; /* do the trusted publishers not cover the file? */
 
     UINT16 publisher_id; /* the file's publisher, 0 - none */
 } FORT_APP_FILE, *PFORT_APP_FILE;

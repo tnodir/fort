@@ -93,6 +93,20 @@ TEST_F(AppPublisherTest, addPublisherApp)
     ASSERT_TRUE(QTest::qWaitFor([&] { return alertSpy.count() == 1; }, 1000));
 }
 
+// A tool running others' code isn't covered by its trusted publisher
+TEST_F(AppPublisherTest, addPublisherAppOfExcludedFile)
+{
+    const Publisher publisher = addTestTrustedPublisher();
+    ASSERT_TRUE(publisher.isValid());
+
+    m_confManager.conf().setLogApp(true);
+
+    constexpr char excludedPath[] = "C:\\test\\curl.exe";
+
+    checkProcFile(1, publisherInfo(publisher), /*appId=*/0, excludedPath);
+    ASSERT_FALSE(m_confAppManager.appByPath(excludedPath).isValid());
+}
+
 // Another publisher's mask blocks the file, when its publisher isn't trusted anymore
 TEST_F(AppPublisherTest, addPublisherAppOfOtherMask)
 {

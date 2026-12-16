@@ -1092,6 +1092,27 @@ TEST_F(AppFileManagerTest, alertAfterCheckTimeout)
     ASSERT_TRUE(isAppAlerted(appId));
 }
 
+// The excluded files have their publisher, but aren't covered by the trusted publishers
+TEST_F(AppFileManagerTest, excludedFilePublisher)
+{
+    const Publisher publisher = addTestPublisher();
+    ASSERT_TRUE(publisher.isValid());
+
+    const AppFileSnapshot file = { .signer = publisher.signer, .signerRoot = testRoot };
+
+    const auto isUntrusted = [&](const QString &path) {
+        const FORT_APP_FILE answer = m_appFileManager.fileAnswer(file, path, App());
+
+        EXPECT_EQ(answer.publisher_id, publisher.publisherId);
+
+        return bool(answer.untrusted);
+    };
+
+    ASSERT_FALSE(isUntrusted("C:\\test\\app.exe"));
+    ASSERT_TRUE(isUntrusted("C:\\Windows\\System32\\RunDll32.exe"));
+    ASSERT_TRUE(isUntrusted("C:\\test\\rundll32.exe"));
+}
+
 // A publisher only by its roots: another root's certificate of its signer isn't its
 TEST_F(AppFileManagerTest, publisherRoots)
 {

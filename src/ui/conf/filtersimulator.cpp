@@ -300,6 +300,7 @@ void FilterSimulator::fillConnFile(FilterSimConn &simConn, quint32 appId)
     }
 
     file.changed = simConn.fileChanged.value_or(bool(file.changed));
+    file.untrusted = Publisher::isExcludedFile(simConn.appPath);
     file.publisher_id = simConn.publisherId.value_or(file.publisher_id);
     file.unverified = simConn.fileUnverified.value_or(bool(file.unverified));
 }

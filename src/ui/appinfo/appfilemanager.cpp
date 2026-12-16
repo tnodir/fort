@@ -9,6 +9,7 @@
 #include <conf/confmanager.h>
 #include <conf/confpublishermanager.h>
 #include <conf/inioptions.h>
+#include <conf/publisher.h>
 #include <driver/drivercommon.h>
 #include <driver/drivermanager.h>
 #include <fortglobal.h>
@@ -42,7 +43,7 @@ inline constexpr FORT_APP_FILE unverifiedFile = { .unverified = 1 };
 
 bool isSameAnswer(FORT_APP_FILE a, FORT_APP_FILE b)
 {
-    return a.changed == b.changed && a.unverified == b.unverified
+    return a.changed == b.changed && a.unverified == b.unverified && a.untrusted == b.untrusted
             && a.publisher_id == b.publisher_id;
 }
 
@@ -128,7 +129,11 @@ FORT_APP_FILE AppFileManager::fileAnswer(
     if (isFileSignerMissed(file, app, changed))
         return unverifiedFile;
 
-    return { .changed = changed, .publisher_id = filePublisherId(file) };
+    return {
+        .changed = changed,
+        .untrusted = Publisher::isExcludedFile(path),
+        .publisher_id = filePublisherId(file),
+    };
 }
 
 // A mask's new file isn't taken as the first one, when the Program knows its higher version by
@@ -479,7 +484,8 @@ void AppFileManager::addPublisherApp(App &app, AppFileProc &proc)
     if (proc.appId != 0 || proc.inherited)
         return;
 
-    const quint16 publisherId = filePublisherId(proc.file);
+    const bool isExcluded = Publisher::isExcludedFile(proc.path);
+    const quint16 publisherId = !isExcluded ? filePublisherId(proc.file) : 0;
     if (publisherId == 0)
         return;
 
