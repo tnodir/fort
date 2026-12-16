@@ -1,8 +1,5 @@
 #include "traymenu.h"
 
-#include <QGuiApplication>
-#include <QScreen>
-
 #include <algorithm>
 
 #include <conf/confgroupmanager.h>
@@ -10,7 +7,6 @@
 #include <conf/confrulemanager.h>
 #include <conf/firewallconf.h>
 #include <form/controls/menuutil.h>
-#include <form/controls/tooltipwidget.h>
 #include <fortglobal.h>
 #include <fortsettings.h>
 #include <manager/hotkeymanager.h>
@@ -45,50 +41,6 @@ const QList<const char *> filterModeIniKeys = {
     HotKey::filterModeAllow,
     HotKey::filterModeIgnore,
 };
-
-void setActionCheckable(QAction *action, bool checked = false, const QObject *receiver = nullptr,
-        const char *member = nullptr)
-{
-    action->setCheckable(true);
-    action->setChecked(checked);
-
-    if (receiver) {
-        QObject::connect(action, SIGNAL(toggled(bool)), receiver, member);
-    }
-}
-
-struct AddActionArgs
-{
-    const QString &iconPath;
-    const QObject *receiver = nullptr;
-    const char *member = nullptr;
-    QVariant userData;
-    bool checkable = false;
-    bool checked = false;
-};
-
-QAction *addMenuAction(QMenu *menu, const AddActionArgs &a)
-{
-    auto action = new QAction(menu);
-
-    if (a.userData.isValid()) {
-        action->setData(a.userData);
-    }
-
-    if (!a.iconPath.isEmpty()) {
-        action->setIcon(IconCache::icon(a.iconPath));
-    }
-    if (a.receiver) {
-        QObject::connect(action, SIGNAL(triggered(bool)), a.receiver, a.member);
-    }
-    if (a.checkable) {
-        setActionCheckable(action, a.checked);
-    }
-
-    menu->addAction(action);
-
-    return action;
-}
 
 void setFlagAction(QAction *action, int id, bool checked, const QString &text)
 {
@@ -129,33 +81,6 @@ void selectProxyMenuAction(QMenu *menu, int proxyId)
     }
 
     MenuUtil::selectMenuAction(menu, proxyAction);
-}
-
-// Above the point, else below it, inside the screen, as a native menu: Qt moves a menu down to the
-// screen's bottom, over the taskbar, when the point isn't at the cursor
-QPoint menuPopupPos(QMenu *menu, const QPoint &pos)
-{
-    const QScreen *screen = QGuiApplication::screenAt(pos);
-    if (!screen)
-        return pos;
-
-    const QRect screenRect = screen->geometry();
-    const QSize size = menu->sizeHint();
-
-    QRect rect(QPoint(pos.x(), pos.y() - size.height()), size);
-    if (rect.top() < screenRect.top()) {
-        rect.moveTop(pos.y() + 1);
-    }
-
-    return ToolTipWidget::boundedRect(rect, screenRect).topLeft();
-}
-
-void popupMenu(QMenu *menu, const QPoint &pos)
-{
-    menu->popup(menuPopupPos(menu, pos));
-
-    // Activated to get the keyboard and to close on a click outside while the app is inactive
-    menu->activateWindow();
 }
 
 }
@@ -236,7 +161,7 @@ void TrayMenu::retranslateUi()
 
 void TrayMenu::popupAt(const QPoint &pos)
 {
-    popupMenu(this, pos);
+    MenuUtil::popupMenu(this, pos);
 }
 
 void TrayMenu::hideLater()
@@ -317,17 +242,17 @@ void TrayMenu::setupUi()
 
 void TrayMenu::setupTopActions()
 {
-    m_mainAction = addMenuAction(
+    m_mainAction = MenuUtil::addAction(
             this, { ":/icons/fort.png", this, SLOT(onShowWindowAction()), WindowMain });
     m_mainAction->setObjectName("mainAction");
     addHotKey(m_mainAction, HotKey::main);
 
-    m_programsAction = addMenuAction(
+    m_programsAction = MenuUtil::addAction(
             this, { ":/icons/application.png", this, SLOT(onShowWindowAction()), WindowPrograms });
     m_programsAction->setObjectName("programsAction");
     addHotKey(m_programsAction, HotKey::programs);
 
-    m_programsOrAlertAction = addMenuAction(this, { QString() });
+    m_programsOrAlertAction = MenuUtil::addAction(this, { QString() });
     m_programsOrAlertAction->setObjectName("programsOrAlertAction");
     m_programsOrAlertAction->setVisible(false);
 
@@ -342,13 +267,13 @@ void TrayMenu::setupTopActions()
 
     addSeparator();
 
-    m_filterEnabledAction = addMenuAction(this,
+    m_filterEnabledAction = MenuUtil::addAction(this,
             { QString(), this, SLOT(switchTrayFlag(bool)), tray::ActionSwitchFilterEnabled,
                     /*checkable=*/true });
     m_filterEnabledAction->setObjectName("filterEnabledAction");
     addHotKey(m_filterEnabledAction, HotKey::filter);
 
-    m_snoozeAlertsAction = addMenuAction(this,
+    m_snoozeAlertsAction = MenuUtil::addAction(this,
             { QString(), this, SLOT(switchTrayFlag(bool)), tray::ActionSwitchSnoozeAlerts,
                     /*checkable=*/true });
     m_snoozeAlertsAction->setObjectName("snoozeAlertsAction");
@@ -373,44 +298,44 @@ void TrayMenu::setupOptionsMenu()
     m_optionsMenu = new QMenu(this);
     m_optionsMenu->setIcon(IconCache::icon(":/icons/cog.png"));
 
-    m_optionsAction = addMenuAction(
+    m_optionsAction = MenuUtil::addAction(
             m_optionsMenu, { ":/icons/cog.png", this, SLOT(onShowWindowAction()), WindowOptions });
     m_optionsAction->setObjectName("optionsAction");
     addHotKey(m_optionsAction, HotKey::options);
 
-    m_rulesAction = addMenuAction(
+    m_rulesAction = MenuUtil::addAction(
             m_optionsMenu, { ":/icons/script.png", this, SLOT(onShowWindowAction()), WindowRules });
     m_rulesAction->setObjectName("rulesAction");
     addHotKey(m_rulesAction, HotKey::rules);
 
-    m_zonesAction = addMenuAction(m_optionsMenu,
+    m_zonesAction = MenuUtil::addAction(m_optionsMenu,
             { ":/icons/ip_class.png", this, SLOT(onShowWindowAction()), WindowZones });
     m_zonesAction->setObjectName("zonesAction");
     addHotKey(m_zonesAction, HotKey::zones);
 
     m_optionsMenu->addSeparator();
 
-    m_groupsAction = addMenuAction(m_optionsMenu,
+    m_groupsAction = MenuUtil::addAction(m_optionsMenu,
             { ":/icons/application_double.png", this, SLOT(onShowWindowAction()), WindowGroups });
     m_groupsAction->setObjectName("groupsAction");
     addHotKey(m_groupsAction, HotKey::groups);
 
-    m_speedLimitsAction = addMenuAction(m_optionsMenu,
+    m_speedLimitsAction = MenuUtil::addAction(m_optionsMenu,
             { ":/icons/speedometer.png", this, SLOT(onShowWindowAction()), WindowSpeedLimits });
     m_speedLimitsAction->setObjectName("speedLimitsAction");
     addHotKey(m_speedLimitsAction, HotKey::speedLimits);
 
-    m_proxiesAction = addMenuAction(
+    m_proxiesAction = MenuUtil::addAction(
             m_optionsMenu, { ":/icons/link.png", this, SLOT(onShowWindowAction()), WindowProxies });
     m_proxiesAction->setObjectName("proxiesAction");
     addHotKey(m_proxiesAction, HotKey::proxies);
 
-    m_timePeriodsAction = addMenuAction(m_optionsMenu,
+    m_timePeriodsAction = MenuUtil::addAction(m_optionsMenu,
             { ":/icons/clock.png", this, SLOT(onShowWindowAction()), WindowTimePeriods });
     m_timePeriodsAction->setObjectName("timePeriodsAction");
     addHotKey(m_timePeriodsAction, HotKey::timePeriods);
 
-    m_servicesAction = addMenuAction(m_optionsMenu,
+    m_servicesAction = MenuUtil::addAction(m_optionsMenu,
             { ":/icons/windows-48.png", this, SLOT(onShowWindowAction()), WindowServices });
     m_servicesAction->setObjectName("servicesAction");
     addHotKey(m_servicesAction, HotKey::services);
@@ -423,23 +348,23 @@ void TrayMenu::setupStatisticsMenu()
     m_statisticsMenu = new QMenu(this);
     m_statisticsMenu->setIcon(IconCache::icon(":/icons/chart_bar.png"));
 
-    m_trafficAction = addMenuAction(m_statisticsMenu,
+    m_trafficAction = MenuUtil::addAction(m_statisticsMenu,
             { ":/icons/chart_bar.png", this, SLOT(onShowWindowAction()), WindowTraffic });
     m_trafficAction->setObjectName("trafficAction");
     addHotKey(m_trafficAction, HotKey::traffic);
 
-    m_activityAction = addMenuAction(m_statisticsMenu,
+    m_activityAction = MenuUtil::addAction(m_statisticsMenu,
             { ":/icons/document_tree.png", this, SLOT(onShowWindowAction()), WindowActivity });
     addHotKey(m_activityAction, HotKey::activity);
 
-    m_connectionsAction = addMenuAction(m_statisticsMenu,
+    m_connectionsAction = MenuUtil::addAction(m_statisticsMenu,
             { ":/icons/connect.png", this, SLOT(onShowWindowAction()), WindowConnections });
     m_connectionsAction->setObjectName("connectionsAction");
     addHotKey(m_connectionsAction, HotKey::connections);
 
     m_statisticsMenu->addSeparator();
 
-    m_filterSimAction = addMenuAction(m_statisticsMenu,
+    m_filterSimAction = MenuUtil::addAction(m_statisticsMenu,
             { ":/icons/filter.png", this, SLOT(onShowWindowAction()), WindowFilterSim });
     m_filterSimAction->setObjectName("filterSimAction");
     addHotKey(m_filterSimAction, HotKey::filterSim);
@@ -450,7 +375,7 @@ void TrayMenu::setupGraphsMenu()
     m_graphsMenu = new QMenu(this);
     m_graphsMenu->setIcon(IconCache::icon(":/icons/action_log.png"));
 
-    m_graphAction = addMenuAction(m_graphsMenu,
+    m_graphAction = MenuUtil::addAction(m_graphsMenu,
             { QString(), this, SLOT(onShowWindowAction()), WindowGraph, /*checkable=*/true,
                     windowManager()->isWindowOpen(WindowGraph) });
     m_graphAction->setObjectName("graphAction");
@@ -460,15 +385,15 @@ void TrayMenu::setupGraphsMenu()
 
     m_graphsMenu->addSeparator();
 
-    m_graphsAction = addMenuAction(m_graphsMenu,
+    m_graphsAction = MenuUtil::addAction(m_graphsMenu,
             { ":/icons/action_log.png", this, SLOT(onShowWindowAction()), WindowGraphs });
     m_graphsAction->setObjectName("graphsAction");
 }
 
 void TrayMenu::setupBottomActions()
 {
-    m_quitAction =
-            addMenuAction(this, { ":/icons/standby.png", windowManager(), SIGNAL(requestQuit()) });
+    m_quitAction = MenuUtil::addAction(
+            this, { ":/icons/standby.png", windowManager(), SIGNAL(requestQuit()) });
     m_quitAction->setObjectName("quitAction");
     addHotKey(m_quitAction, HotKey::quit);
 
@@ -494,7 +419,7 @@ QMenu *TrayMenu::addSelectMenu(const QList<const char *> &iniKeys, const QString
 
     int index = 0;
     for (const char *iniKey : iniKeys) {
-        QAction *a = addMenuAction(menu, { iconPaths.at(index++) });
+        QAction *a = MenuUtil::addAction(menu, { iconPaths.at(index++) });
 
         addHotKey(a, iniKey);
     }
@@ -504,11 +429,11 @@ QMenu *TrayMenu::addSelectMenu(const QList<const char *> &iniKeys, const QString
 
 QAction *TrayMenu::addMenuPopupAction(QMenu *menu, tray::ActionType actionType)
 {
-    QAction *a = addMenuAction(
+    QAction *a = MenuUtil::addAction(
             this, { /*iconPath=*/ {}, /*receiver=*/nullptr, /*member=*/nullptr, actionType });
     a->setVisible(false);
 
-    connect(a, &QAction::triggered, menu, [this, menu] { popupMenu(menu, m_popupPos); });
+    connect(a, &QAction::triggered, menu, [this, menu] { MenuUtil::popupMenu(menu, m_popupPos); });
 
     return a;
 }
@@ -518,7 +443,7 @@ QList<QAction *> TrayMenu::addFlagActions(int count, const char *member, const c
     QList<QAction *> actions;
 
     for (int i = 0; i < count; ++i) {
-        QAction *a = addMenuAction(
+        QAction *a = MenuUtil::addAction(
                 this, { QString(), this, member, tray::ActionNone, /*checkable=*/true });
 
         if (i < MAX_FKEY_COUNT) {
@@ -537,7 +462,7 @@ QList<QAction *> TrayMenu::addGraphActions()
     QList<QAction *> actions;
 
     for (int i = 1; i < IniGraph::maxCount; ++i) {
-        QAction *a = addMenuAction(m_graphsMenu,
+        QAction *a = MenuUtil::addAction(m_graphsMenu,
                 { QString(), this, SLOT(switchGraphWindow()), /*userData=*/ {},
                         /*checkable=*/true });
 
@@ -615,10 +540,10 @@ void TrayMenu::updateProxyActions()
 
     m_proxyMenu->clear();
 
-    addMenuAction(m_proxyMenu, { QString(), nullptr, nullptr, /*userData=*/0 });
+    MenuUtil::addAction(m_proxyMenu, { QString(), nullptr, nullptr, /*userData=*/0 });
 
     proxyListModel->addProxyItems([&](const QString &name, int proxyId) {
-        QAction *a = addMenuAction(m_proxyMenu, { QString(), nullptr, nullptr, proxyId });
+        QAction *a = MenuUtil::addAction(m_proxyMenu, { QString(), nullptr, nullptr, proxyId });
         a->setText(name);
     });
 

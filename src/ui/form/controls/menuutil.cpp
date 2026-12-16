@@ -2,11 +2,16 @@
 
 #include <QAction>
 #include <QBoxLayout>
+#include <QGuiApplication>
 #include <QMenu>
+#include <QScreen>
 #include <QWidgetAction>
+
+#include <util/iconcache.h>
 
 #include "focusablemenu.h"
 #include "menuwidget.h"
+#include "tooltipwidget.h"
 
 namespace {
 
@@ -17,6 +22,25 @@ void updateMenuToolTip(QMenu *menu)
         return;
 
     menu->menuAction()->setToolTip(menu->title() + ": " + a->toolTip());
+}
+
+// Above the point, else below it, inside the screen, as a native menu: Qt moves a menu down to the
+// screen's bottom, over the taskbar, when the point isn't at the cursor
+QPoint menuPopupPos(QMenu *menu, const QPoint &pos)
+{
+    const QScreen *screen = QGuiApplication::screenAt(pos);
+    if (!screen)
+        return pos;
+
+    const QRect screenRect = screen->geometry();
+    const QSize size = menu->sizeHint();
+
+    QRect rect(QPoint(pos.x(), pos.y() - size.height()), size);
+    if (rect.top() < screenRect.top()) {
+        rect.moveTop(pos.y() + 1);
+    }
+
+    return ToolTipWidget::boundedRect(rect, screenRect).topLeft();
 }
 
 }
@@ -42,6 +66,35 @@ QMenu *MenuUtil::createMenuByLayout(QBoxLayout *layout, QWidget *parent)
     menu->addAction(wa);
 
     return menu;
+}
+
+QAction *MenuUtil::addAction(QMenu *menu, const AddActionArgs &a)
+{
+    auto action = new QAction(menu);
+
+    if (a.userData.isValid()) {
+        action->setData(a.userData);
+    }
+
+    if (!a.iconPath.isEmpty()) {
+        action->setIcon(IconCache::icon(a.iconPath));
+    }
+    if (a.receiver) {
+        QObject::connect(action, SIGNAL(triggered(bool)), a.receiver, a.member);
+    }
+    if (a.checkable) {
+        setActionCheckable(action, a.checked);
+    }
+
+    menu->addAction(action);
+
+    return action;
+}
+
+void MenuUtil::setActionCheckable(QAction *action, bool checked)
+{
+    action->setCheckable(true);
+    action->setChecked(checked);
 }
 
 QAction *MenuUtil::menuActionByData(QMenu *menu, const QVariant &data)
@@ -92,4 +145,12 @@ void MenuUtil::setActionTexts(const QList<QAction *> &actions, const QStringList
 
         ++index;
     }
+}
+
+void MenuUtil::popupMenu(QMenu *menu, const QPoint &pos)
+{
+    menu->popup(menuPopupPos(menu, pos));
+
+    // Activated to get the keyboard and to close on a click outside while the app is inactive
+    menu->activateWindow();
 }
