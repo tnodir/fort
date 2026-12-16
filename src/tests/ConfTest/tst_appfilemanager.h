@@ -21,6 +21,7 @@
 #include <log/logentryprocsign.h>
 #include <manager/envmanager.h>
 #include <util/conf/confutil.h>
+#include <util/fileutil.h>
 #include <util/ioc/ioccontainer.h>
 
 namespace {
@@ -474,6 +475,39 @@ TEST_F(AppFileManagerTest, alertAfterCheckTimeout)
     // An unsigned file
     emit m_appInfoManager.lookupInfoUrgentFinished(path, AppInfo());
     ASSERT_TRUE(isAppAlerted(appId));
+}
+
+// The excluded files aren't covered by the publishers' Programs
+TEST_F(AppFileManagerTest, excludedFilePublisher)
+{
+    Publisher publisher;
+    publisher.signer = "CN=Test, O=Test Inc, C=US";
+
+    ASSERT_TRUE(m_confAppManager.addPublisher(publisher));
+
+    const AppFileSnapshot file = { .signer = publisher.signer };
+
+    // By the Program the driver found for the file
+    const auto filePublisherId = [&](const QString &path, qint64 appId = 0) {
+        return m_appFileManager.fileAnswer(file, path, m_confAppManager.appById(appId))
+                .publisher_id;
+    };
+
+    ASSERT_EQ(filePublisherId("C:\\test\\app.exe"), publisher.publisherId);
+    ASSERT_EQ(filePublisherId("C:\\Windows\\System32\\RunDll32.exe"), 0);
+    ASSERT_EQ(filePublisherId("C:\\test\\rundll32.exe"), 0);
+
+    // The file's own Program
+    const qint64 appId = addApp(
+            FileUtil::normalizePath("C:\\Windows\\System32\\rundll32.exe"), publisher.publisherId);
+    ASSERT_NE(appId, 0);
+    ASSERT_EQ(filePublisherId("C:\\Windows\\System32\\RunDll32.exe", appId), publisher.publisherId);
+
+    // A path line of a Program's text; not a publisher's mask, not found by the path
+    const qint64 textAppId = addApp("C:\\tools\\**\nC:\\test\\rundll32.exe", publisher.publisherId);
+    ASSERT_NE(textAppId, 0);
+    ASSERT_EQ(filePublisherId("C:\\test\\rundll32.exe", textAppId), publisher.publisherId);
+    ASSERT_EQ(filePublisherId("C:\\tools\\rundll32.exe"), 0);
 }
 
 // The file's change against the snapshot by the mode of asking again

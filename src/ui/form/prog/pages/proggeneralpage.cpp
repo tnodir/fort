@@ -900,7 +900,7 @@ void ProgGeneralPage::updateAppFileInfo()
 
     m_publisherField->setAppInfo(appInfo);
     m_fileChangeField->setAppInfo(appInfo, savedFileSnapshot());
-    m_allowPublisherField->setAppInfo(appInfo);
+    m_allowPublisherField->setAppInfo(appInfo, appFilePath());
 }
 
 QString ProgGeneralPage::appFilePath() const

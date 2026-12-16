@@ -6,6 +6,7 @@
 #include <conf/confappmanager.h>
 #include <conf/confmanager.h>
 #include <conf/inioptions.h>
+#include <conf/publisher.h>
 #include <driver/drivercommon.h>
 #include <driver/drivermanager.h>
 #include <fortglobal.h>
@@ -88,10 +89,21 @@ FORT_APP_FILE AppFileManager::fileAnswer(
 {
     const bool changed = app.hasSnapshotCheck(m_fileChangeAskMode) && !app.fileSnapshot.isEmpty()
             && file.isChanged(app.fileSnapshot, m_fileChangeAskMode);
-    const quint16 publisherId =
-            !file.signer.isEmpty() ? confAppManager()->publisherIdBySigner(file.signer) : 0;
 
-    return { .changed = changed, .publisher_id = publisherId };
+    return { .changed = changed, .publisher_id = filePublisherId(file, path, app) };
+}
+
+// An excluded file is as unsigned for the publishers' Programs, unless the driver found a Program
+quint16 AppFileManager::filePublisherId(
+        const AppFileSnapshot &file, const QString &path, const App &app) const
+{
+    if (file.signer.isEmpty())
+        return 0;
+
+    if (!app.isValid() && Publisher::isExcludedFile(path))
+        return 0;
+
+    return confAppManager()->publisherIdBySigner(file.signer);
 }
 
 App AppFileManager::foundApp(quint32 appId) const

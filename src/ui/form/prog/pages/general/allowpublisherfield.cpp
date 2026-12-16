@@ -3,6 +3,7 @@
 #include <QCheckBox>
 
 #include <appinfo/appinfo.h>
+#include <conf/publisher.h>
 #include <form/controls/controlutil.h>
 
 AllowPublisherField::AllowPublisherField(QWidget *parent) : QWidget(parent)
@@ -12,7 +13,7 @@ AllowPublisherField::AllowPublisherField(QWidget *parent) : QWidget(parent)
 
 bool AllowPublisherField::isChecked() const
 {
-    return m_offered && m_isSignValid && m_cbAllow->isChecked();
+    return m_offered && m_isCovered && m_cbAllow->isChecked();
 }
 
 void AllowPublisherField::initialize(bool offered)
@@ -24,9 +25,9 @@ void AllowPublisherField::initialize(bool offered)
     updateVisible();
 }
 
-void AllowPublisherField::setAppInfo(const AppInfo &appInfo)
+void AllowPublisherField::setAppInfo(const AppInfo &appInfo, const QString &appPath)
 {
-    m_isSignValid = appInfo.isSignValid();
+    m_isCovered = appInfo.isSignValid() && !Publisher::isExcludedFile(appPath);
 
     updateVisible();
 }
@@ -52,5 +53,5 @@ void AllowPublisherField::setupUi()
 
 void AllowPublisherField::updateVisible()
 {
-    this->setVisible(m_offered && m_isSignValid);
+    this->setVisible(m_offered && m_isCovered);
 }

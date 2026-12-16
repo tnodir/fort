@@ -11,6 +11,10 @@ public:
     // Not added to the DB yet
     bool isNew() const { return publisherId == 0 && !signer.isEmpty(); }
 
+    // The file isn't covered by the publishers' Programs without a path: a tool running others'
+    // code, by its name
+    static bool isExcludedFile(const QString &filePath);
+
 public:
     quint16 publisherId = 0; // 0 - none
 

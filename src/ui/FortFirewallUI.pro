@@ -43,6 +43,7 @@ SOURCES += \
     conf/inioptions.cpp \
     conf/presetrulesmanager.cpp \
     conf/proxy.cpp \
+    conf/publisher.cpp \
     conf/rule.cpp \
     conf/speedlimit.cpp \
     conf/timeperiod.cpp \
