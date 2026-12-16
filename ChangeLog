@@ -1,5 +1,10 @@
 Fort Firewall ChangeLog
 
+v3.22.1, 2026-12-16:
+- UI: Tables: Fix resizing all columns to contents: the stretched last column was shrunk (#835).
+- UI: Use the vertical hinting for the default font: small fonts' descenders were cut.
+- Driver: Proxy: Fix blocking the relay's connections to a remote proxy (#808).
+
 v3.22.0, 2026-12-15:
 - UI: Proxies: Add the per-program SOCKS5 and HTTP CONNECT proxies by the local relay (Windows 8+) (#808).
 - UI: Proxies: Add the Proxies window: the relay's status, each proxy's state and last error; the Check button in the Edit dialog.
