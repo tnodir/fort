@@ -107,13 +107,13 @@ struct ActivityShownProc
     ActivityTotals totals;
 };
 
-// The Programs and processes to show
+// The Programs (with the grouping only) and processes to show
 struct ActivityShown
 {
     QHash<ActivityAppKey, ActivityTotals> apps;
     QHash<quint32, ActivityShownProc> procs;
 
-    static ActivityShown build(const ActivitySnapshot &snapshot);
+    static ActivityShown build(const ActivitySnapshot &snapshot, bool groupByApps);
 
     // Keeps the processes with the snapshot's flows, the ones without flows matched by their
     // paths and PIDs, and their Programs

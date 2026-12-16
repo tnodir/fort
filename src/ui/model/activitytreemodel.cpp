@@ -74,6 +74,23 @@ void ActivityTreeModel::refreshTexts()
     emit headerDataChanged(Qt::Horizontal, 0, int(ActivityColumn::Count) - 1);
 }
 
+void ActivityTreeModel::setGroupByApps(bool v)
+{
+    if (m_groupByApps == v)
+        return;
+
+    m_groupByApps = v;
+
+    // The rows of the other tree are rebuilt, also by the next activation
+    beginResetModel();
+    clearNodes();
+    endResetModel();
+
+    if (m_active) {
+        refresh();
+    }
+}
+
 void ActivityTreeModel::setAllProcs(bool v)
 {
     if (m_allProcs == v)
@@ -480,7 +497,7 @@ void ActivityTreeModel::refresh()
     m_serviceNames.fill(snapshot.procs);
 
     // The sums are of all the flows of the shown Programs and processes
-    ActivityShown shown = ActivityShown::build(snapshot);
+    ActivityShown shown = ActivityShown::build(snapshot, m_groupByApps);
 
     if (!m_textMatcher.isEmpty()) {
         snapshot.removeUnmatchedFlows(m_textMatcher);
@@ -504,6 +521,11 @@ void ActivityTreeModel::clearNodes()
     m_flows.clear();
 }
 
+ActivityGroupNode *ActivityTreeModel::procParentOf(const ActivityShownProc &proc) const
+{
+    return m_groupByApps ? m_apps.value(proc.appKey) : m_root.get();
+}
+
 void ActivityTreeModel::resetFromSnapshot(
         const ActivitySnapshot &snapshot, const ActivityShown &shown)
 {
@@ -520,7 +542,7 @@ void ActivityTreeModel::resetFromSnapshot(
     for (auto it = shown.procs.cbegin(); it != shown.procs.cend(); ++it) {
         auto *node = newProcNode(*it);
         m_procs.insert(it.key(), node);
-        appendNode(m_apps.value(it->appKey), node);
+        appendNode(procParentOf(*it), node);
     }
 
     for (const auto &flow : snapshot.flows) {
@@ -579,19 +601,19 @@ void ActivityTreeModel::addNewApps(const ActivityShown &shown)
 void ActivityTreeModel::addOrMoveProcs(const ActivityShown &shown)
 {
     for (auto it = shown.procs.cbegin(); it != shown.procs.cend(); ++it) {
-        auto *app = m_apps.value(it->appKey);
+        auto *parent = procParentOf(*it);
         auto *node = m_procs.value(it.key());
 
         if (!node) {
             node = newProcNode(*it);
             m_procs.insert(it.key(), node);
-            insertNode(app, node);
+            insertNode(parent, node);
             continue;
         }
 
         // The Program is changed by a new flow's CONN or one logged again
-        if (node->parent != app) {
-            moveNode(node, app);
+        if (node->parent != parent) {
+            moveNode(node, parent);
         }
     }
 }

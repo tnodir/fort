@@ -88,8 +88,9 @@ struct ActivityFlowNode : ActivityNode
     ActivityFlowRow row;
 };
 
-// The live Programs with their processes and flows, read from the Activity DB. The rows are
-// synchronized by the flows' ids, so the expanded state is kept. Sorted only on the header's click.
+// The live Programs with their processes and flows (or the processes alone, without the grouping),
+// read from the Activity DB. The rows are synchronized by the flows' ids, so the expanded state is
+// kept. Sorted only on the header's click.
 class ActivityTreeModel : public QAbstractItemModel
 {
     Q_OBJECT
@@ -102,6 +103,10 @@ public:
     void setActive(bool active);
 
     void refreshTexts();
+
+    // The processes under their Programs, else at the top
+    bool groupByApps() const { return m_groupByApps; }
+    void setGroupByApps(bool v);
 
     // The processes without flows too
     bool allProcs() const { return m_allProcs; }
@@ -171,6 +176,8 @@ private:
 
     void clearNodes();
 
+    ActivityGroupNode *procParentOf(const ActivityShownProc &proc) const;
+
     template<class Key, class Node, class Value>
     void removeVanishedNodes(QHash<Key, Node *> &nodes, const QHash<Key, Value> &shownValues);
     void addNewApps(const ActivityShown &shown);
@@ -189,6 +196,7 @@ private:
 
 private:
     bool m_active = false;
+    bool m_groupByApps = true;
     bool m_allProcs = false;
 
     Qt::SortOrder m_sortOrder = Qt::AscendingOrder;

@@ -411,6 +411,9 @@ public:
     QByteArray activityHeader() const { return valueByteArray("activityWindow/header"); }
     void setActivityHeader(const QByteArray &v) { setValue("activityWindow/header", v); }
 
+    bool activityGroupByApps() const { return valueBool("activityWindow/groupByApps", true); }
+    void setActivityGroupByApps(bool v) { setValue("activityWindow/groupByApps", v); }
+
     bool activityAllProcs() const { return valueBool("activityWindow/allProcs"); }
     void setActivityAllProcs(bool v) { setValue("activityWindow/allProcs", v); }
 

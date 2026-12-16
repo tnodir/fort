@@ -183,7 +183,7 @@ void ActivitySnapshot::removeUnmatchedFlows(const TextMatcher &textMatcher)
     });
 }
 
-ActivityShown ActivityShown::build(const ActivitySnapshot &snapshot)
+ActivityShown ActivityShown::build(const ActivitySnapshot &snapshot, bool groupByApps)
 {
     ActivityShown shown;
 
@@ -198,6 +198,9 @@ ActivityShown ActivityShown::build(const ActivitySnapshot &snapshot)
         ++totals.flowCount;
         totals.traf += flow.traf;
     }
+
+    if (!groupByApps)
+        return shown;
 
     for (const auto &proc : std::as_const(shown.procs)) {
         shown.apps[proc.appKey] += proc.totals;

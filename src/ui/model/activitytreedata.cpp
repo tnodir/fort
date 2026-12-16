@@ -77,9 +77,13 @@ QString nameWithPath(const QString &name, const QString &path)
     return path.isEmpty() ? name : name + '\n' + path;
 }
 
-// The process of the Program's own exe, not of a wildcard Program's one
+// The process of the Program's own exe, not of a wildcard Program's one; a process at the top is
+// shown without its Program
 bool isAppExeProc(const ActivityProcNode &n)
 {
+    if (n.parent->type != ActivityNodeType::App)
+        return false;
+
     const auto &appNode = appNodeOf(n.parent);
     const App &app = appNode.app;
 

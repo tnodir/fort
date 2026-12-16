@@ -31,6 +31,18 @@ namespace {
 
 inline constexpr int ACTIVITY_HEADER_VERSION = 5;
 
+// The check box of an IniUser's flag: saves the flag on its toggle, then applies it
+QCheckBox *createIniUserCheckBox(bool checked, void (IniUser::*setIniFlag)(bool),
+        const std::function<void(bool checked)> &onToggled)
+{
+    return ControlUtil::createCheckBox(checked, [=](bool v) {
+        (iniUser().*setIniFlag)(v);
+        confManager()->saveIniUser();
+
+        onToggled(v);
+    });
+}
+
 }
 
 ActivityWindow::ActivityWindow(QWidget *parent) :
@@ -96,6 +108,7 @@ void ActivityWindow::retranslateUi()
     this->unsetLocale();
 
     m_editSearch->setPlaceholderText(tr("Search") + " /");
+    m_cbGroupByApps->setText(tr("Group by Programs"));
     m_cbAllProcs->setText(tr("All Processes"));
     m_cbExpandAll->setText(tr("Expand All"));
 
@@ -142,6 +155,9 @@ QLayout *ActivityWindow::setupHeader()
     // Search
     setupEditSearch();
 
+    // Group by Programs
+    setupGroupByApps();
+
     // All Processes
     setupAllProcs();
 
@@ -152,8 +168,8 @@ QLayout *ActivityWindow::setupHeader()
     m_headerButtons = new HeaderButtons(OptMainPage::TabStatistics);
     m_headerButtons->setSeparatorVisible(true);
 
-    return ControlUtil::createHLayoutByWidgets(
-            { m_editSearch, /*stretch*/ nullptr, m_cbAllProcs, m_cbExpandAll, m_headerButtons });
+    return ControlUtil::createHLayoutByWidgets({ m_editSearch, /*stretch*/ nullptr, m_cbGroupByApps,
+            m_cbAllProcs, m_cbExpandAll, m_headerButtons });
 }
 
 void ActivityWindow::setupEditSearch()
@@ -164,27 +180,30 @@ void ActivityWindow::setupEditSearch()
     connect(this, &ActivityWindow::aboutToShow, m_editSearch, qOverload<>(&QWidget::setFocus));
 }
 
+void ActivityWindow::setupGroupByApps()
+{
+    m_model->setGroupByApps(iniUser().activityGroupByApps());
+
+    m_cbGroupByApps =
+            createIniUserCheckBox(m_model->groupByApps(), &IniUser::setActivityGroupByApps,
+                    [&](bool checked) { m_model->setGroupByApps(checked); });
+    m_cbGroupByApps->setObjectName("cbGroupByApps");
+}
+
 void ActivityWindow::setupAllProcs()
 {
     m_model->setAllProcs(iniUser().activityAllProcs());
 
-    m_cbAllProcs = ControlUtil::createCheckBox(m_model->allProcs(), [&](bool checked) {
-        iniUser().setActivityAllProcs(checked);
-        confManager()->saveIniUser();
-
-        m_model->setAllProcs(checked);
-    });
+    m_cbAllProcs = createIniUserCheckBox(m_model->allProcs(), &IniUser::setActivityAllProcs,
+            [&](bool checked) { m_model->setAllProcs(checked); });
     m_cbAllProcs->setObjectName("cbAllProcs");
 }
 
 void ActivityWindow::setupExpandAll()
 {
-    m_cbExpandAll = ControlUtil::createCheckBox(iniUser().activityExpandAll(), [&](bool checked) {
-        iniUser().setActivityExpandAll(checked);
-        confManager()->saveIniUser();
-
-        updateTreeActivityExpanded();
-    });
+    m_cbExpandAll =
+            createIniUserCheckBox(iniUser().activityExpandAll(), &IniUser::setActivityExpandAll,
+                    [&](bool /*checked*/) { updateTreeActivityExpanded(); });
     m_cbExpandAll->setObjectName("cbExpandAll");
 }
 
