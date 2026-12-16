@@ -17,13 +17,14 @@ using namespace Fort;
 
 namespace {
 
-QString connSearchText(const Conn &conn, const QString &appText)
+QString connSearchText(const Conn &conn, const QString &appText, const QString &procText)
 {
     const bool isIPv6 = conn.isIPv6;
 
     const QStringList list = {
         appText,
         QString::number(conn.pid),
+        procText,
         NetUtil::protocolName(conn.ipProto),
         NetFormatUtil::ipToText(conn.localIp, isIPv6),
         NetUtil::serviceName(conn.localPort),
@@ -43,20 +44,21 @@ QString connSearchText(const Conn &conn, const QString &appText)
 
 }
 
-bool ConnTextMatcher::isConnMatched(const Conn &conn)
+bool ConnTextMatcher::isConnMatched(const Conn &conn, const QString &procText)
 {
     if (m_textMatcher.isEmpty())
         return true;
 
-    return m_textMatcher.isMatched(connSearchText(conn, appText(conn.appPath)));
+    return m_textMatcher.isMatched(connSearchText(conn, appText(conn.appPath), procText));
 }
 
-bool ConnTextMatcher::isProcMatched(const QString &appPath, quint32 pid)
+bool ConnTextMatcher::isProcMatched(const QString &appPath, quint32 pid, const QString &procText)
 {
     if (m_textMatcher.isEmpty())
         return true;
 
-    return m_textMatcher.isMatched(appText(appPath) + '\n' + QString::number(pid));
+    return m_textMatcher.isMatched(
+            appText(appPath) + '\n' + QString::number(pid) + '\n' + procText);
 }
 
 const QString &ConnTextMatcher::appText(const QString &appPath)

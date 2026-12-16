@@ -13,8 +13,9 @@ class ConnTextMatcher
 public:
     explicit ConnTextMatcher(const TextMatcher &textMatcher) : m_textMatcher(textMatcher) { }
 
-    bool isConnMatched(const Conn &conn);
-    bool isProcMatched(const QString &appPath, quint32 pid);
+    /* procText: the process's texts besides its PID */
+    bool isConnMatched(const Conn &conn, const QString &procText = {});
+    bool isProcMatched(const QString &appPath, quint32 pid, const QString &procText = {});
 
 private:
     const QString &appText(const QString &appPath);

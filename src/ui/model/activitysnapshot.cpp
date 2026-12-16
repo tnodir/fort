@@ -174,10 +174,12 @@ void ActivitySnapshot::removeUnmatchedFlows(const TextMatcher &textMatcher)
     ConnTextMatcher connMatcher(textMatcher);
 
     flows.removeIf([&](const auto &it) {
-        Conn conn = it.value();
-        conn.appPath = procs.value(conn.pid).path;
+        const ActivityProcRow proc = procs.value(it->pid);
 
-        return !connMatcher.isConnMatched(conn);
+        Conn conn = it.value();
+        conn.appPath = proc.path;
+
+        return !connMatcher.isConnMatched(conn, proc.serviceNames);
     });
 }
 
@@ -220,7 +222,7 @@ void ActivityShown::removeUnmatchedProcs(
 
         // A process with unmatched flows isn't matched by its path and PID alone
         return it->totals.flowCount != 0
-                || !connMatcher.isProcMatched(it->row.path, it.key());
+                || !connMatcher.isProcMatched(it->row.path, it.key(), it->row.serviceNames);
     });
 
     QSet<ActivityAppKey> appKeys;
