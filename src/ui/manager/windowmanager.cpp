@@ -58,15 +58,26 @@ bool g_isArgStyleSheet = false;
 bool g_isDarkTheme = false;
 #endif
 
-QFont &defaultFontRef()
+QFont createDefaultFont()
 {
-    static QFont g_font(
+    QFont font(
 #if QT_VERSION < QT_VERSION_CHECK(6, 2, 0)
             IniUser::fontFamilyDefault(),
 #else
             QStringList { IniUser::fontFamilyDefault() },
 #endif
             IniUser::fontSizeDefault());
+
+    // Rendered by DirectWrite even with the GDI font engine: GDI's full hinting shortens the
+    // descenders of small fonts
+    font.setHintingPreference(QFont::PreferVerticalHinting);
+
+    return font;
+}
+
+QFont &defaultFontRef()
+{
+    static QFont g_font = createDefaultFont();
 
     return g_font;
 }
