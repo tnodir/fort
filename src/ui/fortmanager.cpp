@@ -9,7 +9,9 @@
 
 #include <activity/activitymanager.h>
 #include <appinfo/appinfocache.h>
+#include <conf/confproxymanager.h>
 #include <conf/firewallconf.h>
+#include <conf/proxy.h>
 #include <control/controlmanager.h>
 #include <dns/dnsclientmanager.h>
 #include <dns/dnsmanager.h>
@@ -97,6 +99,39 @@ void uninstallService()
 
     if (FortSettings::isPortable()) {
         DriverManager::uninstallDriver();
+    }
+}
+
+bool hasProxyConf(bool onlyFlags)
+{
+    if (Fort::conf().proxyEnabled())
+        return true;
+
+    // The Proxies are read by the full updates only: the flags' ones are frequent
+    if (onlyFlags)
+        return false;
+
+    bool hasProxies = false;
+
+    Fort::confProxyManager()->walkProxies([&](const Proxy &) {
+        hasProxies = true;
+        return false; // stop
+    });
+
+    return hasProxies;
+}
+
+void warnProxyUnsupported(bool onlyFlags)
+{
+    static bool warned = false;
+
+    if (Proxy::isSupported() || warned)
+        return;
+
+    if (hasProxyConf(onlyFlags)) {
+        warned = true;
+        qCWarning(LC) << "Proxies are configured, but they require Windows 8 or newer:"
+                         " the connections go directly, not through the proxies!";
     }
 }
 
@@ -883,6 +918,8 @@ void FortManager::updateDriverConf(bool onlyFlags)
         return;
 
     updateLogManager(false);
+
+    warnProxyUnsupported(onlyFlags);
 
     // The relay listens before the driver redirects to it and stops after
     const bool proxyEnabled = Fort::conf().proxyEnabled();

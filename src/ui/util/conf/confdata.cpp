@@ -1,6 +1,7 @@
 #include "confdata.h"
 
 #include <conf/firewallconf.h>
+#include <conf/proxy.h>
 #include <qtcompat.h>
 #include <util/net/actionrange.h>
 #include <util/net/arearange.h>
@@ -86,11 +87,7 @@ void ConfData::writeConfFlags(const FirewallConf &conf, const ConfDriverState &s
     confFlags->group_blocked = conf.groupBlocked();
     confFlags->speed_limiter_enabled = conf.speedLimiterEnabled();
     confFlags->dns_forwarder_enabled = conf.dnsForwarderEnabled() && state.isService;
-#if defined(FORT_WIN7_COMPAT)
-    confFlags->proxy_enabled = false; // no Proxy relay
-#else
-    confFlags->proxy_enabled = conf.proxyEnabled();
-#endif
+    confFlags->proxy_enabled = Proxy::isSupported() && conf.proxyEnabled();
 
     confFlags->app_block_all = conf.appBlockAll();
     confFlags->app_allow_all = conf.appAllowAll();

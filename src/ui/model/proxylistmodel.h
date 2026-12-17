@@ -49,6 +49,8 @@ public:
 
     static QString defaultProxyText();
 
+    static QString unsupportedText();
+
     static QString errorText(const QString &errorMessage);
 
     // The proxy's refusal of UDP ASSOCIATE

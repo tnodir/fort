@@ -70,8 +70,10 @@ void ProgNetworkPage::onRetranslateUi()
     m_cbLanOnly->setToolTip(tr("Block Internet Traffic"));
     m_btZones->retranslateUi();
 
-    m_comboProxy->setToolTip(tr("Proxy: the connections that can't be proxied (QUIC, UDP by an "
-                                "HTTP proxy) are blocked"));
+    m_comboProxy->setToolTip(Proxy::isSupported()
+                    ? tr("Proxy: the connections that can't be proxied (QUIC, UDP by an "
+                         "HTTP proxy) are blocked")
+                    : ProxyListModel::unsupportedText());
     m_btProxies->setToolTip(tr("Proxies"));
     retranslateProxyFields();
 
@@ -236,6 +238,7 @@ QLayout *ProgNetworkPage::setupProxyLayout()
     m_comboProxy = ControlUtil::createComboBox();
     m_comboProxy->setObjectName("comboProxy");
     m_comboProxy->setMinimumWidth(120);
+    m_comboProxy->setEnabled(Proxy::isSupported());
 
     setupProxyChanged();
 

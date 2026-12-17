@@ -38,6 +38,16 @@ public:
 
     static QStringList typeNames();
 
+    // No Proxy relay on Windows 7
+    static constexpr bool isSupported()
+    {
+#if defined(FORT_WIN7_COMPAT)
+        return false;
+#else
+        return true;
+#endif
+    }
+
 private:
     static bool isCredentialTooLong(const QString &text);
 

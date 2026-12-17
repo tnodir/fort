@@ -563,12 +563,7 @@ void TrayMenu::updateProxyActions()
 
     retranslateProxyMenu();
 
-#if defined(FORT_WIN7_COMPAT)
-    const bool isProxyVisible = false; // no Proxy relay
-#else
-    const int proxiesCount = proxyListModel->rowCount();
-    const bool isProxyVisible = (proxiesCount > 0);
-#endif
+    const bool isProxyVisible = (Proxy::isSupported() && proxyListModel->rowCount() > 0);
 
     m_proxyMenu->menuAction()->setVisible(isProxyVisible);
 }

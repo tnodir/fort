@@ -22,6 +22,7 @@
 #include <fortsettings.h>
 #include <manager/translationmanager.h>
 #include <manager/windowmanager.h>
+#include <model/proxylistmodel.h>
 #include <user/iniuser.h>
 #include <util/guiutil.h>
 #include <util/iconcache.h>
@@ -137,8 +138,9 @@ void OptionsPage::onRetranslateUi()
     m_cbGroupBlocked->setToolTip(tr("Block the traffic of programs in a disabled Group"));
     m_cbSpeedLimiterEnabled->setText(tr("Speed Limiter Enabled"));
     m_cbProxyEnabled->setText(tr("Proxy Enabled"));
-    m_cbProxyEnabled->setToolTip(
-            tr("Redirect the programs' connections to their proxies through the local relay"));
+    m_cbProxyEnabled->setToolTip(Proxy::isSupported() ? tr("Redirect the programs' connections to "
+                                                           "their proxies through the local relay")
+                                                      : ProxyListModel::unsupportedText());
 
     m_lscFilterOffSeconds->label()->setText(tr("Filter Off duration:"));
     m_lscFilterOffSeconds->setToolTip(
@@ -327,9 +329,7 @@ void OptionsPage::setupTrafficBox()
         ctrl()->setFlagsEdited();
     });
     m_cbProxyEnabled->setObjectName("cbProxyEnabled");
-#if defined(FORT_WIN7_COMPAT)
-    m_cbProxyEnabled->setEnabled(false); // no Proxy relay
-#endif
+    m_cbProxyEnabled->setEnabled(Proxy::isSupported());
 
     // Timed Options
     setupTimedOptions();

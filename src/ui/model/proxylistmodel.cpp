@@ -222,6 +222,11 @@ QString ProxyListModel::defaultProxyText()
     return tr("Default (%1)").arg(proxyName);
 }
 
+QString ProxyListModel::unsupportedText()
+{
+    return tr("Proxy requires Windows 8 or newer");
+}
+
 QString ProxyListModel::errorText(const QString &errorMessage)
 {
     return tr("Error: %1").arg(errorMessage);

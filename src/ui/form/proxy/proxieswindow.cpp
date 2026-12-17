@@ -159,9 +159,9 @@ void ProxiesWindow::setupRelayStatus()
     m_labelRelayStatus = ControlUtil::createLabel();
     m_labelRelayStatus->setObjectName("labelRelayStatus");
 
-    auto proxyManager = Fort::proxyManager();
+    auto proxyManager = Fort::proxyManager(); // none on Windows 7
     if (!proxyManager) {
-        m_labelRelayStatus->setVisible(false); // no Proxy relay on Windows 7
+        m_labelRelayStatus->setText(ProxyListModel::unsupportedText());
         return;
     }
 
@@ -212,8 +212,10 @@ void ProxiesWindow::updateDefaultProxyActions()
     const quint8 defaultProxyId = conf().defaultProxyId();
     const quint8 proxyId = proxyIdAt(listCurrentIndex());
 
-    m_actSetDefault->setEnabled(proxyId != 0 && proxyId != defaultProxyId);
-    m_actResetDefault->setEnabled(defaultProxyId != 0);
+    const bool canSetDefault = (proxyId != 0 && proxyId != defaultProxyId);
+
+    m_actSetDefault->setEnabled(Proxy::isSupported() && canSetDefault);
+    m_actResetDefault->setEnabled(Proxy::isSupported() && defaultProxyId != 0);
 }
 
 void ProxiesWindow::updateRelayStatus()
