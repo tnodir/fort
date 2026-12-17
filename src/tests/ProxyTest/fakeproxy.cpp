@@ -13,6 +13,20 @@ QByteArray bytes(std::initializer_list<char> list)
     return QByteArray(list.begin(), qsizetype(list.size()));
 }
 
+// The address (a domain prefixed by its length) and port
+QByteArray recvSocks5Address(SOCKET socket, char addressType)
+{
+    if (addressType != 0x03) {
+        return TestSocket::recvExact(socket, (addressType == 0x01 ? 4 : 16) + 2);
+    }
+
+    const QByteArray domainSize = TestSocket::recvExact(socket, 1);
+    if (domainSize.isEmpty())
+        return {};
+
+    return domainSize + TestSocket::recvExact(socket, quint8(domainSize.at(0)) + 2);
+}
+
 // Don't hang: waits for any of the sockets' data
 bool waitRead(fd_set &readSet)
 {
@@ -192,6 +206,13 @@ bool FakeProxy::hasPendingConn() const
 
 void FakeProxy::serve()
 {
+    for (int i = 0; i < m_options.connsCount; ++i) {
+        serveConn();
+    }
+}
+
+void FakeProxy::serveConn()
+{
     // Don't hang without a connection
     fd_set readSet;
     FD_ZERO(&readSet);
@@ -274,23 +295,22 @@ bool FakeProxy::socks5Connect(SOCKET socket)
     if (header.isEmpty())
         return false;
 
-    const char addressType = header.at(3);
-    const int addressSize = (addressType == 0x01) ? 4 : 16;
-
-    m_request = TestSocket::recvExact(socket, addressSize + 2);
+    m_request = recvSocks5Address(socket, /*addressType=*/header.at(3));
 
     if (m_options.silentRequest) {
         waitClose(socket);
         return false;
     }
 
-    if (m_options.socks5Reply != 0x00) {
-        TestSocket::sendAll(
-                socket, bytes({ 0x05, char(m_options.socks5Reply), 0x00, 0x01, 0, 0, 0, 0, 0, 0 }));
+    const bool isUdp = (header.at(1) == socks5CommandUdpAssociate);
+    const quint8 reply = isUdp ? m_options.udpReply : m_options.socks5Reply;
+
+    if (reply != 0x00) {
+        TestSocket::sendAll(socket, bytes({ 0x05, char(reply), 0x00, 0x01, 0, 0, 0, 0, 0, 0 }));
         return false;
     }
 
-    if (header.at(1) == socks5CommandUdpAssociate) {
+    if (isUdp) {
         return socks5UdpAssociate(socket);
     }
 

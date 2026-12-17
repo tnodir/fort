@@ -639,7 +639,7 @@ TEST_F(ProxyRelayTest, udpDomainBoundRefused)
 
 TEST_F(ProxyRelayTest, udpRefused)
 {
-    FakeProxy fakeProxy({ .socks5Reply = 0x07 });
+    FakeProxy fakeProxy({ .udpReply = 0x07 });
     ASSERT_TRUE(fakeProxy.start());
 
     FakeProxy nextFakeProxy({});
@@ -686,7 +686,7 @@ TEST_F(ProxyRelayTest, udpRefused)
 
 TEST_F(ProxyRelayTest, udpTargetFailureCode)
 {
-    FakeProxy fakeProxy({ .socks5Reply = 0x05 });
+    FakeProxy fakeProxy({ .udpReply = 0x05 });
     ASSERT_TRUE(fakeProxy.start());
 
     startUdpRelay(fakeProxy.server());

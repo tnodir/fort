@@ -29,7 +29,7 @@ public:
     static QByteArray recvDatagram(SOCKET socket);
 };
 
-// Serves one connection: the handshake, then echoes the data till its end
+// Serves the connections in turn: the handshake, then echoes the data till its end
 // or the UDP association's datagrams till the control connection's end
 class FakeProxy
 {
@@ -44,7 +44,10 @@ public:
         bool udpFragment = false; // a fragment is sent before the first datagram's echo
         bool udpDomainBound = false; // the UDP association's reply has a domain name
 
-        quint8 socks5Reply = 0x00; // of the request: 07 "Command not supported" refuses UDP
+        quint8 connsCount = 1;
+
+        quint8 socks5Reply = 0x00; // of the CONNECT request
+        quint8 udpReply = 0x00; // of the UDP association: 07 "Command not supported" refuses UDP
 
         QByteArray httpStatus = "200 Connection established"; // of the CONNECT's reply
 
@@ -64,7 +67,8 @@ public:
     // Of the loopback address and the options' credentials
     ProxyServer server(quint8 id = 1) const;
 
-    // The SOCKS5 connect's address and port, the HTTP request's headers
+    // The last SOCKS5 request's address (a domain prefixed by its length) and port,
+    // the HTTP request's headers
     const QByteArray &request() const { return m_request; }
 
     // The first datagram's SOCKS5 UDP header of an IPv4 address
@@ -84,6 +88,7 @@ public:
 
 private:
     void serve();
+    void serveConn();
 
     bool handshake(SOCKET socket);
     static void waitClose(SOCKET socket);
