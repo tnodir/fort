@@ -29,7 +29,7 @@ public:
     static QByteArray recvDatagram(SOCKET socket);
 };
 
-// Serves the connections in turn: the handshake, then echoes the data till its end
+// Serves the connections in turn: the handshake, then echoes the data till its end (serveTunnel())
 // or the UDP association's datagrams till the control connection's end
 class FakeProxy
 {
@@ -51,6 +51,9 @@ public:
 
         QByteArray httpStatus = "200 Connection established"; // of the CONNECT's reply
 
+        // The CONNECT request's address and port replied by socks5Reply, empty for any
+        QByteArray failedTarget;
+
         QByteArray userName;
         QByteArray password;
 
@@ -58,7 +61,7 @@ public:
     };
 
     explicit FakeProxy(const Options &options);
-    ~FakeProxy();
+    virtual ~FakeProxy();
 
     const Options &options() const { return m_options; }
 
@@ -86,12 +89,17 @@ public:
     bool start();
     void wait();
 
+protected:
+    // The tunnel's data after the CONNECT
+    virtual void serveTunnel(SOCKET socket);
+
+    static void waitClose(SOCKET socket);
+
 private:
     void serve();
     void serveConn();
 
     bool handshake(SOCKET socket);
-    static void waitClose(SOCKET socket);
 
     bool socks5Handshake(SOCKET socket);
     bool socks5Auth(SOCKET socket);

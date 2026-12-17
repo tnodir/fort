@@ -1,5 +1,6 @@
 #include "tst_dns.h"
 #include "tst_dnslocalnames.h"
+#include "tst_dnsproxyresolver.h"
 #include "tst_dnsqueryprocessmatcher.h"
 #include "tst_dnsupstream.h"
 
@@ -15,5 +16,12 @@ int main(int argc, char *argv[])
 
     QCoreApplication app(argc, argv);
 
-    return RUN_ALL_TESTS();
+    WSADATA wsaData;
+    WSAStartup(MAKEWORD(2, 2), &wsaData);
+
+    const int res = RUN_ALL_TESTS();
+
+    WSACleanup();
+
+    return res;
 }

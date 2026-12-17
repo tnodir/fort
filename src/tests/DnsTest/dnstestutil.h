@@ -2,6 +2,7 @@
 
 #include <ares.h>
 
+#include <dns/dnsquery.h>
 #include <dns/dnsutil.h>
 
 namespace {
@@ -58,4 +59,19 @@ void addAddressRr(ares_dns_record_t *record, const char *name, const char *ip, q
     }
 }
 
+// The answer to the query with the address 1.2.3.4
+QByteArray writeAddressAnswer(const QByteArray &queryData)
+{
+    DnsQuery query;
+    if (!query.parse(queryData))
+        return {};
+
+    const QByteArray name = query.name().toLatin1();
+
+    const DnsRecordPtr record =
+            createRecord(query.id(), ARES_FLAG_QR | ARES_FLAG_RD | ARES_FLAG_RA, name.constData());
+    addAddressRr(record.get(), name.constData(), "1.2.3.4", 60);
+
+    return DnsUtil::writeRecord(record.get());
+}
 }

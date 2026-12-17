@@ -238,7 +238,7 @@ void FakeProxy::serveConn()
         if (m_udpSocket != INVALID_SOCKET) {
             udpEcho(socket);
         } else {
-            echo(socket);
+            serveTunnel(socket);
         }
     }
 
@@ -303,7 +303,10 @@ bool FakeProxy::socks5Connect(SOCKET socket)
     }
 
     const bool isUdp = (header.at(1) == socks5CommandUdpAssociate);
-    const quint8 reply = isUdp ? m_options.udpReply : m_options.socks5Reply;
+    const bool isFailedTarget =
+            m_options.failedTarget.isEmpty() || m_request == m_options.failedTarget;
+    const quint8 reply =
+            isUdp ? m_options.udpReply : (isFailedTarget ? m_options.socks5Reply : quint8(0x00));
 
     if (reply != 0x00) {
         TestSocket::sendAll(socket, bytes({ 0x05, char(reply), 0x00, 0x01, 0, 0, 0, 0, 0, 0 }));
@@ -363,6 +366,11 @@ bool FakeProxy::httpHandshake(SOCKET socket)
     }
 
     return TestSocket::sendAll(socket, reply + m_options.greeting);
+}
+
+void FakeProxy::serveTunnel(SOCKET socket)
+{
+    echo(socket);
 }
 
 void FakeProxy::echo(SOCKET socket)

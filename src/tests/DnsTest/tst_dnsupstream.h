@@ -99,7 +99,7 @@ private:
         const HttpRequest request = { header, data.mid(headerSize, bodySize) };
         requests.append(request);
 
-        writeResponse(socket, (status == 200) ? createAnswer(request.body) : QByteArray());
+        writeResponse(socket, (status == 200) ? writeAddressAnswer(request.body) : QByteArray());
     }
 
     void writeResponse(QTcpSocket *socket, const QByteArray &body)
@@ -122,21 +122,6 @@ private:
 
         QObject::connect(timer, &QTimer::timeout, socket,
                 [=, pos = qsizetype(0)]() mutable { socket->write(body.mid(pos++, 1)); });
-    }
-
-    static QByteArray createAnswer(const QByteArray &queryData)
-    {
-        DnsQuery query;
-        if (!query.parse(queryData))
-            return {};
-
-        const QByteArray name = query.name().toLatin1();
-
-        const DnsRecordPtr record = createRecord(
-                query.id(), ARES_FLAG_QR | ARES_FLAG_RD | ARES_FLAG_RA, name.constData());
-        addAddressRr(record.get(), name.constData(), "1.2.3.4", 60);
-
-        return DnsUtil::writeRecord(record.get());
     }
 
 private:
