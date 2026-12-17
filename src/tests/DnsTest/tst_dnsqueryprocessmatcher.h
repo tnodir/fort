@@ -460,6 +460,7 @@ TEST(DnsEtwListenerTest, DISABLED_queryEvents)
             Qt::DirectConnection);
 
     listener.setQueryEventsEnabled(true);
+    listener.setStartedEventsKept(true);
     ASSERT_TRUE(listener.open());
 
     const QString name = QString("fort-etw-%1.invalid").arg(DnsEtwListener::currentTimeUs());
@@ -522,6 +523,7 @@ int matchProbeQueries(bool withClientPid)
             &DnsEtwListener::requestFlush);
 
     listener.setQueryEventsEnabled(true);
+    listener.setStartedEventsKept(!withClientPid);
     if (!listener.open())
         return -1;
 
