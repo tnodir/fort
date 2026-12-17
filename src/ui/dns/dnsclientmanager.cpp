@@ -10,6 +10,9 @@ const QLoggingCategory LC("dns.clientManager");
 inline constexpr qint64 hostLifetimeMsecs = 60 * 60 * 1000;
 inline constexpr qint64 purgePeriodMsecs = 60 * 1000;
 
+// The lost listener's reopens: not in a loop of the session lost at once, the failed one retried
+inline constexpr int listenerReopenMsecs = 10 * 1000;
+
 }
 
 DnsClientManager::DnsClientManager(const QString &hostsFilePath, QObject *parent) :
@@ -25,18 +28,50 @@ void DnsClientManager::setUp()
 
     connect(&m_listener, &DnsEtwListener::answerReceived, this, &DnsClientManager::addAnswer,
             Qt::QueuedConnection);
+    connect(&m_listener, &DnsEtwListener::sessionLostChanged, this,
+            &DnsClientManager::checkListener, Qt::QueuedConnection);
+
+    m_reopenTimer.setSingleShot(true);
+    connect(&m_reopenTimer, &QTimer::timeout, this, &DnsClientManager::reopenListener);
 
     // Windows 7 has no answers' events
-    m_listener.open();
+    openListener();
 }
 
 void DnsClientManager::tearDown()
 {
+    m_reopenTimer.stop();
+
     m_listener.close();
 
     if (hasHostsFile()) {
         saveHosts();
     }
+}
+
+bool DnsClientManager::openListener()
+{
+    m_listenerReopenDeadline.setRemainingTime(listenerReopenMsecs);
+
+    return m_listener.open();
+}
+
+void DnsClientManager::reopenListener()
+{
+    m_listener.close();
+
+    if (!openListener()) {
+        m_reopenTimer.start(listenerReopenMsecs);
+    }
+}
+
+// The session stopped by another process
+void DnsClientManager::checkListener()
+{
+    if (!m_listener.isOpened() || !m_listener.isSessionLost())
+        return;
+
+    m_reopenTimer.start(int(m_listenerReopenDeadline.remainingTime()));
 }
 
 void DnsClientManager::saveHosts()

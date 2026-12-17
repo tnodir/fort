@@ -37,6 +37,7 @@ HEADERS += \
     dns/dnsmulticastresolver.h \
     dns/dnsplainresolver.h \
     dns/dnsquery.h \
+    dns/dnsqueryevent.h \
     dns/dnsrequest.h \
     dns/dnsresolver.h \
     dns/dnsserverstest.h \

@@ -26,14 +26,17 @@ const QLoggingCategory LC("dns.etwListener");
 inline constexpr GUID dnsClientProviderGuid = { 0x1c95126e, 0x7eea, 0x49a9,
     { 0xa3, 0xfe, 0xa3, 0x78, 0xb0, 0x3d, 0xdb, 0x4d } };
 
+inline constexpr USHORT queryStartedEventId = 3006;
 inline constexpr USHORT queryCompletedEventId = 3008;
+inline constexpr USHORT querySentEventId = 3010;
 
-inline constexpr wchar_t sessionName[] = L"FortFirewallDns";
+// The name's buffer of the session's properties
+inline constexpr int sessionNameSizeMax = 64;
 
 struct SessionProperties
 {
     EVENT_TRACE_PROPERTIES props;
-    wchar_t name[std::size(sessionName)];
+    wchar_t name[sessionNameSizeMax];
 };
 
 SessionProperties makeSessionProperties()
@@ -57,14 +60,14 @@ SessionProperties makeSessionProperties()
     return sp;
 }
 
-void stopTraceSession(TRACEHANDLE handle)
+void stopTraceSession(TRACEHANDLE handle, LPCWSTR sessionName)
 {
     SessionProperties sp = makeSessionProperties();
 
     ControlTraceW(handle, sessionName, &sp.props, EVENT_TRACE_CONTROL_STOP);
 }
 
-ULONG startTraceSession(TRACEHANDLE &handle)
+ULONG startTraceSession(TRACEHANDLE &handle, LPCWSTR sessionName)
 {
     SessionProperties sp = makeSessionProperties();
 
@@ -73,11 +76,43 @@ ULONG startTraceSession(TRACEHANDLE &handle)
         return res;
 
     // The session of a crashed process
-    stopTraceSession(/*handle=*/0);
+    stopTraceSession(/*handle=*/0, sessionName);
 
     sp = makeSessionProperties();
 
     return StartTraceW(&handle, sessionName, &sp.props);
+}
+
+// A FLUSH delivers the events of the buffers flushed by the previous one, else by the flush timer
+ULONG flushTraceSessionTwice(TRACEHANDLE handle)
+{
+    SessionProperties sp = makeSessionProperties();
+
+    const ULONG res = ControlTraceW(handle, nullptr, &sp.props, EVENT_TRACE_CONTROL_FLUSH);
+    if (res != ERROR_SUCCESS)
+        return res;
+
+    sp = makeSessionProperties();
+
+    return ControlTraceW(handle, nullptr, &sp.props, EVENT_TRACE_CONTROL_FLUSH);
+}
+
+qint64 performanceFrequency()
+{
+    static const qint64 frequency = [] {
+        LARGE_INTEGER v;
+        QueryPerformanceFrequency(&v);
+        return v.QuadPart;
+    }();
+
+    return frequency;
+}
+
+qint64 performanceCounterToUs(qint64 counter)
+{
+    const qint64 frequency = performanceFrequency();
+
+    return counter / frequency * 1000000 + counter % frequency * 1000000 / frequency;
 }
 
 void processTrace(TRACEHANDLE traceHandle)
@@ -118,11 +153,11 @@ QString eventPropertyString(PEVENT_RECORD event, const wchar_t *name)
     return QString::fromWCharArray(chars, qsizetype(len));
 }
 
-quint32 eventPropertyUInt32(PEVENT_RECORD event, const wchar_t *name, quint32 defaultValue)
+std::optional<quint32> eventPropertyUInt32(PEVENT_RECORD event, const wchar_t *name)
 {
     const QByteArray data = eventProperty(event, name);
     if (data.size() != sizeof(quint32))
-        return defaultValue;
+        return {};
 
     return qFromLittleEndian<quint32>(data.constData());
 }
@@ -139,17 +174,31 @@ ULONG enableProvider(TRACEHANDLE sessionHandle, PENABLE_TRACE_PARAMETERS params)
             params);
 }
 
-// The provider writes several events per query: only the completed queries' ones are delivered
-ULONG enableProviderEvents(TRACEHANDLE sessionHandle)
+struct EventIdsFilter
 {
-    EVENT_FILTER_EVENT_ID eventIds {};
-    eventIds.FilterIn = TRUE;
-    eventIds.Count = 1;
-    eventIds.Events[0] = queryCompletedEventId;
+    EVENT_FILTER_EVENT_ID ids;
+    USHORT moreIds[2]; // continue ids.Events
+};
+
+static_assert(offsetof(EventIdsFilter, moreIds)
+        == offsetof(EVENT_FILTER_EVENT_ID, Events) + sizeof(USHORT));
+
+// The provider writes several events per query: only the completed queries' ones are delivered,
+// and the sent and started queries' ones when asked
+ULONG enableProviderEvents(TRACEHANDLE sessionHandle, bool queryEvents)
+{
+    const USHORT count = queryEvents ? 3 : 1;
+
+    EventIdsFilter eventIds {};
+    eventIds.ids.FilterIn = TRUE;
+    eventIds.ids.Count = count;
+    eventIds.ids.Events[0] = queryCompletedEventId;
+    eventIds.moreIds[0] = querySentEventId;
+    eventIds.moreIds[1] = queryStartedEventId;
 
     EVENT_FILTER_DESCRIPTOR filterDesc {};
     filterDesc.Ptr = ULONGLONG(&eventIds);
-    filterDesc.Size = sizeof(eventIds);
+    filterDesc.Size = ULONG(offsetof(EVENT_FILTER_EVENT_ID, Events) + count * sizeof(USHORT));
     filterDesc.Type = EVENT_FILTER_TYPE_EVENT_ID;
 
     ENABLE_TRACE_PARAMETERS params {};
@@ -166,28 +215,52 @@ ULONG enableProviderEvents(TRACEHANDLE sessionHandle)
 
 }
 
-DnsEtwListener::DnsEtwListener(QObject *parent) : QObject(parent) { }
+DnsEtwListener::DnsEtwListener(const QString &sessionName, QObject *parent) :
+    QObject(parent), m_sessionName(sessionName)
+{
+    Q_ASSERT(m_sessionName.size() < sessionNameSizeMax);
+}
 
 DnsEtwListener::~DnsEtwListener()
 {
     close();
 }
 
+bool DnsEtwListener::setQueryEventsEnabled(bool v)
+{
+    m_queryEventsEnabled = v;
+
+    if (m_sessionHandle == 0)
+        return true; // on open
+
+    return enableEvents();
+}
+
 bool DnsEtwListener::open()
 {
+    m_closing = false;
+
     if (!(startSession() && openTrace())) {
         close();
         return false;
     }
 
-    m_traceThread.reset(QThread::create(processTrace, TRACEHANDLE(m_traceHandle)));
+    setSessionLost(false);
+
+    m_traceThread.reset(QThread::create(
+            [this, traceHandle = TRACEHANDLE(m_traceHandle)] { runTrace(traceHandle); }));
     m_traceThread->start();
+
+    startFlushes();
 
     return true;
 }
 
 void DnsEtwListener::close()
 {
+    m_closing = true;
+
+    stopFlushes();
     stopSession();
     closeTrace();
 
@@ -197,11 +270,34 @@ void DnsEtwListener::close()
     }
 }
 
+void DnsEtwListener::requestFlush()
+{
+    {
+        const std::lock_guard lock(m_flushMutex);
+        m_flushRequested = true;
+    }
+
+    m_flushCondition.notify_one();
+}
+
+LPCWSTR DnsEtwListener::sessionName() const
+{
+    return reinterpret_cast<LPCWSTR>(m_sessionName.utf16());
+}
+
+qint64 DnsEtwListener::currentTimeUs()
+{
+    LARGE_INTEGER counter;
+    QueryPerformanceCounter(&counter);
+
+    return performanceCounterToUs(counter.QuadPart);
+}
+
 bool DnsEtwListener::startSession()
 {
     TRACEHANDLE sessionHandle = 0;
 
-    ULONG res = startTraceSession(sessionHandle);
+    const ULONG res = startTraceSession(sessionHandle, sessionName());
     if (res != ERROR_SUCCESS) {
         qCWarning(LC) << "StartTrace error:" << res;
         return false;
@@ -209,7 +305,21 @@ bool DnsEtwListener::startSession()
 
     m_sessionHandle = sessionHandle;
 
-    res = enableProviderEvents(sessionHandle);
+    return enableEvents();
+}
+
+void DnsEtwListener::stopSession()
+{
+    if (m_sessionHandle == 0)
+        return;
+
+    stopTraceSession(m_sessionHandle, sessionName());
+    m_sessionHandle = 0;
+}
+
+bool DnsEtwListener::enableEvents()
+{
+    const ULONG res = enableProviderEvents(m_sessionHandle, m_queryEventsEnabled);
 
     if (res != ERROR_SUCCESS) {
         qCWarning(LC) << "EnableTrace error:" << res;
@@ -219,20 +329,13 @@ bool DnsEtwListener::startSession()
     return true;
 }
 
-void DnsEtwListener::stopSession()
-{
-    if (m_sessionHandle == 0)
-        return;
-
-    stopTraceSession(m_sessionHandle);
-    m_sessionHandle = 0;
-}
-
 bool DnsEtwListener::openTrace()
 {
     EVENT_TRACE_LOGFILEW logFile {};
-    logFile.LoggerName = const_cast<LPWSTR>(sessionName);
-    logFile.ProcessTraceMode = PROCESS_TRACE_MODE_REAL_TIME | PROCESS_TRACE_MODE_EVENT_RECORD;
+    logFile.LoggerName = const_cast<LPWSTR>(sessionName());
+    // The events' timestamps of QueryPerformanceCounter(), else of the system time
+    logFile.ProcessTraceMode = PROCESS_TRACE_MODE_REAL_TIME | PROCESS_TRACE_MODE_EVENT_RECORD
+            | PROCESS_TRACE_MODE_RAW_TIMESTAMP;
     logFile.EventRecordCallback = &DnsEtwListener::onEventRecord;
     logFile.Context = this;
 
@@ -257,15 +360,103 @@ void DnsEtwListener::closeTrace()
     m_traceHandle = 0;
 }
 
-void DnsEtwListener::processEvent(PEVENT_RECORD event)
+void DnsEtwListener::runTrace(quint64 traceHandle)
 {
-    if (event->EventHeader.EventDescriptor.Id != queryCompletedEventId)
+    processTrace(traceHandle);
+
+    if (m_closing)
         return;
 
-    if (eventPropertyUInt32(event, L"QueryStatus", /*defaultValue=*/1) != ERROR_SUCCESS)
+    qCWarning(LC) << "Trace session stopped";
+
+    setSessionLost(true);
+}
+
+// The flush requested while reopened is kept for the waiting queries
+void DnsEtwListener::startFlushes()
+{
+    m_flushesStopping = false;
+
+    m_flushThread.reset(QThread::create(
+            [this, sessionHandle = TRACEHANDLE(m_sessionHandle)] { runFlushes(sessionHandle); }));
+    m_flushThread->start();
+}
+
+void DnsEtwListener::stopFlushes()
+{
+    if (!m_flushThread)
+        return;
+
+    {
+        const std::lock_guard lock(m_flushMutex);
+        m_flushesStopping = true;
+    }
+
+    m_flushCondition.notify_one();
+
+    m_flushThread->wait();
+    m_flushThread.reset();
+}
+
+bool DnsEtwListener::waitFlushRequest()
+{
+    std::unique_lock lock(m_flushMutex);
+
+    m_flushCondition.wait(lock, [&] { return m_flushRequested || m_flushesStopping; });
+
+    m_flushRequested = false;
+
+    return !m_flushesStopping;
+}
+
+void DnsEtwListener::runFlushes(quint64 sessionHandle)
+{
+    while (waitFlushRequest()) {
+        flushSession(sessionHandle);
+
+        emit flushed();
+    }
+}
+
+void DnsEtwListener::flushSession(quint64 sessionHandle)
+{
+    const ULONG res = flushTraceSessionTwice(sessionHandle);
+    if (res == ERROR_SUCCESS)
+        return;
+
+    if (!m_sessionLost) {
+        qCWarning(LC) << "Flush error:" << res;
+    }
+
+    setSessionLost(true);
+}
+
+void DnsEtwListener::setSessionLost(bool v)
+{
+    if (m_sessionLost.exchange(v) != v) {
+        emit sessionLostChanged();
+    }
+}
+
+void DnsEtwListener::processEvent(PEVENT_RECORD event)
+{
+    switch (event->EventHeader.EventDescriptor.Id) {
+    case queryCompletedEventId: {
+        processAnswerEvent(event);
+    } break;
+    case queryStartedEventId:
+    case querySentEventId: {
+        processQueryEvent(event);
+    } break;
+    }
+}
+
+void DnsEtwListener::processAnswerEvent(PEVENT_RECORD event)
+{
+    if (eventPropertyUInt32(event, L"QueryStatus") != quint32(ERROR_SUCCESS))
         return; // failed query
 
-    const quint32 queryType = eventPropertyUInt32(event, L"QueryType", /*defaultValue=*/0);
+    const quint32 queryType = eventPropertyUInt32(event, L"QueryType").value_or(0);
     if (!isAddressQueryType(queryType))
         return;
 
@@ -278,6 +469,36 @@ void DnsEtwListener::processEvent(PEVENT_RECORD event)
         return;
 
     emit answerReceived(answer);
+}
+
+void DnsEtwListener::processQueryEvent(PEVENT_RECORD event)
+{
+    // Without the events' filter all are delivered
+    if (!m_queryEventsEnabled)
+        return;
+
+    const EVENT_HEADER &header = event->EventHeader;
+    const bool isSent = (header.EventDescriptor.Id == querySentEventId);
+
+    const DnsQueryEvent queryEvent = {
+        .isSent = isSent,
+        .type = quint16(eventPropertyUInt32(event, L"QueryType").value_or(0)),
+        .pid = isSent ? sentEventPid(event) : quint32(header.ProcessId),
+        .timeUs = performanceCounterToUs(header.TimeStamp.QuadPart),
+        .name = eventPropertyString(event, L"QueryName"),
+    };
+
+    emit queryEventReceived(queryEvent);
+}
+
+// By the property's presence, not the build: Windows 10 has no ClientPID
+quint32 DnsEtwListener::sentEventPid(PEVENT_RECORD event)
+{
+    const std::optional<quint32> clientPid = eventPropertyUInt32(event, L"ClientPID");
+    if (!clientPid)
+        return 0;
+
+    return *clientPid;
 }
 
 void DnsEtwListener::onEventRecord(PEVENT_RECORD event)
