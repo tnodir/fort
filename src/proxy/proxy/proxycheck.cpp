@@ -1,42 +1,28 @@
 #include "proxycheck.h"
 
-#include "httpconnecthandshake.h"
 #include "socks5handshake.h"
 
 namespace {
 
-inline constexpr int checkTimeoutMsec = 30 * 1000;
+inline constexpr int defaultTimeoutMsec = 30 * 1000;
 
-// Of the HTTP proxy's CONNECT
-ProxyTarget httpCheckTarget()
+ProxyTarget checkTarget()
 {
     ProxyTarget target;
     target.hostName = "example.com";
     target.port = 443;
     return target;
 }
-
-// The SOCKS5 proxy's UDP association when checkUdp
-std::unique_ptr<ProxyHandshake> createHandshake(const ProxyServer &proxy, bool checkUdp)
-{
-    if (proxy.type == ProxyTypeHttp) {
-        return std::make_unique<HttpConnectHandshake>(proxy, httpCheckTarget());
-    }
-
-    if (checkUdp) {
-        return Socks5Handshake::createUdpAssociate(proxy);
-    }
-
-    return std::make_unique<Socks5Handshake>(proxy, ProxyTarget(), Socks5Handshake::CommandNone);
-}
 }
 
-ProxyCheck::ProxyCheck(QObject *parent) : QObject(parent)
+ProxyCheck::ProxyCheck(QObject *parent) : QObject(parent), m_timeoutMsec(defaultTimeoutMsec)
 {
     m_timer.setSingleShot(true);
 
-    connect(&m_timer, &QTimer::timeout, this, [&] { fail("Proxy handshake timeout"); });
+    connect(&m_timer, &QTimer::timeout, this, &ProxyCheck::timedOut);
 
+    // Without the host's lookup
+    connect(&m_socket, &QTcpSocket::hostFound, this, [&] { m_connectTimer.start(); });
     connect(&m_socket, &QTcpSocket::connected, this, &ProxyCheck::sendOutput);
     connect(&m_socket, &QTcpSocket::readyRead, this, &ProxyCheck::onReadyRead);
     connect(&m_socket, &QTcpSocket::errorOccurred, this, &ProxyCheck::onSocketError);
@@ -44,12 +30,30 @@ ProxyCheck::ProxyCheck(QObject *parent) : QObject(parent)
 
 void ProxyCheck::start(const ProxyServer &proxy, bool checkUdp)
 {
-    stop();
-
+    m_targetConnected = false;
     m_udpRefused = false;
+    m_checkUdp = checkUdp && proxy.type == ProxyTypeSocks5;
+    m_udpAssociating = false;
+    m_latencyMsec = 0;
     m_errorMessage.clear();
 
-    m_handshake = createHandshake(proxy, checkUdp);
+    m_proxy = proxy;
+
+    startHandshake(ProxyHandshake::create(proxy, checkTarget()));
+}
+
+void ProxyCheck::stop()
+{
+    m_timer.stop();
+    m_socket.abort();
+    m_handshake.reset();
+}
+
+void ProxyCheck::startHandshake(std::unique_ptr<ProxyHandshake> handshake)
+{
+    m_socket.abort();
+
+    m_handshake = std::move(handshake);
     m_handshake->start();
 
     // Of the fields
@@ -58,16 +62,9 @@ void ProxyCheck::start(const ProxyServer &proxy, bool checkUdp)
         return;
     }
 
-    m_timer.start(checkTimeoutMsec);
+    m_timer.start(m_timeoutMsec);
 
-    m_socket.connectToHost(proxy.host, proxy.port);
-}
-
-void ProxyCheck::stop()
-{
-    m_timer.stop();
-    m_socket.abort();
-    m_handshake.reset();
+    m_socket.connectToHost(m_proxy.host, m_proxy.port);
 }
 
 void ProxyCheck::onReadyRead()
@@ -84,7 +81,7 @@ void ProxyCheck::onReadyRead()
     }
 
     if (m_handshake->isDone()) {
-        finish(/*ok=*/true);
+        handshakeDone();
         return;
     }
 
@@ -113,16 +110,50 @@ void ProxyCheck::sendOutput()
     m_socket.write(output);
 }
 
+void ProxyCheck::handshakeDone()
+{
+    if (m_udpAssociating) {
+        finish(/*ok=*/true);
+        return;
+    }
+
+    m_targetConnected = true;
+    m_latencyMsec = m_connectTimer.elapsed();
+
+    if (!m_checkUdp) {
+        finish(/*ok=*/true);
+        return;
+    }
+
+    m_udpAssociating = true;
+
+    startHandshake(Socks5Handshake::createUdpAssociate(m_proxy));
+}
+
 void ProxyCheck::handshakeFailed()
 {
     m_udpRefused = m_handshake->isUdpRefused();
 
-    fail(m_handshake->errorString());
+    const QString &errorString = m_handshake->errorString();
+
+    fail(m_handshake->isTargetFailed() ? ProxyHandshake::targetErrorString(errorString)
+                                       : errorString);
+}
+
+void ProxyCheck::timedOut()
+{
+    if (m_handshake->isTargetAwaited()) {
+        fail(ProxyHandshake::targetErrorString(ProxyHandshake::targetTimeoutString()));
+        return;
+    }
+
+    fail(ProxyHandshake::proxyTimeoutString(
+            /*connected=*/m_socket.state() == QAbstractSocket::ConnectedState));
 }
 
 void ProxyCheck::fail(const QString &errorMessage)
 {
-    m_errorMessage = errorMessage;
+    m_errorMessage = m_udpAssociating ? "UDP association: " + errorMessage : errorMessage;
 
     finish(/*ok=*/false);
 }

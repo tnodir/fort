@@ -102,22 +102,6 @@ TEST_F(ProxyHandshakeTest, socks5Auth)
     ASSERT_TRUE(handshake->isDone());
 }
 
-TEST_F(ProxyHandshakeTest, socks5AuthOnly)
-{
-    Socks5Handshake handshake(proxyServer(ProxyTypeSocks5, "user", "pass"), ProxyTarget(),
-            Socks5Handshake::CommandNone);
-
-    handshake.start();
-    handshake.takeOutput();
-
-    feed(handshake, hex("0502"));
-    handshake.takeOutput();
-
-    ASSERT_EQ(feed(handshake, hex("0100")), 2);
-    ASSERT_TRUE(handshake.isDone());
-    ASSERT_TRUE(handshake.takeOutput().isEmpty());
-}
-
 TEST_F(ProxyHandshakeTest, socks5TooLongPassword)
 {
     // 128 two-byte characters

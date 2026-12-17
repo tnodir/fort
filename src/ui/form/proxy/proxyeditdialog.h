@@ -58,6 +58,7 @@ private:
     // By the fields, not saved yet
     void checkProxy();
     void onProxyCheckFinished(bool ok);
+    QString proxyWorkingText() const;
     void setCheckText(const QString &text, const QString &toolTip = {});
 
     bool save();

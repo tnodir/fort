@@ -360,16 +360,25 @@ void ProxyEditDialog::checkProxy()
 void ProxyEditDialog::onProxyCheckFinished(bool ok)
 {
     if (ok) {
-        setCheckText(tr("Proxy is working"));
+        setCheckText(proxyWorkingText());
         return;
     }
+
+    const QString workingLine =
+            m_proxyCheck->isTargetConnected() ? proxyWorkingText() + '\n' : QString();
 
     if (m_proxyCheck->isUdpRefused()) {
-        setCheckText(ProxyListModel::udpRefusedText(), ProxyListModel::udpRefusedHint());
+        setCheckText(
+                workingLine + ProxyListModel::udpRefusedText(), ProxyListModel::udpRefusedHint());
         return;
     }
 
-    setCheckText(ProxyListModel::errorText(m_proxyCheck->errorMessage()));
+    setCheckText(workingLine + ProxyListModel::errorText(m_proxyCheck->errorMessage()));
+}
+
+QString ProxyEditDialog::proxyWorkingText() const
+{
+    return tr("Proxy is working, latency: %1 ms").arg(m_proxyCheck->latencyMsec());
 }
 
 void ProxyEditDialog::setCheckText(const QString &text, const QString &toolTip)

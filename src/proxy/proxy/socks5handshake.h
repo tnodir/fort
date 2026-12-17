@@ -8,7 +8,6 @@ class Socks5Handshake : public ProxyHandshake
 {
 public:
     enum Command : qint8 {
-        CommandNone = 0x00, // the greeting and authentication only
         CommandConnect = 0x01,
         CommandUdpAssociate = 0x03,
     };
@@ -81,7 +80,6 @@ private:
     int processRequestReply();
 
     void writeAuthRequest();
-    void startRequest();
     void writeRequest();
 
 private:

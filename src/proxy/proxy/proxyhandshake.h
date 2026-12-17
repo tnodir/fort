@@ -48,6 +48,21 @@ public:
     static std::unique_ptr<ProxyHandshake> create(
             const ProxyServer &proxy, const ProxyTarget &target);
 
+    // Of the proxy's failure to connect to the target
+    static QString targetErrorString(const QString &errorString)
+    {
+        return "Target error: " + errorString;
+    }
+
+    // Of the proxy's connecting to the target taking too long
+    static QString targetTimeoutString() { return "Connection timeout"; }
+
+    // Of the proxy's connection or handshake taking too long
+    static QString proxyTimeoutString(bool connected)
+    {
+        return connected ? "Proxy handshake timeout" : "Proxy connection timeout";
+    }
+
 protected:
     const QByteArray &userName() const { return m_userName; }
     const QByteArray &password() const { return m_password; }

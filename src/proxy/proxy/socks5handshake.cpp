@@ -211,7 +211,7 @@ int Socks5Handshake::processMethodReply()
     if (method == methodUserPassword && !userName().isEmpty()) {
         writeAuthRequest();
     } else if (method == methodNoAuth) {
-        startRequest();
+        writeRequest();
     } else {
         setFailed("No acceptable SOCKS5 authentication method");
         return 0;
@@ -237,7 +237,7 @@ int Socks5Handshake::processAuthReply()
         return 0;
     }
 
-    startRequest();
+    writeRequest();
 
     return 2;
 }
@@ -278,16 +278,6 @@ void Socks5Handshake::writeAuthRequest()
     m_state = StateAuth;
 
     writeOutput(authVersion + lengthPrefixed(userName()) + lengthPrefixed(password()));
-}
-
-void Socks5Handshake::startRequest()
-{
-    if (m_command == CommandNone) {
-        setDone();
-        return;
-    }
-
-    writeRequest();
 }
 
 void Socks5Handshake::writeRequest()
