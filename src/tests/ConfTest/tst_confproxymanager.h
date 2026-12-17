@@ -147,6 +147,50 @@ TEST_F(ConfProxyManagerTest, proxyUdpMask)
     ASSERT_EQ(confProxyManager.proxyMasks().udp_mask, 0x2u);
 }
 
+TEST_F(ConfProxyManagerTest, proxyDnsMask)
+{
+    IocContainer ioc;
+    ioc.pinToThread();
+
+    ConfManager confManager(":memory:");
+    ConfProxyManager confProxyManager;
+
+    ioc.set<ConfManager>(confManager);
+    ioc.set<ConfProxyManager>(confProxyManager);
+
+    confManager.setUp();
+
+    Proxy socks5;
+    socks5.name = "SOCKS5";
+    socks5.host = "127.0.0.1";
+    socks5.port = 1080;
+
+    Proxy http = socks5;
+    http.type = ProxyTypeHttp;
+    http.name = "HTTP";
+    http.proxyDns = true;
+
+    ASSERT_TRUE(confProxyManager.addOrUpdateProxy(socks5));
+    ASSERT_TRUE(confProxyManager.addOrUpdateProxy(http));
+    ASSERT_EQ(http.proxyId, 2);
+
+    // Of the HTTP Proxy too
+    ASSERT_EQ(confProxyManager.proxyDnsMask(), 0x2u);
+    ASSERT_FALSE(firstProxy(confProxyManager).proxyDns);
+
+    QSignalSpy masksSpy(&confProxyManager, &ConfProxyManager::proxyMasksChanged);
+
+    // Not in the driver's masks
+    socks5.proxyDns = true;
+    ASSERT_TRUE(confProxyManager.addOrUpdateProxy(socks5));
+    ASSERT_EQ(masksSpy.count(), 0);
+    ASSERT_EQ(confProxyManager.proxyDnsMask(), 0x3u);
+    ASSERT_TRUE(firstProxy(confProxyManager).proxyDns);
+
+    ASSERT_TRUE(confProxyManager.deleteProxy(http.proxyId));
+    ASSERT_EQ(confProxyManager.proxyDnsMask(), 0x1u);
+}
+
 TEST_F(ConfProxyManagerTest, zones)
 {
     IocContainer ioc;
