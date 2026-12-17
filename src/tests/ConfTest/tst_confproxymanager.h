@@ -61,6 +61,7 @@ TEST_F(ConfProxyManagerTest, addOrUpdateProxy)
 
     Proxy proxy;
     proxy.proxyLocals = true;
+    proxy.filterLocalhost = true;
     proxy.name = "Proxy";
     proxy.host = "127.0.0.1";
     proxy.port = 1080;
@@ -72,7 +73,9 @@ TEST_F(ConfProxyManagerTest, addOrUpdateProxy)
     ASSERT_EQ(addedSpy.count(), 1);
     ASSERT_EQ(masksSpy.count(), 1);
     ASSERT_EQ(confProxyManager.proxyMasks().locals_mask, 0x1u);
+    ASSERT_EQ(confProxyManager.proxyMasks().loopback_mask, 0x1u);
     ASSERT_EQ(confProxyManager.proxyMasks().udp_mask, 0x1u);
+    ASSERT_TRUE(firstProxy(confProxyManager).filterLocalhost);
     ASSERT_TRUE(firstProxy(confProxyManager).proxyUdp);
 
     ASSERT_EQ(firstProxy(confProxyManager).password, "secret");
@@ -80,6 +83,7 @@ TEST_F(ConfProxyManagerTest, addOrUpdateProxy)
 
     // Without the locals and the password
     proxy.proxyLocals = false;
+    proxy.filterLocalhost = false;
     proxy.password.clear();
 
     ASSERT_TRUE(confProxyManager.addOrUpdateProxy(proxy));
@@ -87,6 +91,8 @@ TEST_F(ConfProxyManagerTest, addOrUpdateProxy)
     ASSERT_EQ(updatedSpy.at(0).at(0).toUInt(), proxy.proxyId);
     ASSERT_EQ(masksSpy.count(), 2);
     ASSERT_EQ(confProxyManager.proxyMasks().locals_mask, 0u);
+    ASSERT_EQ(confProxyManager.proxyMasks().loopback_mask, 0u);
+    ASSERT_FALSE(firstProxy(confProxyManager).filterLocalhost);
 
     ASSERT_TRUE(DbQuery(confManager.sqliteDb())
                     .sql("SELECT password IS NULL FROM proxy;")

@@ -450,6 +450,93 @@ TEST_F(ConnFilterProxyTest, localNetwork)
     ASSERT_EQ(connProxyFilter("C:\\App\\allowed.exe", conn, 2), DriverCommon::ConnFilterAllowed);
 }
 
+TEST_F(ConnFilterProxyTest, filterLocalhost)
+{
+    App blockedApp = wildcardApp("C:\\App\\blocked.exe");
+    blockedApp.setAction(App::ActionBlock);
+
+    m_apps << blockedApp;
+    writeConf();
+
+    confFlags()->proxy_enabled = true;
+    drvConf()->proxies.loopback_mask = (1u << 0);
+
+    const auto loopbackConn = [](bool inbound = false) {
+        FORT_CONF_META_CONN conn = connFilterConn("127.0.0.1", inbound);
+        conn.is_loopback = true;
+        return conn;
+    };
+
+    // The App's outbound loopback is filtered by the App, even with the Local Network allowed
+    FORT_CONF_META_CONN conn = loopbackConn();
+    ASSERT_EQ(connProxyFilter("C:\\App\\blocked.exe", conn, 1), DriverCommon::ConnFilterBlocked);
+    ASSERT_EQ(conn.reason, FORT_CONN_REASON_PROGRAM);
+    ASSERT_TRUE(conn.loopback_app_decided);
+
+    conn = loopbackConn();
+    ASSERT_EQ(connProxyFilter("C:\\App\\allowed.exe", conn, 1), DriverCommon::ConnFilterAllowed);
+    ASSERT_EQ(conn.reason, FORT_CONN_REASON_PROGRAM);
+
+    // ... as without the proxies, when its proxy doesn't filter it or none
+    conn = loopbackConn();
+    ASSERT_EQ(connProxyFilter("C:\\App\\blocked.exe", conn, 2), DriverCommon::ConnFilterAllowed);
+    ASSERT_EQ(conn.reason, FORT_CONN_REASON_UNKNOWN);
+    ASSERT_FALSE(conn.loopback_app_decided);
+
+    conn = loopbackConn();
+    ASSERT_EQ(connProxyFilter("C:\\App\\blocked.exe", conn, 0), DriverCommon::ConnFilterAllowed);
+    ASSERT_EQ(conn.reason, FORT_CONN_REASON_UNKNOWN);
+
+    // ... the inbound one too
+    conn = loopbackConn(/*inbound=*/true);
+    ASSERT_EQ(connProxyFilter("C:\\App\\blocked.exe", conn, 1), DriverCommon::ConnFilterAllowed);
+    ASSERT_EQ(conn.reason, FORT_CONN_REASON_UNKNOWN);
+
+    // The DNS Forwarder asked by the loopback is allowed hard
+    confFlags()->dns_forwarder_enabled = true;
+
+    conn = loopbackConn();
+    conn.remote_port = 53;
+    ASSERT_EQ(connProxyFilter("C:\\App\\blocked.exe", conn, 1), DriverCommon::ConnFilterAllowed);
+    ASSERT_TRUE(conn.act.permit_hard);
+
+    // The proxies disabled: not filtered
+    confFlags()->proxy_enabled = false;
+
+    conn = loopbackConn();
+    ASSERT_EQ(connProxyFilter("C:\\App\\blocked.exe", conn, 1), DriverCommon::ConnFilterAllowed);
+    ASSERT_EQ(conn.reason, FORT_CONN_REASON_UNKNOWN);
+
+    confFlags()->proxy_enabled = true;
+
+    // The filter disabled: not filtered
+    confFlags()->filter_enabled = false;
+
+    conn = loopbackConn();
+    ASSERT_EQ(connProxyFilter("C:\\App\\blocked.exe", conn, 1), DriverCommon::ConnFilterAllowed);
+    ASSERT_EQ(conn.reason, FORT_CONN_REASON_UNKNOWN);
+    ASSERT_FALSE(conn.loopback_app_decided);
+
+    confFlags()->filter_enabled = true;
+
+    // The locals filtered: the App's loopback is filtered by the App, else as the Local Network
+    confFlags()->filter_locals = true;
+
+    conn = loopbackConn();
+    ASSERT_EQ(connProxyFilter("C:\\App\\blocked.exe", conn, 1), DriverCommon::ConnFilterBlocked);
+    ASSERT_EQ(conn.reason, FORT_CONN_REASON_PROGRAM);
+
+    conn = loopbackConn();
+    ASSERT_EQ(connProxyFilter("C:\\App\\blocked.exe", conn, 2), DriverCommon::ConnFilterAllowed);
+    ASSERT_EQ(conn.reason, FORT_CONN_REASON_UNKNOWN);
+
+    confFlags()->filter_local_net = true;
+
+    conn = loopbackConn();
+    ASSERT_EQ(connProxyFilter("C:\\App\\blocked.exe", conn, 2), DriverCommon::ConnFilterBlocked);
+    ASSERT_EQ(conn.reason, FORT_CONN_REASON_PROGRAM);
+}
+
 TEST_F(ConnFilterProxyTest, icmp)
 {
     confFlags()->proxy_enabled = true;

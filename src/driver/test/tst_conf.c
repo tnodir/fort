@@ -94,10 +94,43 @@ static void test_conf_proxy_zoned(void)
     assert(!fort_conf_conn_proxy_zoned(&filter, 33)); /* out of range */
 }
 
+static void test_conf_loopback_app_decided(void)
+{
+    FORT_CONF conf = { 0 };
+    conf.flags.filter_enabled = TRUE;
+    conf.flags.proxy_enabled = TRUE;
+    conf.proxies.loopback_mask = TEST_ID_BIT(1);
+
+    const FORT_CONF_CONN_FILTER filter = { .conf_flags = conf.flags, .conf = &conf };
+
+    FORT_CONF_META_CONN conn = { .is_loopback = TRUE, .ip_proto = IpProto_TCP };
+    FORT_APP_DATA app_data = { .proxy_id = 1 };
+
+    /* The outbound loopback is checked by its App's proxy */
+    assert(!fort_conf_conn_local_allowed(&conn, conf.flags, conf.proxies.relay_ports, TRUE));
+    assert(conn.loopback_app_decided);
+
+    /* ... decided by the App of the proxy filtering it */
+    assert(!fort_conf_conn_loopback_unfiltered(&filter, &conn, app_data));
+    assert(conn.loopback_app_decided);
+
+    /* ... else allowed */
+    app_data.proxy_id = 2;
+    assert(fort_conf_conn_loopback_unfiltered(&filter, &conn, app_data));
+    assert(!conn.loopback_app_decided);
+
+    /* The filter disabled: allowed */
+    conf.flags.filter_enabled = FALSE;
+    conn = (FORT_CONF_META_CONN) { .is_loopback = TRUE, .ip_proto = IpProto_TCP };
+    assert(fort_conf_conn_local_allowed(&conn, conf.flags, conf.proxies.relay_ports, TRUE));
+    assert(!conn.loopback_app_decided);
+}
+
 static void tst_conf_main(void)
 {
     test_conf_groups();
     test_conf_proxy_id_mask();
     test_conf_relay_port();
     test_conf_proxy_zoned();
+    test_conf_loopback_app_decided();
 }
