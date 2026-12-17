@@ -6,6 +6,7 @@ HEADERS += \
     tst_dns.h \
     tst_dnslocalnames.h \
     tst_dnsproxyresolver.h \
+    tst_dnsproxyrouter.h \
     tst_dnsqueryprocessmatcher.h \
     tst_dnsupstream.h
 
