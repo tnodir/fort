@@ -125,6 +125,10 @@
         <translation>검색</translation>
     </message>
     <message>
+        <source>Group by Programs</source>
+        <translation>프로그램별 그룹화</translation>
+    </message>
+    <message>
         <source>All Processes</source>
         <translation>모든 프로세스</translation>
     </message>
@@ -696,8 +700,12 @@ Make sure that you have a fresh backup.</source>
         <translation>주입된 패킷</translation>
     </message>
     <message>
-        <source>Proxied</source>
-        <translation>프록시 경유</translation>
+        <source>Proxy: %1</source>
+        <translation>프록시: %1</translation>
+    </message>
+    <message>
+        <source>Direct, by the networks or Zones of Proxy: %1</source>
+        <translation>직접, 프록시의 네트워크 또는 대역 기준: %1</translation>
     </message>
     <message>
         <source>E.g. the program&apos;s proxy was changed, removed or disabled, redirected by another program, the proxy relay isn&apos;t listening or the driver&apos;s redirect failed (see the System event log)</source>

@@ -125,6 +125,10 @@
         <translation>Buscar</translation>
     </message>
     <message>
+        <source>Group by Programs</source>
+        <translation>Agrupar por programas</translation>
+    </message>
+    <message>
         <source>All Processes</source>
         <translation>Todos os Processos</translation>
     </message>
@@ -695,8 +699,12 @@ Certifique-se de que possui um backup recente.</translation>
         <translation>Pacotes injetados</translation>
     </message>
     <message>
-        <source>Proxied</source>
-        <translation>Via Proxy</translation>
+        <source>Proxy: %1</source>
+        <translation>Proxy: %1</translation>
+    </message>
+    <message>
+        <source>Direct, by the networks or Zones of Proxy: %1</source>
+        <translation>Direto, pelas redes ou zonas do proxy: %1</translation>
     </message>
     <message>
         <source>E.g. the program&apos;s proxy was changed, removed or disabled, redirected by another program, the proxy relay isn&apos;t listening or the driver&apos;s redirect failed (see the System event log)</source>

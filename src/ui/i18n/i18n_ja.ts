@@ -125,6 +125,10 @@
         <translation>検索</translation>
     </message>
     <message>
+        <source>Group by Programs</source>
+        <translation>プログラムでグループ化</translation>
+    </message>
+    <message>
         <source>All Processes</source>
         <translation>すべてのプロセス</translation>
     </message>
@@ -696,8 +700,12 @@ Make sure that you have a fresh backup.</source>
         <translation>挿入されたパケット</translation>
     </message>
     <message>
-        <source>Proxied</source>
-        <translation>プロキシ経由</translation>
+        <source>Proxy: %1</source>
+        <translation>プロキシ: %1</translation>
+    </message>
+    <message>
+        <source>Direct, by the networks or Zones of Proxy: %1</source>
+        <translation>直接、プロキシのネットワークまたはゾーンによる: %1</translation>
     </message>
     <message>
         <source>E.g. the program&apos;s proxy was changed, removed or disabled, redirected by another program, the proxy relay isn&apos;t listening or the driver&apos;s redirect failed (see the System event log)</source>

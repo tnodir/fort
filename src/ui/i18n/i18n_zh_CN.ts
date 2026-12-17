@@ -125,6 +125,10 @@
         <translation>搜索</translation>
     </message>
     <message>
+        <source>Group by Programs</source>
+        <translation>按应用程序分组</translation>
+    </message>
+    <message>
         <source>All Processes</source>
         <translation>所有进程</translation>
     </message>
@@ -696,8 +700,12 @@ Make sure that you have a fresh backup.</source>
         <translation>注入的数据包</translation>
     </message>
     <message>
-        <source>Proxied</source>
-        <translation>已代理</translation>
+        <source>Proxy: %1</source>
+        <translation>代理: %1</translation>
+    </message>
+    <message>
+        <source>Direct, by the networks or Zones of Proxy: %1</source>
+        <translation>直连，按代理的网络或区域: %1</translation>
     </message>
     <message>
         <source>E.g. the program&apos;s proxy was changed, removed or disabled, redirected by another program, the proxy relay isn&apos;t listening or the driver&apos;s redirect failed (see the System event log)</source>

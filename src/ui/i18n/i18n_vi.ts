@@ -125,6 +125,10 @@
         <translation>Tìm kiếm</translation>
     </message>
     <message>
+        <source>Group by Programs</source>
+        <translation>Nhóm theo chương trình</translation>
+    </message>
+    <message>
         <source>All Processes</source>
         <translation>Tất cả tiến trình</translation>
     </message>
@@ -696,8 +700,12 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
         <translation>Gói tin được chèn</translation>
     </message>
     <message>
-        <source>Proxied</source>
-        <translation>Qua proxy</translation>
+        <source>Proxy: %1</source>
+        <translation>Proxy: %1</translation>
+    </message>
+    <message>
+        <source>Direct, by the networks or Zones of Proxy: %1</source>
+        <translation>Trực tiếp, theo mạng hoặc vùng của proxy: %1</translation>
     </message>
     <message>
         <source>E.g. the program&apos;s proxy was changed, removed or disabled, redirected by another program, the proxy relay isn&apos;t listening or the driver&apos;s redirect failed (see the System event log)</source>

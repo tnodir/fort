@@ -125,6 +125,10 @@
         <translation>البحث</translation>
     </message>
     <message>
+        <source>Group by Programs</source>
+        <translation>تجميع حسب البرامج</translation>
+    </message>
+    <message>
         <source>All Processes</source>
         <translation>كل العمليات</translation>
     </message>
@@ -696,8 +700,12 @@ Make sure that you have a fresh backup.</source>
         <translation>الحزم المحقونة</translation>
     </message>
     <message>
-        <source>Proxied</source>
-        <translation>عبر الوكيل</translation>
+        <source>Proxy: %1</source>
+        <translation>الوكيل: %1</translation>
+    </message>
+    <message>
+        <source>Direct, by the networks or Zones of Proxy: %1</source>
+        <translation>مباشر، حسب شبكات أو مناطق الوكيل: %1</translation>
     </message>
     <message>
         <source>E.g. the program&apos;s proxy was changed, removed or disabled, redirected by another program, the proxy relay isn&apos;t listening or the driver&apos;s redirect failed (see the System event log)</source>

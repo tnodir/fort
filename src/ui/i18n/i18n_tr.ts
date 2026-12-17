@@ -125,6 +125,10 @@
         <translation>Ara</translation>
     </message>
     <message>
+        <source>Group by Programs</source>
+        <translation>Programlara göre grupla</translation>
+    </message>
+    <message>
         <source>All Processes</source>
         <translation>Tüm İşlemler</translation>
     </message>
@@ -696,8 +700,12 @@ Yeni bir yedeğin olduğundan emin ol.</translation>
         <translation>Enjekte edilen paketler</translation>
     </message>
     <message>
-        <source>Proxied</source>
-        <translation>Proxy Üzerinden</translation>
+        <source>Proxy: %1</source>
+        <translation>Proxy: %1</translation>
+    </message>
+    <message>
+        <source>Direct, by the networks or Zones of Proxy: %1</source>
+        <translation>Doğrudan, proxy&apos;nin ağlarına veya bölgelerine göre: %1</translation>
     </message>
     <message>
         <source>E.g. the program&apos;s proxy was changed, removed or disabled, redirected by another program, the proxy relay isn&apos;t listening or the driver&apos;s redirect failed (see the System event log)</source>

@@ -125,6 +125,10 @@
         <translation>Поиск</translation>
     </message>
     <message>
+        <source>Group by Programs</source>
+        <translation>Группировать по программам</translation>
+    </message>
+    <message>
         <source>All Processes</source>
         <translation>Все процессы</translation>
     </message>
@@ -696,8 +700,12 @@ Make sure that you have a fresh backup.</source>
         <translation>Внедрённые пакеты</translation>
     </message>
     <message>
-        <source>Proxied</source>
-        <translation>Через прокси</translation>
+        <source>Proxy: %1</source>
+        <translation>Прокси: %1</translation>
+    </message>
+    <message>
+        <source>Direct, by the networks or Zones of Proxy: %1</source>
+        <translation>Напрямую, по сетям или зонам прокси: %1</translation>
     </message>
     <message>
         <source>E.g. the program&apos;s proxy was changed, removed or disabled, redirected by another program, the proxy relay isn&apos;t listening or the driver&apos;s redirect failed (see the System event log)</source>

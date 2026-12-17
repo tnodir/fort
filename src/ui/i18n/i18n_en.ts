@@ -125,6 +125,10 @@
         <translation></translation>
     </message>
     <message>
+        <source>Group by Programs</source>
+        <translation></translation>
+    </message>
+    <message>
         <source>All Processes</source>
         <translation></translation>
     </message>
@@ -694,7 +698,11 @@ Make sure that you have a fresh backup.</source>
         <translation></translation>
     </message>
     <message>
-        <source>Proxied</source>
+        <source>Proxy: %1</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Direct, by the networks or Zones of Proxy: %1</source>
         <translation></translation>
     </message>
     <message>
