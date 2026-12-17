@@ -6,6 +6,8 @@
 
 #include <common/common_types.h>
 
+class QHostAddress;
+
 class NetUtil
 {
 public:
@@ -26,6 +28,9 @@ public:
 
     static QByteArrayView ip6ToArrayView(const ip6_addr_t &ip);
     static const ip6_addr_t &arrayViewToIp6(const QByteArrayView &buf);
+
+    // An IPv4-mapped IPv6 address is IPv4; an IPv6 scope id is dropped
+    static ip_addr_t hostAddressToIp(const QHostAddress &address, bool &isIPv6);
 
     // IPv4 first
     static int compareIps(const ip_addr_t &a, bool aIsIPv6, const ip_addr_t &b, bool bIsIPv6);

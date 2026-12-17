@@ -27,6 +27,9 @@ public:
     explicit DnsClientManager(const QString &hostsFilePath, QObject *parent = nullptr);
     CLASS_DELETE_COPY_MOVE(DnsClientManager)
 
+    // Also of the DNS forwarder's queries' processes
+    DnsEtwListener *listener() { return &m_listener; }
+
     void setUp() override;
     void tearDown() override;
 

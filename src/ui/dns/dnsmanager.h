@@ -16,10 +16,13 @@
 #include <util/triggertimer.h>
 
 #include "dnslocalnames.h"
+#include "dnsproxyrouter.h"
 #include "dnssystemqueriescheck.h"
 #include "hostzonesdb.h"
 #include "hostzonesfill.h"
 #include "hostzonessync.h"
+
+class DnsEtwListener;
 
 struct DnsForwarderStatus
 {
@@ -42,6 +45,8 @@ struct DnsForwarderStatus
         StatusUnsupportedServers, // not started: the system doesn't support the servers' protocol
         // started, but no name is resolved: no servers and the adapters' ones are loopback only
         StatusNoAdaptersServers,
+        // started, but the Programs' queries go directly, not by their Proxies: no plain servers
+        StatusProxyDnsNoServers,
         StatusCount
     };
 
@@ -57,6 +62,7 @@ struct DnsForwarderStatus
         case StatusBlockZonesError:
         case StatusBlockZonesNotUpdated:
         case StatusNoAdaptersServers:
+        case StatusProxyDnsNoServers:
             return true;
         default:
             return false;
@@ -73,7 +79,8 @@ struct DnsForwarderStatus
 // addresses of the referenced Hosts Zones' and host() filters' names to them in the driver before
 // answering; an answer's CNAME targets and SVCB/HTTPS TargetNames are matched as its name. The
 // local names are resolved by the adapters' DNS servers, the others by the upstream ones; the local
-// names they fail are resolved by LLMNR and mDNS
+// names they fail are resolved by LLMNR and mDNS. The Programs' queries go through their Proxies
+// taking the DNS queries
 class DnsManager : public QObject, public IocService
 {
     Q_OBJECT
@@ -118,6 +125,8 @@ private:
     static bool addNrptRule();
 
     void setupConfManager();
+    void setupProxyRouter();
+    void setupProxyRouterFuncs(DnsEtwListener *listener);
     void setupZones();
 
     void setupByConf();
@@ -183,19 +192,25 @@ private:
     bool resolveMulticast(const DnsRequest &request, const DnsAnswer &answer);
     void sendAnswer(const DnsRequest &request, const DnsAnswer &answer);
 
-    DnsResolver *queryResolver(const DnsQuery &query);
+    void resolveQuery(const DnsRequest &request);
+    void resolveUpstream(const DnsRequest &request);
+    bool isAdaptersQuery(const DnsQuery &query) const;
 
     quint8 checkQuery(const DnsRequest &request);
     bool checkLoopQuery(const DnsRequest &request);
+    bool isUpstreamOwnQuery(const DnsQuery &query) const;
     void logLoop(const QStringList &servers);
 
     bool writeHostIps(const QString &name, const HostMatch &match, const DnsAddresses &addresses);
     void addConnHostName(const QString &name, const DnsAddresses &addresses);
 
+    std::optional<quint8> readProcProxyId(quint32 pid, const ProxyTarget &server);
+
     void sendRcode(const DnsRequest &request, quint8 rcode);
 
 private:
     bool m_loopLogged = false;
+    bool m_procProxyFailed = false; // logged
     bool m_redirectByNrpt = true;
     bool m_nrptAdded = false;
     bool m_queriesChecked = false; // the first check after the rule's change finished
@@ -240,6 +255,7 @@ private:
 
     HostZonesDb m_hostZonesDb;
     HostZonesFill m_hostZonesFill { m_hostZonesDb };
+    DnsProxyRouter m_proxyRouter { m_hostZonesDb };
     DnsSystemQueriesCheck m_queriesCheck;
     DnsLocalNames m_localNames;
     HostMatcher m_hostFiltersMatcher;

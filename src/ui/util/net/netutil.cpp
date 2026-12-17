@@ -1,6 +1,9 @@
 #include "netutil.h"
 
 #include <QHash>
+#include <QHostAddress>
+
+#include <cstring>
 
 #define WIN32_LEAN_AND_MEAN
 #include <ws2tcpip.h>
@@ -340,6 +343,25 @@ const ip6_addr_t &NetUtil::arrayViewToIp6(const QByteArrayView &buf)
         return zeroIp6;
 
     return *reinterpret_cast<const ip6_addr_t *>(buf.data());
+}
+
+ip_addr_t NetUtil::hostAddressToIp(const QHostAddress &address, bool &isIPv6)
+{
+    ip_addr_t ip { .data = {} };
+
+    bool isIPv4 = false;
+    const quint32 ip4 = address.toIPv4Address(&isIPv4);
+
+    isIPv6 = !isIPv4;
+
+    if (isIPv4) {
+        ip.v4 = ip4;
+    } else {
+        const Q_IPV6ADDR ip6 = address.toIPv6Address();
+        std::memcpy(ip.v6.data, ip6.c, sizeof(ip.v6.data));
+    }
+
+    return ip;
 }
 
 int NetUtil::compareIps(const ip_addr_t &a, bool aIsIPv6, const ip_addr_t &b, bool bIsIPv6)

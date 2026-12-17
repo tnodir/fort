@@ -10,17 +10,21 @@
 #include <dns/dnsutil.h>
 
 #include <conf/confmanager.h>
+#include <conf/confproxymanager.h>
 #include <conf/confzonemanager.h>
 #include <conf/firewallconf.h>
 #include <conf/inioptions.h>
 #include <dns/dnsclientmanager.h>
+#include <driver/drivercommon.h>
 #include <driver/drivermanager.h>
 #include <fortglobal.h>
 #include <fortsettings.h>
+#include <proxy/proxymanager.h>
 #include <task/taskinfozonedownloader.h>
 #include <task/taskmanager.h>
 #include <util/conf/confbuffer.h>
 #include <util/net/hostrange.h>
+#include <util/net/netutil.h>
 #include <util/regkey.h>
 #include <util/regvaluebackup.h>
 
@@ -68,6 +72,38 @@ HostZonesSource hostZonesSource()
 {
     return taskManager()->taskInfoZoneDownloader()->hostZonesSource();
 }
+
+// Of the enabled Proxies taking the DNS queries: none on Windows 7
+quint32 enabledProxyDnsMask()
+{
+    if (!(Fort::proxyManager() && conf().proxyEnabled()))
+        return 0;
+
+    return confProxyManager()->proxyDnsMask();
+}
+
+const FORT_CONF_PROXIES &proxyMasks()
+{
+    return confProxyManager()->proxyMasks();
+}
+
+QList<ProxyServer> proxyServers()
+{
+    auto proxyManager = Fort::proxyManager();
+
+    return proxyManager ? proxyManager->proxies() : QList<ProxyServer>();
+}
+
+// The Programs' queries go directly, not by their Proxies
+DnsForwarderStatus::Status proxyRouterStatus(DnsProxyRouter::Error error)
+{
+    switch (error) {
+    case DnsProxyRouter::ErrorNoServers:
+        return DnsForwarderStatus::StatusProxyDnsNoServers;
+    default:
+        return DnsForwarderStatus::StatusStarted;
+    }
+}
 }
 
 DnsManager::DnsManager(QObject *parent) : QObject(parent)
@@ -75,6 +111,11 @@ DnsManager::DnsManager(QObject *parent) : QObject(parent)
     connect(&m_listener, &DnsListener::queryReceived, this, &DnsManager::processQuery);
     connect(&m_queriesCheck, &DnsSystemQueriesCheck::finished, this, &DnsManager::onQueriesChecked);
     connect(&m_zonesTimer, &QTimer::timeout, this, &DnsManager::loadZones);
+
+    connect(&m_proxyRouter, &DnsProxyRouter::routedDirectly, this, &DnsManager::resolveUpstream);
+    connect(&m_proxyRouter, &DnsProxyRouter::resolved, this, &DnsManager::processAnswer);
+    connect(&m_proxyRouter, &DnsProxyRouter::errorChanged, this,
+            &DnsManager::updateReceivingStatus);
 }
 
 bool DnsManager::addNrptRule()
@@ -106,6 +147,8 @@ bool DnsManager::revertUnqualifiedQuery()
 
 void DnsManager::setUp()
 {
+    setupProxyRouter();
+
     closeForwarder(); // the NRPT rule of a crashed service
 
     setupZones();
@@ -156,6 +199,46 @@ void DnsManager::setupConfManager()
     setupByConfIni();
 }
 
+void DnsManager::setupProxyRouter()
+{
+    DnsEtwListener *listener = dnsClientManager()->listener();
+
+    setupProxyRouterFuncs(listener);
+
+    connect(listener, &DnsEtwListener::queryEventReceived, &m_proxyRouter,
+            &DnsProxyRouter::addQueryEvent, Qt::QueuedConnection);
+    connect(listener, &DnsEtwListener::flushed, &m_proxyRouter, &DnsProxyRouter::onFlushed,
+            Qt::QueuedConnection);
+    connect(&m_proxyRouter, &DnsProxyRouter::flushRequested, listener,
+            &DnsEtwListener::requestFlush);
+
+    connect(confProxyManager(), &ConfProxyManager::proxyDnsMaskChanged, &m_proxyRouter,
+            &DnsProxyRouter::update);
+
+    auto proxyManager = Fort::proxyManager(); // none on Windows 7
+    if (proxyManager) {
+        connect(proxyManager, &ProxyManager::proxiesChanged, &m_proxyRouter,
+                &DnsProxyRouter::updateProxyResolvers);
+    }
+}
+
+void DnsManager::setupProxyRouterFuncs(DnsEtwListener *listener)
+{
+    DnsProxyRouter::Funcs funcs;
+
+    funcs.proxyDnsMask = &enabledProxyDnsMask;
+    funcs.proxyMasks = &proxyMasks;
+    funcs.proxies = &proxyServers;
+    funcs.procProxyId = [this](quint32 pid, const ProxyTarget &server) {
+        return readProcProxyId(pid, server);
+    };
+
+    funcs.isEventsOpened = [listener] { return listener->isOpened(); };
+    funcs.setQueryEventsEnabled = [listener](bool v) { return listener->setQueryEventsEnabled(v); };
+
+    m_proxyRouter.setFuncs(funcs);
+}
+
 void DnsManager::setupZones()
 {
     auto confManager = Fort::dependency<ConfManager>();
@@ -175,6 +258,8 @@ void DnsManager::setupZones()
 
 void DnsManager::setupByConf()
 {
+    m_proxyRouter.update();
+
     if (Fort::conf().dnsForwarderEnabled()) {
         start(Fort::ini().dnsServers());
     } else {
@@ -280,6 +365,8 @@ DnsForwarderStatus DnsManager::openForwarder(const QStringList &servers)
     m_servers = servers;
     m_loopLogged = false;
 
+    m_proxyRouter.open(servers);
+
     loadHosts();
 
     return openNrptRule();
@@ -292,6 +379,7 @@ void DnsManager::closeForwarder()
     m_queriesCheck.abort();
 
     m_listener.close();
+    m_proxyRouter.close();
     closeResolver();
 
     unloadHosts();
@@ -430,7 +518,7 @@ DnsForwarderStatus DnsManager::receivingStatus() const
         return { .status = DnsForwarderStatus::StatusBlockZonesNotUpdated };
     }
 
-    return { .status = DnsForwarderStatus::StatusStarted };
+    return { .status = proxyRouterStatus(m_proxyRouter.error()) };
 }
 
 // Shown while the system's queries are received: else their error is shown
@@ -814,7 +902,7 @@ void DnsManager::processQuery(const DnsClient &client, const QByteArray &data)
         return;
     }
 
-    queryResolver(request.query)->resolve(request);
+    resolveQuery(request);
 }
 
 void DnsManager::processAnswer(const DnsRequest &request, const DnsAnswer &answer)
@@ -867,17 +955,30 @@ void DnsManager::sendAnswer(const DnsRequest &request, const DnsAnswer &answer)
     m_listener.sendResponse(request.client, answer.response());
 }
 
-// The routers know the local network's names, which the upstream servers answer NXDOMAIN
-DnsResolver *DnsManager::queryResolver(const DnsQuery &query)
+// The local names don't go through the Proxies
+void DnsManager::resolveQuery(const DnsRequest &request)
 {
     // The adapters' search domains may change with the network
     m_localNames.setSearchDomains(m_adaptersResolver->searchDomains());
 
-    if (!m_upstreamResolver || m_localNames.isLocal(query.name())) {
-        return m_adaptersResolver.get();
+    if (isAdaptersQuery(request.query)) {
+        m_adaptersResolver->resolve(request);
+    } else if (m_proxyRouter.isEnabled()) {
+        m_proxyRouter.resolve(request);
+    } else {
+        resolveUpstream(request);
     }
+}
 
-    return m_upstreamResolver.get();
+void DnsManager::resolveUpstream(const DnsRequest &request)
+{
+    m_upstreamResolver->resolve(request);
+}
+
+// The routers know the local network's names, which the upstream servers answer NXDOMAIN
+bool DnsManager::isAdaptersQuery(const DnsQuery &query) const
+{
+    return !m_upstreamResolver || m_localNames.isLocal(query.name());
 }
 
 quint8 DnsManager::checkQuery(const DnsRequest &request)
@@ -909,7 +1010,7 @@ bool DnsManager::checkLoopQuery(const DnsRequest &request)
 {
     const DnsQuery &query = request.query;
 
-    if (m_upstreamResolver && m_upstreamResolver->isOwnQuery(query)) {
+    if (isUpstreamOwnQuery(query)) {
         logLoop(m_servers);
         return true;
     }
@@ -921,6 +1022,15 @@ bool DnsManager::checkLoopQuery(const DnsRequest &request)
 
     return std::any_of(m_serversTests.begin(), m_serversTests.end(),
             [&](DnsServersTest *test) { return test->checkLoopQuery(query); });
+}
+
+// A local proxy may send to the listener too
+bool DnsManager::isUpstreamOwnQuery(const DnsQuery &query) const
+{
+    if (m_upstreamResolver && m_upstreamResolver->isOwnQuery(query))
+        return true;
+
+    return m_proxyRouter.isOwnQuery(query);
 }
 
 // Once per the forwarder's start: each query loops. The empty servers are the adapters' ones
@@ -971,6 +1081,32 @@ void DnsManager::addConnHostName(const QString &name, const DnsAddresses &addres
     const qint64 lifetimeMsecs = qint64(hostIpsTtl(addresses.ttl())) * 1000;
 
     Fort::dnsClientManager()->addForwarderAnswer(name, addresses, lifetimeMsecs);
+}
+
+// The driver's failure is logged once till a success
+std::optional<quint8> DnsManager::readProcProxyId(quint32 pid, const ProxyTarget &server)
+{
+    bool isIPv6;
+    const ip_addr_t serverIp = NetUtil::hostAddressToIp(server.address, isIPv6);
+
+    ConfBuffer confBuf;
+    confBuf.writeProcProxy(pid, serverIp, isIPv6, server.port);
+
+    QByteArray &buf = confBuf.buffer();
+
+    auto driverManager = Fort::driverManager();
+
+    if (!driverManager->readProcProxy(buf)) {
+        if (!m_procProxyFailed) {
+            qCWarning(LC) << "Process proxy error:" << driverManager->errorMessage();
+        }
+        m_procProxyFailed = true;
+        return {};
+    }
+
+    m_procProxyFailed = false;
+
+    return DriverCommon::procProxyId(buf);
 }
 
 void DnsManager::sendRcode(const DnsRequest &request, quint8 rcode)

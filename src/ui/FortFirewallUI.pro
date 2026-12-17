@@ -79,6 +79,7 @@ SOURCES += \
     dns/dnslocalnames.cpp \
     dns/dnsmanager.cpp \
     dns/dnsprovider.cpp \
+    dns/dnsproxyrouter.cpp \
     dns/dnssystemqueriescheck.cpp \
     dns/hostzonesdb.cpp \
     dns/hostzonesfill.cpp \
@@ -520,6 +521,7 @@ HEADERS += \
     dns/dnslocalnames.h \
     dns/dnsmanager.h \
     dns/dnsprovider.h \
+    dns/dnsproxyrouter.h \
     dns/dnssystemqueriescheck.h \
     dns/hostzonesdb.h \
     dns/hostzonesfill.h \
