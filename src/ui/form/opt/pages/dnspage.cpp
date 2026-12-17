@@ -479,6 +479,9 @@ QString DnsPage::receivingErrorText(const DnsForwarderStatus &status)
     case DnsForwarderStatus::StatusProxyDnsNoServers:
         return tr("The DNS Forwarder sends the Programs' DNS queries directly, not through their "
                   "Proxies: set the upstream DNS servers' addresses (plain DNS)");
+    case DnsForwarderStatus::StatusProxyDnsNoEvents:
+        return tr("The DNS Forwarder sends the Programs' DNS queries directly, not through their "
+                  "Proxies: the DNS Client's events (ETW) aren't received");
     default:
         return {};
     }

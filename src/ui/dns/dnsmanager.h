@@ -47,6 +47,8 @@ struct DnsForwarderStatus
         StatusNoAdaptersServers,
         // started, but the Programs' queries go directly, not by their Proxies: no plain servers
         StatusProxyDnsNoServers,
+        // started, but the Programs' queries go directly: the DNS Client's events aren't received
+        StatusProxyDnsNoEvents,
         StatusCount
     };
 
@@ -63,6 +65,7 @@ struct DnsForwarderStatus
         case StatusBlockZonesNotUpdated:
         case StatusNoAdaptersServers:
         case StatusProxyDnsNoServers:
+        case StatusProxyDnsNoEvents:
             return true;
         default:
             return false;

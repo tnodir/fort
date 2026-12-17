@@ -28,6 +28,7 @@ public:
     enum Error : qint8 {
         ErrorNone = 0,
         ErrorNoServers, // the opened servers aren't plain ones
+        ErrorNoEvents, // the DNS Client's query events aren't received
     };
 
     // The service's data and the DNS Client's query events, replaced by the tests
@@ -50,6 +51,9 @@ public:
 
         // False on the failure
         std::function<bool(bool enabled)> setQueryEventsEnabled;
+
+        // The listener's session is stopped by another process, till reopened
+        std::function<bool()> isSessionLost;
     };
 
     explicit DnsProxyRouter(const HostZonesDb &hostZonesDb, QObject *parent = nullptr);
@@ -78,12 +82,13 @@ public:
     // The Proxy's server is removed, changed or its addresses refreshed
     void updateProxyResolvers();
 
-    void updateError();
+    // Of the listener's session lost or reopened
+    void updateState();
 
     // A loop: a local proxy to the listener's address
     bool isOwnQuery(const DnsQuery &query) const;
 
-    // Of the non-local names, while enabled
+    // Of the non-local names, while enabled: directly at once without the query events
     void resolve(const DnsRequest &request);
 
     // The DNS Client's query event, taken while enabled
@@ -108,11 +113,16 @@ private:
     bool canRoute() const;
 
     Error routeError() const;
+    bool isEventsReceived() const;
 
-    void updateState();
+    void updateError();
+    void retryQueryEvents();
+
     void updateMatcher();
     void openMatcher();
     void closeMatcher();
+
+    void routeRequestsDirectly();
 
     DnsProxyResolver *proxyResolver(quint8 proxyId);
 
@@ -127,6 +137,7 @@ private:
 
 private:
     bool m_opened = false;
+    bool m_queryEventsFailed = false;
 
     Error m_error = ErrorNone;
 

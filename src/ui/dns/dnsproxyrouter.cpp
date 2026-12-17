@@ -66,15 +66,10 @@ void DnsProxyRouter::updateProxyResolvers()
     }
 }
 
-void DnsProxyRouter::updateError()
+void DnsProxyRouter::updateState()
 {
-    const Error error = routeError();
-    if (m_error == error)
-        return;
-
-    m_error = error;
-
-    emit errorChanged();
+    updateMatcher();
+    updateError();
 }
 
 bool DnsProxyRouter::isOwnQuery(const DnsQuery &query) const
@@ -85,6 +80,13 @@ bool DnsProxyRouter::isOwnQuery(const DnsQuery &query) const
 
 void DnsProxyRouter::resolve(const DnsRequest &request)
 {
+    // The queries don't wait for the failed events
+    if (m_error == ErrorNoEvents) {
+        retryQueryEvents();
+        emit routedDirectly(request);
+        return;
+    }
+
     const quint64 queryId = ++m_lastQueryId;
 
     m_requests.insert(queryId, request);
@@ -124,12 +126,42 @@ DnsProxyRouter::Error DnsProxyRouter::routeError() const
     if (m_servers.isEmpty())
         return ErrorNoServers;
 
-    return ErrorNone;
+    return isEventsReceived() ? ErrorNone : ErrorNoEvents;
 }
 
-void DnsProxyRouter::updateState()
+// The listener's session stopped by another process is lost till reopened
+bool DnsProxyRouter::isEventsReceived() const
 {
-    updateMatcher();
+    if (!isEnabled() || m_queryEventsFailed)
+        return false;
+
+    return !m_funcs.isSessionLost();
+}
+
+void DnsProxyRouter::updateError()
+{
+    const Error error = routeError();
+    if (m_error == error)
+        return;
+
+    m_error = error;
+
+    // The waiting queries don't wait for the failed events
+    if (error == ErrorNoEvents) {
+        routeRequestsDirectly();
+    }
+
+    emit errorChanged();
+}
+
+// By the next query: the reopened session takes the query events enabled
+void DnsProxyRouter::retryQueryEvents()
+{
+    if (!m_queryEventsFailed || m_funcs.isSessionLost())
+        return;
+
+    m_queryEventsFailed = !m_funcs.setQueryEventsEnabled(true);
+
     updateError();
 }
 
@@ -150,7 +182,7 @@ void DnsProxyRouter::updateMatcher()
 // A query without its events goes directly by the matcher's timeout
 void DnsProxyRouter::openMatcher()
 {
-    m_funcs.setQueryEventsEnabled(true);
+    m_queryEventsFailed = !m_funcs.setQueryEventsEnabled(true);
 
     m_matcher = std::make_unique<DnsQueryProcessMatcher>();
 
@@ -168,9 +200,15 @@ void DnsProxyRouter::openMatcher()
 void DnsProxyRouter::closeMatcher()
 {
     m_funcs.setQueryEventsEnabled(false);
+    m_queryEventsFailed = false;
 
     m_matcher.reset();
 
+    routeRequestsDirectly();
+}
+
+void DnsProxyRouter::routeRequestsDirectly()
+{
     const QList<DnsRequest> requests = m_requests.values();
     m_requests.clear();
 

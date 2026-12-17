@@ -100,6 +100,8 @@ DnsForwarderStatus::Status proxyRouterStatus(DnsProxyRouter::Error error)
     switch (error) {
     case DnsProxyRouter::ErrorNoServers:
         return DnsForwarderStatus::StatusProxyDnsNoServers;
+    case DnsProxyRouter::ErrorNoEvents:
+        return DnsForwarderStatus::StatusProxyDnsNoEvents;
     default:
         return DnsForwarderStatus::StatusStarted;
     }
@@ -209,6 +211,8 @@ void DnsManager::setupProxyRouter()
             &DnsProxyRouter::addQueryEvent, Qt::QueuedConnection);
     connect(listener, &DnsEtwListener::flushed, &m_proxyRouter, &DnsProxyRouter::onFlushed,
             Qt::QueuedConnection);
+    connect(listener, &DnsEtwListener::sessionLostChanged, &m_proxyRouter,
+            &DnsProxyRouter::updateState, Qt::QueuedConnection);
     connect(&m_proxyRouter, &DnsProxyRouter::flushRequested, listener,
             &DnsEtwListener::requestFlush);
 
@@ -235,6 +239,7 @@ void DnsManager::setupProxyRouterFuncs(DnsEtwListener *listener)
 
     funcs.isEventsOpened = [listener] { return listener->isOpened(); };
     funcs.setQueryEventsEnabled = [listener](bool v) { return listener->setQueryEventsEnabled(v); };
+    funcs.isSessionLost = [listener] { return listener->isSessionLost(); };
 
     m_proxyRouter.setFuncs(funcs);
 }
