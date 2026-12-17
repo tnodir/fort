@@ -33,23 +33,28 @@ typedef struct fort_conf_ref
 #define FORT_DEVICE_BOOT_CONF_MASK                                                                 \
     (FORT_DEVICE_BOOT_FILTER | FORT_DEVICE_FILTER_LOCALS | FORT_DEVICE_STEALTH_MODE)
 
-#define FORT_DEVICE_TRACE_EVENTS        0x0008
-#define FORT_DEVICE_IS_LOADED           0x0010
-#define FORT_DEVICE_IS_OPENED           0x0020
-#define FORT_DEVICE_IS_VALIDATED        0x0040
-#define FORT_DEVICE_PROXY_USED          0x0080
-#define FORT_DEVICE_POWER_OFF           0x0100
-#define FORT_DEVICE_SHUTDOWN_REGISTERED 0x0200
-#define FORT_DEVICE_PS_ENUMERATED       0x0400
-#define FORT_DEVICE_PROVIDER            0x0800
-#define FORT_DEVICE_FLOW_FILTERS        0x1000
-#define FORT_DEVICE_REDIRECT_FILTERS    0x2000
-#define FORT_DEVICE_CLOSURE_FILTERS     0x4000
+#define FORT_DEVICE_PROVIDER         0x0008
+#define FORT_DEVICE_FLOW_FILTERS     0x0010
+#define FORT_DEVICE_REDIRECT_FILTERS 0x0020
+#define FORT_DEVICE_CLOSURE_FILTERS  0x0040
 
 /* The registered provider's state: its objects, their boot conf and the conf's filters */
 #define FORT_DEVICE_PROV_MASK                                                                      \
     (FORT_DEVICE_BOOT_CONF_MASK | FORT_DEVICE_PROVIDER | FORT_DEVICE_FLOW_FILTERS                  \
             | FORT_DEVICE_REDIRECT_FILTERS | FORT_DEVICE_CLOSURE_FILTERS)
+
+/* The conf's */
+#define FORT_DEVICE_TRACE_EVENTS    0x0080
+#define FORT_DEVICE_FILTER_LOOPBACK 0x0100
+#define FORT_DEVICE_PROXY_USED      0x0200
+
+/* The device's state */
+#define FORT_DEVICE_IS_LOADED           0x0400
+#define FORT_DEVICE_IS_OPENED           0x0800
+#define FORT_DEVICE_IS_VALIDATED        0x1000
+#define FORT_DEVICE_POWER_OFF           0x2000
+#define FORT_DEVICE_SHUTDOWN_REGISTERED 0x4000
+#define FORT_DEVICE_PS_ENUMERATED       0x8000
 
 typedef struct fort_device_conf
 {

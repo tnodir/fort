@@ -154,6 +154,22 @@ FORT_API BOOL fort_conf_conn_lan_proxied(PCFORT_CONF_CONN_FILTER filter, PCFORT_
     return conn->is_local_net && filter->conf->proxies.locals_mask != 0;
 }
 
+FORT_API BOOL fort_conf_conn_loopback_unfiltered(
+        PCFORT_CONF_CONN_FILTER filter, PFORT_CONF_META_CONN conn, const FORT_APP_DATA app_data)
+{
+    const UCHAR proxy_id = fort_conf_conn_app_proxy_id(filter, app_data);
+
+    if ((filter->conf->proxies.loopback_mask & fort_conf_proxy_id_mask(proxy_id)) != 0)
+        return FALSE; /* filtered by its App */
+
+    conn->loopback_app_decided = FALSE;
+
+    if (filter->conf_flags.filter_locals)
+        return FALSE; /* filtered as the local address */
+
+    return TRUE; /* allow the loopback */
+}
+
 FORT_API BOOL fort_conf_conn_relay_kept(PFORT_CONF_META_CONN conn)
 {
     if (!conn->relay_reauth || conn->ignore)

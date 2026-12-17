@@ -35,8 +35,20 @@ inline static BOOL fort_conf_conn_is_forwarder_query(PCFORT_CONF_META_CONN conn)
     return fort_conf_conn_is_dns_query(conn) && fort_conf_conn_is_forwarder_ip(conn);
 }
 
+/* The outbound loopback may be decided by its App, when its App's proxy filters it: checked
+ * after the App's lookup */
+inline static BOOL fort_conf_conn_loopback_app_decided(
+        PCFORT_CONF_META_CONN conn, const FORT_CONF_FLAGS conf_flags, BOOL filter_loopback)
+{
+    if (conn->inbound || !filter_loopback)
+        return FALSE;
+
+    return conf_flags.filter_enabled && conf_flags.proxy_enabled;
+}
+
 inline static BOOL fort_conf_conn_loopback_allowed(PFORT_CONF_META_CONN conn,
-        const FORT_CONF_FLAGS conf_flags, const FORT_CONF_RELAY_PORTS relay_ports)
+        const FORT_CONF_FLAGS conf_flags, const FORT_CONF_RELAY_PORTS relay_ports,
+        BOOL filter_loopback)
 {
     if (conf_flags.block_traffic)
         return FALSE;
@@ -52,17 +64,21 @@ inline static BOOL fort_conf_conn_loopback_allowed(PFORT_CONF_META_CONN conn,
         return TRUE;
     }
 
-    return !conf_flags.filter_locals;
+    conn->loopback_app_decided =
+            (UINT16) fort_conf_conn_loopback_app_decided(conn, conf_flags, filter_loopback);
+
+    return !(conf_flags.filter_locals || conn->loopback_app_decided);
 }
 
 FORT_API BOOL fort_conf_conn_local_allowed(PFORT_CONF_META_CONN conn,
-        const FORT_CONF_FLAGS conf_flags, const FORT_CONF_RELAY_PORTS relay_ports)
+        const FORT_CONF_FLAGS conf_flags, const FORT_CONF_RELAY_PORTS relay_ports,
+        BOOL filter_loopback)
 {
     conn->is_broadcast = (UINT16) fort_conf_conn_is_local_broadcast(conn);
 
     /* Loopback */
     if (conn->is_loopback) {
-        return fort_conf_conn_loopback_allowed(conn, conf_flags, relay_ports);
+        return fort_conf_conn_loopback_allowed(conn, conf_flags, relay_ports, filter_loopback);
     }
 
     if (conf_flags.filter_locals)
@@ -523,6 +539,13 @@ inline static BOOL fort_conf_conn_inet_addr_filtered(
     return FALSE;
 }
 
+/* The allowed LAN connection to or of the proxy's relay, or the loopback filtered by its App's
+ * proxy, is decided by its App */
+inline static BOOL fort_conf_conn_lan_app_decided(PCFORT_CONF_META_CONN conn)
+{
+    return conn->loopback_app_decided || fort_conf_conn_is_proxy(conn);
+}
+
 inline static BOOL fort_conf_conn_filter_flags_filtered(
         PCFORT_CONF_CONN_FILTER filter, PFORT_CONF_META_CONN conn)
 {
@@ -539,10 +562,9 @@ inline static BOOL fort_conf_conn_filter_flags_filtered(
     fort_conf_conn_set_local_net(filter, conn);
 
     if (fort_conf_conn_net_flags_filtered(conn, conf_flags)) {
-        if (conn->act.blocked || !fort_conf_conn_is_proxy(conn))
+        if (conn->act.blocked || !fort_conf_conn_lan_app_decided(conn))
             return TRUE; /* block net, allow LAN */
 
-        /* The allowed LAN connection to or of the proxy's relay is decided by its App */
         conn->act.blocked = TRUE;
         return FALSE;
     }

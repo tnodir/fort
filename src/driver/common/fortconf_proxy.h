@@ -30,6 +30,12 @@ FORT_API BOOL fort_conf_conn_is_proxy(PCFORT_CONF_META_CONN conn);
 FORT_API BOOL fort_conf_conn_lan_proxied(
         PCFORT_CONF_CONN_FILTER filter, PCFORT_CONF_META_CONN conn);
 
+/* Returns TRUE, when the loopback_app_decided connection is allowed: its App's proxy doesn't
+ * filter the loopback and the locals aren't filtered. Else filter it: loopback_app_decided stays
+ * set, when the App's proxy filters it, so it's decided by the App, as a proxied LAN connection. */
+FORT_API BOOL fort_conf_conn_loopback_unfiltered(
+        PCFORT_CONF_CONN_FILTER filter, PFORT_CONF_META_CONN conn, const FORT_APP_DATA app_data);
+
 /* Returns TRUE, when the reauthorized relay's flow, blocked by the decision, is permitted hard
  * instead: the client's side is cut anyway, the relay's close reaches the proxy. Call it after
  * the connection's decision; the flow keeps its context and its CONN isn't logged again. */

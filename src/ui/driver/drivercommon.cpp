@@ -687,7 +687,13 @@ ConnFilterResult confConnFilter(
 
     const FORT_CONF_CONN_FILTER filter = connFilter(cf);
 
-    if (fort_conf_conn_local_allowed(conn, filter.conf_flags, filter.conf->proxies.relay_ports))
+    PCFORT_CONF_PROXIES proxies = &filter.conf->proxies;
+
+    if (fort_conf_conn_local_allowed(
+                conn, filter.conf_flags, proxies->relay_ports, proxies->loopback_mask != 0))
+        return ConnFilterAllowed;
+
+    if (conn->loopback_app_decided && fort_conf_conn_loopback_unfiltered(&filter, conn, app.data))
         return ConnFilterAllowed;
 
     if (!fort_conf_conn_flags_filtered(&filter, conn)) {

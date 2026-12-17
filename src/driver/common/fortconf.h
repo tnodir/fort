@@ -546,6 +546,7 @@ typedef struct fort_conf_meta_conn
     UINT16 relay_unknown : 1; /* the Service's proxy connection without its relay's program */
     UINT16 relay_reauth : 1; /* the reauthorized relay's flow by its kept origin: not blocked */
     UINT16 relay_ip6 : 1; /* the relay's connection's own IP version: isIPv6 is of its remote */
+    UINT16 loopback_app_decided : 1; /* the outbound loopback may be decided by its App */
 
     FORT_CONF_CONN_ACTIONS act;
 
@@ -675,6 +676,7 @@ typedef struct fort_conf_proxies
     FORT_CONF_RELAY_PORTS relay_ports;
 
     UINT32 locals_mask; /* Proxy ids bit mask: proxy the local addresses too */
+    UINT32 loopback_mask; /* Proxy ids bit mask: filter the Apps' outbound loopback by the Apps */
     UINT32 udp_mask; /* Proxy ids bit mask: proxy UDP too */
 
     /* By Proxy id - 1: proxy only to the accepted Zones, not to the rejected ones */

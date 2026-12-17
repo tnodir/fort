@@ -53,9 +53,12 @@ typedef const FORT_CONF_CONN_FILTER *PCFORT_CONF_CONN_FILTER;
 extern "C" {
 #endif
 
-/* Returns TRUE, when the local (loopback or broadcast) connection is allowed without the Conf */
+/* Returns TRUE, when the local (loopback or broadcast) connection is allowed without the Conf.
+ * The outbound loopback, which may be decided by its App (loopback_app_decided), isn't: check it
+ * by fort_conf_conn_loopback_unfiltered() with the App's data first. */
 FORT_API BOOL fort_conf_conn_local_allowed(PFORT_CONF_META_CONN conn,
-        const FORT_CONF_FLAGS conf_flags, const FORT_CONF_RELAY_PORTS relay_ports);
+        const FORT_CONF_FLAGS conf_flags, const FORT_CONF_RELAY_PORTS relay_ports,
+        BOOL filter_loopback);
 
 /* Returns TRUE, when the connection is decided by the Conf's flags and addresses.
  * Returns FALSE for the allowed one (act.blocked is unset), whose traffic is collected. */

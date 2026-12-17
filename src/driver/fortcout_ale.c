@@ -631,6 +631,18 @@ inline static void fort_callout_ale_check_lan_proxy(PCFORT_CALLOUT_ARG ca,
     fort_conf_conn_proxy_blocked(filter, conn, app_data);
 }
 
+/* The outbound loopback is decided as without the proxies, unless its App's proxy filters it */
+inline static BOOL fort_callout_ale_loopback_unfiltered(PCFORT_CALLOUT_ARG ca,
+        PFORT_CONF_META_CONN conn, PFORT_CONF_REF conf_ref, PCFORT_CONF_CONN_FILTER filter)
+{
+    if (!conn->loopback_app_decided)
+        return FALSE;
+
+    const FORT_APP_DATA app_data = fort_callout_ale_conf_app_data(ca, conn, conf_ref);
+
+    return fort_conf_conn_loopback_unfiltered(filter, conn, app_data);
+}
+
 static BOOL fort_callout_ale_host_ip_included(
         void *ctx, PCFORT_CONF_META_CONN conn, PCFORT_CONF_RULE_FILTER_HOST host)
 {
@@ -698,6 +710,9 @@ FORT_API FORT_CONF_CONN_FILTER fort_callout_ale_conn_filter(
 FORT_API BOOL fort_callout_ale_conn_decide(PCFORT_CALLOUT_ARG ca, PFORT_CONF_META_CONN conn,
         PFORT_CONF_REF conf_ref, PCFORT_CONF_CONN_FILTER filter)
 {
+    if (fort_callout_ale_loopback_unfiltered(ca, conn, conf_ref, filter))
+        return FALSE;
+
     PFORT_HOST_IPS host_ips = &fort_device()->host_ips;
 
     conn->host_zones_mask = fort_host_ips_zones_mask(host_ips, conn);
@@ -900,6 +915,8 @@ static void fort_callout_ale_classify_conn(PFORT_CALLOUT_ARG ca)
     PFORT_DEVICE_CONF device_conf = &fort_device()->conf;
     const FORT_CONF_FLAGS conf_flags = fort_device_conf_flags(device_conf);
 
+    const BOOL filter_loopback = fort_device_flag(device_conf, FORT_DEVICE_FILTER_LOOPBACK) != 0;
+
     if (conf_flags.proxy_enabled) {
         cx.relay_ports = fort_device_relay_ports(device_conf);
     }
@@ -907,7 +924,7 @@ static void fort_callout_ale_classify_conn(PFORT_CALLOUT_ARG ca)
     fort_callout_ale_fill_meta(ca, conn);
     fort_callout_proxy_fill_meta(ca, &cx, conf_flags);
 
-    if (fort_conf_conn_local_allowed(conn, conf_flags, cx.relay_ports)) {
+    if (fort_conf_conn_local_allowed(conn, conf_flags, cx.relay_ports, filter_loopback)) {
         fort_callout_ale_classify_permit(ca, conn);
     } else {
         fort_callout_ale_by_conf(ca, &cx, device_conf, conf_flags);

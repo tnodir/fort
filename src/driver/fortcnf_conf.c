@@ -412,7 +412,11 @@ FORT_API void fort_conf_ref_set(PFORT_DEVICE_CONF device_conf, PFORT_CONF_REF co
             relay_ports = conf->proxies.relay_ports;
 
             fort_device_flag_set(device_conf, FORT_DEVICE_TRACE_EVENTS, conf_flags.trace_events);
+            fort_device_flag_set(
+                    device_conf, FORT_DEVICE_FILTER_LOOPBACK, conf->proxies.loopback_mask != 0);
         } else {
+            fort_device_flag_set(device_conf, FORT_DEVICE_FILTER_LOOPBACK, FALSE);
+
             RtlZeroMemory((void *) &conf_flags, sizeof(FORT_CONF_FLAGS));
             conf_flags.boot_filter = old_conf_flags.boot_filter;
             conf_flags.stealth_mode = old_conf_flags.stealth_mode;
