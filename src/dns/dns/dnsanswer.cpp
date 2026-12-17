@@ -275,9 +275,9 @@ void DnsAnswer::setRcode(const DnsQuery &query, quint8 rcode, quint16 flags)
     m_response = createResponse(query, rcode, flags);
 }
 
-void DnsAnswer::setError(const DnsQuery &query, const QString &error)
+void DnsAnswer::setError(const DnsQuery &query, const QString &error, quint8 rcode)
 {
-    setRcode(query, ARES_RCODE_SERVFAIL);
+    setRcode(query, rcode);
 
     m_error = error;
 }

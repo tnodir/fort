@@ -22,6 +22,7 @@ SOURCES += \
     dns/dnsquery.cpp \
     dns/dnsqueryprocessmatcher.cpp \
     dns/dnsresolver.cpp \
+    dns/dnsserversresolver.cpp \
     dns/dnsserverstest.cpp \
     dns/dnsutil.cpp
 
@@ -42,6 +43,7 @@ HEADERS += \
     dns/dnsqueryprocessmatcher.h \
     dns/dnsrequest.h \
     dns/dnsresolver.h \
+    dns/dnsserversresolver.h \
     dns/dnsserverstest.h \
     dns/dnsutil.h
 

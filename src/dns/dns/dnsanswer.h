@@ -42,8 +42,9 @@ public:
     // The own answer to the query, without records
     void setRcode(const DnsQuery &query, quint8 rcode, quint16 flags = 0);
 
-    // The own SERVFAIL answer to the query the resolver failed to send or to get the answer of
-    void setError(const DnsQuery &query, const QString &error);
+    // The own answer of the rcode (SERVFAIL, REFUSED) to the query the resolver failed to send or
+    // to get the answer of
+    void setError(const DnsQuery &query, const QString &error, quint8 rcode);
 
 private:
     void setResponse(const DnsQuery &query, const QByteArray &response, int sizeMax);

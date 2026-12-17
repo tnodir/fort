@@ -327,7 +327,7 @@ TEST_F(DnsUpstreamTest, httpsResolverTimeout)
             });
 
     // Not to hang on the failure: the slow server's body takes longer
-    QTimer::singleShot(3 * DnsHttpsBaseResolver::requestTimeout, &loop, &QEventLoop::quit);
+    QTimer::singleShot(3 * DnsServersResolver::requestTimeout, &loop, &QEventLoop::quit);
 
     resolver.resolve(request);
     loop.exec();

@@ -15,7 +15,7 @@ struct DnsHttp3Owner
     void closeSession();
 
     // Queues the request's result to the resolver's thread
-    void postResult(DnsHttpsQueryPtr query, int serverIndex, const QByteArray &response,
+    void postResult(DnsServersQueryPtr query, int serverIndex, const QByteArray &response,
             const QString &error);
 
     DnsHttp3Resolver *resolver = nullptr; // null after the resolver's deletion
@@ -40,7 +40,7 @@ void DnsHttp3Owner::closeSession()
 }
 
 void DnsHttp3Owner::postResult(
-        DnsHttpsQueryPtr query, int serverIndex, const QByteArray &response, const QString &error)
+        DnsServersQueryPtr query, int serverIndex, const QByteArray &response, const QString &error)
 {
     const QMutexLocker locker(&mutex);
 
@@ -122,7 +122,7 @@ DWORD queryStatusCode(HINTERNET request)
 class Http3Request
 {
 public:
-    Http3Request(const std::shared_ptr<DnsHttp3Owner> &owner, const DnsHttpsQueryPtr &query,
+    Http3Request(const std::shared_ptr<DnsHttp3Owner> &owner, const DnsServersQueryPtr &query,
             int serverIndex) :
         m_serverIndex(serverIndex), m_owner(owner), m_query(query)
     {
@@ -156,7 +156,7 @@ private:
     HINTERNET m_request = nullptr; // set with the context: calls back since then
 
     std::shared_ptr<DnsHttp3Owner> m_owner;
-    DnsHttpsQueryPtr m_query; // its data is sent till the request's handle is closed
+    DnsServersQueryPtr m_query; // its data is sent till the request's handle is closed
     QByteArray m_response;
     QString m_error;
 };
@@ -390,7 +390,7 @@ bool setupSession(HINTERNET session)
     if (!setOptionDword(session, WINHTTP_OPTION_HTTP3_HANDSHAKE_TIMEOUT, handshakeTimeout))
         return false;
 
-    constexpr int timeout = DnsHttpsBaseResolver::requestTimeout;
+    constexpr int timeout = DnsServersResolver::requestTimeout;
 
     return WinHttpSetTimeouts(session, timeout, timeout, timeout, timeout);
 }
@@ -434,7 +434,7 @@ bool DnsHttp3Resolver::open(const QStringList &servers)
     return DnsHttpsBaseResolver::open(servers) && openSession();
 }
 
-void DnsHttp3Resolver::sendServerQuery(const DnsHttpsQueryPtr &query, int serverIndex)
+void DnsHttp3Resolver::sendServerQuery(const DnsServersQueryPtr &query, int serverIndex)
 {
     auto request = new Http3Request(m_owner, query, serverIndex);
 
@@ -456,7 +456,7 @@ bool DnsHttp3Resolver::openSession()
     return false;
 }
 
-void DnsHttp3Resolver::processResult(const DnsHttpsQueryPtr &query, int serverIndex,
+void DnsHttp3Resolver::processResult(const DnsServersQueryPtr &query, int serverIndex,
         const QByteArray &response, const QString &error)
 {
     if (error.isEmpty()) {

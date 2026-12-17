@@ -19,12 +19,12 @@ public:
     bool open(const QStringList &servers) override;
 
 protected:
-    void sendServerQuery(const DnsHttpsQueryPtr &query, int serverIndex) override;
+    void sendServerQuery(const DnsServersQueryPtr &query, int serverIndex) override;
 
 private:
     bool openSession();
 
-    void processResult(const DnsHttpsQueryPtr &query, int serverIndex, const QByteArray &response,
+    void processResult(const DnsServersQueryPtr &query, int serverIndex, const QByteArray &response,
             const QString &error);
 
     friend struct DnsHttp3Owner;

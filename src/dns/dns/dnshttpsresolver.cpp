@@ -15,7 +15,7 @@ QNetworkRequest createRequest(const DnsHttpsServer &server)
     request.setPeerVerifyName(server.verifyName());
     request.setHeader(QNetworkRequest::ContentTypeHeader, dnsMessageType);
     request.setRawHeader("Accept", dnsMessageType);
-    request.setTransferTimeout(DnsHttpsBaseResolver::requestTimeout);
+    request.setTransferTimeout(DnsServersResolver::requestTimeout);
 
     // A redirect's host name would be resolved by the system's resolver, i.e. by the forwarder
     request.setAttribute(
@@ -32,7 +32,7 @@ QNetworkRequest createRequest(const DnsHttpsServer &server)
 
 DnsHttpsResolver::DnsHttpsResolver(QObject *parent) : DnsHttpsBaseResolver(parent) { }
 
-void DnsHttpsResolver::sendServerQuery(const DnsHttpsQueryPtr &query, int serverIndex)
+void DnsHttpsResolver::sendServerQuery(const DnsServersQueryPtr &query, int serverIndex)
 {
     QNetworkReply *reply = m_manager.post(createRequest(servers().at(serverIndex)), query->data);
 
@@ -41,7 +41,7 @@ void DnsHttpsResolver::sendServerQuery(const DnsHttpsQueryPtr &query, int server
 }
 
 void DnsHttpsResolver::processReply(
-        const DnsHttpsQueryPtr &query, int serverIndex, QNetworkReply *reply)
+        const DnsServersQueryPtr &query, int serverIndex, QNetworkReply *reply)
 {
     reply->deleteLater();
 

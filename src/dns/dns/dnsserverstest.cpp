@@ -4,8 +4,8 @@
 
 #include <ares.h>
 
-#include "dnshttpsbaseresolver.h"
 #include "dnsresolver.h"
+#include "dnsserversresolver.h"
 #include "dnsutil.h"
 
 namespace {
@@ -14,7 +14,7 @@ inline constexpr char testName[] = "example.com";
 
 inline constexpr int testTimeout = 5 * 1000; // msecs
 
-static_assert(testTimeout > DnsHttpsBaseResolver::requestTimeout);
+static_assert(testTimeout > DnsServersResolver::requestTimeout);
 
 QStringList serverList(const QString &server)
 {

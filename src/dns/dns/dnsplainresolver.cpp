@@ -186,7 +186,7 @@ void DnsPlainResolver::onResolved(void *arg, int status, const ares_dns_record *
     if (record) {
         answer.setRecord(request.query, record, request.responseSizeMax());
     } else {
-        answer.setError(request.query, ares_strerror(status));
+        answer.setError(request.query, ares_strerror(status), ARES_RCODE_SERVFAIL);
     }
 
     DnsPlainResolver *resolver = context->resolver;

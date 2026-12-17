@@ -16,10 +16,10 @@ public:
     explicit DnsHttpsResolver(QObject *parent = nullptr);
 
 protected:
-    void sendServerQuery(const DnsHttpsQueryPtr &query, int serverIndex) override;
+    void sendServerQuery(const DnsServersQueryPtr &query, int serverIndex) override;
 
 private:
-    void processReply(const DnsHttpsQueryPtr &query, int serverIndex, QNetworkReply *reply);
+    void processReply(const DnsServersQueryPtr &query, int serverIndex, QNetworkReply *reply);
 
 private:
     QNetworkAccessManager m_manager;
