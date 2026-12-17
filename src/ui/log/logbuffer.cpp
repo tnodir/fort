@@ -201,6 +201,7 @@ void LogBuffer::writeEntryConn(const LogEntryConn *logEntry)
         .flow_logging = logEntry->flowLogging(),
         .activity_only = logEntry->activityOnly(),
         .proxied = logEntry->proxied(),
+        .proxy_relay = logEntry->proxyRelay(),
         .act = {
             .blocked = logEntry->blocked(),
             .drop_blocked = logEntry->dropped(),
@@ -210,6 +211,7 @@ void LogBuffer::writeEntryConn(const LogEntryConn *logEntry)
         },
         .reason = logEntry->reason(),
         .ip_proto = logEntry->ipProto(),
+        .proxy_id = logEntry->proxyId(),
         .rule_id = logEntry->ruleId(),
         .local_port = logEntry->localPort(),
         .remote_port = logEntry->remotePort(),
@@ -256,6 +258,7 @@ void LogBuffer::readEntryConn(LogEntryConn *logEntry)
     logEntry->setInherited(conn.inherited);
     logEntry->setInjected(conn.injected);
     logEntry->setProxied(conn.proxied);
+    logEntry->setProxyRelay(conn.proxy_relay);
     logEntry->setAppAsked(conn.app_asked);
     logEntry->setProcLogged(conn.proc_logged);
     logEntry->setFlowLogging(conn.flow_logging);
@@ -263,6 +266,7 @@ void LogBuffer::readEntryConn(LogEntryConn *logEntry)
     logEntry->setInheritKernelPath(inheritPath);
     logEntry->setReason(conn.reason);
     logEntry->setIpProto(conn.ip_proto);
+    logEntry->setProxyId(conn.proxy_id);
     logEntry->setZoneId(conn.act.zone_id);
     logEntry->setRuleId(conn.rule_id);
     logEntry->setLocalPort(conn.local_port);

@@ -63,6 +63,8 @@ inline constexpr ConnFlag connFlags[] = {
             [](LogEntryConn &e, bool v) { e.setInjected(v); } },
     { [](const LogEntryConn &e) { return e.proxied(); },
             [](LogEntryConn &e, bool v) { e.setProxied(v); } },
+    { [](const LogEntryConn &e) { return e.proxyRelay(); },
+            [](LogEntryConn &e, bool v) { e.setProxyRelay(v); } },
     { [](const LogEntryConn &e) { return e.appAsked(); },
             [](LogEntryConn &e, bool v) { e.setAppAsked(v); } },
     { [](const LogEntryConn &e) { return e.procLogged(); },
@@ -174,6 +176,7 @@ TEST_F(LogBufferTest, blockedIp4WriteRead)
         setConnFlags(entry, connFlagsMask(v));
         entry.setReason(++v);
         entry.setIpProto(++v);
+        entry.setProxyId(++v);
         entry.setLocalPort(++v);
         entry.setRemotePort(++v);
         entry.setCountry(++v);
@@ -196,6 +199,7 @@ TEST_F(LogBufferTest, blockedIp4WriteRead)
         checkConnFlags(entry, connFlagsMask(v));
         ASSERT_EQ(entry.reason(), ++v);
         ASSERT_EQ(entry.ipProto(), ++v);
+        ASSERT_EQ(entry.proxyId(), ++v);
         ASSERT_EQ(entry.localPort(), ++v);
         ASSERT_EQ(entry.remotePort(), ++v);
         ASSERT_EQ(entry.country(), ++v);
@@ -232,6 +236,7 @@ TEST_F(LogBufferTest, blockedIp6WriteRead)
         setConnFlags(entry, connFlagsMask(v));
         entry.setReason(++v);
         entry.setIpProto(++v);
+        entry.setProxyId(++v);
         entry.setLocalPort(++v);
         entry.setRemotePort(++v);
         entry.setCountry(++v);
@@ -253,6 +258,7 @@ TEST_F(LogBufferTest, blockedIp6WriteRead)
         checkConnFlags(entry, connFlagsMask(v));
         ASSERT_EQ(entry.reason(), ++v);
         ASSERT_EQ(entry.ipProto(), ++v);
+        ASSERT_EQ(entry.proxyId(), ++v);
         ASSERT_EQ(entry.localPort(), ++v);
         ASSERT_EQ(entry.remotePort(), ++v);
         ASSERT_EQ(entry.country(), ++v);

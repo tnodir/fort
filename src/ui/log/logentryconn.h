@@ -40,6 +40,9 @@ public:
     bool proxied() const { return m_proxied; }
     void setProxied(bool v) { m_proxied = v; }
 
+    bool proxyRelay() const { return m_proxyRelay; }
+    void setProxyRelay(bool v) { m_proxyRelay = v; }
+
     bool appAsked() const { return m_appAsked; }
     void setAppAsked(bool v) { m_appAsked = v; }
 
@@ -72,6 +75,10 @@ public:
 
     quint8 zoneId() const { return m_zoneId; }
     void setZoneId(quint8 zoneId) { m_zoneId = zoneId; }
+
+    // The proxied or relay's connection's proxy: of its origin; else of the outbound one's App
+    quint8 proxyId() const { return m_proxyId; }
+    void setProxyId(quint8 v) { m_proxyId = v; }
 
     quint16 ruleId() const { return m_ruleId; }
     void setRuleId(quint16 ruleId) { m_ruleId = ruleId; }
@@ -133,6 +140,7 @@ private:
     bool m_inherited : 1 = false;
     bool m_injected : 1 = false;
     bool m_proxied : 1 = false;
+    bool m_proxyRelay : 1 = false;
     bool m_appAsked : 1 = false;
     bool m_procLogged : 1 = false;
     bool m_flowLogging : 1 = false;
@@ -141,6 +149,7 @@ private:
     quint8 m_reason = 0;
     quint8 m_ipProto = 0;
     quint8 m_zoneId = 0;
+    quint8 m_proxyId = 0;
     quint16 m_ruleId = 0;
     quint16 m_localPort = 0;
     quint16 m_remotePort = 0;
