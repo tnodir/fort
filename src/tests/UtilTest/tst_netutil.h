@@ -2,6 +2,7 @@
 
 #include <QCoreApplication>
 #include <QFileInfo>
+#include <QHostAddress>
 #include <QSignalSpy>
 
 #include <googletest.h>
@@ -99,6 +100,29 @@ TEST_F(NetUtilTest, textToIp)
     ASSERT_FALSE(NetUtil::isLoopbackIp(ip, isIPv6));
 
     ASSERT_FALSE(NetFormatUtil::textToIp("1.1.1", ip, isIPv6));
+}
+
+TEST_F(NetUtilTest, hostAddressToIp)
+{
+    bool isIPv6 = true;
+
+    ip_addr_t ip = NetUtil::hostAddressToIp(QHostAddress("192.0.2.1"), isIPv6);
+    ASSERT_FALSE(isIPv6);
+    ASSERT_EQ(NetFormatUtil::ipToText(ip), "192.0.2.1");
+
+    ip = NetUtil::hostAddressToIp(QHostAddress("2001:db8::1"), isIPv6);
+    ASSERT_TRUE(isIPv6);
+    ASSERT_EQ(NetFormatUtil::ipToText(ip, isIPv6), "2001:db8::1");
+
+    // The scope id is dropped
+    ip = NetUtil::hostAddressToIp(QHostAddress("fe80::1%5"), isIPv6);
+    ASSERT_TRUE(isIPv6);
+    ASSERT_EQ(NetFormatUtil::ipToText(ip, isIPv6), "fe80::1");
+
+    // The IPv4-mapped address is IPv4
+    ip = NetUtil::hostAddressToIp(QHostAddress("::ffff:192.0.2.2"), isIPv6);
+    ASSERT_FALSE(isIPv6);
+    ASSERT_EQ(NetFormatUtil::ipToText(ip), "192.0.2.2");
 }
 
 TEST_F(NetUtilTest, ip6Bytes01)
