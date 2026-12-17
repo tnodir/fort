@@ -28,7 +28,7 @@ namespace {
 
 const QLoggingCategory LC("activity");
 
-inline constexpr int DATABASE_USER_VERSION = 5;
+inline constexpr int DATABASE_USER_VERSION = 6;
 
 inline constexpr qint64 hostWaitMsecs = 5 * 1000;
 
@@ -36,11 +36,11 @@ inline constexpr int listensPollMsecs = 1000;
 
 const char *const sqlInsertFlow =
         "INSERT OR IGNORE INTO flow(flow_id, pid, terminated, inherited, injected, proxied,"
-        "    inbound, loopback, local_net, reason, ip_proto, zone_id, rule_id, local_port,"
-        "    remote_port, local_ip, remote_ip, local_ip6, remote_ip6, remote_host, country,"
-        "    inherit_path, conn_time)"
+        "    proxy_relay, proxy_id, inbound, loopback, local_net, reason, ip_proto, zone_id,"
+        "    rule_id, local_port, remote_port, local_ip, remote_ip, local_ip6, remote_ip6,"
+        "    remote_host, country, inherit_path, conn_time)"
         "  VALUES(?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17,"
-        "    ?18, ?19, ?20, ?21, ?22, ?23);";
+        "    ?18, ?19, ?20, ?21, ?22, ?23, ?24, ?25);";
 
 const char *const sqlInsertListen =
         "INSERT INTO listen(listen_id, pid, local_port, local_ip, local_ip6, listen_time)"
@@ -136,6 +136,8 @@ QVariantList flowVars(const LogEntryConn &entry)
         entry.inherited(),
         entry.injected(),
         entry.proxied(),
+        entry.proxyRelay(),
+        DbVar::nullable(entry.proxyId()),
         entry.inbound(),
         entry.loopback(),
         entry.localNet(),

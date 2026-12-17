@@ -9,6 +9,7 @@
 
 #include <appinfo/appinfocache.h>
 #include <common/fortconf_conn.h>
+#include <conf/confproxymanager.h>
 #include <conf/confrulemanager.h>
 #include <conf/confzonemanager.h>
 #include <fortglobal.h>
@@ -502,29 +503,31 @@ void ConnListModel::fillConnRow(ConnRow &connRow, const SqliteStmt &stmt)
     connRow.inherited = stmt.columnBool(9);
     connRow.injected = stmt.columnBool(10);
     connRow.proxied = stmt.columnBool(11);
-    connRow.inbound = stmt.columnBool(12);
-    connRow.ipProto = stmt.columnInt(13);
-    connRow.localPort = stmt.columnInt(14);
-    connRow.remotePort = stmt.columnInt(15);
+    connRow.proxyRelay = stmt.columnBool(12);
+    connRow.proxyId = stmt.columnInt(13);
+    connRow.inbound = stmt.columnBool(14);
+    connRow.ipProto = stmt.columnInt(15);
+    connRow.localPort = stmt.columnInt(16);
+    connRow.remotePort = stmt.columnInt(17);
 
-    const bool isIPv6 = NetDbUtil::columnIsIPv6(stmt, 16);
+    const bool isIPv6 = NetDbUtil::columnIsIPv6(stmt, 18);
 
     connRow.isIPv6 = isIPv6;
-    connRow.localIp = NetDbUtil::columnIp(stmt, 16, 18, isIPv6);
-    connRow.remoteIp = NetDbUtil::columnIp(stmt, 17, 19, isIPv6);
+    connRow.localIp = NetDbUtil::columnIp(stmt, 18, 20, isIPv6);
+    connRow.remoteIp = NetDbUtil::columnIp(stmt, 19, 21, isIPv6);
 
-    connRow.remoteHost = stmt.columnText(20);
+    connRow.remoteHost = stmt.columnText(22);
 
-    connRow.country = stmt.columnInt(21);
+    connRow.country = stmt.columnInt(23);
 
-    connRow.zoneId = stmt.columnInt(22);
-    connRow.ruleId = stmt.columnInt(23);
+    connRow.zoneId = stmt.columnInt(24);
+    connRow.ruleId = stmt.columnInt(25);
 
-    connRow.loopback = stmt.columnBool(24);
+    connRow.loopback = stmt.columnBool(26);
 
-    connRow.confAppId = stmt.columnInt64(25);
-    connRow.appPath = stmt.columnText(26);
-    connRow.inheritAppPath = stmt.columnText(27);
+    connRow.confAppId = stmt.columnInt64(27);
+    connRow.appPath = stmt.columnText(28);
+    connRow.inheritAppPath = stmt.columnText(29);
 }
 
 StatConnManager *ConnListModel::connManager() const
@@ -596,6 +599,8 @@ QString ConnListModel::sqlBase() const
            "    t.inherited,"
            "    t.injected,"
            "    t.proxied,"
+           "    t.proxy_relay,"
+           "    t.proxy_id,"
            "    t.inbound,"
            "    t.ip_proto,"
            "    t.local_port,"
@@ -792,8 +797,8 @@ QString ConnListModel::reasonDetailsText(const Conn &conn)
         list << injectedText();
     }
 
-    if (conn.proxied) {
-        list << proxiedText();
+    if (conn.proxyId != 0) {
+        list << proxyText(conn);
     }
 
     return list.join('\n');
@@ -837,6 +842,21 @@ QString ConnListModel::injectedText()
 QString ConnListModel::proxiedText()
 {
     return tr("Proxied");
+}
+
+// The connection's proxy, else the App's one which skips it
+QString ConnListModel::proxyText(const Conn &conn)
+{
+    QString proxyName = confProxyManager()->proxyNameById(conn.proxyId);
+    if (proxyName.isEmpty()) {
+        proxyName = QString::number(conn.proxyId); // removed
+    }
+
+    if (conn.proxyOrigin() || conn.reason == FORT_CONN_REASON_PROXY_BLOCKED) {
+        return tr("Proxy: %1").arg(proxyName);
+    }
+
+    return tr("Direct, by the networks or Zones of Proxy: %1").arg(proxyName);
 }
 
 QString ConnListModel::proxyBlockedText(FortConnReason reason, quint8 ipProto, quint16 remotePort)

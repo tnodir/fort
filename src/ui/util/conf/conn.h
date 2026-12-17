@@ -10,6 +10,9 @@
 class Conn
 {
 public:
+    // The proxied or relay's connection is logged by its original remote
+    bool proxyOrigin() const { return proxied || proxyRelay; }
+
     bool isIPv6 : 1 = false;
     bool blocked : 1 = false;
     bool dropped : 1 = false;
@@ -18,6 +21,7 @@ public:
     bool inherited : 1 = false;
     bool injected : 1 = false; // the System's packets injected by the process
     bool proxied : 1 = false; // to the proxy's relay: by its original remote
+    bool proxyRelay : 1 = false; // the relay's to the proxy: by its original remote
     bool inbound : 1 = false;
     bool loopback : 1 = false;
 
@@ -25,6 +29,7 @@ public:
 
     quint8 ipProto = 0;
     quint8 zoneId = 0;
+    quint8 proxyId = 0; // of the proxied or relay's one's origin; else of the outbound one's App
     quint16 ruleId = 0;
     quint16 localPort = 0;
     quint16 remotePort = 0;

@@ -33,6 +33,8 @@ protected:
         ConnInherited,
         ConnInjected,
         ConnProxied,
+        ConnProxyRelay,
+        ConnProxyId,
         ConnInbound,
         ConnIpProto,
         ConnLocalPort,

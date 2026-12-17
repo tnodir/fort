@@ -24,10 +24,10 @@ inline constexpr const char *sqlSelectProcs =
         "    OR EXISTS (SELECT 1 FROM listen WHERE listen.pid = proc.pid);";
 
 inline constexpr const char *sqlSelectFlows =
-        "SELECT flow_id, pid, terminated, inherited, injected, proxied, inbound, loopback,"
-        "    reason, ip_proto, zone_id, rule_id, local_port, remote_port, local_ip, remote_ip,"
-        "    local_ip6, remote_ip6, remote_host, country, inherit_path, conn_time,"
-        "    in_bytes, out_bytes, in_speed, out_speed"
+        "SELECT flow_id, pid, terminated, inherited, injected, proxied, proxy_relay, proxy_id,"
+        "    inbound, loopback, reason, ip_proto, zone_id, rule_id, local_port, remote_port,"
+        "    local_ip, remote_ip, local_ip6, remote_ip6, remote_host, country, inherit_path,"
+        "    conn_time, in_bytes, out_bytes, in_speed, out_speed"
         "  FROM flow;";
 
 inline constexpr const char *sqlSelectListens =
@@ -53,29 +53,31 @@ ActivityFlowRow readFlowRow(const SqliteStmt &stmt)
     row.inherited = stmt.columnBool(3);
     row.injected = stmt.columnBool(4);
     row.proxied = stmt.columnBool(5);
-    row.inbound = stmt.columnBool(6);
-    row.loopback = stmt.columnBool(7);
-    row.reason = quint8(stmt.columnInt(8));
-    row.ipProto = quint8(stmt.columnInt(9));
-    row.zoneId = quint8(stmt.columnInt(10));
-    row.ruleId = quint16(stmt.columnInt(11));
-    row.localPort = quint16(stmt.columnInt(12));
-    row.remotePort = quint16(stmt.columnInt(13));
+    row.proxyRelay = stmt.columnBool(6);
+    row.proxyId = quint8(stmt.columnInt(7));
+    row.inbound = stmt.columnBool(8);
+    row.loopback = stmt.columnBool(9);
+    row.reason = quint8(stmt.columnInt(10));
+    row.ipProto = quint8(stmt.columnInt(11));
+    row.zoneId = quint8(stmt.columnInt(12));
+    row.ruleId = quint16(stmt.columnInt(13));
+    row.localPort = quint16(stmt.columnInt(14));
+    row.remotePort = quint16(stmt.columnInt(15));
 
-    const bool isIPv6 = NetDbUtil::columnIsIPv6(stmt, 14);
+    const bool isIPv6 = NetDbUtil::columnIsIPv6(stmt, 16);
 
     row.isIPv6 = isIPv6;
-    row.localIp = NetDbUtil::columnIp(stmt, 14, 16, isIPv6);
-    row.remoteIp = NetDbUtil::columnIp(stmt, 15, 17, isIPv6);
+    row.localIp = NetDbUtil::columnIp(stmt, 16, 18, isIPv6);
+    row.remoteIp = NetDbUtil::columnIp(stmt, 17, 19, isIPv6);
 
-    row.remoteHost = stmt.columnText(18);
-    row.country = quint16(stmt.columnInt(19));
-    row.inheritAppPath = stmt.columnText(20);
-    row.connTime = stmt.columnUnixTime(21);
-    row.traf.inBytes = stmt.columnInt64(22);
-    row.traf.outBytes = stmt.columnInt64(23);
-    row.traf.inSpeed = stmt.columnInt64(24);
-    row.traf.outSpeed = stmt.columnInt64(25);
+    row.remoteHost = stmt.columnText(20);
+    row.country = quint16(stmt.columnInt(21));
+    row.inheritAppPath = stmt.columnText(22);
+    row.connTime = stmt.columnUnixTime(23);
+    row.traf.inBytes = stmt.columnInt64(24);
+    row.traf.outBytes = stmt.columnInt64(25);
+    row.traf.inSpeed = stmt.columnInt64(26);
+    row.traf.outSpeed = stmt.columnInt64(27);
     return row;
 }
 

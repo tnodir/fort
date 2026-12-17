@@ -15,6 +15,8 @@ CREATE TABLE flow(
   inherited BOOLEAN NOT NULL,
   injected BOOLEAN NOT NULL DEFAULT 0, -- the System's packets injected by the process
   proxied BOOLEAN NOT NULL DEFAULT 0, -- to the proxy's relay: by its original remote
+  proxy_relay BOOLEAN NOT NULL DEFAULT 0, -- the relay's to the proxy: by its original remote
+  proxy_id INTEGER, -- of the proxied or relay's flow's origin; else of the outbound one's Program, NULL when none
   inbound BOOLEAN NOT NULL,
   loopback BOOLEAN NOT NULL,
   local_net BOOLEAN NOT NULL, -- the remote address is of the LAN addresses
