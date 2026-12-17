@@ -19,7 +19,8 @@ struct _EVENT_RECORD;
 // Receives the DNS Client's answers to the processes' queries by the ETW events of the
 // Microsoft-Windows-DNS-Client provider, on the trace's thread. When enabled, also the events of
 // the queries started by the processes and sent to the servers, delivered at once by the flushes'
-// rounds on request
+// rounds on request. A sent event having its process (Windows 11) drops the started ones till the
+// close
 class DnsEtwListener : public QObject
 {
     Q_OBJECT
@@ -39,6 +40,9 @@ public:
 
     // Retried when failed
     bool setQueryEventsEnabled(bool v);
+
+    // Of the tests: the started events are kept with the sent events' processes too
+    void setStartedEventsKept(bool v) { m_startedEventsKept = v; }
 
     bool open();
     void close();
@@ -94,9 +98,11 @@ private:
 
 private:
     std::atomic<bool> m_queryEventsEnabled = false;
+    std::atomic<bool> m_startedEventsDropped = false; // the sent events have their processes
     std::atomic<bool> m_closing = false; // the trace ends by close()
     std::atomic<bool> m_sessionLost = false;
 
+    bool m_startedEventsKept = false;
     bool m_flushRequested = false;
     bool m_flushesStopping = false;
 
@@ -108,6 +114,7 @@ private:
     std::unique_ptr<QThread> m_traceThread;
     std::unique_ptr<QThread> m_flushThread;
 
+    std::mutex m_eventsMutex; // of the provider's events, enabled by the flushes' thread too
     std::mutex m_flushMutex;
     std::condition_variable m_flushCondition;
 };

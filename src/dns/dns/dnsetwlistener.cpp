@@ -183,11 +183,20 @@ struct EventIdsFilter
 static_assert(offsetof(EventIdsFilter, moreIds)
         == offsetof(EVENT_FILTER_EVENT_ID, Events) + sizeof(USHORT));
 
+// Of the completed queries, then of the sent and started ones
+USHORT eventIdsCount(bool queryEvents, bool startedEvents)
+{
+    if (!queryEvents)
+        return 1;
+
+    return startedEvents ? 3 : 2;
+}
+
 // The provider writes several events per query: only the completed queries' ones are delivered,
 // and the sent and started queries' ones when asked
-ULONG enableProviderEvents(TRACEHANDLE sessionHandle, bool queryEvents)
+ULONG enableProviderEvents(TRACEHANDLE sessionHandle, bool queryEvents, bool startedEvents)
 {
-    const USHORT count = queryEvents ? 3 : 1;
+    const USHORT count = eventIdsCount(queryEvents, startedEvents);
 
     EventIdsFilter eventIds {};
     eventIds.ids.FilterIn = TRUE;
@@ -268,6 +277,8 @@ void DnsEtwListener::close()
         m_traceThread->wait();
         m_traceThread.reset();
     }
+
+    m_startedEventsDropped = false;
 }
 
 void DnsEtwListener::requestFlush()
@@ -319,7 +330,10 @@ void DnsEtwListener::stopSession()
 
 bool DnsEtwListener::enableEvents()
 {
-    const ULONG res = enableProviderEvents(m_sessionHandle, m_queryEventsEnabled);
+    const std::lock_guard lock(m_eventsMutex);
+
+    const ULONG res = enableProviderEvents(
+            m_sessionHandle, m_queryEventsEnabled, /*startedEvents=*/!m_startedEventsDropped);
 
     if (res != ERROR_SUCCESS) {
         qCWarning(LC) << "EnableTrace error:" << res;
@@ -411,10 +425,18 @@ bool DnsEtwListener::waitFlushRequest()
 
 void DnsEtwListener::runFlushes(quint64 sessionHandle)
 {
+    bool startedEventsFiltered = false;
+
     while (waitFlushRequest()) {
         flushSession(sessionHandle);
 
         emit flushed();
+
+        // Not on the trace's thread
+        if (!startedEventsFiltered && m_startedEventsDropped) {
+            startedEventsFiltered = true;
+            enableEvents();
+        }
     }
 }
 
@@ -480,6 +502,10 @@ void DnsEtwListener::processQueryEvent(PEVENT_RECORD event)
     const EVENT_HEADER &header = event->EventHeader;
     const bool isSent = (header.EventDescriptor.Id == querySentEventId);
 
+    // Written before the provider's filter dropped them
+    if (!isSent && m_startedEventsDropped)
+        return;
+
     const DnsQueryEvent queryEvent = {
         .isSent = isSent,
         .type = quint16(eventPropertyUInt32(event, L"QueryType").value_or(0)),
@@ -497,6 +523,10 @@ quint32 DnsEtwListener::sentEventPid(PEVENT_RECORD event)
     const std::optional<quint32> clientPid = eventPropertyUInt32(event, L"ClientPID");
     if (!clientPid)
         return 0;
+
+    if (!m_startedEventsKept) {
+        m_startedEventsDropped = true;
+    }
 
     return *clientPid;
 }
