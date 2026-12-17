@@ -1078,6 +1078,14 @@ lub adresy URL DNS over HTTP/3, np. &quot;h3://dns.example/dns-query?ip=192.0.2.
         <translation>Przekazywanie DNS nie blokuje nazw włączonych Stref blokowania, jeszcze niezaktualizowanych: zaktualizuj je w oknie Strefy</translation>
     </message>
     <message>
+        <source>The DNS Forwarder sends the Programs&apos; DNS queries directly, not through their Proxies: set the upstream DNS servers&apos; addresses (plain DNS)</source>
+        <translation>Przekazywanie DNS wysyła zapytania DNS programów bezpośrednio, nie przez ich serwery proxy: ustaw adresy nadrzędnych serwerów DNS (zwykły DNS)</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder sends the Programs&apos; DNS queries directly, not through their Proxies: the DNS Client&apos;s events (ETW) aren&apos;t received</source>
+        <translation>Przekazywanie DNS wysyła zapytania DNS programów bezpośrednio, nie przez ich serwery proxy: zdarzenia klienta DNS (ETW) nie są odbierane</translation>
+    </message>
+    <message>
         <source>The DNS Forwarder doesn&apos;t resolve the names: the network adapters have only the loopback DNS servers, so set the upstream DNS servers</source>
         <translation>Przekazywanie DNS nie rozwiązuje nazw: karty sieciowe mają tylko serwery DNS pętli zwrotnej, więc ustaw nadrzędne serwery DNS</translation>
     </message>
@@ -3972,6 +3980,20 @@ Adresy Stref hostów zna tylko Przekazywanie DNS.</translation>
 QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall back to TCP</source>
         <translation>Przepuszczaj przez proxy także połączenia UDP (tylko SOCKS5), w przeciwnym razie są blokowane.
 QUIC (port UDP 443) nie przechodzi przez proxy: jest blokowany, przeglądarki przechodzą na TCP</translation>
+    </message>
+    <message>
+        <source>Proxy DNS</source>
+        <translation>Proxy dla DNS</translation>
+    </message>
+    <message>
+        <source>Send the Programs&apos; DNS queries through the proxy (by TCP)
+to the DNS Forwarder&apos;s upstream DNS servers.
+
+Needs the DNS Forwarder with its upstream DNS servers.</source>
+        <translation>Wysyłaj zapytania DNS programów przez serwer proxy (przez TCP)
+do nadrzędnych serwerów DNS Przekazywania DNS.
+
+Wymaga Przekazywania DNS z jego nadrzędnymi serwerami DNS.</translation>
     </message>
     <message>
         <source>Check</source>

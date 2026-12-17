@@ -1078,6 +1078,14 @@ ali URL-ji DNS over HTTP/3, npr. &quot;h3://dns.example/dns-query?ip=192.0.2.1&q
         <translation>Posredovalnik DNS ne blokira imen omogočenih Področij blokiranja, ki še niso posodobljena: posodobite jih v oknu Področja</translation>
     </message>
     <message>
+        <source>The DNS Forwarder sends the Programs&apos; DNS queries directly, not through their Proxies: set the upstream DNS servers&apos; addresses (plain DNS)</source>
+        <translation>Posredovalnik DNS pošilja poizvedbe DNS programov neposredno, ne prek njihovih proxyjev: nastavite naslove nadrejenih strežnikov DNS (navaden DNS)</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder sends the Programs&apos; DNS queries directly, not through their Proxies: the DNS Client&apos;s events (ETW) aren&apos;t received</source>
+        <translation>Posredovalnik DNS pošilja poizvedbe DNS programov neposredno, ne prek njihovih proxyjev: dogodki odjemalca DNS (ETW) se ne prejemajo</translation>
+    </message>
+    <message>
         <source>The DNS Forwarder doesn&apos;t resolve the names: the network adapters have only the loopback DNS servers, so set the upstream DNS servers</source>
         <translation>Posredovalnik DNS ne razrešuje imen: omrežni vmesniki imajo samo strežnike DNS povratne zanke, zato nastavite nadrejene strežnike DNS</translation>
     </message>
@@ -3972,6 +3980,20 @@ Naslove Področij gostiteljev pozna samo Posredovalnik DNS.</translation>
 QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall back to TCP</source>
         <translation>Prek proxyja usmeri tudi povezave UDP (samo SOCKS5), sicer so blokirane.
 QUIC (vrata UDP 443) ne gre prek proxyja: je blokiran, brskalniki preklopijo na TCP</translation>
+    </message>
+    <message>
+        <source>Proxy DNS</source>
+        <translation>Proxy za DNS</translation>
+    </message>
+    <message>
+        <source>Send the Programs&apos; DNS queries through the proxy (by TCP)
+to the DNS Forwarder&apos;s upstream DNS servers.
+
+Needs the DNS Forwarder with its upstream DNS servers.</source>
+        <translation>Pošiljaj poizvedbe DNS programov prek proxyja (po TCP)
+nadrejenim strežnikom DNS Posredovalnika DNS.
+
+Zahteva Posredovalnik DNS z njegovimi nadrejenimi strežniki DNS.</translation>
     </message>
     <message>
         <source>Check</source>

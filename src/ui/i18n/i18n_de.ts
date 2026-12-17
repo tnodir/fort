@@ -1078,6 +1078,14 @@ oder DNS-over-HTTP/3-URLs, z. B. &quot;h3://dns.example/dns-query?ip=192.0.2.1&q
         <translation>Die DNS-Weiterleitung sperrt die Namen der aktivierten, noch nicht aktualisierten Sperrzonen nicht: Aktualisieren Sie sie im Zonen-Fenster</translation>
     </message>
     <message>
+        <source>The DNS Forwarder sends the Programs&apos; DNS queries directly, not through their Proxies: set the upstream DNS servers&apos; addresses (plain DNS)</source>
+        <translation>Die DNS-Weiterleitung sendet die DNS-Anfragen der Programme direkt, nicht über deren Proxys: Adressen der Upstream-DNS-Server festlegen (einfaches DNS)</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder sends the Programs&apos; DNS queries directly, not through their Proxies: the DNS Client&apos;s events (ETW) aren&apos;t received</source>
+        <translation>Die DNS-Weiterleitung sendet die DNS-Anfragen der Programme direkt, nicht über deren Proxys: Die Ereignisse des DNS-Clients (ETW) werden nicht empfangen</translation>
+    </message>
+    <message>
         <source>The DNS Forwarder doesn&apos;t resolve the names: the network adapters have only the loopback DNS servers, so set the upstream DNS servers</source>
         <translation>Die DNS-Weiterleitung löst die Namen nicht auf: Die Netzwerkadapter haben nur die Loopback-DNS-Server, daher die Upstream-DNS-Server festlegen</translation>
     </message>
@@ -3972,6 +3980,20 @@ Die Adressen der Hosts-Zonen kennt nur die DNS-Weiterleitung.</translation>
 QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall back to TCP</source>
         <translation>Auch die UDP-Verbindungen über Proxy leiten (nur SOCKS5), sonst werden sie blockiert.
 QUIC (UDP-Port 443) wird nicht über Proxy geleitet: es wird blockiert, die Browser weichen auf TCP aus</translation>
+    </message>
+    <message>
+        <source>Proxy DNS</source>
+        <translation>DNS über Proxy</translation>
+    </message>
+    <message>
+        <source>Send the Programs&apos; DNS queries through the proxy (by TCP)
+to the DNS Forwarder&apos;s upstream DNS servers.
+
+Needs the DNS Forwarder with its upstream DNS servers.</source>
+        <translation>DNS-Anfragen der Programme über den Proxy (per TCP)
+an die Upstream-DNS-Server der DNS-Weiterleitung senden.
+
+Benötigt die DNS-Weiterleitung mit ihren Upstream-DNS-Servern.</translation>
     </message>
     <message>
         <source>Check</source>

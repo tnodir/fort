@@ -1078,6 +1078,14 @@ hoặc URL DNS over HTTP/3, ví dụ &quot;h3://dns.example/dns-query?ip=192.0.2
         <translation>Bộ chuyển tiếp DNS không chặn tên của các Vùng chặn đã bật nhưng chưa được cập nhật: hãy cập nhật chúng trong cửa sổ Vùng</translation>
     </message>
     <message>
+        <source>The DNS Forwarder sends the Programs&apos; DNS queries directly, not through their Proxies: set the upstream DNS servers&apos; addresses (plain DNS)</source>
+        <translation>Bộ chuyển tiếp DNS gửi trực tiếp các truy vấn DNS của chương trình, không qua các proxy của chúng: hãy đặt địa chỉ các máy chủ DNS thượng nguồn (DNS thuần)</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder sends the Programs&apos; DNS queries directly, not through their Proxies: the DNS Client&apos;s events (ETW) aren&apos;t received</source>
+        <translation>Bộ chuyển tiếp DNS gửi trực tiếp các truy vấn DNS của chương trình, không qua các proxy của chúng: không nhận được các sự kiện của DNS Client (ETW)</translation>
+    </message>
+    <message>
         <source>The DNS Forwarder doesn&apos;t resolve the names: the network adapters have only the loopback DNS servers, so set the upstream DNS servers</source>
         <translation>Bộ chuyển tiếp DNS không phân giải tên: các bộ điều hợp mạng chỉ có các máy chủ DNS loopback, vì vậy hãy đặt các máy chủ DNS thượng nguồn</translation>
     </message>
@@ -3972,6 +3980,20 @@ The addresses of the Hosts Zones are known by the DNS Forwarder only.</source>
 QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall back to TCP</source>
         <translation>Cho cả các kết nối UDP đi qua proxy (chỉ SOCKS5), nếu không chúng bị chặn.
 QUIC (cổng UDP 443) không đi qua proxy: nó bị chặn, các trình duyệt chuyển sang TCP</translation>
+    </message>
+    <message>
+        <source>Proxy DNS</source>
+        <translation>Proxy DNS</translation>
+    </message>
+    <message>
+        <source>Send the Programs&apos; DNS queries through the proxy (by TCP)
+to the DNS Forwarder&apos;s upstream DNS servers.
+
+Needs the DNS Forwarder with its upstream DNS servers.</source>
+        <translation>Gửi các truy vấn DNS của chương trình qua proxy (bằng TCP)
+đến các máy chủ DNS thượng nguồn của Bộ chuyển tiếp DNS.
+
+Cần Bộ chuyển tiếp DNS cùng các máy chủ DNS thượng nguồn của nó.</translation>
     </message>
     <message>
         <source>Check</source>

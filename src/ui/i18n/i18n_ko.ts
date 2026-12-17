@@ -1078,6 +1078,14 @@ or DNS over HTTP/3 ones, e.g. &quot;h3://dns.example/dns-query?ip=192.0.2.1&quot
         <translation>DNS 전달자가 아직 업데이트되지 않은 사용하는 차단 영역의 이름을 차단하지 않습니다: 영역 창에서 업데이트하세요</translation>
     </message>
     <message>
+        <source>The DNS Forwarder sends the Programs&apos; DNS queries directly, not through their Proxies: set the upstream DNS servers&apos; addresses (plain DNS)</source>
+        <translation>DNS 전달자는 프로그램의 DNS 쿼리를 프록시를 거치지 않고 직접 보냅니다: 업스트림 DNS 서버의 주소를 설정하세요 (일반 DNS)</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder sends the Programs&apos; DNS queries directly, not through their Proxies: the DNS Client&apos;s events (ETW) aren&apos;t received</source>
+        <translation>DNS 전달자는 프로그램의 DNS 쿼리를 프록시를 거치지 않고 직접 보냅니다: DNS 클라이언트의 이벤트(ETW)를 받지 못합니다</translation>
+    </message>
+    <message>
         <source>The DNS Forwarder doesn&apos;t resolve the names: the network adapters have only the loopback DNS servers, so set the upstream DNS servers</source>
         <translation>DNS 전달자가 이름을 확인하지 않습니다: 네트워크 어댑터에 루프백 DNS 서버만 있으므로 업스트림 DNS 서버를 설정하세요</translation>
     </message>
@@ -3972,6 +3980,20 @@ The addresses of the Hosts Zones are known by the DNS Forwarder only.</source>
 QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall back to TCP</source>
         <translation>UDP 연결도 프록시를 거치게 합니다(SOCKS5만). 그렇지 않으면 차단됩니다.
 QUIC(UDP 포트 443)은 프록시를 거치지 않습니다: 차단되며, 브라우저는 TCP로 대체합니다</translation>
+    </message>
+    <message>
+        <source>Proxy DNS</source>
+        <translation>DNS 프록시</translation>
+    </message>
+    <message>
+        <source>Send the Programs&apos; DNS queries through the proxy (by TCP)
+to the DNS Forwarder&apos;s upstream DNS servers.
+
+Needs the DNS Forwarder with its upstream DNS servers.</source>
+        <translation>프로그램의 DNS 쿼리를 프록시를 통해(TCP로)
+DNS 전달자의 업스트림 DNS 서버로 보냅니다.
+
+업스트림 DNS 서버가 있는 DNS 전달자가 필요합니다.</translation>
     </message>
     <message>
         <source>Check</source>

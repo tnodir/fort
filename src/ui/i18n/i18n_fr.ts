@@ -1078,6 +1078,14 @@ ou des URL DNS over HTTP/3, p. ex. &quot;h3://dns.example/dns-query?ip=192.0.2.1
         <translation>Le Redirecteur DNS ne bloque pas les noms des Zones de blocage activées pas encore mises à jour : mettez-les à jour dans la fenêtre Zones</translation>
     </message>
     <message>
+        <source>The DNS Forwarder sends the Programs&apos; DNS queries directly, not through their Proxies: set the upstream DNS servers&apos; addresses (plain DNS)</source>
+        <translation>Le Redirecteur DNS envoie directement les requêtes DNS des programmes, sans passer par leurs Proxys : définissez les adresses des serveurs DNS en amont (DNS simple)</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder sends the Programs&apos; DNS queries directly, not through their Proxies: the DNS Client&apos;s events (ETW) aren&apos;t received</source>
+        <translation>Le Redirecteur DNS envoie directement les requêtes DNS des programmes, sans passer par leurs Proxys : les événements du client DNS (ETW) ne sont pas reçus</translation>
+    </message>
+    <message>
         <source>The DNS Forwarder doesn&apos;t resolve the names: the network adapters have only the loopback DNS servers, so set the upstream DNS servers</source>
         <translation>Le Redirecteur DNS ne résout pas les noms : les cartes réseau n&apos;ont que les serveurs DNS de la boucle de retour, définissez donc les serveurs DNS en amont</translation>
     </message>
@@ -3972,6 +3980,20 @@ Les adresses des Zones d&apos;hôtes ne sont connues que du Redirecteur DNS.</tr
 QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall back to TCP</source>
         <translation>Faire passer aussi par le proxy les connexions UDP (SOCKS5 uniquement), sinon elles sont bloquées.
 QUIC (port UDP 443) ne passe pas par le proxy : il est bloqué, les navigateurs se replient sur TCP</translation>
+    </message>
+    <message>
+        <source>Proxy DNS</source>
+        <translation>Proxifier le DNS</translation>
+    </message>
+    <message>
+        <source>Send the Programs&apos; DNS queries through the proxy (by TCP)
+to the DNS Forwarder&apos;s upstream DNS servers.
+
+Needs the DNS Forwarder with its upstream DNS servers.</source>
+        <translation>Envoyer les requêtes DNS des programmes via le proxy (en TCP)
+aux serveurs DNS en amont du Redirecteur DNS.
+
+Nécessite le Redirecteur DNS avec ses serveurs DNS en amont.</translation>
     </message>
     <message>
         <source>Check</source>
