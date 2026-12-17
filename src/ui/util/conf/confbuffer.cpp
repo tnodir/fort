@@ -19,6 +19,7 @@
 #include <util/fileutil.h>
 #include <util/net/hostmatcher.h>
 #include <util/net/hostrange.h>
+#include <util/net/netutil.h>
 #include <util/net/valuerangeutil.h>
 #include <util/stringutil.h>
 
@@ -904,4 +905,22 @@ void ConfBuffer::writeProcAllow(quint32 processId, quint32 seconds)
 
     procAllow->process_id = processId;
     procAllow->seconds = seconds;
+}
+
+void ConfBuffer::writeProcProxy(
+        quint32 processId, const ip_addr_t &remoteIp, bool isIPv6, quint16 remotePort)
+{
+    // Resize the buffer
+    buffer().resize(sizeof(FORT_PROC_PROXY));
+
+    // Fill the buffer
+    PFORT_PROC_PROXY procProxy = PFORT_PROC_PROXY(buffer().data());
+
+    *procProxy = {
+        .isIPv6 = isIPv6,
+        .is_loopback = NetUtil::isLoopbackIp(remoteIp, isIPv6),
+        .remote_port = remotePort,
+        .process_id = processId,
+        .remote_ip = remoteIp,
+    };
 }

@@ -65,6 +65,7 @@ quint32 ioctlTimeoutPending();
 quint32 ioctlReauthPending();
 quint32 ioctlAllowPending();
 quint32 ioctlAllowProc();
+quint32 ioctlGetProcProxy();
 
 quint32 userErrorCode();
 quint32 driverBlockedErrorCode();
@@ -75,6 +76,9 @@ int bufferSize();
 
 int speedLimitsStatusSize();
 SpeedLimitStatus speedLimitStatus(const QByteArray &data, quint8 limitId);
+
+// The process's proxy read by the driver into ConfBuffer::writeProcProxy()'s data: 0 - direct
+quint8 procProxyId(const QByteArray &data);
 
 quint32 confIoConfOff();
 

@@ -202,6 +202,21 @@ bool DriverManager::readSpeedLimitStatus(QByteArray &buf)
     return ioctlData(DriverCommon::ioctlGetSpeedLimitStatus(), inBuf, buf);
 }
 
+bool DriverManager::readProcProxy(QByteArray &buf)
+{
+    if (!isDeviceOpened())
+        return false;
+
+    QByteArray outBuf(buf.size(), Qt::Uninitialized);
+
+    if (!ioctlData(DriverCommon::ioctlGetProcProxy(), buf, outBuf))
+        return false;
+
+    buf = outBuf;
+
+    return true;
+}
+
 bool DriverManager::writeData(quint32 code, QByteArray &buf)
 {
     if (!isDeviceOpened())

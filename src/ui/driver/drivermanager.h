@@ -62,6 +62,9 @@ public slots:
 
     virtual bool readSpeedLimitStatus(QByteArray &buf);
 
+    // The buffer of ConfBuffer::writeProcProxy() gets the process's proxy
+    bool readProcProxy(QByteArray &buf);
+
 protected:
     void setErrorCode(quint32 v);
 

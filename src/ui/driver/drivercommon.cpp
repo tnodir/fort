@@ -288,6 +288,11 @@ quint32 ioctlAllowProc()
     return FORT_IOCTL_ALLOWPROC;
 }
 
+quint32 ioctlGetProcProxy()
+{
+    return FORT_IOCTL_GETPROCPROXY;
+}
+
 quint32 userErrorCode()
 {
     return FORT_ERROR_USER_ERROR;
@@ -336,6 +341,16 @@ SpeedLimitStatus speedLimitStatus(const QByteArray &data, quint8 limitId)
     status.lostCount = limitStatus->lost_count;
 
     return status;
+}
+
+quint8 procProxyId(const QByteArray &data)
+{
+    if (data.size() < qsizetype(sizeof(FORT_PROC_PROXY)))
+        return 0;
+
+    PCFORT_PROC_PROXY procProxy = PCFORT_PROC_PROXY(data.constData());
+
+    return procProxy->proxy_id;
 }
 
 quint32 confIoConfOff()

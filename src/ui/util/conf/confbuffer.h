@@ -80,6 +80,10 @@ public slots:
 
     void writeProcAllow(quint32 processId, quint32 seconds);
 
+    // The process's TCP connection to the remote, read back with its proxy by the driver
+    void writeProcProxy(
+            quint32 processId, const ip_addr_t &remoteIp, bool isIPv6, quint16 remotePort);
+
 private:
     void setErrorMessage(const QString &errorMessage) { m_errorMessage = errorMessage; }
 
