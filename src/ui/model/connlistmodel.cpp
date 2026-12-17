@@ -56,6 +56,12 @@ QString formatPort(const quint16 port, int role)
     return QString::number(port);
 }
 
+// The removed one is shown by its id
+QString nameOrId(const QString &name, int id)
+{
+    return name.isEmpty() ? QString::number(id) : name;
+}
+
 QString actionIconPath(const ConnRow &connRow)
 {
     return ActionRange::actionTypeIconPath(
@@ -770,7 +776,8 @@ QString ConnListModel::reasonDetailsText(const Conn &conn)
     QStringList list = { reasonCauseText(conn) };
 
     if (conn.ruleId != 0) {
-        const QString ruleName = confRuleManager()->ruleNameById(conn.ruleId);
+        const QString ruleName =
+                nameOrId(confRuleManager()->ruleNameById(conn.ruleId), conn.ruleId);
 
         list << tr("Rule: %1").arg(ruleName);
     }
@@ -780,7 +787,8 @@ QString ConnListModel::reasonDetailsText(const Conn &conn)
     }
 
     if (conn.zoneId != 0) {
-        const QString zoneName = confZoneManager()->zoneNameById(conn.zoneId);
+        const QString zoneName =
+                nameOrId(confZoneManager()->zoneNameById(conn.zoneId), conn.zoneId);
 
         list << tr("Zone: %1").arg(zoneName);
     }
@@ -847,10 +855,8 @@ QString ConnListModel::proxiedText()
 // The connection's proxy, else the App's one which skips it
 QString ConnListModel::proxyText(const Conn &conn)
 {
-    QString proxyName = confProxyManager()->proxyNameById(conn.proxyId);
-    if (proxyName.isEmpty()) {
-        proxyName = QString::number(conn.proxyId); // removed
-    }
+    const QString proxyName =
+            nameOrId(confProxyManager()->proxyNameById(conn.proxyId), conn.proxyId);
 
     if (conn.proxyOrigin() || conn.reason == FORT_CONN_REASON_PROXY_BLOCKED) {
         return tr("Proxy: %1").arg(proxyName);
