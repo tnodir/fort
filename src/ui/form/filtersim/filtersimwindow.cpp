@@ -107,11 +107,16 @@ QString resultText(DriverCommon::ConnFilterResult result)
     return texts.value(result);
 }
 
-// E.g. "Allow (Proxied)"
+// E.g. "Allow (Proxy: Tor)"
 QString actionText(const FilterSimConn &simConn)
 {
-    return StringUtil::textWithDetails(resultText(simConn.result),
-            simConn.conn.proxied ? ConnListModel::proxiedText() : QString());
+    const FORT_CONF_META_CONN &conn = simConn.conn;
+
+    const QString details = (conn.proxy_id != 0)
+            ? ConnListModel::proxyText(conn.proxy_id, conn.proxied, FortConnReason(conn.reason))
+            : QString();
+
+    return StringUtil::textWithDetails(resultText(simConn.result), details);
 }
 
 // E.g. "Rule (Terminating Rule)"

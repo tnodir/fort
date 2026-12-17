@@ -806,7 +806,7 @@ QString ConnListModel::reasonDetailsText(const Conn &conn)
     }
 
     if (conn.proxyId != 0) {
-        list << proxyText(conn);
+        list << proxyText(conn.proxyId, conn.proxyOrigin(), FortConnReason(conn.reason));
     }
 
     return list.join('\n');
@@ -847,18 +847,12 @@ QString ConnListModel::injectedText()
     return tr("Injected Packets");
 }
 
-QString ConnListModel::proxiedText()
-{
-    return tr("Proxied");
-}
-
 // The connection's proxy, else the App's one which skips it
-QString ConnListModel::proxyText(const Conn &conn)
+QString ConnListModel::proxyText(quint8 proxyId, bool proxyOrigin, FortConnReason reason)
 {
-    const QString proxyName =
-            nameOrId(confProxyManager()->proxyNameById(conn.proxyId), conn.proxyId);
+    const QString proxyName = nameOrId(confProxyManager()->proxyNameById(proxyId), proxyId);
 
-    if (conn.proxyOrigin() || conn.reason == FORT_CONN_REASON_PROXY_BLOCKED) {
+    if (proxyOrigin || reason == FORT_CONN_REASON_PROXY_BLOCKED) {
         return tr("Proxy: %1").arg(proxyName);
     }
 

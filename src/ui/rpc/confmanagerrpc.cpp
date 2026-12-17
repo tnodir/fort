@@ -168,8 +168,8 @@ QVariantList ConfManagerRpc::simConnToVarList(const FilterSimConn &simConn)
 
     return { int(simConn.result), int(simConn.hostNameResult), simConn.hostDependent,
         bool(conn.inbound), bool(conn.isIPv6), int(conn.profile_id), bool(conn.is_loopback),
-        bool(conn.is_fort_service), bool(conn.proxied), conn.ip_proto, conn.local_port,
-        conn.remote_port, NetUtil::ip6ToArrayView(conn.local_ip.v6).toByteArray(),
+        bool(conn.is_fort_service), bool(conn.proxied), conn.proxy_id, conn.ip_proto,
+        conn.local_port, conn.remote_port, NetUtil::ip6ToArrayView(conn.local_ip.v6).toByteArray(),
         NetUtil::ip6ToArrayView(conn.remote_ip.v6).toByteArray(), conn.reason, conn.rule_id,
         subRuleIdsList, bool(conn.act.terminated), conn.act.zone_id, conn.app.data.app_id,
         bool(conn.app.data.flags.found), simConn.appPath, simConn.hostName };
@@ -189,25 +189,26 @@ FilterSimConn ConfManagerRpc::varListToSimConn(const QVariantList &v)
     conn.is_loopback = v.value(6).toBool();
     conn.is_fort_service = v.value(7).toBool();
     conn.proxied = v.value(8).toBool();
-    conn.ip_proto = v.value(9).toUInt();
-    conn.local_port = v.value(10).toUInt();
-    conn.remote_port = v.value(11).toUInt();
-    conn.local_ip.v6 = NetUtil::arrayViewToIp6(v.value(12).toByteArray());
-    conn.remote_ip.v6 = NetUtil::arrayViewToIp6(v.value(13).toByteArray());
-    conn.reason = v.value(14).toUInt();
-    conn.rule_id = v.value(15).toUInt();
+    conn.proxy_id = v.value(9).toUInt();
+    conn.ip_proto = v.value(10).toUInt();
+    conn.local_port = v.value(11).toUInt();
+    conn.remote_port = v.value(12).toUInt();
+    conn.local_ip.v6 = NetUtil::arrayViewToIp6(v.value(13).toByteArray());
+    conn.remote_ip.v6 = NetUtil::arrayViewToIp6(v.value(14).toByteArray());
+    conn.reason = v.value(15).toUInt();
+    conn.rule_id = v.value(16).toUInt();
 
     RuleSetList subRuleIds;
-    VariantUtil::listToVector(v.value(16).toList(), subRuleIds);
+    VariantUtil::listToVector(v.value(17).toList(), subRuleIds);
     simConn.setSubRuleIds(subRuleIds);
 
-    conn.act.terminated = v.value(17).toBool();
-    conn.act.zone_id = v.value(18).toUInt();
-    conn.app.data.app_id = v.value(19).toUInt();
-    conn.app.data.flags.found = v.value(20).toBool();
+    conn.act.terminated = v.value(18).toBool();
+    conn.act.zone_id = v.value(19).toUInt();
+    conn.app.data.app_id = v.value(20).toUInt();
+    conn.app.data.flags.found = v.value(21).toBool();
 
-    simConn.appPath = v.value(21).toString();
-    simConn.hostName = v.value(22).toString();
+    simConn.appPath = v.value(22).toString();
+    simConn.hostName = v.value(23).toString();
 
     return simConn;
 }
