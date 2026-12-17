@@ -98,6 +98,9 @@ public:
     // Of the running relay's listeners, for the driver's conf
     FORT_CONF_RELAY_PORTS relayPorts() const { return m_status.relayPorts; }
 
+    // Of the master, with their hosts' addresses: also for the DNS forwarder's tunnels
+    const QList<ProxyServer> &proxies() const { return m_proxies; }
+
     void setUp() override;
     void tearDown() override;
 
@@ -113,6 +116,9 @@ signals:
     // By the loop's error (zero ports: the driver's conf blocks its connections) or the restart
     // of the failed relay or listeners: for the driver's conf
     void relayPortsChanged();
+
+    // The Proxies are reloaded or a host's addresses are changed
+    void proxiesChanged();
 
 protected:
     void setStatus(const ProxyRelayStatus &status);

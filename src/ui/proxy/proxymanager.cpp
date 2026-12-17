@@ -403,6 +403,8 @@ void ProxyManager::loadProxies()
 
     m_relay->setProxies(m_proxies);
 
+    emit proxiesChanged();
+
     lookupProxyHosts();
 
     updateUnresolvedStatus();
@@ -485,6 +487,8 @@ bool ProxyManager::setProxyAddresses(quint8 proxyId, const QHostInfo &info)
         m_proxies[index].addresses = addresses;
 
         m_relay->setProxies(m_proxies);
+
+        emit proxiesChanged();
     }
 
     return true;
