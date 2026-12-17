@@ -14,5 +14,8 @@ LIBS *= -ladvapi32 -ldnsapi -ltdh
 # Driver integration
 include($$PWD/../driver/Driver-include.pri)
 
+# The proxies' handshakes
+include($$PWD/../proxy/FortFirewallProxy-include.pri)
+
 # 3rd party integrations
 include($$PWD/3rdparty/c-ares-include.pri)
