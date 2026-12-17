@@ -4013,6 +4013,10 @@ QUIC (UDP-Port 443) wird nicht über Proxy geleitet: es wird blockiert, die Brow
         <translation>Standard (%1)</translation>
     </message>
     <message>
+        <source>Proxy requires Windows 8 or newer</source>
+        <translation>Der Proxy erfordert Windows 8 oder neuer</translation>
+    </message>
+    <message>
         <source>Error: %1</source>
         <translation>Fehler: %1</translation>
     </message>

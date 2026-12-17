@@ -4012,6 +4012,10 @@ QUIC (porta UDP 443) não passa pelo proxy: é bloqueado, os navegadores recorre
         <translation>Padrão (%1)</translation>
     </message>
     <message>
+        <source>Proxy requires Windows 8 or newer</source>
+        <translation>O proxy requer o Windows 8 ou posterior</translation>
+    </message>
+    <message>
         <source>Error: %1</source>
         <translation>Erro: %1</translation>
     </message>

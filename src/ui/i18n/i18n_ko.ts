@@ -4013,6 +4013,10 @@ QUIC(UDP 포트 443)은 프록시를 거치지 않습니다: 차단되며, 브�
         <translation>기본값 (%1)</translation>
     </message>
     <message>
+        <source>Proxy requires Windows 8 or newer</source>
+        <translation>프록시에는 Windows 8 이상이 필요합니다</translation>
+    </message>
+    <message>
         <source>Error: %1</source>
         <translation>오류: %1</translation>
     </message>

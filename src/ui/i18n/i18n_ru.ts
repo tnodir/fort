@@ -4013,6 +4013,10 @@ QUIC (UDP-порт 443) не проксируется: он блокируетс
         <translation>По умолчанию (%1)</translation>
     </message>
     <message>
+        <source>Proxy requires Windows 8 or newer</source>
+        <translation>Прокси требует Windows 8 или новее</translation>
+    </message>
+    <message>
         <source>Error: %1</source>
         <translation>Ошибка: %1</translation>
     </message>

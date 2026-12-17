@@ -3944,6 +3944,10 @@ QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall bac
         <translation></translation>
     </message>
     <message>
+        <source>Proxy requires Windows 8 or newer</source>
+        <translation></translation>
+    </message>
+    <message>
         <source>Error: %1</source>
         <translation></translation>
     </message>

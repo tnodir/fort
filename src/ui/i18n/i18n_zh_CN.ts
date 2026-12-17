@@ -4013,6 +4013,10 @@ QUIC（UDP 端口 443）不经过代理：它会被阻止，浏览器会回退�
         <translation>默认（%1）</translation>
     </message>
     <message>
+        <source>Proxy requires Windows 8 or newer</source>
+        <translation>代理需要 Windows 8 或更高版本</translation>
+    </message>
+    <message>
         <source>Error: %1</source>
         <translation>错误：%1</translation>
     </message>

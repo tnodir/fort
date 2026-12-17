@@ -4013,6 +4013,10 @@ QUIC (cổng UDP 443) không đi qua proxy: nó bị chặn, các trình duyệt
         <translation>Mặc định (%1)</translation>
     </message>
     <message>
+        <source>Proxy requires Windows 8 or newer</source>
+        <translation>Proxy yêu cầu Windows 8 trở lên</translation>
+    </message>
+    <message>
         <source>Error: %1</source>
         <translation>Lỗi: %1</translation>
     </message>

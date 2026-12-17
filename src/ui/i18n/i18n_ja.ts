@@ -4013,6 +4013,10 @@ QUIC (UDP ポート 443) はプロキシを経由しません: ブロックさ�
         <translation>デフォルト (%1)</translation>
     </message>
     <message>
+        <source>Proxy requires Windows 8 or newer</source>
+        <translation>プロキシには Windows 8 以降が必要です</translation>
+    </message>
+    <message>
         <source>Error: %1</source>
         <translation>エラー: %1</translation>
     </message>

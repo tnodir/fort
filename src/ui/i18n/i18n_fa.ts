@@ -4013,6 +4013,10 @@ QUIC (پورت UDP 443) از طریق پروکسی نمی‌رود: مسدود �
         <translation>پیش‌فرض (%1)</translation>
     </message>
     <message>
+        <source>Proxy requires Windows 8 or newer</source>
+        <translation>پروکسی به ویندوز 8 یا جدیدتر نیاز دارد</translation>
+    </message>
+    <message>
         <source>Error: %1</source>
         <translation>خطا: %1</translation>
     </message>

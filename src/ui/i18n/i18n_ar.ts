@@ -4013,6 +4013,10 @@ QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall bac
         <translation>الافتراضي (%1)</translation>
     </message>
     <message>
+        <source>Proxy requires Windows 8 or newer</source>
+        <translation>يتطلب الوكيل Windows 8 أو أحدث</translation>
+    </message>
+    <message>
         <source>Error: %1</source>
         <translation>خطأ: %1</translation>
     </message>

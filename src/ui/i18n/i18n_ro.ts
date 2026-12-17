@@ -4013,6 +4013,10 @@ QUIC (portul UDP 443) nu trece prin proxy: este blocat, browserele revin la TCP<
         <translation>Implicit (%1)</translation>
     </message>
     <message>
+        <source>Proxy requires Windows 8 or newer</source>
+        <translation>Proxy-ul necesită Windows 8 sau mai nou</translation>
+    </message>
+    <message>
         <source>Error: %1</source>
         <translation>Eroare: %1</translation>
     </message>

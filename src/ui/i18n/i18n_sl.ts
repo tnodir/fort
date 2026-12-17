@@ -4013,6 +4013,10 @@ QUIC (vrata UDP 443) ne gre prek proxyja: je blokiran, brskalniki preklopijo na 
         <translation>Privzeto (%1)</translation>
     </message>
     <message>
+        <source>Proxy requires Windows 8 or newer</source>
+        <translation>Posrednik zahteva Windows 8 ali novejši</translation>
+    </message>
+    <message>
         <source>Error: %1</source>
         <translation>Napaka: %1</translation>
     </message>

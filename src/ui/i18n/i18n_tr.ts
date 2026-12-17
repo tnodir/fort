@@ -4012,6 +4012,10 @@ QUIC (UDP bağlantı noktası 443) proxy üzerinden geçmez: engellenir, tarayı
         <translation>Varsayılan (%1)</translation>
     </message>
     <message>
+        <source>Proxy requires Windows 8 or newer</source>
+        <translation>Proxy, Windows 8 veya daha yenisini gerektirir</translation>
+    </message>
+    <message>
         <source>Error: %1</source>
         <translation>Hata: %1</translation>
     </message>
