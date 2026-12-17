@@ -121,8 +121,7 @@ void ConfProxyManager::setUp()
 
     m_proxyNamesCache.setUp();
 
-    // The imported DB may reuse the ids
-    connect(confManager, &ConfManager::imported, this, &ConfProxyManager::resetProxyMasks);
+    connect(confManager, &ConfManager::imported, this, &ConfProxyManager::onImported);
 
     // deleteZone() clears the Zone from the Proxies in the DB: re-read their masks before
     // FortManager's later connection writes the whole conf
@@ -147,6 +146,7 @@ QString ConfProxyManager::proxyPasswordById(quint8 proxyId) const
 bool ConfProxyManager::addOrUpdateProxy(Proxy &proxy)
 {
     const FORT_CONF_PROXIES oldMasks = proxyMasks();
+    const quint32 oldDnsMask = proxyDnsMask();
 
     const bool isNew = (proxy.proxyId == 0);
 
@@ -165,11 +165,15 @@ bool ConfProxyManager::addOrUpdateProxy(Proxy &proxy)
         emit proxyMasksChanged();
     }
 
+    checkProxyDnsMaskChanged(oldDnsMask);
+
     return true;
 }
 
 bool ConfProxyManager::deleteProxy(quint8 proxyId)
 {
+    const quint32 oldDnsMask = proxyDnsMask();
+
     bool ok = false;
 
     beginWriteTransaction();
@@ -189,6 +193,8 @@ bool ConfProxyManager::deleteProxy(quint8 proxyId)
         const bool defaultReset = resetDefaultProxy(proxyId);
 
         emit proxyRemoved(proxyId, defaultReset);
+
+        checkProxyDnsMaskChanged(oldDnsMask);
     }
 
     return ok;
@@ -263,6 +269,14 @@ quint32 ConfProxyManager::proxyDnsMask()
     checkProxyMasksLoaded();
 
     return m_proxyDnsMask;
+}
+
+// The imported DB may reuse the ids
+void ConfProxyManager::onImported()
+{
+    resetProxyMasks();
+
+    emit proxyDnsMaskChanged();
 }
 
 void ConfProxyManager::checkProxyMasksLoaded()
@@ -357,6 +371,13 @@ bool ConfProxyManager::resetDefaultProxy(quint8 proxyId)
 
     // The Proxy's id can be reused
     return setDefaultProxy(0);
+}
+
+void ConfProxyManager::checkProxyDnsMaskChanged(quint32 oldDnsMask)
+{
+    if (proxyDnsMask() != oldDnsMask) {
+        emit proxyDnsMaskChanged();
+    }
 }
 
 void ConfProxyManager::fillProxy(Proxy &proxy, const SqliteStmt &stmt)

@@ -61,11 +61,16 @@ signals:
 
     void proxyMasksChanged();
 
+    // Of proxyDnsMask()
+    void proxyDnsMaskChanged();
+
 protected:
     // Re-read by the next masks' call
     void resetProxyMasks() { m_proxyMasksValid = false; }
 
 private:
+    void onImported();
+
     void checkProxyMasksLoaded();
     void loadProxyMasks();
 
@@ -74,6 +79,8 @@ private:
     bool saveProxy(Proxy &proxy, bool isNew);
 
     bool resetDefaultProxy(quint8 proxyId);
+
+    void checkProxyDnsMaskChanged(quint32 oldDnsMask);
 
 private:
     bool m_proxyMasksValid = false;
