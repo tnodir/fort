@@ -8,6 +8,7 @@ class ConnFilterProxyTest : public ConnFilterTest
 {
 protected:
     bool connProxySkipped(FORT_CONF_META_CONN &conn, quint8 proxyId);
+    quint8 connNetProxyId(FORT_CONF_META_CONN &conn, quint8 proxyId);
     FORT_CONF_APP_FIND_RESULT proxyAppFind(const QString &appPath, quint8 proxyId);
     DriverCommon::ConnFilterResult connProxyFilter(
             const QString &appPath, FORT_CONF_META_CONN &conn, quint8 proxyId);
@@ -27,6 +28,14 @@ bool ConnFilterProxyTest::connProxySkipped(FORT_CONF_META_CONN &conn, quint8 pro
 
     return !fort_conf_conn_proxy_relayed(&filter, &conn)
             || fort_conf_conn_proxy_relay_port(&filter, &conn, proxyId) == 0;
+}
+
+quint8 ConnFilterProxyTest::connNetProxyId(FORT_CONF_META_CONN &conn, quint8 proxyId)
+{
+    const FORT_CONF_CONN_FILTER filter = confConnFilter();
+    const FORT_APP_DATA appData = { .proxy_id = proxyId };
+
+    return fort_conf_conn_net_proxy_id(&filter, &conn, appData);
 }
 
 FORT_CONF_APP_FIND_RESULT ConnFilterProxyTest::proxyAppFind(const QString &appPath, quint8 proxyId)
@@ -865,4 +874,92 @@ TEST_F(ConnFilterProxyTest, simulateRedirect)
     ASSERT_TRUE(simConn.conn.proxied);
     ASSERT_EQ(simConn.result, DriverCommon::ConnFilterBlocked);
     ASSERT_EQ(simConn.conn.reason, FORT_CONN_REASON_PROXY_BLOCKED);
+}
+
+TEST_F(ConnFilterProxyTest, netProxyId)
+{
+    // None while the proxies are disabled
+    FORT_CONF_META_CONN conn = connFilterConn("8.8.8.8");
+    ASSERT_EQ(connNetProxyId(conn, 1), 0);
+
+    confFlags()->proxy_enabled = true;
+
+    // The App's proxy takes its outbound connection, without the relay's ports
+    conn = connFilterConn("8.8.8.8");
+    ASSERT_EQ(connNetProxyId(conn, 1), 1);
+
+    conn = connFilterConn("8.8.8.8");
+    ASSERT_EQ(connNetProxyId(conn, 0), 0);
+
+    // ... not the inbound, loopback, Service's and LAN ones
+    conn = connFilterConn("8.8.8.8", /*inbound=*/true);
+    ASSERT_EQ(connNetProxyId(conn, 1), 0);
+
+    conn = connFilterConn("127.0.0.1");
+    conn.is_loopback = true;
+    ASSERT_EQ(connNetProxyId(conn, 1), 0);
+
+    conn = connFilterConn("8.8.8.8");
+    conn.is_fort_service = true;
+    ASSERT_EQ(connNetProxyId(conn, 1), 0);
+
+    conn = connFilterConn("192.168.1.1");
+    ASSERT_EQ(connNetProxyId(conn, 1), 0);
+    ASSERT_TRUE(conn.is_local_net);
+
+    // ... the LAN ones of the proxy taking them
+    drvConf()->proxies.locals_mask = (1u << 0);
+
+    conn = connFilterConn("192.168.1.1");
+    ASSERT_EQ(connNetProxyId(conn, 1), 1);
+
+    conn = connFilterConn("192.168.1.1");
+    ASSERT_EQ(connNetProxyId(conn, 2), 0);
+
+    // The proxy's Zones aren't checked
+    writeZone1("8.0.0.0/8");
+    drvConf()->proxies.zones[0] = { .reject_mask = connFilterZone1 };
+
+    conn = connFilterConn("8.8.8.8");
+    ASSERT_EQ(connNetProxyId(conn, 1), 1);
+}
+
+TEST_F(ConnFilterProxyTest, zonesNameSkipped)
+{
+    constexpr quint32 zone2 = (1u << 1);
+
+    FORT_CONF_PROXIES proxies = {};
+    FORT_CONF_RULE_ZONES &zones = proxies.zones[0];
+
+    // Without Zones: any name
+    ASSERT_FALSE(DriverCommon::proxyZonesNameSkipped(proxies, 1, 0));
+    ASSERT_FALSE(DriverCommon::proxyZonesNameSkipped(proxies, 1, connFilterZone1));
+
+    // Only to the accepted Zones: the name not of them, or of no Hosts Zone, is skipped
+    zones = { .accept_mask = connFilterZone1 };
+
+    ASSERT_FALSE(DriverCommon::proxyZonesNameSkipped(proxies, 1, connFilterZone1));
+    ASSERT_FALSE(DriverCommon::proxyZonesNameSkipped(proxies, 1, connFilterZone1 | zone2));
+    ASSERT_TRUE(DriverCommon::proxyZonesNameSkipped(proxies, 1, zone2));
+    ASSERT_TRUE(DriverCommon::proxyZonesNameSkipped(proxies, 1, 0));
+
+    // ... of the proxy's own Zones only
+    ASSERT_FALSE(DriverCommon::proxyZonesNameSkipped(proxies, 2, 0));
+
+    // Not to the rejected Zones
+    zones = { .reject_mask = connFilterZone1 };
+
+    ASSERT_TRUE(DriverCommon::proxyZonesNameSkipped(proxies, 1, connFilterZone1));
+    ASSERT_TRUE(DriverCommon::proxyZonesNameSkipped(proxies, 1, connFilterZone1 | zone2));
+    ASSERT_FALSE(DriverCommon::proxyZonesNameSkipped(proxies, 1, zone2));
+    ASSERT_FALSE(DriverCommon::proxyZonesNameSkipped(proxies, 1, 0));
+
+    // ... the rejected first
+    zones = { .accept_mask = connFilterZone1 | zone2, .reject_mask = zone2 };
+
+    ASSERT_FALSE(DriverCommon::proxyZonesNameSkipped(proxies, 1, connFilterZone1));
+    ASSERT_TRUE(DriverCommon::proxyZonesNameSkipped(proxies, 1, zone2));
+
+    // No proxy
+    ASSERT_FALSE(DriverCommon::proxyZonesNameSkipped(proxies, 0, connFilterZone1));
 }
