@@ -146,17 +146,25 @@ FORT_API void fort_callout_fill_meta_ip(PCFORT_CALLOUT_ARG ca, UCHAR ipIndex, ip
     }
 }
 
+FORT_API void fort_callout_ale_set_conn_proc(PFORT_CONF_META_CONN conn, UINT32 process_id)
+{
+    conn->process_id = process_id;
+
+    const UINT32 client_process_id = fort_device()->client_process_id;
+
+    conn->is_fort_service = (client_process_id != 0 && process_id == client_process_id);
+}
+
 FORT_API void fort_callout_ale_fill_meta_conn_proc(PCFORT_CALLOUT_ARG ca, PFORT_CONF_META_CONN conn)
 {
     const FWPS_INCOMING_METADATA_VALUES0 *inMetaValues = ca->inMetaValues;
 
-    conn->process_id = FWPS_IS_METADATA_FIELD_PRESENT(inMetaValues, FWPS_METADATA_FIELD_PROCESS_ID)
+    const UINT32 process_id =
+            FWPS_IS_METADATA_FIELD_PRESENT(inMetaValues, FWPS_METADATA_FIELD_PROCESS_ID)
             ? (UINT32) inMetaValues->processId
             : 0;
 
-    const UINT32 client_process_id = fort_device()->client_process_id;
-
-    conn->is_fort_service = (client_process_id != 0 && conn->process_id == client_process_id);
+    fort_callout_ale_set_conn_proc(conn, process_id);
 }
 
 #if defined(FORT_WIN7_COMPAT)

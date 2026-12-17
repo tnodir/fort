@@ -62,6 +62,12 @@ FORT_API UINT16 fort_conf_conn_proxy_relay_port(
 /* Returns TRUE, when the proxy has Zones: checked by the remote IP after its other conditions */
 FORT_API BOOL fort_conf_conn_proxy_zoned(PCFORT_CONF_CONN_FILTER filter, UCHAR proxy_id);
 
+/* Returns the App's proxy, which takes its connection by the networks; else 0: the proxies are
+ * disabled, the App has no proxy, the connection isn't redirectable or the proxy skips its LAN
+ * address. The proxy's Zones and the relay's ports aren't checked. Sets the conn's is_local_net. */
+FORT_API UCHAR fort_conf_conn_net_proxy_id(
+        PCFORT_CONF_CONN_FILTER filter, PFORT_CONF_META_CONN conn, const FORT_APP_DATA app_data);
+
 #ifdef __cplusplus
 } // extern "C"
 #endif

@@ -674,6 +674,57 @@ static void fort_callout_redir_by_conf(PCFORT_REDIRECT_ARG ra, PFORT_CONF_META_C
     fort_conf_ref_put(device_conf, conf_ref);
 }
 
+static UCHAR fort_callout_redir_proc_conf_proxy_id(
+        PFORT_CONF_META_CONN conn, PFORT_CONF_REF conf_ref, const FORT_CONF_FLAGS conf_flags)
+{
+    if (!conf_ref->conf.proxy_apps)
+        return 0;
+
+    const FORT_CONF_CONN_FILTER filter = fort_callout_ale_conn_filter(conf_ref, conf_flags);
+
+    /* The path is of the process's image name */
+    const FORT_APP_DATA app_data =
+            fort_callout_ale_conf_path_app_data(conn, /*metaPath=*/NULL, conf_ref);
+
+    return fort_conf_conn_net_proxy_id(&filter, conn, app_data);
+}
+
+FORT_API UCHAR fort_callout_redir_proc_proxy_id(PCFORT_PROC_PROXY proc_proxy)
+{
+    PFORT_DEVICE_CONF device_conf = &fort_device()->conf;
+
+    const FORT_CONF_FLAGS conf_flags = fort_device_conf_flags(device_conf);
+    if (!conf_flags.proxy_enabled)
+        return 0;
+
+    FORT_CONF_META_CONN conn = {
+        .isIPv6 = proc_proxy->isIPv6,
+        .is_loopback = proc_proxy->is_loopback,
+        .ip_proto = IpProto_TCP,
+        .remote_port = proc_proxy->remote_port,
+        .remote_ip = proc_proxy->remote_ip,
+    };
+
+    fort_callout_ale_set_conn_proc(&conn, proc_proxy->process_id);
+
+    conn.image_name = fort_pstree_get_proc_image_name(&fort_device()->ps_tree, conn.process_id);
+    if (conn.image_name == NULL)
+        return 0; /* exited or the System's */
+
+    UCHAR proxy_id = 0;
+
+    PFORT_CONF_REF conf_ref = fort_conf_ref_take(device_conf);
+    if (conf_ref != NULL) {
+        proxy_id = fort_callout_redir_proc_conf_proxy_id(&conn, conf_ref, conf_flags);
+
+        fort_conf_ref_put(device_conf, conf_ref);
+    }
+
+    fort_callout_ale_conn_free(&conn);
+
+    return proxy_id;
+}
+
 /* The relay's connection with the redirected connection's records */
 inline static void fort_callout_redir_redirected(
         PCFORT_REDIRECT_ARG ra, PCFORT_CONF_META_CONN conn, PCFORT_PROXY_REDIRECT_CONTEXT ctx)

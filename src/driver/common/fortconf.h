@@ -760,6 +760,24 @@ typedef struct fort_proc_allow
 
 typedef const FORT_PROC_ALLOW *PCFORT_PROC_ALLOW;
 
+/* The process's proxy for its TCP connection to the remote: the DNS Forwarder's query by the
+ * program's proxy */
+typedef struct fort_proc_proxy
+{
+    UCHAR isIPv6 : 1;
+    UCHAR is_loopback : 1;
+
+    UCHAR proxy_id; /* the output: 0 - direct */
+
+    UINT16 remote_port;
+
+    UINT32 process_id;
+
+    ip_addr_t remote_ip;
+} FORT_PROC_PROXY, *PFORT_PROC_PROXY;
+
+typedef const FORT_PROC_PROXY *PCFORT_PROC_PROXY;
+
 typedef struct fort_conf_zones_conn_filtered_result
 {
     UCHAR filtered : 1;

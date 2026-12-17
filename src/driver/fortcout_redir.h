@@ -106,6 +106,10 @@ FORT_API BOOL fort_redirect_endpoint_origin(PFORT_REDIRECT redirect,
 FORT_API void fort_redirect_endpoint_bind(
         PFORT_REDIRECT redirect, UINT64 endpoint_handle, PCFORT_CONF_META_CONN conn);
 
+/* The process's App's proxy, which takes its TCP connection to the remote by the networks, as the
+ * redirect finds its App: by the process's name, inherited from its parent too; 0 - direct */
+FORT_API UCHAR fort_callout_redir_proc_proxy_id(PCFORT_PROC_PROXY proc_proxy);
+
 #endif
 
 #ifdef __cplusplus

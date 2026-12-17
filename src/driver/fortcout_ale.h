@@ -14,6 +14,9 @@ extern "C" {
 
 FORT_API void fort_callout_fill_meta_ip(PCFORT_CALLOUT_ARG ca, UCHAR ipIndex, ip_addr_t *ip);
 
+/* The connection's process: the Service's one too */
+FORT_API void fort_callout_ale_set_conn_proc(PFORT_CONF_META_CONN conn, UINT32 process_id);
+
 FORT_API void fort_callout_ale_fill_meta_conn_proc(
         PCFORT_CALLOUT_ARG ca, PFORT_CONF_META_CONN conn);
 

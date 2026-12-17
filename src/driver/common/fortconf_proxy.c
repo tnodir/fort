@@ -226,3 +226,21 @@ FORT_API BOOL fort_conf_conn_proxy_zoned(PCFORT_CONF_CONN_FILTER filter, UCHAR p
     return fort_conf_proxy_id_mask(proxy_id) != 0
             && !fort_conf_rule_zones_empty(filter->conf->proxies.zones[proxy_id - 1]);
 }
+
+FORT_API UCHAR fort_conf_conn_net_proxy_id(
+        PCFORT_CONF_CONN_FILTER filter, PFORT_CONF_META_CONN conn, const FORT_APP_DATA app_data)
+{
+    if (!fort_conf_conn_proxy_redirectable(conn, filter->conf_flags))
+        return 0;
+
+    const UCHAR proxy_id = app_data.proxy_id;
+
+    const UINT32 proxies_mask = fort_conf_proxy_id_mask(proxy_id);
+    if (proxies_mask == 0)
+        return 0;
+
+    /* LAN addresses */
+    fort_conf_conn_set_local_net(filter, conn);
+
+    return fort_conf_conn_proxy_skipped_net(filter, conn, proxies_mask) ? 0 : proxy_id;
+}
