@@ -77,7 +77,7 @@ The `https://` URLs of `dns/servers` (RFC 8484; `DnsHttpsServer`, `DnsHttpsResol
 
 - The server's address is the URL's host or the host name's `ip` parameter (`https://dns.example/dns-query?ip=192.0.2.1`, as in Portmaster); a name without it is refused: the system would ask the forwarder itself.
 - The query (`application/dns-message`, id 0) is posted by `QNetworkAccessManager` to the URL by the address, with the host name as `setPeerVerifyName()`: Schannel's SNI and certificate check, while `Host`/`:authority` is the address. HTTP/2 needs ALPN (Windows 8.1+): Quad9 and Applied Privacy answer 505 to HTTP/1.1.
-- Servers are asked in order (`DnsHttpsBaseResolver`): the next on an error (network, HTTP, 4 s timeout, not a DNS response), `SERVFAIL` after the last, without the adapters' servers; a failed server goes last for 5 minutes. No redirects (their host would be resolved by the forwarder), no cookies.
+- Servers are asked in order (`DnsServersResolver`, the base of `DnsHttpsBaseResolver` and `DnsProxyResolver`): the next on an error (network, HTTP, 4 s timeout, not a DNS response), `SERVFAIL` after the last, without the adapters' servers; a failed server goes last for 5 minutes. No redirects (their host would be resolved by the forwarder), no cookies.
 - `DnsTest.httpsResolver` asks local HTTP servers (`setServers()`).
 
 ### HTTP/3
@@ -126,3 +126,14 @@ The Test button (service only) asks each server for `example.com` by `DnsServers
 - The process's proxy for the query to a server: `ConfBuffer::writeProcProxy()` → `DriverManager::readProcProxy()` → `DriverCommon::procProxyId()` (the driver's App of the process, its child ones too; `proxy.md`'s "The process's proxy"), then the proxy's Zones by the name's Hosts Zones (`DriverCommon::proxyZonesNameSkipped()`). The matcher's `setIsProxied()` takes the pid and the name.
 - The events' timestamps are of QPC (`PROCESS_TRACE_MODE_RAW_TIMESTAMP`; else of the system time), as `DnsEtwListener::currentTimeUs()`.
 - Tests: `DnsQueryProcessMatcherTest` on synthetic events. `DnsEtwListenerTest.DISABLED_queryEvents` (a lookup's events, the rounds' lags and costs) and `DISABLED_matchQueries` (lookups matched with and without `ClientPID`) need the administrator's rights; they run beside the service by their own session `FortFirewallDnsTest`.
+
+## The queries through a proxy
+
+`DnsProxyResolver` (a resolver per proxy, `setProxy()`; not used by `DnsManager` yet) sends the queries to the plain `dns/servers` (an address with an optional port, `parseServers()`; without them it doesn't open: the adapters' DNS servers aren't asked through a proxy) by TCP through the proxy's tunnel (`ProxyTunnel`, `proxy.md`: SOCKS5 or HTTP `CONNECT` to the server's address and port); no SOCKS5 `UDP ASSOCIATE`.
+
+- A connection per server (`DnsProxyConn`), reused: its queries pipelined by their own ids, the responses in any order (RFC 7766); closed after 10 s idle. A reused connection closed with queries pending (the server's idle timeout) resends them by a new one; a new connection's closing is the server's failure.
+- The servers in turn, as DoH's (`DnsServersResolver`: 4 s per server, a failed one asked last for 5 minutes). The target's failure (the proxy's reply, the timeout awaiting the SOCKS5 `CONNECT`'s reply, the open tunnel's error, the answer's timeout, which closes the connection with its other queries) asks the next server; the proxy's failure (not connected, the greeting or authentication, the handshake's timeout, no addresses) asks no other server. With none left the answer is `REFUSED` (`failedRcode()`; the Dnscache doesn't cache it, the client gets 11001 at once), not `SERVFAIL`; the upstream's own `SERVFAIL`/`NXDOMAIN` passes as is.
+- The proxy's addresses are `ProxyServer::addresses` (resolved by `ProxyManager`; none: `REFUSED` "No proxy addresses", as the relay's). `setProxy()` with another server (type, host, port, credentials) closes the connections, resending their queries by the new one.
+- The tunnels are the Service's own connections (no redirect records): their traffic isn't the Program's, their errors aren't in the Proxies window's per-proxy state.
+- A loop (a local proxy to the listener's address): `isOwnQuery()` by a connection's pending id and question.
+- Tests: `DnsProxyResolverTest` with `FakeProxy` (`ProxyTest/fakeproxy.cpp`, linked by `DnsTest` too) answering the queries in the tunnel.
