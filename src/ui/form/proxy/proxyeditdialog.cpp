@@ -56,6 +56,7 @@ void ProxyEditDialog::initialize(const Proxy &proxy)
     m_editUserName->setText(m_proxy.userName);
     m_editPassword->setText(m_proxy.password);
     m_cbProxyLocals->setChecked(m_proxy.proxyLocals);
+    m_cbFilterLocalhost->setChecked(m_proxy.filterLocalhost);
     m_btZones->setMask(m_proxy.zones.accept_mask);
     m_btZones->setUncheckedMask(m_proxy.zones.reject_mask);
     m_cbProxyUdp->setChecked(m_proxy.proxyUdp);
@@ -96,6 +97,12 @@ void ProxyEditDialog::retranslateUi()
 
     m_cbProxyLocals->setText(tr("Proxy local addresses"));
     m_cbProxyLocals->setToolTip(tr("Proxy the connections to the LAN addresses too"));
+
+    m_cbFilterLocalhost->setText(tr("Filter Localhost"));
+    m_cbFilterLocalhost->setToolTip(
+            tr("Filter the Programs' connections to the Localhost by their rules,\n"
+               "as the \"Filter Local Addresses\" option does.\n\n"
+               "A Program connecting to itself needs a rule allowing the Localhost."));
 
     m_btZones->retranslateUi();
     m_btZones->menuButton()->setToolTip(
@@ -265,12 +272,16 @@ QLayout *ProxyEditDialog::setupOptionsLayout()
     m_cbProxyLocals = new QCheckBox();
     m_cbProxyLocals->setObjectName("cbProxyLocals");
 
+    // Filter Localhost
+    m_cbFilterLocalhost = new QCheckBox();
+    m_cbFilterLocalhost->setObjectName("cbFilterLocalhost");
+
     // Zones
     m_btZones = new ZonesSelector();
     m_btZones->setObjectName("btZones");
     m_btZones->setIsTristate(true);
 
-    return ControlUtil::createHLayoutByWidgets({ m_cbProxyUdp, m_cbProxyLocals,
+    return ControlUtil::createHLayoutByWidgets({ m_cbProxyUdp, m_cbProxyLocals, m_cbFilterLocalhost,
             ControlUtil::createVSeparator(), m_btZones, /*stretch*/ nullptr });
 }
 
@@ -421,6 +432,7 @@ void ProxyEditDialog::fillProxy(Proxy &proxy) const
     proxy.userName = m_editUserName->text();
     proxy.password = m_editPassword->text();
     proxy.proxyLocals = m_cbProxyLocals->isChecked();
+    proxy.filterLocalhost = m_cbFilterLocalhost->isChecked();
     proxy.zones.accept_mask = m_btZones->mask();
     proxy.zones.reject_mask = m_btZones->uncheckedMask();
     proxy.proxyUdp = m_cbProxyUdp->isChecked();

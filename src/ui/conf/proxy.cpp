@@ -6,8 +6,8 @@
 
 bool Proxy::isOptionsEqual(const Proxy &o) const
 {
-    return proxyLocals == o.proxyLocals && proxyUdp == o.proxyUdp && isServerEqual(o)
-            && isZonesEqual(o) && notes == o.notes;
+    return proxyLocals == o.proxyLocals && filterLocalhost == o.filterLocalhost
+            && proxyUdp == o.proxyUdp && isServerEqual(o) && isZonesEqual(o) && notes == o.notes;
 }
 
 bool Proxy::isServerEqual(const Proxy &o) const

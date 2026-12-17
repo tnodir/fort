@@ -43,6 +43,7 @@ private:
 
 public:
     bool proxyLocals : 1 = false; // proxy the local addresses too
+    bool filterLocalhost : 1 = false; // filter the Programs' outbound Localhost by their rules
     bool proxyUdp : 1 = true; // proxy UDP too (SOCKS5 only)
 
     ProxyType type = ProxyTypeSocks5;

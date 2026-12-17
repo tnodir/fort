@@ -85,6 +85,7 @@ private:
     QLabel *m_labelPassword = nullptr;
     QLineEdit *m_editPassword = nullptr;
     QCheckBox *m_cbProxyLocals = nullptr;
+    QCheckBox *m_cbFilterLocalhost = nullptr;
     ZonesSelector *m_btZones = nullptr;
     QCheckBox *m_cbProxyUdp = nullptr;
     QPushButton *m_btCheck = nullptr;

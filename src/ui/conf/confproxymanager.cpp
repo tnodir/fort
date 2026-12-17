@@ -20,6 +20,7 @@ namespace {
     "    t.proxy_id,"                                                                              \
     "    t.proxy_type,"                                                                            \
     "    t.proxy_locals,"                                                                          \
+    "    t.filter_localhost,"                                                                      \
     "    t.proxy_udp,"                                                                             \
     "    t.accept_zones,"                                                                          \
     "    t.reject_zones,"                                                                          \
@@ -38,15 +39,16 @@ const char *const sqlSelectProxyById = "SELECT" SELECT_PROXY_FIELDS "  FROM prox
                                        "  WHERE t.proxy_id = ?1;";
 
 const char *const sqlInsertProxy =
-        "INSERT INTO proxy(proxy_id, proxy_type, proxy_locals, proxy_udp, accept_zones,"
-        "    reject_zones, name, notes, host, port, user_name, password, mod_time)"
-        "  VALUES(?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13);";
+        "INSERT INTO proxy(proxy_id, proxy_type, proxy_locals, filter_localhost, proxy_udp,"
+        "    accept_zones, reject_zones, name, notes, host, port, user_name, password, mod_time)"
+        "  VALUES(?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14);";
 
 const char *const sqlUpdateProxy = "UPDATE proxy"
-                                   "  SET proxy_type = ?2, proxy_locals = ?3, proxy_udp = ?4,"
-                                   "    accept_zones = ?5, reject_zones = ?6,"
-                                   "    name = ?7, notes = ?8, host = ?9, port = ?10,"
-                                   "    user_name = ?11, password = ?12, mod_time = ?13"
+                                   "  SET proxy_type = ?2, proxy_locals = ?3,"
+                                   "    filter_localhost = ?4, proxy_udp = ?5,"
+                                   "    accept_zones = ?6, reject_zones = ?7,"
+                                   "    name = ?8, notes = ?9, host = ?10, port = ?11,"
+                                   "    user_name = ?12, password = ?13, mod_time = ?14"
                                    "  WHERE proxy_id = ?1;";
 
 const char *const sqlSelectProxyNameById = "SELECT name FROM proxy WHERE proxy_id = ?1;";
@@ -56,7 +58,8 @@ const char *const sqlSelectProxyPasswordById = "SELECT password FROM proxy WHERE
 const char *const sqlSelectProxyIds = "SELECT proxy_id FROM proxy"
                                       "  WHERE proxy_id <= ?1 ORDER BY proxy_id;";
 
-const char *const sqlSelectProxyMasks = "SELECT proxy_id, proxy_type, proxy_locals, proxy_udp,"
+const char *const sqlSelectProxyMasks = "SELECT proxy_id, proxy_type, proxy_locals,"
+                                        "    filter_localhost, proxy_udp,"
                                         "    accept_zones, reject_zones"
                                         "  FROM proxy;";
 
@@ -75,20 +78,27 @@ void addProxyMasks(FORT_CONF_PROXIES &masks, const SqliteStmt &stmt, int proxyId
         masks.locals_mask |= idBit;
     }
 
+    if (stmt.columnBool(3)) {
+        masks.loopback_mask |= idBit;
+    }
+
     // Of the SOCKS5 Proxies only
-    if (stmt.columnBool(3) && ProxyType(stmt.columnInt(1)) == ProxyTypeSocks5) {
+    if (stmt.columnBool(4) && ProxyType(stmt.columnInt(1)) == ProxyTypeSocks5) {
         masks.udp_mask |= idBit;
     }
 
     FORT_CONF_RULE_ZONES &zones = masks.zones[proxyId - 1];
-    zones.accept_mask = stmt.columnUInt(4);
-    zones.reject_mask = stmt.columnUInt(5);
+    zones.accept_mask = stmt.columnUInt(5);
+    zones.reject_mask = stmt.columnUInt(6);
 }
 
 bool isProxyMasksEqual(const FORT_CONF_PROXIES &a, const FORT_CONF_PROXIES &b)
 {
-    // Of the values without padding
-    return memcmp(&a, &b, sizeof(FORT_CONF_PROXIES)) == 0;
+    // Of the values without the tail padding
+    constexpr size_t valuesSize =
+            offsetof(FORT_CONF_PROXIES, zones) + sizeof(FORT_CONF_PROXIES::zones);
+
+    return memcmp(&a, &b, valuesSize) == 0;
 }
 
 }
@@ -215,7 +225,7 @@ bool ConfProxyManager::walkProxies(const std::function<walkProxiesCallback> &fun
     while (stmt.step() == SqliteStmt::StepRow) {
         Proxy proxy;
         fillProxy(proxy, stmt);
-        proxy.password = stmt.columnText(12);
+        proxy.password = stmt.columnText(13);
 
         if (!func(proxy))
             return false;
@@ -294,6 +304,7 @@ bool ConfProxyManager::saveProxy(Proxy &proxy, bool isNew)
             proxy.proxyId,
             proxy.type,
             bool(proxy.proxyLocals),
+            bool(proxy.filterLocalhost),
             bool(proxy.proxyUdp),
             proxy.zones.accept_mask,
             proxy.zones.reject_mask,
@@ -334,13 +345,14 @@ void ConfProxyManager::fillProxy(Proxy &proxy, const SqliteStmt &stmt)
     proxy.proxyId = stmt.columnInt(0);
     proxy.type = ProxyType(stmt.columnInt(1));
     proxy.proxyLocals = stmt.columnBool(2);
-    proxy.proxyUdp = stmt.columnBool(3);
-    proxy.zones.accept_mask = stmt.columnUInt(4);
-    proxy.zones.reject_mask = stmt.columnUInt(5);
-    proxy.name = stmt.columnText(6);
-    proxy.notes = stmt.columnText(7);
-    proxy.host = stmt.columnText(8);
-    proxy.port = stmt.columnUInt(9);
-    proxy.userName = stmt.columnText(10);
-    proxy.modTime = stmt.columnDateTime(11);
+    proxy.filterLocalhost = stmt.columnBool(3);
+    proxy.proxyUdp = stmt.columnBool(4);
+    proxy.zones.accept_mask = stmt.columnUInt(5);
+    proxy.zones.reject_mask = stmt.columnUInt(6);
+    proxy.name = stmt.columnText(7);
+    proxy.notes = stmt.columnText(8);
+    proxy.host = stmt.columnText(9);
+    proxy.port = stmt.columnUInt(10);
+    proxy.userName = stmt.columnText(11);
+    proxy.modTime = stmt.columnDateTime(12);
 }
