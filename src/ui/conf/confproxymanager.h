@@ -47,6 +47,9 @@ public:
     // The driver's masks and Zones of the Proxies, without the relay's ports
     const FORT_CONF_PROXIES &proxyMasks();
 
+    // The Proxies taking the Programs' DNS queries: not in the driver's conf
+    quint32 proxyDnsMask();
+
     // From a SELECT's first columns: the Proxy's fields but the password
     static void fillProxy(Proxy &proxy, const SqliteStmt &stmt);
 
@@ -63,7 +66,8 @@ protected:
     void resetProxyMasks() { m_proxyMasksValid = false; }
 
 private:
-    FORT_CONF_PROXIES loadProxyMasks() const;
+    void checkProxyMasksLoaded();
+    void loadProxyMasks();
 
     void setupProxyNamesCache();
 
@@ -73,6 +77,8 @@ private:
 
 private:
     bool m_proxyMasksValid = false;
+
+    quint32 m_proxyDnsMask = 0;
 
     FORT_CONF_PROXIES m_proxyMasks = {};
 

@@ -89,6 +89,7 @@ private:
     QCheckBox *m_cbFilterLocalhost = nullptr;
     ZonesSelector *m_btZones = nullptr;
     QCheckBox *m_cbProxyUdp = nullptr;
+    QCheckBox *m_cbProxyDns = nullptr;
     QPushButton *m_btCheck = nullptr;
     QLabel *m_labelCheck = nullptr;
     QPushButton *m_btOk = nullptr;

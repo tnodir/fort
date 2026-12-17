@@ -55,6 +55,7 @@ public:
     bool proxyLocals : 1 = false; // proxy the local addresses too
     bool filterLocalhost : 1 = false; // filter the Programs' outbound Localhost by their rules
     bool proxyUdp : 1 = true; // proxy UDP too (SOCKS5 only)
+    bool proxyDns : 1 = false; // send the Programs' DNS queries through the proxy
 
     ProxyType type = ProxyTypeSocks5;
 

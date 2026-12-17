@@ -60,6 +60,7 @@ void ProxyEditDialog::initialize(const Proxy &proxy)
     m_btZones->setMask(m_proxy.zones.accept_mask);
     m_btZones->setUncheckedMask(m_proxy.zones.reject_mask);
     m_cbProxyUdp->setChecked(m_proxy.proxyUdp);
+    m_cbProxyDns->setChecked(m_proxy.proxyDns);
 
     m_proxyCheck->stop();
     setCheckText({});
@@ -113,6 +114,11 @@ void ProxyEditDialog::retranslateUi()
     m_cbProxyUdp->setToolTip(
             tr("Proxy the UDP connections too (SOCKS5 only), else they're blocked.\n"
                "QUIC (UDP port 443) isn't proxied: it's blocked, the browsers fall back to TCP"));
+
+    m_cbProxyDns->setText(tr("Proxy DNS"));
+    m_cbProxyDns->setToolTip(tr("Send the Programs' DNS queries through the proxy (by TCP)\n"
+                                "to the DNS Forwarder's upstream DNS servers.\n\n"
+                                "Needs the DNS Forwarder with its upstream DNS servers."));
 
     m_btCheck->setText(tr("Check"));
 
@@ -268,6 +274,10 @@ QLayout *ProxyEditDialog::setupOptionsLayout()
     connect(m_comboType, &QComboBox::currentIndexChanged, this,
             &ProxyEditDialog::updateProxyUdpEnabled);
 
+    // Proxy DNS
+    m_cbProxyDns = new QCheckBox();
+    m_cbProxyDns->setObjectName("cbProxyDns");
+
     // Proxy Local Addresses
     m_cbProxyLocals = new QCheckBox();
     m_cbProxyLocals->setObjectName("cbProxyLocals");
@@ -281,8 +291,8 @@ QLayout *ProxyEditDialog::setupOptionsLayout()
     m_btZones->setObjectName("btZones");
     m_btZones->setIsTristate(true);
 
-    return ControlUtil::createHLayoutByWidgets({ m_cbProxyUdp, m_cbProxyLocals, m_cbFilterLocalhost,
-            ControlUtil::createVSeparator(), m_btZones, /*stretch*/ nullptr });
+    return ControlUtil::createHLayoutByWidgets({ m_cbProxyUdp, m_cbProxyDns, m_cbProxyLocals,
+            m_cbFilterLocalhost, ControlUtil::createVSeparator(), m_btZones, /*stretch*/ nullptr });
 }
 
 QLayout *ProxyEditDialog::setupButtons()
@@ -445,4 +455,5 @@ void ProxyEditDialog::fillProxy(Proxy &proxy) const
     proxy.zones.accept_mask = m_btZones->mask();
     proxy.zones.reject_mask = m_btZones->uncheckedMask();
     proxy.proxyUdp = m_cbProxyUdp->isChecked();
+    proxy.proxyDns = m_cbProxyDns->isChecked();
 }
