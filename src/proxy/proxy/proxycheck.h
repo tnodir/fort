@@ -1,14 +1,10 @@
 #ifndef PROXYCHECK_H
 #define PROXYCHECK_H
 
-#include <QElapsedTimer>
 #include <QObject>
-#include <QTcpSocket>
 #include <QTimer>
 
-#include <memory>
-
-#include "proxyhandshake.h"
+#include "proxytunnel.h"
 
 // Checks the proxy by connections of its own: the CONNECT to example.com:443 through it, then the
 // SOCKS5 proxy's UDP association when checking UDP
@@ -19,7 +15,7 @@ class ProxyCheck : public QObject
 public:
     explicit ProxyCheck(QObject *parent = nullptr);
 
-    bool isChecking() const { return m_handshake != nullptr; }
+    bool isChecking() const { return m_tunnel.isStarted(); }
 
     // The CONNECT to the target was done: its latency is measured, a failure was of the UDP
     // association
@@ -45,16 +41,10 @@ signals:
     void finished(bool ok);
 
 private:
-    void startHandshake(std::unique_ptr<ProxyHandshake> handshake);
+    void startTunnel(std::unique_ptr<ProxyHandshake> handshake);
 
-    void onReadyRead();
-    void onSocketError(QAbstractSocket::SocketError socketError);
-
-    void sendOutput();
-
-    void handshakeDone();
-    void handshakeFailed();
-    void timedOut();
+    void tunnelOpened();
+    void tunnelFailed();
 
     void fail(const QString &errorMessage);
     void finish(bool ok);
@@ -69,14 +59,11 @@ private:
 
     qint64 m_latencyMsec = 0;
 
-    std::unique_ptr<ProxyHandshake> m_handshake; // while checking
-
     QString m_errorMessage;
 
     ProxyServer m_proxy;
 
-    QElapsedTimer m_connectTimer;
-    QTcpSocket m_socket;
+    ProxyTunnel m_tunnel; // started while checking
     QTimer m_timer;
 };
 

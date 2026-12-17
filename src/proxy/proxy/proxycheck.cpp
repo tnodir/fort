@@ -19,13 +19,10 @@ ProxyCheck::ProxyCheck(QObject *parent) : QObject(parent), m_timeoutMsec(default
 {
     m_timer.setSingleShot(true);
 
-    connect(&m_timer, &QTimer::timeout, this, &ProxyCheck::timedOut);
+    connect(&m_timer, &QTimer::timeout, &m_tunnel, &ProxyTunnel::timeout);
 
-    // Without the host's lookup
-    connect(&m_socket, &QTcpSocket::hostFound, this, [&] { m_connectTimer.start(); });
-    connect(&m_socket, &QTcpSocket::connected, this, &ProxyCheck::sendOutput);
-    connect(&m_socket, &QTcpSocket::readyRead, this, &ProxyCheck::onReadyRead);
-    connect(&m_socket, &QTcpSocket::errorOccurred, this, &ProxyCheck::onSocketError);
+    connect(&m_tunnel, &ProxyTunnel::opened, this, &ProxyCheck::tunnelOpened);
+    connect(&m_tunnel, &ProxyTunnel::failed, this, &ProxyCheck::tunnelFailed);
 }
 
 void ProxyCheck::start(const ProxyServer &proxy, bool checkUdp)
@@ -39,78 +36,27 @@ void ProxyCheck::start(const ProxyServer &proxy, bool checkUdp)
 
     m_proxy = proxy;
 
-    startHandshake(ProxyHandshake::create(proxy, checkTarget()));
+    startTunnel(ProxyHandshake::create(proxy, checkTarget()));
 }
 
 void ProxyCheck::stop()
 {
     m_timer.stop();
-    m_socket.abort();
-    m_handshake.reset();
+    m_tunnel.stop();
 }
 
-void ProxyCheck::startHandshake(std::unique_ptr<ProxyHandshake> handshake)
+void ProxyCheck::startTunnel(std::unique_ptr<ProxyHandshake> handshake)
 {
-    m_socket.abort();
-
-    m_handshake = std::move(handshake);
-    m_handshake->start();
-
     // Of the fields
-    if (m_handshake->isFailed()) {
-        fail(m_handshake->errorString());
+    if (!m_tunnel.start(m_proxy, std::move(handshake))) {
+        fail(m_tunnel.errorMessage());
         return;
     }
 
     m_timer.start(m_timeoutMsec);
-
-    m_socket.connectToHost(m_proxy.host, m_proxy.port);
 }
 
-void ProxyCheck::onReadyRead()
-{
-    if (!isChecking())
-        return;
-
-    const QByteArray data = m_socket.readAll();
-    m_handshake->processInput(data.constData(), int(data.size()));
-
-    if (m_handshake->isFailed()) {
-        handshakeFailed();
-        return;
-    }
-
-    if (m_handshake->isDone()) {
-        handshakeDone();
-        return;
-    }
-
-    sendOutput();
-}
-
-void ProxyCheck::onSocketError(QAbstractSocket::SocketError socketError)
-{
-    if (!isChecking())
-        return;
-
-    if (socketError == QAbstractSocket::RemoteHostClosedError) {
-        fail("Proxy closed the connection");
-        return;
-    }
-
-    fail("Proxy connection error: " + m_socket.errorString());
-}
-
-void ProxyCheck::sendOutput()
-{
-    const QByteArray output = m_handshake->takeOutput();
-    if (output.isEmpty())
-        return;
-
-    m_socket.write(output);
-}
-
-void ProxyCheck::handshakeDone()
+void ProxyCheck::tunnelOpened()
 {
     if (m_udpAssociating) {
         finish(/*ok=*/true);
@@ -118,7 +64,7 @@ void ProxyCheck::handshakeDone()
     }
 
     m_targetConnected = true;
-    m_latencyMsec = m_connectTimer.elapsed();
+    m_latencyMsec = m_tunnel.latencyMsec();
 
     if (!m_checkUdp) {
         finish(/*ok=*/true);
@@ -127,28 +73,14 @@ void ProxyCheck::handshakeDone()
 
     m_udpAssociating = true;
 
-    startHandshake(Socks5Handshake::createUdpAssociate(m_proxy));
+    startTunnel(Socks5Handshake::createUdpAssociate(m_proxy));
 }
 
-void ProxyCheck::handshakeFailed()
+void ProxyCheck::tunnelFailed()
 {
-    m_udpRefused = m_handshake->isUdpRefused();
+    m_udpRefused = m_tunnel.handshake()->isUdpRefused();
 
-    const QString &errorString = m_handshake->errorString();
-
-    fail(m_handshake->isTargetFailed() ? ProxyHandshake::targetErrorString(errorString)
-                                       : errorString);
-}
-
-void ProxyCheck::timedOut()
-{
-    if (m_handshake->isTargetAwaited()) {
-        fail(ProxyHandshake::targetErrorString(ProxyHandshake::targetTimeoutString()));
-        return;
-    }
-
-    fail(ProxyHandshake::proxyTimeoutString(
-            /*connected=*/m_socket.state() == QAbstractSocket::ConnectedState));
+    fail(m_tunnel.errorMessage());
 }
 
 void ProxyCheck::fail(const QString &errorMessage)
