@@ -691,6 +691,21 @@ bool confConnRedirected(
             && fort_conf_conn_proxy_relay_port(&filter, conn, appData.proxy_id) != 0;
 }
 
+bool proxyZonesNameSkipped(const FORT_CONF_PROXIES &proxies, quint8 proxyId, quint32 nameZonesMask)
+{
+    if (fort_conf_proxy_id_mask(proxyId) == 0)
+        return false;
+
+    const FORT_CONF_RULE_ZONES zones = proxies.zones[proxyId - 1];
+
+    FORT_CONF_ZONES_CONN_FILTERED_OPT opt = { .rule_zones = zones };
+    opt.accept.filtered = (zones.accept_mask != 0);
+    opt.accept.included = (zones.accept_mask & nameZonesMask) != 0;
+    opt.reject.included = (zones.reject_mask & nameZonesMask) != 0;
+
+    return fort_conf_zones_conn_rejected(&opt);
+}
+
 ConnFilterResult confConnFilter(
         const ConnFilterConf &cf, PFORT_CONF_META_CONN conn, const FORT_CONF_APP_FIND_RESULT &app)
 {
