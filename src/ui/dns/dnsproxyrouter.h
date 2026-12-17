@@ -1,6 +1,7 @@
 #ifndef DNSPROXYROUTER_H
 #define DNSPROXYROUTER_H
 
+#include <QHash>
 #include <QMap>
 #include <QObject>
 
@@ -79,6 +80,12 @@ public:
     // Of the Proxies' options: the pending queries go directly when the routing stops
     void update();
 
+    // Of the driver's conf: the Programs, their Proxies
+    void clearProcProxyIds();
+
+    // The process exited: its id may be reused
+    void removeProcProxyId(quint32 pid);
+
     // The Proxy's server is removed, changed or its addresses refreshed
     void updateProxyResolvers();
 
@@ -150,6 +157,9 @@ private:
     QList<ProxyTarget> m_servers; // the plain ones; the first one's address for the networks
 
     QMap<quint64, DnsRequest> m_requests; // waiting for their processes, by the queries' ids
+
+    // By the processes' ids, till their exit: a process's proxy may change with its new conf only
+    QHash<quint32, quint8> m_procProxyIds;
 
     Funcs m_funcs;
 

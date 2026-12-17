@@ -19,6 +19,7 @@
 #include <driver/drivermanager.h>
 #include <fortglobal.h>
 #include <fortsettings.h>
+#include <log/logmanager.h>
 #include <proxy/proxymanager.h>
 #include <task/taskinfozonedownloader.h>
 #include <task/taskmanager.h>
@@ -218,6 +219,10 @@ void DnsManager::setupProxyRouter()
 
     connect(confProxyManager(), &ConfProxyManager::proxyDnsMaskChanged, &m_proxyRouter,
             &DnsProxyRouter::update);
+    connect(driverManager(), &DriverManager::confWritten, &m_proxyRouter,
+            &DnsProxyRouter::clearProcProxyIds);
+    connect(logManager(), &LogManager::processExited, &m_proxyRouter,
+            &DnsProxyRouter::removeProcProxyId);
 
     auto proxyManager = Fort::proxyManager(); // none on Windows 7
     if (proxyManager) {
