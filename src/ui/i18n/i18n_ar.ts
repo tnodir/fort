@@ -3940,6 +3940,20 @@ Please check other program with the same path.</source>
         <translation>تمرير الاتصالات بعناوين LAN عبر الوكيل أيضًا</translation>
     </message>
     <message>
+        <source>Filter Localhost</source>
+        <translation>تفعيل المرشّح للمضيف المحلي</translation>
+    </message>
+    <message>
+        <source>Filter the Programs&apos; connections to the Localhost by their rules,
+as the &quot;Filter Local Addresses&quot; option does.
+
+A Program connecting to itself needs a rule allowing the Localhost.</source>
+        <translation>ترشيح اتصالات البرامج بالمضيف المحلي وفق قواعدها،
+كما يفعل خيار &quot;تفعيل المرشّح للعناوين المحلية&quot;.
+
+يحتاج البرنامج الذي يتصل بنفسه إلى قاعدة تسمح بالمضيف المحلي.</translation>
+    </message>
+    <message>
         <source>Proxy only to the checked Zones, not to the unchecked ones.
 The addresses of the Hosts Zones are known by the DNS Forwarder only.</source>
         <translation>تمرير الاتصالات عبر الوكيل إلى المناطق المحددة فقط، لا إلى غير المحددة.
@@ -3976,8 +3990,8 @@ QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall bac
         <translation>جارٍ الفحص...</translation>
     </message>
     <message>
-        <source>Proxy is working</source>
-        <translation>الوكيل يعمل</translation>
+        <source>Proxy is working, latency: %1 ms</source>
+        <translation>الوكيل يعمل، التأخير: %1 مللي ثانية</translation>
     </message>
 </context>
 <context>

@@ -3939,6 +3939,20 @@ Lütfen aynı yolu kullanan başka bir programı dene.</translation>
         <translation>LAN adreslerine olan bağlantıları da proxy üzerinden geçir</translation>
     </message>
     <message>
+        <source>Filter Localhost</source>
+        <translation>Localhost&apos;u Filtrele</translation>
+    </message>
+    <message>
+        <source>Filter the Programs&apos; connections to the Localhost by their rules,
+as the &quot;Filter Local Addresses&quot; option does.
+
+A Program connecting to itself needs a rule allowing the Localhost.</source>
+        <translation>Programların Localhost&apos;a bağlantılarını kurallarına göre filtrele,
+&quot;Yerel Ağları Filtrele&quot; seçeneğinin yaptığı gibi.
+
+Kendisine bağlanan bir programın Localhost&apos;a izin veren bir kurala ihtiyacı vardır.</translation>
+    </message>
+    <message>
         <source>Proxy only to the checked Zones, not to the unchecked ones.
 The addresses of the Hosts Zones are known by the DNS Forwarder only.</source>
         <translation>Yalnızca işaretli Bölgelere olan bağlantıları proxy üzerinden geçir, işaretsiz olanlara değil.
@@ -3975,8 +3989,8 @@ QUIC (UDP bağlantı noktası 443) proxy üzerinden geçmez: engellenir, tarayı
         <translation>Kontrol Ediliyor...</translation>
     </message>
     <message>
-        <source>Proxy is working</source>
-        <translation>Proxy çalışıyor</translation>
+        <source>Proxy is working, latency: %1 ms</source>
+        <translation>Proxy çalışıyor, gecikme: %1 ms</translation>
     </message>
 </context>
 <context>

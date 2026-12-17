@@ -3940,6 +3940,20 @@ Sprawdź inny program o tej samej ścieżce.</translation>
         <translation>Przepuszczaj przez proxy także połączenia z adresami LAN</translation>
     </message>
     <message>
+        <source>Filter Localhost</source>
+        <translation>Filtrowanie Localhost</translation>
+    </message>
+    <message>
+        <source>Filter the Programs&apos; connections to the Localhost by their rules,
+as the &quot;Filter Local Addresses&quot; option does.
+
+A Program connecting to itself needs a rule allowing the Localhost.</source>
+        <translation>Filtruj połączenia programów z Localhost według ich reguł,
+jak robi to opcja &quot;Filtrowanie adresów lokalnych&quot;.
+
+Program łączący się sam ze sobą potrzebuje reguły zezwalającej na Localhost.</translation>
+    </message>
+    <message>
         <source>Proxy only to the checked Zones, not to the unchecked ones.
 The addresses of the Hosts Zones are known by the DNS Forwarder only.</source>
         <translation>Przepuszczaj przez proxy tylko połączenia do zaznaczonych Stref, nie do odznaczonych.
@@ -3976,8 +3990,8 @@ QUIC (port UDP 443) nie przechodzi przez proxy: jest blokowany, przeglądarki pr
         <translation>Sprawdzanie...</translation>
     </message>
     <message>
-        <source>Proxy is working</source>
-        <translation>Proxy działa</translation>
+        <source>Proxy is working, latency: %1 ms</source>
+        <translation>Proxy działa, opóźnienie: %1 ms</translation>
     </message>
 </context>
 <context>

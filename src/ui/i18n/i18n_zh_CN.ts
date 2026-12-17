@@ -3940,6 +3940,20 @@ Please check other program with the same path.</source>
         <translation>也代理到局域网地址的连接</translation>
     </message>
     <message>
+        <source>Filter Localhost</source>
+        <translation>过滤本地主机</translation>
+    </message>
+    <message>
+        <source>Filter the Programs&apos; connections to the Localhost by their rules,
+as the &quot;Filter Local Addresses&quot; option does.
+
+A Program connecting to itself needs a rule allowing the Localhost.</source>
+        <translation>按应用程序的规则过滤其到本地主机的连接，
+与“过滤本地地址”选项相同。
+
+连接到自身的应用程序需要一条允许本地主机的规则。</translation>
+    </message>
+    <message>
         <source>Proxy only to the checked Zones, not to the unchecked ones.
 The addresses of the Hosts Zones are known by the DNS Forwarder only.</source>
         <translation>仅代理到已勾选区域的连接，不代理到未勾选区域的连接。
@@ -3976,8 +3990,8 @@ QUIC（UDP 端口 443）不经过代理：它会被阻止，浏览器会回退�
         <translation>正在检查...</translation>
     </message>
     <message>
-        <source>Proxy is working</source>
-        <translation>代理正常工作</translation>
+        <source>Proxy is working, latency: %1 ms</source>
+        <translation>代理正常工作，延迟：%1 ms</translation>
     </message>
 </context>
 <context>

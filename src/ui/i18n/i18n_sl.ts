@@ -3940,6 +3940,20 @@ Preverite drug program z isto potjo.</translation>
         <translation>Prek proxyja usmeri tudi povezave na naslove LAN</translation>
     </message>
     <message>
+        <source>Filter Localhost</source>
+        <translation>Filtriraj Localhost</translation>
+    </message>
+    <message>
+        <source>Filter the Programs&apos; connections to the Localhost by their rules,
+as the &quot;Filter Local Addresses&quot; option does.
+
+A Program connecting to itself needs a rule allowing the Localhost.</source>
+        <translation>Filtriraj povezave programov z Localhost po njihovih pravilih,
+kot to počne možnost &quot;Filtriraj lokalne naslove&quot;.
+
+Program, ki se povezuje sam s seboj, potrebuje pravilo, ki dovoli Localhost.</translation>
+    </message>
+    <message>
         <source>Proxy only to the checked Zones, not to the unchecked ones.
 The addresses of the Hosts Zones are known by the DNS Forwarder only.</source>
         <translation>Prek proxyja usmeri samo povezave na označena Področja, ne na neoznačena.
@@ -3976,8 +3990,8 @@ QUIC (vrata UDP 443) ne gre prek proxyja: je blokiran, brskalniki preklopijo na 
         <translation>Preverjanje...</translation>
     </message>
     <message>
-        <source>Proxy is working</source>
-        <translation>Proxy deluje</translation>
+        <source>Proxy is working, latency: %1 ms</source>
+        <translation>Proxy deluje, zakasnitev: %1 ms</translation>
     </message>
 </context>
 <context>

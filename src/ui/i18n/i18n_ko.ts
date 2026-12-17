@@ -3940,6 +3940,20 @@ Please check other program with the same path.</source>
         <translation>LAN 주소로의 연결도 프록시를 거치게 합니다</translation>
     </message>
     <message>
+        <source>Filter Localhost</source>
+        <translation>로컬 호스트 필터링</translation>
+    </message>
+    <message>
+        <source>Filter the Programs&apos; connections to the Localhost by their rules,
+as the &quot;Filter Local Addresses&quot; option does.
+
+A Program connecting to itself needs a rule allowing the Localhost.</source>
+        <translation>프로그램의 로컬 호스트 연결을 해당 규칙에 따라 필터링합니다.
+&quot;로컬 주소 필터링&quot; 옵션과 같습니다.
+
+자기 자신에 연결하는 프로그램에는 로컬 호스트를 허용하는 규칙이 필요합니다.</translation>
+    </message>
+    <message>
         <source>Proxy only to the checked Zones, not to the unchecked ones.
 The addresses of the Hosts Zones are known by the DNS Forwarder only.</source>
         <translation>선택한 영역으로의 연결만 프록시를 거치게 하고, 선택 해제한 영역으로의 연결은 거치지 않게 합니다.
@@ -3976,8 +3990,8 @@ QUIC(UDP 포트 443)은 프록시를 거치지 않습니다: 차단되며, 브�
         <translation>검사 중...</translation>
     </message>
     <message>
-        <source>Proxy is working</source>
-        <translation>프록시가 작동 중입니다</translation>
+        <source>Proxy is working, latency: %1 ms</source>
+        <translation>프록시가 작동 중입니다 (지연: %1ms)</translation>
     </message>
 </context>
 <context>

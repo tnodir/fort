@@ -3940,6 +3940,20 @@ Verificați dacă există alt program cu aceeași cale.</translation>
         <translation>Trece prin proxy și conexiunile către adresele LAN</translation>
     </message>
     <message>
+        <source>Filter Localhost</source>
+        <translation>Filtrează Localhost</translation>
+    </message>
+    <message>
+        <source>Filter the Programs&apos; connections to the Localhost by their rules,
+as the &quot;Filter Local Addresses&quot; option does.
+
+A Program connecting to itself needs a rule allowing the Localhost.</source>
+        <translation>Filtrează conexiunile programelor către Localhost după regulile lor,
+cum face opțiunea „Filtrează adresele locale”.
+
+Un program care se conectează la el însuși are nevoie de o regulă care permite Localhost.</translation>
+    </message>
+    <message>
         <source>Proxy only to the checked Zones, not to the unchecked ones.
 The addresses of the Hosts Zones are known by the DNS Forwarder only.</source>
         <translation>Trece prin proxy doar conexiunile către Zonele bifate, nu și către cele debifate.
@@ -3976,8 +3990,8 @@ QUIC (portul UDP 443) nu trece prin proxy: este blocat, browserele revin la TCP<
         <translation>Se verifică...</translation>
     </message>
     <message>
-        <source>Proxy is working</source>
-        <translation>Proxy-ul funcționează</translation>
+        <source>Proxy is working, latency: %1 ms</source>
+        <translation>Proxy-ul funcționează, latență: %1 ms</translation>
     </message>
 </context>
 <context>

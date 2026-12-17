@@ -3940,6 +3940,20 @@ Please check other program with the same path.</source>
         <translation>LAN アドレスへの接続もプロキシを経由させます</translation>
     </message>
     <message>
+        <source>Filter Localhost</source>
+        <translation>Localhost のフィルタリング</translation>
+    </message>
+    <message>
+        <source>Filter the Programs&apos; connections to the Localhost by their rules,
+as the &quot;Filter Local Addresses&quot; option does.
+
+A Program connecting to itself needs a rule allowing the Localhost.</source>
+        <translation>プログラムの Localhost への接続をそのルールでフィルタリングします。
+「ローカルアドレスのフィルタリング」オプションと同様です。
+
+自分自身に接続するプログラムには、Localhost を許可するルールが必要です。</translation>
+    </message>
+    <message>
         <source>Proxy only to the checked Zones, not to the unchecked ones.
 The addresses of the Hosts Zones are known by the DNS Forwarder only.</source>
         <translation>チェックしたゾーンへの接続のみプロキシを経由させ、チェックを外したゾーンへの接続は経由させません。
@@ -3976,8 +3990,8 @@ QUIC (UDP ポート 443) はプロキシを経由しません: ブロックさ�
         <translation>確認中...</translation>
     </message>
     <message>
-        <source>Proxy is working</source>
-        <translation>プロキシは動作しています</translation>
+        <source>Proxy is working, latency: %1 ms</source>
+        <translation>プロキシは動作しています (遅延 : %1 ms)</translation>
     </message>
 </context>
 <context>

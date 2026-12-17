@@ -3940,6 +3940,20 @@ Vui lòng kiểm tra chương trình khác có cùng đường dẫn.</translati
         <translation>Cho cả các kết nối đến địa chỉ LAN đi qua proxy</translation>
     </message>
     <message>
+        <source>Filter Localhost</source>
+        <translation>Lọc Localhost</translation>
+    </message>
+    <message>
+        <source>Filter the Programs&apos; connections to the Localhost by their rules,
+as the &quot;Filter Local Addresses&quot; option does.
+
+A Program connecting to itself needs a rule allowing the Localhost.</source>
+        <translation>Lọc các kết nối của chương trình tới Localhost theo quy tắc của chúng,
+như tùy chọn &quot;Lọc địa chỉ nội bộ&quot; làm.
+
+Chương trình kết nối tới chính nó cần một quy tắc cho phép Localhost.</translation>
+    </message>
+    <message>
         <source>Proxy only to the checked Zones, not to the unchecked ones.
 The addresses of the Hosts Zones are known by the DNS Forwarder only.</source>
         <translation>Chỉ cho các kết nối đến các Vùng được chọn đi qua proxy, không cho các Vùng bỏ chọn.
@@ -3976,8 +3990,8 @@ QUIC (cổng UDP 443) không đi qua proxy: nó bị chặn, các trình duyệt
         <translation>Đang kiểm tra...</translation>
     </message>
     <message>
-        <source>Proxy is working</source>
-        <translation>Proxy đang hoạt động</translation>
+        <source>Proxy is working, latency: %1 ms</source>
+        <translation>Proxy đang hoạt động, độ trễ: %1 ms</translation>
     </message>
 </context>
 <context>
