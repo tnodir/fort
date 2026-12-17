@@ -68,6 +68,7 @@ inline static UINT32 fort_log_conn_proc_flags(PCFORT_CONF_META_CONN conn)
     return (conn->inherited ? FORT_LOG_CONN_INHERITED : 0)
             | (conn->injected ? FORT_LOG_CONN_INJECTED : 0)
             | (conn->proxied ? FORT_LOG_CONN_PROXIED : 0)
+            | (conn->proxy_relay ? FORT_LOG_CONN_PROXY_RELAY : 0)
             | (conn->app_asked ? FORT_LOG_CONN_APP_ASKED : 0)
             | (conn->proc_logged ? FORT_LOG_CONN_PROC_PATH : 0);
 }
@@ -96,7 +97,8 @@ FORT_API void fort_log_conn_header_write(
             | (conn->act.blocked ? FORT_LOG_FLAG_OPT_BLOCKED : 0)
             | (conn->act.drop_blocked ? FORT_LOG_FLAG_OPT_DROPPED : 0) | fort_log_conn_flags(conn);
     *up++ = conn->reason | ((UINT32) conn->ip_proto << 8) | ((UINT32) conn->country << 16);
-    *up++ = ((UINT32) conn->rule_id) | ((UINT32) conn->act.zone_id << 16);
+    *up++ = ((UINT32) conn->rule_id) | ((UINT32) conn->act.zone_id << 16)
+            | ((UINT32) conn->proxy_id << 24);
     *up++ = conn->local_port | ((UINT32) conn->remote_port << 16);
     *up++ = conn->app.data.app_id;
     *up++ = conn->process_id;
@@ -148,6 +150,7 @@ FORT_API void fort_log_conn_header_read(
     conn->inherited = (v & FORT_LOG_CONN_INHERITED) != 0;
     conn->injected = (v & FORT_LOG_CONN_INJECTED) != 0;
     conn->proxied = (v & FORT_LOG_CONN_PROXIED) != 0;
+    conn->proxy_relay = (v & FORT_LOG_CONN_PROXY_RELAY) != 0;
     conn->act.conn_alert = (v & FORT_LOG_CONN_ALERTED) != 0;
     conn->act.terminated = (v & FORT_LOG_CONN_TERMINATED) != 0;
     conn->app_asked = (v & FORT_LOG_CONN_APP_ASKED) != 0;
@@ -161,6 +164,7 @@ FORT_API void fort_log_conn_header_read(
     conn->country = (UINT16) (v >> 16);
 
     v = *up++;
+    conn->proxy_id = (UCHAR) (v >> 24);
     conn->act.zone_id = (UCHAR) (v >> 16);
     conn->rule_id = (UINT16) v;
 

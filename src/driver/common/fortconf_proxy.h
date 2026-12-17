@@ -14,7 +14,8 @@ FORT_API BOOL fort_conf_conn_is_relay_accept(
 /* The proxied or relay's connection is filtered by its origin */
 FORT_API BOOL fort_conf_conn_proxy_origin(PCFORT_CONF_META_CONN conn);
 
-/* Returns TRUE, when the App's connection isn't proxied as its App's proxy requires: blocks it */
+/* Returns TRUE, when the App's connection isn't proxied as its App's proxy requires: blocks it.
+ * The not redirected outbound one gets the App's proxy_id. */
 FORT_API BOOL fort_conf_conn_proxy_blocked(
         PCFORT_CONF_CONN_FILTER filter, PFORT_CONF_META_CONN conn, const FORT_APP_DATA app_data);
 

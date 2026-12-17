@@ -184,10 +184,15 @@ static void test_buf_conn_kept(void)
 
     FORT_CONF_META_CONN conn = {
         .inbound = TRUE,
+        .proxied = TRUE,
+        .proxy_relay = TRUE,
         .reason = FORT_CONN_REASON_ASK_PENDING,
         .ip_proto = 6,
+        .proxy_id = 0x56,
+        .rule_id = 0xABCD,
         .country = 0x1234,
         .act.blocked = TRUE,
+        .act.zone_id = 0x78,
         .process_id = 5,
         .flow_id = 7,
         .real_path = real_path,
@@ -218,6 +223,11 @@ static void test_buf_conn_kept(void)
     assert(read_conn.reason == FORT_CONN_REASON_ASK_TIMEOUT);
     assert(read_conn.ip_proto == conn.ip_proto);
     assert(read_conn.country == conn.country);
+    assert(read_conn.rule_id == conn.rule_id);
+    assert(read_conn.act.zone_id == conn.act.zone_id);
+    assert(read_conn.proxy_id == conn.proxy_id);
+    assert(read_conn.proxied);
+    assert(read_conn.proxy_relay);
     assert(read_conn.inbound);
     assert(read_conn.act.blocked);
     assert(read_conn.process_id == conn.process_id);

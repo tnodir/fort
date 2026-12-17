@@ -49,6 +49,8 @@ The relay's accepted loopback connection is allowed before the conf (`fort_conf_
 
 **Traffic**: the program's loopback flow is logged by its original remote, not counted nor limited; the relay's flow to the proxy has the client as sender (`fort_callout_ale_set_sender()`): in the Activity under the Program with reason `PROXY`, counted and limited by its Speed Limits.
 
+**Log**: the CONN record has `proxy_id` (the 3rd word's high byte). The proxied and relay's connections log their origin's proxy; another one checked by `fort_conf_conn_proxy_blocked()` logs its App's proxy (0 while the proxies are disabled): not `proxied` with a `proxy_id` is Direct (the proxy's networks or Zones skip it) or `PROXY_BLOCKED`. A connection blocked before the proxy check logs 0.
+
 ## The relay (`src/proxy/`, `FortFirewallProxyLib`)
 
 Qt Core/Network only, linked by the UI lib; a new file goes to `FortFirewallProxy.pro`. Not `QTcpSocket` (a read's EOF closes it whole, no half-close): own SOCKS5 (`Socks5Handshake`) and HTTP CONNECT (`HttpConnectHandshake`, Basic auth) state machines over native sockets on one IOCP thread (`ProxyRelayLoop`: a connection's completions all on it, no per-connection locks; the proxies' list under `ProxyRelay`'s mutex).

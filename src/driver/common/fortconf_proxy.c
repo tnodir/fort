@@ -18,10 +18,16 @@ FORT_API BOOL fort_conf_conn_is_relay_accept(
 /* The proxies_mask: of the App's proxy, or of all the proxies before the App's lookup */
 #define FORT_CONF_PROXIES_MASK_ALL 0xFFFFFFFF
 
+/* The proxy takes the outbound connection to another computer only */
+inline static BOOL fort_conf_conn_proxy_outbound(PCFORT_CONF_META_CONN conn)
+{
+    return !conn->inbound && !conn->is_loopback;
+}
+
 inline static BOOL fort_conf_conn_proxy_skipped_net(
         PCFORT_CONF_CONN_FILTER filter, PCFORT_CONF_META_CONN conn, UINT32 proxies_mask)
 {
-    if (conn->inbound || conn->is_loopback)
+    if (!fort_conf_conn_proxy_outbound(conn))
         return TRUE;
 
     return conn->is_local_net && (filter->conf->proxies.locals_mask & proxies_mask) == 0;
@@ -87,12 +93,10 @@ FORT_API BOOL fort_conf_conn_proxy_origin(PCFORT_CONF_META_CONN conn)
 
 /* The proxied connection's App keeps its proxy, the App's other one is skipped by its proxy */
 inline static BOOL fort_conf_conn_proxy_kept(
-        PCFORT_CONF_CONN_FILTER filter, PCFORT_CONF_META_CONN conn, const FORT_APP_DATA app_data)
+        PCFORT_CONF_CONN_FILTER filter, PCFORT_CONF_META_CONN conn, UCHAR proxy_id)
 {
     if (conn->relay_unknown)
         return FALSE;
-
-    const UCHAR proxy_id = fort_conf_conn_app_proxy_id(filter, app_data);
 
     if (fort_conf_conn_proxy_origin(conn)) {
         return proxy_id != 0 && proxy_id == conn->proxy_id;
@@ -108,7 +112,14 @@ inline static BOOL fort_conf_conn_proxy_kept(
 FORT_API BOOL fort_conf_conn_proxy_blocked(
         PCFORT_CONF_CONN_FILTER filter, PFORT_CONF_META_CONN conn, const FORT_APP_DATA app_data)
 {
-    if (!filter->conf_flags.filter_enabled || fort_conf_conn_proxy_kept(filter, conn, app_data))
+    const UCHAR proxy_id = fort_conf_conn_app_proxy_id(filter, app_data);
+
+    /* The not redirected outbound connection logs its App's proxy, which skips or blocks it */
+    if (!fort_conf_conn_is_proxy(conn) && fort_conf_conn_proxy_outbound(conn)) {
+        conn->proxy_id = proxy_id;
+    }
+
+    if (!filter->conf_flags.filter_enabled || fort_conf_conn_proxy_kept(filter, conn, proxy_id))
         return FALSE;
 
     conn->act.blocked = TRUE;

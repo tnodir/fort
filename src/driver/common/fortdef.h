@@ -31,6 +31,7 @@ enum FortLogConnFlag {
     FORT_LOG_CONN_FLOW_LOGGING = (1 << 10), /* the flow's bytes and FLOW_CLOSED follow */
     FORT_LOG_CONN_LOCAL_NET = (1 << 11), /* the remote address is of the LAN addresses */
     FORT_LOG_CONN_PROXIED = (1 << 12), /* to the proxy's relay: logged by its original remote */
+    FORT_LOG_CONN_PROXY_RELAY = (1 << 13), /* the relay's connection to the proxy: likewise */
 };
 
 enum FortConnReason {
