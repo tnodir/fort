@@ -15,7 +15,6 @@
 #include <util/formatutil.h>
 #include <util/guiutil.h>
 #include <util/iconcache.h>
-#include <util/net/countryrange.h>
 #include <util/net/netformatutil.h>
 #include <util/net/netutil.h>
 
@@ -222,7 +221,7 @@ QVariant flowDecoration(const ActivityFlowRow &f, int column)
     case ActivityColumn::Direction:
         return IconCache::icon(flowDirectionIconPath(f));
     case ActivityColumn::Country:
-        return IconCache::icon(CountryRange::countryIconPath(f.country));
+        return IconCache::icon(ConnListModel::countryIconPath(f));
     case ActivityColumn::Reason:
         return reasonIconOf(f);
     default:
@@ -276,7 +275,7 @@ QVariant flowToolTip(const ActivityNode *node, int column)
 {
     switch (ActivityColumn(column)) {
     case ActivityColumn::Country:
-        return ConnListModel::countryToolTip(ActivityTreeData::flowRowOf(node).country);
+        return ConnListModel::countryToolTip(ActivityTreeData::flowRowOf(node));
     case ActivityColumn::Direction:
         return flowDirectionText(ActivityTreeData::flowRowOf(node));
     case ActivityColumn::Reason:
@@ -486,7 +485,7 @@ const ActivityColumnFuncs columnFuncsList[] = {
     // Country
     {
             .flowDisplay = [](const ActivityFlowRow &f) -> QVariant {
-                return ConnListModel::countryText(f.country);
+                return ConnListModel::countryText(f);
             },
             .flowCompare =
                     [](const ActivityFlowRow &a, const ActivityFlowRow &b) {

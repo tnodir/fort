@@ -25,9 +25,9 @@ inline constexpr const char *sqlSelectProcs =
 
 inline constexpr const char *sqlSelectFlows =
         "SELECT flow_id, pid, terminated, inherited, injected, proxied, proxy_relay, proxy_id,"
-        "    inbound, loopback, reason, ip_proto, zone_id, rule_id, local_port, remote_port,"
-        "    local_ip, remote_ip, local_ip6, remote_ip6, remote_host, country, inherit_path,"
-        "    conn_time, in_bytes, out_bytes, in_speed, out_speed"
+        "    inbound, loopback, local_net, reason, ip_proto, zone_id, rule_id, local_port,"
+        "    remote_port, local_ip, remote_ip, local_ip6, remote_ip6, remote_host, country,"
+        "    inherit_path, conn_time, in_bytes, out_bytes, in_speed, out_speed"
         "  FROM flow;";
 
 inline constexpr const char *sqlSelectListens =
@@ -57,27 +57,28 @@ ActivityFlowRow readFlowRow(const SqliteStmt &stmt)
     row.proxyId = quint8(stmt.columnInt(7));
     row.inbound = stmt.columnBool(8);
     row.loopback = stmt.columnBool(9);
-    row.reason = quint8(stmt.columnInt(10));
-    row.ipProto = quint8(stmt.columnInt(11));
-    row.zoneId = quint8(stmt.columnInt(12));
-    row.ruleId = quint16(stmt.columnInt(13));
-    row.localPort = quint16(stmt.columnInt(14));
-    row.remotePort = quint16(stmt.columnInt(15));
+    row.localNet = stmt.columnBool(10);
+    row.reason = quint8(stmt.columnInt(11));
+    row.ipProto = quint8(stmt.columnInt(12));
+    row.zoneId = quint8(stmt.columnInt(13));
+    row.ruleId = quint16(stmt.columnInt(14));
+    row.localPort = quint16(stmt.columnInt(15));
+    row.remotePort = quint16(stmt.columnInt(16));
 
-    const bool isIPv6 = NetDbUtil::columnIsIPv6(stmt, 16);
+    const bool isIPv6 = NetDbUtil::columnIsIPv6(stmt, 17);
 
     row.isIPv6 = isIPv6;
-    row.localIp = NetDbUtil::columnIp(stmt, 16, 18, isIPv6);
-    row.remoteIp = NetDbUtil::columnIp(stmt, 17, 19, isIPv6);
+    row.localIp = NetDbUtil::columnIp(stmt, 17, 19, isIPv6);
+    row.remoteIp = NetDbUtil::columnIp(stmt, 18, 20, isIPv6);
 
-    row.remoteHost = stmt.columnText(20);
-    row.country = quint16(stmt.columnInt(21));
-    row.inheritAppPath = stmt.columnText(22);
-    row.connTime = stmt.columnUnixTime(23);
-    row.traf.inBytes = stmt.columnInt64(24);
-    row.traf.outBytes = stmt.columnInt64(25);
-    row.traf.inSpeed = stmt.columnInt64(26);
-    row.traf.outSpeed = stmt.columnInt64(27);
+    row.remoteHost = stmt.columnText(21);
+    row.country = quint16(stmt.columnInt(22));
+    row.inheritAppPath = stmt.columnText(23);
+    row.connTime = stmt.columnUnixTime(24);
+    row.traf.inBytes = stmt.columnInt64(25);
+    row.traf.outBytes = stmt.columnInt64(26);
+    row.traf.inSpeed = stmt.columnInt64(27);
+    row.traf.outSpeed = stmt.columnInt64(28);
     return row;
 }
 

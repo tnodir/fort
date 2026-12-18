@@ -52,9 +52,11 @@ public:
     static QString proxyText(quint8 proxyId, bool proxyOrigin, FortConnReason reason);
     static QString proxyBlockedText(FortConnReason reason, quint8 ipProto, quint16 remotePort);
 
-    // The country's code is shown only for a country without a flag
-    static QString countryText(quint16 country);
-    static QString countryToolTip(quint16 country);
+    // The country's flag; a local address without a country by its area's icon
+    static QString countryIconPath(const Conn &conn);
+    // The country's code is shown only for a country without an icon
+    static QString countryText(const Conn &conn);
+    static QString countryToolTip(const Conn &conn);
 
     static QString directionText(bool inbound);
     static QString directionIconPath(bool inbound);

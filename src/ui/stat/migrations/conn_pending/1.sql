@@ -27,6 +27,7 @@ CREATE TABLE conn(
   inherit_app_id INTEGER,
   inbound BOOLEAN NOT NULL,
   loopback BOOLEAN NOT NULL DEFAULT 0,
+  local_net BOOLEAN NOT NULL DEFAULT 0,
   ip_proto INTEGER NOT NULL,
   local_port INTEGER NOT NULL,
   remote_port INTEGER NOT NULL,

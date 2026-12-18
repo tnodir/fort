@@ -190,5 +190,6 @@ void LogConnJob::bindConn(
     stmt->bindInt(ConnZoneId, entry.zoneId());
     stmt->bindInt(ConnRuleId, entry.ruleId());
     stmt->bindBool(ConnLoopback, entry.loopback());
+    stmt->bindBool(ConnLocalNet, entry.localNet());
     stmt->bindVar(ConnInheritAppId, DbVar::nullable(inheritAppId));
 }

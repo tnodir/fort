@@ -9,6 +9,7 @@
 
 #include <appinfo/appinfocache.h>
 #include <common/fortconf_conn.h>
+#include <common/fortcountry.h>
 #include <conf/confproxymanager.h>
 #include <conf/confrulemanager.h>
 #include <conf/confzonemanager.h>
@@ -117,13 +118,37 @@ QVariant dataDisplayRemotePort(const ConnRow &connRow, int role)
     return formatPort(connRow.remotePort, role);
 }
 
+// The local addresses have no country
+QString localAreaIconPath(const Conn &conn)
+{
+    if (conn.country != FORT_COUNTRY_UNKNOWN)
+        return {};
+
+    if (conn.loopback)
+        return ":/icons/computer.png";
+
+    return conn.localNet ? ":/icons/hostname.png" : QString();
+}
+
+QString localAreaName(const Conn &conn)
+{
+    if (conn.country != FORT_COUNTRY_UNKNOWN)
+        return {};
+
+    if (conn.loopback) {
+        return ConnListModel::tr("Loopback");
+    }
+
+    return conn.localNet ? ConnListModel::tr("LAN") : QString();
+}
+
 QVariant dataDisplayCountry(const ConnRow &connRow, int role)
 {
     if (role != Qt::ToolTipRole) {
-        return ConnListModel::countryText(connRow.country);
+        return ConnListModel::countryText(connRow);
     }
 
-    return ConnListModel::countryToolTip(connRow.country);
+    return ConnListModel::countryToolTip(connRow);
 }
 
 QVariant dataDisplayDirection(const ConnRow &connRow, int role)
@@ -394,7 +419,7 @@ QVariant ConnListModel::dataDecoration(const QModelIndex &index) const
     case ConnListColumn::Program:
         return appInfoCache()->appIcon(connRow.appPath);
     case ConnListColumn::Country:
-        return IconCache::icon(CountryRange::countryIconPath(connRow.country));
+        return IconCache::icon(countryIconPath(connRow));
     case ConnListColumn::Direction:
         return IconCache::icon(directionIconPath(connRow.inbound));
     case ConnListColumn::Action:
@@ -530,10 +555,11 @@ void ConnListModel::fillConnRow(ConnRow &connRow, const SqliteStmt &stmt)
     connRow.ruleId = stmt.columnInt(25);
 
     connRow.loopback = stmt.columnBool(26);
+    connRow.localNet = stmt.columnBool(27);
 
-    connRow.confAppId = stmt.columnInt64(27);
-    connRow.appPath = stmt.columnText(28);
-    connRow.inheritAppPath = stmt.columnText(29);
+    connRow.confAppId = stmt.columnInt64(28);
+    connRow.appPath = stmt.columnText(29);
+    connRow.inheritAppPath = stmt.columnText(30);
 }
 
 StatConnManager *ConnListModel::connManager() const
@@ -620,6 +646,7 @@ QString ConnListModel::sqlBase() const
            "    t.zone_id,"
            "    t.rule_id,"
            "    t.loopback,"
+           "    t.local_net,"
            "    a.conf_app_id,"
            "    a.path,"
            "    ia.path"
@@ -885,19 +912,32 @@ QString ConnListModel::proxyBlockedText(FortConnReason reason, quint8 ipProto, q
               "driver's redirect failed (see the System event log)");
 }
 
-QString ConnListModel::countryText(quint16 country)
+QString ConnListModel::countryIconPath(const Conn &conn)
 {
-    if (!CountryRange::countryIconPath(country).isEmpty())
-        return {};
+    const QString areaIconPath = localAreaIconPath(conn);
+    if (!areaIconPath.isEmpty())
+        return areaIconPath;
 
-    return CountryRange::codeText(country);
+    return CountryRange::countryIconPath(conn.country);
 }
 
-QString ConnListModel::countryToolTip(quint16 country)
+QString ConnListModel::countryText(const Conn &conn)
 {
-    const QString code = CountryRange::codeText(country);
+    if (!countryIconPath(conn).isEmpty())
+        return {};
 
-    const QString name = CountryRange::countryName(country);
+    return CountryRange::codeText(conn.country);
+}
+
+QString ConnListModel::countryToolTip(const Conn &conn)
+{
+    const QString areaName = localAreaName(conn);
+    if (!areaName.isEmpty())
+        return areaName;
+
+    const QString code = CountryRange::codeText(conn.country);
+
+    const QString name = CountryRange::countryName(conn.country);
     if (name.isEmpty())
         return code;
 

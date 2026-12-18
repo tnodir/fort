@@ -24,6 +24,7 @@ public:
     bool proxyRelay : 1 = false; // the relay's to the proxy: by its original remote
     bool inbound : 1 = false;
     bool loopback : 1 = false;
+    bool localNet : 1 = false; // the remote address is of the LAN addresses
 
     quint8 reason = 0;
 

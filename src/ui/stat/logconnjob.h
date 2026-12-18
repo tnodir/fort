@@ -48,6 +48,7 @@ protected:
         ConnZoneId,
         ConnRuleId,
         ConnLoopback,
+        ConnLocalNet,
         ConnInheritAppId,
         ConnParamEnd, // a variant's parameters follow
     };

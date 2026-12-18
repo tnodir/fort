@@ -29,6 +29,7 @@ QVariantMap connFields(const ConnRow &connRow)
         { "proxy", connRow.proxyId },
         { "dir", DirRange::directionName(connRow.inbound).toLower() },
         { "loopback", connRow.loopback },
+        { "localNet", connRow.localNet },
         { "reason", int(connRow.reason) },
         { "proto", int(connRow.ipProto) },
         { "zone", int(connRow.zoneId) },
