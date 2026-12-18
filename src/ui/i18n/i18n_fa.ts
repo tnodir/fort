@@ -835,8 +835,16 @@ Make sure that you have a fresh backup.</source>
         <translation>آیا از حذف همه اتصال‌های برنامه اطمینان دارید؟</translation>
     </message>
     <message>
+        <source>Shown: %1, searching…</source>
+        <translation>نمایش‌داده‌شده: %1، در حال جستجو…</translation>
+    </message>
+    <message>
         <source>Shown: %1</source>
         <translation>نمایش‌داده‌شده: %1</translation>
+    </message>
+    <message>
+        <source>Only the last %1 found connections are shown</source>
+        <translation>فقط آخرین %1 اتصال یافت‌شده نمایش داده می‌شوند</translation>
     </message>
     <message>
         <source>Are you sure to remove all connections?</source>

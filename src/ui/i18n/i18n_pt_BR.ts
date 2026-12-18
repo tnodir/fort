@@ -834,8 +834,16 @@ Certifique-se de que possui um backup recente.</translation>
         <translation>Tem certeza de que deseja remover todas as conexões do programa?</translation>
     </message>
     <message>
+        <source>Shown: %1, searching…</source>
+        <translation>Exibidas: %1, buscando…</translation>
+    </message>
+    <message>
         <source>Shown: %1</source>
         <translation>Exibidas: %1</translation>
+    </message>
+    <message>
+        <source>Only the last %1 found connections are shown</source>
+        <translation>Apenas as últimas %1 conexões encontradas são exibidas</translation>
     </message>
     <message>
         <source>Are you sure to remove all connections?</source>

@@ -835,8 +835,16 @@ Make sure that you have a fresh backup.</source>
         <translation>确定要删除该程序的所有连接吗？</translation>
     </message>
     <message>
+        <source>Shown: %1, searching…</source>
+        <translation>显示：%1，正在搜索…</translation>
+    </message>
+    <message>
         <source>Shown: %1</source>
         <translation>显示：%1</translation>
+    </message>
+    <message>
+        <source>Only the last %1 found connections are shown</source>
+        <translation>仅显示最近找到的 %1 个连接</translation>
     </message>
     <message>
         <source>Are you sure to remove all connections?</source>

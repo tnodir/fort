@@ -835,8 +835,16 @@ Make sure that you have a fresh backup.</source>
         <translation>Удалить все соединения программы?</translation>
     </message>
     <message>
+        <source>Shown: %1, searching…</source>
+        <translation>Показано: %1, поиск…</translation>
+    </message>
+    <message>
         <source>Shown: %1</source>
         <translation>Показано: %1</translation>
+    </message>
+    <message>
+        <source>Only the last %1 found connections are shown</source>
+        <translation>Показаны только последние %1 найденных соединений</translation>
     </message>
     <message>
         <source>Are you sure to remove all connections?</source>

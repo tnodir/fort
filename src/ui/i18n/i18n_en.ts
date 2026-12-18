@@ -833,7 +833,15 @@ Make sure that you have a fresh backup.</source>
         <translation></translation>
     </message>
     <message>
+        <source>Shown: %1, searching…</source>
+        <translation></translation>
+    </message>
+    <message>
         <source>Shown: %1</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Only the last %1 found connections are shown</source>
         <translation></translation>
     </message>
     <message>

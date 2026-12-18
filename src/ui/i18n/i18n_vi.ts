@@ -835,8 +835,16 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
         <translation>Bạn có chắc muốn gỡ bỏ tất cả kết nối của chương trình?</translation>
     </message>
     <message>
+        <source>Shown: %1, searching…</source>
+        <translation>Đang hiển thị: %1, đang tìm kiếm…</translation>
+    </message>
+    <message>
         <source>Shown: %1</source>
         <translation>Đang hiển thị: %1</translation>
+    </message>
+    <message>
+        <source>Only the last %1 found connections are shown</source>
+        <translation>Chỉ hiển thị %1 kết nối đã tìm thấy gần nhất</translation>
     </message>
     <message>
         <source>Are you sure to remove all connections?</source>

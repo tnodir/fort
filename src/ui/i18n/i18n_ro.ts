@@ -835,8 +835,16 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
         <translation>Sigur doriți să eliminați toate conexiunile programului?</translation>
     </message>
     <message>
+        <source>Shown: %1, searching…</source>
+        <translation>Afișate: %1, se caută…</translation>
+    </message>
+    <message>
         <source>Shown: %1</source>
         <translation>Afișate: %1</translation>
+    </message>
+    <message>
+        <source>Only the last %1 found connections are shown</source>
+        <translation>Sunt afișate doar ultimele %1 conexiuni găsite</translation>
     </message>
     <message>
         <source>Are you sure to remove all connections?</source>

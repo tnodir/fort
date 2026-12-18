@@ -835,8 +835,16 @@ Yeni bir yedeğin olduğundan emin ol.</translation>
         <translation>Programın tüm bağlantılarını kaldırmak istediğinizden emin misiniz?</translation>
     </message>
     <message>
+        <source>Shown: %1, searching…</source>
+        <translation>Gösterilen: %1, aranıyor…</translation>
+    </message>
+    <message>
         <source>Shown: %1</source>
         <translation>Gösterilen: %1</translation>
+    </message>
+    <message>
+        <source>Only the last %1 found connections are shown</source>
+        <translation>Yalnızca bulunan son %1 bağlantı gösterilir</translation>
     </message>
     <message>
         <source>Are you sure to remove all connections?</source>

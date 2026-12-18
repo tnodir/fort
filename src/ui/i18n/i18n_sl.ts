@@ -835,8 +835,16 @@ Prepričajte se, da imate svežo varnostno kopijo.</translation>
         <translation>Ali ste prepričani, da želite odstraniti vse povezave programa?</translation>
     </message>
     <message>
+        <source>Shown: %1, searching…</source>
+        <translation>Prikazano: %1, iskanje…</translation>
+    </message>
+    <message>
         <source>Shown: %1</source>
         <translation>Prikazano: %1</translation>
+    </message>
+    <message>
+        <source>Only the last %1 found connections are shown</source>
+        <translation>Prikazanih je samo zadnjih %1 najdenih povezav</translation>
     </message>
     <message>
         <source>Are you sure to remove all connections?</source>

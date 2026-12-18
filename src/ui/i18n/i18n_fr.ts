@@ -835,8 +835,16 @@ Assurez-vous que vous avez une nouvelle sauvegarde.</translation>
         <translation>Êtes-vous sûr de vouloir supprimer toutes les connexions du programme ?</translation>
     </message>
     <message>
+        <source>Shown: %1, searching…</source>
+        <translation>Affichées : %1, recherche…</translation>
+    </message>
+    <message>
         <source>Shown: %1</source>
         <translation>Affichées : %1</translation>
+    </message>
+    <message>
+        <source>Only the last %1 found connections are shown</source>
+        <translation>Seules les %1 dernières connexions trouvées sont affichées</translation>
     </message>
     <message>
         <source>Are you sure to remove all connections?</source>

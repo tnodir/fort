@@ -835,8 +835,16 @@ Asegúrese de tener una copia de seguridad reciente.</translation>
         <translation>¿Está seguro de eliminar todas las conexiones del programa?</translation>
     </message>
     <message>
+        <source>Shown: %1, searching…</source>
+        <translation>Mostradas: %1, buscando…</translation>
+    </message>
+    <message>
         <source>Shown: %1</source>
         <translation>Mostradas: %1</translation>
+    </message>
+    <message>
+        <source>Only the last %1 found connections are shown</source>
+        <translation>Solo se muestran las últimas %1 conexiones encontradas</translation>
     </message>
     <message>
         <source>Are you sure to remove all connections?</source>
