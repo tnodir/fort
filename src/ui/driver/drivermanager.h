@@ -41,9 +41,6 @@ signals:
     void errorCodeChanged();
     void isDeviceOpenedChanged();
 
-    // The conf, its flags or a Program is written
-    void confWritten();
-
 public slots:
     virtual bool openDevice();
     virtual bool closeDevice();
@@ -81,7 +78,6 @@ private:
     bool openDriverDevice();
 
     bool writeData(quint32 code, QByteArray &buf);
-    bool writeConfData(quint32 code, QByteArray &buf);
     bool ioctlData(quint32 code, QByteArray &inBuf, QByteArray &outBuf);
 
     static bool executeCommand(const QString &fileName);

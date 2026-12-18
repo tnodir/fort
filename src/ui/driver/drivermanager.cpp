@@ -133,13 +133,12 @@ bool DriverManager::writeServices(QByteArray &buf)
 
 bool DriverManager::writeConf(QByteArray &buf, bool onlyFlags)
 {
-    return writeConfData(
-            onlyFlags ? DriverCommon::ioctlSetFlags() : DriverCommon::ioctlSetConf(), buf);
+    return writeData(onlyFlags ? DriverCommon::ioctlSetFlags() : DriverCommon::ioctlSetConf(), buf);
 }
 
 bool DriverManager::writeApp(QByteArray &buf, bool remove)
 {
-    return writeConfData(remove ? DriverCommon::ioctlDelApp() : DriverCommon::ioctlAddApp(), buf);
+    return writeData(remove ? DriverCommon::ioctlDelApp() : DriverCommon::ioctlAddApp(), buf);
 }
 
 bool DriverManager::writeZones(QByteArray &buf, bool onlyFlags)
@@ -230,16 +229,6 @@ bool DriverManager::writeData(quint32 code, QByteArray &buf)
     updateErrorCode(ok);
 
     return ok;
-}
-
-bool DriverManager::writeConfData(quint32 code, QByteArray &buf)
-{
-    if (!writeData(code, buf))
-        return false;
-
-    emit confWritten();
-
-    return true;
 }
 
 bool DriverManager::ioctlData(quint32 code, QByteArray &inBuf, QByteArray &outBuf)
