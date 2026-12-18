@@ -240,7 +240,6 @@ void ConnectionsWindow::retranslateUi()
     m_editSearch->setPlaceholderText(tr("Search") + " /");
     m_filterArea->retranslateUi();
     updateConnsCount();
-    m_labelConnsCount->setToolTip(tr("Shown connections"));
 
     m_cbAutoScroll->setText(tr("Auto scroll"));
 
@@ -496,11 +495,21 @@ void ConnectionsWindow::setupConnsCount()
             &ConnectionsWindow::updateConnsCount);
     connect(connListModel(), &QAbstractItemModel::rowsRemoved, this,
             &ConnectionsWindow::updateConnsCount);
+    connect(connListModel(), &ConnSearchModel::scanningChanged, this,
+            &ConnectionsWindow::updateConnsCount);
 }
 
 void ConnectionsWindow::updateConnsCount()
 {
-    m_labelConnsCount->setText(tr("Shown: %1").arg(connListModel()->rowCount()));
+    const int count = connListModel()->rowCount();
+
+    m_labelConnsCount->setText(connListModel()->isScanning()
+                    ? tr("Shown: %1, searching…").arg(count)
+                    : tr("Shown: %1").arg(count));
+    m_labelConnsCount->setToolTip(connListModel()->isFoundConnsMax()
+                    ? tr("Only the last %1 found connections are shown")
+                              .arg(ConnSearchModel::foundConnsMax)
+                    : tr("Shown connections"));
 }
 
 void ConnectionsWindow::setupAutoScroll()

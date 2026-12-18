@@ -30,6 +30,13 @@ ConnSearchModel::ConnSearchModel(QObject *parent) :
     ConnListModel(parent), m_searchTimer(TriggerTimer::SearchInterval)
 {
     connect(&m_searchTimer, &QTimer::timeout, this, &ConnSearchModel::updateSearch);
+
+    setupScanTimer();
+}
+
+bool ConnSearchModel::isFoundConnsMax() const
+{
+    return m_appliedConnsLimit <= 0 && m_connRows.size() >= foundConnsMax;
 }
 
 void ConnSearchModel::setTextFilter(const QString &filter)
@@ -94,11 +101,13 @@ void ConnSearchModel::updateConnIdRange()
         return;
     }
 
-    const qint64 searchIdMin = searchConnIdMin();
+    qint64 idMin = 0, idMax = 0;
+    fillConnIdRange(idMin, idMax);
 
-    removeConnRowsBefore(searchIdMin);
+    /* The removed old connections */
+    removeConnRowsBefore(idMin);
 
-    appendConnRows(qMax(m_lastConnId, searchIdMin - 1));
+    appendConnRows(m_lastConnId);
 }
 
 void ConnSearchModel::clearConnRows()
@@ -108,6 +117,8 @@ void ConnSearchModel::clearConnRows()
         return;
     }
 
+    stopScan();
+
     /* The conn_id-s are reused after the table's clearing */
     removeConnRowsAt(0, m_connRows.size());
     m_lastConnId = 0;
@@ -115,6 +126,8 @@ void ConnSearchModel::clearConnRows()
 
 void ConnSearchModel::reloadConnRows()
 {
+    stopScan();
+
     m_connRows.clear();
     m_sortedIndexes.clear();
     m_lastConnId = 0;
@@ -125,7 +138,7 @@ void ConnSearchModel::reloadConnRows()
     }
 
     reset();
-    updateConnIdRange();
+    startSearch();
 }
 
 void ConnSearchModel::updateConnHosts(qint64 connIdMin)
@@ -183,6 +196,17 @@ void ConnSearchModel::updateSearch()
     reloadConnRows();
 }
 
+void ConnSearchModel::startSearch()
+{
+    qint64 idMin = 0, idMax = 0;
+    fillConnIdRange(idMin, idMax);
+
+    /* The new connections are appended after the scanned ones */
+    m_lastConnId = idMax;
+
+    startScan(idMax + 1);
+}
+
 const ConnApp *ConnSearchModel::searchApp() const
 {
     const ConnApp &app = m_appliedConnFilter.app();
@@ -190,16 +214,13 @@ const ConnApp *ConnSearchModel::searchApp() const
     return app.isNull() ? nullptr : &app;
 }
 
-QString ConnSearchModel::sqlSearchWhere() const
+QString ConnSearchModel::sqlSearchConds() const
 {
-    QString sql = " WHERE t.conn_id > ?1";
+    if (!searchApp())
+        return {};
 
-    if (searchApp()) {
-        sql += " AND (a.conf_app_id = ?3 OR a.path = ?4"
-               "   OR ia.conf_app_id = ?3 OR ia.path = ?4)";
-    }
-
-    return sql;
+    return " AND (a.conf_app_id = ?3 OR a.path = ?4"
+           "   OR ia.conf_app_id = ?3 OR ia.path = ?4)";
 }
 
 void ConnSearchModel::fillSearchVars(QVariantList &vars) const
@@ -211,33 +232,54 @@ void ConnSearchModel::fillSearchVars(QVariantList &vars) const
     vars << DbVar::nullable(app->confAppId) << DbVar::nullable(app->appPath);
 }
 
-qint64 ConnSearchModel::searchConnIdMin(int count)
+void ConnSearchModel::setupScanTimer()
 {
-    qint64 idMin = 0, idMax = 0;
-    fillConnIdRange(idMin, idMax);
+    m_scanTimer.setInterval(0);
 
-    /* Search in the last connections only */
-    return qMax(idMin, lastConnsIdMin(idMax, count));
+    connect(&m_scanTimer, &QTimer::timeout, this, &ConnSearchModel::scanConnRows);
 }
 
-qint64 ConnSearchModel::lastConnsIdMin(qint64 idMax, int count) const
+void ConnSearchModel::startScan(qint64 connIdTo)
 {
-    const ConnApp *app = searchApp();
-    if (!app) {
-        return idMax - count + 1;
+    m_scanConnId = connIdTo;
+
+    m_scanTimer.start();
+
+    emit scanningChanged();
+}
+
+void ConnSearchModel::stopScan()
+{
+    if (!m_scanTimer.isActive())
+        return;
+
+    m_scanTimer.stop();
+
+    emit scanningChanged();
+}
+
+void ConnSearchModel::scanConnRows()
+{
+    QVector<ConnRow> connRows;
+    loadConnRowsBefore(m_scanConnId, connRows);
+
+    if (!connRows.isEmpty()) {
+        m_scanConnId = connRows.constFirst().connId;
     }
 
-    /* The program's last connections */
-    return DbQuery(sqliteDb())
-            .sql(StatSql::sqlSelectAppConnIds)
-            .vars({
-                    DbVar::nullable(app->confAppId),
-                    DbVar::nullable(app->appPath),
-                    1,
-                    count - 1,
-            })
-            .execute()
-            .toLongLong();
+    prependMatchedConnRows(connRows);
+
+    /* The oldest connection is scanned */
+    const bool isScanned = (connRows.size() < connsBatchCount);
+
+    if (isScanned || m_connRows.size() >= foundConnsLimit()) {
+        stopScan();
+    }
+}
+
+int ConnSearchModel::foundConnsLimit() const
+{
+    return (m_appliedConnsLimit > 0) ? m_appliedConnsLimit : foundConnsMax;
 }
 
 void ConnSearchModel::applyFilters()
@@ -314,9 +356,9 @@ void ConnSearchModel::appendMatchedConnRows(const QVector<ConnRow> &connRows)
         return;
 
     if (isSorting()) {
-        insertConnRowsSorted(matchedRows);
+        appendConnRowsSorted(matchedRows);
     } else {
-        insertConnRowsByTime(matchedRows);
+        insertConnRowsByTime(m_connRows.size(), matchedRows);
     }
 
     removeConnRowsOverLimit();
@@ -324,10 +366,7 @@ void ConnSearchModel::appendMatchedConnRows(const QVector<ConnRow> &connRows)
 
 void ConnSearchModel::removeConnRowsOverLimit()
 {
-    if (m_appliedConnsLimit <= 0)
-        return;
-
-    removeConnRowsAt(0, m_connRows.size() - m_appliedConnsLimit);
+    removeConnRowsAt(0, m_connRows.size() - foundConnsLimit());
 }
 
 void ConnSearchModel::loadConnHosts(QVector<ConnRow> &connRows, qint64 connIdMin) const
@@ -358,9 +397,37 @@ void ConnSearchModel::loadConnHosts(QVector<ConnRow> &connRows, qint64 connIdMin
 
 void ConnSearchModel::loadConnRows(qint64 connIdFrom, QVector<ConnRow> &connRows, int count)
 {
-    const QString sql = sqlBase() + sqlSearchWhere() + " ORDER BY t.conn_id LIMIT ?2;";
+    const int oldCount = connRows.size();
 
-    QVariantList vars = { connIdFrom, count };
+    loadConnRowsBySql(sqlSearch(/*isBefore=*/false), connIdFrom, count, connRows);
+
+    if (connRows.size() > oldCount) {
+        m_lastConnId = connRows.constLast().connId;
+    }
+}
+
+void ConnSearchModel::loadConnRowsBefore(
+        qint64 connIdTo, QVector<ConnRow> &connRows, int count) const
+{
+    const int oldCount = connRows.size();
+
+    loadConnRowsBySql(sqlSearch(/*isBefore=*/true), connIdTo, count, connRows);
+
+    // The rows are loaded descending by conn_id
+    std::reverse(connRows.begin() + oldCount, connRows.end());
+}
+
+QString ConnSearchModel::sqlSearch(bool isBefore) const
+{
+    return sqlBase() + (isBefore ? " WHERE t.conn_id < ?1" : " WHERE t.conn_id > ?1")
+            + sqlSearchConds()
+            + (isBefore ? " ORDER BY t.conn_id DESC LIMIT ?2;" : " ORDER BY t.conn_id LIMIT ?2;");
+}
+
+void ConnSearchModel::loadConnRowsBySql(
+        const QString &sql, qint64 connId, int count, QVector<ConnRow> &connRows) const
+{
+    QVariantList vars = { connId, count };
     fillSearchVars(vars);
 
     SqliteStmt stmt;
@@ -372,32 +439,53 @@ void ConnSearchModel::loadConnRows(qint64 connIdFrom, QVector<ConnRow> &connRows
     while (stmt.step() == SqliteStmt::StepRow) {
         fillConnRow(connRow, stmt);
 
-        m_lastConnId = connRow.connId;
-
         connRows.append(connRow);
     }
 }
 
-void ConnSearchModel::insertConnRowsByTime(const QVector<ConnRow> &connRows)
+void ConnSearchModel::prependMatchedConnRows(const QVector<ConnRow> &connRows)
+{
+    QVector<ConnRow> matchedRows = matchedConnRows(connRows);
+
+    // The newest ones up to the limit
+    const int excessCount = m_connRows.size() + matchedRows.size() - foundConnsLimit();
+    if (excessCount > 0) {
+        matchedRows.remove(0, qMin(excessCount, matchedRows.size()));
+    }
+
+    if (matchedRows.isEmpty())
+        return;
+
+    if (isSorting()) {
+        prependConnRowsSorted(matchedRows);
+    } else {
+        insertConnRowsByTime(0, matchedRows);
+    }
+}
+
+void ConnSearchModel::insertConnRows(int index, const QVector<ConnRow> &connRows)
+{
+    if (index == m_connRows.size()) {
+        m_connRows.append(connRows);
+        return;
+    }
+
+    m_connRows = m_connRows.mid(0, index) + connRows + m_connRows.mid(index);
+}
+
+void ConnSearchModel::insertConnRowsByTime(int index, const QVector<ConnRow> &connRows)
 {
     const int count = connRows.size();
-    const int first = isAscendingOrder() ? m_connRows.size() : 0;
+    const int first = isAscendingOrder() ? index : (m_connRows.size() - index);
 
     beginInsertRows({}, first, first + count - 1);
-    m_connRows.append(connRows);
+    insertConnRows(index, connRows);
     invalidateRowCache();
     endInsertRows();
 }
 
-void ConnSearchModel::insertConnRowsSorted(const QVector<ConnRow> &connRows)
+void ConnSearchModel::insertFirstConnRowsSorted(const QVector<ConnRow> &connRows)
 {
-    if (!m_connRows.isEmpty()) {
-        for (const auto &connRow : connRows) {
-            insertConnRowSorted(connRow);
-        }
-        return;
-    }
-
     // The loaded rows are sorted at once
     beginInsertRows({}, 0, connRows.size() - 1);
     m_connRows = connRows;
@@ -406,11 +494,45 @@ void ConnSearchModel::insertConnRowsSorted(const QVector<ConnRow> &connRows)
     endInsertRows();
 }
 
-void ConnSearchModel::insertConnRowSorted(const ConnRow &connRow)
+void ConnSearchModel::appendConnRowsSorted(const QVector<ConnRow> &connRows)
 {
-    const int index = m_connRows.size();
-    m_connRows.append(connRow);
+    if (m_connRows.isEmpty()) {
+        insertFirstConnRowsSorted(connRows);
+        return;
+    }
 
+    for (const auto &connRow : connRows) {
+        m_connRows.append(connRow);
+        insertConnRowSorted(m_connRows.size() - 1);
+    }
+}
+
+void ConnSearchModel::prependConnRowsSorted(const QVector<ConnRow> &connRows)
+{
+    if (m_connRows.isEmpty()) {
+        insertFirstConnRowsSorted(connRows);
+        return;
+    }
+
+    const int oldCount = m_connRows.size();
+    const int count = connRows.size();
+
+    // The rows are inserted at the end, then sorted at once
+    beginInsertRows({}, oldCount, oldCount + count - 1);
+    insertConnRows(0, connRows);
+    m_sortedIndexes.shiftInserted(0, count);
+    for (int index = 0; index < count; ++index) {
+        m_sortedIndexes.insert(oldCount + index, index);
+    }
+    invalidateRowCache();
+    endInsertRows();
+
+    const QVector<int> oldIndexes = m_sortedIndexes.indexes();
+    resortConnRows(oldIndexes);
+}
+
+void ConnSearchModel::insertConnRowSorted(int index)
+{
     const int row =
             m_sortedIndexes.insertRow(index, [&](int i, int j) { return isConnRowLess(i, j); });
 

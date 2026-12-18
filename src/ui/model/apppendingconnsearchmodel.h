@@ -31,10 +31,13 @@ protected slots:
     void updateSearch() override;
 
 protected:
+    /* The listed rows are loaded at once */
+    void startSearch() override;
+
     StatConnManager *connManager() const override;
 
     /* The program's pending (Ask to Connect) connections, not timed out yet */
-    QString sqlSearchWhere() const override;
+    QString sqlSearchConds() const override;
     void fillSearchVars(QVariantList &vars) const override;
 
 private:

@@ -45,6 +45,9 @@ public:
 
     void removeRows(int firstRow, int lastRow);
 
+    /* Shift the indexes from the inserted range of the items */
+    void shiftInserted(int index, int count);
+
     /* Shift the indexes after the removed range of the items */
     void shiftRemoved(int index, int count);
 

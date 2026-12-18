@@ -97,14 +97,19 @@ void AppPendingConnSearchModel::updateSearch()
     updateTimer();
 }
 
+void AppPendingConnSearchModel::startSearch()
+{
+    updateConnIdRange();
+}
+
 StatConnManager *AppPendingConnSearchModel::connManager() const
 {
     return Fort::pendingConnManager();
 }
 
-QString AppPendingConnSearchModel::sqlSearchWhere() const
+QString AppPendingConnSearchModel::sqlSearchConds() const
 {
-    return AppConnSearchModel::sqlSearchWhere() + " AND t.conn_time > ?5";
+    return AppConnSearchModel::sqlSearchConds() + " AND t.conn_time > ?5";
 }
 
 void AppPendingConnSearchModel::fillSearchVars(QVariantList &vars) const

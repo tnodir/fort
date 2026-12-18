@@ -1,5 +1,7 @@
 #include "controlcommandconn.h"
 
+#include <limits>
+
 #include <conf/confappmanager.h>
 #include <fortglobal.h>
 #include <model/appconnsearchmodel.h>
@@ -73,10 +75,13 @@ bool listConns(ProcessCommandResult &r, const QVariantList &args)
             hasAppPath ? args[1].toString().trimmed() : QString());
 
     const qint64 after = fields["after"].toLongLong();
-    const qint64 connIdFrom = (after >= 0) ? after : model->searchConnIdMin(limit) - 1;
 
     QVector<ConnRow> connRows;
-    model->loadConnRows(connIdFrom, connRows, limit);
+    if (after >= 0) {
+        model->loadConnRows(after, connRows, limit);
+    } else {
+        model->loadConnRowsBefore(std::numeric_limits<qint64>::max(), connRows, limit);
+    }
 
     r.errorMessage = ControlCommandConn::connsText(connRows);
 

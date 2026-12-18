@@ -224,11 +224,6 @@ const char *const StatSql::sqlSelectMaxConnId = "SELECT MAX(conn_id) FROM conn;"
     "  WHERE app_id IN (SELECT app_id FROM a)"                                                     \
     "    OR inherit_app_id IN (SELECT app_id FROM a)"
 
-const char *const StatSql::sqlSelectAppConnIds =
-        SQL_WITH_APP_IDS "SELECT conn_id"
-                         "  FROM conn" SQL_WHERE_APP_CONNS "  ORDER BY conn_id DESC"
-                         "  LIMIT ?3 OFFSET ?4;";
-
 const char *const StatSql::sqlDeleteAppConns =
         SQL_WITH_APP_IDS "DELETE FROM conn" SQL_WHERE_APP_CONNS "  RETURNING conn_id;";
 

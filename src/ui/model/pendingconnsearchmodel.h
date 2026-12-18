@@ -15,7 +15,7 @@ protected:
     StatConnManager *connManager() const override;
 
     /* The pending connections, not timed out yet */
-    QString sqlSearchWhere() const override;
+    QString sqlSearchConds() const override;
     void fillSearchVars(QVariantList &vars) const override;
 };
 

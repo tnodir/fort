@@ -27,6 +27,13 @@ void SortedIndexes::removeRows(int firstRow, int lastRow)
     m_indexes.remove(firstRow, lastRow - firstRow + 1);
 }
 
+void SortedIndexes::shiftInserted(int index, int count)
+{
+    for (int &i : m_indexes) {
+        i += (i >= index) ? count : 0;
+    }
+}
+
 void SortedIndexes::shiftRemoved(int index, int count)
 {
     const int indexEnd = index + count;

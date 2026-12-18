@@ -10,9 +10,9 @@ StatConnManager *PendingConnSearchModel::connManager() const
     return Fort::pendingConnManager();
 }
 
-QString PendingConnSearchModel::sqlSearchWhere() const
+QString PendingConnSearchModel::sqlSearchConds() const
 {
-    return ConnSearchModel::sqlSearchWhere() + " AND t.conn_time > ?3";
+    return ConnSearchModel::sqlSearchConds() + " AND t.conn_time > ?3";
 }
 
 void PendingConnSearchModel::fillSearchVars(QVariantList &vars) const
