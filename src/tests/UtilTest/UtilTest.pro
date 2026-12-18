@@ -16,6 +16,7 @@ HEADERS += \
     tst_fileutil.h \
     tst_filterline.h \
     tst_formatutil.h \
+    tst_idspackutil.h \
     tst_ioccontainer.h \
     tst_jsonfilter.h \
     tst_netutil.h \

@@ -4,7 +4,7 @@
 
 #include <fortglobal.h>
 #include <rpc/rpcmanager.h>
-#include <util/variantutil.h>
+#include <util/idspackutil.h>
 
 using namespace Fort;
 
@@ -19,7 +19,9 @@ inline bool processStatConnManagerRpcResult(
         return true;
     case Control::Rpc_StatConnManager_deleteConns: {
         QVector<qint64> connIds;
-        VariantUtil::listToVector(p.args.value(0).toList(), connIds);
+        if (!IdsPackUtil::unpackIds(
+                    p.args.value(0).toByteArray(), connIds, statConnManager->lastConnId()))
+            return false;
 
         statConnManager->deleteConns(connIds);
         return true;
@@ -46,13 +48,8 @@ void StatConnManagerRpc::deleteConn(qint64 connIdTo)
 
 void StatConnManagerRpc::deleteConns(const QVector<qint64> &connIds)
 {
-    QVariantList connIdVarList;
-    VariantUtil::vectorToList(connIds, connIdVarList);
-
-    QVariantList args;
-    VariantUtil::addToList(args, QVariant(connIdVarList));
-
-    rpcManager()->doOnServer(Control::Rpc_StatConnManager_deleteConns, args);
+    rpcManager()->doOnServer(
+            Control::Rpc_StatConnManager_deleteConns, { IdsPackUtil::packIds(connIds) });
 }
 
 void StatConnManagerRpc::deleteAppConns(qint64 confAppId, const QString &appPath)
