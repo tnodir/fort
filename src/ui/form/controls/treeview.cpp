@@ -1,7 +1,10 @@
 #include "treeview.h"
 
 #include <QContextMenuEvent>
+#include <QHeaderView>
 #include <QMenu>
+#include <QPainter>
+#include <QStyle>
 
 #include <algorithm>
 
@@ -89,4 +92,34 @@ void TreeView::contextMenuEvent(QContextMenuEvent *event)
     if (m_menu) {
         m_menu->popup(event->globalPos());
     }
+}
+
+void TreeView::drawRow(
+        QPainter *painter, const QStyleOptionViewItem &option, const QModelIndex &index) const
+{
+    QTreeView::drawRow(painter, option, index);
+
+    const int gridHint = style()->styleHint(QStyle::SH_Table_GridLineColor, &option, this);
+
+    const bool rightToLeft = isRightToLeft();
+    const int top = option.rect.top();
+    const int bottom = option.rect.bottom();
+    const int columnCount = header()->count();
+
+    painter->save();
+    painter->setPen(QColor::fromRgba(static_cast<QRgb>(gridHint)));
+
+    for (int column = 0; column < columnCount; ++column) {
+        if (isColumnHidden(column))
+            continue;
+
+        const int left = columnViewportPosition(column);
+        const int right = left + columnWidth(column) - 1;
+        const int x = rightToLeft ? left : right;
+
+        painter->drawLine(left, bottom, right, bottom);
+        painter->drawLine(x, top, x, bottom);
+    }
+
+    painter->restore();
 }

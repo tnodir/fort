@@ -30,6 +30,10 @@ protected:
 
     void contextMenuEvent(QContextMenuEvent *event) override;
 
+    // The lines at the columns' ends and the row's bottom, as QTableView's grid
+    void drawRow(QPainter *painter, const QStyleOptionViewItem &option,
+            const QModelIndex &index) const override;
+
 private:
     QMenu *m_menu = nullptr;
 };
