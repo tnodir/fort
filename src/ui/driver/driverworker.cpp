@@ -32,11 +32,10 @@ bool DriverWorker::readLogAsync(LogBuffer *logBuffer)
     return logBufferUsed;
 }
 
-bool DriverWorker::cancelAsyncIo()
+void DriverWorker::cancelAsyncIo()
 {
     QMutexLocker locker(&m_mutex);
 
-    const bool wasCancelled = !m_cancelled;
     m_cancelled = true;
 
     if (m_isLogReading) {
@@ -45,19 +44,6 @@ bool DriverWorker::cancelAsyncIo()
         do {
             m_cancelledWaitCondition.wait(&m_mutex);
         } while (m_isLogReading);
-    }
-
-    return wasCancelled;
-}
-
-void DriverWorker::continueAsyncIo()
-{
-    QMutexLocker locker(&m_mutex);
-
-    m_cancelled = false;
-
-    if (m_logBuffer) {
-        m_bufferWaitCondition.wakeAll();
     }
 }
 

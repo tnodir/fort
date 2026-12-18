@@ -16,7 +16,6 @@ public:
     enum OpenFlag : qint8 {
         ReadOnly = 0x01,
         ReadWrite = 0x02,
-        Overlapped = 0x04,
     };
     Q_ENUM(OpenFlag)
     Q_DECLARE_FLAGS(OpenFlags, OpenFlag)
@@ -52,8 +51,6 @@ public:
     virtual ~Device();
     CLASS_DELETE_COPY_MOVE(Device)
 
-    bool isOverlapped() const { return (m_flags & Overlapped) != 0; }
-
     bool isOpened() const;
 
 public slots:
@@ -70,8 +67,6 @@ public slots:
     bool ioctlWait(IoOverlapped &ov, qsizetype *retSize = nullptr);
 
 private:
-    quint32 m_flags = 0;
-
     void *m_handle = nullptr;
 };
 

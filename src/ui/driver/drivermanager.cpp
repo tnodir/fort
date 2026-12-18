@@ -233,15 +233,9 @@ bool DriverManager::writeData(quint32 code, QByteArray &buf)
 
 bool DriverManager::ioctlData(quint32 code, QByteArray &inBuf, QByteArray &outBuf)
 {
-    const bool wasCancelled = driverWorker()->cancelAsyncIo();
-
     qsizetype retSize = 0;
 
     const bool ok = device().ioctl(code, inBuf, outBuf, &retSize);
-
-    if (wasCancelled) {
-        driverWorker()->continueAsyncIo();
-    }
 
     outBuf.resize(retSize);
 

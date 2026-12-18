@@ -54,9 +54,8 @@ bool Device::open(const QString &filePath, quint32 flags)
     const DWORD share = FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE;
     const DWORD creation = OPEN_EXISTING;
     const DWORD attr = FILE_ATTRIBUTE_NORMAL | (SECURITY_SQOS_PRESENT | SECURITY_IDENTIFICATION)
-            | ((flags & Overlapped) != 0 ? FILE_FLAG_OVERLAPPED : 0);
+            | FILE_FLAG_OVERLAPPED;
 
-    m_flags = flags;
     m_handle = CreateFileW(
             (LPCWSTR) filePath.utf16(), access, share, nullptr, creation, attr, nullptr);
 
@@ -80,20 +79,8 @@ bool Device::cancelIo(IoOverlapped &ov)
 
 bool Device::ioctl(quint32 code, const IoBuffer &in, const IoBuffer &out, qsizetype *retSize)
 {
-    if (isOverlapped()) {
-        IoOverlapped ov;
-        return ioctlStart(ov, code, in, out) && ioctlWait(ov, retSize);
-    }
-
-    DWORD size = 0; // lpBytesReturned cannot be nullptr on Win7
-    const bool ok =
-            DeviceIoControl(m_handle, code, in.data, in.size, out.data, out.size, &size, nullptr);
-
-    if (retSize) {
-        *retSize = size;
-    }
-
-    return ok;
+    IoOverlapped ov;
+    return ioctlStart(ov, code, in, out) && ioctlWait(ov, retSize);
 }
 
 bool Device::ioctlStart(IoOverlapped &ov, quint32 code, const IoBuffer &in, const IoBuffer &out)

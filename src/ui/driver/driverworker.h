@@ -26,8 +26,7 @@ signals:
 
 public slots:
     bool readLogAsync(LogBuffer *logBuffer);
-    bool cancelAsyncIo();
-    void continueAsyncIo();
+    void cancelAsyncIo();
     void close();
 
 private:
