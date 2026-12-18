@@ -799,6 +799,10 @@ Make sure that you have a fresh backup.</source>
         <translation>حذف تا این ردیف</translation>
     </message>
     <message>
+        <source>Remove Program&apos;s Connections</source>
+        <translation>حذف اتصال‌های برنامه</translation>
+    </message>
+    <message>
         <source>Clear All</source>
         <translation>پاک کردن همه</translation>
     </message>
@@ -825,6 +829,10 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Are you sure to remove connections till this row?</source>
         <translation>آیا از حذف اتصال‌ها تا این ردیف اطمینان دارید؟</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove all connections of the program?</source>
+        <translation>آیا از حذف همه اتصال‌های برنامه اطمینان دارید؟</translation>
     </message>
     <message>
         <source>Shown: %1</source>

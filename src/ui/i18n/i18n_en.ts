@@ -797,6 +797,10 @@ Make sure that you have a fresh backup.</source>
         <translation></translation>
     </message>
     <message>
+        <source>Remove Program&apos;s Connections</source>
+        <translation></translation>
+    </message>
+    <message>
         <source>Clear All</source>
         <translation></translation>
     </message>
@@ -822,6 +826,10 @@ Make sure that you have a fresh backup.</source>
     </message>
     <message>
         <source>Are you sure to remove connections till this row?</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Are you sure to remove all connections of the program?</source>
         <translation></translation>
     </message>
     <message>

@@ -799,6 +799,10 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
         <translation>Gỡ bỏ đến dòng này</translation>
     </message>
     <message>
+        <source>Remove Program&apos;s Connections</source>
+        <translation>Gỡ bỏ kết nối của chương trình</translation>
+    </message>
+    <message>
         <source>Clear All</source>
         <translation>Xóa tất cả</translation>
     </message>
@@ -825,6 +829,10 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
     <message>
         <source>Are you sure to remove connections till this row?</source>
         <translation>Bạn có chắc chắn muốn xóa các kết nối cho đến dòng này không?</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove all connections of the program?</source>
+        <translation>Bạn có chắc muốn gỡ bỏ tất cả kết nối của chương trình?</translation>
     </message>
     <message>
         <source>Shown: %1</source>

@@ -799,6 +799,10 @@ Make sure that you have a fresh backup.</source>
         <translation>删除到此行</translation>
     </message>
     <message>
+        <source>Remove Program&apos;s Connections</source>
+        <translation>删除程序的连接</translation>
+    </message>
+    <message>
         <source>Clear All</source>
         <translation>清除所有</translation>
     </message>
@@ -825,6 +829,10 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Are you sure to remove connections till this row?</source>
         <translation>您确定要删除到此行的连接吗？</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove all connections of the program?</source>
+        <translation>确定要删除该程序的所有连接吗？</translation>
     </message>
     <message>
         <source>Shown: %1</source>

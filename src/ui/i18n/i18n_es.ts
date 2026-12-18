@@ -799,6 +799,10 @@ Asegúrese de tener una copia de seguridad reciente.</translation>
         <translation>Eliminar hasta esta fila</translation>
     </message>
     <message>
+        <source>Remove Program&apos;s Connections</source>
+        <translation>Eliminar conexiones del programa</translation>
+    </message>
+    <message>
         <source>Clear All</source>
         <translation>Borrar todo</translation>
     </message>
@@ -825,6 +829,10 @@ Asegúrese de tener una copia de seguridad reciente.</translation>
     <message>
         <source>Are you sure to remove connections till this row?</source>
         <translation>¿Está seguro de que desea eliminar las conexiones hasta esta fila?</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove all connections of the program?</source>
+        <translation>¿Está seguro de eliminar todas las conexiones del programa?</translation>
     </message>
     <message>
         <source>Shown: %1</source>
