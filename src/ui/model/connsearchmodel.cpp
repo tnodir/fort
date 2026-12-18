@@ -121,6 +121,7 @@ void ConnSearchModel::clearConnRows()
 
     /* The conn_id-s are reused after the table's clearing */
     removeConnRowsAt(0, m_connRows.size());
+    m_appPaths.clear();
     m_lastConnId = 0;
 }
 
@@ -130,6 +131,7 @@ void ConnSearchModel::reloadConnRows()
 
     m_connRows.clear();
     m_sortedIndexes.clear();
+    m_appPaths.clear();
     m_lastConnId = 0;
 
     if (!isSearching()) {
@@ -407,7 +409,7 @@ void ConnSearchModel::loadConnRows(qint64 connIdFrom, QVector<ConnRow> &connRows
 }
 
 void ConnSearchModel::loadConnRowsBefore(
-        qint64 connIdTo, QVector<ConnRow> &connRows, int count) const
+        qint64 connIdTo, QVector<ConnRow> &connRows, int count)
 {
     const int oldCount = connRows.size();
 
@@ -425,7 +427,7 @@ QString ConnSearchModel::sqlSearch(bool isBefore) const
 }
 
 void ConnSearchModel::loadConnRowsBySql(
-        const QString &sql, qint64 connId, int count, QVector<ConnRow> &connRows) const
+        const QString &sql, qint64 connId, int count, QVector<ConnRow> &connRows)
 {
     QVariantList vars = { connId, count };
     fillSearchVars(vars);
@@ -438,8 +440,20 @@ void ConnSearchModel::loadConnRowsBySql(
 
     while (stmt.step() == SqliteStmt::StepRow) {
         fillConnRow(connRow, stmt);
+        shareAppPath(connRow);
 
         connRows.append(connRow);
+    }
+}
+
+void ConnSearchModel::shareAppPath(ConnRow &connRow)
+{
+    const auto it = m_appPaths.constFind(connRow.appId);
+
+    if (it != m_appPaths.constEnd()) {
+        connRow.appPath = it.value();
+    } else {
+        m_appPaths.insert(connRow.appId, connRow.appPath);
     }
 }
 

@@ -1,6 +1,7 @@
 #ifndef CONNSEARCHMODEL_H
 #define CONNSEARCHMODEL_H
 
+#include <QHash>
 #include <QTimer>
 #include <QVector>
 
@@ -50,7 +51,7 @@ public:
 
     /* The last ones before the id, ascending by conn_id; the not matched rows too */
     void loadConnRowsBefore(
-            qint64 connIdTo, QVector<ConnRow> &connRows, int count = connsBatchCount) const;
+            qint64 connIdTo, QVector<ConnRow> &connRows, int count = connsBatchCount);
 
     /* The matched rows' ids */
     QVector<qint64> connIds() const;
@@ -129,7 +130,10 @@ private:
 
     QString sqlSearch(bool isBefore) const;
     void loadConnRowsBySql(
-            const QString &sql, qint64 connId, int count, QVector<ConnRow> &connRows) const;
+            const QString &sql, qint64 connId, int count, QVector<ConnRow> &connRows);
+
+    /* The program's path is shared by its rows */
+    void shareAppPath(ConnRow &connRow);
 
     void removeConnRowsBefore(qint64 idMin);
 
@@ -172,6 +176,8 @@ private:
     QString m_textFilter;
 
     TextMatcher m_textMatcher;
+
+    QHash<qint64, QString> m_appPaths; // by app_id-s of the loaded rows
 
     QVector<ConnRow> m_connRows; // matched, ascending by conn_id
     SortedIndexes m_sortedIndexes; // of m_connRows by the rows, when sorted by another column
