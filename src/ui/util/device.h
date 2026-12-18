@@ -3,9 +3,10 @@
 
 #include <QByteArray>
 #include <QObject>
-#include <QVarLengthArray>
 
 #include "classhelpers.h"
+
+struct _OVERLAPPED;
 
 class Device
 {
@@ -29,6 +30,24 @@ public:
         char *data = nullptr;
     };
 
+    class IoOverlapped
+    {
+    public:
+        explicit IoOverlapped();
+        ~IoOverlapped();
+        CLASS_DELETE_COPY_MOVE(IoOverlapped)
+
+    private:
+        friend class Device;
+
+        _OVERLAPPED *overlapped();
+
+        void reset();
+
+    private:
+        quint64 m_data[4] = {};
+    };
+
     explicit Device();
     virtual ~Device();
     CLASS_DELETE_COPY_MOVE(Device)
@@ -41,19 +60,19 @@ public slots:
     bool open(const QString &filePath, quint32 flags = ReadWrite);
     bool close();
 
-    bool cancelIo();
+    bool cancelIo(IoOverlapped &ov);
 
     bool ioctl(quint32 code, const IoBuffer &in = {}, const IoBuffer &out = {},
             qsizetype *retSize = nullptr);
 
-    void initOverlapped(void *eventHandle = nullptr);
+    bool ioctlStart(
+            IoOverlapped &ov, quint32 code, const IoBuffer &in = {}, const IoBuffer &out = {});
+    bool ioctlWait(IoOverlapped &ov, qsizetype *retSize = nullptr);
 
 private:
     quint32 m_flags = 0;
 
     void *m_handle = nullptr;
-
-    QVarLengthArray<char, 4 * sizeof(qintptr)> m_buffer;
 };
 
 Q_DECLARE_OPERATORS_FOR_FLAGS(Device::OpenFlags)

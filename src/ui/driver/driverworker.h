@@ -6,7 +6,8 @@
 #include <QRunnable>
 #include <QWaitCondition>
 
-class Device;
+#include <util/device.h>
+
 class LogBuffer;
 
 class DriverWorker : public QObject, public QRunnable
@@ -30,7 +31,7 @@ public slots:
     void close();
 
 private:
-    bool waitLogBuffer();
+    bool waitLogBuffer(quint32 &errorCode);
     void emitReadLogResult(bool success, quint32 errorCode = 0);
 
     void readLog();
@@ -47,6 +48,8 @@ private:
     QMutex m_mutex;
     QWaitCondition m_bufferWaitCondition;
     QWaitCondition m_cancelledWaitCondition;
+
+    Device::IoOverlapped m_overlapped;
 };
 
 #endif // DRIVERWORKER_H

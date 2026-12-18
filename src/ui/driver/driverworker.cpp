@@ -2,7 +2,6 @@
 
 #include <driver/drivercommon.h>
 #include <log/logbuffer.h>
-#include <util/device.h>
 #include <util/osutil.h>
 
 DriverWorker::DriverWorker(Device &device, QObject *parent) : QObject(parent), m_device(device) { }
@@ -41,7 +40,7 @@ bool DriverWorker::cancelAsyncIo()
     m_cancelled = true;
 
     if (m_isLogReading) {
-        device().cancelIo();
+        device().cancelIo(m_overlapped);
 
         do {
             m_cancelledWaitCondition.wait(&m_mutex);
@@ -72,7 +71,7 @@ void DriverWorker::close()
     readLogAsync(nullptr);
 }
 
-bool DriverWorker::waitLogBuffer()
+bool DriverWorker::waitLogBuffer(quint32 &errorCode)
 {
     QMutexLocker locker(&m_mutex);
 
@@ -84,6 +83,11 @@ bool DriverWorker::waitLogBuffer()
     }
 
     m_isLogReading = true;
+
+    // Started under the mutex: cancelAsyncIo() finds it in the driver
+    if (!device().ioctlStart(m_overlapped, DriverCommon::ioctlGetLog(), {}, m_logBuffer->array())) {
+        errorCode = OsUtil::lastErrorCode();
+    }
 
     return true;
 }
@@ -106,18 +110,22 @@ void DriverWorker::emitReadLogResult(bool success, quint32 errorCode)
 
 void DriverWorker::readLog()
 {
-    if (!waitLogBuffer())
-        return;
-
-    QByteArray &array = m_logBuffer->array();
-    qsizetype nr = 0;
-
-    const bool success = device().ioctl(DriverCommon::ioctlGetLog(), {}, array, &nr);
-
     quint32 errorCode = 0;
 
+    if (!waitLogBuffer(errorCode))
+        return;
+
+    if (errorCode != 0) {
+        emitReadLogResult(/*success=*/false, errorCode);
+        return;
+    }
+
+    qsizetype retSize = 0;
+
+    const bool success = device().ioctlWait(m_overlapped, &retSize);
+
     if (success) {
-        m_logBuffer->reset(nr);
+        m_logBuffer->reset(retSize);
     } else if (!m_cancelled) {
         errorCode = OsUtil::lastErrorCode();
     }
