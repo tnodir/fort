@@ -139,6 +139,7 @@ void ConnectionsWindow::hideEditing()
     m_actFilterApp->setVisible(false);
     m_actRemoveConns->setVisible(false);
     m_actRemoveConnsTill->setVisible(false);
+    m_actRemoveAppConns->setVisible(false);
 
     disconnect(m_connListView, &TableView::doubleClicked, m_actAddProgram, &QAction::trigger);
 }
@@ -230,6 +231,7 @@ void ConnectionsWindow::retranslateUi()
     m_actFilterSim->setText(tr("Filter Simulator"));
     m_actRemoveConns->setText(tr("Remove"));
     m_actRemoveConnsTill->setText(tr("Remove Till This Row"));
+    m_actRemoveAppConns->setText(tr("Remove Program's Connections"));
     m_actClearAll->setText(tr("Clear All"));
     m_actFind->setText(tr("Find"));
 
@@ -290,55 +292,7 @@ QLayout *ConnectionsWindow::setupHeader()
     auto layout = new QHBoxLayout();
 
     // Edit Menu
-    auto menu = MenuUtil::createMenu(this);
-
-    m_actAddFilter = menu->addAction(IconCache::icon(":/icons/filter_add.png"), QString());
-    m_actAddFilter->setObjectName("actAddFilter");
-    m_actAddFilter->setShortcut(Qt::ControlModifier | Qt::ShiftModifier | Qt::Key_N);
-
-    m_actAddProgram = menu->addAction(IconCache::icon(":/icons/application.png"), QString());
-    m_actAddProgram->setObjectName("actAddProgram");
-    m_actAddProgram->setShortcut(QKeyCombination(Qt::CTRL, Qt::Key_N));
-
-    m_actFilterApp = menu->addAction(IconCache::icon(":/icons/table_tab_search.png"), QString());
-    m_actFilterApp->setObjectName("actFilterApp");
-
-    menu->addSeparator();
-
-    m_actCopyAsFilter = menu->addAction(IconCache::icon(":/icons/script.png"), QString());
-    m_actCopyAsFilter->setObjectName("actCopyAsFilter");
-    m_actCopyAsFilter->setShortcut(Qt::ControlModifier | Qt::ShiftModifier | Qt::Key_C);
-
-    m_actCopy = menu->addAction(IconCache::icon(":/icons/page_copy.png"), QString());
-    m_actCopy->setObjectName("actCopy");
-    m_actCopy->setShortcut(Qt::Key_Copy);
-
-    m_actLookupIp = menu->addAction(IconCache::icon(":/icons/magnifier.png"), QString());
-    m_actLookupIp->setObjectName("actLookupIp");
-    m_actLookupIp->setShortcut(Qt::ControlModifier | Qt::ShiftModifier | Qt::Key_L);
-
-    m_actFilterSim = menu->addAction(IconCache::icon(":/icons/filter.png"), QString());
-    m_actFilterSim->setObjectName("actFilterSim");
-
-    m_actRemoveConns = menu->addAction(IconCache::icon(":/icons/delete.png"), QString());
-    m_actRemoveConns->setObjectName("actRemoveConns");
-    m_actRemoveConns->setShortcut(Qt::Key_Delete);
-
-    m_actRemoveConnsTill = menu->addAction(IconCache::icon(":/icons/delete.png"), QString());
-    m_actRemoveConnsTill->setObjectName("actRemoveConnsTill");
-
-    m_actClearAll = menu->addAction(IconCache::icon(":/icons/broom.png"), QString());
-    m_actClearAll->setObjectName("actClearAll");
-
-    menu->addSeparator();
-
-    m_actFind = menu->addAction(IconCache::icon(":/icons/magnifier.png"), QString());
-    m_actFind->setObjectName("actFind");
-    m_actFind->setShortcut(QKeySequence::Find);
-
-    m_btEdit = ControlUtil::createButton(":/icons/pencil.png");
-    m_btEdit->setObjectName("btEdit");
-    m_btEdit->setMenu(menu);
+    setupEditMenu();
 
     // Toolbar buttons
     m_btClearAll = ControlUtil::createFlatToolButton(":/icons/broom.png");
@@ -390,6 +344,62 @@ QLayout *ConnectionsWindow::setupHeader()
     return layout;
 }
 
+void ConnectionsWindow::setupEditMenu()
+{
+    auto menu = MenuUtil::createMenu(this);
+
+    m_actAddFilter = menu->addAction(IconCache::icon(":/icons/filter_add.png"), QString());
+    m_actAddFilter->setObjectName("actAddFilter");
+    m_actAddFilter->setShortcut(Qt::ControlModifier | Qt::ShiftModifier | Qt::Key_N);
+
+    m_actAddProgram = menu->addAction(IconCache::icon(":/icons/application.png"), QString());
+    m_actAddProgram->setObjectName("actAddProgram");
+    m_actAddProgram->setShortcut(QKeyCombination(Qt::CTRL, Qt::Key_N));
+
+    m_actFilterApp = menu->addAction(IconCache::icon(":/icons/table_tab_search.png"), QString());
+    m_actFilterApp->setObjectName("actFilterApp");
+
+    menu->addSeparator();
+
+    m_actCopyAsFilter = menu->addAction(IconCache::icon(":/icons/script.png"), QString());
+    m_actCopyAsFilter->setObjectName("actCopyAsFilter");
+    m_actCopyAsFilter->setShortcut(Qt::ControlModifier | Qt::ShiftModifier | Qt::Key_C);
+
+    m_actCopy = menu->addAction(IconCache::icon(":/icons/page_copy.png"), QString());
+    m_actCopy->setObjectName("actCopy");
+    m_actCopy->setShortcut(Qt::Key_Copy);
+
+    m_actLookupIp = menu->addAction(IconCache::icon(":/icons/magnifier.png"), QString());
+    m_actLookupIp->setObjectName("actLookupIp");
+    m_actLookupIp->setShortcut(Qt::ControlModifier | Qt::ShiftModifier | Qt::Key_L);
+
+    m_actFilterSim = menu->addAction(IconCache::icon(":/icons/filter.png"), QString());
+    m_actFilterSim->setObjectName("actFilterSim");
+
+    m_actRemoveConns = menu->addAction(IconCache::icon(":/icons/delete.png"), QString());
+    m_actRemoveConns->setObjectName("actRemoveConns");
+    m_actRemoveConns->setShortcut(Qt::Key_Delete);
+
+    m_actRemoveConnsTill = menu->addAction(IconCache::icon(":/icons/delete.png"), QString());
+    m_actRemoveConnsTill->setObjectName("actRemoveConnsTill");
+
+    m_actRemoveAppConns = menu->addAction(IconCache::icon(":/icons/delete.png"), QString());
+    m_actRemoveAppConns->setObjectName("actRemoveAppConns");
+
+    m_actClearAll = menu->addAction(IconCache::icon(":/icons/broom.png"), QString());
+    m_actClearAll->setObjectName("actClearAll");
+
+    menu->addSeparator();
+
+    m_actFind = menu->addAction(IconCache::icon(":/icons/magnifier.png"), QString());
+    m_actFind->setObjectName("actFind");
+    m_actFind->setShortcut(QKeySequence::Find);
+
+    m_btEdit = ControlUtil::createButton(":/icons/pencil.png");
+    m_btEdit->setObjectName("btEdit");
+    m_btEdit->setMenu(menu);
+}
+
 void ConnectionsWindow::setupHeaderConnections()
 {
     setupConnRowAction(m_actAddFilter, [&](const ConnRow &connRow) { addConnFilter(connRow); });
@@ -419,6 +429,14 @@ void ConnectionsWindow::setupHeaderConnections()
         windowManager()->showConfirmBox(
                 this, [&] { deleteConnsTill(connListCurrentIndex()); },
                 tr("Are you sure to remove connections till this row?"));
+    });
+    setupConnRowAction(m_actRemoveAppConns, [&](const ConnRow &connRow) {
+        windowManager()->showConfirmBox(
+                this,
+                [this, confAppId = connRow.confAppId, appPath = connRow.appPath] {
+                    ctrl()->deleteAppConns(confAppId, appPath);
+                },
+                tr("Are you sure to remove all connections of the program?"));
     });
     connect(m_actClearAll, &QAction::triggered, this, [&] {
         windowManager()->showConfirmBox(this, [&] { clearConns(); }, clearConnsConfirmText());
@@ -619,6 +637,7 @@ void ConnectionsWindow::setupTableConnsChanged()
 
         m_actRemoveConns->setEnabled(connSelected);
         m_actRemoveConnsTill->setEnabled(connSelected && canRemoveTill);
+        m_actRemoveAppConns->setEnabled(connSelected);
         m_appInfoRow->setVisible(connSelected);
     };
 

@@ -84,6 +84,7 @@ private:
 
     void setupUi();
     QLayout *setupHeader();
+    void setupEditMenu();
     void setupHeaderConnections();
     void setupConnRowAction(
             QAction *action, const std::function<void(const ConnRow &connRow)> &func);
@@ -132,6 +133,7 @@ private:
     QAction *m_actFilterSim = nullptr;
     QAction *m_actRemoveConns = nullptr;
     QAction *m_actRemoveConnsTill = nullptr;
+    QAction *m_actRemoveAppConns = nullptr;
     QAction *m_actClearAll = nullptr;
     QAction *m_actFind = nullptr;
     QToolButton *m_btClearAll = nullptr;
