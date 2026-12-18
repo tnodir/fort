@@ -12,7 +12,7 @@ bool isInRange(int pos, int length, int min, int max)
     return pos >= min && pos + length - 1 <= max;
 }
 
-/* Below the rect or above it, if only that fits the screen */
+/* Below the rect or above it, if only that fits the screen; else by the screen's bottom edge */
 int nextToY(const QRect &r, int height, const QRect &screen, int spacing)
 {
     const int belowY = r.bottom() + 1 + spacing;
@@ -23,10 +23,10 @@ int nextToY(const QRect &r, int height, const QRect &screen, int spacing)
     if (isInRange(aboveY, height, screen.top(), screen.bottom()))
         return aboveY;
 
-    return belowY;
+    return qBound(screen.top(), belowY, screen.bottom() + 1 - height);
 }
 
-/* By the rect's left edge or by its right edge, if only that fits the screen */
+/* By the rect's left edge or by its right edge, if only that fits the screen; else within it */
 int nextToX(const QRect &r, int width, const QRect &screen)
 {
     const int leftX = r.left();
@@ -37,7 +37,7 @@ int nextToX(const QRect &r, int width, const QRect &screen)
     if (isInRange(rightX, width, screen.left(), screen.right()))
         return rightX;
 
-    return leftX;
+    return qBound(screen.left(), leftX, screen.right() + 1 - width);
 }
 
 bool acceptsFocus(const QWidget *w)
