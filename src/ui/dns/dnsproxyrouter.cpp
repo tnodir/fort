@@ -31,8 +31,6 @@ void DnsProxyRouter::close()
     m_servers.clear();
     m_requests.clear();
 
-    clearProcProxyIds();
-
     updateState();
 
     for (auto &resolver : m_proxyResolvers) {
@@ -46,16 +44,6 @@ void DnsProxyRouter::update()
 
     updateState();
     updateProxyResolvers();
-}
-
-void DnsProxyRouter::clearProcProxyIds()
-{
-    m_procProxyIds.clear();
-}
-
-void DnsProxyRouter::removeProcProxyId(quint32 pid)
-{
-    m_procProxyIds.remove(pid);
 }
 
 // Also of the Proxy's DNS option turned off
@@ -295,18 +283,7 @@ quint8 DnsProxyRouter::queryProxyId(quint32 pid, const QString &name)
 // The failure doesn't fail all queries: they go directly
 quint8 DnsProxyRouter::processProxyId(quint32 pid)
 {
-    const auto it = m_procProxyIds.constFind(pid);
-    if (it != m_procProxyIds.cend()) {
-        return it.value();
-    }
-
-    const std::optional<quint8> proxyId = m_funcs.procProxyId(pid, m_servers.first());
-    if (!proxyId)
-        return 0;
-
-    m_procProxyIds.insert(pid, *proxyId);
-
-    return *proxyId;
+    return m_funcs.procProxyId(pid, m_servers.first()).value_or(0);
 }
 
 // By the name's Hosts Zones: the address Zones don't take a name

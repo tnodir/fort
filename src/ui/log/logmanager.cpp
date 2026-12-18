@@ -362,8 +362,6 @@ bool LogManager::processLogEntryProcExit(LogBuffer *logBuffer)
 
     activityManager()->logProcExit(procExitEntry);
 
-    emit processExited(procExitEntry.pid());
-
     return true;
 }
 

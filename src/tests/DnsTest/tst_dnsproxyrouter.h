@@ -423,39 +423,20 @@ TEST_F(DnsProxyRouterTest, error)
     ASSERT_EQ(m_router.error(), DnsProxyRouter::ErrorNone);
 }
 
-TEST_F(DnsProxyRouterTest, procProxyCache)
+TEST_F(DnsProxyRouterTest, procProxyChanged)
 {
-    m_procProxyIds = { { 100, 1 }, { 200, 0 } };
+    m_procProxyIds = { { 100, 1 } };
 
     open();
 
-    // Hit
     resolveByProcess(1, "a.example", 100);
+    ASSERT_EQ(refusedError(1), "No proxy addresses");
+
+    // The process's Program has no Proxy now: read by the next query
+    m_procProxyIds = { { 100, 0 } };
+
     resolveByProcess(2, "b.example", 100);
-    resolveByProcess(3, "c.example", 200);
-    resolveByProcess(4, "d.example", 200);
-    ASSERT_EQ(m_procProxyReads, 2);
-    ASSERT_EQ(refusedError(2), "No proxy addresses");
-    ASSERT_TRUE(isDirect(4));
-
-    // The failed read isn't cached
-    resolveByProcess(5, "e.example", 300);
-    resolveByProcess(6, "f.example", 300);
-    ASSERT_EQ(m_procProxyReads, 4);
-
-    // Cleared
-    m_router.clearProcProxyIds();
-    resolveByProcess(7, "g.example", 100);
-    ASSERT_EQ(m_procProxyReads, 5);
-
-    // Removed by the process's exit
-    resolveByProcess(8, "h.example", 200);
-    ASSERT_EQ(m_procProxyReads, 6);
-
-    m_router.removeProcProxyId(100);
-    resolveByProcess(9, "i.example", 100);
-    resolveByProcess(10, "j.example", 200);
-    ASSERT_EQ(m_procProxyReads, 7);
+    ASSERT_TRUE(isDirect(2));
 }
 
 TEST_F(DnsProxyRouterTest, noQueryEventsDirect)

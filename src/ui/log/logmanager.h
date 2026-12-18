@@ -30,8 +30,6 @@ signals:
     void errorMessageChanged();
     void systemTimeChanged();
 
-    void processExited(quint32 pid);
-
 private slots:
     void processLogBuffer(LogBuffer *logBuffer, bool success, quint32 errorCode);
 
