@@ -13,7 +13,7 @@ class AppConnsWindow : public ConnectionsWindow
     Q_OBJECT
 
 public:
-    explicit AppConnsWindow(const App &app, QWidget *parent = nullptr);
+    explicit AppConnsWindow(const App &app, QWidget *parent = nullptr, QWidget *opener = nullptr);
 
     AppConnSearchModel *appConnListModel() const;
 
@@ -64,12 +64,15 @@ private:
 
     bool updateApp(const App &app);
 
+    void moveNextToOwner();
+
 private:
     bool m_appLogAllowedConn : 1 = true;
     bool m_appLogBlockedConn : 1 = true;
 
     LineEdit *m_editAppName = nullptr;
     QWidget *m_appNameSeparator = nullptr;
+    QWidget *m_opener = nullptr;
 };
 
 #endif // APPCONNSWINDOW_H

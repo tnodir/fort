@@ -27,9 +27,11 @@ QString appNameOrPath(const App &app)
 
 }
 
-AppConnsWindow::AppConnsWindow(const App &app, QWidget *parent) :
+AppConnsWindow::AppConnsWindow(const App &app, QWidget *parent, QWidget *opener) :
     AppConnsWindow(app, parent, Qt::Window)
 {
+    m_opener = opener;
+
     setupWindow();
 }
 
@@ -74,16 +76,13 @@ void AppConnsWindow::restoreWindowState()
     const auto &iniUser = Fort::iniUser();
     const auto group = iniGroup();
 
-    // The saved size only: next to the owner or at the default position, not over each other
-    auto owner = parentWidget();
-    const QSize defaultSize = owner ? QSize(800, minimumHeight()) : QSize(800, 600);
+    // The saved size only: next to the owner or to the opener, not over it
+    const QSize defaultSize = parentWidget() ? QSize(800, minimumHeight()) : QSize(800, 600);
     const QSize size = iniUser.windowGeometry(group).size();
 
     resize(size.isEmpty() ? defaultSize : size);
 
-    if (owner) {
-        moveNextTo(owner);
-    }
+    moveNextToOwner();
 
     const bool maximized = iniUser.windowMaximized(group);
     stateWatcher()->reset(geometry(), maximized);
@@ -96,6 +95,22 @@ void AppConnsWindow::restoreWindowState()
 
     // By the program's path
     updateProgramColumnHidden();
+}
+
+void AppConnsWindow::moveNextToOwner()
+{
+    if (auto owner = parentWidget()) {
+        moveNextTo(owner);
+        return;
+    }
+
+    if (!m_opener)
+        return;
+
+    // The opener's window: the Main one, if it's docked
+    moveNextTo(m_opener->window());
+
+    m_opener = nullptr;
 }
 
 void AppConnsWindow::retranslateWindowTitle()

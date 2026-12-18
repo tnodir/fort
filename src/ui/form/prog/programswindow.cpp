@@ -820,7 +820,7 @@ void ProgramsWindow::openAppConnsWindow()
     if (appRow.isNull())
         return;
 
-    auto connsWindow = new AppConnsWindow(appRow);
+    auto connsWindow = new AppConnsWindow(appRow, /*parent=*/nullptr, /*opener=*/this);
     ControlUtil::deleteOnClose(connsWindow);
 
     connect(windowManager(), &WindowManager::aboutToCloseAllWindows, connsWindow, &QWidget::close);
