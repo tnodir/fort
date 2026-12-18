@@ -612,6 +612,10 @@ Prepričajte se, da imate svežo varnostno kopijo.</translation>
         <translation>Način filtra</translation>
     </message>
     <message>
+        <source>LAN</source>
+        <translation>LAN</translation>
+    </message>
+    <message>
         <source>Zone</source>
         <translation>Področje</translation>
     </message>

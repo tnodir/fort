@@ -612,6 +612,10 @@ Make sure that you have a fresh backup.</source>
         <translation>过滤模式</translation>
     </message>
     <message>
+        <source>LAN</source>
+        <translation>局域网</translation>
+    </message>
+    <message>
         <source>Zone</source>
         <translation>区域</translation>
     </message>

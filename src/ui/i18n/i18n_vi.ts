@@ -612,6 +612,10 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
         <translation>Chế độ lọc</translation>
     </message>
     <message>
+        <source>LAN</source>
+        <translation>LAN</translation>
+    </message>
+    <message>
         <source>Zone</source>
         <translation>Vùng</translation>
     </message>

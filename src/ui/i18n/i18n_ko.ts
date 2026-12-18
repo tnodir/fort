@@ -612,6 +612,10 @@ Make sure that you have a fresh backup.</source>
         <translation>필터 모드</translation>
     </message>
     <message>
+        <source>LAN</source>
+        <translation>LAN</translation>
+    </message>
+    <message>
         <source>Zone</source>
         <translation>대역</translation>
     </message>

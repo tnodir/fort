@@ -611,6 +611,10 @@ Certifique-se de que possui um backup recente.</translation>
         <translation>Modo do Filtro</translation>
     </message>
     <message>
+        <source>LAN</source>
+        <translation>LAN</translation>
+    </message>
+    <message>
         <source>Zone</source>
         <translation>Zona</translation>
     </message>

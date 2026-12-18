@@ -612,6 +612,10 @@ Upewnij się, że masz świeżą kopię zapasową.</translation>
         <translation>Tryb filtrowania</translation>
     </message>
     <message>
+        <source>LAN</source>
+        <translation>LAN</translation>
+    </message>
+    <message>
         <source>Zone</source>
         <translation>Strefa</translation>
     </message>

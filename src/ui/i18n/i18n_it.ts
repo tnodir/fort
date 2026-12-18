@@ -612,6 +612,10 @@ Assicurati di avere un nuovo backup.</translation>
         <translation>Modalità filtro</translation>
     </message>
     <message>
+        <source>LAN</source>
+        <translation>LAN</translation>
+    </message>
+    <message>
         <source>Zone</source>
         <translation>Zona</translation>
     </message>

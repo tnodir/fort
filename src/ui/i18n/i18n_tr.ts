@@ -612,6 +612,10 @@ Yeni bir yedeğin olduğundan emin ol.</translation>
         <translation>Filtreleme Modu </translation>
     </message>
     <message>
+        <source>LAN</source>
+        <translation>LAN</translation>
+    </message>
+    <message>
         <source>Zone</source>
         <translation>Bölge</translation>
     </message>

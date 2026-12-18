@@ -612,6 +612,10 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
         <translation>Mod de filtrare</translation>
     </message>
     <message>
+        <source>LAN</source>
+        <translation>LAN</translation>
+    </message>
+    <message>
         <source>Zone</source>
         <translation>Zonă</translation>
     </message>

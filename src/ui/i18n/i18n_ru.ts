@@ -612,6 +612,10 @@ Make sure that you have a fresh backup.</source>
         <translation>Режим фильтра</translation>
     </message>
     <message>
+        <source>LAN</source>
+        <translation>Локальная сеть</translation>
+    </message>
+    <message>
         <source>Zone</source>
         <translation>Зона</translation>
     </message>

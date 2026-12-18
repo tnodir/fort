@@ -612,6 +612,10 @@ Assurez-vous que vous avez une nouvelle sauvegarde.</translation>
         <translation>Mode de filtrage</translation>
     </message>
     <message>
+        <source>LAN</source>
+        <translation>LAN</translation>
+    </message>
+    <message>
         <source>Zone</source>
         <translation>Zone</translation>
     </message>

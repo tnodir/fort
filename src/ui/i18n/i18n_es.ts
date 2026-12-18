@@ -612,6 +612,10 @@ Asegúrese de tener una copia de seguridad reciente.</translation>
         <translation>Modo de filtrado</translation>
     </message>
     <message>
+        <source>LAN</source>
+        <translation>LAN</translation>
+    </message>
+    <message>
         <source>Zone</source>
         <translation>Zona</translation>
     </message>

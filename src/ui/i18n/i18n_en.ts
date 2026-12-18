@@ -610,6 +610,10 @@ Make sure that you have a fresh backup.</source>
         <translation></translation>
     </message>
     <message>
+        <source>LAN</source>
+        <translation></translation>
+    </message>
+    <message>
         <source>Zone</source>
         <translation></translation>
     </message>

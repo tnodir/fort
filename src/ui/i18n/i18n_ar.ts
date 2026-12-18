@@ -612,6 +612,10 @@ Make sure that you have a fresh backup.</source>
         <translation>نمط المرشّح</translation>
     </message>
     <message>
+        <source>LAN</source>
+        <translation>LAN</translation>
+    </message>
+    <message>
         <source>Zone</source>
         <translation>المنطقة</translation>
     </message>

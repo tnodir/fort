@@ -612,6 +612,10 @@ Make sure that you have a fresh backup.</source>
         <translation>حالت فیلتر</translation>
     </message>
     <message>
+        <source>LAN</source>
+        <translation>شبکه محلی</translation>
+    </message>
+    <message>
         <source>Zone</source>
         <translation>منطقه</translation>
     </message>
