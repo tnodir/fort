@@ -26,7 +26,8 @@ HEADERS += \
     tst_stringutil.h \
     tst_timeperiod.h \
     tst_uitestutil.h \
-    tst_wildmatch.h
+    tst_wildmatch.h \
+    tst_workermanager.h
 
 SOURCES += \
     tst_main.cpp

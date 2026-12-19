@@ -9,4 +9,6 @@ class WorkerManager;
 
 using WorkerJobPtr = QSharedPointer<WorkerJob>;
 
+inline constexpr unsigned long WORKER_TIMEOUT_MSEC = 5000;
+
 #endif // WORKER_TYPES_H

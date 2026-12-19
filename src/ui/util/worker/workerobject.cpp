@@ -20,13 +20,13 @@ void WorkerObject::run()
 
     doJobs();
 
-    manager()->workerFinished(this);
+    manager()->workerFinished();
 }
 
-void WorkerObject::doJobs()
+void WorkerObject::doJobs(unsigned long timeoutMsec)
 {
     for (;;) {
-        WorkerJobPtr job = manager()->dequeueJob();
+        WorkerJobPtr job = manager()->dequeueJob(/*byWorker=*/true, timeoutMsec);
         if (!job)
             break;
 

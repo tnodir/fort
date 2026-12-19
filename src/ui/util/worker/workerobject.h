@@ -21,7 +21,7 @@ public:
     void run() override;
 
 protected:
-    void doJobs();
+    void doJobs(unsigned long timeoutMsec = WORKER_TIMEOUT_MSEC);
 
     virtual void doJob(WorkerJob &job);
 

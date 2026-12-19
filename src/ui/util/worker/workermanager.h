@@ -12,8 +12,6 @@
 
 #include "worker_types.h"
 
-inline constexpr unsigned long WORKER_TIMEOUT_MSEC = 5000;
-
 class WorkerManager : public QObject
 {
     Q_OBJECT
@@ -35,11 +33,11 @@ public slots:
     void abortWorkers();
 
     void enqueueJob(WorkerJobPtr job);
-    WorkerJobPtr dequeueJob(unsigned long timeoutMsec = WORKER_TIMEOUT_MSEC);
+    WorkerJobPtr dequeueJob(bool byWorker, unsigned long timeoutMsec);
 
     void runQueuedJobs();
 
-    void workerFinished(WorkerObject *worker);
+    void workerFinished();
 
 protected:
     virtual WorkerObject *createWorker();
@@ -60,8 +58,8 @@ private:
     volatile bool m_aborted = false;
 
     int m_maxWorkersCount = 0;
-
-    QList<WorkerObject *> m_workers;
+    int m_workersCount = 0; // till workerFinished()
+    int m_activeWorkersCount = 0; // till the worker leaves in dequeueJob()
 
     QQueue<WorkerJobPtr> m_jobQueue;
 
