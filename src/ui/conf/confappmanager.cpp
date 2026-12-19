@@ -37,9 +37,6 @@ const QLoggingCategory LC("confApp");
 inline constexpr int APP_END_TIMER_INTERVAL_MIN = 100;
 inline constexpr int APP_END_TIMER_INTERVAL_MAX = 24 * 60 * 60 * 1000; // 1 day
 
-inline constexpr char windowsPublisherSigner[] =
-        "CN=Microsoft Windows, O=Microsoft Corporation, C=US";
-inline constexpr char windowsPublisherName[] = "Microsoft Windows";
 inline constexpr char windowsPublisherPresetCode[] = "allowWindowsPublisher";
 
 using AppsMap = QHash<qint64, QString>;
@@ -106,9 +103,7 @@ void ConfAppManager::setupByConfIni()
 
     m_allowWindowsPublisher = allow;
 
-    Publisher publisher;
-    publisher.signer = windowsPublisherSigner;
-    publisher.name = windowsPublisherName;
+    Publisher publisher = Publisher::windowsPublisher();
 
     if (allow) {
         addPresetPublisherApp(publisher, windowsPublisherPresetCode);

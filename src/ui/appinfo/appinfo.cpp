@@ -18,12 +18,15 @@ Publisher AppInfo::signPublisher() const
     return { .signer = signer, .name = signerName, .subject = signerSubject };
 }
 
+// The preset publisher's certificate chaining to another root doesn't make the file its
 AppFileSnapshot AppInfo::fileSnapshot() const
 {
+    const bool isSignerValid = isSignValid() && Publisher::isSignerRootAllowed(signer, signerRoot);
+
     return {
         .signStatus = signStatus,
         .version = productVersion,
-        .signer = isSignValid() ? signer : QString(),
+        .signer = isSignerValid ? signer : QString(),
         .subject = signerSubject,
         .hash = fileHash,
     };

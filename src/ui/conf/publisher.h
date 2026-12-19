@@ -15,6 +15,13 @@ public:
     // code, by its name
     static bool isExcludedFile(const QString &filePath);
 
+    // The signer's certificate chains to the root with the SHA-1 thumbprint: the preset
+    // publisher's only to its known roots
+    static bool isSignerRootAllowed(const QString &signer, const QByteArray &rootThumbprint);
+
+    // The preset publisher of the Windows files
+    static Publisher windowsPublisher();
+
 public:
     quint16 publisherId = 0; // 0 - none
 

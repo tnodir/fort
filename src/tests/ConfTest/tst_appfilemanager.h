@@ -510,6 +510,38 @@ TEST_F(AppFileManagerTest, excludedFilePublisher)
     ASSERT_EQ(filePublisherId("C:\\tools\\rundll32.exe"), 0);
 }
 
+// The preset publisher "Microsoft Windows" only by its roots, the other publishers by any root
+TEST_F(AppFileManagerTest, windowsPublisherRoots)
+{
+    Publisher windowsPublisher = Publisher::windowsPublisher();
+    ASSERT_TRUE(m_confAppManager.addPublisher(windowsPublisher));
+
+    Publisher publisher;
+    publisher.signer = "CN=Test, O=Test Inc, C=US";
+    ASSERT_TRUE(m_confAppManager.addPublisher(publisher));
+
+    const auto filePublisherId = [&](const QString &signer, const char *rootHex) {
+        AppInfo appInfo;
+        appInfo.signStatus = AppInfo::SignValid;
+        appInfo.signer = signer;
+        appInfo.signerRoot = QByteArray::fromHex(rootHex);
+
+        return m_appFileManager.fileAnswer(appInfo.fileSnapshot(), appPath, App()).publisher_id;
+    };
+
+    constexpr char root2010[] = "3B1EFD3A66EA28B16697394703A72CA340A05BD5";
+    constexpr char root2001[] = "CDD4EEAE6000AC7F40C3802C171E30148030C072";
+    constexpr char root2011[] = "8F43288AD272F3103B6FB1428485EA3014C0BCFE";
+
+    ASSERT_EQ(filePublisherId(windowsPublisher.signer, root2010), windowsPublisher.publisherId);
+    ASSERT_EQ(filePublisherId(windowsPublisher.signer, root2001), windowsPublisher.publisherId);
+    ASSERT_EQ(filePublisherId(windowsPublisher.signer, root2011), 0);
+    ASSERT_EQ(filePublisherId(windowsPublisher.signer, ""), 0);
+
+    ASSERT_EQ(filePublisherId(publisher.signer, root2011), publisher.publisherId);
+    ASSERT_EQ(filePublisherId(publisher.signer, ""), publisher.publisherId);
+}
+
 // The file's change against the snapshot by the mode of asking again
 TEST(AppFileSnapshotTest, isChanged)
 {
