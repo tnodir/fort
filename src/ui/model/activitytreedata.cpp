@@ -571,7 +571,8 @@ QVariant ActivityTreeData::decoration(const ActivityNode *node, int column)
 
 QVariant ActivityTreeData::font(const ActivityNode *node, int column)
 {
-    if (node->type == ActivityNodeType::App) {
+    // The Programs, or the processes without the grouping
+    if (node->parent->type == ActivityNodeType::Root) {
         return (column == int(ActivityColumn::Program)) ? GuiUtil::fontBold() : QVariant();
     }
 
