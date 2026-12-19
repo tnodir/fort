@@ -43,6 +43,8 @@ TEST_F(AppSignUtilTest, catalogSigned)
     ASSERT_EQ(appInfo.signer, "CN=Microsoft Windows, O=Microsoft Corporation, C=US");
     ASSERT_EQ(appInfo.signerName, "Microsoft Windows");
     ASSERT_TRUE(appInfo.signerSubject.startsWith("CN=Microsoft Windows, "));
+    // Microsoft Root Certificate Authority 2010
+    ASSERT_EQ(appInfo.signerRoot.toHex().toUpper(), "3B1EFD3A66EA28B16697394703A72CA340A05BD5");
     ASSERT_EQ(appInfo.fileHash.size(), 32);
 
     ASSERT_TRUE(appInfo.fileKey.hasUsn());
@@ -83,6 +85,7 @@ TEST_F(AppSignUtilTest, unsignedModifiedCopy)
 
     ASSERT_EQ(int(appInfo.signStatus), int(AppInfo::SignUnsigned));
     ASSERT_TRUE(appInfo.signer.isEmpty());
+    ASSERT_TRUE(appInfo.signerRoot.isEmpty());
     ASSERT_EQ(appInfo.fileHash.size(), 32);
 }
 

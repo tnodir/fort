@@ -10,6 +10,7 @@ CREATE TABLE app(
   signer TEXT,
   signer_name TEXT,
   signer_subject TEXT,
+  signer_root BLOB,
   file_hash BLOB,
   file_mod_time INTEGER,
   file_size INTEGER,

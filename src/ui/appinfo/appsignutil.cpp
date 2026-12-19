@@ -109,6 +109,27 @@ QString certSubject(PCCERT_CONTEXT cert)
     return certNameString(cert, CERT_NAME_RDN_TYPE, &strType);
 }
 
+QByteArray certThumbprint(PCCERT_CONTEXT cert)
+{
+    BYTE hash[20];
+    DWORD hashSize = sizeof(hash);
+
+    if (!CertGetCertificateContextProperty(cert, CERT_SHA1_HASH_PROP_ID, hash, &hashSize))
+        return {};
+
+    return QByteArray(reinterpret_cast<const char *>(hash), int(hashSize));
+}
+
+// The SHA-1 thumbprint of the chain's self-signed root; empty - no root
+QByteArray chainRootThumbprint(const CRYPT_PROVIDER_SGNR *signer)
+{
+    const CRYPT_PROVIDER_CERT &root = signer->pasCertChain[signer->csCertChain - 1];
+    if (!root.fSelfSigned)
+        return {};
+
+    return certThumbprint(root.pCert);
+}
+
 qint64 readFileUsn(HANDLE hFile)
 {
     alignas(USN_RECORD_V3) BYTE buf[sizeof(USN_RECORD_V3) + MAX_PATH * sizeof(WCHAR)];
@@ -345,6 +366,7 @@ void FileSignVerifier::fillSigner(HANDLE stateData)
     m_appInfo.signer = certSigner(cert);
     m_appInfo.signerName = certNameString(cert, CERT_NAME_SIMPLE_DISPLAY_TYPE);
     m_appInfo.signerSubject = certSubject(cert);
+    m_appInfo.signerRoot = chainRootThumbprint(signer);
 }
 
 }

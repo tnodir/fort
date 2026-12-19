@@ -76,6 +76,7 @@ public:
     QString signer; // the signing certificate's subject: CN, O, C
     QString signerName;
     QString signerSubject;
+    QByteArray signerRoot; // the SHA-1 thumbprint of the signer's chain's root
 };
 
 Q_DECLARE_METATYPE(AppInfo)

@@ -13,14 +13,14 @@
 
 namespace {
 
-inline constexpr int DATABASE_USER_VERSION = 8;
+inline constexpr int DATABASE_USER_VERSION = 9;
 
 inline constexpr int APP_CACHE_MAX_COUNT = 3000;
 inline constexpr int APP_PURGE_INTERVAL = 3000; // 3 seconds
 
 const char *const sqlSelectAppInfo =
         "SELECT alt_path, file_descr, company_name, product_name, product_ver,"
-        "    sign_status, signer, signer_name, signer_subject, file_hash,"
+        "    sign_status, signer, signer_name, signer_subject, signer_root, file_hash,"
         "    file_mod_time, file_size, file_volume, file_id, file_usn, icon_id"
         "  FROM app WHERE path = ?1;";
 
@@ -37,9 +37,10 @@ const char *const sqlUpdateIconRefCount = "UPDATE icon"
 
 const char *const sqlInsertAppInfo =
         "INSERT INTO app(path, alt_path, file_descr, company_name, product_name, product_ver,"
-        "    sign_status, signer, signer_name, signer_subject, file_hash,"
+        "    sign_status, signer, signer_name, signer_subject, signer_root, file_hash,"
         "    file_mod_time, file_size, file_volume, file_id, file_usn, icon_id)"
-        "  VALUES(?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17);";
+        "  VALUES(?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17,"
+        "    ?18);";
 
 void fillAppInfo(const SqliteStmt &stmt, AppInfo &appInfo)
 {
@@ -52,13 +53,14 @@ void fillAppInfo(const SqliteStmt &stmt, AppInfo &appInfo)
     appInfo.signer = stmt.columnText(6);
     appInfo.signerName = stmt.columnText(7);
     appInfo.signerSubject = stmt.columnText(8);
-    appInfo.fileHash = stmt.columnBlob(9);
-    appInfo.fileModTime = stmt.columnDateTime(10);
-    appInfo.fileKey.size = stmt.columnInt64(11);
-    appInfo.fileKey.volumeSerial = quint32(stmt.columnInt64(12));
-    appInfo.fileKey.fileId = quint64(stmt.columnInt64(13));
-    appInfo.fileKey.usn = stmt.columnInt64(14);
-    appInfo.iconId = stmt.columnInt64(15);
+    appInfo.signerRoot = stmt.columnBlob(9);
+    appInfo.fileHash = stmt.columnBlob(10);
+    appInfo.fileModTime = stmt.columnDateTime(11);
+    appInfo.fileKey.size = stmt.columnInt64(12);
+    appInfo.fileKey.volumeSerial = quint32(stmt.columnInt64(13));
+    appInfo.fileKey.fileId = quint64(stmt.columnInt64(14));
+    appInfo.fileKey.usn = stmt.columnInt64(15);
+    appInfo.iconId = stmt.columnInt64(16);
 }
 
 const char *const sqlSelectAppCount = "SELECT count(*) FROM app;";
@@ -227,6 +229,7 @@ void AppInfoManager::saveAppInfo(
         appInfo.signer,
         appInfo.signerName,
         appInfo.signerSubject,
+        appInfo.signerRoot,
         appInfo.fileHash,
         appInfo.fileModTime,
         appInfo.fileKey.size,
