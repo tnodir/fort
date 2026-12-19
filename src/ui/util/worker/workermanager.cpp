@@ -107,7 +107,7 @@ void WorkerManager::enqueueJob(WorkerJobPtr job)
     m_jobWaitCondition.wakeOne();
 }
 
-WorkerJobPtr WorkerManager::dequeueJob(bool byWorker, unsigned long timeoutMsec)
+WorkerJobPtr WorkerManager::dequeueJob(unsigned long timeoutMsec)
 {
     QMutexLocker locker(&m_mutex);
 
@@ -116,10 +116,10 @@ WorkerJobPtr WorkerManager::dequeueJob(bool byWorker, unsigned long timeoutMsec)
             break; // timed out
     }
 
-    WorkerJobPtr job = (aborted() || m_jobQueue.isEmpty()) ? nullptr : m_jobQueue.dequeue();
+    WorkerJobPtr job = takeJob();
 
     // The worker leaves: a job enqueued till its workerFinished() starts another one
-    if (!job && byWorker) {
+    if (!job) {
         --m_activeWorkersCount;
     }
 
@@ -128,12 +128,23 @@ WorkerJobPtr WorkerManager::dequeueJob(bool byWorker, unsigned long timeoutMsec)
 
 void WorkerManager::runQueuedJobs()
 {
+    QMutexLocker locker(&m_mutex);
+
     for (;;) {
-        WorkerJobPtr job = dequeueJob(/*byWorker=*/false, /*timeoutMsec=*/0);
+        WorkerJobPtr job = takeJob();
         if (!job)
             break;
 
+        locker.unlock();
+
         job->doJob(this);
         job->reportResult(this);
+
+        locker.relock();
     }
+}
+
+WorkerJobPtr WorkerManager::takeJob()
+{
+    return (aborted() || m_jobQueue.isEmpty()) ? nullptr : m_jobQueue.dequeue();
 }

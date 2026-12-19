@@ -33,7 +33,7 @@ public slots:
     void abortWorkers();
 
     void enqueueJob(WorkerJobPtr job);
-    WorkerJobPtr dequeueJob(bool byWorker, unsigned long timeoutMsec);
+    WorkerJobPtr dequeueJob(unsigned long timeoutMsec);
 
     void runQueuedJobs();
 
@@ -53,6 +53,8 @@ private:
     bool checkNewWorkerNeeded() const;
 
     void clearJobQueue();
+
+    WorkerJobPtr takeJob();
 
 private:
     volatile bool m_aborted = false;
