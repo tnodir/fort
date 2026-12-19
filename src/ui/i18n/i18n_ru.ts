@@ -720,6 +720,10 @@ Make sure that you have a fresh backup.</source>
         <translation>QUIC не проксируется: браузеры переходят на TCP</translation>
     </message>
     <message>
+        <source>IPv6 isn&apos;t proxied with the &quot;Proxy IPv6&quot; option off</source>
+        <translation>IPv6 не проксируется с выключенной опцией &quot;Проксировать IPv6&quot;</translation>
+    </message>
+    <message>
         <source>Dropped</source>
         <translation>Отброшено</translation>
     </message>
@@ -3996,6 +4000,16 @@ The addresses of the Hosts Zones are known by the DNS Forwarder only.</source>
 QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall back to TCP</source>
         <translation>Проксировать и UDP-соединения (только SOCKS5), иначе они блокируются.
 QUIC (UDP-порт 443) не проксируется: он блокируется, браузеры переходят на TCP</translation>
+    </message>
+    <message>
+        <source>Proxy IPv6</source>
+        <translation>Проксировать IPv6</translation>
+    </message>
+    <message>
+        <source>Proxy the IPv6 connections too, else they&apos;re blocked at once:
+the Programs fall back to IPv4, e.g. for a proxy without IPv6</source>
+        <translation>Проксировать и IPv6-соединения, иначе они сразу блокируются:
+программы переходят на IPv4, например, для прокси без IPv6</translation>
     </message>
     <message>
         <source>Proxy DNS</source>

@@ -720,6 +720,10 @@ Assicurati di avere un nuovo backup.</translation>
         <translation>QUIC non passa dal proxy: i browser ripiegano su TCP</translation>
     </message>
     <message>
+        <source>IPv6 isn&apos;t proxied with the &quot;Proxy IPv6&quot; option off</source>
+        <translation>IPv6 non passa dal proxy con l&apos;opzione &quot;Proxy IPv6&quot; disattivata</translation>
+    </message>
+    <message>
         <source>Dropped</source>
         <translation>Scartata</translation>
     </message>
@@ -3996,6 +4000,16 @@ Gli indirizzi delle Zone host sono noti solo all&apos;Inoltro DNS.</translation>
 QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall back to TCP</source>
         <translation>Fai passare dal proxy anche le connessioni UDP (solo SOCKS5), altrimenti vengono bloccate.
 QUIC (porta UDP 443) non passa dal proxy: viene bloccato, i browser ripiegano su TCP</translation>
+    </message>
+    <message>
+        <source>Proxy IPv6</source>
+        <translation>Proxy IPv6</translation>
+    </message>
+    <message>
+        <source>Proxy the IPv6 connections too, else they&apos;re blocked at once:
+the Programs fall back to IPv4, e.g. for a proxy without IPv6</source>
+        <translation>Fai passare dal proxy anche le connessioni IPv6, altrimenti vengono bloccate subito:
+i programmi ripiegano su IPv4, ad es. per un proxy senza IPv6</translation>
     </message>
     <message>
         <source>Proxy DNS</source>

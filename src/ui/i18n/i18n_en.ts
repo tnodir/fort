@@ -718,6 +718,10 @@ Make sure that you have a fresh backup.</source>
         <translation></translation>
     </message>
     <message>
+        <source>IPv6 isn&apos;t proxied with the &quot;Proxy IPv6&quot; option off</source>
+        <translation></translation>
+    </message>
+    <message>
         <source>Dropped</source>
         <translation></translation>
     </message>
@@ -3926,6 +3930,15 @@ The addresses of the Hosts Zones are known by the DNS Forwarder only.</source>
     <message>
         <source>Proxy the UDP connections too (SOCKS5 only), else they&apos;re blocked.
 QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall back to TCP</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Proxy IPv6</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Proxy the IPv6 connections too, else they&apos;re blocked at once:
+the Programs fall back to IPv4, e.g. for a proxy without IPv6</source>
         <translation></translation>
     </message>
     <message>

@@ -720,6 +720,10 @@ Make sure that you have a fresh backup.</source>
         <translation>QUIC 不经过代理：浏览器会回退到 TCP</translation>
     </message>
     <message>
+        <source>IPv6 isn&apos;t proxied with the &quot;Proxy IPv6&quot; option off</source>
+        <translation>“代理 IPv6”选项关闭时，IPv6 不经过代理</translation>
+    </message>
+    <message>
         <source>Dropped</source>
         <translation>已丢弃</translation>
     </message>
@@ -3996,6 +4000,16 @@ The addresses of the Hosts Zones are known by the DNS Forwarder only.</source>
 QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall back to TCP</source>
         <translation>也代理 UDP 连接（仅 SOCKS5），否则将被阻止。
 QUIC（UDP 端口 443）不经过代理：它会被阻止，浏览器会回退到 TCP</translation>
+    </message>
+    <message>
+        <source>Proxy IPv6</source>
+        <translation>代理 IPv6</translation>
+    </message>
+    <message>
+        <source>Proxy the IPv6 connections too, else they&apos;re blocked at once:
+the Programs fall back to IPv4, e.g. for a proxy without IPv6</source>
+        <translation>也代理 IPv6 连接，否则将被立即阻止：
+程序会回退到 IPv4，例如代理不支持 IPv6 时</translation>
     </message>
     <message>
         <source>Proxy DNS</source>

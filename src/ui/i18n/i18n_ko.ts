@@ -720,6 +720,10 @@ Make sure that you have a fresh backup.</source>
         <translation>QUIC은 프록시를 거치지 않습니다: 브라우저는 TCP로 대체합니다</translation>
     </message>
     <message>
+        <source>IPv6 isn&apos;t proxied with the &quot;Proxy IPv6&quot; option off</source>
+        <translation>&quot;IPv6 프록시&quot; 옵션이 꺼져 있으면 IPv6는 프록시를 거치지 않습니다</translation>
+    </message>
+    <message>
         <source>Dropped</source>
         <translation>취소됨</translation>
     </message>
@@ -3996,6 +4000,16 @@ The addresses of the Hosts Zones are known by the DNS Forwarder only.</source>
 QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall back to TCP</source>
         <translation>UDP 연결도 프록시를 거치게 합니다(SOCKS5만). 그렇지 않으면 차단됩니다.
 QUIC(UDP 포트 443)은 프록시를 거치지 않습니다: 차단되며, 브라우저는 TCP로 대체합니다</translation>
+    </message>
+    <message>
+        <source>Proxy IPv6</source>
+        <translation>IPv6 프록시</translation>
+    </message>
+    <message>
+        <source>Proxy the IPv6 connections too, else they&apos;re blocked at once:
+the Programs fall back to IPv4, e.g. for a proxy without IPv6</source>
+        <translation>IPv6 연결도 프록시를 거치게 합니다. 그렇지 않으면 즉시 차단됩니다:
+프로그램은 IPv4로 대체합니다(예: IPv6를 지원하지 않는 프록시)</translation>
     </message>
     <message>
         <source>Proxy DNS</source>

@@ -720,6 +720,10 @@ Make sure that you have a fresh backup.</source>
         <translation>لا يمر QUIC عبر الوكيل: تعود المتصفحات إلى TCP</translation>
     </message>
     <message>
+        <source>IPv6 isn&apos;t proxied with the &quot;Proxy IPv6&quot; option off</source>
+        <translation>لا يمر IPv6 عبر الوكيل عند إيقاف خيار &quot;وكيل IPv6&quot;</translation>
+    </message>
+    <message>
         <source>Dropped</source>
         <translation>مُسقَط</translation>
     </message>
@@ -3996,6 +4000,16 @@ The addresses of the Hosts Zones are known by the DNS Forwarder only.</source>
 QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall back to TCP</source>
         <translation>تمرير اتصالات UDP عبر الوكيل أيضًا (SOCKS5 فقط)، وإلا فإنها تُحظر.
 لا يمر QUIC (منفذ UDP 443) عبر الوكيل: إنه يُحظر، وتعود المتصفحات إلى TCP</translation>
+    </message>
+    <message>
+        <source>Proxy IPv6</source>
+        <translation>وكيل IPv6</translation>
+    </message>
+    <message>
+        <source>Proxy the IPv6 connections too, else they&apos;re blocked at once:
+the Programs fall back to IPv4, e.g. for a proxy without IPv6</source>
+        <translation>تمرير اتصالات IPv6 عبر الوكيل أيضًا، وإلا فإنها تُحظر فورًا:
+تعود البرامج إلى IPv4، مثلًا عند وكيل بلا IPv6</translation>
     </message>
     <message>
         <source>Proxy DNS</source>

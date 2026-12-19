@@ -720,6 +720,10 @@ Prepričajte se, da imate svežo varnostno kopijo.</translation>
         <translation>QUIC ne gre prek proxyja: brskalniki preklopijo na TCP</translation>
     </message>
     <message>
+        <source>IPv6 isn&apos;t proxied with the &quot;Proxy IPv6&quot; option off</source>
+        <translation>IPv6 ne gre prek proxyja z izklopljeno možnostjo &quot;Proxy za IPv6&quot;</translation>
+    </message>
+    <message>
         <source>Dropped</source>
         <translation>Zavrženo</translation>
     </message>
@@ -3996,6 +4000,16 @@ Naslove Področij gostiteljev pozna samo Posredovalnik DNS.</translation>
 QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall back to TCP</source>
         <translation>Prek proxyja usmeri tudi povezave UDP (samo SOCKS5), sicer so blokirane.
 QUIC (vrata UDP 443) ne gre prek proxyja: je blokiran, brskalniki preklopijo na TCP</translation>
+    </message>
+    <message>
+        <source>Proxy IPv6</source>
+        <translation>Proxy za IPv6</translation>
+    </message>
+    <message>
+        <source>Proxy the IPv6 connections too, else they&apos;re blocked at once:
+the Programs fall back to IPv4, e.g. for a proxy without IPv6</source>
+        <translation>Prek proxyja usmeri tudi povezave IPv6, sicer so takoj blokirane:
+programi preklopijo na IPv4, npr. pri proxyju brez IPv6</translation>
     </message>
     <message>
         <source>Proxy DNS</source>

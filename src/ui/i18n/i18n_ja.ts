@@ -720,6 +720,10 @@ Make sure that you have a fresh backup.</source>
         <translation>QUIC はプロキシを経由しません: ブラウザーは TCP にフォールバックします</translation>
     </message>
     <message>
+        <source>IPv6 isn&apos;t proxied with the &quot;Proxy IPv6&quot; option off</source>
+        <translation>「IPv6 をプロキシ経由にする」オプションがオフの場合、IPv6 はプロキシを経由しません</translation>
+    </message>
+    <message>
         <source>Dropped</source>
         <translation>破棄済み</translation>
     </message>
@@ -3996,6 +4000,16 @@ The addresses of the Hosts Zones are known by the DNS Forwarder only.</source>
 QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall back to TCP</source>
         <translation>UDP 接続もプロキシを経由させます (SOCKS5 のみ)。それ以外はブロックされます。
 QUIC (UDP ポート 443) はプロキシを経由しません: ブロックされ、ブラウザーは TCP にフォールバックします</translation>
+    </message>
+    <message>
+        <source>Proxy IPv6</source>
+        <translation>IPv6 をプロキシ経由にする</translation>
+    </message>
+    <message>
+        <source>Proxy the IPv6 connections too, else they&apos;re blocked at once:
+the Programs fall back to IPv4, e.g. for a proxy without IPv6</source>
+        <translation>IPv6 接続もプロキシを経由させます。それ以外は直ちにブロックされます:
+プログラムは IPv4 にフォールバックします (例: IPv6 に対応していないプロキシの場合)</translation>
     </message>
     <message>
         <source>Proxy DNS</source>

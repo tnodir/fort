@@ -720,6 +720,10 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
         <translation>QUIC nu trece prin proxy: browserele revin la TCP</translation>
     </message>
     <message>
+        <source>IPv6 isn&apos;t proxied with the &quot;Proxy IPv6&quot; option off</source>
+        <translation>IPv6 nu trece prin proxy cu opțiunea „Proxy pentru IPv6” dezactivată</translation>
+    </message>
+    <message>
         <source>Dropped</source>
         <translation>Abandonată</translation>
     </message>
@@ -3996,6 +4000,16 @@ Adresele Zonelor de gazde sunt cunoscute doar de Redirecționarea DNS.</translat
 QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall back to TCP</source>
         <translation>Trece prin proxy și conexiunile UDP (doar SOCKS5), altfel sunt blocate.
 QUIC (portul UDP 443) nu trece prin proxy: este blocat, browserele revin la TCP</translation>
+    </message>
+    <message>
+        <source>Proxy IPv6</source>
+        <translation>Proxy pentru IPv6</translation>
+    </message>
+    <message>
+        <source>Proxy the IPv6 connections too, else they&apos;re blocked at once:
+the Programs fall back to IPv4, e.g. for a proxy without IPv6</source>
+        <translation>Trece prin proxy și conexiunile IPv6, altfel sunt blocate imediat:
+programele revin la IPv4, de ex. pentru un proxy fără IPv6</translation>
     </message>
     <message>
         <source>Proxy DNS</source>

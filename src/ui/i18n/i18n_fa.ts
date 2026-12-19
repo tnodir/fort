@@ -720,6 +720,10 @@ Make sure that you have a fresh backup.</source>
         <translation>QUIC از طریق پروکسی نمی‌رود: مرورگرها به TCP برمی‌گردند</translation>
     </message>
     <message>
+        <source>IPv6 isn&apos;t proxied with the &quot;Proxy IPv6&quot; option off</source>
+        <translation>با خاموش بودن گزینه «پروکسی IPv6»، IPv6 از طریق پروکسی نمی‌رود</translation>
+    </message>
+    <message>
         <source>Dropped</source>
         <translation>رهاشده</translation>
     </message>
@@ -3996,6 +4000,16 @@ The addresses of the Hosts Zones are known by the DNS Forwarder only.</source>
 QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall back to TCP</source>
         <translation>اتصال‌های UDP نیز از طریق پروکسی بروند (فقط SOCKS5)، وگرنه مسدود می‌شوند.
 QUIC (پورت UDP 443) از طریق پروکسی نمی‌رود: مسدود می‌شود، مرورگرها به TCP برمی‌گردند</translation>
+    </message>
+    <message>
+        <source>Proxy IPv6</source>
+        <translation>پروکسی IPv6</translation>
+    </message>
+    <message>
+        <source>Proxy the IPv6 connections too, else they&apos;re blocked at once:
+the Programs fall back to IPv4, e.g. for a proxy without IPv6</source>
+        <translation>اتصال‌های IPv6 نیز از طریق پروکسی بروند، وگرنه فوراً مسدود می‌شوند:
+برنامه‌ها به IPv4 برمی‌گردند، مثلاً برای پروکسی بدون IPv6</translation>
     </message>
     <message>
         <source>Proxy DNS</source>

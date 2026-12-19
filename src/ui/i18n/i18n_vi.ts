@@ -720,6 +720,10 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
         <translation>QUIC không đi qua proxy: các trình duyệt chuyển sang TCP</translation>
     </message>
     <message>
+        <source>IPv6 isn&apos;t proxied with the &quot;Proxy IPv6&quot; option off</source>
+        <translation>IPv6 không đi qua proxy khi tùy chọn &quot;Proxy cho IPv6&quot; bị tắt</translation>
+    </message>
+    <message>
         <source>Dropped</source>
         <translation>Đã loại bỏ</translation>
     </message>
@@ -3996,6 +4000,16 @@ The addresses of the Hosts Zones are known by the DNS Forwarder only.</source>
 QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall back to TCP</source>
         <translation>Cho cả các kết nối UDP đi qua proxy (chỉ SOCKS5), nếu không chúng bị chặn.
 QUIC (cổng UDP 443) không đi qua proxy: nó bị chặn, các trình duyệt chuyển sang TCP</translation>
+    </message>
+    <message>
+        <source>Proxy IPv6</source>
+        <translation>Proxy cho IPv6</translation>
+    </message>
+    <message>
+        <source>Proxy the IPv6 connections too, else they&apos;re blocked at once:
+the Programs fall back to IPv4, e.g. for a proxy without IPv6</source>
+        <translation>Cho cả các kết nối IPv6 đi qua proxy, nếu không chúng bị chặn ngay:
+các chương trình chuyển sang IPv4, ví dụ với proxy không hỗ trợ IPv6</translation>
     </message>
     <message>
         <source>Proxy DNS</source>

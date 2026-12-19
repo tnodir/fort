@@ -720,6 +720,10 @@ Yeni bir yedeğin olduğundan emin ol.</translation>
         <translation>QUIC proxy üzerinden geçmez: tarayıcılar TCP&apos;ye geri döner</translation>
     </message>
     <message>
+        <source>IPv6 isn&apos;t proxied with the &quot;Proxy IPv6&quot; option off</source>
+        <translation>&quot;IPv6 için Proxy&quot; seçeneği kapalıyken IPv6 proxy üzerinden geçmez</translation>
+    </message>
+    <message>
         <source>Dropped</source>
         <translation>Düşürüldü</translation>
     </message>
@@ -3995,6 +3999,16 @@ Host Bölgelerinin adreslerini yalnızca DNS Yönlendirici bilir.</translation>
 QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall back to TCP</source>
         <translation>UDP bağlantılarını da proxy üzerinden geçir (yalnızca SOCKS5), aksi halde engellenirler.
 QUIC (UDP bağlantı noktası 443) proxy üzerinden geçmez: engellenir, tarayıcılar TCP&apos;ye geri döner</translation>
+    </message>
+    <message>
+        <source>Proxy IPv6</source>
+        <translation>IPv6 için Proxy</translation>
+    </message>
+    <message>
+        <source>Proxy the IPv6 connections too, else they&apos;re blocked at once:
+the Programs fall back to IPv4, e.g. for a proxy without IPv6</source>
+        <translation>IPv6 bağlantılarını da proxy üzerinden geçir, aksi halde hemen engellenirler:
+programlar IPv4&apos;e geri döner, örn. IPv6 desteklemeyen bir proxy için</translation>
     </message>
     <message>
         <source>Proxy DNS</source>
