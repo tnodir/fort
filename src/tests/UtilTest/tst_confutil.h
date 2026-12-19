@@ -144,6 +144,7 @@ TEST_F(ConfUtilTest, proxiesWrite)
                              .udp_port6 = 1091 },
                 .locals_mask = 0x5,
                 .loopback_mask = 0x9,
+                .ipv6_mask = 0x3,
                 .udp_mask = 0x6 },
     };
     state.proxies.zones[1] = { .accept_mask = 0x8, .reject_mask = 0x10 };
@@ -165,6 +166,7 @@ TEST_F(ConfUtilTest, proxiesWrite)
     ASSERT_EQ(drvConf->proxies.relay_ports.udp_port6, 1091);
     ASSERT_EQ(drvConf->proxies.locals_mask, 0x5u);
     ASSERT_EQ(drvConf->proxies.loopback_mask, 0x9u);
+    ASSERT_EQ(drvConf->proxies.ipv6_mask, 0x3u);
     ASSERT_EQ(drvConf->proxies.udp_mask, 0x6u);
     ASSERT_EQ(drvConf->proxies.zones[1].accept_mask, 0x8u);
     ASSERT_EQ(drvConf->proxies.zones[1].reject_mask, 0x10u);

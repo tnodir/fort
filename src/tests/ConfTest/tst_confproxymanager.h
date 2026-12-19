@@ -74,16 +74,19 @@ TEST_F(ConfProxyManagerTest, addOrUpdateProxy)
     ASSERT_EQ(masksSpy.count(), 1);
     ASSERT_EQ(confProxyManager.proxyMasks().locals_mask, 0x1u);
     ASSERT_EQ(confProxyManager.proxyMasks().loopback_mask, 0x1u);
+    ASSERT_EQ(confProxyManager.proxyMasks().ipv6_mask, 0x1u);
     ASSERT_EQ(confProxyManager.proxyMasks().udp_mask, 0x1u);
     ASSERT_TRUE(firstProxy(confProxyManager).filterLocalhost);
+    ASSERT_TRUE(firstProxy(confProxyManager).proxyIPv6);
     ASSERT_TRUE(firstProxy(confProxyManager).proxyUdp);
 
     ASSERT_EQ(firstProxy(confProxyManager).password, "secret");
     ASSERT_EQ(confProxyManager.proxyPasswordById(proxy.proxyId), "secret");
 
-    // Without the locals and the password
+    // Without the locals, IPv6 and the password
     proxy.proxyLocals = false;
     proxy.filterLocalhost = false;
+    proxy.proxyIPv6 = false;
     proxy.password.clear();
 
     ASSERT_TRUE(confProxyManager.addOrUpdateProxy(proxy));
@@ -92,7 +95,9 @@ TEST_F(ConfProxyManagerTest, addOrUpdateProxy)
     ASSERT_EQ(masksSpy.count(), 2);
     ASSERT_EQ(confProxyManager.proxyMasks().locals_mask, 0u);
     ASSERT_EQ(confProxyManager.proxyMasks().loopback_mask, 0u);
+    ASSERT_EQ(confProxyManager.proxyMasks().ipv6_mask, 0u);
     ASSERT_FALSE(firstProxy(confProxyManager).filterLocalhost);
+    ASSERT_FALSE(firstProxy(confProxyManager).proxyIPv6);
 
     ASSERT_TRUE(DbQuery(confManager.sqliteDb())
                     .sql("SELECT password IS NULL FROM proxy;")
@@ -129,21 +134,22 @@ TEST_F(ConfProxyManagerTest, proxyUdpMask)
     ASSERT_TRUE(confProxyManager.addOrUpdateProxy(http));
     ASSERT_EQ(http.proxyId, 2);
 
-    // The HTTP Proxy doesn't take UDP
-    ASSERT_EQ(masksSpy.count(), 1);
+    // The HTTP Proxy doesn't take UDP; both take IPv6
+    ASSERT_EQ(masksSpy.count(), 2);
+    ASSERT_EQ(confProxyManager.proxyMasks().ipv6_mask, 0x3u);
     ASSERT_EQ(confProxyManager.proxyMasks().udp_mask, 0x1u);
 
     // Without UDP
     socks5.proxyUdp = false;
     ASSERT_TRUE(confProxyManager.addOrUpdateProxy(socks5));
-    ASSERT_EQ(masksSpy.count(), 2);
+    ASSERT_EQ(masksSpy.count(), 3);
     ASSERT_EQ(confProxyManager.proxyMasks().udp_mask, 0u);
     ASSERT_FALSE(firstProxy(confProxyManager).proxyUdp);
 
     // The HTTP Proxy changed to SOCKS5
     http.type = ProxyTypeSocks5;
     ASSERT_TRUE(confProxyManager.addOrUpdateProxy(http));
-    ASSERT_EQ(masksSpy.count(), 3);
+    ASSERT_EQ(masksSpy.count(), 4);
     ASSERT_EQ(confProxyManager.proxyMasks().udp_mask, 0x2u);
 }
 

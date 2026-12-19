@@ -570,6 +570,49 @@ TEST_F(ConnFilterProxyTest, icmp)
     ASSERT_EQ(connProxyFilter("C:\\App\\allowed.exe", conn, 1), DriverCommon::ConnFilterAllowed);
 }
 
+TEST_F(ConnFilterProxyTest, ipv6NotProxied)
+{
+    confFlags()->proxy_enabled = true;
+    drvConf()->proxies.relay_ports.tcp_port6 = 1081;
+    drvConf()->proxies.relay_ports.udp_port6 = 1091;
+    drvConf()->proxies.relay_ports.tcp_port4 = 1080;
+    drvConf()->proxies.udp_mask = (1u << 0) | (1u << 1);
+    drvConf()->proxies.ipv6_mask = (1u << 1);
+
+    const auto ipv6Conn = [](const char *ip, UCHAR ipProto = IpProto_TCP) {
+        FORT_CONF_META_CONN conn = connFilterSystemConn(ip, ipProto, 80);
+        conn.process_id = 0;
+        return conn;
+    };
+
+    // The App's IPv6 one isn't redirected, when its proxy doesn't take IPv6: blocked as not proxied
+    FORT_CONF_META_CONN conn = ipv6Conn("2001:4860:4860::8888");
+    ASSERT_NO_FATAL_FAILURE(checkSimNotRedirected(conn));
+
+    FilterSimConn simConn = connSimulated("C:\\App\\allowed.exe", conn, 1);
+    ASSERT_EQ(simConn.result, DriverCommon::ConnFilterBlocked);
+    ASSERT_EQ(simConn.conn.reason, FORT_CONN_REASON_PROXY_BLOCKED);
+
+    // ... of UDP too
+    conn = ipv6Conn("2001:4860:4860::8888", IpProto_UDP);
+    ASSERT_NO_FATAL_FAILURE(checkSimNotRedirected(conn));
+
+    simConn = connSimulated("C:\\App\\allowed.exe", conn, 1);
+    ASSERT_EQ(simConn.result, DriverCommon::ConnFilterBlocked);
+    ASSERT_EQ(simConn.conn.reason, FORT_CONN_REASON_PROXY_BLOCKED);
+
+    // ... its LAN one is allowed, when the proxy doesn't take the LAN
+    conn = ipv6Conn("fd00::1");
+    ASSERT_EQ(connProxyFilter("C:\\App\\allowed.exe", conn, 1), DriverCommon::ConnFilterAllowed);
+
+    // The IPv4 one is redirected
+    ASSERT_NO_FATAL_FAILURE(checkSimRedirected(connFilterConn("8.8.8.8")));
+
+    // The IPv6 one is redirected to another proxy, which takes IPv6
+    ASSERT_NO_FATAL_FAILURE(checkSimRedirected(ipv6Conn("2001:4860:4860::8888"), 2));
+    ASSERT_NO_FATAL_FAILURE(checkSimRedirected(ipv6Conn("2001:4860:4860::8888", IpProto_UDP), 2));
+}
+
 TEST_F(ConnFilterProxyTest, decidedFirst)
 {
     App askApp = wildcardApp("C:\\App\\ask.exe");
@@ -854,6 +897,7 @@ TEST_F(ConnFilterProxyTest, simulateRedirect)
     ASSERT_EQ(simConn.conn.reason, FORT_CONN_REASON_PROGRAM);
 
     // ... of the IP version without the relay
+    drvConf()->proxies.ipv6_mask = (1u << 0);
     conn = connFilterConn("8.8.8.8");
     conn.isIPv6 = true;
     ASSERT_NO_FATAL_FAILURE(checkSimNotRedirected(conn));
