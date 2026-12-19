@@ -54,6 +54,7 @@ private:
 public:
     bool proxyLocals : 1 = false; // proxy the local addresses too
     bool filterLocalhost : 1 = false; // filter the Programs' outbound Localhost by their rules
+    bool proxyIPv6 : 1 = true; // proxy IPv6 too, else the Programs fall back to IPv4
     bool proxyUdp : 1 = true; // proxy UDP too (SOCKS5 only)
     bool proxyDns : 1 = false; // send the Programs' DNS queries through the proxy
 

@@ -87,6 +87,7 @@ private:
     QLineEdit *m_editPassword = nullptr;
     QCheckBox *m_cbProxyLocals = nullptr;
     QCheckBox *m_cbFilterLocalhost = nullptr;
+    QCheckBox *m_cbProxyIPv6 = nullptr;
     ZonesSelector *m_btZones = nullptr;
     QCheckBox *m_cbProxyUdp = nullptr;
     QCheckBox *m_cbProxyDns = nullptr;

@@ -57,6 +57,7 @@ void ProxyEditDialog::initialize(const Proxy &proxy)
     m_editPassword->setText(m_proxy.password);
     m_cbProxyLocals->setChecked(m_proxy.proxyLocals);
     m_cbFilterLocalhost->setChecked(m_proxy.filterLocalhost);
+    m_cbProxyIPv6->setChecked(m_proxy.proxyIPv6);
     m_btZones->setMask(m_proxy.zones.accept_mask);
     m_btZones->setUncheckedMask(m_proxy.zones.reject_mask);
     m_cbProxyUdp->setChecked(m_proxy.proxyUdp);
@@ -114,6 +115,10 @@ void ProxyEditDialog::retranslateUi()
     m_cbProxyUdp->setToolTip(
             tr("Proxy the UDP connections too (SOCKS5 only), else they're blocked.\n"
                "QUIC (UDP port 443) isn't proxied: it's blocked, the browsers fall back to TCP"));
+
+    m_cbProxyIPv6->setText(tr("Proxy IPv6"));
+    m_cbProxyIPv6->setToolTip(tr("Proxy the IPv6 connections too, else they're blocked at once:\n"
+                                 "the Programs fall back to IPv4, e.g. for a proxy without IPv6"));
 
     m_cbProxyDns->setText(tr("Proxy DNS"));
     m_cbProxyDns->setToolTip(tr("Send the Programs' DNS queries through the proxy (by TCP)\n"
@@ -274,6 +279,10 @@ QLayout *ProxyEditDialog::setupOptionsLayout()
     connect(m_comboType, &QComboBox::currentIndexChanged, this,
             &ProxyEditDialog::updateProxyUdpEnabled);
 
+    // Proxy IPv6
+    m_cbProxyIPv6 = new QCheckBox();
+    m_cbProxyIPv6->setObjectName("cbProxyIPv6");
+
     // Proxy DNS
     m_cbProxyDns = new QCheckBox();
     m_cbProxyDns->setObjectName("cbProxyDns");
@@ -291,8 +300,13 @@ QLayout *ProxyEditDialog::setupOptionsLayout()
     m_btZones->setObjectName("btZones");
     m_btZones->setIsTristate(true);
 
-    return ControlUtil::createHLayoutByWidgets({ m_cbProxyUdp, m_cbProxyDns, m_cbProxyLocals,
-            m_cbFilterLocalhost, ControlUtil::createVSeparator(), m_btZones, /*stretch*/ nullptr });
+    auto layout = ControlUtil::createVLayout();
+    layout->addLayout(ControlUtil::createHLayoutByWidgets(
+            { m_cbProxyUdp, m_cbProxyIPv6, m_cbProxyDns, m_cbProxyLocals, /*stretch*/ nullptr }));
+    layout->addLayout(ControlUtil::createHLayoutByWidgets({ m_cbFilterLocalhost,
+            ControlUtil::createVSeparator(), m_btZones, /*stretch*/ nullptr }));
+
+    return layout;
 }
 
 QLayout *ProxyEditDialog::setupButtons()
@@ -452,6 +466,7 @@ void ProxyEditDialog::fillProxy(Proxy &proxy) const
     proxy.password = m_editPassword->text();
     proxy.proxyLocals = m_cbProxyLocals->isChecked();
     proxy.filterLocalhost = m_cbFilterLocalhost->isChecked();
+    proxy.proxyIPv6 = m_cbProxyIPv6->isChecked();
     proxy.zones.accept_mask = m_btZones->mask();
     proxy.zones.reject_mask = m_btZones->uncheckedMask();
     proxy.proxyUdp = m_cbProxyUdp->isChecked();

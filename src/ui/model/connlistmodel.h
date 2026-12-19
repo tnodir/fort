@@ -50,7 +50,8 @@ public:
     static QString inheritedText(const Conn &conn);
     static QString injectedText();
     static QString proxyText(quint8 proxyId, bool proxyOrigin, FortConnReason reason);
-    static QString proxyBlockedText(FortConnReason reason, quint8 ipProto, quint16 remotePort);
+    static QString proxyBlockedText(
+            FortConnReason reason, quint8 ipProto, quint16 remotePort, bool isIPv6);
 
     // The country's flag; a local address without a country by its area's icon
     static QString countryIconPath(const Conn &conn);
@@ -127,6 +128,8 @@ private:
     void updateConnRows(qint64 oldIdMin, qint64 oldIdMax, qint64 idMin, qint64 idMax);
     void removeConnRows(qint64 idMin, int count);
     void insertConnRows(qint64 idMax, int count);
+
+    static QString proxyBlockedIPv6Text(bool isIPv6);
 
 private:
     qint64 m_connIdMin = 0;

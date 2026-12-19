@@ -324,6 +324,7 @@ QString ProxyListModel::sqlBase() const
            "    proxy_type,"
            "    proxy_locals,"
            "    filter_localhost,"
+           "    proxy_ipv6,"
            "    proxy_udp,"
            "    proxy_dns,"
            "    accept_zones,"

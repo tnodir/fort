@@ -85,10 +85,10 @@ bool ConfProxyManagerRpc::updateProxyName(quint8 proxyId, const QString &name)
 
 QVariantList ConfProxyManagerRpc::proxyToVarList(const Proxy &proxy)
 {
-    return { bool(proxy.proxyLocals), bool(proxy.filterLocalhost), bool(proxy.proxyUdp),
-        bool(proxy.proxyDns), proxy.type, proxy.proxyId, proxy.port, proxy.zones.accept_mask,
-        proxy.zones.reject_mask, proxy.name, proxy.notes, proxy.host, proxy.userName,
-        proxy.password };
+    return { bool(proxy.proxyLocals), bool(proxy.filterLocalhost), bool(proxy.proxyIPv6),
+        bool(proxy.proxyUdp), bool(proxy.proxyDns), proxy.type, proxy.proxyId, proxy.port,
+        proxy.zones.accept_mask, proxy.zones.reject_mask, proxy.name, proxy.notes, proxy.host,
+        proxy.userName, proxy.password };
 }
 
 Proxy ConfProxyManagerRpc::varListToProxy(const QVariantList &v)
@@ -96,18 +96,19 @@ Proxy ConfProxyManagerRpc::varListToProxy(const QVariantList &v)
     Proxy proxy;
     proxy.proxyLocals = v.value(0).toBool();
     proxy.filterLocalhost = v.value(1).toBool();
-    proxy.proxyUdp = v.value(2).toBool();
-    proxy.proxyDns = v.value(3).toBool();
-    proxy.type = ProxyType(v.value(4).toInt());
-    proxy.proxyId = v.value(5).toUInt();
-    proxy.port = v.value(6).toUInt();
-    proxy.zones.accept_mask = v.value(7).toUInt();
-    proxy.zones.reject_mask = v.value(8).toUInt();
-    proxy.name = v.value(9).toString();
-    proxy.notes = v.value(10).toString();
-    proxy.host = v.value(11).toString();
-    proxy.userName = v.value(12).toString();
-    proxy.password = v.value(13).toString();
+    proxy.proxyIPv6 = v.value(2).toBool();
+    proxy.proxyUdp = v.value(3).toBool();
+    proxy.proxyDns = v.value(4).toBool();
+    proxy.type = ProxyType(v.value(5).toInt());
+    proxy.proxyId = v.value(6).toUInt();
+    proxy.port = v.value(7).toUInt();
+    proxy.zones.accept_mask = v.value(8).toUInt();
+    proxy.zones.reject_mask = v.value(9).toUInt();
+    proxy.name = v.value(10).toString();
+    proxy.notes = v.value(11).toString();
+    proxy.host = v.value(12).toString();
+    proxy.userName = v.value(13).toString();
+    proxy.password = v.value(14).toString();
     return proxy;
 }
 

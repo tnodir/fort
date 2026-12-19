@@ -132,7 +132,7 @@ QString reasonText(const FilterSimConn &simConn)
 
     const QString details = conn.act.terminated
             ? ConnListModel::terminatedText()
-            : ConnListModel::proxyBlockedText(reason, conn.ip_proto, conn.remote_port);
+            : ConnListModel::proxyBlockedText(reason, conn.ip_proto, conn.remote_port, conn.isIPv6);
 
     return StringUtil::textWithDetails(ConnListModel::reasonText(reason), details);
 }

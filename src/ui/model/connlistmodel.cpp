@@ -845,7 +845,8 @@ QString ConnListModel::reasonCauseText(const Conn &conn)
     const auto reason = FortConnReason(conn.reason);
     const QString text = reasonText(reason);
 
-    const QString proxyBlocked = proxyBlockedText(reason, conn.ipProto, conn.remotePort);
+    const QString proxyBlocked =
+            proxyBlockedText(reason, conn.ipProto, conn.remotePort, conn.isIPv6);
     if (proxyBlocked.isEmpty())
         return text;
 
@@ -886,15 +887,17 @@ QString ConnListModel::proxyText(quint8 proxyId, bool proxyOrigin, FortConnReaso
     return tr("Direct, by the networks or Zones of Proxy: %1").arg(proxyName);
 }
 
-QString ConnListModel::proxyBlockedText(FortConnReason reason, quint8 ipProto, quint16 remotePort)
+QString ConnListModel::proxyBlockedText(
+        FortConnReason reason, quint8 ipProto, quint16 remotePort, bool isIPv6)
 {
     if (reason != FORT_CONN_REASON_PROXY_BLOCKED)
         return {};
 
     if (ipProto == NetUtil::ProtoTcp) {
-        return tr("E.g. the program's proxy was changed, removed or disabled, redirected by "
-                  "another program, the proxy relay isn't listening or the driver's redirect failed "
-                  "(see the System event log)");
+        return proxyBlockedIPv6Text(isIPv6)
+                + tr("E.g. the program's proxy was changed, removed or disabled, redirected by "
+                     "another program, the proxy relay isn't listening or the driver's redirect "
+                     "failed (see the System event log)");
     }
 
     if (ipProto != NetUtil::ProtoUdp) {
@@ -906,10 +909,20 @@ QString ConnListModel::proxyBlockedText(FortConnReason reason, quint8 ipProto, q
         return tr("QUIC isn't proxied: the browsers fall back to TCP");
     }
 
-    return tr("UDP isn't proxied by an HTTP proxy or with the \"Proxy UDP\" option off; otherwise "
-              "e.g. the program's proxy was changed, removed or disabled, too many new UDP "
-              "connections, redirected by another program, the proxy relay isn't listening or the "
-              "driver's redirect failed (see the System event log)");
+    return proxyBlockedIPv6Text(isIPv6)
+            + tr("UDP isn't proxied by an HTTP proxy or with the \"Proxy UDP\" option off; "
+                 "otherwise e.g. the program's proxy was changed, removed or disabled, too many "
+                 "new UDP connections, redirected by another program, the proxy relay isn't "
+                 "listening or the driver's redirect failed (see the System event log)");
+}
+
+// The IPv6 connection's cause on its own line, before the others
+QString ConnListModel::proxyBlockedIPv6Text(bool isIPv6)
+{
+    if (!isIPv6)
+        return {};
+
+    return tr("IPv6 isn't proxied with the \"Proxy IPv6\" option off") + '\n';
 }
 
 QString ConnListModel::countryIconPath(const Conn &conn)
