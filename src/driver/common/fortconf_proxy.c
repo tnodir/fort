@@ -63,6 +63,13 @@ inline static BOOL fort_conf_conn_proxy_udp(
     return conn->remote_port != FORT_CONF_HTTPS_PORT && (proxies->udp_mask & proxies_mask) != 0;
 }
 
+/* The proxy without IPv6 blocks it: the program falls back to IPv4 */
+inline static BOOL fort_conf_conn_proxy_ipv6(
+        PCFORT_CONF_PROXIES proxies, PCFORT_CONF_META_CONN conn, UINT32 proxies_mask)
+{
+    return !conn->isIPv6 || (proxies->ipv6_mask & proxies_mask) != 0;
+}
+
 /* The relay's port of the connection's protocol, before the check of its LAN address */
 inline static UINT16 fort_conf_conn_proxy_port(
         PCFORT_CONF_CONN_FILTER filter, PCFORT_CONF_META_CONN conn, UINT32 proxies_mask)
@@ -74,6 +81,9 @@ inline static UINT16 fort_conf_conn_proxy_port(
 
     if (conn->ip_proto == IpProto_UDP && !fort_conf_conn_proxy_udp(proxies, conn, proxies_mask))
         return 0; /* the proxy doesn't take the UDP: blocked by ALE auth */
+
+    if (!fort_conf_conn_proxy_ipv6(proxies, conn, proxies_mask))
+        return 0; /* the proxy doesn't take the IPv6: blocked by ALE auth */
 
     /* No relay: blocked by ALE auth */
     return fort_conf_relay_port(proxies->relay_ports, conn);

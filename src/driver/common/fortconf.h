@@ -677,6 +677,7 @@ typedef struct fort_conf_proxies
 
     UINT32 locals_mask; /* Proxy ids bit mask: proxy the local addresses too */
     UINT32 loopback_mask; /* Proxy ids bit mask: filter the Apps' outbound loopback by the Apps */
+    UINT32 ipv6_mask; /* Proxy ids bit mask: proxy IPv6 too */
     UINT32 udp_mask; /* Proxy ids bit mask: proxy UDP too */
 
     /* By Proxy id - 1: proxy only to the accepted Zones, not to the rejected ones */
