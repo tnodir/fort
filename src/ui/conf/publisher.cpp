@@ -2,6 +2,29 @@
 
 #include <algorithm>
 
+namespace {
+
+struct KnownPublisher
+{
+    const char *signer;
+    const char *name;
+};
+
+inline constexpr KnownPublisher knownPublisherList[] = {
+    { "CN=Microsoft Windows, O=Microsoft Corporation, C=US", "Microsoft Windows" },
+    { "CN=Microsoft Windows Publisher, O=Microsoft Corporation, C=US",
+            "Microsoft Windows Publisher" },
+};
+
+// The roots of the Windows files' certificates: another root's certificate of the same subject
+// isn't Microsoft's
+inline constexpr const char *microsoftRoots[] = {
+    "3B1EFD3A66EA28B16697394703A72CA340A05BD5", // Microsoft Root Certificate Authority 2010
+    "CDD4EEAE6000AC7F40C3802C171E30148030C072", // Microsoft Root Certificate Authority (2001)
+};
+
+}
+
 bool Publisher::isPinned() const
 {
     return std::any_of(
@@ -35,4 +58,29 @@ void Publisher::setRootsText(const QString &text)
 QString Publisher::rootText(const QByteArray &rootThumbprint)
 {
     return QString::fromLatin1(rootThumbprint.toHex().toUpper());
+}
+
+QVector<Publisher> Publisher::knownPublishers()
+{
+    QStringList roots;
+    for (const char *root : microsoftRoots) {
+        roots.append(QLatin1String(root));
+    }
+
+    QVector<Publisher> list;
+    for (const KnownPublisher &known : knownPublisherList) {
+        list.append({ .signer = known.signer, .name = known.name, .roots = roots });
+    }
+
+    return list;
+}
+
+bool Publisher::isKnownSigner(const QString &signer)
+{
+    for (const KnownPublisher &known : knownPublisherList) {
+        if (signer == QLatin1String(known.signer))
+            return true;
+    }
+
+    return false;
 }

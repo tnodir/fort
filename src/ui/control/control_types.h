@@ -78,6 +78,9 @@ enum Command : quint8 {
     Rpc_ConfPublisherManager_addPublisher,
     Rpc_ConfPublisherManager_updatePublisherRoots,
     Rpc_ConfPublisherManager_deletePublisher,
+    Rpc_ConfPublisherManager_addTrustedPublisher,
+    Rpc_ConfPublisherManager_updateTrustedPublisherEnabled,
+    Rpc_ConfPublisherManager_deleteTrustedPublisher,
     Rpc_ConfPublisherManager_publishersChanged,
 
     Rpc_ConfRuleManager_addOrUpdateRule,

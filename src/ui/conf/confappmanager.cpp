@@ -448,6 +448,11 @@ bool ConfAppManager::addOrUpdateApp(App &app, bool onlyUpdate)
         endAddOrUpdateApp(app, onlyUpdate);
     }
 
+    // The Program's former publisher
+    if (ok && onlyUpdate) {
+        confPublisherManager()->deleteUnusedPublishers();
+    }
+
     return ok;
 }
 
@@ -606,6 +611,8 @@ bool ConfAppManager::deleteApps(const QVector<qint64> &appIdList)
     if (isWildcard) {
         updateDriverConf();
     }
+
+    confPublisherManager()->deleteUnusedPublishers();
 
     return ok;
 }
@@ -875,6 +882,12 @@ bool ConfAppManager::walkApps(const std::function<walkAppsCallback> &func) const
 
         return func(app);
     });
+}
+
+bool ConfAppManager::walkTrustedPublishers(
+        const std::function<walkTrustedPublishersCallback> &func) const
+{
+    return confPublisherManager()->walkTrustedPublishers(func);
 }
 
 bool ConfAppManager::saveAppBlocked(const App &app)

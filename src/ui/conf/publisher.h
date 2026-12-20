@@ -2,6 +2,7 @@
 #define PUBLISHER_H
 
 #include <QStringList>
+#include <QVector>
 
 class Publisher
 {
@@ -26,6 +27,10 @@ public:
 
     // The root's SHA-1 thumbprint as listed in the roots: upper hex
     static QString rootText(const QByteArray &rootThumbprint);
+
+    // The publishers of the Windows files, known by the code: pinned to the Microsoft roots
+    static QVector<Publisher> knownPublishers();
+    static bool isKnownSigner(const QString &signer);
 
 public:
     quint16 publisherId = 0; // 0 - none

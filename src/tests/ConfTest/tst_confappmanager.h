@@ -47,12 +47,14 @@ TEST_F(ConfAppManagerTest, addAlertedApp)
     ConfManager confManager(":memory:");
     ConfAppManager confAppManager;
     ConfProxyManager confProxyManager;
+    ConfPublisherManager confPublisherManager;
     NiceMock<MockDriverManager> driverManager;
 
     ioc.set<FortSettings>(settings);
     ioc.set<ConfManager>(confManager);
     ioc.set<ConfAppManager>(confAppManager);
     ioc.set<ConfProxyManager>(confProxyManager);
+    ioc.set<ConfPublisherManager>(confPublisherManager);
     ioc.set<DriverManager>(driverManager);
 
     confManager.setUp();
@@ -130,12 +132,14 @@ TEST_F(ConfAppManagerTest, saveAppFileCheck)
     ConfManager confManager(":memory:");
     ConfAppManager confAppManager;
     ConfProxyManager confProxyManager;
+    ConfPublisherManager confPublisherManager;
     DriverManager driverManager(nullptr, /*useDevice=*/false);
 
     ioc.set<FortSettings>(settings);
     ioc.set<ConfManager>(confManager);
     ioc.set<ConfAppManager>(confAppManager);
     ioc.set<ConfProxyManager>(confProxyManager);
+    ioc.set<ConfPublisherManager>(confPublisherManager);
     ioc.set<DriverManager>(driverManager);
 
     confManager.setUp();

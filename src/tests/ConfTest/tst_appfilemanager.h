@@ -1048,6 +1048,9 @@ TEST_F(AppFileManagerTest, alertAfterCheckTimeout)
 // A publisher only by its roots: another root's certificate of its signer isn't its
 TEST_F(AppFileManagerTest, publisherRoots)
 {
+    Publisher windowsPublisher = Publisher::knownPublishers().constFirst();
+    ASSERT_TRUE(m_confPublisherManager.addPublisher(windowsPublisher));
+
     const Publisher publisher = addTestPublisher();
     ASSERT_TRUE(publisher.isValid());
 
@@ -1060,7 +1063,14 @@ TEST_F(AppFileManagerTest, publisherRoots)
         return m_appFileManager.fileAnswer(appInfo.fileSnapshot(), appPath, App()).publisher_id;
     };
 
+    constexpr char root2010[] = "3B1EFD3A66EA28B16697394703A72CA340A05BD5";
+    constexpr char root2001[] = "CDD4EEAE6000AC7F40C3802C171E30148030C072";
     constexpr char root2011[] = "8F43288AD272F3103B6FB1428485EA3014C0BCFE";
+
+    ASSERT_EQ(filePublisherId(windowsPublisher.signer, root2010), windowsPublisher.publisherId);
+    ASSERT_EQ(filePublisherId(windowsPublisher.signer, root2001), windowsPublisher.publisherId);
+    ASSERT_EQ(filePublisherId(windowsPublisher.signer, root2011), 0);
+    ASSERT_EQ(filePublisherId(windowsPublisher.signer, ""), 0);
 
     ASSERT_EQ(filePublisherId(publisher.signer, testRoot), publisher.publisherId);
     ASSERT_EQ(filePublisherId(publisher.signer, root2011), 0);

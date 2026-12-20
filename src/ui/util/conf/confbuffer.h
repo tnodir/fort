@@ -99,6 +99,8 @@ private:
     bool parseExeApps(
             EnvManager &envManager, const ConfAppsWalker *confAppsWalker, AppParseOptions &opt);
 
+    bool parseTrustedPublishers(const ConfAppsWalker *confAppsWalker, AppParseOptions &opt);
+
     bool parseAppsText(EnvManager &envManager, App &app, AppParseOptions &opt);
 
     bool parseAppLine(App &app, const QStringView line, AppParseOptions &opt);

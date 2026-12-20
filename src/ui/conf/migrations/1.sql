@@ -103,6 +103,11 @@ CREATE TABLE publisher(
 
 CREATE UNIQUE INDEX publisher_signer_uk ON publisher(signer);
 
+CREATE TABLE trusted_publisher(
+  publisher_id INTEGER PRIMARY KEY, -- all the publisher's files are allowed
+  enabled BOOLEAN NOT NULL DEFAULT 1
+);
+
 CREATE TABLE app(
   app_id INTEGER PRIMARY KEY AUTOINCREMENT, -- not reused: the driver's log refers to the ids
   origin_path TEXT,

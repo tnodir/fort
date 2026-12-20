@@ -2,6 +2,7 @@
 #include "tst_appfilesnapshot.h"
 #include "tst_confappmanager.h"
 #include "tst_confproxymanager.h"
+#include "tst_confpublishermanager.h"
 #include "tst_confrulemanager.h"
 #include "tst_controlcommandlist.h"
 #include "tst_controlcommandmode.h"

@@ -1,5 +1,7 @@
 #include "confpublishermanager.h"
 
+#include <QLoggingCategory>
+
 #include <sqlite/dbquery.h>
 #include <sqlite/dbvar.h>
 #include <sqlite/sqlitedb.h>
@@ -7,9 +9,12 @@
 
 #include <fortglobal.h>
 
+#include "confappmanager.h"
 #include "confmanager.h"
 
 namespace {
+
+const QLoggingCategory LC("confPublisher");
 
 const char *const sqlSelectPublishers = "SELECT publisher_id, signer, name, subject, roots"
                                         "  FROM publisher ORDER BY name, signer;";
@@ -20,6 +25,9 @@ const char *const sqlSelectPublisherBySigner =
 const char *const sqlSelectPublisherNameById =
         "SELECT name FROM publisher WHERE publisher_id = ?1;";
 
+const char *const sqlSelectPublisherSignerById =
+        "SELECT signer FROM publisher WHERE publisher_id = ?1;";
+
 const char *const sqlInsertPublisher = "INSERT INTO publisher(signer, name, subject, roots)"
                                        "  VALUES(?1, ?2, ?3, ?4) RETURNING publisher_id;";
 
@@ -28,7 +36,31 @@ const char *const sqlUpdatePublisherRoots =
 
 const char *const sqlDeleteUnusedPublisher =
         "DELETE FROM publisher WHERE publisher_id = ?1"
-        "  AND NOT EXISTS(SELECT 1 FROM app WHERE publisher_id = ?1);";
+        "  AND NOT EXISTS(SELECT 1 FROM app WHERE publisher_id = ?1)"
+        "  AND NOT EXISTS(SELECT 1 FROM trusted_publisher WHERE publisher_id = ?1);";
+
+const char *const sqlDeleteUnusedPublishers =
+        "DELETE FROM publisher"
+        "  WHERE NOT EXISTS(SELECT 1 FROM app WHERE publisher_id = publisher.publisher_id)"
+        "    AND NOT EXISTS(SELECT 1 FROM trusted_publisher"
+        "      WHERE publisher_id = publisher.publisher_id);";
+
+const char *const sqlSelectEnabledTrustedPublisherIds =
+        "SELECT publisher_id FROM trusted_publisher WHERE enabled = 1 ORDER BY publisher_id;";
+
+const char *const sqlInsertTrustedPublisher =
+        "INSERT INTO trusted_publisher(publisher_id, enabled) VALUES(?1, 1)"
+        "  ON CONFLICT(publisher_id) DO UPDATE SET enabled = 1;";
+
+const char *const sqlInsertKnownTrustedPublisher =
+        "INSERT INTO trusted_publisher(publisher_id, enabled) VALUES(?1, 0)"
+        "  ON CONFLICT(publisher_id) DO NOTHING;";
+
+const char *const sqlUpdateTrustedPublisherEnabled =
+        "UPDATE trusted_publisher SET enabled = ?2 WHERE publisher_id = ?1;";
+
+const char *const sqlDeleteTrustedPublisher =
+        "DELETE FROM trusted_publisher WHERE publisher_id = ?1;";
 
 }
 
@@ -39,6 +71,8 @@ void ConfPublisherManager::setUp()
     auto confManager = Fort::dependency<ConfManager>();
 
     connect(confManager, &ConfManager::imported, this, &ConfPublisherManager::clearCache);
+
+    setupKnownPublishers();
 }
 
 QVector<Publisher> ConfPublisherManager::publishers()
@@ -144,10 +178,104 @@ bool ConfPublisherManager::deletePublisher(quint16 publisherId)
     return true;
 }
 
+bool ConfPublisherManager::addTrustedPublisher(Publisher &publisher)
+{
+    beginWriteTransaction();
+
+    bool ok = saveTrustedPublisher(publisher, sqlInsertTrustedPublisher);
+
+    endTransaction(ok);
+
+    if (ok) {
+        updateTrustedPublishers();
+    }
+
+    return ok;
+}
+
+bool ConfPublisherManager::updateTrustedPublisherEnabled(quint16 publisherId, bool enabled)
+{
+    if (!executeWrite(sqlUpdateTrustedPublisherEnabled, { publisherId, enabled }))
+        return false;
+
+    updateTrustedPublishers();
+
+    return true;
+}
+
+bool ConfPublisherManager::deleteTrustedPublisher(quint16 publisherId)
+{
+    if (Publisher::isKnownSigner(publisherSignerById(publisherId)))
+        return false;
+
+    beginWriteTransaction();
+
+    bool ok = DbQuery(sqliteDb()).sql(sqlDeleteTrustedPublisher).vars({ publisherId }).executeOk()
+            && deleteUnusedPublisher(publisherId);
+
+    endTransaction(ok);
+
+    if (ok) {
+        updateTrustedPublishers();
+    }
+
+    return ok;
+}
+
+bool ConfPublisherManager::walkTrustedPublishers(
+        const std::function<walkTrustedPublishersCallback> &func) const
+{
+    SqliteStmt stmt;
+    if (!DbQuery(sqliteDb()).sql(sqlSelectEnabledTrustedPublisherIds).prepare(stmt))
+        return false;
+
+    while (stmt.step() == SqliteStmt::StepRow) {
+        if (!func(stmt.columnUInt(0)))
+            return false;
+    }
+
+    return true;
+}
+
+void ConfPublisherManager::deleteUnusedPublishers()
+{
+    if (!executeWrite(sqlDeleteUnusedPublishers, {})) {
+        qCWarning(LC) << "Delete unused publishers error:" << sqliteDb()->errorMessage();
+        return;
+    }
+
+    if (sqliteDb()->changes() == 0)
+        return;
+
+    clearCache();
+
+    emit publishersChanged();
+}
+
 void ConfPublisherManager::clearCache()
 {
     m_namesCache.clear();
     m_signersCache.clear();
+}
+
+void ConfPublisherManager::setupKnownPublishers()
+{
+    beginWriteTransaction();
+
+    bool ok = true;
+
+    QVector<Publisher> knownPublishers = Publisher::knownPublishers();
+    for (Publisher &publisher : knownPublishers) {
+        ok = saveTrustedPublisher(publisher, sqlInsertKnownTrustedPublisher);
+        if (!ok)
+            break;
+    }
+
+    endTransaction(ok);
+
+    if (!ok) {
+        qCWarning(LC) << "Known publishers error:" << sqliteDb()->errorMessage();
+    }
 }
 
 bool ConfPublisherManager::savePublisher(Publisher &publisher)
@@ -216,4 +344,26 @@ bool ConfPublisherManager::deleteUnusedPublisher(quint16 publisherId)
     m_namesCache.remove(publisherId);
 
     return DbQuery(sqliteDb()).sql(sqlDeleteUnusedPublisher).vars({ publisherId }).executeOk();
+}
+
+bool ConfPublisherManager::saveTrustedPublisher(Publisher &publisher, const char *sqlInsert)
+{
+    return savePublisher(publisher)
+            && DbQuery(sqliteDb()).sql(sqlInsert).vars({ publisher.publisherId }).executeOk();
+}
+
+QString ConfPublisherManager::publisherSignerById(quint16 publisherId) const
+{
+    return DbQuery(sqliteDb())
+            .sql(sqlSelectPublisherSignerById)
+            .vars({ publisherId })
+            .execute()
+            .toString();
+}
+
+void ConfPublisherManager::updateTrustedPublishers()
+{
+    Fort::confAppManager()->updateDriverConf();
+
+    emit publishersChanged();
 }

@@ -10,7 +10,10 @@
 class TestApps : public ConfAppsWalker
 {
 public:
-    explicit TestApps(const QList<App> &apps) : m_apps(apps) { }
+    explicit TestApps(const QList<App> &apps, const QList<quint16> &trustedPublisherIds = {}) :
+        m_apps(apps), m_trustedPublisherIds(trustedPublisherIds)
+    {
+    }
 
     bool walkApps(const std::function<walkAppsCallback> &func) const override
     {
@@ -21,8 +24,19 @@ public:
         return true;
     }
 
+    bool walkTrustedPublishers(
+            const std::function<walkTrustedPublishersCallback> &func) const override
+    {
+        for (const quint16 publisherId : m_trustedPublisherIds) {
+            if (!func(publisherId))
+                return false;
+        }
+        return true;
+    }
+
 private:
     QList<App> m_apps;
+    QList<quint16> m_trustedPublisherIds;
 };
 
 class TestRuleList : public ConfRulesWalker

@@ -6,6 +6,7 @@
 #include <QVector>
 
 #include <util/classhelpers.h>
+#include <util/conf/confappswalker.h>
 #include <util/ioc/iocservice.h>
 
 #include "confmanagerbase.h"
@@ -26,28 +27,48 @@ public:
     Publisher publisherBySigner(const QString &signer);
     QString publisherNameById(quint16 publisherId);
 
-    // The file's publisher is known by other roots: requiring it appends its root
+    // The file's publisher is known by other roots: trusting or requiring it appends its root
     bool isAnotherRoot(const Publisher &filePublisher);
 
     // Adds the publisher, if its signer is new, else appends its new roots; fills its id and roots
     virtual bool addPublisher(Publisher &publisher);
     // Sets the publisher's roots, e.g. back
     virtual bool updatePublisherRoots(const Publisher &publisher);
-    // Deletes the publisher, if no Program refers to it
+    // Deletes the publisher, if no Program or trust refers to it
     virtual bool deletePublisher(quint16 publisherId);
+
+    // Adds the publisher as addPublisher() and trusts it
+    virtual bool addTrustedPublisher(Publisher &publisher);
+    virtual bool updateTrustedPublisherEnabled(quint16 publisherId, bool enabled);
+    // A known publisher can't be deleted, only disabled
+    virtual bool deleteTrustedPublisher(quint16 publisherId);
+
+    bool walkTrustedPublishers(const std::function<walkTrustedPublishersCallback> &func) const;
+
+    // Deletes the publishers, to which no Program or trust refers
+    void deleteUnusedPublishers();
 
     // The imported publishers may be cached as unknown, an imported DB may reuse the ids
     void clearCache();
 
 signals:
-    // A publisher added, its roots appended or deleted
+    // A publisher added, its roots appended or deleted, a trust changed
     void publishersChanged();
+
+protected:
+    // The missing known publishers are added disabled, the existing ones take their roots
+    virtual void setupKnownPublishers();
 
 private:
     bool savePublisher(Publisher &publisher);
     Publisher selectPublisherBySigner(const QString &signer) const;
     bool insertPublisher(Publisher &publisher);
     bool deleteUnusedPublisher(quint16 publisherId);
+    bool saveTrustedPublisher(Publisher &publisher, const char *sqlInsert);
+
+    QString publisherSignerById(quint16 publisherId) const;
+
+    void updateTrustedPublishers();
 
 private:
     QHash<quint16, QString> m_namesCache;

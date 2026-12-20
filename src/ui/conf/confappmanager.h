@@ -64,6 +64,8 @@ public:
     virtual bool updateAppsTimer(const QVector<qint64> &appIdList, int minutes);
 
     bool walkApps(const std::function<walkAppsCallback> &func) const override;
+    bool walkTrustedPublishers(
+            const std::function<walkTrustedPublishersCallback> &func) const override;
 
     qint64 getAlertAppId();
 

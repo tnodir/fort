@@ -170,7 +170,8 @@ bool ConfBuffer::writeConf(const FirewallConf &conf, const ConfAppsWalker *confA
     m_hostRefs->beginSource(HostRefs::SourceConf);
 
     const bool ok = parseAddressGroups(conf.addressGroups(), wca.ad, addressGroupsSize)
-            && parseExeApps(*envManager, confAppsWalker, opt);
+            && parseExeApps(*envManager, confAppsWalker, opt)
+            && parseTrustedPublishers(confAppsWalker, opt);
 
     m_hostRefs->endSource(ok);
 
@@ -431,6 +432,23 @@ bool ConfBuffer::parseExeApps(
         } else {
             return addApp(app, /*isNew=*/true, opt.exeAppsMap, opt.exeAppsSize);
         }
+    });
+}
+
+// All the trusted publisher's files are allowed: a Program's path or the publisher's mask wins
+bool ConfBuffer::parseTrustedPublishers(const ConfAppsWalker *confAppsWalker, AppParseOptions &opt)
+{
+    if (Q_UNLIKELY(!confAppsWalker))
+        return true;
+
+    return confAppsWalker->walkTrustedPublishers([&](quint16 publisherId) -> bool {
+        opt.fileChecks = true;
+
+        App app;
+        app.isWildcard = true;
+        app.publisherId = publisherId;
+
+        return parseAppLine(app, u"**", opt);
     });
 }
 
