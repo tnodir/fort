@@ -46,7 +46,8 @@ struct FilterSimConn
     // The results: reason, rule_id, sub_rule_ids, act.zone_id (of the Block Zone too) and app.data.
     FORT_CONF_META_CONN conn {};
 
-    QString appPath;
+    QString appPath; // the process's path, matched by the path() filters
+    QString inheritAppPath; // the path of the Program whose rules it inherits ("Rules inheritance")
     QString hostName;
 };
 

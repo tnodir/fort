@@ -31,6 +31,7 @@ QVariantMap defaultConnFields()
 {
     // The Filter Simulator window's defaults
     return {
+        { "inherit", QString() },
         { "port", QVariant::fromValue(quint16(443)) },
         { "host", QString() },
         { "proto", QString("tcp") },
@@ -122,6 +123,7 @@ bool fillSimConn(ProcessCommandResult &r, FilterSimConn &simConn, const QVariant
         return false;
 
     simConn.appPath = args.value(0).toString().trimmed();
+    simConn.inheritAppPath = fields["inherit"].toString().trimmed();
 
     return fillConnAddresses(r, simConn, args.value(1).toString(), fields)
             && fillConnFields(r, simConn.conn, fields);
@@ -174,8 +176,8 @@ bool ControlCommandSimulate::processCommand(
 {
     if (p.args.size() < 2) {
         r.errorMessage = "Usage: simulate <app-path> <remote-ip> [<key>=<value>...];"
-                         " keys: port, host, proto=tcp|udp|icmp|<number>, dir=out|in, localIp,"
-                         " localPort, loopback=0|1, dnsForwarder=0|1,"
+                         " keys: inherit=<program-path>, port, host, proto=tcp|udp|icmp|<number>,"
+                         " dir=out|in, localIp, localPort, loopback=0|1, dnsForwarder=0|1,"
                          " profile=public|private|domain";
         return false;
     }

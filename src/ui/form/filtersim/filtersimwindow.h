@@ -69,6 +69,8 @@ private:
     QLabel *m_labelAppPath = nullptr;
     LineEdit *m_editAppPath = nullptr;
     QToolButton *m_btSelectFile = nullptr;
+    QLabel *m_labelInheritAppPath = nullptr;
+    LineEdit *m_editInheritAppPath = nullptr;
     QLabel *m_labelDirection = nullptr;
     QComboBox *m_comboDirection = nullptr;
     QLabel *m_labelProtocol = nullptr;

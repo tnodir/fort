@@ -179,7 +179,11 @@ void FilterSimulator::simulate(FilterSimConn &simConn) const
 
     const DriverCommon::ConnRealPath realPath(simConn.conn, simConn.appPath);
     const DriverCommon::ConnFilterConf cf = connFilterConf();
-    const FORT_CONF_APP_FIND_RESULT app = DriverCommon::confAppFind(drvConf, simConn.appPath);
+
+    // The App of the inherited Program, else of the process
+    const FORT_CONF_APP_FIND_RESULT app = simConn.inheritAppPath.isEmpty()
+            ? DriverCommon::confAppFind(drvConf, simConn.conn.real_path)
+            : DriverCommon::confAppFind(drvConf, simConn.inheritAppPath);
 
     simConn.conn.country = connCountry(simConn.conn);
     simConn.conn.process_id = FileUtil::isSystemApp(simConn.appPath) ? FORT_SYSTEM_PROCESS_ID : 0;

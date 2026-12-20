@@ -172,7 +172,8 @@ QVariantList ConfManagerRpc::simConnToVarList(const FilterSimConn &simConn)
         conn.local_port, conn.remote_port, NetUtil::ip6ToArrayView(conn.local_ip.v6).toByteArray(),
         NetUtil::ip6ToArrayView(conn.remote_ip.v6).toByteArray(), conn.reason, conn.rule_id,
         subRuleIdsList, bool(conn.act.terminated), conn.act.zone_id, conn.app.data.app_id,
-        bool(conn.app.data.flags.found), simConn.appPath, simConn.hostName };
+        bool(conn.app.data.flags.found), simConn.appPath, simConn.inheritAppPath,
+        simConn.hostName };
 }
 
 FilterSimConn ConfManagerRpc::varListToSimConn(const QVariantList &v)
@@ -208,7 +209,8 @@ FilterSimConn ConfManagerRpc::varListToSimConn(const QVariantList &v)
     conn.app.data.flags.found = v.value(21).toBool();
 
     simConn.appPath = v.value(22).toString();
-    simConn.hostName = v.value(23).toString();
+    simConn.inheritAppPath = v.value(23).toString();
+    simConn.hostName = v.value(24).toString();
 
     return simConn;
 }

@@ -14,6 +14,7 @@
 void FilterSimConn::setConn(const Conn &v)
 {
     appPath = v.appPath;
+    inheritAppPath = v.inheritAppPath;
     hostName = v.remoteHost;
 
     conn.inbound = v.inbound;

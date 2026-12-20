@@ -38,6 +38,7 @@ The driver:
 
 - The paths are parsed and normalized as the Programs' ones (`PathRange` by `ConfUtil::parseAppPath()` and `FileUtil::normalizePath()`: lower case, the drive's letter upper, `/` as `\`), without environment variables. Each `FORT_CONF_RULE_FILTER_PATH_ENTRY` has its length and type in a 2-byte header: an exact path and a prefix (`C:\tools\**` without its `**`) are compared by `fort_mem_eql()`, a wildcard pattern (with `*`/`?`, a leading `[`, or forced by `^`) by the driver's `wildmatch()`, as the wildcard Programs: `*` within a folder, `**` across folders.
 - The rule text parser takes no `:`, spaces nor brackets in a value yet, so a drive's path is written by `**`.
+- The Filter Simulator's Program Path is the process's path (`FilterSimConn::appPath`), its Inherited From (`inheritAppPath`: `simulate`'s `inherit=`, a collected connection's inherited Program) finds the App instead (`FilterSimulator::simulate()`).
 
 ## Time Periods
 

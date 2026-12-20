@@ -215,6 +215,7 @@ void FilterSimWindow::initialize(const FilterSimConn &simConn)
     const FORT_CONF_META_CONN &conn = simConn.conn;
 
     m_editAppPath->setText(simConn.appPath);
+    m_editInheritAppPath->setText(simConn.inheritAppPath);
     m_comboDirection->setCurrentIndex(conn.inbound ? 0 : 1);
     m_protocolSelector->setProtocol(conn.ip_proto);
     m_editRemoteIp->setText(NetFormatUtil::ipToText(conn.remote_ip, conn.isIPv6));
@@ -254,6 +255,8 @@ void FilterSimWindow::retranslateUi()
     m_gbConn->setTitle(tr("Connection"));
     m_labelAppPath->setText(tr("Program Path:"));
     m_btSelectFile->setToolTip(tr("Select File"));
+    m_labelInheritAppPath->setText(tr("Inherited From:"));
+    m_editInheritAppPath->setPlaceholderText(tr("Program with \"Rules inheritance\""));
     m_labelDirection->setText(tr("Direction:"));
     retranslateComboDirection();
     m_labelProtocol->setText(tr("Protocol:"));
@@ -360,6 +363,16 @@ QLayout *FilterSimWindow::setupConnLayout()
 
     layout->addRow("Program Path:", appPathLayout);
     m_labelAppPath = ControlUtil::formRowLabel(layout, appPathLayout);
+
+    // Inherited From
+    m_editInheritAppPath = new LineEdit();
+    m_editInheritAppPath->setObjectName("editInheritAppPath");
+    m_editInheritAppPath->setMaxLength(1024);
+
+    connect(m_editInheritAppPath, &QLineEdit::returnPressed, this, &FilterSimWindow::simulateConn);
+
+    layout->addRow("Inherited From:", m_editInheritAppPath);
+    m_labelInheritAppPath = ControlUtil::formRowLabel(layout, m_editInheritAppPath);
 
     // Direction
     m_comboDirection = createFixedComboBox();
@@ -589,6 +602,7 @@ bool FilterSimWindow::fillSimConn(FilterSimConn &simConn) const
     conn.remote_port = m_spinRemotePort->value();
 
     simConn.appPath = m_editAppPath->text().trimmed();
+    simConn.inheritAppPath = m_editInheritAppPath->text().trimmed();
 
     return true;
 }
