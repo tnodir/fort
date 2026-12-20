@@ -12,7 +12,8 @@ class ListWindow : public FormWindow
     Q_OBJECT
 
 protected:
-    explicit ListWindow(BaseController *ctrl, TableItemModel *listModel, QWidget *parent);
+    explicit ListWindow(BaseController *ctrl, TableItemModel *listModel, QWidget *parent,
+            Qt::WindowFlags f = {});
 
     BaseController *ctrl() const { return m_ctrl; }
     TableItemModel *listModel() const { return m_listModel; }
@@ -50,6 +51,8 @@ protected:
     virtual void addNewItem() = 0;
     virtual void editItem(int row) = 0;
     virtual void deleteItem(int row) = 0;
+
+    virtual void activateItem(int row) { editItem(row); }
 
 protected slots:
     virtual void retranslateUi();

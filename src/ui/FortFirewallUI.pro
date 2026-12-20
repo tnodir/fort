@@ -262,6 +262,8 @@ SOURCES += \
     form/proxy/proxiescontroller.cpp \
     form/proxy/proxieswindow.cpp \
     form/proxy/proxyeditdialog.cpp \
+    form/publisher/publisherscontroller.cpp \
+    form/publisher/publisherswindow.cpp \
     form/rule/filtereditdialog.cpp \
     form/rule/ruleeditdialog.cpp \
     form/rule/rulescontroller.cpp \
@@ -351,6 +353,7 @@ SOURCES += \
     model/pendingconncards.cpp \
     model/pendingconnsearchmodel.cpp \
     model/proxylistmodel.cpp \
+    model/publisherlistmodel.cpp \
     model/rulelistmodel.cpp \
     model/rulesetmodel.cpp \
     model/scenariolistmodel.cpp \
@@ -789,6 +792,8 @@ HEADERS += \
     form/proxy/proxiescontroller.h \
     form/proxy/proxieswindow.h \
     form/proxy/proxyeditdialog.h \
+    form/publisher/publisherscontroller.h \
+    form/publisher/publisherswindow.h \
     form/rule/filtereditdialog.h \
     form/rule/ruleeditdialog.h \
     form/rule/rulescontroller.h \
@@ -890,6 +895,7 @@ HEADERS += \
     model/pendingconncards.h \
     model/pendingconnsearchmodel.h \
     model/proxylistmodel.h \
+    model/publisherlistmodel.h \
     model/rulelistmodel.h \
     model/rulesetmodel.h \
     model/scenariolistmodel.h \

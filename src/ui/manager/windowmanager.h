@@ -161,6 +161,8 @@ public slots:
 
     bool showTimePeriodsWindow() { return showWindowByCode(WindowTimePeriods); }
 
+    bool showPublishersWindow() { return showWindowByCode(WindowPublishers); }
+
     bool showFilterSimWindow() { return showWindowByCode(WindowFilterSim); }
 
     bool showFilterSimWindowConn(const Conn &conn);
@@ -311,6 +313,7 @@ private:
         FormPointer(WindowConnHistory),
         FormPointer(WindowBinds),
         FormPointer(WindowScenarios),
+        FormPointer(WindowPublishers),
     };
 
     // The graphs' windows but the main one (of m_forms)

@@ -4,6 +4,8 @@
 #include <conf/confpublishermanager.h>
 #include <form/controls/controlutil.h>
 #include <form/controls/lineedit.h>
+#include <form/controls/toolbutton.h>
+#include <form/publisher/publisherswindow.h>
 #include <fortglobal.h>
 
 using namespace Fort;
@@ -30,6 +32,8 @@ void PublisherSelector::retranslateUi()
             + tr("Other publishers' files are blocked or asked,\n"
                  "the blocked ones are shown in Connections only")
             + "\n\n" + AppInfo::overwrittenFileText());
+
+    m_btSelectPublisher->setToolTip(tr("Select Publisher"));
 }
 
 void PublisherSelector::refreshPublisher()
@@ -60,7 +64,13 @@ void PublisherSelector::setupUi()
         }
     });
 
-    auto layout = ControlUtil::createHLayoutByWidgets({ m_editPublisherName }, /*margin=*/0);
+    // Select Publisher
+    m_btSelectPublisher =
+            ControlUtil::createIconToolButton(":/icons/key.png", [&] { selectPublisherDialog(); });
+    m_btSelectPublisher->setObjectName("btSelectPublisher");
+
+    auto layout = ControlUtil::createRowLayout(m_editPublisherName, m_btSelectPublisher);
+    layout->setSpacing(0);
 
     this->setLayout(layout);
 }
@@ -69,4 +79,13 @@ void PublisherSelector::setupController()
 {
     connect(confPublisherManager(), &ConfPublisherManager::publishersChanged, this,
             &PublisherSelector::refreshPublisher);
+}
+
+void PublisherSelector::selectPublisherDialog()
+{
+    auto publishersDialog = PublishersWindow::showPublishersDialog(/*isSelect=*/true, this);
+    publishersDialog->selectPublisher(m_publisher.publisherId);
+
+    connect(publishersDialog, &PublishersWindow::publisherSelected, this,
+            &PublisherSelector::setPublisher);
 }

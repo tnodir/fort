@@ -18,8 +18,9 @@
 
 using namespace Fort;
 
-ListWindow::ListWindow(BaseController *ctrl, TableItemModel *listModel, QWidget *parent) :
-    FormWindow(parent), m_ctrl(ctrl), m_listModel(listModel)
+ListWindow::ListWindow(
+        BaseController *ctrl, TableItemModel *listModel, QWidget *parent, Qt::WindowFlags f) :
+    FormWindow(parent, f), m_ctrl(ctrl), m_listModel(listModel)
 {
     ctrl->setParent(this);
 
@@ -152,7 +153,8 @@ void ListWindow::setupListView()
 
     m_listView->setMenu(m_btEdit->menu());
 
-    connect(m_listView, &TableView::activated, m_actEdit, &QAction::trigger);
+    connect(m_listView, &TableView::activated, this,
+            [&](const QModelIndex &index) { activateItem(index.row()); });
 }
 
 void ListWindow::setupListViewChanged()

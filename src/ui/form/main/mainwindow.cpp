@@ -51,6 +51,7 @@ inline constexpr DockWindow dockWindows[] = {
     { WindowBinds, &IniUser::bindWindowGroup },
     { WindowTimePeriods, &IniUser::timePeriodWindowGroup },
     { WindowScenarios, &IniUser::scenarioWindowGroup },
+    { WindowPublishers, &IniUser::publisherWindowGroup },
     { WindowServices, &IniUser::serviceWindowGroup },
     { WindowActivity, &IniUser::activityWindowGroup },
     { WindowConnections, &IniUser::connWindowGroup },

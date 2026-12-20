@@ -5,9 +5,11 @@
 
 #include <conf/publisher.h>
 
+QT_FORWARD_DECLARE_CLASS(QToolButton)
+
 class LineEdit;
 
-// The required publisher of a mask's files
+// A publisher of the Publishers window's ones, enabled or not
 class PublisherSelector : public QWidget
 {
     Q_OBJECT
@@ -30,8 +32,11 @@ private:
     void setupUi();
     void setupController();
 
+    void selectPublisherDialog();
+
 private:
     LineEdit *m_editPublisherName = nullptr;
+    QToolButton *m_btSelectPublisher = nullptr;
 
     Publisher m_publisher;
 };
