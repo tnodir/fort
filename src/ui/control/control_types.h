@@ -74,6 +74,10 @@ enum Command : quint8 {
     Rpc_ConfAppManager_appUpdated,
     Rpc_ConfAppManager_appDeleted,
 
+    Rpc_ConfPublisherManager_addPublisher,
+    Rpc_ConfPublisherManager_deletePublisher,
+    Rpc_ConfPublisherManager_publishersChanged,
+
     Rpc_ConfRuleManager_addOrUpdateRule,
     Rpc_ConfRuleManager_deleteRule,
     Rpc_ConfRuleManager_updateRuleName,
@@ -204,6 +208,7 @@ enum RpcManager : qint8 {
     Rpc_AutoUpdateManager,
     Rpc_ConfManager,
     Rpc_ConfAppManager,
+    Rpc_ConfPublisherManager,
     Rpc_ConfRuleManager,
     Rpc_ConfZoneManager,
     Rpc_ConfGroupManager,

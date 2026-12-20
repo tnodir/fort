@@ -18,6 +18,7 @@
 #include <conf/confmanager.h>
 #include <conf/confmigration.h>
 #include <conf/confproxymanager.h>
+#include <conf/confpublishermanager.h>
 #include <conf/conftimeperiodmanager.h>
 #include <driver/drivermanager.h>
 #include <manager/envmanager.h>
@@ -222,6 +223,7 @@ TEST_F(ConfAppManagerTest, importAppsBackupPublishers)
     ConfManager confManager(tempDir.filePath(dbFileName));
     ConfAppManager confAppManager;
     ConfProxyManager confProxyManager;
+    ConfPublisherManager confPublisherManager;
     ConfTimePeriodManager confTimePeriodManager;
     EnvManager envManager;
     NiceMock<MockDriverManager> driverManager;
@@ -230,6 +232,7 @@ TEST_F(ConfAppManagerTest, importAppsBackupPublishers)
     ioc.set<ConfManager>(confManager);
     ioc.set<ConfAppManager>(confAppManager);
     ioc.set<ConfProxyManager>(confProxyManager);
+    ioc.set<ConfPublisherManager>(confPublisherManager);
     ioc.set<ConfTimePeriodManager>(confTimePeriodManager);
     ioc.set<DriverManager>(driverManager);
     ioc.set<EnvManager>(envManager);

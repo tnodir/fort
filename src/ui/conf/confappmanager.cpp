@@ -27,6 +27,7 @@
 #include "confappsql.h"
 #include "confmanager.h"
 #include "confproxymanager.h"
+#include "confpublishermanager.h"
 #include "firewallconf.h"
 
 using namespace Fort;
@@ -829,6 +830,8 @@ bool ConfAppManager::importAppsBackup(const QString &path)
     sqliteDb()->detach(schemaName);
 
     if (ok) {
+        confPublisherManager()->clearCache();
+
         updateDriverConf();
 
         emitAppsChanged();

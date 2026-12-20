@@ -73,6 +73,10 @@ static const QHash<Command, const char *> g_commandNames = {
     CASE_STRING(Rpc_ConfAppManager_appUpdated),
     CASE_STRING(Rpc_ConfAppManager_appDeleted),
 
+    CASE_STRING(Rpc_ConfPublisherManager_addPublisher),
+    CASE_STRING(Rpc_ConfPublisherManager_deletePublisher),
+    CASE_STRING(Rpc_ConfPublisherManager_publishersChanged),
+
     CASE_STRING(Rpc_ConfRuleManager_addOrUpdateRule),
     CASE_STRING(Rpc_ConfRuleManager_deleteRule),
     CASE_STRING(Rpc_ConfRuleManager_updateRuleName),
@@ -237,6 +241,7 @@ static const QHash<RpcManager, const char *> g_managerNames = {
     CASE_STRING(Rpc_AutoUpdateManager),
     CASE_STRING(Rpc_ConfManager),
     CASE_STRING(Rpc_ConfAppManager),
+    CASE_STRING(Rpc_ConfPublisherManager),
     CASE_STRING(Rpc_ConfRuleManager),
     CASE_STRING(Rpc_ConfZoneManager),
     CASE_STRING(Rpc_ConfGroupManager),
@@ -325,6 +330,10 @@ static const RpcManager g_commandManagers[] = {
     Rpc_ConfAppManager, // Rpc_ConfAppManager_appsChanged,
     Rpc_ConfAppManager, // Rpc_ConfAppManager_appUpdated,
     Rpc_ConfAppManager, // Rpc_ConfAppManager_appDeleted,
+
+    Rpc_ConfPublisherManager, // Rpc_ConfPublisherManager_addPublisher,
+    Rpc_ConfPublisherManager, // Rpc_ConfPublisherManager_deletePublisher,
+    Rpc_ConfPublisherManager, // Rpc_ConfPublisherManager_publishersChanged,
 
     Rpc_ConfRuleManager, // Rpc_ConfRuleManager_addOrUpdateRule,
     Rpc_ConfRuleManager, // Rpc_ConfRuleManager_deleteRule,
@@ -505,6 +514,10 @@ static const qint8 g_commandValidations[] = {
     0, // Rpc_ConfAppManager_appsChanged,
     0, // Rpc_ConfAppManager_appUpdated,
     0, // Rpc_ConfAppManager_appDeleted,
+
+    true, // Rpc_ConfPublisherManager_addPublisher,
+    true, // Rpc_ConfPublisherManager_deletePublisher,
+    0, // Rpc_ConfPublisherManager_publishersChanged,
 
     true, // Rpc_ConfRuleManager_addOrUpdateRule,
     true, // Rpc_ConfRuleManager_deleteRule,

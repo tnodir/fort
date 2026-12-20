@@ -23,6 +23,7 @@
 #include <conf/confgroupmanager.h>
 #include <conf/confmanager.h>
 #include <conf/confproxymanager.h>
+#include <conf/confpublishermanager.h>
 #include <conf/confrulemanager.h>
 #include <conf/conftimeperiodmanager.h>
 #include <conf/confzonemanager.h>
@@ -107,6 +108,7 @@ protected:
     ConfAppManager m_confAppManager;
     ConfGroupManager m_confGroupManager;
     ConfProxyManager m_confProxyManager;
+    ConfPublisherManager m_confPublisherManager;
     ConfRuleManager m_confRuleManager;
     ConfTimePeriodManager m_confTimePeriodManager;
     ConfZoneManager m_confZoneManager;
@@ -127,6 +129,7 @@ void ControlCommandListTest::SetUp()
     m_ioc.set<ConfAppManager>(m_confAppManager);
     m_ioc.set<ConfGroupManager>(m_confGroupManager);
     m_ioc.set<ConfProxyManager>(m_confProxyManager);
+    m_ioc.set<ConfPublisherManager>(m_confPublisherManager);
     m_ioc.set<ConfRuleManager>(m_confRuleManager);
     m_ioc.set<ConfTimePeriodManager>(m_confTimePeriodManager);
     m_ioc.set<ConfZoneManager>(m_confZoneManager);

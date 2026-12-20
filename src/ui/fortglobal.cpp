@@ -7,6 +7,7 @@
 #include <conf/confgroupmanager.h>
 #include <conf/confmanager.h>
 #include <conf/confproxymanager.h>
+#include <conf/confpublishermanager.h>
 #include <conf/confrulemanager.h>
 #include <conf/confspeedlimitmanager.h>
 #include <conf/conftimeperiodmanager.h>
@@ -84,6 +85,11 @@ ConfManager *confManager()
 ConfProxyManager *confProxyManager()
 {
     return IoC<ConfProxyManager>();
+}
+
+ConfPublisherManager *confPublisherManager()
+{
+    return IoC<ConfPublisherManager>();
 }
 
 ConfRuleManager *confRuleManager()

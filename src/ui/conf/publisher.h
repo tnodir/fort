@@ -1,0 +1,39 @@
+#ifndef PUBLISHER_H
+#define PUBLISHER_H
+
+#include <QStringList>
+
+class Publisher
+{
+public:
+    bool isValid() const { return publisherId != 0; }
+
+    // Not added to the DB yet
+    bool isNew() const { return publisherId == 0 && !signer.isEmpty(); }
+
+    // Has a root: else no file is the publisher's
+    bool isPinned() const;
+
+    // The signer's certificate chains to one of the publisher's roots
+    bool hasRoot(const QString &root) const { return roots.contains(root); }
+    bool hasRoots(const QStringList &otherRoots) const;
+
+    // Appends the missing roots: returns true, if any is appended
+    bool addRoots(const QStringList &newRoots);
+
+    QString rootsText() const { return roots.join(','); }
+    void setRootsText(const QString &text);
+
+    // The root's SHA-1 thumbprint as listed in the roots: upper hex
+    static QString rootText(const QByteArray &rootThumbprint);
+
+public:
+    quint16 publisherId = 0; // 0 - none
+
+    QString signer; // the signing certificate's subject: CN, O, C
+    QString name;
+    QString subject; // the full subject, for display
+    QStringList roots; // the allowed chain roots: another root's certificate isn't the publisher's
+};
+
+#endif // PUBLISHER_H
