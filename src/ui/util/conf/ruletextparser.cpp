@@ -348,6 +348,7 @@ bool RuleTextParser::parseName()
         { "opt", FORT_RULE_FILTER_TYPE_OPTION },
         { "option", FORT_RULE_FILTER_TYPE_OPTION },
         { "country", FORT_RULE_FILTER_TYPE_COUNTRY },
+        { "path", FORT_RULE_FILTER_TYPE_PATH },
         { "tcp", FORT_RULE_FILTER_TYPE_PORT_TCP },
         { "udp", FORT_RULE_FILTER_TYPE_PORT_UDP },
         { "icmp_type", FORT_RULE_FILTER_TYPE_LOCAL_PORT },
