@@ -233,7 +233,9 @@ void FilterEditDialog::retranslateUi()
     m_labelPaths->setText(tr("Process Path:"));
     m_editPaths->setPlaceholderText(anyText + ": **\\ssh.exe, **\\tools\\**");
     m_editPaths->setToolTip(tr("The connection's process's own path, also of a Program's child"
-                               " process;\n* within a folder, ** across folders"));
+                               " process;\n* within a folder, ** across folders;\n"
+                               "a path with spaces or symbols in quotes")
+            + ":\n\"C:\\Program Files (x86)\\App\\*.exe\"");
     m_labelLocalIps->setText(tr("Local IP:"));
     m_editLocalIps->setPlaceholderText(anyText);
     m_btLocalIpsEqual->setToolTip(tr("Equal to the Remote IP"));
