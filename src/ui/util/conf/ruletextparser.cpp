@@ -7,8 +7,8 @@
 namespace {
 
 const char *const extraNameChars = "_";
-const char *const extraValueChars = "._-/*";
-const char *const extraValueEndChars = "._-/*:";
+const char *const extraValueChars = "._-/\\*?^";
+const char *const extraValueEndChars = "._-/\\*?^:";
 
 int getCharIndex(const char *chars, const char c)
 {
