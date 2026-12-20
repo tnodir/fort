@@ -226,3 +226,65 @@ TEST_F(FilterLineTest, hostText)
             filterLine, FORT_RULE_FILTER_TYPE_HOST, { "example.com", "*.cdn.net" }, /*isNot=*/true);
     checkFilter(filterLine, FORT_RULE_FILTER_TYPE_PORT, { "443" });
 }
+
+TEST_F(FilterLineTest, valueText)
+{
+    const QStringList plainValues = { "**\\ssh.exe", "C/a.exe", "[::1]", "[fe80::1]/64",
+        "[::1]-[::2]", "1.1.1.1-1.1.1.2", "*.cdn.net", "Allow" };
+
+    for (const QString &value : plainValues) {
+        ASSERT_EQ(FilterLineText::valueText(value), value);
+    }
+
+    const QStringList quotedValues = { "C:\\a.exe", "a b", "a,b", "a(1)", "a#b", "a;b", "[::1",
+        "::1]", "[[::1]]", QString("a") + QChar(0x2192) + "b" };
+
+    for (const QString &value : quotedValues) {
+        ASSERT_EQ(FilterLineText::valueText(value), '"' + value + '"');
+    }
+}
+
+TEST_F(FilterLineTest, quotedValuesText)
+{
+    const QString paths = "\"C:\\Program Files (x86)\\App\\*.exe\", **\\ssh.exe, \"C:\\a#b.exe\"";
+
+    FilterLineText text;
+    text.addFilter(FORT_RULE_FILTER_TYPE_HOST, "# \"CDN\" (old)\n\"a.com\"");
+    text.addFilter(FORT_RULE_FILTER_TYPE_ADDRESS, "[::1]/128\n1.1.1.1");
+    text.addFilter(FORT_RULE_FILTER_TYPE_PORT, "80, 443");
+    text.addFilter(FORT_RULE_FILTER_TYPE_PATH, paths, /*isNot=*/true);
+    text.addFilter(FORT_RULE_FILTER_TYPE_LOCAL_ADDRESS, "[fe80::1]");
+    text.addFilter(FORT_RULE_FILTER_TYPE_ACTION, "Allow");
+    ASSERT_EQ(text.text(),
+            "Host(\n# \"CDN\" (old)\n\"a.com\"\n):IP(\n[::1]/128\n1.1.1.1\n):Port(80, 443)"
+            ":!Path("
+                    + paths + "):Local_IP([fe80::1]):Act(Allow)");
+
+    ASSERT_TRUE(ConfBuffer().validateRuleText(text.text()));
+
+    FilterLine line(text);
+    ASSERT_TRUE(line.parse());
+    ASSERT_TRUE(line.isSingleLine());
+
+    checkFilter(line, FORT_RULE_FILTER_TYPE_HOST, { "a.com" });
+    checkFilter(line, FORT_RULE_FILTER_TYPE_PATH,
+            { "C:\\Program Files (x86)\\App\\*.exe", "**\\ssh.exe", "C:\\a#b.exe" },
+            /*isNot=*/true);
+
+    // The fields' text, as by FilterEditDialog
+    const auto areaValues = [&](qint8 type) { return FilterLine::valuesLines(line.filter(type)); };
+    const auto editValues = [&](qint8 type) {
+        return FilterLine::joinValues(line.filter(type), u", ");
+    };
+
+    FilterLineText fieldsText;
+    fieldsText.addFilter(FORT_RULE_FILTER_TYPE_HOST, areaValues(FORT_RULE_FILTER_TYPE_HOST));
+    fieldsText.addFilter(FORT_RULE_FILTER_TYPE_ADDRESS, areaValues(FORT_RULE_FILTER_TYPE_ADDRESS));
+    fieldsText.addFilter(FORT_RULE_FILTER_TYPE_PORT, editValues(FORT_RULE_FILTER_TYPE_PORT));
+    fieldsText.addFilter(
+            FORT_RULE_FILTER_TYPE_PATH, editValues(FORT_RULE_FILTER_TYPE_PATH), /*isNot=*/true);
+    fieldsText.addFilter(
+            FORT_RULE_FILTER_TYPE_LOCAL_ADDRESS, editValues(FORT_RULE_FILTER_TYPE_LOCAL_ADDRESS));
+    fieldsText.addFilter(FORT_RULE_FILTER_TYPE_ACTION, editValues(FORT_RULE_FILTER_TYPE_ACTION));
+    ASSERT_EQ(fieldsText.text(), text.text());
+}
