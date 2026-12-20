@@ -1271,6 +1271,16 @@ XL: local network, ZZ: unknown</source>
         <translation></translation>
     </message>
     <message>
+        <source>Process Path:</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>The connection&apos;s process&apos;s own path, also of a Program&apos;s child process;
+* within a folder, ** across folders;
+a path with spaces or symbols in quotes</source>
+        <translation></translation>
+    </message>
+    <message>
         <source>Local IP:</source>
         <translation></translation>
     </message>
@@ -1418,6 +1428,14 @@ XL: local network, ZZ: unknown</source>
     </message>
     <message>
         <source>Select File</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Inherited From:</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Program with &quot;Rules inheritance&quot;</source>
         <translation></translation>
     </message>
     <message>

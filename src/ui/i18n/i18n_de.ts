@@ -1317,6 +1317,18 @@ XL: lokales Netzwerk, ZZ: unbekannt</translation>
         <translation>Entfernter Port:</translation>
     </message>
     <message>
+        <source>Process Path:</source>
+        <translation>Prozesspfad:</translation>
+    </message>
+    <message>
+        <source>The connection&apos;s process&apos;s own path, also of a Program&apos;s child process;
+* within a folder, ** across folders;
+a path with spaces or symbols in quotes</source>
+        <translation>Der eigene Pfad des Prozesses der Verbindung, auch des untergeordneten Prozesses eines Programms;
+* innerhalb eines Ordners, ** über Ordner hinweg;
+ein Pfad mit Leerzeichen oder Symbolen in Anführungszeichen</translation>
+    </message>
+    <message>
         <source>Local IP:</source>
         <translation>Lokale IP:</translation>
     </message>
@@ -1465,6 +1477,14 @@ XL: lokales Netzwerk, ZZ: unbekannt</translation>
     <message>
         <source>Select File</source>
         <translation>Datei auswählen</translation>
+    </message>
+    <message>
+        <source>Inherited From:</source>
+        <translation>Geerbt von:</translation>
+    </message>
+    <message>
+        <source>Program with &quot;Rules inheritance&quot;</source>
+        <translation>Programm mit &quot;Regelvererbung&quot;</translation>
     </message>
     <message>
         <source>Direction:</source>

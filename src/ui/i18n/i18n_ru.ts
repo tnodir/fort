@@ -1317,6 +1317,18 @@ XL: локальная сеть, ZZ: неизвестно</translation>
         <translation>Удалённый порт:</translation>
     </message>
     <message>
+        <source>Process Path:</source>
+        <translation>Путь процесса:</translation>
+    </message>
+    <message>
+        <source>The connection&apos;s process&apos;s own path, also of a Program&apos;s child process;
+* within a folder, ** across folders;
+a path with spaces or symbols in quotes</source>
+        <translation>Путь самого процесса соединения, также дочернего процесса Программы;
+* — в пределах папки, ** — через папки;
+путь с пробелами или символами — в кавычках</translation>
+    </message>
+    <message>
         <source>Local IP:</source>
         <translation>Локальный IP:</translation>
     </message>
@@ -1465,6 +1477,14 @@ XL: локальная сеть, ZZ: неизвестно</translation>
     <message>
         <source>Select File</source>
         <translation>Выбрать файл</translation>
+    </message>
+    <message>
+        <source>Inherited From:</source>
+        <translation>Унаследовано от:</translation>
+    </message>
+    <message>
+        <source>Program with &quot;Rules inheritance&quot;</source>
+        <translation>Программа с &quot;Наследование правил&quot;</translation>
     </message>
     <message>
         <source>Direction:</source>

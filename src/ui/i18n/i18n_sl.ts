@@ -1317,6 +1317,18 @@ XL: lokalno omrežje, ZZ: neznano</translation>
         <translation>Oddaljena vrata:</translation>
     </message>
     <message>
+        <source>Process Path:</source>
+        <translation>Pot procesa:</translation>
+    </message>
+    <message>
+        <source>The connection&apos;s process&apos;s own path, also of a Program&apos;s child process;
+* within a folder, ** across folders;
+a path with spaces or symbols in quotes</source>
+        <translation>Lastna pot procesa povezave, tudi podrejenega procesa Programa;
+* znotraj mape, ** prek map;
+pot s presledki ali simboli v narekovajih</translation>
+    </message>
+    <message>
         <source>Local IP:</source>
         <translation>Lokalni IP:</translation>
     </message>
@@ -1465,6 +1477,14 @@ XL: lokalno omrežje, ZZ: neznano</translation>
     <message>
         <source>Select File</source>
         <translation>Izberi datoteko</translation>
+    </message>
+    <message>
+        <source>Inherited From:</source>
+        <translation>Podedovano od:</translation>
+    </message>
+    <message>
+        <source>Program with &quot;Rules inheritance&quot;</source>
+        <translation>Program s &quot;Pravila dedovanja&quot;</translation>
     </message>
     <message>
         <source>Direction:</source>

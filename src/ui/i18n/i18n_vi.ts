@@ -1317,6 +1317,18 @@ XL: mạng cục bộ, ZZ: không rõ</translation>
         <translation>Cổng từ xa:</translation>
     </message>
     <message>
+        <source>Process Path:</source>
+        <translation>Đường dẫn tiến trình:</translation>
+    </message>
+    <message>
+        <source>The connection&apos;s process&apos;s own path, also of a Program&apos;s child process;
+* within a folder, ** across folders;
+a path with spaces or symbols in quotes</source>
+        <translation>Đường dẫn riêng của tiến trình kết nối, cả của tiến trình con của một Chương trình;
+* trong một thư mục, ** qua nhiều thư mục;
+đường dẫn có dấu cách hoặc ký hiệu đặt trong dấu ngoặc kép</translation>
+    </message>
+    <message>
         <source>Local IP:</source>
         <translation>IP cục bộ:</translation>
     </message>
@@ -1465,6 +1477,14 @@ XL: mạng cục bộ, ZZ: không rõ</translation>
     <message>
         <source>Select File</source>
         <translation>Chọn tệp</translation>
+    </message>
+    <message>
+        <source>Inherited From:</source>
+        <translation>Kế thừa từ:</translation>
+    </message>
+    <message>
+        <source>Program with &quot;Rules inheritance&quot;</source>
+        <translation>Chương trình có &quot;Kế thừa quy tắc&quot;</translation>
     </message>
     <message>
         <source>Direction:</source>

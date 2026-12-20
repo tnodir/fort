@@ -1317,6 +1317,18 @@ XL: شبکه محلی، ZZ: ناشناخته</translation>
         <translation>پورت راه دور:</translation>
     </message>
     <message>
+        <source>Process Path:</source>
+        <translation>مسیر فرایند:</translation>
+    </message>
+    <message>
+        <source>The connection&apos;s process&apos;s own path, also of a Program&apos;s child process;
+* within a folder, ** across folders;
+a path with spaces or symbols in quotes</source>
+        <translation>مسیر خودِ فرایند اتصال، همچنین فرایند فرزند یک برنامه؛
+* درون یک پوشه، ** در میان پوشه‌ها؛
+مسیر دارای فاصله یا نماد، درون گیومه</translation>
+    </message>
+    <message>
         <source>Local IP:</source>
         <translation>IP محلی:</translation>
     </message>
@@ -1465,6 +1477,14 @@ XL: شبکه محلی، ZZ: ناشناخته</translation>
     <message>
         <source>Select File</source>
         <translation>انتخاب فایل</translation>
+    </message>
+    <message>
+        <source>Inherited From:</source>
+        <translation>به ارث رسیده از:</translation>
+    </message>
+    <message>
+        <source>Program with &quot;Rules inheritance&quot;</source>
+        <translation>برنامه با «وراثت قوانین»</translation>
     </message>
     <message>
         <source>Direction:</source>

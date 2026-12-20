@@ -1317,6 +1317,18 @@ XL: rețea locală, ZZ: necunoscut</translation>
         <translation>Port la distanță:</translation>
     </message>
     <message>
+        <source>Process Path:</source>
+        <translation>Calea procesului:</translation>
+    </message>
+    <message>
+        <source>The connection&apos;s process&apos;s own path, also of a Program&apos;s child process;
+* within a folder, ** across folders;
+a path with spaces or symbols in quotes</source>
+        <translation>Calea proprie a procesului conexiunii, și a procesului copil al unui Program;
+* în interiorul unui dosar, ** peste dosare;
+o cale cu spații sau simboluri între ghilimele</translation>
+    </message>
+    <message>
         <source>Local IP:</source>
         <translation>IP local:</translation>
     </message>
@@ -1465,6 +1477,14 @@ XL: rețea locală, ZZ: necunoscut</translation>
     <message>
         <source>Select File</source>
         <translation>Selectează fișierul</translation>
+    </message>
+    <message>
+        <source>Inherited From:</source>
+        <translation>Moștenită de la:</translation>
+    </message>
+    <message>
+        <source>Program with &quot;Rules inheritance&quot;</source>
+        <translation>Program cu „Moștenirea regulilor”</translation>
     </message>
     <message>
         <source>Direction:</source>

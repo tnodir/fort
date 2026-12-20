@@ -1317,6 +1317,18 @@ XL: ローカル ネットワーク、ZZ: 不明</translation>
         <translation>リモートポート :</translation>
     </message>
     <message>
+        <source>Process Path:</source>
+        <translation>プロセスのパス :</translation>
+    </message>
+    <message>
+        <source>The connection&apos;s process&apos;s own path, also of a Program&apos;s child process;
+* within a folder, ** across folders;
+a path with spaces or symbols in quotes</source>
+        <translation>接続のプロセス自身のパス (プログラムの子プロセスも含む)
+* はフォルダー内、** はフォルダーをまたいで一致
+スペースや記号を含むパスは引用符で囲みます</translation>
+    </message>
+    <message>
         <source>Local IP:</source>
         <translation>ローカル IP :</translation>
     </message>
@@ -1465,6 +1477,14 @@ XL: ローカル ネットワーク、ZZ: 不明</translation>
     <message>
         <source>Select File</source>
         <translation>ファイルの選択</translation>
+    </message>
+    <message>
+        <source>Inherited From:</source>
+        <translation>継承元 :</translation>
+    </message>
+    <message>
+        <source>Program with &quot;Rules inheritance&quot;</source>
+        <translation>「ルールの継承」が有効なプログラム</translation>
     </message>
     <message>
         <source>Direction:</source>

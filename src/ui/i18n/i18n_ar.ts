@@ -1317,6 +1317,18 @@ XL: الشبكة المحلية، ZZ: مجهول</translation>
         <translation>المنفذ البعيد:</translation>
     </message>
     <message>
+        <source>Process Path:</source>
+        <translation>مسار العملية:</translation>
+    </message>
+    <message>
+        <source>The connection&apos;s process&apos;s own path, also of a Program&apos;s child process;
+* within a folder, ** across folders;
+a path with spaces or symbols in quotes</source>
+        <translation>المسار الخاص بعملية الاتصال، وكذلك بالعملية الفرعية للبرنامج؛
+* داخل مجلد، ** عبر المجلدات؛
+المسار الذي يحتوي على مسافات أو رموز بين علامتي اقتباس</translation>
+    </message>
+    <message>
         <source>Local IP:</source>
         <translation>عنوان IP المحلي:</translation>
     </message>
@@ -1465,6 +1477,14 @@ XL: الشبكة المحلية، ZZ: مجهول</translation>
     <message>
         <source>Select File</source>
         <translation>اختيار ملف برنامج</translation>
+    </message>
+    <message>
+        <source>Inherited From:</source>
+        <translation>موروث من:</translation>
+    </message>
+    <message>
+        <source>Program with &quot;Rules inheritance&quot;</source>
+        <translation>برنامج مع &quot;قواعد التوريث&quot;</translation>
     </message>
     <message>
         <source>Direction:</source>

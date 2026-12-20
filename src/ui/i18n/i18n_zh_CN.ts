@@ -1317,6 +1317,18 @@ XL：局域网，ZZ：未知</translation>
         <translation>远程端口：</translation>
     </message>
     <message>
+        <source>Process Path:</source>
+        <translation>进程路径：</translation>
+    </message>
+    <message>
+        <source>The connection&apos;s process&apos;s own path, also of a Program&apos;s child process;
+* within a folder, ** across folders;
+a path with spaces or symbols in quotes</source>
+        <translation>连接所属进程自身的路径，也包括应用程序的子进程；
+* 匹配文件夹内，** 跨文件夹匹配；
+含空格或符号的路径需加引号</translation>
+    </message>
+    <message>
         <source>Local IP:</source>
         <translation>本地 IP：</translation>
     </message>
@@ -1465,6 +1477,14 @@ XL：局域网，ZZ：未知</translation>
     <message>
         <source>Select File</source>
         <translation>选择文件</translation>
+    </message>
+    <message>
+        <source>Inherited From:</source>
+        <translation>继承自：</translation>
+    </message>
+    <message>
+        <source>Program with &quot;Rules inheritance&quot;</source>
+        <translation>启用了“规则继承”的应用程序</translation>
     </message>
     <message>
         <source>Direction:</source>

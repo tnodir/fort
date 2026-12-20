@@ -1317,6 +1317,18 @@ XL: 로컬 네트워크, ZZ: 알 수 없음</translation>
         <translation>원격 포트:</translation>
     </message>
     <message>
+        <source>Process Path:</source>
+        <translation>프로세스 경로:</translation>
+    </message>
+    <message>
+        <source>The connection&apos;s process&apos;s own path, also of a Program&apos;s child process;
+* within a folder, ** across folders;
+a path with spaces or symbols in quotes</source>
+        <translation>연결 프로세스 자체의 경로, 프로그램의 하위 프로세스 경로 포함;
+*는 폴더 내, **는 여러 폴더에 걸쳐 일치;
+공백이나 기호가 있는 경로는 따옴표로 묶기</translation>
+    </message>
+    <message>
         <source>Local IP:</source>
         <translation>로컬 IP:</translation>
     </message>
@@ -1465,6 +1477,14 @@ XL: 로컬 네트워크, ZZ: 알 수 없음</translation>
     <message>
         <source>Select File</source>
         <translation>파일 선택</translation>
+    </message>
+    <message>
+        <source>Inherited From:</source>
+        <translation>상속받은 항목:</translation>
+    </message>
+    <message>
+        <source>Program with &quot;Rules inheritance&quot;</source>
+        <translation>&quot;규칙 상속&quot;이 설정된 프로그램</translation>
     </message>
     <message>
         <source>Direction:</source>

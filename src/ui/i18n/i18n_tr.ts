@@ -1317,6 +1317,18 @@ XL: yerel ağ, ZZ: bilinmeyen</translation>
         <translation>Uzak Port:</translation>
     </message>
     <message>
+        <source>Process Path:</source>
+        <translation>İşlem Yolu:</translation>
+    </message>
+    <message>
+        <source>The connection&apos;s process&apos;s own path, also of a Program&apos;s child process;
+* within a folder, ** across folders;
+a path with spaces or symbols in quotes</source>
+        <translation>Bağlantının işleminin kendi yolu, bir Programın alt sürecininki de;
+* bir klasör içinde, ** klasörler arasında;
+boşluk veya sembol içeren bir yol tırnak içinde</translation>
+    </message>
+    <message>
         <source>Local IP:</source>
         <translation>Yerel IP:</translation>
     </message>
@@ -1465,6 +1477,14 @@ XL: yerel ağ, ZZ: bilinmeyen</translation>
     <message>
         <source>Select File</source>
         <translation>Dosya Seç</translation>
+    </message>
+    <message>
+        <source>Inherited From:</source>
+        <translation>Devralınan:</translation>
+    </message>
+    <message>
+        <source>Program with &quot;Rules inheritance&quot;</source>
+        <translation>&quot;Kuralların Devralınması&quot; Olan Program</translation>
     </message>
     <message>
         <source>Direction:</source>

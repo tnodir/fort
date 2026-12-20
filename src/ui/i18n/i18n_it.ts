@@ -1317,6 +1317,18 @@ XL: rete locale, ZZ: sconosciuto</translation>
         <translation>Porta remota:</translation>
     </message>
     <message>
+        <source>Process Path:</source>
+        <translation>Percorso processo:</translation>
+    </message>
+    <message>
+        <source>The connection&apos;s process&apos;s own path, also of a Program&apos;s child process;
+* within a folder, ** across folders;
+a path with spaces or symbols in quotes</source>
+        <translation>Il percorso proprio del processo della connessione, anche del processo derivato di un Programma;
+* all&apos;interno di una cartella, ** tra le cartelle;
+un percorso con spazi o simboli tra virgolette</translation>
+    </message>
+    <message>
         <source>Local IP:</source>
         <translation>IP locale:</translation>
     </message>
@@ -1465,6 +1477,14 @@ XL: rete locale, ZZ: sconosciuto</translation>
     <message>
         <source>Select File</source>
         <translation>Seleziona file</translation>
+    </message>
+    <message>
+        <source>Inherited From:</source>
+        <translation>Ereditato da:</translation>
+    </message>
+    <message>
+        <source>Program with &quot;Rules inheritance&quot;</source>
+        <translation>Programma con &quot;Ereditarietà regole&quot;</translation>
     </message>
     <message>
         <source>Direction:</source>
