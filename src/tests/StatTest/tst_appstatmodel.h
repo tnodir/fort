@@ -2,6 +2,7 @@
 
 #include <conf/confappmanager.h>
 #include <conf/confproxymanager.h>
+#include <conf/confpublishermanager.h>
 #include <model/appstatmodel.h>
 
 #include <mocks/mockdrivermanager.h>
@@ -28,8 +29,12 @@ protected:
     QStringList modelRows() const;
 
 protected:
+    QTemporaryDir m_dir;
+
+    IniFileSettings m_settings { m_dir.filePath("test.ini") };
     StatConfAppManager m_confAppManager;
     ConfProxyManager m_confProxyManager;
+    ConfPublisherManager m_confPublisherManager;
     NiceMock<MockDriverManager> m_driverManager;
     StatManager m_statManager { ":memory:" };
 
@@ -43,8 +48,10 @@ void AppStatModelTest::SetUp()
 {
     StatTest::SetUp();
 
+    m_ioc.set<FortSettings>(m_settings);
     m_ioc.set<ConfAppManager>(m_confAppManager);
     m_ioc.set<ConfProxyManager>(m_confProxyManager);
+    m_ioc.set<ConfPublisherManager>(m_confPublisherManager);
     m_ioc.set<DriverManager>(m_driverManager);
     m_ioc.set<StatManager>(m_statManager);
 

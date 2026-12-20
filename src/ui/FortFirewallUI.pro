@@ -33,6 +33,7 @@ SOURCES += \
     conf/confmanagerbase.cpp \
     conf/confnamescache.cpp \
     conf/confproxymanager.cpp \
+    conf/confpublishermanager.cpp \
     conf/confmigration.cpp \
     conf/confrulemanager.cpp \
     conf/confscenariomanager.cpp \
@@ -46,6 +47,7 @@ SOURCES += \
     conf/inioptions.cpp \
     conf/presetrulesmanager.cpp \
     conf/proxy.cpp \
+    conf/publisher.cpp \
     conf/rule.cpp \
     conf/scenario.cpp \
     conf/speedlimit.cpp \
@@ -366,6 +368,7 @@ SOURCES += \
     rpc/confgroupmanagerrpc.cpp \
     rpc/confmanagerrpc.cpp \
     rpc/confproxymanagerrpc.cpp \
+    rpc/confpublishermanagerrpc.cpp \
     rpc/confrulemanagerrpc.cpp \
     rpc/confscenariomanagerrpc.cpp \
     rpc/confspeedlimitmanagerrpc.cpp \
@@ -545,6 +548,7 @@ HEADERS += \
     conf/confmanagerbase.h \
     conf/confnamescache.h \
     conf/confproxymanager.h \
+    conf/confpublishermanager.h \
     conf/confmigration.h \
     conf/confrulemanager.h \
     conf/confscenariomanager.h \
@@ -560,6 +564,7 @@ HEADERS += \
     conf/inioptions.h \
     conf/presetrulesmanager.h \
     conf/proxy.h \
+    conf/publisher.h \
     conf/rule.h \
     conf/scenario.h \
     conf/speedlimit.h \
@@ -897,6 +902,7 @@ HEADERS += \
     rpc/confgroupmanagerrpc.h \
     rpc/confmanagerrpc.h \
     rpc/confproxymanagerrpc.h \
+    rpc/confpublishermanagerrpc.h \
     rpc/confrulemanagerrpc.h \
     rpc/confscenariomanagerrpc.h \
     rpc/confspeedlimitmanagerrpc.h \

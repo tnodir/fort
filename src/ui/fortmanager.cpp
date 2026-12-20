@@ -11,6 +11,7 @@
 #include <appinfo/appinfocache.h>
 #include <conf/confbindmanager.h>
 #include <conf/confproxymanager.h>
+#include <conf/confpublishermanager.h>
 #include <conf/confscenariomanager.h>
 #include <conf/firewallconf.h>
 #include <conf/proxy.h>
@@ -45,6 +46,7 @@
 #include <rpc/confgroupmanagerrpc.h>
 #include <rpc/confmanagerrpc.h>
 #include <rpc/confproxymanagerrpc.h>
+#include <rpc/confpublishermanagerrpc.h>
 #include <rpc/confrulemanagerrpc.h>
 #include <rpc/confscenariomanagerrpc.h>
 #include <rpc/confspeedlimitmanagerrpc.h>
@@ -149,6 +151,7 @@ inline void setupMasterServices(IocContainer *ioc, const FortSettings *settings)
 {
     ioc->setService(new ConfManager(settings->confFilePath()));
     ioc->setService(new ConfAppManager());
+    ioc->setService(new ConfPublisherManager());
     ioc->setService(new ConfRuleManager());
     ioc->setService(new ConfZoneManager());
     ioc->setService(new ConfTimePeriodManager());
@@ -181,6 +184,7 @@ inline void setupClientServices(IocContainer *ioc, const FortSettings *settings)
 {
     ioc->setService<ConfManager>(new ConfManagerRpc(settings->confFilePath()));
     ioc->setService<ConfAppManager>(new ConfAppManagerRpc());
+    ioc->setService<ConfPublisherManager>(new ConfPublisherManagerRpc());
     ioc->setService<ConfRuleManager>(new ConfRuleManagerRpc());
     ioc->setService<ConfZoneManager>(new ConfZoneManagerRpc());
     ioc->setService<ConfTimePeriodManager>(new ConfTimePeriodManagerRpc());

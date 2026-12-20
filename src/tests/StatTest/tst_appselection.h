@@ -1,15 +1,18 @@
 #pragma once
 
 #include <QHeaderView>
+#include <QTemporaryDir>
 #include <QTest>
 
 #include <googletest.h>
+#include <inifilesettings.h>
 
 #include <conf/app.h>
 #include <conf/confappmanager.h>
 #include <conf/confgroupmanager.h>
 #include <conf/confmanager.h>
 #include <conf/confproxymanager.h>
+#include <conf/confpublishermanager.h>
 #include <conf/confspeedlimitmanager.h>
 #include <form/controls/tableview.h>
 #include <manager/translationmanager.h>
@@ -39,10 +42,13 @@ protected:
 protected:
     IocContainer m_ioc;
 
+    QTemporaryDir m_tempDir;
+    IniFileSettings m_settings { m_tempDir.filePath("test.ini") };
     ConfManager m_confManager { ":memory:" };
     ConfAppManager m_confAppManager;
     ConfGroupManager m_confGroupManager;
     ConfProxyManager m_confProxyManager;
+    ConfPublisherManager m_confPublisherManager;
     ConfSpeedLimitManager m_confSpeedLimitManager;
     NiceMock<MockAppInfoCache> m_appInfoCache;
     NiceMock<MockDriverManager> m_driverManager;
@@ -60,10 +66,12 @@ void AppSelectionTest::SetUp()
 {
     m_ioc.pinToThread();
 
+    m_ioc.set<FortSettings>(m_settings);
     m_ioc.set<ConfManager>(m_confManager);
     m_ioc.set<ConfAppManager>(m_confAppManager);
     m_ioc.set<ConfGroupManager>(m_confGroupManager);
     m_ioc.set<ConfProxyManager>(m_confProxyManager);
+    m_ioc.set<ConfPublisherManager>(m_confPublisherManager);
     m_ioc.set<ConfSpeedLimitManager>(m_confSpeedLimitManager);
     m_ioc.set<AppInfoCache>(m_appInfoCache);
     m_ioc.set<DriverManager>(m_driverManager);

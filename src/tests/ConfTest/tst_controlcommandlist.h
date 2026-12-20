@@ -24,6 +24,7 @@
 #include <conf/confgroupmanager.h>
 #include <conf/confmanager.h>
 #include <conf/confproxymanager.h>
+#include <conf/confpublishermanager.h>
 #include <conf/confrulemanager.h>
 #include <conf/confscenariomanager.h>
 #include <conf/conftimeperiodmanager.h>
@@ -113,6 +114,7 @@ protected:
     ConfBindManager m_confBindManager;
     ConfGroupManager m_confGroupManager;
     ConfProxyManager m_confProxyManager;
+    ConfPublisherManager m_confPublisherManager;
     ConfRuleManager m_confRuleManager;
     ConfScenarioManager m_confScenarioManager;
     ConfTimePeriodManager m_confTimePeriodManager;
@@ -135,6 +137,7 @@ void ControlCommandListTest::SetUp()
     m_ioc.set<ConfBindManager>(m_confBindManager);
     m_ioc.set<ConfGroupManager>(m_confGroupManager);
     m_ioc.set<ConfProxyManager>(m_confProxyManager);
+    m_ioc.set<ConfPublisherManager>(m_confPublisherManager);
     m_ioc.set<ConfRuleManager>(m_confRuleManager);
     m_ioc.set<ConfScenarioManager>(m_confScenarioManager);
     m_ioc.set<ConfTimePeriodManager>(m_confTimePeriodManager);

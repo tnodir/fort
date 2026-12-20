@@ -19,6 +19,7 @@
 #include <conf/confmanager.h>
 #include <conf/confmigration.h>
 #include <conf/confproxymanager.h>
+#include <conf/confpublishermanager.h>
 #include <conf/conftimeperiodmanager.h>
 #include <driver/drivermanager.h>
 #include <manager/envmanager.h>
@@ -38,18 +39,23 @@ namespace {
 
 struct ConfAppTestEnv
 {
+    QTemporaryDir tempDir;
     IocContainer ioc;
+    IniFileSettings settings { tempDir.filePath("test.ini") };
     ConfManager confManager { ":memory:" };
     ConfAppManager confAppManager;
     ConfProxyManager confProxyManager;
+    ConfPublisherManager confPublisherManager;
     NiceMock<MockDriverManager> driverManager;
 
     ConfAppTestEnv()
     {
         ioc.pinToThread();
+        ioc.set<FortSettings>(settings);
         ioc.set<ConfManager>(confManager);
         ioc.set<ConfAppManager>(confAppManager);
         ioc.set<ConfProxyManager>(confProxyManager);
+        ioc.set<ConfPublisherManager>(confPublisherManager);
         ioc.set<DriverManager>(driverManager);
 
         confManager.setUp();
@@ -508,6 +514,7 @@ TEST_F(ConfAppManagerTest, importAppsBackup)
     ConfAppManager confAppManager;
     ConfBindManager confBindManager;
     ConfProxyManager confProxyManager;
+    ConfPublisherManager confPublisherManager;
     ConfTimePeriodManager confTimePeriodManager;
     EnvManager envManager;
     NiceMock<MockDriverManager> driverManager;
@@ -517,6 +524,7 @@ TEST_F(ConfAppManagerTest, importAppsBackup)
     ioc.set<ConfAppManager>(confAppManager);
     ioc.set<ConfBindManager>(confBindManager);
     ioc.set<ConfProxyManager>(confProxyManager);
+    ioc.set<ConfPublisherManager>(confPublisherManager);
     ioc.set<ConfTimePeriodManager>(confTimePeriodManager);
     ioc.set<DriverManager>(driverManager);
     ioc.set<EnvManager>(envManager);

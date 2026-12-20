@@ -1,12 +1,16 @@
 #pragma once
 
+#include <QTemporaryDir>
+
 #include <googletest.h>
+#include <inifilesettings.h>
 #include <mocks/mockdrivermanager.h>
 
 #include <conf/app.h>
 #include <conf/confappmanager.h>
 #include <conf/confmanager.h>
 #include <conf/confproxymanager.h>
+#include <conf/confpublishermanager.h>
 #include <model/applistmodel.h>
 #include <util/fileutil.h>
 #include <util/ioc/ioccontainer.h>
@@ -36,9 +40,12 @@ protected:
 protected:
     IocContainer m_ioc;
 
+    QTemporaryDir m_tempDir;
+    IniFileSettings m_settings { m_tempDir.filePath("test.ini") };
     ConfManager m_confManager { ":memory:" };
     AppListConfAppManager m_confAppManager;
     ConfProxyManager m_confProxyManager;
+    ConfPublisherManager m_confPublisherManager;
     NiceMock<MockDriverManager> m_driverManager;
 
     AppListModel m_model;
@@ -48,9 +55,11 @@ void AppListModelTest::SetUp()
 {
     m_ioc.pinToThread();
 
+    m_ioc.set<FortSettings>(m_settings);
     m_ioc.set<ConfManager>(m_confManager);
     m_ioc.set<ConfAppManager>(m_confAppManager);
     m_ioc.set<ConfProxyManager>(m_confProxyManager);
+    m_ioc.set<ConfPublisherManager>(m_confPublisherManager);
     m_ioc.set<DriverManager>(m_driverManager);
 
     ON_CALL(m_driverManager, writeApp).WillByDefault(Return(true));
