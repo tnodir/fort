@@ -6,7 +6,7 @@
 
 #include <util/util_types.h>
 
-using RuleCharTypes = quint16;
+using RuleCharTypes = quint32;
 
 enum RuleCharType : RuleCharTypes {
     CharNone = 0,
@@ -26,6 +26,7 @@ enum RuleCharType : RuleCharTypes {
     CharNot = (1 << 13), // !
     CharEqualValues = (1 << 14), // =
     CharExtra = (1 << 15), // Name | Value
+    CharQuote = (1 << 16), // "
     // Complex types
     CharLineBegin = (CharListBegin | CharListEnd | CharBracketBegin | CharLetter | CharDigit
             | CharValueBegin | CharNot | CharEqualValues),
@@ -58,9 +59,9 @@ public:
 
     quint16 filterListCount = 0;
 
-    QStringView valuesText; // inside the brackets, as written
+    QStringView valuesText; // inside the brackets, as written: with the values' quotes
 
-    StringViewList values;
+    StringViewList values; // a quoted value is without its quotes
 };
 
 class RuleTextParser : public QObject
@@ -129,6 +130,10 @@ private:
     bool parseValue(bool expectValueEnd);
     bool parseValueChars(bool &expectValueEnd);
     bool checkValueEnd(bool &expectValueEnd);
+    bool parseQuotedValue();
+    void skipQuotedChars();
+    bool checkQuotedValueEnd(QStringView value);
+    void setValueEndError();
 
     bool checkAddFilter();
 
