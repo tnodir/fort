@@ -3,6 +3,7 @@
 
 #include <QCache>
 #include <QObject>
+#include <QSet>
 
 #include <util/ioc/iocservice.h>
 #include <util/triggertimer.h>
@@ -26,8 +27,15 @@ public:
 
     bool appFileExists(const QString &appPath);
 
-    // With the signature: the file is looked up also when its signature isn't verified yet
     AppInfo appInfo(const QString &appPath, bool withSign = false);
+    // Returns true, when the file's info is looked up: the cached one is of its former content or
+    // its signature is verified. With the signature: also when it isn't verified yet, i.e. once,
+    // so it may be called on cacheChanged.
+    bool lookupAppInfo(const QString &appPath, AppInfo &appInfo, bool withSign = false);
+
+    // Verifies the file's signature, an outdated one again. Not to be called on cacheChanged: a
+    // failed check is outdated at once.
+    void lookupSignInfo(const QString &appPath);
 
 signals:
     void cacheChanged();
@@ -35,13 +43,18 @@ signals:
 private slots:
     void handleFinishedInfoLookup(const QString &appPath, const AppInfo &info, bool withSign);
     void handleFinishedIconLookup(const QString &appPath, const QImage &image);
+    void handleLostLookups();
 
 private:
     void appInfoCached(const QString &appPath, AppInfo &info, bool &lookupRequired);
 
+    bool startLookup(const QString &appPath, bool withSign);
+
     void emitCacheChanged();
 
 private:
+    QSet<QString> m_signLookupPaths;
+
     QCache<QString, AppInfo> m_cache;
 
     TriggerTimer m_triggerTimer;

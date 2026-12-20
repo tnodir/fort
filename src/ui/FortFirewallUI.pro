@@ -21,6 +21,7 @@ SOURCES += \
     appinfo/appinfoutil.cpp \
     appinfo/appinfoworker.cpp \
     appinfo/appnamecache.cpp \
+    appinfo/apppathchecker.cpp \
     appinfo/appsignutil.cpp \
     conf/addressgroup.cpp \
     conf/app.cpp \
@@ -239,6 +240,8 @@ SOURCES += \
     form/proxy/proxiescontroller.cpp \
     form/proxy/proxieswindow.cpp \
     form/proxy/proxyeditdialog.cpp \
+    form/publisher/publisherscontroller.cpp \
+    form/publisher/publisherswindow.cpp \
     form/rule/filtereditdialog.cpp \
     form/rule/ruleeditdialog.cpp \
     form/rule/rulescontroller.cpp \
@@ -319,6 +322,7 @@ SOURCES += \
     model/grouplistmodel.cpp \
     model/pendingconnsearchmodel.cpp \
     model/proxylistmodel.cpp \
+    model/publisherlistmodel.cpp \
     model/rulelistmodel.cpp \
     model/rulesetmodel.cpp \
     model/servicelistmodel.cpp \
@@ -499,6 +503,7 @@ HEADERS += \
     appinfo/appinfoutil.h \
     appinfo/appinfoworker.h \
     appinfo/appnamecache.h \
+    appinfo/apppathchecker.h \
     appinfo/appsignutil.h \
     conf/addressgroup.h \
     conf/app.h \
@@ -720,6 +725,8 @@ HEADERS += \
     form/proxy/proxiescontroller.h \
     form/proxy/proxieswindow.h \
     form/proxy/proxyeditdialog.h \
+    form/publisher/publisherscontroller.h \
+    form/publisher/publisherswindow.h \
     form/rule/filtereditdialog.h \
     form/rule/ruleeditdialog.h \
     form/rule/rulescontroller.h \
@@ -811,6 +818,7 @@ HEADERS += \
     model/grouplistmodel.h \
     model/pendingconnsearchmodel.h \
     model/proxylistmodel.h \
+    model/publisherlistmodel.h \
     model/rulelistmodel.h \
     model/rulesetmodel.h \
     model/servicelistmodel.h \

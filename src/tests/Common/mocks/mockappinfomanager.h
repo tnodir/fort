@@ -14,7 +14,7 @@ public:
 
     MOCK_METHOD(bool, loadFreshInfoFromDb, (const QString &appPath, AppInfo &appInfo), (override));
 
-    MOCK_METHOD(void, lookupAppInfo, (const QString &appPath, bool withSign), (override));
+    MOCK_METHOD(bool, lookupAppInfo, (const QString &appPath, bool withSign), (override));
     MOCK_METHOD(void, lookupAppInfoUrgent, (const QString &appPath), (override));
 };
 

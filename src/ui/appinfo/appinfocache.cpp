@@ -47,6 +47,7 @@ void AppInfoCache::setUp()
             &AppInfoCache::handleFinishedInfoLookup);
     connect(appInfoManager, &AppInfoManager::lookupIconFinished, this,
             &AppInfoCache::handleFinishedIconLookup);
+    connect(appInfoManager, &AppInfoManager::lookupsLost, this, &AppInfoCache::handleLostLookups);
 }
 
 void AppInfoCache::tearDown()
@@ -105,8 +106,40 @@ bool AppInfoCache::appFileExists(const QString &appPath)
 
 AppInfo AppInfoCache::appInfo(const QString &appPath, bool withSign)
 {
+    AppInfo appInfo;
+    lookupAppInfo(appPath, appInfo, withSign);
+
+    return appInfo;
+}
+
+bool AppInfoCache::lookupAppInfo(const QString &appPath, AppInfo &appInfo, bool withSign)
+{
     if (appPath.isEmpty())
-        return {};
+        return false;
+
+    bool lookupRequired;
+
+    appInfoCached(appPath, appInfo, lookupRequired);
+
+    if (m_signLookupPaths.contains(appPath))
+        return true;
+
+    if (!lookupRequired) {
+        lookupRequired = isLookupRequired(appPath, appInfo, withSign);
+    }
+
+    if (!(lookupRequired && appInfo.fileExists))
+        return false;
+
+    return startLookup(appPath, withSign);
+}
+
+void AppInfoCache::lookupSignInfo(const QString &appPath)
+{
+    if (appPath.isEmpty())
+        return;
+
+    m_signLookupPaths.remove(appPath); // its lookup may be lost
 
     AppInfo appInfo;
     bool lookupRequired;
@@ -114,19 +147,39 @@ AppInfo AppInfoCache::appInfo(const QString &appPath, bool withSign)
     appInfoCached(appPath, appInfo, lookupRequired);
 
     if (!lookupRequired) {
-        lookupRequired = isLookupRequired(appPath, appInfo, withSign);
+        lookupRequired = isLookupRequired(appPath, appInfo, /*withSign=*/true);
+    }
+
+    // The info may be looked up without the signature now
+    if (!lookupRequired) {
+        lookupRequired = hasSignature(appPath, appInfo) && appInfo.isSignOutdated();
     }
 
     if (lookupRequired && appInfo.fileExists) {
-        appInfoManager()->lookupAppInfo(appPath, withSign);
+        startLookup(appPath, /*withSign=*/true);
+    }
+}
+
+bool AppInfoCache::startLookup(const QString &appPath, bool withSign)
+{
+    if (!appInfoManager()->lookupAppInfo(appPath, withSign))
+        return false;
+
+    // Only now: the Service's reconnect by the lookup itself drops the former ones
+    if (withSign) {
+        m_signLookupPaths.insert(appPath);
     }
 
-    return appInfo;
+    return true;
 }
 
 void AppInfoCache::handleFinishedInfoLookup(
-        const QString &appPath, const AppInfo &info, bool /*withSign*/)
+        const QString &appPath, const AppInfo &info, bool withSign)
 {
+    if (withSign) {
+        m_signLookupPaths.remove(appPath);
+    }
+
     AppInfo *appInfo = m_cache.object(appPath);
     if (!appInfo)
         return;
@@ -134,6 +187,18 @@ void AppInfoCache::handleFinishedInfoLookup(
     *appInfo = info;
 
     IconCache::remove(appPath); // invalidate cached icon
+
+    emitCacheChanged();
+}
+
+// The windows look up the paths again, by the infos saved meanwhile
+void AppInfoCache::handleLostLookups()
+{
+    for (const QString &appPath : std::as_const(m_signLookupPaths)) {
+        m_cache.remove(appPath);
+    }
+
+    m_signLookupPaths.clear();
 
     emitCacheChanged();
 }

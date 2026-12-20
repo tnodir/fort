@@ -70,6 +70,8 @@ const WindowActionInfo windowActionInfos[] = {
             QT_TRANSLATE_NOOP("TrayMenu", "Proxies") },
     { WindowTimePeriods, ":/icons/clock.png", "timePeriodsAction", HotKey::timePeriods,
             QT_TRANSLATE_NOOP("TrayMenu", "Time Periods") },
+    { WindowPublishers, ":/icons/key.png", "publishersAction", /*hotKey=*/nullptr,
+            QT_TRANSLATE_NOOP("TrayMenu", "Publishers") },
     { WindowServices, ":/icons/windows-48.png", "servicesAction", HotKey::services,
             QT_TRANSLATE_NOOP("TrayMenu", "Services") },
     { WindowTraffic, ":/icons/chart_bar.png", "trafficAction", HotKey::traffic,
@@ -339,7 +341,8 @@ void TrayMenu::setupOptionsMenu()
     m_optionsMenu->addSeparator();
 
     addWindowActions(m_optionsMenu,
-            { WindowGroups, WindowSpeedLimits, WindowProxies, WindowTimePeriods, WindowServices });
+            { WindowGroups, WindowSpeedLimits, WindowProxies, WindowTimePeriods, WindowPublishers,
+                    WindowServices });
 
     windowAction(WindowServices)->setEnabled(settings()->hasMasterAdmin());
 }

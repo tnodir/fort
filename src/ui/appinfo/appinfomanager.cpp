@@ -124,9 +124,11 @@ WorkerObject *AppInfoManager::createWorker()
     return new AppInfoWorker(this);
 }
 
-void AppInfoManager::lookupAppInfo(const QString &appPath, bool withSign)
+bool AppInfoManager::lookupAppInfo(const QString &appPath, bool withSign)
 {
     enqueueJob(WorkerJobPtr(new AppInfoJob(this, appPath, withSign)));
+
+    return true;
 }
 
 // The master's lookup for a file check: beside the clients' ones, the file without USN is read

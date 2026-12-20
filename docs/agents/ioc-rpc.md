@@ -2,7 +2,7 @@
 
 ## IoC container
 
-`IocContainer` (`src/ui/util/ioc/ioccontainer.h`, `IoC<T>()`) is a thread-pinned, type-id-indexed service locator of max `IOC_MAX_SIZE` = 48 types: the ids are given on the first use, so all the types of all the roles count, and its `Q_ASSERT` isn't compiled in the release builds. Services derive from `IocService` (`setUp()`/`tearDown()`). The `setUp()`s run in the order of the registration (`setupServices()`): a service using another's state in its `setUp()` takes it by `Fort::dependency<T>()`, which sets that one up first (cf. `TaskManager::setUp()`, `ZoneListModel`). The typed accessors are in `src/ui/fortglobal.h` (`Fort::confManager()`, …).
+`IocContainer` (`src/ui/util/ioc/ioccontainer.h`, `IoC<T>()`) is a thread-pinned, type-id-indexed service locator of max `IOC_MAX_SIZE` = 48 types: the ids are given on the first use, so all the types of all the roles count, and its `Q_ASSERT` isn't compiled in the release builds (raise it when needed). Register only what is used globally: a model used by one window only is created by the window (cf. `PublisherListModel`). Services derive from `IocService` (`setUp()`/`tearDown()`). The `setUp()`s run in the order of the registration (`setupServices()`): a service using another's state in its `setUp()` takes it by `Fort::dependency<T>()`, which sets that one up first (cf. `TaskManager::setUp()`, `ZoneListModel`). The typed accessors are in `src/ui/fortglobal.h` (`Fort::confManager()`, …).
 
 ## Master and client
 

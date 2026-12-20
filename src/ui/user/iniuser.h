@@ -345,6 +345,8 @@ public:
         setValue("timePeriodWindow/timePeriodsHeader", v);
     }
 
+    static QString publisherWindowGroup() { return "publisherWindow"; }
+
     static QString serviceWindowGroup() { return "serviceWindow"; }
 
     int servicesHeaderVersion() const { return valueInt("serviceWindow/servicesHeaderVersion"); }

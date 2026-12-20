@@ -10,6 +10,7 @@ QT_FORWARD_DECLARE_CLASS(QAbstractButton)
 
 struct ProgramFileOptions;
 
+class AppPathChecker;
 class FileChangeField;
 class FileSignatureField;
 class GroupsSelector;
@@ -70,6 +71,7 @@ private:
     void retranslateTimedAction(QToolButton *bt);
 
     void setupController();
+    void setupPathChecker();
 
     void setupUi();
     QLayout *setupFormLayout();
@@ -112,6 +114,7 @@ private:
     void fillEditName();
 
     QString appFilePath() const;
+    QString checkableFilePath() const;
     AppInfo appFileInfo() const;
     AppFileSnapshot savedFileSnapshot() const;
 
@@ -119,6 +122,7 @@ private:
     bool isPathValid() const;
 
     void onPathChanged();
+    void onPathChecked();
     void onWildcardSwitched();
     void onActionToggled(int id, bool checked);
 
@@ -133,6 +137,8 @@ private:
     void fillAppEndTime(App &app) const;
 
 private:
+    AppPathChecker *m_pathChecker = nullptr;
+
     QLabel *m_labelEditPath = nullptr;
     PlainTextEdit *m_editPath = nullptr;
     QToolButton *m_btSelectFile = nullptr;

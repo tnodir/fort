@@ -2,6 +2,7 @@
 
 #include <conf/confappmanager.h>
 #include <conf/confpublishermanager.h>
+#include <form/publisher/publisherscontroller.h>
 #include <fortglobal.h>
 #include <manager/windowmanager.h>
 

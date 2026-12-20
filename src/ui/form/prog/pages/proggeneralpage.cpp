@@ -13,6 +13,7 @@
 
 #include <appinfo/appinfocache.h>
 #include <appinfo/appinfoutil.h>
+#include <appinfo/apppathchecker.h>
 #include <form/controls/controlutil.h>
 #include <form/controls/lineedit.h>
 #include <form/controls/menuutil.h>
@@ -68,9 +69,12 @@ void ProgGeneralPage::selectAction(App::Action action)
 
 void ProgGeneralPage::onPageInitialize(const App &app)
 {
+    m_pathChecker->setPath({}); // the same path's former answer may be outdated
+
     initializeFormFields(isSingleSelection());
 
     updateWildcard();
+    m_pathChecker->checkPath(checkableFilePath());
 
     updateApplyChild();
     m_btGroups->setMask(app.groups);
@@ -327,6 +331,15 @@ void ProgGeneralPage::setupController()
 
     connect(appInfoCache(), &AppInfoCache::cacheChanged, this,
             &ProgGeneralPage::updateAppIconAndFileInfo);
+
+    setupPathChecker();
+}
+
+void ProgGeneralPage::setupPathChecker()
+{
+    m_pathChecker = new AppPathChecker(this);
+
+    connect(m_pathChecker, &AppPathChecker::pathChecked, this, &ProgGeneralPage::onPathChecked);
 }
 
 void ProgGeneralPage::setupUi()
@@ -444,6 +457,8 @@ QLayout *ProgGeneralPage::setupPathLayout()
         } else {
             m_editPath->setText(appPath);
         }
+
+        m_pathChecker->checkPath(checkableFilePath());
 
         fillEditName(); // Auto-fill the name
     });
@@ -776,6 +791,8 @@ void ProgGeneralPage::updateWildcard()
     m_editPath->setReadOnly(!isPathEditable());
     m_editPath->setMinimumHeight(isWildcard() ? wildcardMinHeight : pathMinHeight);
 
+    m_pathChecker->setPath(checkableFilePath());
+
     updateAppIconAndFileInfo();
 }
 
@@ -913,18 +930,16 @@ QString ProgGeneralPage::appFilePath() const
     return isWildcard() ? QString() : m_editPath->toPlainText();
 }
 
+// The single Program's one
+QString ProgGeneralPage::checkableFilePath() const
+{
+    return isSingleSelection() ? FileUtil::normalizePath(appFilePath()) : QString();
+}
+
+// The existing file's one: not looked up while its path is typed
 AppInfo ProgGeneralPage::appFileInfo() const
 {
-    if (!isSingleSelection())
-        return {};
-
-    const QString appPath = FileUtil::normalizePath(appFilePath());
-
-    // Not looked up while the path is typed
-    if (!FileUtil::fileExists(appPath))
-        return {};
-
-    return appInfoCache()->appInfo(appPath, /*withSign=*/true);
+    return appInfoCache()->appInfo(m_pathChecker->filePath(), /*withSign=*/true);
 }
 
 // The saved snapshot is of the Program's saved path
@@ -958,7 +973,16 @@ bool ProgGeneralPage::isPathValid() const
 
 void ProgGeneralPage::onPathChanged()
 {
+    m_pathChecker->setPath(checkableFilePath());
+
     m_networkPathField->setPathText(m_editPath->toPlainText());
+
+    updateAppFileInfo();
+}
+
+void ProgGeneralPage::onPathChecked()
+{
+    appInfoCache()->lookupSignInfo(m_pathChecker->filePath());
 
     updateAppFileInfo();
 }

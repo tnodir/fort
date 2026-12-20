@@ -25,6 +25,7 @@ inline constexpr WindowCode panelCodes[] = {
     WindowSpeedLimits,
     WindowProxies,
     WindowTimePeriods,
+    WindowPublishers,
     WindowServices,
     WindowNone,
     WindowTraffic,

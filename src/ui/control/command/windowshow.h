@@ -30,6 +30,7 @@ inline constexpr WindowShow windowShows[] = {
     { .code = WindowSpeedLimits, .name = "speed-limits" },
     { .code = WindowProxies, .name = "proxies" },
     { .code = WindowTimePeriods, .name = "time-periods" },
+    { .code = WindowPublishers, .name = "publishers" },
     { .code = WindowActivity, .name = "activity" },
     { .code = WindowConnections, .name = "connections" },
     { .code = WindowTraffic, .name = "statistics" },

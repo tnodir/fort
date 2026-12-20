@@ -14,6 +14,7 @@
 #include <form/prog/programalertwindow.h>
 #include <form/prog/programswindow.h>
 #include <form/proxy/proxieswindow.h>
+#include <form/publisher/publisherswindow.h>
 #include <form/rule/ruleswindow.h>
 #include <form/setup/setupwizardwindow.h>
 #include <form/speedlimit/speedlimitswindow.h>
@@ -70,6 +71,7 @@ static const createWindow_func createWindow_funcList[] = {
     &createWindow<GraphsWindow>,
     &createWindow<ProxiesWindow>,
     &createWindow<SetupWizardWindow>,
+    &createWindow<PublishersWindow>,
 };
 
 static_assert(sizeof(createWindow_funcList) / sizeof(createWindow_funcList[0]) == WindowCount,

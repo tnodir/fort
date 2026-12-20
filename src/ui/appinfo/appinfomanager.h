@@ -53,10 +53,13 @@ signals:
     void lookupInfoFinished(const QString &appPath, const AppInfo &appInfo, bool withSign);
     void lookupInfoUrgentFinished(const QString &appPath, const AppInfo &appInfo);
     void lookupIconFinished(const QString &appPath, const QImage &image);
+    // The Service is connected again: the ends of the former lookups won't come
+    void lookupsLost();
 
 public slots:
-    // Without the signature the file isn't hashed
-    virtual void lookupAppInfo(const QString &appPath, bool withSign);
+    // Without the signature the file isn't hashed.
+    // Returns false, when the lookup isn't started: its end won't come
+    virtual bool lookupAppInfo(const QString &appPath, bool withSign);
     virtual void lookupAppInfoUrgent(const QString &appPath); // with the signature
     void lookupAppIcon(const QString &appPath, qint64 iconId);
 

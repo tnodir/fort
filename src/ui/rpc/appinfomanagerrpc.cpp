@@ -2,6 +2,7 @@
 
 #include <sqlite/sqlitedb.h>
 
+#include <control/controlworker.h>
 #include <fortglobal.h>
 #include <rpc/rpcmanager.h>
 
@@ -13,9 +14,26 @@ AppInfoManagerRpc::AppInfoManagerRpc(const QString &filePath, bool noCache, QObj
 {
 }
 
-void AppInfoManagerRpc::lookupAppInfo(const QString &appPath, bool withSign)
+bool AppInfoManagerRpc::lookupAppInfo(const QString &appPath, bool withSign)
 {
-    rpcManager()->invokeOnServer(Control::Rpc_AppInfoManager_lookupAppInfo, { appPath, withSign });
+    if (withSign && isSignLookupRefused())
+        return false;
+
+    const bool ok = rpcManager()->invokeOnServer(
+            Control::Rpc_AppInfoManager_lookupAppInfo, { appPath, withSign });
+
+    if (withSign) {
+        m_isSignLookupFailed = !ok;
+    }
+
+    return ok;
+}
+
+// The failed lookup is repeated on every cacheChanged: its error is shown once, till the Service is
+// connected again
+bool AppInfoManagerRpc::isSignLookupRefused() const
+{
+    return m_isSignLookupFailed && !rpcManager()->client()->isConnected();
 }
 
 bool AppInfoManagerRpc::processServerCommand(
@@ -47,4 +65,10 @@ void AppInfoManagerRpc::setupServerSignals(RpcManager *rpcManager)
                 rpcManager->invokeOnClients(
                         Control::Rpc_AppInfoManager_checkLookupInfoFinished, { appPath, withSign });
             });
+}
+
+void AppInfoManagerRpc::setupClientSignals(RpcManager *rpcManager)
+{
+    connect(rpcManager->client(), &ControlWorker::connected, Fort::appInfoManager(),
+            &AppInfoManager::lookupsLost);
 }
