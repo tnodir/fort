@@ -147,7 +147,23 @@ bool confIp4InRange(const void *drvConf, quint32 ip, bool included = false, int 
 bool confIp6InRange(
         const void *drvConf, const ip6_addr_t ip, bool included = false, int addrGroupIndex = 0);
 
+FORT_CONF_APP_FIND_RESULT confAppFind(const void *drvConf, const FORT_APP_PATH &path);
 FORT_CONF_APP_FIND_RESULT confAppFind(const void *drvConf, const QString &appPath);
+
+// The connection's process path, matched by the path() filters, while it lives: the conn's
+// real_path points into its normalized text
+class ConnRealPath
+{
+public:
+    ConnRealPath(FORT_CONF_META_CONN &conn, const QString &path);
+    ~ConnRealPath();
+
+private:
+    Q_DISABLE_COPY_MOVE(ConnRealPath)
+
+    FORT_CONF_META_CONN &m_conn;
+    const QString m_normPath;
+};
 
 bool wildMatch(const QString &pattern, const QString &text);
 bool wildMatchPath(const QString &pattern, const QString &path);

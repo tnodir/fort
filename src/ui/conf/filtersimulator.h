@@ -20,7 +20,8 @@ public:
 
     void simulate(FilterSimConn &simConn) const;
 
-    // Filters the App's connection as the driver redirects and filters it
+    // Filters the App's connection as the driver redirects and filters it; its real_path for the
+    // path() filters is set by the caller (DriverCommon::ConnRealPath)
     static void simulateConn(const DriverCommon::ConnFilterConf &cf, FilterSimConn &simConn,
             const FORT_CONF_APP_FIND_RESULT &app, const HostMatch &allHostMatch);
 

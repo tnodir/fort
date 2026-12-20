@@ -133,6 +133,7 @@ FORT_CONF_META_CONN connFilterInput(PCFORT_CONF_META_CONN conn)
         .host_zones_mask = conn->host_zones_mask,
         .local_ip = conn->local_ip,
         .remote_ip = conn->remote_ip,
+        .real_path = conn->real_path,
     };
 }
 
@@ -156,6 +157,15 @@ FORT_CONF_CONN_FILTER connFilter(const DriverCommon::ConnFilterConf &cf)
         .conf = conf,
         .funcs = &connFilterFuncs,
         .ctx = const_cast<DriverCommon::ConnFilterConf *>(&cf),
+    };
+}
+
+// The driver's path of the normalized path: points into its text
+FORT_APP_PATH confAppPath(const QString &normPath)
+{
+    return {
+        .len = quint16(normPath.size() * sizeof(WCHAR)),
+        .buffer = normPath.utf16(),
     };
 }
 
@@ -609,17 +619,29 @@ bool confIp6InRange(const void *drvConf, const ip6_addr_t ip, bool included, int
     return fort_conf_ip_inlist(addr_list, ip_addr, /*isIPv6=*/true);
 }
 
-FORT_CONF_APP_FIND_RESULT confAppFind(const void *drvConf, const QString &appPath)
+FORT_CONF_APP_FIND_RESULT confAppFind(const void *drvConf, const FORT_APP_PATH &path)
 {
     PCFORT_CONF conf = PCFORT_CONF(drvConf);
-    const QString normPath = FileUtil::normalizePath(appPath);
-
-    const FORT_APP_PATH path = {
-        .len = quint16(normPath.size() * sizeof(WCHAR)),
-        .buffer = normPath.utf16(),
-    };
 
     return fort_conf_app_find(conf, &path, fort_conf_app_exe_find, /*exe_context=*/nullptr);
+}
+
+FORT_CONF_APP_FIND_RESULT confAppFind(const void *drvConf, const QString &appPath)
+{
+    const QString normPath = FileUtil::normalizePath(appPath);
+
+    return confAppFind(drvConf, confAppPath(normPath));
+}
+
+ConnRealPath::ConnRealPath(FORT_CONF_META_CONN &conn, const QString &path) :
+    m_conn(conn), m_normPath(FileUtil::normalizePath(path))
+{
+    m_conn.real_path = confAppPath(m_normPath);
+}
+
+ConnRealPath::~ConnRealPath()
+{
+    m_conn.real_path = {}; // points into the m_normPath
 }
 
 bool wildMatch(const QString &pattern, const QString &text)

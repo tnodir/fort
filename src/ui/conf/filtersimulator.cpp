@@ -177,6 +177,7 @@ void FilterSimulator::simulate(FilterSimConn &simConn) const
 {
     const char *drvConf = m_confBuf.data() + DriverCommon::confIoConfOff();
 
+    const DriverCommon::ConnRealPath realPath(simConn.conn, simConn.appPath);
     const DriverCommon::ConnFilterConf cf = connFilterConf();
     const FORT_CONF_APP_FIND_RESULT app = DriverCommon::confAppFind(drvConf, simConn.appPath);
 
