@@ -63,7 +63,7 @@ void RuleTextParserTest::checkNotFilterAndPort(
 {
     RuleTextParser p(text);
 
-    ASSERT_TRUE(p.parse());
+    ASSERT_TRUE(p.parse()) << text.toStdString() << ": " << p.errorMessage().toStdString();
 
     const auto &ruleFilters = p.ruleFilters();
 
@@ -685,6 +685,95 @@ TEST_F(RuleTextParserTest, linePath)
     checkNotFilterAndPort("!path(**\\ssh.exe, **/git.exe, **\\a?.exe, ^**\\b.exe):port(443)",
             FORT_RULE_FILTER_TYPE_PATH,
             { "**\\ssh.exe", "**/git.exe", "**\\a?.exe", "^**\\b.exe" });
+}
+
+TEST_F(RuleTextParserTest, lineQuotedValues)
+{
+    checkNotFilterAndPort("!path(\"C:\\Program Files (x86)\\App\\*.exe\", **\\ssh.exe,"
+                          " \"a: b # c, d\"):port(443)",
+            FORT_RULE_FILTER_TYPE_PATH,
+            { "C:\\Program Files (x86)\\App\\*.exe", "**\\ssh.exe", "a: b # c, d" });
+
+    // The rule text's symbols are taken as is
+    checkNotFilterAndPort("!host(\"{}()[],:#!=|;\" , \" x \"):443", FORT_RULE_FILTER_TYPE_HOST,
+            { "{}()[],:#!=|;", " x " });
+
+    // A symbol, bad outside the quotes
+    const QString arrowValue = QString("a") + QChar(0x2192) + "b";
+
+    checkNotFilterAndPort(
+            "!path(\"" + arrowValue + "\"):port(443)", FORT_RULE_FILTER_TYPE_PATH, { arrowValue });
+}
+
+TEST_F(RuleTextParserTest, lineQuotedValuesLines)
+{
+    RuleTextParser p("path(\n"
+                     "# \"Program\n"
+                     "\"C:\\My App\\a.exe\" # \"comment\" (1)\n"
+                     "b.exe\n"
+                     "):tcp(\"22\")");
+
+    ASSERT_TRUE(p.parse());
+
+    ASSERT_EQ(p.ruleFilters().size(), 4);
+
+    // Check Path
+    {
+        const RuleFilter &rf = p.ruleFilters()[2];
+        ASSERT_EQ(rf.type, FORT_RULE_FILTER_TYPE_PATH);
+        checkStringList(rf.values, { "C:\\My App\\a.exe", "b.exe" });
+
+        // As written
+        ASSERT_EQ(rf.valuesText.toString(),
+                "\n# \"Program\n\"C:\\My App\\a.exe\" # \"comment\" (1)\nb.exe\n");
+    }
+
+    // Check Port
+    {
+        const RuleFilter &rf = p.ruleFilters()[3];
+        ASSERT_EQ(rf.type, FORT_RULE_FILTER_TYPE_PORT_TCP);
+        checkStringList(rf.values, { "22" });
+    }
+}
+
+TEST_F(RuleTextParserTest, badQuotedValues)
+{
+    for (const char *text : {
+                 "path(\"a)", // Not closed
+                 "path(\"a\n\")", // Not closed on its line
+                 "path(\"\")", // Empty
+                 "path(\"a\"b)", // A quote within a value
+                 "path(\"a\"\"b\")",
+                 "path(a\"b\")",
+                 "path(a\")",
+                 "path([1]\"b\")",
+                 "path([1\"]\")",
+                 "1.1.1.1\"a\"",
+         }) {
+        RuleTextParser p(text);
+
+        ASSERT_FALSE(p.parse()) << text;
+
+        ASSERT_EQ(p.errorCode(), RuleTextParser::ErrorUnexpectedEndOfValue) << text;
+    }
+
+    // Not outside the brackets
+    for (const char *text : { "\"1.1.1.1\"", "1.1.1.1:\"80\"", "path \"a\"" }) {
+        RuleTextParser p(text);
+
+        ASSERT_FALSE(p.parse()) << text;
+
+        ASSERT_EQ(p.errorCode(), RuleTextParser::ErrorUnexpectedStartOfLine) << text;
+    }
+
+    // No separator
+    {
+        RuleTextParser p("path(\"a\" \"b\")");
+
+        ASSERT_FALSE(p.parse());
+
+        ASSERT_EQ(p.errorCode(), RuleTextParser::ErrorUnexpectedEndOfValuesList);
+    }
 }
 
 TEST_F(RuleTextParserTest, lineVerticalLine)

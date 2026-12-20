@@ -2076,6 +2076,32 @@ TEST_F(ConfUtilTest, rulesPathFilter)
     }
 }
 
+TEST_F(ConfUtilTest, rulesPathFilterQuoted)
+{
+    const char *ruleText = "path(\"C:\\Program Files (x86)\\App\\*.exe\", **\\ssh.exe):tcp(22)";
+
+    ASSERT_TRUE(ConfBuffer().validateRuleText(ruleText));
+
+    ConfBuffer confBuf;
+    ASSERT_TRUE(confBuf.writeRules(TestRulesWalker({ { .ruleId = 1, .ruleText = ruleText } }, 1)));
+
+    const QByteArray &buf = confBuf.buffer();
+    ASSERT_TRUE(DriverCommon::confRulesValid(buf.data(), buf.size()));
+
+    // The pattern without the quotes, normalized as the Programs' paths
+    const QString pattern = "C:\\program files (x86)\\app\\*.exe";
+    const QByteArray patternData((const char *) pattern.utf16(), pattern.size() * sizeof(wchar_t));
+
+    ASSERT_GT(buf.indexOf(patternData), 0);
+
+    // Bad quoted values
+    for (const char *text : { "path(\"C:\\App\\a.exe)", "path(\"\")", "path(C:\\App\\a.exe)" }) {
+        ConfBuffer badConfBuf;
+
+        ASSERT_FALSE(badConfBuf.validateRuleText(text)) << text;
+    }
+}
+
 TEST_F(ConfUtilTest, ruleSetsLoop)
 {
     const QList<Rule> rules = {

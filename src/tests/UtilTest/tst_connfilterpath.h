@@ -35,6 +35,8 @@ void ConnFilterPathTest::writePathRules()
         { "C:\\App\\block-folder.exe", true, 3, "path(*\\ssh.exe)" },
         { "C:\\App\\not-rule.exe", true, 4, "!path(**\\ssh.exe, **/git.exe):tcp(80)" },
         { "C:\\Tools\\**", true, 5, "path(**\\ssh.exe)" },
+        { "C:\\App\\block-exact.exe", true, 6,
+                "path(\"C:\\Program Files (x86)\\SSH Client\\ssh.exe\")" },
     };
 
     QList<Rule> rules;
@@ -85,6 +87,23 @@ TEST_F(ConnFilterPathTest, inheritedRules)
             { false, 4, "C:\\App\\not-rule.exe", "C:\\Windows\\System32\\cmd.exe" },
             { true, 0, "C:\\App\\not-rule.exe", "C:\\Windows\\System32\\OpenSSH\\ssh.exe" },
             { true, 0, "C:\\App\\not-rule.exe", "C:\\Git\\bin\\git.exe" },
+    });
+}
+
+TEST_F(ConnFilterPathTest, quotedPath)
+{
+    writePathRules();
+
+    checkPathRules({
+            // The exact path with the drive and spaces
+            { false, 6, "C:\\App\\block-exact.exe",
+                    "C:\\Program Files (x86)\\SSH Client\\ssh.exe" },
+            { false, 6, "C:\\App\\block-exact.exe",
+                    "C:\\PROGRAM FILES (X86)\\SSH CLIENT\\SSH.EXE" },
+            { true, 0, "C:\\App\\block-exact.exe", "C:\\Program Files\\SSH Client\\ssh.exe" },
+            { true, 0, "C:\\App\\block-exact.exe", "D:\\Program Files (x86)\\SSH Client\\ssh.exe" },
+            { true, 0, "C:\\App\\block-exact.exe",
+                    "C:\\Program Files (x86)\\SSH Client\\ssh.exe.bak" },
     });
 }
 
