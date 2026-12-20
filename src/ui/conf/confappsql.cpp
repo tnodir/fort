@@ -34,6 +34,7 @@
     "    t.reject_zones,"                                                                          \
     "    t.filters_text,"                                                                          \
     "    t.publisher_id,"                                                                          \
+    "    t.trust_publisher,"                                                                       \
     "    t.check_file_changes,"                                                                    \
     "    " APP_FILE_FIELDS ","                                                                     \
     "    (SELECT group_concat(r.rule_id ORDER BY r.order_index)"                                   \
@@ -41,7 +42,8 @@
     "    t.end_action,"                                                                            \
     "    t.end_time,"                                                                              \
     "    t.creat_time,"                                                                            \
-    "    (alert.app_id IS NOT NULL) as alerted"
+    "    (alert.app_id IS NOT NULL) as alerted,"                                                   \
+    "    " SQL_APP_PUBLISHER_ALLOWED " AS publisher_allowed"
 
 // The snapshot of the exact path's file
 #define SELECT_APP_TABLES                                                                          \
@@ -63,9 +65,9 @@
     "    in_limit_id = ?26, out_limit_id = ?27, proxy_id = ?28,"                                   \
     "    bind_id = ?29,"                                                                           \
     "    accept_zones = ?30, reject_zones = ?31,"                                                  \
-    "    filters_text = ?32, publisher_id = ?33,"                                                  \
-    "    check_file_changes = ?34,"                                                                \
-    "    end_action = ?35, end_time = ?36"
+    "    filters_text = ?32, publisher_id = ?33, trust_publisher = ?34,"                           \
+    "    check_file_changes = ?35,"                                                                \
+    "    end_action = ?36, end_time = ?37"
 
 const char *const ConfAppSql::sqlSelectApp = "SELECT" SELECT_APP_FIELDS SELECT_APP_TABLES;
 
@@ -84,7 +86,11 @@ const char *const ConfAppSql::sqlSelectAppsWithParked = "SELECT app_id, path FRO
 const char *const ConfAppSql::sqlSelectMinEndApp = "SELECT MIN(end_time) FROM app"
                                                    "  WHERE end_time != 0;";
 
-const char *const ConfAppSql::sqlSelectMaxAlertAppId = "SELECT MAX(app_id) FROM app_alert;";
+// The trusted publishers' exact Programs are alerted in the Programs list only
+const char *const ConfAppSql::sqlSelectMaxAlertAppId =
+        "SELECT MAX(t.app_id) FROM app_alert alert"
+        "    JOIN app t ON t.app_id = alert.app_id"
+        "  WHERE t.trust_publisher = 0 OR t.is_wildcard = 1;";
 
 const char *const ConfAppSql::sqlSelectEndedApps =
         "SELECT" SELECT_APP_FIELDS SELECT_APP_TABLES "  WHERE end_time <= ?1;";
@@ -123,11 +129,11 @@ const char *const ConfAppSql::sqlUpsertApp =
         "    kill_process, groups_mask, in_limit_enabled,"
         "    out_limit_enabled, in_limit_id, out_limit_id, proxy_id, bind_id,"
         "    accept_zones, reject_zones, filters_text, publisher_id,"
-        "    check_file_changes, end_action, end_time, creat_time)"
+        "    trust_publisher, check_file_changes, end_action, end_time, creat_time)"
         "  VALUES(?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13,"
         "    ?14, ?15, ?16, ?17, ?18, ?19, ?20, ?21, ?22, ?23, ?24, ?25, ?26,"
         "    ?27, ?28, ?29, ?30, ?31, ?32, ?33, ?34, ?35,"
-        "    ?36, ?37)"
+        "    ?36, ?37, ?38)"
         "  ON CONFLICT(path) DO UPDATE"
         "  SET" UPDATE_APP_FIELDS "  RETURNING app_id;";
 
@@ -172,13 +178,18 @@ const char *const ConfAppSql::sqlSelectAppAlertIds = "SELECT app_id FROM app_ale
 
 const char *const ConfAppSql::sqlDeleteAppAlerts = "DELETE FROM app_alert;";
 
+const char *const ConfAppSql::sqlResetAppTrustPublisher =
+        SQL_RESET_TRUST_PUBLISHER " AND app_id = ?1;";
+
 const char *const ConfAppSql::sqlUpdateAppBlocked =
-        "UPDATE app SET blocked = ?2, ask = ?3, kill_process = ?4"
+        "UPDATE app SET blocked = ?2, ask = ?3, kill_process = ?4,"
+        "    publisher_id = ?5, trust_publisher = ?6, check_file_changes = ?7"
         "  WHERE app_id = ?1;";
 
 const char *const ConfAppSql::sqlUpdateAppTimer =
         "UPDATE app SET blocked = ?2, ask = ?3, kill_process = ?4,"
-        "    end_action = ?5, end_time = ?6"
+        "    publisher_id = ?5, trust_publisher = ?6, check_file_changes = ?7,"
+        "    end_action = ?8, end_time = ?9"
         "  WHERE app_id = ?1;";
 
 const char *const ConfAppSql::sqlUpdateAppGroups =

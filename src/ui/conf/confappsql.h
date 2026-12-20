@@ -9,6 +9,16 @@
 
 inline constexpr int APP_FILE_FIELDS_COUNT = 9;
 
+// The Program (t) is allowed by its trusted publisher
+#define SQL_APP_PUBLISHER_ALLOWED                                                                  \
+    "(t.trust_publisher = 1 AND EXISTS(SELECT 1 FROM trusted_publisher tp"                         \
+    "  WHERE tp.publisher_id = t.publisher_id AND tp.enabled = 1))"
+
+// As App::resetTrustPublisher()
+#define SQL_RESET_TRUST_PUBLISHER                                                                  \
+    "UPDATE app SET publisher_id = NULL, trust_publisher = 0, check_file_changes = 1"              \
+    "  WHERE trust_publisher = 1 AND is_wildcard = 0"
+
 class ConfAppSql
 {
 public:
@@ -40,6 +50,7 @@ public:
     static const char *const sqlDeleteAppAlert;
     static const char *const sqlSelectAppAlertIds;
     static const char *const sqlDeleteAppAlerts;
+    static const char *const sqlResetAppTrustPublisher;
     static const char *const sqlUpdateAppBlocked;
     static const char *const sqlUpdateAppTimer;
     static const char *const sqlUpdateAppGroups;

@@ -23,6 +23,9 @@
 
 using namespace Fort;
 
+// The Program isn't allowed by its trusted publisher
+#define SQL_APP_ASKED "(t.ask = 1 AND NOT " SQL_APP_PUBLISHER_ALLOWED ")"
+
 namespace {
 
 QString sqlText(QString text)
@@ -255,9 +258,9 @@ const AppRow &AppListModel::appRowAt(int row) const
 AppStatesCount AppListModel::appStatesCount() const
 {
     const auto sql = "SELECT"
-                     "    SUM(CASE WHEN blocked = 0 AND ask = 0 THEN 1 ELSE 0 END)," // Allowed
+                     "    SUM(CASE WHEN blocked = 0 AND asked = 0 THEN 1 ELSE 0 END)," // Allowed
                      "    SUM(CASE WHEN blocked = 1 THEN 1 ELSE 0 END)," // Blocked
-                     "    SUM(CASE WHEN ask = 1 THEN 1 ELSE 0 END)," // Asked
+                     "    SUM(CASE WHEN asked = 1 THEN 1 ELSE 0 END)," // Asked
                      "    SUM(CASE WHEN alerted = 1 THEN 1 ELSE 0 END)" // Alerted
                      "  FROM ("
             + sqlBase() + sqlWhere() + ");";
@@ -300,7 +303,7 @@ QString AppListModel::sqlBase() const
     return "SELECT"
            "    t.app_id,"
            "    t.blocked,"
-           "    t.ask,"
+           "    " SQL_APP_ASKED " AS asked,"
            "    (a.app_id IS NOT NULL) as alerted"
            "  FROM app t"
            "    LEFT JOIN app_alert a ON a.app_id = t.app_id"
@@ -321,7 +324,7 @@ QString AppListModel::sqlWhere() const
         addSqlFilter(list, "alerted", FilterAlerted);
         addSqlFilter(list, "t.is_wildcard", FilterWildcard);
         addSqlFilter(list, "t.parked", FilterParked);
-        addSqlFilter(list, "t.ask", FilterAsk);
+        addSqlFilter(list, "asked", FilterAsk);
         addSqlFilter(list, "t.kill_process", FilterKillProcess);
         addSqlObsoleteFilter(list);
         addSqlFilter(list, sqlSystemApp, FilterSystem);
@@ -355,7 +358,7 @@ QString AppListModel::sqlOrderColumn() const
         "t.blocked ASC", // SortAllowed
         "t.blocked DESC", // SortBlocked
         "alerted DESC", // SortAlerted
-        "t.ask DESC", // SortAsked
+        "asked DESC", // SortAsked
     };
 
     // %1 - the sort order
@@ -371,7 +374,7 @@ QString AppListModel::sqlOrderColumn() const
         "t.proxy_id%1", // Proxy
         "t.bind_id%1", // Interface
         "t.end_action%1, t.end_time%1", // Scheduled
-        "t.blocked%1, t.ask%1", // Action
+        "t.blocked%1, asked%1", // Action
         pathColumn + "%1", // File Path
         "p.name IS NULL, lower(p.name)%1, p.signer%1", // Publisher
         "t.app_id%1", // Creation Time ~ App ID

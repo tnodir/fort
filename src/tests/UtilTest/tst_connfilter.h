@@ -87,6 +87,7 @@ protected:
 
 protected:
     QList<App> m_apps;
+    QList<quint16> m_trustedPublisherIds;
 
     FirewallConf m_conf;
 
@@ -132,7 +133,7 @@ void ConnFilterTest::setFilterMode(FirewallConf::FilterMode mode)
 void ConnFilterTest::writeConf(const ConfDriverState &state)
 {
     EnvManager envManager;
-    const TestApps apps(m_apps);
+    const TestApps apps(m_apps, m_trustedPublisherIds);
 
     m_conf.resetEdited(FirewallConf::AllEdited);
 

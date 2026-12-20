@@ -93,6 +93,97 @@ TEST_F(ConnFilterAppFileTest, appFileUnverified)
             FORT_CONN_REASON_APP_FILE_UNVERIFIED);
 }
 
+// The asked Program is allowed, while its publisher is trusted
+TEST_F(ConnFilterAppFileTest, trustedPublisherApp)
+{
+    App app;
+    app.trustPublisher = true;
+    app.setAction(App::ActionAsk);
+    app.publisherId = 1;
+    app.appPath = "C:\\App\\trusted.exe";
+
+    App userApp = app; // asked by the user
+    userApp.trustPublisher = false;
+    userApp.appPath = "C:\\App\\user.exe";
+
+    m_apps << app << userApp;
+
+    const auto checkApp = [&](const App &app, const FORT_APP_FILE &file) {
+        FORT_CONF_META_CONN conn = connFilterConn("8.8.8.8");
+
+        return DriverCommon::confConnFilter(
+                connFilterConf(), &conn, confAppFind(app.appPath, file));
+    };
+
+    for (const bool trusted : { false, true }) {
+        m_trustedPublisherIds = trusted ? QList<quint16> { 1 } : QList<quint16>();
+        writeConf();
+
+        const auto expected =
+                trusted ? DriverCommon::ConnFilterAllowed : DriverCommon::ConnFilterAsk;
+
+        for (const auto mode : { FirewallConf::ModeAskToConnect, FirewallConf::ModeBlockAll,
+                     FirewallConf::ModeAllowAll }) {
+            setFilterMode(mode);
+
+            ASSERT_EQ(checkApp(app, { .publisher_id = 1 }), expected);
+            ASSERT_EQ(checkApp(userApp, { .publisher_id = 1 }), DriverCommon::ConnFilterAsk);
+        }
+
+        // Another publisher's file isn't allowed by the trust
+        ASSERT_EQ(checkApp(app, { .publisher_id = 2 }), DriverCommon::ConnFilterBlocked);
+    }
+
+    // The publisher's narrower mask doesn't change the trust, nor is it a trust
+    App maskApp = publisherApp(1, "C:\\App\\**\n", /*blocked=*/true);
+    maskApp.appId = 1;
+
+    m_apps << maskApp;
+    writeConf();
+    ASSERT_EQ(checkApp(app, { .publisher_id = 1 }), DriverCommon::ConnFilterAllowed);
+
+    m_trustedPublisherIds.clear();
+    writeConf();
+    ASSERT_EQ(checkApp(app, { .publisher_id = 1 }), DriverCommon::ConnFilterAsk);
+}
+
+// The mask's own action for its publisher's files: the trust changes the Ask one only
+TEST_F(ConnFilterAppFileTest, trustedPublisherMask)
+{
+    const FORT_APP_FILE file = { .publisher_id = 1 };
+
+    // The mask of all the files has the same path as the trusted publisher's entry
+    for (const char *mask : { "C:\\App\\**\n", "**\n" }) {
+        const auto checkMask = [&](App::Action action, bool trustPublisher, bool trusted,
+                                       const FORT_APP_FILE &appFile) {
+            App maskApp = publisherApp(1, mask);
+            maskApp.trustPublisher = trustPublisher;
+            maskApp.setAction(action);
+
+            m_apps = { maskApp };
+            m_trustedPublisherIds = trusted ? QList<quint16> { 1 } : QList<quint16>();
+            writeConf();
+            setFilterMode(FirewallConf::ModeBlockAll);
+
+            FORT_CONF_META_CONN conn = connFilterConn("8.8.8.8");
+            return DriverCommon::confConnFilter(
+                    connFilterConf(), &conn, confAppFind("C:\\App\\app.exe", appFile));
+        };
+
+        for (const bool trustPublisher : { false, true }) {
+            for (const bool trusted : { false, true }) {
+                ASSERT_EQ(checkMask(App::ActionAllow, trustPublisher, trusted, file),
+                        DriverCommon::ConnFilterAllowed);
+                ASSERT_EQ(checkMask(App::ActionBlock, trustPublisher, trusted, file),
+                        DriverCommon::ConnFilterBlocked);
+                ASSERT_EQ(checkMask(App::ActionAsk, trustPublisher, trusted, file),
+                        trustPublisher && trusted ? DriverCommon::ConnFilterAllowed
+                                                  : DriverCommon::ConnFilterAsk);
+            }
+        }
+    }
+}
+
 TEST_F(ConnFilterAppFileTest, appFileNeeded)
 {
     App signedApp;
@@ -132,6 +223,7 @@ TEST_F(ConnFilterAppFileTest, appFileNeeded)
     ASSERT_TRUE(fileApp.data.flags.found);
     ASSERT_EQ(fileApp.data.app_id, app.data.app_id);
 }
+
 TEST_F(ConnFilterAppFileTest, appFileUnknown)
 {
     App signedApp;

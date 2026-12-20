@@ -153,8 +153,8 @@ bool App::isLinksEqual(const App &o) const
 bool App::isFileEqual(const App &o) const
 {
     return appOriginPath == o.appOriginPath && appPath == o.appPath && iconPath == o.iconPath
-            && publisherId == o.publisherId && checkFileChanges == o.checkFileChanges
-            && fileSnapshot == o.fileSnapshot;
+            && publisherId == o.publisherId && trustPublisher == o.trustPublisher
+            && checkFileChanges == o.checkFileChanges && fileSnapshot == o.fileSnapshot;
 }
 
 bool App::isScheduleEqual(const App &o) const
@@ -176,6 +176,25 @@ bool App::isOptionsEqual(const App &o) const
 bool App::isNameEqual(const App &o) const
 {
     return appName == o.appName;
+}
+
+void App::checkTrustPublisher()
+{
+    trustPublisher = trustPublisher && canTrustPublisher();
+
+    if (!trustPublisher && !isWildcard) {
+        publisherId = 0;
+    }
+}
+
+void App::resetTrustPublisher()
+{
+    if (isWildcard || !trustPublisher)
+        return;
+
+    trustPublisher = false;
+    checkFileChanges = true;
+    publisherId = 0;
 }
 
 App::Action App::action() const

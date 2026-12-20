@@ -38,8 +38,21 @@ QVariant dataDisplayName(const App &app, int role)
             + (role == Qt::ToolTipRole && !app.notes.isEmpty() ? "\n\n" + app.notes : QString());
 }
 
+App::Action appActualAction(const App &app)
+{
+    return app.publisherAllowed ? App::ActionAllow : app.action();
+}
+
 QVariant dataDisplayAction(const App &app, int role)
 {
+    if (app.publisherAllowed) {
+        const QString text = ActionRange::actionTypeText(FORT_RULE_FILTER_ACTION_ALLOW);
+
+        return (role == Qt::ToolTipRole)
+                ? text + '\n' + AppListModel::tr("By the trusted publisher, else asked")
+                : text;
+    }
+
     if (app.killProcess) {
         return AppListModel::tr("Kill Process");
     }
@@ -286,7 +299,7 @@ QString AppListModelData::appActionIconPath() const
     if (app().alerted)
         return ":/icons/error.png";
 
-    const App::Action action = app().action();
+    const App::Action action = appActualAction(app());
 
     if (action == App::ActionAllow && app().blockInet)
         return ":/icons/global_telecom_block.png";
@@ -307,7 +320,7 @@ QColor AppListModelData::appActionColor() const
     if (app().blocked)
         return blockColor;
 
-    if (app().ask)
+    if (appActualAction(app()) == App::ActionAsk)
         return askColor;
 
     return allowColor;

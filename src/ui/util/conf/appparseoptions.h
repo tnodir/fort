@@ -21,6 +21,8 @@ struct PublisherAppKey
 {
     bool operator<(const PublisherAppKey &o) const;
 
+    bool isTrusted = false; // the trusted publisher's entry, not a Program's mask
+
     quint16 publisherId = 0;
 
     QString path;

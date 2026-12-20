@@ -17,7 +17,7 @@ FORT_API FORT_CONF_APP_FIND_RESULT fort_conf_app_entry_find_result(PCFORT_APP_EN
 FORT_API FORT_CONF_APP_FIND_RESULT fort_conf_app_exe_find(
         PCFORT_CONF conf, PVOID context, PCFORT_APP_PATH path);
 
-/* Finds the Program by the path only */
+/* Finds the Program by the path only; the trusted publisher's one isn't asked */
 FORT_API FORT_CONF_APP_FIND_RESULT fort_conf_app_find(PCFORT_CONF conf, PCFORT_APP_PATH path,
         fort_conf_app_exe_find_func *exe_find_func, PVOID exe_context);
 

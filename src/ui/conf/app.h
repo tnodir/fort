@@ -90,6 +90,17 @@ public:
 
     bool isValid() const { return appId > 0; }
 
+    /* The alert window is shown: the publisher's exact Program is only listed as new */
+    bool isAlertAsked() const { return alerted && (isWildcard || !trustPublisher); }
+
+    /* An exact path's Program has a publisher only while it's trusted, so asked by its action; a
+     * mask requires its publisher in any action */
+    bool canTrustPublisher() const { return publisherId != 0 && (isWildcard || ask); }
+    void checkTrustPublisher();
+
+    /* The user's action ends an exact path's trust: its file's changes are checked instead */
+    void resetTrustPublisher();
+
     /* The path to find the program's connections by: the wildcard's ones are found by its id */
     QString connFilterPath() const { return isWildcard ? QString() : appPath; }
 
@@ -137,6 +148,8 @@ public:
     bool alerted : 1 = false;
     bool inLimitEnabled : 1 = true;
     bool outLimitEnabled : 1 = true;
+    bool trustPublisher : 1 = false; // asked, unless its publisher is trusted
+    bool publisherAllowed : 1 = false; // its publisher is trusted now: read only
     bool checkFileChanges : 1 = true;
 
     qint8 scheduleAction : 4 = ActionBlock;

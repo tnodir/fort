@@ -47,6 +47,8 @@ public:
     /* Deletes the snapshots of the masks' deleted files, except the highest versions */
     bool purgeAppFiles();
 
+    /* Adds the new Program; fills its id only, if the path has one already */
+    bool addApp(App &app);
     virtual bool addOrUpdateAppPath(const QString &appOriginPath, App::Action action);
 
     virtual bool addOrUpdateApp(App &app, bool onlyUpdate = false);
@@ -55,8 +57,8 @@ public:
     /* Forgets the snapshots of all the Program's files and its alert: their next ones are taken */
     virtual bool acceptAppFileChanges(qint64 appId);
     virtual bool deleteApps(const QVector<qint64> &appIdList);
-    /* Alerts the Program in the driver too */
-    virtual bool addAlertedApp(qint64 appId);
+    /* Alerts the Program in the driver too; another publisher's file ends the Program's trust */
+    virtual bool addAlertedApp(qint64 appId, bool resetTrustPublisher = false);
     virtual bool deleteAlertedApps();
     virtual bool clearAlerts();
     virtual bool purgeApps();
@@ -68,6 +70,8 @@ public:
     virtual bool updateAppsBind(const QVector<qint64> &appIdList, quint8 bindId);
 
     bool walkApps(const std::function<walkAppsCallback> &func) const override;
+    bool walkTrustedPublishers(
+            const std::function<walkTrustedPublishersCallback> &func) const override;
 
     qint64 getAlertAppId();
 
@@ -102,8 +106,6 @@ protected:
     void checkAppAlerted();
 
 private:
-    bool addApp(App &app);
-
     void beginAddOrUpdateApp(App &app, bool onlyUpdate, bool &ok);
     void endAddOrUpdateApp(const App &app, bool onlyUpdate);
     void endUpdateApps(const QVector<qint64> &changedAppIdList);
@@ -119,9 +121,13 @@ private:
     QVariantList deleteAppRows(qint64 appId, bool &ok);
     void deleteAppFileRows(const QVariantList &vars, bool &ok);
 
+    bool saveAppAlert(qint64 appId, bool resetTrustPublisher, bool &alerted);
+
     bool updateAppBlocked(qint64 appId, App::Action action, bool &isWildcard);
     bool checkAppBlockedChanged(App &app, App::Action action);
 
+    template<class Func>
+    bool updateAppsAction(const QVector<qint64> &appIdList, bool isWildcard, Func &&updateFn);
     template<class Func>
     bool updateAppsBatch(const QVector<qint64> &appIdList, Func &&updateFn);
 
@@ -135,6 +141,7 @@ private:
 
     bool saveAppBlocked(const App &app);
     bool saveAppTimer(const App &app);
+    bool saveAppAction(const App &app, const char *sql, const QVariantList &vars);
     void updateAppEndTimes();
 
     QVector<qint64> alertedAppIds();

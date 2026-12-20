@@ -3,6 +3,7 @@
 #include <QLoggingCategory>
 
 #include <sqlite/dbquery.h>
+#include <sqlite/dbutil.h>
 #include <sqlite/dbvar.h>
 #include <sqlite/sqlitedb.h>
 #include <sqlite/sqlitestmt.h>
@@ -29,6 +30,7 @@
 #include "confappsql.h"
 #include "confmanager.h"
 #include "confproxymanager.h"
+#include "confpublishermanager.h"
 #include "firewallconf.h"
 
 using namespace Fort;
@@ -52,6 +54,12 @@ quint32 obsoleteAppsDriveMask()
         return -1;
 
     return FileUtil::mountedDriveMask(FileUtil::driveMask());
+}
+
+QVariantList appActionVars(const App &app)
+{
+    return { app.appId, app.blocked, app.ask, app.killProcess, DbVar::nullable(app.publisherId),
+        app.trustPublisher, app.checkFileChanges };
 }
 
 }
@@ -137,7 +145,7 @@ bool ConfAppManager::addApp(App &app)
 
     const bool ok = addOrUpdateApp(app);
 
-    if (ok && app.alerted) {
+    if (ok && app.isAlertAsked()) {
         emitAppAlerted();
     }
 
@@ -146,6 +154,8 @@ bool ConfAppManager::addApp(App &app)
 
 void ConfAppManager::beginAddOrUpdateApp(App &app, bool onlyUpdate, bool &ok)
 {
+    app.checkTrustPublisher();
+
     const QVariantList vars = {
         app.appId,
         app.appOriginPath,
@@ -180,6 +190,7 @@ void ConfAppManager::beginAddOrUpdateApp(App &app, bool onlyUpdate, bool &ok)
         app.zones.reject_mask,
         DbVar::nullable(app.filtersText),
         DbVar::nullable(app.publisherId),
+        app.trustPublisher,
         app.checkFileChanges,
         app.scheduleAction,
         DbVar::nullable(app.scheduleTime),
@@ -462,6 +473,11 @@ bool ConfAppManager::addOrUpdateApp(App &app, bool onlyUpdate)
         endAddOrUpdateApp(app, onlyUpdate);
     }
 
+    // The Program's former publisher
+    if (ok && onlyUpdate) {
+        confPublisherManager()->deleteUnusedPublishers();
+    }
+
     return ok;
 }
 
@@ -621,23 +637,51 @@ bool ConfAppManager::deleteApps(const QVector<qint64> &appIdList)
         updateDriverConf();
     }
 
+    confPublisherManager()->deleteUnusedPublishers();
+
     return ok;
 }
 
-bool ConfAppManager::addAlertedApp(qint64 appId)
+bool ConfAppManager::addAlertedApp(qint64 appId, bool resetTrustPublisher)
 {
-    const bool ok =
-            DbQuery(sqliteDb()).sql(ConfAppSql::sqlInsertAppAlert).vars({ appId }).executeOk();
+    bool alerted = false;
+    const bool ok = saveAppAlert(appId, resetTrustPublisher, alerted);
 
     // The already alerted or deleted app isn't alerted again
-    if (!ok || sqliteDb()->changes() == 0)
+    if (!ok || !alerted)
         return ok;
 
-    emitAppAlerted();
+    const App app = appById(appId);
+
+    if (app.isAlertAsked()) {
+        emitAppAlerted();
+    }
     emitAppUpdated();
 
     // Its next process is asked at once, not after its file's check
-    return updateDriverUpdateAppConf(appById(appId));
+    return updateDriverUpdateAppConf(app);
+}
+
+bool ConfAppManager::saveAppAlert(qint64 appId, bool resetTrustPublisher, bool &alerted)
+{
+    bool ok = true;
+
+    beginWriteTransaction();
+
+    DbQuery(sqliteDb(), &ok).sql(ConfAppSql::sqlInsertAppAlert).vars({ appId }).executeOk();
+    alerted = (sqliteDb()->changes() != 0);
+
+    if (ok && resetTrustPublisher) {
+        DbQuery(sqliteDb(), &ok)
+                .sql(ConfAppSql::sqlResetAppTrustPublisher)
+                .vars({ appId })
+                .executeOk();
+        alerted |= (sqliteDb()->changes() != 0);
+    }
+
+    endTransaction(ok);
+
+    return ok;
 }
 
 bool ConfAppManager::deleteAlertedApps()
@@ -737,44 +781,45 @@ bool ConfAppManager::purgeApps()
 
 bool ConfAppManager::updateAppsBlocked(const QVector<qint64> &appIdList, App::Action action)
 {
-    bool ok = true;
-    bool isWildcard = (appIdList.size() > 7);
-
-    for (const qint64 appId : appIdList) {
-        if (!updateAppBlocked(appId, action, isWildcard)) {
-            ok = false;
-            break;
-        }
-    }
-
-    if (isWildcard) {
-        updateDriverConf();
-    }
-
-    emit appsDriverUpdated(appIdList);
-
-    return ok;
+    return updateAppsAction(
+            appIdList, /*isWildcard=*/(appIdList.size() > 7), [&](qint64 appId, bool &isWildcard) {
+                return updateAppBlocked(appId, action, isWildcard);
+            });
 }
 
 bool ConfAppManager::updateAppsTimer(const QVector<qint64> &appIdList, int minutes)
 {
-    bool ok = true;
-    bool isWildcard = false;
-
     const auto scheduleTime = (minutes > 0) ? DateUtil::now().addSecs(minutes * 60) : QDateTime();
 
+    const bool ok =
+            updateAppsAction(appIdList, /*isWildcard=*/false, [&](qint64 appId, bool &isWildcard) {
+                return updateAppTimer(appId, scheduleTime, isWildcard);
+            });
+
+    updateAppEndTimer();
+
+    return ok;
+}
+
+template<class Func>
+bool ConfAppManager::updateAppsAction(
+        const QVector<qint64> &appIdList, bool isWildcard, Func &&updateFn)
+{
+    bool ok = true;
+
     for (const qint64 appId : appIdList) {
-        if (!updateAppTimer(appId, scheduleTime, isWildcard)) {
+        if (!updateFn(appId, isWildcard)) {
             ok = false;
             break;
         }
     }
 
-    updateAppEndTimer();
-
     if (isWildcard) {
         updateDriverConf();
     }
+
+    // The exact Programs' former ones
+    confPublisherManager()->deleteUnusedPublishers();
 
     emit appsDriverUpdated(appIdList);
 
@@ -880,13 +925,12 @@ bool ConfAppManager::updateAppBlocked(qint64 appId, App::Action action, bool &is
 
 bool ConfAppManager::checkAppBlockedChanged(App &app, App::Action action)
 {
-    const bool wasAlerted = app.alerted;
+    const bool wasNew = app.alerted || (app.trustPublisher && !app.isWildcard);
     app.alerted = false;
+    app.resetTrustPublisher();
 
-    if (!wasAlerted) {
-        if (app.action() == action)
-            return false;
-    }
+    if (!wasNew && app.action() == action)
+        return false;
 
     app.setAction(action);
 
@@ -902,6 +946,7 @@ bool ConfAppManager::updateAppTimer(qint64 appId, QDateTime scheduleTime, bool &
     const bool timerDisabled = scheduleTime.isNull();
 
     app.alerted = false;
+    app.resetTrustPublisher();
     app.setAction(timerDisabled ? App::ActionBlock : App::ActionAllow);
     app.scheduleAction = timerDisabled ? App::ActionAllow : App::ActionBlock;
     app.scheduleTime = scheduleTime;
@@ -932,18 +977,11 @@ bool ConfAppManager::addAppRule(App &app, quint16 ruleId, bool &changed)
 
 QVector<qint64> ConfAppManager::alertedAppIds()
 {
-    QVector<qint64> appIdList;
-
     SqliteStmt stmt;
     if (!DbQuery(sqliteDb()).sql(ConfAppSql::sqlSelectAppAlertIds).prepare(stmt))
-        return appIdList;
+        return {};
 
-    while (stmt.step() == SqliteStmt::StepRow) {
-        const qint64 appId = stmt.columnInt64(0);
-        appIdList.append(appId);
-    }
-
-    return appIdList;
+    return DbUtil::stepIds(&stmt);
 }
 
 QVector<qint64> ConfAppManager::collectObsoleteApps(bool withParked)
@@ -987,45 +1025,32 @@ bool ConfAppManager::walkApps(const std::function<walkAppsCallback> &func) const
     });
 }
 
+bool ConfAppManager::walkTrustedPublishers(
+        const std::function<walkTrustedPublishersCallback> &func) const
+{
+    return confPublisherManager()->walkTrustedPublishers(func);
+}
+
 bool ConfAppManager::saveAppBlocked(const App &app)
 {
-    bool ok = true;
-
-    beginWriteTransaction();
-
-    const QVariantList vars = { app.appId, app.blocked, app.ask, app.killProcess };
-
-    DbQuery(sqliteDb(), &ok).sql(ConfAppSql::sqlUpdateAppBlocked).vars(vars).executeOk();
-
-    if (ok) {
-        DbQuery(sqliteDb(), &ok).sql(ConfAppSql::sqlDeleteAppAlert).vars({ app.appId }).executeOk();
-    }
-
-    endTransaction(ok);
-
-    if (ok) {
-        emitAppUpdated();
-    }
-
-    return ok;
+    return saveAppAction(app, ConfAppSql::sqlUpdateAppBlocked, appActionVars(app));
 }
 
 bool ConfAppManager::saveAppTimer(const App &app)
 {
-    bool ok = true;
+    const QVariantList vars = appActionVars(app)
+            << app.scheduleAction << DbVar::nullable(app.scheduleTime);
 
-    const QVariantList vars = {
-        app.appId,
-        app.blocked,
-        app.ask,
-        app.killProcess,
-        app.scheduleAction,
-        DbVar::nullable(app.scheduleTime),
-    };
+    return saveAppAction(app, ConfAppSql::sqlUpdateAppTimer, vars);
+}
+
+bool ConfAppManager::saveAppAction(const App &app, const char *sql, const QVariantList &vars)
+{
+    bool ok = true;
 
     beginWriteTransaction();
 
-    DbQuery(sqliteDb(), &ok).sql(ConfAppSql::sqlUpdateAppTimer).vars(vars).executeOk();
+    DbQuery(sqliteDb(), &ok).sql(sql).vars(vars).executeOk();
 
     if (ok) {
         DbQuery(sqliteDb(), &ok).sql(ConfAppSql::sqlDeleteAppAlert).vars({ app.appId }).executeOk();
@@ -1059,6 +1084,10 @@ void ConfAppManager::updateAppEndTimes()
         } else {
             app.setAction(App::Action(app.scheduleAction));
             app.scheduleTime = {};
+
+            if (!app.canTrustPublisher()) {
+                app.resetTrustPublisher();
+            }
 
             updateApp(app);
         }
@@ -1191,13 +1220,15 @@ void ConfAppManager::fillApp(App &app, const SqliteStmt &stmt)
     app.zones.reject_mask = stmt.columnUInt(30);
     app.filtersText = stmt.columnText(31);
     app.publisherId = stmt.columnUInt(32);
-    app.checkFileChanges = stmt.columnBool(33);
-    fillAppFileSnapshot(app.fileSnapshot, stmt, 34);
-    app.ruleSet = ConfUtil::parseRuleSetIds(stmt.columnText(43));
-    app.scheduleAction = stmt.columnInt(44);
-    app.scheduleTime = stmt.columnDateTime(45);
-    app.creatTime = stmt.columnDateTime(46);
-    app.alerted = stmt.columnBool(47);
+    app.trustPublisher = stmt.columnBool(33);
+    app.checkFileChanges = stmt.columnBool(34);
+    fillAppFileSnapshot(app.fileSnapshot, stmt, 35);
+    app.ruleSet = ConfUtil::parseRuleSetIds(stmt.columnText(44));
+    app.scheduleAction = stmt.columnInt(45);
+    app.scheduleTime = stmt.columnDateTime(46);
+    app.creatTime = stmt.columnDateTime(47);
+    app.alerted = stmt.columnBool(48);
+    app.publisherAllowed = stmt.columnBool(49);
 }
 
 void ConfAppManager::fillAppFileSnapshot(

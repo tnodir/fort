@@ -1006,6 +1006,8 @@ void ProgGeneralPage::onActionToggled(int id, bool checked)
     if (!checked)
         return;
 
+    m_publisherField->setAsked(id == int(App::ActionAsk));
+
     // The asked Program's connections are filtered too
     emit ctrl()->allowToggled(!App::isActionBlocked(App::Action(id)));
 
@@ -1087,6 +1089,8 @@ void ProgGeneralPage::fillApp(App &app) const
 void ProgGeneralPage::fillAppFile(App &app, ProgramFileOptions &opt) const
 {
     opt.publisher = m_publisherField->publisher();
+
+    app.trustPublisher = m_publisherField->isTrustPublisher();
 
     // A mask has no snapshot
     if (app.isWildcard)

@@ -6,10 +6,12 @@ HEADERS += \
     tst_appinfocache.h \
     tst_applistmodel.h \
     tst_apppathchecker.h \
+    tst_apppublisher.h \
     tst_confappmanager.h \
     tst_confbindmanager.h \
     tst_confmigration.h \
     tst_confproxymanager.h \
+    tst_confpublishermanager.h \
     tst_confrulemanager.h \
     tst_confscenariomanager.h \
     tst_confzonemanager.h \

@@ -108,6 +108,7 @@ private:
 
     void takeAppPathFirstSnapshot(const QString &appPath, const AppInfo &appInfo);
     void takeFirstSnapshot(App &app, const QString &path, const AppFileSnapshot &file);
+    void addPublisherApp(App &app, AppFileProc &proc);
     void takeProcSnapshot(App &app, const AppFileProc &proc);
     void takeAcceptedFiles(const QSet<qint64> &appIds);
     bool isProcFileAccepted(const AppFileProc &proc) const;

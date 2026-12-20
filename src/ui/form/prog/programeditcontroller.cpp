@@ -211,6 +211,7 @@ bool ProgramEditController::saveMulti(App &app)
         app.appName = appRow.appName;
         app.isWildcard = appRow.isWildcard;
         app.publisherId = appRow.publisherId;
+        app.trustPublisher = appRow.trustPublisher;
         app.fileSnapshot = appRow.fileSnapshot;
 
         if (!updateApp(app))

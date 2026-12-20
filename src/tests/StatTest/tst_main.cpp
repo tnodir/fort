@@ -6,6 +6,7 @@
 #include "tst_pendingconncards.h"
 #include "tst_pendingconnmanager.h"
 #include "tst_filechangefield.h"
+#include "tst_publisherfield.h"
 #include "tst_stat.h"
 #include "tst_traflistmodel.h"
 

@@ -479,7 +479,7 @@ TEST_F(ConfUtilTest, confAppPrefixFind)
 }
 
 // The Programs checked by the process's file: of a publisher, with a snapshot, the publishers'
-// masks
+// masks; the trusted publisher 4
 void ConfUtilTest::writeAppFileConf(ConfBuffer &confBuf)
 {
     EnvManager envManager;
@@ -499,14 +499,17 @@ void ConfUtilTest::writeAppFileConf(ConfBuffer &confBuf)
     plainApp.blocked = true;
     plainApp.appPath = "C:\\Exact\\plain.exe";
 
-    const TestApps testApps({
-            exactApp,
-            snapshotApp,
-            plainApp,
-            publisherApp(1, "C:\\Pub\\**\n"),
-            publisherApp(1, "C:\\Pub\\Sub\\*.exe\n", /*blocked=*/true),
-            wildcardApp("C:\\Other\\**\n"),
-    });
+    const QList<App> apps = {
+        exactApp,
+        snapshotApp,
+        plainApp,
+        publisherApp(1, "C:\\Pub\\**\n"),
+        publisherApp(1, "C:\\Pub\\Sub\\*.exe\n", /*blocked=*/true),
+        publisherApp(4, "C:\\Pub4\\**\n", /*blocked=*/true),
+        wildcardApp("C:\\Other\\**\n"),
+    };
+
+    const TestApps testApps(apps, /*trustedPublisherIds=*/ { 4 });
 
     conf.resetEdited(FirewallConf::AllEdited);
 
@@ -576,6 +579,22 @@ TEST_F(ConfUtilTest, confAppFileFind)
     ASSERT_FALSE(appFind("D:\\any.exe", 1).data.flags.found);
     ASSERT_FALSE(appFind("D:\\any.exe", 1).data.flags.publisher_mismatch);
 
+    // The trusted publisher's file under another publisher's mask
+    ASSERT_TRUE(appFind("C:\\Pub\\x.exe", 4).data.flags.found);
+    ASSERT_EQ(appFind("C:\\Pub\\x.exe", 4).data.app_id, 0);
+
+    // All files of the trusted publisher are allowed
+    ASSERT_TRUE(appFind("D:\\any.exe", 4).data.flags.found);
+    ASSERT_FALSE(appFind("D:\\any.exe", 4).data.flags.blocked);
+    ASSERT_EQ(appFind("D:\\any.exe", 4).data.app_id, 0);
+
+    // The publisher's mask of a Program wins
+    ASSERT_TRUE(appFind("C:\\Pub4\\x.exe", 4).data.flags.blocked);
+
+    // The path wins: also when its file doesn't match
+    ASSERT_TRUE(appFind("C:\\Exact\\plain.exe", 4).data.flags.blocked);
+    ASSERT_TRUE(appFind("C:\\Exact\\a.exe", 4).data.flags.publisher_mismatch);
+
     // A mask's files are checked against their snapshots, a publisher's mask's files aren't
     ASSERT_TRUE(appFind("C:\\Other\\z.exe", 0, /*changed=*/true).data.flags.file_changed);
     ASSERT_TRUE(appFind("C:\\Pub\\x.exe", 1, /*changed=*/true).data.flags.found);
@@ -603,8 +622,48 @@ TEST_F(ConfUtilTest, confAppFileUnverified)
     }
     ASSERT_TRUE(appFind("C:\\Exact\\plain.exe").data.flags.blocked);
 
+    // Nor the trusted publishers
+    ASSERT_FALSE(appFind("D:\\any.exe").data.flags.found);
+    ASSERT_FALSE(appFind("D:\\any.exe").data.flags.file_unverified);
+
+    // Nor the publishers' masks
+    ASSERT_FALSE(appFind("C:\\Pub\\x.exe").data.flags.found);
+    ASSERT_TRUE(appFind("C:\\Pub\\x.exe").data.flags.file_unverified);
+
     // Nor the masks checking their files
     ASSERT_TRUE(appFind("C:\\Other\\z.exe").data.flags.file_unverified);
+}
+
+// The Default Proxy for all programs is of the ones not in the list after their file's check too
+TEST_F(ConfUtilTest, confAppFileUnknownProxy)
+{
+    EnvManager envManager;
+    FirewallConf conf;
+
+    const TestApps testApps({ publisherApp(1, "C:\\Pub\\**\n") }, /*trustedPublisherIds=*/ { 4 });
+
+    conf.resetEdited(FirewallConf::AllEdited);
+    conf.setDefaultProxy({ .allPrograms = true, .proxyId = 3 });
+
+    ConfBuffer confBuf;
+    ASSERT_TRUE(confBuf.writeConf(conf, &testApps, &envManager));
+
+    const char *data = confBuf.data() + DriverCommon::confIoConfOff();
+
+    const auto checkProxy = [&](const QString &path, const FORT_APP_FILE &file) {
+        const FORT_CONF_APP_FIND_RESULT app = DriverCommon::confAppFileFind(
+                data, path, DriverCommon::confAppFind(data, path), file);
+
+        ASSERT_EQ(app.data.proxy_id, 3);
+        ASSERT_TRUE(app.data.flags.proxy_unset);
+    };
+
+    for (const char *path : { "D:\\any.exe", "C:\\Pub\\x.exe" }) {
+        SCOPED_TRACE(path);
+        checkProxy(path, { .publisher_id = 0 }); // of no or another publisher
+        checkProxy(path, { .publisher_id = 4 }); // of the trusted publisher
+        checkProxy(path, { .unverified = true });
+    }
 }
 
 TEST_F(ConfUtilTest, appTextPathMatched)

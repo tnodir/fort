@@ -30,6 +30,16 @@ QStringList appBackupColumnNames(const QStringList &backupColumns)
     return columns;
 }
 
+/* The publishers aren't imported: their Programs' files are checked by the snapshots instead */
+QStringList appBackupColumnValues(const QStringList &backupColumns, QStringList columns)
+{
+    if (backupColumns.contains("trust_publisher")) {
+        columns.replaceInStrings("check_file_changes", "max(check_file_changes, trust_publisher)");
+    }
+
+    return columns;
+}
+
 /* The imported Programs' files' snapshots, the Programs matched by their paths */
 bool importAppFilesBackup(SqliteDb *sqliteDb, const QString &schemaName, qint64 oldMaxAppId)
 {
@@ -49,7 +59,7 @@ bool importAppsRows(SqliteDb *sqliteDb, const QString &schemaName)
     const QStringList backupColumns = sqliteDb->columnNames("app", schemaName);
 
     QStringList columns = appBackupColumnNames(backupColumns);
-    QStringList srcColumns = columns;
+    QStringList srcColumns = appBackupColumnValues(backupColumns, columns);
 
     // COMPAT: The "block_inet" column was named "lan_only"
     if (backupColumns.contains("lan_only")) {

@@ -94,12 +94,14 @@ TEST_F(ConfAppManagerTest, addAlertedApp)
     ConfManager confManager(":memory:");
     ConfAppManager confAppManager;
     ConfProxyManager confProxyManager;
+    ConfPublisherManager confPublisherManager;
     NiceMock<MockDriverManager> driverManager;
 
     ioc.set<FortSettings>(settings);
     ioc.set<ConfManager>(confManager);
     ioc.set<ConfAppManager>(confAppManager);
     ioc.set<ConfProxyManager>(confProxyManager);
+    ioc.set<ConfPublisherManager>(confPublisherManager);
     ioc.set<DriverManager>(driverManager);
 
     confManager.setUp();
@@ -416,12 +418,14 @@ TEST_F(ConfAppManagerTest, saveAppFileCheck)
     ConfManager confManager(":memory:");
     ConfAppManager confAppManager;
     ConfProxyManager confProxyManager;
+    ConfPublisherManager confPublisherManager;
     DriverManager driverManager(nullptr, /*useDevice=*/false);
 
     ioc.set<FortSettings>(settings);
     ioc.set<ConfManager>(confManager);
     ioc.set<ConfAppManager>(confAppManager);
     ioc.set<ConfProxyManager>(confProxyManager);
+    ioc.set<ConfPublisherManager>(confPublisherManager);
     ioc.set<DriverManager>(driverManager);
 
     confManager.setUp();
@@ -429,6 +433,8 @@ TEST_F(ConfAppManagerTest, saveAppFileCheck)
     App app;
     app.appOriginPath = app.appPath = "c:\\test\\app.exe";
     app.filtersText = "tcp(80)";
+    app.trustPublisher = true;
+    app.setAction(App::ActionAsk);
     app.publisherId = 7;
     app.fileSnapshot = {
         .signStatus = 1,
@@ -461,6 +467,7 @@ TEST_F(ConfAppManagerTest, saveAppFileCheck)
     const App rpcApp = ConfAppManagerRpc::varListToApp(ConfAppManagerRpc::appToVarList(app));
     ASSERT_TRUE(rpcApp.isOptionsEqual(app));
 
+    app.trustPublisher = false;
     app.publisherId = 0;
     app.checkFileChanges = false;
     app.fileSnapshot = {};
@@ -490,9 +497,14 @@ void createAppsBackup(const QString &filePath)
                          "  VALUES(1, 'B', 'b', '0B');")
                     .executeOk());
     ASSERT_TRUE(DbQuery(&backupDb)
-                    .sql("INSERT INTO app(app_id, path, name, blocked, publisher_id,"
-                         "    creat_time)"
-                         "  VALUES(1, 'b.exe', 'b', 0, 1, 0), (2, 'a.exe', 'a', 0, 1, 0);")
+                    .sql("INSERT INTO trusted_publisher(publisher_id, enabled) VALUES(1, 1);")
+                    .executeOk());
+    ASSERT_TRUE(DbQuery(&backupDb)
+                    .sql("INSERT INTO app(app_id, path, name, blocked, ask, publisher_id,"
+                         "    trust_publisher, check_file_changes, creat_time)"
+                         "  VALUES(1, 'b.exe', 'b', 0, 0, 1, 0, 0, 0),"
+                         "    (2, 'a.exe', 'a', 0, 0, 1, 0, 0, 0),"
+                         "    (3, 'c.exe', 'c', 0, 1, 1, 1, 0, 0);")
                     .executeOk());
     ASSERT_TRUE(DbQuery(&backupDb)
                     .sql("INSERT INTO app_file(app_id, path, file_hash, accept_time)"
@@ -549,12 +561,17 @@ TEST_F(ConfAppManagerTest, importAppsBackup)
         return DbQuery(confManager.sqliteDb()).sql(sql).execute().toString();
     };
 
-    // The existing Program is kept as is, the new one is imported with its file's snapshot
+    // The existing Program is kept as is, the new ones are imported with their files' snapshots
     ASSERT_EQ(queryText("SELECT group_concat(item, ',') FROM"
                         "  (SELECT t.path || ':' || hex(ifnull(f.file_hash, '')) AS item"
                         "    FROM app t LEFT JOIN app_file f USING(app_id)"
                         "    ORDER BY t.path);"),
-            QString("a.exe:,b.exe:0B"));
+            QString("a.exe:,b.exe:0B,c.exe:"));
+
+    // The publisher's one is asked, its file's changes are checked
+    ASSERT_EQ(queryText("SELECT group_concat(path, ',') FROM app"
+                        "  WHERE ask = 1 AND trust_publisher = 0 AND check_file_changes = 1;"),
+            QString("c.exe"));
 
     // The publishers aren't imported
     ASSERT_EQ(queryText("SELECT COUNT(*) FROM app WHERE publisher_id IS NOT NULL;"), QString("0"));

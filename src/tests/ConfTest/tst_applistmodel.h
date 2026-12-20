@@ -334,6 +334,8 @@ TEST_F(AppListModelTest, sortByPublisher)
             if (!m_confPublisherManager.addPublisher(publisher))
                 return 0;
 
+            app.trustPublisher = true;
+            app.setAction(App::ActionAsk);
             app.publisherId = publisher.publisherId;
         }
 
@@ -354,4 +356,41 @@ TEST_F(AppListModelTest, sortByPublisher)
 
     m_model.sort(int(AppListColumn::Publisher), Qt::DescendingOrder);
     ASSERT_EQ(m_model.idsByRows(rows), QVector<qint64>({ betaId, alphaId, noneId }));
+}
+
+// The publisher's Program isn't an asked one, while the publisher is trusted
+TEST_F(AppListModelTest, trustedPublisherAsk)
+{
+    Publisher publisher;
+    publisher.signer = "CN=Test";
+    publisher.name = "Test";
+    publisher.roots = { QString(40, 'A') };
+    ASSERT_TRUE(m_confPublisherManager.addTrustedPublisher(publisher));
+
+    const auto addAskedApp = [&](const QString &name, bool trustPublisher) -> qint64 {
+        App app;
+        app.trustPublisher = trustPublisher;
+        app.setAction(App::ActionAsk);
+        app.publisherId = publisher.publisherId;
+        app.appOriginPath = app.appPath = QString("c:\\test\\%1.exe").arg(name);
+        app.appName = name;
+
+        return m_confAppManager.addOrUpdateApp(app) ? app.appId : 0;
+    };
+
+    const qint64 trustedId = addAskedApp("a", /*trustPublisher=*/true);
+    const qint64 askedId = addAskedApp("b", /*trustPublisher=*/false);
+
+    ASSERT_TRUE(m_confAppManager.appById(trustedId).publisherAllowed);
+    ASSERT_FALSE(m_confAppManager.appById(askedId).publisherAllowed);
+
+    m_model.setFilterValue(AppListModel::FilterAsk, Qt::Checked);
+    ASSERT_EQ(m_model.rowCount(), 1);
+    ASSERT_EQ(m_model.idsByRows({ 0 }), QVector<qint64>({ askedId }));
+
+    ASSERT_TRUE(m_confPublisherManager.updateTrustedPublisherEnabled(publisher.publisherId, false));
+    m_model.reset();
+    ASSERT_EQ(m_model.rowCount(), 2);
+    ASSERT_EQ(m_model.idsByRows({ 0, 1 }), QVector<qint64>({ trustedId, askedId }));
+    ASSERT_FALSE(m_model.appRowAt(0).publisherAllowed);
 }

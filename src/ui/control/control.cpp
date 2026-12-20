@@ -83,6 +83,9 @@ static const QHash<Command, const char *> g_commandNames = {
     CASE_STRING(Rpc_ConfPublisherManager_addPublisher),
     CASE_STRING(Rpc_ConfPublisherManager_updatePublisherRoots),
     CASE_STRING(Rpc_ConfPublisherManager_deletePublisher),
+    CASE_STRING(Rpc_ConfPublisherManager_addTrustedPublisher),
+    CASE_STRING(Rpc_ConfPublisherManager_updateTrustedPublisherEnabled),
+    CASE_STRING(Rpc_ConfPublisherManager_deleteTrustedPublisher),
     CASE_STRING(Rpc_ConfPublisherManager_publishersChanged),
 
     CASE_STRING(Rpc_ConfRuleManager_addOrUpdateRule),
@@ -372,6 +375,9 @@ static const RpcManager g_commandManagers[] = {
     Rpc_ConfPublisherManager, // Rpc_ConfPublisherManager_addPublisher,
     Rpc_ConfPublisherManager, // Rpc_ConfPublisherManager_updatePublisherRoots,
     Rpc_ConfPublisherManager, // Rpc_ConfPublisherManager_deletePublisher,
+    Rpc_ConfPublisherManager, // Rpc_ConfPublisherManager_addTrustedPublisher,
+    Rpc_ConfPublisherManager, // Rpc_ConfPublisherManager_updateTrustedPublisherEnabled,
+    Rpc_ConfPublisherManager, // Rpc_ConfPublisherManager_deleteTrustedPublisher,
     Rpc_ConfPublisherManager, // Rpc_ConfPublisherManager_publishersChanged,
 
     Rpc_ConfRuleManager, // Rpc_ConfRuleManager_addOrUpdateRule,
@@ -582,6 +588,9 @@ static const qint8 g_commandValidations[] = {
     true, // Rpc_ConfPublisherManager_addPublisher,
     true, // Rpc_ConfPublisherManager_updatePublisherRoots,
     true, // Rpc_ConfPublisherManager_deletePublisher,
+    true, // Rpc_ConfPublisherManager_addTrustedPublisher,
+    true, // Rpc_ConfPublisherManager_updateTrustedPublisherEnabled,
+    true, // Rpc_ConfPublisherManager_deleteTrustedPublisher,
     0, // Rpc_ConfPublisherManager_publishersChanged,
 
     true, // Rpc_ConfRuleManager_addOrUpdateRule,

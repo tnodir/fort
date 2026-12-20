@@ -24,6 +24,7 @@ signals:
     void publisherChanged();
 
 private:
+    void refreshPublisher();
     void updatePublisherName();
 
     void setupUi();

@@ -39,7 +39,12 @@ bool PublisherAppKey::operator<(const PublisherAppKey &o) const
     }
 
     // Descending, with the wildcard chars lowest: a narrower mask comes first
-    return compareMaskPaths(path, o.path) > 0;
+    const int diff = compareMaskPaths(path, o.path);
+    if (diff != 0) {
+        return diff > 0;
+    }
+
+    return !isTrusted && o.isTrusted; // the Program's mask wins
 }
 
 appdata_map_t &AppParseOptions::appsMap(bool isWild, bool isPrefix)

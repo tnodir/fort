@@ -30,6 +30,30 @@ bool processConfPublisherManager_deletePublisher(ConfPublisherManager *confPubli
     return confPublisherManager->deletePublisher(p.args.value(0).toUInt());
 }
 
+bool processConfPublisherManager_addTrustedPublisher(ConfPublisherManager *confPublisherManager,
+        const ProcessCommandArgs &p, ProcessCommandResult &r)
+{
+    Publisher publisher = ConfPublisherManagerRpc::varListToPublisher(p.args);
+
+    const bool ok = confPublisherManager->addTrustedPublisher(publisher);
+    r.args = { publisher.publisherId, publisher.roots };
+    return ok;
+}
+
+bool processConfPublisherManager_updateTrustedPublisherEnabled(
+        ConfPublisherManager *confPublisherManager, const ProcessCommandArgs &p,
+        ProcessCommandResult & /*r*/)
+{
+    return confPublisherManager->updateTrustedPublisherEnabled(
+            p.args.value(0).toUInt(), p.args.value(1).toBool());
+}
+
+bool processConfPublisherManager_deleteTrustedPublisher(ConfPublisherManager *confPublisherManager,
+        const ProcessCommandArgs &p, ProcessCommandResult & /*r*/)
+{
+    return confPublisherManager->deleteTrustedPublisher(p.args.value(0).toUInt());
+}
+
 using processConfPublisherManager_func = bool (*)(ConfPublisherManager *confPublisherManager,
         const ProcessCommandArgs &p, ProcessCommandResult &r);
 
@@ -37,6 +61,9 @@ static const processConfPublisherManager_func processConfPublisherManager_funcLi
     &processConfPublisherManager_addPublisher, // Rpc_ConfPublisherManager_addPublisher,
     &processConfPublisherManager_updatePublisherRoots, // Rpc_ConfPublisherManager_updatePublisherRoots,
     &processConfPublisherManager_deletePublisher, // Rpc_ConfPublisherManager_deletePublisher,
+    &processConfPublisherManager_addTrustedPublisher, // Rpc_ConfPublisherManager_addTrustedPublisher,
+    &processConfPublisherManager_updateTrustedPublisherEnabled, // Rpc_ConfPublisherManager_updateTrustedPublisherEnabled,
+    &processConfPublisherManager_deleteTrustedPublisher, // Rpc_ConfPublisherManager_deleteTrustedPublisher,
 };
 
 inline bool processConfPublisherManagerRpcResult(ConfPublisherManager *confPublisherManager,
@@ -44,7 +71,7 @@ inline bool processConfPublisherManagerRpcResult(ConfPublisherManager *confPubli
 {
     const processConfPublisherManager_func func = RpcManager::getProcessFunc(p.command,
             processConfPublisherManager_funcList, Control::Rpc_ConfPublisherManager_addPublisher,
-            Control::Rpc_ConfPublisherManager_deletePublisher);
+            Control::Rpc_ConfPublisherManager_deleteTrustedPublisher);
 
     return func ? func(confPublisherManager, p, r) : false;
 }
@@ -68,6 +95,23 @@ bool ConfPublisherManagerRpc::deletePublisher(quint16 publisherId)
 {
     return rpcManager()->doOnServer(
             Control::Rpc_ConfPublisherManager_deletePublisher, { publisherId });
+}
+
+bool ConfPublisherManagerRpc::addTrustedPublisher(Publisher &publisher)
+{
+    return addPublisherOnServer(Control::Rpc_ConfPublisherManager_addTrustedPublisher, publisher);
+}
+
+bool ConfPublisherManagerRpc::updateTrustedPublisherEnabled(quint16 publisherId, bool enabled)
+{
+    return rpcManager()->doOnServer(Control::Rpc_ConfPublisherManager_updateTrustedPublisherEnabled,
+            { publisherId, enabled });
+}
+
+bool ConfPublisherManagerRpc::deleteTrustedPublisher(quint16 publisherId)
+{
+    return rpcManager()->doOnServer(
+            Control::Rpc_ConfPublisherManager_deleteTrustedPublisher, { publisherId });
 }
 
 QVariantList ConfPublisherManagerRpc::publisherToVarList(const Publisher &publisher)

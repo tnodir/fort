@@ -46,10 +46,10 @@ ServiceInfo serviceInfoByName(
     return {};
 }
 
-// The alerted program's action isn't the user's choice
+// The alerted or publisher's program's action isn't the user's choice
 bool isServiceDecided(const App &app)
 {
-    return app.isValid() && !app.alerted;
+    return app.isValid() && !app.alerted && !app.trustPublisher;
 }
 
 bool isServiceAllowed(const App &app)

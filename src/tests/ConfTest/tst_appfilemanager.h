@@ -5,6 +5,7 @@
 
 #include <googletest.h>
 #include <inifilesettings.h>
+#include <mocks/mockappinfocache.h>
 #include <mocks/mockappinfomanager.h>
 #include <mocks/mockdrivermanager.h>
 
@@ -72,6 +73,7 @@ protected:
     ConfTimePeriodManager m_confTimePeriodManager;
     EnvManager m_envManager;
     NiceMock<MockDriverManager> m_driverManager;
+    NiceMock<MockAppInfoCache> m_appInfoCache;
     NiceMock<MockAppInfoManager> m_appInfoManager;
     AppFileManager m_appFileManager;
 
@@ -91,6 +93,7 @@ void AppFileManagerTest::SetUp()
     m_ioc.set<ConfTimePeriodManager>(m_confTimePeriodManager);
     m_ioc.set<DriverManager>(m_driverManager);
     m_ioc.set<EnvManager>(m_envManager);
+    m_ioc.set<AppInfoCache>(m_appInfoCache);
     m_ioc.set<AppInfoManager>(m_appInfoManager);
 
     m_confManager.setUp();
@@ -121,6 +124,11 @@ qint64 AppFileManagerTest::addApp(const QString &path, quint16 publisherId)
     app.appOriginPath = app.appPath = path;
     app.isWildcard = ConfUtil::hasWildcard(path);
     app.publisherId = publisherId;
+
+    if (publisherId != 0) {
+        app.trustPublisher = true;
+        app.setAction(App::ActionAsk);
+    }
 
     return m_confAppManager.addOrUpdateApp(app) ? app.appId : 0;
 }
@@ -467,15 +475,24 @@ TEST_F(AppFileManagerTest, maskFileSnapshotsDeleted)
 // The process's file open for writing
 TEST_F(AppFileManagerTest, alertUnverifiedFile)
 {
-    const qint64 appId = addApp(appPath, /*publisherId=*/1);
+    const qint64 appId = addApp(appPath, /*publisherId=*/0);
+    const qint64 trustedAppId = addApp("C:\\test\\trusted.exe", /*publisherId=*/1);
     const qint64 noChecksAppId = addApp("C:\\test\\nochecks.exe", /*publisherId=*/0);
     ASSERT_NE(appId, 0);
+    ASSERT_NE(trustedAppId, 0);
     ASSERT_NE(noChecksAppId, 0);
+
+    // The snapshot to compare the file with
+    checkProcFile(3, readInfo(), appId);
 
     EXPECT_CALL(m_driverManager, writeApp(_, false)).WillOnce(Return(true));
 
     logProcSign(1, appPath, appId, /*writable=*/true);
     ASSERT_TRUE(isAppAlerted(appId));
+
+    // The trusted publisher's file is only logged
+    logProcSign(4, "C:\\test\\trusted.exe", trustedAppId, /*writable=*/true);
+    ASSERT_FALSE(isAppAlerted(trustedAppId));
 
     // The Program doesn't check its file
     logProcSign(2, "C:\\test\\nochecks.exe", noChecksAppId, /*writable=*/true);
@@ -1075,6 +1092,9 @@ TEST_F(AppFileManagerTest, alertAfterCheckTimeout)
 // A publisher only by its roots: another root's certificate of its signer isn't its
 TEST_F(AppFileManagerTest, publisherRoots)
 {
+    Publisher windowsPublisher = Publisher::knownPublishers().constFirst();
+    ASSERT_TRUE(m_confPublisherManager.addPublisher(windowsPublisher));
+
     const Publisher publisher = addTestPublisher();
     ASSERT_TRUE(publisher.isValid());
 
@@ -1087,7 +1107,14 @@ TEST_F(AppFileManagerTest, publisherRoots)
         return m_appFileManager.fileAnswer(appInfo.fileSnapshot(), appPath, App()).publisher_id;
     };
 
+    constexpr char root2010[] = "3B1EFD3A66EA28B16697394703A72CA340A05BD5";
+    constexpr char root2001[] = "CDD4EEAE6000AC7F40C3802C171E30148030C072";
     constexpr char root2011[] = "8F43288AD272F3103B6FB1428485EA3014C0BCFE";
+
+    ASSERT_EQ(filePublisherId(windowsPublisher.signer, root2010), windowsPublisher.publisherId);
+    ASSERT_EQ(filePublisherId(windowsPublisher.signer, root2001), windowsPublisher.publisherId);
+    ASSERT_EQ(filePublisherId(windowsPublisher.signer, root2011), 0);
+    ASSERT_EQ(filePublisherId(windowsPublisher.signer, ""), 0);
 
     ASSERT_EQ(filePublisherId(publisher.signer, testRoot), publisher.publisherId);
     ASSERT_EQ(filePublisherId(publisher.signer, root2011), 0);

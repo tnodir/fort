@@ -32,6 +32,14 @@ void PublisherSelector::retranslateUi()
             + "\n\n" + AppInfo::overwrittenFileText());
 }
 
+void PublisherSelector::refreshPublisher()
+{
+    confPublisherManager()->refreshPublisher(m_publisher);
+
+    // Another publisher of the same name changes the text
+    updatePublisherName();
+}
+
 void PublisherSelector::updatePublisherName()
 {
     m_editPublisherName->setStartText(
@@ -59,7 +67,6 @@ void PublisherSelector::setupUi()
 
 void PublisherSelector::setupController()
 {
-    // Another publisher of the same name changes the text
     connect(confPublisherManager(), &ConfPublisherManager::publishersChanged, this,
-            &PublisherSelector::updatePublisherName);
+            &PublisherSelector::refreshPublisher);
 }

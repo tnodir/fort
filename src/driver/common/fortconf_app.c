@@ -233,12 +233,46 @@ static PCFORT_APP_ENTRY fort_conf_app_publisher_find(
     return NULL;
 }
 
+/* The trusted publisher's entry has no Program, unlike a publisher's mask */
+static BOOL fort_conf_app_publisher_trusted_equal(
+        PCFORT_APP_ENTRY app_entry, PCFORT_CONF_APP_PUBLISHER_FIND_OPT opt)
+{
+    UNUSED(opt);
+
+    return app_entry->app_data.app_id == 0;
+}
+
+inline static BOOL fort_conf_app_publisher_trusted(PCFORT_CONF conf, UINT16 publisher_id)
+{
+    if (publisher_id == 0)
+        return FALSE;
+
+    const FORT_CONF_APP_PUBLISHER_FIND_OPT opt = {
+        .file.publisher_id = publisher_id,
+        .app_equal_func = fort_conf_app_publisher_trusted_equal,
+    };
+
+    return fort_conf_app_publisher_find(conf, &opt) != NULL;
+}
+
+/* The trusted publisher's Program isn't asked, before its file's check too: the connection waits
+ * for the check silently */
+inline static void fort_conf_app_trust(PCFORT_CONF conf, PFORT_APP_DATA app_data)
+{
+    if (app_data->flags.trust_publisher
+            && fort_conf_app_publisher_trusted(conf, app_data->publisher_id)) {
+        app_data->flags.ask = FALSE;
+    }
+}
+
 FORT_API FORT_CONF_APP_FIND_RESULT fort_conf_app_find(PCFORT_CONF conf, PCFORT_APP_PATH path,
         fort_conf_app_exe_find_func *exe_find_func, PVOID exe_context)
 {
-    const FORT_CONF_APP_FIND_RESULT app = exe_find_func(conf, exe_context, path);
-    if (app.data.flags.found != 0)
+    FORT_CONF_APP_FIND_RESULT app = exe_find_func(conf, exe_context, path);
+    if (app.data.flags.found != 0) {
+        fort_conf_app_trust(conf, &app.data);
         return app;
+    }
 
     PCFORT_APP_ENTRY app_entry = fort_conf_app_wild_find(conf, path);
     if (app_entry == NULL) {
@@ -357,7 +391,11 @@ inline static FORT_CONF_APP_FIND_RESULT fort_conf_app_publisher_file_find(
         return fort_conf_app_publisher_mask_check(conf, path, file);
     }
 
-    return fort_conf_app_entry_find_result(app_entry);
+    FORT_CONF_APP_FIND_RESULT app = fort_conf_app_entry_find_result(app_entry);
+
+    fort_conf_app_trust(conf, &app.data);
+
+    return app;
 }
 
 FORT_API FORT_CONF_APP_FIND_RESULT fort_conf_app_file_find(PCFORT_CONF conf, PCFORT_APP_PATH path,

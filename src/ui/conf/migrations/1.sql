@@ -124,6 +124,11 @@ CREATE TABLE publisher(
 
 CREATE UNIQUE INDEX publisher_signer_uk ON publisher(signer);
 
+CREATE TABLE trusted_publisher(
+  publisher_id INTEGER PRIMARY KEY, -- all the publisher's files are allowed
+  enabled BOOLEAN NOT NULL DEFAULT 1
+);
+
 CREATE TABLE app(
   app_id INTEGER PRIMARY KEY AUTOINCREMENT, -- not reused: the driver's log refers to the ids
   origin_path TEXT,
@@ -158,6 +163,7 @@ CREATE TABLE app(
   reject_zones INTEGER NOT NULL DEFAULT 0, -- zone ids bit mask
   filters_text TEXT,
   publisher_id INTEGER, -- the file must be signed by the publisher
+  trust_publisher BOOLEAN NOT NULL DEFAULT 0, -- asked, unless its publisher is trusted
   check_file_changes BOOLEAN NOT NULL DEFAULT 1, -- compare the files with their snapshots
   creat_time INTEGER NOT NULL,
   end_action INTEGER NOT NULL DEFAULT 0,

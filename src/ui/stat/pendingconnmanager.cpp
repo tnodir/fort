@@ -46,7 +46,7 @@ bool updateDriver(QByteArray &buf, quint32 code)
 /* By its action or as the alerted one by the "Ask to Connect" Filter Mode, as the driver asks it */
 bool isAppAsked(const App &app)
 {
-    return app.ask || (app.alerted && Fort::conf().askToConnect());
+    return app.ask || (app.isAlertAsked() && Fort::conf().askToConnect());
 }
 
 quint32 decisionIoctl(PendingConnManager::ConnDecision decision)

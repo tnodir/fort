@@ -472,6 +472,25 @@ void AppFileManager::takeFirstSnapshot(App &app, const QString &path, const AppF
     saveSnapshot(app, path, file);
 }
 
+// The unknown program allowed by its file's trusted publisher is added to the Programs: the driver
+// is answered for the added one
+void AppFileManager::addPublisherApp(App &app, AppFileProc &proc)
+{
+    if (proc.appId != 0 || proc.inherited)
+        return;
+
+    const quint16 publisherId = filePublisherId(proc.file);
+    if (publisherId == 0)
+        return;
+
+    const App publisherApp = confPublisherManager()->addPublisherApp(proc.path, publisherId);
+    if (!publisherApp.isValid())
+        return;
+
+    app = publisherApp;
+    proc.appId = quint32(app.appId);
+}
+
 // The process's checked file as its Program's snapshot: a mask's new file, the same publisher's
 // update or the signer of the same file found later; not on a recheck: a running process may be of
 // the former file
@@ -587,6 +606,8 @@ void AppFileManager::takeProcFile(quint32 pid, AppFileProc &proc, const AppInfo 
 
     App app = procApp(proc);
 
+    addPublisherApp(app, proc);
+
     takeProcSnapshot(app, proc);
 
     checkProc(pid, proc, app);
@@ -679,11 +700,14 @@ void AppFileManager::alertProcApp(AppFileProc &proc, const App &app, FORT_APP_FI
 {
     const bool mismatched = isAppMismatched(app, answer);
 
-    if (mismatched && !proc.alerted) {
-        confAppManager()->addAlertedApp(app.appId);
+    // The trusted publisher's file not verified isn't another publisher's one: it's only logged
+    const bool isAlerted = mismatched && !(app.trustPublisher && answer.unverified);
+
+    if (isAlerted && !proc.alerted) {
+        confAppManager()->addAlertedApp(app.appId, /*resetTrustPublisher=*/true);
     }
 
-    proc.alerted = mismatched;
+    proc.alerted = isAlerted;
 }
 
 void AppFileManager::setProcUnverified(quint32 pid, AppFileProc &proc)

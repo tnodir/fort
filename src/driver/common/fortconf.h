@@ -477,8 +477,9 @@ typedef struct fort_app_flags
     UINT32 prefix : 1; /* is the publisher app's path a prefix, not a wildcard? */
 
     UINT32 check_file : 1; /* is the file compared with its snapshot (a mask's first one taken)? */
+    UINT32 trust_publisher : 1; /* is the asked app allowed, while its publisher is trusted? */
 
-    UINT32 reserved : 8; /* not used */
+    UINT32 reserved : 7; /* not used */
 } FORT_APP_FLAGS, *PFORT_APP_FLAGS;
 
 typedef struct fort_app_data

@@ -172,7 +172,8 @@ bool ConfBuffer::writeConf(const FirewallConf &conf, const ConfAppsWalker *confA
     parseUnknownAppsProxy(opt);
 
     const bool ok = parseAddressGroups(conf.addressGroups(), wca.ad, addressGroupsSize)
-            && parseExeApps(*envManager, confAppsWalker, opt);
+            && parseExeApps(*envManager, confAppsWalker, opt)
+            && parseTrustedPublishers(confAppsWalker, opt);
 
     m_hostRefs->endSource(ok);
 
@@ -451,6 +452,23 @@ bool ConfBuffer::parseExeApps(
     });
 }
 
+// All the trusted publisher's files are allowed: a Program's path or the publisher's mask wins
+bool ConfBuffer::parseTrustedPublishers(const ConfAppsWalker *confAppsWalker, AppParseOptions &opt)
+{
+    if (Q_UNLIKELY(!confAppsWalker))
+        return true;
+
+    return confAppsWalker->walkTrustedPublishers([&](quint16 publisherId) -> bool {
+        opt.fileChecks = true;
+
+        App app;
+        app.isWildcard = true;
+        app.publisherId = publisherId;
+
+        return parseAppLine(app, u"**", opt);
+    });
+}
+
 bool ConfBuffer::parseAppsText(EnvManager &envManager, App &app, AppParseOptions &opt)
 {
     const auto text = envManager.expandString(app.appOriginPath);
@@ -513,6 +531,7 @@ bool ConfBuffer::addApp(const App &app, bool isNew, appdata_map_t &appsMap, quin
 bool ConfBuffer::addPublisherApp(const App &app, bool isPrefix, AppParseOptions &opt)
 {
     const PublisherAppKey key = {
+        .isTrusted = !app.isValid(),
         .publisherId = app.publisherId,
         .path = FileUtil::normalizePath(app.appPath),
     };
@@ -566,9 +585,10 @@ bool ConfBuffer::makeAppEntry(
                 .proxy_unset = (app.proxyId == App::ProxyIdUnset),
                 .is_new = isNew,
                 .found = true,
-                .alerted = app.alerted,
+                .alerted = app.isAlertAsked(),
                 .has_wildcard_app = app.isWildcard,
                 .check_file = app.hasSnapshotCheck(m_fileChangeAskMode),
+                .trust_publisher = app.trustPublisher,
         },
         .zones = app.zones,
         .speed_limits = app.activeSpeedLimits(),
