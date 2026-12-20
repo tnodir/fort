@@ -38,6 +38,10 @@ public:
     // The values need their own lines: several lines or a comment, which ends by its line
     static bool isValuesLines(QStringView values);
 
+    // The value as written in the text: quoted, if it has spaces or the rule text's symbols,
+    // e.g. "C:\Program Files\*"
+    static QString valueText(QStringView value);
+
 private:
     void addNamedFilter(const char *name, const QString &values, bool isNot, bool isEqual);
     void addPort(qint8 type, quint16 port);

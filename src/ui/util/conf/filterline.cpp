@@ -7,6 +7,19 @@ namespace {
 // The types of the named filters, by FORT_RULE_FILTER_TYPE_*
 inline constexpr int filterTypesCount = FORT_RULE_FILTER_TYPE_PORT_TCP;
 
+QStringList valuesList(const RuleFilter *filter, QString (*valueText)(QStringView))
+{
+    if (!filter)
+        return {};
+
+    QStringList list;
+    for (const QStringView value : filter->values) {
+        list << valueText(value);
+    }
+
+    return list;
+}
+
 }
 
 FilterLine::FilterLine(const QString &text) : FilterLine(FilterLineText(text)) { }
@@ -60,15 +73,12 @@ const RuleFilter *FilterLine::filter(qint8 type) const
 
 QStringList FilterLine::values(const RuleFilter *filter)
 {
-    if (!filter)
-        return {};
+    return valuesList(filter, [](QStringView value) { return value.toString(); });
+}
 
-    QStringList list;
-    for (const QStringView value : filter->values) {
-        list << value.toString();
-    }
-
-    return list;
+QString FilterLine::joinValues(const RuleFilter *filter, QStringView separator)
+{
+    return valuesList(filter, &FilterLineText::valueText).join(separator);
 }
 
 QString FilterLine::valuesLines(const RuleFilter *filter)
@@ -81,5 +91,5 @@ QString FilterLine::valuesLines(const RuleFilter *filter)
         return text.toString();
     }
 
-    return values(filter).join('\n');
+    return joinValues(filter, u"\n");
 }

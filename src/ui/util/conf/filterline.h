@@ -23,6 +23,9 @@ public:
 
     static QStringList values(const RuleFilter *filter);
 
+    // The values as written in the text, quoted if needed, e.g. "80, 443"
+    static QString joinValues(const RuleFilter *filter, QStringView separator);
+
     // The values' lines as written, with their comments; one line's values are a value per line
     static QString valuesLines(const RuleFilter *filter);
 

@@ -135,6 +135,27 @@ bool RuleTextParser::parse()
     return parseLines();
 }
 
+bool RuleTextParser::isPlainValue(QStringView value)
+{
+    bool expectValueEnd = false;
+
+    for (const QChar c : value) {
+        const char *extraChars = expectValueEnd ? extraValueEndChars : extraValueChars;
+        const RuleCharType charType = processChar(c, extraChars);
+
+        if ((charType & (CharLetter | CharValue)) != 0)
+            continue;
+
+        // e.g. "[::1]"
+        if (charType != (expectValueEnd ? CharValueEnd : CharValueBegin))
+            return false;
+
+        expectValueEnd = !expectValueEnd;
+    }
+
+    return !(value.isEmpty() || expectValueEnd);
+}
+
 void RuleTextParser::setError(ErrorCode errorCode, const QString &errorMessage)
 {
     setErrorCode(errorCode);

@@ -8,6 +8,7 @@
 #include <util/net/netutil.h>
 
 #include "conn.h"
+#include "ruletextparser.h"
 
 namespace {
 
@@ -81,7 +82,27 @@ QString FilterLineText::connsAddressesText(int count, const std::function<Conn(i
 
 bool FilterLineText::isValuesLines(QStringView values)
 {
-    return values.contains('\n') || values.contains('#');
+    bool isQuoted = false;
+
+    for (const QChar c : values) {
+        if (c == '\n')
+            return true;
+
+        if (c == '"') {
+            isQuoted = !isQuoted;
+        } else if (c == '#' && !isQuoted) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+QString FilterLineText::valueText(QStringView value)
+{
+    const QString text = value.toString();
+
+    return RuleTextParser::isPlainValue(value) ? text : ('"' + text + '"');
 }
 
 void FilterLineText::addNamedFilter(

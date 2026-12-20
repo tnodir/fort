@@ -98,6 +98,9 @@ public:
 
     bool parse();
 
+    // The value is written without quotes: of the values' symbols, e.g. "**\ssh.exe", "[::1]"
+    static bool isPlainValue(QStringView value);
+
 private:
     void setErrorCode(ErrorCode v) { m_errorCode = v; }
     void setErrorMessage(const QString &v) { m_errorMessage = v; }

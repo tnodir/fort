@@ -111,7 +111,7 @@ void addIcmpEditFilter(FilterLineText &line, bool isCode, QToolButton *btNot, Li
 void setEditFilter(QToolButton *btNot, LineEdit *edit, const RuleFilter *filter)
 {
     btNot->setChecked(filterIsNot(filter));
-    edit->setStartText(FilterLine::values(filter).join(", "));
+    edit->setStartText(FilterLine::joinValues(filter, u", "));
 }
 
 // "=Local_IP": the local value equals the remote one, instead of the edit's values
