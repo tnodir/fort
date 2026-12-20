@@ -230,6 +230,10 @@ void FilterEditDialog::retranslateUi()
             anyText + ":\n1.1.1.1\n10.0.0.0/8\n1.1.1.1-8.8.8.8\n[::1]\n[fe80::]/10");
     m_labelRemotePorts->setText(tr("Remote Port:"));
     m_editRemotePorts->setPlaceholderText(anyText + ": 53, 80-8080");
+    m_labelPaths->setText(tr("Process Path:"));
+    m_editPaths->setPlaceholderText(anyText + ": **\\ssh.exe, **\\tools\\**");
+    m_editPaths->setToolTip(tr("The connection's process's own path, also of a Program's child"
+                               " process;\n* within a folder, ** across folders"));
     m_labelLocalIps->setText(tr("Local IP:"));
     m_editLocalIps->setPlaceholderText(anyText);
     m_btLocalIpsEqual->setToolTip(tr("Equal to the Remote IP"));
@@ -266,7 +270,7 @@ void FilterEditDialog::retranslateNotButtons()
     const QString toolTip = tr("All, except these");
 
     for (QToolButton *bt : { m_btDirectionNot, m_btProtocolsNot, m_btAreasNot, m_btCountriesNot,
-                 m_btHostsNot, m_btRemoteIpsNot, m_btRemotePortsNot, m_btLocalIpsNot,
+                 m_btHostsNot, m_btRemoteIpsNot, m_btRemotePortsNot, m_btPathsNot, m_btLocalIpsNot,
                  m_btLocalPortsNot, m_btIcmpTypesNot, m_btIcmpCodesNot }) {
         bt->setToolTip(toolTip);
     }
@@ -465,6 +469,14 @@ void FilterEditDialog::setupRemoteRows(QFormLayout *layout)
 
 void FilterEditDialog::setupLocalRows(QFormLayout *layout)
 {
+    // Process Path
+    m_btPathsNot = createNotButton();
+    m_btPathsNot->setObjectName("btPathsNot");
+    m_editPaths = createValuesEdit();
+    m_editPaths->setObjectName("editPaths");
+
+    m_labelPaths = addWidgetsRow(layout, "Process Path:", { m_btPathsNot, m_editPaths });
+
     // Local IP
     m_btLocalIpsNot = createNotButton();
     m_btLocalIpsNot->setObjectName("btLocalIpsNot");
@@ -770,6 +782,8 @@ QString FilterEditDialog::filterText() const
         addEditFilter(line, FORT_RULE_FILTER_TYPE_PORT, m_btRemotePortsNot, m_editRemotePorts);
     }
 
+    addEditFilter(line, FORT_RULE_FILTER_TYPE_PATH, m_btPathsNot, m_editPaths);
+
     if (m_btLocalIpsEqual->isChecked()) {
         addEqualFilter(line, FORT_RULE_FILTER_TYPE_LOCAL_ADDRESS, m_btLocalIpsNot);
     } else {
@@ -843,6 +857,7 @@ void FilterEditDialog::setFilterLine(const FilterLineText &lineText)
     const RuleFilter *localPortFilter = line.filter(FORT_RULE_FILTER_TYPE_LOCAL_PORT);
 
     setEditFilter(m_btRemotePortsNot, m_editRemotePorts, isIcmp ? nullptr : portFilter);
+    setEditFilter(m_btPathsNot, m_editPaths, line.filter(FORT_RULE_FILTER_TYPE_PATH));
     setEqualEditFilter(m_btLocalIpsNot, m_btLocalIpsEqual, m_editLocalIps,
             line.filter(FORT_RULE_FILTER_TYPE_LOCAL_ADDRESS));
     setEqualEditFilter(m_btLocalPortsNot, m_btLocalPortsEqual, m_editLocalPorts,

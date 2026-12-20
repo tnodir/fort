@@ -136,6 +136,9 @@ private:
     QLabel *m_labelRemotePorts = nullptr;
     QToolButton *m_btRemotePortsNot = nullptr;
     LineEdit *m_editRemotePorts = nullptr;
+    QLabel *m_labelPaths = nullptr;
+    QToolButton *m_btPathsNot = nullptr;
+    LineEdit *m_editPaths = nullptr;
     QLabel *m_labelLocalIps = nullptr;
     QToolButton *m_btLocalIpsNot = nullptr;
     LineEdit *m_editLocalIps = nullptr;
