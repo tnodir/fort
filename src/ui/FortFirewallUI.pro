@@ -411,6 +411,7 @@ SOURCES += \
     util/net/netformatutil.cpp \
     util/net/netutil.cpp \
     util/net/optionrange.cpp \
+    util/net/pathrange.cpp \
     util/net/portrange.cpp \
     util/net/profilerange.cpp \
     util/net/protorange.cpp \
@@ -880,6 +881,7 @@ HEADERS += \
     util/net/netformatutil.h \
     util/net/netutil.h \
     util/net/optionrange.h \
+    util/net/pathrange.h \
     util/net/portrange.h \
     util/net/processipkey.h \
     util/net/profilerange.h \

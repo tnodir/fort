@@ -10,6 +10,7 @@
 #include "iprange.h"
 #include "ipverrange.h"
 #include "optionrange.h"
+#include "pathrange.h"
 #include "portrange.h"
 #include "profilerange.h"
 #include "protorange.h"
@@ -30,6 +31,7 @@ enum RangeType : qint8 {
     RangeTypeOption,
     RangeTypeHost,
     RangeTypeCountry,
+    RangeTypePath,
 };
 
 // Sync with FORT_RULE_FILTER_TYPE enum
@@ -48,6 +50,7 @@ RangeType g_filterRangeTypes[] = {
     RangeTypeAction, // FORT_RULE_FILTER_TYPE_ACTION,
     RangeTypeOption, // FORT_RULE_FILTER_TYPE_OPTION,
     RangeTypeCountry, // FORT_RULE_FILTER_TYPE_COUNTRY,
+    RangeTypePath, // FORT_RULE_FILTER_TYPE_PATH,
     // Complex types
     RangeTypePort, // FORT_RULE_FILTER_TYPE_PORT_TCP,
     RangeTypePort, // FORT_RULE_FILTER_TYPE_PORT_UDP,
@@ -74,6 +77,7 @@ static const createRange_func createRange_funcList[] = {
     &createRange<OptionRange>, // RangeTypeOption
     &createRange<HostRange>, // RangeTypeHost
     &createRange<CountryRange>, // RangeTypeCountry
+    &createRange<PathRange>, // RangeTypePath
 };
 
 }

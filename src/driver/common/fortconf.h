@@ -178,6 +178,7 @@ enum FORT_RULE_FILTER_TYPE {
     FORT_RULE_FILTER_TYPE_ACTION,
     FORT_RULE_FILTER_TYPE_OPTION,
     FORT_RULE_FILTER_TYPE_COUNTRY,
+    FORT_RULE_FILTER_TYPE_PATH,
     // Complex types
     FORT_RULE_FILTER_TYPE_PORT_TCP,
     FORT_RULE_FILTER_TYPE_PORT_UDP,
@@ -233,6 +234,9 @@ typedef const FORT_CONF_RULE_FILTER *PCFORT_CONF_RULE_FILTER;
 
 #define FORT_CONF_RULE_FILTER_SIZE_MAX ((1u << 24) - 1)
 
+/* The filters' data of UINT16s and WCHARs */
+#define FORT_CONF_RULE_FILTER_ALIGN sizeof(UINT16)
+
 typedef struct fort_conf_rule_filter_host
 {
     UINT32 name_n;
@@ -250,6 +254,34 @@ typedef struct fort_conf_rule_filter_country
 } FORT_CONF_RULE_FILTER_COUNTRY, *PFORT_CONF_RULE_FILTER_COUNTRY;
 
 typedef const FORT_CONF_RULE_FILTER_COUNTRY *PCFORT_CONF_RULE_FILTER_COUNTRY;
+
+enum FORT_RULE_FILTER_PATH_TYPE {
+    FORT_RULE_FILTER_PATH_TYPE_EXACT = 0,
+    FORT_RULE_FILTER_PATH_TYPE_PREFIX,
+    FORT_RULE_FILTER_PATH_TYPE_WILD,
+    FORT_RULE_FILTER_PATH_TYPE_COUNT,
+};
+
+#define FORT_RULE_FILTER_PATH_LEN_MAX ((1u << 14) - 1)
+
+typedef struct fort_conf_rule_filter_path_entry
+{
+    UINT16 len : 14; /* chars without the terminating zero */
+    UINT16 type : 2; /* FORT_RULE_FILTER_PATH_TYPE */
+
+    WCHAR path[1]; /* with its terminating zero */
+} FORT_CONF_RULE_FILTER_PATH_ENTRY, *PFORT_CONF_RULE_FILTER_PATH_ENTRY;
+
+typedef const FORT_CONF_RULE_FILTER_PATH_ENTRY *PCFORT_CONF_RULE_FILTER_PATH_ENTRY;
+
+typedef struct fort_conf_rule_filter_path
+{
+    UINT16 path_n;
+
+    char entries[2]; /* FORT_CONF_RULE_FILTER_PATH_ENTRYs of the process's path */
+} FORT_CONF_RULE_FILTER_PATH, *PFORT_CONF_RULE_FILTER_PATH;
+
+typedef const FORT_CONF_RULE_FILTER_PATH *PCFORT_CONF_RULE_FILTER_PATH;
 
 typedef struct fort_conf_rule
 {
@@ -830,6 +862,16 @@ typedef struct fort_conf_zones_conn_filtered_opt
 
 #define FORT_CONF_RULE_FILTER_COUNTRY_SIZE(country_n)                                              \
     (FORT_CONF_RULE_FILTER_COUNTRY_OFF + (country_n) * sizeof(UINT16))
+
+#define FORT_CONF_RULE_FILTER_PATH_OFF offsetof(FORT_CONF_RULE_FILTER_PATH, entries)
+
+#define FORT_CONF_RULE_FILTER_PATH_SIZE(entries_size)                                              \
+    (FORT_CONF_RULE_FILTER_PATH_OFF + (entries_size))
+
+#define FORT_CONF_RULE_FILTER_PATH_ENTRY_OFF offsetof(FORT_CONF_RULE_FILTER_PATH_ENTRY, path)
+
+#define FORT_CONF_RULE_FILTER_PATH_ENTRY_SIZE(len)                                                 \
+    (FORT_CONF_RULE_FILTER_PATH_ENTRY_OFF + ((len) + 1) * sizeof(WCHAR)) /* with the zero */
 
 #define FORT_CONF_HOST_IPS_SIZE(name_n, ip4_n, ip6_n)                                              \
     (FORT_CONF_HOST_IPS_DATA_OFF + FORT_CONF_HOST_NAME_IDS_SIZE(name_n)                            \

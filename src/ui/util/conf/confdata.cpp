@@ -11,6 +11,7 @@
 #include <util/net/iprange.h>
 #include <util/net/ipverrange.h>
 #include <util/net/optionrange.h>
+#include <util/net/pathrange.h>
 #include <util/net/portrange.h>
 #include <util/net/profilerange.h>
 #include <util/net/protorange.h>
@@ -279,6 +280,28 @@ void ConfData::writeCountryRange(const CountryRange &countryRange)
     m_data += FORT_CONF_RULE_FILTER_COUNTRY_OFF;
 
     writeShorts(codes);
+}
+
+void ConfData::writePathRange(const PathRange &pathRange)
+{
+    const auto &entries = pathRange.entries();
+
+    PFORT_CONF_RULE_FILTER_PATH filter = PFORT_CONF_RULE_FILTER_PATH(m_data);
+
+    filter->path_n = quint16(entries.size());
+
+    m_data += FORT_CONF_RULE_FILTER_PATH_OFF;
+
+    for (const auto &entry : entries) {
+        PFORT_CONF_RULE_FILTER_PATH_ENTRY confEntry = PFORT_CONF_RULE_FILTER_PATH_ENTRY(m_data);
+
+        confEntry->len = quint16(entry.path.size());
+        confEntry->type = entry.type;
+
+        m_data += FORT_CONF_RULE_FILTER_PATH_ENTRY_OFF;
+
+        writeString(entry.path);
+    }
 }
 
 void ConfData::writeApps(const appdata_map_t &appsMap, bool useHeader)

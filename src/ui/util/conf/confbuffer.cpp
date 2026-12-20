@@ -3,6 +3,7 @@
 #include <QHash>
 #include <QMap>
 
+#include <algorithm>
 #include <climits>
 
 #include <fort_version.h>
@@ -785,9 +786,12 @@ bool ConfBuffer::writeRuleFilterValues(const RuleFilter &ruleFilter)
 
     // Resize the buffer
     const int oldSize = buffer().size();
-    const int newSize = oldSize + range->sizeToWrite();
+    const int rangeSize = range->sizeToWrite();
+    const int newSize = oldSize + FORT_ALIGN_SIZE(rangeSize, int(FORT_CONF_RULE_FILTER_ALIGN));
 
     buffer().resize(newSize);
+
+    std::fill(data() + oldSize + rangeSize, data() + newSize, '\0'); // the padding
 
     // Fill the buffer
     ConfData confData(data() + oldSize);

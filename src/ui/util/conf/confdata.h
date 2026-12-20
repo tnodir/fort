@@ -18,6 +18,7 @@ class FirewallConf;
 class HostRange;
 class IpVerRange;
 class OptionRange;
+class PathRange;
 class PortRange;
 class ProfileRange;
 class ProtoRange;
@@ -82,6 +83,7 @@ public:
     void writeOptionRange(const OptionRange &optionRange);
     void writeHostRange(const HostRange &hostRange);
     void writeCountryRange(const CountryRange &countryRange);
+    void writePathRange(const PathRange &pathRange);
 
     void writeApps(const appdata_map_t &appsMap, bool useHeader = false);
 

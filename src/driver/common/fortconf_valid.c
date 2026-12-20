@@ -261,6 +261,46 @@ static BOOL fort_conf_rule_filter_country_valid(const char *data, UINT32 len)
             && FORT_CONF_RULE_FILTER_COUNTRY_SIZE(country->country_n) <= len;
 }
 
+/* The entry's size, 0 if invalid: its path ends by its terminating zero inside the data */
+static UINT32 fort_conf_rule_filter_path_entry_size(const char *data, UINT32 len)
+{
+    if (len < FORT_CONF_RULE_FILTER_PATH_ENTRY_OFF)
+        return 0;
+
+    PCFORT_CONF_RULE_FILTER_PATH_ENTRY entry = (PCFORT_CONF_RULE_FILTER_PATH_ENTRY) data;
+
+    const UINT32 size = FORT_CONF_RULE_FILTER_PATH_ENTRY_SIZE(entry->len);
+    if (size > len)
+        return 0;
+
+    if (entry->type >= FORT_RULE_FILTER_PATH_TYPE_COUNT)
+        return 0;
+
+    return entry->path[entry->len] == L'\0' ? size : 0;
+}
+
+static BOOL fort_conf_rule_filter_path_valid(const char *data, UINT32 len)
+{
+    if (len < FORT_CONF_RULE_FILTER_PATH_OFF)
+        return FALSE;
+
+    PCFORT_CONF_RULE_FILTER_PATH path_filter = (PCFORT_CONF_RULE_FILTER_PATH) data;
+
+    const char *entry_data = path_filter->entries;
+    UINT32 entries_len = len - FORT_CONF_RULE_FILTER_PATH_OFF;
+
+    for (UINT16 path_n = path_filter->path_n; path_n != 0; --path_n) {
+        const UINT32 entry_size = fort_conf_rule_filter_path_entry_size(entry_data, entries_len);
+        if (entry_size == 0)
+            return FALSE;
+
+        entry_data += entry_size;
+        entries_len -= entry_size;
+    }
+
+    return TRUE;
+}
+
 typedef BOOL (*FORT_CONF_RULE_FILTER_VALID_FUNC)(const char *data, UINT32 len);
 
 static const FORT_CONF_RULE_FILTER_VALID_FUNC fort_conf_rule_filter_valid_funcList[] = {
@@ -278,6 +318,7 @@ static const FORT_CONF_RULE_FILTER_VALID_FUNC fort_conf_rule_filter_valid_funcLi
     &fort_conf_rule_filter_flags_valid, // FORT_RULE_FILTER_TYPE_ACTION,
     &fort_conf_rule_filter_flags_valid, // FORT_RULE_FILTER_TYPE_OPTION,
     &fort_conf_rule_filter_country_valid, // FORT_RULE_FILTER_TYPE_COUNTRY,
+    &fort_conf_rule_filter_path_valid, // FORT_RULE_FILTER_TYPE_PATH,
     // Complex types
     &fort_conf_rule_filter_port_valid, // FORT_RULE_FILTER_TYPE_PORT_TCP,
     &fort_conf_rule_filter_port_valid, // FORT_RULE_FILTER_TYPE_PORT_UDP,

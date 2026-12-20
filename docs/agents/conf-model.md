@@ -30,6 +30,14 @@ The driver:
 - checks the rule without the conf's lock (`conn->app.rule`), so an exe entry with a rule is never changed in place nor freed before the conf (`fort_conf_ref_exe_free_entry()`); its set under the Rules' lock (`fort_devconf_app_rule_conn_filtered()`: a rule without a set doesn't lock);
 - skips the filters and Rules of a Program with the Block or Kill Process action (its Network Filters and Rules tabs are disabled). A filter saved for it from "Add Filter" (`ProgMainPage::onFilterSaved()`) switches the form to Allow with the blocking Terminating Rule;
 - checks the Program's other settings first (`fort_conf_conn_app_filtered()`): its Groups' Rules and Zones may allow more than the filters; they, Block In/Out, LAN Only and a disabled Group may block a filter's address.
+- gets the filters' data aligned by 2 bytes for their UINT16s and WCHARs (`FORT_CONF_RULE_FILTER_ALIGN`: `ConfBuffer::writeRuleFilterValues()` pads an odd protocol list).
+
+## The path() filter
+
+`path(**\ssh.exe, **\tools\**)` (`FORT_RULE_FILTER_TYPE_PATH`; in the Program's, a Group's or a Global Rule) matches the path of the connection's process itself (`conn->real_path`), not of the Program found by it: a process of an inherited Program ("Rules inheritance") has its own image's path, a svchost service's process its service's name (`\svchost\<name>`), as the CONN logs them.
+
+- The paths are parsed and normalized as the Programs' ones (`PathRange` by `ConfUtil::parseAppPath()` and `FileUtil::normalizePath()`: lower case, the drive's letter upper, `/` as `\`), without environment variables. Each `FORT_CONF_RULE_FILTER_PATH_ENTRY` has its length and type in a 2-byte header: an exact path and a prefix (`C:\tools\**` without its `**`) are compared by `fort_mem_eql()`, a wildcard pattern (with `*`/`?`, a leading `[`, or forced by `^`) by the driver's `wildmatch()`, as the wildcard Programs: `*` within a folder, `**` across folders.
+- The rule text parser takes no `:`, spaces nor brackets in a value yet, so a drive's path is written by `**`.
 
 ## Time Periods
 
