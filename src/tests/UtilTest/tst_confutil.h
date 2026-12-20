@@ -2020,6 +2020,62 @@ TEST_F(ConfUtilTest, rulesCountryFilter)
     }
 }
 
+TEST_F(ConfUtilTest, rulesPathFilter)
+{
+    ConfBuffer confBuf;
+
+    // The odd sized protocol list is padded before the path filter
+    ASSERT_TRUE(confBuf.writeRules(TestRulesWalker(
+            { { .ruleId = 1,
+                    .ruleText = "1.1.1.1:{ tcp(22)\nproto(6)\npath(**\\ssh.exe, /Tools/**, "
+                                "/App/Exact.exe, /App/*.exe) }" } },
+            1)));
+
+    const QByteArray &buf = confBuf.buffer();
+    ASSERT_TRUE(DriverCommon::confRulesValid(buf.data(), buf.size()));
+
+    // The paths normalized as the Programs' ones, with their headers and terminating zeros
+    const auto entryData = [](const QString &path, quint16 type) {
+        const quint16 header = quint16(path.size() | (type << 14));
+
+        return QByteArray((const char *) &header, sizeof(header))
+                + QByteArray((const char *) path.utf16(), (path.size() + 1) * sizeof(wchar_t));
+    };
+
+    const QByteArray prefixData = entryData("\\tools\\", FORT_RULE_FILTER_PATH_TYPE_PREFIX);
+
+    const QByteArray entries[] = {
+        entryData("**\\ssh.exe", FORT_RULE_FILTER_PATH_TYPE_WILD),
+        prefixData,
+        entryData("\\app\\exact.exe", FORT_RULE_FILTER_PATH_TYPE_EXACT),
+        entryData("\\app\\*.exe", FORT_RULE_FILTER_PATH_TYPE_WILD),
+    };
+
+    for (const QByteArray &data : entries) {
+        const int pos = buf.indexOf(data);
+        ASSERT_GT(pos, 0) << data.toHex().constData();
+        ASSERT_EQ(pos % FORT_CONF_RULE_FILTER_ALIGN, 0) << data.toHex().constData();
+    }
+
+    const int prefixPos = buf.indexOf(prefixData);
+
+    // Without the terminating zero
+    {
+        QByteArray badBuf = buf;
+        badBuf[prefixPos + prefixData.size() - 2] = 'x';
+
+        ASSERT_FALSE(DriverCommon::confRulesValid(badBuf.data(), badBuf.size()));
+    }
+
+    // An unknown type
+    {
+        QByteArray badBuf = buf;
+        badBuf[prefixPos + 1] = char(badBuf[prefixPos + 1] | 0xC0);
+
+        ASSERT_FALSE(DriverCommon::confRulesValid(badBuf.data(), badBuf.size()));
+    }
+}
+
 TEST_F(ConfUtilTest, ruleSetsLoop)
 {
     const QList<Rule> rules = {

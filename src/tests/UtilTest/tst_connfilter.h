@@ -76,6 +76,9 @@ protected:
     FORT_CONF_APP_FIND_RESULT confAppFind(const QString &appPath) const;
     DriverCommon::ConnFilterResult connFilter(const QString &appPath, FORT_CONF_META_CONN &conn,
             const QVector<quint64> *hostNameIds = nullptr);
+    // The connection of the process of the path, of the Program's App
+    DriverCommon::ConnFilterResult connFilterProc(const QString &appPath, const QString &procPath,
+            FORT_CONF_META_CONN &conn, const QVector<quint64> *hostNameIds = nullptr);
     bool connAllowed(const QString &appPath, FORT_CONF_META_CONN &conn,
             const QVector<quint64> *hostNameIds = nullptr);
     bool connHostDependent(const QString &appPath, const HostMatch &allHostMatch);
@@ -204,6 +207,14 @@ FORT_CONF_APP_FIND_RESULT ConnFilterTest::confAppFind(const QString &appPath) co
 DriverCommon::ConnFilterResult ConnFilterTest::connFilter(
         const QString &appPath, FORT_CONF_META_CONN &conn, const QVector<quint64> *hostNameIds)
 {
+    return connFilterProc(appPath, appPath, conn, hostNameIds);
+}
+
+DriverCommon::ConnFilterResult ConnFilterTest::connFilterProc(const QString &appPath,
+        const QString &procPath, FORT_CONF_META_CONN &conn, const QVector<quint64> *hostNameIds)
+{
+    const DriverCommon::ConnRealPath realPath(conn, procPath);
+
     return DriverCommon::confConnFilter(connFilterConf(hostNameIds), &conn, confAppFind(appPath));
 }
 

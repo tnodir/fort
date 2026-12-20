@@ -126,6 +126,94 @@ static void test_conf_loopback_app_decided(void)
     assert(!conn.loopback_app_decided);
 }
 
+#define TEST_PATH_WILD   L"**\\ssh.exe"
+#define TEST_PATH_PREFIX L"C:\\tools\\"
+#define TEST_PATH_EXACT  L"C:\\app\\exact.exe"
+
+#define TEST_PATH_LEN(s) (sizeof(s) / sizeof(WCHAR) - 1)
+
+#define TEST_PATH_ENTRY(name, s)                                                                   \
+    struct                                                                                         \
+    {                                                                                              \
+        UINT16 len : 14;                                                                           \
+        UINT16 type : 2;                                                                           \
+        WCHAR path[TEST_PATH_LEN(s) + 1];                                                          \
+    } name
+
+#define TEST_PATH_ENTRY_INIT(path_type, s)                                                         \
+    { .len = TEST_PATH_LEN(s), .type = (path_type), .path = s }
+
+typedef struct test_path_rule
+{
+    FORT_CONF_RULE rule;
+    FORT_CONF_RULE_FILTER filter;
+    UINT16 path_n;
+    TEST_PATH_ENTRY(wild, TEST_PATH_WILD);
+    TEST_PATH_ENTRY(prefix, TEST_PATH_PREFIX);
+    TEST_PATH_ENTRY(exact, TEST_PATH_EXACT);
+} TEST_PATH_RULE;
+
+static_assert(offsetof(TEST_PATH_RULE, wild) - offsetof(TEST_PATH_RULE, path_n)
+                == FORT_CONF_RULE_FILTER_PATH_OFF,
+        "TEST_PATH_RULE entries offset mismatch");
+static_assert(offsetof(TEST_PATH_RULE, prefix) - offsetof(TEST_PATH_RULE, wild)
+                == FORT_CONF_RULE_FILTER_PATH_ENTRY_SIZE(TEST_PATH_LEN(TEST_PATH_WILD)),
+        "TEST_PATH_RULE entry size mismatch");
+
+static BOOL test_conf_path_filtered(
+        PCFORT_CONF_RULE rule, const WCHAR *path, const WCHAR *real_path)
+{
+    const FORT_CONF_RULES_RT rules_rt = { 0 };
+
+    FORT_CONF_META_CONN conn = {
+        .path = { .len = (UINT16) (wcslen(path) * sizeof(WCHAR)), .buffer = path },
+        .real_path = { .len = (UINT16) (wcslen(real_path) * sizeof(WCHAR)), .buffer = real_path },
+    };
+
+    return fort_conf_app_rule_conn_filtered(&rules_rt, &conn, rule) && conn.act.blocked;
+}
+
+static void test_conf_rule_filter_path(void)
+{
+    const TEST_PATH_RULE path_rule = {
+        .rule = { .enabled = TRUE, .blocked = TRUE, .has_filters = TRUE },
+        .filter = {
+            .type = FORT_RULE_FILTER_TYPE_PATH,
+            .size = sizeof(TEST_PATH_RULE) - offsetof(TEST_PATH_RULE, filter),
+        },
+        .path_n = 3,
+        .wild = TEST_PATH_ENTRY_INIT(FORT_RULE_FILTER_PATH_TYPE_WILD, TEST_PATH_WILD),
+        .prefix = TEST_PATH_ENTRY_INIT(FORT_RULE_FILTER_PATH_TYPE_PREFIX, TEST_PATH_PREFIX),
+        .exact = TEST_PATH_ENTRY_INIT(FORT_RULE_FILTER_PATH_TYPE_EXACT, TEST_PATH_EXACT),
+    };
+
+    PCFORT_CONF_RULE rule = &path_rule.rule;
+
+#define TEST_FILTERED(real_path) test_conf_path_filtered(rule, L"C:\\app\\parent.exe", (real_path))
+
+    /* By the process's own path, not by the inherited Program's one */
+    assert(!TEST_FILTERED(L"C:\\app\\parent.exe"));
+    assert(TEST_FILTERED(L"C:\\windows\\system32\\openssh\\ssh.exe"));
+    assert(TEST_FILTERED(L"C:\\ssh.exe"));
+    assert(!TEST_FILTERED(L"C:\\windows\\system32\\openssh\\ssh.exe.bak"));
+
+    /* A prefix */
+    assert(TEST_FILTERED(L"C:\\tools\\a.exe"));
+    assert(TEST_FILTERED(L"C:\\tools\\bin\\a.exe"));
+    assert(!TEST_FILTERED(L"C:\\tools2\\a.exe"));
+    assert(!TEST_FILTERED(L"C:\\tools"));
+
+    /* An exact path */
+    assert(TEST_FILTERED(L"C:\\app\\exact.exe"));
+    assert(!TEST_FILTERED(L"C:\\app\\exact.exe2"));
+    assert(!TEST_FILTERED(L"D:\\app\\exact.exe"));
+
+    /* An empty path */
+    assert(!TEST_FILTERED(L""));
+
+#undef TEST_FILTERED
+}
+
 static void tst_conf_main(void)
 {
     test_conf_groups();
@@ -133,4 +221,5 @@ static void tst_conf_main(void)
     test_conf_relay_port();
     test_conf_proxy_zoned();
     test_conf_loopback_app_decided();
+    test_conf_rule_filter_path();
 }

@@ -680,6 +680,13 @@ TEST_F(RuleTextParserTest, lineCountry)
     checkNotFilterAndPort("!country(FR, kz):443", FORT_RULE_FILTER_TYPE_COUNTRY, { "FR", "kz" });
 }
 
+TEST_F(RuleTextParserTest, linePath)
+{
+    checkNotFilterAndPort("!path(**\\ssh.exe, **/git.exe, **\\a?.exe, ^**\\b.exe):port(443)",
+            FORT_RULE_FILTER_TYPE_PATH,
+            { "**\\ssh.exe", "**/git.exe", "**\\a?.exe", "^**\\b.exe" });
+}
+
 TEST_F(RuleTextParserTest, lineVerticalLine)
 {
     RuleTextParser p("1|2");
