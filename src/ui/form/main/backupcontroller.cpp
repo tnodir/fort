@@ -65,6 +65,8 @@ void BackupController::confirmImportAppsBackup()
 {
     windowManager()->showConfirmBox(
             this, [&] { importBackup(/*onlyNewApps=*/true); },
-            tr("Only new Programs will be added after successful import. Continue?"),
+            tr("Only new Programs and trusted publishers will be added after successful import. "
+               "Continue?\n\n"
+               "The enabled trusted publishers take effect at once: their files are allowed."),
             tr("Import Backup"));
 }

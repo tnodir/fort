@@ -51,6 +51,9 @@ public:
     // The imported publishers may be cached as unknown, an imported DB may reuse the ids
     void clearCache();
 
+    // The backup's publishers and trusts imported with its Programs
+    void publishersImported();
+
 signals:
     // A publisher added, its roots appended or deleted, a trust changed
     void publishersChanged();
@@ -64,6 +67,7 @@ private:
     Publisher selectPublisherBySigner(const QString &signer) const;
     bool insertPublisher(Publisher &publisher);
     bool deleteUnusedPublisher(quint16 publisherId);
+    bool executeDeleteUnusedPublishers();
     bool saveTrustedPublisher(Publisher &publisher, const char *sqlInsert);
 
     QString publisherSignerById(quint16 publisherId) const;

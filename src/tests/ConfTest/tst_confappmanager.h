@@ -195,6 +195,53 @@ TEST_F(ConfAppManagerTest, saveAppFileCheck)
     ASSERT_EQ(count("SELECT COUNT(*) FROM app_file;"), 0);
 }
 
+namespace {
+
+// The backup's publishers: B = 1, A = 2, trusted: B
+void createAppsBackup(const QString &filePath)
+{
+    SqliteDb backupDb(filePath);
+    auto opt = ConfMigration::migrateOptions();
+    ASSERT_TRUE(backupDb.openAndMigrate(opt));
+
+    ASSERT_TRUE(DbQuery(&backupDb)
+                    .sql("INSERT INTO publisher(publisher_id, signer, name, roots)"
+                         "  VALUES(1, 'B', 'b', '0B'), (2, 'A', 'a', '0A');")
+                    .executeOk());
+    ASSERT_TRUE(DbQuery(&backupDb)
+                    .sql("INSERT INTO app(app_id, path, name, blocked, publisher_id,"
+                         "    creat_time)"
+                         "  VALUES(1, 'b.exe', 'b', 0, 1, 0),"
+                         "    (2, 'a.exe', 'a', 0, 2, 0),"
+                         "    (3, 'none.exe', 'none', 0, NULL, 0);")
+                    .executeOk());
+    ASSERT_TRUE(DbQuery(&backupDb)
+                    .sql("INSERT INTO app_file(app_id, path, file_hash, accept_time)"
+                         "  VALUES(1, 'b.exe', x'0B', 1), (2, 'a.exe', x'0A', 1);")
+                    .executeOk());
+    ASSERT_TRUE(DbQuery(&backupDb)
+                    .sql("INSERT INTO trusted_publisher(publisher_id, enabled)"
+                         "  VALUES(1, 1), (2, 0);")
+                    .executeOk());
+}
+
+// The publishers: A = 1, trusted; the Programs: a.exe = 1
+void addExistingApps(SqliteDb *sqliteDb)
+{
+    ASSERT_TRUE(DbQuery(sqliteDb)
+                    .sql("INSERT INTO publisher(signer, name, roots) VALUES('A', 'a', '0A');")
+                    .executeOk());
+    ASSERT_TRUE(DbQuery(sqliteDb)
+                    .sql("INSERT INTO trusted_publisher(publisher_id, enabled) VALUES(1, 1);")
+                    .executeOk());
+    ASSERT_TRUE(DbQuery(sqliteDb)
+                    .sql("INSERT INTO app(path, name, blocked, creat_time)"
+                         "  VALUES('a.exe', 'a', 0, 0);")
+                    .executeOk());
+}
+
+}
+
 TEST_F(ConfAppManagerTest, importAppsBackupPublishers)
 {
     QTemporaryDir tempDir;
@@ -204,28 +251,7 @@ TEST_F(ConfAppManagerTest, importAppsBackupPublishers)
     const QString backupDir = tempDir.filePath("backup");
     ASSERT_TRUE(QDir().mkpath(backupDir));
 
-    // The backup's publishers: B = 1, A = 2
-    {
-        SqliteDb backupDb(backupDir + '/' + dbFileName);
-        auto opt = ConfMigration::migrateOptions();
-        ASSERT_TRUE(backupDb.openAndMigrate(opt));
-
-        ASSERT_TRUE(DbQuery(&backupDb)
-                        .sql("INSERT INTO publisher(publisher_id, signer, name, roots)"
-                             "  VALUES(1, 'B', 'b', '0B'), (2, 'A', 'a', '0A');")
-                        .executeOk());
-        ASSERT_TRUE(DbQuery(&backupDb)
-                        .sql("INSERT INTO app(app_id, path, name, blocked, publisher_id,"
-                             "    creat_time)"
-                             "  VALUES(1, 'b.exe', 'b', 0, 1, 0),"
-                             "    (2, 'a.exe', 'a', 0, 2, 0),"
-                             "    (3, 'none.exe', 'none', 0, NULL, 0);")
-                        .executeOk());
-        ASSERT_TRUE(DbQuery(&backupDb)
-                        .sql("INSERT INTO app_file(app_id, path, file_hash, accept_time)"
-                             "  VALUES(1, 'b.exe', x'0B', 1), (2, 'a.exe', x'0A', 1);")
-                        .executeOk());
-    }
+    ASSERT_NO_FATAL_FAILURE(createAppsBackup(backupDir + '/' + dbFileName));
 
     IocContainer ioc;
     ioc.pinToThread();
@@ -250,14 +276,7 @@ TEST_F(ConfAppManagerTest, importAppsBackupPublishers)
 
     confManager.setUp();
 
-    // The publishers: A = 1; the Programs: a.exe = 1
-    ASSERT_TRUE(DbQuery(confManager.sqliteDb())
-                    .sql("INSERT INTO publisher(signer, name, roots) VALUES('A', 'a', '0A');")
-                    .executeOk());
-    ASSERT_TRUE(DbQuery(confManager.sqliteDb())
-                    .sql("INSERT INTO app(path, name, blocked, creat_time)"
-                         "  VALUES('a.exe', 'a', 0, 0);")
-                    .executeOk());
+    ASSERT_NO_FATAL_FAILURE(addExistingApps(confManager.sqliteDb()));
 
     ASSERT_TRUE(confAppManager.importAppsBackup(backupDir));
 
@@ -287,4 +306,16 @@ TEST_F(ConfAppManagerTest, importAppsBackupPublishers)
 
     ASSERT_EQ(publisherId("A"), 1);
     ASSERT_EQ(publisherId("B"), 2);
+
+    // The existing trust is kept as is
+    const QString trustedPublishers =
+            DbQuery(confManager.sqliteDb())
+                    .sql("SELECT group_concat(item, ',') FROM"
+                         "  (SELECT p.signer || ':' || t.enabled AS item"
+                         "    FROM trusted_publisher t JOIN publisher p USING(publisher_id)"
+                         "    ORDER BY p.signer);")
+                    .execute()
+                    .toString();
+
+    ASSERT_EQ(trustedPublishers, QString("A:1,B:1"));
 }

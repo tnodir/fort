@@ -58,6 +58,21 @@ bool importPublishersBackup(SqliteDb *sqliteDb, const QString &schemaName)
     return DbQuery(sqliteDb).sql(sql).executeOk();
 }
 
+/* The trusts of the publishers matched by their signers: the existing ones are kept */
+bool importTrustedPublishersBackup(SqliteDb *sqliteDb, const QString &schemaName)
+{
+    const QString sql = "INSERT INTO trusted_publisher(publisher_id, enabled)"
+                        "  SELECT p.publisher_id, bt.enabled FROM "
+            + SqliteDb::entityName(schemaName, "trusted_publisher") + " bt JOIN "
+            + SqliteDb::entityName(schemaName, "publisher")
+            + " bp ON bp.publisher_id = bt.publisher_id"
+              "    JOIN publisher p ON p.signer = bp.signer"
+              "  WHERE NOT EXISTS (SELECT 1 FROM trusted_publisher"
+              "    WHERE publisher_id = p.publisher_id);";
+
+    return DbQuery(sqliteDb).sql(sql).executeOk();
+}
+
 /* The imported Programs' files' snapshots, the Programs matched by their paths */
 bool importAppFilesBackup(SqliteDb *sqliteDb, const QString &schemaName, qint64 oldMaxAppId)
 {
@@ -89,6 +104,8 @@ bool ConfAppBackup::importApps(SqliteDb *sqliteDb, const QString &schemaName)
 {
     const QStringList backupColumns = sqliteDb->columnNames("app", schemaName);
     const bool hasPublishers = backupColumns.contains(QLatin1String("publisher_id"));
+    const bool hasTrustedPublishers =
+            !sqliteDb->columnNames("trusted_publisher", schemaName).isEmpty();
     const bool hasAppFiles = !sqliteDb->columnNames("app_file", schemaName).isEmpty();
 
     const qint64 oldMaxAppId =
@@ -96,6 +113,10 @@ bool ConfAppBackup::importApps(SqliteDb *sqliteDb, const QString &schemaName)
 
     // Import publishers
     if (hasPublishers && !importPublishersBackup(sqliteDb, schemaName))
+        return false;
+
+    // Import the publishers' trusts
+    if (hasTrustedPublishers && !importTrustedPublishersBackup(sqliteDb, schemaName))
         return false;
 
     // Import apps

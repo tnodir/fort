@@ -1003,7 +1003,7 @@ bool ConfAppManager::importAppsBackup(const QString &path)
     sqliteDb()->detach(schemaName);
 
     if (ok) {
-        confPublisherManager()->clearCache();
+        confPublisherManager()->publishersImported();
 
         updateDriverConf();
 

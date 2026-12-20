@@ -239,12 +239,7 @@ bool ConfPublisherManager::walkTrustedPublishers(
 
 void ConfPublisherManager::deleteUnusedPublishers()
 {
-    if (!executeWrite(sqlDeleteUnusedPublishers, {})) {
-        qCWarning(LC) << "Delete unused publishers error:" << sqliteDb()->errorMessage();
-        return;
-    }
-
-    if (sqliteDb()->changes() == 0)
+    if (!executeDeleteUnusedPublishers() || sqliteDb()->changes() == 0)
         return;
 
     clearCache();
@@ -256,6 +251,26 @@ void ConfPublisherManager::clearCache()
 {
     m_namesCache.clear();
     m_signersCache.clear();
+}
+
+void ConfPublisherManager::publishersImported()
+{
+    clearCache();
+
+    // The backup's publishers of the existing Programs
+    executeDeleteUnusedPublishers();
+
+    emit publishersChanged();
+}
+
+bool ConfPublisherManager::executeDeleteUnusedPublishers()
+{
+    if (executeWrite(sqlDeleteUnusedPublishers, {}))
+        return true;
+
+    qCWarning(LC) << "Delete unused publishers error:" << sqliteDb()->errorMessage();
+
+    return false;
 }
 
 void ConfPublisherManager::setupKnownPublishers()
