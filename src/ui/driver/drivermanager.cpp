@@ -1,7 +1,6 @@
 #include "drivermanager.h"
 
-#include <QLoggingCategory>
-#include <QProcess>
+#include <QDir>
 #include <QThreadPool>
 
 #include <conf/firewallconf.h>
@@ -9,12 +8,6 @@
 #include <util/fileutil.h>
 #include <util/osutil.h>
 #include <util/startuputil.h>
-
-namespace {
-
-const QLoggingCategory LC("driver.manager");
-
-}
 
 DriverManager::DriverManager(QObject *parent, bool useDevice) : QObject(parent)
 {
@@ -242,29 +235,33 @@ bool DriverManager::ioctlData(quint32 code, QByteArray &inBuf, QByteArray &outBu
     return ok;
 }
 
-bool DriverManager::checkReinstallDriver()
+bool DriverManager::checkReinstallDriver(const QString &logsPath)
 {
-    return executeCommand("check-reinstall.bat");
+    return executeCommand("check-reinstall.bat", logsPath);
 }
 
-bool DriverManager::reinstallDriver()
+bool DriverManager::reinstallDriver(const QString &logsPath)
 {
-    return executeCommand("reinstall.bat");
+    return executeCommand("reinstall.bat", logsPath);
 }
 
-bool DriverManager::uninstallDriver()
+bool DriverManager::uninstallDriver(const QString &logsPath)
 {
-    return executeCommand("uninstall.bat");
+    return executeCommand("uninstall.bat", logsPath);
 }
 
-bool DriverManager::executeCommand(const QString &fileName)
+bool DriverManager::executeCommand(const QString &fileName, const QString &logsPath)
 {
     const QString binPath = FileUtil::toNativeSeparators(FileUtil::appBinLocation());
 
-    const QString cmdPath = qEnvironmentVariable("COMSPEC");
     const QString scriptPath = binPath + R"(\driver\scripts\execute-cmd.bat)";
 
-    qCDebug(LC) << "executeCommand:" << cmdPath << scriptPath << fileName;
+    // The scripts write their log into the folder of FORT_DRIVER_LOG_DIR: without the logs path,
+    // the inherited one (e.g. the Installer's)
+    QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
+    if (!logsPath.isEmpty()) {
+        env.insert("FORT_DRIVER_LOG_DIR", FileUtil::toNativeSeparators(QDir::cleanPath(logsPath)));
+    }
 
-    return QProcess::execute(cmdPath, { "/C", scriptPath, fileName }) == 0;
+    return OsUtil::executeCommand({ scriptPath, fileName }, env);
 }

@@ -441,7 +441,7 @@ bool FortManager::installDriver()
         closeDriver();
     }
 
-    driverManager()->reinstallDriver();
+    driverManager()->reinstallDriver(settings()->logsPath());
 
     if (hasService) {
         StartupUtil::setServiceInstalled();
@@ -459,7 +459,7 @@ bool FortManager::removeDriver()
 {
     closeDriver();
 
-    driverManager()->uninstallDriver();
+    driverManager()->uninstallDriver(settings()->logsPath());
 
     return true;
 }
@@ -548,7 +548,7 @@ void FortManager::checkReinstallDriver()
     const auto settings = Fort::settings();
 
     if (!settings->hasService() && canInstallDriver(settings)) {
-        driverManager()->checkReinstallDriver();
+        driverManager()->checkReinstallDriver(settings->logsPath());
     }
 }
 

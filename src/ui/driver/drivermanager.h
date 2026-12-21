@@ -33,9 +33,9 @@ public:
 
     void setUp() override;
 
-    static bool checkReinstallDriver();
-    static bool reinstallDriver();
-    static bool uninstallDriver();
+    static bool checkReinstallDriver(const QString &logsPath = {});
+    static bool reinstallDriver(const QString &logsPath = {});
+    static bool uninstallDriver(const QString &logsPath = {});
 
 signals:
     void errorCodeChanged();
@@ -80,7 +80,7 @@ private:
     bool writeData(quint32 code, QByteArray &buf);
     bool ioctlData(quint32 code, QByteArray &inBuf, QByteArray &outBuf);
 
-    static bool executeCommand(const QString &fileName);
+    static bool executeCommand(const QString &fileName, const QString &logsPath);
 
 private:
     quint32 m_errorCode = 0;

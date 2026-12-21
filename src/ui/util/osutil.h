@@ -3,6 +3,7 @@
 
 #include <QDateTime>
 #include <QObject>
+#include <QProcessEnvironment>
 
 enum BeepType {
     BeepError = 0x10,
@@ -69,6 +70,8 @@ public:
     static void quit(const QString &reason);
 
     static bool runCommand(const QString &command, const QString &workingDir = {});
+    static bool executeCommand(const QStringList &commandArgs,
+            const QProcessEnvironment &env = QProcessEnvironment::systemEnvironment());
     static bool runAsAdmin(const QString &args);
 };
 

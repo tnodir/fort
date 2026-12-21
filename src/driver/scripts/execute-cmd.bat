@@ -8,4 +8,5 @@ if defined PROGRAMFILES(X86) (
     if exist %SystemRoot%\Sysnative\* set "SystemPath=%SystemRoot%\Sysnative"
 )
 
-start "" /MIN /W %SystemPath%\cmd.exe /C "%~dp0%1"
+@rem Run in the caller's console, hidden for the app: /SILENT doesn't pause on an error
+%SystemPath%\cmd.exe /C ""%~dp0%1" /SILENT"
