@@ -2,7 +2,6 @@
 
 #include <QCheckBox>
 #include <QHeaderView>
-#include <QLineEdit>
 #include <QMenu>
 #include <QVBoxLayout>
 
@@ -10,6 +9,7 @@
 #include <form/controls/controlutil.h>
 #include <form/controls/headerbuttons.h>
 #include <form/controls/menuutil.h>
+#include <form/controls/searchfield.h>
 #include <form/controls/treeview.h>
 #include <form/opt/pages/optmainpage.h>
 #include <fortglobal.h>
@@ -107,7 +107,6 @@ void ActivityWindow::retranslateUi()
 {
     this->unsetLocale();
 
-    m_editSearch->setPlaceholderText(tr("Search") + " /");
     m_cbGroupByApps->setText(tr("Group by Programs"));
     m_cbAllProcs->setText(tr("All Processes"));
     m_cbExpandAll->setText(tr("Expand All"));

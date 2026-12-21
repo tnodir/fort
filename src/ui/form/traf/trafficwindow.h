@@ -12,6 +12,7 @@ QT_FORWARD_DECLARE_CLASS(QTableView)
 class AppInfoRow;
 class AppStatModel;
 class HeaderButtons;
+class SearchField;
 class TableView;
 class TrafListModel;
 class TrafficController;
@@ -91,7 +92,7 @@ private:
     QAction *m_actResetTotal = nullptr;
     QAction *m_actClearAll = nullptr;
     QAction *m_actFindApps = nullptr;
-    QLineEdit *m_editSearch = nullptr;
+    SearchField *m_editSearch = nullptr;
     QToolButton *m_btRefresh = nullptr;
     QLabel *m_traphUnits = nullptr;
     QComboBox *m_comboTrafUnit = nullptr;

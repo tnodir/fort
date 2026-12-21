@@ -3,7 +3,6 @@
 #include <QCheckBox>
 #include <QHeaderView>
 #include <QLabel>
-#include <QLineEdit>
 #include <QMenu>
 #include <QPushButton>
 #include <QSignalBlocker>
@@ -19,6 +18,7 @@
 #include <form/controls/controlutil.h>
 #include <form/controls/headerbuttons.h>
 #include <form/controls/menuutil.h>
+#include <form/controls/searchfield.h>
 #include <form/controls/tableview.h>
 #include <form/opt/pages/optmainpage.h>
 #include <form/prog/programeditdialog.h>
@@ -237,7 +237,6 @@ void ConnectionsWindow::retranslateUi()
 
     m_btClearAll->setText(tr("Clear All"));
 
-    m_editSearch->setPlaceholderText(tr("Search") + " /");
     m_filterArea->retranslateUi();
     updateConnsCount();
 

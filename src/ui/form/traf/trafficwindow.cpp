@@ -5,7 +5,6 @@
 #include <QHBoxLayout>
 #include <QHeaderView>
 #include <QLabel>
-#include <QLineEdit>
 #include <QMenu>
 #include <QPushButton>
 #include <QSplitter>
@@ -20,6 +19,7 @@
 #include <form/controls/controlutil.h>
 #include <form/controls/headerbuttons.h>
 #include <form/controls/menuutil.h>
+#include <form/controls/searchfield.h>
 #include <form/controls/tableview.h>
 #include <form/opt/pages/optmainpage.h>
 #include <fortglobal.h>
@@ -120,7 +120,6 @@ void TrafficWindow::retranslateUi()
     m_actClearAll->setText(tr("Clear All"));
     m_actFindApps->setText(tr("Find"));
 
-    m_editSearch->setPlaceholderText(tr("Search") + " /");
     m_btRefresh->setText(tr("Refresh"));
 
     m_traphUnits->setText(tr("Units:"));

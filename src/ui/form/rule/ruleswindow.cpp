@@ -1,7 +1,6 @@
 #include "ruleswindow.h"
 
 #include <QHeaderView>
-#include <QLineEdit>
 #include <QMenu>
 #include <QPushButton>
 #include <QToolButton>
@@ -13,6 +12,7 @@
 #include <form/controls/controlutil.h>
 #include <form/controls/headerbuttons.h>
 #include <form/controls/menuutil.h>
+#include <form/controls/searchfield.h>
 #include <form/controls/treeview.h>
 #include <form/dialog/dialogutil.h>
 #include <fortglobal.h>
@@ -108,7 +108,6 @@ void RulesWindow::retranslateUi()
     m_actDuplicateRule->setText(tr("Duplicate"));
     m_actRemoveRule->setText(tr("Remove"));
     m_actAddDefaultPresetRules->setText(tr("Add Default Preset Rules"));
-    m_editSearch->setPlaceholderText(tr("Search") + " /");
 
     ruleListModel()->refreshTexts();
 

@@ -13,6 +13,7 @@ class HeaderButtons;
 class ProgramEditController;
 class ProgramEditDialog;
 class ProgramsController;
+class SearchField;
 class TableView;
 
 struct AppRow;
@@ -135,7 +136,7 @@ private:
     QToolButton *m_btBlockApp = nullptr;
     QToolButton *m_btAskApp = nullptr;
     QToolButton *m_btRemoveApp = nullptr;
-    QLineEdit *m_editSearch = nullptr;
+    SearchField *m_editSearch = nullptr;
     QPushButton *m_btFilter = nullptr;
     QToolButton *m_btClearFilter = nullptr;
     QCheckBox *m_cbFilterAlerted = nullptr;

@@ -28,6 +28,7 @@
 #include "menuutil.h"
 #include "optionsbutton.h"
 #include "pushbutton.h"
+#include "searchfield.h"
 #include "sidebutton.h"
 #include "spinbox.h"
 #include "statisticsbutton.h"
@@ -396,14 +397,11 @@ QLineEdit *ControlUtil::createLineEdit(
     return c;
 }
 
-QLineEdit *ControlUtil::createSearchEdit(const std::function<void(const QString &text)> &onEdited)
+SearchField *ControlUtil::createSearchEdit(const std::function<void(const QString &text)> &onEdited)
 {
-    auto c = createLineEdit(QString(), onEdited);
-    c->setObjectName("editSearch");
-    c->setClearButtonEnabled(true);
-    c->setMaxLength(200);
-    c->setMinimumWidth(60);
-    c->setMaximumWidth(200);
+    auto c = new SearchField();
+
+    c->connect(c, &QLineEdit::textChanged, onEdited);
 
     return c;
 }

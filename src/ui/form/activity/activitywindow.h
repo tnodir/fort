@@ -9,6 +9,7 @@ class ActivityController;
 class ActivityTreeModel;
 class Conn;
 class HeaderButtons;
+class SearchField;
 class TreeView;
 
 class ActivityWindow : public FormWindow
@@ -56,7 +57,7 @@ private:
 private:
     ActivityController *m_ctrl = nullptr;
 
-    QLineEdit *m_editSearch = nullptr;
+    SearchField *m_editSearch = nullptr;
     QCheckBox *m_cbGroupByApps = nullptr;
     QCheckBox *m_cbAllProcs = nullptr;
     QCheckBox *m_cbExpandAll = nullptr;

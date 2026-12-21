@@ -14,6 +14,7 @@ class ConnFilterArea;
 class ConnSearchModel;
 class ConnectionsController;
 class HeaderButtons;
+class SearchField;
 class TableView;
 
 struct ConnRow;
@@ -137,7 +138,7 @@ private:
     QAction *m_actClearAll = nullptr;
     QAction *m_actFind = nullptr;
     QToolButton *m_btClearAll = nullptr;
-    QLineEdit *m_editSearch = nullptr;
+    SearchField *m_editSearch = nullptr;
     ConnFilterArea *m_filterArea = nullptr;
     QLabel *m_labelConnsCount = nullptr;
     QCheckBox *m_cbAutoScroll = nullptr;

@@ -3,11 +3,11 @@
 
 #include <form/controls/formwindow.h>
 
-QT_FORWARD_DECLARE_CLASS(QLineEdit)
 QT_FORWARD_DECLARE_CLASS(QPushButton)
 QT_FORWARD_DECLARE_CLASS(QToolButton)
 
 class HeaderButtons;
+class SearchField;
 class ServiceInfo;
 class ServiceListModel;
 class ServicesController;
@@ -67,7 +67,7 @@ private:
     QToolButton *m_btRevert = nullptr;
     QToolButton *m_btRestart = nullptr;
     QToolButton *m_btRefresh = nullptr;
-    QLineEdit *m_editSearch = nullptr;
+    SearchField *m_editSearch = nullptr;
     HeaderButtons *m_headerButtons = nullptr;
     TableView *m_serviceListView = nullptr;
 };

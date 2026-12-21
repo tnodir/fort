@@ -8,6 +8,7 @@ class HeaderButtons;
 class RuleEditDialog;
 class RuleListModel;
 class RulesController;
+class SearchField;
 class TreeView;
 
 struct RuleRow;
@@ -94,7 +95,7 @@ private:
     QAction *m_actDuplicateRule = nullptr;
     QAction *m_actRemoveRule = nullptr;
     QAction *m_actAddDefaultPresetRules = nullptr;
-    QLineEdit *m_editSearch = nullptr;
+    SearchField *m_editSearch = nullptr;
     HeaderButtons *m_headerButtons = nullptr;
     TreeView *m_ruleListView = nullptr;
     QPushButton *m_btOk = nullptr;

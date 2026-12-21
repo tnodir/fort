@@ -5,7 +5,6 @@
 #include <QDragEnterEvent>
 #include <QDropEvent>
 #include <QHeaderView>
-#include <QLineEdit>
 #include <QMenu>
 #include <QMimeData>
 #include <QPushButton>
@@ -22,6 +21,7 @@
 #include <form/controls/headerbuttons.h>
 #include <form/controls/menuutil.h>
 #include <form/controls/pushbutton.h>
+#include <form/controls/searchfield.h>
 #include <form/controls/selector/groupsselector.h>
 #include <form/controls/tableview.h>
 #include <form/dialog/dialogsizekeeper.h>
@@ -166,7 +166,6 @@ void ProgramsWindow::retranslateUi()
     m_btBlockApp->setText(ActionRange::actionTypeText(FORT_RULE_FILTER_ACTION_BLOCK));
     m_btAskApp->setText(ActionRange::actionTypeText(FORT_RULE_FILTER_ACTION_ASK));
     m_btRemoveApp->setText(tr("Remove"));
-    m_editSearch->setPlaceholderText(tr("Search") + " /");
     m_btFilter->setToolTip(tr("Filters"));
     m_btClearFilter->setText(tr("Clear Filters"));
     m_cbFilterAlerted->setText(tr("Alerts"));

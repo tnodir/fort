@@ -4,7 +4,6 @@
 #include <QFormLayout>
 #include <QHeaderView>
 #include <QLabel>
-#include <QLineEdit>
 #include <QMenu>
 #include <QPushButton>
 #include <QTimer>
@@ -15,6 +14,7 @@
 #include <form/controls/controlutil.h>
 #include <form/controls/headerbuttons.h>
 #include <form/controls/menuutil.h>
+#include <form/controls/searchfield.h>
 #include <form/controls/tableview.h>
 #include <form/opt/optionscontroller.h>
 #include <fortglobal.h>
@@ -112,8 +112,6 @@ void ServicesWindow::retranslateUi()
     m_btRestart->setText(tr("Restart Service"));
     m_btRestart->setToolTip(tr("Restart the service to apply the changes"));
     m_btRefresh->setText(tr("Refresh"));
-
-    m_editSearch->setPlaceholderText(tr("Search") + " /");
 
     serviceListModel()->refreshTexts();
 
