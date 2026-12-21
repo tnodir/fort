@@ -36,7 +36,7 @@ void setupCommandProcess(
 
     // Windows 7 gives the console process the GUI app's null standard handles, not the hidden
     // console's: its cmd.exe fails a script with them. Replace the output ones; the input stays
-    // null
+    // null (cf. "ping" instead of "timeout" in restart.bat)
     process.setStandardOutputFile(QProcess::nullDevice());
     process.setStandardErrorFile(QProcess::nullDevice());
 
@@ -258,7 +258,7 @@ void OsUtil::restartClient()
 
     QString command;
     if (FileUtil::fileExists("restart.bat")) {
-        command = "start /min cmd /c restart.bat";
+        command = "restart.bat";
     } else {
         command = QString("ping -n 4 127.0.0.1 >NUL"
                           " & if not exist inst.tmp start %1 --launch")

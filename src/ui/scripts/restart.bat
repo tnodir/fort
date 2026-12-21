@@ -1,14 +1,12 @@
 @rem Restart the UI process after Installer
 
-@echo Waiting for Fort Firewall Installer completion...
-
 @rem Timeout seconds
 @set seconds=30
 
 :LOOP
 
-@rem Delay for 1 second
-@timeout /t 1 >NUL
+@rem Delay for 1 second: "timeout" needs a console's input
+@ping -n 2 -w 1000 127.0.0.1 >NUL
 
 @if not exist inst.tmp @goto END
 
