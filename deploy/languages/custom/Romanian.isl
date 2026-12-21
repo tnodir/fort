@@ -16,3 +16,5 @@ WrongPassword=Parolă greșită
 NotCompatibleWithWindows=Acest program nu este compatibil cu această versiune de Windows (este necesar Windows 10 1809 sau mai nou).
 NotCompatibleWithWindows7=Acest program nu este compatibil cu această versiune de Windows 7 (este necesar KB4474419).
 IsDeleteData=Ștergi fișierele de configurare și de date?
+InstallingDriver=Se instalează driverul...
+DriverInstallError=Driverul nu poate fi instalat (cod rezultat: %1).

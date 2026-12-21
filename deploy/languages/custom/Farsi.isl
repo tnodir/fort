@@ -17,3 +17,5 @@ WrongPassword=گذرواژه اشتباه است
 NotCompatibleWithWindows=این برنامه با این نسخه از ویندوز سازگار نیست (ویندوز 10 نسخه 1809 یا جدیدتر لازم است).
 NotCompatibleWithWindows7=این برنامه با این نسخه از ویندوز 7 سازگار نیست (به‌روزرسانی KB4474419 لازم است).
 IsDeleteData=فایل‌های پیکربندی و داده‌ها حذف شوند؟
+InstallingDriver=در حال نصب درایور...
+DriverInstallError=نصب درایور ممکن نیست (کد نتیجه: %1).

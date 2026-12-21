@@ -16,3 +16,5 @@ WrongPassword=パスワードが間違っています
 NotCompatibleWithWindows=このプログラムは Windows バージョンと互換性がありません (Windows 10 1809 以降が必要です)。
 NotCompatibleWithWindows7=このプログラムは Windows 7 バージョンと互換性がありません (KB4474419 が必要です)。
 IsDeleteData=設定ファイルとデータファイルを削除しますか?
+InstallingDriver=ドライバーをインストールしています...
+DriverInstallError=ドライバーをインストールできません (結果コード: %1)。

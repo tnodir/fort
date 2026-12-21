@@ -98,11 +98,7 @@ Name: "{commondesktop}\{#APP_NAME}"; Filename: "{#APP_EXE}"; WorkingDir: "{app}"
 ; 1. Uninstall -> 2. Install Driver -> 3. Portable -> 4. Service
 
 Filename: "{#APP_EXE}"; Parameters: "-u explorer"; Flags: runasoriginaluser
-Filename: "{#APP_EXE}"; Parameters: "-u most"
-
-Filename: "{app}\driver\scripts\reinstall.bat"; Parameters: {code:DriverInstallArgs}; \
-  Description: "Re-install driver"; \
-  Check: not WizardIsTaskSelected('portable') or WizardIsTaskSelected('service')
+Filename: "{#APP_EXE}"; Parameters: "-u most"; AfterInstall: ReinstallDriver
 
 Filename: "{#APP_EXE}"; Parameters: "-i portable"; Tasks: portable
 Filename: "{#APP_EXE}"; Parameters: "-i service"; Tasks: service
@@ -110,7 +106,7 @@ Filename: "{#APP_EXE}"; Parameters: "-i auto-run"; Tasks: service; Check: (not I
 Filename: "{#APP_EXE}"; Parameters: "-i explorer"; Flags: runasoriginaluser; Tasks: explorer
 
 Filename: "sc.exe"; Parameters: "start {#APP_SVC_NAME}"; Description: "Start service"; \
-  Flags: nowait; Tasks: service
+  Flags: nowait runhidden; Tasks: service
 
 Filename: "{#APP_EXE}"; Parameters: "--launch --lang {code:LanguageName}"; \
   Description: {cm:LaunchProgram,{#APP_NAME}}; Flags: nowait postinstall; Check: ShouldLaunch
@@ -120,7 +116,7 @@ Filename: "notepad"; Parameters: "{app}\README.portable"; Description: "README.p
 
 [UninstallRun]
 Filename: "{#APP_EXE}"; Parameters: "-u"; RunOnceId: "Uninstall"
-Filename: "{app}\driver\scripts\uninstall.bat"; RunOnceId: "UninsDriver"
+Filename: "{app}\driver\scripts\uninstall.bat"; RunOnceId: "UninsDriver"; Flags: runhidden
 
 [InstallDelete]
 Type: filesandordirs; Name: "{app}\driver"
@@ -163,14 +159,6 @@ begin
     end;
 end;
 
-function DriverInstallArgs(Value: string): string;
-begin
-  if ParamExists('/VERYSILENT') then
-  begin
-    Result := '/SILENT';
-  end;
-end;
-
 function IsSilentInstall: Boolean;
 begin
   Result := ParamExists('/SILENT') or ParamExists('/VERYSILENT');
@@ -193,10 +181,42 @@ procedure SetDriverLogDir();
 var
   LogPath: String;
 begin
-  { The driver scripts run by [Run] and [UninstallRun] write their log beside the Setup's one }
+  { The driver scripts run by ReinstallDriver() and [UninstallRun] write their log beside the Setup's one }
   LogPath := ExpandConstant('{log}');
   if LogPath <> '' then
     SetEnvironmentVariable('FORT_DRIVER_LOG_DIR', ExtractFileDir(LogPath));
+end;
+
+procedure ReinstallDriver();
+var
+  LogDir: String;
+  ErrorMsg: String;
+  ResultCode: Integer;
+begin
+  if WizardIsTaskSelected('portable') and not WizardIsTaskSelected('service') then
+    Exit;
+
+  WizardForm.StatusLabel.Caption := CustomMessage('InstallingDriver');
+
+  { The script picks the driver by PROCESSOR_ARCHITECTURE: run it by the native cmd,
+    as Exec() of a 32-bit installer runs a .bat by the 32-bit one (unlike a [Run] entry).
+    The hidden script reports an error by its exit code: /SILENT doesn't pause it }
+  if not ExecWithNativeSysDir(ExpandConstant('{cmd}'),
+      '/C ""' + ExpandConstant('{app}\driver\scripts\reinstall.bat') + '" /SILENT"', '',
+      SW_HIDE, ewWaitUntilTerminated, ResultCode) then
+    ErrorMsg := FmtMessage(SetupMessage(msgErrorExecutingProgram), [ExpandConstant('{cmd}')])
+      + #13#10#13#10 + SysErrorMessage(ResultCode)
+  else if ResultCode <> 0 then
+    ErrorMsg := FmtMessage(CustomMessage('DriverInstallError'), [IntToStr(ResultCode)])
+  else
+    Exit;
+
+  LogDir := GetEnv('FORT_DRIVER_LOG_DIR');
+  if LogDir <> '' then
+    ErrorMsg := ErrorMsg + #13#10#13#10 + AddBackslash(LogDir) + 'log_fort_driver.log';
+
+  Log(ErrorMsg);
+  SuppressibleMsgBox(ErrorMsg, mbError, MB_OK, IDOK);
 end;
 
 #if CHECK_WIN10 == "Y"

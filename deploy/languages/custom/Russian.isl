@@ -16,3 +16,5 @@ WrongPassword=Неверный пароль
 NotCompatibleWithWindows=Эта программа несовместима с версией Windows (требуется Windows 10 1809 или новее).
 NotCompatibleWithWindows7=Эта программа несовместима с версией Windows 7 (требуется KB4474419).
 IsDeleteData=Удалить настройки и файлы данных?
+InstallingDriver=Установка драйвера...
+DriverInstallError=Не удалось установить драйвер (код результата: %1).
