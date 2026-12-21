@@ -127,8 +127,9 @@ QStringList FirewallConf::blockTrafficNames()
 
 QStringList FirewallConf::blockTrafficIconPaths()
 {
-    return { ":/icons/bullet_green.png", ":/icons/hostname.png", ":/icons/global_telecom.png",
-        ":/icons/computer.png", ":/icons/cross.png" };
+    return { ":/icons/computer_allow.png", ":/icons/global_telecom_block.png",
+        ":/icons/hostname_block.png", ":/icons/global_telecom_hostname_block.png",
+        ":/icons/computer_block.png" };
 }
 
 QStringList FirewallConf::filterModeNames()

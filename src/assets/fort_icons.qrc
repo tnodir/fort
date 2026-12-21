@@ -17,7 +17,6 @@
     <file>icons/bullet_arrow_up.png</file>
     <file>icons/bullet_blue.png</file>
     <file>icons/bullet_blue_up.png</file>
-    <file>icons/bullet_green.png</file>
     <file>icons/bullet_green_down.png</file>
     <file>icons/cancel.png</file>
     <file>icons/chart_bar.png</file>
@@ -28,6 +27,8 @@
     <file>icons/cog.png</file>
     <file>icons/computer.png</file>
     <file>icons/computer-96.png</file>
+    <file>icons/computer_allow.png</file>
+    <file>icons/computer_block.png</file>
     <file>icons/connect.png</file>
     <file>icons/control_end.png</file>
     <file>icons/control_fastforward.png</file>
@@ -61,8 +62,11 @@
     <file>icons/fort_red.png</file>
     <file>icons/github.png</file>
     <file>icons/global_telecom.png</file>
+    <file>icons/global_telecom_block.png</file>
+    <file>icons/global_telecom_hostname_block.png</file>
     <file>icons/help.png</file>
     <file>icons/hostname.png</file>
+    <file>icons/hostname_block.png</file>
     <file>icons/info_rhombus.png</file>
     <file>icons/information.png</file>
     <file>icons/interface_preferences.png</file>
