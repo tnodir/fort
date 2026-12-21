@@ -121,10 +121,6 @@
 <context>
     <name>ActivityWindow</name>
     <message>
-        <source>Search</source>
-        <translation>검색</translation>
-    </message>
-    <message>
         <source>Group by Programs</source>
         <translation>프로그램별 그룹화</translation>
     </message>
@@ -813,10 +809,6 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Find</source>
         <translation>찾기</translation>
-    </message>
-    <message>
-        <source>Search</source>
-        <translation>검색</translation>
     </message>
     <message>
         <source>Auto scroll</source>
@@ -3761,10 +3753,6 @@ Please check other program with the same path.</source>
         <translation>사용되지 않는 제거</translation>
     </message>
     <message>
-        <source>Search</source>
-        <translation>검색</translation>
-    </message>
-    <message>
         <source>Find</source>
         <translation>찾기</translation>
     </message>
@@ -4466,10 +4454,6 @@ Save the changes?</source>
         <translation>선택한 규칙을 제거하시겠습니까?</translation>
     </message>
     <message>
-        <source>Search</source>
-        <translation>검색</translation>
-    </message>
-    <message>
         <source>OK</source>
         <translation>확인</translation>
     </message>
@@ -4590,6 +4574,47 @@ Save the changes?</source>
     </message>
 </context>
 <context>
+    <name>SearchField</name>
+    <message>
+        <source>Regular expression</source>
+        <translation>정규 표현식</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>검색</translation>
+    </message>
+    <message>
+        <source>Search by the words in any order.</source>
+        <translation>단어를 순서에 관계없이 검색합니다.</translation>
+    </message>
+    <message>
+        <source>Start the text with &quot;/&quot; to search by a regular expression, case-insensitive, e.g. &quot;/^windows&quot;.
+Its fragments are in the context menu.</source>
+        <translation>정규 표현식으로 검색하려면 텍스트를 &quot;/&quot;로 시작하세요(대소문자 구분 안 함). 예: &quot;/^windows&quot;.
+해당 조각은 컨텍스트 메뉴에 있습니다.</translation>
+    </message>
+    <message>
+        <source>Start of text</source>
+        <translation>텍스트 시작</translation>
+    </message>
+    <message>
+        <source>End of text</source>
+        <translation>텍스트 끝</translation>
+    </message>
+    <message>
+        <source>Any characters</source>
+        <translation>임의의 문자</translation>
+    </message>
+    <message>
+        <source>Or</source>
+        <translation>또는</translation>
+    </message>
+    <message>
+        <source>Path separator</source>
+        <translation>경로 구분 기호</translation>
+    </message>
+</context>
+<context>
     <name>ServiceListModel</name>
     <message>
         <source>Service Name</source>
@@ -4659,10 +4684,6 @@ Fort가 다른 서비스와 별도로 볼 수 있게 함</translation>
     <message>
         <source>Refresh</source>
         <translation>새로 고침</translation>
-    </message>
-    <message>
-        <source>Search</source>
-        <translation>검색</translation>
     </message>
     <message>
         <source>Services</source>
@@ -5216,10 +5237,6 @@ Packet loss: %2</source>
     <message>
         <source>Find</source>
         <translation>찾기</translation>
-    </message>
-    <message>
-        <source>Search</source>
-        <translation>검색</translation>
     </message>
     <message>
         <source>Are you sure to remove statistics for selected program?</source>

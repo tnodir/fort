@@ -121,10 +121,6 @@
 <context>
     <name>ActivityWindow</name>
     <message>
-        <source>Search</source>
-        <translation>Căutare</translation>
-    </message>
-    <message>
         <source>Group by Programs</source>
         <translation>Grupare după programe</translation>
     </message>
@@ -813,10 +809,6 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
     <message>
         <source>Find</source>
         <translation>Caută</translation>
-    </message>
-    <message>
-        <source>Search</source>
-        <translation>Căutare</translation>
     </message>
     <message>
         <source>Auto scroll</source>
@@ -3761,10 +3753,6 @@ Verificați dacă există alt program cu aceeași cale.</translation>
         <translation>Curăță învechitele</translation>
     </message>
     <message>
-        <source>Search</source>
-        <translation>Căutare</translation>
-    </message>
-    <message>
         <source>Find</source>
         <translation>Caută</translation>
     </message>
@@ -4466,10 +4454,6 @@ Salvați modificările?</translation>
         <translation>Sigur doriți să eliminați regula selectată?</translation>
     </message>
     <message>
-        <source>Search</source>
-        <translation>Căutare</translation>
-    </message>
-    <message>
         <source>OK</source>
         <translation>OK</translation>
     </message>
@@ -4590,6 +4574,47 @@ Salvați modificările?</translation>
     </message>
 </context>
 <context>
+    <name>SearchField</name>
+    <message>
+        <source>Regular expression</source>
+        <translation>Expresie regulată</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Căutare</translation>
+    </message>
+    <message>
+        <source>Search by the words in any order.</source>
+        <translation>Căutare după cuvinte în orice ordine.</translation>
+    </message>
+    <message>
+        <source>Start the text with &quot;/&quot; to search by a regular expression, case-insensitive, e.g. &quot;/^windows&quot;.
+Its fragments are in the context menu.</source>
+        <translation>Începeți textul cu „/” pentru a căuta după o expresie regulată, fără a ține cont de majuscule, de ex. „/^windows”.
+Fragmentele ei sunt în meniul contextual.</translation>
+    </message>
+    <message>
+        <source>Start of text</source>
+        <translation>Începutul textului</translation>
+    </message>
+    <message>
+        <source>End of text</source>
+        <translation>Sfârșitul textului</translation>
+    </message>
+    <message>
+        <source>Any characters</source>
+        <translation>Orice caractere</translation>
+    </message>
+    <message>
+        <source>Or</source>
+        <translation>Sau</translation>
+    </message>
+    <message>
+        <source>Path separator</source>
+        <translation>Separator de cale</translation>
+    </message>
+</context>
+<context>
     <name>ServiceListModel</name>
     <message>
         <source>Service Name</source>
@@ -4659,10 +4684,6 @@ astfel încât Fort să îl vadă separat de celelalte servicii</translation>
     <message>
         <source>Refresh</source>
         <translation>Reîmprospătează</translation>
-    </message>
-    <message>
-        <source>Search</source>
-        <translation>Căutare</translation>
     </message>
     <message>
         <source>Services</source>
@@ -5216,10 +5237,6 @@ Pierdere de pachete: %2</translation>
     <message>
         <source>Find</source>
         <translation>Caută</translation>
-    </message>
-    <message>
-        <source>Search</source>
-        <translation>Căutare</translation>
     </message>
     <message>
         <source>Are you sure to remove statistics for selected program?</source>

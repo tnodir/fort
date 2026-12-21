@@ -121,10 +121,6 @@
 <context>
     <name>ActivityWindow</name>
     <message>
-        <source>Search</source>
-        <translation>搜索</translation>
-    </message>
-    <message>
         <source>Group by Programs</source>
         <translation>按应用程序分组</translation>
     </message>
@@ -813,10 +809,6 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Find</source>
         <translation>查找</translation>
-    </message>
-    <message>
-        <source>Search</source>
-        <translation>搜索</translation>
     </message>
     <message>
         <source>Auto scroll</source>
@@ -3761,10 +3753,6 @@ Please check other program with the same path.</source>
         <translation>清理过时的数据</translation>
     </message>
     <message>
-        <source>Search</source>
-        <translation>搜索</translation>
-    </message>
-    <message>
         <source>Find</source>
         <translation>查找</translation>
     </message>
@@ -4466,10 +4454,6 @@ Save the changes?</source>
         <translation>您确定要删除所选的规则吗？</translation>
     </message>
     <message>
-        <source>Search</source>
-        <translation>搜索</translation>
-    </message>
-    <message>
         <source>OK</source>
         <translation>确定</translation>
     </message>
@@ -4590,6 +4574,47 @@ Save the changes?</source>
     </message>
 </context>
 <context>
+    <name>SearchField</name>
+    <message>
+        <source>Regular expression</source>
+        <translation>正则表达式</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>搜索</translation>
+    </message>
+    <message>
+        <source>Search by the words in any order.</source>
+        <translation>按任意顺序的词语搜索。</translation>
+    </message>
+    <message>
+        <source>Start the text with &quot;/&quot; to search by a regular expression, case-insensitive, e.g. &quot;/^windows&quot;.
+Its fragments are in the context menu.</source>
+        <translation>以“/”开头可按正则表达式搜索，不区分大小写，例如“/^windows”。
+其片段位于右键菜单中。</translation>
+    </message>
+    <message>
+        <source>Start of text</source>
+        <translation>文本开头</translation>
+    </message>
+    <message>
+        <source>End of text</source>
+        <translation>文本结尾</translation>
+    </message>
+    <message>
+        <source>Any characters</source>
+        <translation>任意字符</translation>
+    </message>
+    <message>
+        <source>Or</source>
+        <translation>或</translation>
+    </message>
+    <message>
+        <source>Path separator</source>
+        <translation>路径分隔符</translation>
+    </message>
+</context>
+<context>
     <name>ServiceListModel</name>
     <message>
         <source>Service Name</source>
@@ -4659,10 +4684,6 @@ so Fort can see it separately from the other services</source>
     <message>
         <source>Refresh</source>
         <translation>刷新</translation>
-    </message>
-    <message>
-        <source>Search</source>
-        <translation>搜索</translation>
     </message>
     <message>
         <source>Services</source>
@@ -5216,10 +5237,6 @@ Packet loss: %2</source>
     <message>
         <source>Find</source>
         <translation>查找</translation>
-    </message>
-    <message>
-        <source>Search</source>
-        <translation>搜索</translation>
     </message>
     <message>
         <source>Are you sure to remove statistics for selected program?</source>

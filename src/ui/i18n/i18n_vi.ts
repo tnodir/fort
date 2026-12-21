@@ -121,10 +121,6 @@
 <context>
     <name>ActivityWindow</name>
     <message>
-        <source>Search</source>
-        <translation>Tìm kiếm</translation>
-    </message>
-    <message>
         <source>Group by Programs</source>
         <translation>Nhóm theo chương trình</translation>
     </message>
@@ -813,10 +809,6 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
     <message>
         <source>Find</source>
         <translation>Tìm</translation>
-    </message>
-    <message>
-        <source>Search</source>
-        <translation>Tìm kiếm</translation>
     </message>
     <message>
         <source>Auto scroll</source>
@@ -3761,10 +3753,6 @@ Vui lòng kiểm tra chương trình khác có cùng đường dẫn.</translati
         <translation>Dọn dẹp mục cũ</translation>
     </message>
     <message>
-        <source>Search</source>
-        <translation>Tìm kiếm</translation>
-    </message>
-    <message>
         <source>Find</source>
         <translation>Tìm</translation>
     </message>
@@ -4466,10 +4454,6 @@ Lưu các thay đổi?</translation>
         <translation>Bạn có chắc chắn muốn gỡ bỏ quy tắc đã chọn không?</translation>
     </message>
     <message>
-        <source>Search</source>
-        <translation>Tìm kiếm</translation>
-    </message>
-    <message>
         <source>OK</source>
         <translation>OK</translation>
     </message>
@@ -4590,6 +4574,47 @@ Lưu các thay đổi?</translation>
     </message>
 </context>
 <context>
+    <name>SearchField</name>
+    <message>
+        <source>Regular expression</source>
+        <translation>Biểu thức chính quy</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Tìm kiếm</translation>
+    </message>
+    <message>
+        <source>Search by the words in any order.</source>
+        <translation>Tìm theo các từ với thứ tự bất kỳ.</translation>
+    </message>
+    <message>
+        <source>Start the text with &quot;/&quot; to search by a regular expression, case-insensitive, e.g. &quot;/^windows&quot;.
+Its fragments are in the context menu.</source>
+        <translation>Bắt đầu văn bản bằng &quot;/&quot; để tìm theo biểu thức chính quy, không phân biệt chữ hoa chữ thường, ví dụ &quot;/^windows&quot;.
+Các thành phần của nó có trong menu ngữ cảnh.</translation>
+    </message>
+    <message>
+        <source>Start of text</source>
+        <translation>Đầu văn bản</translation>
+    </message>
+    <message>
+        <source>End of text</source>
+        <translation>Cuối văn bản</translation>
+    </message>
+    <message>
+        <source>Any characters</source>
+        <translation>Ký tự bất kỳ</translation>
+    </message>
+    <message>
+        <source>Or</source>
+        <translation>Hoặc</translation>
+    </message>
+    <message>
+        <source>Path separator</source>
+        <translation>Dấu phân cách đường dẫn</translation>
+    </message>
+</context>
+<context>
     <name>ServiceListModel</name>
     <message>
         <source>Service Name</source>
@@ -4659,10 +4684,6 @@ so Fort can see it separately from the other services</source>
     <message>
         <source>Refresh</source>
         <translation>Làm mới</translation>
-    </message>
-    <message>
-        <source>Search</source>
-        <translation>Tìm kiếm</translation>
     </message>
     <message>
         <source>Services</source>
@@ -5216,10 +5237,6 @@ Mất gói tin: %2</translation>
     <message>
         <source>Find</source>
         <translation>Tìm</translation>
-    </message>
-    <message>
-        <source>Search</source>
-        <translation>Tìm kiếm</translation>
     </message>
     <message>
         <source>Are you sure to remove statistics for selected program?</source>

@@ -121,10 +121,6 @@
 <context>
     <name>ActivityWindow</name>
     <message>
-        <source>Search</source>
-        <translation>جستجو</translation>
-    </message>
-    <message>
         <source>Group by Programs</source>
         <translation>گروه‌بندی بر اساس برنامه‌ها</translation>
     </message>
@@ -813,10 +809,6 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Find</source>
         <translation>یافتن</translation>
-    </message>
-    <message>
-        <source>Search</source>
-        <translation>جستجو</translation>
     </message>
     <message>
         <source>Auto scroll</source>
@@ -3761,10 +3753,6 @@ Please check other program with the same path.</source>
         <translation>پاک‌سازی موارد منسوخ</translation>
     </message>
     <message>
-        <source>Search</source>
-        <translation>جستجو</translation>
-    </message>
-    <message>
         <source>Find</source>
         <translation>یافتن</translation>
     </message>
@@ -4466,10 +4454,6 @@ Save the changes?</source>
         <translation>آیا از حذف قانون انتخاب‌شده اطمینان دارید؟</translation>
     </message>
     <message>
-        <source>Search</source>
-        <translation>جستجو</translation>
-    </message>
-    <message>
         <source>OK</source>
         <translation>تأیید</translation>
     </message>
@@ -4590,6 +4574,47 @@ Save the changes?</source>
     </message>
 </context>
 <context>
+    <name>SearchField</name>
+    <message>
+        <source>Regular expression</source>
+        <translation>عبارت باقاعده</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>جستجو</translation>
+    </message>
+    <message>
+        <source>Search by the words in any order.</source>
+        <translation>جستجو بر اساس واژه‌ها با هر ترتیبی.</translation>
+    </message>
+    <message>
+        <source>Start the text with &quot;/&quot; to search by a regular expression, case-insensitive, e.g. &quot;/^windows&quot;.
+Its fragments are in the context menu.</source>
+        <translation>برای جستجو با عبارت باقاعده، بدون حساسیت به بزرگی و کوچکی حروف، متن را با «/» آغاز کنید، مثلاً «/^windows».
+اجزای آن در منوی زمینه هستند.</translation>
+    </message>
+    <message>
+        <source>Start of text</source>
+        <translation>ابتدای متن</translation>
+    </message>
+    <message>
+        <source>End of text</source>
+        <translation>انتهای متن</translation>
+    </message>
+    <message>
+        <source>Any characters</source>
+        <translation>هر نویسه‌ای</translation>
+    </message>
+    <message>
+        <source>Or</source>
+        <translation>یا</translation>
+    </message>
+    <message>
+        <source>Path separator</source>
+        <translation>جداکننده مسیر</translation>
+    </message>
+</context>
+<context>
     <name>ServiceListModel</name>
     <message>
         <source>Service Name</source>
@@ -4659,10 +4684,6 @@ so Fort can see it separately from the other services</source>
     <message>
         <source>Refresh</source>
         <translation>تازه‌سازی</translation>
-    </message>
-    <message>
-        <source>Search</source>
-        <translation>جستجو</translation>
     </message>
     <message>
         <source>Services</source>
@@ -5216,10 +5237,6 @@ Packet loss: %2</source>
     <message>
         <source>Find</source>
         <translation>یافتن</translation>
-    </message>
-    <message>
-        <source>Search</source>
-        <translation>جستجو</translation>
     </message>
     <message>
         <source>Are you sure to remove statistics for selected program?</source>

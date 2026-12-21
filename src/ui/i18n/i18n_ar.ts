@@ -121,10 +121,6 @@
 <context>
     <name>ActivityWindow</name>
     <message>
-        <source>Search</source>
-        <translation>البحث</translation>
-    </message>
-    <message>
         <source>Group by Programs</source>
         <translation>تجميع حسب البرامج</translation>
     </message>
@@ -813,10 +809,6 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Find</source>
         <translation>بحث</translation>
-    </message>
-    <message>
-        <source>Search</source>
-        <translation>البحث</translation>
     </message>
     <message>
         <source>Auto scroll</source>
@@ -3761,10 +3753,6 @@ Please check other program with the same path.</source>
         <translation>التخلص من البرامج المفقودة</translation>
     </message>
     <message>
-        <source>Search</source>
-        <translation>البحث</translation>
-    </message>
-    <message>
         <source>Find</source>
         <translation>بحث</translation>
     </message>
@@ -4466,10 +4454,6 @@ Save the changes?</source>
         <translation>هل تريد حذف جميع القواعد المحددة؟</translation>
     </message>
     <message>
-        <source>Search</source>
-        <translation>البحث</translation>
-    </message>
-    <message>
         <source>OK</source>
         <translation>موافق</translation>
     </message>
@@ -4590,6 +4574,47 @@ Save the changes?</source>
     </message>
 </context>
 <context>
+    <name>SearchField</name>
+    <message>
+        <source>Regular expression</source>
+        <translation>تعبير نمطي</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>البحث</translation>
+    </message>
+    <message>
+        <source>Search by the words in any order.</source>
+        <translation>البحث بالكلمات بأي ترتيب.</translation>
+    </message>
+    <message>
+        <source>Start the text with &quot;/&quot; to search by a regular expression, case-insensitive, e.g. &quot;/^windows&quot;.
+Its fragments are in the context menu.</source>
+        <translation>ابدأ النص بـ &quot;/&quot; للبحث بتعبير نمطي دون التمييز بين الأحرف الكبيرة والصغيرة، مثل &quot;/^windows&quot;.
+أجزاؤه موجودة في قائمة السياق.</translation>
+    </message>
+    <message>
+        <source>Start of text</source>
+        <translation>بداية النص</translation>
+    </message>
+    <message>
+        <source>End of text</source>
+        <translation>نهاية النص</translation>
+    </message>
+    <message>
+        <source>Any characters</source>
+        <translation>أي أحرف</translation>
+    </message>
+    <message>
+        <source>Or</source>
+        <translation>أو</translation>
+    </message>
+    <message>
+        <source>Path separator</source>
+        <translation>فاصل المسار</translation>
+    </message>
+</context>
+<context>
     <name>ServiceListModel</name>
     <message>
         <source>Service Name</source>
@@ -4659,10 +4684,6 @@ so Fort can see it separately from the other services</source>
     <message>
         <source>Refresh</source>
         <translation>تحديث</translation>
-    </message>
-    <message>
-        <source>Search</source>
-        <translation>البحث</translation>
     </message>
     <message>
         <source>Services</source>
@@ -5216,10 +5237,6 @@ Packet loss: %2</source>
     <message>
         <source>Find</source>
         <translation>بحث</translation>
-    </message>
-    <message>
-        <source>Search</source>
-        <translation>البحث</translation>
     </message>
     <message>
         <source>Are you sure to remove statistics for selected program?</source>

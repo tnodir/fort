@@ -121,10 +121,6 @@
 <context>
     <name>ActivityWindow</name>
     <message>
-        <source>Search</source>
-        <translation>Ara</translation>
-    </message>
-    <message>
         <source>Group by Programs</source>
         <translation>Programlara göre grupla</translation>
     </message>
@@ -813,10 +809,6 @@ Yeni bir yedeğin olduğundan emin ol.</translation>
     <message>
         <source>Find</source>
         <translation>Bul</translation>
-    </message>
-    <message>
-        <source>Search</source>
-        <translation>Ara</translation>
     </message>
     <message>
         <source>Auto scroll</source>
@@ -3760,10 +3752,6 @@ Lütfen aynı yolu kullanan başka bir programı dene.</translation>
         <translation>Eski Öğeleri Temizle</translation>
     </message>
     <message>
-        <source>Search</source>
-        <translation>Ara</translation>
-    </message>
-    <message>
         <source>Find</source>
         <translation>Bul</translation>
     </message>
@@ -4465,10 +4453,6 @@ Değişiklikler kaydedilsin mi?</translation>
         <translation>Seçili kuralı kaldırmak istediğinden emin misin?</translation>
     </message>
     <message>
-        <source>Search</source>
-        <translation>Ara</translation>
-    </message>
-    <message>
         <source>OK</source>
         <translation>Tamam</translation>
     </message>
@@ -4589,6 +4573,47 @@ Değişiklikler kaydedilsin mi?</translation>
     </message>
 </context>
 <context>
+    <name>SearchField</name>
+    <message>
+        <source>Regular expression</source>
+        <translation>Düzenli İfade</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Ara</translation>
+    </message>
+    <message>
+        <source>Search by the words in any order.</source>
+        <translation>Kelimeleri herhangi bir sırayla arar.</translation>
+    </message>
+    <message>
+        <source>Start the text with &quot;/&quot; to search by a regular expression, case-insensitive, e.g. &quot;/^windows&quot;.
+Its fragments are in the context menu.</source>
+        <translation>Büyük/küçük harf duyarsız olarak düzenli ifadeyle aramak için metne &quot;/&quot; ile başlayın, örn. &quot;/^windows&quot;.
+Parçaları bağlam menüsündedir.</translation>
+    </message>
+    <message>
+        <source>Start of text</source>
+        <translation>Metnin Başı</translation>
+    </message>
+    <message>
+        <source>End of text</source>
+        <translation>Metnin Sonu</translation>
+    </message>
+    <message>
+        <source>Any characters</source>
+        <translation>Herhangi Karakterler</translation>
+    </message>
+    <message>
+        <source>Or</source>
+        <translation>Veya</translation>
+    </message>
+    <message>
+        <source>Path separator</source>
+        <translation>Yol Ayırıcı</translation>
+    </message>
+</context>
+<context>
     <name>ServiceListModel</name>
     <message>
         <source>Service Name</source>
@@ -4658,10 +4683,6 @@ böylece Fort onu diğer hizmetlerden ayrı görebilir</translation>
     <message>
         <source>Refresh</source>
         <translation>Yenile</translation>
-    </message>
-    <message>
-        <source>Search</source>
-        <translation>Ara</translation>
     </message>
     <message>
         <source>Services</source>
@@ -5215,10 +5236,6 @@ Paket kaybı: %2</translation>
     <message>
         <source>Find</source>
         <translation>Bul</translation>
-    </message>
-    <message>
-        <source>Search</source>
-        <translation>Ara</translation>
     </message>
     <message>
         <source>Are you sure to remove statistics for selected program?</source>

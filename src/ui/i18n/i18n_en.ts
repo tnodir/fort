@@ -121,10 +121,6 @@
 <context>
     <name>ActivityWindow</name>
     <message>
-        <source>Search</source>
-        <translation></translation>
-    </message>
-    <message>
         <source>Group by Programs</source>
         <translation></translation>
     </message>
@@ -810,10 +806,6 @@ Make sure that you have a fresh backup.</source>
     </message>
     <message>
         <source>Find</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Search</source>
         <translation></translation>
     </message>
     <message>
@@ -3695,10 +3687,6 @@ Please check other program with the same path.</source>
         <translation></translation>
     </message>
     <message>
-        <source>Search</source>
-        <translation></translation>
-    </message>
-    <message>
         <source>Find</source>
         <translation></translation>
     </message>
@@ -4387,10 +4375,6 @@ Save the changes?</source>
         <translation></translation>
     </message>
     <message>
-        <source>Search</source>
-        <translation></translation>
-    </message>
-    <message>
         <source>OK</source>
         <translation></translation>
     </message>
@@ -4511,6 +4495,46 @@ Save the changes?</source>
     </message>
 </context>
 <context>
+    <name>SearchField</name>
+    <message>
+        <source>Regular expression</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Search by the words in any order.</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Start the text with &quot;/&quot; to search by a regular expression, case-insensitive, e.g. &quot;/^windows&quot;.
+Its fragments are in the context menu.</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Start of text</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>End of text</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Any characters</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Or</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Path separator</source>
+        <translation></translation>
+    </message>
+</context>
+<context>
     <name>ServiceListModel</name>
     <message>
         <source>Service Name</source>
@@ -4578,10 +4602,6 @@ so Fort can see it separately from the other services</source>
     </message>
     <message>
         <source>Refresh</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Search</source>
         <translation></translation>
     </message>
     <message>
@@ -5134,10 +5154,6 @@ Packet loss: %2</source>
     </message>
     <message>
         <source>Find</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Search</source>
         <translation></translation>
     </message>
     <message>

@@ -121,10 +121,6 @@
 <context>
     <name>ActivityWindow</name>
     <message>
-        <source>Search</source>
-        <translation>Rechercher</translation>
-    </message>
-    <message>
         <source>Group by Programs</source>
         <translation>Grouper par programmes</translation>
     </message>
@@ -813,10 +809,6 @@ Assurez-vous que vous avez une nouvelle sauvegarde.</translation>
     <message>
         <source>Find</source>
         <translation>Trouver</translation>
-    </message>
-    <message>
-        <source>Search</source>
-        <translation>Rechercher</translation>
     </message>
     <message>
         <source>Auto scroll</source>
@@ -3761,10 +3753,6 @@ Veuillez vérifier un autre programme avec le même chemin.</translation>
         <translation>Purge obsolète</translation>
     </message>
     <message>
-        <source>Search</source>
-        <translation>Rechercher</translation>
-    </message>
-    <message>
         <source>Find</source>
         <translation>Chercher</translation>
     </message>
@@ -4466,10 +4454,6 @@ Enregistrer les modifications ?</translation>
         <translation>Êtes-vous sûr de retirer la règle sélectionnée ?</translation>
     </message>
     <message>
-        <source>Search</source>
-        <translation>Rechercher</translation>
-    </message>
-    <message>
         <source>OK</source>
         <translation>Ok</translation>
     </message>
@@ -4590,6 +4574,47 @@ Enregistrer les modifications ?</translation>
     </message>
 </context>
 <context>
+    <name>SearchField</name>
+    <message>
+        <source>Regular expression</source>
+        <translation>Expression régulière</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Rechercher</translation>
+    </message>
+    <message>
+        <source>Search by the words in any order.</source>
+        <translation>Rechercher les mots dans n&apos;importe quel ordre.</translation>
+    </message>
+    <message>
+        <source>Start the text with &quot;/&quot; to search by a regular expression, case-insensitive, e.g. &quot;/^windows&quot;.
+Its fragments are in the context menu.</source>
+        <translation>Commencez le texte par &quot;/&quot; pour rechercher par une expression régulière, sans tenir compte de la casse, p. ex. &quot;/^windows&quot;.
+Ses fragments sont dans le menu contextuel.</translation>
+    </message>
+    <message>
+        <source>Start of text</source>
+        <translation>Début du texte</translation>
+    </message>
+    <message>
+        <source>End of text</source>
+        <translation>Fin du texte</translation>
+    </message>
+    <message>
+        <source>Any characters</source>
+        <translation>N&apos;importe quels caractères</translation>
+    </message>
+    <message>
+        <source>Or</source>
+        <translation>Ou</translation>
+    </message>
+    <message>
+        <source>Path separator</source>
+        <translation>Séparateur de chemin</translation>
+    </message>
+</context>
+<context>
     <name>ServiceListModel</name>
     <message>
         <source>Service Name</source>
@@ -4659,10 +4684,6 @@ pour que Fort le voie séparément des autres services</translation>
     <message>
         <source>Refresh</source>
         <translation>Actualiser</translation>
-    </message>
-    <message>
-        <source>Search</source>
-        <translation>Rechercher</translation>
     </message>
     <message>
         <source>Services</source>
@@ -5216,10 +5237,6 @@ Perte de paquets : %2</translation>
     <message>
         <source>Find</source>
         <translation>Trouver</translation>
-    </message>
-    <message>
-        <source>Search</source>
-        <translation>Rechercher</translation>
     </message>
     <message>
         <source>Are you sure to remove statistics for selected program?</source>

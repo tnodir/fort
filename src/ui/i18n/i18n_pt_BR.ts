@@ -121,10 +121,6 @@
 <context>
     <name>ActivityWindow</name>
     <message>
-        <source>Search</source>
-        <translation>Buscar</translation>
-    </message>
-    <message>
         <source>Group by Programs</source>
         <translation>Agrupar por programas</translation>
     </message>
@@ -812,10 +808,6 @@ Certifique-se de que possui um backup recente.</translation>
     <message>
         <source>Find</source>
         <translation>Localizar</translation>
-    </message>
-    <message>
-        <source>Search</source>
-        <translation>Buscar</translation>
     </message>
     <message>
         <source>Auto scroll</source>
@@ -3760,10 +3752,6 @@ Por favor verifique se existe outro programa com o mesmo caminho.</translation>
         <translation>Limpar obsoleto</translation>
     </message>
     <message>
-        <source>Search</source>
-        <translation>Buscar</translation>
-    </message>
-    <message>
         <source>Find</source>
         <translation>Localizar</translation>
     </message>
@@ -4465,10 +4453,6 @@ Salvar as alterações?</translation>
         <translation>Você tem certeza que quer remover a regra selecionada?</translation>
     </message>
     <message>
-        <source>Search</source>
-        <translation>Busque</translation>
-    </message>
-    <message>
         <source>OK</source>
         <translation>Ok</translation>
     </message>
@@ -4589,6 +4573,47 @@ Salvar as alterações?</translation>
     </message>
 </context>
 <context>
+    <name>SearchField</name>
+    <message>
+        <source>Regular expression</source>
+        <translation>Expressão Regular</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Buscar</translation>
+    </message>
+    <message>
+        <source>Search by the words in any order.</source>
+        <translation>Busca pelas palavras em qualquer ordem.</translation>
+    </message>
+    <message>
+        <source>Start the text with &quot;/&quot; to search by a regular expression, case-insensitive, e.g. &quot;/^windows&quot;.
+Its fragments are in the context menu.</source>
+        <translation>Comece o texto com &quot;/&quot; para buscar por uma expressão regular, sem diferenciar maiúsculas de minúsculas, por exemplo &quot;/^windows&quot;.
+Seus fragmentos estão no menu de contexto.</translation>
+    </message>
+    <message>
+        <source>Start of text</source>
+        <translation>Início do Texto</translation>
+    </message>
+    <message>
+        <source>End of text</source>
+        <translation>Fim do Texto</translation>
+    </message>
+    <message>
+        <source>Any characters</source>
+        <translation>Quaisquer Caracteres</translation>
+    </message>
+    <message>
+        <source>Or</source>
+        <translation>Ou</translation>
+    </message>
+    <message>
+        <source>Path separator</source>
+        <translation>Separador de Caminho</translation>
+    </message>
+</context>
+<context>
     <name>ServiceListModel</name>
     <message>
         <source>Service Name</source>
@@ -4658,10 +4683,6 @@ para que o Fort o veja separado dos outros serviços</translation>
     <message>
         <source>Refresh</source>
         <translation>Atualizar</translation>
-    </message>
-    <message>
-        <source>Search</source>
-        <translation>Buscar</translation>
     </message>
     <message>
         <source>Services</source>
@@ -5215,10 +5236,6 @@ Perda de pacotes: %2</translation>
     <message>
         <source>Find</source>
         <translation>Localizar</translation>
-    </message>
-    <message>
-        <source>Search</source>
-        <translation>Buscar</translation>
     </message>
     <message>
         <source>Are you sure to remove statistics for selected program?</source>

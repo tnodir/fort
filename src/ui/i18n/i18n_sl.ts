@@ -121,10 +121,6 @@
 <context>
     <name>ActivityWindow</name>
     <message>
-        <source>Search</source>
-        <translation>Poišči</translation>
-    </message>
-    <message>
         <source>Group by Programs</source>
         <translation>Združi po programih</translation>
     </message>
@@ -812,10 +808,6 @@ Prepričajte se, da imate svežo varnostno kopijo.</translation>
     </message>
     <message>
         <source>Find</source>
-        <translation>Poišči</translation>
-    </message>
-    <message>
-        <source>Search</source>
         <translation>Poišči</translation>
     </message>
     <message>
@@ -3761,10 +3753,6 @@ Preverite drug program z isto potjo.</translation>
         <translation>Počistiti zastarelo</translation>
     </message>
     <message>
-        <source>Search</source>
-        <translation>Poišči</translation>
-    </message>
-    <message>
         <source>Find</source>
         <translation>Poišči</translation>
     </message>
@@ -4466,10 +4454,6 @@ Shraniti spremembe?</translation>
         <translation>Ali ste prepričani, da želite odstraniti izbranega pravila?</translation>
     </message>
     <message>
-        <source>Search</source>
-        <translation>Poišči</translation>
-    </message>
-    <message>
         <source>OK</source>
         <translation>Vredu</translation>
     </message>
@@ -4590,6 +4574,47 @@ Shraniti spremembe?</translation>
     </message>
 </context>
 <context>
+    <name>SearchField</name>
+    <message>
+        <source>Regular expression</source>
+        <translation>Regularni izraz</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Poišči</translation>
+    </message>
+    <message>
+        <source>Search by the words in any order.</source>
+        <translation>Iskanje besed v poljubnem vrstnem redu.</translation>
+    </message>
+    <message>
+        <source>Start the text with &quot;/&quot; to search by a regular expression, case-insensitive, e.g. &quot;/^windows&quot;.
+Its fragments are in the context menu.</source>
+        <translation>Začnite besedilo z &quot;/&quot; za iskanje z regularnim izrazom, ne glede na velike in male črke, npr. &quot;/^windows&quot;.
+Njegovi deli so v priročnem meniju.</translation>
+    </message>
+    <message>
+        <source>Start of text</source>
+        <translation>Začetek besedila</translation>
+    </message>
+    <message>
+        <source>End of text</source>
+        <translation>Konec besedila</translation>
+    </message>
+    <message>
+        <source>Any characters</source>
+        <translation>Poljubni znaki</translation>
+    </message>
+    <message>
+        <source>Or</source>
+        <translation>Ali</translation>
+    </message>
+    <message>
+        <source>Path separator</source>
+        <translation>Ločilo poti</translation>
+    </message>
+</context>
+<context>
     <name>ServiceListModel</name>
     <message>
         <source>Service Name</source>
@@ -4659,10 +4684,6 @@ da jo Fort vidi ločeno od drugih storitev</translation>
     <message>
         <source>Refresh</source>
         <translation>Osveži</translation>
-    </message>
-    <message>
-        <source>Search</source>
-        <translation>Poišči</translation>
     </message>
     <message>
         <source>Services</source>
@@ -5215,10 +5236,6 @@ Izguba paketov: %2</translation>
     </message>
     <message>
         <source>Find</source>
-        <translation>Poišči</translation>
-    </message>
-    <message>
-        <source>Search</source>
         <translation>Poišči</translation>
     </message>
     <message>

@@ -121,10 +121,6 @@
 <context>
     <name>ActivityWindow</name>
     <message>
-        <source>Search</source>
-        <translation>検索</translation>
-    </message>
-    <message>
         <source>Group by Programs</source>
         <translation>プログラムでグループ化</translation>
     </message>
@@ -812,10 +808,6 @@ Make sure that you have a fresh backup.</source>
     </message>
     <message>
         <source>Find</source>
-        <translation>検索</translation>
-    </message>
-    <message>
-        <source>Search</source>
         <translation>検索</translation>
     </message>
     <message>
@@ -3761,10 +3753,6 @@ Please check other program with the same path.</source>
         <translation>廃止されたものを削除する</translation>
     </message>
     <message>
-        <source>Search</source>
-        <translation>検索</translation>
-    </message>
-    <message>
         <source>Find</source>
         <translation>検索</translation>
     </message>
@@ -4466,10 +4454,6 @@ Save the changes?</source>
         <translation>選択したルールを削除してもよろしいですか?</translation>
     </message>
     <message>
-        <source>Search</source>
-        <translation>検索</translation>
-    </message>
-    <message>
         <source>OK</source>
         <translation>OK</translation>
     </message>
@@ -4590,6 +4574,47 @@ Save the changes?</source>
     </message>
 </context>
 <context>
+    <name>SearchField</name>
+    <message>
+        <source>Regular expression</source>
+        <translation>正規表現</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>検索</translation>
+    </message>
+    <message>
+        <source>Search by the words in any order.</source>
+        <translation>単語を任意の順序で検索します。</translation>
+    </message>
+    <message>
+        <source>Start the text with &quot;/&quot; to search by a regular expression, case-insensitive, e.g. &quot;/^windows&quot;.
+Its fragments are in the context menu.</source>
+        <translation>正規表現で検索するには、テキストを「/」で始めてください (大文字と小文字は区別されません)。例: 「/^windows」。
+その要素はコンテキストメニューにあります。</translation>
+    </message>
+    <message>
+        <source>Start of text</source>
+        <translation>テキストの先頭</translation>
+    </message>
+    <message>
+        <source>End of text</source>
+        <translation>テキストの末尾</translation>
+    </message>
+    <message>
+        <source>Any characters</source>
+        <translation>任意の文字</translation>
+    </message>
+    <message>
+        <source>Or</source>
+        <translation>または</translation>
+    </message>
+    <message>
+        <source>Path separator</source>
+        <translation>パス区切り文字</translation>
+    </message>
+</context>
+<context>
     <name>ServiceListModel</name>
     <message>
         <source>Service Name</source>
@@ -4659,10 +4684,6 @@ Fort が他のサービスと区別して認識できるようにする</transla
     <message>
         <source>Refresh</source>
         <translation>更新</translation>
-    </message>
-    <message>
-        <source>Search</source>
-        <translation>検索</translation>
     </message>
     <message>
         <source>Services</source>
@@ -5215,10 +5236,6 @@ Packet loss: %2</source>
     </message>
     <message>
         <source>Find</source>
-        <translation>検索</translation>
-    </message>
-    <message>
-        <source>Search</source>
         <translation>検索</translation>
     </message>
     <message>

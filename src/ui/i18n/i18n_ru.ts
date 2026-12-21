@@ -121,10 +121,6 @@
 <context>
     <name>ActivityWindow</name>
     <message>
-        <source>Search</source>
-        <translation>Поиск</translation>
-    </message>
-    <message>
         <source>Group by Programs</source>
         <translation>Группировать по программам</translation>
     </message>
@@ -813,10 +809,6 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Find</source>
         <translation>Найти</translation>
-    </message>
-    <message>
-        <source>Search</source>
-        <translation>Поиск</translation>
     </message>
     <message>
         <source>Auto scroll</source>
@@ -3761,10 +3753,6 @@ Please check other program with the same path.</source>
         <translation>Очистить устаревшее</translation>
     </message>
     <message>
-        <source>Search</source>
-        <translation>Поиск</translation>
-    </message>
-    <message>
         <source>Find</source>
         <translation>Найти</translation>
     </message>
@@ -4466,10 +4454,6 @@ Save the changes?</source>
         <translation>Удалить выбранные правила?</translation>
     </message>
     <message>
-        <source>Search</source>
-        <translation>Поиск</translation>
-    </message>
-    <message>
         <source>OK</source>
         <translation>ОК</translation>
     </message>
@@ -4590,6 +4574,47 @@ Save the changes?</source>
     </message>
 </context>
 <context>
+    <name>SearchField</name>
+    <message>
+        <source>Regular expression</source>
+        <translation>Регулярное выражение</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Поиск</translation>
+    </message>
+    <message>
+        <source>Search by the words in any order.</source>
+        <translation>Поиск по словам в любом порядке.</translation>
+    </message>
+    <message>
+        <source>Start the text with &quot;/&quot; to search by a regular expression, case-insensitive, e.g. &quot;/^windows&quot;.
+Its fragments are in the context menu.</source>
+        <translation>Начните текст с &quot;/&quot;, чтобы искать по регулярному выражению без учёта регистра, например &quot;/^windows&quot;.
+Его фрагменты есть в контекстном меню.</translation>
+    </message>
+    <message>
+        <source>Start of text</source>
+        <translation>Начало текста</translation>
+    </message>
+    <message>
+        <source>End of text</source>
+        <translation>Конец текста</translation>
+    </message>
+    <message>
+        <source>Any characters</source>
+        <translation>Любые символы</translation>
+    </message>
+    <message>
+        <source>Or</source>
+        <translation>Или</translation>
+    </message>
+    <message>
+        <source>Path separator</source>
+        <translation>Разделитель пути</translation>
+    </message>
+</context>
+<context>
     <name>ServiceListModel</name>
     <message>
         <source>Service Name</source>
@@ -4659,10 +4684,6 @@ so Fort can see it separately from the other services</source>
     <message>
         <source>Refresh</source>
         <translation>Обновить</translation>
-    </message>
-    <message>
-        <source>Search</source>
-        <translation>Поиск</translation>
     </message>
     <message>
         <source>Services</source>
@@ -5216,10 +5237,6 @@ Packet loss: %2</source>
     <message>
         <source>Find</source>
         <translation>Найти</translation>
-    </message>
-    <message>
-        <source>Search</source>
-        <translation>Поиск</translation>
     </message>
     <message>
         <source>Are you sure to remove statistics for selected program?</source>
