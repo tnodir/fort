@@ -7,7 +7,6 @@
 #include <form/dialog/dialogutil.h>
 #include <fortglobal.h>
 #include <manager/windowmanager.h>
-#include <stat/statmanager.h>
 #include <util/fileutil.h>
 
 using namespace Fort;
@@ -29,8 +28,6 @@ void BackupController::exportBackup()
     if (path.isEmpty())
         return;
 
-    statManager()->exportBackup(path);
-
     const bool ok = confManager()->exportBackup(path);
 
     const auto icon = ok ? QMessageBox::Information : QMessageBox::Critical;
@@ -45,14 +42,8 @@ void BackupController::importBackup(bool onlyNewApps)
     if (path.isEmpty())
         return;
 
-    bool ok;
-    if (onlyNewApps) {
-        ok = confAppManager()->importAppsBackup(path);
-    } else {
-        statManager()->importBackup(path);
-
-        ok = confManager()->importBackup(path);
-    }
+    const bool ok = onlyNewApps ? confAppManager()->importAppsBackup(path)
+                                : confManager()->importBackup(path);
 
     const auto icon = ok ? QMessageBox::Information : QMessageBox::Critical;
     const auto title = ok ? tr("Backup Imported Successfully") : tr("Cannot Import Backup");

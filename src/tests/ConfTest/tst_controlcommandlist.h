@@ -11,6 +11,7 @@
 #include <inifilesettings.h>
 #include <mocks/mockdrivermanager.h>
 
+#include <sqlite/dbquery.h>
 #include <sqlite/sqlitedb.h>
 
 #include <appinfo/appinfocache.h>
@@ -36,6 +37,7 @@
 #include <fortglobal.h>
 #include <manager/windowmanager.h>
 #include <model/zonelistmodel.h>
+#include <stat/statmanager.h>
 #include <task/taskmanager.h>
 #include <task/taskzonedownloader.h>
 #include <user/usersettings.h>
@@ -485,18 +487,185 @@ TEST_F(ControlCommandListTest, backupNeedsWindows)
     }
 }
 
-TEST_F(ControlCommandListTest, importNoBackup)
+class ControlCommandBackupTest : public ControlCommandListTest
 {
-    UserSettings userSettings;
-    m_ioc.set<UserSettings>(userSettings);
+protected:
+    class UserFileSettings : public UserSettings
+    {
+    public:
+        explicit UserFileSettings(const QString &filePath) { setupIni(filePath); }
+    };
 
-    int closeCount = 0;
+    void SetUp() override;
+
+    bool process(const char *action) const;
+
+    bool spoilBackupFile(const char *fileName) const;
+
+    bool setTraffic(int bytes);
+    int traffic();
+
+    // A program of the options
+    bool addApp();
+    int appCount() const { return list(ControlCommandProg()).size(); }
+
+protected:
+    int m_closeCount = 0; // of the windows
+
+    const QString m_backupPath = m_dir.filePath("backup/");
+
+    UserFileSettings m_userSettings { m_dir.filePath("test.user.ini") };
+    StatManager m_statManager { m_dir.filePath("test.stat") };
+};
+
+void ControlCommandBackupTest::SetUp()
+{
+    ControlCommandListTest::SetUp();
+
+    m_ioc.set<UserSettings>(m_userSettings);
+    m_ioc.set<StatManager>(m_statManager);
+
+    m_statManager.setUp();
+
+    // The exported files
+    ASSERT_TRUE(FileUtil::writeFileData(m_settings.filePath(), "[base]\n"));
+    ASSERT_TRUE(FileUtil::writeFileData(m_userSettings.filePath(), "[base]\n"));
+
     QObject::connect(&m_windowManager, &WindowManager::aboutToCloseAllWindows, &m_windowManager,
-            [&] { ++closeCount; });
+            [&] { ++m_closeCount; });
+}
 
-    // The windows aren't closed
-    ASSERT_FALSE(m_confManager.importBackup(m_dir.filePath("none")));
-    ASSERT_EQ(closeCount, 0);
+bool ControlCommandBackupTest::process(const char *action) const
+{
+    const ProcessCommandResult r =
+            ControlCommandListTest::process(ControlCommandBackup(), { action, m_backupPath });
+
+    EXPECT_EQ(r.errorMessage, r.ok ? QString() : QString("Cannot %1 the backup").arg(action));
+
+    return r.ok;
+}
+
+bool ControlCommandBackupTest::spoilBackupFile(const char *fileName) const
+{
+    return FileUtil::writeFileData(
+            m_backupPath + fileName, QByteArray("Not a database. ").repeated(256));
+}
+
+bool ControlCommandBackupTest::setTraffic(int bytes)
+{
+    return DbQuery(m_statManager.sqliteDb())
+            .sql("INSERT OR REPLACE INTO traffic_day(traf_time, in_bytes, out_bytes)"
+                 " VALUES(1, ?1, 0);")
+            .vars({ bytes })
+            .executeOk();
+}
+
+int ControlCommandBackupTest::traffic()
+{
+    return DbQuery(m_statManager.sqliteDb())
+            .sql("SELECT in_bytes FROM traffic_day WHERE traf_time = 1;")
+            .execute()
+            .toInt();
+}
+
+bool ControlCommandBackupTest::addApp()
+{
+    App app;
+    app.appOriginPath = app.appPath = "C:\\test\\app1.exe";
+
+    return m_confAppManager.addOrUpdateApp(app);
+}
+
+TEST_F(ControlCommandBackupTest, exportImport)
+{
+    ASSERT_TRUE(setTraffic(1));
+    ASSERT_TRUE(process("export"));
+
+    ASSERT_TRUE(setTraffic(2));
+    ASSERT_TRUE(addApp());
+
+    // The windows are closed after the statistics' import
+    int closedTraffic = 0;
+    QObject::connect(&m_windowManager, &WindowManager::aboutToCloseAllWindows, &m_windowManager,
+            [&] { closedTraffic = traffic(); });
+
+    ASSERT_TRUE(process("import"));
+    ASSERT_EQ(traffic(), 1);
+    ASSERT_EQ(closedTraffic, 1);
+    ASSERT_EQ(appCount(), 0);
+    ASSERT_EQ(m_closeCount, 1);
+}
+
+TEST_F(ControlCommandBackupTest, importNoConf)
+{
+    ASSERT_TRUE(setTraffic(1));
+    ASSERT_TRUE(process("export"));
+    ASSERT_TRUE(FileUtil::removeFile(m_backupPath + "test.config"));
+
+    ASSERT_TRUE(setTraffic(2));
+
+    // Neither the statistics are imported, nor the windows are closed
+    ASSERT_FALSE(process("import"));
+    ASSERT_EQ(traffic(), 2);
+    ASSERT_EQ(m_closeCount, 0);
+}
+
+TEST_F(ControlCommandBackupTest, importBadConf)
+{
+    ASSERT_TRUE(setTraffic(1));
+    ASSERT_TRUE(process("export"));
+    ASSERT_TRUE(spoilBackupFile("test.config"));
+
+    ASSERT_TRUE(setTraffic(2));
+    ASSERT_TRUE(addApp());
+
+    // Neither the statistics and options are imported, nor the windows are closed
+    ASSERT_FALSE(process("import"));
+    ASSERT_EQ(traffic(), 2);
+    ASSERT_EQ(appCount(), 1);
+    ASSERT_EQ(m_closeCount, 0);
+}
+
+TEST_F(ControlCommandBackupTest, importNoStat)
+{
+    ASSERT_TRUE(process("export"));
+    ASSERT_TRUE(FileUtil::removeFile(m_backupPath + "test.stat"));
+
+    ASSERT_TRUE(setTraffic(2));
+    ASSERT_TRUE(addApp());
+
+    // The options of an old backup are imported
+    ASSERT_TRUE(process("import"));
+    ASSERT_EQ(traffic(), 2);
+    ASSERT_EQ(appCount(), 0);
+}
+
+TEST_F(ControlCommandBackupTest, importBadStat)
+{
+    ASSERT_TRUE(process("export"));
+    ASSERT_TRUE(spoilBackupFile("test.stat"));
+
+    ASSERT_TRUE(setTraffic(2));
+    ASSERT_TRUE(addApp());
+
+    // Neither the options are imported, nor the windows are closed
+    ASSERT_FALSE(process("import"));
+    ASSERT_EQ(traffic(), 2);
+    ASSERT_EQ(appCount(), 1);
+    ASSERT_EQ(m_closeCount, 0);
+}
+
+TEST_F(ControlCommandBackupTest, exportStatFailed)
+{
+    // The file can't be replaced
+    ASSERT_TRUE(FileUtil::makePath(m_backupPath + "test.stat"));
+
+    ASSERT_FALSE(process("export"));
+
+    // The options are exported anyway
+    for (const char *fileName : { "test.config", "test.ini", "test.user.ini" }) {
+        ASSERT_TRUE(FileUtil::fileExists(m_backupPath + fileName)) << fileName;
+    }
 }
 
 // The UI client's DB of a running Service

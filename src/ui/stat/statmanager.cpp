@@ -647,6 +647,10 @@ bool StatManager::importBackup(const QString &path)
 {
     const QString inPath = FileUtil::pathSlash(path);
 
+    // An old backup may have no statistics
+    if (!FileUtil::fileExists(backupDbFilePath(inPath)))
+        return true;
+
     // Import DB
     if (!importMasterBackup(inPath)) {
         qCWarning(LC) << "Import error:" << path;

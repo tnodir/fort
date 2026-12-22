@@ -71,9 +71,11 @@ public:
     bool loadTasks(const QList<TaskInfo *> &taskInfos);
     bool saveTasks(const QList<TaskInfo *> &taskInfos);
 
+    // Exports the statistics too: the options are exported even on its failure
     bool exportBackup(const QString &path);
     virtual bool exportMasterBackup(const QString &path);
 
+    // Imports the statistics too: nothing else is imported on its failure
     bool importBackup(const QString &path);
     virtual bool importMasterBackup(const QString &path);
 
@@ -100,6 +102,9 @@ signals:
 protected:
     void setErrorMessage(const QString &errorMessage) { m_errorMessage = errorMessage; }
 
+    bool exportConfBackup(const QString &path);
+
+    bool importConfBackup(const QString &path);
     bool importUserIni(const QString &path);
 
     virtual void setupTimers();

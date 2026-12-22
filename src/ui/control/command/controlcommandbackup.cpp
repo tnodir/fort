@@ -3,7 +3,6 @@
 #include <conf/confmanager.h>
 #include <control/controlworker.h>
 #include <fortglobal.h>
-#include <stat/statmanager.h>
 
 #include "controlcommandutil.h"
 
@@ -40,20 +39,11 @@ bool checkBackupUsage(const QVariantList &args, ProcessCommandResult &r)
 
 bool processCommandBackupAction(BackupAction backupAction, const QString &dirPath)
 {
-    auto statManager = Fort::statManager();
-    auto confManager = Fort::confManager();
-
     switch (backupAction) {
-    case BackupActionExport: {
-        statManager->exportBackup(dirPath);
-
-        return confManager->exportBackup(dirPath);
-    }
-    case BackupActionImport: {
-        statManager->importBackup(dirPath);
-
-        return confManager->importBackup(dirPath);
-    }
+    case BackupActionExport:
+        return confManager()->exportBackup(dirPath);
+    case BackupActionImport:
+        return confManager()->importBackup(dirPath);
     default:
         return false;
     }

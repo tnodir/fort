@@ -301,6 +301,13 @@ bool SqliteDb::setUserVersion(int v)
     return executeStr(sql);
 }
 
+int SqliteDb::fileUserVersion(const QString &filePath)
+{
+    SqliteDb db(filePath, SqliteDb::OpenDefaultReadOnly);
+
+    return db.open() ? db.userVersion() : 0;
+}
+
 QString SqliteDb::encoding()
 {
     return DbQuery(this).sql("PRAGMA encoding;").execute().toString();
@@ -390,13 +397,9 @@ QStringList SqliteDb::columnNames(const QString &tableName, const QString &schem
 bool SqliteDb::import(SqliteDb::MigrateOptions &opt)
 {
     // Get the importing DB version
-    {
-        SqliteDb db(opt.backupFilePath, SqliteDb::OpenDefaultReadOnly);
-        if (!db.open())
-            return false;
-
-        opt.userVersion = db.userVersion();
-    }
+    opt.userVersion = fileUserVersion(opt.backupFilePath);
+    if (opt.userVersion == 0)
+        return false;
 
     if (!importDb(opt))
         return false;

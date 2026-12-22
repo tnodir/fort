@@ -146,6 +146,9 @@ public:
     int userVersion();
     bool setUserVersion(int v);
 
+    // Of a closed DB's file, 0 if it can't be read
+    static int fileUserVersion(const QString &filePath);
+
     QString encoding();
     bool setEncoding(const QString &v);
 
