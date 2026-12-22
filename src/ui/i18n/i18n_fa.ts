@@ -2882,6 +2882,10 @@ or, without exclusive groups, ANY of its groups is enabled.</source>
         <translation>بررسی هشدارها</translation>
     </message>
     <message>
+        <source>Setup Wizard</source>
+        <translation>راهنمای راه‌اندازی</translation>
+    </message>
+    <message>
         <source>Installation</source>
         <translation>نصب</translation>
     </message>
@@ -4711,6 +4715,173 @@ so Fort can see it separately from the other services</source>
     </message>
 </context>
 <context>
+    <name>SetupDnsPage</name>
+    <message>
+        <source>DNS</source>
+        <translation>DNS</translation>
+    </message>
+    <message>
+        <source>Fort Firewall can resolve the host names of the sites itself. It&apos;s needed to filter the programs&apos; connections by the host names and to block the names of the Hosts Zones, e.g. of the ads.
+
+If you don&apos;t need it, leave it off.</source>
+        <translation>Fort Firewall می‌تواند نام میزبان سایت‌ها را خودش تبدیل کند. این کار برای فیلتر کردن اتصال‌های برنامه‌ها بر اساس نام میزبان و مسدود کردن نام‌های مناطق میزبان‌ها، مثلاً تبلیغات، لازم است.
+
+اگر به آن نیاز ندارید، خاموش بگذاریدش.</translation>
+    </message>
+    <message>
+        <source>The DNS filter works only with Fort Firewall&apos;s Windows Service: install it first</source>
+        <translation>فیلتر DNS فقط با سرویس ویندوز Fort Firewall کار می‌کند: ابتدا آن را نصب کنید</translation>
+    </message>
+    <message>
+        <source>Filter DNS</source>
+        <translation>فیلتر کردن DNS</translation>
+    </message>
+    <message>
+        <source>The programs resolving the names by DNS over HTTPS themselves, e.g. the browsers with Secure DNS, bypass it.</source>
+        <translation>برنامه‌هایی که خودشان نام‌ها را با DNS over HTTPS تبدیل می‌کنند، مثلاً مرورگرهای دارای DNS امن، از آن عبور می‌کنند.</translation>
+    </message>
+    <message>
+        <source>DNS provider:</source>
+        <translation>ارائه‌دهنده DNS:</translation>
+    </message>
+    <message>
+        <source>The adapters&apos; DNS servers are the ones of your network. The providers get the names by an encrypted connection.</source>
+        <translation>سرورهای DNS آداپتورها سرورهای شبکه شما هستند. ارائه‌دهندگان نام‌ها را از طریق اتصال رمزنگاری‌شده دریافت می‌کنند.</translation>
+    </message>
+</context>
+<context>
+    <name>SetupFilterModePage</name>
+    <message>
+        <source>Filter Mode</source>
+        <translation>حالت فیلتر</translation>
+    </message>
+    <message>
+        <source>The Filter Mode decides about the programs, which are not in the Programs list yet.
+
+It can be changed at any time by the tray icon&apos;s menu or in the Options.</source>
+        <translation>حالت فیلتر درباره برنامه‌هایی تصمیم می‌گیرد که هنوز در فهرست برنامه‌ها نیستند.
+
+هر زمان می‌توان آن را از منوی آیکون سینی یا در تنظیمات تغییر داد.</translation>
+    </message>
+    <message>
+        <source>Allow the new programs and add them to the list: start the programs you use, while it lasts. Then the Filter Mode switches to &quot;Ask to Connect&quot;.</source>
+        <translation>اجازه دادن به برنامه‌های جدید و افزودن آن‌ها به فهرست: تا وقتی فعال است برنامه‌هایی را که استفاده می‌کنید اجرا کنید. سپس حالت فیلتر به «پرسش برای اتصال» تغییر می‌کند.</translation>
+    </message>
+    <message>
+        <source>Pause the connections of a new program and ask you whether to allow it.</source>
+        <translation>مکث اتصال‌های برنامه جدید و پرسیدن از شما که به آن اجازه داده شود یا نه.</translation>
+    </message>
+    <message>
+        <source>Block the new programs without asking: allow the needed ones in the Programs window.</source>
+        <translation>مسدود کردن برنامه‌های جدید بدون پرسش: برنامه‌های لازم را در پنجره برنامه‌ها مجاز کنید.</translation>
+    </message>
+    <message>
+        <source>Allow the new programs without asking: only the ones blocked by you are blocked.</source>
+        <translation>اجازه دادن به برنامه‌های جدید بدون پرسش: فقط برنامه‌هایی که شما مسدود کرده‌اید مسدود می‌شوند.</translation>
+    </message>
+    <message>
+        <source>Leave the new programs to the other firewalls, e.g. Windows Defender Firewall, and don&apos;t add them to the list.</source>
+        <translation>سپردن برنامه‌های جدید به فایروال‌های دیگر، مثلاً فایروال Windows Defender، و نیفزودن آن‌ها به فهرست.</translation>
+    </message>
+</context>
+<context>
+    <name>SetupSchedulePage</name>
+    <message>
+        <source>Schedule</source>
+        <translation>زمان‌بندی</translation>
+    </message>
+    <message>
+        <source>Fort Firewall can download the fresh data by itself on a schedule.
+
+The tasks&apos; intervals are in the Schedule tab of the Options.</source>
+        <translation>Fort Firewall می‌تواند داده‌های تازه را خودش طبق زمان‌بندی دانلود کند.
+
+فاصله‌های زمانی وظایف در زبانه زمان‌بندی تنظیمات است.</translation>
+    </message>
+    <message>
+        <source>Checks for a new version of Fort Firewall and notifies you about it.</source>
+        <translation>بررسی نسخه جدید Fort Firewall و اطلاع دادن به شما.</translation>
+    </message>
+    <message>
+        <source>Downloads the database of the countries&apos; IP addresses: the countries are shown in the Connections window and can be used in the rules.</source>
+        <translation>دانلود پایگاه داده نشانی‌های IP کشورها: کشورها در پنجره اتصال‌ها نمایش داده می‌شوند و در قوانین قابل استفاده‌اند.</translation>
+    </message>
+    <message>
+        <source>Downloads the address lists of the enabled Zones. It&apos;s needed only if you use the Zones, e.g. to block the addresses of a list.</source>
+        <translation>دانلود فهرست نشانی‌های مناطق فعال. فقط اگر از مناطق استفاده می‌کنید لازم است، مثلاً برای مسدود کردن نشانی‌های یک فهرست.</translation>
+    </message>
+</context>
+<context>
+    <name>SetupServicesPage</name>
+    <message>
+        <source>Basic Services</source>
+        <translation>سرویس‌های پایه</translation>
+    </message>
+    <message>
+        <source>Windows and most of the programs need these services to work with the network.
+
+The checked ones are added to the Programs list as allowed, so they aren&apos;t blocked or asked about in any Filter Mode.</source>
+        <translation>ویندوز و بیشتر برنامه‌ها برای کار با شبکه به این سرویس‌ها نیاز دارند.
+
+موارد انتخاب‌شده به‌صورت مجاز به فهرست برنامه‌ها افزوده می‌شوند، بنابراین در هیچ حالت فیلتری مسدود یا درباره آن‌ها پرسیده نمی‌شود.</translation>
+    </message>
+    <message>
+        <source>Already allowed in the Programs list</source>
+        <translation>از قبل در فهرست برنامه‌ها مجاز است</translation>
+    </message>
+    <message>
+        <source>Some of these services share a process with other ones. The checked ones will get their own processes, after the computer is restarted.</source>
+        <translation>برخی از این سرویس‌ها فرایندی مشترک با سرویس‌های دیگر دارند. موارد انتخاب‌شده پس از راه‌اندازی مجدد رایانه فرایند خود را خواهند داشت.</translation>
+    </message>
+    <message>
+        <source>Some of these services share a process with other ones and can&apos;t be told from them. Run Fort Firewall as Administrator or install its Windows Service to give them their own processes.</source>
+        <translation>برخی از این سرویس‌ها فرایندی مشترک با سرویس‌های دیگر دارند و از هم قابل تشخیص نیستند. برای دادن فرایند جداگانه به آن‌ها، Fort Firewall را با دسترسی مدیر اجرا کنید یا سرویس ویندوز آن را نصب کنید.</translation>
+    </message>
+    <message>
+        <source>Cannot allow the services: %1</source>
+        <translation>امکان مجاز کردن سرویس‌ها نیست: %1</translation>
+    </message>
+    <message>
+        <source>Please restart the computer to give the basic services their own processes.</source>
+        <translation>لطفاً رایانه را دوباره راه‌اندازی کنید تا سرویس‌های پایه فرایند خود را داشته باشند.</translation>
+    </message>
+    <message>
+        <source>Finds the addresses of the host names for the programs. When it&apos;s blocked, the sites don&apos;t open.</source>
+        <translation>نشانی نام میزبان‌ها را برای برنامه‌ها پیدا می‌کند. اگر مسدود شود، سایت‌ها باز نمی‌شوند.</translation>
+    </message>
+    <message>
+        <source>Synchronizes the computer&apos;s clock. With a wrong time the secure connections fail.</source>
+        <translation>ساعت رایانه را همگام می‌کند. با زمان نادرست، اتصال‌های امن ناموفق می‌شوند.</translation>
+    </message>
+    <message>
+        <source>Checks the certificates of the sites and the signatures of the programs, updating the lists of the trusted and revoked ones.</source>
+        <translation>گواهی سایت‌ها و امضای برنامه‌ها را بررسی می‌کند و فهرست موارد معتبر و باطل‌شده را به‌روز می‌کند.</translation>
+    </message>
+</context>
+<context>
+    <name>SetupWizardWindow</name>
+    <message>
+        <source>Back</source>
+        <translation>قبلی</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>بعدی</translation>
+    </message>
+    <message>
+        <source>Finish</source>
+        <translation>پایان</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>لغو</translation>
+    </message>
+    <message>
+        <source>Setup Wizard</source>
+        <translation>راهنمای راه‌اندازی</translation>
+    </message>
+</context>
+<context>
     <name>SpeedLimitEditDialog</name>
     <message>
         <source>Name:</source>
@@ -5189,6 +5360,10 @@ Packet loss: %2</source>
     <message>
         <source>Units:</source>
         <translation>واحدها:</translation>
+    </message>
+    <message>
+        <source>Graph</source>
+        <translation>نمودار</translation>
     </message>
     <message>
         <source>Adaptive</source>

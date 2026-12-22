@@ -2882,6 +2882,10 @@ or, without exclusive groups, ANY of its groups is enabled.</source>
         <translation>Просмотр оповещений</translation>
     </message>
     <message>
+        <source>Setup Wizard</source>
+        <translation>Мастер настройки</translation>
+    </message>
+    <message>
         <source>Installation</source>
         <translation>Установка</translation>
     </message>
@@ -4711,6 +4715,173 @@ so Fort can see it separately from the other services</source>
     </message>
 </context>
 <context>
+    <name>SetupDnsPage</name>
+    <message>
+        <source>DNS</source>
+        <translation>DNS</translation>
+    </message>
+    <message>
+        <source>Fort Firewall can resolve the host names of the sites itself. It&apos;s needed to filter the programs&apos; connections by the host names and to block the names of the Hosts Zones, e.g. of the ads.
+
+If you don&apos;t need it, leave it off.</source>
+        <translation>Fort Firewall может сам определять адреса по именам хостов. Это нужно, чтобы фильтровать соединения программ по именам хостов и блокировать имена из Зон хостов, например рекламные.
+
+Если вам это не нужно, оставьте выключенным.</translation>
+    </message>
+    <message>
+        <source>The DNS filter works only with Fort Firewall&apos;s Windows Service: install it first</source>
+        <translation>DNS-фильтр работает только со Службой Fort Firewall для Windows: сначала установите её</translation>
+    </message>
+    <message>
+        <source>Filter DNS</source>
+        <translation>Фильтровать DNS</translation>
+    </message>
+    <message>
+        <source>The programs resolving the names by DNS over HTTPS themselves, e.g. the browsers with Secure DNS, bypass it.</source>
+        <translation>Программы, которые сами определяют имена через DNS over HTTPS, например браузеры с безопасным DNS, обходят его.</translation>
+    </message>
+    <message>
+        <source>DNS provider:</source>
+        <translation>DNS-провайдер:</translation>
+    </message>
+    <message>
+        <source>The adapters&apos; DNS servers are the ones of your network. The providers get the names by an encrypted connection.</source>
+        <translation>DNS-серверы адаптеров - это серверы вашей сети. Провайдеры получают имена по зашифрованному соединению.</translation>
+    </message>
+</context>
+<context>
+    <name>SetupFilterModePage</name>
+    <message>
+        <source>Filter Mode</source>
+        <translation>Режим фильтра</translation>
+    </message>
+    <message>
+        <source>The Filter Mode decides about the programs, which are not in the Programs list yet.
+
+It can be changed at any time by the tray icon&apos;s menu or in the Options.</source>
+        <translation>Режим фильтра решает, что делать с программами, которых ещё нет в списке Программ.
+
+Его можно в любой момент изменить в меню значка в трее или в Опциях.</translation>
+    </message>
+    <message>
+        <source>Allow the new programs and add them to the list: start the programs you use, while it lasts. Then the Filter Mode switches to &quot;Ask to Connect&quot;.</source>
+        <translation>Разрешать новые программы и добавлять их в список: запустите нужные вам программы, пока действует этот режим. Затем режим фильтра переключится на &quot;Запрос на соединение&quot;.</translation>
+    </message>
+    <message>
+        <source>Pause the connections of a new program and ask you whether to allow it.</source>
+        <translation>Приостанавливать соединения новой программы и спрашивать вас, разрешить ли её.</translation>
+    </message>
+    <message>
+        <source>Block the new programs without asking: allow the needed ones in the Programs window.</source>
+        <translation>Блокировать новые программы без вопросов: разрешите нужные в окне Программ.</translation>
+    </message>
+    <message>
+        <source>Allow the new programs without asking: only the ones blocked by you are blocked.</source>
+        <translation>Разрешать новые программы без вопросов: блокируются только заблокированные вами.</translation>
+    </message>
+    <message>
+        <source>Leave the new programs to the other firewalls, e.g. Windows Defender Firewall, and don&apos;t add them to the list.</source>
+        <translation>Оставлять новые программы другим брандмауэрам, например Брандмауэру Защитника Windows, и не добавлять их в список.</translation>
+    </message>
+</context>
+<context>
+    <name>SetupSchedulePage</name>
+    <message>
+        <source>Schedule</source>
+        <translation>Расписание</translation>
+    </message>
+    <message>
+        <source>Fort Firewall can download the fresh data by itself on a schedule.
+
+The tasks&apos; intervals are in the Schedule tab of the Options.</source>
+        <translation>Fort Firewall может сам загружать свежие данные по расписанию.
+
+Интервалы задач задаются на вкладке «Расписание» в Опциях.</translation>
+    </message>
+    <message>
+        <source>Checks for a new version of Fort Firewall and notifies you about it.</source>
+        <translation>Проверяет, не вышла ли новая версия Fort Firewall, и уведомляет вас о ней.</translation>
+    </message>
+    <message>
+        <source>Downloads the database of the countries&apos; IP addresses: the countries are shown in the Connections window and can be used in the rules.</source>
+        <translation>Загружает базу IP-адресов стран: страны показываются в окне Соединений, и их можно использовать в Правилах.</translation>
+    </message>
+    <message>
+        <source>Downloads the address lists of the enabled Zones. It&apos;s needed only if you use the Zones, e.g. to block the addresses of a list.</source>
+        <translation>Загружает списки адресов включённых Зон. Нужно, только если вы используете Зоны, например чтобы блокировать адреса из списка.</translation>
+    </message>
+</context>
+<context>
+    <name>SetupServicesPage</name>
+    <message>
+        <source>Basic Services</source>
+        <translation>Основные службы</translation>
+    </message>
+    <message>
+        <source>Windows and most of the programs need these services to work with the network.
+
+The checked ones are added to the Programs list as allowed, so they aren&apos;t blocked or asked about in any Filter Mode.</source>
+        <translation>Эти службы нужны Windows и большинству программ для работы с сетью.
+
+Отмеченные добавляются в список Программ как разрешённые, поэтому они не блокируются и по ним не задаются вопросы ни в одном режиме фильтра.</translation>
+    </message>
+    <message>
+        <source>Already allowed in the Programs list</source>
+        <translation>Уже разрешена в списке Программ</translation>
+    </message>
+    <message>
+        <source>Some of these services share a process with other ones. The checked ones will get their own processes, after the computer is restarted.</source>
+        <translation>Некоторые из этих служб делят процесс с другими. Отмеченные получат собственные процессы после перезагрузки компьютера.</translation>
+    </message>
+    <message>
+        <source>Some of these services share a process with other ones and can&apos;t be told from them. Run Fort Firewall as Administrator or install its Windows Service to give them their own processes.</source>
+        <translation>Некоторые из этих служб делят процесс с другими, и их нельзя отличить друг от друга. Запустите Fort Firewall от имени администратора или установите его Службу Windows, чтобы дать им собственные процессы.</translation>
+    </message>
+    <message>
+        <source>Cannot allow the services: %1</source>
+        <translation>Не удалось разрешить службы: %1</translation>
+    </message>
+    <message>
+        <source>Please restart the computer to give the basic services their own processes.</source>
+        <translation>Перезагрузите компьютер, чтобы основные службы получили собственные процессы.</translation>
+    </message>
+    <message>
+        <source>Finds the addresses of the host names for the programs. When it&apos;s blocked, the sites don&apos;t open.</source>
+        <translation>Находит для программ адреса по именам хостов. Если она заблокирована, сайты не открываются.</translation>
+    </message>
+    <message>
+        <source>Synchronizes the computer&apos;s clock. With a wrong time the secure connections fail.</source>
+        <translation>Синхронизирует часы компьютера. При неверном времени защищённые соединения не устанавливаются.</translation>
+    </message>
+    <message>
+        <source>Checks the certificates of the sites and the signatures of the programs, updating the lists of the trusted and revoked ones.</source>
+        <translation>Проверяет сертификаты сайтов и подписи программ, обновляя списки доверенных и отозванных.</translation>
+    </message>
+</context>
+<context>
+    <name>SetupWizardWindow</name>
+    <message>
+        <source>Back</source>
+        <translation>Назад</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Далее</translation>
+    </message>
+    <message>
+        <source>Finish</source>
+        <translation>Готово</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Отмена</translation>
+    </message>
+    <message>
+        <source>Setup Wizard</source>
+        <translation>Мастер настройки</translation>
+    </message>
+</context>
+<context>
     <name>SpeedLimitEditDialog</name>
     <message>
         <source>Name:</source>
@@ -5189,6 +5360,10 @@ Packet loss: %2</source>
     <message>
         <source>Units:</source>
         <translation>Единицы:</translation>
+    </message>
+    <message>
+        <source>Graph</source>
+        <translation>График</translation>
     </message>
     <message>
         <source>Adaptive</source>

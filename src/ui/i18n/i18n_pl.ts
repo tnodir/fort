@@ -2882,6 +2882,10 @@ lub, bez grup wyłącznych, DOWOLNA z jego grup jest włączona.</translation>
         <translation>Przeglądaj alerty</translation>
     </message>
     <message>
+        <source>Setup Wizard</source>
+        <translation>Kreator konfiguracji</translation>
+    </message>
+    <message>
         <source>Installation</source>
         <translation>Instalacja</translation>
     </message>
@@ -4711,6 +4715,173 @@ aby Fort widział ją oddzielnie od innych usług</translation>
     </message>
 </context>
 <context>
+    <name>SetupDnsPage</name>
+    <message>
+        <source>DNS</source>
+        <translation>DNS</translation>
+    </message>
+    <message>
+        <source>Fort Firewall can resolve the host names of the sites itself. It&apos;s needed to filter the programs&apos; connections by the host names and to block the names of the Hosts Zones, e.g. of the ads.
+
+If you don&apos;t need it, leave it off.</source>
+        <translation>Fort Firewall może sam rozwiązywać nazwy hostów stron. Jest to potrzebne, aby filtrować połączenia programów według nazw hostów i blokować nazwy ze Stref hostów, np. reklam.
+
+Jeśli tego nie potrzebujesz, zostaw to wyłączone.</translation>
+    </message>
+    <message>
+        <source>The DNS filter works only with Fort Firewall&apos;s Windows Service: install it first</source>
+        <translation>Filtr DNS działa tylko z Usługą Windows Fort Firewall: najpierw ją zainstaluj</translation>
+    </message>
+    <message>
+        <source>Filter DNS</source>
+        <translation>Filtruj DNS</translation>
+    </message>
+    <message>
+        <source>The programs resolving the names by DNS over HTTPS themselves, e.g. the browsers with Secure DNS, bypass it.</source>
+        <translation>Programy, które same rozwiązują nazwy przez DNS over HTTPS, np. przeglądarki z bezpiecznym DNS, omijają go.</translation>
+    </message>
+    <message>
+        <source>DNS provider:</source>
+        <translation>Dostawca DNS:</translation>
+    </message>
+    <message>
+        <source>The adapters&apos; DNS servers are the ones of your network. The providers get the names by an encrypted connection.</source>
+        <translation>Serwery DNS kart sieciowych to serwery Twojej sieci. Dostawcy otrzymują nazwy przez szyfrowane połączenie.</translation>
+    </message>
+</context>
+<context>
+    <name>SetupFilterModePage</name>
+    <message>
+        <source>Filter Mode</source>
+        <translation>Tryb filtrowania</translation>
+    </message>
+    <message>
+        <source>The Filter Mode decides about the programs, which are not in the Programs list yet.
+
+It can be changed at any time by the tray icon&apos;s menu or in the Options.</source>
+        <translation>Tryb filtrowania decyduje o programach, których nie ma jeszcze na liście Programów.
+
+Można go w każdej chwili zmienić w menu ikony w zasobniku lub w Opcjach.</translation>
+    </message>
+    <message>
+        <source>Allow the new programs and add them to the list: start the programs you use, while it lasts. Then the Filter Mode switches to &quot;Ask to Connect&quot;.</source>
+        <translation>Zezwalaj nowym programom i dodawaj je do listy: uruchom programy, których używasz, dopóki to trwa. Potem Tryb filtrowania przełączy się na &quot;Poproś o połączenie&quot;.</translation>
+    </message>
+    <message>
+        <source>Pause the connections of a new program and ask you whether to allow it.</source>
+        <translation>Wstrzymuj połączenia nowego programu i pytaj Cię, czy mu zezwolić.</translation>
+    </message>
+    <message>
+        <source>Block the new programs without asking: allow the needed ones in the Programs window.</source>
+        <translation>Blokuj nowe programy bez pytania: zezwól na potrzebne w oknie Programów.</translation>
+    </message>
+    <message>
+        <source>Allow the new programs without asking: only the ones blocked by you are blocked.</source>
+        <translation>Zezwalaj nowym programom bez pytania: blokowane są tylko zablokowane przez Ciebie.</translation>
+    </message>
+    <message>
+        <source>Leave the new programs to the other firewalls, e.g. Windows Defender Firewall, and don&apos;t add them to the list.</source>
+        <translation>Zostawiaj nowe programy innym zaporom, np. Zaporze Windows Defender, i nie dodawaj ich do listy.</translation>
+    </message>
+</context>
+<context>
+    <name>SetupSchedulePage</name>
+    <message>
+        <source>Schedule</source>
+        <translation>Harmonogram</translation>
+    </message>
+    <message>
+        <source>Fort Firewall can download the fresh data by itself on a schedule.
+
+The tasks&apos; intervals are in the Schedule tab of the Options.</source>
+        <translation>Fort Firewall może sam pobierać aktualne dane według harmonogramu.
+
+Odstępy zadań znajdują się na karcie Harmonogram w Opcjach.</translation>
+    </message>
+    <message>
+        <source>Checks for a new version of Fort Firewall and notifies you about it.</source>
+        <translation>Sprawdza, czy jest nowa wersja Fort Firewall, i powiadamia Cię o niej.</translation>
+    </message>
+    <message>
+        <source>Downloads the database of the countries&apos; IP addresses: the countries are shown in the Connections window and can be used in the rules.</source>
+        <translation>Pobiera bazę adresów IP krajów: kraje są pokazywane w oknie Połączeń i mogą być używane w regułach.</translation>
+    </message>
+    <message>
+        <source>Downloads the address lists of the enabled Zones. It&apos;s needed only if you use the Zones, e.g. to block the addresses of a list.</source>
+        <translation>Pobiera listy adresów włączonych Stref. Potrzebne tylko, jeśli używasz Stref, np. aby blokować adresy z listy.</translation>
+    </message>
+</context>
+<context>
+    <name>SetupServicesPage</name>
+    <message>
+        <source>Basic Services</source>
+        <translation>Podstawowe usługi</translation>
+    </message>
+    <message>
+        <source>Windows and most of the programs need these services to work with the network.
+
+The checked ones are added to the Programs list as allowed, so they aren&apos;t blocked or asked about in any Filter Mode.</source>
+        <translation>System Windows i większość programów potrzebują tych usług do pracy z siecią.
+
+Zaznaczone są dodawane do listy Programów jako dozwolone, więc nie są blokowane ani nie są o nie zadawane pytania w żadnym Trybie filtrowania.</translation>
+    </message>
+    <message>
+        <source>Already allowed in the Programs list</source>
+        <translation>Już dozwolona na liście Programów</translation>
+    </message>
+    <message>
+        <source>Some of these services share a process with other ones. The checked ones will get their own processes, after the computer is restarted.</source>
+        <translation>Niektóre z tych usług dzielą proces z innymi. Zaznaczone otrzymają własne procesy po ponownym uruchomieniu komputera.</translation>
+    </message>
+    <message>
+        <source>Some of these services share a process with other ones and can&apos;t be told from them. Run Fort Firewall as Administrator or install its Windows Service to give them their own processes.</source>
+        <translation>Niektóre z tych usług dzielą proces z innymi i nie można ich odróżnić. Uruchom Fort Firewall jako administrator lub zainstaluj jego Usługę Windows, aby dać im własne procesy.</translation>
+    </message>
+    <message>
+        <source>Cannot allow the services: %1</source>
+        <translation>Nie można zezwolić na usługi: %1</translation>
+    </message>
+    <message>
+        <source>Please restart the computer to give the basic services their own processes.</source>
+        <translation>Uruchom ponownie komputer, aby podstawowe usługi otrzymały własne procesy.</translation>
+    </message>
+    <message>
+        <source>Finds the addresses of the host names for the programs. When it&apos;s blocked, the sites don&apos;t open.</source>
+        <translation>Wyszukuje dla programów adresy nazw hostów. Gdy jest zablokowana, strony się nie otwierają.</translation>
+    </message>
+    <message>
+        <source>Synchronizes the computer&apos;s clock. With a wrong time the secure connections fail.</source>
+        <translation>Synchronizuje zegar komputera. Przy złym czasie bezpieczne połączenia się nie udają.</translation>
+    </message>
+    <message>
+        <source>Checks the certificates of the sites and the signatures of the programs, updating the lists of the trusted and revoked ones.</source>
+        <translation>Sprawdza certyfikaty stron i podpisy programów, aktualizując listy zaufanych i unieważnionych.</translation>
+    </message>
+</context>
+<context>
+    <name>SetupWizardWindow</name>
+    <message>
+        <source>Back</source>
+        <translation>Wstecz</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Dalej</translation>
+    </message>
+    <message>
+        <source>Finish</source>
+        <translation>Zakończ</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Anuluj</translation>
+    </message>
+    <message>
+        <source>Setup Wizard</source>
+        <translation>Kreator konfiguracji</translation>
+    </message>
+</context>
+<context>
     <name>SpeedLimitEditDialog</name>
     <message>
         <source>Name:</source>
@@ -5189,6 +5360,10 @@ Utrata pakietów: %2</translation>
     <message>
         <source>Units:</source>
         <translation>Jednostki:</translation>
+    </message>
+    <message>
+        <source>Graph</source>
+        <translation>Wykres</translation>
     </message>
     <message>
         <source>Adaptive</source>

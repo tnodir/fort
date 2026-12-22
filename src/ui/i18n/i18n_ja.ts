@@ -2882,6 +2882,10 @@ or, without exclusive groups, ANY of its groups is enabled.</source>
         <translation>警告の確認</translation>
     </message>
     <message>
+        <source>Setup Wizard</source>
+        <translation>セットアップウィザード</translation>
+    </message>
+    <message>
         <source>Installation</source>
         <translation>インストール</translation>
     </message>
@@ -4711,6 +4715,173 @@ Fort が他のサービスと区別して認識できるようにする</transla
     </message>
 </context>
 <context>
+    <name>SetupDnsPage</name>
+    <message>
+        <source>DNS</source>
+        <translation>DNS</translation>
+    </message>
+    <message>
+        <source>Fort Firewall can resolve the host names of the sites itself. It&apos;s needed to filter the programs&apos; connections by the host names and to block the names of the Hosts Zones, e.g. of the ads.
+
+If you don&apos;t need it, leave it off.</source>
+        <translation>Fort Firewall はサイトのホスト名を自身で解決できます。プログラムの接続をホスト名でフィルターしたり、広告などのホストゾーンの名前をブロックしたりするには、この機能が必要です。
+
+不要な場合はオフのままにしてください。</translation>
+    </message>
+    <message>
+        <source>The DNS filter works only with Fort Firewall&apos;s Windows Service: install it first</source>
+        <translation>DNS フィルターは Fort Firewall の Windows サービスがある場合のみ動作します。先にインストールしてください</translation>
+    </message>
+    <message>
+        <source>Filter DNS</source>
+        <translation>DNS をフィルター</translation>
+    </message>
+    <message>
+        <source>The programs resolving the names by DNS over HTTPS themselves, e.g. the browsers with Secure DNS, bypass it.</source>
+        <translation>セキュア DNS を使うブラウザーなど、DNS over HTTPS で自ら名前を解決するプログラムは、このフィルターを回避します。</translation>
+    </message>
+    <message>
+        <source>DNS provider:</source>
+        <translation>DNS プロバイダー:</translation>
+    </message>
+    <message>
+        <source>The adapters&apos; DNS servers are the ones of your network. The providers get the names by an encrypted connection.</source>
+        <translation>アダプターの DNS サーバーは、お使いのネットワークのものです。プロバイダーは暗号化された接続で名前を受け取ります。</translation>
+    </message>
+</context>
+<context>
+    <name>SetupFilterModePage</name>
+    <message>
+        <source>Filter Mode</source>
+        <translation>フィルターモード</translation>
+    </message>
+    <message>
+        <source>The Filter Mode decides about the programs, which are not in the Programs list yet.
+
+It can be changed at any time by the tray icon&apos;s menu or in the Options.</source>
+        <translation>フィルターモードは、まだプログラムの一覧にないプログラムの扱いを決めます。
+
+トレイアイコンのメニューまたはオプションでいつでも変更できます。</translation>
+    </message>
+    <message>
+        <source>Allow the new programs and add them to the list: start the programs you use, while it lasts. Then the Filter Mode switches to &quot;Ask to Connect&quot;.</source>
+        <translation>新しいプログラムを許可して一覧に追加します。この間に、使用するプログラムを起動してください。その後、フィルターモードは「接続を確認する」に切り替わります。</translation>
+    </message>
+    <message>
+        <source>Pause the connections of a new program and ask you whether to allow it.</source>
+        <translation>新しいプログラムの接続を一時停止し、許可するかを確認します。</translation>
+    </message>
+    <message>
+        <source>Block the new programs without asking: allow the needed ones in the Programs window.</source>
+        <translation>新しいプログラムを確認せずにブロックします。必要なものはプログラムウィンドウで許可してください。</translation>
+    </message>
+    <message>
+        <source>Allow the new programs without asking: only the ones blocked by you are blocked.</source>
+        <translation>新しいプログラムを確認せずに許可します。あなたがブロックしたものだけがブロックされます。</translation>
+    </message>
+    <message>
+        <source>Leave the new programs to the other firewalls, e.g. Windows Defender Firewall, and don&apos;t add them to the list.</source>
+        <translation>新しいプログラムは Windows Defender ファイアウォールなどの他のファイアウォールに任せ、一覧には追加しません。</translation>
+    </message>
+</context>
+<context>
+    <name>SetupSchedulePage</name>
+    <message>
+        <source>Schedule</source>
+        <translation>スケジュール</translation>
+    </message>
+    <message>
+        <source>Fort Firewall can download the fresh data by itself on a schedule.
+
+The tasks&apos; intervals are in the Schedule tab of the Options.</source>
+        <translation>Fort Firewall はスケジュールに従って最新のデータを自動でダウンロードできます。
+
+タスクの間隔は、オプションのスケジュールタブにあります。</translation>
+    </message>
+    <message>
+        <source>Checks for a new version of Fort Firewall and notifies you about it.</source>
+        <translation>Fort Firewall の新しいバージョンを確認して通知します。</translation>
+    </message>
+    <message>
+        <source>Downloads the database of the countries&apos; IP addresses: the countries are shown in the Connections window and can be used in the rules.</source>
+        <translation>国ごとの IP アドレスのデータベースをダウンロードします。国は接続ウィンドウに表示され、ルールで使用できます。</translation>
+    </message>
+    <message>
+        <source>Downloads the address lists of the enabled Zones. It&apos;s needed only if you use the Zones, e.g. to block the addresses of a list.</source>
+        <translation>有効なゾーンのアドレス一覧をダウンロードします。一覧のアドレスをブロックするなど、ゾーンを使う場合にのみ必要です。</translation>
+    </message>
+</context>
+<context>
+    <name>SetupServicesPage</name>
+    <message>
+        <source>Basic Services</source>
+        <translation>基本サービス</translation>
+    </message>
+    <message>
+        <source>Windows and most of the programs need these services to work with the network.
+
+The checked ones are added to the Programs list as allowed, so they aren&apos;t blocked or asked about in any Filter Mode.</source>
+        <translation>Windows とほとんどのプログラムは、ネットワークを使うためにこれらのサービスを必要とします。
+
+チェックしたものは許可としてプログラムの一覧に追加されるため、どのフィルターモードでもブロックや確認はされません。</translation>
+    </message>
+    <message>
+        <source>Already allowed in the Programs list</source>
+        <translation>プログラムの一覧ですでに許可されています</translation>
+    </message>
+    <message>
+        <source>Some of these services share a process with other ones. The checked ones will get their own processes, after the computer is restarted.</source>
+        <translation>これらのサービスの一部は、他のサービスとプロセスを共有しています。チェックしたものは、コンピューターの再起動後に専用のプロセスになります。</translation>
+    </message>
+    <message>
+        <source>Some of these services share a process with other ones and can&apos;t be told from them. Run Fort Firewall as Administrator or install its Windows Service to give them their own processes.</source>
+        <translation>これらのサービスの一部は他のサービスとプロセスを共有しており、区別できません。専用のプロセスにするには、Fort Firewall を管理者として実行するか、その Windows サービスをインストールしてください。</translation>
+    </message>
+    <message>
+        <source>Cannot allow the services: %1</source>
+        <translation>サービスを許可できません: %1</translation>
+    </message>
+    <message>
+        <source>Please restart the computer to give the basic services their own processes.</source>
+        <translation>基本サービスを専用のプロセスにするため、コンピューターを再起動してください。</translation>
+    </message>
+    <message>
+        <source>Finds the addresses of the host names for the programs. When it&apos;s blocked, the sites don&apos;t open.</source>
+        <translation>プログラムのためにホスト名のアドレスを調べます。ブロックするとサイトが開けません。</translation>
+    </message>
+    <message>
+        <source>Synchronizes the computer&apos;s clock. With a wrong time the secure connections fail.</source>
+        <translation>コンピューターの時計を同期します。時刻が正しくないと安全な接続に失敗します。</translation>
+    </message>
+    <message>
+        <source>Checks the certificates of the sites and the signatures of the programs, updating the lists of the trusted and revoked ones.</source>
+        <translation>サイトの証明書とプログラムの署名を確認し、信頼するものと失効したものの一覧を更新します。</translation>
+    </message>
+</context>
+<context>
+    <name>SetupWizardWindow</name>
+    <message>
+        <source>Back</source>
+        <translation>戻る</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>次へ</translation>
+    </message>
+    <message>
+        <source>Finish</source>
+        <translation>完了</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>キャンセル</translation>
+    </message>
+    <message>
+        <source>Setup Wizard</source>
+        <translation>セットアップウィザード</translation>
+    </message>
+</context>
+<context>
     <name>SpeedLimitEditDialog</name>
     <message>
         <source>Name:</source>
@@ -5189,6 +5360,10 @@ Packet loss: %2</source>
     <message>
         <source>Units:</source>
         <translation>単位 :</translation>
+    </message>
+    <message>
+        <source>Graph</source>
+        <translation>グラフ</translation>
     </message>
     <message>
         <source>Adaptive</source>

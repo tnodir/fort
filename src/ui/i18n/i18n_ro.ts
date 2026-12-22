@@ -2882,6 +2882,10 @@ fără grupuri exclusive, ORICARE dintre grupurile sale este activat.</translati
         <translation>Revizuiește alertele</translation>
     </message>
     <message>
+        <source>Setup Wizard</source>
+        <translation>Expert de configurare</translation>
+    </message>
+    <message>
         <source>Installation</source>
         <translation>Instalare</translation>
     </message>
@@ -4711,6 +4715,173 @@ astfel încât Fort să îl vadă separat de celelalte servicii</translation>
     </message>
 </context>
 <context>
+    <name>SetupDnsPage</name>
+    <message>
+        <source>DNS</source>
+        <translation>DNS</translation>
+    </message>
+    <message>
+        <source>Fort Firewall can resolve the host names of the sites itself. It&apos;s needed to filter the programs&apos; connections by the host names and to block the names of the Hosts Zones, e.g. of the ads.
+
+If you don&apos;t need it, leave it off.</source>
+        <translation>Fort Firewall poate rezolva singur numele gazdelor site-urilor. Este necesar pentru a filtra conexiunile programelor după numele gazdelor și pentru a bloca numele din Zonele de gazde, de ex. cele ale reclamelor.
+
+Dacă nu aveți nevoie, lăsați-l dezactivat.</translation>
+    </message>
+    <message>
+        <source>The DNS filter works only with Fort Firewall&apos;s Windows Service: install it first</source>
+        <translation>Filtrul DNS funcționează doar cu Serviciul Windows Fort Firewall: instalați-l mai întâi</translation>
+    </message>
+    <message>
+        <source>Filter DNS</source>
+        <translation>Filtrează DNS</translation>
+    </message>
+    <message>
+        <source>The programs resolving the names by DNS over HTTPS themselves, e.g. the browsers with Secure DNS, bypass it.</source>
+        <translation>Programele care rezolvă singure numele prin DNS over HTTPS, de ex. navigatoarele cu DNS securizat, îl ocolesc.</translation>
+    </message>
+    <message>
+        <source>DNS provider:</source>
+        <translation>Furnizor DNS:</translation>
+    </message>
+    <message>
+        <source>The adapters&apos; DNS servers are the ones of your network. The providers get the names by an encrypted connection.</source>
+        <translation>Serverele DNS ale adaptoarelor sunt cele ale rețelei dvs. Furnizorii primesc numele printr-o conexiune criptată.</translation>
+    </message>
+</context>
+<context>
+    <name>SetupFilterModePage</name>
+    <message>
+        <source>Filter Mode</source>
+        <translation>Mod de filtrare</translation>
+    </message>
+    <message>
+        <source>The Filter Mode decides about the programs, which are not in the Programs list yet.
+
+It can be changed at any time by the tray icon&apos;s menu or in the Options.</source>
+        <translation>Modul de filtrare decide pentru programele care nu sunt încă în lista Programe.
+
+Poate fi schimbat oricând din meniul pictogramei din bara de sistem sau în Opțiuni.</translation>
+    </message>
+    <message>
+        <source>Allow the new programs and add them to the list: start the programs you use, while it lasts. Then the Filter Mode switches to &quot;Ask to Connect&quot;.</source>
+        <translation>Permite programele noi și adaugă-le în listă: porniți programele pe care le folosiți cât timp durează. Apoi Modul de filtrare trece la „Întreabă la conectare”.</translation>
+    </message>
+    <message>
+        <source>Pause the connections of a new program and ask you whether to allow it.</source>
+        <translation>Întrerupe conexiunile unui program nou și întreabă-vă dacă îl permiteți.</translation>
+    </message>
+    <message>
+        <source>Block the new programs without asking: allow the needed ones in the Programs window.</source>
+        <translation>Blochează programele noi fără a întreba: permiteți-le pe cele necesare în fereastra Programe.</translation>
+    </message>
+    <message>
+        <source>Allow the new programs without asking: only the ones blocked by you are blocked.</source>
+        <translation>Permite programele noi fără a întreba: sunt blocate doar cele blocate de dvs.</translation>
+    </message>
+    <message>
+        <source>Leave the new programs to the other firewalls, e.g. Windows Defender Firewall, and don&apos;t add them to the list.</source>
+        <translation>Lasă programele noi altor paravane de protecție, de ex. Paravanul de protecție Windows Defender, și nu le adăuga în listă.</translation>
+    </message>
+</context>
+<context>
+    <name>SetupSchedulePage</name>
+    <message>
+        <source>Schedule</source>
+        <translation>Planificare</translation>
+    </message>
+    <message>
+        <source>Fort Firewall can download the fresh data by itself on a schedule.
+
+The tasks&apos; intervals are in the Schedule tab of the Options.</source>
+        <translation>Fort Firewall poate descărca singur datele actualizate conform unei planificări.
+
+Intervalele sarcinilor sunt în fila Planificare din Opțiuni.</translation>
+    </message>
+    <message>
+        <source>Checks for a new version of Fort Firewall and notifies you about it.</source>
+        <translation>Verifică dacă există o versiune nouă de Fort Firewall și vă anunță.</translation>
+    </message>
+    <message>
+        <source>Downloads the database of the countries&apos; IP addresses: the countries are shown in the Connections window and can be used in the rules.</source>
+        <translation>Descarcă baza de date a adreselor IP ale țărilor: țările sunt afișate în fereastra Conexiuni și pot fi folosite în reguli.</translation>
+    </message>
+    <message>
+        <source>Downloads the address lists of the enabled Zones. It&apos;s needed only if you use the Zones, e.g. to block the addresses of a list.</source>
+        <translation>Descarcă listele de adrese ale Zonelor activate. Este necesar doar dacă folosiți Zonele, de ex. pentru a bloca adresele dintr-o listă.</translation>
+    </message>
+</context>
+<context>
+    <name>SetupServicesPage</name>
+    <message>
+        <source>Basic Services</source>
+        <translation>Servicii de bază</translation>
+    </message>
+    <message>
+        <source>Windows and most of the programs need these services to work with the network.
+
+The checked ones are added to the Programs list as allowed, so they aren&apos;t blocked or asked about in any Filter Mode.</source>
+        <translation>Windows și majoritatea programelor au nevoie de aceste servicii pentru a funcționa cu rețeaua.
+
+Cele bifate sunt adăugate în lista Programe ca permise, deci nu sunt blocate și nu se întreabă despre ele în niciun Mod de filtrare.</translation>
+    </message>
+    <message>
+        <source>Already allowed in the Programs list</source>
+        <translation>Deja permis în lista Programe</translation>
+    </message>
+    <message>
+        <source>Some of these services share a process with other ones. The checked ones will get their own processes, after the computer is restarted.</source>
+        <translation>Unele dintre aceste servicii partajează un proces cu altele. Cele bifate vor avea procese proprii după repornirea calculatorului.</translation>
+    </message>
+    <message>
+        <source>Some of these services share a process with other ones and can&apos;t be told from them. Run Fort Firewall as Administrator or install its Windows Service to give them their own processes.</source>
+        <translation>Unele dintre aceste servicii partajează un proces cu altele și nu pot fi deosebite. Rulați Fort Firewall ca administrator sau instalați Serviciul său Windows pentru a le oferi procese proprii.</translation>
+    </message>
+    <message>
+        <source>Cannot allow the services: %1</source>
+        <translation>Nu se pot permite serviciile: %1</translation>
+    </message>
+    <message>
+        <source>Please restart the computer to give the basic services their own processes.</source>
+        <translation>Reporniți calculatorul pentru ca serviciile de bază să primească procese proprii.</translation>
+    </message>
+    <message>
+        <source>Finds the addresses of the host names for the programs. When it&apos;s blocked, the sites don&apos;t open.</source>
+        <translation>Găsește pentru programe adresele numelor de gazde. Când este blocat, site-urile nu se deschid.</translation>
+    </message>
+    <message>
+        <source>Synchronizes the computer&apos;s clock. With a wrong time the secure connections fail.</source>
+        <translation>Sincronizează ceasul calculatorului. Cu o oră greșită, conexiunile securizate eșuează.</translation>
+    </message>
+    <message>
+        <source>Checks the certificates of the sites and the signatures of the programs, updating the lists of the trusted and revoked ones.</source>
+        <translation>Verifică certificatele site-urilor și semnăturile programelor, actualizând listele celor de încredere și revocate.</translation>
+    </message>
+</context>
+<context>
+    <name>SetupWizardWindow</name>
+    <message>
+        <source>Back</source>
+        <translation>Înapoi</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Înainte</translation>
+    </message>
+    <message>
+        <source>Finish</source>
+        <translation>Terminare</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Anulare</translation>
+    </message>
+    <message>
+        <source>Setup Wizard</source>
+        <translation>Expert de configurare</translation>
+    </message>
+</context>
+<context>
     <name>SpeedLimitEditDialog</name>
     <message>
         <source>Name:</source>
@@ -5189,6 +5360,10 @@ Pierdere de pachete: %2</translation>
     <message>
         <source>Units:</source>
         <translation>Unități:</translation>
+    </message>
+    <message>
+        <source>Graph</source>
+        <translation>Grafic</translation>
     </message>
     <message>
         <source>Adaptive</source>

@@ -2882,6 +2882,10 @@ Bir program yalnızca özel gruplarından HERHANGİ BİRİ etkinse veya
         <translation>Uyarıları İncele</translation>
     </message>
     <message>
+        <source>Setup Wizard</source>
+        <translation>Kurulum Sihirbazı</translation>
+    </message>
+    <message>
         <source>Installation</source>
         <translation>Kurulum</translation>
     </message>
@@ -4710,6 +4714,173 @@ böylece Fort onu diğer hizmetlerden ayrı görebilir</translation>
     </message>
 </context>
 <context>
+    <name>SetupDnsPage</name>
+    <message>
+        <source>DNS</source>
+        <translation>DNS</translation>
+    </message>
+    <message>
+        <source>Fort Firewall can resolve the host names of the sites itself. It&apos;s needed to filter the programs&apos; connections by the host names and to block the names of the Hosts Zones, e.g. of the ads.
+
+If you don&apos;t need it, leave it off.</source>
+        <translation>Fort Firewall sitelerin host adlarını kendisi çözümleyebilir. Programların bağlantılarını host adlarına göre filtrelemek ve Host Bölgelerindeki adları (ör. reklamları) engellemek için gereklidir.
+
+İhtiyacınız yoksa kapalı bırakın.</translation>
+    </message>
+    <message>
+        <source>The DNS filter works only with Fort Firewall&apos;s Windows Service: install it first</source>
+        <translation>DNS filtresi yalnızca Fort Firewall Windows Hizmeti ile çalışır: önce onu kurun</translation>
+    </message>
+    <message>
+        <source>Filter DNS</source>
+        <translation>DNS&apos;i Filtrele</translation>
+    </message>
+    <message>
+        <source>The programs resolving the names by DNS over HTTPS themselves, e.g. the browsers with Secure DNS, bypass it.</source>
+        <translation>Adları DNS over HTTPS ile kendisi çözümleyen programlar, ör. Güvenli DNS kullanan tarayıcılar, onu atlar.</translation>
+    </message>
+    <message>
+        <source>DNS provider:</source>
+        <translation>DNS Sağlayıcısı:</translation>
+    </message>
+    <message>
+        <source>The adapters&apos; DNS servers are the ones of your network. The providers get the names by an encrypted connection.</source>
+        <translation>Bağdaştırıcıların DNS sunucuları ağınızın sunucularıdır. Sağlayıcılar adları şifreli bir bağlantıyla alır.</translation>
+    </message>
+</context>
+<context>
+    <name>SetupFilterModePage</name>
+    <message>
+        <source>Filter Mode</source>
+        <translation>Filtreleme Modu</translation>
+    </message>
+    <message>
+        <source>The Filter Mode decides about the programs, which are not in the Programs list yet.
+
+It can be changed at any time by the tray icon&apos;s menu or in the Options.</source>
+        <translation>Filtreleme Modu, henüz Programlar listesinde olmayan programlar hakkında karar verir.
+
+Tepsi simgesinin menüsünden veya Ayarlar&apos;dan istediğiniz zaman değiştirilebilir.</translation>
+    </message>
+    <message>
+        <source>Allow the new programs and add them to the list: start the programs you use, while it lasts. Then the Filter Mode switches to &quot;Ask to Connect&quot;.</source>
+        <translation>Yeni programlara izin ver ve listeye ekle: bu süre boyunca kullandığınız programları başlatın. Ardından Filtreleme Modu &quot;Bağlantı Kurmayı İste&quot; olur.</translation>
+    </message>
+    <message>
+        <source>Pause the connections of a new program and ask you whether to allow it.</source>
+        <translation>Yeni bir programın bağlantılarını duraklat ve izin verilip verilmeyeceğini size sor.</translation>
+    </message>
+    <message>
+        <source>Block the new programs without asking: allow the needed ones in the Programs window.</source>
+        <translation>Yeni programları sormadan engelle: gerekli olanlara Programlar penceresinde izin verin.</translation>
+    </message>
+    <message>
+        <source>Allow the new programs without asking: only the ones blocked by you are blocked.</source>
+        <translation>Yeni programlara sormadan izin ver: yalnızca sizin engelledikleriniz engellenir.</translation>
+    </message>
+    <message>
+        <source>Leave the new programs to the other firewalls, e.g. Windows Defender Firewall, and don&apos;t add them to the list.</source>
+        <translation>Yeni programları diğer güvenlik duvarlarına, ör. Windows Defender Güvenlik Duvarı&apos;na bırak ve listeye ekleme.</translation>
+    </message>
+</context>
+<context>
+    <name>SetupSchedulePage</name>
+    <message>
+        <source>Schedule</source>
+        <translation>Zamanlama</translation>
+    </message>
+    <message>
+        <source>Fort Firewall can download the fresh data by itself on a schedule.
+
+The tasks&apos; intervals are in the Schedule tab of the Options.</source>
+        <translation>Fort Firewall güncel verileri bir zamanlamaya göre kendisi indirebilir.
+
+Görevlerin aralıkları Ayarlar&apos;ın Zamanlama sekmesindedir.</translation>
+    </message>
+    <message>
+        <source>Checks for a new version of Fort Firewall and notifies you about it.</source>
+        <translation>Fort Firewall&apos;un yeni bir sürümü olup olmadığını denetler ve size bildirir.</translation>
+    </message>
+    <message>
+        <source>Downloads the database of the countries&apos; IP addresses: the countries are shown in the Connections window and can be used in the rules.</source>
+        <translation>Ülkelerin IP adresleri veritabanını indirir: ülkeler Bağlantılar penceresinde gösterilir ve kurallarda kullanılabilir.</translation>
+    </message>
+    <message>
+        <source>Downloads the address lists of the enabled Zones. It&apos;s needed only if you use the Zones, e.g. to block the addresses of a list.</source>
+        <translation>Etkin Bölgelerin adres listelerini indirir. Yalnızca Bölgeleri kullanıyorsanız gereklidir, ör. bir listedeki adresleri engellemek için.</translation>
+    </message>
+</context>
+<context>
+    <name>SetupServicesPage</name>
+    <message>
+        <source>Basic Services</source>
+        <translation>Temel Hizmetler</translation>
+    </message>
+    <message>
+        <source>Windows and most of the programs need these services to work with the network.
+
+The checked ones are added to the Programs list as allowed, so they aren&apos;t blocked or asked about in any Filter Mode.</source>
+        <translation>Windows ve programların çoğu ağ ile çalışmak için bu hizmetlere ihtiyaç duyar.
+
+İşaretli olanlar Programlar listesine izinli olarak eklenir; böylece hiçbir Filtreleme Modunda engellenmez veya sorulmazlar.</translation>
+    </message>
+    <message>
+        <source>Already allowed in the Programs list</source>
+        <translation>Programlar listesinde zaten izinli</translation>
+    </message>
+    <message>
+        <source>Some of these services share a process with other ones. The checked ones will get their own processes, after the computer is restarted.</source>
+        <translation>Bu hizmetlerin bazıları bir işlemi başkalarıyla paylaşır. İşaretli olanlar, bilgisayar yeniden başlatıldıktan sonra kendi işlemlerine sahip olur.</translation>
+    </message>
+    <message>
+        <source>Some of these services share a process with other ones and can&apos;t be told from them. Run Fort Firewall as Administrator or install its Windows Service to give them their own processes.</source>
+        <translation>Bu hizmetlerin bazıları bir işlemi başkalarıyla paylaşır ve birbirinden ayırt edilemez. Onlara kendi işlemlerini vermek için Fort Firewall&apos;u Yönetici olarak çalıştırın veya Windows Hizmetini kurun.</translation>
+    </message>
+    <message>
+        <source>Cannot allow the services: %1</source>
+        <translation>Hizmetlere izin verilemiyor: %1</translation>
+    </message>
+    <message>
+        <source>Please restart the computer to give the basic services their own processes.</source>
+        <translation>Temel hizmetlere kendi işlemlerini vermek için lütfen bilgisayarı yeniden başlatın.</translation>
+    </message>
+    <message>
+        <source>Finds the addresses of the host names for the programs. When it&apos;s blocked, the sites don&apos;t open.</source>
+        <translation>Programlar için host adlarının adreslerini bulur. Engellenirse siteler açılmaz.</translation>
+    </message>
+    <message>
+        <source>Synchronizes the computer&apos;s clock. With a wrong time the secure connections fail.</source>
+        <translation>Bilgisayarın saatini eşitler. Saat yanlışsa güvenli bağlantılar başarısız olur.</translation>
+    </message>
+    <message>
+        <source>Checks the certificates of the sites and the signatures of the programs, updating the lists of the trusted and revoked ones.</source>
+        <translation>Sitelerin sertifikalarını ve programların imzalarını denetler; güvenilen ve iptal edilenlerin listelerini günceller.</translation>
+    </message>
+</context>
+<context>
+    <name>SetupWizardWindow</name>
+    <message>
+        <source>Back</source>
+        <translation>Geri</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>İleri</translation>
+    </message>
+    <message>
+        <source>Finish</source>
+        <translation>Bitir</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>İptal</translation>
+    </message>
+    <message>
+        <source>Setup Wizard</source>
+        <translation>Kurulum Sihirbazı</translation>
+    </message>
+</context>
+<context>
     <name>SpeedLimitEditDialog</name>
     <message>
         <source>Name:</source>
@@ -5188,6 +5359,10 @@ Paket kaybı: %2</translation>
     <message>
         <source>Units:</source>
         <translation>Birimler:</translation>
+    </message>
+    <message>
+        <source>Graph</source>
+        <translation>Tablo</translation>
     </message>
     <message>
         <source>Adaptive</source>

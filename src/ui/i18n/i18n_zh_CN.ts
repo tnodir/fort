@@ -2882,6 +2882,10 @@ or, without exclusive groups, ANY of its groups is enabled.</source>
         <translation>查看提示</translation>
     </message>
     <message>
+        <source>Setup Wizard</source>
+        <translation>设置向导</translation>
+    </message>
+    <message>
         <source>Installation</source>
         <translation>安装</translation>
     </message>
@@ -4711,6 +4715,173 @@ so Fort can see it separately from the other services</source>
     </message>
 </context>
 <context>
+    <name>SetupDnsPage</name>
+    <message>
+        <source>DNS</source>
+        <translation>DNS</translation>
+    </message>
+    <message>
+        <source>Fort Firewall can resolve the host names of the sites itself. It&apos;s needed to filter the programs&apos; connections by the host names and to block the names of the Hosts Zones, e.g. of the ads.
+
+If you don&apos;t need it, leave it off.</source>
+        <translation>Fort Firewall 可以自行解析网站的主机名。若要按主机名过滤应用程序的连接，或阻止主机区域中的名称（例如广告），就需要此功能。
+
+如果您不需要，请保持关闭。</translation>
+    </message>
+    <message>
+        <source>The DNS filter works only with Fort Firewall&apos;s Windows Service: install it first</source>
+        <translation>DNS 过滤仅在安装了 Fort Firewall 的 Windows 服务时有效：请先安装该服务</translation>
+    </message>
+    <message>
+        <source>Filter DNS</source>
+        <translation>过滤 DNS</translation>
+    </message>
+    <message>
+        <source>The programs resolving the names by DNS over HTTPS themselves, e.g. the browsers with Secure DNS, bypass it.</source>
+        <translation>自行通过 DNS over HTTPS 解析名称的应用程序（例如启用了安全 DNS 的浏览器）会绕过它。</translation>
+    </message>
+    <message>
+        <source>DNS provider:</source>
+        <translation>DNS 提供商：</translation>
+    </message>
+    <message>
+        <source>The adapters&apos; DNS servers are the ones of your network. The providers get the names by an encrypted connection.</source>
+        <translation>适配器的 DNS 服务器即您网络中的服务器。提供商通过加密连接接收名称。</translation>
+    </message>
+</context>
+<context>
+    <name>SetupFilterModePage</name>
+    <message>
+        <source>Filter Mode</source>
+        <translation>过滤模式</translation>
+    </message>
+    <message>
+        <source>The Filter Mode decides about the programs, which are not in the Programs list yet.
+
+It can be changed at any time by the tray icon&apos;s menu or in the Options.</source>
+        <translation>过滤模式决定如何处理尚未在应用程序列表中的应用程序。
+
+可随时通过托盘图标菜单或在选项中更改。</translation>
+    </message>
+    <message>
+        <source>Allow the new programs and add them to the list: start the programs you use, while it lasts. Then the Filter Mode switches to &quot;Ask to Connect&quot;.</source>
+        <translation>允许新应用程序并将其添加到列表：请在此期间启动您使用的应用程序。之后过滤模式将切换为“请求连接”。</translation>
+    </message>
+    <message>
+        <source>Pause the connections of a new program and ask you whether to allow it.</source>
+        <translation>暂停新应用程序的连接，并询问您是否允许。</translation>
+    </message>
+    <message>
+        <source>Block the new programs without asking: allow the needed ones in the Programs window.</source>
+        <translation>不询问直接阻止新应用程序：请在应用程序窗口中允许需要的应用程序。</translation>
+    </message>
+    <message>
+        <source>Allow the new programs without asking: only the ones blocked by you are blocked.</source>
+        <translation>不询问直接允许新应用程序：仅阻止您阻止过的应用程序。</translation>
+    </message>
+    <message>
+        <source>Leave the new programs to the other firewalls, e.g. Windows Defender Firewall, and don&apos;t add them to the list.</source>
+        <translation>将新应用程序交给其他防火墙（例如 Windows Defender 防火墙）处理，且不添加到列表。</translation>
+    </message>
+</context>
+<context>
+    <name>SetupSchedulePage</name>
+    <message>
+        <source>Schedule</source>
+        <translation>计划</translation>
+    </message>
+    <message>
+        <source>Fort Firewall can download the fresh data by itself on a schedule.
+
+The tasks&apos; intervals are in the Schedule tab of the Options.</source>
+        <translation>Fort Firewall 可以按计划自行下载最新数据。
+
+任务的间隔时间位于选项的“计划”选项卡中。</translation>
+    </message>
+    <message>
+        <source>Checks for a new version of Fort Firewall and notifies you about it.</source>
+        <translation>检查 Fort Firewall 是否有新版本并通知您。</translation>
+    </message>
+    <message>
+        <source>Downloads the database of the countries&apos; IP addresses: the countries are shown in the Connections window and can be used in the rules.</source>
+        <translation>下载各国 IP 地址数据库：国家会显示在连接窗口中，并可在规则中使用。</translation>
+    </message>
+    <message>
+        <source>Downloads the address lists of the enabled Zones. It&apos;s needed only if you use the Zones, e.g. to block the addresses of a list.</source>
+        <translation>下载已启用区域的地址列表。仅当您使用区域时才需要，例如阻止某个列表中的地址。</translation>
+    </message>
+</context>
+<context>
+    <name>SetupServicesPage</name>
+    <message>
+        <source>Basic Services</source>
+        <translation>基本服务</translation>
+    </message>
+    <message>
+        <source>Windows and most of the programs need these services to work with the network.
+
+The checked ones are added to the Programs list as allowed, so they aren&apos;t blocked or asked about in any Filter Mode.</source>
+        <translation>Windows 和大多数应用程序需要这些服务才能使用网络。
+
+勾选的服务会以允许状态添加到应用程序列表，因此在任何过滤模式下都不会被阻止或询问。</translation>
+    </message>
+    <message>
+        <source>Already allowed in the Programs list</source>
+        <translation>已在应用程序列表中允许</translation>
+    </message>
+    <message>
+        <source>Some of these services share a process with other ones. The checked ones will get their own processes, after the computer is restarted.</source>
+        <translation>其中部分服务与其他服务共享进程。重启计算机后，勾选的服务将拥有独立的进程。</translation>
+    </message>
+    <message>
+        <source>Some of these services share a process with other ones and can&apos;t be told from them. Run Fort Firewall as Administrator or install its Windows Service to give them their own processes.</source>
+        <translation>其中部分服务与其他服务共享进程，无法区分。请以管理员身份运行 Fort Firewall 或安装其 Windows 服务，以便为它们分配独立进程。</translation>
+    </message>
+    <message>
+        <source>Cannot allow the services: %1</source>
+        <translation>无法允许以下服务：%1</translation>
+    </message>
+    <message>
+        <source>Please restart the computer to give the basic services their own processes.</source>
+        <translation>请重启计算机，以便为基本服务分配独立进程。</translation>
+    </message>
+    <message>
+        <source>Finds the addresses of the host names for the programs. When it&apos;s blocked, the sites don&apos;t open.</source>
+        <translation>为应用程序查找主机名对应的地址。若被阻止，网站将无法打开。</translation>
+    </message>
+    <message>
+        <source>Synchronizes the computer&apos;s clock. With a wrong time the secure connections fail.</source>
+        <translation>同步计算机时钟。时间错误会导致安全连接失败。</translation>
+    </message>
+    <message>
+        <source>Checks the certificates of the sites and the signatures of the programs, updating the lists of the trusted and revoked ones.</source>
+        <translation>检查网站证书和应用程序签名，并更新受信任和已吊销的列表。</translation>
+    </message>
+</context>
+<context>
+    <name>SetupWizardWindow</name>
+    <message>
+        <source>Back</source>
+        <translation>上一步</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>下一步</translation>
+    </message>
+    <message>
+        <source>Finish</source>
+        <translation>完成</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Setup Wizard</source>
+        <translation>设置向导</translation>
+    </message>
+</context>
+<context>
     <name>SpeedLimitEditDialog</name>
     <message>
         <source>Name:</source>
@@ -5189,6 +5360,10 @@ Packet loss: %2</source>
     <message>
         <source>Units:</source>
         <translation>单元：</translation>
+    </message>
+    <message>
+        <source>Graph</source>
+        <translation>图表</translation>
     </message>
     <message>
         <source>Adaptive</source>

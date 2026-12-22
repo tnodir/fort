@@ -2882,6 +2882,10 @@ or, without exclusive groups, ANY of its groups is enabled.</source>
         <translation>عرض التحذير</translation>
     </message>
     <message>
+        <source>Setup Wizard</source>
+        <translation>معالج الإعداد</translation>
+    </message>
+    <message>
         <source>Installation</source>
         <translation>التثبيت</translation>
     </message>
@@ -4711,6 +4715,173 @@ so Fort can see it separately from the other services</source>
     </message>
 </context>
 <context>
+    <name>SetupDnsPage</name>
+    <message>
+        <source>DNS</source>
+        <translation>DNS</translation>
+    </message>
+    <message>
+        <source>Fort Firewall can resolve the host names of the sites itself. It&apos;s needed to filter the programs&apos; connections by the host names and to block the names of the Hosts Zones, e.g. of the ads.
+
+If you don&apos;t need it, leave it off.</source>
+        <translation>يستطيع Fort Firewall تحليل أسماء مضيفي المواقع بنفسه. هذا مطلوب لتصفية اتصالات البرامج حسب أسماء المضيفين ولحظر أسماء مناطق المضيفين، مثل أسماء الإعلانات.
+
+إذا لم تكن بحاجة إليه، فاتركه معطلاً.</translation>
+    </message>
+    <message>
+        <source>The DNS filter works only with Fort Firewall&apos;s Windows Service: install it first</source>
+        <translation>لا يعمل مرشّح DNS إلا مع خدمة Fort Firewall في Windows: ثبّتها أولاً</translation>
+    </message>
+    <message>
+        <source>Filter DNS</source>
+        <translation>تصفية DNS</translation>
+    </message>
+    <message>
+        <source>The programs resolving the names by DNS over HTTPS themselves, e.g. the browsers with Secure DNS, bypass it.</source>
+        <translation>البرامج التي تحلل الأسماء بنفسها عبر DNS over HTTPS، مثل المتصفحات التي تستخدم DNS الآمن، تتجاوزه.</translation>
+    </message>
+    <message>
+        <source>DNS provider:</source>
+        <translation>موفر DNS:</translation>
+    </message>
+    <message>
+        <source>The adapters&apos; DNS servers are the ones of your network. The providers get the names by an encrypted connection.</source>
+        <translation>خوادم DNS للمحولات هي خوادم شبكتك. يتلقى الموفرون الأسماء عبر اتصال مشفر.</translation>
+    </message>
+</context>
+<context>
+    <name>SetupFilterModePage</name>
+    <message>
+        <source>Filter Mode</source>
+        <translation>نمط المرشّح</translation>
+    </message>
+    <message>
+        <source>The Filter Mode decides about the programs, which are not in the Programs list yet.
+
+It can be changed at any time by the tray icon&apos;s menu or in the Options.</source>
+        <translation>يقرر نمط المرشّح ما يحدث للبرامج غير الموجودة بعد في قائمة البرامج.
+
+يمكن تغييره في أي وقت من قائمة أيقونة الدُرج أو من الخيارات.</translation>
+    </message>
+    <message>
+        <source>Allow the new programs and add them to the list: start the programs you use, while it lasts. Then the Filter Mode switches to &quot;Ask to Connect&quot;.</source>
+        <translation>السماح بالبرامج الجديدة وإضافتها إلى القائمة: شغّل البرامج التي تستخدمها أثناء ذلك. ثم يتحول نمط المرشّح إلى &quot;نبهني عند محاولة الاتصال&quot;.</translation>
+    </message>
+    <message>
+        <source>Pause the connections of a new program and ask you whether to allow it.</source>
+        <translation>إيقاف اتصالات البرنامج الجديد مؤقتاً وسؤالك عما إذا كنت تسمح به.</translation>
+    </message>
+    <message>
+        <source>Block the new programs without asking: allow the needed ones in the Programs window.</source>
+        <translation>حظر البرامج الجديدة دون سؤال: اسمح بالمطلوبة منها في نافذة البرامج.</translation>
+    </message>
+    <message>
+        <source>Allow the new programs without asking: only the ones blocked by you are blocked.</source>
+        <translation>السماح بالبرامج الجديدة دون سؤال: يُحظر فقط ما حظرته أنت.</translation>
+    </message>
+    <message>
+        <source>Leave the new programs to the other firewalls, e.g. Windows Defender Firewall, and don&apos;t add them to the list.</source>
+        <translation>ترك البرامج الجديدة لجدران الحماية الأخرى، مثل جدار حماية Windows Defender، وعدم إضافتها إلى القائمة.</translation>
+    </message>
+</context>
+<context>
+    <name>SetupSchedulePage</name>
+    <message>
+        <source>Schedule</source>
+        <translation>الجدولة</translation>
+    </message>
+    <message>
+        <source>Fort Firewall can download the fresh data by itself on a schedule.
+
+The tasks&apos; intervals are in the Schedule tab of the Options.</source>
+        <translation>يستطيع Fort Firewall تنزيل البيانات الحديثة بنفسه وفق جدول.
+
+فترات المهام في تبويب الجدولة ضمن الخيارات.</translation>
+    </message>
+    <message>
+        <source>Checks for a new version of Fort Firewall and notifies you about it.</source>
+        <translation>التحقق من وجود إصدار جديد من Fort Firewall وإعلامك به.</translation>
+    </message>
+    <message>
+        <source>Downloads the database of the countries&apos; IP addresses: the countries are shown in the Connections window and can be used in the rules.</source>
+        <translation>تنزيل قاعدة بيانات عناوين IP للبلدان: تظهر البلدان في نافذة الاتصالات ويمكن استخدامها في القواعد.</translation>
+    </message>
+    <message>
+        <source>Downloads the address lists of the enabled Zones. It&apos;s needed only if you use the Zones, e.g. to block the addresses of a list.</source>
+        <translation>تنزيل قوائم عناوين المناطق المفعّلة. لا يلزم إلا إذا كنت تستخدم المناطق، مثلاً لحظر عناوين قائمة.</translation>
+    </message>
+</context>
+<context>
+    <name>SetupServicesPage</name>
+    <message>
+        <source>Basic Services</source>
+        <translation>الخدمات الأساسية</translation>
+    </message>
+    <message>
+        <source>Windows and most of the programs need these services to work with the network.
+
+The checked ones are added to the Programs list as allowed, so they aren&apos;t blocked or asked about in any Filter Mode.</source>
+        <translation>يحتاج Windows ومعظم البرامج إلى هذه الخدمات للعمل مع الشبكة.
+
+تُضاف المحددة منها إلى قائمة البرامج على أنها مسموحة، فلا تُحظر ولا يُسأل عنها في أي نمط للمرشّح.</translation>
+    </message>
+    <message>
+        <source>Already allowed in the Programs list</source>
+        <translation>مسموح بها بالفعل في قائمة البرامج</translation>
+    </message>
+    <message>
+        <source>Some of these services share a process with other ones. The checked ones will get their own processes, after the computer is restarted.</source>
+        <translation>تشترك بعض هذه الخدمات في عملية واحدة مع خدمات أخرى. ستحصل المحددة منها على عمليات خاصة بها بعد إعادة تشغيل الكمبيوتر.</translation>
+    </message>
+    <message>
+        <source>Some of these services share a process with other ones and can&apos;t be told from them. Run Fort Firewall as Administrator or install its Windows Service to give them their own processes.</source>
+        <translation>تشترك بعض هذه الخدمات في عملية واحدة مع خدمات أخرى ولا يمكن تمييزها. شغّل Fort Firewall كمسؤول أو ثبّت خدمته في Windows لمنحها عمليات خاصة بها.</translation>
+    </message>
+    <message>
+        <source>Cannot allow the services: %1</source>
+        <translation>تعذر السماح بالخدمات: %1</translation>
+    </message>
+    <message>
+        <source>Please restart the computer to give the basic services their own processes.</source>
+        <translation>يرجى إعادة تشغيل الكمبيوتر لمنح الخدمات الأساسية عمليات خاصة بها.</translation>
+    </message>
+    <message>
+        <source>Finds the addresses of the host names for the programs. When it&apos;s blocked, the sites don&apos;t open.</source>
+        <translation>العثور على عناوين أسماء المضيفين للبرامج. عند حظرها لا تُفتح المواقع.</translation>
+    </message>
+    <message>
+        <source>Synchronizes the computer&apos;s clock. With a wrong time the secure connections fail.</source>
+        <translation>مزامنة ساعة الكمبيوتر. عند خطأ الوقت تفشل الاتصالات الآمنة.</translation>
+    </message>
+    <message>
+        <source>Checks the certificates of the sites and the signatures of the programs, updating the lists of the trusted and revoked ones.</source>
+        <translation>التحقق من شهادات المواقع وتواقيع البرامج، مع تحديث قوائم الموثوقة والملغاة منها.</translation>
+    </message>
+</context>
+<context>
+    <name>SetupWizardWindow</name>
+    <message>
+        <source>Back</source>
+        <translation>رجوع</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>التالي</translation>
+    </message>
+    <message>
+        <source>Finish</source>
+        <translation>إنهاء</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>إلغاء</translation>
+    </message>
+    <message>
+        <source>Setup Wizard</source>
+        <translation>معالج الإعداد</translation>
+    </message>
+</context>
+<context>
     <name>SpeedLimitEditDialog</name>
     <message>
         <source>Name:</source>
@@ -5189,6 +5360,10 @@ Packet loss: %2</source>
     <message>
         <source>Units:</source>
         <translation>الوحدة:</translation>
+    </message>
+    <message>
+        <source>Graph</source>
+        <translation>المخطط</translation>
     </message>
     <message>
         <source>Adaptive</source>

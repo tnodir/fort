@@ -2882,6 +2882,10 @@ brez ekskluzivnih skupin, KATERAKOLI od njegovih skupin.</translation>
         <translation>Pregled opozoril</translation>
     </message>
     <message>
+        <source>Setup Wizard</source>
+        <translation>Čarovnik za nastavitev</translation>
+    </message>
+    <message>
         <source>Installation</source>
         <translation>Namestitev</translation>
     </message>
@@ -4711,6 +4715,173 @@ da jo Fort vidi ločeno od drugih storitev</translation>
     </message>
 </context>
 <context>
+    <name>SetupDnsPage</name>
+    <message>
+        <source>DNS</source>
+        <translation>DNS</translation>
+    </message>
+    <message>
+        <source>Fort Firewall can resolve the host names of the sites itself. It&apos;s needed to filter the programs&apos; connections by the host names and to block the names of the Hosts Zones, e.g. of the ads.
+
+If you don&apos;t need it, leave it off.</source>
+        <translation>Fort Firewall lahko sam razreši imena gostiteljev spletnih mest. To je potrebno za filtriranje povezav programov po imenih gostiteljev in za blokiranje imen iz Področij gostiteljev, npr. oglasov.
+
+Če tega ne potrebujete, pustite izklopljeno.</translation>
+    </message>
+    <message>
+        <source>The DNS filter works only with Fort Firewall&apos;s Windows Service: install it first</source>
+        <translation>Filter DNS deluje samo s Storitvijo Windows Fort Firewall: najprej jo namestite</translation>
+    </message>
+    <message>
+        <source>Filter DNS</source>
+        <translation>Filtriraj DNS</translation>
+    </message>
+    <message>
+        <source>The programs resolving the names by DNS over HTTPS themselves, e.g. the browsers with Secure DNS, bypass it.</source>
+        <translation>Programi, ki imena razrešujejo sami prek DNS over HTTPS, npr. brskalniki z varnim DNS, ga obidejo.</translation>
+    </message>
+    <message>
+        <source>DNS provider:</source>
+        <translation>Ponudnik DNS:</translation>
+    </message>
+    <message>
+        <source>The adapters&apos; DNS servers are the ones of your network. The providers get the names by an encrypted connection.</source>
+        <translation>Strežniki DNS vmesnikov so strežniki vašega omrežja. Ponudniki prejmejo imena po šifrirani povezavi.</translation>
+    </message>
+</context>
+<context>
+    <name>SetupFilterModePage</name>
+    <message>
+        <source>Filter Mode</source>
+        <translation>Način filtra</translation>
+    </message>
+    <message>
+        <source>The Filter Mode decides about the programs, which are not in the Programs list yet.
+
+It can be changed at any time by the tray icon&apos;s menu or in the Options.</source>
+        <translation>Način filtra odloča o programih, ki še niso na seznamu Programi.
+
+Kadar koli ga lahko spremenite v meniju ikone v pladnju ali v Možnostih.</translation>
+    </message>
+    <message>
+        <source>Allow the new programs and add them to the list: start the programs you use, while it lasts. Then the Filter Mode switches to &quot;Ask to Connect&quot;.</source>
+        <translation>Dovoli nove programe in jih dodaj na seznam: medtem zaženite programe, ki jih uporabljate. Nato se Način filtra preklopi na &quot;Vprašaj za povezavo&quot;.</translation>
+    </message>
+    <message>
+        <source>Pause the connections of a new program and ask you whether to allow it.</source>
+        <translation>Začasno ustavi povezave novega programa in vas vprašaj, ali ga dovolite.</translation>
+    </message>
+    <message>
+        <source>Block the new programs without asking: allow the needed ones in the Programs window.</source>
+        <translation>Blokiraj nove programe brez vprašanja: potrebne dovolite v oknu Programi.</translation>
+    </message>
+    <message>
+        <source>Allow the new programs without asking: only the ones blocked by you are blocked.</source>
+        <translation>Dovoli nove programe brez vprašanja: blokirani so samo tisti, ki jih blokirate vi.</translation>
+    </message>
+    <message>
+        <source>Leave the new programs to the other firewalls, e.g. Windows Defender Firewall, and don&apos;t add them to the list.</source>
+        <translation>Prepusti nove programe drugim požarnim zidom, npr. Požarnemu zidu Windows Defender, in jih ne dodajaj na seznam.</translation>
+    </message>
+</context>
+<context>
+    <name>SetupSchedulePage</name>
+    <message>
+        <source>Schedule</source>
+        <translation>Načrtuj</translation>
+    </message>
+    <message>
+        <source>Fort Firewall can download the fresh data by itself on a schedule.
+
+The tasks&apos; intervals are in the Schedule tab of the Options.</source>
+        <translation>Fort Firewall lahko sam po urniku prenaša sveže podatke.
+
+Intervali opravil so na zavihku Načrtuj v Možnostih.</translation>
+    </message>
+    <message>
+        <source>Checks for a new version of Fort Firewall and notifies you about it.</source>
+        <translation>Preveri, ali je na voljo nova različica Fort Firewall, in vas o njej obvesti.</translation>
+    </message>
+    <message>
+        <source>Downloads the database of the countries&apos; IP addresses: the countries are shown in the Connections window and can be used in the rules.</source>
+        <translation>Prenese zbirko naslovov IP držav: države so prikazane v oknu Povezave in jih lahko uporabite v pravilih.</translation>
+    </message>
+    <message>
+        <source>Downloads the address lists of the enabled Zones. It&apos;s needed only if you use the Zones, e.g. to block the addresses of a list.</source>
+        <translation>Prenese sezname naslovov omogočenih Področij. Potrebno je le, če uporabljate Področja, npr. za blokiranje naslovov s seznama.</translation>
+    </message>
+</context>
+<context>
+    <name>SetupServicesPage</name>
+    <message>
+        <source>Basic Services</source>
+        <translation>Osnovne storitve</translation>
+    </message>
+    <message>
+        <source>Windows and most of the programs need these services to work with the network.
+
+The checked ones are added to the Programs list as allowed, so they aren&apos;t blocked or asked about in any Filter Mode.</source>
+        <translation>Windows in večina programov potrebujejo te storitve za delo z omrežjem.
+
+Označene se dodajo na seznam Programi kot dovoljene, zato v nobenem Načinu filtra niso blokirane in zanje ni vprašanj.</translation>
+    </message>
+    <message>
+        <source>Already allowed in the Programs list</source>
+        <translation>Že dovoljena na seznamu Programi</translation>
+    </message>
+    <message>
+        <source>Some of these services share a process with other ones. The checked ones will get their own processes, after the computer is restarted.</source>
+        <translation>Nekatere od teh storitev si delijo proces z drugimi. Označene bodo po ponovnem zagonu računalnika dobile lastne procese.</translation>
+    </message>
+    <message>
+        <source>Some of these services share a process with other ones and can&apos;t be told from them. Run Fort Firewall as Administrator or install its Windows Service to give them their own processes.</source>
+        <translation>Nekatere od teh storitev si delijo proces z drugimi in jih ni mogoče razlikovati. Zaženite Fort Firewall kot skrbnik ali namestite njegovo Storitev Windows, da jim dodelite lastne procese.</translation>
+    </message>
+    <message>
+        <source>Cannot allow the services: %1</source>
+        <translation>Storitev ni mogoče dovoliti: %1</translation>
+    </message>
+    <message>
+        <source>Please restart the computer to give the basic services their own processes.</source>
+        <translation>Znova zaženite računalnik, da osnovne storitve dobijo lastne procese.</translation>
+    </message>
+    <message>
+        <source>Finds the addresses of the host names for the programs. When it&apos;s blocked, the sites don&apos;t open.</source>
+        <translation>Za programe poišče naslove imen gostiteljev. Če je blokirana, se spletna mesta ne odprejo.</translation>
+    </message>
+    <message>
+        <source>Synchronizes the computer&apos;s clock. With a wrong time the secure connections fail.</source>
+        <translation>Sinhronizira uro računalnika. Pri napačnem času varne povezave ne uspejo.</translation>
+    </message>
+    <message>
+        <source>Checks the certificates of the sites and the signatures of the programs, updating the lists of the trusted and revoked ones.</source>
+        <translation>Preverja potrdila spletnih mest in podpise programov ter posodablja sezname zaupanja vrednih in preklicanih.</translation>
+    </message>
+</context>
+<context>
+    <name>SetupWizardWindow</name>
+    <message>
+        <source>Back</source>
+        <translation>Nazaj</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Naprej</translation>
+    </message>
+    <message>
+        <source>Finish</source>
+        <translation>Dokončaj</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Prekliči</translation>
+    </message>
+    <message>
+        <source>Setup Wizard</source>
+        <translation>Čarovnik za nastavitev</translation>
+    </message>
+</context>
+<context>
     <name>SpeedLimitEditDialog</name>
     <message>
         <source>Name:</source>
@@ -5189,6 +5360,10 @@ Izguba paketov: %2</translation>
     <message>
         <source>Units:</source>
         <translation>Enote:</translation>
+    </message>
+    <message>
+        <source>Graph</source>
+        <translation>Graf</translation>
     </message>
     <message>
         <source>Adaptive</source>

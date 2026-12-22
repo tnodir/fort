@@ -2882,6 +2882,10 @@ or, without exclusive groups, ANY of its groups is enabled.</source>
         <translation>경고 검토</translation>
     </message>
     <message>
+        <source>Setup Wizard</source>
+        <translation>설정 마법사</translation>
+    </message>
+    <message>
         <source>Installation</source>
         <translation>설치</translation>
     </message>
@@ -4711,6 +4715,173 @@ Fort가 다른 서비스와 별도로 볼 수 있게 함</translation>
     </message>
 </context>
 <context>
+    <name>SetupDnsPage</name>
+    <message>
+        <source>DNS</source>
+        <translation>DNS</translation>
+    </message>
+    <message>
+        <source>Fort Firewall can resolve the host names of the sites itself. It&apos;s needed to filter the programs&apos; connections by the host names and to block the names of the Hosts Zones, e.g. of the ads.
+
+If you don&apos;t need it, leave it off.</source>
+        <translation>Fort Firewall은 사이트의 호스트 이름을 직접 확인할 수 있습니다. 호스트 이름으로 프로그램의 연결을 필터링하고 광고와 같은 호스트 영역의 이름을 차단하려면 필요합니다.
+
+필요하지 않으면 끈 채로 두세요.</translation>
+    </message>
+    <message>
+        <source>The DNS filter works only with Fort Firewall&apos;s Windows Service: install it first</source>
+        <translation>DNS 필터는 Fort Firewall의 Windows 서비스가 있어야 동작합니다. 먼저 설치하세요</translation>
+    </message>
+    <message>
+        <source>Filter DNS</source>
+        <translation>DNS 필터링</translation>
+    </message>
+    <message>
+        <source>The programs resolving the names by DNS over HTTPS themselves, e.g. the browsers with Secure DNS, bypass it.</source>
+        <translation>보안 DNS를 사용하는 브라우저처럼 DNS over HTTPS로 이름을 직접 확인하는 프로그램은 이 필터를 우회합니다.</translation>
+    </message>
+    <message>
+        <source>DNS provider:</source>
+        <translation>DNS 공급자:</translation>
+    </message>
+    <message>
+        <source>The adapters&apos; DNS servers are the ones of your network. The providers get the names by an encrypted connection.</source>
+        <translation>어댑터의 DNS 서버는 사용 중인 네트워크의 서버입니다. 공급자는 암호화된 연결로 이름을 받습니다.</translation>
+    </message>
+</context>
+<context>
+    <name>SetupFilterModePage</name>
+    <message>
+        <source>Filter Mode</source>
+        <translation>필터 모드</translation>
+    </message>
+    <message>
+        <source>The Filter Mode decides about the programs, which are not in the Programs list yet.
+
+It can be changed at any time by the tray icon&apos;s menu or in the Options.</source>
+        <translation>필터 모드는 아직 프로그램 목록에 없는 프로그램을 어떻게 처리할지 정합니다.
+
+트레이 아이콘 메뉴나 옵션에서 언제든지 바꿀 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>Allow the new programs and add them to the list: start the programs you use, while it lasts. Then the Filter Mode switches to &quot;Ask to Connect&quot;.</source>
+        <translation>새 프로그램을 허용하고 목록에 추가합니다. 이 동안 사용하는 프로그램을 실행하세요. 그 후 필터 모드가 &quot;연결 요청&quot;으로 전환됩니다.</translation>
+    </message>
+    <message>
+        <source>Pause the connections of a new program and ask you whether to allow it.</source>
+        <translation>새 프로그램의 연결을 일시 중지하고 허용할지 묻습니다.</translation>
+    </message>
+    <message>
+        <source>Block the new programs without asking: allow the needed ones in the Programs window.</source>
+        <translation>묻지 않고 새 프로그램을 차단합니다. 필요한 프로그램은 프로그램 창에서 허용하세요.</translation>
+    </message>
+    <message>
+        <source>Allow the new programs without asking: only the ones blocked by you are blocked.</source>
+        <translation>묻지 않고 새 프로그램을 허용합니다. 직접 차단한 프로그램만 차단됩니다.</translation>
+    </message>
+    <message>
+        <source>Leave the new programs to the other firewalls, e.g. Windows Defender Firewall, and don&apos;t add them to the list.</source>
+        <translation>새 프로그램은 Windows Defender 방화벽 등 다른 방화벽에 맡기고 목록에 추가하지 않습니다.</translation>
+    </message>
+</context>
+<context>
+    <name>SetupSchedulePage</name>
+    <message>
+        <source>Schedule</source>
+        <translation>예약</translation>
+    </message>
+    <message>
+        <source>Fort Firewall can download the fresh data by itself on a schedule.
+
+The tasks&apos; intervals are in the Schedule tab of the Options.</source>
+        <translation>Fort Firewall은 예약에 따라 최신 데이터를 직접 다운로드할 수 있습니다.
+
+작업 간격은 옵션의 예약 탭에 있습니다.</translation>
+    </message>
+    <message>
+        <source>Checks for a new version of Fort Firewall and notifies you about it.</source>
+        <translation>Fort Firewall의 새 버전을 확인하고 알려 줍니다.</translation>
+    </message>
+    <message>
+        <source>Downloads the database of the countries&apos; IP addresses: the countries are shown in the Connections window and can be used in the rules.</source>
+        <translation>국가별 IP 주소 데이터베이스를 다운로드합니다. 국가는 연결 창에 표시되며 규칙에서 사용할 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>Downloads the address lists of the enabled Zones. It&apos;s needed only if you use the Zones, e.g. to block the addresses of a list.</source>
+        <translation>사용 중인 영역의 주소 목록을 다운로드합니다. 목록의 주소를 차단하는 등 영역을 사용할 때만 필요합니다.</translation>
+    </message>
+</context>
+<context>
+    <name>SetupServicesPage</name>
+    <message>
+        <source>Basic Services</source>
+        <translation>기본 서비스</translation>
+    </message>
+    <message>
+        <source>Windows and most of the programs need these services to work with the network.
+
+The checked ones are added to the Programs list as allowed, so they aren&apos;t blocked or asked about in any Filter Mode.</source>
+        <translation>Windows와 대부분의 프로그램은 네트워크를 사용하려면 이 서비스가 필요합니다.
+
+선택한 항목은 허용 상태로 프로그램 목록에 추가되므로 어떤 필터 모드에서도 차단되거나 묻지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Already allowed in the Programs list</source>
+        <translation>프로그램 목록에서 이미 허용됨</translation>
+    </message>
+    <message>
+        <source>Some of these services share a process with other ones. The checked ones will get their own processes, after the computer is restarted.</source>
+        <translation>이 서비스 중 일부는 다른 서비스와 프로세스를 공유합니다. 선택한 항목은 컴퓨터를 다시 시작한 후 전용 프로세스를 갖게 됩니다.</translation>
+    </message>
+    <message>
+        <source>Some of these services share a process with other ones and can&apos;t be told from them. Run Fort Firewall as Administrator or install its Windows Service to give them their own processes.</source>
+        <translation>이 서비스 중 일부는 다른 서비스와 프로세스를 공유하여 구분할 수 없습니다. 전용 프로세스를 부여하려면 Fort Firewall을 관리자 권한으로 실행하거나 Windows 서비스를 설치하세요.</translation>
+    </message>
+    <message>
+        <source>Cannot allow the services: %1</source>
+        <translation>서비스를 허용할 수 없습니다: %1</translation>
+    </message>
+    <message>
+        <source>Please restart the computer to give the basic services their own processes.</source>
+        <translation>기본 서비스에 전용 프로세스를 부여하려면 컴퓨터를 다시 시작하세요.</translation>
+    </message>
+    <message>
+        <source>Finds the addresses of the host names for the programs. When it&apos;s blocked, the sites don&apos;t open.</source>
+        <translation>프로그램을 위해 호스트 이름의 주소를 찾습니다. 차단하면 사이트가 열리지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Synchronizes the computer&apos;s clock. With a wrong time the secure connections fail.</source>
+        <translation>컴퓨터의 시계를 동기화합니다. 시간이 틀리면 보안 연결에 실패합니다.</translation>
+    </message>
+    <message>
+        <source>Checks the certificates of the sites and the signatures of the programs, updating the lists of the trusted and revoked ones.</source>
+        <translation>사이트의 인증서와 프로그램의 서명을 확인하고 신뢰 목록과 해지 목록을 업데이트합니다.</translation>
+    </message>
+</context>
+<context>
+    <name>SetupWizardWindow</name>
+    <message>
+        <source>Back</source>
+        <translation>뒤로</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>다음</translation>
+    </message>
+    <message>
+        <source>Finish</source>
+        <translation>마침</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>취소</translation>
+    </message>
+    <message>
+        <source>Setup Wizard</source>
+        <translation>설정 마법사</translation>
+    </message>
+</context>
+<context>
     <name>SpeedLimitEditDialog</name>
     <message>
         <source>Name:</source>
@@ -5189,6 +5360,10 @@ Packet loss: %2</source>
     <message>
         <source>Units:</source>
         <translation>단위:</translation>
+    </message>
+    <message>
+        <source>Graph</source>
+        <translation>그래프</translation>
     </message>
     <message>
         <source>Adaptive</source>

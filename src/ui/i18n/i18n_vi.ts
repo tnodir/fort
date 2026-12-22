@@ -2882,6 +2882,10 @@ hoặc nếu không có nhóm độc quyền, BẤT KỲ nhóm nào của nó đ
         <translation>Xem lại cảnh báo</translation>
     </message>
     <message>
+        <source>Setup Wizard</source>
+        <translation>Trình hướng dẫn thiết lập</translation>
+    </message>
+    <message>
         <source>Installation</source>
         <translation>Cài đặt</translation>
     </message>
@@ -4711,6 +4715,173 @@ so Fort can see it separately from the other services</source>
     </message>
 </context>
 <context>
+    <name>SetupDnsPage</name>
+    <message>
+        <source>DNS</source>
+        <translation>DNS</translation>
+    </message>
+    <message>
+        <source>Fort Firewall can resolve the host names of the sites itself. It&apos;s needed to filter the programs&apos; connections by the host names and to block the names of the Hosts Zones, e.g. of the ads.
+
+If you don&apos;t need it, leave it off.</source>
+        <translation>Fort Firewall có thể tự phân giải tên máy của các trang web. Cần có chức năng này để lọc kết nối của các chương trình theo tên máy và để chặn các tên trong Vùng tên máy, ví dụ tên quảng cáo.
+
+Nếu bạn không cần, hãy để tắt.</translation>
+    </message>
+    <message>
+        <source>The DNS filter works only with Fort Firewall&apos;s Windows Service: install it first</source>
+        <translation>Bộ lọc DNS chỉ hoạt động với Dịch vụ Windows của Fort Firewall: hãy cài đặt dịch vụ trước</translation>
+    </message>
+    <message>
+        <source>Filter DNS</source>
+        <translation>Lọc DNS</translation>
+    </message>
+    <message>
+        <source>The programs resolving the names by DNS over HTTPS themselves, e.g. the browsers with Secure DNS, bypass it.</source>
+        <translation>Các chương trình tự phân giải tên bằng DNS over HTTPS, ví dụ trình duyệt bật DNS bảo mật, sẽ bỏ qua bộ lọc.</translation>
+    </message>
+    <message>
+        <source>DNS provider:</source>
+        <translation>Nhà cung cấp DNS:</translation>
+    </message>
+    <message>
+        <source>The adapters&apos; DNS servers are the ones of your network. The providers get the names by an encrypted connection.</source>
+        <translation>Máy chủ DNS của các card mạng là máy chủ của mạng bạn. Các nhà cung cấp nhận tên qua một kết nối được mã hóa.</translation>
+    </message>
+</context>
+<context>
+    <name>SetupFilterModePage</name>
+    <message>
+        <source>Filter Mode</source>
+        <translation>Chế độ lọc</translation>
+    </message>
+    <message>
+        <source>The Filter Mode decides about the programs, which are not in the Programs list yet.
+
+It can be changed at any time by the tray icon&apos;s menu or in the Options.</source>
+        <translation>Chế độ lọc quyết định đối với các chương trình chưa có trong danh sách Chương trình.
+
+Bạn có thể đổi bất cứ lúc nào bằng menu của biểu tượng khay hệ thống hoặc trong Tùy chọn.</translation>
+    </message>
+    <message>
+        <source>Allow the new programs and add them to the list: start the programs you use, while it lasts. Then the Filter Mode switches to &quot;Ask to Connect&quot;.</source>
+        <translation>Cho phép các chương trình mới và thêm chúng vào danh sách: hãy chạy các chương trình bạn dùng trong thời gian này. Sau đó Chế độ lọc chuyển sang &quot;Hỏi khi kết nối&quot;.</translation>
+    </message>
+    <message>
+        <source>Pause the connections of a new program and ask you whether to allow it.</source>
+        <translation>Tạm dừng kết nối của chương trình mới và hỏi bạn có cho phép không.</translation>
+    </message>
+    <message>
+        <source>Block the new programs without asking: allow the needed ones in the Programs window.</source>
+        <translation>Chặn các chương trình mới mà không hỏi: hãy cho phép những chương trình cần thiết trong cửa sổ Chương trình.</translation>
+    </message>
+    <message>
+        <source>Allow the new programs without asking: only the ones blocked by you are blocked.</source>
+        <translation>Cho phép các chương trình mới mà không hỏi: chỉ những chương trình bạn đã chặn mới bị chặn.</translation>
+    </message>
+    <message>
+        <source>Leave the new programs to the other firewalls, e.g. Windows Defender Firewall, and don&apos;t add them to the list.</source>
+        <translation>Để các tường lửa khác, ví dụ Tường lửa Windows Defender, xử lý chương trình mới và không thêm chúng vào danh sách.</translation>
+    </message>
+</context>
+<context>
+    <name>SetupSchedulePage</name>
+    <message>
+        <source>Schedule</source>
+        <translation>Lịch trình</translation>
+    </message>
+    <message>
+        <source>Fort Firewall can download the fresh data by itself on a schedule.
+
+The tasks&apos; intervals are in the Schedule tab of the Options.</source>
+        <translation>Fort Firewall có thể tự tải dữ liệu mới theo lịch trình.
+
+Khoảng thời gian của các tác vụ nằm trong thẻ Lịch trình của Tùy chọn.</translation>
+    </message>
+    <message>
+        <source>Checks for a new version of Fort Firewall and notifies you about it.</source>
+        <translation>Kiểm tra phiên bản mới của Fort Firewall và thông báo cho bạn.</translation>
+    </message>
+    <message>
+        <source>Downloads the database of the countries&apos; IP addresses: the countries are shown in the Connections window and can be used in the rules.</source>
+        <translation>Tải cơ sở dữ liệu địa chỉ IP của các quốc gia: quốc gia được hiển thị trong cửa sổ Kết nối và có thể dùng trong quy tắc.</translation>
+    </message>
+    <message>
+        <source>Downloads the address lists of the enabled Zones. It&apos;s needed only if you use the Zones, e.g. to block the addresses of a list.</source>
+        <translation>Tải danh sách địa chỉ của các Vùng đã bật. Chỉ cần nếu bạn dùng Vùng, ví dụ để chặn các địa chỉ trong một danh sách.</translation>
+    </message>
+</context>
+<context>
+    <name>SetupServicesPage</name>
+    <message>
+        <source>Basic Services</source>
+        <translation>Dịch vụ cơ bản</translation>
+    </message>
+    <message>
+        <source>Windows and most of the programs need these services to work with the network.
+
+The checked ones are added to the Programs list as allowed, so they aren&apos;t blocked or asked about in any Filter Mode.</source>
+        <translation>Windows và phần lớn chương trình cần các dịch vụ này để làm việc với mạng.
+
+Các dịch vụ được chọn sẽ được thêm vào danh sách Chương trình ở trạng thái cho phép, nên không bị chặn hay bị hỏi trong bất kỳ Chế độ lọc nào.</translation>
+    </message>
+    <message>
+        <source>Already allowed in the Programs list</source>
+        <translation>Đã được cho phép trong danh sách Chương trình</translation>
+    </message>
+    <message>
+        <source>Some of these services share a process with other ones. The checked ones will get their own processes, after the computer is restarted.</source>
+        <translation>Một số dịch vụ này dùng chung tiến trình với dịch vụ khác. Các dịch vụ được chọn sẽ có tiến trình riêng sau khi khởi động lại máy tính.</translation>
+    </message>
+    <message>
+        <source>Some of these services share a process with other ones and can&apos;t be told from them. Run Fort Firewall as Administrator or install its Windows Service to give them their own processes.</source>
+        <translation>Một số dịch vụ này dùng chung tiến trình với dịch vụ khác và không thể phân biệt. Hãy chạy Fort Firewall với quyền quản trị viên hoặc cài Dịch vụ Windows của nó để cấp tiến trình riêng.</translation>
+    </message>
+    <message>
+        <source>Cannot allow the services: %1</source>
+        <translation>Không thể cho phép các dịch vụ: %1</translation>
+    </message>
+    <message>
+        <source>Please restart the computer to give the basic services their own processes.</source>
+        <translation>Vui lòng khởi động lại máy tính để các dịch vụ cơ bản có tiến trình riêng.</translation>
+    </message>
+    <message>
+        <source>Finds the addresses of the host names for the programs. When it&apos;s blocked, the sites don&apos;t open.</source>
+        <translation>Tìm địa chỉ của tên máy cho các chương trình. Nếu bị chặn, các trang web không mở được.</translation>
+    </message>
+    <message>
+        <source>Synchronizes the computer&apos;s clock. With a wrong time the secure connections fail.</source>
+        <translation>Đồng bộ đồng hồ máy tính. Khi giờ sai, các kết nối bảo mật sẽ thất bại.</translation>
+    </message>
+    <message>
+        <source>Checks the certificates of the sites and the signatures of the programs, updating the lists of the trusted and revoked ones.</source>
+        <translation>Kiểm tra chứng chỉ của trang web và chữ ký của chương trình, cập nhật danh sách tin cậy và bị thu hồi.</translation>
+    </message>
+</context>
+<context>
+    <name>SetupWizardWindow</name>
+    <message>
+        <source>Back</source>
+        <translation>Quay lại</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Tiếp theo</translation>
+    </message>
+    <message>
+        <source>Finish</source>
+        <translation>Hoàn tất</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Hủy</translation>
+    </message>
+    <message>
+        <source>Setup Wizard</source>
+        <translation>Trình hướng dẫn thiết lập</translation>
+    </message>
+</context>
+<context>
     <name>SpeedLimitEditDialog</name>
     <message>
         <source>Name:</source>
@@ -5189,6 +5360,10 @@ Mất gói tin: %2</translation>
     <message>
         <source>Units:</source>
         <translation>Đơn vị:</translation>
+    </message>
+    <message>
+        <source>Graph</source>
+        <translation>Biểu đồ</translation>
     </message>
     <message>
         <source>Adaptive</source>
