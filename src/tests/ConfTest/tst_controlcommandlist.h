@@ -36,6 +36,7 @@
 #include <model/zonelistmodel.h>
 #include <task/taskmanager.h>
 #include <task/taskzonedownloader.h>
+#include <user/usersettings.h>
 #include <util/fileutil.h>
 #include <util/ioc/ioccontainer.h>
 
@@ -430,6 +431,20 @@ TEST_F(ControlCommandListTest, backupClientPath)
         ASSERT_FALSE(BackupCommand().prepareClientArgs(args, r));
         ASSERT_FALSE(process(ControlCommandBackup(), badArgs).ok);
     }
+}
+
+TEST_F(ControlCommandListTest, importNoBackup)
+{
+    UserSettings userSettings;
+    m_ioc.set<UserSettings>(userSettings);
+
+    int closeCount = 0;
+    QObject::connect(&m_windowManager, &WindowManager::aboutToCloseAllWindows, &m_windowManager,
+            [&] { ++closeCount; });
+
+    // The windows aren't closed
+    ASSERT_FALSE(m_confManager.importBackup(m_dir.filePath("none")));
+    ASSERT_EQ(closeCount, 0);
 }
 
 // The UI client's DB of a running Service

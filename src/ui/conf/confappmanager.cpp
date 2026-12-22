@@ -835,8 +835,7 @@ qint64 ConfAppManager::getAlertAppId()
 
 bool ConfAppManager::importAppsBackup(const QString &path)
 {
-    const auto backupFilePath =
-            FileUtil::pathSlash(path) + FileUtil::fileName(sqliteDb()->filePath());
+    const QString backupFilePath = backupDbFilePath(FileUtil::pathSlash(path));
 
     const QLatin1String schemaName("backup");
 

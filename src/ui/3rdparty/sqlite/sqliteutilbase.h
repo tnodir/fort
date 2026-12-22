@@ -17,6 +17,7 @@ public:
      * files are kept in the OS cache. Call it after the WAL's and SHM's files are created. */
     void setDbTemporary(bool temporary = true) const;
 
+    QString backupDbFilePath(const QString &path) const;
     bool backupDbFile(const QString &path) const;
 
 protected:

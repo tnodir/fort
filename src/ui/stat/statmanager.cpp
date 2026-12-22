@@ -661,7 +661,7 @@ bool StatManager::importMasterBackup(const QString &path)
     // Import Db
     SqliteDb::MigrateOptions opt = migrateOptions();
 
-    opt.backupFilePath = path + FileUtil::fileName(sqliteDb()->filePath());
+    opt.backupFilePath = backupDbFilePath(path);
 
     if (!sqliteDb()->import(opt))
         return false;

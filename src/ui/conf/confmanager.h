@@ -100,6 +100,8 @@ signals:
 protected:
     void setErrorMessage(const QString &errorMessage) { m_errorMessage = errorMessage; }
 
+    bool importUserIni(const QString &path);
+
     virtual void setupTimers();
 
     virtual void applyFilterOffSeconds();

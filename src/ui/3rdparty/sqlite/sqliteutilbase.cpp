@@ -38,10 +38,14 @@ void SqliteUtilBase::setDbTemporary(bool temporary) const
     }
 }
 
+QString SqliteUtilBase::backupDbFilePath(const QString &path) const
+{
+    return path + FileUtil::fileName(sqliteDb()->filePath());
+}
+
 bool SqliteUtilBase::backupDbFile(const QString &path) const
 {
-    const QString fileName = FileUtil::fileName(sqliteDb()->filePath());
-    const QString destFilePath = path + fileName;
+    const QString destFilePath = backupDbFilePath(path);
 
     FileUtil::removeFile(destFilePath);
 

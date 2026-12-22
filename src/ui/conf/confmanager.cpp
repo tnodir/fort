@@ -563,29 +563,38 @@ bool ConfManager::importBackup(const QString &path)
 {
     const QString inPath = FileUtil::pathSlash(path);
 
-    // Import User Ini
-    {
-        auto settings = Fort::userSettings();
+    if (!checkCanMigrate(userSettings()))
+        return false;
 
-        if (!checkCanMigrate(settings))
-            return false;
-
-        // The windows save their states to the User Ini on close
-        windowManager()->closeAllWindows(/*isAppQuitting=*/true);
-
-        if (!importFile(settings->filePath(), inPath))
-            return false;
-
-        settings->reload();
-
-        emit iniUserChanged(/*onlyFlags=*/false);
-    }
-
-    // Import DB
-    if (!importMasterBackup(inPath)) {
-        qCWarning(LC) << "Import error:" << path;
+    if (!FileUtil::fileExists(backupDbFilePath(inPath))) {
+        qCWarning(LC) << "Import error: No backup in:" << path;
         return false;
     }
+
+    // The windows save their states to the User Ini on close
+    windowManager()->closeAllWindows(/*isAppQuitting=*/true);
+
+    if (!importUserIni(inPath) || !importMasterBackup(inPath)) {
+        qCWarning(LC) << "Import error:" << path;
+
+        // Show the closed windows as on start
+        windowManager()->initialize();
+        return false;
+    }
+
+    return true;
+}
+
+bool ConfManager::importUserIni(const QString &path)
+{
+    auto settings = Fort::userSettings();
+
+    if (!importFile(settings->filePath(), path))
+        return false;
+
+    settings->reload();
+
+    emit iniUserChanged(/*onlyFlags=*/false);
 
     return true;
 }
@@ -607,7 +616,7 @@ bool ConfManager::importMasterBackup(const QString &path)
     // Import Db
     SqliteDb::MigrateOptions opt = ConfMigration::migrateOptions();
 
-    opt.backupFilePath = path + FileUtil::fileName(sqliteDb()->filePath());
+    opt.backupFilePath = backupDbFilePath(path);
 
     if (!sqliteDb()->import(opt))
         return false;
