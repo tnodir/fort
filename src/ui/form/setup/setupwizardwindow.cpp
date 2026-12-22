@@ -13,6 +13,7 @@
 #include <user/iniuser.h>
 
 #include "pages/setupfiltermodepage.h"
+#include "pages/setupservicespage.h"
 #include "setupwizardcontroller.h"
 
 using namespace Fort;
@@ -107,6 +108,7 @@ void SetupWizardWindow::setupPages()
 {
     m_pages = {
         new SetupFilterModePage(ctrl()),
+        new SetupServicesPage(ctrl()),
     };
 
     m_stackedPages = new QStackedWidget();
