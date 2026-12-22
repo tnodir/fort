@@ -4,6 +4,7 @@
 
 #include <googletest.h>
 
+#include <localtimezone.h>
 #include <util/dateutil.h>
 
 class DateUtilTest : public Test
@@ -53,4 +54,24 @@ TEST_F(DateUtilTest, formatMinutes)
     ASSERT_EQ(DateUtil::formatMinutes(24 * 60), "1d");
     ASSERT_EQ(DateUtil::formatMinutes(25 * 60 + 30), "1d 1h 30m");
     ASSERT_EQ(DateUtil::formatMinutes(24 * 60 + 5), "1d 5m");
+}
+
+TEST_F(DateUtilTest, unixMonths)
+{
+    for (const char *tz : { "UTC0", "EST5EDT", "CET-1CEST" }) {
+        const LocalTimeZone timeZone(tz);
+
+        const QDate topDate(2026, 12, 1);
+        const qint64 topTime = topDate.startOfDay().toSecsSinceEpoch();
+        const qint32 topMonth = DateUtil::getUnixMonth(topTime);
+
+        for (int i = 0; i <= 12; ++i) {
+            const QDate date = topDate.addMonths(-i);
+            const qint64 unixTime = DateUtil::toUnixTime(DateUtil::addUnixMonths(topMonth, -i));
+
+            ASSERT_EQ(unixTime, DateUtil::startOfDayUTC(date).toSecsSinceEpoch()) << tz << i;
+            ASSERT_EQ(DateUtil::formatMonth(unixTime), QLocale().toString(date, "MMM-yyyy"));
+            ASSERT_EQ(DateUtil::formatDay(unixTime), QLocale().toString(date, "dd-MMM-yyyy"));
+        }
+    }
 }

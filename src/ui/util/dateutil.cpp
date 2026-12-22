@@ -48,6 +48,15 @@ QDateTime DateUtil::startOfDayUTC(const QDate &date)
 #endif
 }
 
+QDateTime DateUtil::dateTimeUTC(qint64 unixTime)
+{
+#if QT_VERSION < QT_VERSION_CHECK(6, 8, 0)
+    return QDateTime::fromSecsSinceEpoch(unixTime, Qt::UTC);
+#else
+    return QDateTime::fromSecsSinceEpoch(unixTime, QTimeZone::UTC);
+#endif
+}
+
 qint64 DateUtil::getUnixTime()
 {
     return QDateTime::currentSecsSinceEpoch();
@@ -88,8 +97,7 @@ qint32 DateUtil::addUnixMonths(qint32 unixHour, int months)
 {
     const qint64 unixTime = DateUtil::toUnixTime(unixHour);
 
-    return getUnixHour(
-            QDateTime::fromSecsSinceEpoch(unixTime).addMonths(months).toSecsSinceEpoch());
+    return getUnixHour(dateTimeUTC(unixTime).addMonths(months).toSecsSinceEpoch());
 }
 
 QString DateUtil::formatTime(qint64 unixTime)
@@ -104,12 +112,12 @@ QString DateUtil::formatHour(qint64 unixTime)
 
 QString DateUtil::formatDay(qint64 unixTime)
 {
-    return formatDateTime(unixTime, "dd-MMM-yyyy");
+    return QLocale().toString(dateTimeUTC(unixTime), "dd-MMM-yyyy");
 }
 
 QString DateUtil::formatMonth(qint64 unixTime)
 {
-    return formatDateTime(unixTime, "MMM-yyyy");
+    return QLocale().toString(dateTimeUTC(unixTime), "MMM-yyyy");
 }
 
 QString DateUtil::formatDateTime(qint64 unixTime, const QString &format)

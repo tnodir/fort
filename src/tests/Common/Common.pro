@@ -10,7 +10,8 @@ CONFIG += staticlib
 TEMPLATE = lib
 
 HEADERS += \
-    inifilesettings.h
+    inifilesettings.h \
+    localtimezone.h
 
 # Mocks
 include(mocks/Mocks.pri)

@@ -15,6 +15,8 @@ public:
 
     static QDateTime startOfDayUTC(const QDate &date);
 
+    static QDateTime dateTimeUTC(qint64 unixTime);
+
     static qint64 getUnixTime();
     static qint64 toUnixTime(qint32 unixHour);
 
@@ -26,6 +28,8 @@ public:
 
     static QString formatTime(qint64 unixTime);
     static QString formatHour(qint64 unixTime);
+
+    // Of the getUnixDay()'s and getUnixMonth()'s time: the local date's midnight in UTC
     static QString formatDay(qint64 unixTime);
     static QString formatMonth(qint64 unixTime);
 
