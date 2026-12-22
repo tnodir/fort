@@ -284,6 +284,7 @@ SOURCES += \
     model/apppendingconnsearchmodel.cpp \
     model/appstatmodel.cpp \
     model/connlistmodel.cpp \
+    model/connrowcomparator.cpp \
     model/connsearchmodel.cpp \
     model/conntextmatcher.cpp \
     model/graphlistmodel.cpp \
@@ -742,6 +743,7 @@ HEADERS += \
     model/appstatmodel.h \
     model/connlistcolumn.h \
     model/connlistmodel.h \
+    model/connrowcomparator.h \
     model/connsearchmodel.h \
     model/conntextmatcher.h \
     model/graphlistmodel.h \

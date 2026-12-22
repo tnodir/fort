@@ -11,6 +11,7 @@
 #include <util/triggertimer.h>
 
 #include "connlistmodel.h"
+#include "connrowcomparator.h"
 
 class ConnSearchModel : public ConnListModel
 {
@@ -157,9 +158,10 @@ private:
     int connRowIndex(int row) const;
     QVector<int> connRowIndexes() const;
 
-    bool isConnRowLess(int index, int otherIndex) const;
+    bool isConnRowLess(int index, int otherIndex);
 
     void sortConnRows();
+    void resortConnRows();
     void resortConnRows(const QVector<int> &oldIndexes);
     void changePersistentRows(const QVector<int> &oldIndexes);
 
@@ -181,6 +183,7 @@ private:
 
     QVector<ConnRow> m_connRows; // matched, ascending by conn_id
     SortedIndexes m_sortedIndexes; // of m_connRows by the rows, when sorted by another column
+    ConnRowComparator m_rowComparator;
 
     TriggerTimer m_searchTimer;
     QTimer m_scanTimer; // a batch per event loop's iteration

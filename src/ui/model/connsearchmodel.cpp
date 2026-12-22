@@ -10,22 +10,6 @@
 
 #include "conntextmatcher.h"
 
-namespace {
-
-bool isCachedTextColumn(ConnListColumn column)
-{
-    switch (column) {
-    case ConnListColumn::Program:
-    case ConnListColumn::LocalHostName:
-    case ConnListColumn::RemoteHostName:
-        return true;
-    default:
-        return false;
-    }
-}
-
-}
-
 ConnSearchModel::ConnSearchModel(QObject *parent) :
     ConnListModel(parent), m_searchTimer(TriggerTimer::SearchInterval)
 {
@@ -77,6 +61,10 @@ void ConnSearchModel::sort(int column, Qt::SortOrder order)
     const bool wasSearching = isSearching();
     const QVector<int> oldIndexes = wasSearching ? connRowIndexes() : QVector<int>();
 
+    if (column != sortColumn()) {
+        m_rowComparator.clear();
+    }
+
     setSortColumn(column);
     setSortOrder(order);
 
@@ -122,6 +110,7 @@ void ConnSearchModel::clearConnRows()
     /* The conn_id-s are reused after the table's clearing */
     removeConnRowsAt(0, m_connRows.size());
     m_appPaths.clear();
+    m_rowComparator.clear();
     m_lastConnId = 0;
 }
 
@@ -132,6 +121,7 @@ void ConnSearchModel::reloadConnRows()
     m_connRows.clear();
     m_sortedIndexes.clear();
     m_appPaths.clear();
+    m_rowComparator.clear();
     m_lastConnId = 0;
 
     if (!isSearching()) {
@@ -147,6 +137,12 @@ void ConnSearchModel::updateConnHosts(qint64 connIdMin)
 {
     if (isSearching()) {
         loadConnHosts(m_connRows, connIdMin);
+
+        // The rows' order by the host names may change
+        if (ConnListColumn(sortColumn()) == ConnListColumn::RemoteHostName) {
+            resortConnRows();
+            return;
+        }
     }
 
     ConnListModel::updateConnHosts(connIdMin);
@@ -155,9 +151,8 @@ void ConnSearchModel::updateConnHosts(qint64 connIdMin)
 void ConnSearchModel::refreshCachedTexts()
 {
     // The rows' order by the names may change
-    if (isSorting() && isCachedTextColumn(ConnListColumn(sortColumn()))) {
-        const QVector<int> oldIndexes = m_sortedIndexes.indexes();
-        resortConnRows(oldIndexes);
+    if (isSorting() && m_rowComparator.refreshNames()) {
+        resortConnRows();
         return;
     }
 
@@ -541,8 +536,7 @@ void ConnSearchModel::prependConnRowsSorted(const QVector<ConnRow> &connRows)
     invalidateRowCache();
     endInsertRows();
 
-    const QVector<int> oldIndexes = m_sortedIndexes.indexes();
-    resortConnRows(oldIndexes);
+    resortConnRows();
 }
 
 void ConnSearchModel::insertConnRowSorted(int index)
@@ -567,6 +561,7 @@ void ConnSearchModel::removeConnRowsSorted(int index, int count)
 
     m_connRows.remove(index, count);
     m_sortedIndexes.shiftRemoved(index, count);
+    m_rowComparator.trimHostNames(m_connRows);
 
     invalidateRowCache();
 }
@@ -609,9 +604,9 @@ QVector<int> ConnSearchModel::connRowIndexes() const
     return indexes;
 }
 
-bool ConnSearchModel::isConnRowLess(int index, int otherIndex) const
+bool ConnSearchModel::isConnRowLess(int index, int otherIndex)
 {
-    const int cmp = compareConnRows(
+    const int cmp = m_rowComparator.compare(
             m_connRows[index], m_connRows[otherIndex], ConnListColumn(sortColumn()));
 
     // The equal ones by the time
@@ -628,6 +623,13 @@ void ConnSearchModel::sortConnRows()
         return;
 
     m_sortedIndexes.sort(m_connRows.size(), [&](int i, int j) { return isConnRowLess(i, j); });
+}
+
+void ConnSearchModel::resortConnRows()
+{
+    const QVector<int> oldIndexes = m_sortedIndexes.indexes();
+
+    resortConnRows(oldIndexes);
 }
 
 void ConnSearchModel::resortConnRows(const QVector<int> &oldIndexes)

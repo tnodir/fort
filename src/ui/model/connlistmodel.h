@@ -37,9 +37,6 @@ public:
 
     const ConnRow &connRowAt(int row) const;
 
-    /* The rows' order by the column's values: negative, 0 or positive */
-    static int compareConnRows(const ConnRow &a, const ConnRow &b, ConnListColumn column);
-
     QString rowsAsFilter(const QVector<int> &rows) const;
 
     static QString reasonText(FortConnReason reason);
