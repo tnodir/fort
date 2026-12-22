@@ -67,6 +67,42 @@ const char *getSqlSelectTraffic(TrafUnitType::TrafType type, qint64 appId)
     return (appId != 0 ? sqlSelectTrafApps : sqlSelectTrafs)[type];
 }
 
+const char *getSqlSelectTrafficRange(TrafUnitType::TrafType type, qint64 appId)
+{
+    static const char *const sqlSelectTrafAppRanges[] = {
+        StatSql::sqlSelectTrafAppHourRange,
+        StatSql::sqlSelectTrafAppDayRange,
+        StatSql::sqlSelectTrafAppMonthRange,
+    };
+
+    static const char *const sqlSelectTrafRanges[] = {
+        StatSql::sqlSelectTrafHourRange,
+        StatSql::sqlSelectTrafDayRange,
+        StatSql::sqlSelectTrafMonthRange,
+    };
+
+    if (type < TrafUnitType::TrafHourly || type > TrafUnitType::TrafMonthly)
+        return nullptr;
+
+    return (appId != 0 ? sqlSelectTrafAppRanges : sqlSelectTrafRanges)[type];
+}
+
+// The period's traffic in the periods sorted from the latest one: the index skips the later ones
+TrafBytes periodBytes(const QVector<TrafTimeBytes> &periods, int &index, qint32 trafTime)
+{
+    const int count = periods.size();
+
+    while (index < count && periods.at(index).trafTime > trafTime) {
+        ++index;
+    }
+
+    if (index < count && periods.at(index).trafTime == trafTime) {
+        return periods.at(index).bytes;
+    }
+
+    return {};
+}
+
 }
 
 TrafListModel::TrafListModel(QObject *parent) : TableItemModel(parent) { }
@@ -209,6 +245,34 @@ const TrafficRow &TrafListModel::trafficRowAt(int row) const
     updateRowCache(row);
 
     return m_trafRow;
+}
+
+QVector<TrafTimeBytes> TrafListModel::trafficPeriods(int row, int count) const
+{
+    count = qMin(count, m_trafCount - row);
+    if (row < 0 || count <= 0)
+        return {};
+
+    const char *sqlSelectTrafficRange = getSqlSelectTrafficRange(type(), m_appId);
+    if (!sqlSelectTrafficRange) {
+        return { trafficRowAt(row) };
+    }
+
+    const int lastRow = row + count - 1;
+    const QVector<TrafTimeBytes> periods = statManager()->getTrafficRange(
+            sqlSelectTrafficRange, getTrafTime(lastRow), getTrafTime(row), m_appId);
+
+    QVector<TrafTimeBytes> trafPeriods;
+    trafPeriods.reserve(count);
+
+    int index = 0;
+    for (int r = row; r <= lastRow; ++r) {
+        const qint32 trafTime = getTrafTime(r);
+
+        trafPeriods.append({ trafTime, periodBytes(periods, index, trafTime) });
+    }
+
+    return trafPeriods;
 }
 
 int TrafListModel::rowByTime(qint32 trafTime, TrafUnitType::TrafType type) const

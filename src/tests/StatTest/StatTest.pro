@@ -2,7 +2,8 @@ include(../Common/Common.pri)
 
 HEADERS += \
     tst_conntextmatcher.h \
-    tst_stat.h
+    tst_stat.h \
+    tst_traflistmodel.h
 
 SOURCES += \
     tst_main.cpp

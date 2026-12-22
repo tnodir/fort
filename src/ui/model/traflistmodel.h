@@ -7,10 +7,8 @@
 #include "traflistcolumn.h"
 #include "trafunittype.h"
 
-struct TrafficRow : TableRow
+struct TrafficRow : TableRow, TrafTimeBytes
 {
-    qint32 trafTime = 0;
-    TrafBytes bytes;
 };
 
 class TrafListModel : public TableItemModel
@@ -46,6 +44,9 @@ public:
     QVariant data(const QModelIndex &index, int role = Qt::DisplayRole) const override;
 
     const TrafficRow &trafficRowAt(int row) const;
+
+    // The periods of the rows from the row: zero traffic of the ones without it
+    QVector<TrafTimeBytes> trafficPeriods(int row, int count) const;
 
     int rowByTime(qint32 trafTime, TrafUnitType::TrafType type) const;
 

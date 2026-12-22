@@ -602,6 +602,31 @@ TrafBytes StatManager::getTraffic(const char *sql, qint32 trafTime, qint64 appId
     return bytes;
 }
 
+QVector<TrafTimeBytes> StatManager::getTrafficRange(
+        const char *sql, qint32 fromTime, qint32 toTime, qint64 appId)
+{
+    QVector<TrafTimeBytes> periods;
+
+    SqliteStmt *stmt = getStmt(sql);
+
+    stmt->bindInt(1, fromTime);
+    stmt->bindInt(2, toTime);
+
+    if (appId != 0) {
+        stmt->bindInt64(3, appId);
+    }
+
+    while (stmt->step() == SqliteStmt::StepRow) {
+        const TrafBytes bytes = { stmt->columnInt64(1), stmt->columnInt64(2) };
+
+        periods.append({ stmt->columnInt(0), bytes });
+    }
+
+    stmt->reset();
+
+    return periods;
+}
+
 TrafBytes StatManager::getTrafficDay()
 {
     const qint32 trafDay = DateUtil::getUnixDay(DateUtil::getUnixTime());

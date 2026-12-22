@@ -118,6 +118,33 @@ const char *const StatSql::sqlSelectTrafMonth = "SELECT in_bytes, out_bytes"
 const char *const StatSql::sqlSelectTrafTotal = "SELECT sum(in_bytes), sum(out_bytes)"
                                                 "  FROM traffic_app WHERE 0 != ?1;";
 
+const char *const StatSql::sqlSelectTrafAppHourRange =
+        "SELECT traf_time, in_bytes, out_bytes FROM traffic_app_hour"
+        "  WHERE app_id = ?3 AND traf_time BETWEEN ?1 AND ?2"
+        "  ORDER BY traf_time DESC;";
+
+const char *const StatSql::sqlSelectTrafAppDayRange =
+        "SELECT traf_time, in_bytes, out_bytes FROM traffic_app_day"
+        "  WHERE app_id = ?3 AND traf_time BETWEEN ?1 AND ?2"
+        "  ORDER BY traf_time DESC;";
+
+const char *const StatSql::sqlSelectTrafAppMonthRange =
+        "SELECT traf_time, in_bytes, out_bytes FROM traffic_app_month"
+        "  WHERE app_id = ?3 AND traf_time BETWEEN ?1 AND ?2"
+        "  ORDER BY traf_time DESC;";
+
+const char *const StatSql::sqlSelectTrafHourRange =
+        "SELECT traf_time, in_bytes, out_bytes FROM traffic_hour"
+        "  WHERE traf_time BETWEEN ?1 AND ?2 ORDER BY traf_time DESC;";
+
+const char *const StatSql::sqlSelectTrafDayRange =
+        "SELECT traf_time, in_bytes, out_bytes FROM traffic_day"
+        "  WHERE traf_time BETWEEN ?1 AND ?2 ORDER BY traf_time DESC;";
+
+const char *const StatSql::sqlSelectTrafMonthRange =
+        "SELECT traf_time, in_bytes, out_bytes FROM traffic_month"
+        "  WHERE traf_time BETWEEN ?1 AND ?2 ORDER BY traf_time DESC;";
+
 const char *const StatSql::sqlDeleteTrafAppHour = "DELETE FROM traffic_app_hour"
                                                   "  WHERE traf_time < ?1 AND app_id > 0;";
 

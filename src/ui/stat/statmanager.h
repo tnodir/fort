@@ -56,6 +56,10 @@ public:
 
     TrafBytes getTraffic(const char *sql, qint32 trafTime, qint64 appId = 0);
 
+    // The periods of the [fromTime, toTime] range having traffic, from the latest one
+    QVector<TrafTimeBytes> getTrafficRange(
+            const char *sql, qint32 fromTime, qint32 toTime, qint64 appId = 0);
+
     // The traffic of the current day and month
     TrafBytes getTrafficDay();
     TrafBytes getTrafficMonth();

@@ -1,5 +1,6 @@
 #include "tst_conntextmatcher.h"
 #include "tst_stat.h"
+#include "tst_traflistmodel.h"
 
 #include <QCoreApplication>
 

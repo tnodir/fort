@@ -47,6 +47,14 @@ public:
     static const char *const sqlSelectTrafMonth;
     static const char *const sqlSelectTrafTotal;
 
+    static const char *const sqlSelectTrafAppHourRange;
+    static const char *const sqlSelectTrafAppDayRange;
+    static const char *const sqlSelectTrafAppMonthRange;
+
+    static const char *const sqlSelectTrafHourRange;
+    static const char *const sqlSelectTrafDayRange;
+    static const char *const sqlSelectTrafMonthRange;
+
     static const char *const sqlDeleteTrafAppHour;
     static const char *const sqlDeleteTrafAppDay;
     static const char *const sqlDeleteTrafAppMonth;
