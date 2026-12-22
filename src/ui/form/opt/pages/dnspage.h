@@ -19,6 +19,12 @@ public:
 
     QString helpSection() const override { return "dns-tab"; }
 
+    // The adapters' DNS servers and the providers; no current item: the custom ones
+    static QComboBox *createServersComboBox(const QStringList &servers);
+    static void retranslateServersComboBox(QComboBox *c);
+
+    static QString nrptRuleIgnoredText();
+
 public slots:
     void onResetToDefault() override;
 

@@ -5,7 +5,6 @@
 #include <QGroupBox>
 #include <QHBoxLayout>
 #include <QLabel>
-#include <QOperatingSystemVersion>
 #include <QPushButton>
 #include <QVBoxLayout>
 
@@ -24,16 +23,6 @@
 #include <fortsettings.h>
 
 using namespace Fort;
-
-namespace {
-
-// Windows 7's Dnscache doesn't apply the rule of the Name Resolution Policy Table
-bool isNrptRuleIgnored()
-{
-    return QOperatingSystemVersion::current() < QOperatingSystemVersion::Windows8;
-}
-
-}
 
 DnsPage::DnsPage(OptionsController *ctrl, QWidget *parent) : OptBasePage(ctrl, parent)
 {
@@ -119,8 +108,7 @@ void DnsPage::onRetranslateUi()
 void DnsPage::retranslateServers()
 {
     m_labelServers->setText(tr("Upstream DNS servers:"));
-    m_comboServers->setItemText(0, adaptersServersText());
-    m_comboServers->setPlaceholderText(tr("Custom"));
+    retranslateServersComboBox(m_comboServers);
     m_btTest->setText(tr("Test"));
     m_btTest->setToolTip(tr("Ask each server for \"example.com\" and check "
                             "that the system's DNS queries\n"
@@ -141,6 +129,12 @@ void DnsPage::retranslateServers()
 #endif
     m_labelMixedServers->setText(mixedServersText());
     updateTestResults();
+}
+
+void DnsPage::retranslateServersComboBox(QComboBox *c)
+{
+    c->setItemText(0, adaptersServersText());
+    c->setPlaceholderText(tr("Custom"));
 }
 
 void DnsPage::setupUi()
@@ -244,16 +238,27 @@ QLayout *DnsPage::setupServersLayout()
 
 void DnsPage::setupComboServers()
 {
-    m_comboServers = ControlUtil::createComboBox({}, [&](int index) {
-        m_editServers->setPlainText(m_comboServers->itemData(index).toStringList().join('\n'));
-    });
+    m_comboServers = createServersComboBox(ini().dnsServers());
     m_comboServers->setObjectName("comboServers");
 
-    m_comboServers->addItem(QString(), QStringList());
+    connect(m_comboServers, QOverload<int>::of(&QComboBox::activated), this, [&](int index) {
+        m_editServers->setPlainText(m_comboServers->itemData(index).toStringList().join('\n'));
+    });
+}
+
+QComboBox *DnsPage::createServersComboBox(const QStringList &servers)
+{
+    auto c = ControlUtil::createComboBox();
+
+    c->addItem(QString(), QStringList());
 
     for (const DnsProvider &provider : DnsProvider::readList()) {
-        m_comboServers->addItem(provider.title, provider.servers);
+        c->addItem(provider.title, provider.servers);
     }
+
+    c->setCurrentIndex(c->findData(servers));
+
+    return c;
 }
 
 void DnsPage::setupTestButton()
@@ -266,17 +271,13 @@ void DnsPage::setupTestButton()
 
 void DnsPage::setupEditServers()
 {
-    const QStringList iniServers = ini().dnsServers();
-
     m_editServers = new PlainTextEdit();
     m_editServers->setObjectName("editServers");
     m_editServers->setLineWrapMode(QPlainTextEdit::NoWrap);
     m_editServers->setMinimumWidth(400);
     m_editServers->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
     m_editServers->setFixedHeight(80); // 4 lines
-    m_editServers->setText(iniServers.join('\n'));
-
-    m_comboServers->setCurrentIndex(m_comboServers->findData(iniServers));
+    m_editServers->setText(ini().dnsServers().join('\n'));
 
     connect(m_editServers, &QPlainTextEdit::textChanged, this, [&] {
         const QStringList servers = DnsUtil::splitServers(m_editServers->toPlainText());
@@ -492,7 +493,7 @@ QString DnsPage::noAdaptersServersText()
     const QString text = tr("The DNS Forwarder doesn't resolve the names: the network adapters "
                             "have only the loopback DNS servers, so set the upstream DNS servers");
 
-    if (isNrptRuleIgnored())
+    if (DnsManager::isNrptRuleIgnored())
         return text;
 
     return tr("%1, or redirect the system's DNS queries by the NRPT rule and set the adapters' "
@@ -522,9 +523,8 @@ QString DnsPage::queriesNotReceivedCause()
     const bool redirectByNrpt = Fort::ini().dnsRedirectByNrpt();
 
     // The adapters' DNS servers are set to it instead, so the upstream ones are needed
-    if (redirectByNrpt && isNrptRuleIgnored()) {
-        return tr("Windows 7 ignores the rule of the Name Resolution Policy Table, so set the "
-                  "network adapters' DNS servers to 127.0.0.1 and the upstream DNS servers here");
+    if (redirectByNrpt && DnsManager::isNrptRuleIgnored()) {
+        return nrptRuleIgnoredText();
     }
 
     const QString cause = redirectByNrpt
@@ -535,6 +535,12 @@ QString DnsPage::queriesNotReceivedCause()
     return tr("%1, or the connections to the port 53 of the loopback are blocked, e.g. by a VPN's "
               "DNS leak protection")
             .arg(cause);
+}
+
+QString DnsPage::nrptRuleIgnoredText()
+{
+    return tr("Windows 7 ignores the rule of the Name Resolution Policy Table, so set the "
+              "network adapters' DNS servers to 127.0.0.1 and the upstream DNS servers here");
 }
 
 QString DnsPage::serverResultText(const DnsServerResult &result)

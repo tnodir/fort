@@ -1,6 +1,7 @@
 #include "dnsmanager.h"
 
 #include <QLoggingCategory>
+#include <QOperatingSystemVersion>
 
 #include <algorithm>
 
@@ -129,6 +130,11 @@ bool DnsManager::addNrptRule()
     return reg.setValue("Version", 2) && reg.setValue("Name", QStringList { "." })
             && reg.setValue("GenericDNSServers", "127.0.0.1") && reg.setValue("ConfigOptions", 8)
             && reg.setValue("IPSECCARestriction", QString());
+}
+
+bool DnsManager::isNrptRuleIgnored()
+{
+    return QOperatingSystemVersion::current() < QOperatingSystemVersion::Windows8;
 }
 
 bool DnsManager::removeNrptRule()

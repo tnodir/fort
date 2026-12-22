@@ -100,6 +100,9 @@ public:
     // Of the started forwarder's and the tests' HTTP/3 servers: their QUIC is sent by the System
     const QStringList &http3ServerIps() const { return m_http3ServerIps; }
 
+    // Windows 7's Dnscache doesn't apply the rule of the Name Resolution Policy Table
+    static bool isNrptRuleIgnored();
+
     // The rule of a crashed service is removed by the uninstall
     static bool removeNrptRule();
 
