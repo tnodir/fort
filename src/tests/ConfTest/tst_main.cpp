@@ -1,6 +1,7 @@
 #include "tst_confappmanager.h"
 #include "tst_confproxymanager.h"
 #include "tst_confrulemanager.h"
+#include "tst_controlcommandlist.h"
 #include "tst_dbquery.h"
 
 #include <QCoreApplication>

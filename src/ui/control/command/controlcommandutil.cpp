@@ -118,6 +118,13 @@ void ControlCommandUtil::setErrorResult(ProcessCommandResult &r, const QString &
     r.errorMessage = errorMessage;
 }
 
+bool ControlCommandUtil::setListResult(ProcessCommandResult &r, bool ok, const QStringList &lines)
+{
+    r.errorMessage = ok ? lines.join('\n') : "Cannot read the list";
+
+    return ok;
+}
+
 bool ControlCommandUtil::checkCommandActionPassword(
         ProcessCommandResult &r, quint32 action, quint32 passwordNotRequiredActions)
 {

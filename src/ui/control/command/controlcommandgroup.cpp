@@ -18,12 +18,13 @@ enum GroupAction : qint8 {
     GroupActionAdd,
     GroupActionDel,
     GroupActionSet,
+    GroupActionList,
 };
 
 QStringList groupActionNames()
 {
     // Sync with enum GroupAction
-    return { "on", "off", "add", "del", "set" };
+    return { "on", "off", "add", "del", "set", "list" };
 }
 
 GroupAction groupActionByText(const QString &commandText, bool &report)
@@ -35,8 +36,14 @@ GroupAction groupActionByText(const QString &commandText, bool &report)
 
 int groupActionArgsCount(GroupAction groupAction)
 {
-    // The set action has the fields' arguments
-    return (groupAction == GroupActionSet) ? 3 : 2;
+    switch (groupAction) {
+    case GroupActionSet:
+        return 3; // with the fields' arguments
+    case GroupActionList:
+        return 1;
+    default:
+        return 2;
+    }
 }
 
 bool reportCommandGroupAction(ProcessCommandResult &r, const Group &group)
@@ -116,9 +123,25 @@ bool addGroup(ProcessCommandResult &r, const QVariantList &args)
     return true;
 }
 
+QString groupLine(const Group &group)
+{
+    return ControlCommandUtil::fieldsToTextWithId(
+            groupFields(group), QVariant::fromValue(group.groupId));
+}
+
+bool listGroups(ProcessCommandResult &r)
+{
+    return ControlCommandUtil::listObjects(
+            r, [](const auto &func) { return confGroupManager()->walkGroups(func); }, groupLine);
+}
+
 bool processCommandGroupAction(
         ProcessCommandResult &r, const QVariantList &args, GroupAction groupAction, bool report)
 {
+    if (groupAction == GroupActionList) {
+        return listGroups(r);
+    }
+
     if (groupAction == GroupActionAdd) {
         return addGroup(r, args);
     }
@@ -159,7 +182,8 @@ bool ControlCommandGroup::processCommand(const ProcessCommandArgs &p, ProcessCom
     if (!isValidAction || p.args.size() < groupActionArgsCount(groupAction)) {
         r.errorMessage = "Usage: group on|off|report|del <group-id>"
                          " | group add <group-name> [<key>=<value>...]"
-                         " | group set <group-id> <key>=<value>...";
+                         " | group set <group-id> <key>=<value>..."
+                         " | group list";
         return false;
     }
 

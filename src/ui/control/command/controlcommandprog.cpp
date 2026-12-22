@@ -23,6 +23,7 @@ enum ProgAction : qint8 {
     ProgActionKill,
     ProgActionAsk,
     ProgActionAdd,
+    ProgActionList,
     ProgActionDel,
     ProgActionGet,
     ProgActionSet,
@@ -35,7 +36,7 @@ enum ProgAction : qint8 {
 QStringList progActionNames()
 {
     // Sync with enum ProgAction
-    return { "allow", "block", "kill", "ask", "add", "del", "get", "set", "set-filters",
+    return { "allow", "block", "kill", "ask", "add", "list", "del", "get", "set", "set-filters",
         "get-filters", "set-rules", "get-rules" };
 }
 
@@ -66,6 +67,11 @@ int progActionArgsCount(ProgAction progAction)
 {
     // The set actions have the fields or the <file-path> argument
     return (progAction >= ProgActionSet) ? 3 : 1;
+}
+
+bool isAppPathRequired(ProgAction progAction)
+{
+    return progAction != ProgActionAdd && progAction != ProgActionList;
 }
 
 ProgAction clientProgAction(const QVariantList &args)
@@ -216,11 +222,25 @@ bool setAppFields(ProcessCommandResult &r, App &app, const QVariantList &args)
     return confAppManager()->updateApp(app);
 }
 
+QString appLine(const App &app)
+{
+    QVariantMap fields = appFields(app);
+    fields.insert("path", app.appPath);
+
+    return ControlCommandUtil::fieldsToTextWithId(fields, app.appId);
+}
+
 bool getAppFields(ProcessCommandResult &r, const App &app)
 {
     r.errorMessage = ControlCommandUtil::fieldsToTextWithId(appFields(app), app.appId);
 
     return true;
+}
+
+bool listApps(ProcessCommandResult &r)
+{
+    return ControlCommandUtil::listObjects(
+            r, [](const auto &func) { return confAppManager()->walkApps(func); }, appLine);
 }
 
 bool setAppFilters(ProcessCommandResult &r, App &app, const QString &filtersText)
@@ -362,6 +382,9 @@ bool processCommandProgAction(
     case ProgActionAdd: {
         return windowManager()->showProgramEditForm(appPath);
     }
+    case ProgActionList: {
+        return listApps(r);
+    }
     default: // Allow, Block, Kill or Ask
         return confAppManager()->addOrUpdateAppPath(appPath, appActionByProg(progAction));
     }
@@ -379,11 +402,12 @@ bool ControlCommandProg::processCommand(const ProcessCommandArgs &p, ProcessComm
         r.errorMessage = "Usage: prog allow|block|kill|ask|add|del|report|get <app-path>"
                          " | prog set <app-path> <key>=<value>..."
                          " | prog set-filters|get-filters|set-rules|get-rules <app-path>"
-                         " <file-path>";
+                         " <file-path>"
+                         " | prog list";
         return false;
     }
 
-    if (progAction != ProgActionAdd && argAppPath(p.args).isEmpty()) {
+    if (isAppPathRequired(progAction) && argAppPath(p.args).isEmpty()) {
         r.errorMessage = "<app-path> is empty";
         return false;
     }

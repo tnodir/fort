@@ -21,12 +21,13 @@ enum ZoneAction : qint8 {
     ZoneActionUpdate = 0,
     ZoneActionAdd,
     ZoneActionDel,
+    ZoneActionList,
 };
 
 QStringList zoneActionNames()
 {
     // Sync with enum ZoneAction
-    return { "update", "add", "del" };
+    return { "update", "add", "del", "list" };
 }
 
 ZoneAction zoneActionByText(const QString &commandText)
@@ -53,6 +54,18 @@ ZoneAction validZoneAction(const QVariantList &args)
     const ZoneAction zoneAction = zoneActionByText(args.value(0).toString());
 
     return (args.size() >= zoneActionArgsCount(zoneAction)) ? zoneAction : ZoneActionInvalid;
+}
+
+QVariantMap zoneFields(const Zone &zone)
+{
+    return {
+        { "source", zone.sourceCode },
+        { "enabled", zone.enabled },
+        { "customUrl", zone.customUrl },
+        { "url", zone.url },
+        { "formData", zone.formData },
+        { "jsonFilter", zone.jsonFilter },
+    };
 }
 
 bool fillZoneSource(ProcessCommandResult &r, Zone &zone, const QString &sourceCode)
@@ -83,14 +96,7 @@ bool fillZoneJsonFilter(ProcessCommandResult &r, Zone &zone, const QString &json
 
 bool fillZoneFields(ProcessCommandResult &r, Zone &zone, const QVariantList &args, int index)
 {
-    QVariantMap fields = {
-        { "source", zone.sourceCode },
-        { "enabled", zone.enabled },
-        { "customUrl", zone.customUrl },
-        { "url", zone.url },
-        { "formData", zone.formData },
-        { "jsonFilter", zone.jsonFilter },
-    };
+    QVariantMap fields = zoneFields(zone);
 
     if (!ControlCommandUtil::parseFieldArgs(args, index, fields, r.errorMessage))
         return false;
@@ -129,6 +135,20 @@ bool addZone(ProcessCommandResult &r, const QVariantList &args)
     return true;
 }
 
+QString zoneLine(const Zone &zone)
+{
+    QVariantMap fields = zoneFields(zone);
+    fields.insert("name", zone.zoneName);
+
+    return ControlCommandUtil::fieldsToTextWithId(fields, zone.zoneId);
+}
+
+bool listZones(ProcessCommandResult &r)
+{
+    return ControlCommandUtil::listObjects(
+            r, [](const auto &func) { return confZoneManager()->walkZones(func); }, zoneLine);
+}
+
 quint8 argZoneId(const QVariantList &args)
 {
     const uint zoneId = args.value(1).toUInt();
@@ -161,6 +181,9 @@ bool processCommandZoneAction(
     case ZoneActionAdd: {
         return addZone(r, args);
     }
+    case ZoneActionList: {
+        return listZones(r);
+    }
     default: // Del
         return deleteZone(r, args);
     }
@@ -175,7 +198,8 @@ bool ControlCommandZone::processCommand(const ProcessCommandArgs &p, ProcessComm
     if (zoneAction == ZoneActionInvalid) {
         r.errorMessage = "Usage: zone update"
                          " | zone add <zone-name> <file-path> [<key>=<value>...]"
-                         " | zone del <zone-id>";
+                         " | zone del <zone-id>"
+                         " | zone list";
         return false;
     }
 

@@ -1,6 +1,7 @@
 #ifndef CONTROLCOMMANDUTIL_H
 #define CONTROLCOMMANDUTIL_H
 
+#include <QStringList>
 #include <QVariant>
 
 #include <control/control_types.h>
@@ -12,6 +13,23 @@ class ControlCommandUtil
 public:
     // The command's error result, e.g. of its object not found
     static void setErrorResult(ProcessCommandResult &r, const QString &errorMessage);
+
+    // The list command's result: a line per object, else the error of a failed walk
+    static bool setListResult(ProcessCommandResult &r, bool ok, const QStringList &lines);
+
+    // The list command's result by the objects' walk and an object's line
+    template<class WalkFunc, class LineFunc>
+    static bool listObjects(ProcessCommandResult &r, const WalkFunc &walk, const LineFunc &line)
+    {
+        QStringList lines;
+
+        const bool ok = walk([&](const auto &object) {
+            lines.append(line(object));
+            return true;
+        });
+
+        return setListResult(r, ok, lines);
+    }
 
     // The password is checked temporarily: unchecked after the command by its manager
     static bool checkCommandActionPassword(

@@ -21,12 +21,13 @@ enum RuleAction : qint8 {
     RuleActionSet,
     RuleActionSetText,
     RuleActionGetText,
+    RuleActionList,
 };
 
 QStringList ruleActionNames()
 {
     // Sync with enum RuleAction
-    return { "on", "off", "del", "get", "add", "set", "set-text", "get-text" };
+    return { "on", "off", "del", "get", "add", "set", "set-text", "get-text", "list" };
 }
 
 QStringList ruleTypeNames()
@@ -44,6 +45,9 @@ RuleAction ruleActionByText(const QString &commandText, bool &report)
 
 int ruleActionArgsCount(RuleAction ruleAction)
 {
+    if (ruleAction == RuleActionList)
+        return 1;
+
     // The add and set actions have the <file-path> or the fields' arguments
     return (ruleAction >= RuleActionAdd) ? 3 : 2;
 }
@@ -243,12 +247,23 @@ bool setRuleFields(ProcessCommandResult &r, Rule &rule, const QVariantList &args
     return confRuleManager()->addOrUpdateRule(rule);
 }
 
+QString ruleLine(const Rule &rule)
+{
+    return ControlCommandUtil::fieldsToTextWithId(
+            ruleFields(rule), QVariant::fromValue(rule.ruleId));
+}
+
 bool getRuleFields(ProcessCommandResult &r, const Rule &rule)
 {
-    r.errorMessage = ControlCommandUtil::fieldsToTextWithId(
-            ruleFields(rule), QVariant::fromValue(rule.ruleId));
+    r.errorMessage = ruleLine(rule);
 
     return true;
+}
+
+bool listRules(ProcessCommandResult &r)
+{
+    return ControlCommandUtil::listObjects(
+            r, [](const auto &func) { return confRuleManager()->walkStoredRules(func); }, ruleLine);
 }
 
 bool addRule(ProcessCommandResult &r, const QVariantList &args)
@@ -319,6 +334,10 @@ bool processCommandRuleOfName(
 bool processCommandRuleAction(
         ProcessCommandResult &r, const QVariantList &args, RuleAction ruleAction, bool report)
 {
+    if (ruleAction == RuleActionList) {
+        return listRules(r);
+    }
+
     if (ruleAction == RuleActionAdd) {
         return addRule(r, args);
     }
@@ -347,11 +366,12 @@ bool ControlCommandRule::processCommand(const ProcessCommandArgs &p, ProcessComm
         r.errorMessage = "Usage: rule on|off|report|get|del <rule-name>"
                          " | rule add <rule-name> <file-path> [<key>=<value>...]"
                          " | rule set <rule-name> <key>=<value>..."
-                         " | rule set-text|get-text <rule-name> <file-path>";
+                         " | rule set-text|get-text <rule-name> <file-path>"
+                         " | rule list";
         return false;
     }
 
-    if (argRuleName(p.args).isEmpty()) {
+    if (ruleAction != RuleActionList && argRuleName(p.args).isEmpty()) {
         r.errorMessage = "<rule-name> is empty";
         return false;
     }

@@ -3,6 +3,7 @@
 #include <QDateTime>
 
 #include <conf/confproxymanager.h>
+#include <conf/firewallconf.h>
 #include <conf/proxy.h>
 #include <fortglobal.h>
 #include <proxy/proxymanager.h>
@@ -19,6 +20,7 @@ enum ProxyAction : qint8 {
     ProxyActionDel,
     ProxyActionDefault,
     ProxyActionReport,
+    ProxyActionList,
 };
 
 // By ProxyRelayStatus::State
@@ -34,7 +36,7 @@ static_assert(std::size(relayStateNames) == ProxyRelayStatus::StateCount);
 QStringList proxyActionNames()
 {
     // Sync with enum ProxyAction
-    return { "add", "del", "default", "report" };
+    return { "add", "del", "default", "report", "list" };
 }
 
 ProxyAction proxyActionByText(const QString &commandText)
@@ -48,6 +50,7 @@ int proxyActionArgsCount(ProxyAction proxyAction)
     case ProxyActionAdd:
         return 4; // with the <host> and <port> arguments
     case ProxyActionReport:
+    case ProxyActionList:
         return 1;
     default:
         return 2;
@@ -72,14 +75,12 @@ void fillProxyAddress(Proxy &proxy, const QVariantList &args)
     proxy.port = args.value(3).toString().toUShort(); // 0 when invalid
 }
 
-bool fillProxyFields(ProcessCommandResult &r, Proxy &proxy, const QVariantList &args)
+// Without the password: it isn't printed
+QVariantMap proxyFields(const Proxy &proxy)
 {
-    const QStringList typeNames = proxyTypeNames();
-
-    QVariantMap fields = {
-        { "type", typeNames.value(proxy.type) },
+    return {
+        { "type", proxyTypeNames().value(proxy.type) },
         { "userName", proxy.userName },
-        { "password", proxy.password },
         { "proxyLocals", bool(proxy.proxyLocals) },
         { "filterLocalhost", bool(proxy.filterLocalhost) },
         { "proxyIPv6", bool(proxy.proxyIPv6) },
@@ -89,11 +90,18 @@ bool fillProxyFields(ProcessCommandResult &r, Proxy &proxy, const QVariantList &
         { "rejectZones", ControlCommandUtil::maskIds(proxy.zones.reject_mask) },
         { "notes", proxy.notes },
     };
+}
+
+bool fillProxyFields(ProcessCommandResult &r, Proxy &proxy, const QVariantList &args)
+{
+    QVariantMap fields = proxyFields(proxy);
+    fields.insert("password", proxy.password);
 
     if (!ControlCommandUtil::parseFieldArgs(args, 4, fields, r.errorMessage))
         return false;
 
-    const int type = ControlCommandUtil::nameIndex(fields, "type", typeNames, r.errorMessage);
+    const int type =
+            ControlCommandUtil::nameIndex(fields, "type", proxyTypeNames(), r.errorMessage);
     if (type < 0)
         return false;
 
@@ -193,6 +201,23 @@ bool setDefaultProxy(ProcessCommandResult &r, const QVariantList &args)
     return true;
 }
 
+QString proxyLine(const Proxy &proxy)
+{
+    QVariantMap fields = proxyFields(proxy);
+    fields.insert("name", proxy.name);
+    fields.insert("host", proxy.host);
+    fields.insert("port", proxy.port);
+    fields.insert("default", proxy.proxyId == Fort::conf().defaultProxyId());
+
+    return ControlCommandUtil::fieldsToTextWithId(fields, QVariant::fromValue(proxy.proxyId));
+}
+
+bool listProxies(ProcessCommandResult &r)
+{
+    return ControlCommandUtil::listObjects(
+            r, [](const auto &func) { return confProxyManager()->walkProxies(func); }, proxyLine);
+}
+
 QString unresolvedProxiesText(const ProxyRelayStatus &status)
 {
     QStringList list;
@@ -279,6 +304,8 @@ bool processProxyAction(ProcessCommandResult &r, ProxyAction proxyAction, const 
         return deleteProxy(r, args);
     case ProxyActionDefault:
         return setDefaultProxy(r, args);
+    case ProxyActionList:
+        return listProxies(r);
     default:
         return reportStatus(r);
     }
@@ -292,7 +319,8 @@ bool ControlCommandProxy::processCommand(const ProcessCommandArgs &p, ProcessCom
 
     if (proxyAction == ProxyActionInvalid || p.args.size() < proxyActionArgsCount(proxyAction)) {
         r.errorMessage = "Usage: proxy add <proxy-name> <host> <port> [<key>=<value>...]"
-                         " | proxy del <proxy-id> | proxy default <proxy-id>|off | proxy report;"
+                         " | proxy del <proxy-id> | proxy default <proxy-id>|off | proxy report"
+                         " | proxy list;"
                          " <key>: type (socks5|http), userName, password, proxyLocals,"
                          " filterLocalhost, proxyIPv6, proxyUdp, proxyDns, acceptZones,"
                          " rejectZones (<zone-id>,...), notes";
