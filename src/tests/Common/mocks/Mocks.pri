@@ -6,6 +6,7 @@ SOURCES += \
     $$PWD/mocksqlitestmt.cpp
 
 HEADERS += \
+    $$PWD/countingappinfocache.h \
     $$PWD/mockappinfocache.h \
     $$PWD/mockdrivermanager.h \
     $$PWD/mockquotamanager.h \

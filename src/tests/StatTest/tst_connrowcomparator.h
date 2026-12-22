@@ -9,21 +9,7 @@
 #include <util/ioc/ioccontainer.h>
 #include <util/net/netformatutil.h>
 
-#include <mocks/mockappinfocache.h>
-
-class CountingAppInfoCache : public MockAppInfoCache
-{
-public:
-    QString appName(const QString &appPath) override
-    {
-        ++callCount;
-        return names.value(appPath);
-    }
-
-    int callCount = 0;
-
-    QHash<QString, QString> names;
-};
+#include <mocks/countingappinfocache.h>
 
 class ConnRowComparatorTest : public Test
 {

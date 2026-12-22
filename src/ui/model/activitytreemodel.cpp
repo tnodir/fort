@@ -307,6 +307,12 @@ QVariant ActivityTreeModel::data(const QModelIndex &index, int role) const
 
 void ActivityTreeModel::refreshNames()
 {
+    // The new rows are inserted by the order of the current names
+    if (m_sortAppNames.refresh()) {
+        resortRows();
+        return;
+    }
+
     for (const auto *app : std::as_const(m_apps)) {
         emitColumnsChanged(app, ActivityColumn::Program, ActivityColumn::Program);
     }
@@ -349,15 +355,15 @@ void ActivityTreeModel::emitAppNamesChanged(const ActivityAppNode *node)
 
 // Sorting
 
-int ActivityTreeModel::compareNodes(const ActivityNode *a, const ActivityNode *b) const
+int ActivityTreeModel::compareNodes(const ActivityNode *a, const ActivityNode *b)
 {
     if (m_sortColumn < 0 || m_sortColumn >= int(ActivityColumn::Count))
         return 0;
 
-    return ActivityTreeData::compare(a, b, m_sortColumn);
+    return ActivityTreeData::compare(a, b, m_sortColumn, m_sortAppNames);
 }
 
-bool ActivityTreeModel::lessNode(const ActivityNode *a, const ActivityNode *b) const
+bool ActivityTreeModel::lessNode(const ActivityNode *a, const ActivityNode *b)
 {
     const int res = compareNodes(a, b);
 
@@ -368,8 +374,7 @@ bool ActivityTreeModel::lessNode(const ActivityNode *a, const ActivityNode *b) c
     return ActivityTreeData::compareIds(a, b) < 0;
 }
 
-int ActivityTreeModel::childInsertRow(
-        const ActivityGroupNode *parent, const ActivityNode *node) const
+int ActivityTreeModel::childInsertRow(const ActivityGroupNode *parent, const ActivityNode *node)
 {
     const auto begin = parent->children.cbegin();
 
@@ -467,6 +472,13 @@ void ActivityTreeModel::sort(int column, Qt::SortOrder order)
     m_sortColumn = column;
     m_sortOrder = order;
 
+    m_sortAppNames.clear();
+
+    resortRows();
+}
+
+void ActivityTreeModel::resortRows()
+{
     emit layoutAboutToBeChanged();
 
     const QModelIndexList oldIndexes = persistentIndexList();
@@ -519,6 +531,8 @@ void ActivityTreeModel::clearNodes()
     m_apps.clear();
     m_procs.clear();
     m_flows.clear();
+
+    m_sortAppNames.clear();
 }
 
 ActivityGroupNode *ActivityTreeModel::procParentOf(const ActivityShownProc &proc) const

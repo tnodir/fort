@@ -7,6 +7,7 @@
 
 #include <memory>
 
+#include <appinfo/appnamecache.h>
 #include <conf/app.h>
 #include <util/textmatcher.h>
 #include <util/triggertimer.h>
@@ -90,7 +91,7 @@ struct ActivityFlowNode : ActivityNode
 
 // The live Programs with their processes and flows (or the processes alone, without the grouping),
 // read from the Activity DB. The rows are synchronized by the flows' ids, so the expanded state is
-// kept. Sorted only on the header's click.
+// kept. Sorted on the header's click, again only when the names of the programs sorted by change.
 class ActivityTreeModel : public QAbstractItemModel
 {
     Q_OBJECT
@@ -164,12 +165,13 @@ private:
     void refreshNames();
     void refreshHostNames();
 
-    int compareNodes(const ActivityNode *a, const ActivityNode *b) const;
-    bool lessNode(const ActivityNode *a, const ActivityNode *b) const;
-    int childInsertRow(const ActivityGroupNode *parent, const ActivityNode *node) const;
+    int compareNodes(const ActivityNode *a, const ActivityNode *b);
+    bool lessNode(const ActivityNode *a, const ActivityNode *b);
+    int childInsertRow(const ActivityGroupNode *parent, const ActivityNode *node);
 
     void sortChildren(ActivityGroupNode *parent);
     void sortAllChildren();
+    void resortRows();
 
     void resetFromSnapshot(const ActivitySnapshot &snapshot, const ActivityShown &shown);
     void applySnapshot(const ActivitySnapshot &snapshot, const ActivityShown &shown);
@@ -207,6 +209,8 @@ private:
     TriggerTimer m_searchTimer;
 
     ActivityServiceNames m_serviceNames;
+
+    AppNameCache m_sortAppNames; // of the current order
 
     std::unique_ptr<ActivityGroupNode> m_root; // the invisible top
 

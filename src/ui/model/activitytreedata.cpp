@@ -5,6 +5,7 @@
 #include <ws2tcpip.h>
 
 #include <appinfo/appinfocache.h>
+#include <appinfo/appnamecache.h>
 #include <fortglobal.h>
 #include <hostinfo/hostinfocache.h>
 #include <model/applistmodeldata.h>
@@ -93,13 +94,6 @@ bool isAppExeProc(const ActivityProcNode &n)
     return !app.isWildcard && FileUtil::normalizePath(n.row.path) == app.appPath;
 }
 
-QString procSortNameOf(const ActivityProcNode &n)
-{
-    const QString &serviceNames = n.row.serviceNames;
-
-    return serviceNames.isEmpty() ? appInfoCache()->appName(n.row.path) : serviceNames;
-}
-
 QString procNameOf(const ActivityProcNode &n)
 {
     if (!n.row.serviceNames.isEmpty()) {
@@ -113,13 +107,14 @@ QString procNameOf(const ActivityProcNode &n)
     return nameWithPid(appInfoCache()->appName(n.row.path), n.row.pid);
 }
 
-QString parentText(const ActivityProcRow &row)
+// The names are of the AppInfoCache or the AppNameCache
+template<class Names>
+QString parentText(const ActivityProcRow &row, Names &names)
 {
     if (row.parentPid == 0)
         return {};
 
-    const QString name =
-            row.parentPath.isEmpty() ? QString() : appInfoCache()->appName(row.parentPath);
+    const QString name = row.parentPath.isEmpty() ? QString() : names.appName(row.parentPath);
 
     return nameWithPid(name, row.parentPid);
 }
@@ -302,6 +297,23 @@ int compareTexts(const QString &a, const QString &b)
     return QString::compare(a, b, Qt::CaseInsensitive);
 }
 
+QString appSortNameOf(const ActivityAppNode &n, AppNameCache &appNames)
+{
+    return n.app.isValid() ? n.app.appName : appNames.appName(appPathOf(n));
+}
+
+QString procSortNameOf(const ActivityProcNode &n, AppNameCache &appNames)
+{
+    const QString &serviceNames = n.row.serviceNames;
+
+    return serviceNames.isEmpty() ? appNames.appName(n.row.path) : serviceNames;
+}
+
+QString parentSortText(const ActivityProcNode &n, AppNameCache &appNames)
+{
+    return parentText(n.row, appNames);
+}
+
 template<ip_addr_t Conn::*field>
 int compareIps(const ActivityFlowRow &a, const ActivityFlowRow &b)
 {
@@ -320,6 +332,8 @@ int compareAppKeys(const ActivityAppKey &a, const ActivityAppKey &b)
 using appDisplay_func = QVariant (*)(const ActivityAppNode &);
 using procDisplay_func = QVariant (*)(const ActivityProcNode &);
 using flowDisplay_func = QVariant (*)(const ActivityFlowRow &);
+using appSortText_func = QString (*)(const ActivityAppNode &, AppNameCache &);
+using procSortText_func = QString (*)(const ActivityProcNode &, AppNameCache &);
 using appCompare_func = int (*)(const ActivityAppNode &, const ActivityAppNode &);
 using procCompare_func = int (*)(const ActivityProcNode &, const ActivityProcNode &);
 using flowCompare_func = int (*)(const ActivityFlowRow &, const ActivityFlowRow &);
@@ -329,6 +343,8 @@ struct ActivityColumnFuncs
     appDisplay_func appDisplay = nullptr;
     procDisplay_func procDisplay = nullptr;
     flowDisplay_func flowDisplay = nullptr;
+    appSortText_func appSortText = nullptr; // instead of the appCompare
+    procSortText_func procSortText = nullptr; // instead of the procCompare
     appCompare_func appCompare = nullptr;
     procCompare_func procCompare = nullptr;
     flowCompare_func flowCompare = nullptr;
@@ -344,6 +360,12 @@ template<class Func, class T>
 int callCompare(Func func, const T &a, const T &b)
 {
     return func ? func(a, b) : 0;
+}
+
+template<class Func, class T>
+int compareSortTexts(Func func, const T &a, const T &b, AppNameCache &appNames)
+{
+    return compareTexts(func(a, appNames), func(b, appNames));
 }
 
 const ActivityTraf &trafOf(const ActivityGroupNode &n)
@@ -400,14 +422,8 @@ const ActivityColumnFuncs columnFuncsList[] = {
             .appDisplay = [](const ActivityAppNode &n) -> QVariant { return appNameOf(n); },
             .procDisplay = [](const ActivityProcNode &n) -> QVariant { return procNameOf(n); },
             .flowDisplay = [](const ActivityFlowRow &f) -> QVariant { return flowNameOf(f); },
-            .appCompare =
-                    [](const ActivityAppNode &a, const ActivityAppNode &b) {
-                        return compareTexts(appNameOf(a), appNameOf(b));
-                    },
-            .procCompare =
-                    [](const ActivityProcNode &a, const ActivityProcNode &b) {
-                        return compareTexts(procSortNameOf(a), procSortNameOf(b));
-                    },
+            .appSortText = &appSortNameOf,
+            .procSortText = &procSortNameOf,
             .flowCompare =
                     [](const ActivityFlowRow &a, const ActivityFlowRow &b) {
                         const int res = compareTexts(flowAddressText(a, /*cachedOnly=*/true),
@@ -427,11 +443,10 @@ const ActivityColumnFuncs columnFuncsList[] = {
     },
     // Parent
     {
-            .procDisplay = [](const ActivityProcNode &n) -> QVariant { return parentText(n.row); },
-            .procCompare =
-                    [](const ActivityProcNode &a, const ActivityProcNode &b) {
-                        return compareTexts(parentText(a.row), parentText(b.row));
-                    },
+            .procDisplay = [](const ActivityProcNode &n) -> QVariant {
+                return parentText(n.row, *appInfoCache());
+            },
+            .procSortText = &parentSortText,
     },
     // Protocol
     {
@@ -615,14 +630,21 @@ bool ActivityTreeData::isIconColumn(int column)
     }
 }
 
-int ActivityTreeData::compare(const ActivityNode *a, const ActivityNode *b, int column)
+int ActivityTreeData::compare(
+        const ActivityNode *a, const ActivityNode *b, int column, AppNameCache &appNames)
 {
     const auto &funcs = columnFuncsList[column];
 
     switch (a->type) {
     case ActivityNodeType::App:
+        if (funcs.appSortText) {
+            return compareSortTexts(funcs.appSortText, appNodeOf(a), appNodeOf(b), appNames);
+        }
         return callCompare(funcs.appCompare, appNodeOf(a), appNodeOf(b));
     case ActivityNodeType::Proc:
+        if (funcs.procSortText) {
+            return compareSortTexts(funcs.procSortText, procNodeOf(a), procNodeOf(b), appNames);
+        }
         return callCompare(funcs.procCompare, procNodeOf(a), procNodeOf(b));
     case ActivityNodeType::Flow:
         return callCompare(funcs.flowCompare, flowRowOf(a), flowRowOf(b));

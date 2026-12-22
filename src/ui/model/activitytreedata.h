@@ -3,6 +3,7 @@
 
 #include <QVariant>
 
+class AppNameCache;
 class Conn;
 struct ActivityFlowRow;
 struct ActivityNode;
@@ -21,7 +22,8 @@ public:
     static bool isIconColumn(int column);
 
     // The nodes of one type: a level without the column's values is sorted by the ids only
-    static int compare(const ActivityNode *a, const ActivityNode *b, int column);
+    static int compare(
+            const ActivityNode *a, const ActivityNode *b, int column, AppNameCache &appNames);
 
     // The order of the equal rows
     static int compareIds(const ActivityNode *a, const ActivityNode *b);

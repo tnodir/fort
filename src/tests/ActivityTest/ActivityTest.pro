@@ -4,7 +4,8 @@ include(../Common/Common.pri)
 INCLUDEPATH *= $$PWD/../../3rdparty/sqlite
 
 HEADERS += \
-    tst_activity.h
+    tst_activity.h \
+    tst_activitytreemodel.h
 
 SOURCES += \
     tst_main.cpp

@@ -1,4 +1,5 @@
 #include "tst_activity.h"
+#include "tst_activitytreemodel.h"
 
 #include <QCoreApplication>
 
