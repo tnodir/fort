@@ -574,7 +574,8 @@ bool ConfManager::importBackup(const QString &path)
     if (!checkCanMigrate(userSettings()))
         return false;
 
-    if (SqliteDb::fileUserVersion(backupDbFilePath(inPath)) == 0) {
+    // Check the pages too: else a damaged DB would fail only after the statistics' import
+    if (SqliteDb::fileUserVersion(backupDbFilePath(inPath), /*checkPages=*/true) == 0) {
         qCWarning(LC) << "Import error: No valid backup in:" << path;
         return false;
     }

@@ -146,8 +146,11 @@ public:
     int userVersion();
     bool setUserVersion(int v);
 
-    // Of a closed DB's file, 0 if it can't be read
-    static int fileUserVersion(const QString &filePath);
+    // The DB's pages aren't damaged
+    bool quickCheck();
+
+    // Of a closed DB's file, 0 if it can't be read or, on checkPages, is damaged
+    static int fileUserVersion(const QString &filePath, bool checkPages = false);
 
     QString encoding();
     bool setEncoding(const QString &v);

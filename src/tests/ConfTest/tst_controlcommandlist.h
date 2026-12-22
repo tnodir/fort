@@ -46,8 +46,19 @@
 
 class ControlCommandListTest : public Test
 {
-    // Test interface
 protected:
+    // No GUI in the tests: a failed import shows an error box and the closed windows again
+    class NoGuiWindowManager : public WindowManager
+    {
+    public:
+        void initialize() override { }
+        void showErrorBox(
+                const QString & /*text*/, const QString & /*title*/, QWidget * /*parent*/) override
+        {
+        }
+    };
+
+    // Test interface
     void SetUp() override;
 
     static ProcessCommandResult process(const ControlCommandBase &command, const QVariantList &args,
@@ -67,7 +78,7 @@ protected:
     AppInfoManager m_appInfoManager { ":memory:" };
     AppInfoCache m_appInfoCache;
     IniFileSettings m_settings { m_dir.filePath("test.ini") };
-    WindowManager m_windowManager;
+    NoGuiWindowManager m_windowManager;
     ConfManager m_confManager { m_dir.filePath("test.config") };
     ConfAppManager m_confAppManager;
     ConfGroupManager m_confGroupManager;
@@ -501,6 +512,8 @@ protected:
     bool process(const char *action) const;
 
     bool spoilBackupFile(const char *fileName) const;
+    // The root page of the programs' table only: the DB's header and schema stay
+    bool spoilBackupPage(const char *fileName) const;
 
     bool setTraffic(int bytes);
     int traffic();
@@ -549,6 +562,30 @@ bool ControlCommandBackupTest::spoilBackupFile(const char *fileName) const
 {
     return FileUtil::writeFileData(
             m_backupPath + fileName, QByteArray("Not a database. ").repeated(256));
+}
+
+bool ControlCommandBackupTest::spoilBackupPage(const char *fileName) const
+{
+    constexpr int pageSize = 4096;
+
+    const QString filePath = m_backupPath + fileName;
+
+    int rootPage = 0;
+    {
+        SqliteDb db(filePath, SqliteDb::OpenDefaultReadOnly);
+        if (!db.open())
+            return false;
+
+        rootPage = DbQuery(&db)
+                           .sql("SELECT rootpage FROM main.sqlite_master WHERE name = 'app';")
+                           .execute()
+                           .toInt();
+    }
+
+    QFile file(filePath);
+
+    return rootPage > 1 && file.open(QFile::ReadWrite) && file.seek((rootPage - 1) * pageSize)
+            && file.write(QByteArray(pageSize, '\xA5')) == pageSize;
 }
 
 bool ControlCommandBackupTest::setTraffic(int bytes)
@@ -614,16 +651,20 @@ TEST_F(ControlCommandBackupTest, importBadConf)
 {
     ASSERT_TRUE(setTraffic(1));
     ASSERT_TRUE(process("export"));
-    ASSERT_TRUE(spoilBackupFile("test.config"));
 
     ASSERT_TRUE(setTraffic(2));
     ASSERT_TRUE(addApp());
 
-    // Neither the statistics and options are imported, nor the windows are closed
-    ASSERT_FALSE(process("import"));
-    ASSERT_EQ(traffic(), 2);
-    ASSERT_EQ(appCount(), 1);
-    ASSERT_EQ(m_closeCount, 0);
+    // A damaged page with the readable version of the DB, then not a DB at all
+    for (const bool isWhole : { false, true }) {
+        ASSERT_TRUE(isWhole ? spoilBackupFile("test.config") : spoilBackupPage("test.config"));
+
+        // Neither the statistics and options are imported, nor the windows are closed
+        ASSERT_FALSE(process("import"));
+        ASSERT_EQ(traffic(), 2);
+        ASSERT_EQ(appCount(), 1);
+        ASSERT_EQ(m_closeCount, 0);
+    }
 }
 
 TEST_F(ControlCommandBackupTest, importNoStat)

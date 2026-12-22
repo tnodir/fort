@@ -301,11 +301,30 @@ bool SqliteDb::setUserVersion(int v)
     return executeStr(sql);
 }
 
-int SqliteDb::fileUserVersion(const QString &filePath)
+bool SqliteDb::quickCheck()
+{
+    const QString result = DbQuery(this).sql("PRAGMA quick_check(1);").execute().toString();
+    const bool ok = (result == "ok");
+
+    if (!ok) {
+        qCWarning(LC) << "Check error:" << filePath()
+                      << (result.isEmpty() ? errorMessage() : result);
+    }
+
+    return ok;
+}
+
+int SqliteDb::fileUserVersion(const QString &filePath, bool checkPages)
 {
     SqliteDb db(filePath, SqliteDb::OpenDefaultReadOnly);
 
-    return db.open() ? db.userVersion() : 0;
+    if (!db.open())
+        return 0;
+
+    if (checkPages && !db.quickCheck())
+        return 0;
+
+    return db.userVersion();
 }
 
 QString SqliteDb::encoding()
