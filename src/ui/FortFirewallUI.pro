@@ -235,6 +235,7 @@ SOURCES += \
     form/timeperiod/timeperiodscontroller.cpp \
     form/timeperiod/timeperiodswindow.cpp \
     form/traf/trafficcontroller.cpp \
+    form/traf/trafficgraph.cpp \
     form/traf/trafficwindow.cpp \
     form/tray/traycontroller.cpp \
     form/tray/trayicon.cpp \
@@ -683,6 +684,7 @@ HEADERS += \
     form/timeperiod/timeperiodscontroller.h \
     form/timeperiod/timeperiodswindow.h \
     form/traf/trafficcontroller.h \
+    form/traf/trafficgraph.h \
     form/traf/trafficwindow.h \
     form/tray/traycontroller.h \
     form/tray/trayicon.h \

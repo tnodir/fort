@@ -6,6 +6,7 @@
 #include <form/controls/formwindow.h>
 
 QT_FORWARD_DECLARE_CLASS(QSplitter)
+QT_FORWARD_DECLARE_CLASS(QStackedWidget)
 QT_FORWARD_DECLARE_CLASS(QTabBar)
 QT_FORWARD_DECLARE_CLASS(QTableView)
 
@@ -16,6 +17,7 @@ class SearchField;
 class TableView;
 class TrafListModel;
 class TrafficController;
+class TrafficGraph;
 
 struct AppStatRow;
 
@@ -53,6 +55,7 @@ private:
     void setupEditSearch();
     void setupRefresh();
     void setupTrafUnits();
+    void setupTrafGraphButton();
     void setupAppListView();
     void setupAppListHeader();
     void setupTabBar();
@@ -61,6 +64,8 @@ private:
     void setupTableTrafApp();
     void setupTableTrafTime();
     void setupTableTrafHeader();
+    void setupTrafficGraph();
+    void setupStackTraf();
     void setupSplitter();
     void setupAppInfoRow();
     void setupAppListViewChanged();
@@ -69,8 +74,11 @@ private:
     void updateTrafApp(const QModelIndex &index = {});
     void updateAppListTime(const QModelIndex &index = {});
 
+    void selectLatestTrafTime();
     void updateTrafUnit();
     void updateTableTrafUnit();
+
+    void onTrafGraphToggled(bool checked);
 
     int appListCurrentIndex() const;
     const AppStatRow &currentAppStatRow() const;
@@ -100,7 +108,10 @@ private:
     QSplitter *m_splitter = nullptr;
     TableView *m_appListView = nullptr;
     QTabBar *m_tabBar = nullptr;
+    QToolButton *m_btGraph = nullptr;
+    QStackedWidget *m_stackTraf = nullptr;
     TableView *m_tableTraf = nullptr;
+    TrafficGraph *m_trafficGraph = nullptr;
     AppInfoRow *m_appInfoRow = nullptr;
 };
 

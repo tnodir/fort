@@ -8,6 +8,7 @@
 #include <QMenu>
 #include <QPushButton>
 #include <QSplitter>
+#include <QStackedWidget>
 #include <QTabBar>
 #include <QTimeEdit>
 #include <QToolButton>
@@ -31,6 +32,7 @@
 #include <util/window/widgetwindowstatewatcher.h>
 
 #include "trafficcontroller.h"
+#include "trafficgraph.h"
 
 using namespace Fort;
 
@@ -99,6 +101,8 @@ void TrafficWindow::restoreWindowState()
     // Traf Table
     m_tabBar->setCurrentIndex(savedTrafTabIndex());
 
+    m_btGraph->setChecked(iniUser.statTrafGraph());
+
     m_splitter->restoreState(iniUser.statWindowTrafSplit());
 }
 
@@ -128,6 +132,8 @@ void TrafficWindow::retranslateUi()
     appStatModel()->refreshTexts();
 
     retranslateTabBar();
+
+    m_btGraph->setToolTip(tr("Graph"));
 
     trafListModel()->refreshTexts();
 
@@ -175,6 +181,12 @@ void TrafficWindow::setupUi()
     setupTableTrafTime();
     setupTableTrafHeader();
 
+    // Traffic Graph
+    setupTrafficGraph();
+
+    // Traf Stack
+    setupStackTraf();
+
     // Splitter
     setupSplitter();
 
@@ -205,6 +217,7 @@ QLayout *TrafficWindow::setupHeader()
     setupEditSearch();
     setupRefresh();
     setupTrafUnits();
+    setupTrafGraphButton();
 
     // Header buttons
     m_headerButtons = new HeaderButtons(OptMainPage::TabStatistics);
@@ -212,7 +225,7 @@ QLayout *TrafficWindow::setupHeader()
 
     auto layout = ControlUtil::createHLayoutByWidgets({ m_btEdit, ControlUtil::createVSeparator(),
             m_editSearch, ControlUtil::createVSeparator(), m_btRefresh,
-            /*stretch*/ nullptr, m_traphUnits, m_comboTrafUnit, m_headerButtons });
+            /*stretch*/ nullptr, m_traphUnits, m_comboTrafUnit, m_btGraph, m_headerButtons });
 
     return layout;
 }
@@ -309,6 +322,15 @@ void TrafficWindow::setupTrafUnits()
     });
     m_comboTrafUnit->setObjectName("comboTrafUnit");
     m_comboTrafUnit->setMinimumWidth(100);
+}
+
+void TrafficWindow::setupTrafGraphButton()
+{
+    m_btGraph = ControlUtil::createIconToolButton(":/icons/table_chart.png");
+    m_btGraph->setObjectName("btGraph");
+    m_btGraph->setCheckable(true);
+
+    connect(m_btGraph, &QToolButton::toggled, this, &TrafficWindow::onTrafGraphToggled);
 }
 
 void TrafficWindow::setupAppListView()
@@ -411,9 +433,22 @@ void TrafficWindow::setupTableTrafHeader()
     connect(header, &QHeaderView::geometriesChanged, this, refreshTableTrafHeader);
 }
 
+void TrafficWindow::setupTrafficGraph()
+{
+    m_trafficGraph = new TrafficGraph(trafListModel());
+    m_trafficGraph->setObjectName("trafficGraph");
+}
+
+void TrafficWindow::setupStackTraf()
+{
+    m_stackTraf = new QStackedWidget();
+    m_stackTraf->addWidget(m_tableTraf);
+    m_stackTraf->addWidget(m_trafficGraph);
+}
+
 void TrafficWindow::setupSplitter()
 {
-    auto layout = ControlUtil::createVLayoutByWidgets({ m_tabBar, m_tableTraf }, /*margin=*/0);
+    auto layout = ControlUtil::createVLayoutByWidgets({ m_tabBar, m_stackTraf }, /*margin=*/0);
 
     auto trafWidget = ControlUtil::wrapToWidget(layout);
 
@@ -487,8 +522,9 @@ void TrafficWindow::updateTrafApp(const QModelIndex &index)
 void TrafficWindow::updateAppListTime(const QModelIndex &index)
 {
     if (!index.isValid()) {
-        const int row =
-                trafListModel()->rowByTime(appStatModel()->trafTime(), appStatModel()->type());
+        // The graph doesn't show the selected period: it's the latest one
+        const qint32 trafTime = m_btGraph->isChecked() ? -1 : appStatModel()->trafTime();
+        const int row = trafListModel()->rowByTime(trafTime, appStatModel()->type());
 
         if (row >= 0) {
             m_tableTraf->selectRow(row);
@@ -506,6 +542,17 @@ void TrafficWindow::updateAppListTime(const QModelIndex &index)
     appStatModel()->setTrafTime(trafTime);
 }
 
+void TrafficWindow::selectLatestTrafTime()
+{
+    if (appStatModel()->trafTime() <= 0)
+        return; // selected on the traffic list's reset
+
+    m_tableTraf->selectRow(0);
+
+    // Not updated by the table with a selected program
+    appStatModel()->setTrafTime(trafListModel()->trafficRowAt(0).trafTime);
+}
+
 void TrafficWindow::updateTrafUnit()
 {
     m_comboTrafUnit->setCurrentIndex(iniUser().statTrafUnit());
@@ -517,6 +564,22 @@ void TrafficWindow::updateTableTrafUnit()
 
     appStatModel()->setUnit(trafUnit);
     trafListModel()->setUnit(trafUnit);
+}
+
+void TrafficWindow::onTrafGraphToggled(bool checked)
+{
+    if (checked) {
+        selectLatestTrafTime();
+    }
+
+    m_stackTraf->setCurrentWidget(checked ? static_cast<QWidget *>(m_trafficGraph) : m_tableTraf);
+
+    if (iniUser().statTrafGraph() == checked)
+        return;
+
+    iniUser().setStatTrafGraph(checked);
+
+    confManager()->saveIniUser();
 }
 
 int TrafficWindow::appListCurrentIndex() const

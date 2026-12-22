@@ -392,6 +392,9 @@ public:
     int statTrafUnit() const { return valueInt("statWindow/trafUnit"); }
     void setStatTrafUnit(int v) { setValue("statWindow/trafUnit", v); }
 
+    bool statTrafGraph() const { return valueBool("statWindow/trafGraph"); }
+    void setStatTrafGraph(bool v) { setValue("statWindow/trafGraph", v); }
+
     QByteArray statWindowTrafSplit() const { return valueByteArray("statWindow/trafSplit"); }
     void setStatWindowTrafSplit(const QByteArray &v) { setValue("statWindow/trafSplit", v); }
 
