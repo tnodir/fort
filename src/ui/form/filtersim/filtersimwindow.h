@@ -103,7 +103,6 @@ private:
     QLabel *m_labelProgram = nullptr;
     QLabel *m_resultProgram = nullptr;
     QLabel *m_resultHostNote = nullptr;
-    QLabel *m_labelNote = nullptr;
 
     FilterSimConn m_simConn;
 };

@@ -288,8 +288,6 @@ void FilterSimWindow::retranslateUi()
     m_labelRule->setText(tr("Rule:"));
     m_labelZone->setText(tr("Zone:"));
     m_labelProgram->setText(tr("Program:"));
-    m_labelNote->setText(tr("The program is checked by its path: the settings propagated from"
-                            " a parent process aren't taken into account."));
 
     updateResult();
 
@@ -332,17 +330,11 @@ void FilterSimWindow::setupUi()
     m_gbResult = new QGroupBox();
     m_gbResult->setLayout(setupResultLayout());
 
-    // Note
-    m_labelNote = ControlUtil::createLabel();
-    m_labelNote->setWordWrap(true);
-    m_labelNote->setForegroundRole(QPalette::PlaceholderText);
-
     auto layout = ControlUtil::createVLayout(/*margin=*/6);
     layout->addWidget(m_gbConn);
     layout->addWidget(m_btSimulate, 0, Qt::AlignCenter);
     layout->addWidget(m_gbResult);
     layout->addStretch();
-    layout->addWidget(m_labelNote);
 
     this->setLayout(layout);
 
