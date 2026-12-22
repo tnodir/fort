@@ -1,5 +1,7 @@
 #pragma once
 
+#include <QDir>
+#include <QScopeGuard>
 #include <QTemporaryDir>
 
 #include <googletest.h>
@@ -27,6 +29,9 @@
 #include <control/command/controlcommandzone.h>
 #include <fortglobal.h>
 #include <manager/windowmanager.h>
+#include <model/zonelistmodel.h>
+#include <task/taskmanager.h>
+#include <task/taskzonedownloader.h>
 #include <util/fileutil.h>
 #include <util/ioc/ioccontainer.h>
 
@@ -56,6 +61,8 @@ protected:
     ConfRuleManager m_confRuleManager;
     ConfTimePeriodManager m_confTimePeriodManager;
     ConfZoneManager m_confZoneManager;
+    ZoneListModel m_zoneListModel;
+    TaskManager m_taskManager;
     NiceMock<MockDriverManager> m_driverManager;
 };
 
@@ -72,6 +79,8 @@ void ControlCommandListTest::SetUp()
     m_ioc.set<ConfRuleManager>(m_confRuleManager);
     m_ioc.set<ConfTimePeriodManager>(m_confTimePeriodManager);
     m_ioc.set<ConfZoneManager>(m_confZoneManager);
+    m_ioc.set<ZoneListModel>(m_zoneListModel);
+    m_ioc.set<TaskManager>(m_taskManager);
     m_ioc.set<DriverManager>(m_driverManager);
 
     m_confManager.setUp();
@@ -229,6 +238,64 @@ TEST_F(ControlCommandListTest, zone)
 
     // The zone id is required
     ASSERT_FALSE(process(ControlCommandZone(), { "get" }).ok);
+}
+
+TEST_F(ControlCommandListTest, zoneText)
+{
+    // The cache's folder is relative to the current one
+    const QString currentPath = QDir::currentPath();
+    const auto currentPathGuard = qScopeGuard([&] { QDir::setCurrent(currentPath); });
+    ASSERT_TRUE(QDir::setCurrent(m_dir.path()));
+    ASSERT_TRUE(FileUtil::makePath("zones/"));
+
+    m_zoneListModel.setUp();
+
+    const auto getText = [](int zoneId) {
+        return process(ControlCommandZone(), { "get-text", zoneId, "zone.txt" });
+    };
+
+    // The inline text as is
+    Zone zone;
+    zone.zoneName = "Inline";
+    zone.sourceCode = "text";
+    zone.textInline = "# Comment\n10.0.0.1\n";
+    ASSERT_TRUE(m_confZoneManager.addOrUpdateZone(zone));
+    ASSERT_EQ(getText(zone.zoneId).errorMessage, zone.textInline);
+
+    // The addresses of a URL: the inline text isn't used
+    Zone urlZone;
+    urlZone.zoneName = "URL";
+    urlZone.sourceCode = "tasix";
+    urlZone.textInline = "10.0.0.1";
+    ASSERT_TRUE(m_confZoneManager.addOrUpdateZone(urlZone));
+
+    ProcessCommandResult r = getText(urlZone.zoneId);
+    ASSERT_FALSE(r.ok);
+    ASSERT_EQ(r.errorMessage, "The Zone's addresses aren't loaded");
+
+    TaskZoneDownloader worker;
+    worker.setZoneId(urlZone.zoneId);
+    worker.setCachePath("zones/");
+    ASSERT_TRUE(worker.storeAddresses({ u"10.0.0.2", u"10.0.0.4" }));
+
+    // The file being rewritten isn't removed
+    ASSERT_FALSE(getText(urlZone.zoneId).ok);
+    ASSERT_TRUE(FileUtil::fileExists(worker.cacheFileBinPath()));
+
+    urlZone.binChecksum = worker.binChecksum();
+    ASSERT_TRUE(m_confZoneManager.updateZoneResult(urlZone));
+
+    r = getText(urlZone.zoneId);
+    ASSERT_TRUE(r.ok);
+    ASSERT_EQ(r.errorMessage.split('\n', Qt::SkipEmptyParts),
+            QStringList({ "10.0.0.2", "10.0.0.4" }));
+
+    r = getText(3);
+    ASSERT_TRUE(r.ok);
+    ASSERT_EQ(r.commandResult, Control::CommandResultError);
+
+    // The file path is required
+    ASSERT_FALSE(process(ControlCommandZone(), { "get-text", "1" }).ok);
 }
 
 TEST_F(ControlCommandListTest, group)

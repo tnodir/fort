@@ -21,13 +21,14 @@ enum ZoneAction : qint8 {
     ZoneActionAdd,
     ZoneActionDel,
     ZoneActionGet,
+    ZoneActionGetText,
     ZoneActionList,
 };
 
 QStringList zoneActionNames()
 {
     // Sync with enum ZoneAction
-    return { "update", "add", "del", "get", "list" };
+    return { "update", "add", "del", "get", "get-text", "list" };
 }
 
 ZoneAction zoneActionByText(const QString &commandText)
@@ -37,9 +38,10 @@ ZoneAction zoneActionByText(const QString &commandText)
 
 int zoneActionArgsCount(ZoneAction zoneAction)
 {
-    // The add action has the <file-path> argument
+    // The add and get-text actions have the <file-path> argument
     switch (zoneAction) {
     case ZoneActionAdd:
+    case ZoneActionGetText:
         return 3;
     case ZoneActionDel:
     case ZoneActionGet:
@@ -165,6 +167,22 @@ bool getZoneFields(ProcessCommandResult &r, const QVariantList &args)
     return true;
 }
 
+bool getZoneText(ProcessCommandResult &r, const QVariantList &args)
+{
+    Zone zone;
+
+    if (!loadZoneByArg(r, zone, args))
+        return true;
+
+    // The client writes the text to the file
+    if (!taskManager()->taskInfoZoneDownloader()->loadZoneText(zone, r.errorMessage)) {
+        r.errorMessage = "The Zone's addresses aren't loaded";
+        return false;
+    }
+
+    return true;
+}
+
 bool listZones(ProcessCommandResult &r)
 {
     return ControlCommandUtil::listObjects(
@@ -195,6 +213,9 @@ bool processCommandZoneAction(
     case ZoneActionGet: {
         return getZoneFields(r, args);
     }
+    case ZoneActionGetText: {
+        return getZoneText(r, args);
+    }
     case ZoneActionList: {
         return listZones(r);
     }
@@ -213,6 +234,7 @@ bool ControlCommandZone::processCommand(const ProcessCommandArgs &p, ProcessComm
         r.errorMessage = "Usage: zone update"
                          " | zone add <zone-name> <file-path> [<key>=<value>...]"
                          " | zone del|get <zone-id>"
+                         " | zone get-text <zone-id> <file-path>"
                          " | zone list";
         return false;
     }
@@ -225,5 +247,12 @@ bool ControlCommandZone::processCommand(const ProcessCommandArgs &p, ProcessComm
 
 ControlCommandBase::ClientFileArg ControlCommandZone::clientFileArg(const QVariantList &args) const
 {
-    return (validZoneAction(args) == ZoneActionAdd) ? ClientFileRead : ClientFileNone;
+    switch (validZoneAction(args)) {
+    case ZoneActionAdd:
+        return ClientFileRead;
+    case ZoneActionGetText:
+        return ClientFileWrite;
+    default:
+        return ClientFileNone;
+    }
 }
