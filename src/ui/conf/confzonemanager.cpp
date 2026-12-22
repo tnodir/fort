@@ -24,6 +24,11 @@ namespace {
 
 const QLoggingCategory LC("confZone");
 
+const char *const sqlSelectZones = "SELECT zone_id, name, enabled, custom_url,"
+                                   "    source_code, url, form_data, json_filter"
+                                   "  FROM zone"
+                                   "  ORDER BY zone_id;";
+
 const char *const sqlInsertZone = "INSERT INTO zone(zone_id, name, enabled, custom_url,"
                                   "    source_code, url, form_data, json_filter, text_inline,"
                                   "    mod_time)"
@@ -310,6 +315,28 @@ bool ConfZoneManager::updateZoneResult(const Zone &zone)
     emit zoneUpdated();
 
     return true;
+}
+
+bool ConfZoneManager::walkZones(const std::function<walkZonesCallback> &func) const
+{
+    return DbQuery(sqliteDb()).sql(sqlSelectZones).walkRows([&](const SqliteStmt &stmt) {
+        Zone zone;
+        fillZone(zone, stmt);
+
+        return func(zone);
+    });
+}
+
+void ConfZoneManager::fillZone(Zone &zone, const SqliteStmt &stmt)
+{
+    zone.zoneId = stmt.columnInt(0);
+    zone.zoneName = stmt.columnText(1);
+    zone.enabled = stmt.columnBool(2);
+    zone.customUrl = stmt.columnBool(3);
+    zone.sourceCode = stmt.columnText(4);
+    zone.url = stmt.columnText(5);
+    zone.formData = stmt.columnText(6);
+    zone.jsonFilter = stmt.columnText(7);
 }
 
 void ConfZoneManager::updateDriverZones(quint32 zonesMask, quint32 enabledMask, quint32 dataSize,

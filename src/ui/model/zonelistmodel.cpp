@@ -245,14 +245,7 @@ bool ZoneListModel::updateZoneRow(
     if (!DbQuery(sqliteDb()).sql(sql).vars(vars).prepareRow(stmt))
         return false;
 
-    zoneRow.zoneId = stmt.columnInt(0);
-    zoneRow.enabled = stmt.columnBool(1);
-    zoneRow.customUrl = stmt.columnBool(2);
-    zoneRow.zoneName = stmt.columnText(3);
-    zoneRow.sourceCode = stmt.columnText(4);
-    zoneRow.url = stmt.columnText(5);
-    zoneRow.formData = stmt.columnText(6);
-    zoneRow.jsonFilter = stmt.columnText(7);
+    ConfZoneManager::fillZone(zoneRow, stmt);
     zoneRow.addressCount = stmt.columnInt(8);
     zoneRow.textInline = stmt.columnText(9);
     zoneRow.textChecksum = stmt.columnText(10);
@@ -266,11 +259,12 @@ bool ZoneListModel::updateZoneRow(
 
 QString ZoneListModel::sqlBase() const
 {
+    // The first columns are of ConfZoneManager::fillZone()
     return "SELECT"
            "    zone_id,"
+           "    name,"
            "    enabled,"
            "    custom_url,"
-           "    name,"
            "    source_code,"
            "    url,"
            "    form_data,"
