@@ -47,7 +47,11 @@ public:
     virtual bool updateRuleText(quint16 ruleId, const QString &ruleText);
     virtual bool addDefaultPresetRules();
 
+    // The driver's Rules: also the artificial ones of the Global Rules
     bool walkRules(WalkRulesArgs &wra, const std::function<walkRulesCallback> &func) const override;
+
+    // The DB's Rules only, without their rule sets
+    bool walkStoredRules(const std::function<walkRulesCallback> &func) const;
 
     static void walkRulesMapByStmt(WalkRulesArgs &wra, SqliteStmt &stmt);
 
@@ -67,7 +71,6 @@ private:
     bool doAddOrUpdateRule(Rule &rule, bool &isNew, bool &isTrayMenuUpdated);
 
     void walkRulesMap(WalkRulesArgs &wra) const;
-    bool walkRulesLoop(const std::function<walkRulesCallback> &func) const;
     bool walkGlobalRule(const std::function<walkRulesCallback> &func, quint16 ruleId) const;
 
     static void fillRule(Rule &rule, const SqliteStmt &stmt);

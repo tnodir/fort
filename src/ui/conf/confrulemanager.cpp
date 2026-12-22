@@ -42,19 +42,19 @@ const QLoggingCategory LC("confRule");
     "    t.reject_zones,"                                                                          \
     "    t.period_enabled,"                                                                        \
     "    t.period_id,"                                                                             \
-    "    (menu.rule_id IS NOT NULL) AS tray_menu"
+    "    (menu.rule_id IS NOT NULL) AS tray_menu,"                                                 \
+    "    t.name,"                                                                                  \
+    "    t.notes"
 
 const char *const sqlSelectRules = "SELECT" SELECT_RULE_FIELDS "  FROM rule t"
                                    "  LEFT JOIN rule_menu menu ON menu.rule_id = t.rule_id"
                                    "  ORDER BY t.rule_id;";
 
-const char *const sqlSelectRuleById = "SELECT" SELECT_RULE_FIELDS ", t.name, t.notes"
-                                      "  FROM rule t"
+const char *const sqlSelectRuleById = "SELECT" SELECT_RULE_FIELDS "  FROM rule t"
                                       "  LEFT JOIN rule_menu menu ON menu.rule_id = t.rule_id"
                                       "  WHERE t.rule_id = ?1;";
 
-const char *const sqlSelectRulesByName = "SELECT" SELECT_RULE_FIELDS ", t.notes"
-                                         "  FROM rule t"
+const char *const sqlSelectRulesByName = "SELECT" SELECT_RULE_FIELDS "  FROM rule t"
                                          "  LEFT JOIN rule_menu menu ON menu.rule_id = t.rule_id"
                                          "  WHERE t.name = ?1"
                                          "  ORDER BY t.rule_id;";
@@ -283,8 +283,6 @@ QVector<Rule> ConfRuleManager::getRulesByName(const QString &ruleName) const
     while (stmt.step() == SqliteStmt::StepRow) {
         Rule rule;
         fillRule(rule, stmt);
-        rule.ruleName = ruleName;
-        rule.notes = stmt.columnText(20);
 
         ruleList.append(rule);
     }
@@ -402,8 +400,6 @@ bool ConfRuleManager::loadRuleById(quint16 ruleId, Rule &rule) const
         return false;
 
     fillRule(rule, stmt);
-    rule.ruleName = stmt.columnText(20);
-    rule.notes = stmt.columnText(21);
 
     loadRuleSet(rule);
 
@@ -589,7 +585,7 @@ bool ConfRuleManager::walkRules(
 
     walkRulesMap(wra);
 
-    ok = walkRulesLoop(func);
+    ok = walkStoredRules(func);
 
     sqliteDb()->commitTransaction();
 
@@ -602,6 +598,16 @@ bool ConfRuleManager::walkRules(
     }
 
     return ok;
+}
+
+bool ConfRuleManager::walkStoredRules(const std::function<walkRulesCallback> &func) const
+{
+    return DbQuery(sqliteDb()).sql(sqlSelectRules).walkRows([&](const SqliteStmt &stmt) {
+        Rule rule;
+        fillRule(rule, stmt);
+
+        return func(rule);
+    });
 }
 
 void ConfRuleManager::walkRulesMapByStmt(WalkRulesArgs &wra, SqliteStmt &stmt)
@@ -654,16 +660,6 @@ void ConfRuleManager::walkRulesMap(WalkRulesArgs &wra) const
     walkRulesMapByStmt(wra, stmt);
 }
 
-bool ConfRuleManager::walkRulesLoop(const std::function<walkRulesCallback> &func) const
-{
-    return DbQuery(sqliteDb()).sql(sqlSelectRules).walkRows([&](const SqliteStmt &stmt) {
-        Rule rule;
-        fillRule(rule, stmt);
-
-        return func(rule);
-    });
-}
-
 bool ConfRuleManager::walkGlobalRule(
         const std::function<walkRulesCallback> &func, quint16 ruleId) const
 {
@@ -698,6 +694,8 @@ void ConfRuleManager::fillRule(Rule &rule, const SqliteStmt &stmt)
     rule.periodEnabled = stmt.columnBool(17);
     rule.periodId = stmt.columnInt(18);
     rule.trayMenu = stmt.columnBool(19);
+    rule.ruleName = stmt.columnText(20);
+    rule.notes = stmt.columnText(21);
 }
 
 void ConfRuleManager::updateDriverRules()
