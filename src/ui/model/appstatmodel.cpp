@@ -203,6 +203,14 @@ const AppStatRow &AppStatModel::appStatRowAt(int row) const
     return m_appStatRow;
 }
 
+void AppStatModel::invalidateRowCache() const
+{
+    // Not by the rows' reads: the flush may change their order
+    statManager()->flushTraffic();
+
+    FtsTableSqlModel::invalidateRowCache();
+}
+
 bool AppStatModel::updateTableRow(const QVariantHash &vars, int /*row*/) const
 {
     SqliteStmt stmt;

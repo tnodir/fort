@@ -56,6 +56,7 @@ public slots:
     void reset() override;
 
 protected:
+    void invalidateRowCache() const override;
     bool updateTableRow(const QVariantHash &vars, int row) const override;
     TableRow &tableRow() const override { return m_trafRow; }
 

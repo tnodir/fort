@@ -52,6 +52,7 @@ public:
     static QString columnName(const AppStatColumn column);
 
 protected:
+    void invalidateRowCache() const override;
     bool updateTableRow(const QVariantHash &vars, int row) const override;
     TableRow &tableRow() const override { return m_appStatRow; }
 

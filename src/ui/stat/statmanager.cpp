@@ -32,6 +32,9 @@ inline constexpr int DATABASE_USER_VERSION = 10;
 
 inline constexpr qint64 INVALID_APP_ID = Q_INT64_C(-1);
 
+// Each write rewrites the DB's whole pages: the driver's traffic (2 times per second) is summed
+inline constexpr int trafFlushMsecs = 10 * 1000;
+
 bool migrateFunc(SqliteDb *db, int version, bool isNewDb, void *ctx)
 {
     Q_UNUSED(ctx);
@@ -91,12 +94,12 @@ struct StatManager::TrafLog
     bool logStat = false;
     qint64 unixTime = 0;
     TrafBytes sum;
-    TrafStmts appStmts;
 };
 
 StatManager::StatManager(const QString &filePath, QObject *parent, quint32 openFlags) :
-    QObject(parent), m_sqliteDb(new SqliteDb(filePath, openFlags))
+    QObject(parent), m_sqliteDb(new SqliteDb(filePath, openFlags)), m_trafFlushTimer(trafFlushMsecs)
 {
+    connect(&m_trafFlushTimer, &QTimer::timeout, this, &StatManager::flushTraffic);
 }
 
 void StatManager::setActive(bool active)
@@ -107,6 +110,7 @@ void StatManager::setActive(bool active)
     m_active = active;
 
     if (!m_active) {
+        flushTraffic();
         logClear();
     }
 }
@@ -161,6 +165,11 @@ bool StatManager::updateTrafDay(qint64 unixTime)
     const qint32 trafHour = DateUtil::getUnixHour(unixTime);
     const bool isNewHour = (trafHour != m_trafHour);
 
+    // The pending traffic is of the previous hour
+    if (isNewHour) {
+        flushTraffic();
+    }
+
     const qint32 trafDay = isNewHour ? DateUtil::getUnixDay(unixTime) : m_trafDay;
     const bool isNewDay = (trafDay != m_trafDay);
 
@@ -193,6 +202,7 @@ bool StatManager::clearTraffic()
 
     sqliteDb()->vacuum(); // Vacuum outside of transaction
 
+    clearPendingTraffic();
     clearAppIdCache();
 
     setupTrafDate();
@@ -278,9 +288,6 @@ bool StatManager::logStatTraf(const LogEntryStatTraf &entry, qint64 unixTime)
 
     const bool isNewDay = updateTrafDay(unixTime);
 
-    beginWriteTransaction();
-
-    // Delete old data
     if (isNewDay) {
         deleteOldTraffic(m_trafHour);
     }
@@ -289,20 +296,6 @@ bool StatManager::logStatTraf(const LogEntryStatTraf &entry, qint64 unixTime)
     TrafLog log = {
         .logStat = logStat,
         .unixTime = unixTime,
-        .appStmts = {
-                .insert = {
-                        getTrafficStmt(StatSql::sqlInsertTrafAppHour, m_trafHour),
-                        getTrafficStmt(StatSql::sqlInsertTrafAppDay, m_trafDay),
-                        getTrafficStmt(StatSql::sqlInsertTrafAppMonth, m_trafMonth),
-                        getTrafficStmt(StatSql::sqlInsertTrafAppTotal, m_trafHour),
-                },
-                .update = {
-                        getTrafficStmt(StatSql::sqlUpdateTrafAppHour, m_trafHour),
-                        getTrafficStmt(StatSql::sqlUpdateTrafAppDay, m_trafDay),
-                        getTrafficStmt(StatSql::sqlUpdateTrafAppMonth, m_trafMonth),
-                        getTrafficStmt(StatSql::sqlUpdateTrafAppTotal, -1),
-                },
-        },
     };
 
     const int procCount = entry.procCount();
@@ -317,26 +310,6 @@ bool StatManager::logStatTraf(const LogEntryStatTraf &entry, qint64 unixTime)
         }
     }
 
-    if (logStat) {
-        const TrafStmts totalStmts = {
-            .insert = {
-                getTrafficStmt(StatSql::sqlInsertTrafHour, m_trafHour),
-                getTrafficStmt(StatSql::sqlInsertTrafDay, m_trafDay),
-                getTrafficStmt(StatSql::sqlInsertTrafMonth, m_trafMonth),
-            },
-            .update = {
-                getTrafficStmt(StatSql::sqlUpdateTrafHour, m_trafHour),
-                getTrafficStmt(StatSql::sqlUpdateTrafDay, m_trafDay),
-                getTrafficStmt(StatSql::sqlUpdateTrafMonth, m_trafMonth),
-            },
-        };
-
-        // Update or insert total bytes
-        updateTrafficList(totalStmts, log.sum);
-    }
-
-    commitTransaction();
-
     if (isNewDay) {
         emit dayChanged();
     }
@@ -350,8 +323,25 @@ bool StatManager::logStatTraf(const LogEntryStatTraf &entry, qint64 unixTime)
     return true;
 }
 
+bool StatManager::flushTraffic()
+{
+    if (m_pendingTraf.sum.isEmpty())
+        return true;
+
+    if (!writePendingTraffic()) {
+        m_trafFlushTimer.startTrigger(); // try again later
+        return false;
+    }
+
+    clearPendingTraffic();
+
+    return true;
+}
+
 bool StatManager::deleteStatApp(qint64 appId)
 {
+    m_pendingTraf.apps.remove(appId);
+
     beginWriteTransaction();
 
     DbUtil::doList({ getIdStmt(StatSql::sqlDeleteAppTrafHour, appId),
@@ -370,6 +360,8 @@ bool StatManager::deleteStatApp(qint64 appId)
 
 bool StatManager::resetAppTrafTotals()
 {
+    flushTraffic();
+
     SqliteStmt *stmt = getStmt(StatSql::sqlResetAppTrafTotals);
     const qint64 unixTime = DateUtil::getUnixTime();
 
@@ -451,6 +443,8 @@ bool StatManager::deleteAppId(qint64 appId)
 
 void StatManager::deleteOldTraffic(qint32 trafHour)
 {
+    beginWriteTransaction();
+
     SqliteStmtList deleteTrafStmts;
 
     // Traffic Hour
@@ -481,6 +475,8 @@ void StatManager::deleteOldTraffic(qint32 trafHour)
     }
 
     DbUtil::doList(deleteTrafStmts);
+
+    commitTransaction();
 }
 
 void StatManager::logTrafBytes(TrafLog &log, quint32 pid, const TrafBytes &bytes)
@@ -493,14 +489,13 @@ void StatManager::logTrafBytes(TrafLog &log, quint32 pid, const TrafBytes &bytes
         return;
     }
 
-    if (bytes.inBytes == 0 && bytes.outBytes == 0)
+    if (bytes.isEmpty())
         return;
 
     logAppTrafBytes(log, process->path, bytes);
 
     // Update sum traffic bytes
-    log.sum.inBytes += bytes.inBytes;
-    log.sum.outBytes += bytes.outBytes;
+    log.sum += bytes;
 }
 
 void StatManager::logAppTrafBytes(TrafLog &log, const QString &appPath, const TrafBytes &bytes)
@@ -512,12 +507,71 @@ void StatManager::logAppTrafBytes(TrafLog &log, const QString &appPath, const Tr
         return;
 
     if (log.logStat) {
-        // Update or insert app bytes
-        updateTrafficList(log.appStmts, bytes, appId);
+        addPendingTraffic(appId, bytes);
     }
 }
 
-void StatManager::updateTrafficList(const TrafStmts &stmts, const TrafBytes &bytes, qint64 appId)
+void StatManager::addPendingTraffic(qint64 appId, const TrafBytes &bytes)
+{
+    m_pendingTraf.apps[appId] += bytes;
+    m_pendingTraf.sum += bytes;
+
+    m_trafFlushTimer.startTrigger();
+}
+
+void StatManager::clearPendingTraffic()
+{
+    m_trafFlushTimer.stop();
+
+    m_pendingTraf = {};
+}
+
+bool StatManager::writePendingTraffic()
+{
+    return beginWriteTransaction() && doWritePendingTraffic() && commitTransaction();
+}
+
+bool StatManager::doWritePendingTraffic()
+{
+    const TrafStmts appStmts = {
+        .insert = {
+                getTrafficStmt(StatSql::sqlInsertTrafAppHour, m_trafHour),
+                getTrafficStmt(StatSql::sqlInsertTrafAppDay, m_trafDay),
+                getTrafficStmt(StatSql::sqlInsertTrafAppMonth, m_trafMonth),
+                getTrafficStmt(StatSql::sqlInsertTrafAppTotal, m_trafHour),
+        },
+        .update = {
+                getTrafficStmt(StatSql::sqlUpdateTrafAppHour, m_trafHour),
+                getTrafficStmt(StatSql::sqlUpdateTrafAppDay, m_trafDay),
+                getTrafficStmt(StatSql::sqlUpdateTrafAppMonth, m_trafMonth),
+                getTrafficStmt(StatSql::sqlUpdateTrafAppTotal, -1),
+        },
+    };
+
+    // Update or insert app bytes
+    for (auto it = m_pendingTraf.apps.cbegin(); it != m_pendingTraf.apps.cend(); ++it) {
+        if (!updateTrafficList(appStmts, it.value(), it.key()))
+            return false;
+    }
+
+    const TrafStmts totalStmts = {
+        .insert = {
+                getTrafficStmt(StatSql::sqlInsertTrafHour, m_trafHour),
+                getTrafficStmt(StatSql::sqlInsertTrafDay, m_trafDay),
+                getTrafficStmt(StatSql::sqlInsertTrafMonth, m_trafMonth),
+        },
+        .update = {
+                getTrafficStmt(StatSql::sqlUpdateTrafHour, m_trafHour),
+                getTrafficStmt(StatSql::sqlUpdateTrafDay, m_trafDay),
+                getTrafficStmt(StatSql::sqlUpdateTrafMonth, m_trafMonth),
+        },
+    };
+
+    // Update or insert total bytes
+    return updateTrafficList(totalStmts, m_pendingTraf.sum);
+}
+
+bool StatManager::updateTrafficList(const TrafStmts &stmts, const TrafBytes &bytes, qint64 appId)
 {
     const int count = stmts.update.size();
     for (int i = 0; i < count; ++i) {
@@ -525,14 +579,17 @@ void StatManager::updateTrafficList(const TrafStmts &stmts, const TrafBytes &byt
                 || updateTraffic(stmts.insert.at(i), bytes, appId))
             continue;
 
-        // SqliteDb has logged it
-        if (sqliteDb()->isProtocolBlocked())
-            return;
-
         qCCritical(LC) << "Update traffic error:" << sqliteDb()->errorMessage()
                        << "inBytes:" << bytes.inBytes << "outBytes:" << bytes.outBytes
                        << "appId:" << appId << "index:" << i;
+
+        // SQLite itself rolls the transaction back on some errors (e.g. a full disk):
+        // the next statements would be written without it
+        if (sqliteDb()->isAutoCommit())
+            return false;
     }
+
+    return true;
 }
 
 bool StatManager::updateTraffic(SqliteStmt *stmt, const TrafBytes &bytes, qint64 appId)
@@ -631,7 +688,7 @@ TrafBytes StatManager::getTrafficDay()
 {
     const qint32 trafDay = DateUtil::getUnixDay(DateUtil::getUnixTime());
 
-    return getTraffic(StatSql::sqlSelectTrafDay, trafDay);
+    return getTrafficWithPending(StatSql::sqlSelectTrafDay, trafDay, m_trafDay);
 }
 
 TrafBytes StatManager::getTrafficMonth()
@@ -639,7 +696,19 @@ TrafBytes StatManager::getTrafficMonth()
     const qint64 unixTime = DateUtil::getUnixTime();
     const qint32 trafMonth = DateUtil::getUnixMonth(unixTime, ini().monthStart());
 
-    return getTraffic(StatSql::sqlSelectTrafMonth, trafMonth);
+    return getTrafficWithPending(StatSql::sqlSelectTrafMonth, trafMonth, m_trafMonth);
+}
+
+TrafBytes StatManager::getTrafficWithPending(
+        const char *sql, qint32 trafTime, qint32 pendingTrafTime)
+{
+    TrafBytes bytes = getTraffic(sql, trafTime);
+
+    if (trafTime == pendingTrafTime) {
+        bytes += m_pendingTraf.sum;
+    }
+
+    return bytes;
 }
 
 bool StatManager::exportBackup(const QString &path)
@@ -659,6 +728,8 @@ bool StatManager::exportBackup(const QString &path)
 
 bool StatManager::exportMasterBackup(const QString &path)
 {
+    flushTraffic();
+
     // Export Db
     if (!backupDbFile(path)) {
         qCWarning(LC) << "Export Db error:" << sqliteDb()->errorMessage();
@@ -695,6 +766,8 @@ bool StatManager::importMasterBackup(const QString &path)
     if (!sqliteDb()->import(opt))
         return false;
 
+    // Its app ids are of the replaced DB
+    clearPendingTraffic();
     clearAppIdCache();
 
     return true;

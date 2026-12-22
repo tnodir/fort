@@ -292,6 +292,8 @@ void TrafListModel::reset()
 
     beginResetModel();
 
+    invalidateRowCache();
+
     m_maxTrafTime = getMaxTrafTime(type);
 
     m_minTrafTime = statManager()->getTrafficTime(sqlMinTrafTime, m_appId);
@@ -301,9 +303,14 @@ void TrafListModel::reset()
 
     m_trafCount = getTrafCount(type, m_minTrafTime, m_maxTrafTime);
 
-    invalidateRowCache();
-
     endResetModel();
+}
+
+void TrafListModel::invalidateRowCache() const
+{
+    statManager()->flushTraffic();
+
+    TableItemModel::invalidateRowCache();
 }
 
 bool TrafListModel::updateTableRow(const QVariantHash & /*vars*/, int row) const

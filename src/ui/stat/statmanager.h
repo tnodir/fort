@@ -12,6 +12,7 @@
 
 #include <util/classhelpers.h>
 #include <util/ioc/iocservice.h>
+#include <util/triggertimer.h>
 
 #include "trafbytes.h"
 
@@ -43,6 +44,9 @@ public:
     bool logProcNew(const LogEntryProcNew &entry, qint64 unixTime = 0);
     bool logStatTraf(const LogEntryStatTraf &entry, qint64 unixTime = 0);
 
+    // Writes the pending traffic to the DB: call it before reading the traffic from the DB
+    bool flushTraffic();
+
     std::optional<LoggedProcess> loggedProcess(quint32 pid) const;
 
     virtual bool deleteStatApp(qint64 appId);
@@ -60,7 +64,7 @@ public:
     QVector<TrafTimeBytes> getTrafficRange(
             const char *sql, qint32 fromTime, qint32 toTime, qint64 appId = 0);
 
-    // The traffic of the current day and month
+    // The traffic of the current day and month, with the pending one
     TrafBytes getTrafficDay();
     TrafBytes getTrafficMonth();
 
@@ -91,6 +95,14 @@ private:
     struct TrafStmts;
     struct TrafLog;
 
+    // The traffic not written to the DB yet: of the current hour, after a failed write of the
+    // previous ones too
+    struct PendingTraf
+    {
+        QHash<qint64, TrafBytes> apps; // appId => bytes
+        TrafBytes sum;
+    };
+
     bool setupDb();
 
     void setupTrafDate();
@@ -120,9 +132,17 @@ private:
     void logTrafBytes(TrafLog &log, quint32 pid, const TrafBytes &bytes);
     void logAppTrafBytes(TrafLog &log, const QString &appPath, const TrafBytes &bytes);
 
-    void updateTrafficList(const TrafStmts &stmts, const TrafBytes &bytes, qint64 appId = 0);
+    void addPendingTraffic(qint64 appId, const TrafBytes &bytes);
+    void clearPendingTraffic();
+    bool writePendingTraffic();
+    bool doWritePendingTraffic();
+
+    bool updateTrafficList(const TrafStmts &stmts, const TrafBytes &bytes, qint64 appId = 0);
 
     bool updateTraffic(SqliteStmt *stmt, const TrafBytes &bytes, qint64 appId = 0);
+
+    // Without the flush: the graph's popup reads it by each traffic
+    TrafBytes getTrafficWithPending(const char *sql, qint32 trafTime, qint32 pendingTrafTime);
 
     SqliteStmt *getStmt(const char *sql);
     SqliteStmt *getTrafficStmt(const char *sql, qint32 trafTime);
@@ -139,6 +159,10 @@ private:
 
     QHash<quint32, LoggedProcess> m_loggedProcessMap; // pid => process
     QHash<QString, qint64> m_appPathIdCache; // appPath => appId
+
+    PendingTraf m_pendingTraf;
+
+    TriggerTimer m_trafFlushTimer;
 };
 
 #endif // STATMANAGER_H

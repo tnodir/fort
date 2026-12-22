@@ -5,6 +5,15 @@
 
 struct TrafBytes
 {
+    bool isEmpty() const { return inBytes == 0 && outBytes == 0; }
+
+    TrafBytes &operator+=(const TrafBytes &o)
+    {
+        inBytes += o.inBytes;
+        outBytes += o.outBytes;
+        return *this;
+    }
+
     qint64 inBytes = 0;
     qint64 outBytes = 0;
 };

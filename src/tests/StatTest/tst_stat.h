@@ -10,6 +10,7 @@
 
 #include <googletest.h>
 
+#include <sqlite/dbquery.h>
 #include <sqlite/sqlitedb.h>
 #include <sqlite/sqlitestmt.h>
 
@@ -26,6 +27,7 @@
 #include <util/fileutil.h>
 #include <util/ioc/ioccontainer.h>
 
+#include <inifilesettings.h>
 #include <mocks/mockappinfocache.h>
 #include <mocks/mockquotamanager.h>
 
@@ -270,6 +272,7 @@ TEST_F(StatTest, importAppIds)
     // The running program's traffic is added to its imported app
     const quint32 trafBytes[3] = { procId, 100, 200 }; // pid, in, out
     ASSERT_TRUE(statManager.logStatTraf(LogEntryStatTraf(1, trafBytes)));
+    ASSERT_TRUE(statManager.flushTraffic());
 
     const TrafBytes bytes =
             statManager.getTraffic(StatSql::sqlSelectTrafAppTotal, /*trafTime=*/1, backupAppId);
@@ -287,6 +290,9 @@ TEST_F(StatTest, dbProtocolError)
     StatManager statManager(filePath);
 
     statManager.setUp();
+    statManager.setActive(true);
+
+    m_confManager.conf().setLogStat(true);
 
     const QString appPath = "C:\\test\\test.exe";
     const quint32 procId = 10;
@@ -297,6 +303,7 @@ TEST_F(StatTest, dbProtocolError)
 
     LogEntryStatTraf trafEntry(1, trafBytes);
     ASSERT_TRUE(statManager.logStatTraf(trafEntry));
+    ASSERT_TRUE(statManager.flushTraffic());
 
     SqliteDb *sqliteDb = statManager.sqliteDb();
     ASSERT_FALSE(sqliteDb->isProtocolBlocked());
@@ -308,6 +315,7 @@ TEST_F(StatTest, dbProtocolError)
 
     // The first statement waits for SQLite's retries, then the DB is blocked
     ASSERT_TRUE(statManager.logStatTraf(trafEntry));
+    ASSERT_FALSE(statManager.flushTraffic());
     ASSERT_TRUE(sqliteDb->isProtocolBlocked());
     ASSERT_EQ(trafficAddedSpy.size(), 1);
 
@@ -317,8 +325,186 @@ TEST_F(StatTest, dbProtocolError)
 
     ASSERT_FALSE(statManager.logProcNew(LogEntryProcNew(procId + 1, appPath + "2")));
     ASSERT_TRUE(statManager.logStatTraf(trafEntry));
+    ASSERT_FALSE(statManager.flushTraffic());
     ASSERT_FALSE(sqliteDb->execute("BEGIN IMMEDIATE;"));
 
     ASSERT_LT(timer.elapsed(), 1000);
     ASSERT_EQ(trafficAddedSpy.size(), 2);
+}
+
+class StatTrafficTest : public StatTest
+{
+    // Test interface
+protected:
+    void SetUp() override;
+
+    bool logTraf(quint32 inBytes, qint64 unixTime);
+
+    // The DB's value, without the pending traffic's flush
+    qint64 dbValue(const char *sql);
+
+protected:
+    static constexpr quint32 procId = 10;
+    static constexpr qint64 startTime = 1000 * 24 * 3600;
+
+    const QString m_appPath = "C:\\test\\test.exe";
+
+    QTemporaryDir m_dir;
+
+    IniFileSettings m_settings { m_dir.filePath("test.ini") };
+    StatManager m_statManager { m_dir.filePath("test.stat") };
+};
+
+void StatTrafficTest::SetUp()
+{
+    StatTest::SetUp();
+
+    m_ioc.set<FortSettings>(m_settings);
+
+    m_statManager.setUp();
+    m_statManager.setActive(true);
+
+    m_confManager.conf().setLogStat(true);
+
+    ASSERT_TRUE(m_statManager.logProcNew(LogEntryProcNew(procId, m_appPath)));
+}
+
+bool StatTrafficTest::logTraf(quint32 inBytes, qint64 unixTime)
+{
+    const quint32 trafBytes[3] = { procId, inBytes, 1 }; // pid, in, out
+
+    return m_statManager.logStatTraf(LogEntryStatTraf(1, trafBytes), unixTime);
+}
+
+qint64 StatTrafficTest::dbValue(const char *sql)
+{
+    return DbQuery(m_statManager.sqliteDb()).sql(sql).execute().toLongLong();
+}
+
+TEST_F(StatTrafficTest, flushPending)
+{
+    const char *const sqlHours = "SELECT count(*) FROM traffic_app_hour;";
+
+    ASSERT_TRUE(logTraf(100, startTime));
+    ASSERT_TRUE(logTraf(20, startTime + 1));
+    ASSERT_EQ(dbValue(sqlHours), 0);
+
+    // The previous hour's traffic is written to its hour
+    ASSERT_TRUE(logTraf(3, startTime + 3600));
+    ASSERT_EQ(dbValue(sqlHours), 1);
+    ASSERT_EQ(dbValue("SELECT in_bytes FROM traffic_app_hour;"), 120);
+    ASSERT_EQ(dbValue("SELECT traf_time FROM traffic_app_hour;"), startTime / 3600);
+
+    ASSERT_TRUE(m_statManager.flushTraffic());
+    ASSERT_TRUE(m_statManager.flushTraffic());
+    ASSERT_EQ(dbValue(sqlHours), 2);
+    ASSERT_EQ(dbValue("SELECT sum(in_bytes) FROM traffic_hour;"), 123);
+    ASSERT_EQ(dbValue("SELECT in_bytes FROM traffic_app;"), 123);
+    ASSERT_EQ(dbValue("SELECT out_bytes FROM traffic_app;"), 3);
+
+    // The stop writes the pending traffic
+    ASSERT_TRUE(logTraf(1000, startTime + 3600));
+    m_statManager.setActive(false);
+    ASSERT_EQ(dbValue("SELECT in_bytes FROM traffic_app;"), 1123);
+}
+
+TEST_F(StatTrafficTest, readPending)
+{
+    const qint64 unixTime = DateUtil::getUnixTime();
+
+    ASSERT_TRUE(logTraf(100, unixTime));
+    ASSERT_TRUE(m_statManager.flushTraffic());
+    ASSERT_TRUE(logTraf(20, unixTime));
+
+    // The day's and month's reads add the pending traffic without writing it
+    ASSERT_EQ(m_statManager.getTrafficDay().inBytes, 120);
+    ASSERT_EQ(m_statManager.getTrafficMonth().inBytes, 120);
+    ASSERT_EQ(dbValue("SELECT in_bytes FROM traffic_day;"), 100);
+
+    // The pending traffic of another day and month
+    ASSERT_TRUE(logTraf(3, startTime));
+    ASSERT_EQ(m_statManager.getTrafficDay().inBytes, 120);
+    ASSERT_EQ(m_statManager.getTrafficMonth().inBytes, 120);
+}
+
+TEST_F(StatTrafficTest, removePending)
+{
+    // The deleted program's traffic stays in the sums only
+    ASSERT_TRUE(logTraf(100, startTime));
+    ASSERT_TRUE(m_statManager.deleteStatApp(m_statManager.getAppId(m_appPath)));
+    ASSERT_TRUE(m_statManager.flushTraffic());
+    ASSERT_EQ(dbValue("SELECT count(*) FROM traffic_app;"), 0);
+    ASSERT_EQ(dbValue("SELECT in_bytes FROM traffic_hour;"), 100);
+
+    // The traffic before the totals' reset isn't added after it
+    ASSERT_TRUE(logTraf(100, startTime));
+    ASSERT_TRUE(m_statManager.resetAppTrafTotals());
+    ASSERT_TRUE(m_statManager.flushTraffic());
+    ASSERT_EQ(dbValue("SELECT count(*) FROM traffic_app;"), 1);
+    ASSERT_EQ(dbValue("SELECT in_bytes FROM traffic_app;"), 0);
+
+    ASSERT_TRUE(logTraf(100, startTime));
+    ASSERT_TRUE(m_statManager.clearTraffic());
+    ASSERT_TRUE(m_statManager.flushTraffic());
+    ASSERT_EQ(dbValue("SELECT count(*) FROM traffic_hour;"), 0);
+}
+
+TEST_F(StatTrafficTest, flushBusyDb)
+{
+    SqliteDb writer(m_statManager.sqliteDb()->filePath());
+    ASSERT_TRUE(writer.open());
+
+    ASSERT_TRUE(logTraf(100, startTime));
+
+    // The bytes are kept till the next write
+    ASSERT_TRUE(writer.beginWriteTransaction());
+    ASSERT_FALSE(m_statManager.flushTraffic());
+    ASSERT_TRUE(writer.commitTransaction());
+
+    ASSERT_TRUE(logTraf(20, startTime));
+    ASSERT_TRUE(m_statManager.flushTraffic());
+    ASSERT_EQ(dbValue("SELECT in_bytes FROM traffic_app;"), 120);
+}
+
+TEST_F(StatTrafficTest, flushRolledBack)
+{
+    SqliteDb *db = m_statManager.sqliteDb();
+
+    // SQLite itself ends the transaction by the second table's insert
+    ASSERT_TRUE(db->execute("CREATE TRIGGER fail_day BEFORE INSERT ON traffic_app_day"
+                            "  BEGIN SELECT RAISE(ROLLBACK, 'test'); END;"));
+
+    ASSERT_TRUE(logTraf(100, startTime));
+    ASSERT_FALSE(m_statManager.flushTraffic());
+    ASSERT_EQ(dbValue("SELECT count(*) FROM traffic_app_month;"), 0);
+    ASSERT_EQ(dbValue("SELECT count(*) FROM traffic_hour;"), 0);
+
+    // The bytes are written once
+    ASSERT_TRUE(db->execute("DROP TRIGGER fail_day;"));
+    ASSERT_TRUE(m_statManager.flushTraffic());
+    ASSERT_EQ(dbValue("SELECT in_bytes FROM traffic_app_hour;"), 100);
+    ASSERT_EQ(dbValue("SELECT in_bytes FROM traffic_app;"), 100);
+    ASSERT_EQ(dbValue("SELECT in_bytes FROM traffic_hour;"), 100);
+}
+
+TEST_F(StatTrafficTest, flushAfterFailedCommit)
+{
+    SqliteDb *db = m_statManager.sqliteDb();
+
+    // A writing statement in progress fails the commit of the traffic's clearing
+    SqliteStmt stmt;
+    ASSERT_TRUE(stmt.prepare(db,
+            "INSERT INTO app(path, creat_time) VALUES('1', 1), ('2', 1) RETURNING app_id;"));
+    ASSERT_EQ(stmt.step(), SqliteStmt::StepRow);
+
+    // Its error is returned
+    ASSERT_FALSE(m_statManager.clearTraffic());
+    stmt.reset();
+
+    ASSERT_TRUE(db->isAutoCommit());
+    ASSERT_EQ(dbValue("SELECT count(*) FROM app;"), 1);
+
+    ASSERT_TRUE(logTraf(100, startTime));
+    ASSERT_TRUE(m_statManager.flushTraffic());
+    ASSERT_EQ(dbValue("SELECT in_bytes FROM traffic_app;"), 100);
 }
