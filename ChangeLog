@@ -1,5 +1,18 @@
 Fort Firewall ChangeLog
 
+v3.22.4, 2026-12-22:
+- UI: Add the Setup Wizard: the Filter Mode, Basic Services, Schedule and DNS pages (#838).
+- UI: Traffic: Add the graph of the periods' traffic.
+- UI: Connections: Add the File Name and File Path columns.
+- UI: Connections, Activity: Search by the program's path too; Match the regexp's "^" and "$" by each field.
+- UI: Connections, Activity: Speed up the sorting by names.
+- UI: Search: Add the regular expression's fragments to the context menu.
+- UI: Control: Add the "list" command of prog, rule, proxy, zone and group (#843).
+- UI: Control: Add the "proxy get", "zone get" and "zone get-text" commands; Print the path by "prog get".
+- UI: Control: Add the "--json" option.
+- UI: Block Traffic: Redraw the icons in one style; Fix the swapped Internet and LAN icons.
+- Installer: Run the driver scripts hidden, without a pause.
+
 v3.22.3, 2026-12-20:
 - UI: Proxies: Add the "Proxy IPv6" option (on by default) (#808).
 - UI: Rules: Add the path() filter: match the connection's process by its path's wildcard patterns, e.g. an inherited Program's child process (#808).
