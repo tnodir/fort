@@ -396,16 +396,16 @@ qint64 ConfAppManager::appIdByPath(const QString &appOriginPath, QString &normPa
             .toLongLong();
 }
 
-QHash<QString, bool> ConfAppManager::checkFileAppPaths()
+QSet<QString> ConfAppManager::noSnapshotAppPaths()
 {
-    QHash<QString, bool> appPaths;
+    QSet<QString> appPaths;
 
     SqliteStmt stmt;
-    if (!DbQuery(sqliteDb()).sql(ConfAppSql::sqlSelectCheckFileAppPaths).prepare(stmt))
+    if (!DbQuery(sqliteDb()).sql(ConfAppSql::sqlSelectNoSnapshotAppPaths).prepare(stmt))
         return appPaths;
 
     while (stmt.step() == SqliteStmt::StepRow) {
-        appPaths.insert(stmt.columnText(0), stmt.columnBool(1));
+        appPaths.insert(stmt.columnText(0));
     }
 
     return appPaths;

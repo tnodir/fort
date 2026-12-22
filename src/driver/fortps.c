@@ -856,7 +856,11 @@ inline static void fort_pstree_notify_process_created(
 
     const FORT_PS_FLAGS ps_flags = fort_pstree_handle_created_proc(ps_tree, psi);
 
-    fort_pstree_check_kill_proc(createInfo, ps_flags, FORT_PSNODE_KILL_PROCESS);
+    if (fort_pstree_check_kill_proc(createInfo, ps_flags, FORT_PSNODE_KILL_PROCESS))
+        return;
+
+    /* After the PROC_START */
+    fort_pstree_proc_start_file_request(psi->processId);
 }
 
 inline static void fort_pstree_notify_process_closed(

@@ -1,8 +1,8 @@
 #ifndef CONFAPPMANAGER_H
 #define CONFAPPMANAGER_H
 
-#include <QHash>
 #include <QObject>
+#include <QSet>
 
 #include <conf/app.h>
 #include <util/classhelpers.h>
@@ -36,7 +36,7 @@ public:
     qint64 appIdByPath(const QString &appOriginPath, QString &normPath);
 
     /* The exact paths of the Programs checking their files' changes: path -> has a snapshot */
-    QHash<QString, bool> checkFileAppPaths();
+    QSet<QString> noSnapshotAppPaths();
 
     /* The snapshot of the Program's file: of its path or a file under its mask */
     AppFileSnapshot appFileSnapshot(qint64 appId, const QString &normPath);

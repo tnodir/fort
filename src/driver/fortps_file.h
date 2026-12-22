@@ -39,6 +39,11 @@ FORT_API void fort_pstree_proc_file_unrequest(PFORT_PSTREE ps_tree, DWORD proces
 FORT_API UINT32 fort_pstree_procs_file_set(
         PFORT_PSTREE ps_tree, PFORT_PROC_PUBLISHER procs, UINT32 count);
 
+/* Requests the started process's file's check before its first connection: of the exact path's
+ * Program, or when the file may be of a publisher's mask with another proxy, as the connect can't
+ * wait for its redirect (Windows 7 has none) */
+FORT_API void fort_pstree_proc_start_file_request(UINT32 process_id);
+
 #ifdef __cplusplus
 } // extern "C"
 #endif

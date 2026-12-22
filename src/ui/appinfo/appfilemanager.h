@@ -85,7 +85,7 @@ private slots:
     void handleFinishedInfoLookup(const QString &appPath, const AppInfo &appInfo);
     void handleAppsUpdated(const QVector<qint64> &appIdList);
     void handleConfChanged();
-    void resetCheckFileAppPaths();
+    void resetNoSnapshotAppPaths();
     void setupByConfIni();
 
     void checkTimeouts();
@@ -130,10 +130,10 @@ private:
     void setProcUnverified(quint32 pid, AppFileProc &proc);
     void setProcAnswer(quint32 pid, AppFileProc &proc, FORT_APP_FILE answer);
 
-    const QHash<QString, bool> &checkFileAppPaths();
+    const QSet<QString> &noSnapshotAppPaths();
 
 private:
-    bool m_checkFileAppPathsLoaded = false;
+    bool m_noSnapshotAppPathsLoaded = false;
     bool m_recheckAll = false; // else the updated Programs' processes only
     IniOptions::FileChangeAskMode m_fileChangeAskMode = IniOptions::FileChangeAskNever;
 
@@ -149,7 +149,7 @@ private:
     QSet<quint32> m_sendPids;
     QSet<qint64> m_updatedAppIds; // till the recheck
     QSet<QString> m_lookupPaths;
-    QHash<QString, bool> m_checkFileAppPaths; // path -> has a snapshot
+    QSet<QString> m_noSnapshotAppPaths;
 
     QHash<quint32, AppFileProc> m_procs;
     QMultiHash<QString, quint32> m_pathPids;

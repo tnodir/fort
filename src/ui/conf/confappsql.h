@@ -31,7 +31,7 @@ public:
     static const char *const sqlSelectMaxAlertAppId;
     static const char *const sqlSelectEndedApps;
     static const char *const sqlSelectAppIdByPath;
-    static const char *const sqlSelectCheckFileAppPaths;
+    static const char *const sqlSelectNoSnapshotAppPaths;
     static const char *const sqlSelectAppFile;
     static const char *const sqlSelectAppFilePaths;
     static const char *const sqlSelectPublisherAppFiles;

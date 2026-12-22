@@ -2,6 +2,11 @@
 
 #include "fortps_file.h"
 
+#include "fortbuf.h"
+#include "fortcnf_conf.h"
+#include "fortcout_ale.h"
+#include "fortdev.h"
+
 #define FORT_PSFILE_POOL_TAG 'FwfF'
 
 #define FORT_PSFILE_USN_BUFFER_SIZE (sizeof(USN_RECORD_V3) + MAX_PATH * sizeof(WCHAR))
@@ -343,4 +348,77 @@ FORT_API UINT32 fort_pstree_procs_file_set(
     KeReleaseInStackQueuedSpinLock(&lock_queue);
 
     return set_count;
+}
+
+/* The connect's redirect can't wait for the file of a publisher's mask with another proxy, than
+ * the unknown Apps' one */
+inline static BOOL fort_psfile_mask_proxied(PCFORT_CONF conf, PCFORT_APP_PATH path)
+{
+#if defined(FORT_WIN7_COMPAT)
+    UNUSED(conf);
+    UNUSED(path);
+
+    return FALSE; /* no redirect */
+#else
+    if (!conf->proxy_apps || !fort_device_conf_flags(&fort_device()->conf).proxy_enabled)
+        return FALSE;
+
+    return fort_conf_app_publisher_proxy_differs(conf, path, /*direct=*/FALSE);
+#endif
+}
+
+static BOOL fort_psfile_start_needed(PFORT_CONF_META_CONN conn, PFORT_CONF_REF conf_ref)
+{
+    /* Found as by the process's connection */
+    const FORT_APP_DATA app_data =
+            fort_callout_ale_conf_path_app_data(conn, /*metaPath=*/NULL, conf_ref);
+
+    if (!conn->file_unknown)
+        return FALSE;
+
+    PCFORT_CONF conf = &conf_ref->conf;
+
+    if (!app_data.flags.found) {
+        return fort_psfile_mask_proxied(conf, &conn->path);
+    }
+
+    /* The files of the masks and of the inherited names are checked by the connections only */
+    return !conn->inherited && fort_conf_exe_find(conf, conf_ref, &conn->path).data.flags.found;
+}
+
+static void fort_psfile_start_conf_request(UINT32 process_id, PFORT_CONF_REF conf_ref)
+{
+    FORT_CONF_META_CONN conn = { 0 };
+
+    fort_callout_ale_set_conn_proc(&conn, process_id);
+
+    conn.image_name = fort_pstree_get_proc_image_name(&fort_device()->ps_tree, process_id);
+    if (conn.image_name == NULL)
+        return;
+
+    if (fort_psfile_start_needed(&conn, conf_ref)) {
+        FORT_IRP_INFO irp_info = { .irp = NULL };
+
+        /* On error it's requested again by the process's first connection */
+        fort_callout_ale_file_request(&conn, &irp_info, /*recheck=*/FALSE);
+
+        fort_buffer_irp_complete(&irp_info, STATUS_SUCCESS);
+    }
+
+    fort_callout_ale_conn_free(&conn);
+}
+
+FORT_API void fort_pstree_proc_start_file_request(UINT32 process_id)
+{
+    PFORT_DEVICE_CONF device_conf = &fort_device()->conf;
+
+    PFORT_CONF_REF conf_ref = fort_conf_ref_take(device_conf);
+    if (conf_ref == NULL)
+        return;
+
+    if (conf_ref->conf.file_checks) {
+        fort_psfile_start_conf_request(process_id, conf_ref);
+    }
+
+    fort_conf_ref_put(device_conf, conf_ref);
 }

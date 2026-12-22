@@ -207,7 +207,7 @@ void AppFileManager::setUp()
             &AppFileManager::handleFinishedInfoLookup);
 
     connect(confAppManager, &ConfAppManager::appsChanged, this,
-            &AppFileManager::resetCheckFileAppPaths);
+            &AppFileManager::resetNoSnapshotAppPaths);
     connect(confAppManager, &ConfAppManager::appsDriverUpdated, this,
             &AppFileManager::handleAppsUpdated);
     connect(confAppManager, &ConfAppManager::appDeleted, this,
@@ -231,13 +231,13 @@ void AppFileManager::tearDown()
 
 void AppFileManager::logProcStart(const LogEntryProcStart &entry)
 {
-    const auto &appPaths = checkFileAppPaths();
+    const auto &appPaths = noSnapshotAppPaths();
     if (appPaths.isEmpty())
         return;
 
     const QString path = entry.path();
 
-    // Check the file before its first connection, or take its first snapshot
+    // Take the first snapshot: the driver requests the check of a file with a snapshot itself
     if (appPaths.contains(FileUtil::normalizePath(path))) {
         lookupFile(path);
     }
@@ -299,7 +299,7 @@ void AppFileManager::handleAppsUpdated(const QVector<qint64> &appIdList)
         m_updatedAppIds.insert(appId);
     }
 
-    resetCheckFileAppPaths();
+    resetNoSnapshotAppPaths();
 
     m_recheckTimer.startTrigger();
 }
@@ -308,14 +308,14 @@ void AppFileManager::handleConfChanged()
 {
     m_recheckAll = true;
 
-    resetCheckFileAppPaths();
+    resetNoSnapshotAppPaths();
 
     m_recheckTimer.startTrigger();
 }
 
-void AppFileManager::resetCheckFileAppPaths()
+void AppFileManager::resetNoSnapshotAppPaths()
 {
-    m_checkFileAppPathsLoaded = false;
+    m_noSnapshotAppPathsLoaded = false;
 }
 
 void AppFileManager::setupByConfIni()
@@ -458,7 +458,7 @@ void AppFileManager::lookupFile(const QString &path)
 void AppFileManager::takeAppPathFirstSnapshot(const QString &appPath, const AppInfo &appInfo)
 {
     const QString path = FileUtil::normalizePath(appPath);
-    if (checkFileAppPaths().value(path, /*hasSnapshot=*/true))
+    if (!noSnapshotAppPaths().contains(path))
         return;
 
     App app = confAppManager()->appByPath(path);
@@ -737,15 +737,16 @@ void AppFileManager::setProcAnswer(quint32 pid, AppFileProc &proc, FORT_APP_FILE
     m_sendTimer.startTrigger();
 }
 
-// The exact paths of the Programs checking their files' changes: none in the "never" mode
-const QHash<QString, bool> &AppFileManager::checkFileAppPaths()
+// The exact paths of the Programs checking their files' changes, without a snapshot yet: none in
+// the "never" mode
+const QSet<QString> &AppFileManager::noSnapshotAppPaths()
 {
-    if (!m_checkFileAppPathsLoaded) {
-        m_checkFileAppPathsLoaded = true;
-        m_checkFileAppPaths = (m_fileChangeAskMode != IniOptions::FileChangeAskNever)
-                ? confAppManager()->checkFileAppPaths()
-                : QHash<QString, bool>();
+    if (!m_noSnapshotAppPathsLoaded) {
+        m_noSnapshotAppPathsLoaded = true;
+        m_noSnapshotAppPaths = (m_fileChangeAskMode != IniOptions::FileChangeAskNever)
+                ? confAppManager()->noSnapshotAppPaths()
+                : QSet<QString>();
     }
 
-    return m_checkFileAppPaths;
+    return m_noSnapshotAppPaths;
 }
