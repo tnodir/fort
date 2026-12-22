@@ -86,3 +86,23 @@ TEST_F(ControlWorkerRequestTest, shortLastPart)
     ASSERT_EQ(m_command, Control::CommandProg);
     ASSERT_EQ(m_args, QVariantList { "list" });
 }
+
+TEST_F(ControlWorkerRequestTest, reconnectAfterPart)
+{
+    QLocalSocket *serverSocket = connectWorker();
+    ASSERT_NE(serverSocket, nullptr);
+
+    const QByteArray data =
+            ControlWorker::buildCommandData(Control::CommandProg, /*requestId=*/1, { "list" });
+
+    ASSERT_TRUE(sendToWorker(serverSocket, data.first(data.size() - 1)));
+
+    m_worker.close();
+
+    serverSocket = connectWorker();
+    ASSERT_NE(serverSocket, nullptr);
+
+    ASSERT_TRUE(sendToWorker(serverSocket, data));
+    ASSERT_EQ(m_command, Control::CommandProg);
+    ASSERT_EQ(m_args, QVariantList { "list" });
+}

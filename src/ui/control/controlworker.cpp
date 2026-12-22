@@ -122,6 +122,8 @@ void ControlWorker::setServerName(const QString &v)
 
 bool ControlWorker::connectToServer()
 {
+    clearRequest(); // read partially from the lost connection
+
     socket()->connectToServer(serverName());
 
     if (!socket()->waitForConnected(100)) {
