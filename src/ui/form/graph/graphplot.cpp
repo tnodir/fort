@@ -13,7 +13,6 @@ namespace {
 
 inline constexpr int risingMsecs = 400;
 inline constexpr int scaleMsecs = 400;
-inline constexpr qreal valueHeadroom = 1.1f; // the empty space above the highest bar
 inline constexpr qreal lineCenterOffset = 1.5; // device pixels: a line of 2 is above the value
 inline constexpr int mouseMoveDistance = 3;
 
@@ -51,24 +50,10 @@ GraphColumn risingColumn(const GraphColumn &column, double ratio)
     return rising;
 }
 
-void appendBar(QVector<QRectF> &rects, const QRectF &rect)
-{
-    if (!rect.isEmpty()) {
-        rects.append(rect);
-    }
-}
-
-void appendColumn(GraphBarsRects &bars, const GraphColumnRects &rects)
-{
-    appendBar(bars.in, rects.in);
-    appendBar(bars.out, rects.out);
-    appendBar(bars.total, rects.total);
-}
-
 void setRisingBar(GraphBarsItem *item, const QRectF &rect, const QVector<QRectF> &neighbors)
 {
     QVector<QRectF> rects;
-    appendBar(rects, rect);
+    GraphBarsRects::appendBar(rects, rect);
 
     item->setRects(rects, neighbors);
 }
@@ -548,10 +533,10 @@ void GraphPlot::updateBars()
 
         // The rising bars are outlined with their neighbors
         if (qAbs(column.unixTime - m_risingTime) == 1) {
-            appendColumn(m_risingNeighbors, rects);
+            m_risingNeighbors.append(rects);
         }
 
-        appendColumn(bars, rects);
+        bars.append(rects);
     }
 
     setBarsRects(bars);

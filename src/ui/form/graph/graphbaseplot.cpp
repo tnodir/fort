@@ -20,6 +20,20 @@ T *createNoPenItem(QGraphicsItem *parent)
 
 }
 
+void GraphBarsRects::append(const GraphColumnRects &rects)
+{
+    appendBar(in, rects.in);
+    appendBar(out, rects.out);
+    appendBar(total, rects.total);
+}
+
+void GraphBarsRects::appendBar(QVector<QRectF> &rects, const QRectF &rect)
+{
+    if (!rect.isEmpty()) {
+        rects.append(rect);
+    }
+}
+
 GraphBasePlot::GraphBasePlot(QWidget *parent) : QGraphicsView(parent)
 {
     setupView();
@@ -203,6 +217,11 @@ void GraphBasePlot::updateBorder()
             QRectF(0, 0, line, height),
             QRectF(width - line, 0, line, height),
     });
+}
+
+void GraphBasePlot::setXAxisLabels(const QVector<GraphAxisLabel> &labels)
+{
+    m_axes.setXAxisLabels(axesView(), labels);
 }
 
 void GraphBasePlot::updateBarsOutline()

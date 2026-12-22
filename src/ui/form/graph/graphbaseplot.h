@@ -40,6 +40,11 @@ struct GraphColumnRects
 
 struct GraphBarsRects
 {
+    // Without the empty bars
+    void append(const GraphColumnRects &rects);
+
+    static void appendBar(QVector<QRectF> &rects, const QRectF &rect);
+
     QVector<QRectF> in;
     QVector<QRectF> out;
     QVector<QRectF> total;
@@ -95,7 +100,10 @@ protected:
     void setAxesChanged() { m_axesChanged = true; }
     bool takeAxesChanged();
 
+    static constexpr qreal valueHeadroom = 1.1f; // the empty space above the highest bar
+
     GraphAxes &axes() { return m_axes; }
+    const GraphAxes &axes() const { return m_axes; }
     const QRect &axisRect() const { return m_axes.axisRect(); }
 
     QGraphicsRectItem *plotArea() const { return m_plotArea; }
@@ -118,6 +126,8 @@ protected:
     virtual void updateGraph() = 0;
 
     void updateBorder();
+
+    void setXAxisLabels(const QVector<GraphAxisLabel> &labels);
 
     virtual void updateBarsOutline();
     void setBarsRects(const GraphBarsRects &bars);
