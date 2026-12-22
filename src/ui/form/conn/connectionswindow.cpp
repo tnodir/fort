@@ -562,6 +562,8 @@ void ConnectionsWindow::setupTableConnListHeader()
     auto header = m_connListView->horizontalHeader();
 
     header->setSectionResizeMode(int(ConnListColumn::Program), QHeaderView::Interactive);
+    header->setSectionResizeMode(int(ConnListColumn::FileName), QHeaderView::Interactive);
+    header->setSectionResizeMode(int(ConnListColumn::FilePath), QHeaderView::Interactive);
     header->setSectionResizeMode(int(ConnListColumn::ProcessId), QHeaderView::Interactive);
     header->setSectionResizeMode(int(ConnListColumn::Protocol), QHeaderView::Interactive);
     header->setSectionResizeMode(int(ConnListColumn::LocalHostName), QHeaderView::Interactive);
@@ -578,6 +580,8 @@ void ConnectionsWindow::setupTableConnListHeader()
     header->setStretchLastSection(true);
 
     header->resizeSection(int(ConnListColumn::Program), 300);
+    header->resizeSection(int(ConnListColumn::FileName), 140);
+    header->resizeSection(int(ConnListColumn::FilePath), 300);
     header->resizeSection(int(ConnListColumn::ProcessId), 60);
     header->resizeSection(int(ConnListColumn::Protocol), 60);
     header->resizeSection(int(ConnListColumn::LocalHostName), 140);
@@ -593,6 +597,8 @@ void ConnectionsWindow::setupTableConnListHeader()
     header->resizeSection(int(ConnListColumn::Time), 140);
 
     // Hidden columns
+    header->setSectionHidden(int(ConnListColumn::FileName), /*hide=*/true);
+    header->setSectionHidden(int(ConnListColumn::FilePath), /*hide=*/true);
     header->setSectionHidden(int(ConnListColumn::LocalIp), /*hide=*/true);
     header->setSectionHidden(int(ConnListColumn::RemoteIp), /*hide=*/true);
 

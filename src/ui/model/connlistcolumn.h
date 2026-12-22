@@ -3,6 +3,8 @@
 
 enum class ConnListColumn : qint8 {
     Program = 0,
+    FileName,
+    FilePath,
     ProcessId,
     Protocol,
     LocalHostName,

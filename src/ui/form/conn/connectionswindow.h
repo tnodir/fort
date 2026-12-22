@@ -39,7 +39,7 @@ public:
     void restoreWindowState() override;
 
 protected:
-    static constexpr int connListHeaderVersion = 7;
+    static constexpr int connListHeaderVersion = 8;
 
     ConnectionsWindow(ConnSearchModel *connListModel, QWidget *parent, Qt::WindowFlags f);
 

@@ -20,6 +20,7 @@
 #include <util/compareutil.h>
 #include <util/conf/filterlinetext.h>
 #include <util/dateutil.h>
+#include <util/fileutil.h>
 #include <util/guiutil.h>
 #include <util/iconcache.h>
 #include <util/iconutil.h>
@@ -72,6 +73,16 @@ QString actionIconPath(const ConnRow &connRow)
 QVariant dataDisplayAppName(const ConnRow &connRow, int /*role*/)
 {
     return appInfoCache()->appName(connRow.appPath);
+}
+
+QVariant dataDisplayFileName(const ConnRow &connRow, int /*role*/)
+{
+    return FileUtil::fileName(connRow.appPath);
+}
+
+QVariant dataDisplayFilePath(const ConnRow &connRow, int /*role*/)
+{
+    return connRow.appPath;
 }
 
 QVariant dataDisplayProcessId(const ConnRow &connRow, int /*role*/)
@@ -184,6 +195,8 @@ using dataDisplay_func = QVariant (*)(const ConnRow &connRow, int role);
 
 static const dataDisplay_func dataDisplay_funcList[] = {
     &dataDisplayAppName,
+    &dataDisplayFileName,
+    &dataDisplayFilePath,
     &dataDisplayProcessId,
     &dataDisplayProtocolName,
     &dataDisplayLocalHostName,
@@ -213,6 +226,16 @@ int compareIps(const ConnRow &a, const ConnRow &b, ip_addr_t Conn::*ip)
 int compareAppNames(const ConnRow &a, const ConnRow &b)
 {
     return compareDisplayTexts(&dataDisplayAppName, a, b);
+}
+
+int compareFileNames(const ConnRow &a, const ConnRow &b)
+{
+    return compareDisplayTexts(&dataDisplayFileName, a, b);
+}
+
+int compareFilePaths(const ConnRow &a, const ConnRow &b)
+{
+    return compareDisplayTexts(&dataDisplayFilePath, a, b);
 }
 
 int compareProcessIds(const ConnRow &a, const ConnRow &b)
@@ -289,6 +312,8 @@ using compareConnRows_func = int (*)(const ConnRow &a, const ConnRow &b);
 
 static const compareConnRows_func compareConnRows_funcList[] = {
     &compareAppNames,
+    &compareFileNames,
+    &compareFilePaths,
     &compareProcessIds,
     &compareProtocolNames,
     &compareLocalHostNames,
@@ -992,11 +1017,15 @@ QString ConnListModel::columnName(const ConnListColumn column, int role)
 
         g_columnTooltips = {
             QString(),
+            QString(),
+            QString(),
             tr("Process ID"),
         };
 
         g_columnNames = {
             tr("Program"),
+            tr("File Name"),
+            tr("File Path"),
             "PID",
             tr("Protocol"),
             tr("Local Host Name"),
