@@ -239,12 +239,19 @@ bool SqliteDb::beginWriteTransaction()
 
 bool SqliteDb::endTransaction(bool ok)
 {
-    if (ok) {
-        ok = commitTransaction();
-    } else {
+    if (ok && commitTransaction())
+        return true;
+
+    // A failed commit may leave the transaction opened: the next ones couldn't begin
+    if (!isAutoCommit()) {
+        if (ok) {
+            qCWarning(LC) << "Commit transaction error:" << filePath() << errorMessage();
+        }
+
         rollbackTransaction();
     }
-    return ok;
+
+    return false;
 }
 
 bool SqliteDb::commitTransaction()

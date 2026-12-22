@@ -82,6 +82,7 @@ private:
 
     bool beginChanges();
     void rollbackChanges();
+    void resetChanges();
     bool doneChange(SqliteStmt *stmt);
     bool doneChange(const char *sql, const QVariantList &vars);
 

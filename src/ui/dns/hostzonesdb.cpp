@@ -289,16 +289,14 @@ bool HostZonesDb::beginWrite()
 
 bool HostZonesDb::endWrite(bool ok)
 {
-    const bool committed = m_db->endTransaction(ok);
-
-    if (ok && !committed) {
+    if (ok && !m_db->commitTransaction()) {
         qCWarning(LC) << "Commit error:" << m_db->errorMessage();
         setError();
+        ok = false;
+    }
 
-        // A failed COMMIT may keep the transaction open
-        if (!m_db->isAutoCommit()) {
-            m_db->rollbackTransaction();
-        }
+    if (!ok) {
+        m_db->endTransaction(/*ok=*/false);
     }
 
     // The written pages are kept in the DB's cache
@@ -306,7 +304,7 @@ bool HostZonesDb::endWrite(bool ok)
 
     loadPatterns();
 
-    return committed;
+    return ok;
 }
 
 bool HostZonesDb::clearZones(quint32 zonesMask)

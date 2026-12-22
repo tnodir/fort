@@ -12,4 +12,4 @@ No foreign keys (`REFERENCES`, `ON DELETE CASCADE`): a table's rows referring to
 
 ## Transactions
 
-Begin and end a transaction by `SqliteDb`'s functions (or `SqliteUtilBase`'s), never by the SQL text (`"BEGIN;"`, `"COMMIT;"`): a reading one by `beginTransaction()`, a writing one always by `beginWriteTransaction()` (`BEGIN IMMEDIATE`: a deferred one, upgraded to a write while another connection writes, fails at once with `SQLITE_BUSY`); end it by `commitTransaction()` or `endTransaction(ok)`.
+Begin and end a transaction by `SqliteDb`'s functions (or `SqliteUtilBase`'s), never by the SQL text (`"BEGIN;"`, `"COMMIT;"`): a reading one by `beginTransaction()`, a writing one always by `beginWriteTransaction()` (`BEGIN IMMEDIATE`: a deferred one, upgraded to a write while another connection writes, fails at once with `SQLITE_BUSY`); end it by `commitTransaction()` or `endTransaction(ok)`. A failed `COMMIT` may leave the transaction opened, and the next ones couldn't begin: `SqliteDb::endTransaction()` and `SqliteUtilBase`'s functions roll it back, after `SqliteDb::commitTransaction()` the caller does it (cf. `HostZonesDb::endWrite()`: it reads the error first).

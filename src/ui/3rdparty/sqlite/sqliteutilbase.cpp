@@ -57,14 +57,17 @@ bool SqliteUtilBase::beginWriteTransaction()
     return sqliteDb()->beginWriteTransaction();
 }
 
-void SqliteUtilBase::commitTransaction()
+bool SqliteUtilBase::commitTransaction()
 {
-    sqliteDb()->commitTransaction();
+    bool ok = true;
+    endTransaction(ok);
+
+    return ok;
 }
 
 void SqliteUtilBase::endTransaction(bool &ok)
 {
-    sqliteDb()->endTransaction(ok);
+    ok = sqliteDb()->endTransaction(ok);
 }
 
 bool SqliteUtilBase::executeWrite(const char *sql, const QVariantList &vars)

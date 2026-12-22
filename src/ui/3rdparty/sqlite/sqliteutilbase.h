@@ -22,7 +22,7 @@ public:
 
 protected:
     bool beginWriteTransaction();
-    void commitTransaction();
+    bool commitTransaction(); // rolls back on an error
     void endTransaction(bool &ok);
 
     bool executeWrite(const char *sql, const QVariantList &vars);

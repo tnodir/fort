@@ -556,11 +556,8 @@ bool ActivityManager::commitChanges()
     if (!m_inChanges)
         return true;
 
-    // A failed commit leaves the transaction opened: the next ones couldn't begin
-    if (!sqliteDb()->commitTransaction()) {
-        qCWarning(LC) << "Commit transaction error:" << sqliteDb()->errorMessage();
-
-        rollbackChanges();
+    if (!commitTransaction()) {
+        resetChanges();
         return false;
     }
 
@@ -580,12 +577,17 @@ bool ActivityManager::commitChanges()
 
 void ActivityManager::rollbackChanges()
 {
+    resetChanges();
+
+    sqliteDb()->rollbackTransaction();
+}
+
+void ActivityManager::resetChanges()
+{
     m_inChanges = false;
     m_changed = false;
 
     m_listens.rollbackRemovedProcs();
-
-    sqliteDb()->rollbackTransaction();
 }
 
 void ActivityManager::clearIdleSpeeds()
