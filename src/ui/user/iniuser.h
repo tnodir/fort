@@ -294,6 +294,8 @@ public:
     QByteArray optWindowAddrSplit() const { return valueByteArray("optWindow/addrSplit"); }
     void setOptWindowAddrSplit(const QByteArray &v) { setValue("optWindow/addrSplit", v); }
 
+    static QString setupWizardWindowGroup() { return "setupWizardWindow"; }
+
     static QString ruleWindowGroup() { return "ruleWindow"; }
     static QString ruleEditDialogGroup() { return "ruleEditDialog"; }
     static QString filterEditDialogGroup() { return "filterEditDialog"; }

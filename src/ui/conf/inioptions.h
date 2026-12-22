@@ -58,6 +58,10 @@ public:
     }
     void setAutoLearnSeconds(int v) { setValue("conf/autoLearnSeconds", v); }
 
+    // The Setup Wizard is shown on the start with a new conf, till it's closed
+    bool setupWizardShown() const { return valueBool("conf/setupWizardShown"); }
+    void setSetupWizardShown(bool v) { setValue("conf/setupWizardShown", v); }
+
     bool taskInfoListSet() const { return contains("task/infoList_"); }
 
     QVariant taskInfoList() const { return value("task/infoList_"); }

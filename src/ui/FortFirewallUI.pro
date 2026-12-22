@@ -226,6 +226,10 @@ SOURCES += \
     form/rule/rulescontroller.cpp \
     form/rule/rulesetarea.cpp \
     form/rule/ruleswindow.cpp \
+    form/setup/pages/setupbasepage.cpp \
+    form/setup/pages/setupfiltermodepage.cpp \
+    form/setup/setupwizardcontroller.cpp \
+    form/setup/setupwizardwindow.cpp \
     form/speedlimit/speedlimiteditdialog.cpp \
     form/speedlimit/speedlimitscontroller.cpp \
     form/speedlimit/speedlimitswindow.cpp \
@@ -677,6 +681,10 @@ HEADERS += \
     form/rule/rulescontroller.h \
     form/rule/rulesetarea.h \
     form/rule/ruleswindow.h \
+    form/setup/pages/setupbasepage.h \
+    form/setup/pages/setupfiltermodepage.h \
+    form/setup/setupwizardcontroller.h \
+    form/setup/setupwizardwindow.h \
     form/speedlimit/speedlimiteditdialog.h \
     form/speedlimit/speedlimitscontroller.h \
     form/speedlimit/speedlimitswindow.h \

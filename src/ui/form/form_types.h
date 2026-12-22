@@ -24,14 +24,16 @@ enum WindowCode {
     WindowUpdates = (1 << 16),
     WindowGraphs = (1 << 17),
     WindowProxies = (1 << 18),
-    WindowCount = 19,
-    WindowPasswordDialog = (1 << 19),
+    WindowSetupWizard = (1 << 19),
+    WindowCount = 20,
+    WindowPasswordDialog = (1 << 20),
 };
 
 constexpr quint32 WindowPasswordProtected = (WindowPrograms | WindowProgramAlert | WindowServices
         | WindowOptions | WindowRules | WindowTraffic | WindowConnections | WindowZones
         | WindowGroups | WindowSpeedLimits | WindowTimePeriods | WindowFilterSim
-        | WindowInstallation | WindowUpdates | WindowActivity | WindowGraphs | WindowProxies);
+        | WindowInstallation | WindowUpdates | WindowActivity | WindowGraphs | WindowProxies
+        | WindowSetupWizard);
 
 /* The windows, which keep the password unlocked while they are open: the Main window is shown
  * without the password, its docked windows are disabled while the password is required */

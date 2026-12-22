@@ -1686,6 +1686,34 @@ TEST_F(ConfUtilTest, autoLearnSecondsOldIni)
     ASSERT_TRUE(fileIni.contains("conf/initialAutoLearnSeconds"));
 }
 
+TEST_F(ConfUtilTest, setupWizardShown)
+{
+    QTemporaryDir tempDir;
+
+    // A new conf
+    {
+        IniFileSettings settings(tempDir.filePath("new.ini"));
+        const IniOptions ini(&settings);
+        ASSERT_FALSE(ini.setupWizardShown());
+    }
+
+    // The previous version's conf
+    const QString filePath = tempDir.filePath("old.ini");
+
+    QSettings(filePath, QSettings::IniFormat).setValue("base/version", 0x032203);
+
+    IniFileSettings settings(filePath);
+    IniOptions ini(&settings);
+    ASSERT_TRUE(ini.setupWizardShown());
+
+    // Kept when the ini gets the current version
+    ini.saveAndClear();
+
+    const QSettings fileIni(filePath, QSettings::IniFormat);
+    ASSERT_NE(fileIni.value("base/version").toInt(), 0x032203);
+    ASSERT_TRUE(fileIni.value("conf/setupWizardShown").toBool());
+}
+
 TEST_F(ConfUtilTest, editedFlagsFromVariant)
 {
     FirewallConf conf;

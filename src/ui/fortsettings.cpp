@@ -9,6 +9,7 @@
 #include <conf/firewallconf.h>
 #include <form/dialog/dialogutil.h>
 #include <manager/envmanager.h>
+#include <qtcompat.h>
 #include <util/consoleoutput.h>
 #include <util/dateutil.h>
 #include <util/fileutil.h>
@@ -31,6 +32,24 @@ QString expandPath(const QString &path, EnvManager *envManager = nullptr)
 {
     const auto expPath = envManager ? envManager->expandString(path) : path;
     return pathSlash(expPath);
+}
+
+// The values of an older version's conf, which isn't a new one
+QVariantMap oldConfValues(int version)
+{
+    QVariantMap values;
+
+    // COMPAT: v3.20.9: No initial Auto-Learn
+    if (version < 0x032009) {
+        values["conf/initialAutoLearnSeconds"] = 0;
+    }
+
+    // COMPAT: v3.22.4: No Setup Wizard
+    if (version < 0x032204) {
+        values["conf/setupWizardShown"] = true;
+    }
+
+    return values;
 }
 
 // Processed by main() before the parser: added for the help only
@@ -708,9 +727,10 @@ void FortSettings::migrateIniOnLoad()
         setCacheValue("confFlags/logAlertedConn", ini()->value("confFlags/logAlertedBlockedIp"));
     }
 
-    // COMPAT: v3.20.9: Not a new conf: no initial Auto-Learn
-    if (version < 0x032009) {
-        setCacheValue("conf/initialAutoLearnSeconds", 0);
+    // COMPAT: Not a new conf
+    const QVariantMap values = oldConfValues(version);
+    for (const auto &[key, value] : QtCompat::keyValueRange(values)) {
+        setCacheValue(key, value);
     }
 
     // COMPAT: Keep the values for the conf DB's migration
@@ -797,9 +817,10 @@ void FortSettings::migrateIniOnWrite()
         ini()->setValue("confFlags/logAlertedConn", cacheValue("confFlags/logAlertedConn"));
     }
 
-    // COMPAT: v3.20.9
-    if (version < 0x032009) {
-        ini()->setValue("conf/initialAutoLearnSeconds", 0);
+    // COMPAT: Not a new conf
+    const QVariantMap values = oldConfValues(version);
+    for (const auto &[key, value] : QtCompat::keyValueRange(values)) {
+        ini()->setValue(key, value);
     }
 
     // COMPAT: Remove the values of the conf DB's migration

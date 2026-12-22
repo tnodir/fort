@@ -268,6 +268,10 @@ void WindowManager::initialize()
     }
 
     showGraphWindows();
+
+    if (!Fort::ini().setupWizardShown()) {
+        showSetupWizardWindow();
+    }
 }
 
 bool WindowManager::restoreDockedWindowByCode(WindowCode code)

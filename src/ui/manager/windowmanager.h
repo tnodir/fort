@@ -176,6 +176,9 @@ public slots:
 
     bool showUpdatesWindow() { return showWindowByCode(WindowUpdates); }
 
+    bool showSetupWizardWindow() { return showWindowByCode(WindowSetupWizard); }
+    bool closeSetupWizardWindow() { return closeWindowByCode(WindowSetupWizard); }
+
     void showAboutBox();
 
     virtual bool setWindowVisibleByCode(
@@ -290,6 +293,7 @@ private:
         FormPointer(WindowUpdates),
         FormPointer(WindowGraphs),
         FormPointer(WindowProxies),
+        FormPointer(WindowSetupWizard),
     };
 
     // The graphs' windows but the main one (of m_forms)
