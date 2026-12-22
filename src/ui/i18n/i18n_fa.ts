@@ -432,10 +432,10 @@
         <translation>وارد کردن نسخه پشتیبان ممکن نیست</translation>
     </message>
     <message>
-        <source>All Options and Programs will be replaced after successful import. Continue?
+        <source>All Options, Programs and Statistics will be replaced after successful import. Continue?
 
 Make sure that you have a fresh backup.</source>
-        <translation>پس از وارد کردن موفق، همه گزینه‌ها و برنامه‌ها جایگزین خواهند شد. ادامه می‌دهید؟
+        <translation>پس از وارد کردن موفق، همه تنظیمات، برنامه‌ها و آمار جایگزین خواهند شد. ادامه می‌دهید؟
 
 مطمئن شوید که یک نسخه پشتیبان تازه دارید.</translation>
     </message>

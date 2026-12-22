@@ -432,10 +432,10 @@
         <translation>Không thể nhập bản sao lưu</translation>
     </message>
     <message>
-        <source>All Options and Programs will be replaced after successful import. Continue?
+        <source>All Options, Programs and Statistics will be replaced after successful import. Continue?
 
 Make sure that you have a fresh backup.</source>
-        <translation>Tất cả Tùy chọn và Chương trình sẽ bị thay thế sau khi nhập thành công. Tiếp tục?
+        <translation>Tất cả tùy chọn, chương trình và thống kê sẽ bị thay thế sau khi nhập thành công. Tiếp tục?
 
 Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation>
     </message>

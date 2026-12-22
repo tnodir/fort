@@ -432,10 +432,10 @@
         <translation>백업을 가져올 수 없음</translation>
     </message>
     <message>
-        <source>All Options and Programs will be replaced after successful import. Continue?
+        <source>All Options, Programs and Statistics will be replaced after successful import. Continue?
 
 Make sure that you have a fresh backup.</source>
-        <translation>가져오기에 성공하면 모든 옵션과 프로그램이 교체됩니다. 계속하시겠습니까?
+        <translation>가져오기에 성공하면 모든 옵션, 프로그램 및 통계가 교체됩니다. 계속하시겠습니까?
 
 새 백업이 있는지 확인합니다.</translation>
     </message>

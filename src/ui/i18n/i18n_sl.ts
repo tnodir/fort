@@ -432,10 +432,10 @@
         <translation>Ni mogoče uvoziti varnostno kopijo</translation>
     </message>
     <message>
-        <source>All Options and Programs will be replaced after successful import. Continue?
+        <source>All Options, Programs and Statistics will be replaced after successful import. Continue?
 
 Make sure that you have a fresh backup.</source>
-        <translation>Vse možnosti in programi bodo po uspešnem uvozu zamenjani. Želite nadaljevati?
+        <translation>Vse možnosti, programi in statistika bodo po uspešnem uvozu zamenjani. Želite nadaljevati?
 
 Prepričajte se, da imate svežo varnostno kopijo.</translation>
     </message>

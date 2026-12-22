@@ -432,10 +432,10 @@
         <translation>无法导入备份</translation>
     </message>
     <message>
-        <source>All Options and Programs will be replaced after successful import. Continue?
+        <source>All Options, Programs and Statistics will be replaced after successful import. Continue?
 
 Make sure that you have a fresh backup.</source>
-        <translation>所有选项和应用程序都将在成功导入后被替换。是否继续？
+        <translation>所有选项、应用程序和统计数据都将在成功导入后被替换。是否继续？
 
 请确保您有进行完整的备份。</translation>
     </message>

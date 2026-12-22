@@ -432,10 +432,10 @@
         <translation>لايمكن استيراد النسخ الاحتياطية</translation>
     </message>
     <message>
-        <source>All Options and Programs will be replaced after successful import. Continue?
+        <source>All Options, Programs and Statistics will be replaced after successful import. Continue?
 
 Make sure that you have a fresh backup.</source>
-        <translation>جميع الخيارات والبرامج ستستبدل بعد الاستيراد الناجح. هل ترغب في المتابعة؟
+        <translation>جميع الخيارات والبرامج والإحصائيات ستستبدل بعد الاستيراد الناجح. هل ترغب في المتابعة؟
 
 تأكد من أنك قد قمت بعمل نسخة احتياطية جديدة.</translation>
     </message>

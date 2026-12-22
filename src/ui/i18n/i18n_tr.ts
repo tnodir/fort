@@ -432,12 +432,12 @@
         <translation>Yedekleme İçe Aktarılamıyor</translation>
     </message>
     <message>
-        <source>All Options and Programs will be replaced after successful import. Continue?
+        <source>All Options, Programs and Statistics will be replaced after successful import. Continue?
 
 Make sure that you have a fresh backup.</source>
-        <translation>Başarılı içe aktarma işleminden sonra tüm Ayarlar ve Programlar değiştirilecektir. Devam edilsin mi? 
+        <translation>Başarılı içe aktarma işleminden sonra tüm Ayarlar, Programlar ve İstatistikler değiştirilecektir. Devam edilsin mi?
 
-Yeni bir yedeğin olduğundan emin ol.</translation>
+Yeni bir yedeğiniz olduğundan emin olun.</translation>
     </message>
     <message>
         <source>Only new Programs will be added after successful import. Continue?</source>

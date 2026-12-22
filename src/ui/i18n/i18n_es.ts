@@ -432,10 +432,10 @@
         <translation>No es posible importar la copia de seguridad</translation>
     </message>
     <message>
-        <source>All Options and Programs will be replaced after successful import. Continue?
+        <source>All Options, Programs and Statistics will be replaced after successful import. Continue?
 
 Make sure that you have a fresh backup.</source>
-        <translation>Todas las Opciones y Programas serán reemplazados después de la importación exitosa. ¿Continuar?
+        <translation>Todas las opciones, los programas y las estadísticas serán reemplazados después de la importación exitosa. ¿Continuar?
 
 Asegúrese de tener una copia de seguridad reciente.</translation>
     </message>

@@ -432,10 +432,10 @@
         <translation>Impossible d&apos;importer la sauvegarde</translation>
     </message>
     <message>
-        <source>All Options and Programs will be replaced after successful import. Continue?
+        <source>All Options, Programs and Statistics will be replaced after successful import. Continue?
 
 Make sure that you have a fresh backup.</source>
-        <translation>Toutes les options et tous les programmes seront remplacés après l&apos;importation réussie. Continuer?
+        <translation>Toutes les options, tous les programmes et toutes les statistiques seront remplacés après l&apos;importation réussie. Continuer?
 
 Assurez-vous que vous avez une nouvelle sauvegarde.</translation>
     </message>

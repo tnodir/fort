@@ -432,10 +432,10 @@
         <translation>バックアップをインポートできません</translation>
     </message>
     <message>
-        <source>All Options and Programs will be replaced after successful import. Continue?
+        <source>All Options, Programs and Statistics will be replaced after successful import. Continue?
 
 Make sure that you have a fresh backup.</source>
-        <translation>インポートが成功すると、すべてのオプションとプログラムが置き換えられます。続行しますか?
+        <translation>インポートが成功すると、すべてのオプション、プログラム、統計が置き換えられます。続行しますか?
 
 最新のバックアップがあることを確認してください。</translation>
     </message>

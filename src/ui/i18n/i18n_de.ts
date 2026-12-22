@@ -432,10 +432,10 @@
         <translation>Sicherung konnte nicht importiert werden</translation>
     </message>
     <message>
-        <source>All Options and Programs will be replaced after successful import. Continue?
+        <source>All Options, Programs and Statistics will be replaced after successful import. Continue?
 
 Make sure that you have a fresh backup.</source>
-        <translation>Alle Einstellungen und Programme werden mit erfolgreichem Import ersetzt. Fortfahren?
+        <translation>Alle Optionen, Programme und Statistiken werden mit erfolgreichem Import ersetzt. Fortfahren?
 
 Stellen Sie sicher, dass Sie eine neue Sicherung haben.</translation>
     </message>

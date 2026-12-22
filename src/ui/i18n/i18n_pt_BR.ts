@@ -432,10 +432,11 @@
         <translation>Não é possível importar backup</translation>
     </message>
     <message>
-        <source>All Options and Programs will be replaced after successful import. Continue?
+        <source>All Options, Programs and Statistics will be replaced after successful import. Continue?
 
 Make sure that you have a fresh backup.</source>
-        <translation>Após a importação, todas as opções e programas serão substituídos. Continuar?
+        <translation>Após a importação, todas as opções, programas e estatísticas serão substituídos. Continuar?
+
 Certifique-se de que possui um backup recente.</translation>
     </message>
     <message>

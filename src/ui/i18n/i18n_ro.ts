@@ -432,10 +432,10 @@
         <translation>Copia de rezervă nu poate fi importată</translation>
     </message>
     <message>
-        <source>All Options and Programs will be replaced after successful import. Continue?
+        <source>All Options, Programs and Statistics will be replaced after successful import. Continue?
 
 Make sure that you have a fresh backup.</source>
-        <translation>Toate opțiunile și programele vor fi înlocuite după importul reușit. Continuați?
+        <translation>Toate opțiunile, programele și statisticile vor fi înlocuite după importul reușit. Continuați?
 
 Asigurați-vă că aveți o copie de rezervă recentă.</translation>
     </message>

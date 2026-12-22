@@ -432,10 +432,10 @@
         <translation>Невозможно импортировать резервную копию</translation>
     </message>
     <message>
-        <source>All Options and Programs will be replaced after successful import. Continue?
+        <source>All Options, Programs and Statistics will be replaced after successful import. Continue?
 
 Make sure that you have a fresh backup.</source>
-        <translation>Все опции и программы будут заменены после успешного импорта. Продолжить?
+        <translation>Все опции, программы и статистика будут заменены после успешного импорта. Продолжить?
 
 Убедитесь, что у вас есть свежая резервная копия.</translation>
     </message>

@@ -55,7 +55,8 @@ void BackupController::confirmImportBackup()
 {
     windowManager()->showConfirmBox(
             this, [&] { importBackup(); },
-            tr("All Options and Programs will be replaced after successful import. Continue?\n\n"
+            tr("All Options, Programs and Statistics will be replaced after successful import. "
+               "Continue?\n\n"
                "Make sure that you have a fresh backup."),
             tr("Import Backup"));
 }

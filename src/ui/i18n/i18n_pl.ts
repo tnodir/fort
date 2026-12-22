@@ -432,10 +432,10 @@
         <translation>Nie można zaimportować kopii zapasowej</translation>
     </message>
     <message>
-        <source>All Options and Programs will be replaced after successful import. Continue?
+        <source>All Options, Programs and Statistics will be replaced after successful import. Continue?
 
 Make sure that you have a fresh backup.</source>
-        <translation>Wszystkie Opcje i Programy zostaną zastąpione po pomyślnym zaimportowaniu. Kontynuować?
+        <translation>Wszystkie opcje, programy i statystyki zostaną zastąpione po pomyślnym zaimportowaniu. Kontynuować?
 
 Upewnij się, że masz świeżą kopię zapasową.</translation>
     </message>
