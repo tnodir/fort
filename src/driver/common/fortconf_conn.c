@@ -451,8 +451,10 @@ FORT_API BOOL fort_conf_conn_app_allowed(
     if (conn->relay_unknown && fort_conf_conn_proxy_blocked(filter, conn, app_data))
         return FALSE;
 
-    /* Allowed by the flags (Filter Disabled, the address allowed), else decided by the Program */
-    const BOOL flags_allowed = !conn->act.blocked;
+    /* Allowed by the flags (Filter Disabled, the address allowed), else decided by the Program or
+     * waits for the file, which may give it a proxy */
+    const BOOL flags_allowed =
+            !conn->act.blocked && !fort_conf_conn_file_proxied(filter, conn, app_data);
 
     fort_conf_conn_app_checked(filter, conn, app_data);
 

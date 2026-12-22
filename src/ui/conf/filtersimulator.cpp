@@ -89,12 +89,17 @@ std::optional<FORT_APP_FILE> pathFileAnswer(const QString &appPath, quint32 appI
             : appFileManager->fileAnswer(appInfo.fileSnapshot(), appPath, app);
 }
 
+// The path of the inherited Program, else of the process
+const QString &simAppPath(const FilterSimConn &simConn)
+{
+    return simConn.inheritAppPath.isEmpty() ? simConn.appPath : simConn.inheritAppPath;
+}
+
 // The Program by the path, then by the process's file as the driver checks it
 FORT_CONF_APP_FIND_RESULT findSimApp(const char *drvConf, FilterSimConn &simConn)
 {
-    // The App of the inherited Program, else of the process
     const bool inherited = !simConn.inheritAppPath.isEmpty();
-    const QString &appPath = inherited ? simConn.inheritAppPath : simConn.appPath;
+    const QString &appPath = simAppPath(simConn);
 
     FORT_CONF_APP_FIND_RESULT app = DriverCommon::confAppFind(drvConf, appPath);
 
@@ -254,7 +259,7 @@ void FilterSimulator::simulate(FilterSimConn &simConn) const
 {
     const char *drvConf = m_confBuf.data() + DriverCommon::confIoConfOff();
 
-    const DriverCommon::ConnRealPath realPath(simConn.conn, simConn.appPath);
+    const DriverCommon::ConnPaths paths(simConn.conn, simAppPath(simConn), simConn.appPath);
     const DriverCommon::ConnFilterConf cf = connFilterConf();
 
     simConn.conn.country = connCountry(simConn.conn);

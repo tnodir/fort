@@ -248,6 +248,23 @@ static PCFORT_APP_ENTRY fort_conf_app_publisher_apps_find(
     return NULL;
 }
 
+static BOOL fort_conf_app_publisher_proxied_equal(PCFORT_APP_ENTRY app_entry, PCFORT_APP_PATH path)
+{
+    return app_entry->app_data.flags.proxy_id != 0
+            && fort_conf_app_publisher_equal(app_entry, path);
+}
+
+FORT_API BOOL fort_conf_app_publisher_proxied(PCFORT_CONF conf, PCFORT_APP_PATH path)
+{
+    const FORT_CONF_APP_FIND_LOOP_OPT opt = {
+        .apps_off = conf->publisher_apps_off,
+        .apps_n = conf->publisher_apps_n,
+        .app_equal_func = fort_conf_app_publisher_proxied_equal,
+    };
+
+    return fort_conf_app_find_loop(conf, path, &opt) != NULL;
+}
+
 FORT_API BOOL fort_conf_app_file_mismatch(
         const FORT_APP_DATA app_data, const FORT_APP_FILE file, PFORT_APP_FLAGS mismatch)
 {

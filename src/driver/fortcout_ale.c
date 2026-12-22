@@ -574,12 +574,9 @@ static void fort_callout_ale_pend_status(
     conn->reason = reason; /* drop (Pending) */
 }
 
-/* Requests the process's file's check for the Program found by the path, again if recheck and it's
- * checked for another one */
-static NTSTATUS fort_callout_ale_file_request(PFORT_CALLOUT_ALE_EXTRA cx, BOOL recheck)
+FORT_API NTSTATUS fort_callout_ale_file_request(
+        PCFORT_CONF_META_CONN conn, PFORT_IRP_INFO irp_info, BOOL recheck)
 {
-    PCFORT_CONF_META_CONN conn = &cx->conn;
-
     FORT_LOG_PROC_SIGN_HEADER header = {
         .inherited = conn->inherited,
         .app_id = conn->app.data.app_id,
@@ -590,7 +587,7 @@ static NTSTATUS fort_callout_ale_file_request(PFORT_CALLOUT_ALE_EXTRA cx, BOOL r
         return STATUS_SUCCESS; /* already requested */
 
     const NTSTATUS status = fort_buffer_proc_sign_write(
-            &fort_device()->buffer, &cx->irp_info, &header, &conn->real_path);
+            &fort_device()->buffer, irp_info, &header, &conn->real_path);
 
     /* Request the file again by the process's next connection */
     if (!NT_SUCCESS(status)) {
@@ -599,7 +596,7 @@ static NTSTATUS fort_callout_ale_file_request(PFORT_CALLOUT_ALE_EXTRA cx, BOOL r
     }
 
     /* The connection waits for the file's check */
-    fort_buffer_flush(&fort_device()->buffer, &cx->irp_info);
+    fort_buffer_flush(&fort_device()->buffer, irp_info);
 
     return STATUS_SUCCESS;
 }
@@ -620,12 +617,13 @@ static NTSTATUS fort_callout_ale_pend_try(
     PCFORT_CONF_META_CONN conn = &cx->conn;
 
     if (conn->file_unknown) {
-        const NTSTATUS status = fort_callout_ale_file_request(cx, /*recheck=*/TRUE);
+        const NTSTATUS status =
+                fort_callout_ale_file_request(conn, &cx->irp_info, /*recheck=*/TRUE);
         if (!NT_SUCCESS(status))
             return status;
     } else if (fort_callout_ale_file_wanted(conn)) {
         /* Requested again by the next asked connection */
-        fort_callout_ale_file_request(cx, /*recheck=*/FALSE);
+        fort_callout_ale_file_request(conn, &cx->irp_info, /*recheck=*/FALSE);
     }
 
     /* The reauthorization can't be pended: its re-injected packet is */
@@ -859,7 +857,7 @@ static void fort_callout_ale_check_app_file_unanswered(
 {
     PFORT_CONF_META_CONN conn = &cx->conn;
 
-    fort_callout_ale_file_request(cx, /*recheck=*/FALSE);
+    fort_callout_ale_file_request(conn, &cx->irp_info, /*recheck=*/FALSE);
 
     conn->file_unknown = FALSE;
 
@@ -892,6 +890,34 @@ inline static void fort_callout_ale_check_lan_proxy(PCFORT_CALLOUT_ARG ca,
     const FORT_APP_DATA app_data = fort_callout_ale_conf_app_data(ca, conn, conf_ref);
 
     fort_conf_conn_proxy_blocked(filter, conn, app_data);
+}
+
+/* The LAN connection allowed by the flags waits for its process's file, which may give it a Program
+ * with a proxy */
+static void fort_callout_ale_check_lan_file(PCFORT_CALLOUT_ARG ca, PFORT_CALLOUT_ALE_EXTRA cx,
+        PFORT_CONF_REF conf_ref, PCFORT_CONF_CONN_FILTER filter)
+{
+    PFORT_CONF_META_CONN conn = &cx->conn;
+
+    if (conn->is_reauth || !fort_conf_conn_lan_proxied(filter, conn))
+        return;
+
+    if (!fort_conf_conn_file_proxied(filter, conn, conn->app.data))
+        return;
+
+    conn->act.blocked = TRUE;
+
+    fort_callout_ale_pend(ca, cx, /*log_conn=*/FALSE, FORT_CONN_REASON_PUBLISHER_PENDING);
+
+    if (conn->file_unknown)
+        return;
+
+    /* The process's file is checked meanwhile */
+    conn->act.blocked = FALSE;
+
+    fort_callout_ale_conf_app_file(conn, conf_ref);
+
+    fort_conf_conn_proxy_blocked(filter, conn, conn->app.data);
 }
 
 /* The outbound loopback is decided as without the proxies, unless its App's proxy filters it */
@@ -1093,6 +1119,8 @@ inline static void fort_callout_ale_check_conf(PCFORT_CALLOUT_ARG ca, PFORT_CALL
 
     if (fort_callout_ale_conn_decide(ca, conn, conf_ref, &filter)) {
         fort_callout_ale_check_app(ca, cx, conf_ref, &filter);
+    } else {
+        fort_callout_ale_check_lan_file(ca, cx, conf_ref, &filter);
     }
 
     if (fort_conf_conn_relay_kept(conn)) {

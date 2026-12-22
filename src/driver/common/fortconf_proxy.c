@@ -2,6 +2,7 @@
 
 #include "fortconf_proxy.h"
 
+#include "fortconf_app.h"
 #include "fortdef.h"
 
 FORT_API BOOL fort_conf_conn_is_relay_accept(
@@ -162,6 +163,23 @@ FORT_API BOOL fort_conf_conn_lan_proxied(PCFORT_CONF_CONN_FILTER filter, PCFORT_
         return FALSE;
 
     return conn->is_local_net && filter->conf->proxies.locals_mask != 0;
+}
+
+FORT_API BOOL fort_conf_conn_file_proxied(
+        PCFORT_CONF_CONN_FILTER filter, PCFORT_CONF_META_CONN conn, const FORT_APP_DATA app_data)
+{
+    const FORT_CONF_FLAGS conf_flags = filter->conf_flags;
+
+    if (!conn->file_unknown || app_data.flags.found)
+        return FALSE;
+
+    if (!(conf_flags.filter_enabled && conf_flags.proxy_enabled))
+        return FALSE;
+
+    if (fort_conf_conn_is_proxy(conn) || !fort_conf_conn_proxy_outbound(conn))
+        return FALSE;
+
+    return fort_conf_app_publisher_proxied(filter->conf, &conn->path);
 }
 
 FORT_API BOOL fort_conf_conn_loopback_unfiltered(

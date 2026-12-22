@@ -29,6 +29,11 @@ FORT_API FORT_APP_DATA fort_callout_ale_conf_path_app_data(
 FORT_API FORT_APP_DATA fort_callout_ale_conf_app_data(
         PCFORT_CALLOUT_ARG ca, PFORT_CONF_META_CONN conn, PFORT_CONF_REF conf_ref);
 
+/* Requests the process's file's check for the Program found by the path, again if recheck and it's
+ * checked for another one */
+FORT_API NTSTATUS fort_callout_ale_file_request(
+        PCFORT_CONF_META_CONN conn, PFORT_IRP_INFO irp_info, BOOL recheck);
+
 FORT_API BOOL fort_callout_ale_log_conn_check(PCFORT_CALLOUT_ARG ca, PFORT_CONF_META_CONN conn,
         PFORT_CONF_REF conf_ref, const FORT_CONF_FLAGS conf_flags);
 

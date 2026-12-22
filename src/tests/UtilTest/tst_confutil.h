@@ -498,6 +498,40 @@ TEST_F(ConfUtilTest, confAppFileUnverified)
     ASSERT_TRUE(appFind("C:\\Other\\z.exe").data.flags.file_unverified);
 }
 
+TEST_F(ConfUtilTest, confAppPublisherProxied)
+{
+    EnvManager envManager;
+    FirewallConf conf;
+
+    App prefixApp = publisherApp(1, "C:\\Proxied\\**\n");
+    prefixApp.proxyId = 2;
+
+    App wildApp = publisherApp(2, "C:\\Default\\*.exe\n");
+    wildApp.proxyId = App::ProxyIdDefault;
+
+    App maskApp = wildcardApp("C:\\Other\\**\n");
+    maskApp.proxyId = 2;
+
+    // The trusted publisher's files go without the default Proxy
+    const TestApps testApps({ publisherApp(1, "C:\\Direct\\**\n"), prefixApp, wildApp, maskApp },
+            /*trustedPublisherIds=*/ { 4 });
+
+    conf.resetEdited(FirewallConf::AllEdited);
+    conf.setDefaultProxyId(3);
+
+    ConfBuffer confBuf;
+    ASSERT_TRUE(confBuf.writeConf(conf, &testApps, &envManager));
+
+    const char *data = confBuf.data() + DriverCommon::confIoConfOff();
+
+    ASSERT_TRUE(DriverCommon::confAppPublisherProxied(data, "C:\\Proxied\\Sub\\x.exe"));
+    ASSERT_TRUE(DriverCommon::confAppPublisherProxied(data, "C:\\Default\\x.exe"));
+
+    ASSERT_FALSE(DriverCommon::confAppPublisherProxied(data, "C:\\Direct\\x.exe"));
+    ASSERT_FALSE(DriverCommon::confAppPublisherProxied(data, "C:\\Other\\x.exe"));
+    ASSERT_FALSE(DriverCommon::confAppPublisherProxied(data, "D:\\any.exe"));
+}
+
 TEST_F(ConfUtilTest, appTextPathMatched)
 {
     const QString text = "# C:\\Comment\\a.exe\n"

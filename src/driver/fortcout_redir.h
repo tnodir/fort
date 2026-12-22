@@ -110,6 +110,11 @@ FORT_API void fort_redirect_endpoint_bind(
  * redirect finds its App: by the process's name, inherited from its parent too; 0 - direct */
 FORT_API UCHAR fort_callout_redir_proc_proxy_id(PCFORT_PROC_PROXY proc_proxy);
 
+/* The started process's App may be a publisher's one with a Proxy, found by the process's file
+ * only: requests the file's check before the process's first connect, which can't wait for its
+ * redirect */
+FORT_API void fort_callout_redir_proc_file_request(UINT32 process_id);
+
 #endif
 
 #ifdef __cplusplus

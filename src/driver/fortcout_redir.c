@@ -733,6 +733,60 @@ FORT_API UCHAR fort_callout_redir_proc_proxy_id(PCFORT_PROC_PROXY proc_proxy)
     return proxy_id;
 }
 
+inline static BOOL fort_callout_redir_proc_file_needed(
+        PFORT_CONF_META_CONN conn, PFORT_CONF_REF conf_ref)
+{
+    /* Found as by the process's connection */
+    const FORT_APP_DATA app_data =
+            fort_callout_ale_conf_path_app_data(conn, /*metaPath=*/NULL, conf_ref);
+
+    if (!conn->file_unknown || app_data.flags.found)
+        return FALSE;
+
+    return fort_conf_app_publisher_proxied(&conf_ref->conf, &conn->path);
+}
+
+static void fort_callout_redir_proc_conf_file_request(UINT32 process_id, PFORT_CONF_REF conf_ref)
+{
+    FORT_CONF_META_CONN conn = { 0 };
+
+    fort_callout_ale_set_conn_proc(&conn, process_id);
+
+    conn.image_name = fort_pstree_get_proc_image_name(&fort_device()->ps_tree, process_id);
+    if (conn.image_name == NULL)
+        return;
+
+    if (fort_callout_redir_proc_file_needed(&conn, conf_ref)) {
+        FORT_IRP_INFO irp_info = { .irp = NULL };
+
+        /* On error it's requested again by the process's first connection */
+        fort_callout_ale_file_request(&conn, &irp_info, /*recheck=*/FALSE);
+
+        fort_buffer_irp_complete(&irp_info, STATUS_SUCCESS);
+    }
+
+    fort_callout_ale_conn_free(&conn);
+}
+
+FORT_API void fort_callout_redir_proc_file_request(UINT32 process_id)
+{
+    PFORT_DEVICE_CONF device_conf = &fort_device()->conf;
+
+    if (!fort_device_conf_flags(device_conf).proxy_enabled)
+        return;
+
+    PFORT_CONF_REF conf_ref = fort_conf_ref_take(device_conf);
+    if (conf_ref == NULL)
+        return;
+
+    /* Only a publisher's mask with a proxy needs the process's file */
+    if (conf_ref->conf.proxy_apps && conf_ref->conf.publisher_apps_n != 0) {
+        fort_callout_redir_proc_conf_file_request(process_id, conf_ref);
+    }
+
+    fort_conf_ref_put(device_conf, conf_ref);
+}
+
 /* The relay's connection with the redirected connection's records */
 inline static void fort_callout_redir_redirected(
         PCFORT_REDIRECT_ARG ra, PCFORT_CONF_META_CONN conn, PCFORT_PROXY_REDIRECT_CONTEXT ctx)

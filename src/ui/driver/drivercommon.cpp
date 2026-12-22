@@ -135,6 +135,7 @@ FORT_CONF_META_CONN connFilterInput(PCFORT_CONF_META_CONN conn)
         .host_zones_mask = conn->host_zones_mask,
         .local_ip = conn->local_ip,
         .remote_ip = conn->remote_ip,
+        .path = conn->path,
         .real_path = conn->real_path,
     };
 }
@@ -169,6 +170,20 @@ FORT_APP_PATH confAppPath(const QString &normPath)
         .len = quint16(normPath.size() * sizeof(WCHAR)),
         .buffer = normPath.utf16(),
     };
+}
+
+// The LAN connection allowed by the flags, as the driver checks its App's proxy
+void connLanProxied(
+        PCFORT_CONF_CONN_FILTER filter, PFORT_CONF_META_CONN conn, const FORT_APP_DATA &appData)
+{
+    if (!fort_conf_conn_file_proxied(filter, conn, appData)) {
+        fort_conf_conn_proxy_blocked(filter, conn, appData);
+        return;
+    }
+
+    // Waits for the process's file, which may give it a proxy
+    conn->act.blocked = true;
+    conn->reason = FORT_CONN_REASON_PUBLISHER_PENDING;
 }
 
 // The connection blocked by its Program's check, as the driver decides it
@@ -718,15 +733,27 @@ bool confAppFileMismatch(const FORT_APP_DATA &appData, const FORT_APP_FILE &file
     return fort_conf_app_file_mismatch(appData, file, &mismatch);
 }
 
-ConnRealPath::ConnRealPath(FORT_CONF_META_CONN &conn, const QString &path) :
-    m_conn(conn), m_normPath(FileUtil::normalizePath(path))
+bool confAppPublisherProxied(const void *drvConf, const QString &appPath)
 {
-    m_conn.real_path = confAppPath(m_normPath);
+    const QString normPath = FileUtil::normalizePath(appPath);
+    const FORT_APP_PATH path = confAppPath(normPath);
+
+    return fort_conf_app_publisher_proxied(PCFORT_CONF(drvConf), &path);
 }
 
-ConnRealPath::~ConnRealPath()
+ConnPaths::ConnPaths(FORT_CONF_META_CONN &conn, const QString &appPath, const QString &procPath) :
+    m_conn(conn),
+    m_normAppPath(FileUtil::normalizePath(appPath)),
+    m_normProcPath(FileUtil::normalizePath(procPath))
 {
-    m_conn.real_path = {}; // points into the m_normPath
+    m_conn.path = confAppPath(m_normAppPath);
+    m_conn.real_path = confAppPath(m_normProcPath);
+}
+
+ConnPaths::~ConnPaths()
+{
+    m_conn.path = {}; // points into the m_normAppPath
+    m_conn.real_path = {}; // points into the m_normProcPath
 }
 
 bool wildMatch(const QString &pattern, const QString &text)
@@ -836,7 +863,7 @@ ConnFilterResult confConnFilter(
     if (!fort_conf_conn_flags_filtered(&filter, conn)) {
         connAppAllowed(&filter, conn, app.data);
     } else if (fort_conf_conn_lan_proxied(&filter, conn)) {
-        fort_conf_conn_proxy_blocked(&filter, conn, app.data);
+        connLanProxied(&filter, conn, app.data);
     }
 
     fort_conf_conn_relay_kept(conn);

@@ -178,3 +178,74 @@ TEST_F(ConnFilterAppFileTest, appFileUnknown)
     ASSERT_EQ(checkConn(signedApp.appPath, /*fileUnknown=*/true), DriverCommon::ConnFilterAllowed);
     ASSERT_NE(conn.reason, FORT_CONN_REASON_PUBLISHER_PENDING);
 }
+
+// The connection allowed by the flags waits for the process's file, which may give it a proxy
+TEST_F(ConnFilterAppFileTest, appFileUnknownProxied)
+{
+    App proxiedApp;
+    proxiedApp.isWildcard = true;
+    proxiedApp.publisherId = 1;
+    proxiedApp.proxyId = 2;
+    proxiedApp.appOriginPath = proxiedApp.appPath = "C:\\Proxied\\**";
+
+    App signedApp = proxiedApp;
+    signedApp.proxyId = 0;
+    signedApp.appOriginPath = signedApp.appPath = "C:\\Direct\\**";
+
+    m_apps << proxiedApp << signedApp;
+    m_conf.inetAddressGroup()->setIncludeText("8.8.8.0/24");
+    writeConf();
+
+    confFlags()->proxy_enabled = true;
+    drvConf()->proxies.locals_mask = (1u << 1);
+
+    FORT_CONF_META_CONN conn;
+
+    const auto checkConn = [&](const QString &appPath, const char *remoteIp) {
+        conn = connFilterConn(remoteIp);
+        conn.file_unknown = true;
+
+        return connFilterProc(appPath, appPath, conn, /*hostNameIds=*/nullptr);
+    };
+
+    const QString proxiedPath = "C:\\Proxied\\app.exe";
+    const QString directPath = "C:\\Direct\\app.exe";
+    const char *lanIp = "192.168.1.1";
+
+    // The allowed address
+    ASSERT_EQ(checkConn(proxiedPath, "8.8.8.8"), DriverCommon::ConnFilterBlocked);
+    ASSERT_EQ(conn.reason, FORT_CONN_REASON_PUBLISHER_PENDING);
+
+    ASSERT_EQ(checkConn(directPath, "8.8.8.8"), DriverCommon::ConnFilterAllowed);
+    ASSERT_EQ(conn.reason, FORT_CONN_REASON_IP_ALLOW_INET);
+
+    // The LAN is allowed by the flags
+    confFlags()->filter_local_net = false;
+
+    ASSERT_EQ(checkConn(proxiedPath, lanIp), DriverCommon::ConnFilterBlocked);
+    ASSERT_EQ(conn.reason, FORT_CONN_REASON_PUBLISHER_PENDING);
+
+    ASSERT_EQ(checkConn(directPath, lanIp), DriverCommon::ConnFilterAllowed);
+
+    // The proxies don't take the LAN
+    drvConf()->proxies.locals_mask = 0;
+
+    ASSERT_EQ(checkConn(proxiedPath, lanIp), DriverCommon::ConnFilterAllowed);
+
+    // The proxies disabled
+    drvConf()->proxies.locals_mask = (1u << 1);
+    confFlags()->proxy_enabled = false;
+
+    ASSERT_EQ(checkConn(proxiedPath, lanIp), DriverCommon::ConnFilterAllowed);
+
+    // Decided by the known file
+    confFlags()->proxy_enabled = true;
+
+    conn = connFilterConn(lanIp);
+    conn.file_unknown = false;
+
+    ASSERT_EQ(DriverCommon::confConnFilter(
+                      connFilterConf(), &conn, confAppFind(proxiedPath, { .publisher_id = 1 })),
+            DriverCommon::ConnFilterBlocked);
+    ASSERT_EQ(conn.reason, FORT_CONN_REASON_PROXY_BLOCKED);
+}

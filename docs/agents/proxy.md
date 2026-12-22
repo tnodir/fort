@@ -49,7 +49,7 @@ The relay's accepted loopback connection is allowed before the conf (`fort_conf_
 
 **Reauthorizations**: flows keep their origin (`FORT_FLOW_PROXIED`, `FORT_FLOW_PROXY_RELAY`, `origin.proxy_id`): one whose proxy isn't the App's current (`fort_conf_conn_proxy_kept()`: A→B, removed, proxies disabled) is blocked as `PROXY_BLOCKED`, cutting the program's loopback flow; the Filter Simulator takes a logged proxied connection as of the current proxy. The relay's flow isn't blocked by a reauthorization, Block All too (`fort_conf_conn_relay_kept()`: permit hard, no new CONN): its FIN or RST (keepalive 30 s) must reach the proxy.
 
-**Ask to Connect**: pended as any (reason `PROGRAM`); the pending packet keeps the origin (`fort_pending_packet_conn_set()`), so the completion's reauthorization finds the original remote (`test_pending_proxied`).
+**Ask to Connect**: pended as any (reason `PROGRAM`); the pending packet keeps the origin (`fort_pending_packet_conn_set()`), so the completion's reauthorization finds the original remote (`test_pending_proxied`). One pended unredirected, whose Program gets its proxy while it waits (by the answer, or by the file's check: `publisher.md`'s "Driver"), is blocked by the reauthorization as `PROXY_BLOCKED`; a UDP one's packet is injected anyway and passes the redirect again (a `PROXY_BLOCKED` row before the proxied one, not a lost datagram), a TCP connect fails. The answer's case is by the code only, not tested.
 
 **Traffic**: the program's loopback flow is logged by its original remote, not counted nor limited; the relay's flow to the proxy has the client as sender (`fort_callout_ale_set_sender()`): in the Activity under the Program with reason `PROXY`, counted and limited by its Speed Limits.
 

@@ -167,20 +167,23 @@ bool confAppFileNeeded(const void *drvConf, FORT_APP_DATA &appData, bool inherit
 FORT_CONF_APP_FIND_RESULT confAppFileFind(const void *drvConf, const QString &appPath,
         const FORT_CONF_APP_FIND_RESULT &app, const FORT_APP_FILE &file);
 bool confAppFileMismatch(const FORT_APP_DATA &appData, const FORT_APP_FILE &file);
+bool confAppPublisherProxied(const void *drvConf, const QString &appPath);
 
-// The connection's process path, matched by the path() filters, while it lives: the conn's
-// real_path points into its normalized text
-class ConnRealPath
+// The connection's paths while it lives: of its App (inherited or the process's one) and of its
+// process, matched by the path() filters; the conn's path and real_path point into its normalized
+// texts
+class ConnPaths
 {
 public:
-    ConnRealPath(FORT_CONF_META_CONN &conn, const QString &path);
-    ~ConnRealPath();
+    ConnPaths(FORT_CONF_META_CONN &conn, const QString &appPath, const QString &procPath);
+    ~ConnPaths();
 
 private:
-    Q_DISABLE_COPY_MOVE(ConnRealPath)
+    Q_DISABLE_COPY_MOVE(ConnPaths)
 
     FORT_CONF_META_CONN &m_conn;
-    const QString m_normPath;
+    const QString m_normAppPath;
+    const QString m_normProcPath;
 };
 
 bool wildMatch(const QString &pattern, const QString &text);

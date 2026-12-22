@@ -216,7 +216,7 @@ DriverCommon::ConnFilterResult ConnFilterTest::connFilter(
 DriverCommon::ConnFilterResult ConnFilterTest::connFilterProc(const QString &appPath,
         const QString &procPath, FORT_CONF_META_CONN &conn, const QVector<quint64> *hostNameIds)
 {
-    const DriverCommon::ConnRealPath realPath(conn, procPath);
+    const DriverCommon::ConnPaths paths(conn, appPath, procPath);
 
     return DriverCommon::confConnFilter(connFilterConf(hostNameIds), &conn, confAppFind(appPath));
 }
