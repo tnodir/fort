@@ -185,6 +185,18 @@ TEST_F(ControlCommandListTest, proxy)
 
     ASSERT_EQ(list(ControlCommandProxy()),
             QStringList({ line.arg("0", "1", "A"), line.arg("1", "2", "B") }));
+
+    ASSERT_EQ(process(ControlCommandProxy(), { "get", "2" }).errorMessage, line.arg("1", "2", "B"));
+
+    for (const char *proxyId : { "3", "0", "A" }) {
+        const ProcessCommandResult r = process(ControlCommandProxy(), { "get", proxyId });
+        ASSERT_TRUE(r.ok) << proxyId;
+        ASSERT_EQ(r.commandResult, Control::CommandResultError) << proxyId;
+        ASSERT_EQ(r.errorMessage, "Proxy not found") << proxyId;
+    }
+
+    // The proxy id is required
+    ASSERT_FALSE(process(ControlCommandProxy(), { "get" }).ok);
 }
 
 TEST_F(ControlCommandListTest, zone)

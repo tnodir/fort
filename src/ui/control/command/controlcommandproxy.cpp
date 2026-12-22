@@ -18,6 +18,7 @@ enum ProxyAction : qint8 {
     ProxyActionInvalid = -1,
     ProxyActionAdd = 0,
     ProxyActionDel,
+    ProxyActionGet,
     ProxyActionDefault,
     ProxyActionReport,
     ProxyActionList,
@@ -36,7 +37,7 @@ static_assert(std::size(relayStateNames) == ProxyRelayStatus::StateCount);
 QStringList proxyActionNames()
 {
     // Sync with enum ProxyAction
-    return { "add", "del", "default", "report", "list" };
+    return { "add", "del", "get", "default", "report", "list" };
 }
 
 ProxyAction proxyActionByText(const QString &commandText)
@@ -212,6 +213,20 @@ QString proxyLine(const Proxy &proxy)
     return ControlCommandUtil::fieldsToTextWithId(fields, QVariant::fromValue(proxy.proxyId));
 }
 
+bool getProxyFields(ProcessCommandResult &r, const QVariantList &args)
+{
+    Proxy proxy;
+
+    if (!confProxyManager()->loadProxyById(proxy, args.value(1).toInt())) {
+        ControlCommandUtil::setErrorResult(r, "Proxy not found");
+        return true;
+    }
+
+    r.errorMessage = proxyLine(proxy);
+
+    return true;
+}
+
 bool listProxies(ProcessCommandResult &r)
 {
     return ControlCommandUtil::listObjects(
@@ -302,6 +317,8 @@ bool processProxyAction(ProcessCommandResult &r, ProxyAction proxyAction, const 
         return addProxy(r, args);
     case ProxyActionDel:
         return deleteProxy(r, args);
+    case ProxyActionGet:
+        return getProxyFields(r, args);
     case ProxyActionDefault:
         return setDefaultProxy(r, args);
     case ProxyActionList:
@@ -319,8 +336,8 @@ bool ControlCommandProxy::processCommand(const ProcessCommandArgs &p, ProcessCom
 
     if (proxyAction == ProxyActionInvalid || p.args.size() < proxyActionArgsCount(proxyAction)) {
         r.errorMessage = "Usage: proxy add <proxy-name> <host> <port> [<key>=<value>...]"
-                         " | proxy del <proxy-id> | proxy default <proxy-id>|off | proxy report"
-                         " | proxy list;"
+                         " | proxy del|get <proxy-id> | proxy default <proxy-id>|off"
+                         " | proxy report | proxy list;"
                          " <key>: type (socks5|http), userName, password, proxyLocals,"
                          " filterLocalhost, proxyIPv6, proxyUdp, proxyDns, acceptZones,"
                          " rejectZones (<zone-id>,...), notes";
