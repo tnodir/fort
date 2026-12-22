@@ -8,24 +8,14 @@ public:
     static const char *const sqlInsertAppId;
     static const char *const sqlDeleteAppId;
 
-    static const char *const sqlInsertTrafAppHour;
-    static const char *const sqlInsertTrafAppDay;
-    static const char *const sqlInsertTrafAppMonth;
-    static const char *const sqlInsertTrafAppTotal;
+    static const char *const sqlAddTrafAppHour;
+    static const char *const sqlAddTrafAppDay;
+    static const char *const sqlAddTrafAppMonth;
+    static const char *const sqlAddTrafAppTotal;
 
-    static const char *const sqlInsertTrafHour;
-    static const char *const sqlInsertTrafDay;
-    static const char *const sqlInsertTrafMonth;
-
-    static const char *const sqlUpdateTrafAppHour;
-    static const char *const sqlUpdateTrafAppDay;
-    static const char *const sqlUpdateTrafAppMonth;
-
-    static const char *const sqlUpdateTrafHour;
-    static const char *const sqlUpdateTrafDay;
-    static const char *const sqlUpdateTrafMonth;
-
-    static const char *const sqlUpdateTrafAppTotal;
+    static const char *const sqlAddTrafHour;
+    static const char *const sqlAddTrafDay;
+    static const char *const sqlAddTrafMonth;
 
     static const char *const sqlSelectMinTrafAppHour;
     static const char *const sqlSelectMinTrafAppDay;

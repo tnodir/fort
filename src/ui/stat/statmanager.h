@@ -92,7 +92,6 @@ public slots:
     virtual bool clearTraffic();
 
 private:
-    struct TrafStmts;
     struct TrafLog;
 
     // The traffic not written to the DB yet: of the current hour, after a failed write of the
@@ -137,9 +136,9 @@ private:
     bool writePendingTraffic();
     bool doWritePendingTraffic();
 
-    bool updateTrafficList(const TrafStmts &stmts, const TrafBytes &bytes, qint64 appId = 0);
+    bool addTrafficList(const SqliteStmtList &stmts, const TrafBytes &bytes, qint64 appId = 0);
 
-    bool updateTraffic(SqliteStmt *stmt, const TrafBytes &bytes, qint64 appId = 0);
+    bool addTraffic(SqliteStmt *stmt, const TrafBytes &bytes, qint64 appId = 0);
 
     // Without the flush: the graph's popup reads it by each traffic
     TrafBytes getTrafficWithPending(const char *sql, qint32 trafTime, qint32 pendingTrafTime);

@@ -81,13 +81,6 @@ SqliteDb::MigrateOptions migrateOptions()
 
 }
 
-// The statements by the traffic periods: the n-th insert is for the n-th update
-struct StatManager::TrafStmts
-{
-    SqliteStmtList insert;
-    SqliteStmtList update;
-};
-
 // The state of logging a traffic entry's processes
 struct StatManager::TrafLog
 {
@@ -533,55 +526,36 @@ bool StatManager::writePendingTraffic()
 
 bool StatManager::doWritePendingTraffic()
 {
-    const TrafStmts appStmts = {
-        .insert = {
-                getTrafficStmt(StatSql::sqlInsertTrafAppHour, m_trafHour),
-                getTrafficStmt(StatSql::sqlInsertTrafAppDay, m_trafDay),
-                getTrafficStmt(StatSql::sqlInsertTrafAppMonth, m_trafMonth),
-                getTrafficStmt(StatSql::sqlInsertTrafAppTotal, m_trafHour),
-        },
-        .update = {
-                getTrafficStmt(StatSql::sqlUpdateTrafAppHour, m_trafHour),
-                getTrafficStmt(StatSql::sqlUpdateTrafAppDay, m_trafDay),
-                getTrafficStmt(StatSql::sqlUpdateTrafAppMonth, m_trafMonth),
-                getTrafficStmt(StatSql::sqlUpdateTrafAppTotal, -1),
-        },
+    const SqliteStmtList appStmts = {
+        getTrafficStmt(StatSql::sqlAddTrafAppHour, m_trafHour),
+        getTrafficStmt(StatSql::sqlAddTrafAppDay, m_trafDay),
+        getTrafficStmt(StatSql::sqlAddTrafAppMonth, m_trafMonth),
+        getTrafficStmt(StatSql::sqlAddTrafAppTotal, m_trafHour),
     };
 
-    // Update or insert app bytes
     for (auto it = m_pendingTraf.apps.cbegin(); it != m_pendingTraf.apps.cend(); ++it) {
-        if (!updateTrafficList(appStmts, it.value(), it.key()))
+        if (!addTrafficList(appStmts, it.value(), it.key()))
             return false;
     }
 
-    const TrafStmts totalStmts = {
-        .insert = {
-                getTrafficStmt(StatSql::sqlInsertTrafHour, m_trafHour),
-                getTrafficStmt(StatSql::sqlInsertTrafDay, m_trafDay),
-                getTrafficStmt(StatSql::sqlInsertTrafMonth, m_trafMonth),
-        },
-        .update = {
-                getTrafficStmt(StatSql::sqlUpdateTrafHour, m_trafHour),
-                getTrafficStmt(StatSql::sqlUpdateTrafDay, m_trafDay),
-                getTrafficStmt(StatSql::sqlUpdateTrafMonth, m_trafMonth),
-        },
+    const SqliteStmtList totalStmts = {
+        getTrafficStmt(StatSql::sqlAddTrafHour, m_trafHour),
+        getTrafficStmt(StatSql::sqlAddTrafDay, m_trafDay),
+        getTrafficStmt(StatSql::sqlAddTrafMonth, m_trafMonth),
     };
 
-    // Update or insert total bytes
-    return updateTrafficList(totalStmts, m_pendingTraf.sum);
+    return addTrafficList(totalStmts, m_pendingTraf.sum);
 }
 
-bool StatManager::updateTrafficList(const TrafStmts &stmts, const TrafBytes &bytes, qint64 appId)
+bool StatManager::addTrafficList(const SqliteStmtList &stmts, const TrafBytes &bytes, qint64 appId)
 {
-    const int count = stmts.update.size();
-    for (int i = 0; i < count; ++i) {
-        if (updateTraffic(stmts.update.at(i), bytes, appId)
-                || updateTraffic(stmts.insert.at(i), bytes, appId))
+    for (SqliteStmt *stmt : stmts) {
+        if (addTraffic(stmt, bytes, appId))
             continue;
 
-        qCCritical(LC) << "Update traffic error:" << sqliteDb()->errorMessage()
+        qCCritical(LC) << "Add traffic error:" << sqliteDb()->errorMessage()
                        << "inBytes:" << bytes.inBytes << "outBytes:" << bytes.outBytes
-                       << "appId:" << appId << "index:" << i;
+                       << "appId:" << appId << "index:" << stmts.indexOf(stmt);
 
         // SQLite itself rolls the transaction back on some errors (e.g. a full disk):
         // the next statements would be written without it
@@ -592,7 +566,7 @@ bool StatManager::updateTrafficList(const TrafStmts &stmts, const TrafBytes &byt
     return true;
 }
 
-bool StatManager::updateTraffic(SqliteStmt *stmt, const TrafBytes &bytes, qint64 appId)
+bool StatManager::addTraffic(SqliteStmt *stmt, const TrafBytes &bytes, qint64 appId)
 {
     stmt->bindInt64(2, bytes.inBytes);
     stmt->bindInt64(3, bytes.outBytes);
