@@ -232,7 +232,7 @@ QString appLine(const App &app)
 
 bool getAppFields(ProcessCommandResult &r, const App &app)
 {
-    r.errorMessage = ControlCommandUtil::fieldsToTextWithId(appFields(app), app.appId);
+    r.errorMessage = appLine(app);
 
     return true;
 }

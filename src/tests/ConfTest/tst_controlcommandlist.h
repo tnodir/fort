@@ -124,6 +124,8 @@ TEST_F(ControlCommandListTest, prog)
     ASSERT_TRUE(lines[0].contains(" path=C:\\test\\app1.exe "));
     ASSERT_FALSE(lines[0].contains("443"));
 
+    ASSERT_EQ(process(ControlCommandProg(), { "get", app.appOriginPath }).errorMessage, lines[0]);
+
     // The other actions need the path
     ASSERT_EQ(process(ControlCommandProg(), { "get" }).errorMessage, "<app-path> is empty");
 
