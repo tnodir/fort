@@ -519,7 +519,7 @@ static const qint8 g_commandValidations[] = {
 
     0, // Rpc_QuotaManager_alert,
 
-    true, // Rpc_StatManager_flushMasterTraffic,
+    0, // Rpc_StatManager_flushMasterTraffic,
     true, // Rpc_StatManager_deleteStatApp,
     true, // Rpc_StatManager_resetAppTrafTotals,
     true, // Rpc_StatManager_exportMasterBackup,
