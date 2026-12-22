@@ -120,9 +120,9 @@ void GraphAxes::setupAxes(QGraphicsScene *scene)
     m_unitLabel->setRotation(-90);
 }
 
-void GraphAxes::layout(const GraphAxesView &view, const QMargins &speedMargins, double valueUpper)
+void GraphAxes::layout(const GraphAxesView &view, const QMargins &margins, double valueUpper)
 {
-    m_speedMargins = speedMargins;
+    m_margins = margins;
 
     AxisTicks axisTicks;
     m_ticker.generate(valueUpper, minTickStep(view, valueUpper), axisTicks);
@@ -210,14 +210,14 @@ QRect GraphAxes::axisRect(const GraphAxesView &view, int tickLabelsWidth) const
 {
     const int border = view.borderWidth;
     const int ticksWidth = axisTickLength();
-    const QMargins &speed = m_speedMargins;
-    const int leftWidth = speed.left() + yAxisLabelsWidth(tickLabelsWidth) + ticksWidth;
+    const QMargins &margins = m_margins;
+    const int leftWidth = margins.left() + yAxisLabelsWidth(tickLabelsWidth) + ticksWidth;
     // The base line is on the border without the speed, labels and ticks
     const int leftMargin = (leftWidth > 0) ? border + leftWidth : 0;
     // The bars are up to the right edge without the ticks, the speed and the right line
-    const int rightWidth = ticksWidth + speed.right();
+    const int rightWidth = ticksWidth + margins.right();
     const int rightMargin = border + rightWidth + axisLineWidth(GraphSideRight, rightWidth);
-    const int topMargin = border + axisMarginTop + speed.top();
+    const int topMargin = border + axisMarginTop + margins.top();
     const int bottomMargin = border + this->bottomMargin();
 
     return view.rect.adjusted(leftMargin, topMargin, -rightMargin, -bottomMargin);
@@ -243,7 +243,7 @@ int GraphAxes::axisLineWidth(GraphSide side, int marginWidth) const
 
 int GraphAxes::bottomMargin() const
 {
-    const int speedHeight = m_speedMargins.bottom();
+    const int speedHeight = m_margins.bottom();
 
     return speedHeight + axisLineWidth(GraphSideBottom, speedHeight);
 }
@@ -339,7 +339,7 @@ void GraphAxes::updateUnitLabel(const GraphAxesView &view)
     const double centerY = m_axisRect.top() + m_axisRect.height() / 2.0;
 
     // The rotated label's text goes up from its position
-    const int x = view.borderWidth + m_speedMargins.left() + axisPadding;
+    const int x = view.borderWidth + m_margins.left() + axisPadding;
 
     m_unitLabel->setPos(x, qRound(centerY + rect.width() / 2));
 

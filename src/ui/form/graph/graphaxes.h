@@ -61,7 +61,7 @@ public:
     void setupGrid(QGraphicsScene *scene);
     void setupAxes(QGraphicsScene *scene);
 
-    void layout(const GraphAxesView &view, const QMargins &speedMargins, double valueUpper);
+    void layout(const GraphAxesView &view, const QMargins &margins, double valueUpper);
 
     // In device pixels
     int barsBottom(const GraphAxesView &view) const;
@@ -104,7 +104,7 @@ private:
     QGraphicsSimpleTextItem *m_unitLabel = nullptr;
 
     QRect m_axisRect;
-    QMargins m_speedMargins; // of the axis rectangle: as laid out
+    QMargins m_margins; // of the axis rectangle: as laid out
 
     QColor m_tickLabelColor;
     QFont m_tickLabelFont;

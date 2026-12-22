@@ -169,6 +169,7 @@ SOURCES += \
     form/graph/graphaxes.cpp \
     form/graph/graphbasewindow.cpp \
     form/graph/graphbarsitem.cpp \
+    form/graph/graphbaseplot.cpp \
     form/graph/graphcacheditem.cpp \
     form/graph/grapheditdialog.cpp \
     form/graph/graphlineitem.cpp \
@@ -615,6 +616,7 @@ HEADERS += \
     form/graph/graphaxes.h \
     form/graph/graphbasewindow.h \
     form/graph/graphbarsitem.h \
+    form/graph/graphbaseplot.h \
     form/graph/graphcacheditem.h \
     form/graph/grapheditdialog.h \
     form/graph/graphlineitem.h \

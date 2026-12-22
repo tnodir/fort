@@ -2,7 +2,6 @@
 
 #include <QDateTime>
 #include <QGraphicsItem>
-#include <QGraphicsScene>
 #include <QMouseEvent>
 #include <QtMath>
 
@@ -15,7 +14,6 @@ namespace {
 inline constexpr int risingMsecs = 400;
 inline constexpr int scaleMsecs = 400;
 inline constexpr qreal valueHeadroom = 1.1f; // the empty space above the highest bar
-inline constexpr int barOutlineDarker = 150; // as in NetTraffic
 inline constexpr qreal lineCenterOffset = 1.5; // device pixels: a line of 2 is above the value
 inline constexpr int mouseMoveDistance = 3;
 
@@ -36,15 +34,6 @@ QPointF speedSidePos(
     default: // GraphSideTop
         return { x, area.top() };
     }
-}
-
-template<typename T>
-T *createNoPenItem(QGraphicsItem *parent)
-{
-    auto item = new T(parent);
-    item->setPen(Qt::NoPen);
-
-    return item;
 }
 
 int risingHeight(int height, double ratio)
@@ -69,12 +58,6 @@ void appendBar(QVector<QRectF> &rects, const QRectF &rect)
     }
 }
 
-void setBarsColor(GraphBarsItem *item, const QColor &color)
-{
-    item->setBrush(color);
-    item->setOutlineBrush(color.darker(barOutlineDarker));
-}
-
 void appendColumn(GraphBarsRects &bars, const GraphColumnRects &rects)
 {
     appendBar(bars.in, rects.in);
@@ -92,9 +75,8 @@ void setRisingBar(GraphBarsItem *item, const QRectF &rect, const QVector<QRectF>
 
 }
 
-GraphPlot::GraphPlot(QWidget *parent) : QGraphicsView(parent)
+GraphPlot::GraphPlot(QWidget *parent) : GraphBasePlot(parent)
 {
-    setupView();
     setupItems();
     setupScrollTimer();
     setupRisingAnimation();
@@ -114,7 +96,7 @@ void GraphPlot::setGraphVisible(bool v)
         stopGraphAnimations();
     }
 
-    m_axesChanged = true; // the graph or the text alone is laid out
+    setAxesChanged(); // the graph or the text alone is laid out
 }
 
 void GraphPlot::setAnimated(bool v)
@@ -135,79 +117,6 @@ void GraphPlot::setGraphType(GraphType v)
     updateItemsVisible();
 }
 
-void GraphPlot::setTotalVisible(bool v)
-{
-    m_totalVisible = v;
-
-    updateItemsVisible();
-}
-
-void GraphPlot::setInVisible(bool v)
-{
-    m_inVisible = v;
-
-    updateItemsVisible();
-}
-
-void GraphPlot::setOutVisible(bool v)
-{
-    m_outVisible = v;
-
-    updateItemsVisible();
-}
-
-void GraphPlot::setAxisLines(int v)
-{
-    if (m_axes.axisLines() == v)
-        return;
-
-    m_axes.setAxisLines(v);
-
-    m_axesChanged = true;
-}
-
-void GraphPlot::setAxisTicksVisible(bool v)
-{
-    if (m_axes.axisTicksVisible() == v)
-        return;
-
-    m_axes.setAxisTicksVisible(v);
-
-    m_axesChanged = true;
-}
-
-void GraphPlot::setGridVisible(bool v)
-{
-    m_axes.setGridVisible(v);
-}
-
-void GraphPlot::setYAxisLabelsVisible(bool v)
-{
-    if (m_axes.yAxisLabelsVisible() == v)
-        return;
-
-    m_axes.setYAxisLabelsVisible(v);
-
-    m_axesChanged = true;
-}
-
-void GraphPlot::setBorderWidth(int v)
-{
-    if (m_borderWidth == v)
-        return;
-
-    m_borderWidth = v;
-
-    m_axesChanged = true;
-}
-
-void GraphPlot::setUnitFormat(FormatUtil::SizeFormat v)
-{
-    m_axes.setUnitFormat(v);
-
-    m_axesChanged = true; // the tick labels are changed
-}
-
 bool GraphPlot::speedVisible() const
 {
     return m_speedBox->isVisible();
@@ -225,7 +134,7 @@ void GraphPlot::setSpeedVisible(bool v)
 
     m_speedBox->setVisible(v);
 
-    m_axesChanged = true; // the speed column is changed
+    setAxesChanged(); // the speed column is changed
 }
 
 void GraphPlot::setSpeedPosition(GraphSide v)
@@ -235,7 +144,7 @@ void GraphPlot::setSpeedPosition(GraphSide v)
 
     m_speedPosition = v;
 
-    m_axesChanged = true; // the speed's margin is changed
+    setAxesChanged(); // the speed's margin is changed
 }
 
 void GraphPlot::setSpeedInside(bool v)
@@ -246,9 +155,9 @@ void GraphPlot::setSpeedInside(bool v)
     m_speedInside = v;
 
     // The outside speed is out of the plot area
-    m_speedBox->setParentItem(v ? m_plotArea : nullptr);
+    m_speedBox->setParentItem(v ? plotArea() : nullptr);
 
-    m_axesChanged = true;
+    setAxesChanged();
 }
 
 void GraphPlot::setSpeedSwapped(bool v)
@@ -260,7 +169,7 @@ void GraphPlot::setSpeedSwapped(bool v)
 void GraphPlot::setSpeedText(const QString &inText, const QString &outText)
 {
     if (m_speedBox->setText(inText, outText)) {
-        m_axesChanged = true; // the speed column may be widened
+        setAxesChanged(); // the speed column may be widened
     }
 }
 
@@ -271,22 +180,11 @@ GraphPoint GraphPlot::pointAt(qint64 unixTime) const
 
 void GraphPlot::setColors(const ColorArray &colors)
 {
-    // Background Color
-    const QColor bgColor = colors[GraphColorBg];
-    const bool isTransparentBg = (bgColor == Qt::transparent);
+    GraphBasePlot::setColors(colors);
 
-    setBackgroundBrush(isTransparentBg ? QBrush(Qt::NoBrush) : QBrush(bgColor));
-
-    // Graph Inbound
-    setBarsColor(m_barsIn, colors[GraphColorIn]);
+    // Graph Rising Bars
     setBarsColor(m_risingIn, colors[GraphColorIn]);
-
-    // Graph Outbound
-    setBarsColor(m_barsOut, colors[GraphColorOut]);
     setBarsColor(m_risingOut, colors[GraphColorOut]);
-
-    // Graph Total
-    setBarsColor(m_barsTotal, colors[GraphColorTotal]);
     setBarsColor(m_risingTotal, colors[GraphColorTotal]);
 
     // Graph Lines
@@ -297,29 +195,15 @@ void GraphPlot::setColors(const ColorArray &colors)
     m_lineOut->setColor(colors[GraphColorOut]);
 
     // Text Speed
-    m_speedBox->setColors(
-            bgColor, colors[GraphColorIn], colors[GraphColorOut], colors[GraphColorSpeedLabel]);
-
-    // Border
-    m_border->setBrush(colors[GraphColorBorder]);
-
-    // Grid, Axis, Tick Labels
-    m_axes.setColors(
-            colors[GraphColorGrid], colors[GraphColorAxis], colors[GraphColorTickLabel]);
-}
-
-void GraphPlot::setTickLabelFont(const QFont &font)
-{
-    m_axes.setTickLabelFont(font);
-
-    m_axesChanged = true; // the tick labels' sizes are changed
+    m_speedBox->setColors(colors[GraphColorBg], colors[GraphColorIn], colors[GraphColorOut],
+            colors[GraphColorSpeedLabel]);
 }
 
 void GraphPlot::setSpeedLabelFont(const QFont &font)
 {
     m_speedBox->setTextFont(font);
 
-    m_axesChanged = true; // the speed column is changed
+    setAxesChanged(); // the speed column is changed
 }
 
 void GraphPlot::addPoint(const GraphPoint &point)
@@ -350,27 +234,16 @@ void GraphPlot::replot()
     updateScroll();
 }
 
-void GraphPlot::resizeEvent(QResizeEvent *event)
-{
-    QGraphicsView::resizeEvent(event);
-
-    setSceneRect(viewport()->rect());
-
-    m_axesChanged = true;
-
-    emit resized(event);
-}
-
 void GraphPlot::hideEvent(QHideEvent *event)
 {
-    QGraphicsView::hideEvent(event);
+    GraphBasePlot::hideEvent(event);
 
     m_scrollTimer.stop(); // the hidden graph isn't replotted
 }
 
 void GraphPlot::mousePressEvent(QMouseEvent *event)
 {
-    QGraphicsView::mousePressEvent(event);
+    GraphBasePlot::mousePressEvent(event);
     event->accept();
 
     m_mousePressed = true;
@@ -380,7 +253,7 @@ void GraphPlot::mousePressEvent(QMouseEvent *event)
 
 void GraphPlot::mouseDoubleClickEvent(QMouseEvent *event)
 {
-    QGraphicsView::mouseDoubleClickEvent(event);
+    GraphBasePlot::mouseDoubleClickEvent(event);
     event->accept();
 
     emit mouseDoubleClick(event);
@@ -388,7 +261,7 @@ void GraphPlot::mouseDoubleClickEvent(QMouseEvent *event)
 
 void GraphPlot::mouseMoveEvent(QMouseEvent *event)
 {
-    QGraphicsView::mouseMoveEvent(event);
+    GraphBasePlot::mouseMoveEvent(event);
 
     if (!m_mousePressed || !checkMouseHasMoved(event))
         return;
@@ -403,7 +276,7 @@ void GraphPlot::mouseMoveEvent(QMouseEvent *event)
 
 void GraphPlot::mouseReleaseEvent(QMouseEvent *event)
 {
-    QGraphicsView::mouseReleaseEvent(event);
+    GraphBasePlot::mouseReleaseEvent(event);
 
     if (!m_mousePressed)
         return;
@@ -418,6 +291,35 @@ void GraphPlot::mouseReleaseEvent(QMouseEvent *event)
     }
 }
 
+void GraphPlot::updateItemsVisible()
+{
+    // The hidden graphs' bars are empty
+    for (auto item : { barsIn(), barsOut(), barsTotal() }) {
+        item->setVisible(!isLine());
+    }
+
+    updateLinesVisible();
+}
+
+void GraphPlot::updateGraph()
+{
+    updateBars();
+    updateRisingBars();
+    updateSpeedBox();
+}
+
+void GraphPlot::updateBarsOutline()
+{
+    GraphBasePlot::updateBarsOutline();
+
+    // A device pixel's outline
+    const qreal width = 1 / devicePixelRatioF();
+
+    for (auto item : { m_risingIn, m_risingOut, m_risingTotal }) {
+        item->setOutlineWidth(width);
+    }
+}
+
 bool GraphPlot::checkMouseHasMoved(QMouseEvent *event)
 {
     if (!m_mouseHasMoved) {
@@ -429,83 +331,33 @@ bool GraphPlot::checkMouseHasMoved(QMouseEvent *event)
     return m_mouseHasMoved;
 }
 
-void GraphPlot::setupView()
-{
-    setFrameShape(QFrame::NoFrame);
-    setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    setAlignment(Qt::AlignLeft | Qt::AlignTop);
-    setFocusPolicy(Qt::NoFocus);
-    setInteractive(false);
-
-    viewport()->setAutoFillBackground(false);
-
-    auto scene = new QGraphicsScene(this);
-    scene->setItemIndexMethod(QGraphicsScene::NoIndex);
-
-    setScene(scene);
-}
-
 void GraphPlot::setupItems()
 {
-    auto scene = this->scene();
-
-    // Grid
-    m_axes.setupGrid(scene);
-
-    // Plot Area: Clips the graphs and the text speed
-    m_plotArea = scene->addRect(QRectF(), Qt::NoPen);
-    m_plotArea->setFlag(QGraphicsItem::ItemClipsChildrenToShape);
-
-    // Bars: Scrolled together
-    m_bars = createNoPenItem<QGraphicsRectItem>(m_plotArea);
-
-    // Graph Inbound
-    m_barsIn = new GraphBarsItem(m_bars);
-    m_risingIn = new GraphBarsItem(m_barsIn);
-
-    // Graph Outbound
-    m_barsOut = new GraphBarsItem(m_bars);
-    m_risingOut = new GraphBarsItem(m_barsOut);
-
-    // Graph Total: Over the bars
-    m_barsTotal = new GraphBarsItem(m_bars);
-    m_risingTotal = new GraphBarsItem(m_barsTotal);
-
-    // The scrolled bars aren't repainted
-    for (auto item : { m_barsIn, m_barsOut, m_barsTotal }) {
-        item->setCached(true);
-    }
+    // Graph Rising Bars
+    m_risingIn = new GraphBarsItem(barsIn());
+    m_risingOut = new GraphBarsItem(barsOut());
+    m_risingTotal = new GraphBarsItem(barsTotal());
 
     // Graph Lines: The total is below, with the area's fill
-    m_lineTotal = new GraphLineItem(m_bars);
+    m_lineTotal = new GraphLineItem(bars());
     m_lineTotal->setFillVisible(true);
 
     // Without the total: the in and out areas' fills are below both lines
-    m_fillIn = new GraphLineItem(m_bars);
-    m_fillOut = new GraphLineItem(m_bars);
+    m_fillIn = new GraphLineItem(bars());
+    m_fillOut = new GraphLineItem(bars());
 
     for (auto item : { m_fillIn, m_fillOut }) {
         item->setLineVisible(false);
         item->setFillVisible(true);
     }
 
-    m_lineIn = new GraphLineItem(m_bars);
-    m_lineOut = new GraphLineItem(m_bars);
+    m_lineIn = new GraphLineItem(bars());
+    m_lineOut = new GraphLineItem(bars());
 
     updateItemsVisible();
 
     // Text Speed
-    m_speedBox = new GraphSpeedItem(m_plotArea);
-
-    // Axes
-    m_axes.setupAxes(scene);
-
-    // Border: Over all
-    m_border = new GraphBarsItem();
-    scene->addItem(m_border);
-
-    m_axes.setTickLabelFont(font());
+    m_speedBox = new GraphSpeedItem(plotArea());
 }
 
 void GraphPlot::setupScrollTimer()
@@ -536,8 +388,8 @@ void GraphPlot::setupScaleAnimation()
 
 void GraphPlot::updateGraphItemsVisible()
 {
-    m_axes.setVisible(m_graphVisible);
-    m_bars->setVisible(m_graphVisible);
+    axes().setVisible(m_graphVisible);
+    bars()->setVisible(m_graphVisible);
 }
 
 void GraphPlot::stopGraphAnimations()
@@ -550,26 +402,16 @@ void GraphPlot::stopGraphAnimations()
     setValueUpper(m_valueTarget);
 }
 
-void GraphPlot::updateItemsVisible()
-{
-    // The hidden graphs' bars are empty
-    for (auto item : { m_barsIn, m_barsOut, m_barsTotal }) {
-        item->setVisible(!isLine());
-    }
-
-    updateLinesVisible();
-}
-
 void GraphPlot::updateLinesVisible()
 {
     const bool isLine = this->isLine();
-    const bool isInOutFilled = isLine && !m_totalVisible;
+    const bool isInOutFilled = isLine && !totalVisible();
 
-    m_lineTotal->setVisible(isLine && m_totalVisible);
-    m_fillIn->setVisible(isInOutFilled && m_inVisible);
-    m_fillOut->setVisible(isInOutFilled && m_outVisible);
-    m_lineIn->setVisible(isLine && m_inVisible);
-    m_lineOut->setVisible(isLine && m_outVisible);
+    m_lineTotal->setVisible(isLine && totalVisible());
+    m_fillIn->setVisible(isInOutFilled && inVisible());
+    m_fillOut->setVisible(isInOutFilled && outVisible());
+    m_lineIn->setVisible(isLine && inVisible());
+    m_lineOut->setVisible(isLine && outVisible());
 }
 
 int GraphPlot::secondPixels() const
@@ -590,22 +432,6 @@ int GraphPlot::keyRangeSize() const
 qint64 GraphPlot::keyLower() const
 {
     return m_points.lastUnixTime() - keyRangeSize();
-}
-
-GraphBits GraphPlot::visibleBits(const GraphPoint &point) const
-{
-    return {
-        m_inVisible ? point.inBits : 0,
-        m_outVisible ? point.outBits : 0,
-        m_totalVisible ? (point.inBits + point.outBits) : 0,
-    };
-}
-
-quint64 GraphPlot::visibleMaxBits(const GraphPoint &point) const
-{
-    const GraphBits bits = visibleBits(point);
-
-    return std::max({ bits.in, bits.out, bits.total });
 }
 
 quint64 GraphPlot::maxBits(qint64 keyLower) const
@@ -644,85 +470,34 @@ void GraphPlot::animateValueUpper(double v)
     }
 
     // Change the scale smoothly from the shown one
-    m_scaleAnimation.start(m_valueUpper, v);
-}
-
-void GraphPlot::setValueUpper(double v)
-{
-    if (m_valueUpper == v)
-        return;
-
-    m_valueUpper = v;
-    m_axesChanged = true;
+    m_scaleAnimation.start(valueUpper(), v);
 }
 
 void GraphPlot::updateScale(double value)
 {
     setValueUpper(value);
 
-    if (m_axesChanged) {
+    if (axesChanged()) {
         redraw();
     }
-}
-
-void GraphPlot::redraw()
-{
-    // The axes depend on the value range, the view's size and the tick labels only
-    if (m_axesChanged) {
-        m_axesChanged = false;
-        layoutAxes();
-    }
-
-    updateBars();
-    updateRisingBars();
-    updateSpeedBox();
 }
 
 void GraphPlot::redrawText()
 {
     // The text alone depends on the view's size only
-    if (m_axesChanged) {
-        m_axesChanged = false;
+    if (takeAxesChanged()) {
         layoutText();
     }
 
     updateSpeedBox();
 }
 
-void GraphPlot::layoutAxes()
-{
-    m_axes.layout(axesView(), speedMargins(), m_valueUpper);
-
-    updatePlotArea();
-    updateBorder();
-}
-
 void GraphPlot::layoutText()
 {
     // The text is clipped by the view
-    m_plotArea->setRect(viewport()->rect());
+    plotArea()->setRect(viewport()->rect());
 
     updateBorder();
-}
-
-void GraphPlot::updatePlotArea()
-{
-    // Clip the bars at their bottom in device pixels
-    QRectF plotRect = axisRect();
-    plotRect.setBottom(barsBottom() / devicePixelRatioF());
-
-    m_plotArea->setRect(plotRect);
-}
-
-GraphAxesView GraphPlot::axesView() const
-{
-    return { borderWidth(), borderPixels(), devicePixelRatioF(), viewport()->rect() };
-}
-
-int GraphPlot::borderPixels() const
-{
-    // Device pixels of the border's lines
-    return (m_borderWidth > 0) ? qMax(qRound(m_borderWidth * devicePixelRatioF()), 1) : 0;
 }
 
 void GraphPlot::startRising(qint64 unixTime)
@@ -779,19 +554,7 @@ void GraphPlot::updateBars()
         appendColumn(bars, rects);
     }
 
-    m_barsIn->setRects(bars.in);
-    m_barsOut->setRects(bars.out);
-    m_barsTotal->setRects(bars.total);
-}
-
-void GraphPlot::updateBarsOutline()
-{
-    // A device pixel's outline
-    const qreal width = 1 / devicePixelRatioF();
-
-    for (auto item : { m_barsIn, m_barsOut, m_barsTotal, m_risingIn, m_risingOut, m_risingTotal }) {
-        item->setOutlineWidth(width);
-    }
+    setBarsRects(bars);
 }
 
 void GraphPlot::updateRisingBars()
@@ -870,7 +633,7 @@ void GraphPlot::updateScroll()
     // Without animation or for the empty bars, which look the same when scrolled by a second,
     // don't wake up to scroll by pixels
     if (!m_animated || m_barsEmpty) {
-        m_bars->setX(0);
+        bars()->setX(0);
         return;
     }
 
@@ -879,7 +642,7 @@ void GraphPlot::updateScroll()
     const qint64 msecs = QDateTime::currentMSecsSinceEpoch() - m_points.lastUnixTime() * 1000;
     const int shift = int(qBound(qint64(0), msecs * secondPixels / 1000, qint64(secondPixels)));
 
-    m_bars->setX(-shift / devicePixelRatioF());
+    bars()->setX(-shift / devicePixelRatioF());
 
     if (shift < secondPixels) {
         // Wait for the next pixel
@@ -951,47 +714,6 @@ QPointF GraphPlot::speedBoxPos(const QSizeF &size) const
     return pos.toPoint();
 }
 
-void GraphPlot::updateBorder()
-{
-    const int linePixels = borderPixels();
-    if (linePixels == 0) {
-        m_border->setRects({});
-        return;
-    }
-
-    // The lines of device pixels at the view's edges
-    const qreal dpr = devicePixelRatioF();
-    const QSize size = viewport()->size();
-    const qreal width = qRound(size.width() * dpr) / dpr;
-    const qreal height = qRound(size.height() * dpr) / dpr;
-    const qreal line = linePixels / dpr;
-
-    m_border->setRects({
-            QRectF(0, 0, width, line),
-            QRectF(0, height - line, width, line),
-            QRectF(0, 0, line, height),
-            QRectF(width - line, 0, line, height),
-    });
-}
-
-int GraphPlot::barsBottom() const
-{
-    return m_axes.barsBottom(axesView());
-}
-
-int GraphPlot::barHeight(quint64 bits) const
-{
-    if (bits == 0)
-        return 0;
-
-    // Values above the range are clipped anyway
-    const double ratio = qMin(bits / m_valueUpper, 1.0);
-    const int height = qRound(ratio * axisRect().height() * devicePixelRatioF());
-
-    // At least a pixel for the small traffic
-    return qMax(height, 1);
-}
-
 QVector<GraphColumn> GraphPlot::visibleColumns(qint64 keyLower) const
 {
     const qreal dpr = devicePixelRatioF();
@@ -1014,43 +736,6 @@ QVector<GraphColumn> GraphPlot::visibleColumns(qint64 keyLower) const
     }
 
     return columns;
-}
-
-GraphColumn GraphPlot::columnAt(qreal x, qreal width, const GraphPoint &point) const
-{
-    const GraphBits bits = visibleBits(point);
-
-    return { point.unixTime, x, width, barHeight(bits.in), barHeight(bits.out),
-        barHeight(bits.total) };
-}
-
-GraphColumnRects GraphPlot::columnRects(const GraphColumn &column) const
-{
-    // The smaller bar is in front of the bigger one: the bigger one is visible above it only
-    const int frontHeight = qMin(column.inHeight, column.outHeight);
-    const int backHeight = qMax(column.inHeight, column.outHeight);
-
-    const QRectF frontRect = barRect(column, 0, frontHeight);
-    const QRectF backRect = barRect(column, frontHeight, backHeight);
-
-    // The total (in + out) is above the bigger one
-    const int totalHeight = qMax(column.totalHeight, backHeight);
-    const QRectF totalRect = barRect(column, backHeight, totalHeight);
-
-    if (column.inHeight <= column.outHeight) {
-        return { frontRect, backRect, totalRect };
-    }
-
-    return { backRect, frontRect, totalRect };
-}
-
-QRectF GraphPlot::barRect(const GraphColumn &column, int fromHeight, int toHeight) const
-{
-    // In device pixels: the adjacent bars have no gaps with a fractional scale
-    const qreal dpr = devicePixelRatioF();
-    const int bottom = barsBottom();
-
-    return QRectF(column.x, (bottom - toHeight) / dpr, column.width, (toHeight - fromHeight) / dpr);
 }
 
 QPointF GraphPlot::linePoint(const GraphColumn &column, int height) const

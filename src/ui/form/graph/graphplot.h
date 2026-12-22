@@ -1,53 +1,14 @@
 #ifndef GRAPHPLOT_H
 #define GRAPHPLOT_H
 
-#include <QGraphicsView>
 #include <QTimer>
-#include <QVarLengthArray>
 
-#include "graph_types.h"
 #include "graphanimation.h"
-#include "graphaxes.h"
+#include "graphbaseplot.h"
 #include "graphpoints.h"
 
-class GraphBarsItem;
 class GraphLineItem;
 class GraphSpeedItem;
-
-class QGraphicsRectItem;
-
-// A second's bits of the visible graphs, else 0
-struct GraphBits
-{
-    quint64 in = 0;
-    quint64 out = 0;
-    quint64 total = 0;
-};
-
-// A second's bars: in and out are overlapped
-struct GraphColumn
-{
-    qint64 unixTime = 0;
-    qreal x = 0;
-    qreal width = 0;
-    int inHeight = 0; // device pixels
-    int outHeight = 0; // device pixels
-    int totalHeight = 0; // device pixels: of in + out
-};
-
-struct GraphColumnRects
-{
-    QRectF in;
-    QRectF out;
-    QRectF total;
-};
-
-struct GraphBarsRects
-{
-    QVector<QRectF> in;
-    QVector<QRectF> out;
-    QVector<QRectF> total;
-};
 
 struct GraphLinePoints
 {
@@ -56,13 +17,12 @@ struct GraphLinePoints
     QVector<QPointF> total;
 };
 
-class GraphPlot : public QGraphicsView
+// The live graph of the seconds' speeds, scrolled to the current time
+class GraphPlot : public GraphBasePlot
 {
     Q_OBJECT
 
 public:
-    using ColorArray = QVarLengthArray<QColor, GraphColorCount>;
-
     explicit GraphPlot(QWidget *parent = nullptr);
 
     bool mousePressed() const { return m_mousePressed; }
@@ -79,15 +39,6 @@ public:
 
     bool isLine() const { return m_graphType == GraphTypeLine; }
 
-    bool totalVisible() const { return m_totalVisible; }
-    void setTotalVisible(bool v);
-
-    bool inVisible() const { return m_inVisible; }
-    void setInVisible(bool v);
-
-    bool outVisible() const { return m_outVisible; }
-    void setOutVisible(bool v);
-
     int barWidth() const { return m_barWidth; }
     void setBarWidth(int v) { m_barWidth = v; }
 
@@ -96,24 +47,6 @@ public:
 
     bool animated() const { return m_animated; }
     void setAnimated(bool v);
-
-    int axisLines() const { return m_axes.axisLines(); }
-    void setAxisLines(int v);
-
-    bool axisTicksVisible() const { return m_axes.axisTicksVisible(); }
-    void setAxisTicksVisible(bool v);
-
-    bool gridVisible() const { return m_axes.gridVisible(); }
-    void setGridVisible(bool v);
-
-    bool yAxisLabelsVisible() const { return m_axes.yAxisLabelsVisible(); }
-    void setYAxisLabelsVisible(bool v);
-
-    int borderWidth() const { return m_borderWidth; }
-    void setBorderWidth(int v);
-
-    FormatUtil::SizeFormat unitFormat() const { return m_axes.unitFormat(); }
-    void setUnitFormat(FormatUtil::SizeFormat v);
 
     // -1: chosen by the speed
     int speedPower() const { return m_speedPower; }
@@ -140,8 +73,7 @@ public:
 
     GraphPoint pointAt(qint64 unixTime) const;
 
-    void setColors(const GraphPlot::ColorArray &colors);
-    void setTickLabelFont(const QFont &font);
+    void setColors(const GraphBasePlot::ColorArray &colors) override;
     void setSpeedLabelFont(const QFont &font);
 
     void addPoint(const GraphPoint &point);
@@ -149,7 +81,6 @@ public:
     void cancelMousePressAndDragging();
 
 signals:
-    void resized(QResizeEvent *event);
     void mouseDoubleClick(QMouseEvent *event);
     void mouseRightClick(QMouseEvent *event);
     void mouseDragBegin(QMouseEvent *event);
@@ -160,7 +91,6 @@ public slots:
     void replot();
 
 protected:
-    void resizeEvent(QResizeEvent *event) override;
     void hideEvent(QHideEvent *event) override;
 
     void mousePressEvent(QMouseEvent *event) override;
@@ -168,10 +98,16 @@ protected:
     void mouseMoveEvent(QMouseEvent *event) override;
     void mouseReleaseEvent(QMouseEvent *event) override;
 
+    void updateItemsVisible() override;
+
+    QMargins axisMargins() const override { return speedMargins(); }
+    void updateGraph() override;
+
+    void updateBarsOutline() override;
+
 private:
     bool checkMouseHasMoved(QMouseEvent *event);
 
-    void setupView();
     void setupItems();
     void setupScrollTimer();
     void setupRisingAnimation();
@@ -180,35 +116,23 @@ private:
     void updateGraphItemsVisible();
     void stopGraphAnimations();
 
-    void updateItemsVisible();
     void updateLinesVisible();
 
     int secondPixels() const;
     int keyRangeSize() const;
     qint64 keyLower() const;
 
-    GraphBits visibleBits(const GraphPoint &point) const;
-    quint64 visibleMaxBits(const GraphPoint &point) const;
     quint64 maxBits(qint64 keyLower) const;
     double targetValueUpper(quint64 bits) const;
     void animateValueUpper(double v);
-    void setValueUpper(double v);
     void updateScale(double value);
 
-    void redraw();
     void redrawText();
 
-    void layoutAxes();
     void layoutText();
-
-    const QRect &axisRect() const { return m_axes.axisRect(); }
-    void updatePlotArea();
-    GraphAxesView axesView() const;
-    int borderPixels() const;
 
     void startRising(qint64 unixTime);
     void updateBars();
-    void updateBarsOutline();
     void updateRisingBars();
     void updateLines(const QVector<GraphColumn> &columns);
     void appendLineStart(GraphLinePoints &points, const QVector<GraphColumn> &columns) const;
@@ -220,14 +144,8 @@ private:
     bool isSpeedOutside() const;
     QMargins speedMargins() const;
     QPointF speedBoxPos(const QSizeF &size) const;
-    void updateBorder();
 
-    int barsBottom() const;
-    int barHeight(quint64 bits) const;
     QVector<GraphColumn> visibleColumns(qint64 keyLower) const;
-    GraphColumn columnAt(qreal x, qreal width, const GraphPoint &point) const;
-    GraphColumnRects columnRects(const GraphColumn &column) const;
-    QRectF barRect(const GraphColumn &column, int fromHeight, int toHeight) const;
     QPointF linePoint(const GraphColumn &column, int height) const;
 
 private:
@@ -236,11 +154,7 @@ private:
     bool m_mouseDragging : 1 = false;
     bool m_mouseHasMoved : 1 = false;
     bool m_animated : 1 = false;
-    bool m_axesChanged : 1 = true;
     bool m_barsEmpty : 1 = true;
-    bool m_totalVisible : 1 = false;
-    bool m_inVisible : 1 = true;
-    bool m_outVisible : 1 = true;
     bool m_speedInside : 1 = true;
 
     GraphType m_graphType = GraphTypeColumn;
@@ -251,21 +165,14 @@ private:
 
     int m_maxSeconds = 500;
     int m_barWidth = 5; // pixels per second
-    int m_borderWidth = 0; // pixels
 
-    double m_valueUpper = 5; // shown
     double m_valueTarget = 5;
 
     qint64 m_fixedValueMax = 0;
     qint64 m_risingTime = 0;
 
-    QGraphicsRectItem *m_plotArea = nullptr;
-    QGraphicsRectItem *m_bars = nullptr;
-    GraphBarsItem *m_barsIn = nullptr;
-    GraphBarsItem *m_barsOut = nullptr;
     GraphBarsItem *m_risingIn = nullptr;
     GraphBarsItem *m_risingOut = nullptr;
-    GraphBarsItem *m_barsTotal = nullptr;
     GraphBarsItem *m_risingTotal = nullptr;
     GraphLineItem *m_lineTotal = nullptr;
     GraphLineItem *m_fillIn = nullptr;
@@ -273,7 +180,6 @@ private:
     GraphLineItem *m_lineIn = nullptr;
     GraphLineItem *m_lineOut = nullptr;
     GraphSpeedItem *m_speedBox = nullptr;
-    GraphBarsItem *m_border = nullptr;
 
     QPoint m_mousePressPos;
 
@@ -284,7 +190,6 @@ private:
     GraphAnimation m_risingAnimation;
     GraphAnimation m_scaleAnimation;
 
-    GraphAxes m_axes;
     GraphPoints m_points;
 };
 
