@@ -211,9 +211,24 @@ TEST_F(ControlCommandListTest, zone)
     ASSERT_TRUE(m_confZoneManager.addOrUpdateZone(zone));
 
     // Without the text
-    ASSERT_EQ(list(ControlCommandZone()),
-            QStringList("customUrl=0 enabled=0 formData= id=1 jsonFilter= name=\"My Zone\""
-                        " source=text url="));
+    const QString line = "customUrl=0 enabled=0 formData= id=1 jsonFilter= name=\"My Zone\""
+                         " source=text url=";
+
+    ASSERT_EQ(list(ControlCommandZone()), QStringList(line));
+
+    ASSERT_EQ(process(ControlCommandZone(), { "get", "1" }).errorMessage, line);
+
+    for (const char *action : { "get", "del" }) {
+        for (const char *zoneId : { "2", "0", "257", "A" }) {
+            const ProcessCommandResult r = process(ControlCommandZone(), { action, zoneId });
+            ASSERT_TRUE(r.ok) << action << zoneId;
+            ASSERT_EQ(r.commandResult, Control::CommandResultError) << action << zoneId;
+            ASSERT_EQ(r.errorMessage, "Zone not found") << action << zoneId;
+        }
+    }
+
+    // The zone id is required
+    ASSERT_FALSE(process(ControlCommandZone(), { "get" }).ok);
 }
 
 TEST_F(ControlCommandListTest, group)

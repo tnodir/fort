@@ -7,7 +7,6 @@
 #include <model/zonesourcewrapper.h>
 #include <task/taskinfozonedownloader.h>
 #include <task/taskmanager.h>
-#include <util/conf/confutil.h>
 #include <util/json/jsonfilter.h>
 
 #include "controlcommandutil.h"
@@ -21,13 +20,14 @@ enum ZoneAction : qint8 {
     ZoneActionUpdate = 0,
     ZoneActionAdd,
     ZoneActionDel,
+    ZoneActionGet,
     ZoneActionList,
 };
 
 QStringList zoneActionNames()
 {
     // Sync with enum ZoneAction
-    return { "update", "add", "del", "list" };
+    return { "update", "add", "del", "get", "list" };
 }
 
 ZoneAction zoneActionByText(const QString &commandText)
@@ -42,6 +42,7 @@ int zoneActionArgsCount(ZoneAction zoneAction)
     case ZoneActionAdd:
         return 3;
     case ZoneActionDel:
+    case ZoneActionGet:
         return 2;
     default:
         return 1;
@@ -143,31 +144,41 @@ QString zoneLine(const Zone &zone)
     return ControlCommandUtil::fieldsToTextWithId(fields, zone.zoneId);
 }
 
+bool loadZoneByArg(ProcessCommandResult &r, Zone &zone, const QVariantList &args)
+{
+    if (!confZoneManager()->loadZoneById(zone, args.value(1).toInt())) {
+        ControlCommandUtil::setErrorResult(r, "Zone not found");
+        return false;
+    }
+
+    return true;
+}
+
+bool getZoneFields(ProcessCommandResult &r, const QVariantList &args)
+{
+    Zone zone;
+
+    if (loadZoneByArg(r, zone, args)) {
+        r.errorMessage = zoneLine(zone);
+    }
+
+    return true;
+}
+
 bool listZones(ProcessCommandResult &r)
 {
     return ControlCommandUtil::listObjects(
             r, [](const auto &func) { return confZoneManager()->walkZones(func); }, zoneLine);
 }
 
-quint8 argZoneId(const QVariantList &args)
-{
-    const uint zoneId = args.value(1).toUInt();
-
-    return (zoneId <= uint(ConfUtil::zoneMaxCount())) ? zoneId : 0;
-}
-
 bool deleteZone(ProcessCommandResult &r, const QVariantList &args)
 {
-    auto confZoneManager = Fort::confZoneManager();
+    Zone zone;
 
-    const quint8 zoneId = argZoneId(args);
-
-    if (zoneId == 0 || confZoneManager->zoneNameById(zoneId).isEmpty()) {
-        ControlCommandUtil::setErrorResult(r, "Zone not found");
+    if (!loadZoneByArg(r, zone, args))
         return true;
-    }
 
-    return confZoneManager->deleteZone(zoneId);
+    return confZoneManager()->deleteZone(zone.zoneId);
 }
 
 bool processCommandZoneAction(
@@ -180,6 +191,9 @@ bool processCommandZoneAction(
     }
     case ZoneActionAdd: {
         return addZone(r, args);
+    }
+    case ZoneActionGet: {
+        return getZoneFields(r, args);
     }
     case ZoneActionList: {
         return listZones(r);
@@ -198,7 +212,7 @@ bool ControlCommandZone::processCommand(const ProcessCommandArgs &p, ProcessComm
     if (zoneAction == ZoneActionInvalid) {
         r.errorMessage = "Usage: zone update"
                          " | zone add <zone-name> <file-path> [<key>=<value>...]"
-                         " | zone del <zone-id>"
+                         " | zone del|get <zone-id>"
                          " | zone list";
         return false;
     }
