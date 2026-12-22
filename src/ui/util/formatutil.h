@@ -39,6 +39,8 @@ public:
     // The speeds are in bits per second, shown in bits or bytes by the format
     static int getSpeedPower(qint64 bitsPerSecond, SizeFormat format = SpeedTraditionalFormat);
 
+    static qreal unitBits(int power, SizeFormat format);
+
     static qreal speedInUnit(
             qreal bitsPerSecond, int power, SizeFormat format = SpeedTraditionalFormat);
 

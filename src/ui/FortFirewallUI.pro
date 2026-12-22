@@ -174,6 +174,7 @@ SOURCES += \
     form/graph/grapheditdialog.cpp \
     form/graph/graphlineitem.cpp \
     form/graph/graphoptionsarea.cpp \
+    form/graph/graphperiodplot.cpp \
     form/graph/graphplot.cpp \
     form/graph/graphpoints.cpp \
     form/graph/graphpopup.cpp \
@@ -621,6 +622,7 @@ HEADERS += \
     form/graph/grapheditdialog.h \
     form/graph/graphlineitem.h \
     form/graph/graphoptionsarea.h \
+    form/graph/graphperiodplot.h \
     form/graph/graphplot.h \
     form/graph/graphpoints.h \
     form/graph/graphpopup.h \

@@ -94,11 +94,16 @@ int FormatUtil::getSpeedPower(qint64 bitsPerSecond, SizeFormat format)
     return getPower(speedSize(bitsPerSecond, format), format);
 }
 
+qreal FormatUtil::unitBits(int power, SizeFormat format)
+{
+    const qreal bits = isBits(format) ? 1 : 8;
+
+    return bits * powerValue(power, format);
+}
+
 qreal FormatUtil::speedInUnit(qreal bitsPerSecond, int power, SizeFormat format)
 {
-    const qreal unitBits = isBits(format) ? 1 : 8;
-
-    return bitsPerSecond / unitBits / powerValue(power, format);
+    return bitsPerSecond / unitBits(power, format);
 }
 
 QString FormatUtil::formatSpeedValue(

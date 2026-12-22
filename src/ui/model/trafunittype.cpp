@@ -17,9 +17,7 @@ QString TrafUnitType::formatTrafUnit(qint64 bytes) const
         return FormatUtil::formatDataSize(bytes, trafPrec);
     }
 
-    const int power = unit - 1;
-
-    return FormatUtil::formatSize(bytes, power, trafPrec);
+    return FormatUtil::formatSize(bytes, unitPower(), trafPrec);
 }
 
 QString TrafUnitType::formatTrafTime(qint32 trafTime) const

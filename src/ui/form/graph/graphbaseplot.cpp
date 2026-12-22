@@ -9,6 +9,13 @@ namespace {
 
 inline constexpr int barOutlineDarker = 150; // as in NetTraffic
 
+inline constexpr QEvent::Type pixelRatioChangeEvent =
+#if QT_VERSION < QT_VERSION_CHECK(6, 6, 0)
+        QEvent::ScreenChangeInternal;
+#else
+        QEvent::DevicePixelRatioChange;
+#endif
+
 template<typename T>
 T *createNoPenItem(QGraphicsItem *parent)
 {
@@ -138,6 +145,19 @@ void GraphBasePlot::setTickLabelFont(const QFont &font)
     m_axes.setTickLabelFont(font);
 
     m_axesChanged = true; // the tick labels' sizes are changed
+}
+
+bool GraphBasePlot::event(QEvent *event)
+{
+    const bool res = QGraphicsView::event(event);
+
+    if (event->type() == pixelRatioChangeEvent) {
+        m_axesChanged = true; // laid out in device pixels
+
+        emit pixelRatioChanged();
+    }
+
+    return res;
 }
 
 void GraphBasePlot::resizeEvent(QResizeEvent *event)

@@ -92,8 +92,10 @@ public:
 
 signals:
     void resized(QResizeEvent *event);
+    void pixelRatioChanged();
 
 protected:
+    bool event(QEvent *event) override;
     void resizeEvent(QResizeEvent *event) override;
 
     bool axesChanged() const { return m_axesChanged; }
