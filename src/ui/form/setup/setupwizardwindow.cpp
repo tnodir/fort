@@ -12,6 +12,7 @@
 #include <manager/windowmanager.h>
 #include <user/iniuser.h>
 
+#include "pages/setupdnspage.h"
 #include "pages/setupfiltermodepage.h"
 #include "pages/setupschedulepage.h"
 #include "pages/setupservicespage.h"
@@ -111,6 +112,7 @@ void SetupWizardWindow::setupPages()
         new SetupFilterModePage(ctrl()),
         new SetupServicesPage(ctrl()),
         new SetupSchedulePage(ctrl()),
+        new SetupDnsPage(ctrl()),
     };
 
     m_stackedPages = new QStackedWidget();

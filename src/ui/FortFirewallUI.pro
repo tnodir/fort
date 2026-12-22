@@ -227,6 +227,7 @@ SOURCES += \
     form/rule/rulesetarea.cpp \
     form/rule/ruleswindow.cpp \
     form/setup/pages/setupbasepage.cpp \
+    form/setup/pages/setupdnspage.cpp \
     form/setup/pages/setupfiltermodepage.cpp \
     form/setup/pages/setupschedulepage.cpp \
     form/setup/pages/setupservicespage.cpp \
@@ -684,6 +685,7 @@ HEADERS += \
     form/rule/rulesetarea.h \
     form/rule/ruleswindow.h \
     form/setup/pages/setupbasepage.h \
+    form/setup/pages/setupdnspage.h \
     form/setup/pages/setupfiltermodepage.h \
     form/setup/pages/setupschedulepage.h \
     form/setup/pages/setupservicespage.h \
