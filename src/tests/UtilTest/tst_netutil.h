@@ -871,6 +871,25 @@ TEST_F(NetUtilTest, taskHosts)
     ASSERT_TRUE(FileUtil::readFile(filePath, savedText));
     ASSERT_EQ(savedText, QString("*.example.org\nwww.example.com\n"));
 
+    // The cache of another checksum isn't saved and is kept
+    const QString binChecksum = hosts.binChecksum();
+    const QString badFilePath(cachePath + "hosts-bad.txt");
+    FileUtil::removeFile(badFilePath);
+
+    hosts.setBinChecksum("bad");
+    ASSERT_FALSE(hosts.saveAddressesAsText(badFilePath));
+    ASSERT_FALSE(FileUtil::fileExists(badFilePath));
+
+    hosts.setBinChecksum(binChecksum);
+    ASSERT_TRUE(hosts.saveAddressesAsText(filePath));
+
+    // The Zone isn't loaded yet
+    TaskZoneDownloader emptyZone;
+    emptyZone.setZoneId(31);
+    emptyZone.setCachePath(cachePath);
+    ASSERT_FALSE(emptyZone.saveAddressesAsText(badFilePath));
+    ASSERT_FALSE(FileUtil::fileExists(badFilePath));
+
     ASSERT_FALSE(hosts.storeHosts({ u"bad..name" }));
 }
 

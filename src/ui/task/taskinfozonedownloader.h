@@ -69,6 +69,11 @@ public:
 
     // Whether the Zone's addresses are of its inline text or of a local file
     bool isZoneLocal(const Zone &zone) const;
+    // Whether the Zone's addresses are of its inline text, not of a URL or a file
+    bool isInlineZone(const Zone &zone) const;
+
+    // The Zone's inline text, or its addresses from the cache when they are of a URL or a file
+    bool loadZoneText(const Zone &zone, QString &text) const;
 
     // Loads the changed Hosts Zone's names from its cache file into the DB: called by a worker
     // thread. Returns whether the names to match changed.
@@ -99,8 +104,9 @@ private:
     void finishZones();
     void finishRunZones(bool allZones);
     void runPendingZones(bool aborted);
-    void setupTaskWorkerByZone(TaskZoneDownloader *worker, int zoneIndex) const;
+    void setupTaskWorkerByZone(TaskZoneDownloader *worker, const Zone &zone) const;
 
+    QString zoneUrl(const Zone &zone) const;
     static QString zoneUrl(const Zone &zone, const ZoneSourceWrapper &zoneSource);
     static QString zoneFormData(const Zone &zone, const ZoneSourceWrapper &zoneSource);
     static QString zoneJsonFilter(const Zone &zone, const ZoneSourceWrapper &zoneSource);

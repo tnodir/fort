@@ -280,17 +280,18 @@ bool TaskZoneDownloader::loadHosts(const QString &cacheFilePath, const QString &
     return hostRange.fromText(QString::fromUtf8(data));
 }
 
-bool TaskZoneDownloader::saveAddressesAsText(const QString &filePath)
+bool TaskZoneDownloader::loadAddressesText(QString &text) const
 {
     QByteArray data;
+
+    return readCacheFile(cacheFileBinPath(), binChecksum(), data) && cacheDataToText(data, text);
+}
+
+bool TaskZoneDownloader::saveAddressesAsText(const QString &filePath) const
+{
     QString text;
 
-    if (loadCacheData(data) && !data.isEmpty()) {
-        if (!cacheDataToText(data, text))
-            return false;
-    }
-
-    return FileUtil::writeFile(filePath, text);
+    return loadAddressesText(text) && FileUtil::writeFile(filePath, text);
 }
 
 bool TaskZoneDownloader::storeCacheData(const QByteArray &data)

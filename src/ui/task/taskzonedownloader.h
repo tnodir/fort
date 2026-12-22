@@ -93,7 +93,9 @@ public:
     static bool loadHosts(const QString &cacheFilePath, const QString &binChecksum, bool subdomains,
             HostRange &hostRange);
 
-    bool saveAddressesAsText(const QString &filePath);
+    // The cached addresses: a file of another checksum is an error and is kept
+    bool loadAddressesText(QString &text) const;
+    bool saveAddressesAsText(const QString &filePath) const;
 
     QString cacheFileBasePath() const;
     QString cacheFileBinPath() const;

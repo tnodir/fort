@@ -81,7 +81,7 @@ ZonesData TaskInfoZoneDownloader::loadZonesData() const
 
     const int rowCount = zoneListModel()->rowCount();
     for (int zoneIndex = 0; zoneIndex < rowCount; ++zoneIndex) {
-        setupTaskWorkerByZone(&worker, zoneIndex);
+        setupTaskWorkerByZone(&worker, zoneListModel()->zoneRowAt(zoneIndex));
 
         insertZoneId(zones.zonesMask, worker.zoneId());
 
@@ -105,7 +105,7 @@ HostZonesSource TaskInfoZoneDownloader::hostZonesSource() const
 
     const int rowCount = zoneListModel()->rowCount();
     for (int zoneIndex = 0; zoneIndex < rowCount; ++zoneIndex) {
-        setupTaskWorkerByZone(&worker, zoneIndex);
+        setupTaskWorkerByZone(&worker, zoneListModel()->zoneRowAt(zoneIndex));
 
         if (!worker.isHosts())
             continue;
@@ -129,9 +129,26 @@ HostZonesSource TaskInfoZoneDownloader::hostZonesSource() const
 
 bool TaskInfoZoneDownloader::isZoneLocal(const Zone &zone) const
 {
-    const ZoneSourceWrapper zoneSource(zoneListModel()->zoneSourceByCode(zone.sourceCode));
+    return TaskZoneDownloader::isLocalUrl(zoneUrl(zone));
+}
 
-    return TaskZoneDownloader::isLocalUrl(zoneUrl(zone, zoneSource));
+bool TaskInfoZoneDownloader::isInlineZone(const Zone &zone) const
+{
+    return zoneUrl(zone).isEmpty();
+}
+
+bool TaskInfoZoneDownloader::loadZoneText(const Zone &zone, QString &text) const
+{
+    if (isInlineZone(zone)) {
+        text = zone.textInline;
+        return true;
+    }
+
+    TaskZoneDownloader worker;
+
+    setupTaskWorkerByZone(&worker, zone);
+
+    return worker.loadAddressesText(text);
 }
 
 bool TaskInfoZoneDownloader::syncHostZone(
@@ -158,7 +175,7 @@ bool TaskInfoZoneDownloader::saveZoneAsText(const QString &filePath, int zoneInd
 {
     TaskZoneDownloader worker;
 
-    setupTaskWorkerByZone(&worker, zoneIndex);
+    setupTaskWorkerByZone(&worker, zoneListModel()->zoneRowAt(zoneIndex));
 
     return worker.saveAddressesAsText(filePath);
 }
@@ -198,7 +215,7 @@ bool TaskInfoZoneDownloader::setupNextTaskWorker()
     TaskInfo::setupTaskWorker();
     auto worker = zoneDownloader();
 
-    setupTaskWorkerByZone(worker, m_zoneIndex);
+    setupTaskWorkerByZone(worker, zoneListModel()->zoneRowAt(m_zoneIndex));
 
     insertZoneId(m_zones.zonesMask, worker->zoneId());
 
@@ -258,32 +275,38 @@ void TaskInfoZoneDownloader::runPendingZones(bool aborted)
     }
 }
 
-void TaskInfoZoneDownloader::setupTaskWorkerByZone(TaskZoneDownloader *worker, int zoneIndex) const
+void TaskInfoZoneDownloader::setupTaskWorkerByZone(
+        TaskZoneDownloader *worker, const Zone &zone) const
 {
-    const auto &zoneRow = zoneListModel()->zoneRowAt(zoneIndex);
-
-    const ZoneSourceWrapper zoneSource(zoneListModel()->zoneSourceByCode(zoneRow.sourceCode));
+    const ZoneSourceWrapper zoneSource(zoneListModel()->zoneSourceByCode(zone.sourceCode));
     const ZoneTypeWrapper zoneType(zoneListModel()->zoneTypeByCode(zoneSource.zoneType()));
 
-    worker->setZoneEnabled(zoneRow.enabled);
+    worker->setZoneEnabled(zone.enabled);
     worker->setSort(zoneType.sort());
     worker->setIsHosts(zoneType.isHosts());
     worker->setIsJson(zoneType.isJson());
     worker->setHostSubdomains(zoneSource.subdomains());
     worker->setEmptyNetMask(zoneType.emptyNetMask());
-    worker->setZoneId(zoneRow.zoneId);
-    worker->setZoneName(zoneRow.zoneName);
-    worker->setUrl(zoneUrl(zoneRow, zoneSource));
-    worker->setFormData(zoneFormData(zoneRow, zoneSource));
-    worker->setJsonFilter(zoneJsonFilter(zoneRow, zoneSource));
-    worker->setTextInline(zoneRow.textInline);
+    worker->setZoneId(zone.zoneId);
+    worker->setZoneName(zone.zoneName);
+    worker->setUrl(zoneUrl(zone, zoneSource));
+    worker->setFormData(zoneFormData(zone, zoneSource));
+    worker->setJsonFilter(zoneJsonFilter(zone, zoneSource));
+    worker->setTextInline(zone.textInline);
     worker->setPattern(zoneType.pattern());
-    worker->setAddressCount(zoneRow.addressCount);
-    worker->setTextChecksum(zoneRow.textChecksum);
-    worker->setBinChecksum(zoneRow.binChecksum);
+    worker->setAddressCount(zone.addressCount);
+    worker->setTextChecksum(zone.textChecksum);
+    worker->setBinChecksum(zone.binChecksum);
     worker->setCachePath(cachePath());
-    worker->setSourceModTime(zoneRow.sourceModTime);
-    worker->setLastSuccess(zoneRow.lastSuccess);
+    worker->setSourceModTime(zone.sourceModTime);
+    worker->setLastSuccess(zone.lastSuccess);
+}
+
+QString TaskInfoZoneDownloader::zoneUrl(const Zone &zone) const
+{
+    const ZoneSourceWrapper zoneSource(zoneListModel()->zoneSourceByCode(zone.sourceCode));
+
+    return zoneUrl(zone, zoneSource);
 }
 
 QString TaskInfoZoneDownloader::zoneUrl(const Zone &zone, const ZoneSourceWrapper &zoneSource)
