@@ -154,6 +154,11 @@ bool ControlCommandDns::processCommand(const ProcessCommandArgs &p, ProcessComma
     return report ? reportStatus(r) : testServers(p, r);
 }
 
+bool ControlCommandDns::isReadOnly(const QVariantList &args) const
+{
+    return isReportAction(args);
+}
+
 int ControlCommandDns::resultWaitMsecs(const QVariantList &args) const
 {
     return (args.value(0).toString() == "test") ? testResultWaitMsecs

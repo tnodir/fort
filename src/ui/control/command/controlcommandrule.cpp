@@ -388,6 +388,20 @@ bool ControlCommandRule::processCommand(const ProcessCommandArgs &p, ProcessComm
     return processCommandRuleAction(r, p.args, ruleAction, report);
 }
 
+bool ControlCommandRule::isReadOnly(const QVariantList &args) const
+{
+    bool report = false;
+
+    switch (ruleActionByText(args.value(0).toString(), report)) {
+    case RuleActionGet:
+    case RuleActionGetText:
+    case RuleActionList:
+        return true;
+    default:
+        return report;
+    }
+}
+
 bool ControlCommandRule::supportsJson(const QVariantList &args) const
 {
     bool report = false;

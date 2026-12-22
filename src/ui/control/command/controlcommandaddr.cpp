@@ -139,6 +139,13 @@ bool ControlCommandAddr::processCommand(const ProcessCommandArgs &p, ProcessComm
     return processCommandAddrAction(r, p.args, addrAction);
 }
 
+bool ControlCommandAddr::isReadOnly(const QVariantList &args) const
+{
+    const AddrAction addrAction = addrActionByText(args.value(0).toString());
+
+    return addrAction == AddrActionGetText || addrAction == AddrActionGetZones;
+}
+
 ControlCommandBase::ClientFileArg ControlCommandAddr::clientFileArg(const QVariantList &args) const
 {
     switch (clientAddrAction(args)) {

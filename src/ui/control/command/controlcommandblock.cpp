@@ -85,3 +85,8 @@ bool ControlCommandBlock::processCommand(const ProcessCommandArgs &p, ProcessCom
 
     return processCommandBlockAction(r, blockAction, report);
 }
+
+bool ControlCommandBlock::isReadOnly(const QVariantList &args) const
+{
+    return isReportAction(args);
+}

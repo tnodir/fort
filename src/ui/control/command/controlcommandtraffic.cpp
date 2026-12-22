@@ -47,6 +47,11 @@ bool ControlCommandTraffic::processCommand(
     return getAppTraffic(r, p.args);
 }
 
+bool ControlCommandTraffic::isReadOnly(const QVariantList & /*args*/) const
+{
+    return true;
+}
+
 bool ControlCommandTraffic::supportsJson(const QVariantList & /*args*/) const
 {
     return true;

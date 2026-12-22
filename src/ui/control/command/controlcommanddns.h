@@ -7,6 +7,7 @@ class ControlCommandDns : public ControlCommandBase
 {
 public:
     bool processCommand(const ProcessCommandArgs &p, ProcessCommandResult &r) const override;
+    bool isReadOnly(const QVariantList &args) const override;
 
     int resultWaitMsecs(const QVariantList &args) const override;
 };

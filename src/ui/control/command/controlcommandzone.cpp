@@ -264,6 +264,18 @@ bool ControlCommandZone::processCommand(const ProcessCommandArgs &p, ProcessComm
     return processCommandZoneAction(r, p.args, zoneAction);
 }
 
+bool ControlCommandZone::isReadOnly(const QVariantList &args) const
+{
+    switch (zoneActionByText(args.value(0).toString())) {
+    case ZoneActionGet:
+    case ZoneActionGetText:
+    case ZoneActionList:
+        return true;
+    default:
+        return false;
+    }
+}
+
 bool ControlCommandZone::supportsJson(const QVariantList &args) const
 {
     const ZoneAction zoneAction = zoneActionByText(args.value(0).toString());

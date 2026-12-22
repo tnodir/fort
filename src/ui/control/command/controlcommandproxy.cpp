@@ -349,6 +349,18 @@ bool ControlCommandProxy::processCommand(const ProcessCommandArgs &p, ProcessCom
     return processProxyAction(r, proxyAction, p.args);
 }
 
+bool ControlCommandProxy::isReadOnly(const QVariantList &args) const
+{
+    switch (proxyActionByText(args.value(0).toString())) {
+    case ProxyActionGet:
+    case ProxyActionReport:
+    case ProxyActionList:
+        return true;
+    default:
+        return false;
+    }
+}
+
 bool ControlCommandProxy::supportsJson(const QVariantList &args) const
 {
     const ProxyAction proxyAction = proxyActionByText(args.value(0).toString());

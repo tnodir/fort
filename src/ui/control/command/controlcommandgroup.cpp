@@ -195,6 +195,14 @@ bool ControlCommandGroup::processCommand(const ProcessCommandArgs &p, ProcessCom
     return processCommandGroupAction(r, p.args, groupAction, report);
 }
 
+bool ControlCommandGroup::isReadOnly(const QVariantList &args) const
+{
+    bool report = false;
+    const GroupAction groupAction = groupActionByText(args.value(0).toString(), report);
+
+    return report || groupAction == GroupActionList;
+}
+
 bool ControlCommandGroup::supportsJson(const QVariantList &args) const
 {
     bool report = false;

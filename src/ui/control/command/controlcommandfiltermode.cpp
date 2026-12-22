@@ -86,3 +86,8 @@ bool ControlCommandFilterMode::processCommand(
 
     return processCommandFilterModeAction(r, filterMode, report);
 }
+
+bool ControlCommandFilterMode::isReadOnly(const QVariantList &args) const
+{
+    return isReportAction(args);
+}

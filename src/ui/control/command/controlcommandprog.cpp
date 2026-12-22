@@ -436,6 +436,21 @@ bool ControlCommandProg::needsWindows(const QVariantList &args) const
     return progActionByText(args.value(0).toString(), report) == ProgActionAdd;
 }
 
+bool ControlCommandProg::isReadOnly(const QVariantList &args) const
+{
+    bool report = false;
+
+    switch (progActionByText(args.value(0).toString(), report)) {
+    case ProgActionList:
+    case ProgActionGet:
+    case ProgActionGetFilters:
+    case ProgActionGetRules:
+        return true;
+    default:
+        return report;
+    }
+}
+
 bool ControlCommandProg::supportsJson(const QVariantList &args) const
 {
     bool report = false;

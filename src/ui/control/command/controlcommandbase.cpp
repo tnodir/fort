@@ -23,6 +23,11 @@ bool ControlCommandBase::processCommandClient(
             && processClientResult(args, r);
 }
 
+bool ControlCommandBase::isReportAction(const QVariantList &args)
+{
+    return args.value(0).toString() == "report";
+}
+
 bool ControlCommandBase::prepareClientArgs(QVariantList &args, ProcessCommandResult &r) const
 {
     if (clientFileArg(args) != ClientFileRead)

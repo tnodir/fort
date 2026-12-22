@@ -13,6 +13,7 @@ class ControlCommandConn : public ControlCommandBase
 {
 public:
     bool processCommand(const ProcessCommandArgs &p, ProcessCommandResult &r) const override;
+    bool isReadOnly(const QVariantList &args) const override;
     bool supportsJson(const QVariantList &args) const override;
 
     // The program's connections' model, of all programs for the empty path

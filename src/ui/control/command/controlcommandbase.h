@@ -22,6 +22,9 @@ public:
     // The command works with the windows or their settings, which the service has none of
     virtual bool needsWindows(const QVariantList & /*args*/) const { return false; }
 
+    // The command only reads: it changes nothing and shows no windows
+    virtual bool isReadOnly(const QVariantList & /*args*/) const { return false; }
+
     // The command's result can be a JSON
     virtual bool supportsJson(const QVariantList & /*args*/) const { return false; }
 
@@ -29,6 +32,9 @@ public:
     virtual int resultWaitMsecs(const QVariantList &args) const;
 
 protected:
+    // The command's action is "report"
+    static bool isReportAction(const QVariantList &args);
+
     // Client: Read or write the files of the user
     virtual bool prepareClientArgs(QVariantList &args, ProcessCommandResult &r) const;
     virtual bool processClientResult(const QVariantList &args, ProcessCommandResult &r) const;

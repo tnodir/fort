@@ -152,7 +152,12 @@ bool ControlCommandPending::processCommand(
     return processPendingAction(r, p.args, pendingAction);
 }
 
-bool ControlCommandPending::supportsJson(const QVariantList &args) const
+bool ControlCommandPending::isReadOnly(const QVariantList &args) const
 {
     return pendingActionByText(args.value(0).toString()) == PendingActionList;
+}
+
+bool ControlCommandPending::supportsJson(const QVariantList &args) const
+{
+    return isReadOnly(args);
 }

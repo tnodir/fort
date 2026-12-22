@@ -7,6 +7,7 @@ class ControlCommandFilterMode : public ControlCommandBase
 {
 public:
     bool processCommand(const ProcessCommandArgs &p, ProcessCommandResult &r) const override;
+    bool isReadOnly(const QVariantList &args) const override;
 };
 
 #endif // CONTROLCOMMANDFILTERMODE_H

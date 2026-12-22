@@ -7,6 +7,7 @@ class ControlCommandAddr : public ControlCommandBase
 {
 public:
     bool processCommand(const ProcessCommandArgs &p, ProcessCommandResult &r) const override;
+    bool isReadOnly(const QVariantList &args) const override;
 
 protected:
     ClientFileArg clientFileArg(const QVariantList &args) const override;
