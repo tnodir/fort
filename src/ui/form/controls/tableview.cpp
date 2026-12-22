@@ -128,6 +128,8 @@ void TableView::setRowsHeight(int v)
 
 void TableView::selectCell(int row, int column)
 {
+    // QTableView::selectRow() selects nothing in the right-to-left layout:
+    // it looks for the column one pixel beyond the header's edge
     const auto index = model()->index(row, column);
     this->setCurrentIndex(index);
     this->scrollTo(index);

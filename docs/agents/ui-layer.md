@@ -13,6 +13,7 @@
 - Keep a form's code in the order of its controls: the members in the header, their creation in the `setup*Layout()` functions and their lines in `initialize()`, `retranslateUi()`, `fill*()`. Moving a control on the form moves all of them.
 - Extract a group of controls repeated in a form into a widget class in the form's subfolder (cf. `AddressesArea`), with signals for the user's edits only (a value set by the code under a `QSignalBlocker`), rather than the form's helpers taking getter/setter `std::function`s. Check the history for a removed class of the same role before writing a new one.
 - Don't show a control before it has a parent: a control of a `setup*Layout()`'s `QLayout` is parentless till the layout is set on a widget, and its `setVisible(true)`/`show()` flashes it as a top-level window. Hiding it before is fine. A visibility update run at the setup makes its first call after the layout is set (cf. `ProgramsWindow::updateSortStateCounts()`).
+- Select a table's row by `TableView::selectCell(row)`, not by `QTableView::selectRow()`: the latter selects nothing in the right-to-left layout (Arabic, Persian).
 
 ## Variants
 

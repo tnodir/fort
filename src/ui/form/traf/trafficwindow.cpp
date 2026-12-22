@@ -388,8 +388,8 @@ void TrafficWindow::setupTableTraf()
     m_tableTraf->setModel(trafListModel());
 
     connect(m_tableTraf, &TableView::doubleClicked, this, [&](const QModelIndex &index) {
-        m_appListView->selectRow(0);
-        m_tableTraf->selectRow(index.row());
+        m_appListView->selectCell(0);
+        m_tableTraf->selectCell(index.row());
     });
 }
 
@@ -502,7 +502,7 @@ void TrafficWindow::updateTrafType()
 void TrafficWindow::updateTrafApp(const QModelIndex &index)
 {
     if (!index.isValid()) {
-        m_appListView->selectRow(0);
+        m_appListView->selectCell(0);
         return;
     }
 
@@ -527,7 +527,7 @@ void TrafficWindow::updateAppListTime(const QModelIndex &index)
         const int row = trafListModel()->rowByTime(trafTime, appStatModel()->type());
 
         if (row >= 0) {
-            m_tableTraf->selectRow(row);
+            m_tableTraf->selectCell(row);
             return;
         }
     }
@@ -547,7 +547,7 @@ void TrafficWindow::selectLatestTrafTime()
     if (appStatModel()->trafTime() <= 0)
         return; // selected on the traffic list's reset
 
-    m_tableTraf->selectRow(0);
+    m_tableTraf->selectCell(0);
 
     // Not updated by the table with a selected program
     appStatModel()->setTrafTime(trafListModel()->trafficRowAt(0).trafTime);
