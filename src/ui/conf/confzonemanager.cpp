@@ -24,11 +24,6 @@ namespace {
 
 const QLoggingCategory LC("confZone");
 
-const char *const sqlSelectZones = "SELECT zone_id, name, enabled, custom_url,"
-                                   "    source_code, url, form_data, json_filter"
-                                   "  FROM zone"
-                                   "  ORDER BY zone_id;";
-
 const char *const sqlInsertZone = "INSERT INTO zone(zone_id, name, enabled, custom_url,"
                                   "    source_code, url, form_data, json_filter, text_inline,"
                                   "    mod_time)"
@@ -317,14 +312,51 @@ bool ConfZoneManager::updateZoneResult(const Zone &zone)
     return true;
 }
 
+bool ConfZoneManager::loadZoneById(Zone &zone, int zoneId) const
+{
+    SqliteStmt stmt;
+    if (!DbQuery(sqliteDb())
+                    .sql(sqlSelectZones() + " WHERE zone_id = ?1;")
+                    .vars({ zoneId })
+                    .prepareRow(stmt))
+        return false;
+
+    fillZone(zone, stmt);
+
+    return true;
+}
+
 bool ConfZoneManager::walkZones(const std::function<walkZonesCallback> &func) const
 {
-    return DbQuery(sqliteDb()).sql(sqlSelectZones).walkRows([&](const SqliteStmt &stmt) {
-        Zone zone;
-        fillZone(zone, stmt);
+    return DbQuery(sqliteDb())
+            .sql(sqlSelectZones() + " ORDER BY zone_id;")
+            .walkRows([&](const SqliteStmt &stmt) {
+                Zone zone;
+                fillZone(zone, stmt);
 
-        return func(zone);
-    });
+                return func(zone);
+            });
+}
+
+QString ConfZoneManager::sqlSelectZones()
+{
+    return "SELECT"
+           "    zone_id,"
+           "    name,"
+           "    enabled,"
+           "    custom_url,"
+           "    source_code,"
+           "    url,"
+           "    form_data,"
+           "    json_filter,"
+           "    address_count,"
+           "    text_inline,"
+           "    text_checksum,"
+           "    bin_checksum,"
+           "    source_modtime,"
+           "    last_run,"
+           "    last_success"
+           "  FROM zone";
 }
 
 void ConfZoneManager::fillZone(Zone &zone, const SqliteStmt &stmt)
@@ -337,6 +369,13 @@ void ConfZoneManager::fillZone(Zone &zone, const SqliteStmt &stmt)
     zone.url = stmt.columnText(5);
     zone.formData = stmt.columnText(6);
     zone.jsonFilter = stmt.columnText(7);
+    zone.addressCount = stmt.columnInt(8);
+    zone.textInline = stmt.columnText(9);
+    zone.textChecksum = stmt.columnText(10);
+    zone.binChecksum = stmt.columnText(11);
+    zone.sourceModTime = stmt.columnDateTime(12);
+    zone.lastRun = stmt.columnDateTime(13);
+    zone.lastSuccess = stmt.columnDateTime(14);
 }
 
 void ConfZoneManager::updateDriverZones(quint32 zonesMask, quint32 enabledMask, quint32 dataSize,

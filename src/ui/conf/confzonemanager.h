@@ -37,11 +37,13 @@ public:
 
     bool updateZoneResult(const Zone &zone);
 
-    // The Zones without their texts and results
+    bool loadZoneById(Zone &zone, int zoneId) const;
+
     bool walkZones(const std::function<walkZonesCallback> &func) const;
 
-    // By the first columns: zone_id, name, enabled, custom_url, source_code, url, form_data,
-    // json_filter
+    // The SELECT of fillZone()'s columns, without WHERE and ORDER BY
+    static QString sqlSelectZones();
+    // From the columns of sqlSelectZones()
     static void fillZone(Zone &zone, const SqliteStmt &stmt);
 
     void updateDriverZones(quint32 zonesMask, quint32 enabledMask, quint32 dataSize,

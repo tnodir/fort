@@ -246,37 +246,13 @@ bool ZoneListModel::updateZoneRow(
         return false;
 
     ConfZoneManager::fillZone(zoneRow, stmt);
-    zoneRow.addressCount = stmt.columnInt(8);
-    zoneRow.textInline = stmt.columnText(9);
-    zoneRow.textChecksum = stmt.columnText(10);
-    zoneRow.binChecksum = stmt.columnText(11);
-    zoneRow.sourceModTime = stmt.columnDateTime(12);
-    zoneRow.lastRun = stmt.columnDateTime(13);
-    zoneRow.lastSuccess = stmt.columnDateTime(14);
 
     return true;
 }
 
 QString ZoneListModel::sqlBase() const
 {
-    // The first columns are of ConfZoneManager::fillZone()
-    return "SELECT"
-           "    zone_id,"
-           "    name,"
-           "    enabled,"
-           "    custom_url,"
-           "    source_code,"
-           "    url,"
-           "    form_data,"
-           "    json_filter,"
-           "    address_count,"
-           "    text_inline,"
-           "    text_checksum,"
-           "    bin_checksum,"
-           "    source_modtime,"
-           "    last_run,"
-           "    last_success"
-           "  FROM zone";
+    return ConfZoneManager::sqlSelectZones();
 }
 
 void ZoneListModel::setupZoneTypes()
