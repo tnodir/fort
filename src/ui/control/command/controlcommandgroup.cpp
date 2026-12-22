@@ -123,16 +123,18 @@ bool addGroup(ProcessCommandResult &r, const QVariantList &args)
     return true;
 }
 
-QString groupLine(const Group &group)
+QVariantMap groupObject(const Group &group)
 {
-    return ControlCommandUtil::fieldsToTextWithId(
-            groupFields(group), QVariant::fromValue(group.groupId));
+    QVariantMap fields = groupFields(group);
+    fields.insert("id", QVariant::fromValue(group.groupId));
+
+    return fields;
 }
 
 bool listGroups(ProcessCommandResult &r)
 {
     return ControlCommandUtil::listObjects(
-            r, [](const auto &func) { return confGroupManager()->walkGroups(func); }, groupLine);
+            r, [](const auto &func) { return confGroupManager()->walkGroups(func); }, groupObject);
 }
 
 bool processCommandGroupAction(

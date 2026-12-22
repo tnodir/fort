@@ -138,12 +138,13 @@ bool addZone(ProcessCommandResult &r, const QVariantList &args)
     return true;
 }
 
-QString zoneLine(const Zone &zone)
+QVariantMap zoneObject(const Zone &zone)
 {
     QVariantMap fields = zoneFields(zone);
     fields.insert("name", zone.zoneName);
+    fields.insert("id", zone.zoneId);
 
-    return ControlCommandUtil::fieldsToTextWithId(fields, zone.zoneId);
+    return fields;
 }
 
 bool loadZoneByArg(ProcessCommandResult &r, Zone &zone, const QVariantList &args)
@@ -161,7 +162,7 @@ bool getZoneFields(ProcessCommandResult &r, const QVariantList &args)
     Zone zone;
 
     if (loadZoneByArg(r, zone, args)) {
-        r.errorMessage = zoneLine(zone);
+        ControlCommandUtil::setObjectResult(r, zoneObject(zone));
     }
 
     return true;
@@ -186,7 +187,7 @@ bool getZoneText(ProcessCommandResult &r, const QVariantList &args)
 bool listZones(ProcessCommandResult &r)
 {
     return ControlCommandUtil::listObjects(
-            r, [](const auto &func) { return confZoneManager()->walkZones(func); }, zoneLine);
+            r, [](const auto &func) { return confZoneManager()->walkZones(func); }, zoneObject);
 }
 
 bool deleteZone(ProcessCommandResult &r, const QVariantList &args)

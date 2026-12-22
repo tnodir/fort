@@ -247,23 +247,24 @@ bool setRuleFields(ProcessCommandResult &r, Rule &rule, const QVariantList &args
     return confRuleManager()->addOrUpdateRule(rule);
 }
 
-QString ruleLine(const Rule &rule)
+QVariantMap ruleObject(const Rule &rule)
 {
-    return ControlCommandUtil::fieldsToTextWithId(
-            ruleFields(rule), QVariant::fromValue(rule.ruleId));
+    QVariantMap fields = ruleFields(rule);
+    fields.insert("id", QVariant::fromValue(rule.ruleId));
+
+    return fields;
 }
 
 bool getRuleFields(ProcessCommandResult &r, const Rule &rule)
 {
-    r.errorMessage = ruleLine(rule);
-
-    return true;
+    return ControlCommandUtil::setObjectResult(r, ruleObject(rule));
 }
 
 bool listRules(ProcessCommandResult &r)
 {
     return ControlCommandUtil::listObjects(
-            r, [](const auto &func) { return confRuleManager()->walkStoredRules(func); }, ruleLine);
+            r, [](const auto &func) { return confRuleManager()->walkStoredRules(func); },
+            ruleObject);
 }
 
 bool addRule(ProcessCommandResult &r, const QVariantList &args)

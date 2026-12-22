@@ -222,25 +222,24 @@ bool setAppFields(ProcessCommandResult &r, App &app, const QVariantList &args)
     return confAppManager()->updateApp(app);
 }
 
-QString appLine(const App &app)
+QVariantMap appObject(const App &app)
 {
     QVariantMap fields = appFields(app);
     fields.insert("path", app.appPath);
+    fields.insert("id", app.appId);
 
-    return ControlCommandUtil::fieldsToTextWithId(fields, app.appId);
+    return fields;
 }
 
 bool getAppFields(ProcessCommandResult &r, const App &app)
 {
-    r.errorMessage = appLine(app);
-
-    return true;
+    return ControlCommandUtil::setObjectResult(r, appObject(app));
 }
 
 bool listApps(ProcessCommandResult &r)
 {
     return ControlCommandUtil::listObjects(
-            r, [](const auto &func) { return confAppManager()->walkApps(func); }, appLine);
+            r, [](const auto &func) { return confAppManager()->walkApps(func); }, appObject);
 }
 
 bool setAppFilters(ProcessCommandResult &r, App &app, const QString &filtersText)

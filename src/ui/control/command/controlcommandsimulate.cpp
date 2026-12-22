@@ -164,9 +164,7 @@ bool simulateConn(ProcessCommandResult &r, const QVariantList &args)
         return false;
     }
 
-    r.errorMessage = ControlCommandUtil::fieldsToText(simConnFields(simConn));
-
-    return true;
+    return ControlCommandUtil::setObjectResult(r, simConnFields(simConn));
 }
 
 }

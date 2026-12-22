@@ -202,15 +202,16 @@ bool setDefaultProxy(ProcessCommandResult &r, const QVariantList &args)
     return true;
 }
 
-QString proxyLine(const Proxy &proxy)
+QVariantMap proxyObject(const Proxy &proxy)
 {
     QVariantMap fields = proxyFields(proxy);
     fields.insert("name", proxy.name);
     fields.insert("host", proxy.host);
     fields.insert("port", proxy.port);
     fields.insert("default", proxy.proxyId == Fort::conf().defaultProxyId());
+    fields.insert("id", QVariant::fromValue(proxy.proxyId));
 
-    return ControlCommandUtil::fieldsToTextWithId(fields, QVariant::fromValue(proxy.proxyId));
+    return fields;
 }
 
 bool getProxyFields(ProcessCommandResult &r, const QVariantList &args)
@@ -222,15 +223,13 @@ bool getProxyFields(ProcessCommandResult &r, const QVariantList &args)
         return true;
     }
 
-    r.errorMessage = proxyLine(proxy);
-
-    return true;
+    return ControlCommandUtil::setObjectResult(r, proxyObject(proxy));
 }
 
 bool listProxies(ProcessCommandResult &r)
 {
     return ControlCommandUtil::listObjects(
-            r, [](const auto &func) { return confProxyManager()->walkProxies(func); }, proxyLine);
+            r, [](const auto &func) { return confProxyManager()->walkProxies(func); }, proxyObject);
 }
 
 QString unresolvedProxiesText(const ProxyRelayStatus &status)

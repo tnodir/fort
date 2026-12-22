@@ -52,9 +52,7 @@ bool getConfFlags(ProcessCommandResult &r)
 {
     const auto &conf = confManager()->conf();
 
-    r.errorMessage = ControlCommandUtil::fieldsToText(conf.flagsToVariant().toMap());
-
-    return true;
+    return ControlCommandUtil::setObjectResult(r, conf.flagsToVariant().toMap());
 }
 
 bool processCommandConfAction(

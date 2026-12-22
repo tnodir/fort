@@ -25,10 +25,8 @@ bool getAppTraffic(ProcessCommandResult &r, const QVariantList &args)
     const TrafBytes bytes =
             statManager->getTraffic(StatSql::sqlSelectTrafAppTotal, /*trafTime=*/1, appId);
 
-    r.errorMessage = ControlCommandUtil::fieldsToText(
-            { { "in", bytes.inBytes }, { "out", bytes.outBytes } });
-
-    return true;
+    return ControlCommandUtil::setObjectResult(
+            r, { { "in", bytes.inBytes }, { "out", bytes.outBytes } });
 }
 
 }

@@ -116,8 +116,6 @@ TEST_F(ControlCommandUtilTest, fieldsToText)
             "a=\"C:\\\\A B\\\\n.exe\" b=C:\\A\\n.exe");
     ASSERT_EQ(ControlCommandUtil::fieldsToText({ { "r", QRect(1, 2, 3, 4) } }), "r=\"1,2 3x4\"");
     ASSERT_EQ(ControlCommandUtil::fieldsToText({}), QString());
-    ASSERT_EQ(
-            ControlCommandUtil::fieldsToTextWithId({ { "a", 1 }, { "z", 2 } }, 3), "a=1 id=3 z=2");
 }
 
 TEST_F(ControlCommandUtilTest, escapedFieldsToText)

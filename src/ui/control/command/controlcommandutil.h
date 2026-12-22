@@ -14,21 +14,24 @@ public:
     // The command's error result, e.g. of its object not found
     static void setErrorResult(ProcessCommandResult &r, const QString &errorMessage);
 
-    // The list command's result: a line per object, else the error of a failed walk
-    static bool setListResult(ProcessCommandResult &r, bool ok, const QStringList &lines);
+    // The result of the object's fields: a text of "key=value" pairs
+    static bool setObjectResult(ProcessCommandResult &r, const QVariantMap &fields);
 
-    // The list command's result by the objects' walk and an object's line
-    template<class WalkFunc, class LineFunc>
-    static bool listObjects(ProcessCommandResult &r, const WalkFunc &walk, const LineFunc &line)
+    // The list command's result: a line per object, else the error of a failed walk
+    static bool setListResult(ProcessCommandResult &r, bool ok, const QVariantList &objects);
+
+    // The list command's result by the objects' walk and an object's fields
+    template<class WalkFunc, class FieldsFunc>
+    static bool listObjects(ProcessCommandResult &r, const WalkFunc &walk, const FieldsFunc &fields)
     {
-        QStringList lines;
+        QVariantList objects;
 
         const bool ok = walk([&](const auto &object) {
-            lines.append(line(object));
+            objects.append(fields(object));
             return true;
         });
 
-        return setListResult(r, ok, lines);
+        return setListResult(r, ok, objects);
     }
 
     // The password is checked temporarily: unchecked after the command by its manager
@@ -70,9 +73,6 @@ public:
 
     // The fields' text with every text escaped by escapedText(), quoted or not
     static QString escapedFieldsToText(const QVariantMap &fields);
-
-    // The text of the fields with the read-only "id", not a key to set
-    static QString fieldsToTextWithId(QVariantMap fields, const QVariant &id);
 
     // Client: The absolute path of the user's path, relative to the working directory
     static QString clientFilePath(const QString &path);
