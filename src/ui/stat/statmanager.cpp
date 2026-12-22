@@ -331,6 +331,11 @@ bool StatManager::flushTraffic()
     return true;
 }
 
+bool StatManager::flushMasterTraffic()
+{
+    return flushTraffic();
+}
+
 bool StatManager::deleteStatApp(qint64 appId)
 {
     m_pendingTraf.apps.remove(appId);

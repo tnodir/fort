@@ -64,6 +64,8 @@ inline bool processStatManagerRpcSignal(StatManager *statManager, const ProcessC
 inline bool processStatManagerRpcResult(StatManager *statManager, const ProcessCommandArgs &p)
 {
     switch (p.command) {
+    case Control::Rpc_StatManager_flushMasterTraffic:
+        return statManager->flushMasterTraffic();
     case Control::Rpc_StatManager_deleteStatApp:
         return statManager->deleteStatApp(p.args.value(0).toLongLong());
     case Control::Rpc_StatManager_resetAppTrafTotals:
@@ -84,6 +86,11 @@ inline bool processStatManagerRpcResult(StatManager *statManager, const ProcessC
 StatManagerRpc::StatManagerRpc(const QString &filePath, QObject *parent) :
     StatManager(filePath, parent, SqliteDb::OpenDefaultReadOnly)
 {
+}
+
+bool StatManagerRpc::flushMasterTraffic()
+{
+    return rpcManager()->doOnServer(Control::Rpc_StatManager_flushMasterTraffic);
 }
 
 bool StatManagerRpc::deleteStatApp(qint64 appId)

@@ -21,7 +21,7 @@ bool getAppTraffic(ProcessCommandResult &r, const QVariantList &args)
         return true;
     }
 
-    statManager->flushTraffic();
+    statManager->flushMasterTraffic();
 
     // The total's time is any non-zero
     const TrafBytes bytes =

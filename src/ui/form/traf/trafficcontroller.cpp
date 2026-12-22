@@ -7,6 +7,11 @@ using namespace Fort;
 
 TrafficController::TrafficController(QObject *parent) : BaseController(parent) { }
 
+void TrafficController::flushTraffic()
+{
+    statManager()->flushMasterTraffic();
+}
+
 void TrafficController::clearTraffic()
 {
     statManager()->clearTraffic();

@@ -15,6 +15,8 @@ public:
 
     void setActive(bool /*active*/) override { }
 
+    bool flushMasterTraffic() override;
+
     bool deleteStatApp(qint64 appId) override;
 
     bool resetAppTrafTotals() override;

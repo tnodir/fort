@@ -47,6 +47,9 @@ public:
     // Writes the pending traffic to the DB: call it before reading the traffic from the DB
     bool flushTraffic();
 
+    // By the user's request: a client waits for the service's write
+    virtual bool flushMasterTraffic();
+
     std::optional<LoggedProcess> loggedProcess(quint32 pid) const;
 
     virtual bool deleteStatApp(qint64 appId);

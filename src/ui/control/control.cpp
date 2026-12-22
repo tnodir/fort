@@ -133,6 +133,7 @@ static const QHash<Command, const char *> g_commandNames = {
 
     CASE_STRING(Rpc_QuotaManager_alert),
 
+    CASE_STRING(Rpc_StatManager_flushMasterTraffic),
     CASE_STRING(Rpc_StatManager_deleteStatApp),
     CASE_STRING(Rpc_StatManager_resetAppTrafTotals),
     CASE_STRING(Rpc_StatManager_exportMasterBackup),
@@ -339,6 +340,7 @@ static const RpcManager g_commandManagers[] = {
 
     Rpc_QuotaManager, // Rpc_QuotaManager_alert,
 
+    Rpc_StatManager, // Rpc_StatManager_flushMasterTraffic,
     Rpc_StatManager, // Rpc_StatManager_deleteStatApp,
     Rpc_StatManager, // Rpc_StatManager_resetAppTrafTotals,
     Rpc_StatManager, // Rpc_StatManager_exportMasterBackup,
@@ -517,6 +519,7 @@ static const qint8 g_commandValidations[] = {
 
     0, // Rpc_QuotaManager_alert,
 
+    true, // Rpc_StatManager_flushMasterTraffic,
     true, // Rpc_StatManager_deleteStatApp,
     true, // Rpc_StatManager_resetAppTrafTotals,
     true, // Rpc_StatManager_exportMasterBackup,

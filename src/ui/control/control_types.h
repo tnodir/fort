@@ -134,6 +134,7 @@ enum Command : quint8 {
 
     Rpc_QuotaManager_alert,
 
+    Rpc_StatManager_flushMasterTraffic,
     Rpc_StatManager_deleteStatApp,
     Rpc_StatManager_resetAppTrafTotals,
     Rpc_StatManager_exportMasterBackup,

@@ -10,6 +10,7 @@ class TrafficController : public BaseController
 public:
     explicit TrafficController(QObject *parent = nullptr);
 
+    void flushTraffic();
     void clearTraffic();
     void deleteStatApp(qint64 appId);
     void resetAppTotals();

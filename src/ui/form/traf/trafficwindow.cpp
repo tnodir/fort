@@ -293,6 +293,8 @@ void TrafficWindow::setupClearMenu()
 void TrafficWindow::setupRefresh()
 {
     m_btRefresh = ControlUtil::createFlatToolButton(":/icons/arrow_refresh_small.png", [&] {
+        ctrl()->flushTraffic();
+
         appStatModel()->refresh();
         trafListModel()->reset();
     });
