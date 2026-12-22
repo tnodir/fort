@@ -2,7 +2,6 @@
 
 #include <QSet>
 
-#include <appinfo/appinfocache.h>
 #include <fortglobal.h>
 #include <hostinfo/hostinfocache.h>
 #include <util/compareutil.h>
@@ -153,7 +152,7 @@ int ConnRowComparator::compare(const ConnRow &a, const ConnRow &b, ConnListColum
 
 bool ConnRowComparator::refreshNames()
 {
-    const bool appsChanged = refreshAppNames();
+    const bool appsChanged = m_appNames.refresh();
     const bool hostsChanged = refreshHostNames();
 
     return appsChanged || hostsChanged;
@@ -183,14 +182,7 @@ void ConnRowComparator::clear()
 
 QString ConnRowComparator::appName(const ConnRow &connRow)
 {
-    const QString &appPath = connRow.appPath;
-
-    const auto it = m_appNames.constFind(appPath);
-    if (it != m_appNames.constEnd()) {
-        return it.value();
-    }
-
-    return *m_appNames.insert(appPath, appInfoCache()->appName(appPath));
+    return m_appNames.appName(connRow.appPath);
 }
 
 QString ConnRowComparator::localHostName(const ConnRow &connRow)
@@ -223,22 +215,6 @@ QString ConnRowComparator::hostName(const ip_addr_t &ip, bool isIPv6)
     }
 
     return *m_hostNames.insert(key, name);
-}
-
-bool ConnRowComparator::refreshAppNames()
-{
-    bool changed = false;
-
-    for (auto it = m_appNames.begin(); it != m_appNames.end(); ++it) {
-        const QString name = appInfoCache()->appName(it.key());
-
-        if (it.value() != name) {
-            it.value() = name;
-            changed = true;
-        }
-    }
-
-    return changed;
 }
 
 bool ConnRowComparator::refreshHostNames()

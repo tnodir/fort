@@ -7,6 +7,7 @@
 
 #include <common/common_types.h>
 
+#include <appinfo/appnamecache.h>
 #include <util/byteskey.h>
 
 #include "connlistcolumn.h"
@@ -47,11 +48,10 @@ private:
     /* The host's name, else its address */
     QString hostName(const ip_addr_t &ip, bool isIPv6);
 
-    bool refreshAppNames();
     bool refreshHostNames();
 
 private:
-    QHash<QString, QString> m_appNames; // by app path
+    AppNameCache m_appNames;
     QHash<HostKey, QString> m_hostNames;
 };
 
