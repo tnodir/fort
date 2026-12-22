@@ -84,5 +84,11 @@ bool ControlCommandBackup::processCommand(
 
     const QString dirPath = p.args.value(1).toString();
 
-    return processCommandBackupAction(backupAction, dirPath);
+    if (!processCommandBackupAction(backupAction, dirPath)) {
+        r.errorMessage = (backupAction == BackupActionExport) ? "Cannot export the backup"
+                                                              : "Cannot import the backup";
+        return false;
+    }
+
+    return true;
 }
