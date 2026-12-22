@@ -228,6 +228,7 @@ SOURCES += \
     form/rule/ruleswindow.cpp \
     form/setup/pages/setupbasepage.cpp \
     form/setup/pages/setupfiltermodepage.cpp \
+    form/setup/pages/setupschedulepage.cpp \
     form/setup/pages/setupservicespage.cpp \
     form/setup/setupwizardcontroller.cpp \
     form/setup/setupwizardwindow.cpp \
@@ -684,6 +685,7 @@ HEADERS += \
     form/rule/ruleswindow.h \
     form/setup/pages/setupbasepage.h \
     form/setup/pages/setupfiltermodepage.h \
+    form/setup/pages/setupschedulepage.h \
     form/setup/pages/setupservicespage.h \
     form/setup/setupwizardcontroller.h \
     form/setup/setupwizardwindow.h \

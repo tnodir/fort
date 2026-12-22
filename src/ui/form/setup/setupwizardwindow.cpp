@@ -13,6 +13,7 @@
 #include <user/iniuser.h>
 
 #include "pages/setupfiltermodepage.h"
+#include "pages/setupschedulepage.h"
 #include "pages/setupservicespage.h"
 #include "setupwizardcontroller.h"
 
@@ -109,6 +110,7 @@ void SetupWizardWindow::setupPages()
     m_pages = {
         new SetupFilterModePage(ctrl()),
         new SetupServicesPage(ctrl()),
+        new SetupSchedulePage(ctrl()),
     };
 
     m_stackedPages = new QStackedWidget();
