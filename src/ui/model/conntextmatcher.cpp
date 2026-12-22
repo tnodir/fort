@@ -66,7 +66,9 @@ const QString &ConnTextMatcher::appText(const QString &appPath)
     QString &text = m_appTexts[appPath];
 
     if (text.isEmpty()) {
-        text = FileUtil::fileName(appPath) + '\n' + appInfoCache()->appName(appPath);
+        // The file name apart from the path: for a regular expression's "^"
+        text = FileUtil::fileName(appPath) + '\n' + appPath + '\n'
+                + appInfoCache()->appName(appPath);
     }
 
     return text;

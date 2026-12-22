@@ -1,3 +1,4 @@
+#include "tst_conntextmatcher.h"
 #include "tst_stat.h"
 
 #include <QCoreApplication>
