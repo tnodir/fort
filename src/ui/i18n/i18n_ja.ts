@@ -560,6 +560,14 @@ Make sure that you have a fresh backup.</source>
         <translation>プロキシを経由するのは TCP と UDP のみです。その他のプロトコル (例: ICMP) はブロックされます。ただし、「ローカルアドレスをプロキシ経由にする」オプションがオフの場合の LAN アドレスへの接続は除きます</translation>
     </message>
     <message>
+        <source>File Name</source>
+        <translation>ファイル名</translation>
+    </message>
+    <message>
+        <source>File Path</source>
+        <translation>ファイルのパス</translation>
+    </message>
+    <message>
         <source>Protocol</source>
         <translation>プロトコル</translation>
     </message>

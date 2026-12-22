@@ -558,6 +558,14 @@ Make sure that you have a fresh backup.</source>
         <translation></translation>
     </message>
     <message>
+        <source>File Name</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>File Path</source>
+        <translation></translation>
+    </message>
+    <message>
         <source>Protocol</source>
         <translation></translation>
     </message>

@@ -560,6 +560,14 @@ Yeni bir yedeğiniz olduğundan emin olun.</translation>
         <translation>Yalnızca TCP ve UDP proxy üzerinden geçer: diğer protokoller (örn. ICMP) engellenir, &quot;Yerel Adresler için Proxy&quot; seçeneği kapalıyken LAN adresleri hariç</translation>
     </message>
     <message>
+        <source>File Name</source>
+        <translation>Dosya Adı</translation>
+    </message>
+    <message>
+        <source>File Path</source>
+        <translation>Dosya Yolu</translation>
+    </message>
+    <message>
         <source>Protocol</source>
         <translation>Protokol</translation>
     </message>

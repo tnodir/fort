@@ -560,6 +560,14 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
         <translation>Chỉ TCP và UDP đi qua proxy: các giao thức khác (ví dụ: ICMP) bị chặn, trừ đến các địa chỉ LAN khi tùy chọn &quot;Proxy cho địa chỉ cục bộ&quot; bị tắt</translation>
     </message>
     <message>
+        <source>File Name</source>
+        <translation>Tên tệp</translation>
+    </message>
+    <message>
+        <source>File Path</source>
+        <translation>Đường dẫn tệp</translation>
+    </message>
+    <message>
         <source>Protocol</source>
         <translation>Giao thức</translation>
     </message>

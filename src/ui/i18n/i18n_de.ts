@@ -560,6 +560,14 @@ Stellen Sie sicher, dass Sie eine neue Sicherung haben.</translation>
         <translation>Nur TCP und UDP werden über den Proxy geleitet: die anderen Protokolle (z. B. ICMP) werden blockiert, außer zu den LAN-Adressen bei ausgeschalteter Option &quot;Lokale Adressen über Proxy&quot;</translation>
     </message>
     <message>
+        <source>File Name</source>
+        <translation>Dateiname</translation>
+    </message>
+    <message>
+        <source>File Path</source>
+        <translation>Dateipfad</translation>
+    </message>
+    <message>
         <source>Protocol</source>
         <translation>Protokoll</translation>
     </message>

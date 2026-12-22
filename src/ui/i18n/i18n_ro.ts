@@ -560,6 +560,14 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
         <translation>Doar TCP și UDP trec prin proxy: celelalte protocoale (de ex. ICMP) sunt blocate, cu excepția adreselor LAN cu opțiunea „Proxy pentru adresele locale” dezactivată</translation>
     </message>
     <message>
+        <source>File Name</source>
+        <translation>Numele fișierului</translation>
+    </message>
+    <message>
+        <source>File Path</source>
+        <translation>Calea fișierului</translation>
+    </message>
+    <message>
         <source>Protocol</source>
         <translation>Protocol</translation>
     </message>

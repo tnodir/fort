@@ -560,6 +560,14 @@ Make sure that you have a fresh backup.</source>
         <translation>仅 TCP 和 UDP 经过代理：其他协议（例如 ICMP）会被阻止，但在“代理本地地址”选项关闭时发往局域网地址的除外</translation>
     </message>
     <message>
+        <source>File Name</source>
+        <translation>文件名</translation>
+    </message>
+    <message>
+        <source>File Path</source>
+        <translation>文件路径</translation>
+    </message>
+    <message>
         <source>Protocol</source>
         <translation>协议</translation>
     </message>

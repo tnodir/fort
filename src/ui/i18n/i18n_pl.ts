@@ -560,6 +560,14 @@ Upewnij się, że masz świeżą kopię zapasową.</translation>
         <translation>Przez proxy przechodzą tylko TCP i UDP: pozostałe protokoły (np. ICMP) są blokowane, z wyjątkiem adresów LAN przy wyłączonej opcji &quot;Proxy dla adresów lokalnych&quot;</translation>
     </message>
     <message>
+        <source>File Name</source>
+        <translation>Nazwa pliku</translation>
+    </message>
+    <message>
+        <source>File Path</source>
+        <translation>Ścieżka pliku</translation>
+    </message>
+    <message>
         <source>Protocol</source>
         <translation>Protokół</translation>
     </message>

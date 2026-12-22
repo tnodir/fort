@@ -560,6 +560,14 @@ Make sure that you have a fresh backup.</source>
         <translation>TCP와 UDP만 프록시를 거칩니다. 다른 프로토콜(예: ICMP)은 차단되며, &quot;로컬 주소 프록시&quot; 옵션이 꺼져 있을 때의 LAN 주소는 예외입니다</translation>
     </message>
     <message>
+        <source>File Name</source>
+        <translation>파일 이름</translation>
+    </message>
+    <message>
+        <source>File Path</source>
+        <translation>파일 경로</translation>
+    </message>
+    <message>
         <source>Protocol</source>
         <translation>프로토콜</translation>
     </message>

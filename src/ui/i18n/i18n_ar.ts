@@ -560,6 +560,14 @@ Make sure that you have a fresh backup.</source>
         <translation>يمر TCP وUDP فقط عبر الوكيل: تُحظر البروتوكولات الأخرى (مثل ICMP)، إلا إلى عناوين LAN عند إيقاف خيار &quot;تمرير العناوين المحلية عبر الوكيل&quot;</translation>
     </message>
     <message>
+        <source>File Name</source>
+        <translation>اسم الملف</translation>
+    </message>
+    <message>
+        <source>File Path</source>
+        <translation>مسار الملف</translation>
+    </message>
+    <message>
         <source>Protocol</source>
         <translation>البروتوكول</translation>
     </message>

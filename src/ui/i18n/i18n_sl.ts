@@ -560,6 +560,14 @@ Prepričajte se, da imate svežo varnostno kopijo.</translation>
         <translation>Prek proxyja gresta le TCP in UDP: drugi protokoli (npr. ICMP) so blokirani, razen do naslovov LAN z izklopljeno možnostjo &quot;Proxy za lokalne naslove&quot;</translation>
     </message>
     <message>
+        <source>File Name</source>
+        <translation>Ime datoteke</translation>
+    </message>
+    <message>
+        <source>File Path</source>
+        <translation>Pot do datoteke</translation>
+    </message>
+    <message>
         <source>Protocol</source>
         <translation>Protokol</translation>
     </message>

@@ -560,6 +560,14 @@ Make sure that you have a fresh backup.</source>
         <translation>فقط TCP و UDP از طریق پروکسی می‌روند: پروتکل‌های دیگر (برای مثال ICMP) مسدود می‌شوند، مگر به آدرس‌های شبکه محلی با خاموش بودن گزینه «پروکسی برای آدرس‌های محلی»</translation>
     </message>
     <message>
+        <source>File Name</source>
+        <translation>نام فایل</translation>
+    </message>
+    <message>
+        <source>File Path</source>
+        <translation>مسیر فایل</translation>
+    </message>
+    <message>
         <source>Protocol</source>
         <translation>پروتکل</translation>
     </message>

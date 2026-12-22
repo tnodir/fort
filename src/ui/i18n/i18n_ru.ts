@@ -560,6 +560,14 @@ Make sure that you have a fresh backup.</source>
         <translation>Проксируются только TCP и UDP: другие протоколы (например, ICMP) блокируются, кроме адресов локальной сети при выключенной опции &quot;Проксировать локальные адреса&quot;</translation>
     </message>
     <message>
+        <source>File Name</source>
+        <translation>Имя файла</translation>
+    </message>
+    <message>
+        <source>File Path</source>
+        <translation>Путь к файлу</translation>
+    </message>
+    <message>
         <source>Protocol</source>
         <translation>Протокол</translation>
     </message>
