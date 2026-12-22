@@ -1,3 +1,5 @@
+@rem Usage: create-installer.bat [max], "max": the maximum compression, else none
+
 @setlocal
 
 @cd %~dp0
@@ -16,6 +18,9 @@
   @set FILE_SUFFIX=-windows10-arm64
 )
 
+@set COMPRESSION=none
+@if not "%~1"=="" @set COMPRESSION=lzma2/ultra
+
 @if not defined INNO_HOME @set "INNO_HOME=C:\Program Files\Inno Setup 7"
 
-"%INNO_HOME%\ISCC.exe" FortFirewall.iss /DPROC_ARCHS=%PROC_ARCHS% /DFILE_SUFFIX=%FILE_SUFFIX% /DCHECK_WIN10=%CHECK_WIN10%
+"%INNO_HOME%\ISCC.exe" FortFirewall.iss /DPROC_ARCHS=%PROC_ARCHS% /DFILE_SUFFIX=%FILE_SUFFIX% /DCHECK_WIN10=%CHECK_WIN10% /DCOMPRESSION=%COMPRESSION%

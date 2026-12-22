@@ -42,7 +42,7 @@ UninstallDisplayIcon={uninstallexe}
 SetupIconFile={#SRC_PATH}\ui_bin\{#APP_ICO_NAME}
 ArchitecturesInstallIn64BitMode=x64os arm64
 ArchitecturesAllowed={#PROC_ARCHS}
-Compression=lzma/normal
+Compression={#COMPRESSION}
 SolidCompression=yes
 
 [Languages]
