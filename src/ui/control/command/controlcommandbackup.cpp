@@ -27,6 +27,16 @@ BackupAction backupActionByText(const QString &commandText)
     return BackupActionNone;
 }
 
+bool checkBackupUsage(const QVariantList &args, ProcessCommandResult &r)
+{
+    if (backupActionByText(args.value(0).toString()) != BackupActionNone
+            && !args.value(1).toString().isEmpty())
+        return true;
+
+    r.errorMessage = "Usage: backup export|import <dir-path>";
+    return false;
+}
+
 bool processCommandBackupAction(BackupAction backupAction, const QString &dirPath)
 {
     auto statManager = Fort::statManager();
@@ -50,14 +60,24 @@ bool processCommandBackupAction(BackupAction backupAction, const QString &dirPat
 
 }
 
+bool ControlCommandBackup::prepareClientArgs(QVariantList &args, ProcessCommandResult &r) const
+{
+    if (!checkBackupUsage(args, r))
+        return false;
+
+    // The running instance has its own working directory
+    args[1] = ControlCommandUtil::clientFilePath(args[1].toString());
+
+    return true;
+}
+
 bool ControlCommandBackup::processCommand(
         const ProcessCommandArgs &p, ProcessCommandResult &r) const
 {
-    const BackupAction backupAction = backupActionByText(p.args.value(0).toString());
-    if (backupAction == BackupActionNone) {
-        r.errorMessage = "Usage: backup export|import <dir-path>";
+    if (!checkBackupUsage(p.args, r))
         return false;
-    }
+
+    const BackupAction backupAction = backupActionByText(p.args.value(0).toString());
 
     if (!ControlCommandUtil::checkCommandActionPassword(r, backupAction))
         return false;

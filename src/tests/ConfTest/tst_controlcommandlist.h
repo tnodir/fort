@@ -25,6 +25,7 @@
 #include <conf/group.h>
 #include <conf/proxy.h>
 #include <conf/zone.h>
+#include <control/command/controlcommandbackup.h>
 #include <control/command/controlcommandgroup.h>
 #include <control/command/controlcommandprog.h>
 #include <control/command/controlcommandproxy.h>
@@ -401,6 +402,34 @@ TEST_F(ControlCommandListTest, group)
 
     // The report's codes stay
     ASSERT_EQ(int(process(ControlCommandGroup(), { "report", "1" }).commandResult), 71);
+}
+
+TEST_F(ControlCommandListTest, backupClientPath)
+{
+    class BackupCommand : public ControlCommandBackup
+    {
+    public:
+        using ControlCommandBackup::prepareClientArgs;
+    };
+
+    ProcessCommandResult r;
+
+    QVariantList args { "export", "my backup" };
+    ASSERT_TRUE(BackupCommand().prepareClientArgs(args, r));
+    ASSERT_EQ(args.value(1).toString(), QDir::current().absoluteFilePath("my backup"));
+
+    // An absolute path as is
+    args = { "import", m_dir.path() };
+    ASSERT_TRUE(BackupCommand().prepareClientArgs(args, r));
+    ASSERT_EQ(args.value(1).toString(), m_dir.path());
+
+    // The folder is required
+    for (const QVariantList &badArgs :
+            { QVariantList { "export" }, { "import", "" }, { "A", "B" } }) {
+        args = badArgs;
+        ASSERT_FALSE(BackupCommand().prepareClientArgs(args, r));
+        ASSERT_FALSE(process(ControlCommandBackup(), badArgs).ok);
+    }
 }
 
 // The UI client's DB of a running Service

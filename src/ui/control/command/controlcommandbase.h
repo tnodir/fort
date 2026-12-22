@@ -30,7 +30,7 @@ public:
 
 protected:
     // Client: Read or write the files of the user
-    bool prepareClientArgs(QVariantList &args, ProcessCommandResult &r) const;
+    virtual bool prepareClientArgs(QVariantList &args, ProcessCommandResult &r) const;
     virtual bool processClientResult(const QVariantList &args, ProcessCommandResult &r) const;
 
     // Client: The <file-path> argument's file to send its text instead of the path,
