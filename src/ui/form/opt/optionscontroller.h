@@ -30,6 +30,7 @@ signals:
     void editedChanged(bool anyEdited);
 
     void aboutToSave();
+    void saved();
     void editResetted();
     void resetToDefault();
 
@@ -50,14 +51,15 @@ public slots:
     void saveChanges() { save(/*closeOnSuccess=*/true); }
     void applyChanges() { save(/*closeOnSuccess=*/false); }
 
-    void closeWindow();
+    virtual void closeWindow();
+
+protected:
+    void initConfToEdit();
+    void resetConfToEdit();
 
 private:
     void save(bool closeOnSuccess);
     void saveIniUser(bool onlyFlags);
-
-    void initConfToEdit();
-    void resetConfToEdit();
 
 private:
     bool m_iniUserEdited : 1 = false;

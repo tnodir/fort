@@ -123,6 +123,8 @@ void OptionsController::save(bool closeOnSuccess)
         saveIniUser(onlyFlags);
     }
 
+    emit saved();
+
     if (closeOnSuccess) {
         closeWindow();
     } else if (isAnyEdited) {
