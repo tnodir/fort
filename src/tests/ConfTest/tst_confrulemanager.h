@@ -1,8 +1,10 @@
 #pragma once
 
 #include <googletest.h>
+#include <mocks/mockdrivermanager.h>
 
 #include <sqlite/dbquery.h>
+#include <sqlite/sqlitedb.h>
 
 #include <conf/confmanager.h>
 #include <conf/confrulemanager.h>
@@ -63,4 +65,54 @@ TEST_F(ConfRuleManagerTest, checkRuleSetValid)
     // A loop: 200 -> 201 -> 200
     ASSERT_TRUE(addRuleSet(200, 201));
     ASSERT_FALSE(confRuleManager.checkRuleSetValid(201, 200, /*edgeDepth=*/1));
+}
+
+TEST_F(ConfRuleManagerTest, updateDriverRulesOnError)
+{
+    IocContainer ioc;
+    ioc.pinToThread();
+
+    ConfManager confManager(":memory:");
+    ConfRuleManager confRuleManager;
+    NiceMock<MockDriverManager> driverManager;
+
+    ioc.set<ConfManager>(confManager);
+    ioc.set<ConfRuleManager>(confRuleManager);
+    ioc.set<DriverManager>(driverManager);
+
+    confManager.setUp();
+
+    int writesCount = 0;
+    ON_CALL(driverManager, writeRules).WillByDefault([&](QByteArray &, bool) {
+        ++writesCount;
+        return true;
+    });
+
+    Rule rule;
+    rule.ruleName = "Rule";
+    rule.ruleText = "1.1.1.1";
+    ASSERT_TRUE(confRuleManager.addOrUpdateRule(rule));
+    ASSERT_EQ(writesCount, 1);
+
+    // A wrong text
+    ASSERT_TRUE(confRuleManager.updateRuleText(rule.ruleId, "1.1.1.1.1"));
+    ASSERT_EQ(writesCount, 1);
+
+    ASSERT_TRUE(confRuleManager.updateRuleText(rule.ruleId, "2.2.2.2"));
+    ASSERT_EQ(writesCount, 2);
+
+    // The rule sets' reading error: an integer overflow
+    ASSERT_TRUE(confManager.sqliteDb()->execute("DROP TABLE rule_set;"));
+    ASSERT_TRUE(confManager.sqliteDb()->execute(
+            "CREATE VIEW rule_set AS SELECT 1 AS rule_id, 2 AS sub_rule_id,"
+            "  abs(-9223372036854775807 - 1) AS order_index;"));
+
+    confRuleManager.updateDriverRules();
+    ASSERT_EQ(writesCount, 2);
+
+    // Not prepared
+    ASSERT_TRUE(confManager.sqliteDb()->execute("DROP VIEW rule_set;"));
+
+    confRuleManager.updateDriverRules();
+    ASSERT_EQ(writesCount, 2);
 }

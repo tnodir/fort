@@ -53,7 +53,7 @@ public:
     // The DB's Rules only, without their rule sets
     bool walkStoredRules(const std::function<walkRulesCallback> &func) const;
 
-    static void walkRulesMapByStmt(WalkRulesArgs &wra, SqliteStmt &stmt);
+    static bool walkRulesMapByStmt(WalkRulesArgs &wra, SqliteStmt &stmt);
 
     void updateDriverRules();
 
@@ -70,7 +70,10 @@ private:
 
     bool doAddOrUpdateRule(Rule &rule, bool &isNew, bool &isTrayMenuUpdated);
 
-    void walkRulesMap(WalkRulesArgs &wra) const;
+    bool loadRuleIds(WalkRulesArgs &wra) const;
+    bool loadGlobalRuleId(WalkRulesArgs &wra, quint16 &globRuleId, Rule::RuleType ruleType) const;
+
+    bool walkRulesMap(WalkRulesArgs &wra) const;
     bool walkGlobalRule(const std::function<walkRulesCallback> &func, quint16 ruleId) const;
 
     static void fillRule(Rule &rule, const SqliteStmt &stmt);

@@ -13,6 +13,7 @@ public:
     explicit MockDriverManager(QObject *parent = nullptr);
 
     MOCK_METHOD(bool, writeApp, (QByteArray & buf, bool remove), (override));
+    MOCK_METHOD(bool, writeRules, (QByteArray & buf, bool onlyFlags), (override));
 };
 
 #endif // MOCKDRIVERMANAGER_H

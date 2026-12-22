@@ -193,11 +193,6 @@ const char *const sqlUpdateRuleText = "UPDATE rule SET rule_text = ?2, mod_time 
 
 bool driverWriteRules(ConfBuffer &confBuf, bool onlyFlags = false)
 {
-    if (confBuf.hasError()) {
-        qCWarning(LC) << "Driver config error:" << confBuf.errorMessage();
-        return false;
-    }
-
     auto driverManager = Fort::driverManager();
 
     if (!driverManager->writeRules(confBuf.buffer(), onlyFlags)) {
@@ -559,45 +554,14 @@ bool ConfRuleManager::addDefaultPresetRules()
 bool ConfRuleManager::walkRules(
         WalkRulesArgs &wra, const std::function<walkRulesCallback> &func) const
 {
-    bool ok = false;
-
     sqliteDb()->beginTransaction();
 
-    wra.maxRuleId = DbQuery(sqliteDb()).sql(sqlSelectMaxRuleId).execute().toInt();
-
-    const bool hasGlobPreRule = DbQuery(sqliteDb())
-                                        .sql(sqlSelectGlobMinRuleIdByType)
-                                        .vars({ Rule::GlobalBeforeAppsRule })
-                                        .execute()
-                                        .toBool();
-    if (hasGlobPreRule) {
-        wra.globPreRuleId = ++wra.maxRuleId;
-    }
-
-    const bool hasGlobPostRule = DbQuery(sqliteDb())
-                                         .sql(sqlSelectGlobMinRuleIdByType)
-                                         .vars({ Rule::GlobalAfterAppsRule })
-                                         .execute()
-                                         .toBool();
-    if (hasGlobPostRule) {
-        wra.globPostRuleId = ++wra.maxRuleId;
-    }
-
-    walkRulesMap(wra);
-
-    ok = walkStoredRules(func);
+    const bool ok = loadRuleIds(wra) && walkRulesMap(wra) && walkStoredRules(func);
 
     sqliteDb()->commitTransaction();
 
-    if (ok && hasGlobPreRule) {
-        ok = walkGlobalRule(func, wra.globPreRuleId);
-    }
-
-    if (ok && hasGlobPostRule) {
-        ok = walkGlobalRule(func, wra.globPostRuleId);
-    }
-
-    return ok;
+    return ok && walkGlobalRule(func, wra.globPreRuleId)
+            && walkGlobalRule(func, wra.globPostRuleId);
 }
 
 bool ConfRuleManager::walkStoredRules(const std::function<walkRulesCallback> &func) const
@@ -610,14 +574,16 @@ bool ConfRuleManager::walkStoredRules(const std::function<walkRulesCallback> &fu
     });
 }
 
-void ConfRuleManager::walkRulesMapByStmt(WalkRulesArgs &wra, SqliteStmt &stmt)
+bool ConfRuleManager::walkRulesMapByStmt(WalkRulesArgs &wra, SqliteStmt &stmt)
 {
     quint16 prevRuleId = 0;
     int prevIndex = 0;
 
     int index = 0;
     for (;;) {
-        const bool isStepRow = (stmt.step() == SqliteStmt::StepRow);
+        const auto stepRes = stmt.step();
+        if (stepRes == SqliteStmt::StepError)
+            return false;
 
         const quint16 ruleId = stmt.columnInt(0);
         const quint16 subRuleId = stmt.columnInt(1);
@@ -634,16 +600,45 @@ void ConfRuleManager::walkRulesMapByStmt(WalkRulesArgs &wra, SqliteStmt &stmt)
             prevIndex = index;
         }
 
-        if (!isStepRow)
+        if (stepRes != SqliteStmt::StepRow)
             break;
 
         wra.ruleSetIds.append(subRuleId);
 
         ++index;
     }
+
+    return true;
 }
 
-void ConfRuleManager::walkRulesMap(WalkRulesArgs &wra) const
+bool ConfRuleManager::loadRuleIds(WalkRulesArgs &wra) const
+{
+    bool ok = false;
+
+    wra.maxRuleId = DbQuery(sqliteDb(), &ok).sql(sqlSelectMaxRuleId).execute().toInt();
+
+    return ok && loadGlobalRuleId(wra, wra.globPreRuleId, Rule::GlobalBeforeAppsRule)
+            && loadGlobalRuleId(wra, wra.globPostRuleId, Rule::GlobalAfterAppsRule);
+}
+
+bool ConfRuleManager::loadGlobalRuleId(
+        WalkRulesArgs &wra, quint16 &globRuleId, Rule::RuleType ruleType) const
+{
+    bool ok = false;
+
+    const bool hasGlobRule = DbQuery(sqliteDb(), &ok)
+                                     .sql(sqlSelectGlobMinRuleIdByType)
+                                     .vars({ ruleType })
+                                     .execute()
+                                     .toBool();
+    if (hasGlobRule) {
+        globRuleId = ++wra.maxRuleId;
+    }
+
+    return ok;
+}
+
+bool ConfRuleManager::walkRulesMap(WalkRulesArgs &wra) const
 {
     SqliteStmt stmt;
     if (!DbQuery(sqliteDb())
@@ -655,9 +650,9 @@ void ConfRuleManager::walkRulesMap(WalkRulesArgs &wra) const
                             Rule::GlobalAfterAppsRule,
                     })
                     .prepare(stmt))
-        return;
+        return false;
 
-    walkRulesMapByStmt(wra, stmt);
+    return walkRulesMapByStmt(wra, stmt);
 }
 
 bool ConfRuleManager::walkGlobalRule(
@@ -702,7 +697,13 @@ void ConfRuleManager::updateDriverRules()
 {
     ConfBuffer confBuf;
 
-    Fort::confManager()->writeConfBuffer(confBuf, [&] { return confBuf.writeRules(*this); });
+    const bool ok = Fort::confManager()->writeConfBuffer(
+            confBuf, [&] { return confBuf.writeRules(*this); });
+
+    if (!ok) {
+        qCWarning(LC) << "Driver config error:" << confBuf.errorMessage();
+        return; // the driver keeps its current Rules
+    }
 
     driverWriteRules(confBuf);
 }

@@ -163,9 +163,7 @@ void FilterSimulator::readCountryTable()
 
 bool FilterSimulator::writeRules()
 {
-    m_rulesBuf.writeRules(*confRuleManager());
-
-    if (m_rulesBuf.hasError()) {
+    if (!m_rulesBuf.writeRules(*confRuleManager())) {
         m_errorMessage = "Rules error: " + m_rulesBuf.errorMessage();
         return false;
     }

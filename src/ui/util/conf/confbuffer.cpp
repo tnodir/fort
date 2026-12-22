@@ -593,6 +593,10 @@ bool ConfBuffer::writeRules(const ConfRulesWalker &confRulesWalker)
         return writeRule(rule, wra);
     });
 
+    if (!ok && !hasError()) {
+        setErrorMessage("Rules aren't read");
+    }
+
     m_hostRefs->endSource(ok);
 
     return ok;

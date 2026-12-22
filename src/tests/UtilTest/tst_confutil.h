@@ -656,9 +656,7 @@ TEST_F(ConfUtilTest, rulesWriteRead)
 
             wra.maxRuleId = MaxRuleId;
 
-            ConfRuleManager::walkRulesMapByStmt(wra, stmt);
-
-            return walkRulesLoop(func);
+            return ConfRuleManager::walkRulesMapByStmt(wra, stmt) && walkRulesLoop(func);
         }
 
     private:
