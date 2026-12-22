@@ -19,7 +19,7 @@ public:
 
     virtual bool processCommand(const ProcessCommandArgs &p, ProcessCommandResult &r) const = 0;
 
-    // The command shows the windows, which the service has none of
+    // The command works with the windows or their settings, which the service has none of
     virtual bool needsWindows(const QVariantList & /*args*/) const { return false; }
 
     // The command's result can be a JSON

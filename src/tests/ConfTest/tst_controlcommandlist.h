@@ -477,6 +477,14 @@ TEST_F(ControlCommandListTest, backupClientPath)
     }
 }
 
+TEST_F(ControlCommandListTest, backupNeedsWindows)
+{
+    // The service has no User Ini
+    for (const char *action : { "export", "import" }) {
+        ASSERT_TRUE(ControlCommandBackup().needsWindows({ action, m_dir.path() })) << action;
+    }
+}
+
 TEST_F(ControlCommandListTest, importNoBackup)
 {
     UserSettings userSettings;

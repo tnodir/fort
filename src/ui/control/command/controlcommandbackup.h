@@ -8,6 +8,8 @@ class ControlCommandBackup : public ControlCommandBase
 public:
     bool processCommand(const ProcessCommandArgs &p, ProcessCommandResult &r) const override;
 
+    bool needsWindows(const QVariantList & /*args*/) const override { return true; }
+
 protected:
     bool prepareClientArgs(QVariantList &args, ProcessCommandResult &r) const override;
 };
