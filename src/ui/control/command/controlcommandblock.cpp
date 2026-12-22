@@ -4,8 +4,6 @@
 #include <conf/firewallconf.h>
 #include <fortglobal.h>
 
-#include "controlcommandutil.h"
-
 using namespace Fort;
 
 namespace {
@@ -69,19 +67,25 @@ bool processCommandBlockAction(
 
 }
 
-bool ControlCommandBlock::processCommand(const ProcessCommandArgs &p, ProcessCommandResult &r) const
+bool ControlCommandBlock::checkArgs(const QVariantList &args, ProcessCommandResult &r) const
 {
     bool report = false;
     const FirewallConf::BlockTrafficType blockAction =
-            blockActionByText(p.args.value(0).toString(), report);
+            blockActionByText(args.value(0).toString(), report);
 
     if (blockAction == FirewallConf::BlockTrafficInvalid && !report) {
         r.errorMessage = "Usage: block no|inet|lan|inet-lan|all|report";
         return false;
     }
 
-    if (!ControlCommandUtil::checkCommandActionPassword(r, blockAction))
-        return false;
+    return true;
+}
+
+bool ControlCommandBlock::processCommand(const ProcessCommandArgs &p, ProcessCommandResult &r) const
+{
+    bool report = false;
+    const FirewallConf::BlockTrafficType blockAction =
+            blockActionByText(p.args.value(0).toString(), report);
 
     return processCommandBlockAction(r, blockAction, report);
 }

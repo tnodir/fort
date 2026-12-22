@@ -24,15 +24,6 @@ QString reportFilePath(const QVariantList &args)
     return ControlCommandUtil::clientFilePath(args.value(0).toString());
 }
 
-bool checkReportUsage(const QVariantList &args, ProcessCommandResult &r)
-{
-    if (!args.value(0).toString().isEmpty())
-        return true;
-
-    r.errorMessage = "Usage: report <file-path>";
-    return false;
-}
-
 // The result's text is the created report's id
 void sendReportResult(ControlWorker *w, quint32 requestId, int reportId, bool ok)
 {
@@ -93,7 +84,7 @@ bool createLocalReport(const QVariantList &args, ProcessCommandResult &r)
 bool ControlCommandReport::processCommandClient(
         Control::Command command, QVariantList &args, ProcessCommandResult &r) const
 {
-    if (!checkReportUsage(args, r))
+    if (!checkArgs(args, r))
         return false;
 
     // Without the running service the client creates the report itself:
@@ -130,15 +121,18 @@ bool ControlCommandReport::processClientResult(
     return true;
 }
 
+bool ControlCommandReport::checkArgs(const QVariantList &args, ProcessCommandResult &r) const
+{
+    if (!args.value(0).toString().isEmpty())
+        return true;
+
+    r.errorMessage = "Usage: report <file-path>";
+    return false;
+}
+
 bool ControlCommandReport::processCommand(
         const ProcessCommandArgs &p, ProcessCommandResult &r) const
 {
-    if (!checkReportUsage(p.args, r))
-        return false;
-
-    if (!ControlCommandUtil::checkCommandActionPassword(r, /*action=*/0))
-        return false;
-
     return createReport(p, r);
 }
 

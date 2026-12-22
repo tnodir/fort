@@ -14,6 +14,7 @@
 
 #include <conf/confmanager.h>
 #include <conf/firewallconf.h>
+#include <control/control_types.h>
 #include <form/controls/controlutil.h>
 #include <form/controls/labelspincombo.h>
 #include <form/opt/optionscontroller.h>
@@ -75,7 +76,7 @@ void OptionsPage::onResetToDefault()
     m_cbBootFilter->setChecked(false);
     m_cbStealthMode->setChecked(false);
     m_cbNoServiceControl->setChecked(false);
-    m_cbDisableCmdLine->setChecked(false);
+    ControlUtil::activateComboBox(m_comboCmdLineMode, Control::CmdLineFull);
     m_cbCheckPasswordOnUninstall->setChecked(false);
     m_cbPassword->setChecked(false);
 
@@ -160,8 +161,8 @@ void OptionsPage::onRetranslateUi()
             tr("Don't answer the incoming connection attempts to the closed ports"));
     m_cbNoServiceControl->setText(tr("Disable Service controls"));
     m_cbNoServiceControl->setToolTip(tr("Don't allow to stop or pause the Service"));
-    m_cbDisableCmdLine->setText(tr("Disable command line management"));
-    m_cbDisableCmdLine->setToolTip(tr("Reject the control commands from the command line"));
+    m_labelCmdLineMode->setText(tr("Command Line:"));
+    retranslateComboCmdLineMode();
 
     m_cbCheckPasswordOnUninstall->setText(tr("Check password on Uninstall"));
     m_cbPassword->setText(tr("Password:"));
@@ -201,6 +202,23 @@ void OptionsPage::retranslateComboFilterMode()
 {
     updateComboBox(m_comboFilterMode, FirewallConf::filterModeNames(),
             FirewallConf::filterModeIconPaths(), conf().filterMode());
+}
+
+void OptionsPage::retranslateComboCmdLineMode()
+{
+    // Sync with enum Control::CmdLineMode
+    const QStringList list = { tr("Full"), tr("Confirmed"), tr("Read-only"), tr("Disabled") };
+
+    ControlUtil::setComboBoxTexts(m_comboCmdLineMode, list, ini().cmdLineMode());
+    ControlUtil::setComboBoxItemsEnabled(
+            m_comboCmdLineMode, /*enabled=*/false, Control::CmdLineConfirmed);
+
+    m_comboCmdLineMode->setToolTip(
+            tr("Read-only: allow only the control commands which change nothing, without the"
+               " password: all users of the computer can read the settings, the statistics and"
+               " the connections.\n"
+               "Disabled: reject the control commands.\n"
+               "The Windows Explorer integration works only in the Full mode."));
 }
 
 void OptionsPage::retranslateTimedOptions()
@@ -426,9 +444,8 @@ void OptionsPage::setupProtectionBox()
             createIniCheckBox(&IniOptions::noServiceControl, &IniOptions::setNoServiceControl);
     m_cbNoServiceControl->setObjectName("cbNoServiceControl");
 
-    m_cbDisableCmdLine =
-            createIniCheckBox(&IniOptions::disableCmdLine, &IniOptions::setDisableCmdLine);
-    m_cbDisableCmdLine->setObjectName("cbDisableCmdLine");
+    // Command Line
+    auto cmdLineModeLayout = setupCmdLineModeLayout();
 
     m_cbCheckPasswordOnUninstall = createIniCheckBox(
             &IniOptions::checkPasswordOnUninstall, &IniOptions::setCheckPasswordOnUninstall);
@@ -446,7 +463,7 @@ void OptionsPage::setupProtectionBox()
     layout->addWidget(m_cbBootFilter);
     layout->addWidget(m_cbStealthMode);
     layout->addWidget(m_cbNoServiceControl);
-    layout->addWidget(m_cbDisableCmdLine);
+    layout->addLayout(cmdLineModeLayout);
     layout->addWidget(ControlUtil::createSeparator());
     layout->addWidget(m_cbCheckPasswordOnUninstall);
     layout->addLayout(passwordLayout);
@@ -457,6 +474,18 @@ void OptionsPage::setupProtectionBox()
 
     // After the Password Lock button is in the box: a parentless widget shown is a window
     updatePasswordLock();
+}
+
+QLayout *OptionsPage::setupCmdLineModeLayout()
+{
+    m_labelCmdLineMode = ControlUtil::createLabel();
+
+    m_comboCmdLineMode = ControlUtil::createComboBox(
+            {}, iniValueSetter(&IniOptions::cmdLineMode, &IniOptions::setCmdLineMode));
+    m_comboCmdLineMode->setObjectName("comboCmdLineMode");
+    m_comboCmdLineMode->setFixedWidth(200);
+
+    return ControlUtil::createRowLayout(m_labelCmdLineMode, m_comboCmdLineMode);
 }
 
 QLayout *OptionsPage::setupPasswordLayout()

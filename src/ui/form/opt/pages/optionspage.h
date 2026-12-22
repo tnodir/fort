@@ -34,6 +34,7 @@ protected slots:
 private:
     void retranslateComboBlockTraffic();
     void retranslateComboFilterMode();
+    void retranslateComboCmdLineMode();
     void retranslateTimedOptions();
     static void retranslateTimedOption(LabelSpinCombo *c);
     void retranslateEditPassword();
@@ -48,6 +49,7 @@ private:
     QLayout *setupFilterModeLayout();
     void setupTimedOptions();
     void setupProtectionBox();
+    QLayout *setupCmdLineModeLayout();
     QLayout *setupPasswordLayout();
     void setupEditPassword();
     void setupPasswordLock();
@@ -85,7 +87,8 @@ private:
     QCheckBox *m_cbBootFilter = nullptr;
     QCheckBox *m_cbStealthMode = nullptr;
     QCheckBox *m_cbNoServiceControl = nullptr;
-    QCheckBox *m_cbDisableCmdLine = nullptr;
+    QLabel *m_labelCmdLineMode = nullptr;
+    QComboBox *m_comboCmdLineMode = nullptr;
     QCheckBox *m_cbCheckPasswordOnUninstall = nullptr;
     QCheckBox *m_cbPassword = nullptr;
     QLineEdit *m_editPassword = nullptr;

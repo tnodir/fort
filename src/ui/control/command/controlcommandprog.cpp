@@ -403,13 +403,13 @@ bool processCommandProgAction(
 
 }
 
-bool ControlCommandProg::processCommand(const ProcessCommandArgs &p, ProcessCommandResult &r) const
+bool ControlCommandProg::checkArgs(const QVariantList &args, ProcessCommandResult &r) const
 {
     bool report = false;
-    const ProgAction progAction = progActionByText(p.args.value(0).toString(), report);
+    const ProgAction progAction = progActionByText(args.value(0).toString(), report);
 
     const bool isValidAction = (progAction != ProgActionInvalid || report);
-    if (!isValidAction || p.args.size() < progActionArgsCount(progAction)) {
+    if (!isValidAction || args.size() < progActionArgsCount(progAction)) {
         r.errorMessage = "Usage: prog allow|block|kill|ask|add|del|report|get <app-path>"
                          " | prog set <app-path> <key>=<value>..."
                          " | prog set-filters|get-filters|set-rules|get-rules <app-path>"
@@ -418,13 +418,18 @@ bool ControlCommandProg::processCommand(const ProcessCommandArgs &p, ProcessComm
         return false;
     }
 
-    if (isAppPathRequired(progAction) && argAppPath(p.args).isEmpty()) {
+    if (isAppPathRequired(progAction) && argAppPath(args).isEmpty()) {
         r.errorMessage = "<app-path> is empty";
         return false;
     }
 
-    if (!ControlCommandUtil::checkCommandActionPassword(r, progAction))
-        return false;
+    return true;
+}
+
+bool ControlCommandProg::processCommand(const ProcessCommandArgs &p, ProcessCommandResult &r) const
+{
+    bool report = false;
+    const ProgAction progAction = progActionByText(p.args.value(0).toString(), report);
 
     return processCommandProgAction(r, p.args, progAction, report);
 }

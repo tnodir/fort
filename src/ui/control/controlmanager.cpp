@@ -267,7 +267,7 @@ bool ControlManager::processRequest(
     // XXX: OsUtil::setThreadIsBusy(true);
 
     ProcessCommandResult r;
-    r.disableCmdLine = ini().disableCmdLine();
+    r.cmdLineMode = Control::CmdLineMode(ini().cmdLineMode());
 
     const bool ok = ControlCommandManager::processCommand(
             {

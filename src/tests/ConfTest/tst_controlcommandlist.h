@@ -52,6 +52,10 @@ protected:
     {
     public:
         void initialize() override { }
+        bool checkPassword(WindowCode /*code*/) override
+        {
+            return !Fort::settings()->hasPassword();
+        }
         void showErrorBox(
                 const QString & /*text*/, const QString & /*title*/, QWidget * /*parent*/) override
         {
@@ -61,8 +65,8 @@ protected:
     // Test interface
     void SetUp() override;
 
-    static ProcessCommandResult process(const ControlCommandBase &command, const QVariantList &args,
-            bool disableCmdLine = false);
+    static ProcessCommandResult process(
+            const ControlCommandBase &command, const QVariantList &args);
 
     // The successful list's lines
     static QStringList list(const ControlCommandBase &command);
@@ -115,11 +119,10 @@ void ControlCommandListTest::SetUp()
 }
 
 ProcessCommandResult ControlCommandListTest::process(
-        const ControlCommandBase &command, const QVariantList &args, bool disableCmdLine)
+        const ControlCommandBase &command, const QVariantList &args)
 {
     ProcessCommandResult r;
-    r.disableCmdLine = disableCmdLine;
-    r.ok = command.processCommand({ .args = args }, r);
+    r.ok = command.checkArgs(args, r) && command.processCommand({ .args = args }, r);
 
     return r;
 }
@@ -209,15 +212,6 @@ TEST_F(ControlCommandListTest, json)
     zone.sourceCode = "tasix";
     ASSERT_TRUE(m_confZoneManager.addOrUpdateZone(zone));
     ASSERT_FALSE(json(ControlCommandZone(), { "get", "1" }).object().contains("text"));
-}
-
-TEST_F(ControlCommandListTest, disabled)
-{
-    const ProcessCommandResult r =
-            process(ControlCommandProg(), { "list" }, /*disableCmdLine=*/true);
-
-    ASSERT_FALSE(r.ok);
-    ASSERT_EQ(r.errorMessage, "Command line disabled");
 }
 
 TEST_F(ControlCommandListTest, prog)

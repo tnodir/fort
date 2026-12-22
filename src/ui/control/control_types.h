@@ -182,6 +182,14 @@ enum Command : quint8 {
     CommandCount
 };
 
+enum CmdLineMode : qint8 {
+    CmdLineFull = 0,
+    CmdLineConfirmed, // not supported yet: as Read-only
+    CmdLineReadOnly, // the changing commands are rejected, the reading ones need no password
+    CmdLineDisabled,
+    CmdLineModeCount
+};
+
 enum CommandResult : qint8 {
     CommandResultNone = 0,
     CommandResultBase = 70,
@@ -228,9 +236,10 @@ struct ProcessCommandResult
     bool ok : 1 = false;
     bool isSendResult : 1 = false;
     bool isResultDeferred : 1 = false; // the command sends its result later itself
-    bool disableCmdLine : 1 = false;
+    bool isReadOnly : 1 = false; // the command only reads
     bool isJson : 1 = false;
 
+    Control::CmdLineMode cmdLineMode = Control::CmdLineFull;
     Control::CommandResult commandResult = Control::CommandResultNone;
     QVariantList args;
     QString errorMessage;

@@ -88,13 +88,11 @@ bool deleteTimePeriod(ProcessCommandResult &r, const QVariantList &args)
 
 }
 
-bool ControlCommandPeriod::processCommand(
-        const ProcessCommandArgs &p, ProcessCommandResult &r) const
+bool ControlCommandPeriod::checkArgs(const QVariantList &args, ProcessCommandResult &r) const
 {
-    const PeriodAction periodAction = periodActionByText(p.args.value(0).toString());
+    const PeriodAction periodAction = periodActionByText(args.value(0).toString());
 
-    if (periodAction == PeriodActionInvalid
-            || p.args.size() < periodActionArgsCount(periodAction)) {
+    if (periodAction == PeriodActionInvalid || args.size() < periodActionArgsCount(periodAction)) {
         r.errorMessage =
                 "Usage: period add <period-name> <intervals> [<key>=<value>...]"
                 " | period del <period-id>;"
@@ -102,8 +100,13 @@ bool ControlCommandPeriod::processCommand(
         return false;
     }
 
-    if (!ControlCommandUtil::checkCommandActionPassword(r, periodAction))
-        return false;
+    return true;
+}
+
+bool ControlCommandPeriod::processCommand(
+        const ProcessCommandArgs &p, ProcessCommandResult &r) const
+{
+    const PeriodAction periodAction = periodActionByText(p.args.value(0).toString());
 
     return (periodAction == PeriodActionAdd) ? addTimePeriod(r, p.args)
                                              : deleteTimePeriod(r, p.args);

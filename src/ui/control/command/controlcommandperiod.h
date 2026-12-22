@@ -6,6 +6,7 @@
 class ControlCommandPeriod : public ControlCommandBase
 {
 public:
+    bool checkArgs(const QVariantList &args, ProcessCommandResult &r) const override;
     bool processCommand(const ProcessCommandArgs &p, ProcessCommandResult &r) const override;
 };
 

@@ -27,16 +27,6 @@ BackupAction backupActionByText(const QString &commandText)
     return BackupActionNone;
 }
 
-bool checkBackupUsage(const QVariantList &args, ProcessCommandResult &r)
-{
-    if (backupActionByText(args.value(0).toString()) != BackupActionNone
-            && !args.value(1).toString().isEmpty())
-        return true;
-
-    r.errorMessage = "Usage: backup export|import <dir-path>";
-    return false;
-}
-
 bool processCommandBackupAction(BackupAction backupAction, const QString &dirPath)
 {
     switch (backupAction) {
@@ -53,7 +43,7 @@ bool processCommandBackupAction(BackupAction backupAction, const QString &dirPat
 
 bool ControlCommandBackup::prepareClientArgs(QVariantList &args, ProcessCommandResult &r) const
 {
-    if (!checkBackupUsage(args, r))
+    if (!checkArgs(args, r))
         return false;
 
     // The running instance has its own working directory
@@ -62,16 +52,20 @@ bool ControlCommandBackup::prepareClientArgs(QVariantList &args, ProcessCommandR
     return true;
 }
 
+bool ControlCommandBackup::checkArgs(const QVariantList &args, ProcessCommandResult &r) const
+{
+    if (backupActionByText(args.value(0).toString()) != BackupActionNone
+            && !args.value(1).toString().isEmpty())
+        return true;
+
+    r.errorMessage = "Usage: backup export|import <dir-path>";
+    return false;
+}
+
 bool ControlCommandBackup::processCommand(
         const ProcessCommandArgs &p, ProcessCommandResult &r) const
 {
-    if (!checkBackupUsage(p.args, r))
-        return false;
-
     const BackupAction backupAction = backupActionByText(p.args.value(0).toString());
-
-    if (!ControlCommandUtil::checkCommandActionPassword(r, backupAction))
-        return false;
 
     const QString dirPath = p.args.value(1).toString();
 

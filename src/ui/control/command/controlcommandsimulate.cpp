@@ -169,10 +169,9 @@ bool simulateConn(ProcessCommandResult &r, const QVariantList &args)
 
 }
 
-bool ControlCommandSimulate::processCommand(
-        const ProcessCommandArgs &p, ProcessCommandResult &r) const
+bool ControlCommandSimulate::checkArgs(const QVariantList &args, ProcessCommandResult &r) const
 {
-    if (p.args.size() < 2) {
+    if (args.size() < 2) {
         r.errorMessage = "Usage: simulate <app-path> <remote-ip> [<key>=<value>...];"
                          " keys: inherit=<program-path>, port, host, proto=tcp|udp|icmp|<number>,"
                          " dir=out|in, localIp, localPort, loopback=0|1, dnsForwarder=0|1,"
@@ -180,9 +179,12 @@ bool ControlCommandSimulate::processCommand(
         return false;
     }
 
-    if (!ControlCommandUtil::checkCommandActionPassword(r, /*action=*/0))
-        return false;
+    return true;
+}
 
+bool ControlCommandSimulate::processCommand(
+        const ProcessCommandArgs &p, ProcessCommandResult &r) const
+{
     return simulateConn(r, p.args);
 }
 

@@ -329,11 +329,11 @@ bool processProxyAction(ProcessCommandResult &r, ProxyAction proxyAction, const 
 
 }
 
-bool ControlCommandProxy::processCommand(const ProcessCommandArgs &p, ProcessCommandResult &r) const
+bool ControlCommandProxy::checkArgs(const QVariantList &args, ProcessCommandResult &r) const
 {
-    const ProxyAction proxyAction = proxyActionByText(p.args.value(0).toString());
+    const ProxyAction proxyAction = proxyActionByText(args.value(0).toString());
 
-    if (proxyAction == ProxyActionInvalid || p.args.size() < proxyActionArgsCount(proxyAction)) {
+    if (proxyAction == ProxyActionInvalid || args.size() < proxyActionArgsCount(proxyAction)) {
         r.errorMessage = "Usage: proxy add <proxy-name> <host> <port> [<key>=<value>...]"
                          " | proxy del|get <proxy-id> | proxy default <proxy-id>|off"
                          " | proxy report | proxy list;"
@@ -343,8 +343,12 @@ bool ControlCommandProxy::processCommand(const ProcessCommandArgs &p, ProcessCom
         return false;
     }
 
-    if (!ControlCommandUtil::checkCommandActionPassword(r, proxyAction))
-        return false;
+    return true;
+}
+
+bool ControlCommandProxy::processCommand(const ProcessCommandArgs &p, ProcessCommandResult &r) const
+{
+    const ProxyAction proxyAction = proxyActionByText(p.args.value(0).toString());
 
     return processProxyAction(r, proxyAction, p.args);
 }

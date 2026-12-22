@@ -33,17 +33,19 @@ bool getAppTraffic(ProcessCommandResult &r, const QVariantList &args)
 
 }
 
-bool ControlCommandTraffic::processCommand(
-        const ProcessCommandArgs &p, ProcessCommandResult &r) const
+bool ControlCommandTraffic::checkArgs(const QVariantList &args, ProcessCommandResult &r) const
 {
-    if (p.args.value(0).toString() != "get" || p.args.size() < 2) {
+    if (args.value(0).toString() != "get" || args.size() < 2) {
         r.errorMessage = "Usage: traffic get <app-path>";
         return false;
     }
 
-    if (!ControlCommandUtil::checkCommandActionPassword(r, /*action=*/0))
-        return false;
+    return true;
+}
 
+bool ControlCommandTraffic::processCommand(
+        const ProcessCommandArgs &p, ProcessCommandResult &r) const
+{
     return getAppTraffic(r, p.args);
 }
 

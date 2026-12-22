@@ -1011,17 +1011,21 @@ QString usageText()
 
 }
 
-bool ControlCommandUi::processCommand(const ProcessCommandArgs &p, ProcessCommandResult &r) const
+bool ControlCommandUi::checkArgs(const QVariantList &args, ProcessCommandResult &r) const
 {
-    const UiCommand *command = uiCommandByName(argText(p.args, 0));
+    const UiCommand *command = uiCommandByName(argText(args, 0));
 
-    if (!command || p.args.size() < command->argsCount) {
+    if (!command || args.size() < command->argsCount) {
         r.errorMessage = usageText();
         return false;
     }
 
-    if (!ControlCommandUtil::checkCommandActionPassword(r, /*action=*/0))
-        return false;
+    return true;
+}
+
+bool ControlCommandUi::processCommand(const ProcessCommandArgs &p, ProcessCommandResult &r) const
+{
+    const UiCommand *command = uiCommandByName(argText(p.args, 0));
 
     return command->func(p, r);
 }

@@ -5,7 +5,19 @@
 
 using namespace Fort;
 
-bool ControlCommandGraph::processCommand(const ProcessCommandArgs &p, ProcessCommandResult &r) const
+bool ControlCommandGraph::checkArgs(const QVariantList &args, ProcessCommandResult &r) const
+{
+    static const QStringList actions = { "show", "hide", "switch" };
+
+    if (actions.contains(args.value(0).toString()))
+        return true;
+
+    r.errorMessage = "Usage: graph show|hide|switch";
+    return false;
+}
+
+bool ControlCommandGraph::processCommand(
+        const ProcessCommandArgs &p, ProcessCommandResult & /*r*/) const
 {
     const auto commandText = p.args.value(0).toString();
 
@@ -17,10 +29,5 @@ bool ControlCommandGraph::processCommand(const ProcessCommandArgs &p, ProcessCom
         return windowManager()->setGraphWindowVisible(false);
     }
 
-    if (commandText == "switch") {
-        return windowManager()->setGraphWindowVisible();
-    }
-
-    r.errorMessage = "Usage: graph show|hide|switch";
-    return false;
+    return windowManager()->setGraphWindowVisible();
 }

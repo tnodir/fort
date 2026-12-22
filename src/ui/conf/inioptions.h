@@ -70,8 +70,9 @@ public:
     bool noServiceControl() const { return valueBool("protect/noServiceControl"); }
     void setNoServiceControl(bool v) { setValue("protect/noServiceControl", v); }
 
-    bool disableCmdLine() const { return valueBool("protect/disableCmdLine"); }
-    void setDisableCmdLine(bool v) { setValue("protect/disableCmdLine", v); }
+    // Control::CmdLineMode
+    int cmdLineMode() const;
+    void setCmdLineMode(int v) { setValue("protect/cmdLineMode", v); }
 
     bool checkPasswordOnUninstallSet() const
     {

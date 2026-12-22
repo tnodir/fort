@@ -114,6 +114,28 @@ QString fieldsText(const QVariantMap &fields, bool isEscaped)
     return list.join(' ');
 }
 
+bool checkReadOnlyCommand(ProcessCommandResult &r)
+{
+    if (!r.isReadOnly) {
+        r.errorMessage = "Command line is read-only";
+        return false;
+    }
+
+    return true;
+}
+
+bool checkCommandPassword(ProcessCommandResult &r)
+{
+    if (!windowManager()->checkPassword()) {
+        r.errorMessage = "Password required";
+        return false;
+    }
+
+    settings()->setPasswordTemporaryChecked(true);
+
+    return true;
+}
+
 }
 
 void ControlCommandUtil::setErrorResult(ProcessCommandResult &r, const QString &errorMessage)
@@ -168,25 +190,20 @@ bool ControlCommandUtil::setListResult(
     return true;
 }
 
-bool ControlCommandUtil::checkCommandActionPassword(
-        ProcessCommandResult &r, quint32 action, quint32 passwordNotRequiredActions)
+bool ControlCommandUtil::checkCommandActionPassword(ProcessCommandResult &r)
 {
-    if ((action & passwordNotRequiredActions) != 0)
-        return true;
-
-    if (r.disableCmdLine) {
+    switch (r.cmdLineMode) {
+    case Control::CmdLineFull: {
+        return checkCommandPassword(r);
+    }
+    case Control::CmdLineConfirmed:
+    case Control::CmdLineReadOnly: {
+        return checkReadOnlyCommand(r);
+    }
+    default:
         r.errorMessage = "Command line disabled";
         return false;
     }
-
-    if (!windowManager()->checkPassword()) {
-        r.errorMessage = "Password required";
-        return false;
-    }
-
-    settings()->setPasswordTemporaryChecked(true);
-
-    return true;
 }
 
 void ControlCommandUtil::uncheckCommandActionPassword()

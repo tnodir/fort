@@ -137,21 +137,18 @@ bool testServers(const ProcessCommandArgs &p, ProcessCommandResult &r)
 
 }
 
+bool ControlCommandDns::checkArgs(const QVariantList &args, ProcessCommandResult &r) const
+{
+    if (isReportAction(args) || args.value(0).toString() == "test")
+        return true;
+
+    r.errorMessage = "Usage: dns test|report";
+    return false;
+}
+
 bool ControlCommandDns::processCommand(const ProcessCommandArgs &p, ProcessCommandResult &r) const
 {
-    const QString commandText = p.args.value(0).toString();
-
-    const bool report = (commandText == "report");
-
-    if (!report && commandText != "test") {
-        r.errorMessage = "Usage: dns test|report";
-        return false;
-    }
-
-    if (!ControlCommandUtil::checkCommandActionPassword(r, /*action=*/0))
-        return false;
-
-    return report ? reportStatus(r) : testServers(p, r);
+    return isReportAction(p.args) ? reportStatus(r) : testServers(p, r);
 }
 
 bool ControlCommandDns::isReadOnly(const QVariantList &args) const

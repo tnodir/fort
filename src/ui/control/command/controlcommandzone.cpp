@@ -245,9 +245,9 @@ bool processCommandZoneAction(
 
 }
 
-bool ControlCommandZone::processCommand(const ProcessCommandArgs &p, ProcessCommandResult &r) const
+bool ControlCommandZone::checkArgs(const QVariantList &args, ProcessCommandResult &r) const
 {
-    const ZoneAction zoneAction = validZoneAction(p.args);
+    const ZoneAction zoneAction = validZoneAction(args);
 
     if (zoneAction == ZoneActionInvalid) {
         r.errorMessage = "Usage: zone update"
@@ -258,8 +258,12 @@ bool ControlCommandZone::processCommand(const ProcessCommandArgs &p, ProcessComm
         return false;
     }
 
-    if (!ControlCommandUtil::checkCommandActionPassword(r, zoneAction))
-        return false;
+    return true;
+}
+
+bool ControlCommandZone::processCommand(const ProcessCommandArgs &p, ProcessCommandResult &r) const
+{
+    const ZoneAction zoneAction = validZoneAction(p.args);
 
     return processCommandZoneAction(r, p.args, zoneAction);
 }

@@ -5,14 +5,17 @@
 
 using namespace Fort;
 
-bool ControlCommandMain::processCommand(const ProcessCommandArgs &p, ProcessCommandResult &r) const
+bool ControlCommandMain::checkArgs(const QVariantList &args, ProcessCommandResult &r) const
 {
-    const auto commandText = p.args.value(0).toString();
-
-    if (commandText == "show") {
-        return windowManager()->exposeMainWindow();
-    }
+    if (args.value(0).toString() == "show")
+        return true;
 
     r.errorMessage = "Usage: home show";
     return false;
+}
+
+bool ControlCommandMain::processCommand(
+        const ProcessCommandArgs & /*p*/, ProcessCommandResult & /*r*/) const
+{
+    return windowManager()->exposeMainWindow();
 }

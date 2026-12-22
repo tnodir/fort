@@ -99,6 +99,26 @@ bool checkCommandWindows(
     return false;
 }
 
+bool checkCommandAllowed(
+        const ControlCommandBase *command, const ProcessCommandArgs &p, ProcessCommandResult &r)
+{
+    if (command->isAlwaysAllowed(p.args))
+        return true;
+
+    r.isReadOnly = command->isReadOnly(p.args);
+
+    return ControlCommandUtil::checkCommandActionPassword(r);
+}
+
+bool runCommand(
+        const ControlCommandBase *command, const ProcessCommandArgs &p, ProcessCommandResult &r)
+{
+    if (!checkCommandWindows(command, p.args, r) || !command->checkArgs(p.args, r))
+        return false;
+
+    return checkCommandAllowed(command, p, r) && command->processCommand(p, r);
+}
+
 }
 
 bool ControlCommandManager::processCommandClient(
@@ -130,8 +150,7 @@ bool ControlCommandManager::processCommand(const ProcessCommandArgs &p, ProcessC
         .args = args,
     };
 
-    const bool ok =
-            checkCommandWindows(command, args, r) && command->processCommand(commandArgs, r);
+    const bool ok = runCommand(command, commandArgs, r);
 
     if (!ok && r.errorMessage.isEmpty()) {
         r.errorMessage = "Invalid command";

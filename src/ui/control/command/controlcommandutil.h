@@ -40,9 +40,9 @@ public:
         return setListResult(r, ok, objects);
     }
 
+    // The command is allowed by the command line's mode and the password.
     // The password is checked temporarily: unchecked after the command by its manager
-    static bool checkCommandActionPassword(
-            ProcessCommandResult &r, quint32 action, quint32 passwordNotRequiredActions = 0);
+    static bool checkCommandActionPassword(ProcessCommandResult &r);
 
     static void uncheckCommandActionPassword();
 

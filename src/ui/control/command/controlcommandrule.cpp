@@ -362,13 +362,13 @@ bool processCommandRuleAction(
 
 }
 
-bool ControlCommandRule::processCommand(const ProcessCommandArgs &p, ProcessCommandResult &r) const
+bool ControlCommandRule::checkArgs(const QVariantList &args, ProcessCommandResult &r) const
 {
     bool report = false;
-    const RuleAction ruleAction = ruleActionByText(p.args.value(0).toString(), report);
+    const RuleAction ruleAction = ruleActionByText(args.value(0).toString(), report);
 
     const bool isValidAction = (ruleAction != RuleActionInvalid || report);
-    if (!isValidAction || p.args.size() < ruleActionArgsCount(ruleAction)) {
+    if (!isValidAction || args.size() < ruleActionArgsCount(ruleAction)) {
         r.errorMessage = "Usage: rule on|off|report|get|del <rule-name>"
                          " | rule add <rule-name> <file-path> [<key>=<value>...]"
                          " | rule set <rule-name> <key>=<value>..."
@@ -377,13 +377,18 @@ bool ControlCommandRule::processCommand(const ProcessCommandArgs &p, ProcessComm
         return false;
     }
 
-    if (ruleAction != RuleActionList && argRuleName(p.args).isEmpty()) {
+    if (ruleAction != RuleActionList && argRuleName(args).isEmpty()) {
         r.errorMessage = "<rule-name> is empty";
         return false;
     }
 
-    if (!ControlCommandUtil::checkCommandActionPassword(r, ruleAction))
-        return false;
+    return true;
+}
+
+bool ControlCommandRule::processCommand(const ProcessCommandArgs &p, ProcessCommandResult &r) const
+{
+    bool report = false;
+    const RuleAction ruleAction = ruleActionByText(p.args.value(0).toString(), report);
 
     return processCommandRuleAction(r, p.args, ruleAction, report);
 }

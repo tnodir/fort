@@ -5,6 +5,7 @@ HEADERS += \
     tst_confproxymanager.h \
     tst_confrulemanager.h \
     tst_controlcommandlist.h \
+    tst_controlcommandmode.h \
     tst_dbquery.h
 
 SOURCES += \

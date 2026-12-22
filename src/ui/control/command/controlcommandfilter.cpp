@@ -4,8 +4,6 @@
 #include <conf/firewallconf.h>
 #include <fortglobal.h>
 
-#include "controlcommandutil.h"
-
 using namespace Fort;
 
 namespace {
@@ -61,19 +59,24 @@ bool processCommandFilterAction(ProcessCommandResult &r, FilterAction filterActi
 
 }
 
-bool ControlCommandFilter::processCommand(
-        const ProcessCommandArgs &p, ProcessCommandResult &r) const
+bool ControlCommandFilter::checkArgs(const QVariantList &args, ProcessCommandResult &r) const
 {
     bool report = false;
-    const FilterAction filterAction = filterActionByText(p.args.value(0).toString(), report);
+    const FilterAction filterAction = filterActionByText(args.value(0).toString(), report);
 
     if (filterAction == FilterActionInvalid && !report) {
         r.errorMessage = "Usage: filter on|off|report";
         return false;
     }
 
-    if (!ControlCommandUtil::checkCommandActionPassword(r, filterAction))
-        return false;
+    return true;
+}
+
+bool ControlCommandFilter::processCommand(
+        const ProcessCommandArgs &p, ProcessCommandResult &r) const
+{
+    bool report = false;
+    const FilterAction filterAction = filterActionByText(p.args.value(0).toString(), report);
 
     return processCommandFilterAction(r, filterAction, report);
 }

@@ -133,21 +133,25 @@ bool processPendingAction(
 
 }
 
-bool ControlCommandPending::processCommand(
-        const ProcessCommandArgs &p, ProcessCommandResult &r) const
+bool ControlCommandPending::checkArgs(const QVariantList &args, ProcessCommandResult &r) const
 {
-    const PendingAction pendingAction = pendingActionByText(p.args.value(0).toString());
+    const PendingAction pendingAction = pendingActionByText(args.value(0).toString());
 
     if (pendingAction == PendingActionInvalid
-            || p.args.size() < pendingActionArgsCount(pendingAction)) {
+            || args.size() < pendingActionArgsCount(pendingAction)) {
         r.errorMessage = "Usage: pending list [<app-path>]"
                          " | pending allow|block|continue <conn-id>"
                          " | pending allow-proc <conn-id> [<seconds>]";
         return false;
     }
 
-    if (!ControlCommandUtil::checkCommandActionPassword(r, pendingAction))
-        return false;
+    return true;
+}
+
+bool ControlCommandPending::processCommand(
+        const ProcessCommandArgs &p, ProcessCommandResult &r) const
+{
+    const PendingAction pendingAction = pendingActionByText(p.args.value(0).toString());
 
     return processPendingAction(r, p.args, pendingAction);
 }
