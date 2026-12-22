@@ -17,6 +17,11 @@ public:
     bool passwordEdited() const { return m_passwordEdited; }
     void setPasswordEdited(bool v) { m_passwordEdited = v; }
 
+    static LabelSpinCombo *createTimedOption(
+            int seconds, const std::function<void(int value)> &onValueChanged);
+
+    static void retranslateAutoLearnSeconds(LabelSpinCombo *c);
+
 public slots:
     void onResetToDefault() override;
 
@@ -30,6 +35,7 @@ private:
     void retranslateComboBlockTraffic();
     void retranslateComboFilterMode();
     void retranslateTimedOptions();
+    static void retranslateTimedOption(LabelSpinCombo *c);
     void retranslateEditPassword();
     void retranslatePasswordLock();
 

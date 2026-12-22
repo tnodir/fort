@@ -146,10 +146,6 @@ void OptionsPage::onRetranslateUi()
     m_lscFilterOffSeconds->setToolTip(
             tr("How long the filter stays disabled, then it is enabled again (Disabled: no "
                "limit)"));
-    m_lscAutoLearnSeconds->label()->setText(tr("Auto-learn duration:"));
-    m_lscAutoLearnSeconds->setToolTip(
-            tr("How long the Auto-Learn Filter Mode lasts,\n"
-               "then it switches to \"Ask to Connect\" (Disabled: no limit)"));
     m_lscAskToConnectSeconds->label()->setText(tr("Ask to Connect timeout:"));
     m_lscAskToConnectSeconds->setToolTip(
             tr("How long a connection waits for your decision, then it is blocked"));
@@ -209,20 +205,28 @@ void OptionsPage::retranslateComboFilterMode()
 
 void OptionsPage::retranslateTimedOptions()
 {
-    const QStringList list = { tr("Custom"), tr("Disabled"), tr("20 seconds"), tr("1 minute"),
-        tr("2 minutes"), tr("5 minutes"), tr("10 minutes"), tr("1 hour"), tr("1 day") };
-
-    const auto suffix = tr(" second(s)");
-
-    m_lscFilterOffSeconds->setNames(list);
-    m_lscFilterOffSeconds->spinBox()->setSuffix(suffix);
-
-    m_lscAutoLearnSeconds->setNames(list);
-    m_lscAutoLearnSeconds->spinBox()->setSuffix(suffix);
+    retranslateTimedOption(m_lscFilterOffSeconds);
+    retranslateAutoLearnSeconds(m_lscAutoLearnSeconds);
 
     m_lscAskToConnectSeconds->setNames({ tr("Custom"), tr("10 seconds"), tr("20 seconds"),
             tr("30 seconds"), tr("1 minute"), tr("2 minutes"), tr("5 minutes") });
-    m_lscAskToConnectSeconds->spinBox()->setSuffix(suffix);
+    m_lscAskToConnectSeconds->spinBox()->setSuffix(tr(" second(s)"));
+}
+
+void OptionsPage::retranslateAutoLearnSeconds(LabelSpinCombo *c)
+{
+    c->label()->setText(tr("Auto-learn duration:"));
+    c->setToolTip(tr("How long the Auto-Learn Filter Mode lasts,\n"
+                     "then it switches to \"Ask to Connect\" (Disabled: no limit)"));
+
+    retranslateTimedOption(c);
+}
+
+void OptionsPage::retranslateTimedOption(LabelSpinCombo *c)
+{
+    c->setNames({ tr("Custom"), tr("Disabled"), tr("20 seconds"), tr("1 minute"), tr("2 minutes"),
+            tr("5 minutes"), tr("10 minutes"), tr("1 hour"), tr("1 day") });
+    c->spinBox()->setSuffix(tr(" second(s)"));
 }
 
 void OptionsPage::retranslateEditPassword()
@@ -378,15 +382,11 @@ QLayout *OptionsPage::setupFilterModeLayout()
 
 void OptionsPage::setupTimedOptions()
 {
-    const auto timedOptionSecondsList = SpinCombo::makeValuesList(timedOptionSecondsValues);
-
-    m_lscFilterOffSeconds = ControlUtil::createSpinCombo(
-            { ini().filterOffSeconds(), 0, timedOptionSecondsMax }, timedOptionSecondsList, {},
+    m_lscFilterOffSeconds = createTimedOption(ini().filterOffSeconds(),
             iniValueSetter(&IniOptions::filterOffSeconds, &IniOptions::setFilterOffSeconds));
     m_lscFilterOffSeconds->setObjectName("lscFilterOffSeconds");
 
-    m_lscAutoLearnSeconds = ControlUtil::createSpinCombo(
-            { ini().autoLearnSeconds(), 0, timedOptionSecondsMax }, timedOptionSecondsList, {},
+    m_lscAutoLearnSeconds = createTimedOption(ini().autoLearnSeconds(),
             iniValueSetter(&IniOptions::autoLearnSeconds, &IniOptions::setAutoLearnSeconds));
     m_lscAutoLearnSeconds->setObjectName("lscAutoLearnSeconds");
 
@@ -399,6 +399,13 @@ void OptionsPage::setupTimedOptions()
                 }
             });
     m_lscAskToConnectSeconds->setObjectName("lscAskToConnectSeconds");
+}
+
+LabelSpinCombo *OptionsPage::createTimedOption(
+        int seconds, const std::function<void(int value)> &onValueChanged)
+{
+    return ControlUtil::createSpinCombo({ seconds, 0, timedOptionSecondsMax },
+            SpinCombo::makeValuesList(timedOptionSecondsValues), {}, onValueChanged);
 }
 
 void OptionsPage::setupProtectionBox()
