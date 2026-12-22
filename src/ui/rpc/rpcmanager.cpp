@@ -210,7 +210,12 @@ bool RpcManager::sendToServer(Control::Command cmd, const QVariantList &args)
         return false;
     }
 
-    return client()->sendCommand(cmd, args);
+    if (!client()->sendCommand(cmd, args)) {
+        m_errorMessage = tr("Service isn't responding.");
+        return false;
+    }
+
+    return true;
 }
 
 bool RpcManager::checkErrorBox(bool ok) const

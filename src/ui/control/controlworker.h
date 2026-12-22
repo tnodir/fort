@@ -48,6 +48,7 @@ public:
 
     static QByteArray buildCommandData(
             Control::Command command, quint32 requestId = 0, const QVariantList &args = {});
+    // Fails for a too large data: its receiver would close the connection
     bool sendCommandData(const QByteArray &commandData);
 
     bool sendCommand(Control::Command command, const QVariantList &args = {});

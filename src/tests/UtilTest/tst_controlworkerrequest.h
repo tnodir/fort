@@ -7,6 +7,7 @@
 
 #include <googletest.h>
 
+#include <control/command/controlcommandmanager.h>
 #include <control/controlworker.h>
 
 class ControlWorkerRequestTest : public Test
@@ -105,4 +106,29 @@ TEST_F(ControlWorkerRequestTest, reconnectAfterPart)
     ASSERT_TRUE(sendToWorker(serverSocket, data));
     ASSERT_EQ(m_command, Control::CommandProg);
     ASSERT_EQ(m_args, QVariantList { "list" });
+}
+
+TEST_F(ControlWorkerRequestTest, tooLargeResult)
+{
+    QLocalSocket *serverSocket = connectWorker();
+    ASSERT_NE(serverSocket, nullptr);
+
+    ControlWorker serverWorker(serverSocket);
+
+    ProcessCommandResult r;
+    r.ok = true;
+
+    // Not compressible
+    auto *random = QRandomGenerator::global();
+    for (quint32 i = 0; i < ControlWorker::dataMaxSize; ++i) {
+        r.errorMessage.append(QChar(ushort(random->bounded(0x4E00, 0x9FFF))));
+    }
+
+    QSignalSpy readSpy(&m_socket, &QLocalSocket::readyRead);
+    ControlCommandManager::sendResult(&serverWorker, /*requestId=*/1, r);
+    ASSERT_TRUE(readSpy.wait());
+
+    ASSERT_EQ(m_command, Control::Rpc_Result_Error);
+    ASSERT_EQ(m_args.value(1).toString(), "Too large result");
+    ASSERT_TRUE(m_worker.isConnected());
 }

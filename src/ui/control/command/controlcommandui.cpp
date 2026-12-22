@@ -942,17 +942,7 @@ bool processGrab(const ProcessCommandArgs &p, ProcessCommandResult &r)
         return false;
     }
 
-    const QByteArray base64 = data.toBase64();
-
-    // The result's data size is limited; the Base64 text compresses below its length
-    if (base64.size() > qsizetype(ControlWorker::dataMaxSize)) {
-        r.errorMessage = QString("The image is too large: %1 bytes in Base64, the maximum is %2")
-                                 .arg(base64.size())
-                                 .arg(ControlWorker::dataMaxSize);
-        return false;
-    }
-
-    r.errorMessage = QString::fromLatin1(base64);
+    r.errorMessage = QString::fromLatin1(data.toBase64());
 
     return true;
 }

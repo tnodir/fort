@@ -138,5 +138,8 @@ bool ControlCommandManager::processCommand(const ProcessCommandArgs &p, ProcessC
 void ControlCommandManager::sendResult(
         ControlWorker *w, quint32 requestId, const ProcessCommandResult &r)
 {
-    w->sendResult(requestId, r.ok, { r.commandResult, r.errorMessage });
+    if (w->sendResult(requestId, r.ok, { r.commandResult, r.errorMessage }))
+        return;
+
+    w->sendResult(requestId, /*ok=*/false, { Control::CommandResultNone, "Too large result" });
 }
