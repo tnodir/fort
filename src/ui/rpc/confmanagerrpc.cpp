@@ -116,12 +116,14 @@ bool ConfManagerRpc::saveVariant(const QVariant &confVar)
 
 bool ConfManagerRpc::exportMasterBackup(const QString &path)
 {
-    return rpcManager()->doOnServer(Control::Rpc_ConfManager_exportMasterBackup, { path });
+    return rpcManager()->doOnServer(Control::Rpc_ConfManager_exportMasterBackup, { path },
+            /*resArgs=*/nullptr, ControlWorker::backupWaitMsecs);
 }
 
 bool ConfManagerRpc::importMasterBackup(const QString &path)
 {
-    return rpcManager()->doOnServer(Control::Rpc_ConfManager_importMasterBackup, { path });
+    return rpcManager()->doOnServer(Control::Rpc_ConfManager_importMasterBackup, { path },
+            /*resArgs=*/nullptr, ControlWorker::backupWaitMsecs);
 }
 
 bool ConfManagerRpc::checkPassword(const QString &password)

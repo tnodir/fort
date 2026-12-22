@@ -194,7 +194,8 @@ bool ConfAppManagerRpc::updateAppsTimer(const QVector<qint64> &appIdList, int mi
 
 bool ConfAppManagerRpc::importAppsBackup(const QString &path)
 {
-    return rpcManager()->doOnServer(Control::Rpc_ConfAppManager_importAppsBackup, { path });
+    return rpcManager()->doOnServer(Control::Rpc_ConfAppManager_importAppsBackup, { path },
+            /*resArgs=*/nullptr, ControlWorker::backupWaitMsecs);
 }
 
 bool ConfAppManagerRpc::updateDriverConf(bool onlyFlags)

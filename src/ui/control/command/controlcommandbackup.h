@@ -10,6 +10,8 @@ public:
 
     bool needsWindows(const QVariantList & /*args*/) const override { return true; }
 
+    int resultWaitMsecs(const QVariantList &args) const override;
+
 protected:
     bool prepareClientArgs(QVariantList &args, ProcessCommandResult &r) const override;
 };

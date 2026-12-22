@@ -98,12 +98,14 @@ bool StatManagerRpc::resetAppTrafTotals()
 
 bool StatManagerRpc::exportMasterBackup(const QString &path)
 {
-    return rpcManager()->doOnServer(Control::Rpc_StatManager_exportMasterBackup, { path });
+    return rpcManager()->doOnServer(Control::Rpc_StatManager_exportMasterBackup, { path },
+            /*resArgs=*/nullptr, ControlWorker::backupWaitMsecs);
 }
 
 bool StatManagerRpc::importMasterBackup(const QString &path)
 {
-    return rpcManager()->doOnServer(Control::Rpc_StatManager_importMasterBackup, { path });
+    return rpcManager()->doOnServer(Control::Rpc_StatManager_importMasterBackup, { path },
+            /*resArgs=*/nullptr, ControlWorker::backupWaitMsecs);
 }
 
 bool StatManagerRpc::clearTraffic()

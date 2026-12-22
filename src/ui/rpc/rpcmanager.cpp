@@ -137,9 +137,9 @@ void RpcManager::closeClient()
     client()->close();
 }
 
-bool RpcManager::waitResult()
+bool RpcManager::waitResult(int msecs)
 {
-    return client()->waitResult(m_resultCommand);
+    return client()->waitResult(m_resultCommand, msecs);
 }
 
 void RpcManager::sendResult(ControlWorker *w, quint32 requestId, bool ok, const QVariantList &args)
@@ -154,12 +154,14 @@ bool RpcManager::invokeOnServer(Control::Command cmd, const QVariantList &args)
     return checkErrorBox(sendToServer(cmd, args));
 }
 
-bool RpcManager::doOnServer(Control::Command cmd, const QVariantList &args, QVariantList *resArgs)
+bool RpcManager::doOnServer(
+        Control::Command cmd, const QVariantList &args, QVariantList *resArgs, int waitMsecs)
 {
-    return checkErrorBox(callOnServer(cmd, args, resArgs));
+    return checkErrorBox(callOnServer(cmd, args, resArgs, waitMsecs));
 }
 
-bool RpcManager::callOnServer(Control::Command cmd, const QVariantList &args, QVariantList *resArgs)
+bool RpcManager::callOnServer(
+        Control::Command cmd, const QVariantList &args, QVariantList *resArgs, int waitMsecs)
 {
     if (!sendToServer(cmd, args))
         return false;
@@ -167,7 +169,7 @@ bool RpcManager::callOnServer(Control::Command cmd, const QVariantList &args, QV
     m_resultRequestId = client()->lastRequestId();
     m_resultCommand = Control::CommandNone;
 
-    const bool waited = waitResult();
+    const bool waited = waitResult(waitMsecs);
     const bool ok = (resultCommand() == Control::Rpc_Result_Ok);
 
     if (ok && resArgs) {

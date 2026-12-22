@@ -5,10 +5,10 @@
 #include <QVariant>
 
 #include <control/control.h>
+#include <control/controlworker.h>
 #include <util/ioc/iocservice.h>
 
 struct ProcessCommandArgs;
-class ControlWorker;
 
 class RpcManager : public QObject, public IocService
 {
@@ -27,15 +27,15 @@ public:
     void setUp() override;
     void tearDown() override;
 
-    bool waitResult();
+    bool waitResult(int msecs = ControlWorker::defaultWaitMsecs);
     void sendResult(ControlWorker *w, quint32 requestId, bool ok, const QVariantList &args = {});
 
     bool invokeOnServer(Control::Command cmd, const QVariantList &args = {});
-    bool doOnServer(
-            Control::Command cmd, const QVariantList &args = {}, QVariantList *resArgs = nullptr);
+    bool doOnServer(Control::Command cmd, const QVariantList &args = {},
+            QVariantList *resArgs = nullptr, int waitMsecs = ControlWorker::defaultWaitMsecs);
     // Unlike doOnServer(), leaves the errorMessage() to the caller
-    bool callOnServer(
-            Control::Command cmd, const QVariantList &args = {}, QVariantList *resArgs = nullptr);
+    bool callOnServer(Control::Command cmd, const QVariantList &args = {},
+            QVariantList *resArgs = nullptr, int waitMsecs = ControlWorker::defaultWaitMsecs);
 
     void invokeOnClients(Control::Command cmd, const QVariantList &args = {});
 

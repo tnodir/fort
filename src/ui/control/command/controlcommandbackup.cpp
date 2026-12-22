@@ -1,6 +1,7 @@
 #include "controlcommandbackup.h"
 
 #include <conf/confmanager.h>
+#include <control/controlworker.h>
 #include <fortglobal.h>
 #include <stat/statmanager.h>
 
@@ -91,4 +92,9 @@ bool ControlCommandBackup::processCommand(
     }
 
     return true;
+}
+
+int ControlCommandBackup::resultWaitMsecs(const QVariantList & /*args*/) const
+{
+    return ControlWorker::backupWaitMsecs;
 }
