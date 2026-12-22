@@ -736,19 +736,12 @@ QVector<qint64> ConfAppManager::collectObsoleteApps(bool withParked)
 
 bool ConfAppManager::walkApps(const std::function<walkAppsCallback> &func) const
 {
-    SqliteStmt stmt;
-    if (!DbQuery(sqliteDb()).sql(sqlSelectApps).prepare(stmt))
-        return false;
-
-    while (stmt.step() == SqliteStmt::StepRow) {
+    return DbQuery(sqliteDb()).sql(sqlSelectApps).walkRows([&](const SqliteStmt &stmt) {
         App app;
         fillApp(app, stmt);
 
-        if (!func(app))
-            return false;
-    }
-
-    return true;
+        return func(app);
+    });
 }
 
 bool ConfAppManager::saveAppBlocked(const App &app)

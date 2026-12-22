@@ -46,6 +46,22 @@ bool DbQuery::prepareRow(SqliteStmt &stmt)
     return prepare(stmt) && stmt.step() == SqliteStmt::StepRow;
 }
 
+bool DbQuery::walkRows(const std::function<walkRowsCallback> &func)
+{
+    SqliteStmt stmt;
+    if (!prepare(stmt))
+        return false;
+
+    SqliteStmt::StepResult stepRes;
+
+    while ((stepRes = stmt.step()) == SqliteStmt::StepRow) {
+        if (!func(stmt))
+            return false;
+    }
+
+    return (stepRes == SqliteStmt::StepDone);
+}
+
 QVariant DbQuery::execute(int resultCount, bool &ok)
 {
     QVariantList list;

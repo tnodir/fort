@@ -236,20 +236,13 @@ void ConfProxyManager::resetMissingDefaultProxy()
 
 bool ConfProxyManager::walkProxies(const std::function<walkProxiesCallback> &func) const
 {
-    SqliteStmt stmt;
-    if (!DbQuery(sqliteDb()).sql(sqlSelectProxies).prepare(stmt))
-        return false;
-
-    while (stmt.step() == SqliteStmt::StepRow) {
+    return DbQuery(sqliteDb()).sql(sqlSelectProxies).walkRows([&](const SqliteStmt &stmt) {
         Proxy proxy;
         fillProxy(proxy, stmt);
         proxy.password = stmt.columnText(15);
 
-        if (!func(proxy))
-            return false;
-    }
-
-    return true;
+        return func(proxy);
+    });
 }
 
 bool ConfProxyManager::loadProxyById(Proxy &proxy, int proxyId) const

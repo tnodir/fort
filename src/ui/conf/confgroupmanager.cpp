@@ -252,19 +252,12 @@ bool ConfGroupManager::loadGroupById(Group &group, int groupId) const
 
 bool ConfGroupManager::walkGroups(const std::function<walkGroupsCallback> &func) const
 {
-    SqliteStmt stmt;
-    if (!DbQuery(sqliteDb()).sql(sqlSelectGroups).prepare(stmt))
-        return false;
-
-    while (stmt.step() == SqliteStmt::StepRow) {
+    return DbQuery(sqliteDb()).sql(sqlSelectGroups).walkRows([&](const SqliteStmt &stmt) {
         Group group;
         fillGroup(group, stmt);
 
-        if (!func(group))
-            return false;
-    }
-
-    return true;
+        return func(group);
+    });
 }
 
 void ConfGroupManager::updateDriverGroups()

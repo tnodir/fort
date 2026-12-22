@@ -656,19 +656,12 @@ void ConfRuleManager::walkRulesMap(WalkRulesArgs &wra) const
 
 bool ConfRuleManager::walkRulesLoop(const std::function<walkRulesCallback> &func) const
 {
-    SqliteStmt stmt;
-    if (!DbQuery(sqliteDb()).sql(sqlSelectRules).prepare(stmt))
-        return false;
-
-    while (stmt.step() == SqliteStmt::StepRow) {
+    return DbQuery(sqliteDb()).sql(sqlSelectRules).walkRows([&](const SqliteStmt &stmt) {
         Rule rule;
         fillRule(rule, stmt);
 
-        if (!func(rule))
-            return false;
-    }
-
-    return true;
+        return func(rule);
+    });
 }
 
 bool ConfRuleManager::walkGlobalRule(

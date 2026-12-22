@@ -4,8 +4,12 @@
 #include <QObject>
 #include <QVariant>
 
+#include <functional>
+
 class SqliteDb;
 class SqliteStmt;
+
+using walkRowsCallback = bool(const SqliteStmt &stmt);
 
 class DbQuery
 {
@@ -22,6 +26,9 @@ public:
 
     bool prepare(SqliteStmt &stmt);
     bool prepareRow(SqliteStmt &stmt);
+
+    // False when a row isn't read or the func stops the walk
+    bool walkRows(const std::function<walkRowsCallback> &func);
 
     QVariant execute(int resultCount, bool &ok);
     QVariant execute(int resultCount = 1);
