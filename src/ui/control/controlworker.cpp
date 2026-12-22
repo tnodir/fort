@@ -321,7 +321,7 @@ void ControlWorker::processRequest()
 {
     ++m_processing;
 
-    while (socket()->bytesAvailable() >= int(sizeof(RequestHeader))) {
+    while (hasRequestData()) {
         if (!readRequest()) {
             close();
             clearRequest();
@@ -354,6 +354,15 @@ void ControlWorker::clearRequest()
 {
     m_requestHeader.clear();
     m_requestBuffer.clear();
+}
+
+bool ControlWorker::hasRequestData() const
+{
+    // The rest of the request's data may be smaller than a header
+    const qint64 minSize =
+            (m_requestHeader.command() == Control::CommandNone) ? sizeof(RequestHeader) : 1;
+
+    return socket()->bytesAvailable() >= minSize;
 }
 
 bool ControlWorker::readRequest()

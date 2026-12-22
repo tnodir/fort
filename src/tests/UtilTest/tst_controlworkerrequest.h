@@ -1,0 +1,88 @@
+#pragma once
+
+#include <QLocalServer>
+#include <QLocalSocket>
+#include <QRandomGenerator>
+#include <QSignalSpy>
+
+#include <googletest.h>
+
+#include <control/controlworker.h>
+
+class ControlWorkerRequestTest : public Test
+{
+    // Test interface
+protected:
+    void SetUp() override;
+
+    // The server's socket of the connected worker
+    QLocalSocket *connectWorker();
+
+    // Wait till the worker reads the data
+    bool sendToWorker(QLocalSocket *serverSocket, const QByteArray &data);
+
+protected:
+    QLocalServer m_server;
+
+    QLocalSocket m_socket;
+    ControlWorker m_worker { &m_socket };
+
+    // The last request
+    Control::Command m_command = Control::CommandNone;
+    QVariantList m_args;
+};
+
+void ControlWorkerRequestTest::SetUp()
+{
+    ASSERT_TRUE(m_server.listen(
+            QString("fort-test-%1").arg(QRandomGenerator::global()->generate64(), 0, 16)));
+
+    m_worker.setServerName(m_server.fullServerName());
+    m_worker.setupForAsync();
+
+    QObject::connect(&m_worker, &ControlWorker::requestReady, &m_worker,
+            [&](Control::Command command, quint32 /*requestId*/, const QVariantList &args) {
+                m_command = command;
+                m_args = args;
+            });
+}
+
+QLocalSocket *ControlWorkerRequestTest::connectWorker()
+{
+    if (!m_worker.connectToServer())
+        return nullptr;
+
+    if (!m_server.hasPendingConnections() && !m_server.waitForNewConnection(5000))
+        return nullptr;
+
+    return m_server.nextPendingConnection();
+}
+
+bool ControlWorkerRequestTest::sendToWorker(QLocalSocket *serverSocket, const QByteArray &data)
+{
+    QSignalSpy readSpy(&m_socket, &QLocalSocket::readyRead);
+
+    serverSocket->write(data);
+    serverSocket->flush();
+
+    return readSpy.wait();
+}
+
+TEST_F(ControlWorkerRequestTest, shortLastPart)
+{
+    QLocalSocket *serverSocket = connectWorker();
+    ASSERT_NE(serverSocket, nullptr);
+
+    const QByteArray data =
+            ControlWorker::buildCommandData(Control::CommandProg, /*requestId=*/1, { "list" });
+
+    // The first part is read
+    ASSERT_TRUE(sendToWorker(serverSocket, data.first(data.size() - 1)));
+    ASSERT_EQ(m_socket.bytesAvailable(), 0);
+    ASSERT_EQ(m_command, Control::CommandNone);
+
+    // The last part is smaller than the header
+    ASSERT_TRUE(sendToWorker(serverSocket, data.last(1)));
+    ASSERT_EQ(m_command, Control::CommandProg);
+    ASSERT_EQ(m_args, QVariantList { "list" });
+}

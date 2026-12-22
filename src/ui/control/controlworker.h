@@ -87,6 +87,7 @@ private:
     bool sendRequest(Control::Command command, quint32 requestId, const QVariantList &args);
 
     void clearRequest();
+    bool hasRequestData() const;
     bool readRequest();
     void dispatchRequest(Control::Command command, quint32 requestId, const QVariantList &args);
 
