@@ -670,6 +670,8 @@ bool StatManager::importMasterBackup(const QString &path)
     if (!sqliteDb()->import(opt))
         return false;
 
+    clearAppIdCache();
+
     return true;
 }
 
