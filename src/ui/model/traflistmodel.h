@@ -43,6 +43,8 @@ public:
             int section, Qt::Orientation orientation, int role = Qt::DisplayRole) const override;
     QVariant data(const QModelIndex &index, int role = Qt::DisplayRole) const override;
 
+    static QString columnName(TrafListColumn column);
+
     const TrafficRow &trafficRowAt(int row) const;
 
     // The periods of the rows from the row: zero traffic of the ones without it
@@ -66,7 +68,6 @@ protected:
     static qint32 getMaxTrafTime(TrafUnitType::TrafType type);
 
 private:
-    QVariant headerDataDisplay(int section) const;
     QVariant headerDataDecoration(int section) const;
 
     QVariant dataDisplay(const QModelIndex &index) const;

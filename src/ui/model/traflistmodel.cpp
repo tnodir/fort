@@ -166,7 +166,7 @@ QVariant TrafListModel::headerData(int section, Qt::Orientation orientation, int
     // Label
     case Qt::DisplayRole:
     case Qt::ToolTipRole:
-        return headerDataDisplay(section);
+        return columnName(TrafListColumn(section));
 
     // Icon
     case Qt::DecorationRole:
@@ -191,9 +191,9 @@ QVariant TrafListModel::data(const QModelIndex &index, int role) const
     return {};
 }
 
-QVariant TrafListModel::headerDataDisplay(int section) const
+QString TrafListModel::columnName(TrafListColumn column)
 {
-    switch (TrafListColumn(section)) {
+    switch (column) {
     case TrafListColumn::Date:
         return tr("Date");
     case TrafListColumn::Download:
