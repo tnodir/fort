@@ -35,7 +35,7 @@ Read the area's `docs/agents/` file before changing it:
 - `databases.md` — no Qt SQL: `SqliteDb`/`SqliteStmt`/`DbQuery` (`src/ui/3rdparty/sqlite/`), a DB per area with its `.sql` migrations, the transactions only by `SqliteDb`'s functions.
 - `driver-internals.md` — the driver's files, the ALE callout's decision (`fort_callout_ale_check_conf()`, `common/fortconf_conn.c` shared with the Filter Simulator), the Zones callback's spin lock, the System's packets given to a program.
 - `driver.md` — traffic accounting and the WFP provider (`log_stat`, the flows' contexts, Fort's sublayer, the reauth transaction, `fort_prov_reregister()`), the flows' log, the System event log's errors (`TRACE()`, `forttrace.c`, `fortevt.mc`).
-- `ui-layer.md` — the forms (window + controller, `form/`), the models, the workers, `WindowManager`'s windows and boxes, the windows' lifetimes, the variants, the Options window's working copy of the conf, a form's code conventions.
+- `ui-layer.md` — the forms (window + controller, `form/`), the models, the workers, `WindowManager`'s windows and boxes, the windows' lifetimes, the variants, the Options window's working copy of the conf, the Setup Wizard, a form's code conventions.
 - `main-window.md` — the Main window (`form/main/`, its docked `PanelDock`s and saved layout), a dockable window's header, shortcuts or geometry.
 - `activity.md` — the Activity window (`form/activity/`, `ActivityTreeModel` on `ActivityManager`'s DB).
 - `traffic-graph.md` — the traffic graphs (`form/graph/`, `GraphPlot`; the taskbar's graphs, `TaskbarHost`; the Traffic window's graph, `GraphPeriodPlot`, `TrafficGraph`).
