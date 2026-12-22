@@ -9,6 +9,7 @@
 #include <fortglobal.h>
 #include <manager/windowmanager.h>
 #include <util/conf/confutil.h>
+#include <util/fileutil.h>
 #include <util/variantutil.h>
 
 #include "controlcommandutil.h"
@@ -227,7 +228,7 @@ bool setAppFields(ProcessCommandResult &r, App &app, const QVariantList &args)
 QVariantMap appObject(const App &app, bool isJson)
 {
     QVariantMap fields = appFields(app);
-    fields.insert("path", app.appPath);
+    fields.insert("path", isJson ? FileUtil::normalizePath(app.appOriginPath) : app.appPath);
     fields.insert("id", app.appId);
 
     if (isJson) {

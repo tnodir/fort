@@ -13,6 +13,8 @@
 
 #include <sqlite/sqlitedb.h>
 
+#include <appinfo/appinfocache.h>
+#include <appinfo/appinfomanager.h>
 #include <conf/app.h>
 #include <conf/confappmanager.h>
 #include <conf/confgroupmanager.h>
@@ -60,6 +62,8 @@ protected:
 
     IocContainer m_ioc;
 
+    AppInfoManager m_appInfoManager { ":memory:" };
+    AppInfoCache m_appInfoCache;
     IniFileSettings m_settings { m_dir.filePath("test.ini") };
     WindowManager m_windowManager;
     ConfManager m_confManager { m_dir.filePath("test.config") };
@@ -79,6 +83,8 @@ void ControlCommandListTest::SetUp()
     m_ioc.pinToThread();
 
     m_ioc.set<FortSettings>(m_settings);
+    m_ioc.set<AppInfoManager>(m_appInfoManager);
+    m_ioc.set<AppInfoCache>(m_appInfoCache);
     m_ioc.set<WindowManager>(m_windowManager);
     m_ioc.set<ConfManager>(m_confManager);
     m_ioc.set<ConfAppManager>(m_confAppManager);
@@ -91,6 +97,7 @@ void ControlCommandListTest::SetUp()
     m_ioc.set<TaskManager>(m_taskManager);
     m_ioc.set<DriverManager>(m_driverManager);
 
+    m_appInfoManager.setUp();
     m_confManager.setUp();
 }
 
@@ -226,6 +233,43 @@ TEST_F(ControlCommandListTest, prog)
     // The report's codes stay
     ASSERT_EQ(
             int(process(ControlCommandProg(), { "report", app.appOriginPath }).commandResult), 73);
+}
+
+TEST_F(ControlCommandListTest, progOfSeveralPaths)
+{
+    const QString firstPath = "C:\\Test\\Multi1.exe";
+    const QString paths = firstPath + "\nC:\\Test\\Multi2.exe";
+
+    ASSERT_TRUE(process(ControlCommandProg(), { "allow", paths }).ok);
+
+    // All paths have effect only in a wildcard program
+    const App app = m_confAppManager.appByPath(firstPath);
+    ASSERT_TRUE(app.isValid());
+    ASSERT_TRUE(app.isWildcard);
+    ASSERT_EQ(app.appOriginPath, paths);
+    ASSERT_EQ(app.appPath, "C:\\test\\multi1.exe");
+
+    const QJsonObject appObject = json(ControlCommandProg(), { "get", paths }).object();
+    ASSERT_EQ(appObject["id"].toInt(), app.appId);
+    ASSERT_EQ(appObject["path"].toString(), "C:\\test\\multi1.exe\nc:\\test\\multi2.exe");
+    ASSERT_EQ(json(ControlCommandProg(), { "get", firstPath }).object(), appObject);
+    ASSERT_EQ(json(ControlCommandProg(), { "list" }).array(), QJsonArray { appObject });
+
+    const QStringList lines = list(ControlCommandProg());
+    ASSERT_EQ(lines.size(), 1);
+    ASSERT_TRUE(lines[0].contains(" path=C:\\test\\multi1.exe "));
+    ASSERT_FALSE(lines[0].contains("multi2"));
+
+    // The same first path is the same program: only the action is changed
+    ASSERT_TRUE(process(ControlCommandProg(), { "block", firstPath }).ok);
+    ASSERT_TRUE(m_confAppManager.appById(app.appId).blocked);
+
+    ASSERT_TRUE(process(ControlCommandProg(), { "allow", paths }).ok);
+    ASSERT_FALSE(m_confAppManager.appById(app.appId).blocked);
+    ASSERT_EQ(list(ControlCommandProg()).size(), 1);
+
+    ASSERT_TRUE(process(ControlCommandProg(), { "del", paths }).ok);
+    ASSERT_TRUE(list(ControlCommandProg()).isEmpty());
 }
 
 TEST_F(ControlCommandListTest, rule)

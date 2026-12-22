@@ -20,6 +20,7 @@
 #include <util/conf/confutil.h>
 #include <util/dateutil.h>
 #include <util/fileutil.h>
+#include <util/stringutil.h>
 #include <util/variantutil.h>
 
 #include "confmanager.h"
@@ -416,7 +417,8 @@ App ConfAppManager::appByIdOrPath(qint64 appId, const QString &appPath)
 
 qint64 ConfAppManager::appIdByPath(const QString &appOriginPath, QString &normPath)
 {
-    normPath = FileUtil::normalizePath(appOriginPath);
+    // The program of several paths is found by its first one
+    normPath = FileUtil::normalizePath(StringUtil::firstLine(appOriginPath));
 
     return DbQuery(sqliteDb()).sql(sqlSelectAppIdByPath).vars({ normPath }).execute().toLongLong();
 }
@@ -424,7 +426,8 @@ qint64 ConfAppManager::appIdByPath(const QString &appOriginPath, QString &normPa
 bool ConfAppManager::addOrUpdateAppPath(const QString &appOriginPath, App::Action action)
 {
     App app;
-    app.isWildcard = ConfUtil::hasWildcard(appOriginPath);
+    // Only the wildcard program has effect of several paths
+    app.isWildcard = ConfUtil::hasWildcard(appOriginPath) || appOriginPath.contains('\n');
     app.setAction(action);
     app.appOriginPath = appOriginPath;
 
