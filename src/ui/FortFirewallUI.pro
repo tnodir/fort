@@ -163,7 +163,7 @@ SOURCES += \
     form/filtersim/filtersimcontroller.cpp \
     form/filtersim/filtersimwindow.cpp \
     form/formpointer.cpp \
-    form/graph/axistickerspeed.cpp \
+    form/graph/axisticker.cpp \
     form/graph/graph_types.cpp \
     form/graph/graphanimation.cpp \
     form/graph/graphaxes.cpp \
@@ -610,7 +610,7 @@ HEADERS += \
     form/filtersim/filtersimwindow.h \
     form/form_types.h \
     form/formpointer.h \
-    form/graph/axistickerspeed.h \
+    form/graph/axisticker.h \
     form/graph/graph_types.h \
     form/graph/graphanimation.h \
     form/graph/graphaxes.h \

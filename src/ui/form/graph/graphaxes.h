@@ -6,7 +6,7 @@
 #include <QMargins>
 #include <QRect>
 
-#include "axistickerspeed.h"
+#include "axisticker.h"
 #include "graph_types.h"
 
 class QGraphicsPathItem;
@@ -48,6 +48,12 @@ public:
 
     FormatUtil::SizeFormat unitFormat() const { return m_ticker.unitFormat(); }
     void setUnitFormat(FormatUtil::SizeFormat v) { m_ticker.setUnitFormat(v); }
+
+    bool amountUnit() const { return m_ticker.amount(); }
+    void setAmountUnit(bool v) { m_ticker.setAmount(v); }
+
+    int unitPower() const { return m_ticker.unitPower(); }
+    void setUnitPower(int v) { m_ticker.setUnitPower(v); }
 
     // As laid out
     const QRect &axisRect() const { return m_axisRect; }
@@ -109,7 +115,7 @@ private:
     QColor m_tickLabelColor;
     QFont m_tickLabelFont;
 
-    AxisTickerSpeed m_ticker;
+    AxisTicker m_ticker;
 
     QList<QGraphicsSimpleTextItem *> m_tickLabels;
 };

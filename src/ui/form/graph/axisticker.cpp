@@ -1,4 +1,4 @@
-#include "axistickerspeed.h"
+#include "axisticker.h"
 
 #include <QtMath>
 
@@ -9,7 +9,7 @@ inline constexpr int tickStepBase = 2;
 
 }
 
-void AxisTickerSpeed::generate(double rangeUpper, double minTickStep, AxisTicks &axisTicks) const
+void AxisTicker::generate(double rangeUpper, double minTickStep, AxisTicks &axisTicks) const
 {
     axisTicks = {};
 
@@ -34,7 +34,7 @@ void AxisTickerSpeed::generate(double rangeUpper, double minTickStep, AxisTicks 
     setupLabels(tickStep, axisTicks);
 }
 
-double AxisTickerSpeed::getTickStep(double rangeSize, double minTickStep)
+double AxisTicker::getTickStep(double rangeSize, double minTickStep)
 {
     const double exactStep = rangeSize / tickCount;
 
@@ -48,11 +48,9 @@ double AxisTickerSpeed::getTickStep(double rangeSize, double minTickStep)
     return step;
 }
 
-void AxisTickerSpeed::setupLabels(double tickStep, AxisTicks &axisTicks) const
+void AxisTicker::setupLabels(double tickStep, AxisTicks &axisTicks) const
 {
-    // The common unit of the labels is by the last tick
-    const qint64 lastTick = qint64(axisTicks.ticks.constLast());
-    const int power = FormatUtil::getSpeedPower(lastTick, m_unitFormat);
+    const int power = getLabelPower(axisTicks.ticks.constLast());
 
     const int precision = getLabelPrecision(FormatUtil::speedInUnit(tickStep, power, m_unitFormat));
 
@@ -60,15 +58,28 @@ void AxisTickerSpeed::setupLabels(double tickStep, AxisTicks &axisTicks) const
         axisTicks.labels.append(FormatUtil::formatSpeedValue(tick, power, precision, m_unitFormat));
     }
 
-    axisTicks.unit = FormatUtil::formatSpeedUnit(power, m_unitFormat);
+    axisTicks.unit = m_amount ? FormatUtil::formatPowerUnit(power, m_unitFormat)
+                              : FormatUtil::formatSpeedUnit(power, m_unitFormat);
 }
 
-int AxisTickerSpeed::getLabelPrecision(double unitTickStep) const
+int AxisTicker::getLabelPower(double lastTick) const
 {
-    // The step is a power of 2 in bits: show its binary fraction exactly
-    if (!(m_unitFormat & FormatUtil::SizeBase1000))
-        return qMax(qCeil(-std::log2(unitTickStep)), 0);
+    if (m_unitPower >= 0)
+        return m_unitPower;
 
+    // The common unit of the labels is by the last tick
+    return FormatUtil::getSpeedPower(qint64(lastTick), m_unitFormat);
+}
+
+int AxisTicker::getLabelPrecision(double unitTickStep) const
+{
     // Show 2 significant digits of the step
-    return qMax(1 - qFloor(std::log10(unitTickStep)), 0);
+    const int decimalPrecision = qMax(1 - qFloor(std::log10(unitTickStep)), 0);
+
+    if (m_unitFormat & FormatUtil::SizeBase1000)
+        return decimalPrecision;
+
+    // The step is a power of 2 in bits: show its binary fraction exactly, a small step of a fixed
+    // unit by 3 significant digits
+    return qMin(qMax(qCeil(-std::log2(unitTickStep)), 0), decimalPrecision + 1);
 }
