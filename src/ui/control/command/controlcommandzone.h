@@ -7,6 +7,7 @@ class ControlCommandZone : public ControlCommandBase
 {
 public:
     bool processCommand(const ProcessCommandArgs &p, ProcessCommandResult &r) const override;
+    bool supportsJson(const QVariantList &args) const override;
 
 protected:
     ClientFileArg clientFileArg(const QVariantList &args) const override;

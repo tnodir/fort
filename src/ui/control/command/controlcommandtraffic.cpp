@@ -44,3 +44,8 @@ bool ControlCommandTraffic::processCommand(
 
     return getAppTraffic(r, p.args);
 }
+
+bool ControlCommandTraffic::supportsJson(const QVariantList & /*args*/) const
+{
+    return true;
+}

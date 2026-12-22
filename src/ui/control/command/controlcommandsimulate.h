@@ -7,6 +7,7 @@ class ControlCommandSimulate : public ControlCommandBase
 {
 public:
     bool processCommand(const ProcessCommandArgs &p, ProcessCommandResult &r) const override;
+    bool supportsJson(const QVariantList &args) const override;
 };
 
 #endif // CONTROLCOMMANDSIMULATE_H

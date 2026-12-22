@@ -7,6 +7,7 @@ class ControlCommandGroup : public ControlCommandBase
 {
 public:
     bool processCommand(const ProcessCommandArgs &p, ProcessCommandResult &r) const override;
+    bool supportsJson(const QVariantList &args) const override;
 };
 
 #endif // CONTROLCOMMANDGROUP_H

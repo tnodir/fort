@@ -81,6 +81,8 @@ public:
     QString logsPath() const { return m_logsPath; }
 
     QString outputPath() const { return m_outputPath; }
+    // The control command's output as JSON
+    bool isJson() const { return m_isJson; }
 
     QString initialCurrentPath() const { return m_initialCurrentPath; }
 
@@ -165,6 +167,7 @@ private:
     void processLogsOption(const QCommandLineParser &parser, const QCommandLineOption &logsOption);
     void processOutputOption(
             const QCommandLineParser &parser, const QCommandLineOption &outputOption);
+    void processJsonOption(const QCommandLineParser &parser, const QCommandLineOption &jsonOption);
     void processNoCacheOption(
             const QCommandLineParser &parser, const QCommandLineOption &noCacheOption);
     void processNoSplashOption(
@@ -196,6 +199,7 @@ private:
     uint m_isUserAdmin : 1 = false;
     uint m_passwordTemporaryChecked : 1 = false;
     uint m_passwordChecked : 1 = false;
+    uint m_isJson : 1 = false;
 
     UnlockType m_passwordUnlockType = UnlockDisabled;
 

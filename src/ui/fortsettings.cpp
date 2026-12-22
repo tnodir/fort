@@ -302,6 +302,15 @@ void FortSettings::processOutputOption(
     }
 }
 
+void FortSettings::processJsonOption(
+        const QCommandLineParser &parser, const QCommandLineOption &jsonOption)
+{
+    // JSON Output
+    if (parser.isSet(jsonOption)) {
+        m_isJson = true;
+    }
+}
+
 void FortSettings::processNoCacheOption(
         const QCommandLineParser &parser, const QCommandLineOption &noCacheOption)
 {
@@ -385,6 +394,9 @@ void FortSettings::processArguments(const QStringList &args)
             "o", "Write the control command's output to the file.", "file");
     parser.addOption(outputOption);
 
+    const QCommandLineOption jsonOption("json", "Write the control command's output as JSON.");
+    parser.addOption(jsonOption);
+
     addInstallOptions(parser);
 
     const QCommandLineOption noCacheOption(
@@ -430,6 +442,7 @@ void FortSettings::processArguments(const QStringList &args)
     processCacheOption(parser, cacheOption);
     processLogsOption(parser, logsOption);
     processOutputOption(parser, outputOption);
+    processJsonOption(parser, jsonOption);
     processNoCacheOption(parser, noCacheOption);
     processNoSplashOption(parser, noSplashOption);
     processLangOption(parser, langOption);

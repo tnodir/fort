@@ -247,24 +247,29 @@ bool setRuleFields(ProcessCommandResult &r, Rule &rule, const QVariantList &args
     return confRuleManager()->addOrUpdateRule(rule);
 }
 
-QVariantMap ruleObject(const Rule &rule)
+// The JSON has also the text of many lines
+QVariantMap ruleObject(const Rule &rule, bool isJson)
 {
     QVariantMap fields = ruleFields(rule);
     fields.insert("id", QVariant::fromValue(rule.ruleId));
+
+    if (isJson) {
+        fields.insert("text", rule.ruleText);
+    }
 
     return fields;
 }
 
 bool getRuleFields(ProcessCommandResult &r, const Rule &rule)
 {
-    return ControlCommandUtil::setObjectResult(r, ruleObject(rule));
+    return ControlCommandUtil::setObjectResult(r, ruleObject(rule, r.isJson));
 }
 
 bool listRules(ProcessCommandResult &r)
 {
     return ControlCommandUtil::listObjects(
             r, [](const auto &func) { return confRuleManager()->walkStoredRules(func); },
-            ruleObject);
+            [&](const Rule &rule) { return ruleObject(rule, r.isJson); });
 }
 
 bool addRule(ProcessCommandResult &r, const QVariantList &args)
@@ -381,6 +386,14 @@ bool ControlCommandRule::processCommand(const ProcessCommandArgs &p, ProcessComm
         return false;
 
     return processCommandRuleAction(r, p.args, ruleAction, report);
+}
+
+bool ControlCommandRule::supportsJson(const QVariantList &args) const
+{
+    bool report = false;
+    const RuleAction ruleAction = ruleActionByText(args.value(0).toString(), report);
+
+    return ruleAction == RuleActionGet || ruleAction == RuleActionList;
 }
 
 ControlCommandBase::ClientFileArg ControlCommandRule::clientFileArg(const QVariantList &args) const

@@ -3,14 +3,23 @@
 #include <control/controlmanager.h>
 #include <control/controlworker.h>
 #include <fortglobal.h>
+#include <fortsettings.h>
 
 #include "controlcommandutil.h"
 
 bool ControlCommandBase::processCommandClient(
         Control::Command command, QVariantList &args, ProcessCommandResult &r) const
 {
-    return prepareClientArgs(args, r)
-            && Fort::controlManager()->postCommand(command, args, &r, resultWaitMsecs(args))
+    if (!prepareClientArgs(args, r))
+        return false;
+
+    QVariantList postArgs = args;
+
+    if (Fort::settings()->isJson()) {
+        ControlCommandUtil::appendJsonArg(postArgs);
+    }
+
+    return Fort::controlManager()->postCommand(command, postArgs, &r, resultWaitMsecs(args))
             && processClientResult(args, r);
 }
 

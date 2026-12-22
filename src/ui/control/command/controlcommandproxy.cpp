@@ -348,3 +348,10 @@ bool ControlCommandProxy::processCommand(const ProcessCommandArgs &p, ProcessCom
 
     return processProxyAction(r, proxyAction, p.args);
 }
+
+bool ControlCommandProxy::supportsJson(const QVariantList &args) const
+{
+    const ProxyAction proxyAction = proxyActionByText(args.value(0).toString());
+
+    return proxyAction == ProxyActionGet || proxyAction == ProxyActionList;
+}

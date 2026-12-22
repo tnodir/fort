@@ -14,10 +14,16 @@ public:
     // The command's error result, e.g. of its object not found
     static void setErrorResult(ProcessCommandResult &r, const QString &errorMessage);
 
-    // The result of the object's fields: a text of "key=value" pairs
+    // Client: Ask the running instance for a JSON result
+    static void appendJsonArg(QVariantList &args);
+    // Remove the client's argument of appendJsonArg(), if any
+    static bool takeJsonArg(QVariantList &args);
+
+    // The result of the object's fields: a text of "key=value" pairs or a JSON object
     static bool setObjectResult(ProcessCommandResult &r, const QVariantMap &fields);
 
-    // The list command's result: a line per object, else the error of a failed walk
+    // The list command's result: a line per object or a JSON array,
+    // else the error of a failed walk
     static bool setListResult(ProcessCommandResult &r, bool ok, const QVariantList &objects);
 
     // The list command's result by the objects' walk and an object's fields

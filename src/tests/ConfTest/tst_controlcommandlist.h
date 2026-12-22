@@ -1,6 +1,9 @@
 #pragma once
 
 #include <QDir>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QScopeGuard>
 #include <QTemporaryDir>
 
@@ -46,6 +49,9 @@ protected:
 
     // The successful list's lines
     static QStringList list(const ControlCommandBase &command);
+
+    // The successful JSON result of the command
+    static QJsonDocument json(const ControlCommandBase &command, const QVariantList &args);
 
 protected:
     QTemporaryDir m_dir;
@@ -104,6 +110,83 @@ QStringList ControlCommandListTest::list(const ControlCommandBase &command)
     EXPECT_EQ(r.commandResult, Control::CommandResultNone);
 
     return r.errorMessage.split('\n', Qt::SkipEmptyParts);
+}
+
+QJsonDocument ControlCommandListTest::json(
+        const ControlCommandBase &command, const QVariantList &args)
+{
+    ProcessCommandResult r;
+    r.isJson = true;
+
+    EXPECT_TRUE(command.supportsJson(args));
+    EXPECT_TRUE(command.processCommand({ .args = args }, r)) << r.errorMessage.toStdString();
+
+    return QJsonDocument::fromJson(r.errorMessage.toUtf8());
+}
+
+TEST_F(ControlCommandListTest, supportsJson)
+{
+    ASSERT_TRUE(ControlCommandProg().supportsJson({ "get", "a.exe" }));
+    ASSERT_FALSE(ControlCommandProg().supportsJson({ "report", "a.exe" }));
+    ASSERT_FALSE(ControlCommandProg().supportsJson({ "set", "a.exe", "parked=1" }));
+    ASSERT_FALSE(ControlCommandRule().supportsJson({ "get-text", "Rule", "a.txt" }));
+    ASSERT_FALSE(ControlCommandProxy().supportsJson({ "report" }));
+    ASSERT_FALSE(ControlCommandZone().supportsJson({ "get-text", "1", "a.txt" }));
+    ASSERT_TRUE(ControlCommandGroup().supportsJson({ "list" }));
+    ASSERT_FALSE(ControlCommandGroup().supportsJson({ "report", "1" }));
+
+    // The missing <zone-id> is reported by the command's usage
+    ASSERT_TRUE(ControlCommandZone().supportsJson({ "get" }));
+}
+
+TEST_F(ControlCommandListTest, json)
+{
+    ASSERT_EQ(json(ControlCommandProg(), { "list" }).toJson(QJsonDocument::Compact), "[]");
+
+    Rule rule;
+    rule.ruleName = "Rule";
+    rule.ruleText = "tcp(443)";
+    ASSERT_TRUE(m_confRuleManager.addOrUpdateRule(rule));
+
+    App app;
+    app.appOriginPath = app.appPath = "C:\\test\\app1.exe";
+    app.filtersText = "tcp(80)\nudp(53)";
+    app.ruleSet = { rule.ruleId };
+    ASSERT_TRUE(m_confAppManager.addOrUpdateApp(app));
+
+    const QJsonObject appObject = json(ControlCommandProg(), { "get", app.appPath }).object();
+    ASSERT_EQ(appObject["id"].toInt(), app.appId);
+    ASSERT_EQ(appObject["filters"].toString(), app.filtersText);
+    ASSERT_EQ(appObject["rules"].toArray(), QJsonArray { int(rule.ruleId) });
+    ASSERT_TRUE(appObject["parked"].isBool());
+    ASSERT_TRUE(appObject["inLimit"].isDouble());
+    ASSERT_TRUE(appObject["proxy"].isDouble());
+    ASSERT_TRUE(appObject["groups"].isArray());
+    ASSERT_EQ(json(ControlCommandProg(), { "list" }).array(), QJsonArray { appObject });
+
+    const QJsonObject ruleObject = json(ControlCommandRule(), { "get", "Rule" }).object();
+    ASSERT_EQ(ruleObject["text"].toString(), rule.ruleText);
+    ASSERT_TRUE(ruleObject["period"].isDouble());
+    ASSERT_EQ(json(ControlCommandRule(), { "list" }).array(), QJsonArray { ruleObject });
+
+    Zone zone;
+    zone.zoneName = "Zone";
+    zone.sourceCode = "text";
+    zone.textInline = "10.0.0.1\n";
+    ASSERT_TRUE(m_confZoneManager.addOrUpdateZone(zone));
+    m_zoneListModel.setUp();
+
+    const QJsonObject zoneObject = json(ControlCommandZone(), { "get", "1" }).object();
+    ASSERT_EQ(zoneObject["text"].toString(), zone.textInline);
+    ASSERT_EQ(zoneObject["addressCount"].toInt(), 0);
+    ASSERT_EQ(zoneObject["lastRun"].toInt(-1), 0);
+    ASSERT_EQ(zoneObject["lastSuccess"].toInt(-1), 0);
+    ASSERT_EQ(json(ControlCommandZone(), { "list" }).array(), QJsonArray { zoneObject });
+
+    // The text of a URL's Zone isn't used
+    zone.sourceCode = "tasix";
+    ASSERT_TRUE(m_confZoneManager.addOrUpdateZone(zone));
+    ASSERT_FALSE(json(ControlCommandZone(), { "get", "1" }).object().contains("text"));
 }
 
 TEST_F(ControlCommandListTest, disabled)
@@ -196,6 +279,11 @@ TEST_F(ControlCommandListTest, proxy)
             QStringList({ line.arg("0", "1", "A"), line.arg("1", "2", "B") }));
 
     ASSERT_EQ(process(ControlCommandProxy(), { "get", "2" }).errorMessage, line.arg("1", "2", "B"));
+
+    const QJsonObject proxyObject = json(ControlCommandProxy(), { "get", "2" }).object();
+    ASSERT_EQ(proxyObject["userName"].toString(), "user");
+    ASSERT_EQ(proxyObject["port"].toInt(), 1080);
+    ASSERT_FALSE(proxyObject.contains("password"));
 
     for (const char *proxyId : { "3", "0", "A" }) {
         const ProcessCommandResult r = process(ControlCommandProxy(), { "get", proxyId });

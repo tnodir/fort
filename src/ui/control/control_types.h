@@ -228,6 +228,7 @@ struct ProcessCommandResult
     bool isSendResult : 1 = false;
     bool isResultDeferred : 1 = false; // the command sends its result later itself
     bool disableCmdLine : 1 = false;
+    bool isJson : 1 = false;
 
     Control::CommandResult commandResult = Control::CommandResultNone;
     QVariantList args;

@@ -22,6 +22,9 @@ public:
     // The command shows the windows, which the service has none of
     virtual bool needsWindows(const QVariantList & /*args*/) const { return false; }
 
+    // The command's result can be a JSON
+    virtual bool supportsJson(const QVariantList & /*args*/) const { return false; }
+
     // Client: The msecs of ControlWorker::waitResult() for the command's result
     virtual int resultWaitMsecs(const QVariantList &args) const;
 

@@ -103,6 +103,11 @@ bool ControlCommandConn::processCommand(const ProcessCommandArgs &p, ProcessComm
     return listConns(r, p.args);
 }
 
+bool ControlCommandConn::supportsJson(const QVariantList & /*args*/) const
+{
+    return true;
+}
+
 bool ControlCommandConn::setConnsResult(ProcessCommandResult &r, const QVector<ConnRow> &connRows)
 {
     QVariantList objects;

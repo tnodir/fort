@@ -9,6 +9,7 @@
 #include <fortglobal.h>
 #include <manager/windowmanager.h>
 #include <util/conf/confutil.h>
+#include <util/variantutil.h>
 
 #include "controlcommandutil.h"
 
@@ -222,24 +223,34 @@ bool setAppFields(ProcessCommandResult &r, App &app, const QVariantList &args)
     return confAppManager()->updateApp(app);
 }
 
-QVariantMap appObject(const App &app)
+// The JSON has also the texts of many lines and the lists
+QVariantMap appObject(const App &app, bool isJson)
 {
     QVariantMap fields = appFields(app);
     fields.insert("path", app.appPath);
     fields.insert("id", app.appId);
+
+    if (isJson) {
+        QVariantList ruleIds;
+        VariantUtil::vectorToList(app.ruleSet, ruleIds);
+
+        fields.insert("filters", app.filtersText);
+        fields.insert("rules", ruleIds);
+    }
 
     return fields;
 }
 
 bool getAppFields(ProcessCommandResult &r, const App &app)
 {
-    return ControlCommandUtil::setObjectResult(r, appObject(app));
+    return ControlCommandUtil::setObjectResult(r, appObject(app, r.isJson));
 }
 
 bool listApps(ProcessCommandResult &r)
 {
     return ControlCommandUtil::listObjects(
-            r, [](const auto &func) { return confAppManager()->walkApps(func); }, appObject);
+            r, [](const auto &func) { return confAppManager()->walkApps(func); },
+            [&](const App &app) { return appObject(app, r.isJson); });
 }
 
 bool setAppFilters(ProcessCommandResult &r, App &app, const QString &filtersText)
@@ -422,6 +433,14 @@ bool ControlCommandProg::needsWindows(const QVariantList &args) const
     // The add action shows the program's edit form
     bool report = false;
     return progActionByText(args.value(0).toString(), report) == ProgActionAdd;
+}
+
+bool ControlCommandProg::supportsJson(const QVariantList &args) const
+{
+    bool report = false;
+    const ProgAction progAction = progActionByText(args.value(0).toString(), report);
+
+    return progAction == ProgActionGet || progAction == ProgActionList;
 }
 
 ControlCommandBase::ClientFileArg ControlCommandProg::clientFileArg(const QVariantList &args) const

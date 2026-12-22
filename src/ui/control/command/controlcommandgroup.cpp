@@ -194,3 +194,10 @@ bool ControlCommandGroup::processCommand(const ProcessCommandArgs &p, ProcessCom
 
     return processCommandGroupAction(r, p.args, groupAction, report);
 }
+
+bool ControlCommandGroup::supportsJson(const QVariantList &args) const
+{
+    bool report = false;
+
+    return groupActionByText(args.value(0).toString(), report) == GroupActionList;
+}

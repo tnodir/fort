@@ -138,11 +138,28 @@ bool addZone(ProcessCommandResult &r, const QVariantList &args)
     return true;
 }
 
-QVariantMap zoneObject(const Zone &zone)
+qint64 timeSecs(const QDateTime &time)
+{
+    return time.isNull() ? 0 : time.toSecsSinceEpoch();
+}
+
+// The JSON has also the inline text and the download's results
+QVariantMap zoneObject(const Zone &zone, bool isJson)
 {
     QVariantMap fields = zoneFields(zone);
     fields.insert("name", zone.zoneName);
     fields.insert("id", zone.zoneId);
+
+    if (!isJson)
+        return fields;
+
+    fields.insert("addressCount", zone.addressCount);
+    fields.insert("lastRun", timeSecs(zone.lastRun));
+    fields.insert("lastSuccess", timeSecs(zone.lastSuccess));
+
+    if (taskManager()->taskInfoZoneDownloader()->isInlineZone(zone)) {
+        fields.insert("text", zone.textInline);
+    }
 
     return fields;
 }
@@ -162,7 +179,7 @@ bool getZoneFields(ProcessCommandResult &r, const QVariantList &args)
     Zone zone;
 
     if (loadZoneByArg(r, zone, args)) {
-        ControlCommandUtil::setObjectResult(r, zoneObject(zone));
+        ControlCommandUtil::setObjectResult(r, zoneObject(zone, r.isJson));
     }
 
     return true;
@@ -187,7 +204,8 @@ bool getZoneText(ProcessCommandResult &r, const QVariantList &args)
 bool listZones(ProcessCommandResult &r)
 {
     return ControlCommandUtil::listObjects(
-            r, [](const auto &func) { return confZoneManager()->walkZones(func); }, zoneObject);
+            r, [](const auto &func) { return confZoneManager()->walkZones(func); },
+            [&](const Zone &zone) { return zoneObject(zone, r.isJson); });
 }
 
 bool deleteZone(ProcessCommandResult &r, const QVariantList &args)
@@ -244,6 +262,13 @@ bool ControlCommandZone::processCommand(const ProcessCommandArgs &p, ProcessComm
         return false;
 
     return processCommandZoneAction(r, p.args, zoneAction);
+}
+
+bool ControlCommandZone::supportsJson(const QVariantList &args) const
+{
+    const ZoneAction zoneAction = zoneActionByText(args.value(0).toString());
+
+    return zoneAction == ZoneActionGet || zoneAction == ZoneActionList;
 }
 
 ControlCommandBase::ClientFileArg ControlCommandZone::clientFileArg(const QVariantList &args) const

@@ -185,3 +185,8 @@ bool ControlCommandSimulate::processCommand(
 
     return simulateConn(r, p.args);
 }
+
+bool ControlCommandSimulate::supportsJson(const QVariantList & /*args*/) const
+{
+    return true;
+}
