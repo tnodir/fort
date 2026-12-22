@@ -1571,10 +1571,6 @@ Without the Service it&apos;s filtered as the other programs&apos; ones.</source
         <translation>Программа:</translation>
     </message>
     <message>
-        <source>The program is checked by its path: the settings propagated from a parent process aren&apos;t taken into account.</source>
-        <translation>Программа проверяется по её пути: настройки, переданные от родительского процесса, не учитываются.</translation>
-    </message>
-    <message>
         <source>Filter Simulator</source>
         <translation>Симулятор фильтра</translation>
     </message>

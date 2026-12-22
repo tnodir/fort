@@ -1570,10 +1570,6 @@ Sem o Serviço, ela é filtrada como as dos outros programas.</translation>
         <translation>Programa:</translation>
     </message>
     <message>
-        <source>The program is checked by its path: the settings propagated from a parent process aren&apos;t taken into account.</source>
-        <translation>O programa é verificado pelo seu caminho: as configurações herdadas de um processo pai não são levadas em conta.</translation>
-    </message>
-    <message>
         <source>Filter Simulator</source>
         <translation>Simulador de Filtro</translation>
     </message>

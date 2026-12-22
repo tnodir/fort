@@ -1571,10 +1571,6 @@ Hizmet olmadan diğer programlarınkiler gibi filtrelenir.</translation>
         <translation>Program:</translation>
     </message>
     <message>
-        <source>The program is checked by its path: the settings propagated from a parent process aren&apos;t taken into account.</source>
-        <translation>Program yoluna göre denetlenir: üst işlemden aktarılan ayarlar dikkate alınmaz.</translation>
-    </message>
-    <message>
         <source>Filter Simulator</source>
         <translation>Filtre Simülatörü</translation>
     </message>

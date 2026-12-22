@@ -1571,10 +1571,6 @@ Sin el Servicio se filtra como las de los demás programas.</translation>
         <translation>Programa:</translation>
     </message>
     <message>
-        <source>The program is checked by its path: the settings propagated from a parent process aren&apos;t taken into account.</source>
-        <translation>El programa se comprueba por su ruta: no se tienen en cuenta los ajustes heredados de un proceso padre.</translation>
-    </message>
-    <message>
         <source>Filter Simulator</source>
         <translation>Simulador de filtros</translation>
     </message>

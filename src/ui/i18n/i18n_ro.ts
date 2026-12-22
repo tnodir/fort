@@ -1571,10 +1571,6 @@ Fără Serviciu, este filtrată ca ale celorlalte programe.</translation>
         <translation>Program:</translation>
     </message>
     <message>
-        <source>The program is checked by its path: the settings propagated from a parent process aren&apos;t taken into account.</source>
-        <translation>Programul este verificat după calea sa: setările propagate de la un proces părinte nu sunt luate în considerare.</translation>
-    </message>
-    <message>
         <source>Filter Simulator</source>
         <translation>Simulator de filtrare</translation>
     </message>

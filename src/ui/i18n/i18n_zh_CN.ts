@@ -1571,10 +1571,6 @@ Without the Service it&apos;s filtered as the other programs&apos; ones.</source
         <translation>应用程序：</translation>
     </message>
     <message>
-        <source>The program is checked by its path: the settings propagated from a parent process aren&apos;t taken into account.</source>
-        <translation>应用程序按其路径检查：不考虑从父进程传递的设置。</translation>
-    </message>
-    <message>
         <source>Filter Simulator</source>
         <translation>过滤器模拟器</translation>
     </message>

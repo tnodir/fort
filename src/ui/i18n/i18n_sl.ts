@@ -1571,10 +1571,6 @@ Brez Storitve je filtrirana kot povezave drugih programov.</translation>
         <translation>Program:</translation>
     </message>
     <message>
-        <source>The program is checked by its path: the settings propagated from a parent process aren&apos;t taken into account.</source>
-        <translation>Program se preverja po poti: nastavitve, podedovane od nadrejenega procesa, se ne upoštevajo.</translation>
-    </message>
-    <message>
         <source>Filter Simulator</source>
         <translation>Simulator filtra</translation>
     </message>

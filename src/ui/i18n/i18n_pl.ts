@@ -1571,10 +1571,6 @@ Bez Usługi jest filtrowane jak połączenia innych programów.</translation>
         <translation>Program:</translation>
     </message>
     <message>
-        <source>The program is checked by its path: the settings propagated from a parent process aren&apos;t taken into account.</source>
-        <translation>Program jest sprawdzany według swojej ścieżki: ustawienia odziedziczone od procesu nadrzędnego nie są brane pod uwagę.</translation>
-    </message>
-    <message>
         <source>Filter Simulator</source>
         <translation>Symulator filtrów</translation>
     </message>

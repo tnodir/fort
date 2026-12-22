@@ -1571,10 +1571,6 @@ Without the Service it&apos;s filtered as the other programs&apos; ones.</source
         <translation>البرنامج:</translation>
     </message>
     <message>
-        <source>The program is checked by its path: the settings propagated from a parent process aren&apos;t taken into account.</source>
-        <translation>يُفحص البرنامج حسب مساره: لا تؤخذ في الحسبان الإعدادات الموروثة من العملية الأم.</translation>
-    </message>
-    <message>
         <source>Filter Simulator</source>
         <translation>محاكي المرشّح</translation>
     </message>

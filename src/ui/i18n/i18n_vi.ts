@@ -1571,10 +1571,6 @@ Khi không có Dịch vụ, nó được lọc như kết nối của các chư�
         <translation>Chương trình:</translation>
     </message>
     <message>
-        <source>The program is checked by its path: the settings propagated from a parent process aren&apos;t taken into account.</source>
-        <translation>Chương trình được kiểm tra theo đường dẫn của nó: các cài đặt lan truyền từ tiến trình cha không được tính đến.</translation>
-    </message>
-    <message>
         <source>Filter Simulator</source>
         <translation>Trình mô phỏng bộ lọc</translation>
     </message>

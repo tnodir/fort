@@ -1571,10 +1571,6 @@ Ohne den Dienst wird sie wie die anderer Programme gefiltert.</translation>
         <translation>Programm:</translation>
     </message>
     <message>
-        <source>The program is checked by its path: the settings propagated from a parent process aren&apos;t taken into account.</source>
-        <translation>Das Programm wird anhand seines Pfades geprüft: die von einem übergeordneten Prozess vererbten Einstellungen werden nicht berücksichtigt.</translation>
-    </message>
-    <message>
         <source>Filter Simulator</source>
         <translation>Filtersimulator</translation>
     </message>

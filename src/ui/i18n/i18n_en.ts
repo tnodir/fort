@@ -1519,10 +1519,6 @@ Without the Service it&apos;s filtered as the other programs&apos; ones.</source
         <translation></translation>
     </message>
     <message>
-        <source>The program is checked by its path: the settings propagated from a parent process aren&apos;t taken into account.</source>
-        <translation></translation>
-    </message>
-    <message>
         <source>Filter Simulator</source>
         <translation></translation>
     </message>
