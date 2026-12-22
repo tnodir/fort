@@ -20,6 +20,7 @@
 #include "tst_netutil.h"
 #include "tst_regvaluebackup.h"
 #include "tst_ruletextparser.h"
+#include "tst_serviceinfomanager.h"
 #include "tst_sortedindexes.h"
 #include "tst_stringutil.h"
 #include "tst_timeperiod.h"

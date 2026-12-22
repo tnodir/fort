@@ -3,6 +3,8 @@
 #include <QLoggingCategory>
 #include <QTimer>
 
+#include <algorithm>
+
 #define WIN32_LEAN_AND_MEAN
 #include <qt_windows.h>
 
@@ -336,6 +338,28 @@ void getServiceInfoList(DWORD state, ServiceInfoListArgs &ila)
     updateServiceInfoListProcesses(ila);
 }
 
+// Windows 10+ runs each service in its own process, unless the memory is low
+bool isHostSplit(const QVector<ServiceInfo> &serviceInfoList)
+{
+    return std::any_of(
+            serviceInfoList.cbegin(), serviceInfoList.cend(), [](const ServiceInfo &info) {
+                return info.hasProcess && !info.isProcessShared && !info.isTracked()
+                        && !info.isOwnProcess();
+            });
+}
+
+bool isServiceToTrack(const ServiceInfo &info, bool hostSplit)
+{
+    if (info.isTracked() || info.isOwnProcess())
+        return false;
+
+    if (info.hasProcess) {
+        return info.isProcessShared;
+    }
+
+    return !hostSplit || info.isHostSplitDisabled;
+}
+
 }
 
 ServiceInfoManager::ServiceInfoManager(QObject *parent) : QObject(parent) { }
@@ -381,6 +405,22 @@ QVector<ServiceInfo> ServiceInfoManager::ownProcessServices(
         }
 
         list.append(info);
+    }
+
+    return list;
+}
+
+QVector<ServiceInfo> ServiceInfoManager::servicesToTrack(
+        const QVector<ServiceInfo> &serviceInfoList)
+{
+    const bool hostSplit = isHostSplit(serviceInfoList);
+
+    QVector<ServiceInfo> list;
+
+    for (const ServiceInfo &info : serviceInfoList) {
+        if (isServiceToTrack(info, hostSplit)) {
+            list.append(info);
+        }
     }
 
     return list;

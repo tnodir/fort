@@ -24,6 +24,7 @@ HEADERS += \
     tst_netutil.h \
     tst_regvaluebackup.h \
     tst_ruletextparser.h \
+    tst_serviceinfomanager.h \
     tst_sortedindexes.h \
     tst_stringutil.h \
     tst_timeperiod.h \

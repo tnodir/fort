@@ -27,6 +27,10 @@ public:
     static QVector<ServiceInfo> ownProcessServices(
             const QVector<ServiceInfo> &serviceInfoList, int &processCount);
 
+    // The services, whose traffic can't be told from the other services' one: they share or, when
+    // stopped, will share a process
+    static QVector<ServiceInfo> servicesToTrack(const QVector<ServiceInfo> &serviceInfoList);
+
     static QString getSvcHostServiceDll(const QString &serviceName);
 
 signals:
