@@ -9,15 +9,6 @@
 #include <form/graph/graphperiodplot.h>
 #include <model/traflistmodel.h>
 
-namespace {
-
-// The bars' colors: as the graph's default ones
-inline constexpr QRgb inColor = qRgb(52, 196, 84);
-inline constexpr QRgb outColor = qRgb(235, 71, 63);
-inline constexpr QRgb totalColor = qRgb(245, 184, 0);
-
-}
-
 TrafficGraph::TrafficGraph(TrafListModel *trafListModel, QWidget *parent) :
     QWidget(parent), m_trafListModel(trafListModel)
 {
@@ -92,22 +83,7 @@ void TrafficGraph::setupModel()
 
 void TrafficGraph::updateColors()
 {
-    const QPalette &palette = this->palette();
-    const QColor axisColor = palette.color(QPalette::Mid);
-    const QColor textColor = palette.color(QPalette::Text);
-
-    GraphBasePlot::ColorArray colors(GraphColorCount);
-    colors[GraphColorBg] = palette.color(QPalette::Base);
-    colors[GraphColorBorder] = axisColor;
-    colors[GraphColorIn] = QColor(inColor);
-    colors[GraphColorOut] = QColor(outColor);
-    colors[GraphColorTotal] = QColor(totalColor);
-    colors[GraphColorAxis] = axisColor;
-    colors[GraphColorTickLabel] = textColor;
-    colors[GraphColorSpeedLabel] = textColor;
-    colors[GraphColorGrid] = palette.color(QPalette::Midlight);
-
-    m_plot->setColors(colors);
+    m_plot->setPaletteColors(this->palette());
 }
 
 void TrafficGraph::updateFont()

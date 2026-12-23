@@ -1,10 +1,10 @@
 #ifndef GRAPHVIEW_H
 #define GRAPHVIEW_H
 
-#include <QTimer>
 #include <QWidget>
 
 #include <form/graph/graphplot.h>
+#include <form/graph/graphsecondtimer.h>
 #include <user/inigraph.h>
 
 class GraphView : public QWidget
@@ -41,7 +41,6 @@ private:
     void updateSpeedLayout(const IniGraph &ini);
 
     void setupTimer();
-    void startUpdateTimer();
 
     void updateSpeed(qint64 unixTime);
 
@@ -58,7 +57,7 @@ private:
 
     IniGraph m_iniGraph;
 
-    QTimer m_updateTimer;
+    GraphSecondTimer m_updateTimer;
 };
 
 #endif // GRAPHVIEW_H

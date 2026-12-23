@@ -9,6 +9,11 @@ namespace {
 
 inline constexpr int barOutlineDarker = 150; // as in NetTraffic
 
+// The constant colors with a palette: as the graph's default ones
+inline constexpr QRgb inColor = qRgb(52, 196, 84);
+inline constexpr QRgb outColor = qRgb(235, 71, 63);
+inline constexpr QRgb totalColor = qRgb(245, 184, 0);
+
 inline constexpr QEvent::Type pixelRatioChangeEvent =
 #if QT_VERSION < QT_VERSION_CHECK(6, 6, 0)
         QEvent::ScreenChangeInternal;
@@ -138,6 +143,25 @@ void GraphBasePlot::setColors(const ColorArray &colors)
 
     // Grid, Axis, Tick Labels
     m_axes.setColors(colors[GraphColorGrid], colors[GraphColorAxis], colors[GraphColorTickLabel]);
+}
+
+void GraphBasePlot::setPaletteColors(const QPalette &palette)
+{
+    const QColor axisColor = palette.color(QPalette::Mid);
+    const QColor textColor = palette.color(QPalette::Text);
+
+    ColorArray colors(GraphColorCount);
+    colors[GraphColorBg] = palette.color(QPalette::Base);
+    colors[GraphColorBorder] = axisColor;
+    colors[GraphColorIn] = QColor(inColor);
+    colors[GraphColorOut] = QColor(outColor);
+    colors[GraphColorTotal] = QColor(totalColor);
+    colors[GraphColorAxis] = axisColor;
+    colors[GraphColorTickLabel] = textColor;
+    colors[GraphColorSpeedLabel] = textColor;
+    colors[GraphColorGrid] = palette.color(QPalette::Midlight);
+
+    setColors(colors);
 }
 
 void GraphBasePlot::setTickLabelFont(const QFont &font)

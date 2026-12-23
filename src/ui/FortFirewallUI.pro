@@ -180,6 +180,7 @@ SOURCES += \
     form/graph/graphpoints.cpp \
     form/graph/graphpopup.cpp \
     form/graph/graphscontroller.cpp \
+    form/graph/graphsecondtimer.cpp \
     form/graph/graphspeeditem.cpp \
     form/graph/graphswindow.cpp \
     form/graph/graphview.cpp \
@@ -638,6 +639,7 @@ HEADERS += \
     form/graph/graphpoints.h \
     form/graph/graphpopup.h \
     form/graph/graphscontroller.h \
+    form/graph/graphsecondtimer.h \
     form/graph/graphspeeditem.h \
     form/graph/graphswindow.h \
     form/graph/graphview.h \

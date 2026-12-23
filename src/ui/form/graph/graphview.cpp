@@ -1,7 +1,6 @@
 #include "graphview.h"
 
 #include <QApplication>
-#include <QDateTime>
 #include <QMouseEvent>
 #include <QResizeEvent>
 #include <QStyleHints>
@@ -159,20 +158,8 @@ void GraphView::updateSpeedLayout(const IniGraph &ini)
 void GraphView::setupTimer()
 {
     connect(&m_updateTimer, &QTimer::timeout, this, &GraphView::updateGraph);
-    connect(&m_updateTimer, &QTimer::timeout, this, &GraphView::startUpdateTimer);
 
-    m_updateTimer.setSingleShot(true);
-    m_updateTimer.setTimerType(Qt::PreciseTimer);
-
-    startUpdateTimer();
-}
-
-void GraphView::startUpdateTimer()
-{
-    // Update right after the next second's start
-    const int msecs = int(QDateTime::currentMSecsSinceEpoch() % 1000);
-
-    m_updateTimer.start(1000 - msecs + 10);
+    m_updateTimer.startSeconds();
 }
 
 #if QT_VERSION < QT_VERSION_CHECK(6, 8, 0)

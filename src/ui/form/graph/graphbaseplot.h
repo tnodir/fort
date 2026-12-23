@@ -88,6 +88,7 @@ public:
     void setUnitFormat(FormatUtil::SizeFormat v);
 
     virtual void setColors(const GraphBasePlot::ColorArray &colors);
+    void setPaletteColors(const QPalette &palette);
     void setTickLabelFont(const QFont &font);
 
 signals:
