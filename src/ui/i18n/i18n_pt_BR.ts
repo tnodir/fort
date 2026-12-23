@@ -2985,7 +2985,7 @@ Ou mova uma janela para cá pelo item &quot;Acoplar ao Meu Forte&quot; do seu me
     </message>
     <message>
         <source>Schedule</source>
-        <translation>Intervalo de Tempo</translation>
+        <translation>Agendamento</translation>
     </message>
     <message>
         <source>OK</source>
@@ -3388,7 +3388,7 @@ para que o tráfego seja bloqueado antes de o firewall iniciar e enquanto ele es
     </message>
     <message>
         <source>Schedule</source>
-        <translation>Intervalo de Tempo</translation>
+        <translation>Agendar</translation>
     </message>
     <message>
         <source>Allow</source>
@@ -4798,7 +4798,7 @@ Ele pode ser alterado a qualquer momento pelo menu do ícone da bandeja ou nas O
     <name>SetupSchedulePage</name>
     <message>
         <source>Schedule</source>
-        <translation>Intervalo de Tempo</translation>
+        <translation>Agendamento</translation>
     </message>
     <message>
         <source>Fort Firewall can download the fresh data by itself on a schedule.
@@ -4806,7 +4806,7 @@ Ele pode ser alterado a qualquer momento pelo menu do ícone da bandeja ou nas O
 The tasks&apos; intervals are in the Schedule tab of the Options.</source>
         <translation>O Fort Firewall pode baixar por si mesmo os dados atualizados conforme um agendamento.
 
-Os intervalos das tarefas estão na aba Intervalo de Tempo das Opções.</translation>
+Os intervalos das tarefas estão na aba Agendamento das Opções.</translation>
     </message>
     <message>
         <source>Checks for a new version of Fort Firewall and notifies you about it.</source>
