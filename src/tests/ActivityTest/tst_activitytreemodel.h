@@ -275,3 +275,58 @@ TEST_F(ActivityTreeModelTest, changedNameKeepsOtherOrder)
     ASSERT_EQ(layoutCount, 0);
     ASSERT_EQ(pids(), QList<quint32>({ 11, 10 }));
 }
+
+TEST_F(ActivityTreeModelTest, speedBackgroundByLevels)
+{
+    constexpr quint32 kb = 1024;
+
+    startAppProc(10, "a.exe", /*appId=*/0);
+
+    const QModelIndex procIndex = m_model->index(0, 0);
+    const QModelIndex flowIndex = m_model->index(0, 0, procIndex);
+    ASSERT_TRUE(ActivityTreeModel::isFlowIndex(flowIndex));
+
+    const auto background = [](const QModelIndex &index, ActivityColumn column) {
+        return index.siblingAtColumn(int(column)).data(Qt::BackgroundRole);
+    };
+
+    // The backgrounds by the speeds in bytes per second
+    const auto setSpeeds = [&](quint32 inSpeed, quint32 outSpeed) {
+        const auto tickBytes = [](quint32 speed) { return speed / 1000.0 * FORT_LOG_TIMER_PERIOD; };
+
+        logFlowTraf(m_activityManager,
+                { { .flow_id = 10,
+                        .traf = { .in_bytes = quint32(tickBytes(inSpeed)),
+                                .out_bytes = quint32(tickBytes(outSpeed)) } } });
+        m_activityManager.commitChanges();
+    };
+
+    const auto downloadBackground = [&](quint32 speed) {
+        setSpeeds(speed, 0);
+
+        const QVariant color = background(flowIndex, ActivityColumn::DownloadSpeed);
+        EXPECT_EQ(background(procIndex, ActivityColumn::DownloadSpeed), color);
+        EXPECT_FALSE(background(flowIndex, ActivityColumn::UploadSpeed).isValid());
+        EXPECT_FALSE(background(flowIndex, ActivityColumn::DownloadTotal).isValid());
+
+        return color;
+    };
+
+    const QVariant low = downloadBackground(100 * kb);
+    const QVariant medium = downloadBackground(1024 * kb);
+    const QVariant high = downloadBackground(10 * 1024 * kb);
+
+    ASSERT_TRUE(low.isValid());
+    ASSERT_NE(low, medium);
+    ASSERT_NE(medium, high);
+    ASSERT_NE(low, high);
+
+    ASSERT_FALSE(downloadBackground(0).isValid());
+    ASSERT_FALSE(downloadBackground(100 * kb - 2).isValid());
+    ASSERT_EQ(downloadBackground(1024 * kb - 2), low);
+    ASSERT_EQ(downloadBackground(10 * 1024 * kb - 2), medium);
+
+    setSpeeds(0, 1024 * kb);
+    ASSERT_FALSE(background(flowIndex, ActivityColumn::DownloadSpeed).isValid());
+    ASSERT_EQ(background(flowIndex, ActivityColumn::UploadSpeed), medium);
+}

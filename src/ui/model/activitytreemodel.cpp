@@ -294,6 +294,10 @@ QVariant ActivityTreeModel::data(const QModelIndex &index, int role) const
         return ActivityTreeData::decoration(node, column);
     }
 
+    if (role == Qt::BackgroundRole) {
+        return ActivityTreeData::background(node, column);
+    }
+
     if (role == Qt::FontRole) {
         return ActivityTreeData::font(node, column);
     }

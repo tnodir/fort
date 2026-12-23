@@ -9,12 +9,14 @@ struct ActivityFlowRow;
 struct ActivityNode;
 struct ActivityProcRow;
 
-// The Activity tree's rows' values by column: the texts, icons, fonts, tooltips and the order
+// The Activity tree's rows' values by column: the texts, icons, colors, fonts, tooltips and the
+// order
 class ActivityTreeData
 {
 public:
     static QVariant display(const ActivityNode *node, int column);
     static QVariant decoration(const ActivityNode *node, int column);
+    static QVariant background(const ActivityNode *node, int column);
     static QVariant font(const ActivityNode *node, int column);
     static QVariant toolTip(const ActivityNode *node, int column);
 

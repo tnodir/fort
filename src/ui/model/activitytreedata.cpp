@@ -1,5 +1,6 @@
 #include "activitytreedata.h"
 
+#include <QColor>
 #include <QIcon>
 
 #include <ws2tcpip.h>
@@ -24,6 +25,19 @@
 using namespace Fort;
 
 namespace {
+
+struct SpeedLevel
+{
+    qint64 minSpeed; // bytes per second
+    QColor color;
+};
+
+// The translucent colors suit both the light and dark themes and the alternating rows
+inline constexpr SpeedLevel speedLevels[] = {
+    { 10 * 1024 * 1024, QColor(255, 165, 0, 140) },
+    { 1024 * 1024, QColor(255, 165, 0, 90) },
+    { 100 * 1024, QColor(255, 165, 0, 45) },
+};
 
 const ActivityAppNode &appNodeOf(const ActivityNode *node)
 {
@@ -290,6 +304,19 @@ QString bytesText(qint64 bytes)
     return (bytes == 0) ? QString() : FormatUtil::formatDataSize(bytes);
 }
 
+// Background
+
+QVariant speedBackground(qint64 bytesPerSecond)
+{
+    for (const SpeedLevel &level : speedLevels) {
+        if (bytesPerSecond >= level.minSpeed) {
+            return level.color;
+        }
+    }
+
+    return {};
+}
+
 // Sort
 
 int compareTexts(const QString &a, const QString &b)
@@ -376,6 +403,13 @@ const ActivityTraf &trafOf(const ActivityGroupNode &n)
 const ActivityTraf &trafOf(const ActivityFlowRow &f)
 {
     return f.traf;
+}
+
+const ActivityTraf &trafOf(const ActivityNode *node)
+{
+    return (node->type == ActivityNodeType::Flow)
+            ? trafOf(ActivityTreeData::flowRowOf(node))
+            : trafOf(*static_cast<const ActivityGroupNode *>(node));
 }
 
 template<qint64 ActivityTraf::*field, QString (*text)(qint64), class T>
@@ -579,6 +613,18 @@ QVariant ActivityTreeData::decoration(const ActivityNode *node, int column)
         return appIconOf(appNodeOf(node));
     case ActivityNodeType::Proc:
         return appInfoCache()->appIcon(procNodeOf(node).row.path);
+    default:
+        return {};
+    }
+}
+
+QVariant ActivityTreeData::background(const ActivityNode *node, int column)
+{
+    switch (ActivityColumn(column)) {
+    case ActivityColumn::DownloadSpeed:
+        return speedBackground(trafOf(node).inSpeed);
+    case ActivityColumn::UploadSpeed:
+        return speedBackground(trafOf(node).outSpeed);
     default:
         return {};
     }
