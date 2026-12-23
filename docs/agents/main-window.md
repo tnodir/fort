@@ -18,6 +18,7 @@ The window itself becomes the dock's widget (`PanelDock`, its `objectName()` the
 - `FormPointer::isShown()` counts a docked window as shown, even when hidden in its tab.
 - A docked window's action shortcuts are scoped to it (`Qt::WidgetWithChildrenShortcut`, `FormWindow::setupActionShortcuts()`), else the same shortcut of two docked windows would be ambiguous. Esc closes only a top-level window (`WidgetWindow::closeOnEscape()`).
 - The tabs of the current group (the focused dock's or tab bar's) are switched by Ctrl+Tab and Ctrl+Shift+Tab, in the tab bar's order from its current tab: `MainWindow::keyPressEvent()` → `switchDockTab()`, not `QAction`s or `QShortcut`s. Qt looks for a shortcut before it sends the key press to the widgets, so the user's hot key (`HotKeyManager`) by the same keys takes precedence; two shortcuts would be ambiguous, with neither triggered.
+- Qt switches a tab without moving the focus, which would stay in the hidden tab's window (its shortcuts, e.g. Del, and F1): `MainWindow::setFocusToDock()` gives it to the shown dock's last focused widget, by the keys and by a tab's click (`tabBarClicked`).
 - `WidgetWindowStateWatcher` ignores a docked window's geometry: a window keeps its own (`FormWindow::saveIniWindowGeometry()`) for when it's undocked.
 
 ## Layout

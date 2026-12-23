@@ -554,6 +554,19 @@ void MainWindow::setupDockTabBar(QTabBar *tabBar)
                     dock->popupWindowMenu(globalPos);
                 }
             });
+
+    // Emitted before the switch: queued. Else the focus stays in the hidden tab's window
+    connect(
+            tabBar, &QTabBar::tabBarClicked, this,
+            [this, tabBar = QPointer<QTabBar>(tabBar)](int index) {
+                if (!tabBar || tabBar->currentIndex() != index)
+                    return;
+
+                if (auto dock = dockAtTab(tabBar, index)) {
+                    setFocusToDock(dock);
+                }
+            },
+            Qt::QueuedConnection);
 }
 
 void MainWindow::updateHint()
