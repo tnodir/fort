@@ -18,3 +18,4 @@ NotCompatibleWithWindows7=Das Programm ist nicht kompatibel zu dieser Version vo
 IsDeleteData=Konfiguration & Dateien löschen?
 InstallingDriver=Treiber wird installiert...
 DriverInstallError=Der Treiber kann nicht installiert werden (Ergebniscode: %1).
+ServiceInstallError=Der Windows-Dienst kann nicht installiert werden (Ergebniscode: %1).

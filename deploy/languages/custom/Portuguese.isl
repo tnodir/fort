@@ -18,3 +18,4 @@ NotCompatibleWithWindows7=This program is not compatible with Windows 7 version 
 IsDeleteData=Delete config & data files?
 InstallingDriver=Installing the driver...
 DriverInstallError=Cannot install the driver (result code: %1).
+ServiceInstallError=Cannot install the Windows Service (result code: %1).

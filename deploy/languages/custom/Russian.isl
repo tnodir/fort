@@ -18,3 +18,4 @@ NotCompatibleWithWindows7=Эта программа несовместима с версией Windows 7 (требуе
 IsDeleteData=Удалить настройки и файлы данных?
 InstallingDriver=Установка драйвера...
 DriverInstallError=Не удалось установить драйвер (код результата: %1).
+ServiceInstallError=Не удалось установить службу Windows (код результата: %1).

@@ -102,12 +102,11 @@ Filename: "{#APP_EXE}"; Parameters: "-u explorer"; Flags: runasoriginaluser; \
 Filename: "{#APP_EXE}"; Parameters: "-u most"; AfterInstall: ReinstallDriver
 
 Filename: "{#APP_EXE}"; Parameters: "-i portable"; Tasks: portable
-Filename: "{#APP_EXE}"; Parameters: "-i service"; Tasks: service
+Filename: "sc.exe"; Parameters: "start {#APP_SVC_NAME}"; Description: "Start service"; \
+  Flags: nowait runhidden; Tasks: service; BeforeInstall: InstallService
+
 Filename: "{#APP_EXE}"; Parameters: "-i auto-run"; Tasks: service; Check: (not IsUpgrade)
 Filename: "{#APP_EXE}"; Parameters: "-i explorer"; Flags: runasoriginaluser; Tasks: explorer
-
-Filename: "sc.exe"; Parameters: "start {#APP_SVC_NAME}"; Description: "Start service"; \
-  Flags: nowait runhidden; Tasks: service
 
 Filename: "{#APP_EXE}"; Parameters: "--launch --lang {code:LanguageName}"; \
   Description: {cm:LaunchProgram,{#APP_NAME}}; Flags: nowait postinstall; Check: ShouldLaunch
@@ -194,6 +193,18 @@ begin
   WizardForm.ProgressGauge.Style := npbstMarquee;
 end;
 
+function ExecErrorMessage(const Filename: String; ErrorCode: Integer): String;
+begin
+  Result := FmtMessage(SetupMessage(msgErrorExecutingProgram), [Filename])
+      + #13#10#13#10 + SysErrorMessage(ErrorCode);
+end;
+
+procedure ShowInstallError(const ErrorMsg: String);
+begin
+  Log(ErrorMsg);
+  SuppressibleMsgBox(ErrorMsg, mbError, MB_OK, IDOK);
+end;
+
 procedure ReinstallDriver();
 var
   LogDir: String;
@@ -211,8 +222,7 @@ begin
   if not ExecWithNativeSysDir(ExpandConstant('{cmd}'),
       '/C ""' + ExpandConstant('{app}\driver\scripts\reinstall.bat') + '" /SILENT"', '',
       SW_HIDE, ewWaitUntilTerminated, ResultCode) then
-    ErrorMsg := FmtMessage(SetupMessage(msgErrorExecutingProgram), [ExpandConstant('{cmd}')])
-      + #13#10#13#10 + SysErrorMessage(ResultCode)
+    ErrorMsg := ExecErrorMessage(ExpandConstant('{cmd}'), ResultCode)
   else if ResultCode <> 0 then
     ErrorMsg := FmtMessage(CustomMessage('DriverInstallError'), [IntToStr(ResultCode)])
   else
@@ -222,8 +232,22 @@ begin
   if LogDir <> '' then
     ErrorMsg := ErrorMsg + #13#10#13#10 + AddBackslash(LogDir) + 'log_fort_driver.log';
 
-  Log(ErrorMsg);
-  SuppressibleMsgBox(ErrorMsg, mbError, MB_OK, IDOK);
+  ShowInstallError(ErrorMsg);
+end;
+
+procedure InstallService();
+var
+  Path: String;
+  ResultCode: Integer;
+begin
+  Path := ExpandConstant('{#APP_EXE}');
+
+  { The exit code is the Windows error code: a [Run] entry ignores it }
+  if not Exec(Path, '-i service', '', SW_HIDE, ewWaitUntilTerminated, ResultCode) then
+    ShowInstallError(ExecErrorMessage(Path, ResultCode))
+  else if ResultCode <> 0 then
+    ShowInstallError(FmtMessage(CustomMessage('ServiceInstallError'), [IntToStr(ResultCode)])
+        + #13#10#13#10 + SysErrorMessage(ResultCode));
 end;
 
 #if CHECK_WIN10 == "Y"

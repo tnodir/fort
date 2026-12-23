@@ -18,3 +18,4 @@ NotCompatibleWithWindows7=‚±‚ÌƒvƒƒOƒ‰ƒ€‚Í Windows 7 ƒo[ƒWƒ‡ƒ“‚ÆŒİŠ·«‚ª‚ ‚è‚Ü‚
 IsDeleteData=İ’èƒtƒ@ƒCƒ‹‚Æƒf[ƒ^ƒtƒ@ƒCƒ‹‚ğíœ‚µ‚Ü‚·‚©?
 InstallingDriver=ƒhƒ‰ƒCƒo[‚ğƒCƒ“ƒXƒg[ƒ‹‚µ‚Ä‚¢‚Ü‚·...
 DriverInstallError=ƒhƒ‰ƒCƒo[‚ğƒCƒ“ƒXƒg[ƒ‹‚Å‚«‚Ü‚¹‚ñ (Œ‹‰ÊƒR[ƒh: %1)B
+ServiceInstallError=Windows ƒT[ƒrƒX‚ğƒCƒ“ƒXƒg[ƒ‹‚Å‚«‚Ü‚¹‚ñ (Œ‹‰ÊƒR[ƒh: %1)B

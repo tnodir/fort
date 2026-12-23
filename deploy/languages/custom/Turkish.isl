@@ -18,3 +18,4 @@ NotCompatibleWithWindows7=Bu program Windows 7 sürümüyle uyumlu deðildir (KB4474
 IsDeleteData=Yapýlandýrma ve veri dosyalarýný silin?
 InstallingDriver=Sürücü yükleniyor...
 DriverInstallError=Sürücü yüklenemiyor (sonuç kodu: %1).
+ServiceInstallError=Windows hizmeti yüklenemiyor (sonuç kodu: %1).

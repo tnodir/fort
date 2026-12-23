@@ -19,3 +19,4 @@ NotCompatibleWithWindows7=این برنامه با این نسخه از ویند
 IsDeleteData=فایل‌های پیکربندی و داده‌ها حذف شوند؟
 InstallingDriver=در حال نصب درایور...
 DriverInstallError=نصب درایور ممکن نیست (کد نتیجه: %1).
+ServiceInstallError=نصب سرویس ویندوز ممکن نیست (کد نتیجه: %1).

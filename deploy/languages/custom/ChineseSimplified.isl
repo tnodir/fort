@@ -18,3 +18,4 @@ NotCompatibleWithWindows7=此程序与 Windows 版本不兼容 (Windows 7 或需要 KB447441
 IsDeleteData=您希望删除配置文件和数据文件吗？
 InstallingDriver=正在安装驱动...
 DriverInstallError=无法安装驱动（结果代码：%1）。
+ServiceInstallError=无法安装 Windows 服务（结果代码：%1）。

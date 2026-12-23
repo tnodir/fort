@@ -18,3 +18,4 @@ NotCompatibleWithWindows7=Ten program nie jest zgodny z wersj¹ Windows 7 (wymaga
 IsDeleteData=Usun¹æ pliki konfiguracyjne i dane?
 InstallingDriver=Instalowanie sterownika...
 DriverInstallError=Nie mo¿na zainstalowaæ sterownika (kod wyniku: %1).
+ServiceInstallError=Nie mo¿na zainstalowaæ us³ugi Windows (kod wyniku: %1).

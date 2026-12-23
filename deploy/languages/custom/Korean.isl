@@ -18,3 +18,4 @@ NotCompatibleWithWindows7=이 프로그램은 Windows 7 버전과 호환되지 않습니다 (KB44
 IsDeleteData=구성 및 데이터 파일을 삭제하시겠습니까?
 InstallingDriver=드라이버를 설치하는 중...
 DriverInstallError=드라이버를 설치할 수 없습니다 (결과 코드: %1).
+ServiceInstallError=Windows 서비스를 설치할 수 없습니다 (결과 코드: %1).

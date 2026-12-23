@@ -18,3 +18,4 @@ NotCompatibleWithWindows7=Ta program ni združljiv z razlièico sistema Windows 7 
 IsDeleteData=Želite izbrisati nastavitvene in podatkovne datoteke?
 InstallingDriver=Namešèanje gonilnika...
 DriverInstallError=Gonilnika ni mogoèe namestiti (koda rezultata: %1).
+ServiceInstallError=Storitve Windows ni mogoèe namestiti (koda rezultata: %1).

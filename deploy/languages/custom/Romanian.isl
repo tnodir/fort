@@ -18,3 +18,4 @@ NotCompatibleWithWindows7=Acest program nu este compatibil cu această versiune 
 IsDeleteData=Ștergi fișierele de configurare și de date?
 InstallingDriver=Se instalează driverul...
 DriverInstallError=Driverul nu poate fi instalat (cod rezultat: %1).
+ServiceInstallError=Serviciul Windows nu poate fi instalat (cod rezultat: %1).

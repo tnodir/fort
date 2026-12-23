@@ -18,3 +18,4 @@ NotCompatibleWithWindows7=Ce programme n'est pas compatible avec la version de W
 IsDeleteData=Supprimer les fichiers de configuration & de données ?
 InstallingDriver=Installation du pilote...
 DriverInstallError=Impossible d'installer le pilote (code de résultat : %1).
+ServiceInstallError=Impossible d'installer le service Windows (code de résultat : %1).
