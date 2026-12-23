@@ -1,5 +1,17 @@
 Fort Firewall ChangeLog
 
+v3.22.5, 2026-12-23:
+- UI: Options: Add the command line's modes instead of "Disable command line management": Full, Confirmed (ask for the password on each changing command), Read-only and Disabled (#843).
+- UI: Activity: Add the graph of the current row's traffic for the last 10 minutes.
+- UI: Activity: Highlight the speeds by levels: from 100 KB/s, 1 MB/s and 10 MB/s.
+- UI: Activity: Show the current row's program info.
+- UI: Connections: Keep the selected rows and the scroll position when sorting and filtering.
+- UI: Main Window: Switch the docks' tabs by Ctrl+Tab and Ctrl+Shift+Tab.
+- UI: Edit Program: Show the short texts of the quick Allow and Block buttons (#842).
+- UI: Tables: Fix the actions enabled without a selected row on the window's activation.
+- UI: Traffic: Write the statistics to the disk every 10 seconds instead of twice a second.
+- Installer: Keep the desktop shortcut's position on upgrade.
+
 v3.22.4, 2026-12-22:
 - UI: Add the Setup Wizard: the Filter Mode, Basic Services, Schedule and DNS pages (#838).
 - UI: Traffic: Add the graph of the periods' traffic.
