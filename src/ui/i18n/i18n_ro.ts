@@ -460,6 +460,17 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
     </message>
 </context>
 <context>
+    <name>CommandPasswordDialog</name>
+    <message>
+        <source>Allow this command from the command line?</source>
+        <translation>Permiteți această comandă din linia de comandă?</translation>
+    </message>
+    <message>
+        <source>Command confirmation</source>
+        <translation>Confirmarea comenzii</translation>
+    </message>
+</context>
+<context>
     <name>ConfBuffer</name>
     <message>
         <source>Too many application paths</source>
@@ -3076,6 +3087,32 @@ Sau mutați aici o fereastră cu elementul &quot;Andochează în Fortul meu&quot
         <translation>Cât timp rămâne filtrul dezactivat, apoi este activat din nou (Dezactivat: fără limită)</translation>
     </message>
     <message>
+        <source>Command Line:</source>
+        <translation>Linie de comandă:</translation>
+    </message>
+    <message>
+        <source>Full</source>
+        <translation>Complet</translation>
+    </message>
+    <message>
+        <source>Confirmed</source>
+        <translation>Cu confirmare</translation>
+    </message>
+    <message>
+        <source>Read-only</source>
+        <translation>Doar citire</translation>
+    </message>
+    <message>
+        <source>Confirmed: ask for the password on each control command which changes anything, allow the others as Read-only does. Requires the password to be set.
+Read-only: allow only the control commands which change nothing, without the password: all users of the computer can read the settings, the statistics and the connections.
+Disabled: reject the control commands.
+The Windows Explorer integration works only in the Full and Confirmed modes.</source>
+        <translation>Cu confirmare: cere parola la fiecare comandă de control care modifică ceva, iar pe celelalte le permite ca în modul „Doar citire”. Necesită ca parola să fie setată.
+Doar citire: permite numai comenzile de control care nu modifică nimic, fără parolă: toți utilizatorii calculatorului pot citi setările, statisticile și conexiunile.
+Dezactivat: respinge comenzile de control.
+Integrarea cu Windows Explorer funcționează numai în modurile „Complet” și „Cu confirmare”.</translation>
+    </message>
+    <message>
         <source>Auto-learn duration:</source>
         <translation>Durata învățării automate:</translation>
     </message>
@@ -3106,10 +3143,6 @@ astfel încât traficul să fie blocat înainte de pornirea firewall-ului și c�
     <message>
         <source>Don&apos;t allow to stop or pause the Service</source>
         <translation>Nu permite oprirea sau punerea în pauză a serviciului</translation>
-    </message>
-    <message>
-        <source>Reject the control commands from the command line</source>
-        <translation>Respinge comenzile de control din linia de comandă</translation>
     </message>
     <message>
         <source>Password:</source>
@@ -3230,10 +3263,6 @@ astfel încât traficul să fie blocat înainte de pornirea firewall-ului și c�
     <message>
         <source>Speed Limiter Enabled</source>
         <translation>Limitator de viteză activat</translation>
-    </message>
-    <message>
-        <source>Disable command line management</source>
-        <translation>Dezactivează gestionarea din linia de comandă</translation>
     </message>
     <message>
         <source>Custom</source>

@@ -460,6 +460,17 @@ Make sure that you have a fresh backup.</source>
     </message>
 </context>
 <context>
+    <name>CommandPasswordDialog</name>
+    <message>
+        <source>Allow this command from the command line?</source>
+        <translation>Разрешить эту команду из командной строки?</translation>
+    </message>
+    <message>
+        <source>Command confirmation</source>
+        <translation>Подтверждение команды</translation>
+    </message>
+</context>
+<context>
     <name>ConfBuffer</name>
     <message>
         <source>Too many application paths</source>
@@ -3076,6 +3087,32 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
         <translation>Как долго фильтр остаётся отключённым, затем включается снова (Отключено: без ограничения)</translation>
     </message>
     <message>
+        <source>Command Line:</source>
+        <translation>Командная строка:</translation>
+    </message>
+    <message>
+        <source>Full</source>
+        <translation>Полный</translation>
+    </message>
+    <message>
+        <source>Confirmed</source>
+        <translation>С подтверждением</translation>
+    </message>
+    <message>
+        <source>Read-only</source>
+        <translation>Только чтение</translation>
+    </message>
+    <message>
+        <source>Confirmed: ask for the password on each control command which changes anything, allow the others as Read-only does. Requires the password to be set.
+Read-only: allow only the control commands which change nothing, without the password: all users of the computer can read the settings, the statistics and the connections.
+Disabled: reject the control commands.
+The Windows Explorer integration works only in the Full and Confirmed modes.</source>
+        <translation>С подтверждением: запрашивать пароль на каждую команду управления, которая что-либо изменяет, остальные разрешать как в режиме &quot;Только чтение&quot;. Требуется заданный пароль.
+Только чтение: разрешать только команды управления, которые ничего не изменяют, без пароля: все пользователи компьютера могут читать настройки, статистику и соединения.
+Отключено: отклонять команды управления.
+Интеграция с Windows Explorer работает только в режимах &quot;Полный&quot; и &quot;С подтверждением&quot;.</translation>
+    </message>
+    <message>
         <source>Auto-learn duration:</source>
         <translation>Длительность автообучения:</translation>
     </message>
@@ -3106,10 +3143,6 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
     <message>
         <source>Don&apos;t allow to stop or pause the Service</source>
         <translation>Не разрешать останавливать и приостанавливать службу</translation>
-    </message>
-    <message>
-        <source>Reject the control commands from the command line</source>
-        <translation>Отклонять команды управления из командной строки</translation>
     </message>
     <message>
         <source>Password:</source>
@@ -3230,10 +3263,6 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
     <message>
         <source>Speed Limiter Enabled</source>
         <translation>Ограничение скорости включено</translation>
-    </message>
-    <message>
-        <source>Disable command line management</source>
-        <translation>Отключить управление командной строкой</translation>
     </message>
     <message>
         <source>Custom</source>

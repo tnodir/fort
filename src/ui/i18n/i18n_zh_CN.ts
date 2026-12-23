@@ -460,6 +460,17 @@ Make sure that you have a fresh backup.</source>
     </message>
 </context>
 <context>
+    <name>CommandPasswordDialog</name>
+    <message>
+        <source>Allow this command from the command line?</source>
+        <translation>允许来自命令行的此命令吗？</translation>
+    </message>
+    <message>
+        <source>Command confirmation</source>
+        <translation>命令确认</translation>
+    </message>
+</context>
+<context>
     <name>ConfBuffer</name>
     <message>
         <source>Too many application paths</source>
@@ -3076,6 +3087,32 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
         <translation>过滤器保持禁用多久，之后重新启用（已禁用：无限制）</translation>
     </message>
     <message>
+        <source>Command Line:</source>
+        <translation>命令行：</translation>
+    </message>
+    <message>
+        <source>Full</source>
+        <translation>完全</translation>
+    </message>
+    <message>
+        <source>Confirmed</source>
+        <translation>需确认</translation>
+    </message>
+    <message>
+        <source>Read-only</source>
+        <translation>只读</translation>
+    </message>
+    <message>
+        <source>Confirmed: ask for the password on each control command which changes anything, allow the others as Read-only does. Requires the password to be set.
+Read-only: allow only the control commands which change nothing, without the password: all users of the computer can read the settings, the statistics and the connections.
+Disabled: reject the control commands.
+The Windows Explorer integration works only in the Full and Confirmed modes.</source>
+        <translation>需确认：对每个会更改任何内容的控制命令要求输入密码，其他命令按“只读”模式允许。需要已设置密码。
+只读：仅允许不更改任何内容的控制命令，无需密码：此计算机的所有用户都可以读取设置、统计数据和连接。
+已禁用：拒绝控制命令。
+Windows 资源管理器集成仅在“完全”和“需确认”模式下有效。</translation>
+    </message>
+    <message>
         <source>Auto-learn duration:</source>
         <translation>自动学习时长：</translation>
     </message>
@@ -3106,10 +3143,6 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
     <message>
         <source>Don&apos;t allow to stop or pause the Service</source>
         <translation>不允许停止或暂停服务</translation>
-    </message>
-    <message>
-        <source>Reject the control commands from the command line</source>
-        <translation>拒绝来自命令行的控制命令</translation>
     </message>
     <message>
         <source>Password:</source>
@@ -3230,10 +3263,6 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
     <message>
         <source>Speed Limiter Enabled</source>
         <translation>限速器已启用</translation>
-    </message>
-    <message>
-        <source>Disable command line management</source>
-        <translation>禁用命令行管理</translation>
     </message>
     <message>
         <source>Custom</source>

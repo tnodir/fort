@@ -460,6 +460,17 @@ Certifique-se de que possui um backup recente.</translation>
     </message>
 </context>
 <context>
+    <name>CommandPasswordDialog</name>
+    <message>
+        <source>Allow this command from the command line?</source>
+        <translation>Permitir este comando da linha de comando?</translation>
+    </message>
+    <message>
+        <source>Command confirmation</source>
+        <translation>Confirmação do Comando</translation>
+    </message>
+</context>
+<context>
     <name>ConfBuffer</name>
     <message>
         <source>Too many application paths</source>
@@ -3076,6 +3087,32 @@ Ou mova uma janela para cá pelo item &quot;Acoplar ao Meu Forte&quot; do seu me
         <translation>Por quanto tempo o filtro fica desativado; depois ele é ativado de novo (Desativado: sem limite)</translation>
     </message>
     <message>
+        <source>Command Line:</source>
+        <translation>Linha de Comando:</translation>
+    </message>
+    <message>
+        <source>Full</source>
+        <translation>Completo</translation>
+    </message>
+    <message>
+        <source>Confirmed</source>
+        <translation>Com Confirmação</translation>
+    </message>
+    <message>
+        <source>Read-only</source>
+        <translation>Somente Leitura</translation>
+    </message>
+    <message>
+        <source>Confirmed: ask for the password on each control command which changes anything, allow the others as Read-only does. Requires the password to be set.
+Read-only: allow only the control commands which change nothing, without the password: all users of the computer can read the settings, the statistics and the connections.
+Disabled: reject the control commands.
+The Windows Explorer integration works only in the Full and Confirmed modes.</source>
+        <translation>Com Confirmação: pedir a senha em cada comando de controle que altere algo e permitir os demais como em &quot;Somente Leitura&quot;. Requer que a senha esteja definida.
+Somente Leitura: permitir apenas os comandos de controle que não alteram nada, sem a senha: todos os usuários do computador podem ler as configurações, as estatísticas e as conexões.
+Desativado: rejeitar os comandos de controle.
+A integração com Windows Explorer funciona somente nos modos &quot;Completo&quot; e &quot;Com Confirmação&quot;.</translation>
+    </message>
+    <message>
         <source>Auto-learn duration:</source>
         <translation>Duração do autoaprendizado:</translation>
     </message>
@@ -3106,10 +3143,6 @@ para que o tráfego seja bloqueado antes de o firewall iniciar e enquanto ele es
     <message>
         <source>Don&apos;t allow to stop or pause the Service</source>
         <translation>Não permitir parar nem pausar o serviço</translation>
-    </message>
-    <message>
-        <source>Reject the control commands from the command line</source>
-        <translation>Rejeitar os comandos de controle da linha de comando</translation>
     </message>
     <message>
         <source>Password:</source>
@@ -3230,10 +3263,6 @@ para que o tráfego seja bloqueado antes de o firewall iniciar e enquanto ele es
     <message>
         <source>Speed Limiter Enabled</source>
         <translation>Limitador de Velocidade Ativado</translation>
-    </message>
-    <message>
-        <source>Disable command line management</source>
-        <translation>Desativar gerenciamento da linha de comando</translation>
     </message>
     <message>
         <source>Custom</source>

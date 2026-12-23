@@ -460,6 +460,17 @@ Upewnij się, że masz świeżą kopię zapasową.</translation>
     </message>
 </context>
 <context>
+    <name>CommandPasswordDialog</name>
+    <message>
+        <source>Allow this command from the command line?</source>
+        <translation>Zezwolić na to polecenie z wiersza poleceń?</translation>
+    </message>
+    <message>
+        <source>Command confirmation</source>
+        <translation>Potwierdzenie polecenia</translation>
+    </message>
+</context>
+<context>
     <name>ConfBuffer</name>
     <message>
         <source>Too many application paths</source>
@@ -3076,6 +3087,32 @@ Lub przenieś tu okno pozycją &quot;Zadokuj w Moim Forcie&quot; jego menu.</tra
         <translation>Jak długo filtr pozostaje wyłączony, potem jest włączany ponownie (Wyłączone: bez limitu)</translation>
     </message>
     <message>
+        <source>Command Line:</source>
+        <translation>Wiersz poleceń:</translation>
+    </message>
+    <message>
+        <source>Full</source>
+        <translation>Pełny</translation>
+    </message>
+    <message>
+        <source>Confirmed</source>
+        <translation>Z potwierdzeniem</translation>
+    </message>
+    <message>
+        <source>Read-only</source>
+        <translation>Tylko odczyt</translation>
+    </message>
+    <message>
+        <source>Confirmed: ask for the password on each control command which changes anything, allow the others as Read-only does. Requires the password to be set.
+Read-only: allow only the control commands which change nothing, without the password: all users of the computer can read the settings, the statistics and the connections.
+Disabled: reject the control commands.
+The Windows Explorer integration works only in the Full and Confirmed modes.</source>
+        <translation>Z potwierdzeniem: pytaj o hasło przy każdym poleceniu sterującym, które coś zmienia, na pozostałe zezwalaj jak w trybie &quot;Tylko odczyt&quot;. Wymaga ustawionego hasła.
+Tylko odczyt: zezwalaj bez hasła tylko na polecenia sterujące, które niczego nie zmieniają: wszyscy użytkownicy komputera mogą odczytać ustawienia, statystyki i połączenia.
+Wyłączone: odrzucaj polecenia sterujące.
+Integracja z Eksploratorem Windows działa tylko w trybach &quot;Pełny&quot; i &quot;Z potwierdzeniem&quot;.</translation>
+    </message>
+    <message>
         <source>Auto-learn duration:</source>
         <translation>Czas automatycznego uczenia:</translation>
     </message>
@@ -3106,10 +3143,6 @@ aby ruch był blokowany przed startem zapory i gdy jest zatrzymana</translation>
     <message>
         <source>Don&apos;t allow to stop or pause the Service</source>
         <translation>Nie pozwalaj na zatrzymanie ani wstrzymanie usługi</translation>
-    </message>
-    <message>
-        <source>Reject the control commands from the command line</source>
-        <translation>Odrzucaj polecenia sterujące z wiersza poleceń</translation>
     </message>
     <message>
         <source>Password:</source>
@@ -3230,10 +3263,6 @@ aby ruch był blokowany przed startem zapory i gdy jest zatrzymana</translation>
     <message>
         <source>Speed Limiter Enabled</source>
         <translation>Ogranicznik prędkości włączony</translation>
-    </message>
-    <message>
-        <source>Disable command line management</source>
-        <translation>Wyłącz zarządzanie wierszem poleceń</translation>
     </message>
     <message>
         <source>Custom</source>

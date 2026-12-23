@@ -460,6 +460,17 @@ Prepričajte se, da imate svežo varnostno kopijo.</translation>
     </message>
 </context>
 <context>
+    <name>CommandPasswordDialog</name>
+    <message>
+        <source>Allow this command from the command line?</source>
+        <translation>Ali želite dovoliti ta ukaz iz ukazne vrstice?</translation>
+    </message>
+    <message>
+        <source>Command confirmation</source>
+        <translation>Potrditev ukaza</translation>
+    </message>
+</context>
+<context>
     <name>ConfBuffer</name>
     <message>
         <source>Too many application paths</source>
@@ -3076,6 +3087,32 @@ Ali premaknite okno sem z elementom &quot;Zasidraj v Mojo trdnjavo&quot; njegove
         <translation>Kako dolgo filter ostane onemogočen, nato se spet omogoči (Onemogočeno: brez omejitve)</translation>
     </message>
     <message>
+        <source>Command Line:</source>
+        <translation>Ukazna vrstica:</translation>
+    </message>
+    <message>
+        <source>Full</source>
+        <translation>Polno</translation>
+    </message>
+    <message>
+        <source>Confirmed</source>
+        <translation>S potrditvijo</translation>
+    </message>
+    <message>
+        <source>Read-only</source>
+        <translation>Samo branje</translation>
+    </message>
+    <message>
+        <source>Confirmed: ask for the password on each control command which changes anything, allow the others as Read-only does. Requires the password to be set.
+Read-only: allow only the control commands which change nothing, without the password: all users of the computer can read the settings, the statistics and the connections.
+Disabled: reject the control commands.
+The Windows Explorer integration works only in the Full and Confirmed modes.</source>
+        <translation>S potrditvijo: zahtevaj geslo za vsak kontrolni ukaz, ki kaj spremeni, druge dovoli kot v načinu &quot;Samo branje&quot;. Geslo mora biti nastavljeno.
+Samo branje: dovoli le kontrolne ukaze, ki ničesar ne spremenijo, brez gesla: vsi uporabniki računalnika lahko berejo nastavitve, statistiko in povezave.
+Onemogočeno: zavrni kontrolne ukaze.
+Vključitev Windows Raziskovalca deluje le v načinih &quot;Polno&quot; in &quot;S potrditvijo&quot;.</translation>
+    </message>
+    <message>
         <source>Auto-learn duration:</source>
         <translation>Trajanje samodejnega učenja:</translation>
     </message>
@@ -3106,10 +3143,6 @@ da je promet blokiran pred zagonom požarnega zidu in medtem ko je ustavljen</tr
     <message>
         <source>Don&apos;t allow to stop or pause the Service</source>
         <translation>Ne dovoli ustavitve ali premora storitve</translation>
-    </message>
-    <message>
-        <source>Reject the control commands from the command line</source>
-        <translation>Zavrni kontrolne ukaze iz ukazne vrstice</translation>
     </message>
     <message>
         <source>Password:</source>
@@ -3230,10 +3263,6 @@ da je promet blokiran pred zagonom požarnega zidu in medtem ko je ustavljen</tr
     <message>
         <source>Speed Limiter Enabled</source>
         <translation>Omejevalnik hitrosti omogočen</translation>
-    </message>
-    <message>
-        <source>Disable command line management</source>
-        <translation>Onemogoči upravljanje ukazne vrstice</translation>
     </message>
     <message>
         <source>Custom</source>
