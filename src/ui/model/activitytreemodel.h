@@ -12,6 +12,7 @@
 #include <util/textmatcher.h>
 #include <util/triggertimer.h>
 
+#include "activityhistory.h"
 #include "activityservicenames.h"
 #include "activitysnapshot.h"
 
@@ -113,6 +114,13 @@ public:
     bool allProcs() const { return m_allProcs; }
     void setAllProcs(bool v);
 
+    // The history is kept only while enabled and active
+    bool historyEnabled() const { return m_historyEnabled; }
+    void setHistoryEnabled(bool v);
+
+    // The history's seconds up to the time: of the index's row, of all the flows without it
+    GraphPoints historyPoints(const QModelIndex &index, qint64 unixTime) const;
+
     // The flows matched by the text with their Programs and processes, and the processes without
     // flows matched by their paths and PIDs
     void setTextFilter(const QString &filter);
@@ -200,6 +208,7 @@ private:
     bool m_active = false;
     bool m_groupByApps = true;
     bool m_allProcs = false;
+    bool m_historyEnabled = false;
 
     Qt::SortOrder m_sortOrder = Qt::AscendingOrder;
     int m_sortColumn = -1;
@@ -209,6 +218,8 @@ private:
     TriggerTimer m_searchTimer;
 
     ActivityServiceNames m_serviceNames;
+
+    ActivityHistory m_history;
 
     AppNameCache m_sortAppNames; // of the current order
 

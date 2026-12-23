@@ -19,6 +19,8 @@ struct ActivityProcRow
     QString parentPath; // empty - unknown
     QString serviceNames; // the running services of a svchost.exe process, not of the DB
 
+    ActivityAppKey appKey() const { return ActivityAppKey::of(appId, path); }
+
     bool operator==(const ActivityProcRow &o) const = default;
 };
 

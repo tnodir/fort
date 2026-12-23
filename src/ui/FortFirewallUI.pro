@@ -282,6 +282,7 @@ SOURCES += \
     manager/servicemanager.cpp \
     manager/translationmanager.cpp \
     manager/windowmanager.cpp \
+    model/activityhistory.cpp \
     model/activityservicenames.cpp \
     model/activitysnapshot.cpp \
     model/activitytreedata.cpp \
@@ -747,6 +748,7 @@ HEADERS += \
     manager/servicemanager.h \
     manager/translationmanager.h \
     manager/windowmanager.h \
+    model/activityhistory.h \
     model/activityservicenames.h \
     model/activitysnapshot.h \
     model/activitytreedata.h \

@@ -10,6 +10,7 @@
 #include <log/logentryconn.h>
 #include <log/logentryprocstart.h>
 #include <model/activitytreemodel.h>
+#include <util/dateutil.h>
 #include <util/ioc/ioccontainer.h>
 
 #include <mocks/countingappinfocache.h>
@@ -274,6 +275,53 @@ TEST_F(ActivityTreeModelTest, changedNameKeepsOtherOrder)
 
     ASSERT_EQ(layoutCount, 0);
     ASSERT_EQ(pids(), QList<quint32>({ 11, 10 }));
+}
+
+TEST_F(ActivityTreeModelTest, historyByRows)
+{
+    m_model->setGroupByApps(true);
+
+    startAppProc(10, "a.exe", /*appId=*/0);
+
+    const auto addBytes = [&](quint32 bytes) {
+        logFlowTraf(m_activityManager, { { .flow_id = 10, .traf = { .in_bytes = bytes } } });
+        m_activityManager.commitChanges();
+    };
+
+    const auto historyBits = [&](const QModelIndex &index) {
+        quint64 bits = 0;
+        for (const GraphPoint &point : m_model->historyPoints(index, DateUtil::getUnixTime())) {
+            bits += point.inBits;
+        }
+        return bits;
+    };
+
+    addBytes(1000);
+    ASSERT_EQ(historyBits({}), 0);
+
+    m_model->setHistoryEnabled(true);
+    addBytes(100);
+
+    const QModelIndex appIndex = m_model->index(0, 0);
+    const QModelIndex procIndex = m_model->index(0, 0, appIndex);
+    const QModelIndex flowIndex = m_model->index(0, 0, procIndex);
+    ASSERT_TRUE(ActivityTreeModel::isFlowIndex(flowIndex));
+
+    for (const QModelIndex &index : { QModelIndex(), appIndex, procIndex, flowIndex }) {
+        ASSERT_EQ(historyBits(index), 800);
+    }
+
+    // The inactive model's history begins anew
+    m_model->setActive(false);
+    addBytes(1000);
+    m_model->setActive(true);
+    ASSERT_EQ(historyBits({}), 0);
+
+    addBytes(10);
+    ASSERT_EQ(historyBits({}), 80);
+
+    m_model->setHistoryEnabled(false);
+    ASSERT_EQ(historyBits({}), 0);
 }
 
 TEST_F(ActivityTreeModelTest, speedBackgroundByLevels)

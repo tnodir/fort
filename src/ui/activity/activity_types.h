@@ -10,6 +10,11 @@ struct ActivityAppKey
     qint64 appId = 0;
     QString path; // of an unknown Program only
 
+    static ActivityAppKey of(qint64 appId, const QString &path)
+    {
+        return { .appId = appId, .path = (appId == 0) ? path : QString() };
+    }
+
     bool operator==(const ActivityAppKey &o) const = default;
 };
 
@@ -26,10 +31,7 @@ struct ActivityAppSpeed
     qint64 outSpeed = 0;
     QString procPath; // of one of its processes: a deleted Program is shown by it
 
-    ActivityAppKey appKey() const
-    {
-        return { .appId = appId, .path = (appId == 0) ? procPath : QString() };
-    }
+    ActivityAppKey appKey() const { return ActivityAppKey::of(appId, procPath); }
 
     bool operator==(const ActivityAppSpeed &o) const = default;
 };

@@ -117,15 +117,6 @@ bool readRows(SqliteDb *db, const char *sql, const QVariantList &vars, Fill fill
     return res == SqliteStmt::StepDone;
 }
 
-ActivityAppKey appKeyOf(const ActivityProcRow &row)
-{
-    if (row.appId != 0) {
-        return { .appId = row.appId };
-    }
-
-    return { .path = row.path };
-}
-
 ActivityShownProc &shownProcOf(ActivityShown &shown, const ActivitySnapshot &snapshot, quint32 pid)
 {
     auto it = shown.procs.find(pid);
@@ -136,7 +127,7 @@ ActivityShownProc &shownProcOf(ActivityShown &shown, const ActivitySnapshot &sna
     ActivityShownProc proc;
     proc.row = snapshot.procs.value(pid);
     proc.row.pid = pid;
-    proc.appKey = appKeyOf(proc.row);
+    proc.appKey = proc.row.appKey();
 
     return *shown.procs.insert(pid, proc);
 }

@@ -9,6 +9,7 @@
 #include <hostinfo/hostinfocache.h>
 #include <model/connlistmodel.h>
 #include <util/conf/filterlinetext.h>
+#include <util/dateutil.h>
 #include <util/iconcache.h>
 
 #include "activitytreedata.h"
@@ -66,6 +67,8 @@ void ActivityTreeModel::setActive(bool active)
 
         // The PIDs may be reused till the next read
         m_serviceNames.clear();
+
+        m_history.clear();
     }
 }
 
@@ -100,6 +103,41 @@ void ActivityTreeModel::setAllProcs(bool v)
 
     if (m_active) {
         refresh();
+    }
+}
+
+void ActivityTreeModel::setHistoryEnabled(bool v)
+{
+    if (m_historyEnabled == v)
+        return;
+
+    m_historyEnabled = v;
+
+    if (!v) {
+        m_history.clear();
+    } else if (m_active) {
+        refresh();
+    }
+}
+
+GraphPoints ActivityTreeModel::historyPoints(const QModelIndex &index, qint64 unixTime) const
+{
+    if (!index.isValid()) {
+        return m_history.totalPoints(unixTime);
+    }
+
+    const ActivityNode *node = nodeOf(index);
+
+    switch (node->type) {
+    case ActivityNodeType::App:
+        return m_history.appPoints(static_cast<const ActivityAppNode *>(node)->key, unixTime);
+    case ActivityNodeType::Proc:
+        return m_history.procPoints(static_cast<const ActivityProcNode *>(node)->row.pid, unixTime);
+    case ActivityNodeType::Flow:
+        return m_history.flowPoints(
+                static_cast<const ActivityFlowNode *>(node)->row.key(), unixTime);
+    default:
+        return {};
     }
 }
 
@@ -511,6 +549,10 @@ void ActivityTreeModel::refresh()
         return;
 
     m_serviceNames.fill(snapshot.procs);
+
+    if (m_historyEnabled) {
+        m_history.add(snapshot, DateUtil::getUnixTime());
+    }
 
     // The sums are of all the flows of the shown Programs and processes
     ActivityShown shown = ActivityShown::build(snapshot, m_groupByApps);
