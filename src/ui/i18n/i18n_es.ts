@@ -3391,8 +3391,18 @@ para que el tráfico se bloquee antes de que se inicie el cortafuegos y mientras
         <translation>Programar</translation>
     </message>
     <message>
+        <source>Allow</source>
+        <extracomment>Short text of the quick button</extracomment>
+        <translation>Perm.</translation>
+    </message>
+    <message>
         <source>Allow and Save</source>
         <translation>Permitir y guardar</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <extracomment>Short text of the quick button</extracomment>
+        <translation>Bloq.</translation>
     </message>
     <message>
         <source>Block and Save</source>

@@ -3391,8 +3391,18 @@ böylece trafik güvenlik duvarı başlamadan önce ve durdurulmuşken engelleni
         <translation>Zamanla</translation>
     </message>
     <message>
+        <source>Allow</source>
+        <extracomment>Short text of the quick button</extracomment>
+        <translation>İzin Ver</translation>
+    </message>
+    <message>
         <source>Allow and Save</source>
         <translation>İzin Ver ve Kaydet</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <extracomment>Short text of the quick button</extracomment>
+        <translation>Engelle</translation>
     </message>
     <message>
         <source>Block and Save</source>

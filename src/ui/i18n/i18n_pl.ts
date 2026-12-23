@@ -3391,8 +3391,18 @@ aby ruch był blokowany przed startem zapory i gdy jest zatrzymana</translation>
         <translation>Harmonogram</translation>
     </message>
     <message>
+        <source>Allow</source>
+        <extracomment>Short text of the quick button</extracomment>
+        <translation>Zezw.</translation>
+    </message>
+    <message>
         <source>Allow and Save</source>
         <translation>Zezwól i zapisz</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <extracomment>Short text of the quick button</extracomment>
+        <translation>Blok.</translation>
     </message>
     <message>
         <source>Block and Save</source>

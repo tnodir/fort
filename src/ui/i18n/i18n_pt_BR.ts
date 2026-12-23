@@ -3391,8 +3391,18 @@ para que o tráfego seja bloqueado antes de o firewall iniciar e enquanto ele es
         <translation>Intervalo de Tempo</translation>
     </message>
     <message>
+        <source>Allow</source>
+        <extracomment>Short text of the quick button</extracomment>
+        <translation>Perm.</translation>
+    </message>
+    <message>
         <source>Allow and Save</source>
         <translation>Permitir e Salvar</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <extracomment>Short text of the quick button</extracomment>
+        <translation>Bloq.</translation>
     </message>
     <message>
         <source>Block and Save</source>

@@ -3391,8 +3391,18 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <translation>예약</translation>
     </message>
     <message>
+        <source>Allow</source>
+        <extracomment>Short text of the quick button</extracomment>
+        <translation>허용</translation>
+    </message>
+    <message>
         <source>Allow and Save</source>
         <translation>허용 및 저장</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <extracomment>Short text of the quick button</extracomment>
+        <translation>차단</translation>
     </message>
     <message>
         <source>Block and Save</source>

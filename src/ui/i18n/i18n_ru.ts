@@ -3391,8 +3391,18 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <translation>Запланировать</translation>
     </message>
     <message>
+        <source>Allow</source>
+        <extracomment>Short text of the quick button</extracomment>
+        <translation>Разр.</translation>
+    </message>
+    <message>
         <source>Allow and Save</source>
         <translation>Разрешить и сохранить</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <extracomment>Short text of the quick button</extracomment>
+        <translation>Блок.</translation>
     </message>
     <message>
         <source>Block and Save</source>

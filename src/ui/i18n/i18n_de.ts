@@ -3391,8 +3391,18 @@ damit der Datenverkehr vor dem Start der Firewall und während sie gestoppt ist 
         <translation>Zeitplan</translation>
     </message>
     <message>
+        <source>Allow</source>
+        <extracomment>Short text of the quick button</extracomment>
+        <translation>Zul.</translation>
+    </message>
+    <message>
         <source>Allow and Save</source>
         <translation>Zulassen und speichern</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <extracomment>Short text of the quick button</extracomment>
+        <translation>Block.</translation>
     </message>
     <message>
         <source>Block and Save</source>

@@ -3391,8 +3391,18 @@ pour que le trafic soit bloqué avant le démarrage du pare-feu et pendant son a
         <translation>Planifier</translation>
     </message>
     <message>
+        <source>Allow</source>
+        <extracomment>Short text of the quick button</extracomment>
+        <translation>Autor.</translation>
+    </message>
+    <message>
         <source>Allow and Save</source>
         <translation>Autoriser et enregistrer</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <extracomment>Short text of the quick button</extracomment>
+        <translation>Bloq.</translation>
     </message>
     <message>
         <source>Block and Save</source>

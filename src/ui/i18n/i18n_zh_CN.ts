@@ -3391,8 +3391,18 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <translation>计划</translation>
     </message>
     <message>
+        <source>Allow</source>
+        <extracomment>Short text of the quick button</extracomment>
+        <translation>允许</translation>
+    </message>
+    <message>
         <source>Allow and Save</source>
         <translation>允许并保存</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <extracomment>Short text of the quick button</extracomment>
+        <translation>阻止</translation>
     </message>
     <message>
         <source>Block and Save</source>

@@ -3391,8 +3391,18 @@ così il traffico è bloccato prima dell&apos;avvio del firewall e mentre è fer
         <translation>Pianifica</translation>
     </message>
     <message>
+        <source>Allow</source>
+        <extracomment>Short text of the quick button</extracomment>
+        <translation>Consenti</translation>
+    </message>
+    <message>
         <source>Allow and Save</source>
         <translation>Consenti e salva</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <extracomment>Short text of the quick button</extracomment>
+        <translation>Blocca</translation>
     </message>
     <message>
         <source>Block and Save</source>

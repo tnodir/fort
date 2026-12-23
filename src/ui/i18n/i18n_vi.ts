@@ -3391,8 +3391,18 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <translation>Lịch trình</translation>
     </message>
     <message>
+        <source>Allow</source>
+        <extracomment>Short text of the quick button</extracomment>
+        <translation>Cho phép</translation>
+    </message>
+    <message>
         <source>Allow and Save</source>
         <translation>Cho phép và lưu</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <extracomment>Short text of the quick button</extracomment>
+        <translation>Chặn</translation>
     </message>
     <message>
         <source>Block and Save</source>
