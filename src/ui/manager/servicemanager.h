@@ -43,6 +43,8 @@ protected:
 private:
     void setupByConfIni();
 
+    static void finishProcess();
+
 private:
     bool m_stopDriverRequested = false;
 

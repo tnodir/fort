@@ -116,13 +116,16 @@ inline quint32 processControlState(ServiceManager *serviceManager, quint32 code,
     return func(serviceManager, code, eventType);
 }
 
+// Not a member: the ServiceManager is deleted before qApp
+bool g_restartRequired = false;
+
 }
 
 ServiceManager::ServiceManager(QObject *parent) : QObject(parent) { }
 
 void ServiceManager::setUp()
 {
-    connect(qApp, &QObject::destroyed, [] { reportStatus(SERVICE_STOPPED); });
+    connect(qApp, &QObject::destroyed, &ServiceManager::finishProcess);
 
     setupControlManager();
     setupConfManager();
@@ -182,7 +185,20 @@ void ServiceManager::processControl(quint32 code, quint32 eventType)
 
 void ServiceManager::restart()
 {
-    connect(qApp, &QObject::destroyed, [] { OsUtil::startService(APP_BASE "Svc"); });
+    g_restartRequired = true;
 
     OsUtil::quit("service required restart");
+}
+
+void ServiceManager::finishProcess()
+{
+    reportStatus(SERVICE_STOPPED);
+
+    if (g_restartRequired) {
+        OsUtil::startService(APP_BASE "Svc");
+    }
+
+    // Everything is closed already, but Qt's exit waits for the pending host lookups:
+    // the stopped service would keep its executable locked
+    TerminateProcess(GetCurrentProcess(), 0);
 }
