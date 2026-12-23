@@ -39,7 +39,7 @@ inline bool processArgsParam(const char param, const char *arg2, int &rc)
         rc = StartupUtil::stopService(controlCode) ? 0 : FortErrorService;
     } break;
     case 'i': { // Install
-        FortManager::install(arg2);
+        rc = FortManager::install(arg2);
     } break;
     case 'u': { // Uninstall
         FortManager::uninstall(arg2);

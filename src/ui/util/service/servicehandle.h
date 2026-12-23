@@ -45,6 +45,8 @@ public:
 private:
     quint32 queryState();
 
+    bool tryCreateService(const CreateServiceArg &csa);
+
     void openService(const wchar_t *serviceName, quint32 managerAccess, quint32 serviceAccess);
     void closeService();
 

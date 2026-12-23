@@ -105,19 +105,24 @@ void removeAutorunForAllUsers()
     removeAutorunForUser(regAllUsersRoot, regAllUsersRun);
 }
 
-bool installService(const CreateServiceArg &csa)
+quint32 installServiceByArg(const CreateServiceArg &csa)
 {
     ServiceHandle svc(csa.serviceName, SC_MANAGER_CREATE_SERVICE);
-    if (!svc.isManagerOpened())
-        return false;
+    if (!svc.isManagerOpened()) {
+        return GetLastError();
+    }
 
-    if (!svc.createService(csa))
-        return false;
+    if (!svc.createService(csa)) {
+        const quint32 errorCode = GetLastError();
+        return (errorCode == ERROR_SERVICE_EXISTS) ? 0 : errorCode;
+    }
 
-    return svc.setupServiceRestartConfig();
+    svc.setupServiceRestartConfig();
+
+    return 0;
 }
 
-bool uninstallService(const wchar_t *serviceName)
+bool uninstallServiceByName(const wchar_t *serviceName)
 {
     ServiceHandle svc(serviceName, SC_MANAGER_ALL_ACCESS, SERVICE_ALL_ACCESS | DELETE);
     if (svc.isServiceOpened()) {
@@ -186,13 +191,8 @@ bool StartupUtil::isServiceInstalled()
     return svc.isServiceOpened();
 }
 
-void StartupUtil::setServiceInstalled(bool install)
+quint32 StartupUtil::installService()
 {
-    if (!install) {
-        uninstallService(serviceNameStr);
-        return;
-    }
-
     const QString command = wrappedFilePath(nativeAppFilePath()) + " --service";
 
     const CreateServiceArg csa = {
@@ -204,11 +204,20 @@ void StartupUtil::setServiceInstalled(bool install)
         .command = (LPCWSTR) command.utf16(),
     };
 
-    installService(csa);
+    const quint32 errorCode = installServiceByArg(csa);
+    if (errorCode != 0)
+        return errorCode;
 
     startService();
 
     QThread::msleep(100); // Let the service to start
+
+    return 0;
+}
+
+void StartupUtil::uninstallService()
+{
+    uninstallServiceByName(serviceNameStr);
 }
 
 bool StartupUtil::isServiceRunning()

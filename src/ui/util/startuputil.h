@@ -16,7 +16,8 @@ public:
     static const wchar_t *driverServiceDisplayName();
 
     static bool isServiceInstalled();
-    static void setServiceInstalled(bool install = true);
+    static quint32 installService(); // Returns the Windows error code
+    static void uninstallService();
 
     static bool isServiceRunning();
 

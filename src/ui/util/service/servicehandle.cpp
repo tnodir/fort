@@ -14,6 +14,9 @@ namespace {
 inline constexpr int stopWaitTimeoutMsecs = 30000;
 inline constexpr int stopWaitPollMsecs = 100;
 
+inline constexpr int deleteWaitTimeoutMsecs = 10000;
+inline constexpr int deleteWaitPollMsecs = 100;
+
 }
 
 ServiceHandle::ServiceHandle(
@@ -82,13 +85,15 @@ bool ServiceHandle::changeServiceConfig(quint32 serviceType, const wchar_t *bina
 
 bool ServiceHandle::createService(const CreateServiceArg &csa)
 {
-    m_serviceHandle = CreateServiceW(SC_HANDLE(m_managerHandle), csa.serviceName,
-            csa.serviceDisplay, SERVICE_ALL_ACCESS, SERVICE_WIN32_OWN_PROCESS, SERVICE_AUTO_START,
-            SERVICE_ERROR_NORMAL, csa.command, csa.serviceGroup, nullptr, csa.dependencies, nullptr,
-            nullptr);
+    const QDeadlineTimer deadline(deleteWaitTimeoutMsecs);
 
-    if (!isServiceOpened())
-        return false;
+    // A deleted service exists until all its handles are closed, by other programs too
+    while (!tryCreateService(csa)) {
+        if (GetLastError() != ERROR_SERVICE_MARKED_FOR_DELETE || deadline.hasExpired())
+            return false;
+
+        QThread::msleep(deleteWaitPollMsecs);
+    }
 
     SERVICE_DESCRIPTION sd = { (LPWSTR) csa.serviceDescription };
     ChangeServiceConfig2(SC_HANDLE(m_serviceHandle), SERVICE_CONFIG_DESCRIPTION, &sd);
@@ -130,6 +135,16 @@ quint32 ServiceHandle::queryState()
         return status.dwCurrentState;
     }
     return 0;
+}
+
+bool ServiceHandle::tryCreateService(const CreateServiceArg &csa)
+{
+    m_serviceHandle = CreateServiceW(SC_HANDLE(m_managerHandle), csa.serviceName,
+            csa.serviceDisplay, SERVICE_ALL_ACCESS, SERVICE_WIN32_OWN_PROCESS, SERVICE_AUTO_START,
+            SERVICE_ERROR_NORMAL, csa.command, csa.serviceGroup, nullptr, csa.dependencies, nullptr,
+            nullptr);
+
+    return isServiceOpened();
 }
 
 void ServiceHandle::openService(

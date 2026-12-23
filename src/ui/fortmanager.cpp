@@ -83,19 +83,19 @@ bool canInstallDriver(FortSettings *settings)
     return (canInstallDriver && isAdmin);
 }
 
-void installService()
+quint32 installService()
 {
     // The portable installation has no installer to install the driver
     if (FortSettings::isPortable()) {
         DriverManager::checkReinstallDriver();
     }
 
-    StartupUtil::setServiceInstalled(true);
+    return StartupUtil::installService();
 }
 
 void uninstallService()
 {
-    StartupUtil::setServiceInstalled(false);
+    StartupUtil::uninstallService();
 
     if (FortSettings::isPortable()) {
         DriverManager::uninstallDriver();
@@ -367,10 +367,10 @@ void FortManager::deleteManagers()
     ioc->autoDeleteAll();
 }
 
-void FortManager::install(const char *arg)
+int FortManager::install(const char *arg)
 {
     if (!arg)
-        return;
+        return 0;
 
     switch (arg[0]) {
     case 'b': { // "boot-filter"
@@ -384,12 +384,14 @@ void FortManager::install(const char *arg)
         StartupUtil::setAutoRunMode(StartupUtil::StartupAllUsers);
     } break;
     case 's': { // "service"
-        installService();
-    } break;
+        return int(installService());
+    }
     case 'e': { // "explorer"
         StartupUtil::setExplorerIntegrated(true);
     } break;
     }
+
+    return 0;
 }
 
 void FortManager::uninstall(const char *arg)
@@ -407,7 +409,7 @@ void FortManager::uninstall(const char *arg)
     StartupUtil::clearGlobalExplorerIntegrated();
 
     StartupUtil::stopService(ServiceControlStopUninstall); // Quit clients & Stop service
-    StartupUtil::setServiceInstalled(false); // Uninstall service
+    StartupUtil::uninstallService(); // Uninstall service
 
     DnsManager::revertUnqualifiedQuery(); // Revert the DNS value of a crashed service
     DnsManager::removeNrptRule(); // Remove the DNS forwarding of a crashed service
@@ -421,11 +423,14 @@ void FortManager::uninstall(const char *arg)
 
 bool FortManager::setServiceInstalled(bool install)
 {
-    if (settings()->isUserAdmin()) {
-        StartupUtil::setServiceInstalled(install);
-    } else {
+    if (!settings()->isUserAdmin()) {
         // Request the Administrator's rights
-        OsUtil::runAsAdmin(install ? "-i service" : "-u service");
+        if (!OsUtil::runAsAdmin(install ? "-i service" : "-u service"))
+            return false;
+    } else if (!install) {
+        StartupUtil::uninstallService();
+    } else if (StartupUtil::installService() != 0) {
+        return false;
     }
 
     return (StartupUtil::isServiceInstalled() == install);
@@ -444,7 +449,7 @@ bool FortManager::installDriver()
     driverManager()->reinstallDriver(settings()->logsPath());
 
     if (hasService) {
-        StartupUtil::setServiceInstalled();
+        StartupUtil::installService();
     } else {
         // Re-open the driver device and initialize it
         if (setupDriver()) {

@@ -23,7 +23,7 @@ public:
     void initialize();
     void start();
 
-    static void install(const char *arg);
+    static int install(const char *arg); // Returns the process's exit code
     static void uninstall(const char *arg = nullptr);
 
 signals:
