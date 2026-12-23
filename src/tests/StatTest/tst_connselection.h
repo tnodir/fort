@@ -278,6 +278,92 @@ TEST_F(ConnSelectionTest, dontScrollToHiddenCurrent)
     EXPECT_EQ(scrollBar->value(), 0);
 }
 
+TEST_F(ConnSelectionTest, keepHorizontalScrollOnSort)
+{
+    addConns(12000);
+    m_model.initialize();
+    showView();
+
+    m_view.selectCell(6000);
+    const auto ids = selectedIds();
+
+    const auto scrollBar = m_view.horizontalScrollBar();
+    const int scrollX = scrollBar->maximum();
+    ASSERT_GT(scrollX, 0);
+    scrollBar->setValue(scrollX);
+
+    // Scrolled to the current row only vertically
+    m_model.sort(int(ConnListColumn::Time), Qt::AscendingOrder);
+    EXPECT_EQ(selectedIds(), ids);
+    EXPECT_EQ(scrollBar->value(), scrollX);
+    EXPECT_GE(currentRowPos(), 0);
+    EXPECT_LT(currentRowPos(), m_view.viewport()->height());
+
+    // Loaded by batches
+    sortByPort();
+    waitLoaded();
+    EXPECT_EQ(selectedIds(), ids);
+    EXPECT_EQ(scrollBar->value(), scrollX);
+}
+
+TEST_F(ConnSelectionTest, keepHorizontalScrollOnKeyAfterSort)
+{
+    addConns(12000);
+    m_model.initialize();
+    showView();
+
+    // The current cell is of a column scrolled into the view
+    constexpr int column = int(ConnListColumn::Time);
+    m_view.selectCell(6000, column);
+
+    const auto scrollBar = m_view.horizontalScrollBar();
+    const int scrollX = scrollBar->value();
+    ASSERT_GT(scrollX, 0);
+
+    // Reset
+    m_model.sort(int(ConnListColumn::Time), Qt::AscendingOrder);
+    int row = m_view.currentRow();
+    QTest::keyClick(&m_view, Qt::Key_Down);
+    EXPECT_EQ(m_view.currentIndex(), m_model.index(row + 1, column));
+    EXPECT_EQ(scrollBar->value(), scrollX);
+
+    // Loaded by batches
+    sortByPort();
+    waitLoaded();
+    row = m_view.currentRow();
+    QTest::keyClick(&m_view, Qt::Key_Up);
+    EXPECT_EQ(m_view.currentIndex(), m_model.index(row - 1, column));
+    EXPECT_EQ(scrollBar->value(), scrollX);
+
+    // Another row after the reset
+    m_view.selectRowOnReset(700);
+    m_model.sort(int(ConnListColumn::Time), Qt::DescendingOrder);
+    QTest::keyClick(&m_view, Qt::Key_Down);
+    EXPECT_EQ(m_view.currentIndex(), m_model.index(701, column));
+    EXPECT_EQ(scrollBar->value(), scrollX);
+}
+
+TEST_F(ConnSelectionTest, keepHorizontalScrollOnResetRow)
+{
+    addConns(1000);
+    m_model.initialize();
+    showView();
+
+    m_view.selectCell(500);
+
+    const auto scrollBar = m_view.horizontalScrollBar();
+    const int scrollX = scrollBar->maximum();
+    ASSERT_GT(scrollX, 0);
+    scrollBar->setValue(scrollX);
+
+    m_view.selectRowOnReset(700);
+    m_model.sort(int(ConnListColumn::Time), Qt::AscendingOrder);
+    EXPECT_EQ(m_view.currentRow(), 700);
+    EXPECT_EQ(scrollBar->value(), scrollX);
+    EXPECT_GE(currentRowPos(), 0);
+    EXPECT_LT(currentRowPos(), m_view.viewport()->height());
+}
+
 TEST_F(ConnSelectionTest, dontScrollOnFilter)
 {
     addConns(1000);

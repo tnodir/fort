@@ -51,6 +51,18 @@ QItemSelection rowsSelection(
     return selection;
 }
 
+/* Make a row's cell current by the function, scrolling to it only vertically */
+template<typename Func>
+void keepHorizontalScroll(const QAbstractItemView *view, Func setCurrentRow)
+{
+    const auto scrollBar = view->horizontalScrollBar();
+    const int scrollX = scrollBar->value();
+
+    setCurrentRow();
+
+    scrollBar->setValue(scrollX);
+}
+
 }
 
 TableView::TableView(QWidget *parent) : QTableView(parent)
@@ -201,12 +213,14 @@ void TableView::rememberSelection()
 
     m_keptIds = sortedIds(ids);
     m_keptCurrentId = ids.value(rows.indexOf(currentRow()));
+    m_keptCurrentColumn = qMax(currentIndex().column(), 0);
 }
 
 void TableView::forgetSelection()
 {
     m_keptIds.clear();
     m_keptCurrentId = 0;
+    m_keptCurrentColumn = 0;
     m_sortCurrentId = 0;
 }
 
@@ -240,12 +254,15 @@ void TableView::selectRowsByIds(const QVector<TableSqlModel::IdRow> &idRows, qin
     // The first row, when the current id is gone
     const int curRow = (it != idRows.cend()) ? it->row : idRows.first().row;
 
+    const auto curIndex = model()->index(curRow, m_keptCurrentColumn);
+
     // The view scrolls to the new current cell
     const bool isAutoScroll = hasAutoScroll();
     setAutoScroll(isAutoScroll && m_scrollToRestoredRow);
 
     // Before the selection: else the view makes the first selected cell the current one
-    selectionModel()->setCurrentIndex(model()->index(curRow, 0), QItemSelectionModel::NoUpdate);
+    keepHorizontalScroll(this,
+            [&] { selectionModel()->setCurrentIndex(curIndex, QItemSelectionModel::NoUpdate); });
 
     setAutoScroll(isAutoScroll);
 
@@ -300,7 +317,7 @@ void TableView::selectResetRow()
     m_resetRow = -1;
 
     if (row >= 0) {
-        selectCell(row);
+        keepHorizontalScroll(this, [&] { selectCell(row, m_keptCurrentColumn); });
     }
 }
 

@@ -89,6 +89,7 @@ private:
     int m_resetRow = -1;
     int m_rowsHeight = 0;
     int m_sortOffset = 0;
+    int m_keptCurrentColumn = 0;
 
     qint64 m_keptCurrentId = 0;
     qint64 m_sortCurrentId = 0; // the current row to keep in place, 0 - none
