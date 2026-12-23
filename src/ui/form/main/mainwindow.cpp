@@ -4,6 +4,7 @@
 #include <QApplication>
 #include <QChildEvent>
 #include <QGridLayout>
+#include <QKeyEvent>
 #include <QLabel>
 #include <QMainWindow>
 #include <QPushButton>
@@ -74,6 +75,22 @@ WindowCode dockWindowCode(const QString &iniGroup)
     }
 
     return WindowNone;
+}
+
+// The next tab's by Ctrl+Tab, the previous tab's by Ctrl+Shift+Tab; else 0
+int tabStepByKey(const QKeyEvent *event)
+{
+    const auto modifiers = event->modifiers();
+    const int key = event->key();
+
+    if (modifiers == Qt::ControlModifier && key == Qt::Key_Tab)
+        return 1;
+
+    // Shift+Tab
+    if (modifiers == (Qt::ControlModifier | Qt::ShiftModifier) && key == Qt::Key_Backtab)
+        return -1;
+
+    return 0;
 }
 
 }
@@ -161,6 +178,17 @@ bool MainWindow::eventFilter(QObject *watched, QEvent *event)
     }
 
     return FormWindow::eventFilter(watched, event);
+}
+
+void MainWindow::keyPressEvent(QKeyEvent *event)
+{
+    // Not by shortcuts: the user's hot key by the same keys takes precedence, not gets ambiguous
+    if (switchDockTab(event)) {
+        event->accept();
+        return;
+    }
+
+    FormWindow::keyPressEvent(event);
 }
 
 QList<PanelDock *> MainWindow::docks() const
@@ -275,6 +303,38 @@ PanelDock *MainWindow::dockAtTab(const QTabBar *tabBar, int index) const
     return docks().contains(dock) ? dock : nullptr;
 }
 
+bool MainWindow::hasDockTab(const QTabBar *tabBar, const PanelDock *dock) const
+{
+    if (!dock)
+        return false;
+
+    const int n = tabBar->count();
+    for (int i = 0; i < n; ++i) {
+        if (dockAtTab(tabBar, i) == dock)
+            return true;
+    }
+
+    return false;
+}
+
+QTabBar *MainWindow::currentDockTabBar() const
+{
+    const auto w = focusWidget();
+    const auto dock = currentDock();
+
+    const auto tabBars = m_dockHost->findChildren<QTabBar *>(QString(), Qt::FindDirectChildrenOnly);
+    for (QTabBar *tabBar : tabBars) {
+        // Qt may keep the unused ones hidden
+        if (!tabBar->isVisible() || !tabBar->isEnabled())
+            continue;
+
+        if (tabBar == w || hasDockTab(tabBar, dock))
+            return tabBar;
+    }
+
+    return nullptr;
+}
+
 bool MainWindow::isShownWidget(const QWidget *w) const
 {
     if (!w->isVisible())
@@ -285,6 +345,44 @@ bool MainWindow::isShownWidget(const QWidget *w) const
     const auto dock = dockOf(w);
 
     return !dock || !dock->visibleRegion().isEmpty();
+}
+
+bool MainWindow::switchDockTab(const QKeyEvent *event)
+{
+    const int step = tabStepByKey(event);
+    if (step == 0)
+        return false;
+
+    auto tabBar = currentDockTabBar();
+    if (!tabBar)
+        return false;
+
+    const int count = tabBar->count();
+    const int index = (tabBar->currentIndex() + step + count) % count;
+
+    auto dock = dockAtTab(tabBar, index);
+    if (!dock)
+        return false;
+
+    tabBar->setCurrentIndex(index);
+
+    setFocusToDock(dock);
+
+    return true;
+}
+
+void MainWindow::setFocusToDock(PanelDock *dock)
+{
+    // The last focused one in the dock
+    auto w = dock->focusWidget();
+    const bool focusable = w && w->isEnabled() && w->isVisibleTo(dock);
+
+    // The window itself is enough for its shortcuts and help
+    if (!focusable) {
+        w = dock->formWindow();
+    }
+
+    w->setFocus();
 }
 
 void MainWindow::restoreDocks()

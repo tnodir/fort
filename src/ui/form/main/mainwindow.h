@@ -46,6 +46,7 @@ protected:
     bool closeOnEscape() const override { return false; }
 
     bool eventFilter(QObject *watched, QEvent *event) override;
+    void keyPressEvent(QKeyEvent *event) override;
 
 protected slots:
     bool checkAboutToClose() override;
@@ -55,7 +56,12 @@ private:
 
     PanelDock *dockOf(const QWidget *w) const;
     PanelDock *dockAtTab(const QTabBar *tabBar, int index) const;
+    bool hasDockTab(const QTabBar *tabBar, const PanelDock *dock) const;
+    QTabBar *currentDockTabBar() const;
     bool isShownWidget(const QWidget *w) const;
+
+    bool switchDockTab(const QKeyEvent *event);
+    void setFocusToDock(PanelDock *dock);
 
     void restoreDocks();
     void restoreDockedWindows(QList<QPointer<QWidget>> &focuses);
