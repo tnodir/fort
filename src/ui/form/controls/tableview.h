@@ -53,6 +53,8 @@ protected:
             const QItemSelection &selected, const QItemSelection &deselected) override;
     void currentChanged(const QModelIndex &current, const QModelIndex &previous) override;
 
+    void focusInEvent(QFocusEvent *event) override;
+
     void contextMenuEvent(QContextMenuEvent *event) override;
 
     void keyPressEvent(QKeyEvent *event) override;

@@ -1,6 +1,7 @@
 #include "tableview.h"
 
 #include <QContextMenuEvent>
+#include <QFocusEvent>
 #include <QHeaderView>
 #include <QKeyEvent>
 #include <QMenu>
@@ -186,8 +187,7 @@ void TableView::selectRowsByIds(const QVector<TableSqlModel::IdRow> &idRows, qin
         }
     }
 
-    // Before the selection: else the view makes the first selected cell the current one,
-    // which selects only it
+    // Before the selection: else the view makes the first selected cell the current one
     selectionModel()->setCurrentIndex(model()->index(curRow, 0), QItemSelectionModel::NoUpdate);
 
     selectionModel()->select(
@@ -246,7 +246,9 @@ void TableView::selectionChanged(const QItemSelection &selected, const QItemSele
             selectionModel()->clearCurrentIndex();
         }
     } else if (!currentIndex().isValid()) {
-        setCurrentIndex(selected.indexes().first());
+        // Not by the view's setCurrentIndex(): it selects only the current row
+        selectionModel()->setCurrentIndex(
+                selected.first().topLeft(), QItemSelectionModel::NoUpdate);
     }
 
     rememberSelection();
@@ -259,6 +261,16 @@ void TableView::currentChanged(const QModelIndex &current, const QModelIndex &pr
     rememberSelection();
 
     emit currentIndexChanged(current);
+}
+
+void TableView::focusInEvent(QFocusEvent *event)
+{
+    // Without a current cell the view makes the first one current, not selecting its row,
+    // unless the focus is by the mouse
+    const auto reason = currentIndex().isValid() ? event->reason() : Qt::MouseFocusReason;
+
+    QFocusEvent focusEvent(event->type(), reason);
+    QTableView::focusInEvent(&focusEvent);
 }
 
 void TableView::contextMenuEvent(QContextMenuEvent *event)
