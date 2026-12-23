@@ -29,6 +29,12 @@ int PasswordDialog::unlockType() const
     return m_comboUnlock->currentIndex();
 }
 
+void PasswordDialog::hideUnlocking()
+{
+    m_labelUnlock->hide();
+    m_comboUnlock->hide();
+}
+
 void PasswordDialog::retranslateUi()
 {
     m_labelPassword->setText(tr("Please enter the password:"));
@@ -60,14 +66,14 @@ void PasswordDialog::setupUi()
     auto unlockLayout = setupUnlockLayout();
 
     // Main layout
-    auto layout = new QVBoxLayout();
-    layout->addLayout(passwordLayout);
-    layout->addLayout(unlockLayout);
-    layout->addStretch();
-    layout->addWidget(ControlUtil::createSeparator());
-    layout->addWidget(m_buttonBox);
+    m_mainLayout = new QVBoxLayout();
+    m_mainLayout->addLayout(passwordLayout);
+    m_mainLayout->addLayout(unlockLayout);
+    m_mainLayout->addStretch();
+    m_mainLayout->addWidget(ControlUtil::createSeparator());
+    m_mainLayout->addWidget(m_buttonBox);
 
-    this->setLayout(layout);
+    this->setLayout(m_mainLayout);
 
     // Focus
     m_editPassword->setFocus();

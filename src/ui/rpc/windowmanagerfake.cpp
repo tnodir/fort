@@ -34,6 +34,11 @@ bool WindowManagerFake::checkPassword(WindowCode /*code*/)
     return !settings()->hasPassword();
 }
 
+bool WindowManagerFake::confirmCommand(const QString & /*commandText*/)
+{
+    return false;
+}
+
 void WindowManagerFake::showErrorBox(
         const QString &text, const QString &title, QWidget * /*parent*/)
 {

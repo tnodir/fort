@@ -5,6 +5,7 @@
 #include <QLoggingCategory>
 #include <QMouseEvent>
 #include <QProcess>
+#include <QScopedValueRollback>
 #include <QStyle>
 #include <QStyleHints>
 #include <QToolTip>
@@ -16,6 +17,7 @@
 #include <form/controls/tableview.h>
 #include <form/controls/treeview.h>
 #include <form/dialog/aboutdialog.h>
+#include <form/dialog/commandpassworddialog.h>
 #include <form/dialog/dialogutil.h>
 #include <form/dialog/passworddialog.h>
 #include <form/dialog/splashscreen.h>
@@ -798,23 +800,48 @@ bool WindowManager::checkWindowPassword(WindowCode code)
 
 bool WindowManager::checkPassword(WindowCode code)
 {
-    if (isAnyWindowOpen(WindowPasswordDialog)) {
+    const auto settings = Fort::settings();
+
+    // The confirmed command runs with a password dialog open too
+    if (settings->passwordTemporaryChecked())
+        return true;
+
+    if (isPasswordDialogOpen()) {
         activateModalWidget();
         return false;
     }
 
-    const auto settings = Fort::settings();
-
-    if (isPasswordUnlocked() || settings->passwordTemporaryChecked())
+    if (isPasswordUnlocked())
         return true;
 
     return checkPasswordDialog(code, settings);
+}
+
+bool WindowManager::confirmCommand(const QString &commandText)
+{
+    if (isCommandDialogOpen()) {
+        activateModalWidget();
+        return false;
+    }
+
+    CommandPasswordDialog box(commandText);
+
+    const QScopedValueRollback<PasswordDialog *> dialogGuard(m_commandDialog, &box);
+
+    return execPasswordDialog(box);
 }
 
 void WindowManager::closePasswordDialog()
 {
     if (m_passwordDialog) {
         m_passwordDialog->reject();
+    }
+}
+
+void WindowManager::closeCommandDialog()
+{
+    if (m_commandDialog) {
+        m_commandDialog->reject();
     }
 }
 
@@ -889,46 +916,42 @@ void WindowManager::showMessageBox(
     DialogUtil::showDialog(box);
 }
 
-bool WindowManager::showPasswordDialog(QString &password, int &unlockType)
-{
-    auto box = new PasswordDialog();
-
-    DialogUtil::setupModalDialog(box);
-    DialogUtil::showDialog(box);
-
-    m_passwordDialog = box;
-
-    const bool accepted = (box->exec() == QDialog::Accepted);
-
-    m_passwordDialog = nullptr;
-
-    password = box->password();
-    unlockType = box->unlockType();
-
-    box->deleteLater();
-
-    return accepted && !password.isEmpty();
-}
-
 bool WindowManager::checkPasswordDialog(WindowCode code, FortSettings *settings)
 {
-    QString password;
-    int unlockType = FortSettings::UnlockDisabled;
+    PasswordDialog box;
 
-    windowOpened(WindowPasswordDialog);
+    const QScopedValueRollback<PasswordDialog *> dialogGuard(m_passwordDialog, &box);
 
-    const bool ok = showPasswordDialog(password, unlockType);
-
-    windowClosed(WindowPasswordDialog);
-
-    if (!(ok && confManager()->checkPassword(password)))
+    if (!execPasswordDialog(box))
         return false;
 
     windowUnlocked(code);
 
-    settings->setPasswordChecked(true, FortSettings::UnlockType(unlockType));
+    settings->setPasswordChecked(true, FortSettings::UnlockType(box.unlockType()));
 
     return true;
+}
+
+bool WindowManager::execPasswordDialog(PasswordDialog &box)
+{
+    const bool isNested = isPasswordDialogOpen();
+
+    if (!isNested) {
+        windowOpened(WindowPasswordDialog);
+    }
+
+    DialogUtil::setupModalDialog(&box);
+    DialogUtil::showDialog(&box);
+
+    const bool accepted = (box.exec() == QDialog::Accepted);
+
+    if (!isNested) {
+        windowClosed(WindowPasswordDialog);
+    }
+
+    const QString password = box.password();
+
+    return accepted && !password.isEmpty() && confManager()->checkPassword(password);
 }
 
 void WindowManager::onPasswordCheckedChanged()

@@ -89,6 +89,7 @@ public:
     // No password is asked: it is not set or is entered already
     bool isPasswordUnlocked() const;
     virtual bool isPasswordDialogOpen() const { return isWindowOpen(WindowPasswordDialog); }
+    virtual bool isCommandDialogOpen() const { return m_commandDialog; }
 
     // Shows the docked window in the Main window without the password: it is disabled there
     bool restoreDockedWindowByCode(WindowCode code);
@@ -201,8 +202,12 @@ public slots:
 
     bool checkWindowPassword(WindowCode code);
     virtual bool checkPassword(WindowCode code = WindowNone);
+    // Asks for the password on each command, even if it's unlocked, and doesn't unlock it.
+    // The dialog is shown over an open password dialog.
+    virtual bool confirmCommand(const QString &commandText);
     // As canceled by the user
     virtual void closePasswordDialog();
+    virtual void closeCommandDialog();
 
     void resetCheckedPassword();
 
@@ -253,8 +258,8 @@ private:
     void closeAll();
     void quitApp();
 
-    bool showPasswordDialog(QString &password, int &unlockType);
     bool checkPasswordDialog(WindowCode code, FortSettings *settings);
+    bool execPasswordDialog(PasswordDialog &box);
 
     void onPasswordCheckedChanged();
 
@@ -278,6 +283,7 @@ private:
     NativeWindow *m_nativeWindow = nullptr;
     TrayIcon *m_trayIcon = nullptr;
     PasswordDialog *m_passwordDialog = nullptr;
+    PasswordDialog *m_commandDialog = nullptr;
 
     mutable std::array<FormPointer, WindowCount> m_forms = {
         FormPointer(WindowMain),

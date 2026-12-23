@@ -158,6 +158,7 @@ SOURCES += \
     form/controls/treeview.cpp \
     form/controls/windowmenubutton.cpp \
     form/dialog/aboutdialog.cpp \
+    form/dialog/commandpassworddialog.cpp \
     form/dialog/dialogsizekeeper.cpp \
     form/dialog/dialogutil.cpp \
     form/dialog/passworddialog.cpp \
@@ -618,6 +619,7 @@ HEADERS += \
     form/controls/treeview.h \
     form/controls/windowmenubutton.h \
     form/dialog/aboutdialog.h \
+    form/dialog/commandpassworddialog.h \
     form/dialog/dialogsizekeeper.h \
     form/dialog/dialogutil.h \
     form/dialog/passworddialog.h \

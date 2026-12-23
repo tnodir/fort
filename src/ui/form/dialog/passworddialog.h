@@ -1,6 +1,7 @@
 #ifndef PASSWORDDIALOG_H
 #define PASSWORDDIALOG_H
 
+#include <QBoxLayout>
 #include <QDialog>
 
 QT_FORWARD_DECLARE_CLASS(QComboBox)
@@ -18,6 +19,11 @@ public:
     QString password() const;
     int unlockType() const;
 
+protected:
+    QBoxLayout *mainLayout() const { return m_mainLayout; }
+
+    void hideUnlocking();
+
 private:
     void retranslateUi();
     void retranslateComboUnlock();
@@ -28,6 +34,7 @@ private:
     void setupButtonBox();
 
 private:
+    QBoxLayout *m_mainLayout = nullptr;
     QLabel *m_labelPassword = nullptr;
     QLineEdit *m_editPassword = nullptr;
     QLabel *m_labelUnlock = nullptr;
