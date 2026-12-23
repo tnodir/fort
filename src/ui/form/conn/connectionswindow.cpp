@@ -551,6 +551,7 @@ void ConnectionsWindow::setupTableConnList()
     m_connListView->setSelectionBehavior(QAbstractItemView::SelectRows);
 
     m_connListView->setModel(connListModel());
+    m_connListView->keepSelectionByIds();
 
     m_connListView->setMenu(m_btEdit->menu());
 
@@ -714,7 +715,11 @@ void ConnectionsWindow::updateAutoScroll()
         disconnect(c);
     }
 
-    if (m_cbAutoScroll->isChecked()) {
+    const bool isAutoScroll = m_cbAutoScroll->isChecked();
+
+    m_connListView->setScrollToRestoredRow(isAutoScroll);
+
+    if (isAutoScroll) {
         setupAutoScrollConnections();
     } else {
         setupKeepScrollConnections();
@@ -727,6 +732,9 @@ void ConnectionsWindow::setupAutoScrollConnections()
         connect(connListModel(), &QAbstractItemModel::rowsInserted, this,
                 &ConnectionsWindow::doAutoScroll),
         connect(connListModel(), &QAbstractItemModel::modelReset, this,
+                &ConnectionsWindow::doAutoScroll),
+        // After the selection's restoring, which scrolls to the current row
+        connect(connListModel(), &ConnSearchModel::rowsLoaded, this,
                 &ConnectionsWindow::doAutoScroll),
     };
 

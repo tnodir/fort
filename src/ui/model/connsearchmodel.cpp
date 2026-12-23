@@ -53,11 +53,8 @@ void ConnSearchModel::setConnsLimit(int v)
     updateSearchLater();
 }
 
-void ConnSearchModel::sort(int column, Qt::SortOrder order)
+void ConnSearchModel::changeSort(int column, Qt::SortOrder order)
 {
-    if (column == sortColumn() && order == sortOrder())
-        return;
-
     const bool wasSearching = isSearching();
     const QVector<int> oldIndexes = wasSearching ? connRowIndexes() : QVector<int>();
 
@@ -129,7 +126,6 @@ void ConnSearchModel::reloadConnRows()
         return;
     }
 
-    reset();
     startSearch();
 }
 
@@ -201,7 +197,10 @@ void ConnSearchModel::startSearch()
     /* The new connections are appended after the scanned ones */
     m_lastConnId = idMax;
 
+    // Before the reset: the rows are loading already
     startScan(idMax + 1);
+
+    reset();
 }
 
 const ConnApp *ConnSearchModel::searchApp() const
@@ -271,6 +270,8 @@ void ConnSearchModel::scanConnRows()
 
     if (isScanned || m_connRows.size() >= foundConnsLimit()) {
         stopScan();
+
+        emit rowsLoaded();
     }
 }
 

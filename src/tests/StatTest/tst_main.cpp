@@ -1,9 +1,10 @@
 #include "tst_connrowcomparator.h"
+#include "tst_connselection.h"
 #include "tst_conntextmatcher.h"
 #include "tst_stat.h"
 #include "tst_traflistmodel.h"
 
-#include <QCoreApplication>
+#include <QApplication>
 
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
@@ -15,7 +16,7 @@ int main(int argc, char *argv[])
     ::testing::InitGoogleTest(&argc, argv);
     ::testing::InitGoogleMock(&argc, argv);
 
-    QCoreApplication app(argc, argv);
+    QApplication app(argc, argv);
 
     FortManager::setupResources();
 

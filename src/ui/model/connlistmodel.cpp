@@ -226,6 +226,10 @@ SqliteDb *ConnListModel::sqliteDb() const
 
 void ConnListModel::initialize()
 {
+    // Before the rows' clearing and reloading
+    connect(connManager(), &StatConnManager::connCleared, this, &ConnListModel::idsChanged);
+    connect(connManager(), &StatConnManager::connIdsShifted, this, &ConnListModel::idsChanged);
+
     connect(appInfoCache(), &AppInfoCache::cacheChanged, this, &ConnListModel::refreshCachedTexts);
     connect(hostInfoCache(), &HostInfoCache::cacheChanged, this,
             &ConnListModel::refreshCachedTexts);

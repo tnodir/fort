@@ -24,6 +24,33 @@ QChar cellSeparator(const QModelIndex &prevIndex, const QModelIndex &index)
     return (prevIndex.row() != index.row()) ? '\n' : '\t';
 }
 
+QVector<qint64> sortedIds(QVector<qint64> ids)
+{
+    std::sort(ids.begin(), ids.end());
+    return ids;
+}
+
+/* The whole rows, the adjacent ones by one range */
+QItemSelection rowsSelection(
+        const QAbstractItemModel *model, const QVector<TableSqlModel::IdRow> &idRows)
+{
+    const int lastColumn = model->columnCount() - 1;
+    const int count = idRows.size();
+
+    QItemSelection selection;
+
+    for (int first = 0, next = 1; first < count; first = next++) {
+        while (next < count && idRows[next].row == idRows[next - 1].row + 1) {
+            ++next;
+        }
+
+        selection.append(QItemSelectionRange(model->index(idRows[first].row, 0),
+                model->index(idRows[next - 1].row, lastColumn)));
+    }
+
+    return selection;
+}
+
 }
 
 TableView::TableView(QWidget *parent) : QTableView(parent)
@@ -53,20 +80,24 @@ int TableView::currentRow() const
 
 QVector<int> TableView::selectedRows() const
 {
-    QSet<int> rowsSet;
-    const auto indexes = selectedIndexes();
-    for (const auto &index : indexes) {
-        rowsSet.insert(index.row());
+    QVector<int> rows;
+
+    const auto selection = selectionModel()->selection();
+    for (const auto &range : selection) {
+        for (int row = range.top(); row <= range.bottom(); ++row) {
+            rows.append(row);
+        }
     }
 
     const int row = currentRow();
     if (row >= 0) {
-        rowsSet.insert(row);
+        rows.append(row);
     }
 
-    auto rows = rowsSet.values();
+    // The ranges may be of the same rows' different columns
     std::sort(rows.begin(), rows.end());
-    return rows.toVector();
+    rows.erase(std::unique(rows.begin(), rows.end()), rows.end());
+    return rows;
 }
 
 QModelIndexList TableView::sortedSelectedIndexes() const
@@ -142,6 +173,22 @@ void TableView::keepSelectionByIds()
     Q_ASSERT(m_keptModel);
 
     connect(m_keptModel, &QAbstractItemModel::dataChanged, this, &TableView::restoreSelection);
+    connect(m_keptModel, &TableSqlModel::rowsLoaded, this, &TableView::restoreSelection);
+    connect(m_keptModel, &TableSqlModel::idsChanged, this, &TableView::forgetSelection);
+
+    connect(m_keptModel, &TableSqlModel::sortAboutToBeChanged, this, &TableView::saveSortOffset);
+    connect(m_keptModel, &TableSqlModel::sortChanged, this, &TableView::restoreSortOffset);
+    connect(m_keptModel, &TableSqlModel::rowsLoaded, this, &TableView::restoreSortOffset);
+
+    // Scrolled by the user while loading: don't scroll back to the current row
+    connect(verticalScrollBar(), &QAbstractSlider::actionTriggered, this,
+            [&] { m_sortCurrentId = 0; });
+}
+
+void TableView::setScrollToRestoredRow(bool v)
+{
+    m_scrollToRestoredRow = v;
+    m_sortCurrentId = 0;
 }
 
 void TableView::rememberSelection()
@@ -150,14 +197,27 @@ void TableView::rememberSelection()
         return;
 
     const auto rows = selectedRows();
-    m_keptIds = m_keptModel->idsByRows(rows);
-    m_keptCurrentId = m_keptIds.value(rows.indexOf(currentRow()));
+    const auto ids = m_keptModel->idsByRows(rows);
+
+    m_keptIds = sortedIds(ids);
+    m_keptCurrentId = ids.value(rows.indexOf(currentRow()));
+}
+
+void TableView::forgetSelection()
+{
+    m_keptIds.clear();
+    m_keptCurrentId = 0;
+    m_sortCurrentId = 0;
 }
 
 void TableView::restoreSelection()
 {
-    // Nothing was selected, or the same rows are still selected
-    if (m_keptIds.isEmpty() || m_keptModel->idsByRows(selectedRows()) == m_keptIds)
+    // Nothing was selected, or the rows are loading yet
+    if (m_keptIds.isEmpty() || m_keptModel->isLoadingRows())
+        return;
+
+    // The same rows are still selected
+    if (sortedIds(m_keptModel->idsByRows(selectedRows())) == m_keptIds)
         return;
 
     const auto rows = m_keptModel->rowsByIds(m_keptIds);
@@ -166,35 +226,62 @@ void TableView::restoreSelection()
     // (of the previous order)
     if (rows.isEmpty()) {
         clearSelection();
-        m_keptIds.clear();
-        return;
+        forgetSelection();
+    } else {
+        selectRowsByIds(rows, m_keptCurrentId);
     }
-
-    selectRowsByIds(rows, m_keptCurrentId);
 }
 
 void TableView::selectRowsByIds(const QVector<TableSqlModel::IdRow> &idRows, qint64 currentId)
 {
-    QItemSelection selection;
-    int curRow = idRows.first().row; // when the current id is gone
+    const auto it = std::find_if(idRows.cbegin(), idRows.cend(),
+            [&](const TableSqlModel::IdRow &idRow) { return idRow.id == currentId; });
 
-    for (const auto &idRow : idRows) {
-        const auto index = model()->index(idRow.row, 0);
-        selection.select(index, index);
+    // The first row, when the current id is gone
+    const int curRow = (it != idRows.cend()) ? it->row : idRows.first().row;
 
-        if (idRow.id == currentId) {
-            curRow = idRow.row;
-        }
-    }
+    // The view scrolls to the new current cell
+    const bool isAutoScroll = hasAutoScroll();
+    setAutoScroll(isAutoScroll && m_scrollToRestoredRow);
 
     // Before the selection: else the view makes the first selected cell the current one
     selectionModel()->setCurrentIndex(model()->index(curRow, 0), QItemSelectionModel::NoUpdate);
 
-    selectionModel()->select(
-            selection, QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
+    setAutoScroll(isAutoScroll);
+
+    selectionModel()->select(rowsSelection(model(), idRows), QItemSelectionModel::ClearAndSelect);
 
     // The selection's signals don't come when the same rows got other ids
     rememberSelection();
+}
+
+void TableView::saveSortOffset()
+{
+    // The current row isn't loaded yet after the previous sort
+    if (m_sortCurrentId == m_keptCurrentId && m_keptModel->isLoadingRows())
+        return;
+
+    m_sortCurrentId = 0;
+
+    const int row = currentRow();
+
+    if (!m_scrollToRestoredRow && isRowVisible(row)) {
+        m_sortCurrentId = m_keptCurrentId;
+        m_sortOffset = scrollOffset(row);
+    }
+}
+
+void TableView::restoreSortOffset()
+{
+    if (m_sortCurrentId == 0 || m_keptModel->isLoadingRows())
+        return;
+
+    // Else another row is selected while loading
+    if (m_sortCurrentId == m_keptCurrentId) {
+        setScrollOffset(currentRow(), m_sortOffset);
+    }
+
+    m_sortCurrentId = 0;
 }
 
 void TableView::onModelReset()
@@ -289,6 +376,16 @@ void TableView::keyPressEvent(QKeyEvent *event)
     }
 
     QAbstractItemView::keyPressEvent(event);
+}
+
+bool TableView::isRowVisible(int row) const
+{
+    if (row < 0)
+        return false;
+
+    const int y = rowViewportPosition(row);
+
+    return y + rowHeight(row) > 0 && y < viewport()->height();
 }
 
 int TableView::rowScrollPos(int row) const

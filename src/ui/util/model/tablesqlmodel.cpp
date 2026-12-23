@@ -19,12 +19,22 @@ int TableSqlModel::rowCount(const QModelIndex & /*parent*/) const
 
 void TableSqlModel::sort(int column, Qt::SortOrder order)
 {
-    if (m_sortColumn != column || m_sortOrder != order) {
-        m_sortColumn = column;
-        m_sortOrder = order;
+    if (m_sortColumn == column && m_sortOrder == order)
+        return;
 
-        reset();
-    }
+    emit sortAboutToBeChanged();
+
+    changeSort(column, order);
+
+    emit sortChanged();
+}
+
+void TableSqlModel::changeSort(int column, Qt::SortOrder order)
+{
+    m_sortColumn = column;
+    m_sortOrder = order;
+
+    reset();
 }
 
 QVector<qint64> TableSqlModel::idsByRows(const QVector<int> &rows) const

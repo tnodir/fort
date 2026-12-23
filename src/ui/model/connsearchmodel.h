@@ -42,10 +42,10 @@ public:
     /* The older connections are being searched */
     bool isScanning() const { return m_scanTimer.isActive(); }
 
+    bool isLoadingRows() const override { return isScanning(); }
+
     /* Without the limit, the found connections reached their maximum */
     bool isFoundConnsMax() const;
-
-    void sort(int column, Qt::SortOrder order = Qt::AscendingOrder) override;
 
     /* The not matched rows too */
     void loadConnRows(qint64 connIdFrom, QVector<ConnRow> &connRows, int count = connsBatchCount);
@@ -73,7 +73,9 @@ protected slots:
     virtual void updateSearch();
 
 protected:
-    /* Load the matched rows into the reset model */
+    void changeSort(int column, Qt::SortOrder order) override;
+
+    /* Reset the model and load the matched rows */
     virtual void startSearch();
 
     /* The connections loaded at once */

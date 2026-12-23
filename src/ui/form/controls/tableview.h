@@ -35,8 +35,13 @@ public:
     void selectRowOnReset(int row) { m_resetRow = row; }
 
     /* Keep the selected rows by their ids (the first column of the model's SELECT):
-     * restore them after the model's reset or refresh; the model must be set already */
+     * restore them after the model's reset (when all its rows are loaded) or refresh;
+     * the model must be set already */
     void keepSelectionByIds();
+
+    /* False - don't scroll to the restored current row, but keep the visible one in place
+     * after a sort; the selection must be kept already */
+    void setScrollToRestoredRow(bool v);
 
 signals:
     void currentIndexChanged(const QModelIndex &index);
@@ -65,19 +70,28 @@ private:
     void selectResetRow();
 
     void rememberSelection();
+    void forgetSelection();
     void restoreSelection();
     void selectRowsByIds(const QVector<TableSqlModel::IdRow> &idRows, qint64 currentId);
 
+    void saveSortOffset();
+    void restoreSortOffset();
+
+    bool isRowVisible(int row) const;
     int rowScrollPos(int row) const;
 
     void updateRowsHeight();
     int defaultRowsHeight() const;
 
 private:
+    bool m_scrollToRestoredRow = true;
+
     int m_resetRow = -1;
     int m_rowsHeight = 0;
+    int m_sortOffset = 0;
 
     qint64 m_keptCurrentId = 0;
+    qint64 m_sortCurrentId = 0; // the current row to keep in place, 0 - none
 
     QMenu *m_menu = nullptr;
     TableSqlModel *m_keptModel = nullptr;

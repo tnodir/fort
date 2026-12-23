@@ -38,7 +38,23 @@ public:
     /* The ids of the list present now, with their rows (ascending) */
     QVector<IdRow> rowsByIds(const QVector<qint64> &idList) const;
 
+    /* The rows are inserted by parts after the reset */
+    virtual bool isLoadingRows() const { return false; }
+
+signals:
+    void sortAboutToBeChanged();
+    /* The rows may be loading yet */
+    void sortChanged();
+
+    /* The last part of the rows is inserted */
+    void rowsLoaded();
+
+    /* The ids got before are of other rows now, or will be reused */
+    void idsChanged();
+
 protected:
+    virtual void changeSort(int column, Qt::SortOrder order);
+
     void invalidateRowCache() const override;
 
     void fillQueryVarsForRow(QVariantHash &vars, int row) const override;

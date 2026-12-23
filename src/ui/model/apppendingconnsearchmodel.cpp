@@ -99,6 +99,8 @@ void AppPendingConnSearchModel::updateSearch()
 
 void AppPendingConnSearchModel::startSearch()
 {
+    reset();
+
     updateConnIdRange();
 }
 
