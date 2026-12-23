@@ -11,6 +11,7 @@
 #include <conf/confproxymanager.h>
 #include <conf/confrulemanager.h>
 #include <conf/rule.h>
+#include <control/control.h>
 #include <control/controlworker.h>
 #include <fortglobal.h>
 #include <fortsettings.h>
@@ -28,6 +29,9 @@ namespace {
 
 // The <file-path> argument's index, after the action and its object
 inline constexpr int clientFileArgIndex = 2;
+
+// Of the command's text shown to the user
+inline constexpr int shownLineMaxSize = 1000;
 
 // The client's last argument of a JSON result
 inline constexpr const char *jsonArg = "--json";
@@ -84,18 +88,24 @@ bool parseFieldArg(const QString &arg, QVariantMap &fields, QString &errorMessag
     return true;
 }
 
-// A text not quoted is escaped only when isEscaped
-QString stringText(QString text, bool isEscaped)
+bool needsQuotes(const QString &text)
 {
-    const bool isQuoted =
-            std::any_of(text.begin(), text.end(), [](QChar c) { return c.isSpace() || c == '"'; });
-    if (!isQuoted) {
-        return isEscaped ? ControlCommandUtil::escapedText(text) : text;
+    return std::any_of(text.begin(), text.end(), [](QChar c) { return c.isSpace() || c == '"'; });
+}
+
+QString quotedText(QString text)
+{
+    return '"' + text.replace('"', "\"\"") + '"';
+}
+
+// A text not quoted is escaped only when isEscaped
+QString stringText(const QString &text, bool isEscaped)
+{
+    if (needsQuotes(text)) {
+        return ControlCommandUtil::escapedText(quotedText(text));
     }
 
-    text.replace('"', "\"\"");
-
-    return '"' + ControlCommandUtil::escapedText(text) + '"';
+    return isEscaped ? ControlCommandUtil::escapedText(text) : text;
 }
 
 QString valueText(const QVariant &value, bool isEscaped)
@@ -118,6 +128,76 @@ QString fieldsText(const QVariantMap &fields, bool isEscaped)
     }
 
     return list.join(' ');
+}
+
+bool isVisibleChar(char32_t c)
+{
+    constexpr quint32 invisibleCategories = (1u << QChar::Separator_Space)
+            | (1u << QChar::Separator_Line) | (1u << QChar::Separator_Paragraph)
+            | (1u << QChar::Other_Control) | (1u << QChar::Other_Format)
+            | (1u << QChar::Other_Surrogate) | (1u << QChar::Other_PrivateUse)
+            | (1u << QChar::Other_NotAssigned);
+
+    return c == ' ' || (invisibleCategories & (1u << QChar::category(c))) == 0;
+}
+
+QString charCodeText(char32_t c)
+{
+    return QString("<U+%1>").arg(uint(c), 4, 16, QChar('0')).toUpper();
+}
+
+// The escaped line break breaks the shown line too.
+// The long line is broken without a code: the text's layout takes a quadratic time of its length
+bool isShownLineEnd(char32_t c, qsizetype lineSize)
+{
+    return c == '\n' || lineSize >= shownLineMaxSize;
+}
+
+QString visibleText(const QString &text)
+{
+    QString res;
+    res.reserve(text.size());
+
+    qsizetype lineStart = 0;
+
+    for (int i = 0; i < text.size(); ++i) {
+        const QChar *chars = &text.constData()[i];
+        const bool isPair = chars[0].isHighSurrogate() && chars[1].isLowSurrogate();
+        const char32_t c = isPair ? QChar::surrogateToUcs4(chars[0], chars[1]) : chars->unicode();
+
+        if (isVisibleChar(c)) {
+            res.append(chars, isPair ? 2 : 1);
+        } else {
+            res.append(charCodeText(c));
+        }
+
+        if (isShownLineEnd(c, res.size() - lineStart)) {
+            res.append('\n');
+            lineStart = res.size();
+        }
+
+        i += isPair;
+    }
+
+    return res;
+}
+
+QString commandArgText(const QString &arg)
+{
+    const bool isQuoted = arg.isEmpty() || needsQuotes(arg);
+
+    return visibleText(isQuoted ? quotedText(arg) : arg);
+}
+
+bool isCommandTooLarge(const QVariantList &args)
+{
+    qsizetype size = 0;
+
+    for (const QVariant &arg : args) {
+        size += arg.toString().size();
+    }
+
+    return size > ControlWorker::dataMaxSize;
 }
 
 bool checkReadOnlyCommand(ProcessCommandResult &r)
@@ -187,6 +267,41 @@ bool checkCommandPassword(const ProcessCommandArgs &p, ProcessCommandResult &r)
             });
 }
 
+bool checkConfirmable(const ProcessCommandArgs &p, ProcessCommandResult &r)
+{
+    if (!settings()->hasPassword()) {
+        r.errorMessage = "Set the password first";
+        return false;
+    }
+
+    // The args are compressed by the client
+    if (isCommandTooLarge(p.args)) {
+        r.errorMessage = "Too large command to confirm";
+        return false;
+    }
+
+    return true;
+}
+
+bool checkCommandConfirmed(const ProcessCommandArgs &p, ProcessCommandResult &r)
+{
+    if (r.isReadOnly)
+        return true;
+
+    if (!checkConfirmable(p, r))
+        return false;
+
+    const QString text = ControlCommandUtil::commandText(p.command, p.args);
+
+    return checkClientPassword(p, r,
+            {
+                    .isOtherOpen = windowManager()->isCommandDialogOpen(),
+                    .rejectedText = "Command not confirmed",
+                    .ask = [&] { return windowManager()->confirmCommand(text); },
+                    .close = [] { windowManager()->closeCommandDialog(); },
+            });
+}
+
 }
 
 void ControlCommandUtil::setErrorResult(ProcessCommandResult &r, const QString &errorMessage)
@@ -248,7 +363,9 @@ bool ControlCommandUtil::checkCommandActionPassword(
     case Control::CmdLineFull: {
         return checkCommandPassword(p, r);
     }
-    case Control::CmdLineConfirmed:
+    case Control::CmdLineConfirmed: {
+        return checkCommandConfirmed(p, r);
+    }
     case Control::CmdLineReadOnly: {
         return checkReadOnlyCommand(r);
     }
@@ -361,6 +478,20 @@ QString ControlCommandUtil::fieldsToText(const QVariantMap &fields)
 QString ControlCommandUtil::escapedFieldsToText(const QVariantMap &fields)
 {
     return fieldsText(fields, /*isEscaped=*/true);
+}
+
+QString ControlCommandUtil::commandText(Control::Command command, const QVariantList &args)
+{
+    // The mark keeps the order of the right-to-left arguments
+    static const QString separator = QString(QChar(0x200E)) + ' ';
+
+    QString text = Control::commandName(command);
+
+    for (const QVariant &arg : args) {
+        text += separator + commandArgText(arg.toString());
+    }
+
+    return text;
 }
 
 QString ControlCommandUtil::clientFilePath(const QString &path)

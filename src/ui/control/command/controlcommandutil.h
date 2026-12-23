@@ -80,6 +80,10 @@ public:
     // The fields' text with every text escaped by escapedText(), quoted or not
     static QString escapedFieldsToText(const QVariantMap &fields);
 
+    // The command as in the command line, to show it to the user: the invisible characters and
+    // the ones changing the text's direction are replaced with <U+XXXX>
+    static QString commandText(Control::Command command, const QVariantList &args);
+
     // Client: The absolute path of the user's path, relative to the working directory
     static QString clientFilePath(const QString &path);
 

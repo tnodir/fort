@@ -55,19 +55,30 @@ protected:
     public:
         void initialize() override { }
         bool isPasswordDialogOpen() const override { return passwordDialogOpen; }
+        bool isCommandDialogOpen() const override { return commandDialogOpen; }
         bool checkPassword(WindowCode /*code*/) override
         {
             return onCheckPassword ? onCheckPassword() : !Fort::settings()->hasPassword();
         }
+        bool confirmCommand(const QString &commandText) override
+        {
+            confirmedTexts.append(commandText);
+            return onConfirmCommand && onConfirmCommand();
+        }
         void closePasswordDialog() override { ++closedDialogs; }
+        void closeCommandDialog() override { ++closedCommandDialogs; }
         void showErrorBox(
                 const QString & /*text*/, const QString & /*title*/, QWidget * /*parent*/) override
         {
         }
 
         bool passwordDialogOpen = false;
+        bool commandDialogOpen = false;
         int closedDialogs = 0;
+        int closedCommandDialogs = 0;
+        QStringList confirmedTexts;
         std::function<bool()> onCheckPassword;
+        std::function<bool()> onConfirmCommand;
     };
 
     // Test interface

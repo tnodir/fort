@@ -102,6 +102,41 @@ TEST_F(ControlCommandUtilTest, escapedText)
     ASSERT_EQ(ControlCommandUtil::escapedText("a b"), "a b");
 }
 
+TEST_F(ControlCommandUtilTest, commandText)
+{
+    const auto commandText = [](const QVariantList &args) {
+        return ControlCommandUtil::commandText(Control::CommandProg, args);
+    };
+
+    const QString prog = QString("prog") + QChar(0x200E) + ' ';
+
+    ASSERT_EQ(commandText({}), "prog");
+    ASSERT_EQ(commandText({ "allow", "C:\\a.exe" }), prog + "allow" + QChar(0x200E) + " C:\\a.exe");
+    ASSERT_EQ(commandText({ "C:\\a b\\c.exe" }), prog + "\"C:\\a b\\c.exe\"");
+    ASSERT_EQ(commandText({ "a\"b" }), prog + "\"a\"\"b\"");
+    ASSERT_EQ(commandText({ "" }), prog + "\"\"");
+
+    // The line breaks are shown with their codes
+    ASSERT_EQ(commandText({ "a\r\nb" }), prog + "\"a<U+000D><U+000A>\nb\"");
+    ASSERT_EQ(commandText({ QString(QChar(0x2028)) }), prog + "\"<U+2028>\"");
+
+    // The long lines are broken without a code
+    ASSERT_EQ(commandText({ QString(1500, 'a') }),
+            prog + QString(1000, 'a') + '\n' + QString(500, 'a'));
+
+    // The invisible characters and the direction overrides
+    ASSERT_EQ(commandText({ QString("exe.") + QChar(0x202E) + "a" }), prog + "exe.<U+202E>a");
+    ASSERT_EQ(commandText({ QString("a") + QChar(0x200B) }), prog + "a<U+200B>");
+    ASSERT_EQ(commandText({ QString("a") + QChar(0xA0) }), prog + "\"a<U+00A0>\"");
+    ASSERT_EQ(commandText({ QString("a") + QChar(0) }), prog + "a<U+0000>");
+
+    // Surrogates: a tag, a visible character and a lone one
+    ASSERT_EQ(commandText({ QString::fromUtf8("\xF3\xA0\x81\x81") }), prog + "<U+E0041>");
+    ASSERT_EQ(commandText({ QString::fromUtf8("\xF0\x9F\x98\x80") }),
+            prog + QString::fromUtf8("\xF0\x9F\x98\x80"));
+    ASSERT_EQ(commandText({ QString(QChar(0xD800)) }), prog + "<U+D800>");
+}
+
 TEST_F(ControlCommandUtilTest, fieldsToText)
 {
     ASSERT_EQ(ControlCommandUtil::fieldsToText(fields()),

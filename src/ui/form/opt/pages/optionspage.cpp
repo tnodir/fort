@@ -210,15 +210,15 @@ void OptionsPage::retranslateComboCmdLineMode()
     const QStringList list = { tr("Full"), tr("Confirmed"), tr("Read-only"), tr("Disabled") };
 
     ControlUtil::setComboBoxTexts(m_comboCmdLineMode, list, ini().cmdLineMode());
-    ControlUtil::setComboBoxItemsEnabled(
-            m_comboCmdLineMode, /*enabled=*/false, Control::CmdLineConfirmed);
 
     m_comboCmdLineMode->setToolTip(
-            tr("Read-only: allow only the control commands which change nothing, without the"
+            tr("Confirmed: ask for the password on each control command which changes anything,"
+               " allow the others as Read-only does. Requires the password to be set.\n"
+               "Read-only: allow only the control commands which change nothing, without the"
                " password: all users of the computer can read the settings, the statistics and"
                " the connections.\n"
                "Disabled: reject the control commands.\n"
-               "The Windows Explorer integration works only in the Full mode."));
+               "The Windows Explorer integration works only in the Full and Confirmed modes."));
 }
 
 void OptionsPage::retranslateTimedOptions()

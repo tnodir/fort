@@ -185,7 +185,7 @@ enum Command : quint8 {
 
 enum CmdLineMode : qint8 {
     CmdLineFull = 0,
-    CmdLineConfirmed, // not supported yet: as Read-only
+    CmdLineConfirmed, // each changing command is confirmed, the reading ones need no password
     CmdLineReadOnly, // the changing commands are rejected, the reading ones need no password
     CmdLineDisabled,
     CmdLineModeCount

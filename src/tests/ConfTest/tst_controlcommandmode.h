@@ -16,6 +16,7 @@
 #include <control/control.h>
 #include <control/controlworker.h>
 #include <manager/envmanager.h>
+#include <rpc/windowmanagerfake.h>
 #include <stat/pendingconnmanager.h>
 #include <stat/statconnmanager.h>
 
@@ -67,6 +68,9 @@ protected:
 
     // Wait till the client reads so many results in all
     bool receiveResults(int count);
+
+    // The confirmation's text without the direction marks
+    QString confirmedText(int index) const;
 
     static Command addGroupCommand() { return { Control::CommandGroup, { "add", "Group" } }; }
 
@@ -230,7 +234,7 @@ ProcessCommandResult ControlCommandModeTest::process(
 bool ControlCommandModeTest::isAllowed(const ProcessCommandResult &r)
 {
     static const QStringList rejections = { "Command line disabled", "Command line is read-only",
-        "Password required" };
+        "Password required", "Set the password first", "Command not confirmed" };
 
     // The usage is of the invalid arguments
     return !rejections.contains(r.errorMessage) && !r.errorMessage.startsWith("Usage:");
@@ -291,6 +295,11 @@ bool ControlCommandClientTest::receiveResults(int count)
     return m_results.size() == count;
 }
 
+QString ControlCommandClientTest::confirmedText(int index) const
+{
+    return m_windowManager.confirmedTexts.value(index).remove(QChar(0x200E));
+}
+
 ProcessCommandResult ControlCommandClientTest::addGroup(Control::CmdLineMode cmdLineMode)
 {
     return process(addGroupCommand(), cmdLineMode, *m_worker);
@@ -307,10 +316,12 @@ TEST_F(ControlCommandModeTest, readingCommands)
         const ProcessCommandResult fullResult = process(command, Control::CmdLineFull);
         ASSERT_TRUE(isAllowed(fullResult)) << command.toString();
 
-        const ProcessCommandResult r = process(command, Control::CmdLineReadOnly);
-        ASSERT_EQ(r.ok, fullResult.ok) << command.toString();
-        ASSERT_EQ(r.commandResult, fullResult.commandResult) << command.toString();
-        ASSERT_EQ(r.errorMessage, fullResult.errorMessage) << command.toString();
+        for (const auto cmdLineMode : { Control::CmdLineConfirmed, Control::CmdLineReadOnly }) {
+            const ProcessCommandResult r = process(command, cmdLineMode);
+            ASSERT_EQ(r.ok, fullResult.ok) << command.toString();
+            ASSERT_EQ(r.commandResult, fullResult.commandResult) << command.toString();
+            ASSERT_EQ(r.errorMessage, fullResult.errorMessage) << command.toString();
+        }
 
         ASSERT_EQ(process(command, Control::CmdLineDisabled).errorMessage, "Command line disabled")
                 << command.toString();
@@ -321,10 +332,13 @@ TEST_F(ControlCommandModeTest, readingCommands)
     for (const Command &command : readingCommands()) {
         ASSERT_EQ(process(command, Control::CmdLineFull).errorMessage, "Password required")
                 << command.toString();
+        ASSERT_TRUE(isAllowed(process(command, Control::CmdLineConfirmed))) << command.toString();
         ASSERT_TRUE(isAllowed(process(command, Control::CmdLineReadOnly))) << command.toString();
         ASSERT_EQ(process(command, Control::CmdLineDisabled).errorMessage, "Command line disabled")
                 << command.toString();
     }
+
+    ASSERT_TRUE(m_windowManager.confirmedTexts.isEmpty());
 }
 
 TEST_F(ControlCommandModeTest, changingCommands)
@@ -337,18 +351,21 @@ TEST_F(ControlCommandModeTest, changingCommands)
         }
     };
 
+    checkRejected(Control::CmdLineConfirmed, "Set the password first");
     checkRejected(Control::CmdLineReadOnly, "Command line is read-only");
     checkRejected(Control::CmdLineDisabled, "Command line disabled");
 
     m_settings.setPassword("password");
 
     checkRejected(Control::CmdLineFull, "Password required");
+    checkRejected(Control::CmdLineConfirmed, "Command not confirmed");
     checkRejected(Control::CmdLineReadOnly, "Command line is read-only");
     checkRejected(Control::CmdLineDisabled, "Command line disabled");
 
     // The entered password doesn't allow them
     m_settings.setPasswordChecked(true);
 
+    checkRejected(Control::CmdLineConfirmed, "Command not confirmed");
     checkRejected(Control::CmdLineReadOnly, "Command line is read-only");
 }
 
@@ -523,4 +540,121 @@ TEST_F(ControlCommandClientTest, fullDisconnectedBeforeDialog)
 
     ASSERT_FALSE(addGroup(Control::CmdLineFull).ok);
     ASSERT_FALSE(isAsked);
+}
+
+TEST_F(ControlCommandClientTest, confirmed)
+{
+    bool temporaryChecked = true;
+    m_windowManager.onConfirmCommand = [&] {
+        temporaryChecked = m_settings.passwordTemporaryChecked();
+        return true;
+    };
+
+    ASSERT_TRUE(addGroup(Control::CmdLineConfirmed).ok);
+    ASSERT_EQ(m_windowManager.confirmedTexts.size(), 1);
+    ASSERT_EQ(confirmedText(0), "group add Group");
+
+    // Of the one command only
+    ASSERT_FALSE(temporaryChecked);
+    ASSERT_FALSE(m_settings.passwordTemporaryChecked());
+    ASSERT_FALSE(m_settings.passwordChecked());
+
+    m_windowManager.onConfirmCommand = {};
+
+    const Command delCommand = { Control::CommandGroup, { "del", "1" } };
+    ASSERT_EQ(process(delCommand, Control::CmdLineConfirmed, *m_worker).errorMessage,
+            "Command not confirmed");
+    ASSERT_EQ(confirmedText(1), "group del 1");
+
+    m_settings.setPassword({});
+    ASSERT_EQ(groupsCount(), 1);
+}
+
+TEST_F(ControlCommandClientTest, confirmedPasswordWait)
+{
+    const Command listCommand = { Control::CommandGroup, { "list" } };
+    ASSERT_TRUE(process(listCommand, Control::CmdLineConfirmed, *m_worker).ok);
+
+    bool isWaitReceived = false;
+    m_windowManager.onConfirmCommand = [&] {
+        isWaitReceived = receiveResults(2);
+        return true;
+    };
+    ASSERT_TRUE(addGroup(Control::CmdLineConfirmed).ok);
+
+    ASSERT_TRUE(isWaitReceived);
+    ASSERT_TRUE(receiveResults(3));
+    ASSERT_EQ(m_results,
+            QList<Control::Command>({ Control::Rpc_Result_Ok, Control::Rpc_Result_PasswordWait,
+                    Control::Rpc_Result_Ok }));
+}
+
+TEST_F(ControlCommandClientTest, confirmedUnlocked)
+{
+    // The unlocked windows and password don't confirm the command
+    m_settings.setPasswordChecked(true, FortSettings::UnlockApp);
+    m_windowManager.onCheckPassword = [] { return true; };
+
+    ASSERT_EQ(addGroup(Control::CmdLineConfirmed).errorMessage, "Command not confirmed");
+    ASSERT_EQ(m_windowManager.confirmedTexts.size(), 1);
+    ASSERT_TRUE(m_settings.passwordChecked());
+}
+
+TEST_F(ControlCommandClientTest, confirmedUsage)
+{
+    m_windowManager.onConfirmCommand = [] { return true; };
+
+    const Command command = { Control::CommandGroup, { "add" } };
+    const ProcessCommandResult r = process(command, Control::CmdLineConfirmed, *m_worker);
+
+    ASSERT_TRUE(r.errorMessage.startsWith("Usage:"));
+    ASSERT_TRUE(m_windowManager.confirmedTexts.isEmpty());
+}
+
+TEST_F(ControlCommandClientTest, confirmedOtherDialog)
+{
+    // Over the password dialog
+    m_windowManager.passwordDialogOpen = true;
+    m_windowManager.onConfirmCommand = [] { return true; };
+    ASSERT_TRUE(addGroup(Control::CmdLineConfirmed).ok);
+
+    m_windowManager.commandDialogOpen = true;
+    m_windowManager.onConfirmCommand = {};
+    ASSERT_EQ(addGroup(Control::CmdLineConfirmed).errorMessage, "Another password dialog is open");
+}
+
+TEST_F(ControlCommandClientTest, confirmedDisconnected)
+{
+    m_windowManager.onConfirmCommand = [&] {
+        disconnectClient();
+        return true;
+    };
+
+    ASSERT_FALSE(addGroup(Control::CmdLineConfirmed).ok);
+    ASSERT_EQ(m_windowManager.closedCommandDialogs, 1);
+    ASSERT_EQ(m_windowManager.closedDialogs, 0);
+
+    m_settings.setPassword({});
+    ASSERT_EQ(groupsCount(), 0);
+}
+
+TEST_F(ControlCommandClientTest, confirmedTooLarge)
+{
+    m_windowManager.onConfirmCommand = [] { return true; };
+
+    const Command command = { Control::CommandGroup,
+        { "add", QString(ControlWorker::dataMaxSize, 'a') } };
+
+    ASSERT_EQ(process(command, Control::CmdLineConfirmed, *m_worker).errorMessage,
+            "Too large command to confirm");
+    ASSERT_TRUE(m_windowManager.confirmedTexts.isEmpty());
+}
+
+TEST_F(ControlCommandClientTest, confirmedByService)
+{
+    // The service without the tray process
+    WindowManagerFake windowManager;
+    m_ioc.set<WindowManager>(windowManager);
+
+    ASSERT_EQ(addGroup(Control::CmdLineConfirmed).errorMessage, "Command not confirmed");
 }
