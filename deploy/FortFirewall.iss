@@ -97,7 +97,8 @@ Name: "{commondesktop}\{#APP_NAME}"; Filename: "{#APP_EXE}"; WorkingDir: "{app}"
 [Run]
 ; 1. Uninstall -> 2. Install Driver -> 3. Portable -> 4. Service
 
-Filename: "{#APP_EXE}"; Parameters: "-u explorer"; Flags: runasoriginaluser
+Filename: "{#APP_EXE}"; Parameters: "-u explorer"; Flags: runasoriginaluser; \
+  BeforeInstall: ShowMarqueeProgress
 Filename: "{#APP_EXE}"; Parameters: "-u most"; AfterInstall: ReinstallDriver
 
 Filename: "{#APP_EXE}"; Parameters: "-i portable"; Tasks: portable
@@ -185,6 +186,12 @@ begin
   LogPath := ExpandConstant('{log}');
   if LogPath <> '' then
     SetEnvironmentVariable('FORT_DRIVER_LOG_DIR', ExtractFileDir(LogPath));
+end;
+
+procedure ShowMarqueeProgress();
+begin
+  { The [Run] entries' duration is unknown: the gauge filled by the files would look finished }
+  WizardForm.ProgressGauge.Style := npbstMarquee;
 end;
 
 procedure ReinstallDriver();
