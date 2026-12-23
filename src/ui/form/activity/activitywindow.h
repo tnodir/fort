@@ -7,6 +7,7 @@
 
 class ActivityController;
 class ActivityTreeModel;
+class AppInfoRow;
 class Conn;
 class HeaderButtons;
 class SearchField;
@@ -51,6 +52,7 @@ private:
     void setupTreeActivityMenuConnections();
     void setupFlowAction(QAction *action, const std::function<void(const Conn &conn)> &func);
     void setupTreeActivityHeader();
+    void setupAppInfoRow();
     void setupTreeActivityChanged();
     void updateTreeActivityExpanded();
 
@@ -68,6 +70,7 @@ private:
     QAction *m_actFilterSim = nullptr;
     QAction *m_actFind = nullptr;
     TreeView *m_treeView = nullptr;
+    AppInfoRow *m_appInfoRow = nullptr;
 
     ActivityTreeModel *m_model = nullptr;
 };

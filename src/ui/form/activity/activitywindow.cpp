@@ -5,7 +5,9 @@
 #include <QMenu>
 #include <QVBoxLayout>
 
+#include <appinfo/appinfocache.h>
 #include <conf/confmanager.h>
+#include <form/controls/appinforow.h>
 #include <form/controls/controlutil.h>
 #include <form/controls/headerbuttons.h>
 #include <form/controls/menuutil.h>
@@ -117,6 +119,8 @@ void ActivityWindow::retranslateUi()
     m_actFilterSim->setText(tr("Filter Simulator"));
     m_actFind->setText(tr("Find"));
 
+    m_appInfoRow->retranslateUi();
+
     m_model->refreshTexts();
 
     this->setWindowTitle(tr("Activity"));
@@ -133,12 +137,16 @@ void ActivityWindow::setupUi()
     setupTreeActivityMenu();
     setupTreeActivityHeader();
 
+    // App Info Row
+    setupAppInfoRow();
+
     // Actions on the tree's current changed
     setupTreeActivityChanged();
 
     auto layout = ControlUtil::createVLayout(/*margin=*/6);
     layout->addWidget(createHeaderWidget(header));
     layout->addWidget(m_treeView, 1);
+    layout->addWidget(m_appInfoRow);
 
     this->setLayout(layout);
 
@@ -351,6 +359,23 @@ void ActivityWindow::setupTreeActivityHeader()
             [](int column) { return ActivityTreeModel::columnName(ActivityColumn(column)); });
 }
 
+void ActivityWindow::setupAppInfoRow()
+{
+    m_appInfoRow = new AppInfoRow();
+    m_appInfoRow->setObjectName("appInfoRow");
+
+    const auto refreshAppInfoVersion = [&] {
+        const auto procRow = ActivityTreeModel::procRowAt(m_treeView->currentIndex());
+
+        m_appInfoRow->refreshAppInfoVersion(procRow.path, appInfoCache());
+    };
+
+    refreshAppInfoVersion();
+
+    connect(m_treeView, &TreeView::currentIndexChanged, this, refreshAppInfoVersion);
+    connect(appInfoCache(), &AppInfoCache::cacheChanged, this, refreshAppInfoVersion);
+}
+
 void ActivityWindow::setupTreeActivityChanged()
 {
     const auto refreshTreeActivityChanged = [&] {
@@ -361,6 +386,7 @@ void ActivityWindow::setupTreeActivityChanged()
         m_actCopyAsFilter->setEnabled(connSelected);
         m_actLookupIp->setEnabled(connSelected);
         m_actFilterSim->setEnabled(connSelected);
+        m_appInfoRow->setVisible(index.isValid());
     };
 
     refreshTreeActivityChanged();
