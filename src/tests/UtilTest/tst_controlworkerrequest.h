@@ -1,5 +1,6 @@
 #pragma once
 
+#include <QElapsedTimer>
 #include <QLocalServer>
 #include <QLocalSocket>
 #include <QRandomGenerator>
@@ -131,4 +132,74 @@ TEST_F(ControlWorkerRequestTest, tooLargeResult)
     ASSERT_EQ(m_command, Control::Rpc_Result_Error);
     ASSERT_EQ(m_args.value(1).toString(), "Too large result");
     ASSERT_TRUE(m_worker.isConnected());
+}
+
+TEST_F(ControlWorkerRequestTest, noPasswordWait)
+{
+    ASSERT_NE(connectWorker(), nullptr);
+
+    QElapsedTimer timer;
+    timer.start();
+
+    ASSERT_FALSE(m_worker.waitCommandResult(m_command, /*msecs=*/1));
+    ASSERT_LT(timer.elapsed(), ControlWorker::passwordWaitMsecs / 2);
+}
+
+TEST_F(ControlWorkerRequestTest, passwordWait)
+{
+    QLocalSocket *serverSocket = connectWorker();
+    ASSERT_NE(serverSocket, nullptr);
+
+    ControlWorker serverWorker(serverSocket);
+
+    QSignalSpy readSpy(&m_socket, &QLocalSocket::readyRead);
+    ASSERT_TRUE(serverWorker.sendPasswordWait(/*requestId=*/1));
+    ASSERT_TRUE(readSpy.wait());
+    ASSERT_EQ(m_command, Control::Rpc_Result_PasswordWait);
+
+    // The command's own time is over: the result is read by the password's one only
+    ASSERT_TRUE(serverWorker.sendResult(/*requestId=*/1, /*ok=*/true, { "list" }));
+    ASSERT_TRUE(m_worker.waitCommandResult(m_command, /*msecs=*/0));
+    ASSERT_EQ(m_command, Control::Rpc_Result_Ok);
+    ASSERT_EQ(m_args, QVariantList { "list" });
+}
+
+TEST_F(ControlWorkerRequestTest, passwordWaitWhileWaiting)
+{
+    QLocalSocket *serverSocket = connectWorker();
+    ASSERT_NE(serverSocket, nullptr);
+
+    ControlWorker serverWorker(serverSocket);
+
+    // The message isn't deferred till the result
+    QObject::connect(&m_worker, &ControlWorker::requestReady, &serverWorker,
+            [&](Control::Command command, quint32 requestId, const QVariantList & /*args*/) {
+                if (command == Control::Rpc_Result_PasswordWait) {
+                    serverWorker.sendResult(requestId, /*ok=*/true, { "list" });
+                }
+            });
+
+    ASSERT_TRUE(serverWorker.sendPasswordWait(/*requestId=*/1));
+    ASSERT_TRUE(m_worker.waitCommandResult(m_command, /*msecs=*/1000));
+    ASSERT_EQ(m_command, Control::Rpc_Result_Ok);
+    ASSERT_EQ(m_args, QVariantList { "list" });
+}
+
+TEST_F(ControlWorkerRequestTest, passwordWaitWithResult)
+{
+    QLocalSocket *serverSocket = connectWorker();
+    ASSERT_NE(serverSocket, nullptr);
+
+    QSignalSpy readSpy(&m_socket, &QLocalSocket::readyRead);
+
+    serverSocket->write(
+            ControlWorker::buildCommandData(Control::Rpc_Result_PasswordWait, /*requestId=*/1)
+            + ControlWorker::buildCommandData(
+                    Control::Rpc_Result_Error, /*requestId=*/1, { "list" }));
+    serverSocket->flush();
+
+    ASSERT_TRUE(m_worker.waitCommandResult(m_command, /*msecs=*/1000));
+    ASSERT_EQ(readSpy.count(), 1);
+    ASSERT_EQ(m_command, Control::Rpc_Result_Error);
+    ASSERT_EQ(m_args, QVariantList { "list" });
 }

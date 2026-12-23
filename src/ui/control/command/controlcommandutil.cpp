@@ -1,13 +1,17 @@
 #include "controlcommandutil.h"
 
 #include <QDir>
+#include <QLocalSocket>
 #include <QStringList>
+#include <QTimer>
 
 #include <algorithm>
+#include <functional>
 
 #include <conf/confproxymanager.h>
 #include <conf/confrulemanager.h>
 #include <conf/rule.h>
+#include <control/controlworker.h>
 #include <fortglobal.h>
 #include <fortsettings.h>
 #include <manager/windowmanager.h>
@@ -27,6 +31,8 @@ inline constexpr int clientFileArgIndex = 2;
 
 // The client's last argument of a JSON result
 inline constexpr const char *jsonArg = "--json";
+
+inline constexpr const char *otherDialogText = "Another password dialog is open";
 
 QString clientFileArgPath(const QVariantList &args)
 {
@@ -124,16 +130,61 @@ bool checkReadOnlyCommand(ProcessCommandResult &r)
     return true;
 }
 
-bool checkCommandPassword(ProcessCommandResult &r)
+// The password's dialog of a client's command
+struct ClientPasswordDialog
 {
-    if (!windowManager()->checkPassword()) {
-        r.errorMessage = "Password required";
+    bool isOtherOpen = false;
+    const char *rejectedText = nullptr;
+    std::function<bool()> ask;
+    std::function<void()> close;
+};
+
+// The dialog is open only while the client waits for the command's result
+bool askClientPassword(const ProcessCommandArgs &p, const ClientPasswordDialog &dialog)
+{
+    ControlWorker *w = p.worker;
+
+    if (!w->checkConnected() || !w->sendPasswordWait(p.requestId))
+        return false;
+
+    // The worker doesn't signal the disconnection while it processes the command
+    QObject context;
+    QObject::connect(w->socket(), &QLocalSocket::disconnected, &context, dialog.close);
+    QTimer::singleShot(ControlWorker::passwordWaitMsecs, &context, dialog.close);
+
+    return dialog.ask() && w->checkConnected();
+}
+
+bool checkClientPassword(
+        const ProcessCommandArgs &p, ProcessCommandResult &r, const ClientPasswordDialog &dialog)
+{
+    if (settings()->isService()) {
+        r.errorMessage = "The service cannot ask for the password: run the tray process";
+        return false;
+    }
+
+    if (!askClientPassword(p, dialog)) {
+        r.errorMessage = dialog.isOtherOpen ? otherDialogText : dialog.rejectedText;
         return false;
     }
 
     settings()->setPasswordTemporaryChecked(true);
 
     return true;
+}
+
+bool checkCommandPassword(const ProcessCommandArgs &p, ProcessCommandResult &r)
+{
+    if (windowManager()->isPasswordUnlocked())
+        return true;
+
+    return checkClientPassword(p, r,
+            {
+                    .isOtherOpen = windowManager()->isPasswordDialogOpen(),
+                    .rejectedText = "Password required",
+                    .ask = [] { return windowManager()->checkPassword(); },
+                    .close = [] { windowManager()->closePasswordDialog(); },
+            });
 }
 
 }
@@ -190,11 +241,12 @@ bool ControlCommandUtil::setListResult(
     return true;
 }
 
-bool ControlCommandUtil::checkCommandActionPassword(ProcessCommandResult &r)
+bool ControlCommandUtil::checkCommandActionPassword(
+        const ProcessCommandArgs &p, ProcessCommandResult &r)
 {
     switch (r.cmdLineMode) {
     case Control::CmdLineFull: {
-        return checkCommandPassword(r);
+        return checkCommandPassword(p, r);
     }
     case Control::CmdLineConfirmed:
     case Control::CmdLineReadOnly: {

@@ -7,6 +7,8 @@
 #include <QScopeGuard>
 #include <QTemporaryDir>
 
+#include <functional>
+
 #include <googletest.h>
 #include <inifilesettings.h>
 #include <mocks/mockdrivermanager.h>
@@ -52,14 +54,20 @@ protected:
     {
     public:
         void initialize() override { }
+        bool isPasswordDialogOpen() const override { return passwordDialogOpen; }
         bool checkPassword(WindowCode /*code*/) override
         {
-            return !Fort::settings()->hasPassword();
+            return onCheckPassword ? onCheckPassword() : !Fort::settings()->hasPassword();
         }
+        void closePasswordDialog() override { ++closedDialogs; }
         void showErrorBox(
                 const QString & /*text*/, const QString & /*title*/, QWidget * /*parent*/) override
         {
         }
+
+        bool passwordDialogOpen = false;
+        int closedDialogs = 0;
+        std::function<bool()> onCheckPassword;
     };
 
     // Test interface

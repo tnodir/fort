@@ -15,7 +15,7 @@ inline constexpr int commandArgMaxSize = 4 * 1024;
 
 inline bool isResultCommand(Control::Command command)
 {
-    return command == Control::Rpc_Result_Ok || command == Control::Rpc_Result_Error;
+    return command >= Control::Rpc_Result_Ok && command <= Control::Rpc_Result_PasswordWait;
 }
 
 quint32 nextWorkerId()
@@ -89,6 +89,13 @@ ControlWorker::ControlWorker(QLocalSocket *socket, QObject *parent) :
 bool ControlWorker::isConnected() const
 {
     return socket()->state() == QLocalSocket::ConnectedState;
+}
+
+bool ControlWorker::checkConnected() const
+{
+    waitForRead(/*msecs=*/0);
+
+    return isConnected();
 }
 
 QString ControlWorker::errorString() const
@@ -272,6 +279,11 @@ bool ControlWorker::sendResult(quint32 requestId, bool ok, const QVariantList &a
     return sendRequest(ok ? Control::Rpc_Result_Ok : Control::Rpc_Result_Error, requestId, args);
 }
 
+bool ControlWorker::sendPasswordWait(quint32 requestId)
+{
+    return sendRequest(Control::Rpc_Result_PasswordWait, requestId, {});
+}
+
 bool ControlWorker::waitResult(const Control::Command &resultCommand, int msecs)
 {
     m_isWaitingResult = true;
@@ -281,6 +293,20 @@ bool ControlWorker::waitResult(const Control::Command &resultCommand, int msecs)
     m_isWaitingResult = false;
 
     return ok;
+}
+
+bool ControlWorker::waitCommandResult(Control::Command &resultCommand, int msecs)
+{
+    if (!waitResult(resultCommand, msecs))
+        return false;
+
+    // The result may be read already together with the message
+    if (resultCommand != Control::Rpc_Result_PasswordWait)
+        return true;
+
+    resultCommand = Control::CommandNone;
+
+    return waitResult(resultCommand, msecs + passwordWaitMsecs / resultWaitCount);
 }
 
 void ControlWorker::processDeferredRequests()
@@ -296,9 +322,9 @@ void ControlWorker::processDeferredRequests()
 bool ControlWorker::waitResultRead(const Control::Command &resultCommand, int msecs) const
 {
     // Other messages from the server must not prolong the wait for the result
-    const QDeadlineTimer deadline(3 * msecs);
+    const QDeadlineTimer deadline(resultWaitCount * msecs);
 
-    int waitCount = 3;
+    int waitCount = resultWaitCount;
 
     // QLocalSocket::waitForBytesWritten() reads the pipe too: the result may be read already
     while (resultCommand == Control::CommandNone) {

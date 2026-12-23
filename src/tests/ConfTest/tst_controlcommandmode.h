@@ -1,6 +1,10 @@
 #pragma once
 
+#include <QLocalServer>
 #include <QLocalSocket>
+#include <QRandomGenerator>
+
+#include <memory>
 
 #include <fort_version.h>
 
@@ -20,6 +24,8 @@
 class ControlCommandModeTest : public ControlCommandListTest
 {
 protected:
+    static constexpr quint32 testRequestId = 7;
+
     struct Command
     {
         Control::Command command;
@@ -35,6 +41,8 @@ protected:
 
     // By the commands' manager, as of a client
     static ProcessCommandResult process(const Command &command, Control::CmdLineMode cmdLineMode);
+    static ProcessCommandResult process(
+            const Command &command, Control::CmdLineMode cmdLineMode, ControlWorker &w);
 
     // The command is not rejected by the mode or the password
     static bool isAllowed(const ProcessCommandResult &r);
@@ -46,6 +54,33 @@ protected:
     StatManager m_statManager { ":memory:" };
     StatConnManager m_statConnManager { ":memory:" };
     PendingConnManager m_pendingConnManager { ":memory:" };
+};
+
+// With a connected client, waiting for the result
+class ControlCommandClientTest : public ControlCommandModeTest
+{
+protected:
+    void SetUp() override;
+
+    // Its disconnection is noticed as by the password dialog's event loop
+    void disconnectClient();
+
+    // Wait till the client reads so many results in all
+    bool receiveResults(int count);
+
+    static Command addGroupCommand() { return { Control::CommandGroup, { "add", "Group" } }; }
+
+    ProcessCommandResult addGroup(Control::CmdLineMode cmdLineMode);
+    int groupsCount() const;
+
+protected:
+    QLocalServer m_server;
+    QLocalSocket m_client;
+    ControlWorker m_clientWorker { &m_client };
+    std::unique_ptr<ControlWorker> m_worker;
+
+    // Received by the client
+    QList<Control::Command> m_results;
 };
 
 std::string ControlCommandModeTest::Command::toString() const
@@ -171,11 +206,23 @@ ProcessCommandResult ControlCommandModeTest::process(
     QLocalSocket socket;
     ControlWorker w(&socket);
 
+    return process(command, cmdLineMode, w);
+}
+
+ProcessCommandResult ControlCommandModeTest::process(
+        const Command &command, Control::CmdLineMode cmdLineMode, ControlWorker &w)
+{
     ProcessCommandResult r;
     r.cmdLineMode = cmdLineMode;
 
     ControlCommandManager::processCommand(
-            { .worker = &w, .command = command.command, .args = command.args }, r);
+            {
+                    .worker = &w,
+                    .command = command.command,
+                    .requestId = testRequestId,
+                    .args = command.args,
+            },
+            r);
 
     return r;
 }
@@ -200,6 +247,58 @@ bool ControlCommandModeTest::writeIni(const QByteArray &protectText)
     m_settings.reload();
 
     return true;
+}
+
+void ControlCommandClientTest::SetUp()
+{
+    ControlCommandModeTest::SetUp();
+
+    ASSERT_TRUE(m_server.listen(
+            QString("fort-test-%1").arg(QRandomGenerator::global()->generate64(), 0, 16)));
+
+    m_clientWorker.setupForAsync();
+
+    QObject::connect(&m_clientWorker, &ControlWorker::requestReady, &m_clientWorker,
+            [&](Control::Command command, quint32 requestId, const QVariantList & /*args*/) {
+                EXPECT_EQ(requestId, testRequestId);
+                m_results.append(command);
+            });
+
+    m_client.connectToServer(m_server.fullServerName());
+    ASSERT_TRUE(m_client.waitForConnected(5000));
+    ASSERT_TRUE(m_server.hasPendingConnections() || m_server.waitForNewConnection(5000));
+
+    m_worker = std::make_unique<ControlWorker>(m_server.nextPendingConnection());
+
+    m_settings.setPassword("password");
+}
+
+void ControlCommandClientTest::disconnectClient()
+{
+    m_client.abort();
+
+    m_worker->waitForRead(5000);
+    ASSERT_FALSE(m_worker->isConnected());
+}
+
+bool ControlCommandClientTest::receiveResults(int count)
+{
+    while (m_results.size() < count) {
+        if (!m_clientWorker.waitForRead(5000))
+            return false;
+    }
+
+    return m_results.size() == count;
+}
+
+ProcessCommandResult ControlCommandClientTest::addGroup(Control::CmdLineMode cmdLineMode)
+{
+    return process(addGroupCommand(), cmdLineMode, *m_worker);
+}
+
+int ControlCommandClientTest::groupsCount() const
+{
+    return int(list(ControlCommandGroup()).size());
 }
 
 TEST_F(ControlCommandModeTest, readingCommands)
@@ -323,4 +422,105 @@ TEST_F(ControlCommandModeTest, iniMode)
         m_settings.reload();
         ASSERT_EQ(ini.cmdLineMode(), cmdLineMode);
     }
+}
+
+TEST_F(ControlCommandClientTest, fullPassword)
+{
+    m_windowManager.onCheckPassword = [] { return false; };
+    ASSERT_EQ(addGroup(Control::CmdLineFull).errorMessage, "Password required");
+
+    bool temporaryChecked = true;
+    m_windowManager.onCheckPassword = [&] {
+        temporaryChecked = m_settings.passwordTemporaryChecked();
+        return true;
+    };
+    ASSERT_TRUE(addGroup(Control::CmdLineFull).ok);
+
+    ASSERT_FALSE(temporaryChecked);
+    ASSERT_FALSE(m_settings.passwordTemporaryChecked());
+    ASSERT_EQ(m_windowManager.closedDialogs, 0);
+}
+
+TEST_F(ControlCommandClientTest, fullPasswordWait)
+{
+    // The client is told to wait before the dialog
+    bool isWaitReceived = false;
+    m_windowManager.onCheckPassword = [&] {
+        isWaitReceived = receiveResults(1);
+        return true;
+    };
+    ASSERT_TRUE(addGroup(Control::CmdLineFull).ok);
+
+    ASSERT_TRUE(isWaitReceived);
+    ASSERT_TRUE(receiveResults(2));
+    ASSERT_EQ(m_results,
+            QList<Control::Command>({ Control::Rpc_Result_PasswordWait, Control::Rpc_Result_Ok }));
+}
+
+TEST_F(ControlCommandClientTest, fullUnlocked)
+{
+    m_settings.setPasswordChecked(true, FortSettings::UnlockApp);
+    m_windowManager.onCheckPassword = [] { return false; };
+
+    // No dialog to wait for
+    ASSERT_TRUE(addGroup(Control::CmdLineFull).ok);
+    ASSERT_TRUE(receiveResults(1));
+    ASSERT_EQ(m_results, QList<Control::Command>({ Control::Rpc_Result_Ok }));
+}
+
+TEST_F(ControlCommandClientTest, noPasswordWait)
+{
+    const Command listCommand = { Control::CommandGroup, { "list" } };
+
+    ASSERT_TRUE(process(listCommand, Control::CmdLineReadOnly, *m_worker).ok);
+    ASSERT_FALSE(addGroup(Control::CmdLineReadOnly).ok);
+
+    m_settings.setPassword({});
+    ASSERT_TRUE(addGroup(Control::CmdLineFull).ok);
+
+    ASSERT_TRUE(receiveResults(3));
+    ASSERT_EQ(m_results,
+            QList<Control::Command>(
+                    { Control::Rpc_Result_Ok, Control::Rpc_Result_Error, Control::Rpc_Result_Ok }));
+}
+
+TEST_F(ControlCommandClientTest, fullOtherDialog)
+{
+    m_windowManager.passwordDialogOpen = true;
+    m_windowManager.onCheckPassword = [] { return false; };
+
+    ASSERT_EQ(addGroup(Control::CmdLineFull).errorMessage, "Another password dialog is open");
+}
+
+TEST_F(ControlCommandClientTest, fullDisconnectedByDialog)
+{
+    // The right password is entered, but the client gave up
+    m_windowManager.onCheckPassword = [&] {
+        disconnectClient();
+        return true;
+    };
+
+    const ProcessCommandResult r = addGroup(Control::CmdLineFull);
+    ASSERT_FALSE(r.ok);
+    ASSERT_EQ(r.errorMessage, "Password required");
+    ASSERT_EQ(m_windowManager.closedDialogs, 1);
+
+    m_windowManager.onCheckPassword = {};
+    m_settings.setPassword({});
+    ASSERT_EQ(groupsCount(), 0);
+}
+
+TEST_F(ControlCommandClientTest, fullDisconnectedBeforeDialog)
+{
+    bool isAsked = false;
+    m_windowManager.onCheckPassword = [&] {
+        isAsked = true;
+        return true;
+    };
+
+    m_client.abort();
+    m_worker->waitForRead(5000);
+
+    ASSERT_FALSE(addGroup(Control::CmdLineFull).ok);
+    ASSERT_FALSE(isAsked);
 }

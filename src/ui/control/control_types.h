@@ -36,6 +36,7 @@ enum Command : quint8 {
 
     Rpc_Result_Ok,
     Rpc_Result_Error,
+    Rpc_Result_PasswordWait, // the result comes after the password dialog
 
     Rpc_RpcManager_initClient,
 

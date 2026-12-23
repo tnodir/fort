@@ -783,6 +783,11 @@ void WindowManager::processRestartRequired(const QString &info)
     showConfirmBox(this, [&] { OsUtil::restart(); }, text, title);
 }
 
+bool WindowManager::isPasswordUnlocked() const
+{
+    return isAnyWindowUnlocked() || !settings()->isPasswordRequired();
+}
+
 bool WindowManager::checkWindowPassword(WindowCode code)
 {
     if ((code & WindowPasswordProtected) == 0)
@@ -798,15 +803,19 @@ bool WindowManager::checkPassword(WindowCode code)
         return false;
     }
 
-    if (isAnyWindowUnlocked())
-        return true;
-
     const auto settings = Fort::settings();
 
-    if (!settings->isPasswordRequired() || settings->passwordTemporaryChecked())
+    if (isPasswordUnlocked() || settings->passwordTemporaryChecked())
         return true;
 
     return checkPasswordDialog(code, settings);
+}
+
+void WindowManager::closePasswordDialog()
+{
+    if (m_passwordDialog) {
+        m_passwordDialog->reject();
+    }
 }
 
 void WindowManager::resetCheckedPassword()
@@ -887,7 +896,11 @@ bool WindowManager::showPasswordDialog(QString &password, int &unlockType)
     DialogUtil::setupModalDialog(box);
     DialogUtil::showDialog(box);
 
+    m_passwordDialog = box;
+
     const bool accepted = (box->exec() == QDialog::Accepted);
+
+    m_passwordDialog = nullptr;
 
     password = box->password();
     unlockType = box->unlockType();

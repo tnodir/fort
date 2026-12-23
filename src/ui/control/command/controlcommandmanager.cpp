@@ -107,7 +107,7 @@ bool checkCommandAllowed(
 
     r.isReadOnly = command->isReadOnly(p.args);
 
-    return ControlCommandUtil::checkCommandActionPassword(r);
+    return ControlCommandUtil::checkCommandActionPassword(p, r);
 }
 
 bool runCommand(
@@ -177,6 +177,9 @@ bool ControlCommandManager::processCommand(const ProcessCommandArgs &p, ProcessC
 void ControlCommandManager::sendResult(
         ControlWorker *w, quint32 requestId, const ProcessCommandResult &r)
 {
+    if (!w->isConnected())
+        return;
+
     if (w->sendResult(requestId, r.ok, { r.commandResult, r.errorMessage }))
         return;
 

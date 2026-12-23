@@ -42,7 +42,7 @@ public:
 
     // The command is allowed by the command line's mode and the password.
     // The password is checked temporarily: unchecked after the command by its manager
-    static bool checkCommandActionPassword(ProcessCommandResult &r);
+    static bool checkCommandActionPassword(const ProcessCommandArgs &p, ProcessCommandResult &r);
 
     static void uncheckCommandActionPassword();
 

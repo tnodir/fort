@@ -193,7 +193,7 @@ bool ControlManager::postCommand(Control::Command command, const QVariantList &a
     }
 
     // Read response
-    if (!w.waitResult(commandOk, resultWaitMsecs)) {
+    if (!w.waitCommandResult(commandOk, resultWaitMsecs)) {
         return postCommandError(r, "No result from the running instance");
     }
 

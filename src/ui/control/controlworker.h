@@ -17,6 +17,9 @@ public:
     static constexpr int defaultWaitMsecs = 700;
     // Over the usual copying of a large DB
     static constexpr int backupWaitMsecs = 5 * 60 * 1000;
+    // The command's password dialog is closed after it
+    static constexpr int passwordWaitMsecs = 2 * 60 * 1000;
+    static constexpr int resultWaitCount = 3;
     static constexpr quint32 dataMaxSize = 1 * 1024 * 1024;
 
     explicit ControlWorker(QLocalSocket *socket, QObject *parent = nullptr);
@@ -40,6 +43,8 @@ public:
     QLocalSocket *socket() const { return m_socket; }
 
     bool isConnected() const;
+    // Unlike isConnected(), notices the disconnection not processed by the event loop yet
+    bool checkConnected() const;
     QString errorString() const;
 
     void setupForAsync();
@@ -57,9 +62,14 @@ public:
     bool postCommand(Control::Command command, const QVariantList &args = {});
 
     bool sendResult(quint32 requestId, bool ok, const QVariantList &args = {});
-    // Waits 3 times for the msecs at most.
+    // The client has to wait for the password dialog too
+    bool sendPasswordWait(quint32 requestId);
+
+    // Waits resultWaitCount times for the msecs at most.
     // Defers the other requests read meanwhile till processDeferredRequests().
     bool waitResult(const Control::Command &resultCommand, int msecs = defaultWaitMsecs);
+    // Waits for passwordWaitMsecs more only after the sendPasswordWait() of the running instance
+    bool waitCommandResult(Control::Command &resultCommand, int msecs = defaultWaitMsecs);
     void processDeferredRequests();
 
     bool waitForSent(int msecs = defaultWaitMsecs) const;
