@@ -2,6 +2,7 @@
 
 #include <QCheckBox>
 #include <QHeaderView>
+#include <QItemSelectionModel>
 #include <QMenu>
 #include <QSplitter>
 #include <QToolButton>
@@ -251,6 +252,10 @@ void ActivityWindow::setupTreeActivity()
     m_treeView->setSelectionMode(QAbstractItemView::ExtendedSelection);
     m_treeView->setSelectionBehavior(QAbstractItemView::SelectRows);
 
+    // Before the selection model's own connection by setModel()
+    connect(m_model, &QAbstractItemModel::rowsAboutToBeRemoved, this,
+            &ActivityWindow::leaveRemovedRows);
+
     m_treeView->setModel(m_model);
 
     // The rows are sorted on the header's click only
@@ -463,4 +468,35 @@ void ActivityWindow::onGraphToggled(bool checked)
     iniUser().setActivityGraph(checked);
 
     confManager()->saveIniUser();
+}
+
+void ActivityWindow::leaveRemovedRows(const QModelIndex &parent, int first, int last)
+{
+    auto selectionModel = m_treeView->selectionModel();
+
+    const QModelIndex index = selectionModel->currentIndex();
+    if (!index.isValid() || index.parent() != parent)
+        return;
+
+    if (index.row() < first || index.row() > last)
+        return;
+
+    if (!parent.isValid()) {
+        selectionModel->clearCurrentIndex();
+        return;
+    }
+
+    // Keep the other selected rows
+    const bool hasOthers = (selectionModel->selectedRows().size() > 1);
+
+    // Else the view scrolls to the new current cell, expanding its parents
+    const bool isAutoScroll = m_treeView->hasAutoScroll();
+    m_treeView->setAutoScroll(false);
+
+    // Keep the current column: the keyboard's navigation goes on in it
+    selectionModel->setCurrentIndex(parent.siblingAtColumn(index.column()),
+            hasOthers ? QItemSelectionModel::NoUpdate
+                      : (QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows));
+
+    m_treeView->setAutoScroll(isAutoScroll);
 }

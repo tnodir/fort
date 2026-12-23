@@ -63,6 +63,9 @@ private:
     void updateTreeActivityExpanded();
     void onGraphToggled(bool checked);
 
+    // Makes the removed current row's parent current, not its neighbor
+    void leaveRemovedRows(const QModelIndex &parent, int first, int last);
+
 private:
     ActivityController *m_ctrl = nullptr;
 
