@@ -185,6 +185,51 @@ const char *const commandString(Command cmd)
     return g_commandNames.value(cmd);
 }
 
+// The names in the command line
+static const char *const g_cmdLineNames[] = {
+    "home", // CommandMain,
+    "graph", // CommandGraph,
+    "filter", // CommandFilter,
+    "filter-mode", // CommandFilterMode,
+    "block", // CommandBlock,
+    "prog", // CommandProg,
+    "group", // CommandGroup,
+    "conf", // CommandConf,
+    "backup", // CommandBackup,
+    "zone", // CommandZone,
+    "rule", // CommandRule,
+    "addr", // CommandAddr,
+    "dns", // CommandDns,
+    "period", // CommandPeriod,
+    "proxy", // CommandProxy,
+    "simulate", // CommandSimulate,
+    "conn", // CommandConn,
+    "traffic", // CommandTraffic,
+    "pending", // CommandPending,
+    "window", // CommandWindow,
+    "ui", // CommandUi,
+    "report", // CommandReport,
+};
+
+static_assert(std::size(g_cmdLineNames) == CommandReport - CommandMain + 1);
+
+const char *commandName(Command cmd)
+{
+    const bool hasName = (cmd >= CommandMain && cmd <= CommandReport);
+
+    return hasName ? g_cmdLineNames[cmd - CommandMain] : "";
+}
+
+Command commandByName(const QString &name)
+{
+    for (int cmd = CommandMain; cmd <= CommandReport; ++cmd) {
+        if (name == QLatin1String(commandName(Command(cmd))))
+            return Command(cmd);
+    }
+
+    return CommandNone;
+}
+
 static const QHash<RpcManager, const char *> g_managerNames = {
     CASE_STRING(Rpc_NoneManager),
     CASE_STRING(Rpc_ActivityManager),

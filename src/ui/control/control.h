@@ -7,6 +7,10 @@
 
 namespace Control {
 
+// The name in the command line, empty for the RPC's commands
+const char *commandName(Command cmd);
+Command commandByName(const QString &name);
+
 RpcManager managerByCommand(Command cmd);
 
 bool commandRequiresValidation(Command cmd);
