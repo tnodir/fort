@@ -609,7 +609,7 @@ static const qint8 g_commandValidations[] = {
     0, // Rpc_TaskManager_zonesDownloaded,
 
     true, // Rpc_ReportManager_createReport,
-    true, // Rpc_ReportManager_removeReport,
+    0, // Rpc_ReportManager_removeReport,
     0, // Rpc_ReportManager_reportCreated,
 };
 

@@ -409,6 +409,14 @@ TEST_F(ControlCommandModeTest, readingRpcs)
     ASSERT_TRUE(Control::commandRequiresValidation(Control::Rpc_ConfManager_simulateConn));
 }
 
+TEST_F(ControlCommandModeTest, reportRpcs)
+{
+    ASSERT_TRUE(Control::commandRequiresValidation(Control::Rpc_ReportManager_createReport));
+
+    // Comes by the control client's new connection, not validated by the password
+    ASSERT_FALSE(Control::commandRequiresValidation(Control::Rpc_ReportManager_removeReport));
+}
+
 TEST_F(ControlCommandModeTest, iniMode)
 {
     IniOptions ini(&m_settings);
