@@ -173,7 +173,11 @@ void ProgGeneralPage::onRetranslateUi()
     retranslateScheduleIn();
     m_dteScheduleAt->unsetLocale();
 
+    //: Short text of the quick button
+    m_btQuickAllow->setText(tr("Allow"));
     m_btQuickAllow->setToolTip(tr("Allow and Save"));
+    //: Short text of the quick button
+    m_btQuickBlock->setText(tr("Block"));
     m_btQuickBlock->setToolTip(tr("Block and Save"));
     retranslateTimedMenuActions();
     retranslateTimedAction(m_btTimedAction);
@@ -620,7 +624,6 @@ QToolButton *ProgGeneralPage::createQuickActionButton(App::Action action)
 
         ctrl()->saveChanges();
     });
-    bt->setToolButtonStyle(Qt::ToolButtonIconOnly);
     bt->setIcon(actionButton(action)->icon());
 
     return bt;
