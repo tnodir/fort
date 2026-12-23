@@ -145,6 +145,7 @@ Root: HKLM; Subkey: "SOFTWARE\{#APP_NAME}"; ValueName: "passwordHash"; Flags: do
 [Code]
 var 
   IsUpgradeVar: boolean;
+  IsServiceStoppedVar: Boolean;
 
 function ParamExists(const Value: string): Boolean;
 var
@@ -583,11 +584,29 @@ end;
 
 function PrepareToInstall(var NeedsRestart: Boolean): String;
 begin
+  IsServiceStoppedVar := True;
+
   StopFortService(True);
 
   UnregisterPrevious32BitInstall();
 
   Result := '';
+end;
+
+procedure CurStepChanged(CurStep: TSetupStep);
+begin
+  if CurStep = ssPostInstall then
+    IsServiceStoppedVar := False;
+end;
+
+procedure DeinitializeSetup();
+var
+  ResultCode: Integer;
+begin
+  { The installation is cancelled or failed }
+  if IsServiceStoppedVar then
+    Exec(ExpandConstant('{sys}\sc.exe'), 'start {#APP_SVC_NAME}', '',
+        SW_HIDE, ewWaitUntilTerminated, ResultCode);
 end;
 
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
