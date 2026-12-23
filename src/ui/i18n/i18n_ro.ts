@@ -36,6 +36,17 @@
     </message>
 </context>
 <context>
+    <name>ActivityGraph</name>
+    <message>
+        <source>All Traffic</source>
+        <translation>Tot traficul</translation>
+    </message>
+    <message>
+        <source>Peak: In %1, Out %2</source>
+        <translation>Vârf: Intrare %1, Ieșire %2</translation>
+    </message>
+</context>
+<context>
     <name>ActivityTreeModel</name>
     <message>
         <source>Process %1</source>
@@ -131,6 +142,10 @@
     <message>
         <source>Expand All</source>
         <translation>Extinde tot</translation>
+    </message>
+    <message>
+        <source>Graph</source>
+        <translation>Grafic</translation>
     </message>
     <message>
         <source>Add Program</source>

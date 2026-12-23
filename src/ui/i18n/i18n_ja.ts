@@ -36,6 +36,17 @@
     </message>
 </context>
 <context>
+    <name>ActivityGraph</name>
+    <message>
+        <source>All Traffic</source>
+        <translation>すべてのトラフィック</translation>
+    </message>
+    <message>
+        <source>Peak: In %1, Out %2</source>
+        <translation>ピーク: 受信 %1、送信 %2</translation>
+    </message>
+</context>
+<context>
     <name>ActivityTreeModel</name>
     <message>
         <source>Process %1</source>
@@ -131,6 +142,10 @@
     <message>
         <source>Expand All</source>
         <translation>すべて展開</translation>
+    </message>
+    <message>
+        <source>Graph</source>
+        <translation>グラフ</translation>
     </message>
     <message>
         <source>Add Program</source>

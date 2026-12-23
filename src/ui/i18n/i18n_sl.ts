@@ -36,6 +36,17 @@
     </message>
 </context>
 <context>
+    <name>ActivityGraph</name>
+    <message>
+        <source>All Traffic</source>
+        <translation>Ves promet</translation>
+    </message>
+    <message>
+        <source>Peak: In %1, Out %2</source>
+        <translation>Vrh: V %1, Ven %2</translation>
+    </message>
+</context>
+<context>
     <name>ActivityTreeModel</name>
     <message>
         <source>Process %1</source>
@@ -131,6 +142,10 @@
     <message>
         <source>Expand All</source>
         <translation>Razširi vse</translation>
+    </message>
+    <message>
+        <source>Graph</source>
+        <translation>Graf</translation>
     </message>
     <message>
         <source>Add Program</source>

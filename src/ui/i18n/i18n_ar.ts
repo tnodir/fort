@@ -36,6 +36,17 @@
     </message>
 </context>
 <context>
+    <name>ActivityGraph</name>
+    <message>
+        <source>All Traffic</source>
+        <translation>كافة حركة المرور</translation>
+    </message>
+    <message>
+        <source>Peak: In %1, Out %2</source>
+        <translation>الذروة: استقبال %1، إرسال %2</translation>
+    </message>
+</context>
+<context>
     <name>ActivityTreeModel</name>
     <message>
         <source>Process %1</source>
@@ -131,6 +142,10 @@
     <message>
         <source>Expand All</source>
         <translation>توسيع الكل</translation>
+    </message>
+    <message>
+        <source>Graph</source>
+        <translation>المخطط</translation>
     </message>
     <message>
         <source>Add Program</source>

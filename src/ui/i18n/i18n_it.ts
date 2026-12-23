@@ -36,6 +36,17 @@
     </message>
 </context>
 <context>
+    <name>ActivityGraph</name>
+    <message>
+        <source>All Traffic</source>
+        <translation>Tutto il traffico</translation>
+    </message>
+    <message>
+        <source>Peak: In %1, Out %2</source>
+        <translation>Picco: Entr %1, Usc %2</translation>
+    </message>
+</context>
+<context>
     <name>ActivityTreeModel</name>
     <message>
         <source>Process %1</source>
@@ -131,6 +142,10 @@
     <message>
         <source>Expand All</source>
         <translation>Espandi tutto</translation>
+    </message>
+    <message>
+        <source>Graph</source>
+        <translation>Grafico</translation>
     </message>
     <message>
         <source>Add Program</source>

@@ -36,6 +36,17 @@
     </message>
 </context>
 <context>
+    <name>ActivityGraph</name>
+    <message>
+        <source>All Traffic</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Peak: In %1, Out %2</source>
+        <translation></translation>
+    </message>
+</context>
+<context>
     <name>ActivityTreeModel</name>
     <message>
         <source>Process %1</source>
@@ -130,6 +141,10 @@
     </message>
     <message>
         <source>Expand All</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Graph</source>
         <translation></translation>
     </message>
     <message>
