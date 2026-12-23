@@ -425,6 +425,12 @@ public:
     bool activityExpandAll() const { return valueBool("activityWindow/expandAll"); }
     void setActivityExpandAll(bool v) { setValue("activityWindow/expandAll", v); }
 
+    bool activityGraph() const { return valueBool("activityWindow/graph"); }
+    void setActivityGraph(bool v) { setValue("activityWindow/graph", v); }
+
+    QByteArray activityGraphSplit() const { return valueByteArray("activityWindow/graphSplit"); }
+    void setActivityGraphSplit(const QByteArray &v) { setValue("activityWindow/graphSplit", v); }
+
 public:
     void saveDefaultIni();
 

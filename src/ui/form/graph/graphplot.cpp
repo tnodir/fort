@@ -196,6 +196,14 @@ void GraphPlot::addPoint(const GraphPoint &point)
     m_points.add(point, m_maxSeconds);
 }
 
+qint64 GraphPlot::unixTimeAt(int x) const
+{
+    // The bars are scrolled
+    const int pixel = qRound((x - bars()->x()) * devicePixelRatioF());
+
+    return m_points.lastUnixTime() - qCeil(qreal(lastSecondLeft() - pixel) / this->secondPixels());
+}
+
 void GraphPlot::cancelMousePressAndDragging()
 {
     m_mousePressed = false;
@@ -403,6 +411,13 @@ int GraphPlot::secondPixels() const
 {
     // Device pixels per second: the bars are aligned to them to keep their widths on scroll
     return qMax(qRound(m_barWidth * devicePixelRatioF()), 1);
+}
+
+int GraphPlot::lastSecondLeft() const
+{
+    // In device pixels: the last column's left edge, its center is at the graph's right edge
+    return qFloor((axisRect().left() + axisRect().width()) * devicePixelRatioF())
+            - secondPixels() / 2;
 }
 
 int GraphPlot::keyRangeSize() const
@@ -705,8 +720,7 @@ QVector<GraphColumn> GraphPlot::visibleColumns(qint64 keyLower) const
     const int secondPixels = this->secondPixels();
     const qreal barWidth = secondPixels / dpr; // without gaps
 
-    // The last second's middle is at the right edge, in device pixels
-    const int right = qFloor((axisRect().left() + axisRect().width()) * dpr) - secondPixels / 2;
+    const int lastLeft = lastSecondLeft();
     const qint64 keyUpper = m_points.lastUnixTime();
 
     QVector<GraphColumn> columns;
@@ -715,7 +729,7 @@ QVector<GraphColumn> GraphPlot::visibleColumns(qint64 keyLower) const
         if (point.unixTime < keyLower)
             continue;
 
-        const qreal x = (right - int(keyUpper - point.unixTime) * secondPixels) / dpr;
+        const qreal x = (lastLeft - int(keyUpper - point.unixTime) * secondPixels) / dpr;
 
         columns.append(columnAt(x, barWidth, point));
     }

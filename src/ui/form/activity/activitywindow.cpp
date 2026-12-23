@@ -3,6 +3,8 @@
 #include <QCheckBox>
 #include <QHeaderView>
 #include <QMenu>
+#include <QSplitter>
+#include <QToolButton>
 #include <QVBoxLayout>
 
 #include <appinfo/appinfocache.h>
@@ -26,6 +28,7 @@
 #include <util/window/widgetwindowstatewatcher.h>
 
 #include "activitycontroller.h"
+#include "activitygraph.h"
 
 using namespace Fort;
 
@@ -70,6 +73,8 @@ void ActivityWindow::saveWindowState(bool /*wasVisible*/)
     iniUser.setActivityHeader(m_treeView->header()->saveState());
     iniUser.setActivityHeaderVersion(ACTIVITY_HEADER_VERSION);
 
+    iniUser.setActivityGraphSplit(m_splitter->saveState());
+
     confManager()->saveIniUser();
 }
 
@@ -82,6 +87,10 @@ void ActivityWindow::restoreWindowState()
     if (iniUser.activityHeaderVersion() == ACTIVITY_HEADER_VERSION) {
         m_treeView->header()->restoreState(iniUser.activityHeader());
     }
+
+    m_btGraph->setChecked(iniUser.activityGraph());
+
+    m_splitter->restoreState(iniUser.activityGraphSplit());
 }
 
 void ActivityWindow::showEvent(QShowEvent *event)
@@ -112,6 +121,7 @@ void ActivityWindow::retranslateUi()
     m_cbGroupByApps->setText(tr("Group by Programs"));
     m_cbAllProcs->setText(tr("All Processes"));
     m_cbExpandAll->setText(tr("Expand All"));
+    m_btGraph->setToolTip(tr("Graph"));
 
     m_actAddProgram->setText(tr("Add Program"));
     m_actCopyAsFilter->setText(tr("Copy as Filter"));
@@ -119,6 +129,7 @@ void ActivityWindow::retranslateUi()
     m_actFilterSim->setText(tr("Filter Simulator"));
     m_actFind->setText(tr("Find"));
 
+    m_graph->retranslateUi();
     m_appInfoRow->retranslateUi();
 
     m_model->refreshTexts();
@@ -137,6 +148,12 @@ void ActivityWindow::setupUi()
     setupTreeActivityMenu();
     setupTreeActivityHeader();
 
+    // Graph
+    setupGraph();
+
+    // Splitter
+    setupSplitter();
+
     // App Info Row
     setupAppInfoRow();
 
@@ -145,7 +162,7 @@ void ActivityWindow::setupUi()
 
     auto layout = ControlUtil::createVLayout(/*margin=*/6);
     layout->addWidget(createHeaderWidget(header));
-    layout->addWidget(m_treeView, 1);
+    layout->addWidget(m_splitter, 1);
     layout->addWidget(m_appInfoRow);
 
     this->setLayout(layout);
@@ -171,12 +188,15 @@ QLayout *ActivityWindow::setupHeader()
     // Expand All
     setupExpandAll();
 
+    // Graph
+    setupGraphButton();
+
     // Header buttons
     m_headerButtons = new HeaderButtons(OptMainPage::TabStatistics);
     m_headerButtons->setSeparatorVisible(true);
 
     return ControlUtil::createHLayoutByWidgets({ m_editSearch, /*stretch*/ nullptr, m_cbGroupByApps,
-            m_cbAllProcs, m_cbExpandAll, m_headerButtons });
+            m_cbAllProcs, m_cbExpandAll, m_btGraph, m_headerButtons });
 }
 
 void ActivityWindow::setupEditSearch()
@@ -212,6 +232,15 @@ void ActivityWindow::setupExpandAll()
             createIniUserCheckBox(iniUser().activityExpandAll(), &IniUser::setActivityExpandAll,
                     [&](bool /*checked*/) { updateTreeActivityExpanded(); });
     m_cbExpandAll->setObjectName("cbExpandAll");
+}
+
+void ActivityWindow::setupGraphButton()
+{
+    m_btGraph = ControlUtil::createIconToolButton(":/icons/table_chart.png");
+    m_btGraph->setObjectName("btGraph");
+    m_btGraph->setCheckable(true);
+
+    connect(m_btGraph, &QToolButton::toggled, this, &ActivityWindow::onGraphToggled);
 }
 
 void ActivityWindow::setupTreeActivity()
@@ -359,6 +388,25 @@ void ActivityWindow::setupTreeActivityHeader()
             [](int column) { return ActivityTreeModel::columnName(ActivityColumn(column)); });
 }
 
+void ActivityWindow::setupGraph()
+{
+    m_graph = new ActivityGraph(m_model);
+    m_graph->setObjectName("graph");
+    m_graph->setVisible(false);
+
+    connect(m_treeView, &TreeView::currentIndexChanged, m_graph, &ActivityGraph::setCurrentIndex);
+}
+
+void ActivityWindow::setupSplitter()
+{
+    m_splitter = new QSplitter(Qt::Vertical);
+    m_splitter->setChildrenCollapsible(false);
+    m_splitter->addWidget(m_treeView);
+    m_splitter->addWidget(m_graph);
+    m_splitter->setStretchFactor(0, 1);
+    m_splitter->setSizes({ 400, 150 });
+}
+
 void ActivityWindow::setupAppInfoRow()
 {
     m_appInfoRow = new AppInfoRow();
@@ -401,4 +449,18 @@ void ActivityWindow::updateTreeActivityExpanded()
     } else {
         m_treeView->collapseAll();
     }
+}
+
+void ActivityWindow::onGraphToggled(bool checked)
+{
+    m_model->setHistoryEnabled(checked);
+
+    m_graph->setVisible(checked);
+
+    if (iniUser().activityGraph() == checked)
+        return;
+
+    iniUser().setActivityGraph(checked);
+
+    confManager()->saveIniUser();
 }

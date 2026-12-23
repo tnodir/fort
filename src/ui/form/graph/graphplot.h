@@ -77,6 +77,11 @@ public:
     void setSpeedLabelFont(const QFont &font);
 
     void addPoint(const GraphPoint &point);
+    void setPoints(const GraphPoints &points) { m_points = points; }
+
+    // The second drawn at the view's position
+    qint64 unixTimeAt(int x) const;
+    bool isTimeShown(qint64 unixTime) const { return unixTime >= keyLower(); }
 
     void cancelMousePressAndDragging();
 
@@ -119,6 +124,7 @@ private:
     void updateLinesVisible();
 
     int secondPixels() const;
+    int lastSecondLeft() const;
     int keyRangeSize() const;
     qint64 keyLower() const;
 

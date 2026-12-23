@@ -5,7 +5,10 @@
 
 #include <form/controls/formwindow.h>
 
+QT_FORWARD_DECLARE_CLASS(QSplitter)
+
 class ActivityController;
+class ActivityGraph;
 class ActivityTreeModel;
 class AppInfoRow;
 class Conn;
@@ -46,15 +49,19 @@ private:
     void setupGroupByApps();
     void setupAllProcs();
     void setupExpandAll();
+    void setupGraphButton();
     void setupTreeActivity();
     void setupTreeActivityExpand();
     void setupTreeActivityMenu();
     void setupTreeActivityMenuConnections();
     void setupFlowAction(QAction *action, const std::function<void(const Conn &conn)> &func);
     void setupTreeActivityHeader();
+    void setupGraph();
+    void setupSplitter();
     void setupAppInfoRow();
     void setupTreeActivityChanged();
     void updateTreeActivityExpanded();
+    void onGraphToggled(bool checked);
 
 private:
     ActivityController *m_ctrl = nullptr;
@@ -63,6 +70,7 @@ private:
     QCheckBox *m_cbGroupByApps = nullptr;
     QCheckBox *m_cbAllProcs = nullptr;
     QCheckBox *m_cbExpandAll = nullptr;
+    QToolButton *m_btGraph = nullptr;
     HeaderButtons *m_headerButtons = nullptr;
     QAction *m_actAddProgram = nullptr;
     QAction *m_actCopyAsFilter = nullptr;
@@ -70,6 +78,8 @@ private:
     QAction *m_actFilterSim = nullptr;
     QAction *m_actFind = nullptr;
     TreeView *m_treeView = nullptr;
+    ActivityGraph *m_graph = nullptr;
+    QSplitter *m_splitter = nullptr;
     AppInfoRow *m_appInfoRow = nullptr;
 
     ActivityTreeModel *m_model = nullptr;

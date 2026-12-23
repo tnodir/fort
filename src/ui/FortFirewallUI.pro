@@ -95,6 +95,7 @@ SOURCES += \
     form/conn/appconnswindow.cpp \
     form/conn/apppendingconnswindow.cpp \
     form/activity/activitycontroller.cpp \
+    form/activity/activitygraph.cpp \
     form/activity/activitywindow.cpp \
     form/conn/connectionscontroller.cpp \
     form/conn/connectionswindow.cpp \
@@ -554,6 +555,7 @@ HEADERS += \
     form/conn/appconnswindow.h \
     form/conn/apppendingconnswindow.h \
     form/activity/activitycontroller.h \
+    form/activity/activitygraph.h \
     form/activity/activitywindow.h \
     form/conn/connectionscontroller.h \
     form/conn/connectionswindow.h \
