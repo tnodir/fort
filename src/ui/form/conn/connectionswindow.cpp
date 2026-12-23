@@ -616,20 +616,13 @@ void ConnectionsWindow::setupTableConnListHeader()
 
 void ConnectionsWindow::setupAppInfoRow()
 {
-    m_appInfoRow = new AppInfoRow();
+    m_appInfoRow = new AppInfoRow([&] {
+        const auto &connRow = currentConnRow();
+        return connRow.isNull() ? QString() : connRow.appPath;
+    });
     m_appInfoRow->setObjectName("appInfoRow");
 
-    const auto refreshAppInfoVersion = [&] {
-        const auto &connRow = currentConnRow();
-        const auto appPath = connRow.isNull() ? QString() : connRow.appPath;
-
-        m_appInfoRow->refreshAppInfoVersion(appPath, appInfoCache());
-    };
-
-    refreshAppInfoVersion();
-
-    connect(m_connListView, &TableView::currentIndexChanged, this, refreshAppInfoVersion);
-    connect(appInfoCache(), &AppInfoCache::cacheChanged, this, refreshAppInfoVersion);
+    connect(m_connListView, &TableView::currentIndexChanged, m_appInfoRow, &AppInfoRow::refresh);
 }
 
 void ConnectionsWindow::setupTableConnsChanged()

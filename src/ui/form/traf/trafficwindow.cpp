@@ -14,7 +14,6 @@
 #include <QToolButton>
 #include <QVBoxLayout>
 
-#include <appinfo/appinfocache.h>
 #include <conf/confmanager.h>
 #include <form/controls/appinforow.h>
 #include <form/controls/controlutil.h>
@@ -461,20 +460,13 @@ void TrafficWindow::setupSplitter()
 
 void TrafficWindow::setupAppInfoRow()
 {
-    m_appInfoRow = new AppInfoRow();
+    m_appInfoRow = new AppInfoRow([&] {
+        const auto &appStatRow = currentAppStatRow();
+        return appStatRow.isNull() ? QString() : appStatRow.appPath;
+    });
     m_appInfoRow->setObjectName("appInfoRow");
 
-    const auto refreshAppInfoVersion = [&] {
-        const auto &appStatRow = currentAppStatRow();
-        const auto appPath = appStatRow.isNull() ? QString() : appStatRow.appPath;
-
-        m_appInfoRow->refreshAppInfoVersion(appPath, appInfoCache());
-    };
-
-    refreshAppInfoVersion();
-
-    connect(m_appListView, &TableView::currentIndexChanged, this, refreshAppInfoVersion);
-    connect(appInfoCache(), &AppInfoCache::cacheChanged, this, refreshAppInfoVersion);
+    connect(m_appListView, &TableView::currentIndexChanged, m_appInfoRow, &AppInfoRow::refresh);
 }
 
 void TrafficWindow::setupAppListViewChanged()

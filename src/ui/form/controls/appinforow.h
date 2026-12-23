@@ -3,24 +3,25 @@
 
 #include <QWidget>
 
+#include <functional>
+
 QT_FORWARD_DECLARE_CLASS(QLabel)
 QT_FORWARD_DECLARE_CLASS(QLineEdit)
 QT_FORWARD_DECLARE_CLASS(QToolButton)
 
-class AppInfoCache;
-
+// The current program's path and version, updated by the AppInfoCache
 class AppInfoRow : public QWidget
 {
     Q_OBJECT
 
 public:
-    explicit AppInfoRow(QWidget *parent = nullptr);
+    explicit AppInfoRow(const std::function<QString()> &appPathFunc, QWidget *parent = nullptr);
 
     void retranslateUi();
 
-    void refreshAppInfoVersion(const QString &appPath, AppInfoCache *appInfoCache);
-
 public slots:
+    void refresh();
+
     void appCopyPath();
     void appOpenFolder();
 
@@ -28,6 +29,8 @@ private:
     void setupUi();
 
 private:
+    std::function<QString()> m_appPathFunc;
+
     QString m_filePath;
 
     QToolButton *m_btAppCopyPath = nullptr;

@@ -8,7 +8,6 @@
 #include <QToolButton>
 #include <QVBoxLayout>
 
-#include <appinfo/appinfocache.h>
 #include <conf/confmanager.h>
 #include <form/controls/appinforow.h>
 #include <form/controls/controlutil.h>
@@ -414,19 +413,11 @@ void ActivityWindow::setupSplitter()
 
 void ActivityWindow::setupAppInfoRow()
 {
-    m_appInfoRow = new AppInfoRow();
+    m_appInfoRow = new AppInfoRow(
+            [&] { return ActivityTreeModel::procRowAt(m_treeView->currentIndex()).path; });
     m_appInfoRow->setObjectName("appInfoRow");
 
-    const auto refreshAppInfoVersion = [&] {
-        const auto procRow = ActivityTreeModel::procRowAt(m_treeView->currentIndex());
-
-        m_appInfoRow->refreshAppInfoVersion(procRow.path, appInfoCache());
-    };
-
-    refreshAppInfoVersion();
-
-    connect(m_treeView, &TreeView::currentIndexChanged, this, refreshAppInfoVersion);
-    connect(appInfoCache(), &AppInfoCache::cacheChanged, this, refreshAppInfoVersion);
+    connect(m_treeView, &TreeView::currentIndexChanged, m_appInfoRow, &AppInfoRow::refresh);
 }
 
 void ActivityWindow::setupTreeActivityChanged()

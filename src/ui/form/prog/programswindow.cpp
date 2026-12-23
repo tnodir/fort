@@ -11,7 +11,6 @@
 #include <QToolButton>
 #include <QVBoxLayout>
 
-#include <appinfo/appinfocache.h>
 #include <conf/confappmanager.h>
 #include <conf/confmanager.h>
 #include <conf/firewallconf.h>
@@ -664,17 +663,10 @@ void ProgramsWindow::setupTableAppsHeader()
 
 void ProgramsWindow::setupAppInfoRow()
 {
-    m_appInfoRow = new AppInfoRow();
+    m_appInfoRow = new AppInfoRow([&] { return appListCurrentPath(); });
     m_appInfoRow->setObjectName("appInfoRow");
 
-    const auto refreshAppInfoVersion = [&] {
-        m_appInfoRow->refreshAppInfoVersion(appListCurrentPath(), appInfoCache());
-    };
-
-    refreshAppInfoVersion();
-
-    connect(m_appListView, &TableView::currentIndexChanged, this, refreshAppInfoVersion);
-    connect(appInfoCache(), &AppInfoCache::cacheChanged, this, refreshAppInfoVersion);
+    connect(m_appListView, &TableView::currentIndexChanged, m_appInfoRow, &AppInfoRow::refresh);
 }
 
 void ProgramsWindow::setupTableAppsChanged()

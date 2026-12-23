@@ -7,13 +7,21 @@
 
 #include <appinfo/appinfocache.h>
 #include <appinfo/appinfoutil.h>
+#include <fortglobal.h>
 #include <util/guiutil.h>
 
 #include "controlutil.h"
 
-AppInfoRow::AppInfoRow(QWidget *parent) : QWidget(parent)
+using namespace Fort;
+
+AppInfoRow::AppInfoRow(const std::function<QString()> &appPathFunc, QWidget *parent) :
+    QWidget(parent), m_appPathFunc(appPathFunc)
 {
     setupUi();
+
+    refresh();
+
+    connect(appInfoCache(), &AppInfoCache::cacheChanged, this, &AppInfoRow::refresh);
 }
 
 void AppInfoRow::retranslateUi()
@@ -50,9 +58,10 @@ void AppInfoRow::setupUi()
     setLayout(layout);
 }
 
-void AppInfoRow::refreshAppInfoVersion(const QString &appPath, AppInfoCache *appInfoCache)
+void AppInfoRow::refresh()
 {
-    const auto appInfo = appInfoCache->appInfo(appPath);
+    const QString appPath = m_appPathFunc();
+    const auto appInfo = appInfoCache()->appInfo(appPath);
 
     m_filePath = appInfo.filePath(appPath);
 
