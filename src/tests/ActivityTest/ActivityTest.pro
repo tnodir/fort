@@ -8,7 +8,8 @@ HEADERS += \
     tst_activityhistory.h \
     tst_activitytreemodel.h \
     tst_connhistorymodel.h \
-    tst_conntraf.h
+    tst_conntraf.h \
+    tst_trafhistorymodel.h
 
 SOURCES += \
     tst_main.cpp

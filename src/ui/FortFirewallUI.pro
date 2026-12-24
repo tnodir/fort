@@ -320,6 +320,7 @@ SOURCES += \
     model/servicelistmodel.cpp \
     model/speedlimitlistmodel.cpp \
     model/timeperiodlistmodel.cpp \
+    model/trafhistorymodel.cpp \
     model/traflistmodel.cpp \
     model/trafunittype.cpp \
     model/usagesmodel.cpp \
@@ -809,6 +810,8 @@ HEADERS += \
     model/servicelistmodel.h \
     model/speedlimitlistmodel.h \
     model/timeperiodlistmodel.h \
+    model/trafhistorycolumn.h \
+    model/trafhistorymodel.h \
     model/traflistcolumn.h \
     model/traflistmodel.h \
     model/trafunittype.h \
