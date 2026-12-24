@@ -62,6 +62,7 @@ public:
     static QString formatTimeLeft(const QTime &time);
 
     static QString formatMinutes(int minutes);
+    static QString formatDuration(qint64 secs);
 };
 
 #endif // DATEUTIL_H

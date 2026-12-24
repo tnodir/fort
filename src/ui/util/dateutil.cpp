@@ -256,3 +256,20 @@ QString DateUtil::formatMinutes(int minutes)
 
     return list.join(' ');
 }
+
+QString DateUtil::formatDuration(qint64 secs)
+{
+    QStringList list;
+
+    const QString minutesText = formatMinutes(int(secs / 60));
+    if (!minutesText.isEmpty()) {
+        list << minutesText;
+    }
+
+    const int s = int(secs % 60);
+    if (s > 0 || list.isEmpty()) {
+        list << tr("%1s").arg(s);
+    }
+
+    return list.join(' ');
+}
