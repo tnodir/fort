@@ -350,6 +350,9 @@ SOURCES += \
     rpc/statmanagerrpc.cpp \
     rpc/taskmanagerrpc.cpp \
     rpc/windowmanagerfake.cpp \
+    stat/conntrafids.cpp \
+    stat/conntrafmanager.cpp \
+    stat/conntrafsql.cpp \
     stat/deleteappconnsjob.cpp \
     stat/deleteconnidsjob.cpp \
     stat/deleteconnjob.cpp \
@@ -832,6 +835,10 @@ HEADERS += \
     rpc/statmanagerrpc.h \
     rpc/taskmanagerrpc.h \
     rpc/windowmanagerfake.h \
+    stat/conntrafflow.h \
+    stat/conntrafids.h \
+    stat/conntrafmanager.h \
+    stat/conntrafsql.h \
     stat/deleteappconnsjob.h \
     stat/deleteconnidsjob.h \
     stat/deleteconnjob.h \
