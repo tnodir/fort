@@ -7,6 +7,8 @@ struct TrafBytes
 {
     bool isEmpty() const { return inBytes == 0 && outBytes == 0; }
 
+    qint64 sum() const { return inBytes + outBytes; }
+
     TrafBytes &operator+=(const TrafBytes &o)
     {
         inBytes += o.inBytes;

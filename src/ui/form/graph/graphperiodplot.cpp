@@ -378,7 +378,7 @@ QString GraphPeriodPlot::periodText(const TrafTimeBytes &period) const
         m_unitType.formatTrafTime(period.trafTime),
         line(TrafListColumn::Download, bytes.inBytes),
         line(TrafListColumn::Upload, bytes.outBytes),
-        line(TrafListColumn::Sum, bytes.inBytes + bytes.outBytes),
+        line(TrafListColumn::Sum, bytes.sum()),
     };
 
     return lines.join('\n');

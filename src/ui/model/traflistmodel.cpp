@@ -234,7 +234,7 @@ QVariant TrafListModel::dataDisplay(const QModelIndex &index) const
     case TrafListColumn::Upload:
         return m_unitType.formatTrafUnit(m_trafRow.bytes.outBytes);
     case TrafListColumn::Sum:
-        return m_unitType.formatTrafUnit(m_trafRow.bytes.inBytes + m_trafRow.bytes.outBytes);
+        return m_unitType.formatTrafUnit(m_trafRow.bytes.sum());
     }
 
     return {};
