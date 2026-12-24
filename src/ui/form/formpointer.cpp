@@ -194,10 +194,14 @@ bool FormPointer::isHostChanged() const
 
 bool FormPointer::moveToDock()
 {
-    auto w = this->window();
-    if (!w || m_dock)
+    if (m_dock)
         return false;
 
+    if (!isShown()) {
+        return showInDock();
+    }
+
+    auto w = this->window();
     if (!w->isDockable())
         return false;
 
@@ -296,6 +300,23 @@ bool FormPointer::showDocked(bool activate, bool expose)
     window()->showWindow(activate);
 
     return true;
+}
+
+bool FormPointer::showInDock()
+{
+    if (!Fort::windowManager()->checkWindowPassword(code()))
+        return false;
+
+    if (!window()) {
+        initialize();
+    }
+
+    if (!window()->isDockable())
+        return false;
+
+    setIniDocked(true);
+
+    return show();
 }
 
 void FormPointer::takeFromDock()

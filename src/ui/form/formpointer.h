@@ -39,6 +39,7 @@ private:
 
     bool showWindow(bool activate, bool expose);
     bool showDocked(bool activate, bool expose);
+    bool showInDock();
     void takeFromDock();
 
 private:
