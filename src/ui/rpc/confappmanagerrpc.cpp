@@ -28,14 +28,6 @@ bool processConfAppManager_addOrUpdateApp(
     return confAppManager->addOrUpdateApp(app, p.args.value(1).toBool());
 }
 
-bool processConfAppManager_updateApp(
-        ConfAppManager *confAppManager, const ProcessCommandArgs &p, ProcessCommandResult & /*r*/)
-{
-    App app = ConfAppManagerRpc::varListToApp(p.args.value(0).toList());
-
-    return confAppManager->updateApp(app);
-}
-
 bool processConfAppManager_updateAppName(
         ConfAppManager *confAppManager, const ProcessCommandArgs &p, ProcessCommandResult & /*r*/)
 {
@@ -99,7 +91,6 @@ using processConfAppManager_func = bool (*)(
 static const processConfAppManager_func processConfAppManager_funcList[] = {
     &processConfAppManager_addOrUpdateAppPath, // Rpc_ConfAppManager_addOrUpdateAppPath,
     &processConfAppManager_addOrUpdateApp, // Rpc_ConfAppManager_addOrUpdateApp,
-    &processConfAppManager_updateApp, // Rpc_ConfAppManager_updateApp,
     &processConfAppManager_updateAppName, // Rpc_ConfAppManager_updateAppName,
     &processConfAppManager_deleteApps, // Rpc_ConfAppManager_deleteApps,
     &processConfAppManager_clearAlerts, // Rpc_ConfAppManager_clearAlerts,
@@ -134,12 +125,6 @@ bool ConfAppManagerRpc::addOrUpdateApp(App &app, bool onlyUpdate)
 {
     return rpcManager()->doOnServer(
             Control::Rpc_ConfAppManager_addOrUpdateApp, { appToVarList(app), onlyUpdate });
-}
-
-bool ConfAppManagerRpc::updateApp(App &app)
-{
-    return rpcManager()->doOnServer(
-            Control::Rpc_ConfAppManager_updateApp, { QVariant(appToVarList(app)) });
 }
 
 bool ConfAppManagerRpc::updateAppName(qint64 appId, const QString &appName)

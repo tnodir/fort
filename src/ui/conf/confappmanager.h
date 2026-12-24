@@ -36,7 +36,7 @@ public:
     virtual bool addOrUpdateAppPath(const QString &appOriginPath, App::Action action);
 
     virtual bool addOrUpdateApp(App &app, bool onlyUpdate = false);
-    virtual bool updateApp(App &app);
+    bool updateApp(App &app);
     virtual bool updateAppName(qint64 appId, const QString &appName);
     virtual bool deleteApps(const QVector<qint64> &appIdList);
     /* Alerts the Program in the driver too */
