@@ -18,6 +18,7 @@ protected:
 public slots:
     // The file's root is appended to the known publisher's ones
     bool trustPublisher(const Publisher &filePublisher);
+    bool removePublisherRoots(const QString &signer, const QStringList &roots);
     void deleteTrustedPublisher(quint16 publisherId);
 };
 

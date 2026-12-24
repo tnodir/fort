@@ -383,6 +383,7 @@ public:
     }
 
     static QString publisherWindowGroup() { return "publisherWindow"; }
+    static QString publisherEditDialogGroup() { return "publisherEditDialog"; }
 
     static QString serviceWindowGroup() { return "serviceWindow"; }
 

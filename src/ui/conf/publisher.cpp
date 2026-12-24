@@ -98,6 +98,21 @@ bool Publisher::addRoots(const QStringList &newRoots)
     return roots.size() != count;
 }
 
+void Publisher::removeRoots(const QStringList &oldRoots)
+{
+    roots.removeIf([&](const QString &root) { return oldRoots.contains(root); });
+}
+
+bool Publisher::isRootRemovable(const QString &root) const
+{
+    return roots.size() > 1 && !knownSignerRoots(signer).contains(root);
+}
+
+bool Publisher::hasRequiredRoots() const
+{
+    return isPinned() && hasRoots(knownSignerRoots(signer));
+}
+
 void Publisher::setRootsText(const QString &text)
 {
     roots = text.split(',', Qt::SkipEmptyParts);
@@ -128,4 +143,9 @@ bool Publisher::isKnownSigner(const QString &signer)
     }
 
     return false;
+}
+
+QStringList Publisher::knownSignerRoots(const QString &signer)
+{
+    return isKnownSigner(signer) ? microsoftRootList() : QStringList();
 }

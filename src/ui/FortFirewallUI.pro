@@ -262,6 +262,7 @@ SOURCES += \
     form/proxy/proxiescontroller.cpp \
     form/proxy/proxieswindow.cpp \
     form/proxy/proxyeditdialog.cpp \
+    form/publisher/publishereditdialog.cpp \
     form/publisher/publisherscontroller.cpp \
     form/publisher/publisherswindow.cpp \
     form/rule/filtereditdialog.cpp \
@@ -792,6 +793,7 @@ HEADERS += \
     form/proxy/proxiescontroller.h \
     form/proxy/proxieswindow.h \
     form/proxy/proxyeditdialog.h \
+    form/publisher/publishereditdialog.h \
     form/publisher/publisherscontroller.h \
     form/publisher/publisherswindow.h \
     form/rule/filtereditdialog.h \

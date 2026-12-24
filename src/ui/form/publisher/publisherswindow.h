@@ -6,6 +6,7 @@
 
 class AppPathChecker;
 class Publisher;
+class PublisherEditDialog;
 class PublisherListModel;
 class PublishersController;
 
@@ -44,7 +45,7 @@ protected:
     QString removeConfirmText() const override;
 
     void addNewItem() override;
-    void editItem(int /*row*/) override { }
+    void editItem(int row) override;
     void deleteItem(int row) override;
 
     void activateItem(int row) override;
@@ -78,6 +79,8 @@ private:
     QPushButton *m_btCancel = nullptr;
 
     AppPathChecker *m_pathChecker = nullptr; // its file waits for the signature's check
+
+    PublisherEditDialog *m_formPublisherEdit = nullptr;
 };
 
 #endif // PUBLISHERSWINDOW_H
