@@ -12,6 +12,7 @@ QT_FORWARD_DECLARE_CLASS(QCheckBox)
 QT_FORWARD_DECLARE_CLASS(QComboBox)
 QT_FORWARD_DECLARE_CLASS(QDateTimeEdit)
 QT_FORWARD_DECLARE_CLASS(QFrame)
+QT_FORWARD_DECLARE_CLASS(QHeaderView)
 QT_FORWARD_DECLARE_CLASS(QLabel)
 QT_FORWARD_DECLARE_CLASS(QLayout)
 QT_FORWARD_DECLARE_CLASS(QMenu)
@@ -78,6 +79,10 @@ protected:
 
     void saveIniWindowGeometry();
     void restoreIniWindowGeometry(const QSize &defaultSize);
+
+    // The columns of the window's table
+    void saveIniWindowHeader(const QHeaderView *header, const QString &name, int version);
+    void restoreIniWindowHeader(QHeaderView *header, const QString &name, int version);
 
     void changeEvent(QEvent *event) override;
 

@@ -2,6 +2,7 @@
 
 #include <QAction>
 #include <QBoxLayout>
+#include <QHeaderView>
 
 #include <form/controls/controlutil.h>
 #include <form/controls/headerbuttons.h>
@@ -110,6 +111,25 @@ void FormWindow::restoreIniWindowGeometry(const QSize &defaultSize)
 
     stateWatcher()->restore(
             this, defaultSize, iniUser.windowGeometry(group), iniUser.windowMaximized(group));
+}
+
+void FormWindow::saveIniWindowHeader(const QHeaderView *header, const QString &name, int version)
+{
+    auto &iniUser = Fort::iniUser();
+    const auto group = iniGroup();
+
+    iniUser.setWindowHeader(group, name, header->saveState());
+    iniUser.setWindowHeaderVersion(group, name, version);
+}
+
+void FormWindow::restoreIniWindowHeader(QHeaderView *header, const QString &name, int version)
+{
+    const auto &iniUser = Fort::iniUser();
+    const auto group = iniGroup();
+
+    if (iniUser.windowHeaderVersion(group, name) == version) {
+        header->restoreState(iniUser.windowHeader(group, name));
+    }
 }
 
 void FormWindow::changeEvent(QEvent *event)

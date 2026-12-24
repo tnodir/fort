@@ -13,7 +13,6 @@
 #include <form/controls/tableview.h>
 #include <fortglobal.h>
 #include <manager/windowmanager.h>
-#include <user/iniuser.h>
 #include <util/iconcache.h>
 #include <util/model/tableitemmodel.h>
 
@@ -46,13 +45,8 @@ void ListWindow::initialize()
 
 void ListWindow::saveListWindowState(const QString &headerName, int headerVersion)
 {
-    auto &iniUser = Fort::iniUser();
-
     saveIniWindowGeometry();
-
-    auto header = listView()->horizontalHeader();
-    iniUser.setWindowHeader(iniGroup(), headerName, header->saveState());
-    iniUser.setWindowHeaderVersion(iniGroup(), headerName, headerVersion);
+    saveIniWindowHeader(listView()->horizontalHeader(), headerName, headerVersion);
 
     confManager()->saveIniUser();
 }
@@ -60,14 +54,8 @@ void ListWindow::saveListWindowState(const QString &headerName, int headerVersio
 void ListWindow::restoreListWindowState(
         const QString &headerName, int headerVersion, const QSize &defaultSize)
 {
-    const auto &iniUser = Fort::iniUser();
-
     restoreIniWindowGeometry(defaultSize);
-
-    if (iniUser.windowHeaderVersion(iniGroup(), headerName) == headerVersion) {
-        auto header = listView()->horizontalHeader();
-        header->restoreState(iniUser.windowHeader(iniGroup(), headerName));
-    }
+    restoreIniWindowHeader(listView()->horizontalHeader(), headerName, headerVersion);
 }
 
 void ListWindow::setupController()
