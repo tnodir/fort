@@ -209,6 +209,31 @@ void TableView::setScrollToRestoredRow(bool v)
     m_sortCurrentId = 0;
 }
 
+void TableView::saveTopRow()
+{
+    const int row = rowAt(0);
+
+    m_topRowId = (row > 0) ? m_keptModel->idsByRows({ row }).value(0) : 0;
+
+    if (m_topRowId != 0) {
+        m_topRowOffset = scrollOffset(row);
+    }
+}
+
+void TableView::restoreTopRow()
+{
+    if (m_topRowId == 0)
+        return;
+
+    const auto rows = m_keptModel->rowsByIds({ m_topRowId });
+
+    m_topRowId = 0;
+
+    if (!rows.isEmpty()) {
+        setScrollOffset(rows.first().row, m_topRowOffset);
+    }
+}
+
 void TableView::rememberSelection()
 {
     if (!m_keptModel)

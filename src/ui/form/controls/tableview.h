@@ -49,6 +49,11 @@ public:
      * after a sort; the selection must be kept already */
     void setScrollToRestoredRow(bool v);
 
+    /* Keep the top visible row in place over the model's reload, by its id. The list scrolled
+     * to its top stays there, showing the new rows; the selection must be kept already */
+    void saveTopRow();
+    void restoreTopRow();
+
 signals:
     void currentIndexChanged(const QModelIndex &index);
 
@@ -95,10 +100,12 @@ private:
     int m_resetRow = -1;
     int m_rowsHeight = 0;
     int m_sortOffset = 0;
+    int m_topRowOffset = 0;
     int m_keptCurrentColumn = 0;
 
     qint64 m_keptCurrentId = 0;
     qint64 m_sortCurrentId = 0; // the current row to keep in place, 0 - none
+    qint64 m_topRowId = 0; // the top row to keep in place, 0 - none
 
     QMenu *m_menu = nullptr;
     TableSqlModel *m_keptModel = nullptr;
