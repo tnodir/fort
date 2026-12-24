@@ -9,11 +9,11 @@
 
 QT_FORWARD_DECLARE_CLASS(QCheckBox)
 QT_FORWARD_DECLARE_CLASS(QFrame)
-QT_FORWARD_DECLARE_CLASS(QMenu)
 QT_FORWARD_DECLARE_CLASS(QPushButton)
 QT_FORWARD_DECLARE_CLASS(QToolButton)
 
 class App;
+class FlagMenu;
 class LabelSpinCombo;
 
 class ConnFilterArea : public QWidget
@@ -45,8 +45,6 @@ private:
     void setupClearFilter();
     void setupFlagMenus();
 
-    QMenu *createFlagMenu(const QStringList &iconPaths);
-
     void onFilterEdited();
     void clearMenuFilters(); // of the Filters button's menu only
 
@@ -69,8 +67,8 @@ private:
     QFrame *m_appSeparator = nullptr;
     QCheckBox *m_cbApp = nullptr;
     QToolButton *m_btClearFilter = nullptr;
-    QMenu *m_actionMenu = nullptr;
-    QMenu *m_directionMenu = nullptr;
+    FlagMenu *m_actionMenu = nullptr;
+    FlagMenu *m_directionMenu = nullptr;
 };
 
 #endif // CONNFILTERAREA_H

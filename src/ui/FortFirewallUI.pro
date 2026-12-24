@@ -102,6 +102,7 @@ SOURCES += \
     form/conn/connectionscontroller.cpp \
     form/conn/connectionswindow.cpp \
     form/conn/connfilterarea.cpp \
+    form/conn/flagmenu.cpp \
     form/controls/actioncheckbox.cpp \
     form/controls/appinforow.cpp \
     form/controls/appstyle.cpp \
@@ -567,6 +568,7 @@ HEADERS += \
     form/conn/connectionscontroller.h \
     form/conn/connectionswindow.h \
     form/conn/connfilterarea.h \
+    form/conn/flagmenu.h \
     form/controls/actioncheckbox.h \
     form/controls/appinforow.h \
     form/controls/appstyle.h \

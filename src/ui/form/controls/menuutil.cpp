@@ -112,7 +112,7 @@ QAction *MenuUtil::menuActionByData(QMenu *menu, const QVariant &data)
     return actionByData(menu->actions(), data);
 }
 
-int MenuUtil::selectedActionIndex(QMenu *menu)
+int MenuUtil::selectedActionIndex(const QMenu *menu)
 {
     return menu->actions().indexOf(menu->defaultAction());
 }

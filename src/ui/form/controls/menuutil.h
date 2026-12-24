@@ -33,7 +33,7 @@ public:
 
     // A select menu's default action is its selected one, the menu's icon is of it, its tool tip is
     // "<title>: <action's tool tip>"
-    static int selectedActionIndex(QMenu *menu);
+    static int selectedActionIndex(const QMenu *menu);
     static void selectMenuAction(QMenu *menu, int index);
     static void selectMenuAction(QMenu *menu, QAction *a);
     static void setSelectMenuTexts(QMenu *menu, const QString &title, const QStringList &texts);

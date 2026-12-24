@@ -3,7 +3,6 @@
 #include <QCheckBox>
 #include <QComboBox>
 #include <QLabel>
-#include <QMenu>
 #include <QPushButton>
 #include <QSpinBox>
 #include <QToolButton>
@@ -21,31 +20,13 @@
 #include <util/iconutil.h>
 #include <util/net/actionrange.h>
 
+#include "flagmenu.h"
+
 namespace {
 
 inline constexpr int connsLimitMax = 9999;
 
 inline constexpr std::array connsLimitValues = { 50, 0, 100, 500, 1000, 5000 };
-
-// A flag menu's items: All, the flag's Unchecked and Checked values
-inline constexpr Qt::CheckState flagMenuCheckStates[] = {
-    Qt::PartiallyChecked,
-    Qt::Unchecked,
-    Qt::Checked,
-};
-
-Qt::CheckState flagMenuCheckState(QMenu *menu)
-{
-    return flagMenuCheckStates[MenuUtil::selectedActionIndex(menu)];
-}
-
-void setFlagMenuCheckState(QMenu *menu, Qt::CheckState v)
-{
-    const int index =
-            int(std::ranges::find(flagMenuCheckStates, v) - std::begin(flagMenuCheckStates));
-
-    MenuUtil::selectMenuAction(menu, index);
-}
 
 }
 
@@ -90,10 +71,7 @@ void ConnFilterArea::retranslateUi()
     MenuUtil::setSelectMenuTexts(m_actionMenu, ConnListModel::columnName(ConnListColumn::Action),
             { allText, ConnListModel::actionText(/*blocked=*/false),
                     ConnListModel::actionText(/*blocked=*/true) });
-    MenuUtil::setSelectMenuTexts(m_directionMenu,
-            ConnListModel::columnName(ConnListColumn::Direction),
-            { allText, ConnListModel::directionText(/*inbound=*/false),
-                    ConnListModel::directionText(/*inbound=*/true) });
+    m_directionMenu->retranslateDirectionMenu();
 }
 
 void ConnFilterArea::setupUi()
@@ -174,34 +152,18 @@ void ConnFilterArea::setupClearFilter()
 
 void ConnFilterArea::setupFlagMenus()
 {
-    m_actionMenu = createFlagMenu({ ConnListModel::columnIconPath(ConnListColumn::Action),
-            ActionRange::actionTypeIconPath(FORT_RULE_FILTER_ACTION_ALLOW),
-            ActionRange::actionTypeIconPath(FORT_RULE_FILTER_ACTION_BLOCK) });
+    m_actionMenu =
+            new FlagMenu({ ConnListModel::columnIconPath(ConnListColumn::Action),
+                                 ActionRange::actionTypeIconPath(FORT_RULE_FILTER_ACTION_ALLOW),
+                                 ActionRange::actionTypeIconPath(FORT_RULE_FILTER_ACTION_BLOCK) },
+                    this);
     m_actionMenu->setObjectName("actionMenu");
 
-    m_directionMenu = createFlagMenu({ ConnListModel::columnIconPath(ConnListColumn::Direction),
-            ConnListModel::directionIconPath(/*inbound=*/false),
-            ConnListModel::directionIconPath(/*inbound=*/true) });
-    m_directionMenu->setObjectName("directionMenu");
-}
+    m_directionMenu = FlagMenu::createDirectionMenu(this);
 
-QMenu *ConnFilterArea::createFlagMenu(const QStringList &iconPaths)
-{
-    auto menu = MenuUtil::createMenu(this);
-
-    for (const auto &iconPath : iconPaths) {
-        menu->addAction(IconCache::icon(iconPath), QString());
+    for (const auto menu : { m_actionMenu, m_directionMenu }) {
+        connect(menu, &FlagMenu::edited, this, &ConnFilterArea::onFilterEdited);
     }
-
-    setFlagMenuCheckState(menu, Qt::PartiallyChecked);
-
-    connect(menu, &QMenu::triggered, this, [=, this](QAction *a) {
-        MenuUtil::selectMenuAction(menu, a);
-
-        onFilterEdited();
-    });
-
-    return menu;
 }
 
 void ConnFilterArea::onFilterEdited()
@@ -230,8 +192,8 @@ std::array<QCheckBox *, 2> ConnFilterArea::menuFlagBoxes() const
 bool ConnFilterArea::updateFilter()
 {
     ConnListFilter filter;
-    filter.setFilterValue(ConnListFilter::FilterBlocked, flagMenuCheckState(m_actionMenu));
-    filter.setFilterValue(ConnListFilter::FilterInbound, flagMenuCheckState(m_directionMenu));
+    filter.setFilterValue(ConnListFilter::FilterBlocked, m_actionMenu->checkState());
+    filter.setFilterValue(ConnListFilter::FilterInbound, m_directionMenu->checkState());
     filter.setApp(m_cbApp->isChecked() ? m_app : ConnApp());
     filter.setFilterValue(ConnListFilter::FilterAlerted, m_cbAlerted->checkState());
     filter.setFilterValue(ConnListFilter::FilterTerminated, m_cbTerminated->checkState());
