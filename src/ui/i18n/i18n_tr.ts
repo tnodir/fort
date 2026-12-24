@@ -4428,6 +4428,41 @@ Bunun yerine engellemek için proxy ayarlarında &quot;UDP için Proxy&quot; se�
     </message>
 </context>
 <context>
+    <name>PublisherEditDialog</name>
+    <message>
+        <source>Publisher:</source>
+        <translation>Yayımcı:</translation>
+    </message>
+    <message>
+        <source>Root Certificates:</source>
+        <translation>Kök Sertifikalar:</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Kaldır</translation>
+    </message>
+    <message>
+        <source>The files signed by a removed root certificate aren&apos;t the publisher&apos;s anymore: its trust doesn&apos;t allow them, and the Programs with this publisher reject them (&quot;%1&quot;).
+
+The built-in root certificates of Microsoft and the last one can&apos;t be removed.</source>
+        <translation>Kaldırılan bir kök sertifikayla imzalanmış dosyalar artık yayımcının sayılmaz: yayımcıya duyulan güven onlara izin vermez ve bu yayımcıya sahip Programlar onları reddeder (&quot;%1&quot;).
+
+Microsoft&apos;un yerleşik kök sertifikaları ve son sertifika kaldırılamaz.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>Tamam</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>İptal Et</translation>
+    </message>
+    <message>
+        <source>Edit Publisher</source>
+        <translation>Yayımcıyı Düzenle</translation>
+    </message>
+</context>
+<context>
     <name>PublisherField</name>
     <message>
         <source>None</source>
@@ -4472,6 +4507,10 @@ Böyle bir programa güvenilen yayımcıyla izin vermek için onu listeden kald�
     <message>
         <source>Failed to trust the publisher!</source>
         <translation>Yayımcıya güvenilemedi!</translation>
+    </message>
+    <message>
+        <source>Cannot edit the publisher</source>
+        <translation>Yayımcı Düzenlenemiyor</translation>
     </message>
     <message>
         <source>Cannot delete the publisher</source>

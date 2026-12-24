@@ -31,6 +31,16 @@ bool PublishersController::trustFilePublisher(
     return false;
 }
 
+bool PublishersController::removePublisherRoots(const QString &signer, const QStringList &roots)
+{
+    // The dialog's roots may be stale
+    Publisher publisher = confPublisherManager()->publisherBySigner(signer);
+    publisher.removeRoots(roots);
+
+    return checkResult(confPublisherManager()->updatePublisherRoots(publisher),
+            tr("Cannot edit the publisher"));
+}
+
 void PublishersController::deleteTrustedPublisher(quint16 publisherId)
 {
     checkResult(confPublisherManager()->deleteTrustedPublisher(publisherId),

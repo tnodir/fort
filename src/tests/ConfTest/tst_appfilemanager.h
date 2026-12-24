@@ -1309,3 +1309,37 @@ TEST_F(AppFileManagerTest, simulateFileOverrides)
     ASSERT_TRUE(simConn.file.unverified);
     ASSERT_EQ(simConn.file.publisher_id, 0);
 }
+
+// The running process's file isn't the publisher's by its removed root
+TEST_F(AppFileManagerTest, recheckRemovedPublisherRoot)
+{
+    Publisher publisher = addTestPublisher();
+    ASSERT_TRUE(publisher.isValid());
+
+    const QByteArray otherRoot = "89ABCDEF0123456789ABCDEF0123456789ABCDEF";
+    publisher.roots.append(otherRoot);
+    ASSERT_TRUE(m_confPublisherManager.addPublisher(publisher));
+
+    const qint64 appId = addApp("C:\\mask\\app.exe", publisher.publisherId);
+    ASSERT_NE(appId, 0);
+
+    collectAnswers();
+
+    AppInfo signedInfo = readInfo();
+    signedInfo.signStatus = AppInfo::SignValid;
+    signedInfo.signer = publisher.signer;
+    signedInfo.signerRoot = QByteArray::fromHex(otherRoot);
+
+    ASSERT_TRUE(checkMaskFile(1, appId, signedInfo));
+    ASSERT_EQ(m_answers[1].publisher_id, publisher.publisherId);
+    ASSERT_FALSE(isAppAlerted(appId));
+
+    m_answers.clear();
+
+    publisher.removeRoots({ otherRoot });
+    ASSERT_TRUE(m_confPublisherManager.updatePublisherRoots(publisher));
+
+    ASSERT_TRUE(waitAnswer(1));
+    ASSERT_EQ(m_answers[1].publisher_id, 0);
+    ASSERT_TRUE(isAppAlerted(appId));
+}

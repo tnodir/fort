@@ -4429,6 +4429,41 @@ Debifați „Proxy pentru UDP” în setările proxy-ului pentru a le bloca în 
     </message>
 </context>
 <context>
+    <name>PublisherEditDialog</name>
+    <message>
+        <source>Publisher:</source>
+        <translation>Editor:</translation>
+    </message>
+    <message>
+        <source>Root Certificates:</source>
+        <translation>Certificate rădăcină:</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Elimină</translation>
+    </message>
+    <message>
+        <source>The files signed by a removed root certificate aren&apos;t the publisher&apos;s anymore: its trust doesn&apos;t allow them, and the Programs with this publisher reject them (&quot;%1&quot;).
+
+The built-in root certificates of Microsoft and the last one can&apos;t be removed.</source>
+        <translation>Fișierele semnate cu un certificat rădăcină eliminat nu mai sunt ale editorului: încrederea în el nu le permite, iar Programele cu acest editor le resping („%1”).
+
+Certificatele rădăcină încorporate ale Microsoft și ultimul certificat nu pot fi eliminate.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Anulează</translation>
+    </message>
+    <message>
+        <source>Edit Publisher</source>
+        <translation>Editează editorul</translation>
+    </message>
+</context>
+<context>
     <name>PublisherField</name>
     <message>
         <source>None</source>
@@ -4473,6 +4508,10 @@ Eliminați un astfel de program din listă pentru a-l permite prin editorul de �
     <message>
         <source>Failed to trust the publisher!</source>
         <translation>Editorul nu a putut fi marcat ca de încredere!</translation>
+    </message>
+    <message>
+        <source>Cannot edit the publisher</source>
+        <translation>Editorul nu poate fi editat</translation>
     </message>
     <message>
         <source>Cannot delete the publisher</source>

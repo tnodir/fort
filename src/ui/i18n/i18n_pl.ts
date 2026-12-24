@@ -4429,6 +4429,41 @@ Odznacz &quot;Proxy dla UDP&quot; w ustawieniach proxy, aby je zablokować.</tra
     </message>
 </context>
 <context>
+    <name>PublisherEditDialog</name>
+    <message>
+        <source>Publisher:</source>
+        <translation>Wydawca:</translation>
+    </message>
+    <message>
+        <source>Root Certificates:</source>
+        <translation>Certyfikaty główne:</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Usuń</translation>
+    </message>
+    <message>
+        <source>The files signed by a removed root certificate aren&apos;t the publisher&apos;s anymore: its trust doesn&apos;t allow them, and the Programs with this publisher reject them (&quot;%1&quot;).
+
+The built-in root certificates of Microsoft and the last one can&apos;t be removed.</source>
+        <translation>Pliki podpisane usuniętym certyfikatem głównym nie są już plikami wydawcy: zaufanie do niego na nie nie zezwala, a Programy z tym wydawcą je odrzucają (&quot;%1&quot;).
+
+Wbudowanych certyfikatów głównych Microsoft i ostatniego certyfikatu nie można usunąć.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Anuluj</translation>
+    </message>
+    <message>
+        <source>Edit Publisher</source>
+        <translation>Edytuj wydawcę</translation>
+    </message>
+</context>
+<context>
     <name>PublisherField</name>
     <message>
         <source>None</source>
@@ -4473,6 +4508,10 @@ Usuń taki program z listy, aby zezwolić na niego przez zaufanego wydawcę.</tr
     <message>
         <source>Failed to trust the publisher!</source>
         <translation>Nie udało się zaufać wydawcy!</translation>
+    </message>
+    <message>
+        <source>Cannot edit the publisher</source>
+        <translation>Nie można edytować wydawcy</translation>
     </message>
     <message>
         <source>Cannot delete the publisher</source>

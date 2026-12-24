@@ -41,7 +41,6 @@ protected:
     }
 
     virtual int listMaxCount() const = 0;
-    virtual bool isItemEditable(int /*row*/) const { return true; }
     virtual bool isItemRemovable(int /*row*/) const { return true; }
     virtual QString removeConfirmText() const = 0;
 

@@ -15,6 +15,7 @@
 #include <user/iniuser.h>
 #include <util/fileutil.h>
 
+#include "publishereditdialog.h"
 #include "publisherscontroller.h"
 
 using namespace Fort;
@@ -89,6 +90,15 @@ void PublishersWindow::addNewItem()
         return;
 
     m_pathChecker->checkPath(FileUtil::normalizePath(filePath));
+}
+
+void PublishersWindow::editItem(int row)
+{
+    const auto &publisherRow = publisherListModel()->publisherRowAt(row);
+    if (publisherRow.isNull())
+        return;
+
+    openItemEditDialog(m_formPublisherEdit, ctrl(), publisherRow);
 }
 
 void PublishersWindow::deleteItem(int row)

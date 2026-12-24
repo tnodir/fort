@@ -4429,6 +4429,41 @@ Desmarque &quot;Proxy para UDP&quot; nas configurações do proxy para bloqueá-
     </message>
 </context>
 <context>
+    <name>PublisherEditDialog</name>
+    <message>
+        <source>Publisher:</source>
+        <translation>Editor:</translation>
+    </message>
+    <message>
+        <source>Root Certificates:</source>
+        <translation>Certificados Raiz:</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Remover</translation>
+    </message>
+    <message>
+        <source>The files signed by a removed root certificate aren&apos;t the publisher&apos;s anymore: its trust doesn&apos;t allow them, and the Programs with this publisher reject them (&quot;%1&quot;).
+
+The built-in root certificates of Microsoft and the last one can&apos;t be removed.</source>
+        <translation>Os arquivos assinados com um certificado raiz removido deixam de ser do editor: a confiança nele não os permite e os Programas com este editor os rejeitam (&quot;%1&quot;).
+
+Os certificados raiz integrados da Microsoft e o último certificado não podem ser removidos.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>Ok</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Edit Publisher</source>
+        <translation>Editar Editor</translation>
+    </message>
+</context>
+<context>
     <name>PublisherField</name>
     <message>
         <source>None</source>
@@ -4473,6 +4508,10 @@ Remova um programa da lista para permiti-lo pelo editor confiável.</translation
     <message>
         <source>Failed to trust the publisher!</source>
         <translation>Falha ao confiar no editor!</translation>
+    </message>
+    <message>
+        <source>Cannot edit the publisher</source>
+        <translation>Não é possível editar o editor</translation>
     </message>
     <message>
         <source>Cannot delete the publisher</source>

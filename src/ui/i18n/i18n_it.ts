@@ -4429,6 +4429,41 @@ Deseleziona &quot;Proxy UDP&quot; nelle impostazioni del proxy per bloccarli inv
     </message>
 </context>
 <context>
+    <name>PublisherEditDialog</name>
+    <message>
+        <source>Publisher:</source>
+        <translation>Autore:</translation>
+    </message>
+    <message>
+        <source>Root Certificates:</source>
+        <translation>Certificati radice:</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Rimuovi</translation>
+    </message>
+    <message>
+        <source>The files signed by a removed root certificate aren&apos;t the publisher&apos;s anymore: its trust doesn&apos;t allow them, and the Programs with this publisher reject them (&quot;%1&quot;).
+
+The built-in root certificates of Microsoft and the last one can&apos;t be removed.</source>
+        <translation>I file firmati con un certificato radice rimosso non sono più dell&apos;autore: la sua attendibilità non li consente e i Programmi con questo autore li rifiutano (&quot;%1&quot;).
+
+I certificati radice integrati di Microsoft e l&apos;ultimo certificato non possono essere rimossi.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>Ok</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annulla</translation>
+    </message>
+    <message>
+        <source>Edit Publisher</source>
+        <translation>Modifica autore</translation>
+    </message>
+</context>
+<context>
     <name>PublisherField</name>
     <message>
         <source>None</source>
@@ -4473,6 +4508,10 @@ Rimuovi un programma dall&apos;elenco per consentirlo tramite l&apos;autore atte
     <message>
         <source>Failed to trust the publisher!</source>
         <translation>Impossibile considerare attendibile l&apos;autore!</translation>
+    </message>
+    <message>
+        <source>Cannot edit the publisher</source>
+        <translation>Impossibile modificare l&apos;autore</translation>
     </message>
     <message>
         <source>Cannot delete the publisher</source>

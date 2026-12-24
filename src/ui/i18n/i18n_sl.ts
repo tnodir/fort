@@ -4429,6 +4429,41 @@ Odznačite &quot;Proxy za UDP&quot; v nastavitvah proxyja, da jih namesto tega b
     </message>
 </context>
 <context>
+    <name>PublisherEditDialog</name>
+    <message>
+        <source>Publisher:</source>
+        <translation>Izdajatelj:</translation>
+    </message>
+    <message>
+        <source>Root Certificates:</source>
+        <translation>Korenska potrdila:</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Odstrani</translation>
+    </message>
+    <message>
+        <source>The files signed by a removed root certificate aren&apos;t the publisher&apos;s anymore: its trust doesn&apos;t allow them, and the Programs with this publisher reject them (&quot;%1&quot;).
+
+The built-in root certificates of Microsoft and the last one can&apos;t be removed.</source>
+        <translation>Datoteke, podpisane z odstranjenim korenskim potrdilom, niso več izdajateljeve: zaupanje vanj jih ne dovoli, Programi s tem izdajateljem pa jih zavrnejo (&quot;%1&quot;).
+
+Vgrajenih korenskih potrdil Microsoft in zadnjega potrdila ni mogoče odstraniti.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>Vredu</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Prekliči</translation>
+    </message>
+    <message>
+        <source>Edit Publisher</source>
+        <translation>Uredi izdajatelja</translation>
+    </message>
+</context>
+<context>
     <name>PublisherField</name>
     <message>
         <source>None</source>
@@ -4473,6 +4508,10 @@ Odstranite tak program s seznama, da ga dovolite po zaupanja vrednem izdajatelju
     <message>
         <source>Failed to trust the publisher!</source>
         <translation>Izdajatelju ni bilo mogoče zaupati!</translation>
+    </message>
+    <message>
+        <source>Cannot edit the publisher</source>
+        <translation>Izdajatelja ni mogoče urejati</translation>
     </message>
     <message>
         <source>Cannot delete the publisher</source>

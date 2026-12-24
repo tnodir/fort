@@ -4429,6 +4429,41 @@ Décochez &quot;Proxy pour UDP&quot; dans les paramètres du proxy pour les bloq
     </message>
 </context>
 <context>
+    <name>PublisherEditDialog</name>
+    <message>
+        <source>Publisher:</source>
+        <translation>Éditeur :</translation>
+    </message>
+    <message>
+        <source>Root Certificates:</source>
+        <translation>Certificats racines :</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Retirer</translation>
+    </message>
+    <message>
+        <source>The files signed by a removed root certificate aren&apos;t the publisher&apos;s anymore: its trust doesn&apos;t allow them, and the Programs with this publisher reject them (&quot;%1&quot;).
+
+The built-in root certificates of Microsoft and the last one can&apos;t be removed.</source>
+        <translation>Les fichiers signés avec un certificat racine retiré ne sont plus ceux de l&apos;éditeur : son approbation ne les autorise pas et les Programmes avec cet éditeur les rejettent (&quot;%1&quot;).
+
+Les certificats racines intégrés de Microsoft et le dernier certificat ne peuvent pas être retirés.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>Ok</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annuler</translation>
+    </message>
+    <message>
+        <source>Edit Publisher</source>
+        <translation>Éditer l&apos;éditeur</translation>
+    </message>
+</context>
+<context>
     <name>PublisherField</name>
     <message>
         <source>None</source>
@@ -4473,6 +4508,10 @@ Retirez un tel programme de la liste pour l&apos;autoriser par l&apos;éditeur a
     <message>
         <source>Failed to trust the publisher!</source>
         <translation>Impossible d&apos;approuver l&apos;éditeur !</translation>
+    </message>
+    <message>
+        <source>Cannot edit the publisher</source>
+        <translation>Impossible d&apos;éditer l&apos;éditeur</translation>
     </message>
     <message>
         <source>Cannot delete the publisher</source>

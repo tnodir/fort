@@ -153,7 +153,7 @@ void ListWindow::setupListViewChanged()
     const auto refreshListViewChanged = [&] {
         const int listIndex = listCurrentIndex();
         const bool itemSelected = (listIndex >= 0);
-        m_actEdit->setEnabled(itemSelected && isItemEditable(listIndex));
+        m_actEdit->setEnabled(itemSelected);
         m_actRemove->setEnabled(itemSelected && isItemRemovable(listIndex));
     };
 

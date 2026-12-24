@@ -156,9 +156,16 @@ bool ConfPublisherManager::addPublisher(Publisher &publisher)
 
 bool ConfPublisherManager::updatePublisherRoots(const Publisher &publisher)
 {
-    m_signersCache.remove(publisher.signer);
+    // Check the saved signer's roots
+    Publisher saved = publisher;
+    saved.signer = publisherSignerById(publisher.publisherId);
 
-    if (!executeWrite(sqlUpdatePublisherRoots, { publisher.publisherId, publisher.rootsText() }))
+    if (saved.signer.isEmpty() || !saved.hasRequiredRoots())
+        return false;
+
+    m_signersCache.remove(saved.signer);
+
+    if (!executeWrite(sqlUpdatePublisherRoots, { saved.publisherId, saved.rootsText() }))
         return false;
 
     emit publishersChanged();

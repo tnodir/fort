@@ -4429,6 +4429,41 @@ Deaktivieren Sie &quot;Proxy für UDP&quot; in den Einstellungen des Proxys, um 
     </message>
 </context>
 <context>
+    <name>PublisherEditDialog</name>
+    <message>
+        <source>Publisher:</source>
+        <translation>Herausgeber:</translation>
+    </message>
+    <message>
+        <source>Root Certificates:</source>
+        <translation>Stammzertifikate:</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Entfernen</translation>
+    </message>
+    <message>
+        <source>The files signed by a removed root certificate aren&apos;t the publisher&apos;s anymore: its trust doesn&apos;t allow them, and the Programs with this publisher reject them (&quot;%1&quot;).
+
+The built-in root certificates of Microsoft and the last one can&apos;t be removed.</source>
+        <translation>Die mit einem entfernten Stammzertifikat signierten Dateien gelten nicht mehr als Dateien des Herausgebers: Das Vertrauen in ihn lässt sie nicht zu, und die Programme mit diesem Herausgeber lehnen sie ab (&quot;%1&quot;).
+
+Die integrierten Stammzertifikate von Microsoft und das letzte Stammzertifikat können nicht entfernt werden.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Abbrechen</translation>
+    </message>
+    <message>
+        <source>Edit Publisher</source>
+        <translation>Herausgeber bearbeiten</translation>
+    </message>
+</context>
+<context>
     <name>PublisherField</name>
     <message>
         <source>None</source>
@@ -4473,6 +4508,10 @@ Entfernen Sie ein solches Programm aus der Liste, um es durch den vertrauenswür
     <message>
         <source>Failed to trust the publisher!</source>
         <translation>Dem Herausgeber konnte nicht vertraut werden!</translation>
+    </message>
+    <message>
+        <source>Cannot edit the publisher</source>
+        <translation>Herausgeber kann nicht bearbeitet werden</translation>
     </message>
     <message>
         <source>Cannot delete the publisher</source>

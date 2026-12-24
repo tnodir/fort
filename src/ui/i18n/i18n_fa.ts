@@ -4429,6 +4429,41 @@ Clear &quot;Proxy UDP&quot; in the proxy&apos;s settings to block them instead.<
     </message>
 </context>
 <context>
+    <name>PublisherEditDialog</name>
+    <message>
+        <source>Publisher:</source>
+        <translation>ناشر:</translation>
+    </message>
+    <message>
+        <source>Root Certificates:</source>
+        <translation>گواهی‌های ریشه:</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>حذف</translation>
+    </message>
+    <message>
+        <source>The files signed by a removed root certificate aren&apos;t the publisher&apos;s anymore: its trust doesn&apos;t allow them, and the Programs with this publisher reject them (&quot;%1&quot;).
+
+The built-in root certificates of Microsoft and the last one can&apos;t be removed.</source>
+        <translation>فایل‌های امضاشده با گواهی ریشه حذف‌شده دیگر متعلق به ناشر نیستند: اعتماد به ناشر آن‌ها را مجاز نمی‌کند و برنامه‌های دارای این ناشر آن‌ها را رد می‌کنند («%1»).
+
+گواهی‌های ریشه داخلی Microsoft و آخرین گواهی قابل حذف نیستند.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>تأیید</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>انصراف</translation>
+    </message>
+    <message>
+        <source>Edit Publisher</source>
+        <translation>ویرایش ناشر</translation>
+    </message>
+</context>
+<context>
     <name>PublisherField</name>
     <message>
         <source>None</source>
@@ -4473,6 +4508,10 @@ Remove such a program from the list to allow it by the trusted publisher.</sourc
     <message>
         <source>Failed to trust the publisher!</source>
         <translation>اعتماد به ناشر ناموفق بود!</translation>
+    </message>
+    <message>
+        <source>Cannot edit the publisher</source>
+        <translation>ویرایش ناشر ممکن نیست</translation>
     </message>
     <message>
         <source>Cannot delete the publisher</source>

@@ -302,3 +302,78 @@ TEST_F(ConfPublisherManagerTest, publisherWithoutRoot)
     ASSERT_FALSE(m_confPublisherManager.addPublisher(rootless));
     ASSERT_EQ(m_confPublisherManager.publisherBySigner(publisher.signer).roots, publisher.roots);
 }
+
+// The roots' removal: not of the last one
+TEST_F(ConfPublisherManagerTest, removePublisherRoots)
+{
+    const QString root = testPublisher().roots.constFirst();
+    const QString otherRoot = "89ABCDEF0123456789ABCDEF0123456789ABCDEF";
+
+    Publisher publisher = testPublisher();
+    publisher.roots.append(otherRoot);
+    ASSERT_TRUE(m_confPublisherManager.addTrustedPublisher(publisher));
+
+    ASSERT_TRUE(publisher.isRootRemovable(root));
+    ASSERT_TRUE(publisher.isRootRemovable(otherRoot));
+
+    // Cache the signer
+    ASSERT_EQ(m_confPublisherManager.publisherBySigner(publisher.signer).roots.size(), 2);
+
+    QSignalSpy spy(&m_confPublisherManager, &ConfPublisherManager::publishersChanged);
+
+    publisher.removeRoots({ otherRoot });
+    ASSERT_TRUE(m_confPublisherManager.updatePublisherRoots(publisher));
+    ASSERT_EQ(
+            m_confPublisherManager.publisherBySigner(publisher.signer).roots, QStringList { root });
+    ASSERT_EQ(spy.count(), 1);
+
+    // The removed root's file isn't the publisher's
+    Publisher filePublisher = testPublisher();
+    filePublisher.roots = { otherRoot };
+    ASSERT_TRUE(m_confPublisherManager.isAnotherRoot(filePublisher));
+
+    // The last root
+    ASSERT_FALSE(publisher.isRootRemovable(root));
+
+    publisher.removeRoots({ root });
+    ASSERT_FALSE(m_confPublisherManager.updatePublisherRoots(publisher));
+    ASSERT_EQ(
+            m_confPublisherManager.publisherBySigner(publisher.signer).roots, QStringList { root });
+
+    // An unknown publisher
+    publisher = testPublisher();
+    ASSERT_FALSE(m_confPublisherManager.updatePublisherRoots(publisher));
+    ASSERT_EQ(spy.count(), 1);
+}
+
+// The known publishers keep their built-in roots
+TEST_F(ConfPublisherManagerTest, removeKnownPublisherRoots)
+{
+    const Publisher known = Publisher::knownPublishers().constFirst();
+    const QString userRoot = testPublisher().roots.constFirst();
+
+    Publisher publisher = known;
+    publisher.roots = { userRoot };
+    ASSERT_TRUE(m_confPublisherManager.addPublisher(publisher));
+    ASSERT_EQ(publisher.roots.size(), known.roots.size() + 1);
+
+    ASSERT_TRUE(publisher.isRootRemovable(userRoot));
+
+    for (const QString &root : known.roots) {
+        ASSERT_FALSE(publisher.isRootRemovable(root));
+
+        Publisher rootless = publisher;
+        rootless.removeRoots({ root });
+        ASSERT_FALSE(m_confPublisherManager.updatePublisherRoots(rootless));
+
+        // By the saved signer
+        rootless.signer = testPublisher().signer;
+        ASSERT_FALSE(m_confPublisherManager.updatePublisherRoots(rootless));
+    }
+
+    ASSERT_EQ(m_confPublisherManager.publisherBySigner(known.signer).roots, publisher.roots);
+
+    publisher.removeRoots({ userRoot });
+    ASSERT_TRUE(m_confPublisherManager.updatePublisherRoots(publisher));
+    ASSERT_EQ(m_confPublisherManager.publisherBySigner(known.signer).roots, known.roots);
+}

@@ -25,6 +25,12 @@ public:
 
     // Appends the missing roots: returns true, if any is appended
     bool addRoots(const QStringList &newRoots);
+    void removeRoots(const QStringList &oldRoots);
+
+    // Not a built-in root of a known publisher, nor the last one
+    bool isRootRemovable(const QString &root) const;
+    // Has a root and, if it's a known publisher, its built-in ones
+    bool hasRequiredRoots() const;
 
     QString rootsText() const { return roots.join(','); }
     void setRootsText(const QString &text);
@@ -35,6 +41,8 @@ public:
     // The publishers of the Windows files, known by the code: pinned to the Microsoft roots
     static QVector<Publisher> knownPublishers();
     static bool isKnownSigner(const QString &signer);
+    // The built-in roots; empty, if the signer isn't known
+    static QStringList knownSignerRoots(const QString &signer);
 
 public:
     quint16 publisherId = 0; // 0 - none

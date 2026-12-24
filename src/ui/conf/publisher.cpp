@@ -31,6 +31,15 @@ inline constexpr const char *microsoftRoots[] = {
     "CDD4EEAE6000AC7F40C3802C171E30148030C072", // Microsoft Root Certificate Authority (2001)
 };
 
+QStringList microsoftRootList()
+{
+    QStringList roots;
+    for (const char *root : microsoftRoots) {
+        roots.append(QLatin1String(root));
+    }
+
+    return roots;
+}
 }
 
 bool Publisher::isExcludedFile(const QString &filePath)
@@ -70,6 +79,21 @@ bool Publisher::addRoots(const QStringList &newRoots)
     return roots.size() != count;
 }
 
+void Publisher::removeRoots(const QStringList &oldRoots)
+{
+    roots.removeIf([&](const QString &root) { return oldRoots.contains(root); });
+}
+
+bool Publisher::isRootRemovable(const QString &root) const
+{
+    return roots.size() > 1 && !knownSignerRoots(signer).contains(root);
+}
+
+bool Publisher::hasRequiredRoots() const
+{
+    return isPinned() && hasRoots(knownSignerRoots(signer));
+}
+
 void Publisher::setRootsText(const QString &text)
 {
     roots = text.split(',', Qt::SkipEmptyParts);
@@ -82,10 +106,7 @@ QString Publisher::rootText(const QByteArray &rootThumbprint)
 
 QVector<Publisher> Publisher::knownPublishers()
 {
-    QStringList roots;
-    for (const char *root : microsoftRoots) {
-        roots.append(QLatin1String(root));
-    }
+    const QStringList roots = microsoftRootList();
 
     QVector<Publisher> list;
     for (const KnownPublisher &known : knownPublisherList) {
@@ -103,4 +124,9 @@ bool Publisher::isKnownSigner(const QString &signer)
     }
 
     return false;
+}
+
+QStringList Publisher::knownSignerRoots(const QString &signer)
+{
+    return isKnownSigner(signer) ? microsoftRootList() : QStringList();
 }

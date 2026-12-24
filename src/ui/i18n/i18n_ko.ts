@@ -4429,6 +4429,41 @@ Clear &quot;Proxy UDP&quot; in the proxy&apos;s settings to block them instead.<
     </message>
 </context>
 <context>
+    <name>PublisherEditDialog</name>
+    <message>
+        <source>Publisher:</source>
+        <translation>게시자:</translation>
+    </message>
+    <message>
+        <source>Root Certificates:</source>
+        <translation>루트 인증서:</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>제거</translation>
+    </message>
+    <message>
+        <source>The files signed by a removed root certificate aren&apos;t the publisher&apos;s anymore: its trust doesn&apos;t allow them, and the Programs with this publisher reject them (&quot;%1&quot;).
+
+The built-in root certificates of Microsoft and the last one can&apos;t be removed.</source>
+        <translation>제거된 루트 인증서로 서명된 파일은 더 이상 게시자의 파일이 아닙니다: 게시자에 대한 신뢰로 허용되지 않으며, 이 게시자가 지정된 프로그램은 해당 파일을 거부합니다(&quot;%1&quot;).
+
+Microsoft의 기본 제공 루트 인증서와 마지막 인증서는 제거할 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>확인</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>취소</translation>
+    </message>
+    <message>
+        <source>Edit Publisher</source>
+        <translation>게시자 편집</translation>
+    </message>
+</context>
+<context>
     <name>PublisherField</name>
     <message>
         <source>None</source>
@@ -4473,6 +4508,10 @@ Remove such a program from the list to allow it by the trusted publisher.</sourc
     <message>
         <source>Failed to trust the publisher!</source>
         <translation>게시자를 신뢰하지 못했습니다!</translation>
+    </message>
+    <message>
+        <source>Cannot edit the publisher</source>
+        <translation>게시자를 편집할 수 없음</translation>
     </message>
     <message>
         <source>Cannot delete the publisher</source>

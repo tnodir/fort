@@ -32,7 +32,7 @@ public:
 
     // Adds the publisher, if its signer is new, else appends its new roots; fills its id and roots
     virtual bool addPublisher(Publisher &publisher);
-    // Sets the publisher's roots, e.g. back
+    // Sets the publisher's roots, e.g. back: not without a root or a known publisher's built-in one
     virtual bool updatePublisherRoots(const Publisher &publisher);
     // Deletes the publisher, if no Program or trust refers to it
     virtual bool deletePublisher(quint16 publisherId);

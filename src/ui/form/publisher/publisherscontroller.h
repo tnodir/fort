@@ -20,6 +20,7 @@ protected:
 
 public slots:
     bool trustPublisher(const Publisher &filePublisher);
+    bool removePublisherRoots(const QString &signer, const QStringList &roots);
     void deleteTrustedPublisher(quint16 publisherId);
 };
 

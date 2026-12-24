@@ -4429,6 +4429,41 @@ Clear &quot;Proxy UDP&quot; in the proxy&apos;s settings to block them instead.<
     </message>
 </context>
 <context>
+    <name>PublisherEditDialog</name>
+    <message>
+        <source>Publisher:</source>
+        <translation>発行元:</translation>
+    </message>
+    <message>
+        <source>Root Certificates:</source>
+        <translation>ルート証明書:</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>削除</translation>
+    </message>
+    <message>
+        <source>The files signed by a removed root certificate aren&apos;t the publisher&apos;s anymore: its trust doesn&apos;t allow them, and the Programs with this publisher reject them (&quot;%1&quot;).
+
+The built-in root certificates of Microsoft and the last one can&apos;t be removed.</source>
+        <translation>削除されたルート証明書で署名されたファイルは、この発行元のものではなくなります: 発行元への信頼では許可されず、この発行元を指定したプログラムはそれらを拒否します (「%1」)。
+
+Microsoft の組み込みルート証明書と最後のルート証明書は削除できません。</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>キャンセル</translation>
+    </message>
+    <message>
+        <source>Edit Publisher</source>
+        <translation>発行元の編集</translation>
+    </message>
+</context>
+<context>
     <name>PublisherField</name>
     <message>
         <source>None</source>
@@ -4473,6 +4508,10 @@ Remove such a program from the list to allow it by the trusted publisher.</sourc
     <message>
         <source>Failed to trust the publisher!</source>
         <translation>発行元を信頼できませんでした!</translation>
+    </message>
+    <message>
+        <source>Cannot edit the publisher</source>
+        <translation>発行元を編集できません</translation>
     </message>
     <message>
         <source>Cannot delete the publisher</source>

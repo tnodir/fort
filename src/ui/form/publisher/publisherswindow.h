@@ -6,6 +6,7 @@
 
 class AppPathChecker;
 class Publisher;
+class PublisherEditDialog;
 class PublisherListModel;
 class PublishersController;
 
@@ -29,12 +30,11 @@ public:
 
 protected:
     int listMaxCount() const override;
-    bool isItemEditable(int /*row*/) const override { return false; }
     bool isItemRemovable(int row) const override;
     QString removeConfirmText() const override;
 
     void addNewItem() override;
-    void editItem(int /*row*/) override { }
+    void editItem(int row) override;
     void deleteItem(int row) override;
 
 protected slots:
@@ -52,6 +52,8 @@ private:
 
 private:
     AppPathChecker *m_pathChecker = nullptr; // its file waits for the signature's check
+
+    PublisherEditDialog *m_formPublisherEdit = nullptr;
 };
 
 #endif // PUBLISHERSWINDOW_H

@@ -4429,6 +4429,41 @@ Bỏ chọn &quot;Proxy cho UDP&quot; trong cài đặt của proxy để chặn
     </message>
 </context>
 <context>
+    <name>PublisherEditDialog</name>
+    <message>
+        <source>Publisher:</source>
+        <translation>Nhà phát hành:</translation>
+    </message>
+    <message>
+        <source>Root Certificates:</source>
+        <translation>Chứng chỉ gốc:</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Gỡ bỏ</translation>
+    </message>
+    <message>
+        <source>The files signed by a removed root certificate aren&apos;t the publisher&apos;s anymore: its trust doesn&apos;t allow them, and the Programs with this publisher reject them (&quot;%1&quot;).
+
+The built-in root certificates of Microsoft and the last one can&apos;t be removed.</source>
+        <translation>Các tệp được ký với chứng chỉ gốc đã gỡ bỏ không còn là của nhà phát hành: sự tin cậy không cho phép chúng, và các Chương trình có nhà phát hành này từ chối chúng (&quot;%1&quot;).
+
+Không thể gỡ bỏ các chứng chỉ gốc tích hợp của Microsoft và chứng chỉ cuối cùng.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Hủy</translation>
+    </message>
+    <message>
+        <source>Edit Publisher</source>
+        <translation>Chỉnh sửa nhà phát hành</translation>
+    </message>
+</context>
+<context>
     <name>PublisherField</name>
     <message>
         <source>None</source>
@@ -4473,6 +4508,10 @@ Gỡ bỏ chương trình khỏi danh sách để cho phép nó theo nhà phát 
     <message>
         <source>Failed to trust the publisher!</source>
         <translation>Không thể tin cậy nhà phát hành!</translation>
+    </message>
+    <message>
+        <source>Cannot edit the publisher</source>
+        <translation>Không thể chỉnh sửa nhà phát hành</translation>
     </message>
     <message>
         <source>Cannot delete the publisher</source>

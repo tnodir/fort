@@ -4429,6 +4429,41 @@ Clear &quot;Proxy UDP&quot; in the proxy&apos;s settings to block them instead.<
     </message>
 </context>
 <context>
+    <name>PublisherEditDialog</name>
+    <message>
+        <source>Publisher:</source>
+        <translation>الناشر:</translation>
+    </message>
+    <message>
+        <source>Root Certificates:</source>
+        <translation>شهادات الجذر:</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>حذف</translation>
+    </message>
+    <message>
+        <source>The files signed by a removed root certificate aren&apos;t the publisher&apos;s anymore: its trust doesn&apos;t allow them, and the Programs with this publisher reject them (&quot;%1&quot;).
+
+The built-in root certificates of Microsoft and the last one can&apos;t be removed.</source>
+        <translation>الملفات الموقَّعة بشهادة جذر محذوفة لم تعد ملفات الناشر: الوثوق به لا يسمح بها، والبرامج ذات هذا الناشر ترفضها (&quot;%1&quot;).
+
+لا يمكن حذف شهادات الجذر المضمّنة من Microsoft ولا الشهادة الأخيرة.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>موافق</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>إلغاء</translation>
+    </message>
+    <message>
+        <source>Edit Publisher</source>
+        <translation>تعديل الناشر</translation>
+    </message>
+</context>
+<context>
     <name>PublisherField</name>
     <message>
         <source>None</source>
@@ -4473,6 +4508,10 @@ Remove such a program from the list to allow it by the trusted publisher.</sourc
     <message>
         <source>Failed to trust the publisher!</source>
         <translation>فشل الوثوق بالناشر!</translation>
+    </message>
+    <message>
+        <source>Cannot edit the publisher</source>
+        <translation>لا يمكن تعديل الناشر</translation>
     </message>
     <message>
         <source>Cannot delete the publisher</source>
