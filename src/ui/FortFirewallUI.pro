@@ -304,12 +304,15 @@ SOURCES += \
     model/applistmodelheaderdata.cpp \
     model/apppendingconnsearchmodel.cpp \
     model/appstatmodel.cpp \
+    model/connhistoryfilter.cpp \
+    model/connhistorymodel.cpp \
     model/connlistmodel.cpp \
     model/connrowcomparator.cpp \
     model/connsearchmodel.cpp \
     model/conntextmatcher.cpp \
     model/graphlistmodel.cpp \
     model/grouplistmodel.cpp \
+    model/historymodel.cpp \
     model/pendingconnsearchmodel.cpp \
     model/proxylistmodel.cpp \
     model/rulelistmodel.cpp \
@@ -788,6 +791,9 @@ HEADERS += \
     model/apppendingconnsearchmodel.h \
     model/appstatcolumn.h \
     model/appstatmodel.h \
+    model/connhistorycolumn.h \
+    model/connhistoryfilter.h \
+    model/connhistorymodel.h \
     model/connlistcolumn.h \
     model/connlistmodel.h \
     model/connrowcomparator.h \
@@ -795,6 +801,7 @@ HEADERS += \
     model/conntextmatcher.h \
     model/graphlistmodel.h \
     model/grouplistmodel.h \
+    model/historymodel.h \
     model/pendingconnsearchmodel.h \
     model/proxylistmodel.h \
     model/rulelistmodel.h \

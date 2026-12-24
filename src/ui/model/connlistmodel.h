@@ -39,6 +39,9 @@ public:
 
     QString rowsAsFilter(const QVector<int> &rows) const;
 
+    // The columns are of the sqlBase()
+    static void fillConnRow(ConnRow &connRow, const SqliteStmt &stmt);
+
     // The connection's text, tool tip, icon or font
     static QVariant connData(const ConnRow &connRow, ConnListColumn column, int role);
 
@@ -85,8 +88,6 @@ protected:
     ConnRow &connRow() const { return m_connRow; }
 
     void fillQueryVarsForRow(QVariantHash & /*vars*/, int /*row*/) const override { }
-
-    static void fillConnRow(ConnRow &connRow, const SqliteStmt &stmt);
 
     virtual StatConnManager *connManager() const;
 
