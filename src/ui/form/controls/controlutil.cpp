@@ -330,6 +330,23 @@ QToolButton *ControlUtil::createCheckableIconToolButton(
     return c;
 }
 
+QToolButton *ControlUtil::createFlagToolButton(
+        const QString &iconPath, const std::function<void()> &onClicked)
+{
+    auto c = createIconToolButton(QString(), onClicked);
+    c->setCheckable(true);
+    c->setIcon(IconUtil::grayUncheckedIcon(iconPath, QSize(16, 16)));
+
+    return c;
+}
+
+void ControlUtil::setFlagToolButton(
+        QToolButton *c, bool checked, const QString &onText, const QString &offText)
+{
+    c->setChecked(checked);
+    c->setToolTip(checked ? onText : offText);
+}
+
 QToolButton *ControlUtil::createClearButton(const std::function<void()> &onClicked)
 {
     auto c = createIconToolButton(QString(), onClicked);

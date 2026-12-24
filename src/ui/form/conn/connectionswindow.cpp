@@ -28,7 +28,6 @@
 #include <user/iniuser.h>
 #include <util/guiutil.h>
 #include <util/iconcache.h>
-#include <util/iconutil.h>
 #include <util/net/actionrange.h>
 #include <util/net/netformatutil.h>
 #include <util/osutil.h>
@@ -42,25 +41,6 @@ using namespace Fort;
 namespace {
 
 inline constexpr auto iconSize = QSize(16, 16);
-
-// The unchecked button's icon is grayed
-void updateLogConnButton(
-        QToolButton *c, bool enabled, const QString &onText, const QString &offText)
-{
-    c->setChecked(enabled);
-    c->setToolTip(enabled ? onText : offText);
-}
-
-QToolButton *createLogConnButton(quint8 actionTypeId, const std::function<void()> &onClicked)
-{
-    const auto iconPath = ActionRange::actionTypeIconPath(actionTypeId);
-
-    auto c = ControlUtil::createIconToolButton(QString(), onClicked);
-    c->setCheckable(true);
-    c->setIcon(IconUtil::grayUncheckedIcon(iconPath, iconSize));
-
-    return c;
-}
 
 }
 
@@ -188,9 +168,9 @@ bool ConnectionsWindow::logBlockedConn() const
 
 void ConnectionsWindow::updateLogConnIcons()
 {
-    updateLogConnButton(m_btLogAllowedConn, logAllowedConn(),
+    ControlUtil::setFlagToolButton(m_btLogAllowedConn, logAllowedConn(),
             tr("Allowed connections are collected"), tr("Allowed connections are not collected"));
-    updateLogConnButton(m_btLogBlockedConn, logBlockedConn(),
+    ControlUtil::setFlagToolButton(m_btLogBlockedConn, logBlockedConn(),
             tr("Blocked connections are collected"), tr("Blocked connections are not collected"));
 
     m_iconLogAlertedConn->setVisible(conf().logAlertedConn());
@@ -524,12 +504,14 @@ void ConnectionsWindow::setupAutoScroll()
 
 void ConnectionsWindow::setupLogConnIcons()
 {
-    m_btLogAllowedConn =
-            createLogConnButton(FORT_RULE_FILTER_ACTION_ALLOW, [&] { saveLogConnFlags(); });
+    m_btLogAllowedConn = ControlUtil::createFlagToolButton(
+            ActionRange::actionTypeIconPath(FORT_RULE_FILTER_ACTION_ALLOW),
+            [&] { saveLogConnFlags(); });
     m_btLogAllowedConn->setObjectName("btLogAllowedConn");
 
-    m_btLogBlockedConn =
-            createLogConnButton(FORT_RULE_FILTER_ACTION_BLOCK, [&] { saveLogConnFlags(); });
+    m_btLogBlockedConn = ControlUtil::createFlagToolButton(
+            ActionRange::actionTypeIconPath(FORT_RULE_FILTER_ACTION_BLOCK),
+            [&] { saveLogConnFlags(); });
     m_btLogBlockedConn->setObjectName("btLogBlockedConn");
 
     m_iconLogAlertedConn = ControlUtil::createIconLabel(":/icons/error.png", iconSize);

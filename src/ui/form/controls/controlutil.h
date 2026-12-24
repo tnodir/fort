@@ -93,6 +93,12 @@ public:
     static QToolButton *createCheckableIconToolButton(
             const QString &iconPath, const QString &checkedIconPath);
 
+    // Shows a flag: grayed, while it's unchecked
+    static QToolButton *createFlagToolButton(
+            const QString &iconPath, const std::function<void()> &onClicked);
+    static void setFlagToolButton(
+            QToolButton *c, bool checked, const QString &onText, const QString &offText);
+
     // As the line edits' Clear button
     static QToolButton *createClearButton(const std::function<void()> &onClicked);
 
