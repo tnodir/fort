@@ -161,6 +161,10 @@ enum Command : quint8 {
     Rpc_PendingConnManager_connCleared,
     Rpc_PendingConnManager_connHostsChanged,
 
+    Rpc_ConnTrafManager_clearHistory,
+    Rpc_ConnTrafManager_clearAppHistory,
+    Rpc_ConnTrafManager_historyChanged,
+
     Rpc_ProxyManager_updateState,
 
     Rpc_ServiceInfoManager_trackService,
@@ -216,6 +220,7 @@ enum RpcManager : qint8 {
     Rpc_StatManager,
     Rpc_StatConnManager,
     Rpc_PendingConnManager,
+    Rpc_ConnTrafManager,
     Rpc_ProxyManager,
     Rpc_ServiceInfoManager,
     Rpc_TaskManager,

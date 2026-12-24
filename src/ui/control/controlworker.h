@@ -17,6 +17,8 @@ public:
     static constexpr int defaultWaitMsecs = 700;
     // Over the usual copying of a large DB
     static constexpr int backupWaitMsecs = 5 * 60 * 1000;
+    // Over the usual clearing and shrinking of a large DB
+    static constexpr int clearWaitMsecs = 20 * 1000;
     // The command's password dialog is closed after it
     static constexpr int passwordWaitMsecs = 2 * 60 * 1000;
     static constexpr int resultWaitCount = 3;

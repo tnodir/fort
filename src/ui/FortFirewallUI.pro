@@ -336,6 +336,7 @@ SOURCES += \
     rpc/confspeedlimitmanagerrpc.cpp \
     rpc/conftimeperiodmanagerrpc.cpp \
     rpc/confzonemanagerrpc.cpp \
+    rpc/conntrafmanagerrpc.cpp \
     rpc/dberrormanagerrpc.cpp \
     rpc/dnsmanagerrpc.cpp \
     rpc/drivermanagerrpc.cpp \
@@ -821,6 +822,7 @@ HEADERS += \
     rpc/confspeedlimitmanagerrpc.h \
     rpc/conftimeperiodmanagerrpc.h \
     rpc/confzonemanagerrpc.h \
+    rpc/conntrafmanagerrpc.h \
     rpc/dberrormanagerrpc.h \
     rpc/dnsmanagerrpc.h \
     rpc/drivermanagerrpc.h \

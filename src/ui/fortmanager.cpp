@@ -44,6 +44,7 @@
 #include <rpc/confspeedlimitmanagerrpc.h>
 #include <rpc/conftimeperiodmanagerrpc.h>
 #include <rpc/confzonemanagerrpc.h>
+#include <rpc/conntrafmanagerrpc.h>
 #include <rpc/dberrormanagerrpc.h>
 #include <rpc/dnsmanagerrpc.h>
 #include <rpc/drivermanagerrpc.h>
@@ -181,6 +182,7 @@ inline void setupClientServices(IocContainer *ioc, const FortSettings *settings)
     ioc->setService<StatManager>(new StatManagerRpc(settings->statFilePath()));
     ioc->setService<StatConnManager>(new StatConnManagerRpc(settings->statConnFilePath()));
     ioc->setService<PendingConnManager>(new PendingConnManagerRpc(settings->pendingConnFilePath()));
+    ioc->setService<ConnTrafManager>(new ConnTrafManagerRpc(settings->historyFilePath()));
 #if !defined(FORT_WIN7_COMPAT)
     ioc->setService<ProxyManager>(new ProxyManagerRpc());
 #endif
