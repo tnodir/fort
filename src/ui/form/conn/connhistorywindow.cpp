@@ -8,6 +8,7 @@
 #include <QMenu>
 #include <QPushButton>
 #include <QStackedWidget>
+#include <QTabBar>
 #include <QToolButton>
 #include <QVBoxLayout>
 
@@ -23,6 +24,7 @@
 #include <fortglobal.h>
 #include <manager/windowmanager.h>
 #include <model/connhistorymodel.h>
+#include <model/trafhistorymodel.h>
 #include <user/iniuser.h>
 #include <util/iconcache.h>
 #include <util/net/netformatutil.h>
@@ -35,26 +37,23 @@ using namespace Fort;
 namespace {
 
 inline constexpr int connsHeaderVersion = 1;
+inline constexpr int trafHeaderVersion = 1;
 
 const char *const connsHeaderName = "connsHeader";
-
-// The recorded name, else the address
-QString rowHostName(const ConnRow &row)
-{
-    return !row.remoteHost.isEmpty() ? row.remoteHost
-                                     : NetFormatUtil::ipToText(row.remoteIp, row.isIPv6);
-}
+const char *const trafHeaderName = "trafHeader";
 
 }
 
 ConnHistoryWindow::ConnHistoryWindow(QWidget *parent) :
     ConnBaseWindow(parent),
     m_ctrl(new ConnHistoryController(this)),
-    m_connsModel(new ConnHistoryModel(this))
+    m_connsModel(new ConnHistoryModel(this)),
+    m_trafModel(new TrafHistoryModel(this))
 {
     setupUi();
 
     connsModel()->initialize();
+    trafModel()->initialize();
 
     setupController();
 
@@ -71,6 +70,7 @@ void ConnHistoryWindow::saveWindowState(bool /*wasVisible*/)
     saveIniWindowGeometry();
 
     saveIniWindowHeader(m_connsView->horizontalHeader(), connsHeaderName, connsHeaderVersion);
+    saveIniWindowHeader(m_trafView->horizontalHeader(), trafHeaderName, trafHeaderVersion);
 
     confManager()->saveIniUser();
 }
@@ -80,20 +80,24 @@ void ConnHistoryWindow::restoreWindowState()
     restoreIniWindowGeometry(QSize(1100, 600));
 
     restoreIniWindowHeader(m_connsView->horizontalHeader(), connsHeaderName, connsHeaderVersion);
+    restoreIniWindowHeader(m_trafView->horizontalHeader(), trafHeaderName, trafHeaderVersion);
+
+    // The saved hidden columns may be of another group
+    updateTrafGroup();
 }
 
 void ConnHistoryWindow::showEvent(QShowEvent *event)
 {
     FormWindow::showEvent(event);
 
-    connsModel()->setActive(true);
+    activateTab(/*isShown=*/true);
 }
 
 void ConnHistoryWindow::hideEvent(QHideEvent *event)
 {
     FormWindow::hideEvent(event);
 
-    connsModel()->setActive(false);
+    activateTab(/*isShown=*/false);
 }
 
 void ConnHistoryWindow::setupController()
@@ -111,18 +115,22 @@ void ConnHistoryWindow::retranslateUi()
 
     retranslateEditMenu();
     m_actFilterHost->setText(tr("Filter by Host"));
+    m_actShowConns->setText(tr("Show Connections"));
     m_actRemoveApp->setText(tr("Remove Program's History"));
 
     m_filterArea->retranslateUi();
 
     m_btRefresh->setText(tr("Refresh"));
+    m_btRefresh->setToolTip(tr("Traffic of a period over 30 days is not refreshed automatically"));
 
     retranslateTrafUnits();
+    retranslateTabRow();
 
     updateHistEnabled();
     updateTotals();
 
     connsModel()->refreshTexts();
+    trafModel()->refreshTexts();
 
     appInfoRow()->retranslateUi();
 
@@ -137,20 +145,42 @@ void ConnHistoryWindow::retranslateTrafUnits()
     m_comboTrafUnit->setCurrentIndex(iniUser().connHistoryTrafUnit());
 }
 
+void ConnHistoryWindow::retranslateTabRow()
+{
+    m_tabBar->setTabText(TabConns, tr("Connections"));
+    m_tabBar->setTabText(TabTraffic, tr("Traffic"));
+
+    m_labelTrafGroup->setText(tr("Group by:"));
+
+    // By the TrafHistoryGroup
+    ControlUtil::setComboBoxTexts(m_comboTrafGroup, { tr("Programs"), tr("Hosts"), tr("Details") },
+            int(trafModel()->group()));
+    m_comboTrafGroup->setItemData(int(TrafHistoryGroup::Details),
+            tr("By the program, host, port, protocol and direction"), Qt::ToolTipRole);
+}
+
 void ConnHistoryWindow::setupUi()
 {
     // Header
     auto header = setupHeader();
 
+    // Tabs
+    setupTabRow();
+
     // Connections
     setupConnsView();
     setupConnsHeader();
+
+    // Traffic
+    setupTrafView();
+    setupTrafHeader();
 
     // Hint instead of the tables
     setupHintLabel();
 
     m_stack = new QStackedWidget();
     m_stack->addWidget(m_connsView);
+    m_stack->addWidget(m_trafView);
     m_stack->addWidget(m_labelHint);
 
     // Totals
@@ -159,18 +189,24 @@ void ConnHistoryWindow::setupUi()
     setupHeaderConnections();
 
     // App Info Row
-    setupAppInfoRow({ m_connsView });
-
-    // Actions on the current row's change
-    setupCurrentRowChanged();
+    setupAppInfoRow({ m_connsView, m_trafView });
 
     setupModel(connsModel(), m_connsView);
+    setupModel(trafModel(), m_trafView);
+
+    // Actions on the tab's and current row's change
+    setupCurrentRowChanged();
 
     updateTrafUnit();
 
     // Layout
+    auto tabRow = ControlUtil::createHLayoutByWidgets(
+            { m_tabBar, m_filterArea->comboPeriod(), /*stretch*/ nullptr, m_trafGroupRow },
+            /*margin=*/0);
+
     auto layout = ControlUtil::createVLayout(/*margin=*/6);
     layout->addWidget(createHeaderWidget(header));
+    layout->addLayout(tabRow);
     layout->addWidget(m_stack, 1);
     layout->addWidget(m_labelTotals);
     layout->addWidget(appInfoRow());
@@ -207,6 +243,9 @@ void ConnHistoryWindow::setupFilterActions(QMenu *menu)
 {
     m_actFilterHost = menu->addAction(IconCache::icon(":/icons/hostname.png"), QString());
     m_actFilterHost->setObjectName("actFilterHost");
+
+    m_actShowConns = menu->addAction(IconCache::icon(":/icons/connect.png"), QString());
+    m_actShowConns->setObjectName("actShowConns");
 }
 
 void ConnHistoryWindow::setupRemoveActions(QMenu *menu)
@@ -229,7 +268,7 @@ void ConnHistoryWindow::setupFilterArea()
 void ConnHistoryWindow::setupRefresh()
 {
     m_btRefresh = ControlUtil::createFlatToolButton(
-            ":/icons/arrow_refresh_small.png", [&] { connsModel()->reload(); });
+            ":/icons/arrow_refresh_small.png", [&] { currentModel()->reload(); });
     m_btRefresh->setObjectName("btRefresh");
 }
 
@@ -259,6 +298,31 @@ void ConnHistoryWindow::setupHistEnabled()
         updateHistEnabled();
     });
     m_btHistEnabled->setObjectName("btHistEnabled");
+}
+
+void ConnHistoryWindow::setupTabRow()
+{
+    m_tabBar = new QTabBar();
+    m_tabBar->setObjectName("tabBar");
+    m_tabBar->setShape(QTabBar::RoundedNorth);
+
+    m_tabBar->addTab(IconCache::icon(":/icons/connect.png"), QString());
+    m_tabBar->addTab(IconCache::icon(":/icons/chart_bar.png"), QString());
+
+    setupTrafGroup();
+
+    m_trafGroupRow = ControlUtil::wrapToWidget(ControlUtil::createHLayoutByWidgets(
+            { m_labelTrafGroup, m_comboTrafGroup }, /*margin=*/0));
+}
+
+void ConnHistoryWindow::setupTrafGroup()
+{
+    m_labelTrafGroup = ControlUtil::createLabel();
+
+    m_comboTrafGroup = ControlUtil::createComboBox(
+            QStringList(), [&](int index) { setTrafGroup(TrafHistoryGroup(index)); });
+    m_comboTrafGroup->setObjectName("comboTrafGroup");
+    m_comboTrafGroup->setMinimumWidth(100);
 }
 
 void ConnHistoryWindow::setupConnsView()
@@ -324,6 +388,37 @@ void ConnHistoryWindow::setupConnsHeader()
             [](int column) { return ConnHistoryModel::columnName(ConnHistoryColumn(column)); });
 }
 
+void ConnHistoryWindow::setupTrafView()
+{
+    m_trafView = createConnView(trafModel(), "trafView");
+
+    connect(m_trafView, &TableView::doubleClicked, this, &ConnHistoryWindow::showTrafDetails);
+}
+
+void ConnHistoryWindow::setupTrafHeader()
+{
+    auto header = m_trafView->horizontalHeader();
+
+    header->setSectionResizeMode(QHeaderView::Interactive);
+    header->setSectionResizeMode(int(TrafHistoryColumn::Direction), QHeaderView::Fixed);
+
+    header->resizeSection(int(TrafHistoryColumn::Program), 260);
+    header->resizeSection(int(TrafHistoryColumn::HostName), 260);
+    header->resizeSection(int(TrafHistoryColumn::Port), 80);
+    header->resizeSection(int(TrafHistoryColumn::Protocol), 60);
+    header->resizeSection(int(TrafHistoryColumn::Direction), 30);
+    header->resizeSection(int(TrafHistoryColumn::Download), 100);
+    header->resizeSection(int(TrafHistoryColumn::Upload), 100);
+
+    header->setStretchLastSection(true);
+
+    header->setSectionsClickable(true);
+    header->setSortIndicatorShown(true);
+    header->setSortIndicator(int(TrafHistoryColumn::Sum), Qt::DescendingOrder);
+
+    connect(header, &QHeaderView::sortIndicatorChanged, trafModel(), &TrafHistoryModel::sort);
+}
+
 void ConnHistoryWindow::setupHintLabel()
 {
     m_labelHint = ControlUtil::createLabel();
@@ -341,13 +436,16 @@ void ConnHistoryWindow::setupModel(HistoryModel *model, TableView *view)
 
     connect(model, &HistoryModel::modelReset, this, &ConnHistoryWindow::updateDbOpened);
     connect(model, &HistoryModel::modelReset, this, &ConnHistoryWindow::updateTotals);
+
+    connect(view, &TableView::currentIndexChanged, this, &ConnHistoryWindow::updateRowActions);
 }
 
 void ConnHistoryWindow::setupHeaderConnections()
 {
     setupEditConnections();
     setupConnRowAction(m_actFilterHost,
-            [&](const ConnRow &row) { m_filterArea->setHostName(rowHostName(row)); });
+            [&](const ConnRow & /*row*/) { m_filterArea->setHostName(currentHostName()); });
+    setupConnRowAction(m_actShowConns, [&](const ConnRow &row) { showConns(row); });
     setupConnRowAction(m_actRemoveApp, [&](const ConnRow &row) {
         clearHistory(tr("Are you sure to remove the program's history?") + "\n\n" + row.appPath
                         + "\n\n" + tr("Its connections and hourly traffic will be removed."),
@@ -368,20 +466,136 @@ void ConnHistoryWindow::setupTotals()
 
 void ConnHistoryWindow::setupCurrentRowChanged()
 {
+    updateTabActions();
     updateRowActions();
 
-    connect(m_connsView, &TableView::currentIndexChanged, this,
-            &ConnHistoryWindow::updateRowActions);
+    connect(m_tabBar, &QTabBar::currentChanged, this, &ConnHistoryWindow::onTabChanged);
+}
+
+bool ConnHistoryWindow::isTrafTab() const
+{
+    return m_tabBar->currentIndex() == TabTraffic;
+}
+
+HistoryModel *ConnHistoryWindow::currentModel() const
+{
+    return isTrafTab() ? static_cast<HistoryModel *>(trafModel()) : connsModel();
+}
+
+TableView *ConnHistoryWindow::currentConnView() const
+{
+    return isTrafTab() ? m_trafView : m_connsView;
 }
 
 const ConnRow &ConnHistoryWindow::currentConnRow() const
 {
-    return connsModel()->connRowAt(m_connsView->currentRow());
+    const int row = currentConnView()->currentRow();
+
+    if (isTrafTab()) {
+        return trafModel()->trafRowAt(row);
+    }
+
+    return connsModel()->connRowAt(row);
 }
 
 QString ConnHistoryWindow::selectedRowsAsFilter() const
 {
     return connsModel()->rowsAsFilter(m_connsView->selectedRows());
+}
+
+QString ConnHistoryWindow::currentHostName() const
+{
+    if (isTrafTab()) {
+        const auto &trafRow = trafModel()->trafRowAt(m_trafView->currentRow());
+
+        return trafModel()->isOtherHost(trafRow) ? QString() : trafRow.remoteHost;
+    }
+
+    const ConnRow &row = currentConnRow();
+
+    return !row.remoteHost.isEmpty() ? row.remoteHost
+                                     : NetFormatUtil::ipToText(row.remoteIp, row.isIPv6);
+}
+
+void ConnHistoryWindow::activateTab(bool isShown)
+{
+    connsModel()->setActive(isShown && !isTrafTab());
+    trafModel()->setActive(isShown && isTrafTab());
+}
+
+void ConnHistoryWindow::onTabChanged()
+{
+    activateTab(isVisible());
+
+    updateDbOpened();
+    updateTotals();
+
+    updateTabActions();
+    updateRowActions();
+    appInfoRow()->refresh();
+}
+
+void ConnHistoryWindow::setTrafGroup(TrafHistoryGroup group)
+{
+    trafModel()->setGroup(group);
+
+    updateTrafGroup();
+}
+
+void ConnHistoryWindow::updateTrafGroup()
+{
+    m_comboTrafGroup->setCurrentIndex(int(trafModel()->group()));
+
+    auto header = m_trafView->horizontalHeader();
+
+    for (int column = 0; column < int(TrafHistoryColumn::Count); ++column) {
+        header->setSectionHidden(column, !trafModel()->hasColumn(TrafHistoryColumn(column)));
+    }
+
+    // The restored header may be sorted by another group's column
+    if (trafModel()->hasColumn(trafModel()->sortedColumn())) {
+        header->setSortIndicator(int(trafModel()->sortedColumn()), trafModel()->sortOrder());
+    } else {
+        header->setSortIndicator(int(TrafHistoryColumn::Sum), Qt::DescendingOrder);
+    }
+}
+
+void ConnHistoryWindow::showTrafDetails()
+{
+    // The model's row cache changes by the filter
+    const TrafHistoryRow row = trafModel()->trafRowAt(m_trafView->currentRow());
+    if (row.isNull())
+        return;
+
+    // Without the other filter: it would leave the only row
+    if (trafModel()->group() == TrafHistoryGroup::Programs) {
+        filterConnApp(row);
+        m_filterArea->resetHostName();
+        setTrafGroup(TrafHistoryGroup::Hosts);
+    } else if (trafModel()->group() == TrafHistoryGroup::Hosts && !trafModel()->isOtherHost(row)) {
+        m_filterArea->setHostName(row.remoteHost);
+        m_filterArea->resetApp();
+        setTrafGroup(TrafHistoryGroup::Programs);
+    }
+}
+
+void ConnHistoryWindow::showConns(const ConnRow &row)
+{
+    const QString hostName = currentHostName();
+
+    if (trafModel()->group() == TrafHistoryGroup::Details) {
+        m_filterArea->setInbound(row.inbound);
+    }
+
+    if (!row.appPath.isEmpty()) {
+        filterConnApp(row);
+    }
+
+    if (!hostName.isEmpty()) {
+        m_filterArea->setHostName(hostName);
+    }
+
+    m_tabBar->setCurrentIndex(TabConns);
 }
 
 void ConnHistoryWindow::setAppFilter(const App &app, const QString &appName)
@@ -396,8 +610,9 @@ void ConnHistoryWindow::clearHistory(const QString &confirmText, const std::func
             [this, clear] {
                 clear();
 
-                // Not by the history's change only: a long period isn't reloaded by it
+                // A long period's traffic isn't reloaded by the history's change
                 connsModel()->reload();
+                trafModel()->reload();
             },
             confirmText);
 }
@@ -408,6 +623,9 @@ void ConnHistoryWindow::updateFilter()
     filter.text = editSearch()->text();
 
     connsModel()->setFilter(filter);
+
+    filter.onlyOpened = false; // unknown for the traffic
+    trafModel()->setFilter(filter);
 }
 
 void ConnHistoryWindow::updateTrafUnit()
@@ -415,6 +633,7 @@ void ConnHistoryWindow::updateTrafUnit()
     const auto trafUnit = TrafUnitType::TrafUnit(iniUser().connHistoryTrafUnit());
 
     connsModel()->setUnit(trafUnit);
+    trafModel()->setUnit(trafUnit);
 }
 
 void ConnHistoryWindow::updateHistEnabled()
@@ -440,7 +659,7 @@ void ConnHistoryWindow::updateDbOpened()
 
     updateHint();
 
-    m_stack->setCurrentWidget(isDbOpened ? static_cast<QWidget *>(m_connsView) : m_labelHint);
+    m_stack->setCurrentWidget(isDbOpened ? static_cast<QWidget *>(currentConnView()) : m_labelHint);
 }
 
 void ConnHistoryWindow::updateHint()
@@ -456,44 +675,74 @@ void ConnHistoryWindow::updateHint()
 
 void ConnHistoryWindow::updateTotals()
 {
-    const auto *model = connsModel();
-
-    const auto numberText = [&](int v) { return locale().toString(v); };
-
-    const int rowCount = model->rowCount();
-    const int totalCount = model->totalCount();
-
-    const QString countText = (rowCount == totalCount)
-            ? tr("Shown: %1").arg(numberText(rowCount))
-            : tr("Shown: %1 of %2").arg(numberText(rowCount), numberText(totalCount));
-
     TrafUnitType unitType;
-    unitType.setUnit(model->unit());
+    unitType.setUnit(currentModel()->unit());
 
-    const auto trafText = [&](ConnHistoryColumn column, qint64 bytes) {
-        return ConnHistoryModel::columnName(column) + ": " + unitType.formatTrafUnit(bytes);
+    const auto trafText = [&](TrafHistoryColumn column, qint64 bytes) {
+        return TrafHistoryModel::columnName(column) + ": " + unitType.formatTrafUnit(bytes);
     };
 
-    const auto &bytes = model->totalBytes();
+    const auto &bytes = currentModel()->totalBytes();
 
-    m_labelTotals->setText(
-            QStringList({ countText, trafText(ConnHistoryColumn::Download, bytes.inBytes),
-                                trafText(ConnHistoryColumn::Upload, bytes.outBytes),
-                                trafText(ConnHistoryColumn::Sum, bytes.sum()) })
-                    .join("   "));
+    const QStringList texts = { totalsCountText(),
+        trafText(TrafHistoryColumn::Download, bytes.inBytes),
+        trafText(TrafHistoryColumn::Upload, bytes.outBytes),
+        trafText(TrafHistoryColumn::Sum, bytes.sum()) };
 
-    m_labelTotals->setToolTip(tr("Traffic of the whole connections, not only of the period")
-            + "\n\n"
+    m_labelTotals->setText(texts.join("   "));
+    m_labelTotals->setToolTip(totalsToolTip());
+}
+
+QString ConnHistoryWindow::totalsCountText() const
+{
+    const int rowCount = currentModel()->rowCount();
+    const int totalCount = currentModel()->totalCount();
+
+    const QString rowCountText = locale().toString(rowCount);
+
+    if (rowCount == totalCount) {
+        return tr("Shown: %1").arg(rowCountText);
+    }
+
+    if (totalCount < 0) {
+        return tr("Shown: first %1").arg(rowCountText);
+    }
+
+    return tr("Shown: %1 of %2").arg(rowCountText, locale().toString(totalCount));
+}
+
+QString ConnHistoryWindow::totalsToolTip() const
+{
+    const QString trafText = isTrafTab()
+            ? tr("Traffic of the period, from the start of its first hour")
+            : tr("Traffic of the whole connections, not only of the period");
+
+    return trafText + "\n\n"
             + tr("At most %1 first rows are shown by the sort")
-                    .arg(numberText(HistoryModel::maxRowCount)));
+                      .arg(locale().toString(HistoryModel::maxRowCount));
 }
 
 void ConnHistoryWindow::updateRowActions()
 {
-    const bool rowSelected = (m_connsView->currentRow() >= 0);
+    const ConnRow &row = currentConnRow();
 
-    setRowActionsEnabled(rowSelected, /*appSelected=*/rowSelected);
+    const bool rowSelected = !row.isNull();
+    const bool appSelected = rowSelected && !row.appPath.isEmpty();
+    const bool otherHost = isTrafTab() && rowSelected
+            && trafModel()->isOtherHost(trafModel()->trafRowAt(m_trafView->currentRow()));
 
-    m_actFilterHost->setEnabled(rowSelected);
-    m_actRemoveApp->setEnabled(rowSelected);
+    setRowActionsEnabled(rowSelected, appSelected);
+
+    m_actFilterHost->setEnabled(rowSelected && !currentHostName().isEmpty());
+    m_actShowConns->setEnabled(rowSelected && !otherHost);
+    m_actRemoveApp->setEnabled(appSelected);
+}
+
+void ConnHistoryWindow::updateTabActions()
+{
+    setConnActionsVisible(!isTrafTab());
+    m_actShowConns->setVisible(isTrafTab());
+
+    m_filterArea->setOnlyOpenedEnabled(!isTrafTab());
+    m_trafGroupRow->setVisible(isTrafTab());
 }

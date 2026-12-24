@@ -17,7 +17,17 @@ public:
     // Without the search text
     const ConnHistoryFilter &filter() const { return m_filter; }
 
+    // Not in the area's layout: the window places it beside the tabs
+    QComboBox *comboPeriod() const { return m_comboPeriod; }
+
+    void resetApp();
+
     void setHostName(const QString &hostName);
+    void resetHostName();
+
+    void setInbound(bool inbound);
+
+    void setOnlyOpenedEnabled(bool v);
 
     void retranslateUi() override;
 

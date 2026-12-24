@@ -29,7 +29,10 @@ public:
     explicit TrafHistoryModel(QObject *parent = nullptr);
 
     TrafHistoryGroup group() const { return m_group; }
+    // Sorts by the sum, when the group hasn't the sorted column
     void setGroup(TrafHistoryGroup v);
+
+    TrafHistoryColumn sortedColumn() const { return TrafHistoryColumn(sortColumn()); }
 
     bool hasColumn(TrafHistoryColumn column) const;
 

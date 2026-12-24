@@ -108,6 +108,14 @@ TEST_F(TrafHistoryModelTest, groups)
         ASSERT_EQ(m_model.rowCount(), 4) << column;
     }
 
+    // Not by a hidden column
+    m_model.sort(int(TrafHistoryColumn::Port), Qt::AscendingOrder);
+    m_model.setGroup(TrafHistoryGroup::Hosts);
+    ASSERT_EQ(m_model.sortedColumn(), TrafHistoryColumn::Sum);
+    ASSERT_EQ(m_model.sortOrder(), Qt::DescendingOrder);
+    ASSERT_EQ(texts(TrafHistoryColumn::HostName), "b.com,a.com");
+    m_model.setGroup(TrafHistoryGroup::Details);
+
     m_model.sort(int(TrafHistoryColumn::Program), Qt::AscendingOrder);
     ASSERT_EQ(texts(TrafHistoryColumn::Program), "Alpha,Zeta,Zeta,Zeta");
     ASSERT_EQ(texts(TrafHistoryColumn::HostName), "b.com,a.com,b.com,a.com");

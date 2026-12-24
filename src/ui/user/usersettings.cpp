@@ -29,6 +29,7 @@ void UserSettings::migrateQtVerOnLoad()
     setCacheValue("zoneWindow/zonesHeader", emptyArray);
     setCacheValue("connWindow/connListHeader", emptyArray);
     setCacheValue("connHistoryWindow/connsHeader", emptyArray);
+    setCacheValue("connHistoryWindow/trafHeader", emptyArray);
     setCacheValue("activityWindow/header", emptyArray);
 }
 

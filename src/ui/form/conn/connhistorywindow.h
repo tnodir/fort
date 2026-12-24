@@ -6,12 +6,16 @@
 #include "connbasewindow.h"
 
 QT_FORWARD_DECLARE_CLASS(QStackedWidget)
+QT_FORWARD_DECLARE_CLASS(QTabBar)
 
 class ConnHistoryController;
 class ConnHistoryFilterArea;
 class ConnHistoryModel;
 class HeaderButtons;
 class HistoryModel;
+class TrafHistoryModel;
+
+enum class TrafHistoryGroup : qint8;
 
 class ConnHistoryWindow : public ConnBaseWindow
 {
@@ -34,7 +38,7 @@ protected:
     void showEvent(QShowEvent *event) override;
     void hideEvent(QHideEvent *event) override;
 
-    TableView *currentConnView() const override { return m_connsView; }
+    TableView *currentConnView() const override;
     const ConnRow &currentConnRow() const override;
     QString selectedRowsAsFilter() const override;
 
@@ -44,10 +48,16 @@ protected:
     void setAppFilter(const App &app, const QString &appName) override;
 
 private:
+    enum HistoryTab : qint8 {
+        TabConns = 0,
+        TabTraffic,
+    };
+
     void setupController();
 
     void retranslateUi();
     void retranslateTrafUnits();
+    void retranslateTabRow();
 
     void setupUi();
     QLayout *setupHeader();
@@ -55,8 +65,12 @@ private:
     void setupRefresh();
     void setupTrafUnits();
     void setupHistEnabled();
+    void setupTabRow();
+    void setupTrafGroup();
     void setupConnsView();
     void setupConnsHeader();
+    void setupTrafView();
+    void setupTrafHeader();
     void setupHintLabel();
     void setupModel(HistoryModel *model, TableView *view);
     void setupHeaderConnections();
@@ -64,7 +78,23 @@ private:
     void setupCurrentRowChanged();
 
     ConnHistoryModel *connsModel() const { return m_connsModel; }
+    TrafHistoryModel *trafModel() const { return m_trafModel; }
 
+    bool isTrafTab() const;
+
+    HistoryModel *currentModel() const;
+
+    // The recorded name, else the address. Empty: no host or the other ones
+    QString currentHostName() const;
+
+    void activateTab(bool isShown);
+    void onTabChanged();
+
+    void setTrafGroup(TrafHistoryGroup group);
+    void updateTrafGroup();
+
+    void showTrafDetails();
+    void showConns(const ConnRow &row);
 
     void clearHistory(const QString &confirmText, const std::function<void()> &clear);
 
@@ -74,13 +104,18 @@ private:
     void updateDbOpened();
     void updateHint();
     void updateTotals();
+    QString totalsCountText() const;
+    QString totalsToolTip() const;
     void updateRowActions();
+    void updateTabActions();
 
 private:
     ConnHistoryController *m_ctrl = nullptr;
     ConnHistoryModel *m_connsModel = nullptr;
+    TrafHistoryModel *m_trafModel = nullptr;
 
     QAction *m_actFilterHost = nullptr;
+    QAction *m_actShowConns = nullptr;
     QAction *m_actRemoveApp = nullptr;
     ConnHistoryFilterArea *m_filterArea = nullptr;
     QToolButton *m_btRefresh = nullptr;
@@ -88,8 +123,13 @@ private:
     QComboBox *m_comboTrafUnit = nullptr;
     QToolButton *m_btHistEnabled = nullptr;
     HeaderButtons *m_headerButtons = nullptr;
+    QTabBar *m_tabBar = nullptr;
+    QWidget *m_trafGroupRow = nullptr;
+    QLabel *m_labelTrafGroup = nullptr;
+    QComboBox *m_comboTrafGroup = nullptr;
     QStackedWidget *m_stack = nullptr;
     TableView *m_connsView = nullptr;
+    TableView *m_trafView = nullptr;
     QLabel *m_labelHint = nullptr;
     QLabel *m_labelTotals = nullptr;
 };

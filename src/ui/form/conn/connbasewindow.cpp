@@ -173,6 +173,14 @@ void ConnBaseWindow::setRowActionsEnabled(bool rowSelected, bool appSelected)
     m_appInfoRow->setVisible(appSelected);
 }
 
+void ConnBaseWindow::setConnActionsVisible(bool visible)
+{
+    // A hidden action's shortcut doesn't work
+    for (auto action : { m_actAddFilter, m_actCopyAsFilter, m_actLookupIp, m_actFilterSim }) {
+        action->setVisible(visible);
+    }
+}
+
 void ConnBaseWindow::filterConnApp(const ConnRow &connRow)
 {
     const App app = confAppManager()->appByIdOrPath(connRow.confAppId, connRow.appPath);

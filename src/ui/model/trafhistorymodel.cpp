@@ -61,6 +61,11 @@ void TrafHistoryModel::setGroup(TrafHistoryGroup v)
 
     m_group = v;
 
+    if (!hasColumn(sortedColumn())) {
+        setSortColumn(int(TrafHistoryColumn::Sum));
+        setSortOrder(Qt::DescendingOrder);
+    }
+
     reset();
 }
 

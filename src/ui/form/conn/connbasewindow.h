@@ -55,6 +55,9 @@ protected:
 
     void setRowActionsEnabled(bool rowSelected, bool appSelected);
 
+    // The actions of a connection, not of its program only
+    void setConnActionsVisible(bool visible);
+
     void filterConnApp(const ConnRow &connRow);
     virtual void setAppFilter(const App &app, const QString &appName) = 0;
 

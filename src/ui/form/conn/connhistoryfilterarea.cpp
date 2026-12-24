@@ -2,6 +2,7 @@
 
 #include <QCheckBox>
 #include <QComboBox>
+#include <QMenu>
 #include <QPushButton>
 #include <QToolButton>
 #include <QVBoxLayout>
@@ -16,6 +17,13 @@ ConnHistoryFilterArea::ConnHistoryFilterArea(QWidget *parent) : ConnBaseFilterAr
     setupUi();
 }
 
+void ConnHistoryFilterArea::resetApp()
+{
+    appBox()->setChecked(false);
+
+    onFilterEdited();
+}
+
 void ConnHistoryFilterArea::setHostName(const QString &hostName)
 {
     m_hostName = hostName;
@@ -23,6 +31,27 @@ void ConnHistoryFilterArea::setHostName(const QString &hostName)
     checkRowBox(m_cbHost, NetFormatUtil::hostToAddressText(hostName));
 
     onFilterEdited();
+}
+
+void ConnHistoryFilterArea::resetHostName()
+{
+    m_cbHost->setChecked(false);
+
+    onFilterEdited();
+}
+
+void ConnHistoryFilterArea::setInbound(bool inbound)
+{
+    directionMenu()->setCheckState(inbound ? Qt::Checked : Qt::Unchecked);
+
+    onFilterEdited();
+}
+
+void ConnHistoryFilterArea::setOnlyOpenedEnabled(bool v)
+{
+    m_cbOnlyOpened->setEnabled(v);
+
+    updateFilterIcon();
 }
 
 void ConnHistoryFilterArea::retranslateUi()
@@ -50,8 +79,7 @@ void ConnHistoryFilterArea::setupUi()
     setupPeriod();
 
     auto layout = ControlUtil::createHLayoutByWidgets(
-            { filterButton(), ControlUtil::createMenuToolButton(directionMenu()), m_comboPeriod },
-            /*margin=*/0);
+            { filterButton(), ControlUtil::createMenuToolButton(directionMenu()) }, /*margin=*/0);
 
     this->setLayout(layout);
 
@@ -70,6 +98,7 @@ void ConnHistoryFilterArea::setupPeriod()
     m_comboPeriod =
             ControlUtil::createComboBox(QStringList(), [&](int /*index*/) { onFilterEdited(); });
     m_comboPeriod->setObjectName("comboPeriod");
+    m_comboPeriod->setMinimumWidth(100);
 }
 
 bool ConnHistoryFilterArea::updateFilter()
@@ -91,8 +120,10 @@ bool ConnHistoryFilterArea::updateFilter()
 
 bool ConnHistoryFilterArea::isMenuFiltered() const
 {
-    return m_cbOnlyOpened->isChecked() || ConnBaseFilterArea::isMenuFiltered()
-            || m_cbHost->isChecked();
+    const bool isOnlyOpened =
+            m_cbOnlyOpened->isChecked() && m_cbOnlyOpened->isEnabledTo(filterButton()->menu());
+
+    return isOnlyOpened || ConnBaseFilterArea::isMenuFiltered() || m_cbHost->isChecked();
 }
 
 void ConnHistoryFilterArea::resetMenuFilters()

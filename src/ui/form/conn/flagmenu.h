@@ -16,14 +16,12 @@ public:
 
     // Partially checked: All
     Qt::CheckState checkState() const;
+    void setCheckState(Qt::CheckState v);
 
     void retranslateDirectionMenu();
 
 signals:
     void edited(); // by the user's edits only
-
-private:
-    void setCheckState(Qt::CheckState v);
 };
 
 #endif // FLAGMENU_H
