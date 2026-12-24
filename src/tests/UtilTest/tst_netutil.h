@@ -73,6 +73,14 @@ TEST_F(NetUtilTest, ipAddressText)
     ASSERT_EQ(NetFormatUtil::ipToAddressText(ip, /*isIPv6=*/true), "[::1]");
 }
 
+TEST_F(NetUtilTest, hostAddressText)
+{
+    ASSERT_EQ(NetFormatUtil::hostToAddressText("example.com"), "example.com");
+    ASSERT_EQ(NetFormatUtil::hostToAddressText("172.16.0.1"), "172.16.0.1");
+    ASSERT_EQ(NetFormatUtil::hostToAddressText("2001:db8::5"), "[2001:db8::5]");
+    ASSERT_EQ(NetFormatUtil::hostToAddressText(QString()), QString());
+}
+
 TEST_F(NetUtilTest, tcpTableConns)
 {
     const auto hasConn = [](const QHostAddress &address, quint16 localPort, quint16 remotePort) {

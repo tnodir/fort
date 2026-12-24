@@ -129,6 +129,14 @@ QString NetFormatUtil::ipToAddressText(const ip_addr_t ip, bool isIPv6)
     return text;
 }
 
+QString NetFormatUtil::hostToAddressText(const QString &host)
+{
+    ip_addr_t ip;
+    bool isIPv6 = false;
+
+    return textToIp(host, ip, isIPv6) ? ipToAddressText(ip, isIPv6) : host;
+}
+
 QString NetFormatUtil::ipPortToAddressText(const ip_addr_t ip, quint16 port, bool isIPv6)
 {
     return ipToAddressText(ip, isIPv6) + ':' + QString::number(port);
