@@ -38,7 +38,7 @@ Read the area's `docs/agents/` file before changing it:
 - `ui-layer.md` — the forms (window + controller, `form/`), the models, the workers, `WindowManager`'s windows and boxes, the windows' lifetimes, the variants, the Options window's working copy of the conf, the Setup Wizard, a form's code conventions.
 - `main-window.md` — the Main window (`form/main/`, its docked `PanelDock`s and saved layout), a dockable window's header, shortcuts or geometry.
 - `activity.md` — the Activity window (`form/activity/`, `ActivityTreeModel` on `ActivityManager`'s DB).
-- `traffic-graph.md` — the traffic graphs (`form/graph/`, `GraphPlot`; the taskbar's graphs, `TaskbarHost`; the Traffic window's graph, `GraphPeriodPlot`, `TrafficGraph`).
+- `traffic-graph.md` — the traffic graphs (`form/graph/`, `GraphPlot`; the taskbar's graphs, `TaskbarHost`; the Traffic window's graph, `GraphPeriodPlot`, `TrafficGraph`; the Connections History's one, `TrafHistoryGraph`).
 - `report.md` — the report archive (`report/`, `ReportBuilder`, `ReportManager`).
 
 ## Conventions
