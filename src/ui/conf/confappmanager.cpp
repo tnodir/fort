@@ -879,6 +879,8 @@ bool ConfAppManager::importAppsBackup(const QString &path)
     sqliteDb()->detach(schemaName);
 
     if (ok) {
+        updateDriverConf();
+
         emitAppsChanged();
     }
 
