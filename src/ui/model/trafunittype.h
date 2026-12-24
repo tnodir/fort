@@ -37,6 +37,12 @@ public:
     TrafUnitType::TrafType type() const { return m_type; }
     void setType(TrafUnitType::TrafType type) { m_type = type; }
 
+    // The time of the type's period: its hour, else the local date's midnight in UTC
+    qint32 trafTimeAt(qint64 unixTime) const;
+
+    // Of the later period by the count, of the earlier one by a negative count
+    qint32 addPeriods(qint32 trafTime, int count) const;
+
     QString formatTrafUnit(qint64 bytes) const;
     QString formatTrafTime(qint32 trafTime) const;
 

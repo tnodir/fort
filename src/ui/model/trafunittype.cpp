@@ -3,6 +3,34 @@
 #include <util/dateutil.h>
 #include <util/formatutil.h>
 
+qint32 TrafUnitType::trafTimeAt(qint64 unixTime) const
+{
+    switch (type()) {
+    case TrafUnitType::TrafDaily:
+        return DateUtil::getUnixDay(unixTime);
+    case TrafUnitType::TrafMonthly:
+        return DateUtil::getUnixMonth(unixTime);
+    default:
+        return DateUtil::getUnixHour(unixTime);
+    }
+}
+
+qint32 TrafUnitType::addPeriods(qint32 trafTime, int count) const
+{
+    switch (type()) {
+    case TrafUnitType::TrafHourly:
+        return trafTime + count;
+    case TrafUnitType::TrafDaily:
+        return trafTime + count * 24;
+    case TrafUnitType::TrafMonthly:
+        return DateUtil::addUnixMonths(trafTime, count);
+    case TrafUnitType::TrafTotal:
+        return trafTime; // the only one
+    }
+
+    return trafTime;
+}
+
 QString TrafUnitType::formatTrafUnit(qint64 bytes) const
 {
     if (bytes == 0) {

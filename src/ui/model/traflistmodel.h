@@ -67,7 +67,6 @@ protected:
     int getTrafRow(qint32 trafTime) const;
 
     static qint32 getTrafCount(TrafUnitType::TrafType type, qint32 minTrafTime, qint32 maxTrafTime);
-    static qint32 getMaxTrafTime(TrafUnitType::TrafType type);
 
 private:
     QVariant headerDataDecoration(int section) const;

@@ -294,7 +294,7 @@ void TrafListModel::reset()
 
     invalidateRowCache();
 
-    m_maxTrafTime = getMaxTrafTime(type);
+    m_maxTrafTime = m_unitType.trafTimeAt(DateUtil::getUnixTime());
 
     m_minTrafTime = statManager()->getTrafficTime(sqlMinTrafTime, m_app);
     if (m_minTrafTime == 0) {
@@ -326,17 +326,10 @@ bool TrafListModel::updateTableRow(const QVariantHash & /*vars*/, int row) const
 
 qint32 TrafListModel::getTrafTime(int row) const
 {
-    switch (type()) {
-    case TrafUnitType::TrafHourly:
-        return m_maxTrafTime - row;
-    case TrafUnitType::TrafDaily:
-        return m_maxTrafTime - row * 24;
-    case TrafUnitType::TrafMonthly:
-        return DateUtil::addUnixMonths(m_maxTrafTime, -row);
-    case TrafUnitType::TrafTotal:
+    if (type() == TrafUnitType::TrafTotal)
         return m_minTrafTime;
-    }
-    return 0;
+
+    return m_unitType.addPeriods(m_maxTrafTime, -row);
 }
 
 int TrafListModel::getTrafRow(qint32 trafTime) const
@@ -373,25 +366,6 @@ qint32 TrafListModel::getTrafCount(
     const qint32 months = days / 30 + 1;
     if (type == TrafUnitType::TrafMonthly)
         return months;
-
-    Q_UNREACHABLE();
-    return 0;
-}
-
-qint32 TrafListModel::getMaxTrafTime(TrafUnitType::TrafType type)
-{
-    const qint64 unixTime = DateUtil::getUnixTime();
-
-    switch (type) {
-    case TrafUnitType::TrafTotal:
-        Q_FALLTHROUGH();
-    case TrafUnitType::TrafHourly:
-        return DateUtil::getUnixHour(unixTime);
-    case TrafUnitType::TrafDaily:
-        return DateUtil::getUnixDay(unixTime);
-    case TrafUnitType::TrafMonthly:
-        return DateUtil::getUnixMonth(unixTime);
-    }
 
     Q_UNREACHABLE();
     return 0;
