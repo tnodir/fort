@@ -62,6 +62,11 @@ QString TrafficWindow::iniGroup() const
     return IniUser::statWindowGroup();
 }
 
+QStringList TrafficWindow::trafUnitNames()
+{
+    return { tr("Adaptive"), tr("Bytes"), "KB", "MB", "GB", "TB", "PB" };
+}
+
 void TrafficWindow::selectTrafTab(int index)
 {
     m_tabBar->setCurrentIndex(index);
@@ -147,9 +152,7 @@ void TrafficWindow::retranslateUi()
 
 void TrafficWindow::retranslateTrafUnitNames()
 {
-    const QStringList list = { tr("Adaptive"), tr("Bytes"), "KB", "MB", "GB", "TB", "PB" };
-
-    ControlUtil::setComboBoxTexts(m_comboTrafUnit, list);
+    ControlUtil::setComboBoxTexts(m_comboTrafUnit, trafUnitNames());
 
     updateTrafUnit();
     updateTableTrafUnit();

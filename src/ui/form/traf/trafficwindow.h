@@ -38,6 +38,9 @@ public:
     AppStatModel *appStatModel() const { return m_appStatModel; }
     TrafListModel *trafListModel() const { return m_trafListModel; }
 
+    // By the TrafUnitType::TrafUnit
+    static QStringList trafUnitNames();
+
     void selectTrafTab(int index);
 
     void saveWindowState(bool wasVisible) override;
