@@ -505,11 +505,61 @@ Make sure that you have a fresh backup.</source>
     </message>
 </context>
 <context>
-    <name>ConnFilterArea</name>
+    <name>ConnBaseFilterArea</name>
     <message>
         <source>Filters</source>
         <translation>筛选</translation>
     </message>
+    <message>
+        <source>Clear Filters</source>
+        <translation>清除筛选</translation>
+    </message>
+</context>
+<context>
+    <name>ConnBaseWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>编辑</translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation>添加过滤器</translation>
+    </message>
+    <message>
+        <source>Add Program</source>
+        <translation>添加应用程序</translation>
+    </message>
+    <message>
+        <source>Filter by Program</source>
+        <translation>按应用程序过滤</translation>
+    </message>
+    <message>
+        <source>Copy as Filter</source>
+        <translation>复制为过滤器</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>复制</translation>
+    </message>
+    <message>
+        <source>Lookup IP</source>
+        <translation>查找IP</translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>过滤器模拟器</translation>
+    </message>
+    <message>
+        <source>Clear All</source>
+        <translation>清除所有</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>查找</translation>
+    </message>
+</context>
+<context>
+    <name>ConnFilterArea</name>
     <message>
         <source>Last connections:</source>
         <translation>最近的连接：</translation>
@@ -526,9 +576,209 @@ Make sure that you have a fresh backup.</source>
         <source>Alerted</source>
         <translation>有提示</translation>
     </message>
+</context>
+<context>
+    <name>ConnHistoryController</name>
     <message>
-        <source>Clear Filters</source>
-        <translation>清除筛选</translation>
+        <source>Connections History</source>
+        <translation>连接历史记录</translation>
+    </message>
+    <message>
+        <source>Cannot clear the history</source>
+        <translation>无法清除历史记录</translation>
+    </message>
+    <message>
+        <source>Cannot remove the program&apos;s history</source>
+        <translation>无法删除应用程序的历史记录</translation>
+    </message>
+</context>
+<context>
+    <name>ConnHistoryFilterArea</name>
+    <message>
+        <source>Only opened connections</source>
+        <translation>仅打开的连接</translation>
+    </message>
+    <message>
+        <source>Today</source>
+        <translation>今天</translation>
+    </message>
+    <message>
+        <source>Last 24 hours</source>
+        <translation>最近 24 小时</translation>
+    </message>
+    <message>
+        <source>Last 7 days</source>
+        <translation>最近 7 天</translation>
+    </message>
+    <message>
+        <source>Last 30 days</source>
+        <translation>最近 30 天</translation>
+    </message>
+    <message>
+        <source>Last year</source>
+        <translation>最近一年</translation>
+    </message>
+    <message>
+        <source>All time</source>
+        <translation>所有时间</translation>
+    </message>
+    <message>
+        <source>Period</source>
+        <translation>时段</translation>
+    </message>
+</context>
+<context>
+    <name>ConnHistoryModel</name>
+    <message>
+        <source>Of the whole connection, not only of the period</source>
+        <translation>整个连接的流量，而不仅是该时段的</translation>
+    </message>
+    <message>
+        <source>Till the last traffic for an opened connection</source>
+        <translation>对于打开的连接，截至最后一次流量</translation>
+    </message>
+    <message>
+        <source>Opened connection</source>
+        <translation>打开的连接</translation>
+    </message>
+    <message>
+        <source>Duration</source>
+        <translation>持续时间</translation>
+    </message>
+</context>
+<context>
+    <name>ConnHistoryWindow</name>
+    <message>
+        <source>Filter by Host</source>
+        <translation>按主机过滤</translation>
+    </message>
+    <message>
+        <source>Show Connections</source>
+        <translation>显示连接</translation>
+    </message>
+    <message>
+        <source>Remove Program&apos;s History</source>
+        <translation>删除应用程序的历史记录</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>刷新</translation>
+    </message>
+    <message>
+        <source>Traffic of a period over 30 days is not refreshed automatically</source>
+        <translation>超过 30 天的时段的流量不会自动刷新</translation>
+    </message>
+    <message>
+        <source>Connections History</source>
+        <translation>连接历史记录</translation>
+    </message>
+    <message>
+        <source>Units:</source>
+        <translation>单元：</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>连接</translation>
+    </message>
+    <message>
+        <source>Traffic</source>
+        <translation>流量</translation>
+    </message>
+    <message>
+        <source>Group by:</source>
+        <translation>分组方式：</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>应用程序</translation>
+    </message>
+    <message>
+        <source>Hosts</source>
+        <translation>主机</translation>
+    </message>
+    <message>
+        <source>Details</source>
+        <translation>详细信息</translation>
+    </message>
+    <message>
+        <source>By the program, host, port, protocol and direction</source>
+        <translation>按应用程序、主机、端口、协议和方向</translation>
+    </message>
+    <message>
+        <source>Graph</source>
+        <translation>图表</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove the program&apos;s history?</source>
+        <translation>您确定要删除该应用程序的历史记录吗？</translation>
+    </message>
+    <message>
+        <source>Its connections and hourly traffic will be removed.</source>
+        <translation>其连接和每小时流量将被删除。</translation>
+    </message>
+    <message>
+        <source>Are you sure to clear the history of all programs?</source>
+        <translation>您确定要清除所有应用程序的历史记录吗？</translation>
+    </message>
+    <message>
+        <source>All connections and hourly traffic will be removed.</source>
+        <translation>所有连接和每小时流量将被删除。</translation>
+    </message>
+    <message>
+        <source>History of connections is enabled</source>
+        <translation>连接历史记录已启用</translation>
+    </message>
+    <message>
+        <source>It&apos;s written once a minute: a new connection appears in 1-2 minutes</source>
+        <translation>每分钟写入一次：新连接会在 1-2 分钟后出现</translation>
+    </message>
+    <message>
+        <source>Connections opened before it was enabled are not collected till the service&apos;s restart</source>
+        <translation>启用前已打开的连接在重启服务之前不会被收集</translation>
+    </message>
+    <message>
+        <source>History of connections is not collected</source>
+        <translation>未收集连接历史记录</translation>
+    </message>
+    <message>
+        <source>No history yet: the first connections appear in 1-2 minutes.</source>
+        <translation>暂无历史记录：首批连接会在 1-2 分钟后出现。</translation>
+    </message>
+    <message>
+        <source>If they don&apos;t, the history&apos;s file can&apos;t be opened: see the log.</source>
+        <translation>如果没有出现，则无法打开历史记录文件：请查看日志。</translation>
+    </message>
+    <message>
+        <source>History of connections is not collected.</source>
+        <translation>未收集连接历史记录。</translation>
+    </message>
+    <message>
+        <source>Enable it by the button in the window&apos;s header or in the Options&apos; Statistics page.</source>
+        <translation>请通过窗口顶部的按钮或在选项的“统计数据”页面中启用。</translation>
+    </message>
+    <message>
+        <source>Shown: %1</source>
+        <translation>显示：%1</translation>
+    </message>
+    <message>
+        <source>Shown: first %1</source>
+        <translation>显示：前 %1 个</translation>
+    </message>
+    <message>
+        <source>Shown: %1 of %2</source>
+        <translation>显示：%1 / %2</translation>
+    </message>
+    <message>
+        <source>Traffic of the period, from the start of its first hour</source>
+        <translation>该时段的流量，从其第一个小时开始时算起</translation>
+    </message>
+    <message>
+        <source>Traffic of the whole connections, not only of the period</source>
+        <translation>整个连接的流量，而不仅是该时段的</translation>
+    </message>
+    <message>
+        <source>At most %1 first rows are shown by the sort</source>
+        <translation>按排序最多显示前 %1 行</translation>
     </message>
 </context>
 <context>
@@ -785,18 +1035,6 @@ Make sure that you have a fresh backup.</source>
 <context>
     <name>ConnectionsWindow</name>
     <message>
-        <source>Edit</source>
-        <translation>编辑</translation>
-    </message>
-    <message>
-        <source>Copy</source>
-        <translation>复制</translation>
-    </message>
-    <message>
-        <source>Add Program</source>
-        <translation>添加应用程序</translation>
-    </message>
-    <message>
         <source>Allowed connections are collected</source>
         <translation>正在收集已允许的连接</translation>
     </message>
@@ -813,18 +1051,6 @@ Make sure that you have a fresh backup.</source>
         <translation>未收集被阻止的连接</translation>
     </message>
     <message>
-        <source>Add Filter</source>
-        <translation>添加过滤器</translation>
-    </message>
-    <message>
-        <source>Filter by Program</source>
-        <translation>按应用程序过滤</translation>
-    </message>
-    <message>
-        <source>Filter Simulator</source>
-        <translation>过滤器模拟器</translation>
-    </message>
-    <message>
         <source>Remove</source>
         <translation>删除</translation>
     </message>
@@ -835,14 +1061,6 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Remove Program&apos;s Connections</source>
         <translation>删除程序的连接</translation>
-    </message>
-    <message>
-        <source>Clear All</source>
-        <translation>清除所有</translation>
-    </message>
-    <message>
-        <source>Find</source>
-        <translation>查找</translation>
     </message>
     <message>
         <source>Auto scroll</source>
@@ -889,16 +1107,8 @@ Make sure that you have a fresh backup.</source>
         <translation>仅搜索最近的连接：之后可能会找到更早的连接。</translation>
     </message>
     <message>
-        <source>Copy as Filter</source>
-        <translation>复制为过滤器</translation>
-    </message>
-    <message>
         <source>Shown connections</source>
         <translation>显示的连接</translation>
-    </message>
-    <message>
-        <source>Lookup IP</source>
-        <translation>查找IP</translation>
     </message>
     <message>
         <source>Connections</source>
@@ -5143,6 +5353,30 @@ Packet loss: %2</source>
         <translation>仅收集已提示应用程序或被“提示”操作标记的连接</translation>
     </message>
     <message>
+        <source>Collect history of connections</source>
+        <translation>收集连接历史记录</translation>
+    </message>
+    <message>
+        <source>Keep the allowed connections with their traffic, and the hosts&apos; traffic by hours</source>
+        <translation>保留已允许的连接及其流量，以及主机的每小时流量</translation>
+    </message>
+    <message>
+        <source>Collect Local Network connections</source>
+        <translation>收集本地网络连接</translation>
+    </message>
+    <message>
+        <source>Collected only when &apos;Filter Local Network&apos; is turned on</source>
+        <translation>仅在启用“过滤本地网络”时收集</translation>
+    </message>
+    <message>
+        <source>Keep connections:</source>
+        <translation>保留连接：</translation>
+    </message>
+    <message>
+        <source>Keep hosts&apos; traffic:</source>
+        <translation>保留主机流量：</translation>
+    </message>
+    <message>
         <source>Custom</source>
         <translation>自定义</translation>
     </message>
@@ -5179,8 +5413,20 @@ Packet loss: %2</source>
         <translation>已禁用</translation>
     </message>
     <message>
+        <source>1 month</source>
+        <translation>1 个月</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>无限制</translation>
+    </message>
+    <message>
         <source>Traffic</source>
         <translation>数据流量</translation>
+    </message>
+    <message>
+        <source>Connections History</source>
+        <translation>连接历史记录</translation>
     </message>
     <message>
         <source>Collect Traffic re-injected by other drivers</source>
@@ -5395,6 +5641,32 @@ Packet loss: %2</source>
     </message>
 </context>
 <context>
+    <name>TrafHistoryGraph</name>
+    <message>
+        <source>All Traffic</source>
+        <translation>所有流量</translation>
+    </message>
+</context>
+<context>
+    <name>TrafHistoryModel</name>
+    <message>
+        <source>Remote for outbound connections, local for inbound ones</source>
+        <translation>出站连接为远程端口，入站连接为本地端口</translation>
+    </message>
+    <message>
+        <source>The hosts over the first %1 ones of a program in an hour</source>
+        <translation>应用程序在一小时内超出前 %1 个的主机</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>其他</translation>
+    </message>
+    <message>
+        <source>Port</source>
+        <translation>端口</translation>
+    </message>
+</context>
+<context>
     <name>TrafListModel</name>
     <message>
         <source>Date</source>
@@ -5583,6 +5855,10 @@ A path added as a Program of its own stays apart.</source>
     <message>
         <source>Graphs</source>
         <translation>图表</translation>
+    </message>
+    <message>
+        <source>Connections History</source>
+        <translation>连接历史记录</translation>
     </message>
     <message>
         <source>Off</source>

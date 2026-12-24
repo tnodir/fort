@@ -505,11 +505,61 @@ Upewnij się, że masz świeżą kopię zapasową.</translation>
     </message>
 </context>
 <context>
-    <name>ConnFilterArea</name>
+    <name>ConnBaseFilterArea</name>
     <message>
         <source>Filters</source>
         <translation>Filtry</translation>
     </message>
+    <message>
+        <source>Clear Filters</source>
+        <translation>Wyczyść filtry</translation>
+    </message>
+</context>
+<context>
+    <name>ConnBaseWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>Edycja</translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation>Dodaj filtr</translation>
+    </message>
+    <message>
+        <source>Add Program</source>
+        <translation>Dodaj program</translation>
+    </message>
+    <message>
+        <source>Filter by Program</source>
+        <translation>Filtruj według programu</translation>
+    </message>
+    <message>
+        <source>Copy as Filter</source>
+        <translation>Kopiuj jako filtr</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>Kopiuj</translation>
+    </message>
+    <message>
+        <source>Lookup IP</source>
+        <translation>Wyszukaj IP</translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>Symulator filtrów</translation>
+    </message>
+    <message>
+        <source>Clear All</source>
+        <translation>Czyść wszystkie</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>Znajdź</translation>
+    </message>
+</context>
+<context>
+    <name>ConnFilterArea</name>
     <message>
         <source>Last connections:</source>
         <translation>Ostatnie połączenia:</translation>
@@ -526,9 +576,209 @@ Upewnij się, że masz świeżą kopię zapasową.</translation>
         <source>Alerted</source>
         <translation>Z alertem</translation>
     </message>
+</context>
+<context>
+    <name>ConnHistoryController</name>
     <message>
-        <source>Clear Filters</source>
-        <translation>Wyczyść filtry</translation>
+        <source>Connections History</source>
+        <translation>Historia połączeń</translation>
+    </message>
+    <message>
+        <source>Cannot clear the history</source>
+        <translation>Nie można wyczyścić historii</translation>
+    </message>
+    <message>
+        <source>Cannot remove the program&apos;s history</source>
+        <translation>Nie można usunąć historii programu</translation>
+    </message>
+</context>
+<context>
+    <name>ConnHistoryFilterArea</name>
+    <message>
+        <source>Only opened connections</source>
+        <translation>Tylko otwarte połączenia</translation>
+    </message>
+    <message>
+        <source>Today</source>
+        <translation>Dzisiaj</translation>
+    </message>
+    <message>
+        <source>Last 24 hours</source>
+        <translation>Ostatnie 24 godziny</translation>
+    </message>
+    <message>
+        <source>Last 7 days</source>
+        <translation>Ostatnie 7 dni</translation>
+    </message>
+    <message>
+        <source>Last 30 days</source>
+        <translation>Ostatnie 30 dni</translation>
+    </message>
+    <message>
+        <source>Last year</source>
+        <translation>Ostatni rok</translation>
+    </message>
+    <message>
+        <source>All time</source>
+        <translation>Cały czas</translation>
+    </message>
+    <message>
+        <source>Period</source>
+        <translation>Okres</translation>
+    </message>
+</context>
+<context>
+    <name>ConnHistoryModel</name>
+    <message>
+        <source>Of the whole connection, not only of the period</source>
+        <translation>Dla całego połączenia, nie tylko dla okresu</translation>
+    </message>
+    <message>
+        <source>Till the last traffic for an opened connection</source>
+        <translation>Do ostatniego ruchu w przypadku otwartego połączenia</translation>
+    </message>
+    <message>
+        <source>Opened connection</source>
+        <translation>Otwarte połączenie</translation>
+    </message>
+    <message>
+        <source>Duration</source>
+        <translation>Czas trwania</translation>
+    </message>
+</context>
+<context>
+    <name>ConnHistoryWindow</name>
+    <message>
+        <source>Filter by Host</source>
+        <translation>Filtruj według hosta</translation>
+    </message>
+    <message>
+        <source>Show Connections</source>
+        <translation>Pokaż połączenia</translation>
+    </message>
+    <message>
+        <source>Remove Program&apos;s History</source>
+        <translation>Usuń historię programu</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Odśwież</translation>
+    </message>
+    <message>
+        <source>Traffic of a period over 30 days is not refreshed automatically</source>
+        <translation>Ruch z okresu dłuższego niż 30 dni nie jest odświeżany automatycznie</translation>
+    </message>
+    <message>
+        <source>Connections History</source>
+        <translation>Historia połączeń</translation>
+    </message>
+    <message>
+        <source>Units:</source>
+        <translation>Jednostki:</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>Połączenia</translation>
+    </message>
+    <message>
+        <source>Traffic</source>
+        <translation>Ruch</translation>
+    </message>
+    <message>
+        <source>Group by:</source>
+        <translation>Grupuj według:</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>Programy</translation>
+    </message>
+    <message>
+        <source>Hosts</source>
+        <translation>Hosty</translation>
+    </message>
+    <message>
+        <source>Details</source>
+        <translation>Szczegóły</translation>
+    </message>
+    <message>
+        <source>By the program, host, port, protocol and direction</source>
+        <translation>Według programu, hosta, portu, protokołu i kierunku</translation>
+    </message>
+    <message>
+        <source>Graph</source>
+        <translation>Wykres</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove the program&apos;s history?</source>
+        <translation>Czy na pewno chcesz usunąć historię programu?</translation>
+    </message>
+    <message>
+        <source>Its connections and hourly traffic will be removed.</source>
+        <translation>Jego połączenia i ruch godzinowy zostaną usunięte.</translation>
+    </message>
+    <message>
+        <source>Are you sure to clear the history of all programs?</source>
+        <translation>Czy na pewno chcesz wyczyścić historię wszystkich programów?</translation>
+    </message>
+    <message>
+        <source>All connections and hourly traffic will be removed.</source>
+        <translation>Wszystkie połączenia i ruch godzinowy zostaną usunięte.</translation>
+    </message>
+    <message>
+        <source>History of connections is enabled</source>
+        <translation>Historia połączeń jest włączona</translation>
+    </message>
+    <message>
+        <source>It&apos;s written once a minute: a new connection appears in 1-2 minutes</source>
+        <translation>Jest zapisywana raz na minutę: nowe połączenie pojawia się po 1-2 minutach</translation>
+    </message>
+    <message>
+        <source>Connections opened before it was enabled are not collected till the service&apos;s restart</source>
+        <translation>Połączenia otwarte przed jej włączeniem nie są zbierane do ponownego uruchomienia usługi</translation>
+    </message>
+    <message>
+        <source>History of connections is not collected</source>
+        <translation>Historia połączeń nie jest zbierana</translation>
+    </message>
+    <message>
+        <source>No history yet: the first connections appear in 1-2 minutes.</source>
+        <translation>Brak historii: pierwsze połączenia pojawią się po 1-2 minutach.</translation>
+    </message>
+    <message>
+        <source>If they don&apos;t, the history&apos;s file can&apos;t be opened: see the log.</source>
+        <translation>Jeśli się nie pojawią, nie można otworzyć pliku historii: zobacz dziennik.</translation>
+    </message>
+    <message>
+        <source>History of connections is not collected.</source>
+        <translation>Historia połączeń nie jest zbierana.</translation>
+    </message>
+    <message>
+        <source>Enable it by the button in the window&apos;s header or in the Options&apos; Statistics page.</source>
+        <translation>Włącz ją przyciskiem w nagłówku okna lub na stronie &quot;Statystyki&quot; w Opcjach.</translation>
+    </message>
+    <message>
+        <source>Shown: %1</source>
+        <translation>Pokazano: %1</translation>
+    </message>
+    <message>
+        <source>Shown: first %1</source>
+        <translation>Pokazano: pierwsze %1</translation>
+    </message>
+    <message>
+        <source>Shown: %1 of %2</source>
+        <translation>Pokazano: %1 z %2</translation>
+    </message>
+    <message>
+        <source>Traffic of the period, from the start of its first hour</source>
+        <translation>Ruch z okresu, od początku jego pierwszej godziny</translation>
+    </message>
+    <message>
+        <source>Traffic of the whole connections, not only of the period</source>
+        <translation>Ruch całych połączeń, nie tylko z okresu</translation>
+    </message>
+    <message>
+        <source>At most %1 first rows are shown by the sort</source>
+        <translation>Pokazywanych jest najwyżej %1 pierwszych wierszy według sortowania</translation>
     </message>
 </context>
 <context>
@@ -785,18 +1035,6 @@ Upewnij się, że masz świeżą kopię zapasową.</translation>
 <context>
     <name>ConnectionsWindow</name>
     <message>
-        <source>Edit</source>
-        <translation>Edycja</translation>
-    </message>
-    <message>
-        <source>Copy</source>
-        <translation>Kopiuj</translation>
-    </message>
-    <message>
-        <source>Add Program</source>
-        <translation>Dodaj program</translation>
-    </message>
-    <message>
         <source>Allowed connections are collected</source>
         <translation>Dozwolone połączenia są zbierane</translation>
     </message>
@@ -813,18 +1051,6 @@ Upewnij się, że masz świeżą kopię zapasową.</translation>
         <translation>Blokowane połączenia nie są zbierane</translation>
     </message>
     <message>
-        <source>Add Filter</source>
-        <translation>Dodaj filtr</translation>
-    </message>
-    <message>
-        <source>Filter by Program</source>
-        <translation>Filtruj według programu</translation>
-    </message>
-    <message>
-        <source>Filter Simulator</source>
-        <translation>Symulator filtrów</translation>
-    </message>
-    <message>
         <source>Remove</source>
         <translation>Usuń</translation>
     </message>
@@ -835,14 +1061,6 @@ Upewnij się, że masz świeżą kopię zapasową.</translation>
     <message>
         <source>Remove Program&apos;s Connections</source>
         <translation>Usuń połączenia programu</translation>
-    </message>
-    <message>
-        <source>Clear All</source>
-        <translation>Czyść wszystkie</translation>
-    </message>
-    <message>
-        <source>Find</source>
-        <translation>Znajdź</translation>
     </message>
     <message>
         <source>Auto scroll</source>
@@ -889,16 +1107,8 @@ Upewnij się, że masz świeżą kopię zapasową.</translation>
         <translation>Przeszukiwane są tylko ostatnie połączenia: starsze mogą zostać znalezione później.</translation>
     </message>
     <message>
-        <source>Copy as Filter</source>
-        <translation>Kopiuj jako filtr</translation>
-    </message>
-    <message>
         <source>Shown connections</source>
         <translation>Pokazane połączenia</translation>
-    </message>
-    <message>
-        <source>Lookup IP</source>
-        <translation>Wyszukaj IP</translation>
     </message>
     <message>
         <source>Connections</source>
@@ -5143,6 +5353,30 @@ Utrata pakietów: %2</translation>
         <translation>Zbieraj tylko połączenia programów z alarmami lub oznaczonych akcją Alarm</translation>
     </message>
     <message>
+        <source>Collect history of connections</source>
+        <translation>Zbieraj historię połączeń</translation>
+    </message>
+    <message>
+        <source>Keep the allowed connections with their traffic, and the hosts&apos; traffic by hours</source>
+        <translation>Zachowuj dozwolone połączenia z ich ruchem oraz ruch hostów według godzin</translation>
+    </message>
+    <message>
+        <source>Collect Local Network connections</source>
+        <translation>Zbieraj połączenia sieci lokalnej</translation>
+    </message>
+    <message>
+        <source>Collected only when &apos;Filter Local Network&apos; is turned on</source>
+        <translation>Zbierane tylko, gdy włączone jest &apos;Filtruj sieć lokalną&apos;</translation>
+    </message>
+    <message>
+        <source>Keep connections:</source>
+        <translation>Zachowaj połączenia:</translation>
+    </message>
+    <message>
+        <source>Keep hosts&apos; traffic:</source>
+        <translation>Zachowaj ruch hostów:</translation>
+    </message>
+    <message>
         <source>Custom</source>
         <translation>Własne</translation>
     </message>
@@ -5179,8 +5413,20 @@ Utrata pakietów: %2</translation>
         <translation>Wyłączone</translation>
     </message>
     <message>
+        <source>1 month</source>
+        <translation>1 miesiąc</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>Bez limitu</translation>
+    </message>
+    <message>
         <source>Traffic</source>
         <translation>Ruch</translation>
+    </message>
+    <message>
+        <source>Connections History</source>
+        <translation>Historia połączeń</translation>
     </message>
     <message>
         <source>Collect Traffic re-injected by other drivers</source>
@@ -5395,6 +5641,32 @@ Utrata pakietów: %2</translation>
     </message>
 </context>
 <context>
+    <name>TrafHistoryGraph</name>
+    <message>
+        <source>All Traffic</source>
+        <translation>Cały ruch</translation>
+    </message>
+</context>
+<context>
+    <name>TrafHistoryModel</name>
+    <message>
+        <source>Remote for outbound connections, local for inbound ones</source>
+        <translation>Zdalny dla połączeń wychodzących, lokalny dla przychodzących</translation>
+    </message>
+    <message>
+        <source>The hosts over the first %1 ones of a program in an hour</source>
+        <translation>Hosty programu ponad pierwsze %1 w ciągu godziny</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Pozostałe</translation>
+    </message>
+    <message>
+        <source>Port</source>
+        <translation>Port</translation>
+    </message>
+</context>
+<context>
     <name>TrafListModel</name>
     <message>
         <source>Date</source>
@@ -5583,6 +5855,10 @@ A path added as a Program of its own stays apart.</source>
     <message>
         <source>Graphs</source>
         <translation>Wykresy</translation>
+    </message>
+    <message>
+        <source>Connections History</source>
+        <translation>Historia połączeń</translation>
     </message>
     <message>
         <source>Off</source>

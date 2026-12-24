@@ -505,11 +505,61 @@ Make sure that you have a fresh backup.</source>
     </message>
 </context>
 <context>
-    <name>ConnFilterArea</name>
+    <name>ConnBaseFilterArea</name>
     <message>
         <source>Filters</source>
         <translation>Фильтры</translation>
     </message>
+    <message>
+        <source>Clear Filters</source>
+        <translation>Очистить фильтры</translation>
+    </message>
+</context>
+<context>
+    <name>ConnBaseWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>Изменить</translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation>Добавить фильтр</translation>
+    </message>
+    <message>
+        <source>Add Program</source>
+        <translation>Добавить программу</translation>
+    </message>
+    <message>
+        <source>Filter by Program</source>
+        <translation>Фильтровать по программе</translation>
+    </message>
+    <message>
+        <source>Copy as Filter</source>
+        <translation>Копировать как фильтр</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>Копировать</translation>
+    </message>
+    <message>
+        <source>Lookup IP</source>
+        <translation>Поиск IP</translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>Симулятор фильтра</translation>
+    </message>
+    <message>
+        <source>Clear All</source>
+        <translation>Очистить всё</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>Найти</translation>
+    </message>
+</context>
+<context>
+    <name>ConnFilterArea</name>
     <message>
         <source>Last connections:</source>
         <translation>Последние соединения:</translation>
@@ -526,9 +576,209 @@ Make sure that you have a fresh backup.</source>
         <source>Alerted</source>
         <translation>С оповещением</translation>
     </message>
+</context>
+<context>
+    <name>ConnHistoryController</name>
     <message>
-        <source>Clear Filters</source>
-        <translation>Очистить фильтры</translation>
+        <source>Connections History</source>
+        <translation>История соединений</translation>
+    </message>
+    <message>
+        <source>Cannot clear the history</source>
+        <translation>Невозможно очистить историю</translation>
+    </message>
+    <message>
+        <source>Cannot remove the program&apos;s history</source>
+        <translation>Невозможно удалить историю программы</translation>
+    </message>
+</context>
+<context>
+    <name>ConnHistoryFilterArea</name>
+    <message>
+        <source>Only opened connections</source>
+        <translation>Только открытые соединения</translation>
+    </message>
+    <message>
+        <source>Today</source>
+        <translation>Сегодня</translation>
+    </message>
+    <message>
+        <source>Last 24 hours</source>
+        <translation>Последние 24 часа</translation>
+    </message>
+    <message>
+        <source>Last 7 days</source>
+        <translation>Последние 7 дней</translation>
+    </message>
+    <message>
+        <source>Last 30 days</source>
+        <translation>Последние 30 дней</translation>
+    </message>
+    <message>
+        <source>Last year</source>
+        <translation>Последний год</translation>
+    </message>
+    <message>
+        <source>All time</source>
+        <translation>Всё время</translation>
+    </message>
+    <message>
+        <source>Period</source>
+        <translation>Период</translation>
+    </message>
+</context>
+<context>
+    <name>ConnHistoryModel</name>
+    <message>
+        <source>Of the whole connection, not only of the period</source>
+        <translation>За всё соединение, а не только за период</translation>
+    </message>
+    <message>
+        <source>Till the last traffic for an opened connection</source>
+        <translation>До последнего трафика для открытого соединения</translation>
+    </message>
+    <message>
+        <source>Opened connection</source>
+        <translation>Открытое соединение</translation>
+    </message>
+    <message>
+        <source>Duration</source>
+        <translation>Длительность</translation>
+    </message>
+</context>
+<context>
+    <name>ConnHistoryWindow</name>
+    <message>
+        <source>Filter by Host</source>
+        <translation>Фильтровать по хосту</translation>
+    </message>
+    <message>
+        <source>Show Connections</source>
+        <translation>Показать Соединения</translation>
+    </message>
+    <message>
+        <source>Remove Program&apos;s History</source>
+        <translation>Удалить историю программы</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Обновить</translation>
+    </message>
+    <message>
+        <source>Traffic of a period over 30 days is not refreshed automatically</source>
+        <translation>Трафик за период более 30 дней не обновляется автоматически</translation>
+    </message>
+    <message>
+        <source>Connections History</source>
+        <translation>История соединений</translation>
+    </message>
+    <message>
+        <source>Units:</source>
+        <translation>Единицы:</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>Соединения</translation>
+    </message>
+    <message>
+        <source>Traffic</source>
+        <translation>Трафик</translation>
+    </message>
+    <message>
+        <source>Group by:</source>
+        <translation>Группировать по:</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>Программы</translation>
+    </message>
+    <message>
+        <source>Hosts</source>
+        <translation>Хосты</translation>
+    </message>
+    <message>
+        <source>Details</source>
+        <translation>Подробно</translation>
+    </message>
+    <message>
+        <source>By the program, host, port, protocol and direction</source>
+        <translation>По программе, хосту, порту, протоколу и направлению</translation>
+    </message>
+    <message>
+        <source>Graph</source>
+        <translation>График</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove the program&apos;s history?</source>
+        <translation>Удалить историю программы?</translation>
+    </message>
+    <message>
+        <source>Its connections and hourly traffic will be removed.</source>
+        <translation>Её соединения и почасовой трафик будут удалены.</translation>
+    </message>
+    <message>
+        <source>Are you sure to clear the history of all programs?</source>
+        <translation>Очистить историю всех программ?</translation>
+    </message>
+    <message>
+        <source>All connections and hourly traffic will be removed.</source>
+        <translation>Все соединения и почасовой трафик будут удалены.</translation>
+    </message>
+    <message>
+        <source>History of connections is enabled</source>
+        <translation>История соединений включена</translation>
+    </message>
+    <message>
+        <source>It&apos;s written once a minute: a new connection appears in 1-2 minutes</source>
+        <translation>Она записывается раз в минуту: новое соединение появляется через 1-2 минуты</translation>
+    </message>
+    <message>
+        <source>Connections opened before it was enabled are not collected till the service&apos;s restart</source>
+        <translation>Соединения, открытые до её включения, не собираются до перезапуска службы</translation>
+    </message>
+    <message>
+        <source>History of connections is not collected</source>
+        <translation>История соединений не собирается</translation>
+    </message>
+    <message>
+        <source>No history yet: the first connections appear in 1-2 minutes.</source>
+        <translation>Истории пока нет: первые соединения появятся через 1-2 минуты.</translation>
+    </message>
+    <message>
+        <source>If they don&apos;t, the history&apos;s file can&apos;t be opened: see the log.</source>
+        <translation>Если они не появились, файл истории не удаётся открыть: смотрите лог.</translation>
+    </message>
+    <message>
+        <source>History of connections is not collected.</source>
+        <translation>История соединений не собирается.</translation>
+    </message>
+    <message>
+        <source>Enable it by the button in the window&apos;s header or in the Options&apos; Statistics page.</source>
+        <translation>Включите её кнопкой в заголовке окна или на странице &quot;Статистика&quot; в Опциях.</translation>
+    </message>
+    <message>
+        <source>Shown: %1</source>
+        <translation>Показано: %1</translation>
+    </message>
+    <message>
+        <source>Shown: first %1</source>
+        <translation>Показано: первые %1</translation>
+    </message>
+    <message>
+        <source>Shown: %1 of %2</source>
+        <translation>Показано: %1 из %2</translation>
+    </message>
+    <message>
+        <source>Traffic of the period, from the start of its first hour</source>
+        <translation>Трафик за период, с начала его первого часа</translation>
+    </message>
+    <message>
+        <source>Traffic of the whole connections, not only of the period</source>
+        <translation>Трафик за всё время соединений, а не только за период</translation>
+    </message>
+    <message>
+        <source>At most %1 first rows are shown by the sort</source>
+        <translation>Показываются не более %1 первых строк по сортировке</translation>
     </message>
 </context>
 <context>
@@ -785,18 +1035,6 @@ Make sure that you have a fresh backup.</source>
 <context>
     <name>ConnectionsWindow</name>
     <message>
-        <source>Edit</source>
-        <translation>Изменить</translation>
-    </message>
-    <message>
-        <source>Copy</source>
-        <translation>Копировать</translation>
-    </message>
-    <message>
-        <source>Add Program</source>
-        <translation>Добавить программу</translation>
-    </message>
-    <message>
         <source>Allowed connections are collected</source>
         <translation>Разрешённые соединения собираются</translation>
     </message>
@@ -813,18 +1051,6 @@ Make sure that you have a fresh backup.</source>
         <translation>Заблокированные соединения не собираются</translation>
     </message>
     <message>
-        <source>Add Filter</source>
-        <translation>Добавить фильтр</translation>
-    </message>
-    <message>
-        <source>Filter by Program</source>
-        <translation>Фильтровать по программе</translation>
-    </message>
-    <message>
-        <source>Filter Simulator</source>
-        <translation>Симулятор фильтра</translation>
-    </message>
-    <message>
         <source>Remove</source>
         <translation>Удалить</translation>
     </message>
@@ -835,14 +1061,6 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Remove Program&apos;s Connections</source>
         <translation>Удалить соединения программы</translation>
-    </message>
-    <message>
-        <source>Clear All</source>
-        <translation>Очистить всё</translation>
-    </message>
-    <message>
-        <source>Find</source>
-        <translation>Найти</translation>
     </message>
     <message>
         <source>Auto scroll</source>
@@ -889,16 +1107,8 @@ Make sure that you have a fresh backup.</source>
         <translation>Поиск идёт только среди последних соединений: более старые могут найтись после этого.</translation>
     </message>
     <message>
-        <source>Copy as Filter</source>
-        <translation>Копировать как фильтр</translation>
-    </message>
-    <message>
         <source>Shown connections</source>
         <translation>Показанные соединения</translation>
-    </message>
-    <message>
-        <source>Lookup IP</source>
-        <translation>Поиск IP</translation>
     </message>
     <message>
         <source>Connections</source>
@@ -5143,6 +5353,30 @@ Packet loss: %2</source>
         <translation>Собирать только соединения оповещённых программ или помеченных действием Оповещение</translation>
     </message>
     <message>
+        <source>Collect history of connections</source>
+        <translation>Собирать историю соединений</translation>
+    </message>
+    <message>
+        <source>Keep the allowed connections with their traffic, and the hosts&apos; traffic by hours</source>
+        <translation>Хранить разрешённые соединения с их трафиком и трафик хостов по часам</translation>
+    </message>
+    <message>
+        <source>Collect Local Network connections</source>
+        <translation>Собирать соединения локальной сети</translation>
+    </message>
+    <message>
+        <source>Collected only when &apos;Filter Local Network&apos; is turned on</source>
+        <translation>Собираются, только когда включён &apos;Фильтр локальной сети&apos;</translation>
+    </message>
+    <message>
+        <source>Keep connections:</source>
+        <translation>Хранить соединения:</translation>
+    </message>
+    <message>
+        <source>Keep hosts&apos; traffic:</source>
+        <translation>Хранить трафик хостов:</translation>
+    </message>
+    <message>
         <source>Custom</source>
         <translation>Другое</translation>
     </message>
@@ -5179,8 +5413,20 @@ Packet loss: %2</source>
         <translation>Отключено</translation>
     </message>
     <message>
+        <source>1 month</source>
+        <translation>1 месяц</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>Без ограничения</translation>
+    </message>
+    <message>
         <source>Traffic</source>
         <translation>Трафик</translation>
+    </message>
+    <message>
+        <source>Connections History</source>
+        <translation>История соединений</translation>
     </message>
     <message>
         <source>Collect Traffic re-injected by other drivers</source>
@@ -5395,6 +5641,32 @@ Packet loss: %2</source>
     </message>
 </context>
 <context>
+    <name>TrafHistoryGraph</name>
+    <message>
+        <source>All Traffic</source>
+        <translation>Весь трафик</translation>
+    </message>
+</context>
+<context>
+    <name>TrafHistoryModel</name>
+    <message>
+        <source>Remote for outbound connections, local for inbound ones</source>
+        <translation>Удалённый для исходящих соединений, локальный для входящих</translation>
+    </message>
+    <message>
+        <source>The hosts over the first %1 ones of a program in an hour</source>
+        <translation>Хосты сверх первых %1 у программы за час</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Другие</translation>
+    </message>
+    <message>
+        <source>Port</source>
+        <translation>Порт</translation>
+    </message>
+</context>
+<context>
     <name>TrafListModel</name>
     <message>
         <source>Date</source>
@@ -5583,6 +5855,10 @@ A path added as a Program of its own stays apart.</source>
     <message>
         <source>Graphs</source>
         <translation>Графики</translation>
+    </message>
+    <message>
+        <source>Connections History</source>
+        <translation>История соединений</translation>
     </message>
     <message>
         <source>Off</source>

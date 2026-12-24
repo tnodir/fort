@@ -505,11 +505,61 @@ Make sure that you have a fresh backup.</source>
     </message>
 </context>
 <context>
-    <name>ConnFilterArea</name>
+    <name>ConnBaseFilterArea</name>
     <message>
         <source>Filters</source>
         <translation>フィルター</translation>
     </message>
+    <message>
+        <source>Clear Filters</source>
+        <translation>フィルターを消去</translation>
+    </message>
+</context>
+<context>
+    <name>ConnBaseWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>編集</translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation>フィルターを追加</translation>
+    </message>
+    <message>
+        <source>Add Program</source>
+        <translation>プログラムの追加</translation>
+    </message>
+    <message>
+        <source>Filter by Program</source>
+        <translation>プログラムでフィルタリング</translation>
+    </message>
+    <message>
+        <source>Copy as Filter</source>
+        <translation>フィルターとしてコピー</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>コピー</translation>
+    </message>
+    <message>
+        <source>Lookup IP</source>
+        <translation>IP 検索</translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>フィルターシミュレーター</translation>
+    </message>
+    <message>
+        <source>Clear All</source>
+        <translation>すべて消去</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>検索</translation>
+    </message>
+</context>
+<context>
+    <name>ConnFilterArea</name>
     <message>
         <source>Last connections:</source>
         <translation>最近の接続:</translation>
@@ -526,9 +576,209 @@ Make sure that you have a fresh backup.</source>
         <source>Alerted</source>
         <translation>警告あり</translation>
     </message>
+</context>
+<context>
+    <name>ConnHistoryController</name>
     <message>
-        <source>Clear Filters</source>
-        <translation>フィルターを消去</translation>
+        <source>Connections History</source>
+        <translation>接続履歴</translation>
+    </message>
+    <message>
+        <source>Cannot clear the history</source>
+        <translation>履歴を消去できません</translation>
+    </message>
+    <message>
+        <source>Cannot remove the program&apos;s history</source>
+        <translation>プログラムの履歴を削除できません</translation>
+    </message>
+</context>
+<context>
+    <name>ConnHistoryFilterArea</name>
+    <message>
+        <source>Only opened connections</source>
+        <translation>開いている接続のみ</translation>
+    </message>
+    <message>
+        <source>Today</source>
+        <translation>今日</translation>
+    </message>
+    <message>
+        <source>Last 24 hours</source>
+        <translation>過去 24 時間</translation>
+    </message>
+    <message>
+        <source>Last 7 days</source>
+        <translation>過去 7 日間</translation>
+    </message>
+    <message>
+        <source>Last 30 days</source>
+        <translation>過去 30 日間</translation>
+    </message>
+    <message>
+        <source>Last year</source>
+        <translation>過去 1 年間</translation>
+    </message>
+    <message>
+        <source>All time</source>
+        <translation>全期間</translation>
+    </message>
+    <message>
+        <source>Period</source>
+        <translation>期間</translation>
+    </message>
+</context>
+<context>
+    <name>ConnHistoryModel</name>
+    <message>
+        <source>Of the whole connection, not only of the period</source>
+        <translation>期間内だけでなく、接続全体の値</translation>
+    </message>
+    <message>
+        <source>Till the last traffic for an opened connection</source>
+        <translation>開いている接続では最後のトラフィックまで</translation>
+    </message>
+    <message>
+        <source>Opened connection</source>
+        <translation>開いている接続</translation>
+    </message>
+    <message>
+        <source>Duration</source>
+        <translation>継続時間</translation>
+    </message>
+</context>
+<context>
+    <name>ConnHistoryWindow</name>
+    <message>
+        <source>Filter by Host</source>
+        <translation>ホストでフィルタリング</translation>
+    </message>
+    <message>
+        <source>Show Connections</source>
+        <translation>接続を表示</translation>
+    </message>
+    <message>
+        <source>Remove Program&apos;s History</source>
+        <translation>プログラムの履歴を削除</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>更新</translation>
+    </message>
+    <message>
+        <source>Traffic of a period over 30 days is not refreshed automatically</source>
+        <translation>30 日を超える期間のトラフィックは自動的に更新されません</translation>
+    </message>
+    <message>
+        <source>Connections History</source>
+        <translation>接続履歴</translation>
+    </message>
+    <message>
+        <source>Units:</source>
+        <translation>単位 :</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>接続</translation>
+    </message>
+    <message>
+        <source>Traffic</source>
+        <translation>トラフィック</translation>
+    </message>
+    <message>
+        <source>Group by:</source>
+        <translation>グループ化 :</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>プログラム</translation>
+    </message>
+    <message>
+        <source>Hosts</source>
+        <translation>ホスト</translation>
+    </message>
+    <message>
+        <source>Details</source>
+        <translation>詳細</translation>
+    </message>
+    <message>
+        <source>By the program, host, port, protocol and direction</source>
+        <translation>プログラム、ホスト、ポート、プロトコル、方向ごと</translation>
+    </message>
+    <message>
+        <source>Graph</source>
+        <translation>グラフ</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove the program&apos;s history?</source>
+        <translation>プログラムの履歴を削除しますか?</translation>
+    </message>
+    <message>
+        <source>Its connections and hourly traffic will be removed.</source>
+        <translation>プログラムの接続と時間ごとのトラフィックが削除されます。</translation>
+    </message>
+    <message>
+        <source>Are you sure to clear the history of all programs?</source>
+        <translation>すべてのプログラムの履歴を消去しますか?</translation>
+    </message>
+    <message>
+        <source>All connections and hourly traffic will be removed.</source>
+        <translation>すべての接続と時間ごとのトラフィックが削除されます。</translation>
+    </message>
+    <message>
+        <source>History of connections is enabled</source>
+        <translation>接続履歴は有効です</translation>
+    </message>
+    <message>
+        <source>It&apos;s written once a minute: a new connection appears in 1-2 minutes</source>
+        <translation>1 分ごとに書き込まれます: 新しい接続は 1-2 分後に表示されます</translation>
+    </message>
+    <message>
+        <source>Connections opened before it was enabled are not collected till the service&apos;s restart</source>
+        <translation>有効にする前に開かれた接続は、サービスを再起動するまで収集されません</translation>
+    </message>
+    <message>
+        <source>History of connections is not collected</source>
+        <translation>接続履歴を収集していません</translation>
+    </message>
+    <message>
+        <source>No history yet: the first connections appear in 1-2 minutes.</source>
+        <translation>履歴はまだありません: 最初の接続は 1-2 分後に表示されます。</translation>
+    </message>
+    <message>
+        <source>If they don&apos;t, the history&apos;s file can&apos;t be opened: see the log.</source>
+        <translation>表示されない場合は、履歴のファイルを開けません: ログを確認してください。</translation>
+    </message>
+    <message>
+        <source>History of connections is not collected.</source>
+        <translation>接続履歴を収集していません。</translation>
+    </message>
+    <message>
+        <source>Enable it by the button in the window&apos;s header or in the Options&apos; Statistics page.</source>
+        <translation>ウィンドウ上部のボタン、またはオプションの「統計」ページで有効にしてください。</translation>
+    </message>
+    <message>
+        <source>Shown: %1</source>
+        <translation>表示 : %1</translation>
+    </message>
+    <message>
+        <source>Shown: first %1</source>
+        <translation>表示 : 最初の %1</translation>
+    </message>
+    <message>
+        <source>Shown: %1 of %2</source>
+        <translation>表示 : %1 / %2</translation>
+    </message>
+    <message>
+        <source>Traffic of the period, from the start of its first hour</source>
+        <translation>期間のトラフィック (最初の 1 時間の始まりから)</translation>
+    </message>
+    <message>
+        <source>Traffic of the whole connections, not only of the period</source>
+        <translation>期間内だけでなく、接続全体のトラフィック</translation>
+    </message>
+    <message>
+        <source>At most %1 first rows are shown by the sort</source>
+        <translation>並べ替え順で最初の %1 行まで表示されます</translation>
     </message>
 </context>
 <context>
@@ -785,18 +1035,6 @@ Make sure that you have a fresh backup.</source>
 <context>
     <name>ConnectionsWindow</name>
     <message>
-        <source>Edit</source>
-        <translation>編集</translation>
-    </message>
-    <message>
-        <source>Copy</source>
-        <translation>コピー</translation>
-    </message>
-    <message>
-        <source>Add Program</source>
-        <translation>プログラムの追加</translation>
-    </message>
-    <message>
         <source>Allowed connections are collected</source>
         <translation>許可された接続を収集しています</translation>
     </message>
@@ -813,18 +1051,6 @@ Make sure that you have a fresh backup.</source>
         <translation>ブロックされた接続を収集していません</translation>
     </message>
     <message>
-        <source>Add Filter</source>
-        <translation>フィルターを追加</translation>
-    </message>
-    <message>
-        <source>Filter by Program</source>
-        <translation>プログラムでフィルタリング</translation>
-    </message>
-    <message>
-        <source>Filter Simulator</source>
-        <translation>フィルターシミュレーター</translation>
-    </message>
-    <message>
         <source>Remove</source>
         <translation>削除</translation>
     </message>
@@ -835,14 +1061,6 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Remove Program&apos;s Connections</source>
         <translation>プログラムの接続を削除</translation>
-    </message>
-    <message>
-        <source>Clear All</source>
-        <translation>すべて消去</translation>
-    </message>
-    <message>
-        <source>Find</source>
-        <translation>検索</translation>
     </message>
     <message>
         <source>Auto scroll</source>
@@ -889,16 +1107,8 @@ Make sure that you have a fresh backup.</source>
         <translation>最新の接続のみが検索されます: 古い接続はその後に見つかる場合があります。</translation>
     </message>
     <message>
-        <source>Copy as Filter</source>
-        <translation>フィルターとしてコピー</translation>
-    </message>
-    <message>
         <source>Shown connections</source>
         <translation>表示中の接続</translation>
-    </message>
-    <message>
-        <source>Lookup IP</source>
-        <translation>IP 検索</translation>
     </message>
     <message>
         <source>Connections</source>
@@ -5143,6 +5353,30 @@ Packet loss: %2</source>
         <translation>警告されたプログラム、または警告アクションでマークされたプログラムの接続のみを収集</translation>
     </message>
     <message>
+        <source>Collect history of connections</source>
+        <translation>接続履歴を収集する</translation>
+    </message>
+    <message>
+        <source>Keep the allowed connections with their traffic, and the hosts&apos; traffic by hours</source>
+        <translation>許可された接続とそのトラフィック、およびホストの時間ごとのトラフィックを保存する</translation>
+    </message>
+    <message>
+        <source>Collect Local Network connections</source>
+        <translation>ローカルネットワークの接続を収集する</translation>
+    </message>
+    <message>
+        <source>Collected only when &apos;Filter Local Network&apos; is turned on</source>
+        <translation>「ローカルネットワークのフィルタリング」が有効な場合のみ収集されます</translation>
+    </message>
+    <message>
+        <source>Keep connections:</source>
+        <translation>接続を保存する :</translation>
+    </message>
+    <message>
+        <source>Keep hosts&apos; traffic:</source>
+        <translation>ホストのトラフィックを保存する :</translation>
+    </message>
+    <message>
         <source>Custom</source>
         <translation>カスタム</translation>
     </message>
@@ -5179,8 +5413,20 @@ Packet loss: %2</source>
         <translation>無効</translation>
     </message>
     <message>
+        <source>1 month</source>
+        <translation>1 ヶ月</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>無制限</translation>
+    </message>
+    <message>
         <source>Traffic</source>
         <translation>トラフィック</translation>
+    </message>
+    <message>
+        <source>Connections History</source>
+        <translation>接続履歴</translation>
     </message>
     <message>
         <source>Collect Traffic re-injected by other drivers</source>
@@ -5395,6 +5641,32 @@ Packet loss: %2</source>
     </message>
 </context>
 <context>
+    <name>TrafHistoryGraph</name>
+    <message>
+        <source>All Traffic</source>
+        <translation>すべてのトラフィック</translation>
+    </message>
+</context>
+<context>
+    <name>TrafHistoryModel</name>
+    <message>
+        <source>Remote for outbound connections, local for inbound ones</source>
+        <translation>送信接続ではリモート、受信接続ではローカル</translation>
+    </message>
+    <message>
+        <source>The hosts over the first %1 ones of a program in an hour</source>
+        <translation>1 時間にプログラムの最初の %1 件を超えたホスト</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>その他</translation>
+    </message>
+    <message>
+        <source>Port</source>
+        <translation>ポート</translation>
+    </message>
+</context>
+<context>
     <name>TrafListModel</name>
     <message>
         <source>Date</source>
@@ -5583,6 +5855,10 @@ A path added as a Program of its own stays apart.</source>
     <message>
         <source>Graphs</source>
         <translation>グラフ一覧</translation>
+    </message>
+    <message>
+        <source>Connections History</source>
+        <translation>接続履歴</translation>
     </message>
     <message>
         <source>Off</source>

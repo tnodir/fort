@@ -505,11 +505,61 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
     </message>
 </context>
 <context>
-    <name>ConnFilterArea</name>
+    <name>ConnBaseFilterArea</name>
     <message>
         <source>Filters</source>
         <translation>Filtre</translation>
     </message>
+    <message>
+        <source>Clear Filters</source>
+        <translation>Golește filtrele</translation>
+    </message>
+</context>
+<context>
+    <name>ConnBaseWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>Editează</translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation>Adaugă filtru</translation>
+    </message>
+    <message>
+        <source>Add Program</source>
+        <translation>Adaugă program</translation>
+    </message>
+    <message>
+        <source>Filter by Program</source>
+        <translation>Filtrează după program</translation>
+    </message>
+    <message>
+        <source>Copy as Filter</source>
+        <translation>Copiază ca filtru</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>Copiază</translation>
+    </message>
+    <message>
+        <source>Lookup IP</source>
+        <translation>Caută IP-ul</translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>Simulator de filtrare</translation>
+    </message>
+    <message>
+        <source>Clear All</source>
+        <translation>Șterge tot</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>Caută</translation>
+    </message>
+</context>
+<context>
+    <name>ConnFilterArea</name>
     <message>
         <source>Last connections:</source>
         <translation>Ultimele conexiuni:</translation>
@@ -526,9 +576,209 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
         <source>Alerted</source>
         <translation>Cu alertă</translation>
     </message>
+</context>
+<context>
+    <name>ConnHistoryController</name>
     <message>
-        <source>Clear Filters</source>
-        <translation>Golește filtrele</translation>
+        <source>Connections History</source>
+        <translation>Istoricul conexiunilor</translation>
+    </message>
+    <message>
+        <source>Cannot clear the history</source>
+        <translation>Istoricul nu poate fi șters</translation>
+    </message>
+    <message>
+        <source>Cannot remove the program&apos;s history</source>
+        <translation>Istoricul programului nu poate fi eliminat</translation>
+    </message>
+</context>
+<context>
+    <name>ConnHistoryFilterArea</name>
+    <message>
+        <source>Only opened connections</source>
+        <translation>Doar conexiunile deschise</translation>
+    </message>
+    <message>
+        <source>Today</source>
+        <translation>Astăzi</translation>
+    </message>
+    <message>
+        <source>Last 24 hours</source>
+        <translation>Ultimele 24 de ore</translation>
+    </message>
+    <message>
+        <source>Last 7 days</source>
+        <translation>Ultimele 7 zile</translation>
+    </message>
+    <message>
+        <source>Last 30 days</source>
+        <translation>Ultimele 30 de zile</translation>
+    </message>
+    <message>
+        <source>Last year</source>
+        <translation>Ultimul an</translation>
+    </message>
+    <message>
+        <source>All time</source>
+        <translation>Tot timpul</translation>
+    </message>
+    <message>
+        <source>Period</source>
+        <translation>Perioadă</translation>
+    </message>
+</context>
+<context>
+    <name>ConnHistoryModel</name>
+    <message>
+        <source>Of the whole connection, not only of the period</source>
+        <translation>Al întregii conexiuni, nu doar al perioadei</translation>
+    </message>
+    <message>
+        <source>Till the last traffic for an opened connection</source>
+        <translation>Până la ultimul trafic pentru o conexiune deschisă</translation>
+    </message>
+    <message>
+        <source>Opened connection</source>
+        <translation>Conexiune deschisă</translation>
+    </message>
+    <message>
+        <source>Duration</source>
+        <translation>Durată</translation>
+    </message>
+</context>
+<context>
+    <name>ConnHistoryWindow</name>
+    <message>
+        <source>Filter by Host</source>
+        <translation>Filtrează după gazdă</translation>
+    </message>
+    <message>
+        <source>Show Connections</source>
+        <translation>Afișează conexiunile</translation>
+    </message>
+    <message>
+        <source>Remove Program&apos;s History</source>
+        <translation>Elimină istoricul programului</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Reîmprospătează</translation>
+    </message>
+    <message>
+        <source>Traffic of a period over 30 days is not refreshed automatically</source>
+        <translation>Traficul unei perioade de peste 30 de zile nu este reîmprospătat automat</translation>
+    </message>
+    <message>
+        <source>Connections History</source>
+        <translation>Istoricul conexiunilor</translation>
+    </message>
+    <message>
+        <source>Units:</source>
+        <translation>Unități:</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>Conexiuni</translation>
+    </message>
+    <message>
+        <source>Traffic</source>
+        <translation>Trafic</translation>
+    </message>
+    <message>
+        <source>Group by:</source>
+        <translation>Grupează după:</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>Programe</translation>
+    </message>
+    <message>
+        <source>Hosts</source>
+        <translation>Gazde</translation>
+    </message>
+    <message>
+        <source>Details</source>
+        <translation>Detalii</translation>
+    </message>
+    <message>
+        <source>By the program, host, port, protocol and direction</source>
+        <translation>După program, gazdă, port, protocol și direcție</translation>
+    </message>
+    <message>
+        <source>Graph</source>
+        <translation>Grafic</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove the program&apos;s history?</source>
+        <translation>Sigur doriți să eliminați istoricul programului?</translation>
+    </message>
+    <message>
+        <source>Its connections and hourly traffic will be removed.</source>
+        <translation>Conexiunile și traficul său pe ore vor fi eliminate.</translation>
+    </message>
+    <message>
+        <source>Are you sure to clear the history of all programs?</source>
+        <translation>Sigur doriți să ștergeți istoricul tuturor programelor?</translation>
+    </message>
+    <message>
+        <source>All connections and hourly traffic will be removed.</source>
+        <translation>Toate conexiunile și traficul pe ore vor fi eliminate.</translation>
+    </message>
+    <message>
+        <source>History of connections is enabled</source>
+        <translation>Istoricul conexiunilor este activat</translation>
+    </message>
+    <message>
+        <source>It&apos;s written once a minute: a new connection appears in 1-2 minutes</source>
+        <translation>Este scris o dată pe minut: o conexiune nouă apare în 1-2 minute</translation>
+    </message>
+    <message>
+        <source>Connections opened before it was enabled are not collected till the service&apos;s restart</source>
+        <translation>Conexiunile deschise înainte de activarea lui nu sunt colectate până la repornirea serviciului</translation>
+    </message>
+    <message>
+        <source>History of connections is not collected</source>
+        <translation>Istoricul conexiunilor nu este colectat</translation>
+    </message>
+    <message>
+        <source>No history yet: the first connections appear in 1-2 minutes.</source>
+        <translation>Încă nu există istoric: primele conexiuni apar în 1-2 minute.</translation>
+    </message>
+    <message>
+        <source>If they don&apos;t, the history&apos;s file can&apos;t be opened: see the log.</source>
+        <translation>Dacă nu apar, fișierul istoricului nu poate fi deschis: consultați jurnalul.</translation>
+    </message>
+    <message>
+        <source>History of connections is not collected.</source>
+        <translation>Istoricul conexiunilor nu este colectat.</translation>
+    </message>
+    <message>
+        <source>Enable it by the button in the window&apos;s header or in the Options&apos; Statistics page.</source>
+        <translation>Activați-l prin butonul din antetul ferestrei sau în pagina „Statistici” din Opțiuni.</translation>
+    </message>
+    <message>
+        <source>Shown: %1</source>
+        <translation>Afișate: %1</translation>
+    </message>
+    <message>
+        <source>Shown: first %1</source>
+        <translation>Afișate: primele %1</translation>
+    </message>
+    <message>
+        <source>Shown: %1 of %2</source>
+        <translation>Afișate: %1 din %2</translation>
+    </message>
+    <message>
+        <source>Traffic of the period, from the start of its first hour</source>
+        <translation>Traficul perioadei, de la începutul primei sale ore</translation>
+    </message>
+    <message>
+        <source>Traffic of the whole connections, not only of the period</source>
+        <translation>Traficul conexiunilor întregi, nu doar al perioadei</translation>
+    </message>
+    <message>
+        <source>At most %1 first rows are shown by the sort</source>
+        <translation>Sunt afișate cel mult primele %1 rânduri conform sortării</translation>
     </message>
 </context>
 <context>
@@ -785,18 +1035,6 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
 <context>
     <name>ConnectionsWindow</name>
     <message>
-        <source>Edit</source>
-        <translation>Editează</translation>
-    </message>
-    <message>
-        <source>Copy</source>
-        <translation>Copiază</translation>
-    </message>
-    <message>
-        <source>Add Program</source>
-        <translation>Adaugă program</translation>
-    </message>
-    <message>
         <source>Allowed connections are collected</source>
         <translation>Conexiunile permise sunt colectate</translation>
     </message>
@@ -813,18 +1051,6 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
         <translation>Conexiunile blocate nu sunt colectate</translation>
     </message>
     <message>
-        <source>Add Filter</source>
-        <translation>Adaugă filtru</translation>
-    </message>
-    <message>
-        <source>Filter by Program</source>
-        <translation>Filtrează după program</translation>
-    </message>
-    <message>
-        <source>Filter Simulator</source>
-        <translation>Simulator de filtrare</translation>
-    </message>
-    <message>
         <source>Remove</source>
         <translation>Elimină</translation>
     </message>
@@ -835,14 +1061,6 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
     <message>
         <source>Remove Program&apos;s Connections</source>
         <translation>Elimină conexiunile programului</translation>
-    </message>
-    <message>
-        <source>Clear All</source>
-        <translation>Șterge tot</translation>
-    </message>
-    <message>
-        <source>Find</source>
-        <translation>Caută</translation>
     </message>
     <message>
         <source>Auto scroll</source>
@@ -889,16 +1107,8 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
         <translation>Sunt căutate doar ultimele conexiuni: cele mai vechi pot fi găsite după aceea.</translation>
     </message>
     <message>
-        <source>Copy as Filter</source>
-        <translation>Copiază ca filtru</translation>
-    </message>
-    <message>
         <source>Shown connections</source>
         <translation>Conexiuni afișate</translation>
-    </message>
-    <message>
-        <source>Lookup IP</source>
-        <translation>Caută IP-ul</translation>
     </message>
     <message>
         <source>Connections</source>
@@ -5143,6 +5353,30 @@ Pierdere de pachete: %2</translation>
         <translation>Colectează doar conexiunile programelor alertate sau marcate de acțiunea Alertă</translation>
     </message>
     <message>
+        <source>Collect history of connections</source>
+        <translation>Colectează istoricul conexiunilor</translation>
+    </message>
+    <message>
+        <source>Keep the allowed connections with their traffic, and the hosts&apos; traffic by hours</source>
+        <translation>Păstrează conexiunile permise cu traficul lor și traficul gazdelor pe ore</translation>
+    </message>
+    <message>
+        <source>Collect Local Network connections</source>
+        <translation>Colectează conexiunile din rețeaua locală</translation>
+    </message>
+    <message>
+        <source>Collected only when &apos;Filter Local Network&apos; is turned on</source>
+        <translation>Colectate doar când „Filtrează rețeaua locală” este activat</translation>
+    </message>
+    <message>
+        <source>Keep connections:</source>
+        <translation>Păstrează conexiunile:</translation>
+    </message>
+    <message>
+        <source>Keep hosts&apos; traffic:</source>
+        <translation>Păstrează traficul gazdelor:</translation>
+    </message>
+    <message>
         <source>Custom</source>
         <translation>Personalizat</translation>
     </message>
@@ -5179,8 +5413,20 @@ Pierdere de pachete: %2</translation>
         <translation>Dezactivat</translation>
     </message>
     <message>
+        <source>1 month</source>
+        <translation>1 lună</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>Fără limită</translation>
+    </message>
+    <message>
         <source>Traffic</source>
         <translation>Trafic</translation>
+    </message>
+    <message>
+        <source>Connections History</source>
+        <translation>Istoricul conexiunilor</translation>
     </message>
     <message>
         <source>Collect Traffic re-injected by other drivers</source>
@@ -5395,6 +5641,32 @@ Pierdere de pachete: %2</translation>
     </message>
 </context>
 <context>
+    <name>TrafHistoryGraph</name>
+    <message>
+        <source>All Traffic</source>
+        <translation>Tot traficul</translation>
+    </message>
+</context>
+<context>
+    <name>TrafHistoryModel</name>
+    <message>
+        <source>Remote for outbound connections, local for inbound ones</source>
+        <translation>La distanță pentru conexiunile de ieșire, local pentru cele de intrare</translation>
+    </message>
+    <message>
+        <source>The hosts over the first %1 ones of a program in an hour</source>
+        <translation>Gazdele unui program peste primele %1 într-o oră</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Altele</translation>
+    </message>
+    <message>
+        <source>Port</source>
+        <translation>Port</translation>
+    </message>
+</context>
+<context>
     <name>TrafListModel</name>
     <message>
         <source>Date</source>
@@ -5583,6 +5855,10 @@ O cale adăugată ca program propriu rămâne separată.</translation>
     <message>
         <source>Graphs</source>
         <translation>Grafice</translation>
+    </message>
+    <message>
+        <source>Connections History</source>
+        <translation>Istoricul conexiunilor</translation>
     </message>
     <message>
         <source>Off</source>

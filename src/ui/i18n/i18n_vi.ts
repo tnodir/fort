@@ -505,11 +505,61 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
     </message>
 </context>
 <context>
-    <name>ConnFilterArea</name>
+    <name>ConnBaseFilterArea</name>
     <message>
         <source>Filters</source>
         <translation>Bộ lọc</translation>
     </message>
+    <message>
+        <source>Clear Filters</source>
+        <translation>Xóa bộ lọc</translation>
+    </message>
+</context>
+<context>
+    <name>ConnBaseWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>Chỉnh sửa</translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation>Thêm bộ lọc</translation>
+    </message>
+    <message>
+        <source>Add Program</source>
+        <translation>Thêm chương trình</translation>
+    </message>
+    <message>
+        <source>Filter by Program</source>
+        <translation>Lọc theo chương trình</translation>
+    </message>
+    <message>
+        <source>Copy as Filter</source>
+        <translation>Sao chép thành bộ lọc</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>Sao chép</translation>
+    </message>
+    <message>
+        <source>Lookup IP</source>
+        <translation>Tra cứu IP</translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>Trình mô phỏng bộ lọc</translation>
+    </message>
+    <message>
+        <source>Clear All</source>
+        <translation>Xóa tất cả</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>Tìm</translation>
+    </message>
+</context>
+<context>
+    <name>ConnFilterArea</name>
     <message>
         <source>Last connections:</source>
         <translation>Kết nối gần nhất:</translation>
@@ -526,9 +576,209 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
         <source>Alerted</source>
         <translation>Có cảnh báo</translation>
     </message>
+</context>
+<context>
+    <name>ConnHistoryController</name>
     <message>
-        <source>Clear Filters</source>
-        <translation>Xóa bộ lọc</translation>
+        <source>Connections History</source>
+        <translation>Lịch sử kết nối</translation>
+    </message>
+    <message>
+        <source>Cannot clear the history</source>
+        <translation>Không thể xóa lịch sử</translation>
+    </message>
+    <message>
+        <source>Cannot remove the program&apos;s history</source>
+        <translation>Không thể xóa lịch sử của chương trình</translation>
+    </message>
+</context>
+<context>
+    <name>ConnHistoryFilterArea</name>
+    <message>
+        <source>Only opened connections</source>
+        <translation>Chỉ các kết nối đang mở</translation>
+    </message>
+    <message>
+        <source>Today</source>
+        <translation>Hôm nay</translation>
+    </message>
+    <message>
+        <source>Last 24 hours</source>
+        <translation>24 giờ qua</translation>
+    </message>
+    <message>
+        <source>Last 7 days</source>
+        <translation>7 ngày qua</translation>
+    </message>
+    <message>
+        <source>Last 30 days</source>
+        <translation>30 ngày qua</translation>
+    </message>
+    <message>
+        <source>Last year</source>
+        <translation>Một năm qua</translation>
+    </message>
+    <message>
+        <source>All time</source>
+        <translation>Toàn bộ thời gian</translation>
+    </message>
+    <message>
+        <source>Period</source>
+        <translation>Khoảng thời gian</translation>
+    </message>
+</context>
+<context>
+    <name>ConnHistoryModel</name>
+    <message>
+        <source>Of the whole connection, not only of the period</source>
+        <translation>Của toàn bộ kết nối, không chỉ của khoảng thời gian</translation>
+    </message>
+    <message>
+        <source>Till the last traffic for an opened connection</source>
+        <translation>Đến lưu lượng cuối cùng đối với kết nối đang mở</translation>
+    </message>
+    <message>
+        <source>Opened connection</source>
+        <translation>Kết nối đang mở</translation>
+    </message>
+    <message>
+        <source>Duration</source>
+        <translation>Thời lượng</translation>
+    </message>
+</context>
+<context>
+    <name>ConnHistoryWindow</name>
+    <message>
+        <source>Filter by Host</source>
+        <translation>Lọc theo máy</translation>
+    </message>
+    <message>
+        <source>Show Connections</source>
+        <translation>Hiển thị kết nối</translation>
+    </message>
+    <message>
+        <source>Remove Program&apos;s History</source>
+        <translation>Xóa lịch sử của chương trình</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Làm mới</translation>
+    </message>
+    <message>
+        <source>Traffic of a period over 30 days is not refreshed automatically</source>
+        <translation>Lưu lượng của khoảng thời gian trên 30 ngày không được tự động làm mới</translation>
+    </message>
+    <message>
+        <source>Connections History</source>
+        <translation>Lịch sử kết nối</translation>
+    </message>
+    <message>
+        <source>Units:</source>
+        <translation>Đơn vị:</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>Kết nối</translation>
+    </message>
+    <message>
+        <source>Traffic</source>
+        <translation>Lưu lượng</translation>
+    </message>
+    <message>
+        <source>Group by:</source>
+        <translation>Nhóm theo:</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>Chương trình</translation>
+    </message>
+    <message>
+        <source>Hosts</source>
+        <translation>Máy</translation>
+    </message>
+    <message>
+        <source>Details</source>
+        <translation>Chi tiết</translation>
+    </message>
+    <message>
+        <source>By the program, host, port, protocol and direction</source>
+        <translation>Theo chương trình, máy, cổng, giao thức và hướng</translation>
+    </message>
+    <message>
+        <source>Graph</source>
+        <translation>Biểu đồ</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove the program&apos;s history?</source>
+        <translation>Bạn có chắc chắn muốn xóa lịch sử của chương trình không?</translation>
+    </message>
+    <message>
+        <source>Its connections and hourly traffic will be removed.</source>
+        <translation>Các kết nối và lưu lượng theo giờ của chương trình sẽ bị xóa.</translation>
+    </message>
+    <message>
+        <source>Are you sure to clear the history of all programs?</source>
+        <translation>Bạn có chắc chắn muốn xóa lịch sử của tất cả chương trình không?</translation>
+    </message>
+    <message>
+        <source>All connections and hourly traffic will be removed.</source>
+        <translation>Tất cả kết nối và lưu lượng theo giờ sẽ bị xóa.</translation>
+    </message>
+    <message>
+        <source>History of connections is enabled</source>
+        <translation>Lịch sử kết nối đã được bật</translation>
+    </message>
+    <message>
+        <source>It&apos;s written once a minute: a new connection appears in 1-2 minutes</source>
+        <translation>Lịch sử được ghi mỗi phút một lần: kết nối mới xuất hiện sau 1-2 phút</translation>
+    </message>
+    <message>
+        <source>Connections opened before it was enabled are not collected till the service&apos;s restart</source>
+        <translation>Các kết nối được mở trước khi bật không được thu thập cho đến khi khởi động lại dịch vụ</translation>
+    </message>
+    <message>
+        <source>History of connections is not collected</source>
+        <translation>Lịch sử kết nối không được thu thập</translation>
+    </message>
+    <message>
+        <source>No history yet: the first connections appear in 1-2 minutes.</source>
+        <translation>Chưa có lịch sử: các kết nối đầu tiên xuất hiện sau 1-2 phút.</translation>
+    </message>
+    <message>
+        <source>If they don&apos;t, the history&apos;s file can&apos;t be opened: see the log.</source>
+        <translation>Nếu không xuất hiện, không thể mở tệp lịch sử: hãy xem nhật ký.</translation>
+    </message>
+    <message>
+        <source>History of connections is not collected.</source>
+        <translation>Lịch sử kết nối không được thu thập.</translation>
+    </message>
+    <message>
+        <source>Enable it by the button in the window&apos;s header or in the Options&apos; Statistics page.</source>
+        <translation>Hãy bật bằng nút ở phần đầu cửa sổ hoặc trong trang &quot;Thống kê&quot; của Tùy chọn.</translation>
+    </message>
+    <message>
+        <source>Shown: %1</source>
+        <translation>Đang hiển thị: %1</translation>
+    </message>
+    <message>
+        <source>Shown: first %1</source>
+        <translation>Đang hiển thị: %1 đầu tiên</translation>
+    </message>
+    <message>
+        <source>Shown: %1 of %2</source>
+        <translation>Đang hiển thị: %1 trên %2</translation>
+    </message>
+    <message>
+        <source>Traffic of the period, from the start of its first hour</source>
+        <translation>Lưu lượng của khoảng thời gian, từ đầu giờ đầu tiên</translation>
+    </message>
+    <message>
+        <source>Traffic of the whole connections, not only of the period</source>
+        <translation>Lưu lượng của toàn bộ các kết nối, không chỉ của khoảng thời gian</translation>
+    </message>
+    <message>
+        <source>At most %1 first rows are shown by the sort</source>
+        <translation>Hiển thị tối đa %1 hàng đầu tiên theo thứ tự sắp xếp</translation>
     </message>
 </context>
 <context>
@@ -785,18 +1035,6 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
 <context>
     <name>ConnectionsWindow</name>
     <message>
-        <source>Edit</source>
-        <translation>Chỉnh sửa</translation>
-    </message>
-    <message>
-        <source>Copy</source>
-        <translation>Sao chép</translation>
-    </message>
-    <message>
-        <source>Add Program</source>
-        <translation>Thêm chương trình</translation>
-    </message>
-    <message>
         <source>Allowed connections are collected</source>
         <translation>Các kết nối được cho phép đang được thu thập</translation>
     </message>
@@ -813,18 +1051,6 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
         <translation>Các kết nối bị chặn không được thu thập</translation>
     </message>
     <message>
-        <source>Add Filter</source>
-        <translation>Thêm bộ lọc</translation>
-    </message>
-    <message>
-        <source>Filter by Program</source>
-        <translation>Lọc theo chương trình</translation>
-    </message>
-    <message>
-        <source>Filter Simulator</source>
-        <translation>Trình mô phỏng bộ lọc</translation>
-    </message>
-    <message>
         <source>Remove</source>
         <translation>Gỡ bỏ</translation>
     </message>
@@ -835,14 +1061,6 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
     <message>
         <source>Remove Program&apos;s Connections</source>
         <translation>Gỡ bỏ kết nối của chương trình</translation>
-    </message>
-    <message>
-        <source>Clear All</source>
-        <translation>Xóa tất cả</translation>
-    </message>
-    <message>
-        <source>Find</source>
-        <translation>Tìm</translation>
     </message>
     <message>
         <source>Auto scroll</source>
@@ -889,16 +1107,8 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
         <translation>Chỉ các kết nối gần nhất được tìm kiếm: các kết nối cũ hơn có thể được tìm thấy sau đó.</translation>
     </message>
     <message>
-        <source>Copy as Filter</source>
-        <translation>Sao chép thành bộ lọc</translation>
-    </message>
-    <message>
         <source>Shown connections</source>
         <translation>Các kết nối đang hiển thị</translation>
-    </message>
-    <message>
-        <source>Lookup IP</source>
-        <translation>Tra cứu IP</translation>
     </message>
     <message>
         <source>Connections</source>
@@ -5143,6 +5353,30 @@ Mất gói tin: %2</translation>
         <translation>Chỉ thu thập các kết nối của chương trình bị cảnh báo hoặc được đánh dấu bằng hành động Cảnh báo</translation>
     </message>
     <message>
+        <source>Collect history of connections</source>
+        <translation>Thu thập lịch sử kết nối</translation>
+    </message>
+    <message>
+        <source>Keep the allowed connections with their traffic, and the hosts&apos; traffic by hours</source>
+        <translation>Giữ các kết nối được cho phép cùng lưu lượng của chúng và lưu lượng của các máy theo giờ</translation>
+    </message>
+    <message>
+        <source>Collect Local Network connections</source>
+        <translation>Thu thập các kết nối mạng nội bộ</translation>
+    </message>
+    <message>
+        <source>Collected only when &apos;Filter Local Network&apos; is turned on</source>
+        <translation>Chỉ được thu thập khi &apos;Lọc mạng nội bộ&apos; được bật</translation>
+    </message>
+    <message>
+        <source>Keep connections:</source>
+        <translation>Giữ các kết nối:</translation>
+    </message>
+    <message>
+        <source>Keep hosts&apos; traffic:</source>
+        <translation>Giữ lưu lượng của các máy:</translation>
+    </message>
+    <message>
         <source>Custom</source>
         <translation>Tùy chỉnh</translation>
     </message>
@@ -5179,8 +5413,20 @@ Mất gói tin: %2</translation>
         <translation>Đã tắt</translation>
     </message>
     <message>
+        <source>1 month</source>
+        <translation>1 tháng</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>Không giới hạn</translation>
+    </message>
+    <message>
         <source>Traffic</source>
         <translation>Lưu lượng</translation>
+    </message>
+    <message>
+        <source>Connections History</source>
+        <translation>Lịch sử kết nối</translation>
     </message>
     <message>
         <source>Collect Traffic re-injected by other drivers</source>
@@ -5395,6 +5641,32 @@ Mất gói tin: %2</translation>
     </message>
 </context>
 <context>
+    <name>TrafHistoryGraph</name>
+    <message>
+        <source>All Traffic</source>
+        <translation>Tất cả lưu lượng</translation>
+    </message>
+</context>
+<context>
+    <name>TrafHistoryModel</name>
+    <message>
+        <source>Remote for outbound connections, local for inbound ones</source>
+        <translation>Từ xa đối với kết nối đi, cục bộ đối với kết nối đến</translation>
+    </message>
+    <message>
+        <source>The hosts over the first %1 ones of a program in an hour</source>
+        <translation>Các máy vượt quá %1 máy đầu tiên của một chương trình trong một giờ</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Khác</translation>
+    </message>
+    <message>
+        <source>Port</source>
+        <translation>Cổng</translation>
+    </message>
+</context>
+<context>
     <name>TrafListModel</name>
     <message>
         <source>Date</source>
@@ -5583,6 +5855,10 @@ A path added as a Program of its own stays apart.</source>
     <message>
         <source>Graphs</source>
         <translation>Các biểu đồ</translation>
+    </message>
+    <message>
+        <source>Connections History</source>
+        <translation>Lịch sử kết nối</translation>
     </message>
     <message>
         <source>Off</source>

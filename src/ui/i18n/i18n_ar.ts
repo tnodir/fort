@@ -505,11 +505,61 @@ Make sure that you have a fresh backup.</source>
     </message>
 </context>
 <context>
-    <name>ConnFilterArea</name>
+    <name>ConnBaseFilterArea</name>
     <message>
         <source>Filters</source>
         <translation>المرشحات</translation>
     </message>
+    <message>
+        <source>Clear Filters</source>
+        <translation>مسح المرشحات</translation>
+    </message>
+</context>
+<context>
+    <name>ConnBaseWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>تعديل</translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation>إضافة مرشّح</translation>
+    </message>
+    <message>
+        <source>Add Program</source>
+        <translation>إضافة برنامج</translation>
+    </message>
+    <message>
+        <source>Filter by Program</source>
+        <translation>تصفية حسب البرنامج</translation>
+    </message>
+    <message>
+        <source>Copy as Filter</source>
+        <translation>نسخ كمرشّح</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>نسخ</translation>
+    </message>
+    <message>
+        <source>Lookup IP</source>
+        <translation>البحث عن عنوان IP</translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>محاكي المرشّح</translation>
+    </message>
+    <message>
+        <source>Clear All</source>
+        <translation>حذف الكل</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>بحث</translation>
+    </message>
+</context>
+<context>
+    <name>ConnFilterArea</name>
     <message>
         <source>Last connections:</source>
         <translation>آخر الاتصالات:</translation>
@@ -526,9 +576,209 @@ Make sure that you have a fresh backup.</source>
         <source>Alerted</source>
         <translation>مع تنبيه</translation>
     </message>
+</context>
+<context>
+    <name>ConnHistoryController</name>
     <message>
-        <source>Clear Filters</source>
-        <translation>مسح المرشحات</translation>
+        <source>Connections History</source>
+        <translation>سجل الاتصالات</translation>
+    </message>
+    <message>
+        <source>Cannot clear the history</source>
+        <translation>لا يمكن مسح السجل</translation>
+    </message>
+    <message>
+        <source>Cannot remove the program&apos;s history</source>
+        <translation>لا يمكن حذف سجل البرنامج</translation>
+    </message>
+</context>
+<context>
+    <name>ConnHistoryFilterArea</name>
+    <message>
+        <source>Only opened connections</source>
+        <translation>الاتصالات المفتوحة فقط</translation>
+    </message>
+    <message>
+        <source>Today</source>
+        <translation>اليوم</translation>
+    </message>
+    <message>
+        <source>Last 24 hours</source>
+        <translation>آخر 24 ساعة</translation>
+    </message>
+    <message>
+        <source>Last 7 days</source>
+        <translation>آخر 7 أيام</translation>
+    </message>
+    <message>
+        <source>Last 30 days</source>
+        <translation>آخر 30 يومًا</translation>
+    </message>
+    <message>
+        <source>Last year</source>
+        <translation>آخر سنة</translation>
+    </message>
+    <message>
+        <source>All time</source>
+        <translation>كل الوقت</translation>
+    </message>
+    <message>
+        <source>Period</source>
+        <translation>الفترة</translation>
+    </message>
+</context>
+<context>
+    <name>ConnHistoryModel</name>
+    <message>
+        <source>Of the whole connection, not only of the period</source>
+        <translation>للاتصال بأكمله، وليس للفترة فقط</translation>
+    </message>
+    <message>
+        <source>Till the last traffic for an opened connection</source>
+        <translation>حتى آخر حركة مرور للاتصال المفتوح</translation>
+    </message>
+    <message>
+        <source>Opened connection</source>
+        <translation>اتصال مفتوح</translation>
+    </message>
+    <message>
+        <source>Duration</source>
+        <translation>المدة</translation>
+    </message>
+</context>
+<context>
+    <name>ConnHistoryWindow</name>
+    <message>
+        <source>Filter by Host</source>
+        <translation>تصفية حسب المضيف</translation>
+    </message>
+    <message>
+        <source>Show Connections</source>
+        <translation>عرض الاتصالات</translation>
+    </message>
+    <message>
+        <source>Remove Program&apos;s History</source>
+        <translation>حذف سجل البرنامج</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>تحديث</translation>
+    </message>
+    <message>
+        <source>Traffic of a period over 30 days is not refreshed automatically</source>
+        <translation>لا يتم تحديث حركة المرور لفترة تزيد عن 30 يومًا تلقائيًا</translation>
+    </message>
+    <message>
+        <source>Connections History</source>
+        <translation>سجل الاتصالات</translation>
+    </message>
+    <message>
+        <source>Units:</source>
+        <translation>الوحدات:</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>الاتصالات</translation>
+    </message>
+    <message>
+        <source>Traffic</source>
+        <translation>حركة المرور</translation>
+    </message>
+    <message>
+        <source>Group by:</source>
+        <translation>التجميع حسب:</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>البرامج</translation>
+    </message>
+    <message>
+        <source>Hosts</source>
+        <translation>المضيفون</translation>
+    </message>
+    <message>
+        <source>Details</source>
+        <translation>التفاصيل</translation>
+    </message>
+    <message>
+        <source>By the program, host, port, protocol and direction</source>
+        <translation>حسب البرنامج والمضيف والمنفذ والبروتوكول والاتجاه</translation>
+    </message>
+    <message>
+        <source>Graph</source>
+        <translation>المخطط</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove the program&apos;s history?</source>
+        <translation>هل تريد حذف سجل البرنامج؟</translation>
+    </message>
+    <message>
+        <source>Its connections and hourly traffic will be removed.</source>
+        <translation>سيتم حذف اتصالاته وحركة مروره لكل ساعة.</translation>
+    </message>
+    <message>
+        <source>Are you sure to clear the history of all programs?</source>
+        <translation>هل تريد مسح سجل جميع البرامج؟</translation>
+    </message>
+    <message>
+        <source>All connections and hourly traffic will be removed.</source>
+        <translation>سيتم حذف جميع الاتصالات وحركة المرور لكل ساعة.</translation>
+    </message>
+    <message>
+        <source>History of connections is enabled</source>
+        <translation>سجل الاتصالات مفعّل</translation>
+    </message>
+    <message>
+        <source>It&apos;s written once a minute: a new connection appears in 1-2 minutes</source>
+        <translation>تتم كتابته مرة كل دقيقة: يظهر الاتصال الجديد خلال 1-2 دقيقة</translation>
+    </message>
+    <message>
+        <source>Connections opened before it was enabled are not collected till the service&apos;s restart</source>
+        <translation>لا يتم جمع الاتصالات المفتوحة قبل تفعيله إلا بعد إعادة تشغيل الخدمة</translation>
+    </message>
+    <message>
+        <source>History of connections is not collected</source>
+        <translation>لا يتم جمع سجل الاتصالات</translation>
+    </message>
+    <message>
+        <source>No history yet: the first connections appear in 1-2 minutes.</source>
+        <translation>لا يوجد سجل بعد: تظهر الاتصالات الأولى خلال 1-2 دقيقة.</translation>
+    </message>
+    <message>
+        <source>If they don&apos;t, the history&apos;s file can&apos;t be opened: see the log.</source>
+        <translation>إذا لم تظهر، فقد تعذّر فتح ملف السجل: راجع سجلات البرنامج.</translation>
+    </message>
+    <message>
+        <source>History of connections is not collected.</source>
+        <translation>لا يتم جمع سجل الاتصالات.</translation>
+    </message>
+    <message>
+        <source>Enable it by the button in the window&apos;s header or in the Options&apos; Statistics page.</source>
+        <translation>قم بتفعيله من الزر الموجود أعلى النافذة أو من صفحة &quot;الإحصائيات&quot; في الخيارات.</translation>
+    </message>
+    <message>
+        <source>Shown: %1</source>
+        <translation>المعروضة: %1</translation>
+    </message>
+    <message>
+        <source>Shown: first %1</source>
+        <translation>المعروضة: أول %1</translation>
+    </message>
+    <message>
+        <source>Shown: %1 of %2</source>
+        <translation>المعروضة: %1 من %2</translation>
+    </message>
+    <message>
+        <source>Traffic of the period, from the start of its first hour</source>
+        <translation>حركة المرور للفترة، من بداية ساعتها الأولى</translation>
+    </message>
+    <message>
+        <source>Traffic of the whole connections, not only of the period</source>
+        <translation>حركة المرور للاتصالات بأكملها، وليس للفترة فقط</translation>
+    </message>
+    <message>
+        <source>At most %1 first rows are shown by the sort</source>
+        <translation>يتم عرض أول %1 صف كحد أقصى حسب الترتيب</translation>
     </message>
 </context>
 <context>
@@ -785,18 +1035,6 @@ Make sure that you have a fresh backup.</source>
 <context>
     <name>ConnectionsWindow</name>
     <message>
-        <source>Edit</source>
-        <translation>تعديل</translation>
-    </message>
-    <message>
-        <source>Copy</source>
-        <translation>نسخ</translation>
-    </message>
-    <message>
-        <source>Add Program</source>
-        <translation>إضافة برنامج</translation>
-    </message>
-    <message>
         <source>Allowed connections are collected</source>
         <translation>يتم جمع الاتصالات المسموح بها</translation>
     </message>
@@ -813,18 +1051,6 @@ Make sure that you have a fresh backup.</source>
         <translation>لا يتم جمع الاتصالات المحظورة</translation>
     </message>
     <message>
-        <source>Add Filter</source>
-        <translation>إضافة مرشّح</translation>
-    </message>
-    <message>
-        <source>Filter by Program</source>
-        <translation>تصفية حسب البرنامج</translation>
-    </message>
-    <message>
-        <source>Filter Simulator</source>
-        <translation>محاكي المرشّح</translation>
-    </message>
-    <message>
         <source>Remove</source>
         <translation>حذف</translation>
     </message>
@@ -835,14 +1061,6 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Remove Program&apos;s Connections</source>
         <translation>حذف اتصالات البرنامج</translation>
-    </message>
-    <message>
-        <source>Clear All</source>
-        <translation>حذف الكل</translation>
-    </message>
-    <message>
-        <source>Find</source>
-        <translation>بحث</translation>
     </message>
     <message>
         <source>Auto scroll</source>
@@ -889,16 +1107,8 @@ Make sure that you have a fresh backup.</source>
         <translation>يتم البحث في آخر الاتصالات فقط: قد يتم العثور على الأقدم بعد ذلك.</translation>
     </message>
     <message>
-        <source>Copy as Filter</source>
-        <translation>نسخ كمرشّح</translation>
-    </message>
-    <message>
         <source>Shown connections</source>
         <translation>الاتصالات المعروضة</translation>
-    </message>
-    <message>
-        <source>Lookup IP</source>
-        <translation>البحث عن عنوان IP</translation>
     </message>
     <message>
         <source>Connections</source>
@@ -5143,6 +5353,30 @@ Packet loss: %2</source>
         <translation>جمع اتصالات البرامج المنبَّه عنها أو المعلَّمة بإجراء التنبيه فقط</translation>
     </message>
     <message>
+        <source>Collect history of connections</source>
+        <translation>جمع سجل الاتصالات</translation>
+    </message>
+    <message>
+        <source>Keep the allowed connections with their traffic, and the hosts&apos; traffic by hours</source>
+        <translation>الاحتفاظ بالاتصالات المسموح بها مع حركة مرورها، وبحركة مرور المضيفين لكل ساعة</translation>
+    </message>
+    <message>
+        <source>Collect Local Network connections</source>
+        <translation>جمع اتصالات الشبكة المحلية</translation>
+    </message>
+    <message>
+        <source>Collected only when &apos;Filter Local Network&apos; is turned on</source>
+        <translation>يتم جمعها فقط عند تفعيل &apos;تصفية الشبكة المحلية&apos;</translation>
+    </message>
+    <message>
+        <source>Keep connections:</source>
+        <translation>الاحتفاظ بالاتصالات:</translation>
+    </message>
+    <message>
+        <source>Keep hosts&apos; traffic:</source>
+        <translation>الاحتفاظ بحركة مرور المضيفين:</translation>
+    </message>
+    <message>
         <source>Custom</source>
         <translation>مخصص</translation>
     </message>
@@ -5179,8 +5413,20 @@ Packet loss: %2</source>
         <translation>عدم التفعيل</translation>
     </message>
     <message>
+        <source>1 month</source>
+        <translation>شهر واحد</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>بلا حد</translation>
+    </message>
+    <message>
         <source>Traffic</source>
         <translation>حركة البيانات</translation>
+    </message>
+    <message>
+        <source>Connections History</source>
+        <translation>سجل الاتصالات</translation>
     </message>
     <message>
         <source>Collect Traffic re-injected by other drivers</source>
@@ -5395,6 +5641,32 @@ Packet loss: %2</source>
     </message>
 </context>
 <context>
+    <name>TrafHistoryGraph</name>
+    <message>
+        <source>All Traffic</source>
+        <translation>كافة حركة المرور</translation>
+    </message>
+</context>
+<context>
+    <name>TrafHistoryModel</name>
+    <message>
+        <source>Remote for outbound connections, local for inbound ones</source>
+        <translation>البعيد للاتصالات الصادرة، والمحلي للواردة</translation>
+    </message>
+    <message>
+        <source>The hosts over the first %1 ones of a program in an hour</source>
+        <translation>مضيفو البرنامج الزائدون عن أول %1 خلال ساعة</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>أخرى</translation>
+    </message>
+    <message>
+        <source>Port</source>
+        <translation>المنفذ</translation>
+    </message>
+</context>
+<context>
     <name>TrafListModel</name>
     <message>
         <source>Date</source>
@@ -5583,6 +5855,10 @@ A path added as a Program of its own stays apart.</source>
     <message>
         <source>Graphs</source>
         <translation>المخططات</translation>
+    </message>
+    <message>
+        <source>Connections History</source>
+        <translation>سجل الاتصالات</translation>
     </message>
     <message>
         <source>Off</source>

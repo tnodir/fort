@@ -505,11 +505,61 @@ Yeni bir yedeğiniz olduğundan emin olun.</translation>
     </message>
 </context>
 <context>
-    <name>ConnFilterArea</name>
+    <name>ConnBaseFilterArea</name>
     <message>
         <source>Filters</source>
         <translation>Filtreler</translation>
     </message>
+    <message>
+        <source>Clear Filters</source>
+        <translation>Filtreleri Temizle</translation>
+    </message>
+</context>
+<context>
+    <name>ConnBaseWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>Düzenle</translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation>Filtre Ekle</translation>
+    </message>
+    <message>
+        <source>Add Program</source>
+        <translation>Program Ekle</translation>
+    </message>
+    <message>
+        <source>Filter by Program</source>
+        <translation>Programa Göre Filtrele</translation>
+    </message>
+    <message>
+        <source>Copy as Filter</source>
+        <translation>Filtre Olarak Kopyala</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>Kopyala</translation>
+    </message>
+    <message>
+        <source>Lookup IP</source>
+        <translation>IP Adresini Sorgula </translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>Filtre Simülatörü</translation>
+    </message>
+    <message>
+        <source>Clear All</source>
+        <translation>Tümünü Temizle</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>Bul</translation>
+    </message>
+</context>
+<context>
+    <name>ConnFilterArea</name>
     <message>
         <source>Last connections:</source>
         <translation>Son bağlantılar:</translation>
@@ -526,9 +576,209 @@ Yeni bir yedeğiniz olduğundan emin olun.</translation>
         <source>Alerted</source>
         <translation>Uyarılı</translation>
     </message>
+</context>
+<context>
+    <name>ConnHistoryController</name>
     <message>
-        <source>Clear Filters</source>
-        <translation>Filtreleri Temizle</translation>
+        <source>Connections History</source>
+        <translation>Bağlantı Geçmişi</translation>
+    </message>
+    <message>
+        <source>Cannot clear the history</source>
+        <translation>Geçmiş Temizlenemiyor</translation>
+    </message>
+    <message>
+        <source>Cannot remove the program&apos;s history</source>
+        <translation>Programın Geçmişi Kaldırılamıyor</translation>
+    </message>
+</context>
+<context>
+    <name>ConnHistoryFilterArea</name>
+    <message>
+        <source>Only opened connections</source>
+        <translation>Yalnızca Açık Bağlantılar</translation>
+    </message>
+    <message>
+        <source>Today</source>
+        <translation>Bugün</translation>
+    </message>
+    <message>
+        <source>Last 24 hours</source>
+        <translation>Son 24 Saat</translation>
+    </message>
+    <message>
+        <source>Last 7 days</source>
+        <translation>Son 7 Gün</translation>
+    </message>
+    <message>
+        <source>Last 30 days</source>
+        <translation>Son 30 Gün</translation>
+    </message>
+    <message>
+        <source>Last year</source>
+        <translation>Son 1 Yıl</translation>
+    </message>
+    <message>
+        <source>All time</source>
+        <translation>Tüm Zamanlar</translation>
+    </message>
+    <message>
+        <source>Period</source>
+        <translation>Dönem</translation>
+    </message>
+</context>
+<context>
+    <name>ConnHistoryModel</name>
+    <message>
+        <source>Of the whole connection, not only of the period</source>
+        <translation>Yalnızca dönemin değil, tüm bağlantının</translation>
+    </message>
+    <message>
+        <source>Till the last traffic for an opened connection</source>
+        <translation>Açık bir bağlantı için son trafiğe kadar</translation>
+    </message>
+    <message>
+        <source>Opened connection</source>
+        <translation>Açık bağlantı</translation>
+    </message>
+    <message>
+        <source>Duration</source>
+        <translation>Süre</translation>
+    </message>
+</context>
+<context>
+    <name>ConnHistoryWindow</name>
+    <message>
+        <source>Filter by Host</source>
+        <translation>Sunucuya Göre Filtrele</translation>
+    </message>
+    <message>
+        <source>Show Connections</source>
+        <translation>Bağlantıları Göster</translation>
+    </message>
+    <message>
+        <source>Remove Program&apos;s History</source>
+        <translation>Programın Geçmişini Kaldır</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Yenile</translation>
+    </message>
+    <message>
+        <source>Traffic of a period over 30 days is not refreshed automatically</source>
+        <translation>30 günden uzun bir dönemin trafiği otomatik olarak yenilenmez</translation>
+    </message>
+    <message>
+        <source>Connections History</source>
+        <translation>Bağlantı Geçmişi</translation>
+    </message>
+    <message>
+        <source>Units:</source>
+        <translation>Birimler:</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>Bağlantılar</translation>
+    </message>
+    <message>
+        <source>Traffic</source>
+        <translation>Trafik</translation>
+    </message>
+    <message>
+        <source>Group by:</source>
+        <translation>Gruplama:</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>Programlar</translation>
+    </message>
+    <message>
+        <source>Hosts</source>
+        <translation>Sunucular</translation>
+    </message>
+    <message>
+        <source>Details</source>
+        <translation>Ayrıntılar</translation>
+    </message>
+    <message>
+        <source>By the program, host, port, protocol and direction</source>
+        <translation>Program, sunucu, port, protokol ve yöne göre</translation>
+    </message>
+    <message>
+        <source>Graph</source>
+        <translation>Tablo</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove the program&apos;s history?</source>
+        <translation>Programın geçmişini kaldırmak istediğinizden emin misiniz?</translation>
+    </message>
+    <message>
+        <source>Its connections and hourly traffic will be removed.</source>
+        <translation>Bağlantıları ve saatlik trafiği kaldırılacak.</translation>
+    </message>
+    <message>
+        <source>Are you sure to clear the history of all programs?</source>
+        <translation>Tüm programların geçmişini temizlemek istediğinizden emin misiniz?</translation>
+    </message>
+    <message>
+        <source>All connections and hourly traffic will be removed.</source>
+        <translation>Tüm bağlantılar ve saatlik trafik kaldırılacak.</translation>
+    </message>
+    <message>
+        <source>History of connections is enabled</source>
+        <translation>Bağlantı geçmişi etkin</translation>
+    </message>
+    <message>
+        <source>It&apos;s written once a minute: a new connection appears in 1-2 minutes</source>
+        <translation>Dakikada bir yazılır: yeni bir bağlantı 1-2 dakika içinde görünür</translation>
+    </message>
+    <message>
+        <source>Connections opened before it was enabled are not collected till the service&apos;s restart</source>
+        <translation>Etkinleştirilmeden önce açılan bağlantılar, hizmet yeniden başlatılana kadar toplanmaz</translation>
+    </message>
+    <message>
+        <source>History of connections is not collected</source>
+        <translation>Bağlantı geçmişi toplanmıyor</translation>
+    </message>
+    <message>
+        <source>No history yet: the first connections appear in 1-2 minutes.</source>
+        <translation>Henüz geçmiş yok: ilk bağlantılar 1-2 dakika içinde görünür.</translation>
+    </message>
+    <message>
+        <source>If they don&apos;t, the history&apos;s file can&apos;t be opened: see the log.</source>
+        <translation>Görünmezlerse geçmiş dosyası açılamıyordur: günlüğe bakın.</translation>
+    </message>
+    <message>
+        <source>History of connections is not collected.</source>
+        <translation>Bağlantı geçmişi toplanmıyor.</translation>
+    </message>
+    <message>
+        <source>Enable it by the button in the window&apos;s header or in the Options&apos; Statistics page.</source>
+        <translation>Pencerenin başlığındaki düğmeyle veya Ayarlar&apos;ın &quot;İstatistikler&quot; sayfasında etkinleştirin.</translation>
+    </message>
+    <message>
+        <source>Shown: %1</source>
+        <translation>Gösterilen: %1</translation>
+    </message>
+    <message>
+        <source>Shown: first %1</source>
+        <translation>Gösterilen: ilk %1</translation>
+    </message>
+    <message>
+        <source>Shown: %1 of %2</source>
+        <translation>Gösterilen: %1 / %2</translation>
+    </message>
+    <message>
+        <source>Traffic of the period, from the start of its first hour</source>
+        <translation>Dönemin trafiği, ilk saatinin başından itibaren</translation>
+    </message>
+    <message>
+        <source>Traffic of the whole connections, not only of the period</source>
+        <translation>Yalnızca dönemin değil, bağlantıların tamamının trafiği</translation>
+    </message>
+    <message>
+        <source>At most %1 first rows are shown by the sort</source>
+        <translation>Sıralamaya göre en fazla ilk %1 satır gösterilir</translation>
     </message>
 </context>
 <context>
@@ -785,18 +1035,6 @@ Yeni bir yedeğiniz olduğundan emin olun.</translation>
 <context>
     <name>ConnectionsWindow</name>
     <message>
-        <source>Edit</source>
-        <translation>Düzenle</translation>
-    </message>
-    <message>
-        <source>Copy</source>
-        <translation>Kopyala</translation>
-    </message>
-    <message>
-        <source>Add Program</source>
-        <translation>Program Ekle</translation>
-    </message>
-    <message>
         <source>Allowed connections are collected</source>
         <translation>İzin verilen bağlantılar toplanıyor</translation>
     </message>
@@ -813,18 +1051,6 @@ Yeni bir yedeğiniz olduğundan emin olun.</translation>
         <translation>Engellenen bağlantılar toplanmıyor</translation>
     </message>
     <message>
-        <source>Add Filter</source>
-        <translation>Filtre Ekle</translation>
-    </message>
-    <message>
-        <source>Filter by Program</source>
-        <translation>Programa Göre Filtrele</translation>
-    </message>
-    <message>
-        <source>Filter Simulator</source>
-        <translation>Filtre Simülatörü</translation>
-    </message>
-    <message>
         <source>Remove</source>
         <translation>Kaldır</translation>
     </message>
@@ -835,14 +1061,6 @@ Yeni bir yedeğiniz olduğundan emin olun.</translation>
     <message>
         <source>Remove Program&apos;s Connections</source>
         <translation>Programın bağlantılarını kaldır</translation>
-    </message>
-    <message>
-        <source>Clear All</source>
-        <translation>Tümünü Temizle</translation>
-    </message>
-    <message>
-        <source>Find</source>
-        <translation>Bul</translation>
     </message>
     <message>
         <source>Auto scroll</source>
@@ -889,16 +1107,8 @@ Yeni bir yedeğiniz olduğundan emin olun.</translation>
         <translation>Yalnızca son bağlantılar aranır: daha eskileri bundan sonra bulunabilir.</translation>
     </message>
     <message>
-        <source>Copy as Filter</source>
-        <translation>Filtre Olarak Kopyala</translation>
-    </message>
-    <message>
         <source>Shown connections</source>
         <translation>Gösterilen Bağlantılar</translation>
-    </message>
-    <message>
-        <source>Lookup IP</source>
-        <translation>IP Adresini Sorgula </translation>
     </message>
     <message>
         <source>Connections</source>
@@ -5142,6 +5352,30 @@ Paket kaybı: %2</translation>
         <translation>Yalnızca uyarı verilen veya Uyarı eylemiyle işaretlenen programların bağlantılarını topla</translation>
     </message>
     <message>
+        <source>Collect history of connections</source>
+        <translation>Bağlantı Geçmişini Topla</translation>
+    </message>
+    <message>
+        <source>Keep the allowed connections with their traffic, and the hosts&apos; traffic by hours</source>
+        <translation>İzin verilen bağlantıları trafikleriyle birlikte ve sunucuların saatlik trafiğini sakla</translation>
+    </message>
+    <message>
+        <source>Collect Local Network connections</source>
+        <translation>Yerel Ağ Bağlantılarını Topla</translation>
+    </message>
+    <message>
+        <source>Collected only when &apos;Filter Local Network&apos; is turned on</source>
+        <translation>Yalnızca &apos;Yerel Ağı Filtrele&apos; açıkken toplanır</translation>
+    </message>
+    <message>
+        <source>Keep connections:</source>
+        <translation>Bağlantıları Sakla:</translation>
+    </message>
+    <message>
+        <source>Keep hosts&apos; traffic:</source>
+        <translation>Sunucuların Trafiğini Sakla:</translation>
+    </message>
+    <message>
         <source>Custom</source>
         <translation>Özel</translation>
     </message>
@@ -5178,8 +5412,20 @@ Paket kaybı: %2</translation>
         <translation>Kapalı</translation>
     </message>
     <message>
+        <source>1 month</source>
+        <translation>1 Ay</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>Sınırsız</translation>
+    </message>
+    <message>
         <source>Traffic</source>
         <translation>Trafik</translation>
+    </message>
+    <message>
+        <source>Connections History</source>
+        <translation>Bağlantı Geçmişi</translation>
     </message>
     <message>
         <source>Collect Traffic re-injected by other drivers</source>
@@ -5394,6 +5640,32 @@ Paket kaybı: %2</translation>
     </message>
 </context>
 <context>
+    <name>TrafHistoryGraph</name>
+    <message>
+        <source>All Traffic</source>
+        <translation>Tüm Trafik</translation>
+    </message>
+</context>
+<context>
+    <name>TrafHistoryModel</name>
+    <message>
+        <source>Remote for outbound connections, local for inbound ones</source>
+        <translation>Giden bağlantılar için uzak, gelenler için yerel</translation>
+    </message>
+    <message>
+        <source>The hosts over the first %1 ones of a program in an hour</source>
+        <translation>Bir programın bir saatteki ilk %1 sunucusundan sonrakiler</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Diğer</translation>
+    </message>
+    <message>
+        <source>Port</source>
+        <translation>Port</translation>
+    </message>
+</context>
+<context>
     <name>TrafListModel</name>
     <message>
         <source>Date</source>
@@ -5582,6 +5854,10 @@ Ayrı bir program olarak eklenen yol grubun dışında kalır.</translation>
     <message>
         <source>Graphs</source>
         <translation>Tablolar</translation>
+    </message>
+    <message>
+        <source>Connections History</source>
+        <translation>Bağlantı Geçmişi</translation>
     </message>
     <message>
         <source>Off</source>

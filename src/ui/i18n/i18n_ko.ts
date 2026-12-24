@@ -505,11 +505,61 @@ Make sure that you have a fresh backup.</source>
     </message>
 </context>
 <context>
-    <name>ConnFilterArea</name>
+    <name>ConnBaseFilterArea</name>
     <message>
         <source>Filters</source>
         <translation>필터</translation>
     </message>
+    <message>
+        <source>Clear Filters</source>
+        <translation>필터 지우기</translation>
+    </message>
+</context>
+<context>
+    <name>ConnBaseWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>편집</translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation>필터 추가</translation>
+    </message>
+    <message>
+        <source>Add Program</source>
+        <translation>프로그램 추가</translation>
+    </message>
+    <message>
+        <source>Filter by Program</source>
+        <translation>프로그램별로 필터링</translation>
+    </message>
+    <message>
+        <source>Copy as Filter</source>
+        <translation>필터로 복사</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>복사</translation>
+    </message>
+    <message>
+        <source>Lookup IP</source>
+        <translation>IP 조회</translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>필터 시뮬레이터</translation>
+    </message>
+    <message>
+        <source>Clear All</source>
+        <translation>모두 지우기</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>찾기</translation>
+    </message>
+</context>
+<context>
+    <name>ConnFilterArea</name>
     <message>
         <source>Last connections:</source>
         <translation>최근 연결:</translation>
@@ -526,9 +576,209 @@ Make sure that you have a fresh backup.</source>
         <source>Alerted</source>
         <translation>알림 있음</translation>
     </message>
+</context>
+<context>
+    <name>ConnHistoryController</name>
     <message>
-        <source>Clear Filters</source>
-        <translation>필터 지우기</translation>
+        <source>Connections History</source>
+        <translation>연결 기록</translation>
+    </message>
+    <message>
+        <source>Cannot clear the history</source>
+        <translation>기록을 지울 수 없습니다</translation>
+    </message>
+    <message>
+        <source>Cannot remove the program&apos;s history</source>
+        <translation>프로그램 기록을 제거할 수 없습니다</translation>
+    </message>
+</context>
+<context>
+    <name>ConnHistoryFilterArea</name>
+    <message>
+        <source>Only opened connections</source>
+        <translation>열린 연결만</translation>
+    </message>
+    <message>
+        <source>Today</source>
+        <translation>오늘</translation>
+    </message>
+    <message>
+        <source>Last 24 hours</source>
+        <translation>최근 24시간</translation>
+    </message>
+    <message>
+        <source>Last 7 days</source>
+        <translation>최근 7일</translation>
+    </message>
+    <message>
+        <source>Last 30 days</source>
+        <translation>최근 30일</translation>
+    </message>
+    <message>
+        <source>Last year</source>
+        <translation>최근 1년</translation>
+    </message>
+    <message>
+        <source>All time</source>
+        <translation>전체 기간</translation>
+    </message>
+    <message>
+        <source>Period</source>
+        <translation>기간</translation>
+    </message>
+</context>
+<context>
+    <name>ConnHistoryModel</name>
+    <message>
+        <source>Of the whole connection, not only of the period</source>
+        <translation>기간만이 아닌 전체 연결의 값</translation>
+    </message>
+    <message>
+        <source>Till the last traffic for an opened connection</source>
+        <translation>열린 연결은 마지막 트래픽까지</translation>
+    </message>
+    <message>
+        <source>Opened connection</source>
+        <translation>열린 연결</translation>
+    </message>
+    <message>
+        <source>Duration</source>
+        <translation>지속 시간</translation>
+    </message>
+</context>
+<context>
+    <name>ConnHistoryWindow</name>
+    <message>
+        <source>Filter by Host</source>
+        <translation>호스트별로 필터링</translation>
+    </message>
+    <message>
+        <source>Show Connections</source>
+        <translation>연결 표시</translation>
+    </message>
+    <message>
+        <source>Remove Program&apos;s History</source>
+        <translation>프로그램 기록 제거</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>새로 고침</translation>
+    </message>
+    <message>
+        <source>Traffic of a period over 30 days is not refreshed automatically</source>
+        <translation>30일이 넘는 기간의 트래픽은 자동으로 새로 고쳐지지 않습니다</translation>
+    </message>
+    <message>
+        <source>Connections History</source>
+        <translation>연결 기록</translation>
+    </message>
+    <message>
+        <source>Units:</source>
+        <translation>단위:</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>연결</translation>
+    </message>
+    <message>
+        <source>Traffic</source>
+        <translation>트래픽</translation>
+    </message>
+    <message>
+        <source>Group by:</source>
+        <translation>그룹화 기준:</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>프로그램</translation>
+    </message>
+    <message>
+        <source>Hosts</source>
+        <translation>호스트</translation>
+    </message>
+    <message>
+        <source>Details</source>
+        <translation>세부 정보</translation>
+    </message>
+    <message>
+        <source>By the program, host, port, protocol and direction</source>
+        <translation>프로그램, 호스트, 포트, 프로토콜 및 방향별</translation>
+    </message>
+    <message>
+        <source>Graph</source>
+        <translation>그래프</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove the program&apos;s history?</source>
+        <translation>프로그램의 기록을 제거하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>Its connections and hourly traffic will be removed.</source>
+        <translation>프로그램의 연결과 시간별 트래픽이 제거됩니다.</translation>
+    </message>
+    <message>
+        <source>Are you sure to clear the history of all programs?</source>
+        <translation>모든 프로그램의 기록을 지우시겠습니까?</translation>
+    </message>
+    <message>
+        <source>All connections and hourly traffic will be removed.</source>
+        <translation>모든 연결과 시간별 트래픽이 제거됩니다.</translation>
+    </message>
+    <message>
+        <source>History of connections is enabled</source>
+        <translation>연결 기록이 활성화됨</translation>
+    </message>
+    <message>
+        <source>It&apos;s written once a minute: a new connection appears in 1-2 minutes</source>
+        <translation>1분에 한 번 기록됩니다: 새 연결은 1-2분 후에 나타납니다</translation>
+    </message>
+    <message>
+        <source>Connections opened before it was enabled are not collected till the service&apos;s restart</source>
+        <translation>활성화하기 전에 열린 연결은 서비스를 다시 시작할 때까지 수집되지 않습니다</translation>
+    </message>
+    <message>
+        <source>History of connections is not collected</source>
+        <translation>연결 기록이 수집되지 않음</translation>
+    </message>
+    <message>
+        <source>No history yet: the first connections appear in 1-2 minutes.</source>
+        <translation>아직 기록이 없습니다: 첫 연결은 1-2분 후에 나타납니다.</translation>
+    </message>
+    <message>
+        <source>If they don&apos;t, the history&apos;s file can&apos;t be opened: see the log.</source>
+        <translation>나타나지 않으면 기록 파일을 열 수 없는 것입니다: 로그를 확인하세요.</translation>
+    </message>
+    <message>
+        <source>History of connections is not collected.</source>
+        <translation>연결 기록이 수집되지 않음.</translation>
+    </message>
+    <message>
+        <source>Enable it by the button in the window&apos;s header or in the Options&apos; Statistics page.</source>
+        <translation>창 상단의 버튼이나 옵션의 &quot;통계&quot; 페이지에서 활성화하세요.</translation>
+    </message>
+    <message>
+        <source>Shown: %1</source>
+        <translation>표시됨: %1</translation>
+    </message>
+    <message>
+        <source>Shown: first %1</source>
+        <translation>표시됨: 처음 %1</translation>
+    </message>
+    <message>
+        <source>Shown: %1 of %2</source>
+        <translation>표시됨: %1 / %2</translation>
+    </message>
+    <message>
+        <source>Traffic of the period, from the start of its first hour</source>
+        <translation>기간의 트래픽(첫 시간의 시작부터)</translation>
+    </message>
+    <message>
+        <source>Traffic of the whole connections, not only of the period</source>
+        <translation>기간만이 아닌 전체 연결의 트래픽</translation>
+    </message>
+    <message>
+        <source>At most %1 first rows are shown by the sort</source>
+        <translation>정렬 순서대로 최대 처음 %1개 행이 표시됩니다</translation>
     </message>
 </context>
 <context>
@@ -785,18 +1035,6 @@ Make sure that you have a fresh backup.</source>
 <context>
     <name>ConnectionsWindow</name>
     <message>
-        <source>Edit</source>
-        <translation>편집</translation>
-    </message>
-    <message>
-        <source>Copy</source>
-        <translation>복사</translation>
-    </message>
-    <message>
-        <source>Add Program</source>
-        <translation>프로그램 추가</translation>
-    </message>
-    <message>
         <source>Allowed connections are collected</source>
         <translation>허용된 연결이 수집됨</translation>
     </message>
@@ -813,18 +1051,6 @@ Make sure that you have a fresh backup.</source>
         <translation>차단된 연결이 수집되지 않음</translation>
     </message>
     <message>
-        <source>Add Filter</source>
-        <translation>필터 추가</translation>
-    </message>
-    <message>
-        <source>Filter by Program</source>
-        <translation>프로그램별로 필터링</translation>
-    </message>
-    <message>
-        <source>Filter Simulator</source>
-        <translation>필터 시뮬레이터</translation>
-    </message>
-    <message>
         <source>Remove</source>
         <translation>제거</translation>
     </message>
@@ -835,14 +1061,6 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Remove Program&apos;s Connections</source>
         <translation>프로그램의 연결 제거</translation>
-    </message>
-    <message>
-        <source>Clear All</source>
-        <translation>모두 지우기</translation>
-    </message>
-    <message>
-        <source>Find</source>
-        <translation>찾기</translation>
     </message>
     <message>
         <source>Auto scroll</source>
@@ -889,16 +1107,8 @@ Make sure that you have a fresh backup.</source>
         <translation>최근 연결만 검색됩니다: 이전 연결은 그 후에 찾을 수 있습니다.</translation>
     </message>
     <message>
-        <source>Copy as Filter</source>
-        <translation>필터로 복사</translation>
-    </message>
-    <message>
         <source>Shown connections</source>
         <translation>표시된 연결</translation>
-    </message>
-    <message>
-        <source>Lookup IP</source>
-        <translation>IP 조회</translation>
     </message>
     <message>
         <source>Connections</source>
@@ -5143,6 +5353,30 @@ Packet loss: %2</source>
         <translation>경고된 프로그램 또는 경고 동작으로 표시된 프로그램의 연결만 수집</translation>
     </message>
     <message>
+        <source>Collect history of connections</source>
+        <translation>연결 기록 집계</translation>
+    </message>
+    <message>
+        <source>Keep the allowed connections with their traffic, and the hosts&apos; traffic by hours</source>
+        <translation>허용된 연결과 그 트래픽 및 호스트의 시간별 트래픽을 보관합니다</translation>
+    </message>
+    <message>
+        <source>Collect Local Network connections</source>
+        <translation>로컬 네트워크 연결 집계</translation>
+    </message>
+    <message>
+        <source>Collected only when &apos;Filter Local Network&apos; is turned on</source>
+        <translation>&apos;로컬 네트워크 필터링&apos;이 켜져 있을 때만 수집됩니다</translation>
+    </message>
+    <message>
+        <source>Keep connections:</source>
+        <translation>연결 보관:</translation>
+    </message>
+    <message>
+        <source>Keep hosts&apos; traffic:</source>
+        <translation>호스트 트래픽 보관:</translation>
+    </message>
+    <message>
         <source>Custom</source>
         <translation>사용자 지정</translation>
     </message>
@@ -5179,8 +5413,20 @@ Packet loss: %2</source>
         <translation>비활성화됨</translation>
     </message>
     <message>
+        <source>1 month</source>
+        <translation>1 개월</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>제한 없음</translation>
+    </message>
+    <message>
         <source>Traffic</source>
         <translation>트래픽</translation>
+    </message>
+    <message>
+        <source>Connections History</source>
+        <translation>연결 기록</translation>
     </message>
     <message>
         <source>Collect Traffic re-injected by other drivers</source>
@@ -5395,6 +5641,32 @@ Packet loss: %2</source>
     </message>
 </context>
 <context>
+    <name>TrafHistoryGraph</name>
+    <message>
+        <source>All Traffic</source>
+        <translation>모든 트래픽</translation>
+    </message>
+</context>
+<context>
+    <name>TrafHistoryModel</name>
+    <message>
+        <source>Remote for outbound connections, local for inbound ones</source>
+        <translation>아웃바운드 연결은 원격, 인바운드 연결은 로컬</translation>
+    </message>
+    <message>
+        <source>The hosts over the first %1 ones of a program in an hour</source>
+        <translation>한 시간에 프로그램의 처음 %1개를 초과한 호스트</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>기타</translation>
+    </message>
+    <message>
+        <source>Port</source>
+        <translation>포트</translation>
+    </message>
+</context>
+<context>
     <name>TrafListModel</name>
     <message>
         <source>Date</source>
@@ -5583,6 +5855,10 @@ A path added as a Program of its own stays apart.</source>
     <message>
         <source>Graphs</source>
         <translation>그래프 목록</translation>
+    </message>
+    <message>
+        <source>Connections History</source>
+        <translation>연결 기록</translation>
     </message>
     <message>
         <source>Off</source>

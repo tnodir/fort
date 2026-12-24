@@ -505,11 +505,61 @@ Make sure that you have a fresh backup.</source>
     </message>
 </context>
 <context>
-    <name>ConnFilterArea</name>
+    <name>ConnBaseFilterArea</name>
     <message>
         <source>Filters</source>
         <translation>فیلترها</translation>
     </message>
+    <message>
+        <source>Clear Filters</source>
+        <translation>پاک کردن فیلترها</translation>
+    </message>
+</context>
+<context>
+    <name>ConnBaseWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>ویرایش</translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation>افزودن فیلتر</translation>
+    </message>
+    <message>
+        <source>Add Program</source>
+        <translation>افزودن برنامه</translation>
+    </message>
+    <message>
+        <source>Filter by Program</source>
+        <translation>فیلتر بر اساس برنامه</translation>
+    </message>
+    <message>
+        <source>Copy as Filter</source>
+        <translation>کپی به‌عنوان فیلتر</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>کپی</translation>
+    </message>
+    <message>
+        <source>Lookup IP</source>
+        <translation>جستجوی IP</translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>شبیه‌ساز فیلتر</translation>
+    </message>
+    <message>
+        <source>Clear All</source>
+        <translation>پاک کردن همه</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>یافتن</translation>
+    </message>
+</context>
+<context>
+    <name>ConnFilterArea</name>
     <message>
         <source>Last connections:</source>
         <translation>آخرین اتصال‌ها:</translation>
@@ -526,9 +576,209 @@ Make sure that you have a fresh backup.</source>
         <source>Alerted</source>
         <translation>دارای هشدار</translation>
     </message>
+</context>
+<context>
+    <name>ConnHistoryController</name>
     <message>
-        <source>Clear Filters</source>
-        <translation>پاک کردن فیلترها</translation>
+        <source>Connections History</source>
+        <translation>تاریخچه اتصال‌ها</translation>
+    </message>
+    <message>
+        <source>Cannot clear the history</source>
+        <translation>پاک کردن تاریخچه ممکن نیست</translation>
+    </message>
+    <message>
+        <source>Cannot remove the program&apos;s history</source>
+        <translation>حذف تاریخچه برنامه ممکن نیست</translation>
+    </message>
+</context>
+<context>
+    <name>ConnHistoryFilterArea</name>
+    <message>
+        <source>Only opened connections</source>
+        <translation>فقط اتصال‌های باز</translation>
+    </message>
+    <message>
+        <source>Today</source>
+        <translation>امروز</translation>
+    </message>
+    <message>
+        <source>Last 24 hours</source>
+        <translation>24 ساعت گذشته</translation>
+    </message>
+    <message>
+        <source>Last 7 days</source>
+        <translation>7 روز گذشته</translation>
+    </message>
+    <message>
+        <source>Last 30 days</source>
+        <translation>30 روز گذشته</translation>
+    </message>
+    <message>
+        <source>Last year</source>
+        <translation>یک سال گذشته</translation>
+    </message>
+    <message>
+        <source>All time</source>
+        <translation>همه زمان‌ها</translation>
+    </message>
+    <message>
+        <source>Period</source>
+        <translation>دوره</translation>
+    </message>
+</context>
+<context>
+    <name>ConnHistoryModel</name>
+    <message>
+        <source>Of the whole connection, not only of the period</source>
+        <translation>برای کل اتصال، نه فقط برای دوره</translation>
+    </message>
+    <message>
+        <source>Till the last traffic for an opened connection</source>
+        <translation>برای اتصال باز، تا آخرین ترافیک</translation>
+    </message>
+    <message>
+        <source>Opened connection</source>
+        <translation>اتصال باز</translation>
+    </message>
+    <message>
+        <source>Duration</source>
+        <translation>مدت</translation>
+    </message>
+</context>
+<context>
+    <name>ConnHistoryWindow</name>
+    <message>
+        <source>Filter by Host</source>
+        <translation>فیلتر بر اساس میزبان</translation>
+    </message>
+    <message>
+        <source>Show Connections</source>
+        <translation>نمایش اتصال‌ها</translation>
+    </message>
+    <message>
+        <source>Remove Program&apos;s History</source>
+        <translation>حذف تاریخچه برنامه</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>تازه‌سازی</translation>
+    </message>
+    <message>
+        <source>Traffic of a period over 30 days is not refreshed automatically</source>
+        <translation>ترافیک دوره بیش از 30 روز به‌طور خودکار تازه‌سازی نمی‌شود</translation>
+    </message>
+    <message>
+        <source>Connections History</source>
+        <translation>تاریخچه اتصال‌ها</translation>
+    </message>
+    <message>
+        <source>Units:</source>
+        <translation>واحدها:</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>اتصال‌ها</translation>
+    </message>
+    <message>
+        <source>Traffic</source>
+        <translation>ترافیک</translation>
+    </message>
+    <message>
+        <source>Group by:</source>
+        <translation>گروه‌بندی بر اساس:</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>برنامه‌ها</translation>
+    </message>
+    <message>
+        <source>Hosts</source>
+        <translation>میزبان‌ها</translation>
+    </message>
+    <message>
+        <source>Details</source>
+        <translation>جزئیات</translation>
+    </message>
+    <message>
+        <source>By the program, host, port, protocol and direction</source>
+        <translation>بر اساس برنامه، میزبان، پورت، پروتکل و جهت</translation>
+    </message>
+    <message>
+        <source>Graph</source>
+        <translation>نمودار</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove the program&apos;s history?</source>
+        <translation>آیا از حذف تاریخچه برنامه اطمینان دارید؟</translation>
+    </message>
+    <message>
+        <source>Its connections and hourly traffic will be removed.</source>
+        <translation>اتصال‌ها و ترافیک ساعتی آن حذف خواهند شد.</translation>
+    </message>
+    <message>
+        <source>Are you sure to clear the history of all programs?</source>
+        <translation>آیا از پاک کردن تاریخچه همه برنامه‌ها اطمینان دارید؟</translation>
+    </message>
+    <message>
+        <source>All connections and hourly traffic will be removed.</source>
+        <translation>همه اتصال‌ها و ترافیک ساعتی حذف خواهند شد.</translation>
+    </message>
+    <message>
+        <source>History of connections is enabled</source>
+        <translation>تاریخچه اتصال‌ها فعال است</translation>
+    </message>
+    <message>
+        <source>It&apos;s written once a minute: a new connection appears in 1-2 minutes</source>
+        <translation>هر دقیقه یک بار نوشته می‌شود: اتصال جدید پس از 1-2 دقیقه ظاهر می‌شود</translation>
+    </message>
+    <message>
+        <source>Connections opened before it was enabled are not collected till the service&apos;s restart</source>
+        <translation>اتصال‌هایی که پیش از فعال‌سازی آن باز شده‌اند تا راه‌اندازی مجدد سرویس ثبت نمی‌شوند</translation>
+    </message>
+    <message>
+        <source>History of connections is not collected</source>
+        <translation>تاریخچه اتصال‌ها ثبت نمی‌شود</translation>
+    </message>
+    <message>
+        <source>No history yet: the first connections appear in 1-2 minutes.</source>
+        <translation>هنوز تاریخچه‌ای نیست: نخستین اتصال‌ها پس از 1-2 دقیقه ظاهر می‌شوند.</translation>
+    </message>
+    <message>
+        <source>If they don&apos;t, the history&apos;s file can&apos;t be opened: see the log.</source>
+        <translation>اگر ظاهر نشدند، پرونده تاریخچه را نمی‌توان باز کرد: گزارش را ببینید.</translation>
+    </message>
+    <message>
+        <source>History of connections is not collected.</source>
+        <translation>تاریخچه اتصال‌ها ثبت نمی‌شود.</translation>
+    </message>
+    <message>
+        <source>Enable it by the button in the window&apos;s header or in the Options&apos; Statistics page.</source>
+        <translation>آن را با دکمه بالای پنجره یا در صفحه «آمار» تنظیمات فعال کنید.</translation>
+    </message>
+    <message>
+        <source>Shown: %1</source>
+        <translation>نمایش‌داده‌شده: %1</translation>
+    </message>
+    <message>
+        <source>Shown: first %1</source>
+        <translation>نمایش‌داده‌شده: %1 مورد نخست</translation>
+    </message>
+    <message>
+        <source>Shown: %1 of %2</source>
+        <translation>نمایش‌داده‌شده: %1 از %2</translation>
+    </message>
+    <message>
+        <source>Traffic of the period, from the start of its first hour</source>
+        <translation>ترافیک دوره، از آغاز نخستین ساعت آن</translation>
+    </message>
+    <message>
+        <source>Traffic of the whole connections, not only of the period</source>
+        <translation>ترافیک کل اتصال‌ها، نه فقط دوره</translation>
+    </message>
+    <message>
+        <source>At most %1 first rows are shown by the sort</source>
+        <translation>حداکثر %1 ردیف نخست بر اساس مرتب‌سازی نمایش داده می‌شود</translation>
     </message>
 </context>
 <context>
@@ -785,18 +1035,6 @@ Make sure that you have a fresh backup.</source>
 <context>
     <name>ConnectionsWindow</name>
     <message>
-        <source>Edit</source>
-        <translation>ویرایش</translation>
-    </message>
-    <message>
-        <source>Copy</source>
-        <translation>کپی</translation>
-    </message>
-    <message>
-        <source>Add Program</source>
-        <translation>افزودن برنامه</translation>
-    </message>
-    <message>
         <source>Allowed connections are collected</source>
         <translation>اتصال‌های مجاز ثبت می‌شوند</translation>
     </message>
@@ -813,18 +1051,6 @@ Make sure that you have a fresh backup.</source>
         <translation>اتصال‌های مسدود ثبت نمی‌شوند</translation>
     </message>
     <message>
-        <source>Add Filter</source>
-        <translation>افزودن فیلتر</translation>
-    </message>
-    <message>
-        <source>Filter by Program</source>
-        <translation>فیلتر بر اساس برنامه</translation>
-    </message>
-    <message>
-        <source>Filter Simulator</source>
-        <translation>شبیه‌ساز فیلتر</translation>
-    </message>
-    <message>
         <source>Remove</source>
         <translation>حذف</translation>
     </message>
@@ -835,14 +1061,6 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>Remove Program&apos;s Connections</source>
         <translation>حذف اتصال‌های برنامه</translation>
-    </message>
-    <message>
-        <source>Clear All</source>
-        <translation>پاک کردن همه</translation>
-    </message>
-    <message>
-        <source>Find</source>
-        <translation>یافتن</translation>
     </message>
     <message>
         <source>Auto scroll</source>
@@ -889,16 +1107,8 @@ Make sure that you have a fresh backup.</source>
         <translation>فقط آخرین اتصال‌ها جستجو می‌شوند: اتصال‌های قدیمی‌تر ممکن است پس از آن یافت شوند.</translation>
     </message>
     <message>
-        <source>Copy as Filter</source>
-        <translation>کپی به‌عنوان فیلتر</translation>
-    </message>
-    <message>
         <source>Shown connections</source>
         <translation>اتصال‌های نمایش‌داده‌شده</translation>
-    </message>
-    <message>
-        <source>Lookup IP</source>
-        <translation>جستجوی IP</translation>
     </message>
     <message>
         <source>Connections</source>
@@ -5143,6 +5353,30 @@ Packet loss: %2</source>
         <translation>جمع‌آوری فقط اتصال‌های برنامه‌های دارای هشدار یا علامت‌گذاری‌شده با عمل هشدار</translation>
     </message>
     <message>
+        <source>Collect history of connections</source>
+        <translation>ثبت تاریخچه اتصال‌ها</translation>
+    </message>
+    <message>
+        <source>Keep the allowed connections with their traffic, and the hosts&apos; traffic by hours</source>
+        <translation>نگهداری اتصال‌های مجاز با ترافیک آن‌ها و ترافیک ساعتی میزبان‌ها</translation>
+    </message>
+    <message>
+        <source>Collect Local Network connections</source>
+        <translation>ثبت اتصال‌های شبکه محلی</translation>
+    </message>
+    <message>
+        <source>Collected only when &apos;Filter Local Network&apos; is turned on</source>
+        <translation>فقط وقتی «فیلتر کردن شبکه محلی» روشن است ثبت می‌شوند</translation>
+    </message>
+    <message>
+        <source>Keep connections:</source>
+        <translation>نگهداری اتصال‌ها:</translation>
+    </message>
+    <message>
+        <source>Keep hosts&apos; traffic:</source>
+        <translation>نگهداری ترافیک میزبان‌ها:</translation>
+    </message>
+    <message>
         <source>Custom</source>
         <translation>سفارشی</translation>
     </message>
@@ -5179,8 +5413,20 @@ Packet loss: %2</source>
         <translation>غیرفعال</translation>
     </message>
     <message>
+        <source>1 month</source>
+        <translation>1 ماه</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>بدون محدودیت</translation>
+    </message>
+    <message>
         <source>Traffic</source>
         <translation>ترافیک</translation>
+    </message>
+    <message>
+        <source>Connections History</source>
+        <translation>تاریخچه اتصال‌ها</translation>
     </message>
     <message>
         <source>Collect Traffic re-injected by other drivers</source>
@@ -5395,6 +5641,32 @@ Packet loss: %2</source>
     </message>
 </context>
 <context>
+    <name>TrafHistoryGraph</name>
+    <message>
+        <source>All Traffic</source>
+        <translation>همه ترافیک</translation>
+    </message>
+</context>
+<context>
+    <name>TrafHistoryModel</name>
+    <message>
+        <source>Remote for outbound connections, local for inbound ones</source>
+        <translation>راه دور برای اتصال‌های خروجی، محلی برای اتصال‌های ورودی</translation>
+    </message>
+    <message>
+        <source>The hosts over the first %1 ones of a program in an hour</source>
+        <translation>میزبان‌های یک برنامه افزون بر %1 مورد نخست در یک ساعت</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>سایر</translation>
+    </message>
+    <message>
+        <source>Port</source>
+        <translation>پورت</translation>
+    </message>
+</context>
+<context>
     <name>TrafListModel</name>
     <message>
         <source>Date</source>
@@ -5583,6 +5855,10 @@ A path added as a Program of its own stays apart.</source>
     <message>
         <source>Graphs</source>
         <translation>نمودارها</translation>
+    </message>
+    <message>
+        <source>Connections History</source>
+        <translation>تاریخچه اتصال‌ها</translation>
     </message>
     <message>
         <source>Off</source>

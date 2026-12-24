@@ -505,11 +505,61 @@ Prepričajte se, da imate svežo varnostno kopijo.</translation>
     </message>
 </context>
 <context>
-    <name>ConnFilterArea</name>
+    <name>ConnBaseFilterArea</name>
     <message>
         <source>Filters</source>
         <translation>Filtri</translation>
     </message>
+    <message>
+        <source>Clear Filters</source>
+        <translation>Počisti filtre</translation>
+    </message>
+</context>
+<context>
+    <name>ConnBaseWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>Uredi</translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation>Dodaj filter</translation>
+    </message>
+    <message>
+        <source>Add Program</source>
+        <translation>Dodaj program</translation>
+    </message>
+    <message>
+        <source>Filter by Program</source>
+        <translation>Filtriraj po programu</translation>
+    </message>
+    <message>
+        <source>Copy as Filter</source>
+        <translation>Kopiraj kot filter</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>Kopiraj</translation>
+    </message>
+    <message>
+        <source>Lookup IP</source>
+        <translation>Iskanje IP-ja</translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>Simulator filtra</translation>
+    </message>
+    <message>
+        <source>Clear All</source>
+        <translation>Počisti vse</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>Poišči</translation>
+    </message>
+</context>
+<context>
+    <name>ConnFilterArea</name>
     <message>
         <source>Last connections:</source>
         <translation>Zadnje povezave:</translation>
@@ -526,9 +576,209 @@ Prepričajte se, da imate svežo varnostno kopijo.</translation>
         <source>Alerted</source>
         <translation>Z opozorilom</translation>
     </message>
+</context>
+<context>
+    <name>ConnHistoryController</name>
     <message>
-        <source>Clear Filters</source>
-        <translation>Počisti filtre</translation>
+        <source>Connections History</source>
+        <translation>Zgodovina povezav</translation>
+    </message>
+    <message>
+        <source>Cannot clear the history</source>
+        <translation>Zgodovine ni mogoče počistiti</translation>
+    </message>
+    <message>
+        <source>Cannot remove the program&apos;s history</source>
+        <translation>Zgodovine programa ni mogoče odstraniti</translation>
+    </message>
+</context>
+<context>
+    <name>ConnHistoryFilterArea</name>
+    <message>
+        <source>Only opened connections</source>
+        <translation>Samo odprte povezave</translation>
+    </message>
+    <message>
+        <source>Today</source>
+        <translation>Danes</translation>
+    </message>
+    <message>
+        <source>Last 24 hours</source>
+        <translation>Zadnjih 24 ur</translation>
+    </message>
+    <message>
+        <source>Last 7 days</source>
+        <translation>Zadnjih 7 dni</translation>
+    </message>
+    <message>
+        <source>Last 30 days</source>
+        <translation>Zadnjih 30 dni</translation>
+    </message>
+    <message>
+        <source>Last year</source>
+        <translation>Zadnje leto</translation>
+    </message>
+    <message>
+        <source>All time</source>
+        <translation>Ves čas</translation>
+    </message>
+    <message>
+        <source>Period</source>
+        <translation>Obdobje</translation>
+    </message>
+</context>
+<context>
+    <name>ConnHistoryModel</name>
+    <message>
+        <source>Of the whole connection, not only of the period</source>
+        <translation>Za celotno povezavo, ne samo za obdobje</translation>
+    </message>
+    <message>
+        <source>Till the last traffic for an opened connection</source>
+        <translation>Do zadnjega prometa pri odprti povezavi</translation>
+    </message>
+    <message>
+        <source>Opened connection</source>
+        <translation>Odprta povezava</translation>
+    </message>
+    <message>
+        <source>Duration</source>
+        <translation>Trajanje</translation>
+    </message>
+</context>
+<context>
+    <name>ConnHistoryWindow</name>
+    <message>
+        <source>Filter by Host</source>
+        <translation>Filtriraj po gostitelju</translation>
+    </message>
+    <message>
+        <source>Show Connections</source>
+        <translation>Prikaži povezave</translation>
+    </message>
+    <message>
+        <source>Remove Program&apos;s History</source>
+        <translation>Odstrani zgodovino programa</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Osveži</translation>
+    </message>
+    <message>
+        <source>Traffic of a period over 30 days is not refreshed automatically</source>
+        <translation>Promet obdobja, daljšega od 30 dni, se ne osvežuje samodejno</translation>
+    </message>
+    <message>
+        <source>Connections History</source>
+        <translation>Zgodovina povezav</translation>
+    </message>
+    <message>
+        <source>Units:</source>
+        <translation>Enote:</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>Povezave</translation>
+    </message>
+    <message>
+        <source>Traffic</source>
+        <translation>Promet</translation>
+    </message>
+    <message>
+        <source>Group by:</source>
+        <translation>Združi po:</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>Programi</translation>
+    </message>
+    <message>
+        <source>Hosts</source>
+        <translation>Gostitelji</translation>
+    </message>
+    <message>
+        <source>Details</source>
+        <translation>Podrobnosti</translation>
+    </message>
+    <message>
+        <source>By the program, host, port, protocol and direction</source>
+        <translation>Po programu, gostitelju, vratih, protokolu in smeri</translation>
+    </message>
+    <message>
+        <source>Graph</source>
+        <translation>Graf</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove the program&apos;s history?</source>
+        <translation>Ali ste prepričani, da želite odstraniti zgodovino programa?</translation>
+    </message>
+    <message>
+        <source>Its connections and hourly traffic will be removed.</source>
+        <translation>Njegove povezave in urni promet bodo odstranjeni.</translation>
+    </message>
+    <message>
+        <source>Are you sure to clear the history of all programs?</source>
+        <translation>Ali ste prepričani, da želite počistiti zgodovino vseh programov?</translation>
+    </message>
+    <message>
+        <source>All connections and hourly traffic will be removed.</source>
+        <translation>Vse povezave in urni promet bodo odstranjeni.</translation>
+    </message>
+    <message>
+        <source>History of connections is enabled</source>
+        <translation>Zgodovina povezav je omogočena</translation>
+    </message>
+    <message>
+        <source>It&apos;s written once a minute: a new connection appears in 1-2 minutes</source>
+        <translation>Zapiše se enkrat na minuto: nova povezava se pojavi v 1-2 minutah</translation>
+    </message>
+    <message>
+        <source>Connections opened before it was enabled are not collected till the service&apos;s restart</source>
+        <translation>Povezave, odprte pred njenim vklopom, se ne zbirajo do ponovnega zagona storitve</translation>
+    </message>
+    <message>
+        <source>History of connections is not collected</source>
+        <translation>Zgodovina povezav se ne zbira</translation>
+    </message>
+    <message>
+        <source>No history yet: the first connections appear in 1-2 minutes.</source>
+        <translation>Zgodovine še ni: prve povezave se pojavijo v 1-2 minutah.</translation>
+    </message>
+    <message>
+        <source>If they don&apos;t, the history&apos;s file can&apos;t be opened: see the log.</source>
+        <translation>Če se ne pojavijo, datoteke zgodovine ni mogoče odpreti: glejte dnevnik.</translation>
+    </message>
+    <message>
+        <source>History of connections is not collected.</source>
+        <translation>Zgodovina povezav se ne zbira.</translation>
+    </message>
+    <message>
+        <source>Enable it by the button in the window&apos;s header or in the Options&apos; Statistics page.</source>
+        <translation>Omogočite jo z gumbom v glavi okna ali na strani &quot;Statistika&quot; v Možnostih.</translation>
+    </message>
+    <message>
+        <source>Shown: %1</source>
+        <translation>Prikazano: %1</translation>
+    </message>
+    <message>
+        <source>Shown: first %1</source>
+        <translation>Prikazano: prvih %1</translation>
+    </message>
+    <message>
+        <source>Shown: %1 of %2</source>
+        <translation>Prikazano: %1 od %2</translation>
+    </message>
+    <message>
+        <source>Traffic of the period, from the start of its first hour</source>
+        <translation>Promet obdobja, od začetka njegove prve ure</translation>
+    </message>
+    <message>
+        <source>Traffic of the whole connections, not only of the period</source>
+        <translation>Promet celotnih povezav, ne samo obdobja</translation>
+    </message>
+    <message>
+        <source>At most %1 first rows are shown by the sort</source>
+        <translation>Prikazanih je največ prvih %1 vrstic po razvrstitvi</translation>
     </message>
 </context>
 <context>
@@ -785,18 +1035,6 @@ Prepričajte se, da imate svežo varnostno kopijo.</translation>
 <context>
     <name>ConnectionsWindow</name>
     <message>
-        <source>Edit</source>
-        <translation>Uredi</translation>
-    </message>
-    <message>
-        <source>Copy</source>
-        <translation>Kopiraj</translation>
-    </message>
-    <message>
-        <source>Add Program</source>
-        <translation>Dodaj program</translation>
-    </message>
-    <message>
         <source>Allowed connections are collected</source>
         <translation>Dovoljene povezave se zbirajo</translation>
     </message>
@@ -813,18 +1051,6 @@ Prepričajte se, da imate svežo varnostno kopijo.</translation>
         <translation>Blokirane povezave se ne zbirajo</translation>
     </message>
     <message>
-        <source>Add Filter</source>
-        <translation>Dodaj filter</translation>
-    </message>
-    <message>
-        <source>Filter by Program</source>
-        <translation>Filtriraj po programu</translation>
-    </message>
-    <message>
-        <source>Filter Simulator</source>
-        <translation>Simulator filtra</translation>
-    </message>
-    <message>
         <source>Remove</source>
         <translation>Odstrani</translation>
     </message>
@@ -835,14 +1061,6 @@ Prepričajte se, da imate svežo varnostno kopijo.</translation>
     <message>
         <source>Remove Program&apos;s Connections</source>
         <translation>Odstrani povezave programa</translation>
-    </message>
-    <message>
-        <source>Clear All</source>
-        <translation>Počisti vse</translation>
-    </message>
-    <message>
-        <source>Find</source>
-        <translation>Poišči</translation>
     </message>
     <message>
         <source>Auto scroll</source>
@@ -889,16 +1107,8 @@ Prepričajte se, da imate svežo varnostno kopijo.</translation>
         <translation>Iščejo se samo zadnje povezave: starejše bodo morda najdene pozneje.</translation>
     </message>
     <message>
-        <source>Copy as Filter</source>
-        <translation>Kopiraj kot filter</translation>
-    </message>
-    <message>
         <source>Shown connections</source>
         <translation>Prikazane povezave</translation>
-    </message>
-    <message>
-        <source>Lookup IP</source>
-        <translation>Iskanje IP-ja</translation>
     </message>
     <message>
         <source>Connections</source>
@@ -5143,6 +5353,30 @@ Izguba paketov: %2</translation>
         <translation>Zbiraj samo povezave opozorjenih programov ali označenih z dejanjem Opozorilo</translation>
     </message>
     <message>
+        <source>Collect history of connections</source>
+        <translation>Zbiraj zgodovino povezav</translation>
+    </message>
+    <message>
+        <source>Keep the allowed connections with their traffic, and the hosts&apos; traffic by hours</source>
+        <translation>Ohrani dovoljene povezave z njihovim prometom in promet gostiteljev po urah</translation>
+    </message>
+    <message>
+        <source>Collect Local Network connections</source>
+        <translation>Zbiraj povezave lokalnega omrežja</translation>
+    </message>
+    <message>
+        <source>Collected only when &apos;Filter Local Network&apos; is turned on</source>
+        <translation>Zbirajo se samo, ko je vklopljeno &apos;Filtriraj lokalno omrežje&apos;</translation>
+    </message>
+    <message>
+        <source>Keep connections:</source>
+        <translation>Ohrani povezave:</translation>
+    </message>
+    <message>
+        <source>Keep hosts&apos; traffic:</source>
+        <translation>Ohrani promet gostiteljev:</translation>
+    </message>
+    <message>
         <source>Custom</source>
         <translation>Po meri</translation>
     </message>
@@ -5179,8 +5413,20 @@ Izguba paketov: %2</translation>
         <translation>Onemogočeno</translation>
     </message>
     <message>
+        <source>1 month</source>
+        <translation>1 mesec</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>Brez omejitve</translation>
+    </message>
+    <message>
         <source>Traffic</source>
         <translation>Promet</translation>
+    </message>
+    <message>
+        <source>Connections History</source>
+        <translation>Zgodovina povezav</translation>
     </message>
     <message>
         <source>Collect Traffic re-injected by other drivers</source>
@@ -5395,6 +5641,32 @@ Izguba paketov: %2</translation>
     </message>
 </context>
 <context>
+    <name>TrafHistoryGraph</name>
+    <message>
+        <source>All Traffic</source>
+        <translation>Ves promet</translation>
+    </message>
+</context>
+<context>
+    <name>TrafHistoryModel</name>
+    <message>
+        <source>Remote for outbound connections, local for inbound ones</source>
+        <translation>Oddaljena za odhodne povezave, lokalna za dohodne</translation>
+    </message>
+    <message>
+        <source>The hosts over the first %1 ones of a program in an hour</source>
+        <translation>Gostitelji programa nad prvimi %1 v eni uri</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Drugo</translation>
+    </message>
+    <message>
+        <source>Port</source>
+        <translation>Vrata</translation>
+    </message>
+</context>
+<context>
     <name>TrafListModel</name>
     <message>
         <source>Date</source>
@@ -5583,6 +5855,10 @@ Pot, dodana kot samostojen program, ostane ločena.</translation>
     <message>
         <source>Graphs</source>
         <translation>Grafi</translation>
+    </message>
+    <message>
+        <source>Connections History</source>
+        <translation>Zgodovina povezav</translation>
     </message>
     <message>
         <source>Off</source>
