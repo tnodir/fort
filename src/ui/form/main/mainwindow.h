@@ -10,6 +10,7 @@ QT_FORWARD_DECLARE_CLASS(QMainWindow)
 QT_FORWARD_DECLARE_CLASS(QTabBar)
 
 class MainMenuBar;
+class MainToolBar;
 class PanelDock;
 
 class MainWindow : public FormWindow
@@ -83,6 +84,7 @@ private:
     QAction *m_actLock = nullptr;
     QAction *m_actUnlock = nullptr;
     MainMenuBar *m_menuBar = nullptr;
+    MainToolBar *m_toolBar = nullptr;
     QLabel *m_labelHint = nullptr;
     QMainWindow *m_dockHost = nullptr;
 };

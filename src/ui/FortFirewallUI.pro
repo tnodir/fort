@@ -198,6 +198,7 @@ SOURCES += \
     form/main/maintoolbar.cpp \
     form/main/mainwindow.cpp \
     form/main/paneldock.cpp \
+    form/main/panelsmenu.cpp \
     form/main/reportcontroller.cpp \
     form/opt/optionscontroller.cpp \
     form/opt/optionswindow.cpp \
@@ -660,6 +661,7 @@ HEADERS += \
     form/main/maintoolbar.h \
     form/main/mainwindow.h \
     form/main/paneldock.h \
+    form/main/panelsmenu.h \
     form/main/reportcontroller.h \
     form/opt/optionscontroller.h \
     form/opt/optionswindow.h \

@@ -448,6 +448,7 @@ void MainWindow::updateLocked()
     m_dockHost->setEnabled(!passwordLocked);
 
     m_menuBar->setLocked(passwordLocked);
+    m_toolBar->setLocked(passwordLocked);
 }
 
 void MainWindow::updateLockToolTip()
@@ -460,7 +461,7 @@ void MainWindow::retranslateUi()
 {
     this->unsetLocale();
 
-    m_labelHint->setText(tr("Open a panel from the tool bar's menus.\n"
+    m_labelHint->setText(tr("Add a panel from the tool bar's \"Panels\" menu (+).\n"
                             "Or move a window here by its menu's \"Dock to My Fort\" item."));
 
     m_actLock->setText(tr("Lock"));
@@ -513,13 +514,14 @@ QWidget *MainWindow::setupHeader()
     layout->setSpacing(0);
     layout->setColumnStretch(0, 1);
 
-    auto toolBar = new MainToolBar(this);
-
     m_menuBar = new MainMenuBar(this);
     m_menuBar->setObjectName("menuBar");
 
+    m_toolBar = new MainToolBar(this);
+    m_toolBar->setObjectName("toolBar");
+
     layout->addWidget(m_menuBar, 0, 0);
-    layout->addWidget(toolBar, 1, 0);
+    layout->addWidget(m_toolBar, 1, 0);
     layout->addWidget(logo, 0, 1, 2, 1);
 
     return ControlUtil::wrapToWidget(layout);

@@ -11,12 +11,18 @@
 #include <manager/windowmanager.h>
 
 #include "mainwindow.h"
+#include "panelsmenu.h"
 
 using namespace Fort;
 
 MainToolBar::MainToolBar(MainWindow *mainWindow) : QToolBar(mainWindow)
 {
     setupUi(mainWindow);
+}
+
+void MainToolBar::setLocked(bool locked)
+{
+    m_panelsMenu->setEnabled(!locked);
 }
 
 void MainToolBar::setupUi(MainWindow *mainWindow)
@@ -42,6 +48,9 @@ void MainToolBar::setupUi(MainWindow *mainWindow)
     auto headerButtons = new HeaderButtons();
     headerButtons->setSeparatorVisible(true);
     addWidget(headerButtons);
+
+    m_panelsMenu = new PanelsMenu(this);
+    addMenu(m_panelsMenu);
 }
 
 void MainToolBar::addCheckBox(QAction *action)

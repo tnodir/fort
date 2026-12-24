@@ -4,6 +4,7 @@
 #include <QToolBar>
 
 class MainWindow;
+class PanelsMenu;
 
 class MainToolBar : public QToolBar
 {
@@ -12,11 +13,17 @@ class MainToolBar : public QToolBar
 public:
     explicit MainToolBar(MainWindow *mainWindow);
 
+    // The Panels menu is disabled while the password is required
+    void setLocked(bool locked);
+
 private:
     void setupUi(MainWindow *mainWindow);
 
     void addCheckBox(QAction *action);
     void addMenu(QMenu *menu);
+
+private:
+    PanelsMenu *m_panelsMenu = nullptr;
 };
 
 #endif // MAINTOOLBAR_H

@@ -21,6 +21,7 @@ public:
     QMenu *filterModeMenu() const { return m_filterModeMenu; }
     QAction *quitAction() const { return m_quitAction; }
 
+    QAction *windowAction(WindowCode code) const;
     QAction *actionByType(tray::ActionType actionType) const;
 
     void setPopupPos(const QPoint &pos) { m_popupPos = pos; }
@@ -60,7 +61,6 @@ private:
 
     QAction *addWindowAction(QMenu *menu, WindowCode code);
     void addWindowActions(QMenu *menu, std::initializer_list<WindowCode> codes);
-    QAction *windowAction(WindowCode code) const;
     void retranslateWindowActions();
 
     QMenu *addSelectMenu();

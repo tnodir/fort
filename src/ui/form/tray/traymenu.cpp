@@ -147,6 +147,11 @@ TrayMenu::TrayMenu(QWidget *parent) : ClickableMenu(parent)
     setupConnections();
 }
 
+QAction *TrayMenu::windowAction(WindowCode code) const
+{
+    return MenuUtil::actionByData(m_windowActions, code);
+}
+
 QAction *TrayMenu::actionByType(tray::ActionType actionType) const
 {
     QAction *const actions[] = {
@@ -399,11 +404,6 @@ void TrayMenu::addWindowActions(QMenu *menu, std::initializer_list<WindowCode> c
     for (const WindowCode code : codes) {
         addWindowAction(menu, code);
     }
-}
-
-QAction *TrayMenu::windowAction(WindowCode code) const
-{
-    return MenuUtil::actionByData(m_windowActions, code);
 }
 
 void TrayMenu::retranslateWindowActions()
