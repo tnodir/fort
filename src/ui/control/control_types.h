@@ -29,6 +29,7 @@ enum Command : quint8 {
     CommandSimulate,
     CommandConn,
     CommandTraffic,
+    CommandHistory,
     CommandPending,
     CommandWindow,
     CommandUi,

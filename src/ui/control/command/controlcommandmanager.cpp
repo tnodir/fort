@@ -16,6 +16,7 @@
 #include "controlcommandfiltermode.h"
 #include "controlcommandgraph.h"
 #include "controlcommandgroup.h"
+#include "controlcommandhistory.h"
 #include "controlcommandmain.h"
 #include "controlcommandpending.h"
 #include "controlcommandperiod.h"
@@ -51,6 +52,7 @@ inline constexpr ControlCommandProxy commandProxy;
 inline constexpr ControlCommandSimulate commandSimulate;
 inline constexpr ControlCommandConn commandConn;
 inline constexpr ControlCommandTraffic commandTraffic;
+inline constexpr ControlCommandHistory commandHistory;
 inline constexpr ControlCommandPending commandPending;
 inline constexpr ControlCommandWindow commandWindow;
 inline constexpr ControlCommandUi commandUi;
@@ -77,6 +79,7 @@ inline constexpr const ControlCommandBase *commandList[] = {
     &commandSimulate, // Control::CommandSimulate,
     &commandConn, // Control::CommandConn,
     &commandTraffic, // Control::CommandTraffic,
+    &commandHistory, // Control::CommandHistory,
     &commandPending, // Control::CommandPending,
     &commandWindow, // Control::CommandWindow,
     &commandUi, // Control::CommandUi,

@@ -57,6 +57,7 @@ SOURCES += \
     control/command/controlcommandfiltermode.cpp \
     control/command/controlcommandgraph.cpp \
     control/command/controlcommandgroup.cpp \
+    control/command/controlcommandhistory.cpp \
     control/command/controlcommandmain.cpp \
     control/command/controlcommandmanager.cpp \
     control/command/controlcommandpending.cpp \
@@ -530,6 +531,7 @@ HEADERS += \
     control/command/controlcommandfiltermode.h \
     control/command/controlcommandgraph.h \
     control/command/controlcommandgroup.h \
+    control/command/controlcommandhistory.h \
     control/command/controlcommandmain.h \
     control/command/controlcommandmanager.h \
     control/command/controlcommandpending.h \

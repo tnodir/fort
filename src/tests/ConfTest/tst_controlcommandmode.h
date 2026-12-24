@@ -17,6 +17,7 @@
 #include <control/controlworker.h>
 #include <manager/envmanager.h>
 #include <rpc/windowmanagerfake.h>
+#include <stat/conntrafmanager.h>
 #include <stat/pendingconnmanager.h>
 #include <stat/statconnmanager.h>
 
@@ -55,6 +56,7 @@ protected:
     StatManager m_statManager { ":memory:" };
     StatConnManager m_statConnManager { ":memory:" };
     PendingConnManager m_pendingConnManager { ":memory:" };
+    ConnTrafManager m_connTrafManager { ":memory:" };
 };
 
 // With a connected client, waiting for the result
@@ -103,6 +105,7 @@ void ControlCommandModeTest::SetUp()
     m_ioc.set<StatManager>(m_statManager);
     m_ioc.set<StatConnManager>(m_statConnManager);
     m_ioc.set<PendingConnManager>(m_pendingConnManager);
+    m_ioc.set<ConnTrafManager>(m_connTrafManager);
 
     m_statManager.setUp();
     m_statConnManager.setUp();
@@ -193,6 +196,8 @@ QVector<ControlCommandModeTest::Command> ControlCommandModeTest::changingCommand
         { Control::CommandPending, { "block", "1" } },
         { Control::CommandPending, { "continue", "1" } },
         { Control::CommandPending, { "allow-proc", "1" } },
+        { Control::CommandHistory, { "clear", "all" } },
+        { Control::CommandHistory, { "clear", "a.exe" } },
         { Control::CommandBackup, { "export", "C:/backup" } },
         { Control::CommandBackup, { "import", "C:/backup" } },
         { Control::CommandDns, { "test" } },
