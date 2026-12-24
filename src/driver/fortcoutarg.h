@@ -39,6 +39,7 @@ typedef struct fort_callout_arg
 
     UCHAR inbound : 1;
     UCHAR isIPv6 : 1;
+    UCHAR flow_found : 1; /* by its handle, may be deleted meanwhile (Windows 7 only) */
 } FORT_CALLOUT_ARG, *PFORT_CALLOUT_ARG;
 
 typedef const FORT_CALLOUT_ARG *PCFORT_CALLOUT_ARG;

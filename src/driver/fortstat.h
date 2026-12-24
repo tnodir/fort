@@ -6,6 +6,11 @@
 #include "common/fortconf.h"
 #include "forttds.h"
 
+/* The flows are found by their IDs: on Windows 7 and by the user-mode tests */
+#if defined(FORT_WIN7_COMPAT) || !defined(FORT_DRIVER)
+#    define FORT_STAT_FLOW_FIND
+#endif
+
 #define FORT_STATUS_FLOW_BLOCK STATUS_NOT_SAME_DEVICE
 #define FORT_STATUS_FLOW_SKIP  STATUS_DEVICE_DATA_ERROR
 
@@ -60,6 +65,7 @@ typedef struct fort_stat_proc
 #define FORT_FLOW_PROXIED           0x0800 /* the program's flow to the relay: not counted */
 #define FORT_FLOW_PROXY_RELAY       0x1000 /* the relay's flow to the proxy of the process */
 #define FORT_FLOW_ORIGIN_IP6        0x2000 /* the proxied or relay's flow's origin is IPv6 */
+#define FORT_FLOW_REAUTH_ADDED      0x4000 /* added by a reauthorization (Windows 7 only) */
 #define FORT_FLOW_PROXY_FLAGS       (FORT_FLOW_PROXIED | FORT_FLOW_PROXY_RELAY)
 
 typedef struct fort_flow_opt
@@ -192,6 +198,10 @@ typedef struct fort_stat
 
     UINT32 volatile flow_proxy_count; /* the proxied and relay's ones: checked without the lock */
 
+#if defined(FORT_STAT_FLOW_FIND)
+    UINT32 volatile flow_reauth_count; /* added by a reauthorization: checked without the lock */
+#endif
+
     UINT32 callout_ids[FORT_STAT_CALLOUT_IDS_COUNT];
 
     PFORT_STAT_PROC proc_free;
@@ -218,6 +228,15 @@ inline static BOOL fort_stat_has_proxy_flows(PCFORT_STAT stat)
 {
     return stat->flow_proxy_count != 0;
 }
+
+#if defined(FORT_STAT_FLOW_FIND)
+/* The packets without a flow context look up their flows only while the flows added by
+ * a reauthorization live */
+inline static BOOL fort_stat_has_reauth_flows(PCFORT_STAT stat)
+{
+    return stat->flow_reauth_count != 0;
+}
+#endif
 
 #if defined(__cplusplus)
 extern "C" {
@@ -267,6 +286,15 @@ FORT_API BOOL fort_flow_delete(PFORT_STAT stat, UINT64 flowContext, PFORT_FLOW_S
 
 FORT_API BOOL fort_flow_classify(
         PFORT_STAT stat, UINT64 flowContext, UINT32 data_len, BOOL inbound);
+
+#if defined(FORT_STAT_FLOW_FIND)
+/* Returns the flow's context, 0 for an unknown flow. The flow may be deleted and its slot reused
+ * meanwhile, but the slot's memory lives till the stat's closing */
+FORT_API UINT64 fort_flow_find(PFORT_STAT stat, UINT64 flow_id);
+
+/* The same as fort_flow_classify() for the flow found by its ID */
+FORT_API BOOL fort_flow_classify_id(PFORT_STAT stat, UINT64 flow_id, UINT32 data_len, BOOL inbound);
+#endif
 
 FORT_API void fort_stat_traf_flush(PFORT_STAT stat, UINT16 proc_count, PCHAR out);
 

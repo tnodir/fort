@@ -66,6 +66,13 @@ static void NTAPI fort_callout_delete(UINT16 layerId, UINT32 calloutId, UINT64 f
     UNUSED(flowContext);
 }
 
+#if defined(FORT_WIN7_COMPAT)
+/* Windows 7 doesn't call the conditional callouts for a flow, whose context is set again */
+#    define FORT_CALLOUT_FLAG_CONDITIONAL_ON_FLOW 0
+#else
+#    define FORT_CALLOUT_FLAG_CONDITIONAL_ON_FLOW FWP_CALLOUT_FLAG_CONDITIONAL_ON_FLOW
+#endif
+
 typedef struct fort_callout_register_args
 {
     UINT32 flags;
@@ -85,16 +92,16 @@ static const FORT_CALLOUT_REGISTER_ARGS g_calloutArgs[FORT_STAT_CALLOUT_IDS_COUN
             .key = &FORT_GUID_CALLOUT_ACCEPT_V4 },
     [FORT_STAT_ACCEPT6_ID] = { .classifyFn = &fort_callout_ale_classify,
             .key = &FORT_GUID_CALLOUT_ACCEPT_V6 },
-    [FORT_STAT_IN_TRANSPORT4_ID] = { FWP_CALLOUT_FLAG_CONDITIONAL_ON_FLOW,
+    [FORT_STAT_IN_TRANSPORT4_ID] = { FORT_CALLOUT_FLAG_CONDITIONAL_ON_FLOW,
             &fort_callout_transport_classify, &fort_callout_flow_delete,
             &FORT_GUID_CALLOUT_IN_TRANSPORT_V4 },
-    [FORT_STAT_IN_TRANSPORT6_ID] = { FWP_CALLOUT_FLAG_CONDITIONAL_ON_FLOW,
+    [FORT_STAT_IN_TRANSPORT6_ID] = { FORT_CALLOUT_FLAG_CONDITIONAL_ON_FLOW,
             &fort_callout_transport_classify, &fort_callout_flow_delete,
             &FORT_GUID_CALLOUT_IN_TRANSPORT_V6 },
-    [FORT_STAT_OUT_TRANSPORT4_ID] = { FWP_CALLOUT_FLAG_CONDITIONAL_ON_FLOW,
+    [FORT_STAT_OUT_TRANSPORT4_ID] = { FORT_CALLOUT_FLAG_CONDITIONAL_ON_FLOW,
             &fort_callout_transport_classify, &fort_callout_delete,
             &FORT_GUID_CALLOUT_OUT_TRANSPORT_V4 },
-    [FORT_STAT_OUT_TRANSPORT6_ID] = { FWP_CALLOUT_FLAG_CONDITIONAL_ON_FLOW,
+    [FORT_STAT_OUT_TRANSPORT6_ID] = { FORT_CALLOUT_FLAG_CONDITIONAL_ON_FLOW,
             &fort_callout_transport_classify, &fort_callout_delete,
             &FORT_GUID_CALLOUT_OUT_TRANSPORT_V6 },
     [FORT_STAT_IN_TRANSPORT_DISCARD4_ID] = { .classifyFn = &fort_callout_discard_classify,

@@ -68,6 +68,18 @@ inline static BOOL fort_callout_transport_classify_skip_reinjected(PCFORT_CALLOU
     return fort_packet_injected_by_other(ca);
 }
 
+/* Returns FALSE, when the bytes must be flushed before the overflow */
+inline static BOOL fort_callout_transport_classify_flow(PFORT_STAT stat, PCFORT_CALLOUT_ARG ca)
+{
+#if defined(FORT_WIN7_COMPAT)
+    if (ca->flow_found) {
+        return fort_flow_classify_id(stat, ca->inMetaValues->flowHandle, ca->dataSize, ca->inbound);
+    }
+#endif
+
+    return fort_flow_classify(stat, ca->flowContext, ca->dataSize, ca->inbound);
+}
+
 static void fort_callout_transport_classify_stat(
         const FWPS_CLASSIFY_OUT0 *classifyOut, PCFORT_CALLOUT_ARG ca)
 {
@@ -80,13 +92,31 @@ static void fort_callout_transport_classify_stat(
 
     PFORT_STAT stat = &fort_device()->stat;
 
-    if (!fort_flow_classify(stat, ca->flowContext, ca->dataSize, ca->inbound)) {
+    if (!fort_callout_transport_classify_flow(stat, ca)) {
         /* Flush the traffic statistics on the process's or the flow's bytes' overflow */
         fort_callout_timer();
 
-        fort_flow_classify(stat, ca->flowContext, ca->dataSize, ca->inbound);
+        fort_callout_transport_classify_flow(stat, ca);
     }
 }
+
+#if defined(FORT_WIN7_COMPAT)
+/* Windows 7 gives no context of a flow, whose context was removed (by the driver's unload)
+ * and set again: find the flow by its handle */
+inline static BOOL fort_callout_transport_find_flow(PFORT_CALLOUT_ARG ca)
+{
+    if (ca->flowContext != 0)
+        return TRUE;
+
+    if (!FWPS_IS_METADATA_FIELD_PRESENT(ca->inMetaValues, FWPS_METADATA_FIELD_FLOW_HANDLE))
+        return FALSE;
+
+    ca->flowContext = fort_flow_find(&fort_device()->stat, ca->inMetaValues->flowHandle);
+    ca->flow_found = TRUE;
+
+    return ca->flowContext != 0;
+}
+#endif
 
 // @CodeScene(disable:"Excess Number of Function Arguments")
 FORT_API void NTAPI fort_callout_transport_classify(const FWPS_INCOMING_VALUES0 *inFixedValues,
@@ -106,10 +136,18 @@ FORT_API void NTAPI fort_callout_transport_classify(const FWPS_INCOMING_VALUES0 
         .filter = filter,
         .classifyOut = classifyOut,
         .flowContext = flowContext,
-        .dataSize = fort_packet_data_size(inMetaValues, netBufList, inbound),
         .inbound = inbound,
         .isIPv6 = fort_packet_layer_is_ipv6(layerId),
     };
+
+#if defined(FORT_WIN7_COMPAT)
+    if (!fort_callout_transport_find_flow(&ca)) {
+        fort_callout_classify_continue(classifyOut); /* continue */
+        return;
+    }
+#endif
+
+    ca.dataSize = fort_packet_data_size(inMetaValues, netBufList, inbound);
 
     if (fort_callout_transport_classify_shaper(classifyOut, &ca))
         return;

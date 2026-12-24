@@ -395,6 +395,71 @@ static void test_stat_flows_traf_flush(void)
     printf("test_stat_flows_traf_flush: OK\n");
 }
 
+static void test_stat_flow_find(void)
+{
+    FORT_STAT stat = { 0 };
+    fort_stat_open(&stat);
+    fort_stat_log_update(&stat, TRUE);
+
+    /* Only the flows added by a reauthorization turn the lookup on */
+    FORT_CONF_META_CONN conn = { .process_id = 11, .flow_id = 1 };
+    test_stat_flow_associate_conn(&stat, &conn);
+    conn.is_reauth = TRUE;
+    test_stat_flow_associate_conn(&stat, &conn);
+    assert(!fort_stat_has_reauth_flows(&stat));
+    assert(fort_flow_find(&stat, conn.flow_id) == 0);
+
+    conn.flow_id = 2;
+    test_stat_flow_associate_conn(&stat, &conn);
+    assert(stat.flow_reauth_count == 1);
+
+    PFORT_FLOW flow = tommy_arrayof_ref(&stat.flows, 1);
+    const UINT64 flowContext = (UINT64) flow;
+
+    assert(fort_flow_find(&stat, conn.flow_id) == flowContext);
+    assert(fort_flow_find(&stat, /*flow_id=*/3) == 0);
+
+    /* The next reauthorizations and connections keep the flow counted once */
+    test_stat_flow_associate_conn(&stat, &conn);
+    conn.is_reauth = FALSE;
+    test_stat_flow_associate_conn(&stat, &conn);
+    assert(stat.flow_reauth_count == 1);
+
+    /* The bytes are counted by the flow's ID, an unknown flow's ones are skipped */
+    assert(fort_flow_classify_id(&stat, conn.flow_id, 100, /*inbound=*/TRUE));
+    assert(fort_flow_classify_id(&stat, /*flow_id=*/3, 10, /*inbound=*/TRUE));
+    assert(flow->traf.in_bytes == 100);
+
+    flow->traf.in_bytes = MAXUINT32 - 5;
+    assert(!fort_flow_classify_id(&stat, conn.flow_id, 10, /*inbound=*/TRUE));
+
+    /* The deleted flow isn't found, though its slot waits for the flush */
+    FORT_FLOW_STAT flow_stat;
+    assert(fort_flow_delete(&stat, flowContext, &flow_stat));
+    assert(!fort_stat_has_reauth_flows(&stat));
+    assert(fort_flow_classify_id(&stat, conn.flow_id, 10, /*inbound=*/TRUE));
+    assert(flow->traf.in_bytes == MAXUINT32 - 5);
+
+    /* The reused slot's flow is added by a connection */
+    fort_stat_flows_traf_flush(&stat, /*flow_count=*/0, /*out=*/NULL);
+    conn.flow_id = 4;
+    test_stat_flow_associate_conn(&stat, &conn);
+    assert(flow->flow_id == conn.flow_id);
+    assert(!fort_stat_has_reauth_flows(&stat));
+
+    /* Nothing is found while the stat is closing */
+    conn.flow_id = 5;
+    conn.is_reauth = TRUE;
+    test_stat_flow_associate_conn(&stat, &conn);
+    assert(fort_flow_find(&stat, conn.flow_id) != 0);
+    fort_stat_flags_set(&stat, FORT_STAT_CLOSED, TRUE);
+    assert(fort_flow_find(&stat, conn.flow_id) == 0);
+
+    fort_stat_close(&stat);
+
+    printf("test_stat_flow_find: OK\n");
+}
+
 static void tst_stat_main(void)
 {
     test_stat_proc_named();
@@ -403,4 +468,5 @@ static void tst_stat_main(void)
     test_stat_flow_traf();
     test_stat_flow_traf_deleted();
     test_stat_flows_traf_flush();
+    test_stat_flow_find();
 }

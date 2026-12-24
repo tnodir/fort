@@ -333,6 +333,12 @@ static void fort_flow_drop(PFORT_STAT stat, PFORT_FLOW flow)
 
     fort_flow_proxy_count_update(stat, old_flags, /*new_flags=*/0);
 
+#if defined(FORT_STAT_FLOW_FIND)
+    if ((old_flags & FORT_FLOW_REAUTH_ADDED) != 0) {
+        stat->flow_reauth_count--;
+    }
+#endif
+
     /* The flow of the active list is freed by its flush */
     if ((old_flags & FORT_FLOW_TRAF_PENDING) != 0) {
         stat->flow_active_count--;
@@ -450,6 +456,7 @@ inline static void fort_flow_opt_set(PCFORT_FLOW_ADD_ARG faa, UINT16 old_flags)
     flow->opt.flags = speed_limit | fort_flow_conn_flags(conn) | fort_flow_origin_flags(&origin)
             | (old_flags & FORT_FLOW_ASK_ALLOWED) /* till its blocked reauthorization */
             | (old_flags & FORT_FLOW_TRAF_PENDING) /* in the active list */
+            | (old_flags & FORT_FLOW_REAUTH_ADDED) /* till its deletion */
             | FORT_FLOW_CONN_LOGGED;
 
     fort_flow_proxy_count_update(faa->stat, old_flags, flow->opt.flags);
@@ -473,6 +480,13 @@ inline static NTSTATUS fort_flow_add_new(PFORT_STAT stat, PFORT_FLOW_ADD_ARG faa
 
     /* The flow's options are used by the classify callouts after the context's association */
     fort_flow_opt_set(faa, /*old_flags=*/0);
+
+#if defined(FORT_STAT_FLOW_FIND)
+    if (conn->is_reauth) {
+        fort_flow_flags_set(flow, FORT_FLOW_REAUTH_ADDED, TRUE);
+        stat->flow_reauth_count++;
+    }
+#endif
 
     NTSTATUS status = fort_flow_context_set(stat, flow, fort_flow_conn_ip6(conn));
     if (!NT_SUCCESS(status)) {
@@ -909,6 +923,18 @@ static void fort_flow_traf_add(PFORT_STAT stat, PFORT_FLOW flow, UINT32 data_len
     }
 }
 
+static BOOL fort_flow_classify_locked(
+        PFORT_STAT stat, PFORT_FLOW flow, UINT32 data_len, BOOL inbound)
+{
+    /* Nothing is counted before the classify's repeat after the flush */
+    if (!fort_flow_traf_fits(stat, flow, data_len, inbound))
+        return FALSE;
+
+    fort_flow_traf_add(stat, flow, data_len, inbound);
+
+    return TRUE;
+}
+
 FORT_API BOOL fort_flow_classify(PFORT_STAT stat, UINT64 flowContext, UINT32 data_len, BOOL inbound)
 {
     if (data_len == 0)
@@ -923,17 +949,55 @@ FORT_API BOOL fort_flow_classify(PFORT_STAT stat, UINT64 flowContext, UINT32 dat
     KLOCK_QUEUE_HANDLE lock_queue;
     KeAcquireInStackQueuedSpinLock(&stat->lock, &lock_queue);
 
-    /* Nothing is counted before the classify's repeat after the flush */
-    const BOOL res = fort_flow_traf_fits(stat, flow, data_len, inbound);
-
-    if (res) {
-        fort_flow_traf_add(stat, flow, data_len, inbound);
-    }
+    const BOOL res = fort_flow_classify_locked(stat, flow, data_len, inbound);
 
     KeReleaseInStackQueuedSpinLock(&lock_queue);
 
     return res;
 }
+
+#if defined(FORT_STAT_FLOW_FIND)
+static PFORT_FLOW fort_flow_find_locked(PFORT_STAT stat, UINT64 flow_id)
+{
+    /* The flows deleted by the stat's closing stay in the map */
+    if ((fort_stat_flags(stat) & FORT_STAT_CLOSED) != 0)
+        return NULL;
+
+    return fort_flow_get(stat, flow_id, fort_flow_hash(flow_id));
+}
+
+FORT_API UINT64 fort_flow_find(PFORT_STAT stat, UINT64 flow_id)
+{
+    if (!fort_stat_has_reauth_flows(stat))
+        return 0;
+
+    KLOCK_QUEUE_HANDLE lock_queue;
+    KeAcquireInStackQueuedSpinLock(&stat->lock, &lock_queue);
+
+    const UINT64 flowContext = (UINT64) fort_flow_find_locked(stat, flow_id);
+
+    KeReleaseInStackQueuedSpinLock(&lock_queue);
+
+    return flowContext;
+}
+
+FORT_API BOOL fort_flow_classify_id(PFORT_STAT stat, UINT64 flow_id, UINT32 data_len, BOOL inbound)
+{
+    if (data_len == 0)
+        return TRUE;
+
+    KLOCK_QUEUE_HANDLE lock_queue;
+    KeAcquireInStackQueuedSpinLock(&stat->lock, &lock_queue);
+
+    PFORT_FLOW flow = fort_flow_find_locked(stat, flow_id);
+
+    const BOOL res = (flow == NULL) || fort_flow_classify_locked(stat, flow, data_len, inbound);
+
+    KeReleaseInStackQueuedSpinLock(&lock_queue);
+
+    return res;
+}
+#endif
 
 static void fort_stat_traf_flush_proc(PFORT_STAT stat, PFORT_STAT_PROC proc, PCHAR *out)
 {
