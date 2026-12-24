@@ -5416,6 +5416,18 @@ Packet loss: %2</source>
         <translation>واحدها:</translation>
     </message>
     <message>
+        <source>Group by Programs</source>
+        <translation>گروه‌بندی بر اساس برنامه‌ها</translation>
+    </message>
+    <message>
+        <source>Only the paths of a wildcard Program are grouped, after their next start.
+
+A path added as a Program of its own stays apart.</source>
+        <translation>فقط مسیرهای برنامهٔ الگوی عام گروه‌بندی می‌شوند، پس از اجرای بعدی آن‌ها.
+
+مسیری که به‌عنوان برنامه‌ای جداگانه افزوده شده باشد، جدا می‌ماند.</translation>
+    </message>
+    <message>
         <source>Graph</source>
         <translation>نمودار</translation>
     </message>
@@ -5474,6 +5486,10 @@ Packet loss: %2</source>
     <message>
         <source>Are you sure to remove statistics for selected program?</source>
         <translation>آیا از حذف آمار برنامه انتخاب‌شده اطمینان دارید؟</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove statistics for all paths of selected program?</source>
+        <translation>آیا از حذف آمار همهٔ مسیرهای برنامه انتخاب‌شده اطمینان دارید؟</translation>
     </message>
     <message>
         <source>Traffic</source>

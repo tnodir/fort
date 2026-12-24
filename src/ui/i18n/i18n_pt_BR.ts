@@ -5416,6 +5416,18 @@ Perda de pacotes: %2</translation>
         <translation>Unidades:</translation>
     </message>
     <message>
+        <source>Group by Programs</source>
+        <translation>Agrupar por programas</translation>
+    </message>
+    <message>
+        <source>Only the paths of a wildcard Program are grouped, after their next start.
+
+A path added as a Program of its own stays apart.</source>
+        <translation>Somente os caminhos de um programa curinga são agrupados, após a próxima inicialização deles.
+
+Um caminho adicionado como programa próprio fica separado.</translation>
+    </message>
+    <message>
         <source>Graph</source>
         <translation>Gráfico</translation>
     </message>
@@ -5474,6 +5486,10 @@ Perda de pacotes: %2</translation>
     <message>
         <source>Are you sure to remove statistics for selected program?</source>
         <translation>Tem certeza que deseja remover as estatísticas do programa selecionado?</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove statistics for all paths of selected program?</source>
+        <translation>Tem certeza que deseja remover as estatísticas de todos os caminhos do programa selecionado?</translation>
     </message>
     <message>
         <source>Traffic</source>

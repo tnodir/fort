@@ -5416,6 +5416,18 @@ Packet loss: %2</source>
         <translation>الوحدة:</translation>
     </message>
     <message>
+        <source>Group by Programs</source>
+        <translation>تجميع حسب البرامج</translation>
+    </message>
+    <message>
+        <source>Only the paths of a wildcard Program are grouped, after their next start.
+
+A path added as a Program of its own stays apart.</source>
+        <translation>يتم تجميع مسارات برنامج حرف الاستبدال (Wildcard) فقط، بعد تشغيلها التالي.
+
+المسار المضاف كبرنامج مستقل يبقى منفصلاً.</translation>
+    </message>
+    <message>
         <source>Graph</source>
         <translation>المخطط</translation>
     </message>
@@ -5474,6 +5486,10 @@ Packet loss: %2</source>
     <message>
         <source>Are you sure to remove statistics for selected program?</source>
         <translation>هل تريد حذف الإحصائيات للبرنامج المحدد؟</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove statistics for all paths of selected program?</source>
+        <translation>هل تريد حذف الإحصائيات لجميع مسارات البرنامج المحدد؟</translation>
     </message>
     <message>
         <source>Traffic</source>

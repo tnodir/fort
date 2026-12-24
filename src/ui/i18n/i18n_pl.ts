@@ -5416,6 +5416,18 @@ Utrata pakietów: %2</translation>
         <translation>Jednostki:</translation>
     </message>
     <message>
+        <source>Group by Programs</source>
+        <translation>Grupuj według programów</translation>
+    </message>
+    <message>
+        <source>Only the paths of a wildcard Program are grouped, after their next start.
+
+A path added as a Program of its own stays apart.</source>
+        <translation>Grupowane są tylko ścieżki programu wieloznacznego, po ich następnym uruchomieniu.
+
+Ścieżka dodana jako osobny program pozostaje oddzielnie.</translation>
+    </message>
+    <message>
         <source>Graph</source>
         <translation>Wykres</translation>
     </message>
@@ -5474,6 +5486,10 @@ Utrata pakietów: %2</translation>
     <message>
         <source>Are you sure to remove statistics for selected program?</source>
         <translation>Czy na pewno usunąć statystyki dla wybranego programu?</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove statistics for all paths of selected program?</source>
+        <translation>Czy na pewno usunąć statystyki dla wszystkich ścieżek wybranego programu?</translation>
     </message>
     <message>
         <source>Traffic</source>

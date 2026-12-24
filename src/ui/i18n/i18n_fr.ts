@@ -5416,6 +5416,18 @@ Perte de paquets : %2</translation>
         <translation>Unités :</translation>
     </message>
     <message>
+        <source>Group by Programs</source>
+        <translation>Grouper par programmes</translation>
+    </message>
+    <message>
+        <source>Only the paths of a wildcard Program are grouped, after their next start.
+
+A path added as a Program of its own stays apart.</source>
+        <translation>Seuls les chemins d&apos;un programme à caractères génériques sont groupés, après leur prochain démarrage.
+
+Un chemin ajouté comme programme distinct reste à part.</translation>
+    </message>
+    <message>
         <source>Graph</source>
         <translation>Graphique</translation>
     </message>
@@ -5474,6 +5486,10 @@ Perte de paquets : %2</translation>
     <message>
         <source>Are you sure to remove statistics for selected program?</source>
         <translation>Voulez-vous vraiment retirer les statistiques du programme sélectionné ?</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove statistics for all paths of selected program?</source>
+        <translation>Voulez-vous vraiment retirer les statistiques de tous les chemins du programme sélectionné ?</translation>
     </message>
     <message>
         <source>Traffic</source>

@@ -5416,6 +5416,18 @@ Packet loss: %2</source>
         <translation>단위:</translation>
     </message>
     <message>
+        <source>Group by Programs</source>
+        <translation>프로그램별 그룹화</translation>
+    </message>
+    <message>
+        <source>Only the paths of a wildcard Program are grouped, after their next start.
+
+A path added as a Program of its own stays apart.</source>
+        <translation>와일드카드 프로그램의 경로만 다음 실행 후부터 그룹화됩니다.
+
+별도의 프로그램으로 추가된 경로는 그룹에 포함되지 않습니다.</translation>
+    </message>
+    <message>
         <source>Graph</source>
         <translation>그래프</translation>
     </message>
@@ -5474,6 +5486,10 @@ Packet loss: %2</source>
     <message>
         <source>Are you sure to remove statistics for selected program?</source>
         <translation>선택한 프로그램의 통계를 제거하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove statistics for all paths of selected program?</source>
+        <translation>선택한 프로그램의 모든 경로의 통계를 제거하시겠습니까?</translation>
     </message>
     <message>
         <source>Traffic</source>

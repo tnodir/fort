@@ -5416,6 +5416,18 @@ Pierdere de pachete: %2</translation>
         <translation>Unități:</translation>
     </message>
     <message>
+        <source>Group by Programs</source>
+        <translation>Grupare după programe</translation>
+    </message>
+    <message>
+        <source>Only the paths of a wildcard Program are grouped, after their next start.
+
+A path added as a Program of its own stays apart.</source>
+        <translation>Se grupează doar căile unui program cu șablon, după următoarea lor pornire.
+
+O cale adăugată ca program propriu rămâne separată.</translation>
+    </message>
+    <message>
         <source>Graph</source>
         <translation>Grafic</translation>
     </message>
@@ -5474,6 +5486,10 @@ Pierdere de pachete: %2</translation>
     <message>
         <source>Are you sure to remove statistics for selected program?</source>
         <translation>Sigur doriți să eliminați statisticile programului selectat?</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove statistics for all paths of selected program?</source>
+        <translation>Sigur doriți să eliminați statisticile tuturor căilor programului selectat?</translation>
     </message>
     <message>
         <source>Traffic</source>

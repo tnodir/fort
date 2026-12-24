@@ -5416,6 +5416,18 @@ Perdita pacchetti: %2</translation>
         <translation>Unità:</translation>
     </message>
     <message>
+        <source>Group by Programs</source>
+        <translation>Raggruppa per programmi</translation>
+    </message>
+    <message>
+        <source>Only the paths of a wildcard Program are grouped, after their next start.
+
+A path added as a Program of its own stays apart.</source>
+        <translation>Vengono raggruppati solo i percorsi di un programma Wildcard, dopo il loro prossimo avvio.
+
+Un percorso aggiunto come programma a sé resta separato.</translation>
+    </message>
+    <message>
         <source>Graph</source>
         <translation>Grafico</translation>
     </message>
@@ -5474,6 +5486,10 @@ Perdita pacchetti: %2</translation>
     <message>
         <source>Are you sure to remove statistics for selected program?</source>
         <translation>Sei sicuro di rimuovere le statistiche per il programma selezionato?</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove statistics for all paths of selected program?</source>
+        <translation>Sei sicuro di rimuovere le statistiche per tutti i percorsi del programma selezionato?</translation>
     </message>
     <message>
         <source>Traffic</source>

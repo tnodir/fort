@@ -5416,6 +5416,18 @@ Izguba paketov: %2</translation>
         <translation>Enote:</translation>
     </message>
     <message>
+        <source>Group by Programs</source>
+        <translation>Združi po programih</translation>
+    </message>
+    <message>
+        <source>Only the paths of a wildcard Program are grouped, after their next start.
+
+A path added as a Program of its own stays apart.</source>
+        <translation>Združijo se samo poti programa z nadomestnimi znaki, po njihovem naslednjem zagonu.
+
+Pot, dodana kot samostojen program, ostane ločena.</translation>
+    </message>
+    <message>
         <source>Graph</source>
         <translation>Graf</translation>
     </message>
@@ -5474,6 +5486,10 @@ Izguba paketov: %2</translation>
     <message>
         <source>Are you sure to remove statistics for selected program?</source>
         <translation>Ali ste prepričani, da želite odstraniti statistiko izbranega programa?</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove statistics for all paths of selected program?</source>
+        <translation>Ali ste prepričani, da želite odstraniti statistiko vseh poti izbranega programa?</translation>
     </message>
     <message>
         <source>Traffic</source>

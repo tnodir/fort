@@ -5416,6 +5416,18 @@ Mất gói tin: %2</translation>
         <translation>Đơn vị:</translation>
     </message>
     <message>
+        <source>Group by Programs</source>
+        <translation>Nhóm theo chương trình</translation>
+    </message>
+    <message>
+        <source>Only the paths of a wildcard Program are grouped, after their next start.
+
+A path added as a Program of its own stays apart.</source>
+        <translation>Chỉ các đường dẫn của chương trình đại diện được nhóm, sau lần khởi động tiếp theo của chúng.
+
+Đường dẫn được thêm thành chương trình riêng sẽ nằm ngoài nhóm.</translation>
+    </message>
+    <message>
         <source>Graph</source>
         <translation>Biểu đồ</translation>
     </message>
@@ -5474,6 +5486,10 @@ Mất gói tin: %2</translation>
     <message>
         <source>Are you sure to remove statistics for selected program?</source>
         <translation>Bạn có chắc chắn muốn gỡ bỏ thống kê cho chương trình đã chọn không?</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove statistics for all paths of selected program?</source>
+        <translation>Bạn có chắc chắn muốn gỡ bỏ thống kê cho tất cả đường dẫn của chương trình đã chọn không?</translation>
     </message>
     <message>
         <source>Traffic</source>

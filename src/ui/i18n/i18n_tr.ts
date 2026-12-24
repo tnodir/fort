@@ -5415,6 +5415,18 @@ Paket kaybı: %2</translation>
         <translation>Birimler:</translation>
     </message>
     <message>
+        <source>Group by Programs</source>
+        <translation>Programlara göre grupla</translation>
+    </message>
+    <message>
+        <source>Only the paths of a wildcard Program are grouped, after their next start.
+
+A path added as a Program of its own stays apart.</source>
+        <translation>Yalnızca joker karakterli bir programın yolları, bir sonraki başlatılmalarından sonra gruplanır.
+
+Ayrı bir program olarak eklenen yol grubun dışında kalır.</translation>
+    </message>
+    <message>
         <source>Graph</source>
         <translation>Tablo</translation>
     </message>
@@ -5473,6 +5485,10 @@ Paket kaybı: %2</translation>
     <message>
         <source>Are you sure to remove statistics for selected program?</source>
         <translation>Seçilen program için istatistikleri kaldırmak istediğinden emin misin?</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove statistics for all paths of selected program?</source>
+        <translation>Seçilen programın tüm yolları için istatistikleri kaldırmak istediğinden emin misin?</translation>
     </message>
     <message>
         <source>Traffic</source>

@@ -5416,6 +5416,18 @@ Packet loss: %2</source>
         <translation>单元：</translation>
     </message>
     <message>
+        <source>Group by Programs</source>
+        <translation>按应用程序分组</translation>
+    </message>
+    <message>
+        <source>Only the paths of a wildcard Program are grouped, after their next start.
+
+A path added as a Program of its own stays apart.</source>
+        <translation>仅对通配符应用程序的路径分组，在其下次启动后生效。
+
+单独添加为应用程序的路径不会并入分组。</translation>
+    </message>
+    <message>
         <source>Graph</source>
         <translation>图表</translation>
     </message>
@@ -5474,6 +5486,10 @@ Packet loss: %2</source>
     <message>
         <source>Are you sure to remove statistics for selected program?</source>
         <translation>您确定要删除所选应用程序的统计信息吗？</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove statistics for all paths of selected program?</source>
+        <translation>您确定要删除所选应用程序所有路径的统计信息吗？</translation>
     </message>
     <message>
         <source>Traffic</source>

@@ -5416,6 +5416,18 @@ Packet loss: %2</source>
         <translation>単位 :</translation>
     </message>
     <message>
+        <source>Group by Programs</source>
+        <translation>プログラムでグループ化</translation>
+    </message>
+    <message>
+        <source>Only the paths of a wildcard Program are grouped, after their next start.
+
+A path added as a Program of its own stays apart.</source>
+        <translation>ワイルドカードのプログラムのパスのみが、次回の起動後にグループ化されます。
+
+個別のプログラムとして追加されたパスは、グループに含まれません。</translation>
+    </message>
+    <message>
         <source>Graph</source>
         <translation>グラフ</translation>
     </message>
@@ -5474,6 +5486,10 @@ Packet loss: %2</source>
     <message>
         <source>Are you sure to remove statistics for selected program?</source>
         <translation>選択したプログラムの統計を削除しますか?</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove statistics for all paths of selected program?</source>
+        <translation>選択したプログラムのすべてのパスの統計を削除しますか?</translation>
     </message>
     <message>
         <source>Traffic</source>
