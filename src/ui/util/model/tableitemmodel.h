@@ -43,6 +43,7 @@ public:
 
 public slots:
     void resetLater();
+    void cancelResetLater();
     virtual void reset();
 
     void refreshLater();

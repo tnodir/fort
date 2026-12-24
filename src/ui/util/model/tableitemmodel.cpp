@@ -76,6 +76,13 @@ void TableItemModel::resetLater()
     m_resetTimer->startTrigger();
 }
 
+void TableItemModel::cancelResetLater()
+{
+    if (m_resetTimer) {
+        m_resetTimer->stop();
+    }
+}
+
 void TableItemModel::reset()
 {
     beginResetModel();
