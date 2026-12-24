@@ -197,6 +197,12 @@ void TableView::keepSelectionByIds()
             [&] { m_sortCurrentId = 0; });
 }
 
+void TableView::selectIdOnReset(qint64 id)
+{
+    m_keptIds = { id };
+    m_keptCurrentId = id;
+}
+
 void TableView::setScrollToRestoredRow(bool v)
 {
     m_scrollToRestoredRow = v;

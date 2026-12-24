@@ -39,6 +39,12 @@ public:
      * the model must be set already */
     void keepSelectionByIds();
 
+    /* The kept current row's id */
+    qint64 keptCurrentId() const { return m_keptCurrentId; }
+
+    /* Select the row by its id after the model's next reset, instead of the kept rows */
+    void selectIdOnReset(qint64 id);
+
     /* False - don't scroll to the restored current row, but keep the visible one in place
      * after a sort; the selection must be kept already */
     void setScrollToRestoredRow(bool v);

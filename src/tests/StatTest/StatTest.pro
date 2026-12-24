@@ -1,6 +1,7 @@
 include(../Common/Common.pri)
 
 HEADERS += \
+    tst_appstatmodel.h \
     tst_connrowcomparator.h \
     tst_connselection.h \
     tst_conntextmatcher.h \

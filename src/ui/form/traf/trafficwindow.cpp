@@ -128,6 +128,10 @@ void TrafficWindow::retranslateUi()
     m_traphUnits->setText(tr("Units:"));
     retranslateTrafUnitNames();
 
+    m_btGroupByApps->setToolTip(tr("Group by Programs") + "\n\n"
+            + tr("Only the paths of a wildcard Program are grouped, after their next start."
+                 "\n\nA path added as a Program of its own stays apart."));
+
     appStatModel()->refreshTexts();
 
     retranslateTabBar();
@@ -216,6 +220,7 @@ QLayout *TrafficWindow::setupHeader()
     setupEditSearch();
     setupRefresh();
     setupTrafUnits();
+    setupGroupByAppsButton();
     setupTrafGraphButton();
 
     // Header buttons
@@ -224,7 +229,8 @@ QLayout *TrafficWindow::setupHeader()
 
     auto layout = ControlUtil::createHLayoutByWidgets({ m_btEdit, ControlUtil::createVSeparator(),
             m_editSearch, ControlUtil::createVSeparator(), m_btRefresh,
-            /*stretch*/ nullptr, m_traphUnits, m_comboTrafUnit, m_btGraph, m_headerButtons });
+            /*stretch*/ nullptr, m_traphUnits, m_comboTrafUnit, m_btGroupByApps, m_btGraph,
+            m_headerButtons });
 
     return layout;
 }
@@ -258,16 +264,16 @@ void TrafficWindow::setupClearMenu()
         }
     });
     connect(m_actRemoveApp, &QAction::triggered, this, [&] {
-        windowManager()->showConfirmBox(
-                this,
-                [&] {
-                    const auto &appStatRow = currentAppStatRow();
+        // The current row may change while the box is shown
+        const StatApp app = currentStatApp();
+        if (app.isNull())
+            return;
 
-                    if (!appStatRow.isNull()) {
-                        ctrl()->deleteStatApp(appStatRow.statApp());
-                    }
-                },
-                tr("Are you sure to remove statistics for selected program?"));
+        windowManager()->showConfirmBox(
+                this, [=, this] { ctrl()->deleteStatApp(app); },
+                (app.confAppId == 0) ? tr("Are you sure to remove statistics for selected program?")
+                                     : tr("Are you sure to remove statistics for all paths of "
+                                          "selected program?"));
     });
     connect(m_actResetTotal, &QAction::triggered, this, [&] {
         windowManager()->showConfirmBox(
@@ -323,6 +329,21 @@ void TrafficWindow::setupTrafUnits()
     });
     m_comboTrafUnit->setObjectName("comboTrafUnit");
     m_comboTrafUnit->setMinimumWidth(100);
+}
+
+void TrafficWindow::setupGroupByAppsButton()
+{
+    const bool groupByApps = iniUser().statTrafGroupByApps();
+
+    appStatModel()->setGroupByApps(groupByApps);
+
+    // The icon of the wildcard Programs: only their paths are grouped
+    m_btGroupByApps = ControlUtil::createIconToolButton(":/icons/coding.png");
+    m_btGroupByApps->setObjectName("btGroupByApps");
+    m_btGroupByApps->setCheckable(true);
+    m_btGroupByApps->setChecked(groupByApps);
+
+    connect(m_btGroupByApps, &QToolButton::toggled, this, &TrafficWindow::onGroupByAppsToggled);
 }
 
 void TrafficWindow::setupTrafGraphButton()
@@ -500,12 +521,9 @@ void TrafficWindow::updateTrafApp(const QModelIndex &index)
         return;
     }
 
-    const auto &appStatRow = currentAppStatRow();
-    const StatApp app = appStatRow.isNull() ? StatApp() : appStatRow.statApp();
-
     const bool oldHasApp = trafListModel()->hasApp();
 
-    trafListModel()->setApp(app);
+    trafListModel()->setApp(currentStatApp());
 
     if (oldHasApp && !trafListModel()->hasApp()) {
         updateTrafType();
@@ -560,6 +578,21 @@ void TrafficWindow::updateTableTrafUnit()
     trafListModel()->setUnit(trafUnit);
 }
 
+void TrafficWindow::onGroupByAppsToggled(bool checked)
+{
+    // A group's row is of its first app, but shows the last one's path.
+    // The groups are known only with the grouping: one of the calls returns the same id
+    const qint64 lastAppId = appStatModel()->lastAppId(m_appListView->keptCurrentId());
+
+    appStatModel()->setGroupByApps(checked);
+
+    m_appListView->selectIdOnReset(appStatModel()->groupAppId(lastAppId));
+
+    iniUser().setStatTrafGroupByApps(checked);
+
+    confManager()->saveIniUser();
+}
+
 void TrafficWindow::onTrafGraphToggled(bool checked)
 {
     if (checked) {
@@ -584,6 +617,11 @@ int TrafficWindow::appListCurrentIndex() const
 const AppStatRow &TrafficWindow::currentAppStatRow() const
 {
     return appStatModel()->appStatRowAt(appListCurrentIndex());
+}
+
+StatApp TrafficWindow::currentStatApp() const
+{
+    return appStatModel()->statAppAt(appListCurrentIndex());
 }
 
 int TrafficWindow::tableTrafCurrentIndex() const

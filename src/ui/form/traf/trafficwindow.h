@@ -20,6 +20,7 @@ class TrafficController;
 class TrafficGraph;
 
 struct AppStatRow;
+struct StatApp;
 
 class TrafficWindow : public FormWindow
 {
@@ -55,6 +56,7 @@ private:
     void setupEditSearch();
     void setupRefresh();
     void setupTrafUnits();
+    void setupGroupByAppsButton();
     void setupTrafGraphButton();
     void setupAppListView();
     void setupAppListHeader();
@@ -78,10 +80,12 @@ private:
     void updateTrafUnit();
     void updateTableTrafUnit();
 
+    void onGroupByAppsToggled(bool checked);
     void onTrafGraphToggled(bool checked);
 
     int appListCurrentIndex() const;
     const AppStatRow &currentAppStatRow() const;
+    StatApp currentStatApp() const;
 
     int tableTrafCurrentIndex() const;
 
@@ -104,6 +108,7 @@ private:
     QToolButton *m_btRefresh = nullptr;
     QLabel *m_traphUnits = nullptr;
     QComboBox *m_comboTrafUnit = nullptr;
+    QToolButton *m_btGroupByApps = nullptr;
     HeaderButtons *m_headerButtons = nullptr;
     QSplitter *m_splitter = nullptr;
     TableView *m_appListView = nullptr;

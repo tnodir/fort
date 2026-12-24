@@ -1,3 +1,4 @@
+#include "tst_appstatmodel.h"
 #include "tst_connrowcomparator.h"
 #include "tst_connselection.h"
 #include "tst_conntextmatcher.h"

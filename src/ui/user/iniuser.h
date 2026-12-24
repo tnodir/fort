@@ -397,6 +397,9 @@ public:
     bool statTrafGraph() const { return valueBool("statWindow/trafGraph"); }
     void setStatTrafGraph(bool v) { setValue("statWindow/trafGraph", v); }
 
+    bool statTrafGroupByApps() const { return valueBool("statWindow/trafGroupByApps", true); }
+    void setStatTrafGroupByApps(bool v) { setValue("statWindow/trafGroupByApps", v); }
+
     QByteArray statWindowTrafSplit() const { return valueByteArray("statWindow/trafSplit"); }
     void setStatWindowTrafSplit(const QByteArray &v) { setValue("statWindow/trafSplit", v); }
 
