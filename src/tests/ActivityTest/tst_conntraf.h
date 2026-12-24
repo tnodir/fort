@@ -1,11 +1,14 @@
 #pragma once
 
 #include <QDir>
+#include <QEventLoop>
 #include <QFile>
 #include <QTemporaryDir>
+#include <QTimer>
 
 #include <memory>
 #include <optional>
+#include <utility>
 
 #include <googletest.h>
 
@@ -14,6 +17,7 @@
 #include <conf/confmanager.h>
 #include <conf/inioptions.h>
 #include <fortsettings.h>
+#include <rpc/conntrafmanagerrpc.h>
 #include <stat/conntrafids.h>
 #include <stat/conntrafmanager.h>
 #include <util/dateutil.h>
@@ -59,6 +63,8 @@ protected:
     void SetUp() override;
 
     IniOptions &ini() { return m_settings.iniOpt(); }
+
+    QString filePath() const { return m_dir.filePath("test.stat-history"); }
 
     void applyIni() { emit m_confManager.iniChanged(); }
 
@@ -116,7 +122,7 @@ void ConnTrafTest::SetUp()
 
 void ConnTrafTest::startManager()
 {
-    m_manager = std::make_unique<TestConnTrafManager>(m_dir.filePath("test.stat-history"));
+    m_manager = std::make_unique<TestConnTrafManager>(filePath());
     m_manager->setUp();
 }
 
@@ -762,7 +768,7 @@ TEST_F(ConnTrafTest, failedOpening)
 
     // It's opened by the next options' change
     ASSERT_TRUE(QDir().mkpath(dirPath));
-    ASSERT_TRUE(QFile::copy(m_dir.filePath("test.stat-history"), laterPath));
+    ASSERT_TRUE(QFile::copy(filePath(), laterPath));
     applyIni();
     ASSERT_TRUE(m_manager->sqliteDb()->isOpened());
     ASSERT_EQ(connCount(), 1);
@@ -905,4 +911,207 @@ TEST_F(ConnTrafTest, failedWrite)
     ASSERT_EQ(inBytes(), 120);
     ASSERT_EQ(hourInBytes(), 120);
     ASSERT_EQ(dbValue("SELECT COUNT(*) FROM app;"), 1);
+}
+
+TEST_F(ConnTrafTest, historyCleared)
+{
+    logConn(1);
+    logConn(2);
+    logTraf(1, 100, 0, m_startTime);
+    restartManager();
+
+    // The flow 1 is logged again, the flow 2 isn't
+    logConn(1);
+    logShortConn(makeFlowConn(3), 20);
+
+    ASSERT_TRUE(m_manager->clearHistory());
+    ASSERT_EQ(connCount(), 0);
+    ASSERT_EQ(openCount(), 0);
+    ASSERT_EQ(dbValue("SELECT COUNT(*) FROM traffic_host_hour;"), 0);
+    ASSERT_EQ(dbValue("SELECT COUNT(*) FROM host;"), 0);
+    ASSERT_EQ(dbValue("SELECT COUNT(*) FROM app;"), 0);
+
+    // The deleted rows' ids are used anew by other connections
+    logShortConn(makeFlowConn(4), 1);
+    logClosed(2, 50, 0, m_startTime + 50);
+    m_manager->flush();
+    ASSERT_EQ(inBytes(), 1);
+    ASSERT_EQ(dbValue("SELECT MAX(end_time) FROM conn;"), m_startTime);
+
+    // The opened one is continued by its further traffic
+    logTraf(1, 7, 0, m_startTime);
+    flushAged();
+    ASSERT_EQ(connCount(), 2);
+    ASSERT_EQ(openCount(), 1);
+    ASSERT_EQ(inBytes(), 8);
+    ASSERT_EQ(hourInBytes(), 8);
+}
+
+TEST_F(ConnTrafTest, appHistoryCleared)
+{
+    const auto makeOtherConn = [&](quint64 flowId) {
+        LogEntryConn conn = makeFlowConn(flowId);
+        conn.setKernelPath(testParentPath);
+        return conn;
+    };
+
+    LogEntryConn hostConn = makeFlowConn(1);
+    hostConn.setRemoteHost("own.example.com");
+    logShortConn(hostConn, 100);
+
+    logConn(2);
+    logConn(3);
+    m_manager->logConn(makeOtherConn(4));
+    logTraf(4, 10, 0, m_startTime);
+    restartManager();
+
+    logConn(2);
+    m_manager->logConn(makeOtherConn(4));
+    ASSERT_EQ(connCount(), 4);
+    ASSERT_EQ(openCount(), 3);
+
+    const QString appPath = makeFlowConn(1).path();
+    ASSERT_FALSE(m_manager->clearAppHistory("unknown"));
+    ASSERT_EQ(connCount(), 4);
+
+    ASSERT_TRUE(m_manager->clearAppHistory(appPath));
+    ASSERT_EQ(connCount(), 1);
+    ASSERT_EQ(openCount(), 1);
+    ASSERT_EQ(inBytes(), 10);
+    ASSERT_EQ(hourInBytes(), 10);
+    ASSERT_EQ(dbText("SELECT path FROM app;"), makeOtherConn(4).path());
+    ASSERT_EQ(dbText("SELECT group_concat(name) FROM host;"), "example.com");
+
+    // The previous run's flow has no row, the other program's one is continued
+    logClosed(3, 0, 0, m_startTime + 50);
+    logTraf(2, 7, 0, m_startTime);
+    logTraf(4, 1, 0, m_startTime);
+    flushAged();
+    ASSERT_EQ(connCount(), 2);
+    ASSERT_EQ(openCount(), 2);
+    ASSERT_EQ(inBytes(), 18);
+    ASSERT_EQ(hourInBytes(), 18);
+    ASSERT_EQ(dbValue("SELECT MAX(end_time) FROM conn;"), m_startTime);
+}
+
+TEST_F(ConnTrafTest, excessConnsDeletedAfterAppCleared)
+{
+    // The other program's connections are 3 - 8
+    for (int i = 1; i <= 10; ++i) {
+        LogEntryConn conn = makeFlowConn(i);
+        conn.setLocalPort(i);
+        if (i >= 3 && i <= 8) {
+            conn.setKernelPath(testParentPath);
+        }
+        logShortConn(conn);
+        m_manager->flush(); // the rows in the order of the flows
+    }
+
+    LogEntryConn otherConn = makeFlowConn(1);
+    otherConn.setKernelPath(testParentPath);
+    ASSERT_TRUE(m_manager->clearAppHistory(otherConn.path()));
+    ASSERT_EQ(connCount(), 4);
+
+    // The newest rows are kept, not the last ids
+    ini().setHistConnKeepCount(3);
+    applyIni();
+    m_manager->flush();
+    ASSERT_EQ(dbText("SELECT group_concat(local_port) FROM"
+                     " (SELECT local_port FROM conn ORDER BY conn_id);"),
+            "2,9,10");
+
+    // Fewer rows than the limit
+    ini().setHistConnKeepCount(4);
+    applyIni();
+    m_manager->flush();
+    ASSERT_EQ(connCount(), 3);
+}
+
+TEST_F(ConnTrafTest, inheritingAppCleared)
+{
+    LogEntryConn conn = makeFlowConn(1);
+    conn.setInherited(true);
+    conn.setInheritKernelPath(testParentPath);
+    logShortConn(conn);
+
+    LogEntryConn parentConn = makeFlowConn(2);
+    parentConn.setKernelPath(testParentPath);
+    logShortConn(parentConn);
+    m_manager->flush();
+
+    // The program is still of the other's inherited connection
+    ASSERT_TRUE(m_manager->clearAppHistory(parentConn.path()));
+    ASSERT_EQ(connCount(), 1);
+    ASSERT_EQ(dbValue("SELECT COUNT(*) FROM app;"), 2);
+
+    ASSERT_TRUE(m_manager->clearAppHistory(conn.path()));
+    ASSERT_EQ(connCount(), 0);
+    ASSERT_EQ(dbValue("SELECT COUNT(*) FROM app;"), 0);
+}
+
+TEST_F(ConnTrafTest, clearedFileShrunk)
+{
+    for (int i = 1; i <= 2000; ++i) {
+        logShortConn(makeFlowConn(i));
+    }
+    m_manager->flush();
+
+    const qint64 pageCount = dbValue("PRAGMA page_count;");
+
+    ASSERT_TRUE(m_manager->clearAppHistory(makeFlowConn(1).path()));
+    ASSERT_LT(dbValue("PRAGMA page_count;"), pageCount / 2);
+}
+
+TEST_F(ConnTrafTest, historyChangedSignal)
+{
+    int changedCount = 0;
+    QObject::connect(m_manager.get(), &ConnTrafManager::historyChanged, [&] { ++changedCount; });
+
+    const auto takeChangedCount = [&] {
+        QEventLoop loop;
+        QTimer::singleShot(700, &loop, &QEventLoop::quit);
+        loop.exec();
+        return std::exchange(changedCount, 0);
+    };
+
+    m_manager->flush();
+    ASSERT_EQ(takeChangedCount(), 0);
+
+    logShortConn(makeFlowConn(1));
+    m_manager->flush();
+    ASSERT_EQ(takeChangedCount(), 1);
+
+    // The write and the clearing at once
+    logShortConn(makeFlowConn(2));
+    ASSERT_TRUE(m_manager->clearHistory());
+    ASSERT_EQ(takeChangedCount(), 1);
+}
+
+TEST_F(ConnTrafTest, clientOpensCreatedFile)
+{
+    m_manager->tearDown();
+    m_manager.reset();
+    FileUtil::removeFilesByPrefix(filePath());
+
+    ConnTrafManagerRpc client(filePath());
+    client.setUp();
+    ASSERT_FALSE(client.sqliteDb()->isOpened());
+    ASSERT_FALSE(FileUtil::fileExists(filePath()));
+
+    startManager();
+    logShortConn(makeFlowConn(1));
+    m_manager->flush();
+
+    // By the service's signal, before the client's other receivers
+    qint64 count = -1;
+    QObject::connect(&client, &ConnTrafManager::historyChanged, [&] {
+        count = DbQuery(client.sqliteDb()).sql("SELECT COUNT(*) FROM conn;").execute().toLongLong();
+    });
+    emit client.historyChanged();
+    ASSERT_EQ(count, 1);
+
+    // The clearing in the service is seen by the opened client
+    ASSERT_TRUE(m_manager->clearHistory());
+    emit client.historyChanged();
+    ASSERT_EQ(count, 0);
 }
