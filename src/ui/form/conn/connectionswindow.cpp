@@ -9,29 +9,20 @@
 #include <QToolButton>
 #include <QVBoxLayout>
 
-#include <appinfo/appinfocache.h>
-#include <conf/app.h>
-#include <conf/confappmanager.h>
 #include <conf/confmanager.h>
 #include <conf/firewallconf.h>
 #include <form/controls/appinforow.h>
 #include <form/controls/controlutil.h>
 #include <form/controls/headerbuttons.h>
-#include <form/controls/menuutil.h>
 #include <form/controls/searchfield.h>
 #include <form/controls/tableview.h>
 #include <form/opt/pages/optmainpage.h>
-#include <form/prog/programeditdialog.h>
 #include <fortglobal.h>
 #include <manager/windowmanager.h>
 #include <model/connsearchmodel.h>
 #include <user/iniuser.h>
-#include <util/guiutil.h>
 #include <util/iconcache.h>
 #include <util/net/actionrange.h>
-#include <util/net/netformatutil.h>
-#include <util/osutil.h>
-#include <util/window/widgetwindowstatewatcher.h>
 
 #include "connectionscontroller.h"
 #include "connfilterarea.h"
@@ -54,7 +45,9 @@ ConnectionsWindow::ConnectionsWindow(QWidget *parent) :
 
 ConnectionsWindow::ConnectionsWindow(
         ConnSearchModel *connListModel, QWidget *parent, Qt::WindowFlags f) :
-    FormWindow(parent, f), m_ctrl(new ConnectionsController(this)), m_connListModel(connListModel)
+    ConnBaseWindow(parent, f),
+    m_ctrl(new ConnectionsController(this)),
+    m_connListModel(connListModel)
 {
     connListModel->setParent(this);
 
@@ -115,13 +108,13 @@ void ConnectionsWindow::hideEditing()
         w->hide();
     }
 
-    m_actAddProgram->setVisible(false);
-    m_actFilterApp->setVisible(false);
+    addProgramAction()->setVisible(false);
+    filterAppAction()->setVisible(false);
     m_actRemoveConns->setVisible(false);
     m_actRemoveConnsTill->setVisible(false);
     m_actRemoveAppConns->setVisible(false);
 
-    disconnect(m_connListView, &TableView::doubleClicked, m_actAddProgram, &QAction::trigger);
+    disconnect(m_connListView, &TableView::doubleClicked, addProgramAction(), &QAction::trigger);
 }
 
 void ConnectionsWindow::hideClearAll()
@@ -130,14 +123,14 @@ void ConnectionsWindow::hideClearAll()
         w->hide();
     }
 
-    m_actClearAll->setVisible(false);
+    clearAllAction()->setVisible(false);
 }
 
 void ConnectionsWindow::hideFilter()
 {
     m_filterArea->hide();
 
-    m_actFilterApp->setVisible(false);
+    filterAppAction()->setVisible(false);
 }
 
 void ConnectionsWindow::hideAutoScroll()
@@ -200,22 +193,12 @@ void ConnectionsWindow::retranslateUi()
 {
     this->unsetLocale();
 
-    m_btEdit->setText(tr("Edit"));
-    m_actAddFilter->setText(tr("Add Filter"));
-    m_actAddProgram->setText(tr("Add Program"));
-    m_actFilterApp->setText(tr("Filter by Program"));
-    m_actCopyAsFilter->setText(tr("Copy as Filter"));
-    m_actCopy->setText(tr("Copy"));
-    m_actLookupIp->setText(tr("Lookup IP"));
-
-    m_actFilterSim->setText(tr("Filter Simulator"));
+    retranslateEditMenu();
     m_actRemoveConns->setText(tr("Remove"));
     m_actRemoveConnsTill->setText(tr("Remove Till This Row"));
     m_actRemoveAppConns->setText(tr("Remove Program's Connections"));
-    m_actClearAll->setText(tr("Clear All"));
-    m_actFind->setText(tr("Find"));
 
-    m_btClearAll->setText(tr("Clear All"));
+    m_btClearAll->setText(clearAllAction()->text());
 
     m_filterArea->retranslateUi();
     updateConnsCount();
@@ -229,7 +212,7 @@ void ConnectionsWindow::retranslateUi()
 
     connListModel()->refreshTexts();
 
-    m_appInfoRow->retranslateUi();
+    appInfoRow()->retranslateUi();
 
     retranslateWindowTitle();
 }
@@ -246,7 +229,7 @@ void ConnectionsWindow::setupUi()
     setupHeaderConnections();
 
     // App Info Row
-    setupAppInfoRow();
+    setupAppInfoRow({ m_connListView });
 
     // Actions on conns table's current changed
     setupTableConnsChanged();
@@ -254,7 +237,7 @@ void ConnectionsWindow::setupUi()
     auto layout = ControlUtil::createVLayout(/*margin=*/6);
     layout->addWidget(createHeaderWidget(header));
     layout->addWidget(m_connListView, 1);
-    layout->addWidget(m_appInfoRow);
+    layout->addWidget(appInfoRow());
 
     this->setLayout(layout);
 
@@ -276,10 +259,10 @@ QLayout *ConnectionsWindow::setupHeader()
     m_btClearAll = ControlUtil::createFlatToolButton(":/icons/broom.png");
     m_btClearAll->setObjectName("btClearAll");
 
-    connect(m_btClearAll, &QAbstractButton::clicked, m_actClearAll, &QAction::trigger);
+    connect(m_btClearAll, &QAbstractButton::clicked, clearAllAction(), &QAction::trigger);
 
     // Search
-    setupEditSearch();
+    setupEditSearch([&](const QString &text) { connListModel()->setTextFilter(text); });
 
     // Filter
     setupFilter();
@@ -301,14 +284,14 @@ QLayout *ConnectionsWindow::setupHeader()
     const auto clearAllSeparator = ControlUtil::createVSeparator();
     const auto connsCountSeparator = ControlUtil::createVSeparator();
 
-    m_editWidgets = { m_btEdit, editSeparator };
+    m_editWidgets = { editButton(), editSeparator };
     m_clearAllWidgets = { m_btClearAll, clearAllSeparator };
 
-    layout->addWidget(m_btEdit);
+    layout->addWidget(editButton());
     layout->addWidget(editSeparator);
     layout->addWidget(m_btClearAll);
     layout->addWidget(clearAllSeparator);
-    layout->addWidget(m_editSearch);
+    layout->addWidget(editSearch());
     layout->addWidget(m_filterArea);
     layout->addWidget(connsCountSeparator);
     layout->addWidget(m_labelConnsCount);
@@ -322,38 +305,8 @@ QLayout *ConnectionsWindow::setupHeader()
     return layout;
 }
 
-void ConnectionsWindow::setupEditMenu()
+void ConnectionsWindow::setupRemoveActions(QMenu *menu)
 {
-    auto menu = MenuUtil::createMenu(this);
-
-    m_actAddFilter = menu->addAction(IconCache::icon(":/icons/filter_add.png"), QString());
-    m_actAddFilter->setObjectName("actAddFilter");
-    m_actAddFilter->setShortcut(Qt::ControlModifier | Qt::ShiftModifier | Qt::Key_N);
-
-    m_actAddProgram = menu->addAction(IconCache::icon(":/icons/application.png"), QString());
-    m_actAddProgram->setObjectName("actAddProgram");
-    m_actAddProgram->setShortcut(QKeyCombination(Qt::CTRL, Qt::Key_N));
-
-    m_actFilterApp = menu->addAction(IconCache::icon(":/icons/table_tab_search.png"), QString());
-    m_actFilterApp->setObjectName("actFilterApp");
-
-    menu->addSeparator();
-
-    m_actCopyAsFilter = menu->addAction(IconCache::icon(":/icons/script.png"), QString());
-    m_actCopyAsFilter->setObjectName("actCopyAsFilter");
-    m_actCopyAsFilter->setShortcut(Qt::ControlModifier | Qt::ShiftModifier | Qt::Key_C);
-
-    m_actCopy = menu->addAction(IconCache::icon(":/icons/page_copy.png"), QString());
-    m_actCopy->setObjectName("actCopy");
-    m_actCopy->setShortcut(Qt::Key_Copy);
-
-    m_actLookupIp = menu->addAction(IconCache::icon(":/icons/magnifier.png"), QString());
-    m_actLookupIp->setObjectName("actLookupIp");
-    m_actLookupIp->setShortcut(Qt::ControlModifier | Qt::ShiftModifier | Qt::Key_L);
-
-    m_actFilterSim = menu->addAction(IconCache::icon(":/icons/filter.png"), QString());
-    m_actFilterSim->setObjectName("actFilterSim");
-
     m_actRemoveConns = menu->addAction(IconCache::icon(":/icons/delete.png"), QString());
     m_actRemoveConns->setObjectName("actRemoveConns");
     m_actRemoveConns->setShortcut(Qt::Key_Delete);
@@ -363,41 +316,11 @@ void ConnectionsWindow::setupEditMenu()
 
     m_actRemoveAppConns = menu->addAction(IconCache::icon(":/icons/delete.png"), QString());
     m_actRemoveAppConns->setObjectName("actRemoveAppConns");
-
-    m_actClearAll = menu->addAction(IconCache::icon(":/icons/broom.png"), QString());
-    m_actClearAll->setObjectName("actClearAll");
-
-    menu->addSeparator();
-
-    m_actFind = menu->addAction(IconCache::icon(":/icons/magnifier.png"), QString());
-    m_actFind->setObjectName("actFind");
-    m_actFind->setShortcut(QKeySequence::Find);
-
-    m_btEdit = ControlUtil::createButton(":/icons/pencil.png");
-    m_btEdit->setObjectName("btEdit");
-    m_btEdit->setMenu(menu);
 }
 
 void ConnectionsWindow::setupHeaderConnections()
 {
-    setupConnRowAction(m_actAddFilter, [&](const ConnRow &connRow) { addConnFilter(connRow); });
-    setupConnRowAction(m_actAddProgram, [&](const ConnRow &connRow) {
-        windowManager()->openProgramEditForm(connRow.appPath, connRow.confAppId, this);
-    });
-    setupConnRowAction(m_actFilterApp, [&](const ConnRow &connRow) { filterConnApp(connRow); });
-    connect(m_actCopyAsFilter, &QAction::triggered, this, [&] {
-        const auto rows = m_connListView->selectedRows();
-        const auto text = connListModel()->rowsAsFilter(rows);
-
-        GuiUtil::setClipboardData(text);
-    });
-    connect(m_actCopy, &QAction::triggered, m_connListView, &TableView::copySelectedText);
-    setupConnRowAction(m_actLookupIp, [&](const ConnRow &connRow) {
-        OsUtil::openIpLocationUrl(NetFormatUtil::ipToText(connRow.remoteIp, connRow.isIPv6));
-    });
-
-    setupConnRowAction(m_actFilterSim,
-            [&](const ConnRow &connRow) { windowManager()->showFilterSimWindowConn(connRow); });
+    setupEditConnections();
     connect(m_actRemoveConns, &QAction::triggered, this, [&] {
         windowManager()->showConfirmBox(
                 this, [&] { deleteSelectedConns(); },
@@ -416,40 +339,9 @@ void ConnectionsWindow::setupHeaderConnections()
                 },
                 tr("Are you sure to remove all connections of the program?"));
     });
-    connect(m_actClearAll, &QAction::triggered, this, [&] {
+    connect(clearAllAction(), &QAction::triggered, this, [&] {
         windowManager()->showConfirmBox(this, [&] { clearConns(); }, clearConnsConfirmText());
     });
-    ControlUtil::setupFindAction(m_actFind, m_editSearch);
-}
-
-void ConnectionsWindow::setupConnRowAction(
-        QAction *action, const std::function<void(const ConnRow &connRow)> &func)
-{
-    connect(action, &QAction::triggered, this, [this, func] {
-        const auto &connRow = currentConnRow();
-
-        if (!connRow.isNull()) {
-            func(connRow);
-        }
-    });
-}
-
-void ConnectionsWindow::filterConnApp(const ConnRow &connRow)
-{
-    const App app = confAppManager()->appByIdOrPath(connRow.confAppId, connRow.appPath);
-
-    const QString appName =
-            app.appName.isEmpty() ? appInfoCache()->appName(connRow.appPath) : app.appName;
-
-    m_filterArea->setApp(app, appName);
-
-    connListModel()->setConnFilter(m_filterArea->filter());
-}
-
-void ConnectionsWindow::setupEditSearch()
-{
-    m_editSearch = ControlUtil::createSearchEdit(
-            [&](const QString &text) { connListModel()->setTextFilter(text); });
 }
 
 void ConnectionsWindow::setupFilter()
@@ -527,17 +419,9 @@ void ConnectionsWindow::setupLogConnIcons()
 
 void ConnectionsWindow::setupTableConnList()
 {
-    m_connListView = new TableView();
-    m_connListView->setObjectName("connListView");
-    m_connListView->setSelectionMode(QAbstractItemView::ExtendedSelection);
-    m_connListView->setSelectionBehavior(QAbstractItemView::SelectRows);
+    m_connListView = createConnView(connListModel(), "connListView");
 
-    m_connListView->setModel(connListModel());
-    m_connListView->keepSelectionByIds();
-
-    m_connListView->setMenu(m_btEdit->menu());
-
-    connect(m_connListView, &TableView::doubleClicked, m_actAddProgram, &QAction::trigger);
+    connect(m_connListView, &TableView::doubleClicked, addProgramAction(), &QAction::trigger);
 }
 
 void ConnectionsWindow::setupTableConnListHeader()
@@ -596,30 +480,13 @@ void ConnectionsWindow::setupTableConnListHeader()
             header, [](int column) { return ConnListModel::columnName(ConnListColumn(column)); });
 }
 
-void ConnectionsWindow::setupAppInfoRow()
-{
-    m_appInfoRow = new AppInfoRow([&] {
-        const auto &connRow = currentConnRow();
-        return connRow.isNull() ? QString() : connRow.appPath;
-    });
-    m_appInfoRow->setObjectName("appInfoRow");
-
-    connect(m_connListView, &TableView::currentIndexChanged, m_appInfoRow, &AppInfoRow::refresh);
-}
-
 void ConnectionsWindow::setupTableConnsChanged()
 {
     const auto refreshTableConnsChanged = [&] {
         const int connIndex = connListCurrentIndex();
         const bool connSelected = (connIndex >= 0);
 
-        m_actAddFilter->setEnabled(connSelected);
-        m_actAddProgram->setEnabled(connSelected);
-        m_actFilterApp->setEnabled(connSelected);
-        m_actCopyAsFilter->setEnabled(connSelected);
-        m_actCopy->setEnabled(connSelected);
-        m_actLookupIp->setEnabled(connSelected);
-        m_actFilterSim->setEnabled(connSelected);
+        setRowActionsEnabled(connSelected, /*appSelected=*/connSelected);
 
         /* Removing till the row would remove the filtered out or other sorted connections too */
         const bool canRemoveTill =
@@ -628,7 +495,6 @@ void ConnectionsWindow::setupTableConnsChanged()
         m_actRemoveConns->setEnabled(connSelected);
         m_actRemoveConnsTill->setEnabled(connSelected && canRemoveTill);
         m_actRemoveAppConns->setEnabled(connSelected);
-        m_appInfoRow->setVisible(connSelected);
     };
 
     refreshTableConnsChanged();
@@ -636,14 +502,9 @@ void ConnectionsWindow::setupTableConnsChanged()
     connect(m_connListView, &TableView::currentIndexChanged, this, refreshTableConnsChanged);
 }
 
-void ConnectionsWindow::addConnFilter(const ConnRow &connRow)
+void ConnectionsWindow::setAppFilter(const App &app, const QString &appName)
 {
-    // The model's row cache may change while the form is shown
-    const Conn conn = connRow;
-
-    auto form = windowManager()->openProgramEditForm(conn.appPath, connRow.confAppId, this);
-
-    form->addConnFilter(conn);
+    m_filterArea->setApp(app, appName);
 }
 
 void ConnectionsWindow::doAutoScroll()
@@ -785,4 +646,9 @@ int ConnectionsWindow::connListCurrentIndex() const
 const ConnRow &ConnectionsWindow::currentConnRow() const
 {
     return connListModel()->connRowAt(connListCurrentIndex());
+}
+
+QString ConnectionsWindow::selectedRowsAsFilter() const
+{
+    return connListModel()->rowsAsFilter(m_connListView->selectedRows());
 }

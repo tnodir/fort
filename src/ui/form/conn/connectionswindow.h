@@ -3,23 +3,16 @@
 
 #include <QPersistentModelIndex>
 
-#include <functional>
-
-#include <form/controls/formwindow.h>
+#include "connbasewindow.h"
 
 QT_FORWARD_DECLARE_CLASS(QHBoxLayout)
 
-class AppInfoRow;
 class ConnFilterArea;
 class ConnSearchModel;
 class ConnectionsController;
 class HeaderButtons;
-class SearchField;
-class TableView;
 
-struct ConnRow;
-
-class ConnectionsWindow : public FormWindow
+class ConnectionsWindow : public ConnBaseWindow
 {
     Q_OBJECT
 
@@ -45,7 +38,6 @@ protected:
 
     QHBoxLayout *headerLayout() const { return m_headerLayout; }
     TableView *connListView() const { return m_connListView; }
-    QAction *addFilterAction() const { return m_actAddFilter; }
 
     void initialize();
 
@@ -66,9 +58,14 @@ protected:
     void updateLogConnIcons();
 
     int connListCurrentIndex() const;
-    const ConnRow &currentConnRow() const;
 
-    virtual void addConnFilter(const ConnRow &connRow);
+    TableView *currentConnView() const override { return m_connListView; }
+    const ConnRow &currentConnRow() const override;
+    QString selectedRowsAsFilter() const override;
+
+    void setupRemoveActions(QMenu *menu) override;
+
+    void setAppFilter(const App &app, const QString &appName) override;
 
     virtual QString clearAllConfirmText() const;
     virtual void clearAllConns();
@@ -85,12 +82,7 @@ private:
 
     void setupUi();
     QLayout *setupHeader();
-    void setupEditMenu();
     void setupHeaderConnections();
-    void setupConnRowAction(
-            QAction *action, const std::function<void(const ConnRow &connRow)> &func);
-    void filterConnApp(const ConnRow &connRow);
-    void setupEditSearch();
     void setupFilter();
     void setupConnsCount();
     void updateConnsCount();
@@ -98,7 +90,6 @@ private:
     void setupLogConnIcons();
     void setupTableConnList();
     void setupTableConnListHeader();
-    void setupAppInfoRow();
     void setupTableConnsChanged();
 
     void doAutoScroll();
@@ -124,21 +115,10 @@ private:
     ConnSearchModel *m_connListModel = nullptr;
 
     QHBoxLayout *m_headerLayout = nullptr;
-    QPushButton *m_btEdit = nullptr;
-    QAction *m_actAddFilter = nullptr;
-    QAction *m_actAddProgram = nullptr;
-    QAction *m_actFilterApp = nullptr;
-    QAction *m_actCopyAsFilter = nullptr;
-    QAction *m_actCopy = nullptr;
-    QAction *m_actLookupIp = nullptr;
-    QAction *m_actFilterSim = nullptr;
     QAction *m_actRemoveConns = nullptr;
     QAction *m_actRemoveConnsTill = nullptr;
     QAction *m_actRemoveAppConns = nullptr;
-    QAction *m_actClearAll = nullptr;
-    QAction *m_actFind = nullptr;
     QToolButton *m_btClearAll = nullptr;
-    SearchField *m_editSearch = nullptr;
     ConnFilterArea *m_filterArea = nullptr;
     QLabel *m_labelConnsCount = nullptr;
     QCheckBox *m_cbAutoScroll = nullptr;
@@ -148,7 +128,6 @@ private:
     QLabel *m_iconLogAlertedConn = nullptr;
     HeaderButtons *m_headerButtons = nullptr;
     TableView *m_connListView = nullptr;
-    AppInfoRow *m_appInfoRow = nullptr;
 
     QPersistentModelIndex m_topRowIndex;
 
