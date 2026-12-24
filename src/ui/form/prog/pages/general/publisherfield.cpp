@@ -142,7 +142,8 @@ Publisher PublisherField::knownFilePublisher() const
 
 QString PublisherField::publisherText(const Publisher &publisher) const
 {
-    return confPublisherManager()->isAnotherRoot(publisher)
-            ? tr("%1 (another root)").arg(publisher.name)
-            : publisher.name;
+    const QString text = confPublisherManager()->publisherText(publisher, m_filePublisher);
+
+    return confPublisherManager()->isAnotherRoot(publisher) ? tr("%1 (another root)").arg(text)
+                                                            : text;
 }

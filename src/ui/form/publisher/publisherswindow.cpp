@@ -194,5 +194,5 @@ void PublishersWindow::trustFilePublisher(const Publisher &filePublisher)
             tr("Trust this publisher (another root)?\n\n"
                "The publisher \"%1\" is known by another root certificate:"
                " the file's root certificate is added to it.")
-                    .arg(filePublisher.name));
+                    .arg(confPublisherManager()->publisherText(filePublisher)));
 }

@@ -190,7 +190,7 @@ QVariant dataDisplayFilePath(const App &app, int /*role*/)
 
 QVariant dataDisplayPublisher(const App &app, int /*role*/)
 {
-    return confPublisherManager()->publisherNameById(app.publisherId);
+    return confPublisherManager()->publisherTextById(app.publisherId);
 }
 
 QVariant dataDisplayCreationTime(const App &app, int /*role*/)

@@ -77,7 +77,7 @@ QVariant PublisherListModel::dataDisplay(const QModelIndex &index) const
 
     switch (PublisherListColumn(index.column())) {
     case PublisherListColumn::Name:
-        return publisherRow.name;
+        return confPublisherManager()->publisherText(publisherRow);
     case PublisherListColumn::Subject:
         return publisherRow.subject;
     case PublisherListColumn::Roots:
@@ -93,7 +93,7 @@ QVariant PublisherListModel::dataToolTip(const QModelIndex &index) const
 
     switch (PublisherListColumn(index.column())) {
     case PublisherListColumn::Name:
-        return QString(publisherRow.name + "\n\n" + listedProgramsText());
+        return QString(dataDisplay(index).toString() + "\n\n" + listedProgramsText());
     case PublisherListColumn::Roots:
         return publisherRow.roots.join('\n');
     default:

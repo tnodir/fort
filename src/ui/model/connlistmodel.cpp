@@ -863,10 +863,10 @@ QString ConnListModel::appFileCauseText(FortConnReason reason, const QString &ap
     if (app.publisherId == 0)
         return {};
 
-    const QString publisherName = confPublisherManager()->publisherNameById(app.publisherId);
+    const QString publisherText = confPublisherManager()->publisherTextById(app.publisherId);
 
     // The connection's file may be replaced since: its signature isn't known
-    return tr("Expected publisher: %1").arg(publisherName) + '\n'
+    return tr("Expected publisher: %1").arg(publisherText) + '\n'
             + tr("The file isn't signed, is signed by another publisher or by the same one with"
                  " another root certificate");
 }

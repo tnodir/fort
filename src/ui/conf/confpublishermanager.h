@@ -25,7 +25,14 @@ public:
     QVector<Publisher> publishers();
     // The signer's publisher: its id and roots; none, if unknown
     Publisher publisherBySigner(const QString &signer);
-    QString publisherNameById(quint16 publisherId);
+
+    // The publishers of the full signer, else of the name (CN), case-insensitive
+    QVector<Publisher> publishersByText(const QString &text);
+
+    // The publisher's name, with its O and C, if another known publisher or the file's one, maybe
+    // not known yet, has the same name
+    QString publisherText(const Publisher &publisher, const Publisher &filePublisher = {});
+    QString publisherTextById(quint16 publisherId);
 
     // The file's publisher is known by other roots: trusting or requiring it appends its root
     bool isAnotherRoot(const Publisher &filePublisher);
@@ -72,10 +79,16 @@ private:
 
     QString publisherSignerById(quint16 publisherId) const;
 
+    void loadTextsCache();
+    void clearTextsCache();
+
     void updateTrustedPublishers();
 
 private:
-    QHash<quint16, QString> m_namesCache;
+    // All the publishers' ones: a publisher changes the text of another one of the same name
+    QHash<quint16, QString> m_textsCache;
+    QMultiHash<QString, QString> m_nameSigners; // by the case-folded names
+
     QHash<QString, Publisher> m_signersCache;
 };
 

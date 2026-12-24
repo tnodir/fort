@@ -75,21 +75,39 @@ bool fillConnAddresses(ProcessCommandResult &r, FilterSimConn &simConn, const QS
     return true;
 }
 
-// The publisher's id by its name, case-insensitive; none - 0
-std::optional<quint16> publisherIdByName(const QString &name)
+QString ambiguousPublisherText(const QVector<Publisher> &publishers)
 {
-    if (name == "none")
-        return 0;
-
-    const auto publishers = confPublisherManager()->publishers();
-
+    QStringList signers;
     for (const Publisher &publisher : publishers) {
-        if (publisher.name.compare(name, Qt::CaseInsensitive) == 0) {
-            return publisher.publisherId;
-        }
+        signers.append(publisher.signer);
     }
 
-    return std::nullopt;
+    return "Ambiguous publisher's name, use the signer:\n" + signers.join('\n');
+}
+
+// The publisher by its name or full signer; none - 0, empty - the file's
+bool fillConnPublisher(ProcessCommandResult &r, FilterSimConn &simConn, const QString &text)
+{
+    if (text.isEmpty())
+        return true;
+
+    if (text == "none") {
+        simConn.publisherId = 0;
+        return true;
+    }
+
+    const auto publishers = confPublisherManager()->publishersByText(text);
+
+    if (publishers.size() != 1) {
+        r.errorMessage = publishers.isEmpty()
+                ? ControlCommandUtil::invalidValueText("publisher", text)
+                : ambiguousPublisherText(publishers);
+        return false;
+    }
+
+    simConn.publisherId = publishers.constFirst().publisherId;
+
+    return true;
 }
 
 // The boolean field; empty - nullopt
@@ -114,18 +132,8 @@ bool fillOptionalBool(ProcessCommandResult &r, const QVariantMap &fields, const 
 // The process's file's check given instead of the path's file's one; empty - the file's
 bool fillConnFile(ProcessCommandResult &r, FilterSimConn &simConn, const QVariantMap &fields)
 {
-    const QString publisherText = fields["publisher"].toString();
-
-    if (!publisherText.isEmpty()) {
-        simConn.publisherId = publisherIdByName(publisherText);
-
-        if (!simConn.publisherId) {
-            r.errorMessage = ControlCommandUtil::invalidValueText("publisher", publisherText);
-            return false;
-        }
-    }
-
-    return fillOptionalBool(r, fields, "fileChanged", simConn.fileChanged)
+    return fillConnPublisher(r, simConn, fields["publisher"].toString())
+            && fillOptionalBool(r, fields, "fileChanged", simConn.fileChanged)
             && fillOptionalBool(r, fields, "fileUnverified", simConn.fileUnverified);
 }
 
@@ -238,11 +246,12 @@ bool simulateConn(ProcessCommandResult &r, const QVariantList &args)
 bool ControlCommandSimulate::checkArgs(const QVariantList &args, ProcessCommandResult &r) const
 {
     if (args.size() < 2) {
-        r.errorMessage = "Usage: simulate <app-path> <remote-ip> [<key>=<value>...];"
-                         " keys: inherit=<program-path>, publisher=<name>|none, fileChanged=0|1,"
-                         " fileUnverified=0|1, port, host, proto=tcp|udp|icmp|<number>, dir=out|in,"
-                         " localIp, localPort, loopback=0|1, dnsForwarder=0|1,"
-                         " profile=public|private|domain";
+        r.errorMessage =
+                "Usage: simulate <app-path> <remote-ip> [<key>=<value>...];"
+                " keys: inherit=<program-path>, publisher=<name>|<signer>|none, fileChanged=0|1,"
+                " fileUnverified=0|1, port, host, proto=tcp|udp|icmp|<number>, dir=out|in,"
+                " localIp, localPort, loopback=0|1, dnsForwarder=0|1,"
+                " profile=public|private|domain";
         return false;
     }
 

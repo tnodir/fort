@@ -7,15 +7,19 @@
 #include <QToolButton>
 #include <QVBoxLayout>
 
+#include <conf/confpublishermanager.h>
 #include <form/controls/controlutil.h>
 #include <form/controls/listview.h>
 #include <form/dialog/dialogsizekeeper.h>
+#include <fortglobal.h>
 #include <manager/windowmanager.h>
 #include <model/connlistmodel.h>
 #include <user/iniuser.h>
 #include <util/iconutil.h>
 
 #include "publisherscontroller.h"
+
+using namespace Fort;
 
 PublisherEditDialog::PublisherEditDialog(PublishersController *ctrl, QWidget *parent) :
     QDialog(parent), m_ctrl(ctrl), m_rootsModel(new QStringListModel(this))
@@ -31,7 +35,7 @@ void PublisherEditDialog::initialize(const Publisher &publisher)
 
     retranslateUi();
 
-    m_publisherName->setText(publisher.name);
+    m_publisherName->setText(confPublisherManager()->publisherText(publisher));
     m_publisherName->setToolTip(publisher.subject);
 
     m_rootsModel->setStringList(publisher.roots);

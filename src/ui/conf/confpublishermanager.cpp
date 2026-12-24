@@ -2,6 +2,8 @@
 
 #include <QLoggingCategory>
 
+#include <algorithm>
+
 #include <sqlite/dbquery.h>
 #include <sqlite/dbvar.h>
 #include <sqlite/sqlitedb.h>
@@ -21,9 +23,6 @@ const char *const sqlSelectPublishers = "SELECT publisher_id, signer, name, subj
 
 const char *const sqlSelectPublisherBySigner =
         "SELECT publisher_id, roots FROM publisher WHERE signer = ?1;";
-
-const char *const sqlSelectPublisherNameById =
-        "SELECT name FROM publisher WHERE publisher_id = ?1;";
 
 const char *const sqlSelectPublisherSignerById =
         "SELECT signer FROM publisher WHERE publisher_id = ?1;";
@@ -111,25 +110,47 @@ Publisher ConfPublisherManager::publisherBySigner(const QString &signer)
     return publisher;
 }
 
-QString ConfPublisherManager::publisherNameById(quint16 publisherId)
+QVector<Publisher> ConfPublisherManager::publishersByText(const QString &text)
+{
+    QVector<Publisher> list;
+
+    const auto knownPublishers = publishers();
+
+    for (const Publisher &publisher : knownPublishers) {
+        if (publisher.signer == text) {
+            return { publisher };
+        }
+
+        if (publisher.name.compare(text, Qt::CaseInsensitive) == 0) {
+            list.append(publisher);
+        }
+    }
+
+    return list;
+}
+
+QString ConfPublisherManager::publisherText(
+        const Publisher &publisher, const Publisher &filePublisher)
+{
+    loadTextsCache();
+
+    const QStringList signers = m_nameSigners.values(publisher.name.toCaseFolded());
+
+    const bool isAmbiguous = publisher.isSameName(filePublisher)
+            || std::any_of(signers.begin(), signers.end(),
+                    [&](const QString &signer) { return signer != publisher.signer; });
+
+    return isAmbiguous ? publisher.nameWithOrg() : publisher.name;
+}
+
+QString ConfPublisherManager::publisherTextById(quint16 publisherId)
 {
     if (publisherId == 0)
         return {};
 
-    const auto it = m_namesCache.constFind(publisherId);
-    if (it != m_namesCache.constEnd()) {
-        return it.value();
-    }
+    loadTextsCache();
 
-    const QString name = DbQuery(sqliteDb())
-                                 .sql(sqlSelectPublisherNameById)
-                                 .vars({ publisherId })
-                                 .execute()
-                                 .toString();
-
-    m_namesCache.insert(publisherId, name);
-
-    return name;
+    return m_textsCache.value(publisherId);
 }
 
 bool ConfPublisherManager::isAnotherRoot(const Publisher &filePublisher)
@@ -256,7 +277,7 @@ void ConfPublisherManager::deleteUnusedPublishers()
 
 void ConfPublisherManager::clearCache()
 {
-    m_namesCache.clear();
+    clearTextsCache();
     m_signersCache.clear();
 }
 
@@ -352,6 +373,8 @@ bool ConfPublisherManager::insertPublisher(Publisher &publisher)
         publisher.rootsText(),
     };
 
+    clearTextsCache();
+
     publisher.publisherId =
             DbQuery(sqliteDb()).sql(sqlInsertPublisher).vars(vars).execute().toUInt();
 
@@ -363,7 +386,7 @@ bool ConfPublisherManager::deleteUnusedPublisher(quint16 publisherId)
     m_signersCache.removeIf([&](QHash<QString, Publisher>::iterator it) {
         return it.value().publisherId == publisherId;
     });
-    m_namesCache.remove(publisherId);
+    clearTextsCache();
 
     return DbQuery(sqliteDb()).sql(sqlDeleteUnusedPublisher).vars({ publisherId }).executeOk();
 }
@@ -381,6 +404,28 @@ QString ConfPublisherManager::publisherSignerById(quint16 publisherId) const
             .vars({ publisherId })
             .execute()
             .toString();
+}
+
+void ConfPublisherManager::loadTextsCache()
+{
+    if (!m_nameSigners.isEmpty())
+        return;
+
+    const auto knownPublishers = publishers();
+
+    for (const Publisher &publisher : knownPublishers) {
+        m_nameSigners.insert(publisher.name.toCaseFolded(), publisher.signer);
+    }
+
+    for (const Publisher &publisher : knownPublishers) {
+        m_textsCache.insert(publisher.publisherId, publisherText(publisher));
+    }
+}
+
+void ConfPublisherManager::clearTextsCache()
+{
+    m_textsCache.clear();
+    m_nameSigners.clear();
 }
 
 void ConfPublisherManager::updateTrustedPublishers()

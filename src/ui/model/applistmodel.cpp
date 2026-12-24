@@ -10,6 +10,7 @@
 #include <conf/confgroupmanager.h>
 #include <conf/confmanager.h>
 #include <conf/confproxymanager.h>
+#include <conf/confpublishermanager.h>
 #include <conf/confspeedlimitmanager.h>
 #include <fortglobal.h>
 #include <manager/translationmanager.h>
@@ -110,6 +111,9 @@ void AppListModel::initialize()
             &TableItemModel::refresh);
 
     connect(confProxyManager(), &ConfProxyManager::proxyRemoved, this, &TableItemModel::reset);
+
+    connect(confPublisherManager(), &ConfPublisherManager::publishersChanged, this,
+            &TableItemModel::refresh);
 
     connect(appInfoCache(), &AppInfoCache::cacheChanged, this, &AppListModel::refresh);
 }
@@ -398,7 +402,7 @@ QString AppListModel::sqlOrderColumn() const
         "t.end_action%1, t.end_time%1", // Scheduled
         "t.blocked%1, t.ask%1", // Action
         pathColumn + "%1", // File Path
-        "lower(p.name)%1 NULLS LAST", // Publisher
+        "lower(p.name)%1 NULLS LAST, p.signer%1", // Publisher
         "t.app_id%1", // Creation Time ~ App ID
         "t.notes%1", // Notes
     };

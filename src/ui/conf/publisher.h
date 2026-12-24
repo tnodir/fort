@@ -12,6 +12,12 @@ public:
     // Not added to the DB yet
     bool isNew() const { return publisherId == 0 && !signer.isEmpty(); }
 
+    // Another signer's publisher of the same name (CN), case-insensitive
+    bool isSameName(const Publisher &other) const;
+
+    // The name with the signer's O and C: "Name (Org, US)"
+    QString nameWithOrg() const;
+
     // The file isn't covered by the trusted publishers: a tool running others' code or
     // transferring files, by its name
     static bool isExcludedFile(const QString &filePath);

@@ -267,7 +267,7 @@ QString fileText(const FilterSimConn &simConn)
     }
 
     const QString publisher = (file.publisher_id != 0)
-            ? confPublisherManager()->publisherNameById(file.publisher_id)
+            ? confPublisherManager()->publisherTextById(file.publisher_id)
             : FilterSimWindow::tr("No publisher");
 
     return StringUtil::textWithDetails(
@@ -291,7 +291,7 @@ QString foundAppText(const FilterSimConn &simConn)
     }
 
     return FilterSimWindow::tr("Trusted publisher: %1")
-            .arg(confPublisherManager()->publisherNameById(simConn.file.publisher_id));
+            .arg(confPublisherManager()->publisherTextById(simConn.file.publisher_id));
 }
 
 // E.g. "Program (Rejected)"
@@ -438,7 +438,8 @@ void FilterSimWindow::retranslateComboPublisher()
     const auto publishers = confPublisherManager()->publishers();
 
     for (const Publisher &publisher : publishers) {
-        m_comboPublisher->addItem(publisher.name, int(publisher.publisherId));
+        m_comboPublisher->addItem(
+                confPublisherManager()->publisherText(publisher), int(publisher.publisherId));
     }
 
     const int index = publisherId.isValid() ? m_comboPublisher->findData(publisherId) : 0;

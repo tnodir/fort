@@ -16,6 +16,7 @@
 #include <conf/confpublishermanager.h>
 #include <conf/conftimeperiodmanager.h>
 #include <conf/publisher.h>
+#include <control/command/controlcommandsimulate.h>
 #include <driver/drivermanager.h>
 #include <manager/envmanager.h>
 #include <util/ioc/ioccontainer.h>
@@ -96,7 +97,7 @@ int ConfPublisherManagerTest::trustedPublishersCount()
 
 bool ConfPublisherManagerTest::hasPublisher(quint16 publisherId)
 {
-    return !m_confPublisherManager.publisherNameById(publisherId).isEmpty();
+    return !m_confPublisherManager.publisherTextById(publisherId).isEmpty();
 }
 
 // The known publishers are added at the start, disabled
@@ -376,4 +377,80 @@ TEST_F(ConfPublisherManagerTest, removeKnownPublisherRoots)
     publisher.removeRoots({ userRoot });
     ASSERT_TRUE(m_confPublisherManager.updatePublisherRoots(publisher));
     ASSERT_EQ(m_confPublisherManager.publisherBySigner(known.signer).roots, known.roots);
+}
+
+TEST_F(ConfPublisherManagerTest, publisherNameWithOrg)
+{
+    Publisher publisher = testPublisher();
+    ASSERT_EQ(publisher.nameWithOrg(), "Test (Test Inc, US)");
+
+    // The quoted values
+    publisher.signer = R"(CN="Test, C=RU", O="Test ""A"", Inc.", C=US)";
+    ASSERT_EQ(publisher.nameWithOrg(), R"(Test (Test "A", Inc., US))");
+
+    publisher.signer = "CN=Test, C=US";
+    ASSERT_EQ(publisher.nameWithOrg(), "Test (US)");
+
+    publisher.signer = "CN=Test";
+    ASSERT_EQ(publisher.nameWithOrg(), "Test");
+}
+
+// The publishers of the same name are shown with their O and C
+TEST_F(ConfPublisherManagerTest, samePublisherNames)
+{
+    Publisher publisher = testPublisher();
+    ASSERT_TRUE(m_confPublisherManager.addPublisher(publisher));
+    ASSERT_EQ(m_confPublisherManager.publisherTextById(publisher.publisherId), "Test");
+
+    // A file's publisher not known yet
+    Publisher other = testPublisher();
+    other.signer = "CN=TEST, O=Other, C=DE";
+    other.name = "TEST";
+
+    ASSERT_EQ(m_confPublisherManager.publisherText(other), "TEST (Other, DE)");
+    ASSERT_EQ(m_confPublisherManager.publisherText(publisher), "Test");
+    ASSERT_EQ(m_confPublisherManager.publisherText(publisher, other), "Test (Test Inc, US)");
+
+    // The same signer's file
+    ASSERT_EQ(m_confPublisherManager.publisherText(publisher, publisher), "Test");
+
+    // The added publisher changes the other one's text
+    ASSERT_TRUE(m_confPublisherManager.addTrustedPublisher(other));
+    ASSERT_EQ(
+            m_confPublisherManager.publisherTextById(publisher.publisherId), "Test (Test Inc, US)");
+    ASSERT_EQ(m_confPublisherManager.publisherTextById(other.publisherId), "TEST (Other, DE)");
+
+    // So does the deleted one
+    ASSERT_TRUE(m_confPublisherManager.deleteTrustedPublisher(other.publisherId));
+    ASSERT_EQ(m_confPublisherManager.publisherTextById(publisher.publisherId), "Test");
+    ASSERT_TRUE(m_confPublisherManager.publisherTextById(other.publisherId).isEmpty());
+}
+
+// The command's publisher is given by its name or full signer
+TEST_F(ConfPublisherManagerTest, simulatePublisherText)
+{
+    Publisher publisher = testPublisher();
+    ASSERT_TRUE(m_confPublisherManager.addPublisher(publisher));
+
+    ASSERT_EQ(m_confPublisherManager.publishersByText("test").size(), 1);
+    ASSERT_TRUE(m_confPublisherManager.publishersByText("Unknown").isEmpty());
+
+    Publisher other = testPublisher();
+    other.signer = "CN=Test, O=Other, C=DE";
+    ASSERT_TRUE(m_confPublisherManager.addPublisher(other));
+
+    ASSERT_EQ(m_confPublisherManager.publishersByText("test").size(), 2);
+
+    const auto publishers = m_confPublisherManager.publishersByText(other.signer);
+    ASSERT_EQ(publishers.size(), 1);
+    ASSERT_EQ(publishers.constFirst().publisherId, other.publisherId);
+
+    // The ambiguous name is an error listing the signers
+    const QVariantList args = { "C:\\test\\app.exe", "1.1.1.1", "publisher=Test" };
+    const ProcessCommandArgs p { .args = args };
+    ProcessCommandResult r;
+
+    ASSERT_FALSE(ControlCommandSimulate().processCommand(p, r));
+    ASSERT_TRUE(r.errorMessage.contains(publisher.signer));
+    ASSERT_TRUE(r.errorMessage.contains(other.signer));
 }
