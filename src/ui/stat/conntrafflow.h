@@ -19,7 +19,14 @@ struct ConnTrafFlow
     // The short flows are written once, on their closing
     bool isWritable(bool withYoung) const { return (closed || aged || withYoung) && isEdited(); }
 
-    bool isEdited() const { return connId == 0 || closed || edited || !bytes.isEmpty(); }
+    bool isEdited() const { return !bytes.isEmpty() || (!cleared && (closed || edited)); }
+
+    // The row is deleted by the history's clearing: a new one is for the further traffic only
+    void clear()
+    {
+        cleared = true;
+        connId = 0;
+    }
 
     void addTraf(const TrafBytes &trafBytes, qint64 unixTime)
     {
@@ -29,6 +36,7 @@ struct ConnTrafFlow
 
     bool closed = false;
     bool aged = false; // it has outlived a flush
+    bool cleared = false; // no traffic since the history's clearing
     bool edited = false; // the connection's data are changed since its row's write
 
     qint64 connId = 0; // the row's id, 0 - not written yet

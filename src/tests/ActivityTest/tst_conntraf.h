@@ -947,6 +947,98 @@ TEST_F(ConnTrafTest, historyCleared)
     ASSERT_EQ(hourInBytes(), 8);
 }
 
+TEST_F(ConnTrafTest, clearedConnsWaitForTraffic)
+{
+    for (int i = 1; i <= 4; ++i) {
+        logConn(i);
+        logTraf(i, 100, 0, m_startTime);
+    }
+
+    ASSERT_TRUE(m_manager->clearHistory());
+
+    // The flow 1 is idle, 2 is logged again, 3 is closed, 4 is closed with its last bytes
+    logConn(2);
+    logClosed(3, 0, 0, m_startTime + 1);
+    logClosed(4, 5, 0, m_startTime + 1);
+    flushAged();
+    ASSERT_EQ(connCount(), 1);
+    ASSERT_EQ(openCount(), 0);
+    ASSERT_EQ(inBytes(), 5);
+
+    // The idle ones aren't written by the stop too
+    m_manager->tearDown();
+    ASSERT_EQ(connCount(), 1);
+
+    logTraf(1, 7, 0, m_startTime + 2);
+    logTraf(3, 7, 0, m_startTime + 2);
+    m_manager->flush();
+    ASSERT_EQ(connCount(), 2);
+    ASSERT_EQ(openCount(), 1);
+    ASSERT_EQ(inBytes(), 12);
+
+    // The written one is closed without traffic
+    logClosed(1, 0, 0, m_startTime + 3);
+    m_manager->flush();
+    ASSERT_EQ(connCount(), 2);
+    ASSERT_EQ(openCount(), 0);
+    ASSERT_EQ(dbValue("SELECT MAX(end_time) FROM conn;"), m_startTime + 3);
+
+    // The same for a program's clearing
+    ASSERT_TRUE(m_manager->clearAppHistory(makeFlowConn(1).path()));
+    logTraf(2, 9, 0, m_startTime + 4);
+    m_manager->flush();
+    ASSERT_TRUE(m_manager->clearAppHistory(makeFlowConn(1).path()));
+    logConn(2);
+    flushAged();
+    ASSERT_EQ(connCount(), 0);
+}
+
+TEST_F(ConnTrafTest, clearedConnsKeepStartTime)
+{
+    const QString appPath = makeFlowConn(1).path();
+
+    const auto logConnAgain = [&](quint64 flowId) {
+        LogEntryConn conn = makeFlowConn(flowId);
+        conn.setConnTime(m_startTime + 10);
+        m_manager->logConn(conn);
+    };
+
+    for (const bool byApp : { false, true }) {
+        const auto clear = [&] {
+            return byApp ? m_manager->clearAppHistory(appPath) : m_manager->clearHistory();
+        };
+
+        logConn(1);
+        logConn(2);
+        restartManager();
+        ASSERT_EQ(openCount(), 2);
+
+        // The flow 1 is logged again before the clearing, the flow 2 after it
+        logConnAgain(1);
+        ASSERT_TRUE(clear());
+        logConnAgain(2);
+
+        // They wait for the traffic
+        flushAged();
+        ASSERT_EQ(connCount(), 0);
+
+        logTraf(1, 7, 0, m_startTime + 20);
+        logTraf(2, 8, 0, m_startTime + 20);
+        m_manager->flush();
+        ASSERT_EQ(connCount(), 2);
+        ASSERT_EQ(openCount(), 2);
+        ASSERT_EQ(inBytes(), 15);
+        ASSERT_EQ(dbValue("SELECT MIN(conn_time) FROM conn;"), m_startTime);
+        ASSERT_EQ(dbValue("SELECT MAX(conn_time) FROM conn;"), m_startTime);
+
+        logClosed(1, 0, 0, m_startTime + 30);
+        logClosed(2, 0, 0, m_startTime + 30);
+        m_manager->flush();
+        ASSERT_EQ(openCount(), 0);
+        ASSERT_TRUE(m_manager->clearHistory());
+    }
+}
+
 TEST_F(ConnTrafTest, appHistoryCleared)
 {
     const auto makeOtherConn = [&](quint64 flowId) {

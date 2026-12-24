@@ -50,8 +50,8 @@ public:
     // The host name resolved after the flows' CONN
     void updateConnHost(const ProcessIpKey &key, const QString &name);
 
-    // Delete the connections and the traffic, and shrink the file. The opened connections are
-    // written anew by the next flushes, with their further traffic
+    // Delete the connections and the traffic, and shrink the file. An opened connection is
+    // written anew with its further traffic only
     virtual bool clearHistory();
     virtual bool clearAppHistory(const QString &appPath);
 
@@ -80,7 +80,7 @@ private:
     // A connection of the previous run's flow
     struct OpenConn
     {
-        qint64 connId = 0; // the row's id
+        qint64 connId = 0; // the row's id, 0 - deleted by the history's clearing
         LogEntryConn conn; // its process, protocol, addresses and time only
     };
 

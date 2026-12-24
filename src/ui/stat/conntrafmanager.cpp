@@ -431,6 +431,7 @@ void ConnTrafManager::continueOpenConn(ConnTrafFlow &flow)
     if (it == m_openConns.cend())
         return;
 
+    flow.cleared = (it->connId == 0);
     flow.connId = it->connId;
     flow.conn.setConnTime(it->conn.connTime());
 
@@ -568,6 +569,11 @@ bool ConnTrafManager::writeFlows(bool withYoung)
 
 QList<ConnTrafManager::FlowWrite> ConnTrafManager::takeFlowWrites(bool withYoung)
 {
+    // The cleared ones without a further traffic
+    m_flows.removeIf([](const QHash<quint64, ConnTrafFlow>::iterator &it) {
+        return it->closed && !it->isEdited();
+    });
+
     QList<FlowWrite> writes;
 
     for (ConnTrafFlow &flow : m_replacedFlows) {
@@ -588,6 +594,7 @@ QList<ConnTrafManager::FlowWrite> ConnTrafManager::takeFlowWrites(bool withYoung
 void ConnTrafManager::finishFlowWrites(const QList<FlowWrite> &writes)
 {
     for (const FlowWrite &write : writes) {
+        write.flow->cleared = false;
         write.flow->edited = false;
         write.flow->connId = write.connId;
         write.flow->bytes = {};
@@ -727,10 +734,12 @@ bool ConnTrafManager::clearHistory()
     if (!beginClear() || !endClear(sqliteDb()->execute(ConnTrafSql::sqlDeleteAllHistory)))
         return false;
 
-    m_openConns.clear();
+    for (OpenConn &openConn : m_openConns) {
+        openConn.connId = 0;
+    }
 
     for (ConnTrafFlow &flow : m_flows) {
-        flow.connId = 0;
+        flow.clear();
     }
 
     return true;
@@ -745,11 +754,14 @@ bool ConnTrafManager::clearAppHistory(const QString &appPath)
 
     // The deleted rows' ids are used anew
     for (const quint64 flowId : flowIds) {
-        m_openConns.remove(flowId);
+        const auto openIt = m_openConns.find(flowId);
+        if (openIt != m_openConns.end()) {
+            openIt->connId = 0;
+        }
 
         const auto it = m_flows.find(flowId);
         if (it != m_flows.end()) {
-            it->connId = 0;
+            it->clear();
         }
     }
 
