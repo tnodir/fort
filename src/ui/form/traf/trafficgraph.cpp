@@ -1,78 +1,31 @@
 #include "trafficgraph.h"
 
-#include <QCoreApplication>
-#include <QScrollBar>
-#include <QVBoxLayout>
-#include <QWheelEvent>
-
-#include <form/controls/controlutil.h>
-#include <form/graph/graphperiodplot.h>
 #include <model/traflistmodel.h>
 
 TrafficGraph::TrafficGraph(TrafListModel *trafListModel, QWidget *parent) :
-    QWidget(parent), m_trafListModel(trafListModel)
+    TrafficBaseGraph(parent), m_trafListModel(trafListModel)
 {
-    setupUi();
     setupModel();
 }
 
-void TrafficGraph::changeEvent(QEvent *event)
+TrafUnitType::TrafType TrafficGraph::trafType() const
 {
-    QWidget::changeEvent(event);
-
-    switch (event->type()) {
-    case QEvent::PaletteChange:
-        updateColors();
-        break;
-    case QEvent::FontChange:
-        updateFont();
-        break;
-    default:
-        break;
-    }
+    return m_trafListModel->type();
 }
 
-void TrafficGraph::showEvent(QShowEvent *event)
+TrafUnitType::TrafUnit TrafficGraph::trafUnit() const
 {
-    QWidget::showEvent(event);
-
-    reload(); // the hidden graph isn't reloaded
+    return m_trafListModel->unit();
 }
 
-void TrafficGraph::wheelEvent(QWheelEvent *event)
+int TrafficGraph::periodCount() const
 {
-    QCoreApplication::sendEvent(m_scrollBar, event);
+    return m_trafListModel->rowCount();
 }
 
-void TrafficGraph::setupUi()
+QVector<TrafTimeBytes> TrafficGraph::trafficPeriods(int first, int count) const
 {
-    setupPlot();
-    setupScrollBar();
-
-    auto layout = ControlUtil::createVLayoutByWidgets({ m_plot, m_scrollBar }, /*margin=*/0);
-
-    this->setLayout(layout);
-}
-
-void TrafficGraph::setupPlot()
-{
-    m_plot = new GraphPeriodPlot();
-
-    updateColors();
-
-    connect(m_plot, &GraphPeriodPlot::resized, this, &TrafficGraph::reload);
-    connect(m_plot, &GraphPeriodPlot::pixelRatioChanged, this, &TrafficGraph::reload);
-    connect(m_plot, &GraphPeriodPlot::columnCountChanged, this,
-            &TrafficGraph::onColumnCountChanged);
-}
-
-void TrafficGraph::setupScrollBar()
-{
-    m_scrollBar = new QScrollBar(Qt::Horizontal);
-    m_scrollBar->setRange(0, 0);
-    m_scrollBar->setLayoutDirection(Qt::LeftToRight); // the latest period is always at the right
-
-    connect(m_scrollBar, &QScrollBar::valueChanged, this, &TrafficGraph::reload);
+    return m_trafListModel->trafficPeriods(first, count);
 }
 
 void TrafficGraph::setupModel()
@@ -81,70 +34,15 @@ void TrafficGraph::setupModel()
     connect(m_trafListModel, &TrafListModel::dataChanged, this, &TrafficGraph::reload);
 }
 
-void TrafficGraph::updateColors()
-{
-    m_plot->setPaletteColors(this->palette());
-}
-
-void TrafficGraph::updateFont()
-{
-    m_plot->setTickLabelFont(this->font());
-
-    reload();
-}
-
 void TrafficGraph::onModelReset()
 {
     const auto trafType = m_trafListModel->type();
     const StatApp app = m_trafListModel->app();
 
-    // Refresh keeps the shown periods, else the latest ones are shown
     const bool isRefresh = (trafType == m_trafType && app == m_app);
 
     m_trafType = trafType;
     m_app = app;
 
-    updateScrollRange(isRefresh ? latestRow() : 0);
-    reload();
-}
-
-void TrafficGraph::onColumnCountChanged()
-{
-    const int row = latestRow();
-
-    updateScrollRange(row);
-
-    // More columns show the oldest periods from a later row
-    if (latestRow() != row) {
-        QMetaObject::invokeMethod(this, &TrafficGraph::reload, Qt::QueuedConnection);
-    }
-}
-
-void TrafficGraph::updateScrollRange(int latestRow)
-{
-    const QSignalBlocker blocker(m_scrollBar);
-
-    const int columnCount = m_plot->columnCount();
-    const int max = qMax(m_trafListModel->rowCount() - columnCount, 0);
-
-    m_scrollBar->setRange(0, max);
-    m_scrollBar->setPageStep(qMax(columnCount, 1));
-    m_scrollBar->setValue(max - qMin(latestRow, max));
-}
-
-void TrafficGraph::reload()
-{
-    // The hidden graph is reloaded on its showing
-    if (!isVisible())
-        return;
-
-    m_plot->setType(m_trafListModel->type());
-    m_plot->setUnit(m_trafListModel->unit());
-
-    m_plot->setPeriods(m_trafListModel->trafficPeriods(latestRow(), m_plot->maxColumnCount()));
-}
-
-int TrafficGraph::latestRow() const
-{
-    return m_scrollBar->maximum() - m_scrollBar->value();
+    resetPeriods(/*keepShown=*/isRefresh);
 }

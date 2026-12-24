@@ -251,6 +251,7 @@ SOURCES += \
     form/timeperiod/timeperiodintervaledit.cpp \
     form/timeperiod/timeperiodscontroller.cpp \
     form/timeperiod/timeperiodswindow.cpp \
+    form/traf/trafficbasegraph.cpp \
     form/traf/trafficcontroller.cpp \
     form/traf/trafficgraph.cpp \
     form/traf/trafficwindow.cpp \
@@ -720,6 +721,7 @@ HEADERS += \
     form/timeperiod/timeperiodintervaledit.h \
     form/timeperiod/timeperiodscontroller.h \
     form/timeperiod/timeperiodswindow.h \
+    form/traf/trafficbasegraph.h \
     form/traf/trafficcontroller.h \
     form/traf/trafficgraph.h \
     form/traf/trafficwindow.h \
