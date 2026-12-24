@@ -17,7 +17,7 @@ public:
 
     bool flushMasterTraffic() override;
 
-    bool deleteStatApp(qint64 appId) override;
+    bool deleteStatApp(const StatApp &app) override;
 
     bool resetAppTrafTotals() override;
 

@@ -3,6 +3,7 @@
 
 #include <sqlite/sqlite_types.h>
 
+#include <stat/statapp.h>
 #include <stat/trafbytes.h>
 #include <util/model/ftstablesqlmodel.h>
 
@@ -11,6 +12,8 @@
 
 struct AppStatRow : TableRow
 {
+    StatApp statApp() const { return { .appId = appId }; }
+
     quint32 confAppId = 0;
 
     qint64 appId = 0;

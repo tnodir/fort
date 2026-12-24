@@ -96,13 +96,13 @@ void TrafficGraph::updateFont()
 void TrafficGraph::onModelReset()
 {
     const auto trafType = m_trafListModel->type();
-    const qint64 appId = m_trafListModel->appId();
+    const StatApp app = m_trafListModel->app();
 
     // Refresh keeps the shown periods, else the latest ones are shown
-    const bool isRefresh = (trafType == m_trafType && appId == m_appId);
+    const bool isRefresh = (trafType == m_trafType && app == m_app);
 
     m_trafType = trafType;
-    m_appId = appId;
+    m_app = app;
 
     updateScrollRange(isRefresh ? latestRow() : 0);
     reload();

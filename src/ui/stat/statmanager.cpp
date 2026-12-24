@@ -28,7 +28,7 @@ namespace {
 
 const QLoggingCategory LC("stat");
 
-inline constexpr int DATABASE_USER_VERSION = 10;
+inline constexpr int DATABASE_USER_VERSION = 11;
 
 inline constexpr qint64 INVALID_APP_ID = Q_INT64_C(-1);
 
@@ -86,6 +86,15 @@ bool isOwnConfApp(const LogEntryProcNew &entry)
 
     return inheritPath.isEmpty()
             || inheritPath.compare(entry.kernelPath(), Qt::CaseInsensitive) == 0;
+}
+
+void bindStatApp(SqliteStmt *stmt, const StatApp &app)
+{
+    if (app.isNull())
+        return;
+
+    stmt->bindInt64(3, app.appId);
+    stmt->bindInt64(4, app.confAppId);
 }
 }
 
@@ -358,22 +367,31 @@ bool StatManager::flushMasterTraffic()
     return flushTraffic();
 }
 
-bool StatManager::deleteStatApp(qint64 appId)
+bool StatManager::deleteStatApp(const StatApp &app)
 {
-    m_pendingTraf.apps.remove(appId);
+    if (app.isNull())
+        return false;
 
     beginWriteTransaction();
 
-    DbUtil::doList({ getIdStmt(StatSql::sqlDeleteAppTrafHour, appId),
-            getIdStmt(StatSql::sqlDeleteAppTrafDay, appId),
-            getIdStmt(StatSql::sqlDeleteAppTrafMonth, appId),
-            getIdStmt(StatSql::sqlDeleteAppTrafTotal, appId) });
+    const QVector<qint64> appIds = statAppIds(app);
 
-    deleteAppId(appId);
+    for (const qint64 appId : appIds) {
+        m_pendingTraf.apps.remove(appId);
+
+        DbUtil::doList({ getIdStmt(StatSql::sqlDeleteAppTrafHour, appId),
+                getIdStmt(StatSql::sqlDeleteAppTrafDay, appId),
+                getIdStmt(StatSql::sqlDeleteAppTrafMonth, appId),
+                getIdStmt(StatSql::sqlDeleteAppTrafTotal, appId) });
+
+        deleteAppId(appId);
+    }
 
     commitTransaction();
 
-    emit appStatRemoved(appId);
+    for (const qint64 appId : appIds) {
+        emit appStatRemoved(appId);
+    }
 
     return true;
 }
@@ -442,6 +460,15 @@ qint64 StatManager::getOrCreateCachedAppId(
         }
     }
     return appId;
+}
+
+QVector<qint64> StatManager::statAppIds(const StatApp &app)
+{
+    SqliteStmt *stmt = getStmt(StatSql::sqlSelectStatAppIds);
+
+    bindStatApp(stmt, app);
+
+    return DbUtil::stepIds(stmt);
 }
 
 void StatManager::updateConfAppId(qint64 appId, quint32 confAppId)
@@ -632,15 +659,13 @@ qint64 StatManager::getAppId(const QString &appPath)
     return appId;
 }
 
-qint32 StatManager::getTrafficTime(const char *sql, qint64 appId)
+qint32 StatManager::getTrafficTime(const char *sql, const StatApp &app)
 {
     qint32 trafTime = 0;
 
     SqliteStmt *stmt = getStmt(sql);
 
-    if (appId != 0) {
-        stmt->bindInt64(1, appId);
-    }
+    bindStatApp(stmt, app);
 
     if (stmt->step() == SqliteStmt::StepRow) {
         trafTime = stmt->columnInt();
@@ -650,17 +675,14 @@ qint32 StatManager::getTrafficTime(const char *sql, qint64 appId)
     return trafTime;
 }
 
-TrafBytes StatManager::getTraffic(const char *sql, qint32 trafTime, qint64 appId)
+TrafBytes StatManager::getTraffic(const char *sql, qint32 trafTime, const StatApp &app)
 {
     TrafBytes bytes;
 
     SqliteStmt *stmt = getStmt(sql);
 
     stmt->bindInt(1, trafTime);
-
-    if (appId != 0) {
-        stmt->bindInt64(2, appId);
-    }
+    bindStatApp(stmt, app);
 
     if (stmt->step() == SqliteStmt::StepRow) {
         bytes.inBytes = stmt->columnInt64(0);
@@ -673,7 +695,7 @@ TrafBytes StatManager::getTraffic(const char *sql, qint32 trafTime, qint64 appId
 }
 
 QVector<TrafTimeBytes> StatManager::getTrafficRange(
-        const char *sql, qint32 fromTime, qint32 toTime, qint64 appId)
+        const char *sql, qint32 fromTime, qint32 toTime, const StatApp &app)
 {
     QVector<TrafTimeBytes> periods;
 
@@ -681,10 +703,7 @@ QVector<TrafTimeBytes> StatManager::getTrafficRange(
 
     stmt->bindInt(1, fromTime);
     stmt->bindInt(2, toTime);
-
-    if (appId != 0) {
-        stmt->bindInt64(3, appId);
-    }
+    bindStatApp(stmt, app);
 
     while (stmt->step() == SqliteStmt::StepRow) {
         const TrafBytes bytes = { stmt->columnInt64(1), stmt->columnInt64(2) };

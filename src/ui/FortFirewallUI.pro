@@ -824,6 +824,7 @@ HEADERS += \
     stat/optimizeconndbjob.h \
     stat/pendingconnmanager.h \
     stat/quotamanager.h \
+    stat/statapp.h \
     stat/statconnbasejob.h \
     stat/statconnmanager.h \
     stat/statconnworker.h \

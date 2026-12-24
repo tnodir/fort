@@ -1,6 +1,11 @@
 #include "statsql.h"
 
+/* The app and the other ones of its program: the program's id is 0 for the app alone */
+#define SELECT_STAT_APP_IDS "SELECT ?3 UNION SELECT app_id FROM app WHERE conf_app_id = ?4"
+
 const char *const StatSql::sqlSelectAppId = "SELECT app_id FROM app WHERE path = ?1;";
+
+const char *const StatSql::sqlSelectStatAppIds = SELECT_STAT_APP_IDS ";";
 
 const char *const StatSql::sqlInsertAppId = "INSERT INTO app(conf_app_id, path, name, creat_time)"
                                             "  VALUES(?1, ?2, ?3, ?4);";
@@ -53,16 +58,18 @@ const char *const StatSql::sqlAddTrafMonth =
         "  SET in_bytes = in_bytes + ?2, out_bytes = out_bytes + ?3;";
 
 const char *const StatSql::sqlSelectMinTrafAppHour = "SELECT min(traf_time) FROM traffic_app_hour"
-                                                     "  WHERE app_id = ?1;";
+                                                     "  WHERE app_id IN (" SELECT_STAT_APP_IDS ");";
 
 const char *const StatSql::sqlSelectMinTrafAppDay = "SELECT min(traf_time) FROM traffic_app_day"
-                                                    "  WHERE app_id = ?1;";
+                                                    "  WHERE app_id IN (" SELECT_STAT_APP_IDS ");";
 
-const char *const StatSql::sqlSelectMinTrafAppMonth = "SELECT min(traf_time) FROM traffic_app_month"
-                                                      "  WHERE app_id = ?1;";
+const char *const StatSql::sqlSelectMinTrafAppMonth =
+        "SELECT min(traf_time) FROM traffic_app_month"
+        "  WHERE app_id IN (" SELECT_STAT_APP_IDS ");";
 
 const char *const StatSql::sqlSelectMinTrafAppTotal =
-        "SELECT traf_time FROM traffic_app WHERE app_id = ?1;";
+        "SELECT min(traf_time) FROM traffic_app"
+        "  WHERE app_id IN (" SELECT_STAT_APP_IDS ");";
 
 const char *const StatSql::sqlSelectMinTrafHour = "SELECT min(traf_time) FROM traffic_hour;";
 
@@ -72,21 +79,21 @@ const char *const StatSql::sqlSelectMinTrafMonth = "SELECT min(traf_time) FROM t
 
 const char *const StatSql::sqlSelectMinTrafTotal = "SELECT min(traf_time) FROM traffic_app;";
 
-const char *const StatSql::sqlSelectTrafAppHour = "SELECT in_bytes, out_bytes"
-                                                  "  FROM traffic_app_hour"
-                                                  "  WHERE app_id = ?2 AND traf_time = ?1;";
+const char *const StatSql::sqlSelectTrafAppHour =
+        "SELECT sum(in_bytes), sum(out_bytes) FROM traffic_app_hour"
+        "  WHERE app_id IN (" SELECT_STAT_APP_IDS ") AND traf_time = ?1;";
 
-const char *const StatSql::sqlSelectTrafAppDay = "SELECT in_bytes, out_bytes"
-                                                 "  FROM traffic_app_day"
-                                                 "  WHERE app_id = ?2 AND traf_time = ?1;";
+const char *const StatSql::sqlSelectTrafAppDay =
+        "SELECT sum(in_bytes), sum(out_bytes) FROM traffic_app_day"
+        "  WHERE app_id IN (" SELECT_STAT_APP_IDS ") AND traf_time = ?1;";
 
-const char *const StatSql::sqlSelectTrafAppMonth = "SELECT in_bytes, out_bytes"
-                                                   "  FROM traffic_app_month"
-                                                   "  WHERE app_id = ?2 AND traf_time = ?1;";
+const char *const StatSql::sqlSelectTrafAppMonth =
+        "SELECT sum(in_bytes), sum(out_bytes) FROM traffic_app_month"
+        "  WHERE app_id IN (" SELECT_STAT_APP_IDS ") AND traf_time = ?1;";
 
-const char *const StatSql::sqlSelectTrafAppTotal = "SELECT in_bytes, out_bytes"
-                                                   "  FROM traffic_app"
-                                                   "  WHERE app_id = ?2 AND 0 != ?1;";
+const char *const StatSql::sqlSelectTrafAppTotal =
+        "SELECT sum(in_bytes), sum(out_bytes) FROM traffic_app"
+        "  WHERE app_id IN (" SELECT_STAT_APP_IDS ") AND 0 != ?1;";
 
 const char *const StatSql::sqlSelectTrafHour = "SELECT in_bytes, out_bytes"
                                                "  FROM traffic_hour WHERE traf_time = ?1;";
@@ -101,19 +108,22 @@ const char *const StatSql::sqlSelectTrafTotal = "SELECT sum(in_bytes), sum(out_b
                                                 "  FROM traffic_app WHERE 0 != ?1;";
 
 const char *const StatSql::sqlSelectTrafAppHourRange =
-        "SELECT traf_time, in_bytes, out_bytes FROM traffic_app_hour"
-        "  WHERE app_id = ?3 AND traf_time BETWEEN ?1 AND ?2"
-        "  ORDER BY traf_time DESC;";
+        "SELECT traf_time, sum(in_bytes), sum(out_bytes) FROM traffic_app_hour"
+        "  WHERE traf_time BETWEEN ?1 AND ?2"
+        "    AND app_id IN (" SELECT_STAT_APP_IDS ")"
+        "  GROUP BY traf_time ORDER BY traf_time DESC;";
 
 const char *const StatSql::sqlSelectTrafAppDayRange =
-        "SELECT traf_time, in_bytes, out_bytes FROM traffic_app_day"
-        "  WHERE app_id = ?3 AND traf_time BETWEEN ?1 AND ?2"
-        "  ORDER BY traf_time DESC;";
+        "SELECT traf_time, sum(in_bytes), sum(out_bytes) FROM traffic_app_day"
+        "  WHERE traf_time BETWEEN ?1 AND ?2"
+        "    AND app_id IN (" SELECT_STAT_APP_IDS ")"
+        "  GROUP BY traf_time ORDER BY traf_time DESC;";
 
 const char *const StatSql::sqlSelectTrafAppMonthRange =
-        "SELECT traf_time, in_bytes, out_bytes FROM traffic_app_month"
-        "  WHERE app_id = ?3 AND traf_time BETWEEN ?1 AND ?2"
-        "  ORDER BY traf_time DESC;";
+        "SELECT traf_time, sum(in_bytes), sum(out_bytes) FROM traffic_app_month"
+        "  WHERE traf_time BETWEEN ?1 AND ?2"
+        "    AND app_id IN (" SELECT_STAT_APP_IDS ")"
+        "  GROUP BY traf_time ORDER BY traf_time DESC;";
 
 const char *const StatSql::sqlSelectTrafHourRange =
         "SELECT traf_time, in_bytes, out_bytes FROM traffic_hour"

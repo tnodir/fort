@@ -1,6 +1,7 @@
 #ifndef TRAFLISTMODEL_H
 #define TRAFLISTMODEL_H
 
+#include <stat/statapp.h>
 #include <stat/trafbytes.h>
 #include <util/model/tableitemmodel.h>
 
@@ -24,10 +25,10 @@ public:
     TrafUnitType::TrafType type() const { return m_unitType.type(); }
     void setType(TrafUnitType::TrafType v);
 
-    qint64 appId() const { return m_appId; }
-    void setAppId(qint64 appId);
+    const StatApp &app() const { return m_app; }
+    void setApp(const StatApp &app);
 
-    bool hasApp() const { return appId() > 0; }
+    bool hasApp() const { return app().appId > 0; }
 
     qint32 minTrafTime() const { return m_minTrafTime; }
     qint32 maxTrafTime() const { return m_maxTrafTime; }
@@ -76,7 +77,7 @@ private:
 private:
     TrafUnitType m_unitType;
 
-    qint64 m_appId = -1LL;
+    StatApp m_app = { .appId = -1 };
 
     qint32 m_minTrafTime = 0;
     qint32 m_maxTrafTime = 0;

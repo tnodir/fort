@@ -61,7 +61,7 @@ TEST_F(TrafListModelTest, monthPeriods)
         for (const qint64 modelAppId : { qint64(0), appId }) {
             TrafListModel model;
             model.setType(TrafUnitType::TrafMonthly);
-            model.setAppId(modelAppId);
+            model.setApp({ .appId = modelAppId });
             model.reset();
 
             const int row = 1;

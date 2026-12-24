@@ -74,7 +74,8 @@ inline bool processStatManagerRpcResult(StatManager *statManager, const ProcessC
     case Control::Rpc_StatManager_flushMasterTraffic:
         return statManager->flushMasterTraffic();
     case Control::Rpc_StatManager_deleteStatApp:
-        return statManager->deleteStatApp(p.args.value(0).toLongLong());
+        return statManager->deleteStatApp({ .appId = p.args.value(0).toLongLong(),
+                .confAppId = p.args.value(1).toLongLong() });
     case Control::Rpc_StatManager_resetAppTrafTotals:
         return statManager->resetAppTrafTotals();
     case Control::Rpc_StatManager_exportMasterBackup:
@@ -100,9 +101,10 @@ bool StatManagerRpc::flushMasterTraffic()
     return rpcManager()->doOnServer(Control::Rpc_StatManager_flushMasterTraffic);
 }
 
-bool StatManagerRpc::deleteStatApp(qint64 appId)
+bool StatManagerRpc::deleteStatApp(const StatApp &app)
 {
-    return rpcManager()->doOnServer(Control::Rpc_StatManager_deleteStatApp, { appId });
+    return rpcManager()->doOnServer(
+            Control::Rpc_StatManager_deleteStatApp, { app.appId, app.confAppId });
 }
 
 bool StatManagerRpc::resetAppTrafTotals()

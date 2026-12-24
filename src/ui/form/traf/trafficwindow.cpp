@@ -264,7 +264,7 @@ void TrafficWindow::setupClearMenu()
                     const auto &appStatRow = currentAppStatRow();
 
                     if (!appStatRow.isNull()) {
-                        ctrl()->deleteStatApp(appStatRow.appId);
+                        ctrl()->deleteStatApp(appStatRow.statApp());
                     }
                 },
                 tr("Are you sure to remove statistics for selected program?"));
@@ -501,11 +501,11 @@ void TrafficWindow::updateTrafApp(const QModelIndex &index)
     }
 
     const auto &appStatRow = currentAppStatRow();
-    const qint64 appId = appStatRow.isNull() ? 0 : appStatRow.appId;
+    const StatApp app = appStatRow.isNull() ? StatApp() : appStatRow.statApp();
 
     const bool oldHasApp = trafListModel()->hasApp();
 
-    trafListModel()->setAppId(appId);
+    trafListModel()->setApp(app);
 
     if (oldHasApp && !trafListModel()->hasApp()) {
         updateTrafType();

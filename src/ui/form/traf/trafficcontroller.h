@@ -2,6 +2,7 @@
 #define TRAFFICCONTROLLER_H
 
 #include <form/basecontroller.h>
+#include <stat/statapp.h>
 
 class TrafficController : public BaseController
 {
@@ -12,7 +13,7 @@ public:
 
     void flushTraffic();
     void clearTraffic();
-    void deleteStatApp(qint64 appId);
+    void deleteStatApp(const StatApp &app);
     void resetAppTotals();
 };
 

@@ -4,6 +4,7 @@
 #include <QWidget>
 
 #include <model/trafunittype.h>
+#include <stat/statapp.h>
 
 QT_FORWARD_DECLARE_CLASS(QScrollBar)
 
@@ -46,7 +47,7 @@ private:
 private:
     TrafUnitType::TrafType m_trafType = TrafUnitType::TrafHourly;
 
-    qint64 m_appId = -1;
+    StatApp m_app = { .appId = -1 };
 
     TrafListModel *m_trafListModel = nullptr;
     GraphPeriodPlot *m_plot = nullptr;

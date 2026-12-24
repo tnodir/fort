@@ -17,9 +17,9 @@ void TrafficController::clearTraffic()
     statManager()->clearTraffic();
 }
 
-void TrafficController::deleteStatApp(qint64 appId)
+void TrafficController::deleteStatApp(const StatApp &app)
 {
-    statManager()->deleteStatApp(appId);
+    statManager()->deleteStatApp(app);
 }
 
 void TrafficController::resetAppTotals()

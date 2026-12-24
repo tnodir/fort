@@ -24,8 +24,8 @@ bool getAppTraffic(ProcessCommandResult &r, const QVariantList &args)
     statManager->flushMasterTraffic();
 
     // The total's time is any non-zero
-    const TrafBytes bytes =
-            statManager->getTraffic(StatSql::sqlSelectTrafAppTotal, /*trafTime=*/1, appId);
+    const TrafBytes bytes = statManager->getTraffic(
+            StatSql::sqlSelectTrafAppTotal, /*trafTime=*/1, { .appId = appId });
 
     return ControlCommandUtil::setObjectResult(
             r, { { "in", bytes.inBytes }, { "out", bytes.outBytes } });

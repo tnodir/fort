@@ -23,7 +23,7 @@ bool checkTrafType(TrafUnitType::TrafType type)
     return false;
 }
 
-const char *getSqlMinTrafTime(TrafUnitType::TrafType type, qint64 appId)
+const char *getSqlMinTrafTime(TrafUnitType::TrafType type, const StatApp &app)
 {
     static const char *const sqlSelectMinTrafApps[] = {
         StatSql::sqlSelectMinTrafAppHour,
@@ -42,10 +42,10 @@ const char *getSqlMinTrafTime(TrafUnitType::TrafType type, qint64 appId)
     if (!checkTrafType(type))
         return nullptr;
 
-    return (appId != 0 ? sqlSelectMinTrafApps : sqlSelectMinTrafs)[type];
+    return (!app.isNull() ? sqlSelectMinTrafApps : sqlSelectMinTrafs)[type];
 }
 
-const char *getSqlSelectTraffic(TrafUnitType::TrafType type, qint64 appId)
+const char *getSqlSelectTraffic(TrafUnitType::TrafType type, const StatApp &app)
 {
     static const char *const sqlSelectTrafApps[] = {
         StatSql::sqlSelectTrafAppHour,
@@ -64,10 +64,10 @@ const char *getSqlSelectTraffic(TrafUnitType::TrafType type, qint64 appId)
     if (!checkTrafType(type))
         return nullptr;
 
-    return (appId != 0 ? sqlSelectTrafApps : sqlSelectTrafs)[type];
+    return (!app.isNull() ? sqlSelectTrafApps : sqlSelectTrafs)[type];
 }
 
-const char *getSqlSelectTrafficRange(TrafUnitType::TrafType type, qint64 appId)
+const char *getSqlSelectTrafficRange(TrafUnitType::TrafType type, const StatApp &app)
 {
     static const char *const sqlSelectTrafAppRanges[] = {
         StatSql::sqlSelectTrafAppHourRange,
@@ -84,7 +84,7 @@ const char *getSqlSelectTrafficRange(TrafUnitType::TrafType type, qint64 appId)
     if (type < TrafUnitType::TrafHourly || type > TrafUnitType::TrafMonthly)
         return nullptr;
 
-    return (appId != 0 ? sqlSelectTrafAppRanges : sqlSelectTrafRanges)[type];
+    return (!app.isNull() ? sqlSelectTrafAppRanges : sqlSelectTrafRanges)[type];
 }
 
 // The period's traffic in the periods sorted from the latest one: the index skips the later ones
@@ -127,12 +127,12 @@ void TrafListModel::setType(TrafUnitType::TrafType v)
     resetLater();
 }
 
-void TrafListModel::setAppId(qint64 appId)
+void TrafListModel::setApp(const StatApp &app)
 {
-    if (m_appId == appId)
+    if (m_app == app)
         return;
 
-    m_appId = appId;
+    m_app = app;
 
     resetLater();
 }
@@ -253,14 +253,14 @@ QVector<TrafTimeBytes> TrafListModel::trafficPeriods(int row, int count) const
     if (row < 0 || count <= 0)
         return {};
 
-    const char *sqlSelectTrafficRange = getSqlSelectTrafficRange(type(), m_appId);
+    const char *sqlSelectTrafficRange = getSqlSelectTrafficRange(type(), m_app);
     if (!sqlSelectTrafficRange) {
         return { trafficRowAt(row) };
     }
 
     const int lastRow = row + count - 1;
     const QVector<TrafTimeBytes> periods = statManager()->getTrafficRange(
-            sqlSelectTrafficRange, getTrafTime(lastRow), getTrafTime(row), m_appId);
+            sqlSelectTrafficRange, getTrafTime(lastRow), getTrafTime(row), m_app);
 
     QVector<TrafTimeBytes> trafPeriods;
     trafPeriods.reserve(count);
@@ -288,7 +288,7 @@ void TrafListModel::reset()
 {
     const auto type = this->type();
 
-    const char *sqlMinTrafTime = getSqlMinTrafTime(type, m_appId);
+    const char *sqlMinTrafTime = getSqlMinTrafTime(type, m_app);
 
     beginResetModel();
 
@@ -296,7 +296,7 @@ void TrafListModel::reset()
 
     m_maxTrafTime = getMaxTrafTime(type);
 
-    m_minTrafTime = statManager()->getTrafficTime(sqlMinTrafTime, m_appId);
+    m_minTrafTime = statManager()->getTrafficTime(sqlMinTrafTime, m_app);
     if (m_minTrafTime == 0) {
         m_minTrafTime = m_maxTrafTime;
     }
@@ -317,9 +317,9 @@ bool TrafListModel::updateTableRow(const QVariantHash & /*vars*/, int row) const
 {
     m_trafRow.trafTime = getTrafTime(row);
 
-    const char *sqlSelectTraffic = getSqlSelectTraffic(type(), m_appId);
+    const char *sqlSelectTraffic = getSqlSelectTraffic(type(), m_app);
 
-    m_trafRow.bytes = statManager()->getTraffic(sqlSelectTraffic, m_trafRow.trafTime, m_appId);
+    m_trafRow.bytes = statManager()->getTraffic(sqlSelectTraffic, m_trafRow.trafTime, m_app);
 
     return true;
 }

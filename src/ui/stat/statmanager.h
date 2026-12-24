@@ -14,6 +14,7 @@
 #include <util/ioc/iocservice.h>
 #include <util/triggertimer.h>
 
+#include "statapp.h"
 #include "trafbytes.h"
 
 class LogEntryProcNew;
@@ -54,20 +55,20 @@ public:
 
     std::optional<LoggedProcess> loggedProcess(quint32 pid) const;
 
-    virtual bool deleteStatApp(qint64 appId);
+    virtual bool deleteStatApp(const StatApp &app);
 
     virtual bool resetAppTrafTotals();
 
     // The app's id by its path, -1 if not found
     qint64 getAppId(const QString &appPath);
 
-    qint32 getTrafficTime(const char *sql, qint64 appId = 0);
+    qint32 getTrafficTime(const char *sql, const StatApp &app = {});
 
-    TrafBytes getTraffic(const char *sql, qint32 trafTime, qint64 appId = 0);
+    TrafBytes getTraffic(const char *sql, qint32 trafTime, const StatApp &app = {});
 
     // The periods of the [fromTime, toTime] range having traffic, from the latest one
     QVector<TrafTimeBytes> getTrafficRange(
-            const char *sql, qint32 fromTime, qint32 toTime, qint64 appId = 0);
+            const char *sql, qint32 fromTime, qint32 toTime, const StatApp &app = {});
 
     // The traffic of the current day and month, with the pending one
     TrafBytes getTrafficDay();
@@ -130,6 +131,7 @@ private:
     qint64 createAppId(const QString &appPath, quint32 confAppId, qint64 unixTime);
     qint64 getOrCreateAppId(const QString &appPath, quint32 confAppId, qint64 unixTime = 0);
     qint64 getOrCreateCachedAppId(const QString &appPath, quint32 confAppId, qint64 unixTime = 0);
+    QVector<qint64> statAppIds(const StatApp &app);
     void updateConfAppId(qint64 appId, quint32 confAppId);
     bool deleteAppId(qint64 appId);
 
