@@ -79,6 +79,14 @@ SqliteDb::MigrateOptions migrateOptions()
     return opt;
 }
 
+// The inherited program is of another path, except a child process of the same file
+bool isOwnConfApp(const LogEntryProcNew &entry)
+{
+    const QString inheritPath = entry.inheritKernelPath();
+
+    return inheritPath.isEmpty()
+            || inheritPath.compare(entry.kernelPath(), Qt::CaseInsensitive) == 0;
+}
 }
 
 // The state of logging a traffic entry's processes
@@ -219,13 +227,15 @@ void StatManager::logClear()
     m_loggedProcessMap.clear();
 }
 
-void StatManager::addLoggedProcess(const QString &appPath, const LogEntryProcNew &entry)
+void StatManager::addLoggedProcess(
+        const QString &appPath, quint32 confAppId, const LogEntryProcNew &entry)
 {
     const quint32 pid = entry.pid();
 
     // The exited process's ID may be reused by a new process with another path
     m_loggedProcessMap.insert(pid,
             {
+                    .confAppId = confAppId,
                     .path = appPath,
                     .kernelPath = entry.kernelPath(),
                     .inheritKernelPath = entry.inheritKernelPath(),
@@ -261,9 +271,21 @@ bool StatManager::logProcNew(const LogEntryProcNew &entry, qint64 unixTime)
 {
     const QString appPath = entry.path();
 
-    addLoggedProcess(appPath, entry);
+    const bool isOwnApp = isOwnConfApp(entry);
+    const quint32 confAppId = isOwnApp ? entry.appId() : 0;
 
-    return getOrCreateCachedAppId(appPath, entry.appId(), unixTime) != INVALID_APP_ID;
+    addLoggedProcess(appPath, confAppId, entry);
+
+    const qint64 appId = getOrCreateCachedAppId(appPath, confAppId, unixTime);
+    if (appId == INVALID_APP_ID)
+        return false;
+
+    if (isOwnApp) {
+        // The path may have no program anymore
+        updateConfAppId(appId, confAppId);
+    }
+
+    return true;
 }
 
 std::optional<StatManager::LoggedProcess> StatManager::loggedProcess(quint32 pid) const
@@ -422,6 +444,17 @@ qint64 StatManager::getOrCreateCachedAppId(
     return appId;
 }
 
+void StatManager::updateConfAppId(qint64 appId, quint32 confAppId)
+{
+    SqliteStmt *stmt = getIdStmt(StatSql::sqlUpdateConfAppId, appId);
+
+    stmt->bindVar(2, DbVar::nullable(confAppId));
+
+    if (sqliteDb()->done(stmt)) {
+        emit appUpdated(appId);
+    }
+}
+
 bool StatManager::deleteAppId(qint64 appId)
 {
     SqliteStmt *stmt = getIdStmt(StatSql::sqlDeleteAppId, appId);
@@ -490,15 +523,16 @@ void StatManager::logTrafBytes(TrafLog &log, quint32 pid, const TrafBytes &bytes
     if (bytes.isEmpty())
         return;
 
-    logAppTrafBytes(log, process->path, bytes);
+    logProcessTrafBytes(log, *process, bytes);
 
     // Update sum traffic bytes
     log.sum += bytes;
 }
 
-void StatManager::logAppTrafBytes(TrafLog &log, const QString &appPath, const TrafBytes &bytes)
+void StatManager::logProcessTrafBytes(
+        TrafLog &log, const LoggedProcess &process, const TrafBytes &bytes)
 {
-    const qint64 appId = getOrCreateCachedAppId(appPath, /*confAppId=*/0, log.unixTime);
+    const qint64 appId = getOrCreateCachedAppId(process.path, process.confAppId, log.unixTime);
 
     // The DB is unavailable: the bytes are only summed for the quotas and the graph
     if (appId == INVALID_APP_ID)

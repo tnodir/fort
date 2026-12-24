@@ -65,6 +65,7 @@ void AppStatModel::initialize()
     connect(statManager(), &StatManager::trafficCleared, this, &AppStatModel::resetLater);
     connect(statManager(), &StatManager::appStatRemoved, this, &AppStatModel::resetLater);
     connect(statManager(), &StatManager::appCreated, this, &AppStatModel::resetLater);
+    connect(statManager(), &StatManager::appUpdated, this, &AppStatModel::resetLater);
 
     connect(appInfoCache(), &AppInfoCache::cacheChanged, this, &AppStatModel::refresh);
 }

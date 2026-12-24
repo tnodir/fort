@@ -427,6 +427,49 @@ TEST_F(StatTrafficTest, readPending)
     ASSERT_EQ(m_statManager.getTrafficMonth().inBytes, 120);
 }
 
+TEST_F(StatTrafficTest, confAppId)
+{
+    constexpr quint32 confAppId = 5;
+    constexpr quint32 parentConfAppId = 7;
+
+    const char *const sqlConfAppId = "SELECT conf_app_id FROM app;";
+
+    QSignalSpy appUpdatedSpy(&m_statManager, &StatManager::appUpdated);
+
+    const auto logProc = [&](quint32 appId, const QString &inheritPath = {}) {
+        LogEntryProcNew entry(procId, m_appPath);
+        entry.setAppId(appId);
+        entry.setInheritKernelPath(inheritPath);
+        return m_statManager.logProcNew(entry);
+    };
+
+    // The program is added after its path
+    ASSERT_EQ(dbValue(sqlConfAppId), 0);
+    ASSERT_TRUE(logProc(confAppId));
+    ASSERT_EQ(dbValue(sqlConfAppId), confAppId);
+    ASSERT_EQ(appUpdatedSpy.size(), 1);
+
+    ASSERT_TRUE(logProc(confAppId));
+    ASSERT_EQ(appUpdatedSpy.size(), 1);
+
+    // The parent's program isn't of the child's path
+    ASSERT_TRUE(logProc(parentConfAppId, "C:\\test\\parent.exe"));
+    ASSERT_EQ(dbValue(sqlConfAppId), confAppId);
+
+    // The path has no program anymore
+    ASSERT_TRUE(logProc(/*appId=*/0));
+    ASSERT_EQ(dbValue("SELECT count(*) FROM app WHERE conf_app_id IS NULL;"), 1);
+    ASSERT_EQ(appUpdatedSpy.size(), 2);
+
+    ASSERT_TRUE(logProc(parentConfAppId, m_appPath));
+    ASSERT_EQ(dbValue(sqlConfAppId), parentConfAppId);
+
+    // The running process's removed app is created again with its program
+    ASSERT_TRUE(m_statManager.deleteStatApp(m_statManager.getAppId(m_appPath)));
+    ASSERT_TRUE(logTraf(100, startTime));
+    ASSERT_EQ(dbValue(sqlConfAppId), parentConfAppId);
+}
+
 TEST_F(StatTrafficTest, removePending)
 {
     // The deleted program's traffic stays in the sums only

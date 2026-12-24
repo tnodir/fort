@@ -27,6 +27,8 @@ public:
     // The process's data by its Process New entry
     struct LoggedProcess
     {
+        quint32 confAppId = 0; // of the program by the process's own path
+
         QString path;
         QString kernelPath;
         QString inheritKernelPath;
@@ -87,6 +89,7 @@ signals:
 
     void appStatRemoved(qint64 appId);
     void appCreated(qint64 appId, const QString &appPath);
+    void appUpdated(qint64 appId); // it belongs to another program
     void trafficAdded(qint64 unixTime, quint64 inBytes, quint64 outBytes);
 
     void appTrafTotalsResetted();
@@ -116,7 +119,7 @@ private:
 
     void logClear();
 
-    void addLoggedProcess(const QString &appPath, const LogEntryProcNew &entry);
+    void addLoggedProcess(const QString &appPath, quint32 confAppId, const LogEntryProcNew &entry);
     void removeLoggedProcess(quint32 pid);
 
     void addCachedAppId(const QString &appPath, qint64 appId);
@@ -127,12 +130,13 @@ private:
     qint64 createAppId(const QString &appPath, quint32 confAppId, qint64 unixTime);
     qint64 getOrCreateAppId(const QString &appPath, quint32 confAppId, qint64 unixTime = 0);
     qint64 getOrCreateCachedAppId(const QString &appPath, quint32 confAppId, qint64 unixTime = 0);
+    void updateConfAppId(qint64 appId, quint32 confAppId);
     bool deleteAppId(qint64 appId);
 
     void deleteOldTraffic(qint32 trafHour);
 
     void logTrafBytes(TrafLog &log, quint32 pid, const TrafBytes &bytes);
-    void logAppTrafBytes(TrafLog &log, const QString &appPath, const TrafBytes &bytes);
+    void logProcessTrafBytes(TrafLog &log, const LoggedProcess &process, const TrafBytes &bytes);
 
     void addPendingTraffic(qint64 appId, const TrafBytes &bytes);
     void clearPendingTraffic();

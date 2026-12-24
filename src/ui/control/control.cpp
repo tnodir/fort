@@ -143,6 +143,7 @@ static const QHash<Command, const char *> g_commandNames = {
     CASE_STRING(Rpc_StatManager_trafficCleared),
     CASE_STRING(Rpc_StatManager_appStatRemoved),
     CASE_STRING(Rpc_StatManager_appCreated),
+    CASE_STRING(Rpc_StatManager_appUpdated),
     CASE_STRING(Rpc_StatManager_trafficAdded),
     CASE_STRING(Rpc_StatManager_appTrafTotalsResetted),
 
@@ -396,6 +397,7 @@ static const RpcManager g_commandManagers[] = {
     Rpc_StatManager, // Rpc_StatManager_trafficCleared,
     Rpc_StatManager, // Rpc_StatManager_appStatRemoved,
     Rpc_StatManager, // Rpc_StatManager_appCreated,
+    Rpc_StatManager, // Rpc_StatManager_appUpdated,
     Rpc_StatManager, // Rpc_StatManager_trafficAdded,
     Rpc_StatManager, // Rpc_StatManager_appTrafTotalsResetted,
 
@@ -576,6 +578,7 @@ static const qint8 g_commandValidations[] = {
     0, // Rpc_StatManager_trafficCleared,
     0, // Rpc_StatManager_appStatRemoved,
     0, // Rpc_StatManager_appCreated,
+    0, // Rpc_StatManager_appUpdated,
     0, // Rpc_StatManager_trafficAdded,
     0, // Rpc_StatManager_appTrafTotalsResetted,
 

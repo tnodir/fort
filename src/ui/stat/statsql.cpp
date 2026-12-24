@@ -5,6 +5,9 @@ const char *const StatSql::sqlSelectAppId = "SELECT app_id FROM app WHERE path =
 const char *const StatSql::sqlInsertAppId = "INSERT INTO app(conf_app_id, path, name, creat_time)"
                                             "  VALUES(?1, ?2, ?3, ?4);";
 
+const char *const StatSql::sqlUpdateConfAppId = "UPDATE app SET conf_app_id = ?2"
+                                                "  WHERE app_id = ?1 AND conf_app_id IS NOT ?2;";
+
 const char *const StatSql::sqlDeleteAppId = "DELETE FROM app WHERE app_id = ?1 RETURNING path;";
 
 const char *const StatSql::sqlAddTrafAppHour =
