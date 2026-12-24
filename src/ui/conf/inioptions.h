@@ -11,6 +11,9 @@
 #define DEFAULT_TRAF_DAY_KEEP_DAYS     365 // ~1 year
 #define DEFAULT_TRAF_MONTH_KEEP_MONTHS 36 // ~3 years
 #define DEFAULT_LOG_CONN_KEEP_COUNT    10000
+#define DEFAULT_HIST_CONN_KEEP_DAYS    30
+#define DEFAULT_HIST_CONN_KEEP_COUNT   1000000
+#define DEFAULT_HIST_TRAF_KEEP_DAYS    365 // ~1 year
 #define DEFAULT_COUNTRY_DB_URL                                                                     \
     "https://download.db-ip.com/free/dbip-country-lite-{YYYY}-{MM}.csv.gz"
 
@@ -123,6 +126,32 @@ public:
         return valueInt("stat/connKeepCount", DEFAULT_LOG_CONN_KEEP_COUNT);
     }
     void setConnKeepCount(int v) { setValue("stat/connKeepCount", v); }
+
+    // The history of the allowed connections with their traffic
+    bool histEnabled() const { return valueBool("stat/histEnabled"); }
+    void setHistEnabled(bool v) { setValue("stat/histEnabled", v); }
+
+    bool histLocalNet() const { return valueBool("stat/histLocalNet"); }
+    void setHistLocalNet(bool v) { setValue("stat/histLocalNet", v); }
+
+    int histConnKeepDays() const
+    {
+        return valueInt("stat/histConnKeepDays", DEFAULT_HIST_CONN_KEEP_DAYS);
+    }
+    void setHistConnKeepDays(int v) { setValue("stat/histConnKeepDays", v); }
+
+    int histConnKeepCount() const
+    {
+        return valueInt("stat/histConnKeepCount", DEFAULT_HIST_CONN_KEEP_COUNT);
+    }
+    void setHistConnKeepCount(int v) { setValue("stat/histConnKeepCount", v); }
+
+    // The hosts' traffic by hours
+    int histTrafKeepDays() const
+    {
+        return valueInt("stat/histTrafKeepDays", DEFAULT_HIST_TRAF_KEEP_DAYS);
+    }
+    void setHistTrafKeepDays(int v) { setValue("stat/histTrafKeepDays", v); }
 
     bool updateKeepCurrentVersion() const { return valueBool("autoUpdate/keepCurrentVersion"); }
     void setUpdateKeepCurrentVersion(bool v) { setValue("autoUpdate/keepCurrentVersion", v); }
