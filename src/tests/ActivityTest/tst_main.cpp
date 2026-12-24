@@ -1,6 +1,7 @@
 #include "tst_activity.h"
 #include "tst_activityhistory.h"
 #include "tst_activitytreemodel.h"
+#include "tst_conntraf.h"
 
 #include <QCoreApplication>
 
