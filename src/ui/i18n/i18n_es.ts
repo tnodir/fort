@@ -2963,9 +2963,9 @@ sin grupos exclusivos, CUALQUIERA de sus grupos está activado.</translation>
         <translation>Sin contraseña</translation>
     </message>
     <message>
-        <source>Open a panel from the tool bar&apos;s menus.
+        <source>Add a panel from the tool bar&apos;s &quot;Panels&quot; menu (+).
 Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</source>
-        <translation>Abra un panel desde los menús de la barra de herramientas.
+        <translation>Añada un panel desde el menú &quot;Paneles&quot; (+) de la barra de herramientas.
 O mueva aquí una ventana con el elemento &quot;Acoplar a My Fort&quot; de su menú.</translation>
     </message>
     <message>
@@ -3325,6 +3325,13 @@ para que el tráfico se bloquee antes de que se inicie el cortafuegos y mientras
     <message>
         <source>Close</source>
         <translation>Cerrar</translation>
+    </message>
+</context>
+<context>
+    <name>PanelsMenu</name>
+    <message>
+        <source>Panels</source>
+        <translation>Paneles</translation>
     </message>
 </context>
 <context>

@@ -2963,9 +2963,9 @@ or, without exclusive groups, ANY of its groups is enabled.</source>
         <translation>بدون گذرواژه</translation>
     </message>
     <message>
-        <source>Open a panel from the tool bar&apos;s menus.
+        <source>Add a panel from the tool bar&apos;s &quot;Panels&quot; menu (+).
 Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</source>
-        <translation>یک پنل را از منوهای نوار ابزار باز کنید.
+        <translation>یک پنل را از منوی &quot;پنل‌ها&quot; (+) در نوار ابزار اضافه کنید.
 یا پنجره‌ای را با گزینه &quot;الحاق به Fort من&quot; منوی آن به اینجا منتقل کنید.</translation>
     </message>
     <message>
@@ -3325,6 +3325,13 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
     <message>
         <source>Close</source>
         <translation>بستن</translation>
+    </message>
+</context>
+<context>
+    <name>PanelsMenu</name>
+    <message>
+        <source>Panels</source>
+        <translation>پنل‌ها</translation>
     </message>
 </context>
 <context>

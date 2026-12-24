@@ -2963,9 +2963,9 @@ brez ekskluzivnih skupin, KATERAKOLI od njegovih skupin.</translation>
         <translation>Brez gesla</translation>
     </message>
     <message>
-        <source>Open a panel from the tool bar&apos;s menus.
+        <source>Add a panel from the tool bar&apos;s &quot;Panels&quot; menu (+).
 Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</source>
-        <translation>Odprite podokno iz menijev orodne vrstice.
+        <translation>Dodajte podokno iz menija &quot;Podokna&quot; (+) orodne vrstice.
 Ali premaknite okno sem z elementom &quot;Zasidraj v Mojo trdnjavo&quot; njegovega menija.</translation>
     </message>
     <message>
@@ -3325,6 +3325,13 @@ da je promet blokiran pred zagonom požarnega zidu in medtem ko je ustavljen</tr
     <message>
         <source>Close</source>
         <translation>Zapri</translation>
+    </message>
+</context>
+<context>
+    <name>PanelsMenu</name>
+    <message>
+        <source>Panels</source>
+        <translation>Podokna</translation>
     </message>
 </context>
 <context>

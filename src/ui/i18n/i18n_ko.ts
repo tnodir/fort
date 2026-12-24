@@ -2963,9 +2963,9 @@ or, without exclusive groups, ANY of its groups is enabled.</source>
         <translation>암호 없음</translation>
     </message>
     <message>
-        <source>Open a panel from the tool bar&apos;s menus.
+        <source>Add a panel from the tool bar&apos;s &quot;Panels&quot; menu (+).
 Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</source>
-        <translation>도구 모음의 메뉴에서 패널을 여세요.
+        <translation>도구 모음의 &quot;패널&quot; 메뉴(+)에서 패널을 추가하세요.
 또는 창 자체 메뉴의 &quot;내 Fort에 도킹&quot; 항목으로 창을 여기로 옮기세요.</translation>
     </message>
     <message>
@@ -3325,6 +3325,13 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
     <message>
         <source>Close</source>
         <translation>닫기</translation>
+    </message>
+</context>
+<context>
+    <name>PanelsMenu</name>
+    <message>
+        <source>Panels</source>
+        <translation>패널</translation>
     </message>
 </context>
 <context>

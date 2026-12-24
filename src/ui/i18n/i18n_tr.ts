@@ -2963,9 +2963,9 @@ Bir program yalnızca özel gruplarından HERHANGİ BİRİ etkinse veya
         <translation>Parola yok</translation>
     </message>
     <message>
-        <source>Open a panel from the tool bar&apos;s menus.
+        <source>Add a panel from the tool bar&apos;s &quot;Panels&quot; menu (+).
 Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</source>
-        <translation>Araç çubuğunun menülerinden bir panel açın.
+        <translation>Araç çubuğunun &quot;Paneller&quot; menüsünden (+) bir panel ekleyin.
 Veya bir pencereyi menüsündeki &quot;Fort&apos;a Yerleştir&quot; öğesiyle buraya taşıyın.</translation>
     </message>
     <message>
@@ -3325,6 +3325,13 @@ böylece trafik güvenlik duvarı başlamadan önce ve durdurulmuşken engelleni
     <message>
         <source>Close</source>
         <translation>Kapat</translation>
+    </message>
+</context>
+<context>
+    <name>PanelsMenu</name>
+    <message>
+        <source>Panels</source>
+        <translation>Paneller</translation>
     </message>
 </context>
 <context>

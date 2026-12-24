@@ -2963,9 +2963,9 @@ hoặc nếu không có nhóm độc quyền, BẤT KỲ nhóm nào của nó đ
         <translation>Không có mật khẩu</translation>
     </message>
     <message>
-        <source>Open a panel from the tool bar&apos;s menus.
+        <source>Add a panel from the tool bar&apos;s &quot;Panels&quot; menu (+).
 Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</source>
-        <translation>Mở một bảng từ các menu của thanh công cụ.
+        <translation>Thêm một bảng từ menu &quot;Bảng&quot; (+) của thanh công cụ.
 Hoặc chuyển một cửa sổ vào đây bằng mục &quot;Gắn vào Fort của tôi&quot; trong menu của nó.</translation>
     </message>
     <message>
@@ -3325,6 +3325,13 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
     <message>
         <source>Close</source>
         <translation>Đóng</translation>
+    </message>
+</context>
+<context>
+    <name>PanelsMenu</name>
+    <message>
+        <source>Panels</source>
+        <translation>Bảng</translation>
     </message>
 </context>
 <context>

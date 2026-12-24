@@ -2963,9 +2963,9 @@ or, without exclusive groups, ANY of its groups is enabled.</source>
         <translation>无密码</translation>
     </message>
     <message>
-        <source>Open a panel from the tool bar&apos;s menus.
+        <source>Add a panel from the tool bar&apos;s &quot;Panels&quot; menu (+).
 Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</source>
-        <translation>从工具栏的菜单打开面板。
+        <translation>从工具栏的&quot;面板&quot;菜单 (+) 添加面板。
 或者通过窗口自身菜单中的&quot;停靠到我的堡垒&quot;项将窗口移到此处。</translation>
     </message>
     <message>
@@ -3325,6 +3325,13 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
     <message>
         <source>Close</source>
         <translation>关闭</translation>
+    </message>
+</context>
+<context>
+    <name>PanelsMenu</name>
+    <message>
+        <source>Panels</source>
+        <translation>面板</translation>
     </message>
 </context>
 <context>

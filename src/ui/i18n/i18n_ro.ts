@@ -2963,9 +2963,9 @@ fără grupuri exclusive, ORICARE dintre grupurile sale este activat.</translati
         <translation>Fără parolă</translation>
     </message>
     <message>
-        <source>Open a panel from the tool bar&apos;s menus.
+        <source>Add a panel from the tool bar&apos;s &quot;Panels&quot; menu (+).
 Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</source>
-        <translation>Deschideți un panou din meniurile barei de instrumente.
+        <translation>Adăugați un panou din meniul &quot;Panouri&quot; (+) al barei de instrumente.
 Sau mutați aici o fereastră cu elementul &quot;Andochează în Fortul meu&quot; din meniul său.</translation>
     </message>
     <message>
@@ -3325,6 +3325,13 @@ astfel încât traficul să fie blocat înainte de pornirea firewall-ului și c�
     <message>
         <source>Close</source>
         <translation>Închide</translation>
+    </message>
+</context>
+<context>
+    <name>PanelsMenu</name>
+    <message>
+        <source>Panels</source>
+        <translation>Panouri</translation>
     </message>
 </context>
 <context>

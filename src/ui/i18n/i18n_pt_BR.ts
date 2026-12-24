@@ -2963,9 +2963,9 @@ sem grupos exclusivos, se QUALQUER um de seus grupos estiver ativado.</translati
         <translation>Sem senha</translation>
     </message>
     <message>
-        <source>Open a panel from the tool bar&apos;s menus.
+        <source>Add a panel from the tool bar&apos;s &quot;Panels&quot; menu (+).
 Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</source>
-        <translation>Abra um painel pelos menus da barra de ferramentas.
+        <translation>Adicione um painel pelo menu &quot;Painéis&quot; (+) da barra de ferramentas.
 Ou mova uma janela para cá pelo item &quot;Acoplar ao Meu Forte&quot; do seu menu.</translation>
     </message>
     <message>
@@ -3325,6 +3325,13 @@ para que o tráfego seja bloqueado antes de o firewall iniciar e enquanto ele es
     <message>
         <source>Close</source>
         <translation>Fechar</translation>
+    </message>
+</context>
+<context>
+    <name>PanelsMenu</name>
+    <message>
+        <source>Panels</source>
+        <translation>Painéis</translation>
     </message>
 </context>
 <context>

@@ -2963,9 +2963,9 @@ oder, ohne exklusive Gruppen, IRGENDEINE seiner Gruppen aktiviert ist.</translat
         <translation>Kein Passwort</translation>
     </message>
     <message>
-        <source>Open a panel from the tool bar&apos;s menus.
+        <source>Add a panel from the tool bar&apos;s &quot;Panels&quot; menu (+).
 Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</source>
-        <translation>Öffnen Sie ein Panel über die Menüs der Symbolleiste.
+        <translation>Fügen Sie ein Panel über das Menü &quot;Panels&quot; (+) der Symbolleiste hinzu.
 Oder verschieben Sie ein Fenster mit dem Eintrag &quot;In Mein Fort andocken&quot; seines Menüs hierher.</translation>
     </message>
     <message>
@@ -3325,6 +3325,13 @@ damit der Datenverkehr vor dem Start der Firewall und während sie gestoppt ist 
     <message>
         <source>Close</source>
         <translation>Schließen</translation>
+    </message>
+</context>
+<context>
+    <name>PanelsMenu</name>
+    <message>
+        <source>Panels</source>
+        <translation>Panels</translation>
     </message>
 </context>
 <context>

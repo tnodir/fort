@@ -2963,9 +2963,9 @@ lub, bez grup wyłącznych, DOWOLNA z jego grup jest włączona.</translation>
         <translation>Brak hasła</translation>
     </message>
     <message>
-        <source>Open a panel from the tool bar&apos;s menus.
+        <source>Add a panel from the tool bar&apos;s &quot;Panels&quot; menu (+).
 Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</source>
-        <translation>Otwórz panel z menu paska narzędzi.
+        <translation>Dodaj panel z menu &quot;Panele&quot; (+) paska narzędzi.
 Lub przenieś tu okno pozycją &quot;Zadokuj w Moim Forcie&quot; jego menu.</translation>
     </message>
     <message>
@@ -3325,6 +3325,13 @@ aby ruch był blokowany przed startem zapory i gdy jest zatrzymana</translation>
     <message>
         <source>Close</source>
         <translation>Zamknij</translation>
+    </message>
+</context>
+<context>
+    <name>PanelsMenu</name>
+    <message>
+        <source>Panels</source>
+        <translation>Panele</translation>
     </message>
 </context>
 <context>
