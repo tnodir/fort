@@ -1,22 +1,15 @@
 #ifndef CONNFILTERAREA_H
 #define CONNFILTERAREA_H
 
-#include <QWidget>
-
 #include <array>
 
 #include <util/conf/connlistfilter.h>
 
-QT_FORWARD_DECLARE_CLASS(QCheckBox)
-QT_FORWARD_DECLARE_CLASS(QFrame)
-QT_FORWARD_DECLARE_CLASS(QPushButton)
-QT_FORWARD_DECLARE_CLASS(QToolButton)
+#include "connbasefilterarea.h"
 
-class App;
-class FlagMenu;
 class LabelSpinCombo;
 
-class ConnFilterArea : public QWidget
+class ConnFilterArea : public ConnBaseFilterArea
 {
     Q_OBJECT
 
@@ -27,48 +20,33 @@ public:
 
     const ConnListFilter &filter() const { return m_filter; }
 
-    /* Shows the program's item checked */
-    void setApp(const App &app, const QString &appName);
-
-    void retranslateUi();
+    void retranslateUi() override;
 
 signals:
     void connsLimitChanged(); // by the user's edits only
-    void filterChanged(); // by the user's edits only
+
+protected:
+    bool updateFilter() override;
+
+    bool isMenuFiltered() const override;
+    void resetMenuFilters() override;
 
 private:
     void setupUi();
-    void setupFilterButton();
     void setupConnsLimit();
     void setupCheckBoxes();
-    void setupApp();
-    void setupClearFilter();
-    void setupFlagMenus();
-
-    void onFilterEdited();
-    void clearMenuFilters(); // of the Filters button's menu only
+    void setupActionMenu();
 
     // The Filters button's menu's check boxes of the flags
     std::array<QCheckBox *, 2> menuFlagBoxes() const;
 
-    /* Returns whether the filter is changed */
-    bool updateFilter();
-
-    void updateFilterIcon();
-
 private:
     ConnListFilter m_filter;
-    ConnApp m_app; // of the program's item
 
-    QPushButton *m_btFilter = nullptr;
     LabelSpinCombo *m_lscConnsLimit = nullptr;
     QCheckBox *m_cbAlerted = nullptr;
     QCheckBox *m_cbTerminated = nullptr;
-    QFrame *m_appSeparator = nullptr;
-    QCheckBox *m_cbApp = nullptr;
-    QToolButton *m_btClearFilter = nullptr;
     FlagMenu *m_actionMenu = nullptr;
-    FlagMenu *m_directionMenu = nullptr;
 };
 
 #endif // CONNFILTERAREA_H

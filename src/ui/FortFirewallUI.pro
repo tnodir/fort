@@ -99,6 +99,7 @@ SOURCES += \
     form/activity/activitycontroller.cpp \
     form/activity/activitygraph.cpp \
     form/activity/activitywindow.cpp \
+    form/conn/connbasefilterarea.cpp \
     form/conn/connectionscontroller.cpp \
     form/conn/connectionswindow.cpp \
     form/conn/connfilterarea.cpp \
@@ -565,6 +566,7 @@ HEADERS += \
     form/activity/activitycontroller.h \
     form/activity/activitygraph.h \
     form/activity/activitywindow.h \
+    form/conn/connbasefilterarea.h \
     form/conn/connectionscontroller.h \
     form/conn/connectionswindow.h \
     form/conn/connfilterarea.h \
