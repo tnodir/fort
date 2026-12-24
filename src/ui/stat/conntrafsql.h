@@ -4,6 +4,7 @@
 class ConnTrafSql
 {
 public:
+    static const char *const sqlSelectAppId;
     static const char *const sqlUpsertApp;
     static const char *const sqlUpsertHost;
     static const char *const sqlSelectHourHosts;
@@ -25,6 +26,14 @@ public:
     static const char *const sqlDeleteOldTrafHostHour;
     static const char *const sqlDeleteOldHosts;
     static const char *const sqlDeleteOldApps;
+
+    static const char *const sqlDeleteAllHistory;
+
+    static const char *const sqlDeleteAppConnFlows;
+    static const char *const sqlDeleteAppConns;
+    static const char *const sqlDeleteAppTraf;
+    static const char *const sqlDeleteUnusedApps;
+    static const char *const sqlDeleteUnusedHosts;
 };
 
 #endif // CONNTRAFSQL_H

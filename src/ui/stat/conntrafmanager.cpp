@@ -34,6 +34,7 @@ const QLoggingCategory LC("connTraf");
 inline constexpr int DATABASE_USER_VERSION = 1;
 
 inline constexpr int flushMsecs = 60 * 1000;
+inline constexpr int changedMsecs = 500;
 
 inline constexpr qint64 hostWaitMsecs = 5 * 1000;
 
@@ -178,9 +179,16 @@ ConnTrafManager::ConnTrafManager(const QString &filePath, QObject *parent, quint
     QObject(parent),
     m_sqliteDb(new SqliteDb(filePath, openFlags)),
     m_ids(m_sqliteDb.data()),
-    m_hostWaits(hostWaitMsecs)
+    m_hostWaits(hostWaitMsecs),
+    m_changedTimer(changedMsecs)
 {
     connect(&m_flushTimer, &QTimer::timeout, this, &ConnTrafManager::flush);
+    connect(&m_changedTimer, &QTimer::timeout, this, &ConnTrafManager::historyChanged);
+}
+
+void ConnTrafManager::emitHistoryChanged()
+{
+    m_changedTimer.startTrigger();
 }
 
 void ConnTrafManager::setUp()
@@ -247,22 +255,23 @@ void ConnTrafManager::setFlushTimerActive(bool active)
 
 void ConnTrafManager::setupDb()
 {
-    if (sqliteDb()->isOpened())
+    if (sqliteDb()->isOpened() || !openDb())
         return;
 
-    // Anew after a failed opening
-    sqliteDb()->close();
+    restoreOpenConns();
+}
 
+bool ConnTrafManager::openDb()
+{
     SqliteDb::MigrateOptions opt = {
         .sqlDir = ":/stat/migrations/conn_traf",
         .version = DATABASE_USER_VERSION,
         .recreate = true,
     };
 
-    if (!sqliteDb()->openAndMigrate(opt))
-        return;
+    sqliteDb()->close();
 
-    restoreOpenConns();
+    return sqliteDb()->openAndMigrate(opt);
 }
 
 // The flows' ids restart by the reboot: the older rows stay with their last traffic's time
@@ -546,6 +555,7 @@ bool ConnTrafManager::writeFlows(bool withYoung)
 
     if (ok) {
         finishFlowWrites(writes);
+        emitHistoryChanged();
     } else {
         qCWarning(LC) << "Write error:" << sqliteDb()->errorMessage();
 
@@ -708,6 +718,96 @@ bool ConnTrafManager::writeClosedConns()
     return !sqliteDb()->isAutoCommit();
 }
 
+bool ConnTrafManager::clearHistory()
+{
+    // No file till the history is enabled
+    if (!FileUtil::fileExists(sqliteDb()->filePath()))
+        return true;
+
+    if (!beginClear() || !endClear(sqliteDb()->execute(ConnTrafSql::sqlDeleteAllHistory)))
+        return false;
+
+    m_openConns.clear();
+
+    for (ConnTrafFlow &flow : m_flows) {
+        flow.connId = 0;
+    }
+
+    return true;
+}
+
+bool ConnTrafManager::clearAppHistory(const QString &appPath)
+{
+    QList<quint64> flowIds;
+
+    if (!beginClear() || !endClear(deleteAppRows(appPath, flowIds)))
+        return false;
+
+    // The deleted rows' ids are used anew
+    for (const quint64 flowId : flowIds) {
+        m_openConns.remove(flowId);
+
+        const auto it = m_flows.find(flowId);
+        if (it != m_flows.end()) {
+            it->connId = 0;
+        }
+    }
+
+    return true;
+}
+
+// Only the opened flows are left by the write, without unwritten traffic
+bool ConnTrafManager::beginClear()
+{
+    return sqliteDb()->isOpened() && writeFlows(/*withYoung=*/true) && beginWriteTransaction();
+}
+
+bool ConnTrafManager::endClear(bool ok)
+{
+    endTransaction(ok);
+
+    if (!ok)
+        return false;
+
+    m_ids.clear();
+
+    sqliteDb()->vacuum(); // Vacuum outside of transaction
+
+    emitHistoryChanged();
+
+    return true;
+}
+
+bool ConnTrafManager::deleteAppRows(const QString &appPath, QList<quint64> &flowIds)
+{
+    const qint64 appId = DbQuery(sqliteDb())
+                                 .sql(ConnTrafSql::sqlSelectAppId)
+                                 .vars({ appPath })
+                                 .execute()
+                                 .toLongLong();
+    if (appId == 0)
+        return false;
+
+    const bool ok = DbQuery(sqliteDb())
+                            .sql(ConnTrafSql::sqlDeleteAppConnFlows)
+                            .vars({ appId })
+                            .walkRows([&](const SqliteStmt &stmt) {
+                                flowIds.append(stmt.columnUInt64(0));
+                                return true;
+                            });
+    if (!ok)
+        return false;
+
+    for (const char *sql : { ConnTrafSql::sqlDeleteAppConns, ConnTrafSql::sqlDeleteAppTraf }) {
+        if (!DbQuery(sqliteDb()).sql(sql).vars({ appId }).executeOk())
+            return false;
+    }
+
+    // The program stays, while it's of other programs' inherited connections
+    return sqliteDb()->execute(ConnTrafSql::sqlDeleteUnusedApps)
+            && sqliteDb()->execute(ConnTrafSql::sqlDeleteUnusedHosts);
+}
+
 void ConnTrafManager::deleteOldRows()
 {
     const qint32 trafHour = DateUtil::getUnixHour(DateUtil::getUnixTime());
@@ -717,8 +817,13 @@ void ConnTrafManager::deleteOldRows()
     bool deleted = deleteOldConns(trafHour) || deleteExcessConns();
     deleted |= deleteOldTraf(trafHour);
 
+    if (!commitTransaction())
+        return;
+
     // The rest is deleted by the next flushes
-    if (commitTransaction() && !deleted) {
+    if (deleted) {
+        emitHistoryChanged();
+    } else {
         m_deletedHour = trafHour;
     }
 }

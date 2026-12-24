@@ -1,5 +1,7 @@
 #include "conntrafsql.h"
 
+const char *const ConnTrafSql::sqlSelectAppId = "SELECT app_id FROM app WHERE path = ?1;";
+
 // The program's id is of its last own connection: an inherited one has none
 const char *const ConnTrafSql::sqlUpsertApp =
         "INSERT INTO app(conf_app_id, path, traf_time) VALUES(?1, ?2, ?3)"
@@ -81,8 +83,31 @@ const char *const ConnTrafSql::sqlDeleteOldTrafHostHour =
 
 const char *const ConnTrafSql::sqlDeleteOldHosts = "DELETE FROM host WHERE traf_time < ?1;";
 
-const char *const ConnTrafSql::sqlDeleteOldApps =
-        "DELETE FROM app AS t"
-        "  WHERE traf_time < ?1"
-        "    AND NOT EXISTS (SELECT 1 FROM conn c WHERE c.app_id = t.app_id)"
-        "    AND NOT EXISTS (SELECT 1 FROM conn c WHERE c.inherit_app_id = t.app_id);";
+#define SQL_DELETE_APPS_WITHOUT_CONNS(where)                                                       \
+    "DELETE FROM app AS t"                                                                         \
+    "  WHERE " where "    AND NOT EXISTS (SELECT 1 FROM conn c WHERE c.app_id = t.app_id)"         \
+    "    AND NOT EXISTS (SELECT 1 FROM conn c WHERE c.inherit_app_id = t.app_id);"
+
+const char *const ConnTrafSql::sqlDeleteOldApps = SQL_DELETE_APPS_WITHOUT_CONNS("traf_time < ?1");
+
+const char *const ConnTrafSql::sqlDeleteAllHistory = "DELETE FROM conn;"
+                                                     "DELETE FROM conn_flow;"
+                                                     "DELETE FROM traffic_host_hour;"
+                                                     "DELETE FROM host;"
+                                                     "DELETE FROM app;";
+
+const char *const ConnTrafSql::sqlDeleteAppConnFlows =
+        "DELETE FROM conn_flow"
+        "  WHERE conn_id IN (SELECT conn_id FROM conn WHERE app_id = ?1)"
+        "  RETURNING flow_id;";
+
+const char *const ConnTrafSql::sqlDeleteAppConns = "DELETE FROM conn WHERE app_id = ?1;";
+
+const char *const ConnTrafSql::sqlDeleteAppTraf =
+        "DELETE FROM traffic_host_hour WHERE app_id = ?1;";
+
+const char *const ConnTrafSql::sqlDeleteUnusedApps =
+        SQL_DELETE_APPS_WITHOUT_CONNS("app_id NOT IN (SELECT app_id FROM traffic_host_hour)");
+
+const char *const ConnTrafSql::sqlDeleteUnusedHosts =
+        "DELETE FROM host WHERE host_id NOT IN (SELECT host_id FROM traffic_host_hour);";

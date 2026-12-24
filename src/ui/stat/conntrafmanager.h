@@ -16,6 +16,7 @@
 #include <util/ioc/iocservice.h>
 #include <util/net/processipkey.h>
 #include <util/net/tcpconn.h>
+#include <util/triggertimer.h>
 
 #include "conntrafflow.h"
 #include "conntrafids.h"
@@ -49,10 +50,21 @@ public:
     // The host name resolved after the flows' CONN
     void updateConnHost(const ProcessIpKey &key, const QString &name);
 
+    // Delete the connections and the traffic, and shrink the file. The opened connections are
+    // written anew by the next flushes, with their further traffic
+    virtual bool clearHistory();
+    virtual bool clearAppHistory(const QString &appPath);
+
     // Once a minute: writes the flows and deletes the rows over the limits
     void flush();
 
+signals:
+    void historyChanged();
+
 protected:
+    // Anew after a failed opening
+    bool openDb();
+
     virtual bool readTcpConns(QSet<TcpConn> &conns) const;
 
     bool isFlushTimerActive() const { return m_flushTimer.isActive(); }
@@ -71,6 +83,8 @@ private:
         qint64 connId = 0; // the row's id
         LogEntryConn conn; // its process, protocol, addresses and time only
     };
+
+    void emitHistoryChanged();
 
     void setupByConfIni();
     void setupHistory();
@@ -106,6 +120,10 @@ private:
     bool writeHostTraf(const ConnTrafFlow &flow, qint64 appId);
     bool writeClosedConns();
 
+    bool beginClear();
+    bool endClear(bool ok);
+    bool deleteAppRows(const QString &appPath, QList<quint64> &flowIds);
+
     void deleteOldRows();
     bool deleteOldConns(qint32 trafHour);
     bool deleteExcessConns();
@@ -134,6 +152,7 @@ private:
     ExpiringHash<ProcessIpKey, bool> m_hostWaits; // the flows logged without the process's name
 
     QTimer m_flushTimer;
+    TriggerTimer m_changedTimer;
 };
 
 #endif // CONNTRAFMANAGER_H
