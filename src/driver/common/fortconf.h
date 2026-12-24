@@ -884,9 +884,6 @@ typedef struct fort_conf_zones_conn_filtered_opt
 #define FORT_CONF_HOST_IPS_COUNT(name_n, zones_mask, ip_n)                                         \
     ((UINT64) (ip_n) * ((name_n) + ((zones_mask) != 0)))
 
-typedef FORT_CONF_APP_FIND_RESULT fort_conf_app_exe_find_func(
-        PCFORT_CONF conf, PVOID context, PCFORT_APP_PATH path);
-
 typedef BOOL fort_conf_zones_ip_included_func(
         void *ctx, PCFORT_CONF_META_CONN conn, UCHAR *zone_id, UINT32 zones_mask);
 
@@ -943,16 +940,6 @@ FORT_API UINT32 fort_conf_proxy_id_mask(UCHAR proxy_id);
 
 FORT_API BOOL fort_conf_groups_rules_conn_filtered(PCFORT_CONF_GROUPS groups,
         PCFORT_CONF_RULES_RT rules_rt, PFORT_CONF_META_CONN conn, UINT32 groups_mask);
-
-FORT_API BOOL fort_conf_app_exe_equal(PCFORT_APP_ENTRY app_entry, PCFORT_APP_PATH path);
-
-FORT_API FORT_CONF_APP_FIND_RESULT fort_conf_app_entry_find_result(PCFORT_APP_ENTRY app_entry);
-
-FORT_API FORT_CONF_APP_FIND_RESULT fort_conf_app_exe_find(
-        PCFORT_CONF conf, PVOID context, PCFORT_APP_PATH path);
-
-FORT_API FORT_CONF_APP_FIND_RESULT fort_conf_app_find(PCFORT_CONF conf, PCFORT_APP_PATH path,
-        fort_conf_app_exe_find_func *exe_find_func, PVOID exe_context);
 
 FORT_API BOOL fort_conf_rules_rt_conn_filtered(
         PCFORT_CONF_RULES_RT rules_rt, PFORT_CONF_META_CONN conn, UINT16 rule_id);

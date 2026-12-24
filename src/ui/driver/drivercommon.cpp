@@ -2,6 +2,7 @@
 
 #include <common/fort_wildmatch.h>
 #include <common/fortconf.h>
+#include <common/fortconf_app.h>
 #include <common/fortconf_conn.h>
 #include <common/fortconf_proxy.h>
 #include <common/fortconf_valid.h>
