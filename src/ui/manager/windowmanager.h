@@ -306,6 +306,7 @@ private:
         FormPointer(WindowGraphs),
         FormPointer(WindowProxies),
         FormPointer(WindowSetupWizard),
+        FormPointer(WindowConnHistory),
     };
 
     // The graphs' windows but the main one (of m_forms)

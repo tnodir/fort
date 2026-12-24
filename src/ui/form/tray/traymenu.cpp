@@ -78,6 +78,8 @@ const WindowActionInfo windowActionInfos[] = {
             QT_TRANSLATE_NOOP("TrayMenu", "Activity") },
     { WindowConnections, ":/icons/connect.png", "connectionsAction", HotKey::connections,
             QT_TRANSLATE_NOOP("TrayMenu", "Connections") },
+    { WindowConnHistory, ":/icons/report.png", "connHistoryAction", HotKey::connHistory,
+            QT_TRANSLATE_NOOP("TrayMenu", "Connections History") },
     { WindowFilterSim, ":/icons/filter.png", "filterSimAction", HotKey::filterSim,
             QT_TRANSLATE_NOOP("TrayMenu", "Filter Simulator") },
     { WindowGraph, /*iconPath=*/nullptr, "graphAction", HotKey::graph,
@@ -349,7 +351,8 @@ void TrayMenu::setupStatisticsMenu()
     m_statisticsMenu = new QMenu(this);
     m_statisticsMenu->setIcon(IconCache::icon(":/icons/chart_bar.png"));
 
-    addWindowActions(m_statisticsMenu, { WindowTraffic, WindowActivity, WindowConnections });
+    addWindowActions(m_statisticsMenu,
+            { WindowTraffic, WindowActivity, WindowConnections, WindowConnHistory });
 
     m_statisticsMenu->addSeparator();
 

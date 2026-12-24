@@ -22,6 +22,7 @@ const char *const list[] = {
     traffic,
     activity,
     connections,
+    connHistory,
     filterSim,
     graph,
     filter,

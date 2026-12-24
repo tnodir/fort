@@ -2,6 +2,7 @@
 
 #include <form/activity/activitywindow.h>
 #include <form/conn/connectionswindow.h>
+#include <form/conn/connhistorywindow.h>
 #include <form/filtersim/filtersimwindow.h>
 #include <form/graph/graphswindow.h>
 #include <form/graph/graphwindow.h>
@@ -70,6 +71,7 @@ static const createWindow_func createWindow_funcList[] = {
     &createWindow<GraphsWindow>,
     &createWindow<ProxiesWindow>,
     &createWindow<SetupWizardWindow>,
+    &createWindow<ConnHistoryWindow>,
 };
 
 static_assert(sizeof(createWindow_funcList) / sizeof(createWindow_funcList[0]) == WindowCount,

@@ -95,6 +95,8 @@ void HistoryModel::setUnit(TrafUnitType::TrafUnit v)
 
 void HistoryModel::reset()
 {
+    cancelResetLater();
+
     if (!isActive()) {
         m_isLoaded = false;
         return;
@@ -106,16 +108,20 @@ void HistoryModel::reset()
     endResetModel();
 }
 
-void HistoryModel::onHistoryChanged()
+void HistoryModel::reload()
 {
-    if (!isAutoReloaded() && m_isLoaded)
-        return;
-
     emit rowsAboutToBeReloaded();
 
     reset();
 
     emit rowsReloaded();
+}
+
+void HistoryModel::onHistoryChanged()
+{
+    if (isAutoReloaded() || !m_isLoaded) {
+        reload();
+    }
 }
 
 void HistoryModel::onAppInfosChanged()

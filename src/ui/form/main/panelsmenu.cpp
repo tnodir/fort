@@ -30,6 +30,7 @@ inline constexpr WindowCode panelCodes[] = {
     WindowTraffic,
     WindowActivity,
     WindowConnections,
+    WindowConnHistory,
 };
 
 constexpr quint32 panelCodesMask()

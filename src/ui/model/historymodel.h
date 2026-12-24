@@ -48,8 +48,10 @@ public:
 public slots:
     void reset() override;
 
+    // The same rows with the new ones
+    void reload();
+
 signals:
-    // By the history's change
     void rowsAboutToBeReloaded();
     void rowsReloaded();
 

@@ -18,6 +18,7 @@ const char *const services = "services";
 const char *const traffic = "traffic";
 const char *const activity = "activity";
 const char *const connections = "connections";
+const char *const connHistory = "connHistory";
 const char *const filterSim = "filterSim";
 const char *const graph = "graph";
 
@@ -410,6 +411,11 @@ public:
     void setStatAppListHeader(const QByteArray &v) { setValue("statWindow/appListHeader", v); }
 
     static QString connWindowGroup() { return "connWindow"; }
+
+    static QString connHistoryWindowGroup() { return "connHistoryWindow"; }
+
+    int connHistoryTrafUnit() const { return valueInt("connHistoryWindow/trafUnit"); }
+    void setConnHistoryTrafUnit(int v) { setValue("connHistoryWindow/trafUnit", v); }
 
     static QString activityWindowGroup() { return "activityWindow"; }
 
