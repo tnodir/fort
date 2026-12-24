@@ -31,6 +31,9 @@ const std::array trafKeepDayValues = { 60, -1, 90, 180, 365, 365 * 3, 365 * 5, 3
 const std::array trafKeepMonthValues = { 2, -1, 3, 6, 12, 12 * 3, 12 * 5, 12 * 10 };
 const std::array logIpKeepCountValues = { 3000, 1000, 5000, 10000, 50000, 100000, 500000, 1000000,
     5000000, 10000000 };
+const std::array histConnKeepDayValues = { 60, -1, 30, 90, 180, 365, 365 * 3 };
+const std::array histConnKeepCountValues = { 3000000, 0, 100000, 500000, 1000000, 5000000,
+    10000000 };
 const std::array quotaValues = { 10, 0, 100, 500, 1024, 8 * 1024, 10 * 1024, 30 * 1024, 50 * 1024,
     100 * 1024 };
 
@@ -68,6 +71,12 @@ void StatisticsPage::onResetToDefault()
     m_cbLogAlertedConn->setChecked(false);
     m_cbClearConnOnExit->setChecked(true);
     m_lscConnKeepCount->spinBox()->setValue(DEFAULT_LOG_CONN_KEEP_COUNT);
+
+    m_cbHistEnabled->setChecked(false);
+    m_cbHistLocalNet->setChecked(false);
+    m_lscHistConnKeepDays->spinBox()->setValue(DEFAULT_HIST_CONN_KEEP_DAYS);
+    m_lscHistConnKeepCount->spinBox()->setValue(DEFAULT_HIST_CONN_KEEP_COUNT);
+    m_lscHistTrafKeepDays->spinBox()->setValue(DEFAULT_HIST_TRAF_KEEP_DAYS);
 }
 
 void StatisticsPage::onAboutToSave()
@@ -80,6 +89,7 @@ void StatisticsPage::onRetranslateUi()
 {
     m_gbTraffic->setTitle(tr("Traffic"));
     m_gbConn->setTitle(tr("Connections"));
+    m_gbHist->setTitle(tr("Connections History"));
 
     m_cbLogStat->setText(tr("Collect Traffic Statistics"));
     m_cbLogStatNoFilter->setText(tr("Collect Traffic, when Filter Disabled"));
@@ -112,10 +122,22 @@ void StatisticsPage::onRetranslateUi()
     m_cbClearConnOnExit->setText(tr("Clear connections on exit (reduce disk writes)"));
     m_lscConnKeepCount->label()->setText(tr("Keep count for connections:"));
 
+    m_cbHistEnabled->setText(tr("Collect history of connections"));
+    m_cbHistEnabled->setToolTip(
+            tr("Keep the allowed connections with their traffic, and the hosts' traffic by hours"));
+    m_cbHistLocalNet->setText(tr("Collect Local Network connections"));
+    m_cbHistLocalNet->setToolTip(tr("Collected only when 'Filter Local Network' is turned on"));
+    m_lscHistConnKeepDays->label()->setText(tr("Keep connections:"));
+    m_lscHistConnKeepDays->spinBox()->setSuffix(tr(" day(s)"));
+    m_lscHistConnKeepCount->label()->setText(tr("Keep count for connections:"));
+    m_lscHistTrafKeepDays->label()->setText(tr("Keep hosts' traffic:"));
+    m_lscHistTrafKeepDays->spinBox()->setSuffix(tr(" day(s)"));
+
     retranslateTrafKeepDayNames();
     retranslateTrafKeepMonthNames();
     retranslateQuotaNames();
     retranslateConnKeepCountNames();
+    retranslateHistKeepNames();
 }
 
 void StatisticsPage::retranslateTrafKeepDayNames()
@@ -125,6 +147,7 @@ void StatisticsPage::retranslateTrafKeepDayNames()
 
     m_lscTrafHourKeepDays->setNames(list);
     m_lscTrafDayKeepDays->setNames(list);
+    m_lscHistTrafKeepDays->setNames(list);
 }
 
 void StatisticsPage::retranslateTrafKeepMonthNames()
@@ -159,6 +182,15 @@ void StatisticsPage::retranslateConnKeepCountNames()
         "10M" };
 
     m_lscConnKeepCount->setNames(list);
+}
+
+void StatisticsPage::retranslateHistKeepNames()
+{
+    m_lscHistConnKeepDays->setNames({ tr("Custom"), tr("Forever"), tr("1 month"), tr("3 months"),
+            tr("6 months"), tr("1 year"), tr("3 years") });
+
+    m_lscHistConnKeepCount->setNames(
+            { tr("Custom"), tr("No limit"), "100K", "500K", "1M", "5M", "10M" });
 }
 
 void StatisticsPage::setupUi()
@@ -196,10 +228,11 @@ QLayout *StatisticsPage::setupColumn1()
 
 QLayout *StatisticsPage::setupColumn2()
 {
-    auto layout = new QVBoxLayout();
-    layout->setSpacing(10);
+    // Connections History Group Box
+    setupHistBox();
 
-    layout->addStretch();
+    auto layout = ControlUtil::createVLayoutByWidgets({ m_gbHist, /*stretch*/ nullptr });
+    layout->setSpacing(10);
 
     return layout;
 }
@@ -375,4 +408,47 @@ void StatisticsPage::setupLogConn()
             logConnKeepCountList, {},
             iniValueSetter(&IniOptions::connKeepCount, &IniOptions::setConnKeepCount));
     m_lscConnKeepCount->setObjectName("lscConnKeepCount");
+}
+
+void StatisticsPage::setupHistBox()
+{
+    setupHist();
+    setupHistKeep();
+
+    // Layout
+    auto layout = ControlUtil::createVLayoutByWidgets(
+            { m_cbHistEnabled, m_cbHistLocalNet, ControlUtil::createSeparator(),
+                    m_lscHistConnKeepDays, m_lscHistConnKeepCount, m_lscHistTrafKeepDays });
+
+    m_gbHist = new QGroupBox();
+    m_gbHist->setLayout(layout);
+}
+
+void StatisticsPage::setupHist()
+{
+    m_cbHistEnabled = createIniCheckBox(&IniOptions::histEnabled, &IniOptions::setHistEnabled);
+    m_cbHistEnabled->setObjectName("cbHistEnabled");
+    m_cbHistEnabled->setFont(GuiUtil::fontBold());
+
+    m_cbHistLocalNet = createIniCheckBox(&IniOptions::histLocalNet, &IniOptions::setHistLocalNet);
+    m_cbHistLocalNet->setObjectName("cbHistLocalNet");
+}
+
+void StatisticsPage::setupHistKeep()
+{
+    m_lscHistConnKeepDays = ControlUtil::createSpinCombo({ ini().histConnKeepDays(), -1, 9999 },
+            SpinCombo::makeValuesList(histConnKeepDayValues), {},
+            iniValueSetter(&IniOptions::histConnKeepDays, &IniOptions::setHistConnKeepDays));
+    m_lscHistConnKeepDays->setObjectName("lscHistConnKeepDays");
+
+    m_lscHistConnKeepCount = ControlUtil::createSpinCombo(
+            { ini().histConnKeepCount(), 0, 999999999 },
+            SpinCombo::makeValuesList(histConnKeepCountValues), {},
+            iniValueSetter(&IniOptions::histConnKeepCount, &IniOptions::setHistConnKeepCount));
+    m_lscHistConnKeepCount->setObjectName("lscHistConnKeepCount");
+
+    m_lscHistTrafKeepDays = ControlUtil::createSpinCombo({ ini().histTrafKeepDays(), -1, 9999 },
+            SpinCombo::makeValuesList(trafKeepDayValues), {},
+            iniValueSetter(&IniOptions::histTrafKeepDays, &IniOptions::setHistTrafKeepDays));
+    m_lscHistTrafKeepDays->setObjectName("lscHistTrafKeepDays");
 }

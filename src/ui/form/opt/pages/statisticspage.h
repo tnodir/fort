@@ -28,6 +28,7 @@ private:
     void retranslateTrafKeepMonthNames();
     void retranslateQuotaNames();
     void retranslateConnKeepCountNames();
+    void retranslateHistKeepNames();
 
     void setupUi();
     QLayout *setupColumn1();
@@ -42,10 +43,14 @@ private:
     void setupQuota();
     void setupConnBox();
     void setupLogConn();
+    void setupHistBox();
+    void setupHist();
+    void setupHistKeep();
 
 private:
     QGroupBox *m_gbTraffic = nullptr;
     QGroupBox *m_gbConn = nullptr;
+    QGroupBox *m_gbHist = nullptr;
 
     QCheckBox *m_cbLogStat = nullptr;
     QCheckBox *m_cbLogStatNoFilter = nullptr;
@@ -63,6 +68,11 @@ private:
     QCheckBox *m_cbLogAlertedConn = nullptr;
     QCheckBox *m_cbClearConnOnExit = nullptr;
     LabelSpinCombo *m_lscConnKeepCount = nullptr;
+    QCheckBox *m_cbHistEnabled = nullptr;
+    QCheckBox *m_cbHistLocalNet = nullptr;
+    LabelSpinCombo *m_lscHistConnKeepDays = nullptr;
+    LabelSpinCombo *m_lscHistConnKeepCount = nullptr;
+    LabelSpinCombo *m_lscHistTrafKeepDays = nullptr;
 };
 
 #endif // STATISTICSPAGE_H
