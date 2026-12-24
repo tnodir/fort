@@ -39,6 +39,12 @@ public:
 
     QString rowsAsFilter(const QVector<int> &rows) const;
 
+    // The connection's text, tool tip, icon or font
+    static QVariant connData(const ConnRow &connRow, ConnListColumn column, int role);
+
+    // The recorded host's name, else the address; the tool tip shows both
+    static QString recordedHostText(const Conn &conn, int role = Qt::DisplayRole);
+
     static QString reasonText(FortConnReason reason);
     static QString reasonIconPath(FortConnReason reason);
     static QString reasonDetailsText(const Conn &conn);
@@ -116,11 +122,6 @@ private:
 
     QVariant headerDataDisplay(int section, int role) const;
     QVariant headerDataDecoration(int section) const;
-
-    QVariant dataDisplay(const QModelIndex &index, int role) const;
-    QVariant dataDecoration(const QModelIndex &index) const;
-    QVariant dataDecorationAction(const ConnRow &connRow) const;
-    QVariant dataFont(const QModelIndex &index) const;
 
     void updateConnRows(qint64 oldIdMin, qint64 oldIdMax, qint64 idMin, qint64 idMax);
     void removeConnRows(qint64 idMin, int count);

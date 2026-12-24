@@ -211,6 +211,51 @@ static const dataDisplay_func dataDisplay_funcList[] = {
     &dataDisplayTime,
 };
 
+QVariant dataDisplay(const ConnRow &connRow, ConnListColumn column, int role)
+{
+    const dataDisplay_func func = dataDisplay_funcList[int(column)];
+
+    return func(connRow, role);
+}
+
+QVariant dataDecorationAction(const ConnRow &connRow)
+{
+    const auto iconPath = actionIconPath(connRow);
+
+    return connRow.alerted ? IconUtil::overlayIcon(iconPath, ":/icons/error.png")
+                           : IconCache::icon(iconPath);
+}
+
+QVariant dataDecoration(const ConnRow &connRow, ConnListColumn column)
+{
+    switch (column) {
+    case ConnListColumn::Program:
+        return appInfoCache()->appIcon(connRow.appPath);
+    case ConnListColumn::Country:
+        return IconCache::icon(ConnListModel::countryIconPath(connRow));
+    case ConnListColumn::Direction:
+        return IconCache::icon(ConnListModel::directionIconPath(connRow.inbound));
+    case ConnListColumn::Action:
+        return dataDecorationAction(connRow);
+    case ConnListColumn::Reason:
+        return IconCache::icon(ConnListModel::reasonIconPath(FortConnReason(connRow.reason)));
+    }
+
+    return {};
+}
+
+QVariant dataFont(const ConnRow &connRow, ConnListColumn column)
+{
+    if (column != ConnListColumn::Program)
+        return {};
+
+    if (!appInfoCache()->appFileExists(connRow.appPath)) {
+        return GuiUtil::fontStrikeOut();
+    }
+
+    return {};
+}
+
 }
 
 ConnListModel::ConnListModel(QObject *parent) : TableSqlModel(parent)
@@ -271,22 +316,36 @@ QVariant ConnListModel::data(const QModelIndex &index, int role) const
     if (!index.isValid())
         return {};
 
+    const auto &connRow = connRowAt(index.row());
+    if (connRow.isNull())
+        return {};
+
+    return connData(connRow, ConnListColumn(index.column()), role);
+}
+
+QVariant ConnListModel::connData(const ConnRow &connRow, ConnListColumn column, int role)
+{
     switch (role) {
     // Label
     case Qt::DisplayRole:
     case Qt::ToolTipRole:
-        return dataDisplay(index, role);
+        return dataDisplay(connRow, column, role);
 
     // Icon
     case Qt::DecorationRole:
-        return dataDecoration(index);
+        return dataDecoration(connRow, column);
 
     // Font
     case Qt::FontRole:
-        return dataFont(index);
+        return dataFont(connRow, column);
     }
 
     return {};
+}
+
+QString ConnListModel::recordedHostText(const Conn &conn, int role)
+{
+    return formatHostName(conn.remoteHost, conn.remoteIp, conn.isIPv6, role);
 }
 
 QVariant ConnListModel::headerDataDisplay(int section, int role) const
@@ -302,65 +361,6 @@ QVariant ConnListModel::headerDataDisplay(int section, int role) const
 QVariant ConnListModel::headerDataDecoration(int section) const
 {
     return IconCache::icon(columnIconPath(ConnListColumn(section)));
-}
-
-QVariant ConnListModel::dataDisplay(const QModelIndex &index, int role) const
-{
-    const int row = index.row();
-    const int column = index.column();
-
-    const auto &connRow = connRowAt(row);
-    if (connRow.isNull())
-        return {};
-
-    const dataDisplay_func func = dataDisplay_funcList[column];
-
-    return func(connRow, role);
-}
-
-QVariant ConnListModel::dataDecoration(const QModelIndex &index) const
-{
-    const int column = index.column();
-    const int row = index.row();
-
-    const auto &connRow = connRowAt(row);
-
-    switch (ConnListColumn(column)) {
-    case ConnListColumn::Program:
-        return appInfoCache()->appIcon(connRow.appPath);
-    case ConnListColumn::Country:
-        return IconCache::icon(countryIconPath(connRow));
-    case ConnListColumn::Direction:
-        return IconCache::icon(directionIconPath(connRow.inbound));
-    case ConnListColumn::Action:
-        return dataDecorationAction(connRow);
-    case ConnListColumn::Reason:
-        return IconCache::icon(reasonIconPath(FortConnReason(connRow.reason)));
-    }
-
-    return {};
-}
-
-QVariant ConnListModel::dataDecorationAction(const ConnRow &connRow) const
-{
-    const auto iconPath = actionIconPath(connRow);
-
-    return connRow.alerted ? IconUtil::overlayIcon(iconPath, ":/icons/error.png")
-                           : IconCache::icon(iconPath);
-}
-
-QVariant ConnListModel::dataFont(const QModelIndex &index) const
-{
-    if (ConnListColumn(index.column()) != ConnListColumn::Program)
-        return {};
-
-    const auto &connRow = connRowAt(index.row());
-
-    if (!appInfoCache()->appFileExists(connRow.appPath)) {
-        return GuiUtil::fontStrikeOut();
-    }
-
-    return {};
 }
 
 const ConnRow &ConnListModel::connRowAt(int row) const
