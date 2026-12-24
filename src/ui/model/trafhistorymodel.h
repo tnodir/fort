@@ -47,6 +47,15 @@ public:
     // The hosts over the limit of a program's ones
     bool isOtherHost(const TrafHistoryRow &trafRow) const;
 
+    // The row's group: its fields' texts
+    QString rowText(int row) const;
+
+    // The graph's periods by the filter's one
+    TrafUnitType::TrafType trafType() const;
+
+    // The row's traffic from the latest period, of all the rows without it (-1)
+    QVector<TrafTimeBytes> trafficPeriods(int row) const;
+
     static QString columnName(TrafHistoryColumn column);
 
 protected:
@@ -81,6 +90,8 @@ private:
 
     QVariant dataDisplay(const TrafHistoryRow &trafRow, TrafHistoryColumn column, int role) const;
     QString hostText(const TrafHistoryRow &trafRow, int role) const;
+
+    void fillRowConds(const TrafHistoryRow &trafRow, SqlConds &sqlConds) const;
 
 private:
     TrafHistoryGroup m_group = TrafHistoryGroup::Programs;

@@ -151,10 +151,13 @@ void HistoryModel::loadRows()
 
     updateAppOrder();
 
-    DbQuery(sqliteDb()).sql(sqlRows() + ';').vars(sqlVars()).walkRows([&](const SqliteStmt &stmt) {
-        appendRow(stmt);
-        return true;
-    });
+    DbQuery(sqliteDb())
+            .sql(sqlRows() + ';')
+            .vars(sqlConds().vars)
+            .walkRows([&](const SqliteStmt &stmt) {
+                appendRow(stmt);
+                return true;
+            });
 
     loadTotals();
 }
@@ -174,10 +177,10 @@ void HistoryModel::loadTotals()
         return;
     }
 
-    const QString sql = sqlTotals() + sqlConds() + ';';
+    const QString sql = sqlTotals() + sqlConds().sqlWhere() + ';';
 
     SqliteStmt stmt;
-    if (DbQuery(sqliteDb()).sql(sql).vars(sqlVars()).prepareRow(stmt)) {
+    if (DbQuery(sqliteDb()).sql(sql).vars(sqlConds().vars).prepareRow(stmt)) {
         setTotals(stmt.columnInt(0), { stmt.columnInt64(1), stmt.columnInt64(2) });
     }
 }

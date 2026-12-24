@@ -335,8 +335,8 @@ QString ConnHistoryModel::sqlBase() const
 // Only the ids are sorted at first: sorting the whole rows of a million is 10 times slower
 QString ConnHistoryModel::sqlWhere() const
 {
-    return " WHERE t.conn_id IN (SELECT t.conn_id FROM conn t" + sqlConds() + sqlOrder() + " LIMIT "
-            + QString::number(maxRowCount) + ")";
+    return " WHERE t.conn_id IN (SELECT t.conn_id FROM conn t" + sqlConds().sqlWhere() + sqlOrder()
+            + " LIMIT " + QString::number(maxRowCount) + ")";
 }
 
 QString ConnHistoryModel::sqlOrderColumn() const

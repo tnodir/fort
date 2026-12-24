@@ -1,5 +1,6 @@
 #pragma once
 
+#include <localtimezone.h>
 #include <model/trafhistorymodel.h>
 #include <stat/conntrafids.h>
 
@@ -17,6 +18,15 @@ protected:
     QString texts(TrafHistoryColumn column) const;
 
     QString cellText(int row, TrafHistoryColumn column, int role = Qt::DisplayRole) const;
+
+    // The traffic of the first program and host
+    void addHourTraf(qint32 unixHour, int inBytes);
+
+    // Of the row's periods
+    qint64 periodsInBytes(int row) const;
+
+    // The contiguous periods from the current one down to the start hour's one
+    void checkPeriods(const QMap<qint32, int> &hourBytes, qint32 startHour) const;
 
 protected:
     TrafHistoryModel m_model;
@@ -49,6 +59,51 @@ QString TrafHistoryModelTest::texts(TrafHistoryColumn column) const
 QString TrafHistoryModelTest::cellText(int row, TrafHistoryColumn column, int role) const
 {
     return m_model.data(m_model.index(row, int(column)), role).toString();
+}
+
+void TrafHistoryModelTest::addHourTraf(qint32 unixHour, int inBytes)
+{
+    ASSERT_TRUE(m_manager->sqliteDb()->executeStr(
+            QString("INSERT INTO traffic_host_hour VALUES(%1, 1, 1, 443, 6, 0, %2, 0);")
+                    .arg(unixHour)
+                    .arg(inBytes)));
+}
+
+qint64 TrafHistoryModelTest::periodsInBytes(int row) const
+{
+    qint64 inBytes = 0;
+    for (const auto &period : m_model.trafficPeriods(row)) {
+        inBytes += period.bytes.inBytes;
+    }
+    return inBytes;
+}
+
+void TrafHistoryModelTest::checkPeriods(const QMap<qint32, int> &hourBytes, qint32 startHour) const
+{
+    TrafUnitType unitType;
+    unitType.setType(m_model.trafType());
+
+    const auto periodTime = [&](qint32 unixHour) {
+        return unitType.trafTimeAt(DateUtil::toUnixTime(unixHour));
+    };
+
+    QMap<qint32, int> periodBytes;
+    for (auto it = hourBytes.lowerBound(startHour); it != hourBytes.cend(); ++it) {
+        periodBytes[periodTime(it.key())] += it.value();
+    }
+
+    qint32 trafTime = unitType.trafTimeAt(m_startTime);
+
+    const auto periods = m_model.trafficPeriods(-1);
+    for (const auto &period : periods) {
+        ASSERT_EQ(period.trafTime, trafTime);
+        ASSERT_EQ(period.bytes.inBytes, periodBytes.take(trafTime)) << trafTime;
+
+        trafTime = unitType.addPeriods(trafTime, -1);
+    }
+
+    ASSERT_EQ(periods.last().trafTime, periodTime(startHour));
+    ASSERT_TRUE(periodBytes.isEmpty());
 }
 
 TEST_F(TrafHistoryModelTest, addressText)
@@ -244,4 +299,126 @@ TEST_F(TrafHistoryModelTest, reloading)
     m_model.reset();
     ASSERT_EQ(m_model.rowCount(), 1);
     ASSERT_TRUE(m_model.rowsByIds(ids).isEmpty());
+}
+
+TEST_F(TrafHistoryModelTest, periodSteps)
+{
+    const qint32 nowHour = DateUtil::getUnixHour(m_startTime);
+    constexpr int dayHours = 24;
+
+    // With gaps
+    QMap<qint32, int> hourBytes;
+    for (const int hours : { 0, 1, 5, 23, 30, 6 * dayHours, 20 * dayHours, 21 * dayHours,
+                 100 * dayHours, 300 * dayHours, 800 * dayHours }) {
+        hourBytes.insert(nowHour - hours, 1 << hourBytes.size());
+        addHourTraf(nowHour - hours, hourBytes.value(nowHour - hours));
+    }
+
+    // The clock was set back
+    addHourTraf(nowHour + 40 * dayHours, 1 << 20);
+
+    struct PeriodStep
+    {
+        HistoryPeriod period;
+        TrafUnitType::TrafType trafType;
+    };
+
+    static constexpr PeriodStep steps[] = {
+        { HistoryPeriod::Today, TrafUnitType::TrafHourly },
+        { HistoryPeriod::Last24Hours, TrafUnitType::TrafHourly },
+        { HistoryPeriod::Last7Days, TrafUnitType::TrafHourly },
+        { HistoryPeriod::Last30Days, TrafUnitType::TrafDaily },
+        { HistoryPeriod::LastYear, TrafUnitType::TrafMonthly },
+        { HistoryPeriod::All, TrafUnitType::TrafMonthly },
+    };
+    static_assert(std::size(steps) == int(HistoryPeriod::Count));
+
+    for (const char *tz : { "UTC0", "EST5EDT", "CET-1CEST" }) {
+        const LocalTimeZone timeZone(tz);
+
+        for (const auto &[period, trafType] : steps) {
+            SCOPED_TRACE(std::string(tz) + ' ' + std::to_string(int(period)));
+
+            const ConnHistoryFilter filter = { .period = period };
+            setFilter(filter);
+            m_model.reset(); // the same filter by another time zone
+            ASSERT_EQ(m_model.trafType(), trafType);
+
+            const qint32 startHour = (period == HistoryPeriod::All)
+                    ? hourBytes.firstKey()
+                    : DateUtil::getUnixHour(filter.startTime());
+
+            checkPeriods(hourBytes, startHour);
+        }
+    }
+}
+
+TEST_F(TrafHistoryModelTest, emptyPeriods)
+{
+    setFilter({ .period = HistoryPeriod::All });
+    ASSERT_EQ(m_model.trafficPeriods(-1).size(), 1);
+
+    setFilter({ .period = HistoryPeriod::LastYear });
+    ASSERT_EQ(m_model.trafficPeriods(-1).size(), 13);
+    ASSERT_EQ(periodsInBytes(-1), 0);
+}
+
+TEST_F(TrafHistoryModelTest, rowPeriods)
+{
+    constexpr int maxCount = ConnTrafIds::MaxAppHostCount;
+
+    logShortConn(makeHostConn(1, "a.com"), 10000);
+    logShortConn(makeHostConn(2, "a.com", testParentPath), 20000);
+
+    LogEntryConn inboundConn = makeHostConn(3, "a.com");
+    inboundConn.setInbound(true);
+    logShortConn(inboundConn, 40000);
+
+    for (int i = 1; i <= maxCount + 1; ++i) {
+        LogEntryConn conn = makeHostConn(3 + i, QString::number(i));
+        conn.setConnTime(m_startTime);
+        logShortConn(conn, 1);
+    }
+    m_manager->flush();
+    setFilter({ .period = HistoryPeriod::Last24Hours });
+
+    for (const auto group :
+            { TrafHistoryGroup::Programs, TrafHistoryGroup::Hosts, TrafHistoryGroup::Details }) {
+        m_model.setGroup(group);
+
+        bool hasOther = false;
+        for (int row = 0; row < m_model.rowCount(); ++row) {
+            const TrafHistoryRow trafRow = m_model.trafRowAt(row);
+            hasOther |= m_model.isOtherHost(trafRow);
+
+            ASSERT_EQ(periodsInBytes(row), trafRow.bytes.inBytes) << int(group) << ' ' << row;
+        }
+        ASSERT_EQ(hasOther, group != TrafHistoryGroup::Programs);
+        ASSERT_EQ(periodsInBytes(-1), m_model.totalBytes().inBytes);
+    }
+
+    ASSERT_EQ(m_model.rowText(0), "Zeta, a.com, 1000, TCP, In");
+    ASSERT_EQ(m_model.rowText(-1), "");
+
+    // Of the filter's traffic only
+    m_model.setGroup(TrafHistoryGroup::Hosts);
+    setFilter({ .period = HistoryPeriod::All, .app = { .appPath = testParentPath } });
+    ASSERT_EQ(m_model.rowText(0), "a.com");
+    ASSERT_EQ(periodsInBytes(0), 20000);
+    ASSERT_EQ(periodsInBytes(-1), 20000);
+}
+
+TEST_F(TrafHistoryModelTest, rowPeriodsAfterClearing)
+{
+    logShortConn(makeHostConn(1, "a.com"), 5);
+    m_manager->flush();
+    setFilter({ .period = HistoryPeriod::All });
+    ASSERT_EQ(periodsInBytes(0), 5);
+
+    // The old row's ids are of another program now
+    ASSERT_TRUE(m_manager->clearHistory());
+    logShortConn(makeHostConn(2, "b.com", testParentPath), 7);
+    m_manager->flush();
+    ASSERT_EQ(m_model.trafRowAt(0).appId, dbValue("SELECT app_id FROM app;"));
+    ASSERT_EQ(periodsInBytes(0), 0);
 }

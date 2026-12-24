@@ -103,8 +103,8 @@ protected:
     virtual void fillHostCond(SqlConds &sqlConds) const = 0;
     virtual QString sqlTermHostCond(const SearchTerm &term, SqlConds &sqlConds) const = 0;
 
-    QString sqlConds() const { return m_sqlConds.sqlWhere(); }
-    const QVariantHash &sqlVars() const { return m_sqlConds.vars; }
+    // Of the loaded rows
+    const SqlConds &sqlConds() const { return m_sqlConds; }
 
     // The count (-1, when it isn't known) and the bytes of all the found rows, without the WHERE
     virtual QString sqlTotals() const = 0;
@@ -151,7 +151,7 @@ private:
 
     ConnHistoryFilter m_filter;
 
-    SqlConds m_sqlConds; // of the loaded rows
+    SqlConds m_sqlConds;
 
     QVector<qint64> m_sortedAppIds; // by the program's text
 };
