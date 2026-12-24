@@ -426,8 +426,8 @@ bool StatManager::deleteAppId(qint64 appId)
 {
     SqliteStmt *stmt = getIdStmt(StatSql::sqlDeleteAppId, appId);
 
-    const auto stepRes = stmt->step();
-    const bool ok = (stepRes != SqliteStmt::StepError && sqliteDb()->changes() != 0);
+    // The deleted row is returned before the changes are counted
+    const bool ok = (stmt->step() == SqliteStmt::StepRow);
 
     if (ok) {
         const QString appPath = stmt->columnText(0);
