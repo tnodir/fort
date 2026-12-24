@@ -5,6 +5,7 @@
 
 #include "connbasewindow.h"
 
+QT_FORWARD_DECLARE_CLASS(QSplitter)
 QT_FORWARD_DECLARE_CLASS(QStackedWidget)
 QT_FORWARD_DECLARE_CLASS(QTabBar)
 
@@ -13,6 +14,7 @@ class ConnHistoryFilterArea;
 class ConnHistoryModel;
 class HeaderButtons;
 class HistoryModel;
+class TrafHistoryGraph;
 class TrafHistoryModel;
 
 enum class TrafHistoryGroup : qint8;
@@ -67,10 +69,13 @@ private:
     void setupHistEnabled();
     void setupTabRow();
     void setupTrafGroup();
+    void setupGraphButton();
     void setupConnsView();
     void setupConnsHeader();
     void setupTrafView();
     void setupTrafHeader();
+    void setupTrafGraph();
+    void setupTrafSplitter();
     void setupHintLabel();
     void setupModel(HistoryModel *model, TableView *view);
     void setupHeaderConnections();
@@ -83,6 +88,7 @@ private:
     bool isTrafTab() const;
 
     HistoryModel *currentModel() const;
+    QWidget *currentPage() const;
 
     // The recorded name, else the address. Empty: no host or the other ones
     QString currentHostName() const;
@@ -92,6 +98,8 @@ private:
 
     void setTrafGroup(TrafHistoryGroup group);
     void updateTrafGroup();
+
+    void onGraphToggled(bool checked);
 
     void showTrafDetails();
     void showConns(const ConnRow &row);
@@ -124,12 +132,15 @@ private:
     QToolButton *m_btHistEnabled = nullptr;
     HeaderButtons *m_headerButtons = nullptr;
     QTabBar *m_tabBar = nullptr;
-    QWidget *m_trafGroupRow = nullptr;
+    QWidget *m_trafOptionsRow = nullptr;
     QLabel *m_labelTrafGroup = nullptr;
     QComboBox *m_comboTrafGroup = nullptr;
+    QToolButton *m_btGraph = nullptr;
     QStackedWidget *m_stack = nullptr;
     TableView *m_connsView = nullptr;
+    QSplitter *m_trafSplitter = nullptr;
     TableView *m_trafView = nullptr;
+    TrafHistoryGraph *m_trafGraph = nullptr;
     QLabel *m_labelHint = nullptr;
     QLabel *m_labelTotals = nullptr;
 };

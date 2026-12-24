@@ -7,6 +7,7 @@
 #include <QLabel>
 #include <QMenu>
 #include <QPushButton>
+#include <QSplitter>
 #include <QStackedWidget>
 #include <QTabBar>
 #include <QToolButton>
@@ -31,6 +32,7 @@
 
 #include "connhistorycontroller.h"
 #include "connhistoryfilterarea.h"
+#include "trafhistorygraph.h"
 
 using namespace Fort;
 
@@ -72,6 +74,8 @@ void ConnHistoryWindow::saveWindowState(bool /*wasVisible*/)
     saveIniWindowHeader(m_connsView->horizontalHeader(), connsHeaderName, connsHeaderVersion);
     saveIniWindowHeader(m_trafView->horizontalHeader(), trafHeaderName, trafHeaderVersion);
 
+    iniUser().setConnHistoryGraphSplit(m_trafSplitter->saveState());
+
     confManager()->saveIniUser();
 }
 
@@ -84,6 +88,10 @@ void ConnHistoryWindow::restoreWindowState()
 
     // The saved hidden columns may be of another group
     updateTrafGroup();
+
+    m_btGraph->setChecked(iniUser().connHistoryGraph());
+
+    m_trafSplitter->restoreState(iniUser().connHistoryGraphSplit());
 }
 
 void ConnHistoryWindow::showEvent(QShowEvent *event)
@@ -131,6 +139,7 @@ void ConnHistoryWindow::retranslateUi()
 
     connsModel()->refreshTexts();
     trafModel()->refreshTexts();
+    m_trafGraph->refreshTexts();
 
     appInfoRow()->retranslateUi();
 
@@ -157,6 +166,8 @@ void ConnHistoryWindow::retranslateTabRow()
             int(trafModel()->group()));
     m_comboTrafGroup->setItemData(int(TrafHistoryGroup::Details),
             tr("By the program, host, port, protocol and direction"), Qt::ToolTipRole);
+
+    m_btGraph->setToolTip(tr("Graph"));
 }
 
 void ConnHistoryWindow::setupUi()
@@ -174,13 +185,15 @@ void ConnHistoryWindow::setupUi()
     // Traffic
     setupTrafView();
     setupTrafHeader();
+    setupTrafGraph();
+    setupTrafSplitter();
 
     // Hint instead of the tables
     setupHintLabel();
 
     m_stack = new QStackedWidget();
     m_stack->addWidget(m_connsView);
-    m_stack->addWidget(m_trafView);
+    m_stack->addWidget(m_trafSplitter);
     m_stack->addWidget(m_labelHint);
 
     // Totals
@@ -201,7 +214,7 @@ void ConnHistoryWindow::setupUi()
 
     // Layout
     auto tabRow = ControlUtil::createHLayoutByWidgets(
-            { m_tabBar, m_filterArea->comboPeriod(), /*stretch*/ nullptr, m_trafGroupRow },
+            { m_tabBar, m_filterArea->comboPeriod(), /*stretch*/ nullptr, m_trafOptionsRow },
             /*margin=*/0);
 
     auto layout = ControlUtil::createVLayout(/*margin=*/6);
@@ -285,6 +298,7 @@ void ConnHistoryWindow::setupTrafUnits()
 
         updateTrafUnit();
         updateTotals();
+        m_trafGraph->refreshTexts();
     });
     m_comboTrafUnit->setObjectName("comboTrafUnit");
     m_comboTrafUnit->setMinimumWidth(100);
@@ -310,9 +324,10 @@ void ConnHistoryWindow::setupTabRow()
     m_tabBar->addTab(IconCache::icon(":/icons/chart_bar.png"), QString());
 
     setupTrafGroup();
+    setupGraphButton();
 
-    m_trafGroupRow = ControlUtil::wrapToWidget(ControlUtil::createHLayoutByWidgets(
-            { m_labelTrafGroup, m_comboTrafGroup }, /*margin=*/0));
+    m_trafOptionsRow = ControlUtil::wrapToWidget(ControlUtil::createHLayoutByWidgets(
+            { m_labelTrafGroup, m_comboTrafGroup, m_btGraph }, /*margin=*/0));
 }
 
 void ConnHistoryWindow::setupTrafGroup()
@@ -323,6 +338,15 @@ void ConnHistoryWindow::setupTrafGroup()
             QStringList(), [&](int index) { setTrafGroup(TrafHistoryGroup(index)); });
     m_comboTrafGroup->setObjectName("comboTrafGroup");
     m_comboTrafGroup->setMinimumWidth(100);
+}
+
+void ConnHistoryWindow::setupGraphButton()
+{
+    m_btGraph = ControlUtil::createIconToolButton(":/icons/table_chart.png");
+    m_btGraph->setObjectName("btGraph");
+    m_btGraph->setCheckable(true);
+
+    connect(m_btGraph, &QToolButton::toggled, this, &ConnHistoryWindow::onGraphToggled);
 }
 
 void ConnHistoryWindow::setupConnsView()
@@ -419,6 +443,27 @@ void ConnHistoryWindow::setupTrafHeader()
     connect(header, &QHeaderView::sortIndicatorChanged, trafModel(), &TrafHistoryModel::sort);
 }
 
+void ConnHistoryWindow::setupTrafGraph()
+{
+    m_trafGraph = new TrafHistoryGraph(trafModel());
+    m_trafGraph->setObjectName("trafGraph");
+    m_trafGraph->setVisible(false);
+
+    // Emitted by the model's reset too
+    connect(m_trafView, &TableView::currentIndexChanged, m_trafGraph,
+            [&](const QModelIndex &index) { m_trafGraph->setCurrentRow(index.row()); });
+}
+
+void ConnHistoryWindow::setupTrafSplitter()
+{
+    m_trafSplitter = new QSplitter(Qt::Vertical);
+    m_trafSplitter->setChildrenCollapsible(false);
+    m_trafSplitter->addWidget(m_trafView);
+    m_trafSplitter->addWidget(m_trafGraph);
+    m_trafSplitter->setStretchFactor(0, 1);
+    m_trafSplitter->setSizes({ 400, 150 });
+}
+
 void ConnHistoryWindow::setupHintLabel()
 {
     m_labelHint = ControlUtil::createLabel();
@@ -485,6 +530,11 @@ HistoryModel *ConnHistoryWindow::currentModel() const
 TableView *ConnHistoryWindow::currentConnView() const
 {
     return isTrafTab() ? m_trafView : m_connsView;
+}
+
+QWidget *ConnHistoryWindow::currentPage() const
+{
+    return isTrafTab() ? static_cast<QWidget *>(m_trafSplitter) : m_connsView;
 }
 
 const ConnRow &ConnHistoryWindow::currentConnRow() const
@@ -558,6 +608,18 @@ void ConnHistoryWindow::updateTrafGroup()
     } else {
         header->setSortIndicator(int(TrafHistoryColumn::Sum), Qt::DescendingOrder);
     }
+}
+
+void ConnHistoryWindow::onGraphToggled(bool checked)
+{
+    m_trafGraph->setVisible(checked);
+
+    if (iniUser().connHistoryGraph() == checked)
+        return;
+
+    iniUser().setConnHistoryGraph(checked);
+
+    confManager()->saveIniUser();
 }
 
 void ConnHistoryWindow::showTrafDetails()
@@ -659,7 +721,7 @@ void ConnHistoryWindow::updateDbOpened()
 
     updateHint();
 
-    m_stack->setCurrentWidget(isDbOpened ? static_cast<QWidget *>(currentConnView()) : m_labelHint);
+    m_stack->setCurrentWidget(isDbOpened ? currentPage() : m_labelHint);
 }
 
 void ConnHistoryWindow::updateHint()
@@ -744,5 +806,5 @@ void ConnHistoryWindow::updateTabActions()
     m_actShowConns->setVisible(isTrafTab());
 
     m_filterArea->setOnlyOpenedEnabled(!isTrafTab());
-    m_trafGroupRow->setVisible(isTrafTab());
+    m_trafOptionsRow->setVisible(isTrafTab());
 }

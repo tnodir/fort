@@ -417,6 +417,18 @@ public:
     int connHistoryTrafUnit() const { return valueInt("connHistoryWindow/trafUnit"); }
     void setConnHistoryTrafUnit(int v) { setValue("connHistoryWindow/trafUnit", v); }
 
+    bool connHistoryGraph() const { return valueBool("connHistoryWindow/graph"); }
+    void setConnHistoryGraph(bool v) { setValue("connHistoryWindow/graph", v); }
+
+    QByteArray connHistoryGraphSplit() const
+    {
+        return valueByteArray("connHistoryWindow/graphSplit");
+    }
+    void setConnHistoryGraphSplit(const QByteArray &v)
+    {
+        setValue("connHistoryWindow/graphSplit", v);
+    }
+
     static QString activityWindowGroup() { return "activityWindow"; }
 
     int activityHeaderVersion() const { return valueInt("activityWindow/headerVersion"); }

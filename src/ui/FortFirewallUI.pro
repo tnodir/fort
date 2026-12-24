@@ -109,6 +109,7 @@ SOURCES += \
     form/conn/connhistoryfilterarea.cpp \
     form/conn/connhistorywindow.cpp \
     form/conn/flagmenu.cpp \
+    form/conn/trafhistorygraph.cpp \
     form/controls/actioncheckbox.cpp \
     form/controls/appinforow.cpp \
     form/controls/appstyle.cpp \
@@ -591,6 +592,7 @@ HEADERS += \
     form/conn/connhistoryfilterarea.h \
     form/conn/connhistorywindow.h \
     form/conn/flagmenu.h \
+    form/conn/trafhistorygraph.h \
     form/controls/actioncheckbox.h \
     form/controls/appinforow.h \
     form/controls/appstyle.h \
