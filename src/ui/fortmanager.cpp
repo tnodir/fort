@@ -59,6 +59,7 @@
 #include <rpc/taskmanagerrpc.h>
 #include <rpc/windowmanagerfake.h>
 #include <sqlite/sqlitedb.h>
+#include <stat/conntrafmanager.h>
 #include <task/taskinfozonedownloader.h>
 #include <theme/iconsettings.h>
 #include <user/iniuser.h>
@@ -150,6 +151,7 @@ inline void setupMasterServices(IocContainer *ioc, const FortSettings *settings)
     ioc->setService(new StatManager(settings->statFilePath()));
     ioc->setService(new StatConnManager(settings->statConnFilePath()));
     ioc->setService(new PendingConnManager(settings->pendingConnFilePath()));
+    ioc->setService(new ConnTrafManager(settings->historyFilePath()));
     ioc->setService(new AutoUpdateManager(settings->updatePath()));
     ioc->setService(new DriverManager());
     ioc->setService(new AppInfoManager(settings->cacheFilePath()));

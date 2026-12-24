@@ -10,6 +10,7 @@
 #include <driver/drivermanager.h>
 #include <driver/driverworker.h>
 #include <fortglobal.h>
+#include <stat/conntrafmanager.h>
 #include <stat/pendingconnmanager.h>
 #include <stat/statconnmanager.h>
 #include <stat/statmanager.h>
@@ -46,7 +47,8 @@ bool isLogReadOk(bool success, quint32 errorCode)
     return success || errorCode == 0;
 }
 
-bool isActivityConn(const LogEntryConn &connEntry)
+// The flow's traffic and closing are logged
+bool isFlowConn(const LogEntryConn &connEntry)
 {
     return connEntry.flowLogging() && !connEntry.blocked();
 }
@@ -158,6 +160,7 @@ void LogManager::processLogBuffer(LogBuffer *logBuffer, bool success, quint32 er
 void LogManager::updateConnHost(const ProcessIpKey &key, const QString &name)
 {
     activityManager()->updateConnHost(key, name);
+    connTrafManager()->updateConnHost(key, name);
     statConnManager()->updateConnHost(key, name);
     pendingConnManager()->updateConnHost(key, name);
 }
@@ -229,8 +232,9 @@ bool LogManager::processLogEntryConn(LogBuffer *logBuffer)
     connEntry.setRemoteHostOfProcess(hostName.ofProcess);
     connEntry.setRemoteHost(hostName.name);
 
-    if (isActivityConn(connEntry)) {
+    if (isFlowConn(connEntry)) {
         activityManager()->logConn(connEntry);
+        connTrafManager()->logConn(connEntry);
     }
 
     if (connEntry.activityOnly())
@@ -292,6 +296,7 @@ bool LogManager::processLogEntryStatTraf(LogBuffer *logBuffer)
 
     statManager()->logStatTraf(statTrafEntry, currentUnixTime());
     activityManager()->logStatTraf(statTrafEntry);
+    connTrafManager()->logStatTraf(statTrafEntry);
 
     return true;
 }
@@ -331,6 +336,7 @@ bool LogManager::processLogEntryFlowTraf(LogBuffer *logBuffer)
     logBuffer->readEntryFlowTraf(&flowTrafEntry);
 
     activityManager()->logFlowTraf(flowTrafEntry);
+    connTrafManager()->logFlowTraf(flowTrafEntry, currentUnixTime());
 
     return true;
 }
@@ -341,6 +347,7 @@ bool LogManager::processLogEntryFlowClosed(LogBuffer *logBuffer)
     logBuffer->readEntryFlowClosed(&flowClosedEntry);
 
     activityManager()->logFlowClosed(flowClosedEntry);
+    connTrafManager()->logFlowClosed(flowClosedEntry, currentUnixTime());
 
     return true;
 }

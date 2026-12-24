@@ -36,6 +36,7 @@
 #include <proxy/proxymanager.h>
 #include <report/reportmanager.h>
 #include <rpc/rpcmanager.h>
+#include <stat/conntrafmanager.h>
 #include <stat/pendingconnmanager.h>
 #include <stat/quotamanager.h>
 #include <stat/statconnmanager.h>
@@ -104,6 +105,11 @@ ConfTimePeriodManager *confTimePeriodManager()
 ConfZoneManager *confZoneManager()
 {
     return IoC<ConfZoneManager>();
+}
+
+ConnTrafManager *connTrafManager()
+{
+    return IoC<ConnTrafManager>();
 }
 
 ControlManager *controlManager()

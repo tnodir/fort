@@ -125,6 +125,11 @@ QString FortSettings::pendingConnFilePath() const
     return statFilePath() + "-pending";
 }
 
+QString FortSettings::historyFilePath() const
+{
+    return statFilePath() + "-history";
+}
+
 QString FortSettings::activityFilePath() const
 {
     return statFilePath() + "-activity";
