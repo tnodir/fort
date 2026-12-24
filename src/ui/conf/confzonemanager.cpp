@@ -413,7 +413,7 @@ void ConfZoneManager::updateDnsBlockZones()
 
     ini.setDnsBlockZones(hostBlockZones);
 
-    confManager()->saveIniChanged();
+    confManager()->saveIniChanged(ini);
 }
 
 void ConfZoneManager::setupZoneNamesCache()

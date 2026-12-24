@@ -451,11 +451,11 @@ void ConfManager::saveIni()
     conf().resetEdited();
 }
 
-void ConfManager::saveIniChanged()
+bool ConfManager::saveIniChanged(IniOptions &ini)
 {
-    saveIniEdited();
+    conf().setIniEdited();
 
-    applySavedConf(conf());
+    return checkSaved(save(conf(), ini));
 }
 
 void ConfManager::saveIniUser()

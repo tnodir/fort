@@ -59,8 +59,8 @@ public:
     bool saveFlags();
     void saveIni();
 
-    // Saves the master's own change of the ini, as the Options window's one: the clients reload it
-    void saveIniChanged();
+    // Saves the ini's change made not by the Options window, as its one: the clients reload it
+    bool saveIniChanged(IniOptions &ini);
 
     void saveIniUser();
     void saveIniUser(IniUser &iniUser, bool onlyFlags = false);
