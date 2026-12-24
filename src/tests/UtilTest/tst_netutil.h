@@ -4,6 +4,8 @@
 #include <QFileInfo>
 #include <QHostAddress>
 #include <QSignalSpy>
+#include <QTcpServer>
+#include <QTcpSocket>
 
 #include <googletest.h>
 
@@ -24,6 +26,7 @@
 #include <util/net/netutil.h>
 #include <util/net/portrange.h>
 #include <util/net/protorange.h>
+#include <util/net/tcptable.h>
 
 class NetUtilTest : public Test
 {
@@ -68,6 +71,49 @@ TEST_F(NetUtilTest, ipAddressText)
 
     ip.v6 = NetFormatUtil::textToIp6("::1");
     ASSERT_EQ(NetFormatUtil::ipToAddressText(ip, /*isIPv6=*/true), "[::1]");
+}
+
+TEST_F(NetUtilTest, tcpTableConns)
+{
+    const auto hasConn = [](const QHostAddress &address, quint16 localPort, quint16 remotePort) {
+        ip_addr_t ip;
+        bool isIPv6 = false;
+        NetFormatUtil::textToIp(address.toString(), ip, isIPv6);
+
+        TcpConn conn(isIPv6);
+        conn.setLocal(ip, localPort);
+        conn.setRemote(ip, remotePort);
+
+        QSet<TcpConn> conns;
+        return TcpTable::readConns(conns) && conns.contains(conn);
+    };
+
+    for (const auto host : { QHostAddress::LocalHost, QHostAddress::LocalHostIPv6 }) {
+        const QHostAddress address(host);
+
+        // Of both families: its IPv4 connections are in the IPv4 table
+        QTcpServer server;
+        ASSERT_TRUE(server.listen(QHostAddress::Any));
+        const quint16 port = server.serverPort();
+
+        QTcpSocket client;
+        client.connectToHost(address, port);
+        ASSERT_TRUE(client.waitForConnected(5000));
+        ASSERT_TRUE(server.waitForNewConnection(5000));
+
+        const quint16 clientPort = client.localPort();
+        ASSERT_TRUE(hasConn(address, clientPort, port));
+        ASSERT_TRUE(hasConn(address, port, clientPort));
+        ASSERT_FALSE(hasConn(address, clientPort, port + 1));
+
+        // The first closed side waits in TIME_WAIT
+        QTcpSocket *peer = server.nextPendingConnection();
+        client.disconnectFromHost();
+        ASSERT_TRUE(peer->waitForDisconnected(5000));
+        peer->close();
+        ASSERT_FALSE(hasConn(address, port, clientPort));
+        ASSERT_FALSE(hasConn(address, clientPort, port));
+    }
 }
 
 TEST_F(NetUtilTest, ipPortAddressText)

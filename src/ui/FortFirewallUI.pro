@@ -930,6 +930,7 @@ HEADERS += \
     util/net/processipkey.h \
     util/net/profilerange.h \
     util/net/protorange.h \
+    util/net/tcpconn.h \
     util/net/tcplistener.h \
     util/net/tcptable.h \
     util/net/textrange.h \
