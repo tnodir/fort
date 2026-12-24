@@ -39,17 +39,32 @@ bool createExtLower(struct sqlite3 *db)
             == SQLITE_OK;
 }
 
+void deleteRegexp(void *re)
+{
+    delete static_cast<QRegularExpression *>(re);
+}
+
 void extRegexp(sqlite3_context *ctx, int argc, sqlite3_value **argv)
 {
     Q_ASSERT(argc == 2);
 
-    const auto pattern = valueTextUtf8(argv[0]);
-    const auto text = valueTextUtf8(argv[1]);
+    // Compiled once by a statement, for its constant pattern
+    auto re = static_cast<QRegularExpression *>(sqlite3_get_auxdata(ctx, 0));
+    const bool isCached = (re != nullptr);
 
-    const QRegularExpression re(pattern, QRegularExpression::CaseInsensitiveOption);
-    const auto match = re.match(text);
+    if (!isCached) {
+        re = new QRegularExpression(
+                valueTextUtf8(argv[0]), QRegularExpression::CaseInsensitiveOption);
+    }
+
+    const auto match = re->match(valueTextUtf8(argv[1]));
 
     sqlite3_result_int(ctx, match.hasMatch());
+
+    // It may be deleted at once
+    if (!isCached) {
+        sqlite3_set_auxdata(ctx, 0, re, &deleteRegexp);
+    }
 }
 
 bool createExtRegexp(struct sqlite3 *db)
