@@ -20,7 +20,7 @@
 #include <util/fileutil.h>
 #include <util/net/netdbutil.h>
 #include <util/net/processipkey.h>
-#include <util/net/tcplistenertable.h>
+#include <util/net/tcptable.h>
 #include <util/osutil.h>
 #include <util/processinfo.h>
 
@@ -292,7 +292,7 @@ void ActivityManager::pollListens()
     QList<TcpListener> listeners;
 
     // A failed read would close all the sockets
-    if (TcpListenerTable::read(listeners)) {
+    if (TcpTable::readListeners(listeners)) {
         updateListens(listeners);
     }
 }

@@ -436,7 +436,7 @@ SOURCES += \
     util/net/portrange.cpp \
     util/net/profilerange.cpp \
     util/net/protorange.cpp \
-    util/net/tcplistenertable.cpp \
+    util/net/tcptable.cpp \
     util/net/textrange.cpp \
     util/net/valuerange.cpp \
     util/net/valuerangeutil.cpp \
@@ -931,7 +931,7 @@ HEADERS += \
     util/net/profilerange.h \
     util/net/protorange.h \
     util/net/tcplistener.h \
-    util/net/tcplistenertable.h \
+    util/net/tcptable.h \
     util/net/textrange.h \
     util/net/valuerange.h \
     util/net/valuerangeutil.h \

@@ -1,4 +1,4 @@
-#include "tcplistenertable.h"
+#include "tcptable.h"
 
 #define WIN32_LEAN_AND_MEAN
 #include <winsock2.h>
@@ -65,7 +65,7 @@ bool addListeners(QList<TcpListener> &list, ULONG family)
 
 }
 
-bool TcpListenerTable::read(QList<TcpListener> &list)
+bool TcpTable::readListeners(QList<TcpListener> &list)
 {
     return addListeners<MIB_TCPTABLE_OWNER_PID>(list, AF_INET)
             && addListeners<MIB_TCP6TABLE_OWNER_PID>(list, AF_INET6);
