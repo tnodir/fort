@@ -145,10 +145,11 @@ void AppInfoManager::lookupAppIcon(const QString &appPath, qint64 iconId)
 
 void AppInfoManager::checkLookupInfoFinished(const QString &appPath, bool withSign)
 {
+    // The unread file has no info in the DB: its lookup is finished too
     AppInfo appInfo;
-    if (loadInfoFromDb(appPath, appInfo)) {
-        emit lookupInfoFinished(appPath, appInfo, withSign);
-    }
+    loadInfoFromDb(appPath, appInfo);
+
+    emit lookupInfoFinished(appPath, appInfo, withSign);
 }
 
 // Another worker's lookup of the path ends first: its info is then loaded from the DB
