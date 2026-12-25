@@ -1,0 +1,144 @@
+#ifndef PROGPENDINGPAGE_H
+#define PROGPENDINGPAGE_H
+
+#include <QElapsedTimer>
+
+#include <conf/app.h>
+#include <model/pendingconncards.h>
+#include <stat/pendingconnmanager.h>
+
+#include "progbasepage.h"
+
+QT_FORWARD_DECLARE_CLASS(QGroupBox)
+QT_FORWARD_DECLARE_CLASS(QProgressBar)
+
+class AllowProcessButton;
+class AllowTimeButton;
+class AppPendingConnSearchModel;
+class AppProductRow;
+class GraphAnimation;
+
+// The Program's paused connections shown one by one to decide them or the Program
+class ProgPendingPage : public ProgBasePage
+{
+    Q_OBJECT
+
+public:
+    explicit ProgPendingPage(ProgramEditController *ctrl, QWidget *parent = nullptr);
+
+    bool hasPendingConns() const { return m_cards.hasPending(); }
+
+    // The program's saving doesn't decide them
+    bool hasRuleAskedConns() const { return m_cards.hasRuleAskedPending(); }
+
+    void setPendingConnsAction(QAction *action);
+    void setConnsAction(QAction *action);
+
+    // The no longer paused connection is replaced by a paused one
+    void moveToPending();
+
+    // By the program's saving
+    void setAppAskedConnsDecided();
+
+signals:
+    void connsChanged();
+    void allConnsDecided();
+
+    void editRequested();
+    void actionRequested(App::Action action);
+    void timedAllowRequested(int minutes);
+    void ruleRequested(const Rule &rule);
+    void addFilterRequested(const Conn &conn);
+
+protected slots:
+    void onPageInitialize(const App &app) override;
+
+    void onRetranslateUi() override;
+
+private:
+    void setupUi();
+    QLayout *setupHeaderLayout();
+    QLayout *setupNameLayout();
+    QLayout *setupConnLayout();
+    QLayout *setupProcessLayout();
+    QLayout *setupAddressLayout();
+    QLayout *setupMoveLayout();
+    QToolButton *createMoveButton(Qt::ArrowType arrowType, int offset);
+    void setupProgressTimeout();
+    void setupConnGroupBox();
+    void setupConnButtons();
+    void setupProgramGroupBox();
+    void setupProgramButtons();
+    void setupAllowButton();
+    void setupTimeoutAnimation();
+    void setupModel();
+
+    void selectRuleDialog();
+
+    void updateButtonsMinWidth();
+
+    void updateCards();
+    void updateCard();
+    void updateCardProgram(const PendingConnCard &card);
+    void updateCardProcess(const PendingConnCard &card);
+    void updateCardConn(const PendingConnCard &card);
+    void updateCardStatus(const PendingConnCard &card);
+    void updateCardTimeout(const PendingConnCard &card);
+    void updateCardButtons(const PendingConnCard &card);
+
+    void moveCard(int offset);
+
+    bool canDecide() const;
+
+    void requestAction(App::Action action);
+    void requestAllow(quint32 seconds);
+    void decideConns(PendingConnManager::ConnDecision decision);
+    void allowProcess(quint32 seconds);
+    void onConnsDecided(const QVector<qint64> &connIds);
+    void setConnsDecided(const QVector<qint64> &connIds);
+
+private:
+    AppPendingConnSearchModel *m_connListModel = nullptr;
+
+    QLabel *m_labelIcon = nullptr;
+    QLineEdit *m_lineName = nullptr;
+    AppProductRow *m_appProductRow = nullptr;
+    QToolButton *m_btPendingConns = nullptr;
+    QToolButton *m_btConnections = nullptr;
+    QToolButton *m_btEdit = nullptr;
+
+    QLabel *m_labelProcess = nullptr;
+    QLineEdit *m_linePath = nullptr;
+    QLabel *m_labelPid = nullptr;
+
+    QLabel *m_labelAddress = nullptr;
+    QLabel *m_labelDirection = nullptr;
+    QLineEdit *m_lineConn = nullptr;
+    QLabel *m_labelCountry = nullptr;
+
+    QToolButton *m_btPrevious = nullptr;
+    QLabel *m_labelIndex = nullptr;
+    QToolButton *m_btNext = nullptr;
+    QProgressBar *m_progressTimeout = nullptr;
+    GraphAnimation *m_timeoutAnimation = nullptr;
+
+    QGroupBox *m_gbConn = nullptr;
+    QPushButton *m_btAllowConn = nullptr;
+    QPushButton *m_btBlockConn = nullptr;
+    QPushButton *m_btContinueConn = nullptr;
+    AllowProcessButton *m_btAllowProcess = nullptr;
+    QPushButton *m_btAddFilter = nullptr;
+
+    QGroupBox *m_gbProgram = nullptr;
+    AllowTimeButton *m_btAllow = nullptr;
+    QPushButton *m_btBlock = nullptr;
+    QPushButton *m_btRule = nullptr;
+    QLabel *m_labelRuleAsked = nullptr;
+
+    // Since the card's replacing by a decision or another program, or the tabs' one by the card
+    QElapsedTimer m_replaceTimer;
+
+    PendingConnCards m_cards;
+};
+
+#endif // PROGPENDINGPAGE_H

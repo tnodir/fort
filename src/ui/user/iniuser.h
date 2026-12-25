@@ -280,6 +280,15 @@ public:
     bool progAlertWindowAutoActive() const { return valueBool("progAlertWindow/autoActive"); }
     void setProgAlertWindowAutoActive(bool on) { setValue("progAlertWindow/autoActive", on); }
 
+    bool progAlertWindowPendingView() const
+    {
+        return valueBool("progAlertWindow/pendingView", true);
+    }
+    void setProgAlertWindowPendingView(bool on)
+    {
+        setValue("progAlertWindow/pendingView", on, true);
+    }
+
     static QString progAlertWindowTimedActionMinutesKey()
     {
         return "progAlertWindow/timedActionMinutes";

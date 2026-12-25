@@ -1,11 +1,15 @@
 #include "programalertwindow.h"
 
-#include <QRadioButton>
+#include <QLayout>
+#include <QToolButton>
 
 #include <conf/confappmanager.h>
 #include <conf/confmanager.h>
 #include <form/conn/appalertconnswindow.h>
 #include <form/conn/appalertpendingconnswindow.h>
+#include <form/controls/controlutil.h>
+#include <form/prog/pages/progmainpage.h>
+#include <form/prog/pages/progpendingpage.h>
 #include <fortglobal.h>
 #include <stat/pendingconnmanager.h>
 #include <user/iniuser.h>
@@ -16,6 +20,9 @@
 using namespace Fort;
 
 namespace {
+
+// The alerted program's connection is logged after the program's alert
+inline constexpr int pendingConnWaitMsec = 2000;
 
 // The oldest pending connection's Program, except the given one: it's blocked by the timeout first
 App pendingConnApp(const App &exceptApp)
@@ -77,9 +84,14 @@ bool ProgramAlertWindow::isAutoActive() const
 
 void ProgramAlertWindow::initialize()
 {
-    const auto app = alertApp(ctrl()->app());
+    initializeApp(alertApp(ctrl()->app()));
+}
 
-    ProgramEditDialog::initialize(app);
+void ProgramAlertWindow::addConnFilter(const Conn &conn)
+{
+    showPendingPage(false);
+
+    ProgramEditDialog::addConnFilter(conn);
 }
 
 void ProgramAlertWindow::saveWindowState(bool /*wasVisible*/)
@@ -96,6 +108,9 @@ void ProgramAlertWindow::restoreWindowState()
 
 void ProgramAlertWindow::closeOnSave()
 {
+    if (continueSavedApp())
+        return;
+
     initialize();
 
     if (isNew()) {
@@ -123,14 +138,148 @@ void ProgramAlertWindow::onAppDeleted(qint64 appId)
 void ProgramAlertWindow::retranslateWindowTitle()
 {
     this->setWindowTitle(tr("Alert Program"));
+
+    m_btPendingView->setToolTip(tr("Paused Connection"));
+}
+
+void ProgramAlertWindow::onDefaultKeyPressed()
+{
+    // The paused connection's program is saved by its buttons only
+    if (!mainPage()->isHidden()) {
+        ProgramEditDialog::onDefaultKeyPressed();
+    }
 }
 
 void ProgramAlertWindow::setupUi()
 {
+    setupPendingPage();
+    setupPendingViewButton();
+
     // Modality
     this->setWindowModality(Qt::NonModal);
 
     // Top Window
     this->setWindowFlag(Qt::WindowStaysOnTopHint, iniUser().progAlertWindowAlwaysOnTop());
     this->setAttribute(Qt::WA_ShowWithoutActivating, !isAutoActive());
+}
+
+void ProgramAlertWindow::setupPendingPage()
+{
+    m_pendingPage = new ProgPendingPage(ctrl());
+    m_pendingPage->setObjectName("pendingPage");
+    m_pendingPage->setPendingConnsAction(mainPage()->pendingConnsAction());
+    m_pendingPage->setConnsAction(mainPage()->connsAction());
+    m_pendingPage->hide();
+
+    this->layout()->addWidget(m_pendingPage);
+
+    connect(m_pendingPage, &ProgPendingPage::connsChanged, this,
+            &ProgramAlertWindow::onPendingConnsChanged);
+    connect(m_pendingPage, &ProgPendingPage::allConnsDecided, this,
+            &ProgramAlertWindow::onPendingConnsDecided);
+    connect(m_pendingPage, &ProgPendingPage::editRequested, this,
+            [&] { switchPendingView(false); });
+    connect(m_pendingPage, &ProgPendingPage::actionRequested, mainPage(),
+            &ProgMainPage::saveAction);
+    connect(m_pendingPage, &ProgPendingPage::timedAllowRequested, mainPage(),
+            &ProgMainPage::saveTimedAllow);
+    connect(m_pendingPage, &ProgPendingPage::ruleRequested, mainPage(), &ProgMainPage::saveRule);
+    connect(m_pendingPage, &ProgPendingPage::addFilterRequested, this,
+            &ProgramAlertWindow::addConnFilter);
+
+    connect(mainPage(), &ProgMainPage::editRequested, this, [&] { showPendingPage(false); });
+}
+
+void ProgramAlertWindow::setupPendingViewButton()
+{
+    m_btPendingView = ControlUtil::createIconToolButton(
+            ":/icons/question.png", [&] { switchPendingView(true); });
+    m_btPendingView->setObjectName("btPendingView");
+    m_btPendingView->hide();
+
+    mainPage()->addCornerButton(m_btPendingView);
+}
+
+void ProgramAlertWindow::initializeApp(const App &app)
+{
+    ProgramEditDialog::initialize(app);
+
+    showPendingPage(iniUser().progAlertWindowPendingView() && m_pendingPage->hasPendingConns());
+
+    m_initTimer.start();
+
+    onPendingConnsChanged();
+}
+
+bool ProgramAlertWindow::continueSavedApp()
+{
+    if (m_pendingPage->isHidden() || !m_pendingPage->hasRuleAskedConns())
+        return false;
+
+    const App &app = ctrl()->app();
+    const App savedApp = confAppManager()->appByIdOrPath(app.appId, app.appPath);
+
+    // All its paused connections are blocked
+    if (savedApp.blocked)
+        return false;
+
+    initializeApp(savedApp);
+
+    // After the initialization: a new program's cards are reloaded by its id
+    m_pendingPage->setAppAskedConnsDecided();
+
+    return m_pendingPage->hasPendingConns();
+}
+
+void ProgramAlertWindow::switchPendingView(bool on)
+{
+    iniUser().setProgAlertWindowPendingView(on);
+
+    showPendingPage(on);
+}
+
+void ProgramAlertWindow::showPendingPage(bool on)
+{
+    // The shown page isn't switched under the user's cursor
+    m_initTimer.invalidate();
+
+    if (on) {
+        m_pendingPage->moveToPending();
+
+        mainPage()->hide();
+        m_pendingPage->show();
+        m_pendingPage->setFocus();
+    } else {
+        m_pendingPage->hide();
+        mainPage()->show();
+    }
+}
+
+void ProgramAlertWindow::onPendingConnsChanged()
+{
+    const bool hasPendingConns = m_pendingPage->hasPendingConns();
+
+    m_btPendingView->setVisible(hasPendingConns);
+
+    if (!hasPendingConns || !m_pendingPage->isHidden())
+        return;
+
+    if (!iniUser().progAlertWindowPendingView() || !m_initTimer.isValid())
+        return;
+
+    if (!m_initTimer.hasExpired(pendingConnWaitMsec)) {
+        showPendingPage(true);
+    }
+}
+
+void ProgramAlertWindow::onPendingConnsDecided()
+{
+    const App app = pendingConnApp(ctrl()->app());
+
+    if (app.appPath.isEmpty()) {
+        close();
+        return;
+    }
+
+    initializeApp(app);
 }
