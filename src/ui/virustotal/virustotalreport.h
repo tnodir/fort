@@ -1,0 +1,39 @@
+#ifndef VIRUSTOTALREPORT_H
+#define VIRUSTOTALREPORT_H
+
+#include <QString>
+
+// VirusTotal's answer about a file
+class VirusTotalReport
+{
+public:
+    enum Status : qint8 {
+        StatusNone = 0, // not checked
+        StatusFound,
+        StatusNotFound, // unknown to VirusTotal
+        StatusKeyRejected,
+        StatusLimitExceeded,
+        StatusError,
+        StatusNoAnswer, // a network or TLS error
+    };
+
+    // Else the found file has no engine's verdict yet
+    bool isAnalyzed() const { return totalCount != 0; }
+
+    // How long the answer may be reused; 0, when it isn't about the file
+    qint64 validSecs() const;
+
+public:
+    Status status = StatusNone;
+
+    quint16 maliciousCount = 0;
+    quint16 suspiciousCount = 0;
+    quint16 totalCount = 0; // of the engines which gave a verdict
+
+    qint64 analysisTime = 0;
+    qint64 checkTime = 0;
+
+    QString errorText; // the server's message, or its HTTP status, or the network's error
+};
+
+#endif // VIRUSTOTALREPORT_H
