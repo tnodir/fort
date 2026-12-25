@@ -30,12 +30,14 @@ private:
     void setupUi();
     void setupNewVersionBox();
     QLayout *setupProgressLayout();
+    void setupErrorWarning();
     QLayout *setupButtonsLayout();
     void setupNewVersionUpdate();
     void setupAutoUpdate();
 
     void refreshAutoUpdate();
     void refreshDownloadProgress(bool isDownloading, bool isDownloaded);
+    void refreshErrorWarning();
 
 private:
     bool m_keepCurrentVersion = false;
@@ -47,6 +49,8 @@ private:
     QWidget *m_labelArea = nullptr;
     QProgressBar *m_progressBar = nullptr;
     QToolButton *m_btOpenFolder = nullptr;
+    QLabel *m_labelError = nullptr;
+    QWidget *m_errorWarning = nullptr;
     QToolButton *m_btDownload = nullptr;
     QToolButton *m_btInstall = nullptr;
     QToolButton *m_btInstallSilent = nullptr;

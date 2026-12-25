@@ -16,9 +16,7 @@ public:
     int bytesReceived() const override { return m_bytesReceived; }
     void setBytesReceived(int v);
 
-    void updateState(AutoUpdateManager::Flags flags, int bytesReceived, const QString &fileName,
-            const QString &downloadChecksum);
-
+    void updateState(const QVariantList &args);
     static QVariantList updateState_args();
 
     static bool processInitClient(ControlWorker *w);

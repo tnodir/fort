@@ -114,6 +114,9 @@ void UpdatesWindow::setupNewVersionBox()
     // Progress Bar
     auto progressLayout = setupProgressLayout();
 
+    // Error Warning
+    setupErrorWarning();
+
     // Buttons
     auto buttonsLayout = setupButtonsLayout();
 
@@ -122,6 +125,7 @@ void UpdatesWindow::setupNewVersionBox()
 
     layout->addWidget(m_labelArea);
     layout->addLayout(progressLayout);
+    layout->addWidget(m_errorWarning);
     layout->addLayout(buttonsLayout);
 
     m_gbNewVersion = new QGroupBox();
@@ -146,6 +150,16 @@ QLayout *UpdatesWindow::setupProgressLayout()
     layout->setSpacing(6);
 
     return layout;
+}
+
+void UpdatesWindow::setupErrorWarning()
+{
+    m_labelError = ControlUtil::createLabel();
+    m_labelError->setObjectName("labelError");
+    m_labelError->setTextFormat(Qt::PlainText); // may have the server's text
+
+    m_errorWarning = ControlUtil::createWarning(m_labelError);
+    m_errorWarning->setVisible(false);
 }
 
 QLayout *UpdatesWindow::setupButtonsLayout()
@@ -223,6 +237,8 @@ void UpdatesWindow::setupAutoUpdate()
 
     connect(autoUpdateManager(), &AutoUpdateManager::bytesReceivedChanged, m_progressBar,
             &QProgressBar::setValue);
+    connect(autoUpdateManager(), &AutoUpdateManager::errorTextChanged, this,
+            &UpdatesWindow::refreshErrorWarning);
 }
 
 void UpdatesWindow::refreshAutoUpdate()
@@ -238,6 +254,8 @@ void UpdatesWindow::refreshAutoUpdate()
     m_progressBar->setVisible(hasUpdate && isDownloadActive);
     m_btOpenFolder->setVisible(hasUpdate && isDownloaded);
 
+    refreshErrorWarning();
+
     m_btDownload->setVisible(hasUpdate && !isDownloadActive);
     m_btInstall->setVisible(hasUpdate && isDownloaded);
     m_btInstallSilent->setVisible(hasUpdate && isDownloaded);
@@ -251,4 +269,14 @@ void UpdatesWindow::refreshDownloadProgress(bool isDownloading, bool isDownloade
         return;
 
     m_progressBar->setValue(isDownloaded ? m_progressBar->maximum() : m_progressBar->minimum());
+}
+
+void UpdatesWindow::refreshErrorWarning()
+{
+    auto manager = autoUpdateManager();
+
+    const auto errorText = manager->errorText();
+
+    m_labelError->setText(errorText);
+    m_errorWarning->setVisible(manager->hasUpdate() && !errorText.isEmpty());
 }

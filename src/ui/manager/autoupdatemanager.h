@@ -50,6 +50,10 @@ public:
     QString downloadChecksum() const { return m_installer.checksum; }
     void setDownloadChecksum(const QString &v) { m_installer.checksum = v; }
 
+    // The last download's or installer start's error
+    QString errorText() const { return m_errorText; }
+    void setErrorText(const QString &v);
+
     virtual int bytesReceived() const;
 
     void setUp() override;
@@ -70,6 +74,7 @@ signals:
     void flagsChanged();
     void bytesReceivedChanged(int size);
     void fileNameChanged();
+    void errorTextChanged();
 
     void restartClients(bool restarting);
 
@@ -104,7 +109,7 @@ private:
     bool isInstallerSaved() const;
     bool saveInstaller(const QByteArray &fileData);
 
-    bool checkInstallerFile() const;
+    bool checkInstallerFile();
     bool checkInstallerChecksum(const QString &checksum) const;
 
     void setupByConfIni();
@@ -125,6 +130,8 @@ private:
 
     QString m_fileName;
     UpdateInstaller m_installer;
+
+    QString m_errorText;
 };
 
 Q_DECLARE_OPERATORS_FOR_FLAGS(AutoUpdateManager::Flags)

@@ -13,8 +13,7 @@ inline bool processAutoUpdateManager_updateState(
         AutoUpdateManager *autoUpdateManager, const ProcessCommandArgs &p)
 {
     if (auto aum = qobject_cast<AutoUpdateManagerRpc *>(autoUpdateManager)) {
-        aum->updateState(AutoUpdateManager::Flags(p.args.value(0).toInt()), p.args.value(1).toInt(),
-                p.args.value(2).toString(), p.args.value(3).toString());
+        aum->updateState(p.args);
     }
     return true;
 }
@@ -77,13 +76,15 @@ void AutoUpdateManagerRpc::setBytesReceived(int v)
     }
 }
 
-void AutoUpdateManagerRpc::updateState(AutoUpdateManager::Flags flags, int bytesReceived,
-        const QString &fileName, const QString &downloadChecksum)
+void AutoUpdateManagerRpc::updateState(const QVariantList &args)
 {
-    setFlags(flags);
-    setBytesReceived(bytesReceived);
-    setFileName(fileName);
-    setDownloadChecksum(downloadChecksum);
+    setBytesReceived(args.value(1).toInt());
+    setFileName(args.value(2).toString());
+    setDownloadChecksum(args.value(3).toString());
+    setErrorText(args.value(4).toString());
+
+    // The last: the window shows the other values on the flags' change
+    setFlags(Flags(args.value(0).toInt()));
 }
 
 QVariantList AutoUpdateManagerRpc::updateState_args()
@@ -94,8 +95,9 @@ QVariantList AutoUpdateManagerRpc::updateState_args()
     const auto bytesReceived = autoUpdateManager->bytesReceived();
     const auto fileName = autoUpdateManager->fileName();
     const auto downloadChecksum = autoUpdateManager->downloadChecksum();
+    const auto errorText = autoUpdateManager->errorText();
 
-    return { int(flags), bytesReceived, fileName, downloadChecksum };
+    return { int(flags), bytesReceived, fileName, downloadChecksum, errorText };
 }
 
 bool AutoUpdateManagerRpc::processInitClient(ControlWorker *w)
@@ -134,6 +136,8 @@ void AutoUpdateManagerRpc::setupServerSignals(RpcManager *rpcManager)
 
     connect(autoUpdateManager, &AutoUpdateManager::flagsChanged, rpcManager, updateClientStates);
     connect(autoUpdateManager, &AutoUpdateManager::bytesReceivedChanged, rpcManager,
+            updateClientStates);
+    connect(autoUpdateManager, &AutoUpdateManager::errorTextChanged, rpcManager,
             updateClientStates);
 
     connect(autoUpdateManager, &AutoUpdateManager::restartClients, rpcManager,
