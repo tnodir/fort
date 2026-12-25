@@ -418,9 +418,14 @@ bool ConnListModel::updateTableRow(const QVariantHash & /*vars*/, int row) const
     if (!DbQuery(sqliteDb()).sql(sql()).vars({ connId }).prepareRow(stmt))
         return false;
 
-    fillConnRow(m_connRow, stmt);
+    loadConnRow(m_connRow, stmt);
 
     return true;
+}
+
+void ConnListModel::loadConnRow(ConnRow &connRow, const SqliteStmt &stmt) const
+{
+    fillConnRow(connRow, stmt);
 }
 
 void ConnListModel::fillConnRow(ConnRow &connRow, const SqliteStmt &stmt)
@@ -553,9 +558,10 @@ QString ConnListModel::sqlBase() const
            "    a.conf_app_id,"
            "    a.path,"
            "    ia.path"
-           "  FROM conn t"
-           "    JOIN app a ON a.app_id = t.app_id"
-           "    LEFT JOIN app ia ON ia.app_id = t.inherit_app_id";
+            + sqlExtraColumns()
+            + "  FROM conn t"
+              "    JOIN app a ON a.app_id = t.app_id"
+              "    LEFT JOIN app ia ON ia.app_id = t.inherit_app_id";
 }
 
 QString ConnListModel::sqlWhere() const

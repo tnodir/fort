@@ -435,7 +435,7 @@ void ConnSearchModel::loadConnRowsBySql(
     ConnRow connRow;
 
     while (stmt.step() == SqliteStmt::StepRow) {
-        fillConnRow(connRow, stmt);
+        loadConnRow(connRow, stmt);
         shareAppPath(connRow);
 
         connRows.append(connRow);

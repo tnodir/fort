@@ -19,6 +19,12 @@ public:
     /* The listed connection is still pending */
     bool isConnPending(int row) const;
 
+    int timeoutPercent(int row) const;
+    QString timeoutText(int row) const;
+
+    /* Load the program's connections at once, unlike updateSearchLater() */
+    void loadApp(const App &app);
+
     QVariant data(const QModelIndex &index, int role = Qt::DisplayRole) const override;
 
 protected slots:
@@ -35,6 +41,9 @@ protected:
     void startSearch() override;
 
     StatConnManager *connManager() const override;
+
+    QString sqlExtraColumns() const override;
+    void loadConnRow(ConnRow &connRow, const SqliteStmt &stmt) const override;
 
     /* The program's pending (Ask to Connect) connections, not timed out yet */
     QString sqlSearchConds() const override;
@@ -59,8 +68,6 @@ private:
     QString actionToolTip(int row) const;
 
     qint64 timeoutSeconds(int row) const;
-    int timeoutPercent(int row) const;
-    QString timeoutText(int row) const;
 
 private:
     ConnApp m_listedApp;

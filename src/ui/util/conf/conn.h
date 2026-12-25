@@ -22,6 +22,7 @@ public:
     bool injected : 1 = false; // the System's packets injected by the process
     bool proxied : 1 = false; // to the proxy's relay: by its original remote
     bool proxyRelay : 1 = false; // the relay's to the proxy: by its original remote
+    bool appAsked : 1 = false; // the pending one's: by the program's data, else by a Rule
     bool inbound : 1 = false;
     bool loopback : 1 = false;
     bool localNet : 1 = false; // the remote address is of the LAN addresses

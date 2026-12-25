@@ -39,7 +39,7 @@ public:
 
     QString rowsAsFilter(const QVector<int> &rows) const;
 
-    // The columns are of the sqlBase()
+    // The columns are of the sqlBase(), without the sqlExtraColumns()
     static void fillConnRow(ConnRow &connRow, const SqliteStmt &stmt);
 
     // The connection's text, tool tip, icon or font
@@ -105,6 +105,12 @@ protected:
 
     int doSqlCount() const override;
     QString sqlBase() const override;
+
+    /* The columns after the common ones, with the leading comma */
+    virtual QString sqlExtraColumns() const { return {}; }
+
+    virtual void loadConnRow(ConnRow &connRow, const SqliteStmt &stmt) const;
+
     QString sqlWhere() const override;
     QString sqlLimitOffset() const override;
 
