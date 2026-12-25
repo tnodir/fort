@@ -17,6 +17,9 @@
 
 #define FORT_SVCHOST_EXE L"svchost.exe"
 
+#define FORT_PATH_PREFIX_MUP      L"\\device\\mup\\"
+#define FORT_PATH_PREFIX_MUP_SIZE (sizeof(FORT_PATH_PREFIX_MUP) - sizeof(WCHAR))
+
 typedef struct fort_expand_stack_arg
 {
     FORT_EXPAND_STACK_FUNC func;
@@ -593,6 +596,20 @@ FORT_API void fort_path_drive_adjust(PFORT_APP_PATH path, const FORT_APP_PATH_DR
     } else {
         *p = L'\\';
     }
+}
+
+/* Converts the lower case path in place: \device\mup\server\share\... -> \\server\share\... */
+FORT_API BOOL fort_path_mup_adjust(PFORT_APP_PATH path)
+{
+    if (path->len <= FORT_PATH_PREFIX_MUP_SIZE
+            || !fort_mem_eql(path->buffer, FORT_PATH_PREFIX_MUP, FORT_PATH_PREFIX_MUP_SIZE))
+        return FALSE;
+
+    const FORT_APP_PATH_DRIVE unc_drive = { .is_valid = TRUE };
+
+    fort_path_drive_adjust(path, unc_drive);
+
+    return TRUE;
 }
 
 FORT_API BOOL fort_command_line_arg(

@@ -232,6 +232,25 @@ static NTSTATUS GetProcessImageName(HANDLE processHandle, PFORT_PATH_BUFFER pb)
     return STATUS_SUCCESS;
 }
 
+/* The UNC path of the image's NT path; its buffer has a place for the terminating zero */
+static BOOL GetImagePathNetworkName(PFORT_PATH_BUFFER pb)
+{
+    PFORT_APP_PATH path = &pb->path;
+
+    const PWCHAR name_buf = (PWCHAR) path->buffer;
+
+    UNICODE_STRING nameString = {
+        .Length = path->len,
+        .MaximumLength = path->len,
+        .Buffer = name_buf,
+    };
+
+    RtlDowncaseUnicodeString(&nameString, &nameString, FALSE);
+    name_buf[path->len / sizeof(WCHAR)] = L'\0';
+
+    return fort_path_mup_adjust(path);
+}
+
 /* The DOS path of the image's NT path, which GetProcessImageName() returned with imageStatus */
 static NTSTATUS GetImagePathDosDeviceName(PFORT_PATH_BUFFER pb, NTSTATUS imageStatus)
 {
@@ -242,8 +261,10 @@ static NTSTATUS GetImagePathDosDeviceName(PFORT_PATH_BUFFER pb, NTSTATUS imageSt
 
     PFILE_OBJECT fileObject = NULL;
     status = GetImageNameFileObject(&pb->path, &fileObject);
-    if (!NT_SUCCESS(status))
-        return status;
+    if (!NT_SUCCESS(status)) {
+        /* The user's file on a network share can't be opened by the driver */
+        return GetImagePathNetworkName(pb) ? STATUS_SUCCESS : status;
+    }
 
     status = GetFileDosDeviceName(fileObject, pb);
 

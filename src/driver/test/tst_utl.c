@@ -83,6 +83,72 @@ static void test_utl_command_line_arg(void)
 #undef TEST_CMD
 }
 
+static void test_utl_path_check(PCFORT_APP_PATH path, PCWSTR expected)
+{
+    const size_t size = wcslen(expected) * sizeof(WCHAR);
+    assert(path->len == size);
+    /* with the terminating zero */
+    assert(memcmp(path->buffer, expected, size + sizeof(WCHAR)) == 0);
+}
+
+static void test_utl_path_mup(PCWSTR text, PCWSTR expected)
+{
+    WCHAR buffer[128];
+    wcscpy_s(buffer, ARRAYSIZE(buffer), text);
+
+    FORT_APP_PATH path = {
+        .len = (UINT16) (wcslen(text) * sizeof(WCHAR)),
+        .buffer = buffer,
+    };
+
+    const BOOL adjusted = fort_path_mup_adjust(&path);
+    assert(adjusted == (text != expected));
+
+    test_utl_path_check(&path, expected);
+}
+
+static void test_utl_path_mup_adjust(void)
+{
+    test_utl_path_mup(
+            L"\\device\\mup\\server\\share\\dir\\app.exe", L"\\\\server\\share\\dir\\app.exe");
+
+    /* Not changed */
+    const PCWSTR paths[] = {
+        L"",
+        L"\\device\\harddiskvolume1\\dir\\app.exe",
+        L"\\device\\mupx\\server\\share\\app.exe",
+        L"c:\\device\\mup\\server\\app.exe",
+        L"\\\\server\\share\\app.exe",
+        L"\\device\\mup",
+        L"\\device\\mup\\",
+    };
+
+    for (int i = 0; i < ARRAYSIZE(paths); ++i) {
+        test_utl_path_mup(paths[i], paths[i]);
+    }
+
+    printf("test_utl_path_mup_adjust: OK\n");
+}
+
+/* The connection's path by the process's UNC one */
+static void test_utl_path_drive_adjust(void)
+{
+    const FORT_APP_PATH unc_path = { .len = 3 * sizeof(WCHAR), .buffer = L"\\\\s" };
+
+    WCHAR buffer[] = L"\\Device\\Mup\\Server\\Share\\Dir\\App.exe";
+
+    FORT_APP_PATH path = {
+        .len = sizeof(buffer) - sizeof(WCHAR),
+        .buffer = buffer,
+    };
+
+    fort_path_drive_adjust(&path, fort_path_drive_get(&unc_path));
+
+    test_utl_path_check(&path, L"\\\\Server\\Share\\Dir\\App.exe");
+
+    printf("test_utl_path_drive_adjust: OK\n");
+}
+
 static void test_utl_bits(void)
 {
     const UINT32 v = fort_bits_duplicate16(0x5555);
@@ -94,5 +160,7 @@ static void tst_utl_main(void)
 {
     test_utl_ascii();
     test_utl_command_line_arg();
+    test_utl_path_mup_adjust();
+    test_utl_path_drive_adjust();
     test_utl_bits();
 }
