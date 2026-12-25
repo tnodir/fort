@@ -21,6 +21,10 @@ public:
     bool aborted() const { return m_aborted; }
     void setAborted(bool v) { m_aborted = v; }
 
+    // For a user's own URL only: its server may have a self-signed certificate
+    bool ignoreSslErrors() const { return m_ignoreSslErrors; }
+    void setIgnoreSslErrors(bool v) { m_ignoreSslErrors = v; }
+
     QString url() const { return m_url; }
     void setUrl(const QString &url) { m_url = url; }
 
@@ -63,6 +67,7 @@ private:
 private:
     bool m_started : 1 = false;
     bool m_aborted : 1 = false;
+    bool m_ignoreSslErrors : 1 = false;
 
     int m_statusCode = 0;
 

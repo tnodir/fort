@@ -44,6 +44,8 @@ bool TaskCountryDownloader::setupDownloader()
         return false;
     }
 
+    downloader()->setIgnoreSslErrors(true);
+
     if (isMonthlyUrl(m_url)) {
         return setupMonthlyDownload();
     }

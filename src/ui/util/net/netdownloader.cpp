@@ -162,5 +162,7 @@ void NetDownloader::onSslErrors(const QList<QSslError> &errors)
         qCWarning(LC) << "SSL Error:" << error.errorString();
     }
 
-    m_reply->ignoreSslErrors();
+    if (ignoreSslErrors()) {
+        m_reply->ignoreSslErrors();
+    }
 }

@@ -76,6 +76,7 @@ bool TaskZoneDownloader::setupDownloader()
         return false;
     }
 
+    downloader()->setIgnoreSslErrors(true);
     downloader()->setUrl(url());
     downloader()->setData(formData().toUtf8());
 
