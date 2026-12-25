@@ -20,6 +20,7 @@ public:
 
 public slots:
     bool lookupAppInfo(const QString &appPath, bool withSign) override;
+    bool lookupContentHash(const QString &appPath, QString *errorText = nullptr) override;
 
 private:
     bool isSignLookupRefused() const;

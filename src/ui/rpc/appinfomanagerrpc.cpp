@@ -4,6 +4,7 @@
 
 #include <control/controlworker.h>
 #include <fortglobal.h>
+#include <fortsettings.h>
 #include <rpc/rpcmanager.h>
 
 using namespace Fort;
@@ -36,8 +37,20 @@ bool AppInfoManagerRpc::isSignLookupRefused() const
     return m_isSignLookupFailed && !rpcManager()->client()->isConnected();
 }
 
-bool AppInfoManagerRpc::processServerCommand(
-        const ProcessCommandArgs &p, ProcessCommandResult & /*r*/)
+bool AppInfoManagerRpc::lookupContentHash(const QString &appPath, QString *errorText)
+{
+    if (rpcManager()->callOnServer(Control::Rpc_AppInfoManager_lookupContentHash, { appPath }))
+        return true;
+
+    // The service's refusal has no message
+    if (errorText) {
+        *errorText = rpcManager()->errorMessage();
+    }
+
+    return false;
+}
+
+bool AppInfoManagerRpc::processServerCommand(const ProcessCommandArgs &p, ProcessCommandResult &r)
 {
     auto appInfoManager = Fort::appInfoManager();
 
@@ -49,6 +62,20 @@ bool AppInfoManagerRpc::processServerCommand(
     case Control::Rpc_AppInfoManager_checkLookupInfoFinished: {
         appInfoManager->checkLookupInfoFinished(
                 p.args.value(0).toString(), p.args.value(1).toBool());
+        return true;
+    }
+    case Control::Rpc_AppInfoManager_lookupContentHash: {
+        r.ok = appInfoManager->lookupContentHash(p.args.value(0).toString());
+        r.isSendResult = true;
+        return true;
+    }
+    case Control::Rpc_AppInfoManager_lookupContentHashFinished: {
+        // The master's own notification
+        if (Fort::settings()->isMaster())
+            return false;
+
+        emit appInfoManager->lookupContentHashFinished(
+                p.args.value(0).toString(), p.args.value(1).toByteArray());
         return true;
     }
     default:
@@ -65,10 +92,21 @@ void AppInfoManagerRpc::setupServerSignals(RpcManager *rpcManager)
                 rpcManager->invokeOnClients(
                         Control::Rpc_AppInfoManager_checkLookupInfoFinished, { appPath, withSign });
             });
+    connect(appInfoManager, &AppInfoManager::lookupContentHashFinished, rpcManager,
+            [=](const QString &appPath, const QByteArray &contentHash) {
+                rpcManager->invokeOnClients(Control::Rpc_AppInfoManager_lookupContentHashFinished,
+                        { appPath, contentHash });
+            });
 }
 
 void AppInfoManagerRpc::setupClientSignals(RpcManager *rpcManager)
 {
-    connect(rpcManager->client(), &ControlWorker::connected, Fort::appInfoManager(),
+    auto appInfoManager = Fort::appInfoManager();
+
+    connect(rpcManager->client(), &ControlWorker::connected, appInfoManager,
             &AppInfoManager::lookupsLost);
+
+    // The service's answers won't come
+    connect(rpcManager->client(), &ControlWorker::disconnected, appInfoManager,
+            &AppInfoManager::contentHashLookupsLost);
 }

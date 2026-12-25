@@ -46,6 +46,8 @@ static const QHash<Command, const char *> g_commandNames = {
 
     CASE_STRING(Rpc_AppInfoManager_lookupAppInfo),
     CASE_STRING(Rpc_AppInfoManager_checkLookupInfoFinished),
+    CASE_STRING(Rpc_AppInfoManager_lookupContentHash),
+    CASE_STRING(Rpc_AppInfoManager_lookupContentHashFinished),
 
     CASE_STRING(Rpc_AutoUpdateManager_startDownload),
     CASE_STRING(Rpc_AutoUpdateManager_runInstaller),
@@ -337,6 +339,8 @@ static const RpcManager g_commandManagers[] = {
 
     Rpc_AppInfoManager, // Rpc_AppInfoManager_lookupAppInfo,
     Rpc_AppInfoManager, // Rpc_AppInfoManager_checkLookupInfoFinished,
+    Rpc_AppInfoManager, // Rpc_AppInfoManager_lookupContentHash,
+    Rpc_AppInfoManager, // Rpc_AppInfoManager_lookupContentHashFinished,
 
     Rpc_AutoUpdateManager, // Rpc_AutoUpdateManager_startDownload,
     Rpc_AutoUpdateManager, // Rpc_AutoUpdateManager_runInstaller,
@@ -550,6 +554,8 @@ static const qint8 g_commandValidations[] = {
 
     true, // Rpc_AppInfoManager_lookupAppInfo,
     0, // Rpc_AppInfoManager_checkLookupInfoFinished,
+    true, // Rpc_AppInfoManager_lookupContentHash,
+    0, // Rpc_AppInfoManager_lookupContentHashFinished,
 
     true, // Rpc_AutoUpdateManager_startDownload,
     true, // Rpc_AutoUpdateManager_runInstaller,
