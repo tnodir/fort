@@ -85,6 +85,9 @@ void OptionsPage::onResetToDefault()
     m_cbPurgeOnMounted->setChecked(true);
     ControlUtil::activateComboBox(m_comboFileChangeAsk, IniOptions::FileChangeAskPublisher);
 
+    ControlUtil::activateComboBox(m_comboVirusTotalMode, IniOptions::VirusTotalOff);
+    m_editVirusTotalApiKey->clear();
+
     m_cbUpdateKeepCurrentVersion->setChecked(false);
     m_cbUpdateAutoDownload->setChecked(false);
     m_cbUpdateAutoInstall->setChecked(false);
@@ -95,6 +98,12 @@ void OptionsPage::onResetToDefault()
 }
 
 void OptionsPage::onAboutToSave()
+{
+    savePassword();
+    saveVirusTotalApiKey();
+}
+
+void OptionsPage::savePassword()
 {
     auto settings = Fort::settings();
     auto &ini = this->ini();
@@ -113,20 +122,35 @@ void OptionsPage::onAboutToSave()
     }
 }
 
+void OptionsPage::saveVirusTotalApiKey()
+{
+    if (!virusTotalApiKeyEdited())
+        return;
+
+    if (!ini().setVirusTotalApiKey(m_editVirusTotalApiKey->text().trimmed())) {
+        Fort::windowManager()->showErrorBox(
+                tr("Cannot encrypt the VirusTotal API key: it isn't changed"));
+    }
+}
+
 void OptionsPage::onEditResetted()
 {
     // Password
     setPasswordEdited(false);
     retranslateEditPassword();
+
+    // VirusTotal
+    setVirusTotalApiKeyEdited(false);
 }
 
 void OptionsPage::onRetranslateUi()
 {
     m_gbTraffic->setTitle(tr("Traffic"));
     m_gbProtection->setTitle(tr("Self Protection"));
+    m_gbProg->setTitle(tr("Programs"));
+    m_gbVirusTotal->setTitle("VirusTotal");
     m_gbUpdate->setTitle(tr("Auto Update"));
     m_gbLogs->setTitle(tr("Logs"));
-    m_gbProg->setTitle(tr("Programs"));
 
     m_cbFilterEnabled->setText(tr("Filter Enabled"));
 
@@ -172,6 +196,7 @@ void OptionsPage::onRetranslateUi()
     retranslatePasswordLock();
 
     retranslateProgBox();
+    retranslateVirusTotalBox();
 
     m_cbUpdateKeepCurrentVersion->setText(tr("Keep current version"));
     m_cbUpdateKeepCurrentVersion->setToolTip(
@@ -272,6 +297,33 @@ void OptionsPage::retranslateProgBox()
             ini().fileChangeAskMode());
 }
 
+void OptionsPage::retranslateVirusTotalBox()
+{
+    m_labelVirusTotalMode->setText(tr("Check the files:"));
+
+    // Sync with enum IniOptions::VirusTotalMode
+    ControlUtil::setComboBoxTexts(m_comboVirusTotalMode,
+            { tr("Off"), tr("By the button"), tr("Automatically in the Alert") },
+            ini().virusTotalMode());
+
+    m_comboVirusTotalMode->setToolTip(
+            tr("Ask VirusTotal how many antivirus engines detect a program's file.\n"
+               "Only the file's SHA-256 is sent, not the file. Requires the API key.\n"
+               "\n"
+               "By the button: in the Alert Program window and on editing a program.\n"
+               "Automatically in the Alert: also at once for the program shown there."));
+
+    m_labelVirusTotalApiKey->setText(tr("API key:"));
+    m_editVirusTotalApiKey->setToolTip(
+            tr("The API key of your VirusTotal account.\n"
+               "\n"
+               "It's saved encrypted for this computer: its other users can decrypt it,\n"
+               "and on another computer the key has to be entered again."));
+
+    m_labelVirusTotalLimits->setText(tr("VirusTotal's public API: up to 4 requests per minute"
+                                        " and 500 per day, not for business use"));
+}
+
 void OptionsPage::setupUi()
 {
     // Column #1
@@ -312,6 +364,9 @@ QLayout *OptionsPage::setupColumn2()
     // Programs Group Box
     setupProgBox();
 
+    // VirusTotal Group Box
+    setupVirusTotalBox();
+
     // Update Group Box
     setupUpdateBox();
 
@@ -321,6 +376,7 @@ QLayout *OptionsPage::setupColumn2()
     auto layout = new QVBoxLayout();
     layout->setSpacing(10);
     layout->addWidget(m_gbProg);
+    layout->addWidget(m_gbVirusTotal);
     layout->addWidget(m_gbUpdate);
     layout->addWidget(m_gbLogs);
     layout->addStretch();
@@ -600,6 +656,57 @@ QLayout *OptionsPage::setupFileChangeAskLayout()
     m_comboFileChangeAsk->setFixedWidth(200);
 
     return ControlUtil::createRowLayout(m_labelFileChangeAsk, m_comboFileChangeAsk);
+}
+
+void OptionsPage::setupVirusTotalBox()
+{
+    // Mode
+    auto modeLayout = setupVirusTotalModeLayout();
+
+    // API Key
+    auto apiKeyLayout = setupVirusTotalApiKeyLayout();
+
+    // Limits
+    m_labelVirusTotalLimits = ControlUtil::createLabel();
+    m_labelVirusTotalLimits->setWordWrap(true);
+
+    // Layout
+    auto layout = new QVBoxLayout();
+    layout->addLayout(modeLayout);
+    layout->addLayout(apiKeyLayout);
+    layout->addWidget(m_labelVirusTotalLimits);
+
+    m_gbVirusTotal = new QGroupBox();
+    m_gbVirusTotal->setLayout(layout);
+}
+
+QLayout *OptionsPage::setupVirusTotalModeLayout()
+{
+    m_labelVirusTotalMode = ControlUtil::createLabel();
+
+    m_comboVirusTotalMode = ControlUtil::createComboBox(
+            {}, iniValueSetter(&IniOptions::virusTotalMode, &IniOptions::setVirusTotalMode));
+    m_comboVirusTotalMode->setObjectName("comboVirusTotalMode");
+    m_comboVirusTotalMode->setFixedWidth(200);
+
+    return ControlUtil::createRowLayout(m_labelVirusTotalMode, m_comboVirusTotalMode);
+}
+
+QLayout *OptionsPage::setupVirusTotalApiKeyLayout()
+{
+    m_labelVirusTotalApiKey = ControlUtil::createLabel();
+
+    m_editVirusTotalApiKey =
+            ControlUtil::createLineEdit(ini().virusTotalApiKey(), [&](const QString & /*text*/) {
+                setVirusTotalApiKeyEdited(true); // encrypted on saving
+                ctrl()->setIniEdited();
+            });
+    m_editVirusTotalApiKey->setObjectName("editVirusTotalApiKey");
+    m_editVirusTotalApiKey->setClearButtonEnabled(true);
+    m_editVirusTotalApiKey->setEchoMode(QLineEdit::Password);
+    m_editVirusTotalApiKey->setFixedWidth(200);
+
+    return ControlUtil::createRowLayout(m_labelVirusTotalApiKey, m_editVirusTotalApiKey);
 }
 
 void OptionsPage::setupUpdateBox()
