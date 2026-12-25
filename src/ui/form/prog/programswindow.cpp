@@ -29,6 +29,7 @@
 #include <manager/windowmanager.h>
 #include <model/applistmodel.h>
 #include <user/iniuser.h>
+#include <util/fileutil.h>
 #include <util/iconcache.h>
 #include <util/iconutil.h>
 #include <util/net/actionrange.h>
@@ -770,9 +771,11 @@ void ProgramsWindow::dropEvent(QDropEvent *event)
     if (urls.isEmpty())
         return;
 
-    const QString appPath = urls.first().toLocalFile();
-    if (appPath.isEmpty())
+    const QString filePath = urls.first().toLocalFile();
+    if (filePath.isEmpty())
         return;
+
+    const auto appPath = FileUtil::networkPath(FileUtil::toNativeSeparators(filePath));
 
     if (editProgramByPath(appPath)) {
         event->acceptProposedAction();

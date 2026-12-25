@@ -33,6 +33,8 @@
 #include <util/textareautil.h>
 #include <util/variantutil.h>
 
+#include "general/networkpathfield.h"
+
 using namespace Fort;
 
 namespace {
@@ -148,6 +150,7 @@ void ProgGeneralPage::onRetranslateUi()
     retranslatePathPlaceholderText();
     m_btSelectFile->setToolTip(tr("Select File"));
     m_btSwitchWildcard->setToolTip(tr("Switch Wildcard"));
+    m_networkPathField->retranslateUi();
 
     m_labelEditName->setText(tr("Name:"));
     m_btGetName->setToolTip(tr("Get Program Name"));
@@ -346,6 +349,11 @@ QLayout *ProgGeneralPage::setupFormLayout()
     layout->addRow("File Path:", pathLayout);
     m_labelEditPath = ControlUtil::formRowLabel(layout, pathLayout);
 
+    // Network Path
+    m_networkPathField = new NetworkPathField();
+
+    layout->addRow(nullptr, m_networkPathField);
+
     // Name
     auto nameLayout = setupNameLayout();
 
@@ -374,6 +382,8 @@ QLayout *ProgGeneralPage::setupPathLayout()
     // which then enlarges the window to the field's default minimum height
     m_editPath->setMinimumHeight(pathMinHeight);
 
+    connect(m_editPath, &QPlainTextEdit::textChanged, this, &ProgGeneralPage::onPathChanged);
+
     // Select File
     m_btSelectFile = ControlUtil::createIconToolButton(":/icons/folder.png", [&] {
         if (!isPathEditable()) {
@@ -387,7 +397,7 @@ QLayout *ProgGeneralPage::setupPathLayout()
         if (filePath.isEmpty())
             return;
 
-        const auto appPath = FileUtil::toNativeSeparators(filePath);
+        const auto appPath = FileUtil::networkPath(FileUtil::toNativeSeparators(filePath));
 
         if (isWildcard()) {
             TextAreaUtil::appendText(m_editPath, appPath);
@@ -865,6 +875,11 @@ bool ProgGeneralPage::isPathValid() const
     const auto path = m_editPath->toPlainText();
 
     return path.size() <= pathMaxLength && !path.contains('\n');
+}
+
+void ProgGeneralPage::onPathChanged()
+{
+    m_networkPathField->setPathText(m_editPath->toPlainText());
 }
 
 void ProgGeneralPage::onWildcardSwitched()

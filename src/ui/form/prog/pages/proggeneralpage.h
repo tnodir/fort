@@ -9,6 +9,7 @@ QT_FORWARD_DECLARE_CLASS(QAbstractButton)
 
 class GroupsSelector;
 class LineEdit;
+class NetworkPathField;
 class PlainTextEdit;
 class SpinCombo;
 
@@ -104,6 +105,7 @@ private:
     bool isPathEditable() const;
     bool isPathValid() const;
 
+    void onPathChanged();
     void onWildcardSwitched();
     void onActionToggled(int id, bool checked);
 
@@ -122,6 +124,7 @@ private:
     PlainTextEdit *m_editPath = nullptr;
     QToolButton *m_btSelectFile = nullptr;
     QToolButton *m_btSwitchWildcard = nullptr;
+    NetworkPathField *m_networkPathField = nullptr;
     QLabel *m_labelEditName = nullptr;
     LineEdit *m_editName = nullptr;
     QToolButton *m_btGetName = nullptr;
