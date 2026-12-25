@@ -33,8 +33,8 @@ signals:
 
 public slots:
     // Each check ends by checkFinished(): at once for a cached report, a longer limit's pause
-    // or no API key (StatusNone), else after its request: the last asked file is requested first.
-    // By the refresh a cached report without a verdict is requested again
+    // or no API key (StatusNone; also by the Off mode), else after its request: the last asked file
+    // is requested first. By the refresh a cached report without a verdict is requested again
     virtual void checkFile(const QString &appPath, bool refresh = false);
 
 protected:

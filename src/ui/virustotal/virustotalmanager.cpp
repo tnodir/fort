@@ -74,7 +74,10 @@ void VirusTotalManager::setupConfManager()
 
 void VirusTotalManager::setupByConfIni()
 {
-    setApiKey(ini().virusTotalApiKey());
+    const bool isOff = (ini().virusTotalMode() == IniOptions::VirusTotalOff);
+
+    // Without the key nothing is requested and the waited checks are finished
+    setApiKey(isOff ? QString() : ini().virusTotalApiKey());
 }
 
 void VirusTotalManager::setApiKey(const QString &v)

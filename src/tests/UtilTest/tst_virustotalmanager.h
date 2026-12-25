@@ -132,6 +132,7 @@ protected:
     void SetUp();
     void TearDown();
 
+    void setMode(IniOptions::VirusTotalMode mode);
     void setApiKey(const QString &apiKey);
 
     // The file's path is its hash's character
@@ -169,6 +170,7 @@ void VirusTotalManagerTest::SetUp()
     m_ioc.set<ConfManager>(m_confManager);
     m_ioc.set<AppInfoManager>(m_appInfoManager);
 
+    m_settings.iniOpt().setVirusTotalMode(IniOptions::VirusTotalByButton);
     m_settings.iniOpt().setVirusTotalApiKey("Key1");
     m_settings.iniOpt().saveAndClear();
 
@@ -178,6 +180,14 @@ void VirusTotalManagerTest::SetUp()
 void VirusTotalManagerTest::TearDown()
 {
     m_manager.tearDown();
+}
+
+void VirusTotalManagerTest::setMode(IniOptions::VirusTotalMode mode)
+{
+    m_settings.iniOpt().setVirusTotalMode(mode);
+    m_settings.iniOpt().saveAndClear();
+
+    emit m_confManager.iniChanged();
 }
 
 void VirusTotalManagerTest::setApiKey(const QString &apiKey)
@@ -549,6 +559,41 @@ TEST_F(VirusTotalManagerTest, removedKey)
     checkFile('c');
     ASSERT_EQ(m_finished.size(), 3);
     ASSERT_EQ(finishedReport(2).status, VirusTotalReport::StatusNone);
+}
+
+TEST_F(VirusTotalManagerTest, modeOff)
+{
+    m_server.isSilent = true;
+
+    checkFiles("abc");
+    m_manager.checkFile("d"); // being hashed
+    ASSERT_TRUE(waitRequests(1));
+
+    setMode(IniOptions::VirusTotalOff);
+    ASSERT_EQ(m_finished.size(), 3);
+
+    m_appInfoManager.finishLookup("d", vtHash('d'));
+    ASSERT_EQ(m_finished.size(), 4);
+
+    checkFile('e');
+    ASSERT_EQ(m_finished.size(), 5);
+
+    for (int i = 0; i < 5; ++i) {
+        ASSERT_EQ(finishedReport(i).status, VirusTotalReport::StatusNone);
+    }
+
+    // The interrupted request isn't sent again
+    QTest::qWait(100);
+    ASSERT_EQ(m_server.requests.size(), 1);
+    ASSERT_EQ(m_finished.size(), 5);
+
+    m_server.isSilent = false;
+    setMode(IniOptions::VirusTotalAutoAlert);
+
+    checkFile('a');
+    ASSERT_TRUE(waitFinished(6));
+    ASSERT_EQ(finishedReport(5).status, VirusTotalReport::StatusFound);
+    ASSERT_EQ(m_server.requests.size(), 2);
 }
 
 // Only a cached report without a verdict is requested again
