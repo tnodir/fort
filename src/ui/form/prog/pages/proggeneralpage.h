@@ -18,6 +18,7 @@ class NetworkPathField;
 class PlainTextEdit;
 class PublisherField;
 class SpinCombo;
+class VirusTotalField;
 
 class ProgGeneralPage : public ProgBasePage
 {
@@ -77,6 +78,7 @@ private:
     void setupUi();
     QLayout *setupFormLayout();
     QLayout *setupPathLayout();
+    QLayout *setupPublisherLayout();
     QLayout *setupNameLayout();
     QLayout *setupNotesLayout();
     QLayout *setupApplyChildGroupLayout();
@@ -155,6 +157,7 @@ private:
     NetworkPathField *m_networkPathField = nullptr;
     QLabel *m_labelPublisher = nullptr;
     PublisherField *m_publisherField = nullptr;
+    VirusTotalField *m_virusTotalField = nullptr;
     QLabel *m_labelFileChange = nullptr;
     FileChangeField *m_fileChangeField = nullptr;
     QLabel *m_labelEditName = nullptr;

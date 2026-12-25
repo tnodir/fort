@@ -37,6 +37,7 @@
 #include "general/filechangefield.h"
 #include "general/networkpathfield.h"
 #include "general/publisherfield.h"
+#include "general/virustotalfield.h"
 
 using namespace Fort;
 
@@ -187,6 +188,7 @@ void ProgGeneralPage::onRetranslateUi()
 
     m_labelPublisher->setText(tr("Publisher:"));
     m_publisherField->retranslateUi();
+    m_virusTotalField->retranslateUi();
 
     m_labelFileChange->setText(tr("File Change:"));
     m_fileChangeField->retranslateUi();
@@ -406,10 +408,10 @@ QLayout *ProgGeneralPage::setupFormLayout()
     layout->addRow(nullptr, m_networkPathField);
 
     // Publisher
-    m_publisherField = new PublisherField();
+    auto publisherLayout = setupPublisherLayout();
 
-    layout->addRow("Publisher:", m_publisherField);
-    m_labelPublisher = ControlUtil::formRowLabel(layout, m_publisherField);
+    layout->addRow("Publisher:", publisherLayout);
+    m_labelPublisher = ControlUtil::formRowLabel(layout, publisherLayout);
 
     // File Change
     m_fileChangeField = new FileChangeField();
@@ -485,6 +487,21 @@ QLayout *ProgGeneralPage::setupPathLayout()
     auto layout = new QHBoxLayout();
     layout->addWidget(m_editPath);
     layout->addLayout(buttonsLayout);
+
+    return layout;
+}
+
+QLayout *ProgGeneralPage::setupPublisherLayout()
+{
+    m_publisherField = new PublisherField();
+
+    // VirusTotal
+    m_virusTotalField = new VirusTotalField();
+
+    auto layout = ControlUtil::createHLayoutByWidgets(
+            { m_publisherField, m_virusTotalField }, /*margin=*/0);
+    layout->setSpacing(2); // as the rest of the separator's frame after its line
+    layout->setStretchFactor(m_publisherField, 1);
 
     return layout;
 }
@@ -927,6 +944,7 @@ void ProgGeneralPage::updateAppFileInfo()
 
     // A mask's publisher isn't of its file
     m_publisherField->setAppInfo(isWildcard() ? AppInfo() : appInfo);
+    m_virusTotalField->setAppInfo(appInfo, m_pathChecker->filePath(), realMaskFilePath());
     m_fileChangeField->setAppInfo(savedFileApp(), appInfo, realMaskFilePath());
     m_labelFileChange->setVisible(!m_fileChangeField->isHidden());
 }
