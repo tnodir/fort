@@ -201,9 +201,10 @@ const char *const StatSql::sqlDeleteConnById = "DELETE FROM conn WHERE conn_id =
 const char *const StatSql::sqlDeleteTimedOutConns =
         "DELETE FROM conn WHERE conn_time <= ?1 RETURNING flow_id;";
 
+/* The app deciding the connection: the inherited one, if any */
 const char *const StatSql::sqlSelectOldestConnApp =
         "SELECT a.conf_app_id, a.path FROM conn t"
-        "  JOIN app a ON a.app_id = t.app_id"
+        "  JOIN app a ON a.app_id = IFNULL(t.inherit_app_id, t.app_id)"
         "    AND IFNULL(a.conf_app_id, -1) <> ?2 AND a.path <> ?3"
         "  WHERE t.conn_time > ?1"
         "  ORDER BY t.conn_id LIMIT 1;";
