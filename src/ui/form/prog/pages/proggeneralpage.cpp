@@ -147,6 +147,8 @@ void ProgGeneralPage::initializeNameField(bool isSingleSelection)
 
     m_btGetName->setEnabled(isSingleSelection);
 
+    m_isStoredName = false;
+
     if (isSingleSelection) {
         if (appName.isEmpty()) {
             fillEditName(); // Auto-fill the name
@@ -903,12 +905,18 @@ void ProgGeneralPage::fillEditName()
     if (appPath.isEmpty())
         return;
 
+    m_isStoredName = false;
+
     QString appName;
     if (isWildcard()) {
         appName = StringUtil::firstLine(appPath);
     } else {
         const QString normPath = FileUtil::normalizePath(appPath);
-        appName = appInfoCache()->appName(normPath);
+
+        m_isStoredName = !isFileChecked(normPath);
+
+        appName = m_isStoredName ? appInfoCache()->storedAppName(normPath)
+                                 : appInfoCache()->appName(normPath);
     }
 
     m_editName->setStartText(appName);
@@ -931,6 +939,16 @@ QString ProgGeneralPage::appFilePath() const
 QString ProgGeneralPage::checkableFilePath() const
 {
     return isSingleSelection() ? FileUtil::normalizePath(appFilePath()) : QString();
+}
+
+// Else the file isn't to be accessed by the window's thread. The System and a service aren't files
+bool ProgGeneralPage::isFileChecked(const QString &appPath) const
+{
+    if (appPath == m_pathChecker->filePath())
+        return true;
+
+    QString serviceName;
+    return FileUtil::isSystemApp(appPath) || FileUtil::isSvcHostService(appPath, serviceName);
 }
 
 // The existing file's one: not looked up while its path is typed
@@ -970,6 +988,8 @@ bool ProgGeneralPage::isPathValid() const
 
 void ProgGeneralPage::onPathChanged()
 {
+    m_isStoredName = false; // of the former path
+
     m_pathChecker->setPath(checkableFilePath());
 
     m_networkPathField->setPathText(m_editPath->toPlainText());
@@ -981,7 +1001,12 @@ void ProgGeneralPage::onPathChecked()
 {
     appInfoCache()->lookupSignInfo(m_pathChecker->filePath());
 
-    updateAppFileInfo();
+    updateAppIconAndFileInfo();
+
+    // Not edited by the user meanwhile
+    if (m_isStoredName && !m_editName->isModified()) {
+        fillEditName();
+    }
 }
 
 void ProgGeneralPage::onWildcardSwitched()
@@ -1035,7 +1060,10 @@ QIcon ProgGeneralPage::appIcon(bool isSingleSelection) const
         return IconCache::icon(":/icons/coding.png");
     }
 
-    return appInfoCache()->appIcon(app().appPath);
+    const QString &appPath = app().appPath;
+
+    return isFileChecked(appPath) ? appInfoCache()->appIcon(appPath)
+                                  : appInfoCache()->storedAppIcon(appPath);
 }
 
 void ProgGeneralPage::saveScheduleAction(App::Action actionType, int minutes)

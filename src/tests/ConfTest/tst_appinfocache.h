@@ -208,3 +208,26 @@ TEST_F(AppInfoCacheTest, lookupMissedSignInfo)
 
     ASSERT_FALSE(m_appInfoCache.lookupAppInfo(appPath, info, /*withSign=*/true));
 }
+
+// The stored info doesn't look up the file, the later usual one does
+TEST_F(AppInfoCacheTest, storedAppInfo)
+{
+    EXPECT_CALL(m_appInfoManager, lookupAppInfo(_, _)).Times(0);
+
+    ASSERT_EQ(m_appInfoCache.storedAppName(m_appPath), "cached.exe");
+    Mock::VerifyAndClearExpectations(&m_appInfoManager);
+
+    EXPECT_CALL(m_appInfoManager, lookupAppInfo(m_appPath, /*withSign=*/false)).Times(1);
+    m_appInfoCache.appInfo(m_appPath);
+    Mock::VerifyAndClearExpectations(&m_appInfoManager);
+
+    // The changed file's info: its modification time isn't checked
+    AppInfo appInfo;
+    appInfo.iconId = 1;
+    appInfo.fileDescription = "Cached";
+
+    emit m_appInfoManager.lookupInfoFinished(m_appPath, appInfo, /*withSign=*/false);
+
+    EXPECT_CALL(m_appInfoManager, lookupAppInfo(_, _)).Times(0);
+    ASSERT_EQ(m_appInfoCache.storedAppName(m_appPath), "Cached");
+}

@@ -27,6 +27,10 @@ public:
 
     bool appFileExists(const QString &appPath);
 
+    // Of the cache or the DB: the file, which may be unavailable, isn't accessed nor looked up
+    QString storedAppName(const QString &appPath);
+    QIcon storedAppIcon(const QString &appPath);
+
     AppInfo appInfo(const QString &appPath, bool withSign = false);
     // Returns true, when the file's info is looked up: the cached one is of its former content or
     // its signature is verified. With the signature: also when it isn't verified yet, i.e. once,
@@ -46,6 +50,10 @@ private slots:
     void handleLostLookups();
 
 private:
+    static bool findAppIcon(const QString &appPath, QIcon &icon);
+
+    AppInfo storedAppInfo(const QString &appPath) const;
+
     void appInfoCached(const QString &appPath, AppInfo &info, bool &lookupRequired);
 
     bool startLookup(const QString &appPath, bool withSign);
