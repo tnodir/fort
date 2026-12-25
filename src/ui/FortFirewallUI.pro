@@ -93,6 +93,7 @@ SOURCES += \
     driver/drivermanager.cpp \
     driver/driverworker.cpp \
     form/basecontroller.cpp \
+    form/conn/allowprocessbutton.cpp \
     form/conn/appalertconnswindow.cpp \
     form/conn/appalertpendingconnswindow.cpp \
     form/conn/appconnswindow.cpp \
@@ -111,6 +112,7 @@ SOURCES += \
     form/conn/flagmenu.cpp \
     form/conn/trafhistorygraph.cpp \
     form/controls/actioncheckbox.cpp \
+    form/controls/allowtimebutton.cpp \
     form/controls/appinforow.cpp \
     form/controls/appstyle.cpp \
     form/controls/applinks.cpp \
@@ -576,6 +578,7 @@ HEADERS += \
     driver/drivermanager.h \
     driver/driverworker.h \
     form/basecontroller.h \
+    form/conn/allowprocessbutton.h \
     form/conn/appalertconnswindow.h \
     form/conn/appalertpendingconnswindow.h \
     form/conn/appconnswindow.h \
@@ -594,6 +597,7 @@ HEADERS += \
     form/conn/flagmenu.h \
     form/conn/trafhistorygraph.h \
     form/controls/actioncheckbox.h \
+    form/controls/allowtimebutton.h \
     form/controls/appinforow.h \
     form/controls/appstyle.h \
     form/controls/applinks.h \

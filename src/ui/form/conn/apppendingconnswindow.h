@@ -9,6 +9,7 @@
 
 QT_FORWARD_DECLARE_CLASS(QToolButton)
 
+class AllowProcessButton;
 class AppPendingConnSearchModel;
 struct ConnRow;
 
@@ -37,7 +38,6 @@ private:
     void setupController();
 
     void retranslateUi();
-    void retranslateAllowProcessMenu();
 
     void setupUi();
     void setupDecideButtons();
@@ -56,7 +56,7 @@ private:
 
 private:
     QToolButton *m_btAllow = nullptr;
-    QToolButton *m_btAllowProcess = nullptr;
+    AllowProcessButton *m_btAllowProcess = nullptr;
     QToolButton *m_btBlock = nullptr;
     QToolButton *m_btContinue = nullptr;
 };

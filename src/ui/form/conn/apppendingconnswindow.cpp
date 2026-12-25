@@ -1,25 +1,22 @@
 #include "apppendingconnswindow.h"
 
+#include <QAction>
 #include <QHBoxLayout>
 #include <QItemSelectionModel>
-#include <QMenu>
 #include <QToolButton>
 
 #include <form/controls/controlutil.h>
-#include <form/controls/menuutil.h>
 #include <form/controls/tableview.h>
 #include <fortglobal.h>
 #include <model/apppendingconnsearchmodel.h>
 #include <user/iniuser.h>
 
+#include "allowprocessbutton.h"
 #include "connectionscontroller.h"
 
 using namespace Fort;
 
 namespace {
-
-inline constexpr std::array allowProcessSecondValues = { 10, 30, 60 * 1, 60 * 5, 60 * 10, 60 * 30,
-    60 * 60 * 1, 60 * 60 * 3, 60 * 60 * 6 };
 
 // The icon only button's name and tool tip
 void setIconButtonText(QAbstractButton *bt, const QString &text)
@@ -67,21 +64,11 @@ void AppPendingConnsWindow::setupController()
 void AppPendingConnsWindow::retranslateUi()
 {
     setIconButtonText(m_btAllow, tr("Allow once"));
-    setIconButtonText(m_btAllowProcess, tr("Allow Process"));
-    m_btAllowProcess->setToolTip(tr("Allow the process till its exit or for the time by the menu"));
-    retranslateAllowProcessMenu();
+    m_btAllowProcess->retranslateUi();
     setIconButtonText(m_btBlock, tr("Block once"));
     setIconButtonText(m_btContinue, tr("Continue"));
     m_btContinue->setToolTip(
             tr("Continue by the current rules: the still paused ones are blocked"));
-}
-
-void AppPendingConnsWindow::retranslateAllowProcessMenu()
-{
-    const QStringList list = { tr("10 seconds"), tr("30 seconds"), tr("1 minute"), tr("5 minutes"),
-        tr("10 minutes"), tr("30 minutes"), tr("1 hour"), tr("3 hours"), tr("6 hours") };
-
-    MenuUtil::setActionTexts(m_btAllowProcess->menu()->actions(), list);
 }
 
 void AppPendingConnsWindow::setupUi()
@@ -142,21 +129,14 @@ void AppPendingConnsWindow::setupDecideButtons()
 
 void AppPendingConnsWindow::setupAllowProcessButton()
 {
-    auto menu = MenuUtil::createMenu(this);
-
-    for (const int seconds : allowProcessSecondValues) {
-        auto a = menu->addAction(QString());
-        a->setData(seconds);
-    }
-
-    connect(menu, &QMenu::triggered, this, [&](QAction *a) { allowProcesses(a->data().toUInt()); });
-
-    // Till the process's exit
-    m_btAllowProcess = ControlUtil::createIconToolButton(
-            ":/icons/tick.png", [&] { allowProcesses(/*seconds=*/0); });
+    m_btAllowProcess = new AllowProcessButton();
     m_btAllowProcess->setObjectName("btAllowProcess");
-    m_btAllowProcess->setPopupMode(QToolButton::MenuButtonPopup);
-    m_btAllowProcess->setMenu(menu);
+    m_btAllowProcess->setToolButtonStyle(Qt::ToolButtonIconOnly);
+    ControlUtil::setToolButtonFlat(m_btAllowProcess);
+
+    connect(m_btAllowProcess, &AllowProcessButton::allowRequested, this,
+            &AppPendingConnsWindow::allowProcesses);
+
     m_btAllowProcess->setShortcut(QKeyCombination(Qt::ALT, Qt::Key_P));
 }
 
@@ -191,11 +171,7 @@ void AppPendingConnsWindow::decideConns(PendingConnManager::ConnDecision decisio
     // The inbound connection is decided by the filters only: continued
     const bool outboundOnly = (decision != PendingConnManager::ConnContinue);
 
-    const auto connIds = selectedConnIds(outboundOnly);
-
-    for (const qint64 connId : connIds) {
-        pendingConnManager()->decideConn(connId, decision);
-    }
+    pendingConnManager()->decideConns(selectedConnIds(outboundOnly), decision);
 }
 
 void AppPendingConnsWindow::allowProcesses(quint32 seconds)

@@ -34,6 +34,9 @@ public:
 
     virtual bool decideConn(qint64 connId, ConnDecision decision);
 
+    /* Returns the decided ones */
+    QVector<qint64> decideConns(const QVector<qint64> &connIds, ConnDecision decision);
+
     /* Allow the pending connections' process for the seconds, 0 - till its exit */
     virtual bool allowProcess(quint32 processId, quint32 seconds);
 
