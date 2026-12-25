@@ -314,7 +314,8 @@ void OsUtil::quit(const QString &reason)
 {
     qCDebug(LC) << "Quit due" << reason;
 
-    QCoreApplication::quit();
+    // Queued: it's ignored before QCoreApplication::exec(), e.g. the service's stop on its start
+    QMetaObject::invokeMethod(qApp, &QCoreApplication::quit, Qt::QueuedConnection);
 }
 
 bool OsUtil::runCommand(const QString &command, const QString &workingDir)
