@@ -36,6 +36,7 @@ HEADERS += \
     tst_stringutil.h \
     tst_timeperiod.h \
     tst_uitestutil.h \
+    tst_virustotalutil.h \
     tst_wildmatch.h \
     tst_workermanager.h
 

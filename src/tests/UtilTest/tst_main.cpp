@@ -32,6 +32,7 @@
 #include "tst_stringutil.h"
 #include "tst_timeperiod.h"
 #include "tst_uitestutil.h"
+#include "tst_virustotalutil.h"
 #include "tst_wildmatch.h"
 #include "tst_workermanager.h"
 

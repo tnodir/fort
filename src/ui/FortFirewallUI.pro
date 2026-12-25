@@ -491,7 +491,9 @@ SOURCES += \
     util/worker/workerjob.cpp \
     util/worker/workermanager.cpp \
     util/worker/workerobject.cpp \
-    util/zipwriter.cpp
+    util/zipwriter.cpp \
+    virustotal/virustotalreport.cpp \
+    virustotal/virustotalutil.cpp
 
 HEADERS += \
     activity/activity_types.h \
@@ -1015,7 +1017,9 @@ HEADERS += \
     util/worker/workerjob.h \
     util/worker/workermanager.h \
     util/worker/workerobject.h \
-    util/zipwriter.h
+    util/zipwriter.h \
+    virustotal/virustotalreport.h \
+    virustotal/virustotalutil.h
 
 # Icons, flags
 include(../assets/fort_assets.pri)
