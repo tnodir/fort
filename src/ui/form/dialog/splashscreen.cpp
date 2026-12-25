@@ -1,5 +1,6 @@
 #include "splashscreen.h"
 
+#include <QEvent>
 #include <QHBoxLayout>
 #include <QPropertyAnimation>
 #include <QTimer>
@@ -51,6 +52,17 @@ void SplashScreen::closeDelayed()
 void SplashScreen::closeFading()
 {
     startOpacityAnimation(this, [&] { close(); }, /*backward=*/true);
+}
+
+bool SplashScreen::event(QEvent *event)
+{
+    // QSplashScreen processes the events for a second on its showing: before QApplication::exec(),
+    // when QCoreApplication::quit() is ignored
+    if (event->type() == QEvent::Show) {
+        return QWidget::event(event);
+    }
+
+    return QSplashScreen::event(event);
 }
 
 void SplashScreen::setupUi()

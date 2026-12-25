@@ -15,6 +15,9 @@ public slots:
     void closeDelayed();
     void closeFading();
 
+protected:
+    bool event(QEvent *event) override;
+
 private:
     void setupUi();
     QLayout *setupMainLayout();

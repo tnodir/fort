@@ -259,8 +259,6 @@ void WindowManager::initialize()
         m_trayIcon = new TrayIcon(this);
     }
 
-    // The splash screen's showing processes the queued events (e.g. an alert asking the password):
-    // show the tray icon before
     setupByIniUser();
 
     const auto &ini = Fort::iniUser();
