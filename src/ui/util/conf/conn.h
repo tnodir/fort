@@ -13,6 +13,9 @@ public:
     // The proxied or relay's connection is logged by its original remote
     bool proxyOrigin() const { return proxied || proxyRelay; }
 
+    // The inbound connection's remote port is ephemeral
+    quint16 targetPort() const { return inbound ? localPort : remotePort; }
+
     bool isIPv6 : 1 = false;
     bool blocked : 1 = false;
     bool dropped : 1 = false;
