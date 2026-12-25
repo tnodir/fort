@@ -9,7 +9,7 @@
 
 using IocObject = void;
 
-constexpr int IOC_MAX_SIZE = 48;
+constexpr int IOC_MAX_SIZE = 64;
 
 class IocContainer final
 {
