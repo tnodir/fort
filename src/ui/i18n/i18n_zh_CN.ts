@@ -204,6 +204,56 @@
     </message>
 </context>
 <context>
+    <name>AllowProcessButton</name>
+    <message>
+        <source>Allow the process till its exit or for the time by the menu</source>
+        <translation>允许该进程直到其退出，或按菜单中的时长允许</translation>
+    </message>
+    <message>
+        <source>Allow Process</source>
+        <translation>允许进程</translation>
+    </message>
+</context>
+<context>
+    <name>AllowTimeButton</name>
+    <message>
+        <source>10 seconds</source>
+        <translation>10 秒</translation>
+    </message>
+    <message>
+        <source>30 seconds</source>
+        <translation>30 秒</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1 分钟</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 分钟</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 分钟</translation>
+    </message>
+    <message>
+        <source>30 minutes</source>
+        <translation>30 分钟</translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation>1 小时</translation>
+    </message>
+    <message>
+        <source>3 hours</source>
+        <translation>3 小时</translation>
+    </message>
+    <message>
+        <source>6 hours</source>
+        <translation>6 小时</translation>
+    </message>
+</context>
+<context>
     <name>AppConnsWindow</name>
     <message>
         <source>Program Connections</source>
@@ -341,10 +391,6 @@
         <translation>已暂停的连接</translation>
     </message>
     <message>
-        <source>Allow the process till its exit or for the time by the menu</source>
-        <translation>允许该进程直到其退出，或按菜单中的时长允许</translation>
-    </message>
-    <message>
         <source>Continue by the current rules: the still paused ones are blocked</source>
         <translation>按当前规则继续：仍处于暂停状态的连接将被阻止</translation>
     </message>
@@ -353,52 +399,12 @@
         <translation>允许一次</translation>
     </message>
     <message>
-        <source>Allow Process</source>
-        <translation>允许进程</translation>
-    </message>
-    <message>
         <source>Block once</source>
         <translation>阻止一次</translation>
     </message>
     <message>
         <source>Continue</source>
         <translation>继续</translation>
-    </message>
-    <message>
-        <source>10 seconds</source>
-        <translation>10 秒</translation>
-    </message>
-    <message>
-        <source>30 seconds</source>
-        <translation>30 秒</translation>
-    </message>
-    <message>
-        <source>1 minute</source>
-        <translation>1 分钟</translation>
-    </message>
-    <message>
-        <source>5 minutes</source>
-        <translation>5 分钟</translation>
-    </message>
-    <message>
-        <source>10 minutes</source>
-        <translation>10 分钟</translation>
-    </message>
-    <message>
-        <source>30 minutes</source>
-        <translation>30 分钟</translation>
-    </message>
-    <message>
-        <source>1 hour</source>
-        <translation>1 小时</translation>
-    </message>
-    <message>
-        <source>3 hours</source>
-        <translation>3 小时</translation>
-    </message>
-    <message>
-        <source>6 hours</source>
-        <translation>6 小时</translation>
     </message>
 </context>
 <context>
@@ -3951,10 +3957,93 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
     </message>
 </context>
 <context>
+    <name>ProgPendingPage</name>
+    <message>
+        <source>Edit Program</source>
+        <translation>编辑应用程序</translation>
+    </message>
+    <message>
+        <source>Process:</source>
+        <translation>进程：</translation>
+    </message>
+    <message>
+        <source>Address:</source>
+        <translation>地址：</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>上一个</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>下一个</translation>
+    </message>
+    <message>
+        <source>Connection</source>
+        <translation>连接</translation>
+    </message>
+    <message>
+        <source>Allow once</source>
+        <translation>允许一次</translation>
+    </message>
+    <message>
+        <source>Block once</source>
+        <translation>阻止一次</translation>
+    </message>
+    <message>
+        <source>Continue</source>
+        <translation>继续</translation>
+    </message>
+    <message>
+        <source>Continue by the current rules: the still paused ones are blocked</source>
+        <translation>按当前规则继续：仍处于暂停状态的连接将被阻止</translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation>添加过滤器</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>应用程序</translation>
+    </message>
+    <message>
+        <source>Allow</source>
+        <translation>允许</translation>
+    </message>
+    <message>
+        <source>Allow the program and save, or for the time by the menu</source>
+        <translation>允许该程序并保存，或按菜单中的时长允许</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>阻止</translation>
+    </message>
+    <message>
+        <source>Block the program and save</source>
+        <translation>阻止该程序并保存</translation>
+    </message>
+    <message>
+        <source>Rule</source>
+        <translation>规则</translation>
+    </message>
+    <message>
+        <source>Add a Rule to the program, allow it and save</source>
+        <translation>为该程序添加规则，允许并保存</translation>
+    </message>
+    <message>
+        <source>Asked by a Rule: the program&apos;s action doesn&apos;t decide the connection</source>
+        <translation>由规则询问：程序的操作不决定此连接</translation>
+    </message>
+</context>
+<context>
     <name>ProgramAlertWindow</name>
     <message>
         <source>Alert Program</source>
         <translation>提示应用程序</translation>
+    </message>
+    <message>
+        <source>Paused Connection</source>
+        <translation>已暂停的连接</translation>
     </message>
 </context>
 <context>

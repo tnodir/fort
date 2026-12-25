@@ -204,6 +204,56 @@
     </message>
 </context>
 <context>
+    <name>AllowProcessButton</name>
+    <message>
+        <source>Allow the process till its exit or for the time by the menu</source>
+        <translation>اجازه به فرایند تا پایان آن یا برای مدت انتخاب‌شده از منو</translation>
+    </message>
+    <message>
+        <source>Allow Process</source>
+        <translation>اجازه به فرایند</translation>
+    </message>
+</context>
+<context>
+    <name>AllowTimeButton</name>
+    <message>
+        <source>10 seconds</source>
+        <translation>10 ثانیه</translation>
+    </message>
+    <message>
+        <source>30 seconds</source>
+        <translation>30 ثانیه</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1 دقیقه</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 دقیقه</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 دقیقه</translation>
+    </message>
+    <message>
+        <source>30 minutes</source>
+        <translation>30 دقیقه</translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation>1 ساعت</translation>
+    </message>
+    <message>
+        <source>3 hours</source>
+        <translation>3 ساعت</translation>
+    </message>
+    <message>
+        <source>6 hours</source>
+        <translation>6 ساعت</translation>
+    </message>
+</context>
+<context>
     <name>AppConnsWindow</name>
     <message>
         <source>Program Connections</source>
@@ -341,10 +391,6 @@
         <translation>اتصال‌های متوقف‌شده</translation>
     </message>
     <message>
-        <source>Allow the process till its exit or for the time by the menu</source>
-        <translation>اجازه به فرایند تا پایان آن یا برای مدت انتخاب‌شده از منو</translation>
-    </message>
-    <message>
         <source>Continue by the current rules: the still paused ones are blocked</source>
         <translation>ادامه بر اساس قوانین فعلی: اتصال‌هایی که هنوز متوقف‌اند مسدود می‌شوند</translation>
     </message>
@@ -353,52 +399,12 @@
         <translation>یک بار اجازه</translation>
     </message>
     <message>
-        <source>Allow Process</source>
-        <translation>اجازه به فرایند</translation>
-    </message>
-    <message>
         <source>Block once</source>
         <translation>یک بار مسدود</translation>
     </message>
     <message>
         <source>Continue</source>
         <translation>ادامه</translation>
-    </message>
-    <message>
-        <source>10 seconds</source>
-        <translation>10 ثانیه</translation>
-    </message>
-    <message>
-        <source>30 seconds</source>
-        <translation>30 ثانیه</translation>
-    </message>
-    <message>
-        <source>1 minute</source>
-        <translation>1 دقیقه</translation>
-    </message>
-    <message>
-        <source>5 minutes</source>
-        <translation>5 دقیقه</translation>
-    </message>
-    <message>
-        <source>10 minutes</source>
-        <translation>10 دقیقه</translation>
-    </message>
-    <message>
-        <source>30 minutes</source>
-        <translation>30 دقیقه</translation>
-    </message>
-    <message>
-        <source>1 hour</source>
-        <translation>1 ساعت</translation>
-    </message>
-    <message>
-        <source>3 hours</source>
-        <translation>3 ساعت</translation>
-    </message>
-    <message>
-        <source>6 hours</source>
-        <translation>6 ساعت</translation>
     </message>
 </context>
 <context>
@@ -3951,10 +3957,93 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
     </message>
 </context>
 <context>
+    <name>ProgPendingPage</name>
+    <message>
+        <source>Edit Program</source>
+        <translation>ویرایش برنامه</translation>
+    </message>
+    <message>
+        <source>Process:</source>
+        <translation>فرایند:</translation>
+    </message>
+    <message>
+        <source>Address:</source>
+        <translation>نشانی:</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>قبلی</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>بعدی</translation>
+    </message>
+    <message>
+        <source>Connection</source>
+        <translation>اتصال</translation>
+    </message>
+    <message>
+        <source>Allow once</source>
+        <translation>یک بار اجازه</translation>
+    </message>
+    <message>
+        <source>Block once</source>
+        <translation>یک بار مسدود</translation>
+    </message>
+    <message>
+        <source>Continue</source>
+        <translation>ادامه</translation>
+    </message>
+    <message>
+        <source>Continue by the current rules: the still paused ones are blocked</source>
+        <translation>ادامه بر اساس قوانین فعلی: اتصال‌هایی که هنوز متوقف‌اند مسدود می‌شوند</translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation>افزودن فیلتر</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>برنامه</translation>
+    </message>
+    <message>
+        <source>Allow</source>
+        <translation>اجازه</translation>
+    </message>
+    <message>
+        <source>Allow the program and save, or for the time by the menu</source>
+        <translation>اجازه به برنامه و ذخیره، یا برای مدت زمان انتخابی از منو</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>مسدود</translation>
+    </message>
+    <message>
+        <source>Block the program and save</source>
+        <translation>مسدود کردن برنامه و ذخیره</translation>
+    </message>
+    <message>
+        <source>Rule</source>
+        <translation>قانون</translation>
+    </message>
+    <message>
+        <source>Add a Rule to the program, allow it and save</source>
+        <translation>افزودن یک قانون به برنامه، اجازه به آن و ذخیره</translation>
+    </message>
+    <message>
+        <source>Asked by a Rule: the program&apos;s action doesn&apos;t decide the connection</source>
+        <translation>پرسش از طرف یک قانون: عملکرد برنامه درباره اتصال تصمیم نمی‌گیرد</translation>
+    </message>
+</context>
+<context>
     <name>ProgramAlertWindow</name>
     <message>
         <source>Alert Program</source>
         <translation>هشدار برنامه</translation>
+    </message>
+    <message>
+        <source>Paused Connection</source>
+        <translation>اتصال متوقف‌شده</translation>
     </message>
 </context>
 <context>

@@ -204,6 +204,56 @@
     </message>
 </context>
 <context>
+    <name>AllowProcessButton</name>
+    <message>
+        <source>Allow the process till its exit or for the time by the menu</source>
+        <translation>İşleme çıkışına kadar veya menüdeki süre boyunca izin ver</translation>
+    </message>
+    <message>
+        <source>Allow Process</source>
+        <translation>İşleme İzin Ver</translation>
+    </message>
+</context>
+<context>
+    <name>AllowTimeButton</name>
+    <message>
+        <source>10 seconds</source>
+        <translation>10 saniye</translation>
+    </message>
+    <message>
+        <source>30 seconds</source>
+        <translation>30 saniye</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1 Dakika</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 dakika</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 dakika</translation>
+    </message>
+    <message>
+        <source>30 minutes</source>
+        <translation>30 Dakika</translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation>1 Saat</translation>
+    </message>
+    <message>
+        <source>3 hours</source>
+        <translation>3 Saat</translation>
+    </message>
+    <message>
+        <source>6 hours</source>
+        <translation>6 Saat</translation>
+    </message>
+</context>
+<context>
     <name>AppConnsWindow</name>
     <message>
         <source>Program Connections</source>
@@ -341,10 +391,6 @@
         <translation>Duraklatılan Bağlantılar</translation>
     </message>
     <message>
-        <source>Allow the process till its exit or for the time by the menu</source>
-        <translation>İşleme çıkışına kadar veya menüdeki süre boyunca izin ver</translation>
-    </message>
-    <message>
         <source>Continue by the current rules: the still paused ones are blocked</source>
         <translation>Mevcut kurallarla devam et: hâlâ duraklatılmış olanlar engellenir</translation>
     </message>
@@ -353,52 +399,12 @@
         <translation>Bir kez izin ver</translation>
     </message>
     <message>
-        <source>Allow Process</source>
-        <translation>İşleme İzin Ver</translation>
-    </message>
-    <message>
         <source>Block once</source>
         <translation>Bir kez engelle</translation>
     </message>
     <message>
         <source>Continue</source>
         <translation>Devam</translation>
-    </message>
-    <message>
-        <source>10 seconds</source>
-        <translation>10 saniye</translation>
-    </message>
-    <message>
-        <source>30 seconds</source>
-        <translation>30 saniye</translation>
-    </message>
-    <message>
-        <source>1 minute</source>
-        <translation>1 Dakika</translation>
-    </message>
-    <message>
-        <source>5 minutes</source>
-        <translation>5 dakika</translation>
-    </message>
-    <message>
-        <source>10 minutes</source>
-        <translation>10 dakika</translation>
-    </message>
-    <message>
-        <source>30 minutes</source>
-        <translation>30 Dakika</translation>
-    </message>
-    <message>
-        <source>1 hour</source>
-        <translation>1 Saat</translation>
-    </message>
-    <message>
-        <source>3 hours</source>
-        <translation>3 Saat</translation>
-    </message>
-    <message>
-        <source>6 hours</source>
-        <translation>6 Saat</translation>
     </message>
 </context>
 <context>
@@ -3951,10 +3957,93 @@ böylece trafik güvenlik duvarı başlamadan önce ve durdurulmuşken engelleni
     </message>
 </context>
 <context>
+    <name>ProgPendingPage</name>
+    <message>
+        <source>Edit Program</source>
+        <translation>Programı Düzenle</translation>
+    </message>
+    <message>
+        <source>Process:</source>
+        <translation>İşlem:</translation>
+    </message>
+    <message>
+        <source>Address:</source>
+        <translation>Adres:</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Önceki</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Sonraki</translation>
+    </message>
+    <message>
+        <source>Connection</source>
+        <translation>Bağlantı</translation>
+    </message>
+    <message>
+        <source>Allow once</source>
+        <translation>Bir kez izin ver</translation>
+    </message>
+    <message>
+        <source>Block once</source>
+        <translation>Bir kez engelle</translation>
+    </message>
+    <message>
+        <source>Continue</source>
+        <translation>Devam</translation>
+    </message>
+    <message>
+        <source>Continue by the current rules: the still paused ones are blocked</source>
+        <translation>Mevcut kurallarla devam et: hâlâ duraklatılmış olanlar engellenir</translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation>Filtre Ekle</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Program</translation>
+    </message>
+    <message>
+        <source>Allow</source>
+        <translation>İzin Ver</translation>
+    </message>
+    <message>
+        <source>Allow the program and save, or for the time by the menu</source>
+        <translation>Programa İzin Ver ve Kaydet, veya menüden seçilen süre boyunca</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>Engelle</translation>
+    </message>
+    <message>
+        <source>Block the program and save</source>
+        <translation>Programı Engelle ve Kaydet</translation>
+    </message>
+    <message>
+        <source>Rule</source>
+        <translation>Kural</translation>
+    </message>
+    <message>
+        <source>Add a Rule to the program, allow it and save</source>
+        <translation>Programa bir Kural Ekle, izin ver ve Kaydet</translation>
+    </message>
+    <message>
+        <source>Asked by a Rule: the program&apos;s action doesn&apos;t decide the connection</source>
+        <translation>Bir Kural soruyor: bağlantıya programın eylemi karar vermez</translation>
+    </message>
+</context>
+<context>
     <name>ProgramAlertWindow</name>
     <message>
         <source>Alert Program</source>
         <translation>Program Uyarısı</translation>
+    </message>
+    <message>
+        <source>Paused Connection</source>
+        <translation>Duraklatılan Bağlantı</translation>
     </message>
 </context>
 <context>

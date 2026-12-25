@@ -204,6 +204,56 @@
     </message>
 </context>
 <context>
+    <name>AllowProcessButton</name>
+    <message>
+        <source>Allow the process till its exit or for the time by the menu</source>
+        <translation>Permite procesul până la închiderea sa sau pentru timpul ales din meniu</translation>
+    </message>
+    <message>
+        <source>Allow Process</source>
+        <translation>Permite procesul</translation>
+    </message>
+</context>
+<context>
+    <name>AllowTimeButton</name>
+    <message>
+        <source>10 seconds</source>
+        <translation>10 secunde</translation>
+    </message>
+    <message>
+        <source>30 seconds</source>
+        <translation>30 de secunde</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1 minut</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 minute</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 minute</translation>
+    </message>
+    <message>
+        <source>30 minutes</source>
+        <translation>30 de minute</translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation>1 oră</translation>
+    </message>
+    <message>
+        <source>3 hours</source>
+        <translation>3 ore</translation>
+    </message>
+    <message>
+        <source>6 hours</source>
+        <translation>6 ore</translation>
+    </message>
+</context>
+<context>
     <name>AppConnsWindow</name>
     <message>
         <source>Program Connections</source>
@@ -341,10 +391,6 @@
         <translation>Conexiuni suspendate</translation>
     </message>
     <message>
-        <source>Allow the process till its exit or for the time by the menu</source>
-        <translation>Permite procesul până la închiderea sa sau pentru timpul ales din meniu</translation>
-    </message>
-    <message>
         <source>Continue by the current rules: the still paused ones are blocked</source>
         <translation>Continuă după regulile curente: cele încă suspendate sunt blocate</translation>
     </message>
@@ -353,52 +399,12 @@
         <translation>Permite o dată</translation>
     </message>
     <message>
-        <source>Allow Process</source>
-        <translation>Permite procesul</translation>
-    </message>
-    <message>
         <source>Block once</source>
         <translation>Blochează o dată</translation>
     </message>
     <message>
         <source>Continue</source>
         <translation>Continuă</translation>
-    </message>
-    <message>
-        <source>10 seconds</source>
-        <translation>10 secunde</translation>
-    </message>
-    <message>
-        <source>30 seconds</source>
-        <translation>30 de secunde</translation>
-    </message>
-    <message>
-        <source>1 minute</source>
-        <translation>1 minut</translation>
-    </message>
-    <message>
-        <source>5 minutes</source>
-        <translation>5 minute</translation>
-    </message>
-    <message>
-        <source>10 minutes</source>
-        <translation>10 minute</translation>
-    </message>
-    <message>
-        <source>30 minutes</source>
-        <translation>30 de minute</translation>
-    </message>
-    <message>
-        <source>1 hour</source>
-        <translation>1 oră</translation>
-    </message>
-    <message>
-        <source>3 hours</source>
-        <translation>3 ore</translation>
-    </message>
-    <message>
-        <source>6 hours</source>
-        <translation>6 ore</translation>
     </message>
 </context>
 <context>
@@ -3951,10 +3957,93 @@ astfel încât traficul să fie blocat înainte de pornirea firewall-ului și c�
     </message>
 </context>
 <context>
+    <name>ProgPendingPage</name>
+    <message>
+        <source>Edit Program</source>
+        <translation>Editează programul</translation>
+    </message>
+    <message>
+        <source>Process:</source>
+        <translation>Proces:</translation>
+    </message>
+    <message>
+        <source>Address:</source>
+        <translation>Adresă:</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Precedenta</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Următoarea</translation>
+    </message>
+    <message>
+        <source>Connection</source>
+        <translation>Conexiune</translation>
+    </message>
+    <message>
+        <source>Allow once</source>
+        <translation>Permite o dată</translation>
+    </message>
+    <message>
+        <source>Block once</source>
+        <translation>Blochează o dată</translation>
+    </message>
+    <message>
+        <source>Continue</source>
+        <translation>Continuă</translation>
+    </message>
+    <message>
+        <source>Continue by the current rules: the still paused ones are blocked</source>
+        <translation>Continuă după regulile curente: cele încă suspendate sunt blocate</translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation>Adaugă filtru</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Program</translation>
+    </message>
+    <message>
+        <source>Allow</source>
+        <translation>Permite</translation>
+    </message>
+    <message>
+        <source>Allow the program and save, or for the time by the menu</source>
+        <translation>Permite programul și salvează, sau pentru timpul ales din meniu</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>Blochează</translation>
+    </message>
+    <message>
+        <source>Block the program and save</source>
+        <translation>Blochează programul și salvează</translation>
+    </message>
+    <message>
+        <source>Rule</source>
+        <translation>Regulă</translation>
+    </message>
+    <message>
+        <source>Add a Rule to the program, allow it and save</source>
+        <translation>Adaugă o Regulă programului, permite-l și salvează</translation>
+    </message>
+    <message>
+        <source>Asked by a Rule: the program&apos;s action doesn&apos;t decide the connection</source>
+        <translation>Întrebare de la o Regulă: acțiunea programului nu decide conexiunea</translation>
+    </message>
+</context>
+<context>
     <name>ProgramAlertWindow</name>
     <message>
         <source>Alert Program</source>
         <translation>Alertă de program</translation>
+    </message>
+    <message>
+        <source>Paused Connection</source>
+        <translation>Conexiune suspendată</translation>
     </message>
 </context>
 <context>

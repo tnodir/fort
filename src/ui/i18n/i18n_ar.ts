@@ -204,6 +204,56 @@
     </message>
 </context>
 <context>
+    <name>AllowProcessButton</name>
+    <message>
+        <source>Allow the process till its exit or for the time by the menu</source>
+        <translation>السماح للعملية حتى خروجها أو للمدة المحددة من القائمة</translation>
+    </message>
+    <message>
+        <source>Allow Process</source>
+        <translation>السماح للعملية</translation>
+    </message>
+</context>
+<context>
+    <name>AllowTimeButton</name>
+    <message>
+        <source>10 seconds</source>
+        <translation>10 ثوانٍ</translation>
+    </message>
+    <message>
+        <source>30 seconds</source>
+        <translation>30 ثانية</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>دقيقة واحدة</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 دقائق</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 دقائق</translation>
+    </message>
+    <message>
+        <source>30 minutes</source>
+        <translation>30 دقيقة</translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation>ساعة واحدة</translation>
+    </message>
+    <message>
+        <source>3 hours</source>
+        <translation>3 ساعات</translation>
+    </message>
+    <message>
+        <source>6 hours</source>
+        <translation>6 ساعات</translation>
+    </message>
+</context>
+<context>
     <name>AppConnsWindow</name>
     <message>
         <source>Program Connections</source>
@@ -341,10 +391,6 @@
         <translation>الاتصالات المتوقفة مؤقتًا</translation>
     </message>
     <message>
-        <source>Allow the process till its exit or for the time by the menu</source>
-        <translation>السماح للعملية حتى خروجها أو للمدة المحددة من القائمة</translation>
-    </message>
-    <message>
         <source>Continue by the current rules: the still paused ones are blocked</source>
         <translation>المتابعة وفق القواعد الحالية: الاتصالات التي ما زالت متوقفة مؤقتًا تُحظر</translation>
     </message>
@@ -353,52 +399,12 @@
         <translation>السماح مرة واحدة</translation>
     </message>
     <message>
-        <source>Allow Process</source>
-        <translation>السماح للعملية</translation>
-    </message>
-    <message>
         <source>Block once</source>
         <translation>الحظر مرة واحدة</translation>
     </message>
     <message>
         <source>Continue</source>
         <translation>متابعة</translation>
-    </message>
-    <message>
-        <source>10 seconds</source>
-        <translation>10 ثوانٍ</translation>
-    </message>
-    <message>
-        <source>30 seconds</source>
-        <translation>30 ثانية</translation>
-    </message>
-    <message>
-        <source>1 minute</source>
-        <translation>دقيقة واحدة</translation>
-    </message>
-    <message>
-        <source>5 minutes</source>
-        <translation>5 دقائق</translation>
-    </message>
-    <message>
-        <source>10 minutes</source>
-        <translation>10 دقائق</translation>
-    </message>
-    <message>
-        <source>30 minutes</source>
-        <translation>30 دقيقة</translation>
-    </message>
-    <message>
-        <source>1 hour</source>
-        <translation>ساعة واحدة</translation>
-    </message>
-    <message>
-        <source>3 hours</source>
-        <translation>3 ساعات</translation>
-    </message>
-    <message>
-        <source>6 hours</source>
-        <translation>6 ساعات</translation>
     </message>
 </context>
 <context>
@@ -3951,10 +3957,93 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
     </message>
 </context>
 <context>
+    <name>ProgPendingPage</name>
+    <message>
+        <source>Edit Program</source>
+        <translation>تعديل البرنامج</translation>
+    </message>
+    <message>
+        <source>Process:</source>
+        <translation>العملية:</translation>
+    </message>
+    <message>
+        <source>Address:</source>
+        <translation>العنوان:</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>السابق</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>التالي</translation>
+    </message>
+    <message>
+        <source>Connection</source>
+        <translation>الاتصال</translation>
+    </message>
+    <message>
+        <source>Allow once</source>
+        <translation>السماح مرة واحدة</translation>
+    </message>
+    <message>
+        <source>Block once</source>
+        <translation>الحظر مرة واحدة</translation>
+    </message>
+    <message>
+        <source>Continue</source>
+        <translation>متابعة</translation>
+    </message>
+    <message>
+        <source>Continue by the current rules: the still paused ones are blocked</source>
+        <translation>المتابعة وفق القواعد الحالية: الاتصالات التي ما زالت متوقفة مؤقتًا تُحظر</translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation>إضافة مرشّح</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>البرنامج</translation>
+    </message>
+    <message>
+        <source>Allow</source>
+        <translation>سماح</translation>
+    </message>
+    <message>
+        <source>Allow the program and save, or for the time by the menu</source>
+        <translation>السماح للبرنامج وحفظ، أو لمدة محددة من القائمة</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>حظر</translation>
+    </message>
+    <message>
+        <source>Block the program and save</source>
+        <translation>حظر البرنامج وحفظ</translation>
+    </message>
+    <message>
+        <source>Rule</source>
+        <translation>قاعدة</translation>
+    </message>
+    <message>
+        <source>Add a Rule to the program, allow it and save</source>
+        <translation>إضافة قاعدة إلى البرنامج والسماح له وحفظ</translation>
+    </message>
+    <message>
+        <source>Asked by a Rule: the program&apos;s action doesn&apos;t decide the connection</source>
+        <translation>السؤال من قاعدة: إجراء البرنامج لا يقرر الاتصال</translation>
+    </message>
+</context>
+<context>
     <name>ProgramAlertWindow</name>
     <message>
         <source>Alert Program</source>
         <translation>تحذير محاولة اتصال</translation>
+    </message>
+    <message>
+        <source>Paused Connection</source>
+        <translation>اتصال متوقف مؤقتًا</translation>
     </message>
 </context>
 <context>

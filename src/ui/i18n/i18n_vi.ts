@@ -204,6 +204,56 @@
     </message>
 </context>
 <context>
+    <name>AllowProcessButton</name>
+    <message>
+        <source>Allow the process till its exit or for the time by the menu</source>
+        <translation>Cho phép tiến trình cho đến khi thoát hoặc theo thời gian từ menu</translation>
+    </message>
+    <message>
+        <source>Allow Process</source>
+        <translation>Cho phép tiến trình</translation>
+    </message>
+</context>
+<context>
+    <name>AllowTimeButton</name>
+    <message>
+        <source>10 seconds</source>
+        <translation>10 giây</translation>
+    </message>
+    <message>
+        <source>30 seconds</source>
+        <translation>30 giây</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1 phút</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 phút</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 phút</translation>
+    </message>
+    <message>
+        <source>30 minutes</source>
+        <translation>30 phút</translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation>1 giờ</translation>
+    </message>
+    <message>
+        <source>3 hours</source>
+        <translation>3 giờ</translation>
+    </message>
+    <message>
+        <source>6 hours</source>
+        <translation>6 giờ</translation>
+    </message>
+</context>
+<context>
     <name>AppConnsWindow</name>
     <message>
         <source>Program Connections</source>
@@ -341,10 +391,6 @@
         <translation>Các kết nối đang tạm dừng</translation>
     </message>
     <message>
-        <source>Allow the process till its exit or for the time by the menu</source>
-        <translation>Cho phép tiến trình cho đến khi thoát hoặc theo thời gian từ menu</translation>
-    </message>
-    <message>
         <source>Continue by the current rules: the still paused ones are blocked</source>
         <translation>Tiếp tục theo các quy tắc hiện tại: các kết nối vẫn đang tạm dừng sẽ bị chặn</translation>
     </message>
@@ -353,52 +399,12 @@
         <translation>Cho phép một lần</translation>
     </message>
     <message>
-        <source>Allow Process</source>
-        <translation>Cho phép tiến trình</translation>
-    </message>
-    <message>
         <source>Block once</source>
         <translation>Chặn một lần</translation>
     </message>
     <message>
         <source>Continue</source>
         <translation>Tiếp tục</translation>
-    </message>
-    <message>
-        <source>10 seconds</source>
-        <translation>10 giây</translation>
-    </message>
-    <message>
-        <source>30 seconds</source>
-        <translation>30 giây</translation>
-    </message>
-    <message>
-        <source>1 minute</source>
-        <translation>1 phút</translation>
-    </message>
-    <message>
-        <source>5 minutes</source>
-        <translation>5 phút</translation>
-    </message>
-    <message>
-        <source>10 minutes</source>
-        <translation>10 phút</translation>
-    </message>
-    <message>
-        <source>30 minutes</source>
-        <translation>30 phút</translation>
-    </message>
-    <message>
-        <source>1 hour</source>
-        <translation>1 giờ</translation>
-    </message>
-    <message>
-        <source>3 hours</source>
-        <translation>3 giờ</translation>
-    </message>
-    <message>
-        <source>6 hours</source>
-        <translation>6 giờ</translation>
     </message>
 </context>
 <context>
@@ -3951,10 +3957,93 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
     </message>
 </context>
 <context>
+    <name>ProgPendingPage</name>
+    <message>
+        <source>Edit Program</source>
+        <translation>Chỉnh sửa chương trình</translation>
+    </message>
+    <message>
+        <source>Process:</source>
+        <translation>Tiến trình:</translation>
+    </message>
+    <message>
+        <source>Address:</source>
+        <translation>Địa chỉ:</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Trước</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Tiếp theo</translation>
+    </message>
+    <message>
+        <source>Connection</source>
+        <translation>Kết nối</translation>
+    </message>
+    <message>
+        <source>Allow once</source>
+        <translation>Cho phép một lần</translation>
+    </message>
+    <message>
+        <source>Block once</source>
+        <translation>Chặn một lần</translation>
+    </message>
+    <message>
+        <source>Continue</source>
+        <translation>Tiếp tục</translation>
+    </message>
+    <message>
+        <source>Continue by the current rules: the still paused ones are blocked</source>
+        <translation>Tiếp tục theo các quy tắc hiện tại: các kết nối vẫn đang tạm dừng sẽ bị chặn</translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation>Thêm bộ lọc</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Chương trình</translation>
+    </message>
+    <message>
+        <source>Allow</source>
+        <translation>Cho phép</translation>
+    </message>
+    <message>
+        <source>Allow the program and save, or for the time by the menu</source>
+        <translation>Cho phép chương trình và lưu, hoặc trong khoảng thời gian chọn từ menu</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>Chặn</translation>
+    </message>
+    <message>
+        <source>Block the program and save</source>
+        <translation>Chặn chương trình và lưu</translation>
+    </message>
+    <message>
+        <source>Rule</source>
+        <translation>Quy tắc</translation>
+    </message>
+    <message>
+        <source>Add a Rule to the program, allow it and save</source>
+        <translation>Thêm một Quy tắc cho chương trình, cho phép và lưu</translation>
+    </message>
+    <message>
+        <source>Asked by a Rule: the program&apos;s action doesn&apos;t decide the connection</source>
+        <translation>Được hỏi bởi một Quy tắc: hành động của chương trình không quyết định kết nối</translation>
+    </message>
+</context>
+<context>
     <name>ProgramAlertWindow</name>
     <message>
         <source>Alert Program</source>
         <translation>Chương trình cảnh báo</translation>
+    </message>
+    <message>
+        <source>Paused Connection</source>
+        <translation>Kết nối đang tạm dừng</translation>
     </message>
 </context>
 <context>

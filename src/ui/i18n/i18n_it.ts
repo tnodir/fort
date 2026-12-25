@@ -204,6 +204,56 @@
     </message>
 </context>
 <context>
+    <name>AllowProcessButton</name>
+    <message>
+        <source>Allow the process till its exit or for the time by the menu</source>
+        <translation>Consenti il processo fino alla sua uscita o per il tempo scelto dal menu</translation>
+    </message>
+    <message>
+        <source>Allow Process</source>
+        <translation>Consenti processo</translation>
+    </message>
+</context>
+<context>
+    <name>AllowTimeButton</name>
+    <message>
+        <source>10 seconds</source>
+        <translation>10 secondi</translation>
+    </message>
+    <message>
+        <source>30 seconds</source>
+        <translation>30 secondi</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1 minuto</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 minuti</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 minuti</translation>
+    </message>
+    <message>
+        <source>30 minutes</source>
+        <translation>30 minuti</translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation>1 ora</translation>
+    </message>
+    <message>
+        <source>3 hours</source>
+        <translation>3 ore</translation>
+    </message>
+    <message>
+        <source>6 hours</source>
+        <translation>6 ore</translation>
+    </message>
+</context>
+<context>
     <name>AppConnsWindow</name>
     <message>
         <source>Program Connections</source>
@@ -341,10 +391,6 @@
         <translation>Connessioni in pausa</translation>
     </message>
     <message>
-        <source>Allow the process till its exit or for the time by the menu</source>
-        <translation>Consenti il processo fino alla sua uscita o per il tempo scelto dal menu</translation>
-    </message>
-    <message>
         <source>Continue by the current rules: the still paused ones are blocked</source>
         <translation>Continua secondo le regole attuali: quelle ancora in pausa vengono bloccate</translation>
     </message>
@@ -353,52 +399,12 @@
         <translation>Consenti una volta</translation>
     </message>
     <message>
-        <source>Allow Process</source>
-        <translation>Consenti processo</translation>
-    </message>
-    <message>
         <source>Block once</source>
         <translation>Blocca una volta</translation>
     </message>
     <message>
         <source>Continue</source>
         <translation>Continua</translation>
-    </message>
-    <message>
-        <source>10 seconds</source>
-        <translation>10 secondi</translation>
-    </message>
-    <message>
-        <source>30 seconds</source>
-        <translation>30 secondi</translation>
-    </message>
-    <message>
-        <source>1 minute</source>
-        <translation>1 minuto</translation>
-    </message>
-    <message>
-        <source>5 minutes</source>
-        <translation>5 minuti</translation>
-    </message>
-    <message>
-        <source>10 minutes</source>
-        <translation>10 minuti</translation>
-    </message>
-    <message>
-        <source>30 minutes</source>
-        <translation>30 minuti</translation>
-    </message>
-    <message>
-        <source>1 hour</source>
-        <translation>1 ora</translation>
-    </message>
-    <message>
-        <source>3 hours</source>
-        <translation>3 ore</translation>
-    </message>
-    <message>
-        <source>6 hours</source>
-        <translation>6 ore</translation>
     </message>
 </context>
 <context>
@@ -3951,10 +3957,93 @@ così il traffico è bloccato prima dell&apos;avvio del firewall e mentre è fer
     </message>
 </context>
 <context>
+    <name>ProgPendingPage</name>
+    <message>
+        <source>Edit Program</source>
+        <translation>Modifica programma</translation>
+    </message>
+    <message>
+        <source>Process:</source>
+        <translation>Processo:</translation>
+    </message>
+    <message>
+        <source>Address:</source>
+        <translation>Indirizzo:</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Precedente</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Avanti</translation>
+    </message>
+    <message>
+        <source>Connection</source>
+        <translation>Connessione</translation>
+    </message>
+    <message>
+        <source>Allow once</source>
+        <translation>Consenti una volta</translation>
+    </message>
+    <message>
+        <source>Block once</source>
+        <translation>Blocca una volta</translation>
+    </message>
+    <message>
+        <source>Continue</source>
+        <translation>Continua</translation>
+    </message>
+    <message>
+        <source>Continue by the current rules: the still paused ones are blocked</source>
+        <translation>Continua secondo le regole attuali: quelle ancora in pausa vengono bloccate</translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation>Aggiungi filtro</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Programma</translation>
+    </message>
+    <message>
+        <source>Allow</source>
+        <translation>Consenti</translation>
+    </message>
+    <message>
+        <source>Allow the program and save, or for the time by the menu</source>
+        <translation>Consenti il programma e salva, o per il tempo scelto dal menu</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>Blocca</translation>
+    </message>
+    <message>
+        <source>Block the program and save</source>
+        <translation>Blocca il programma e salva</translation>
+    </message>
+    <message>
+        <source>Rule</source>
+        <translation>Regola</translation>
+    </message>
+    <message>
+        <source>Add a Rule to the program, allow it and save</source>
+        <translation>Aggiungi una regola al programma, consentilo e salva</translation>
+    </message>
+    <message>
+        <source>Asked by a Rule: the program&apos;s action doesn&apos;t decide the connection</source>
+        <translation>Richiesto da una regola: l&apos;azione del programma non decide la connessione</translation>
+    </message>
+</context>
+<context>
     <name>ProgramAlertWindow</name>
     <message>
         <source>Alert Program</source>
         <translation>Allerta il programma</translation>
+    </message>
+    <message>
+        <source>Paused Connection</source>
+        <translation>Connessione in pausa</translation>
     </message>
 </context>
 <context>

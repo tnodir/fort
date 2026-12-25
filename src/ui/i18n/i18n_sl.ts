@@ -204,6 +204,56 @@
     </message>
 </context>
 <context>
+    <name>AllowProcessButton</name>
+    <message>
+        <source>Allow the process till its exit or for the time by the menu</source>
+        <translation>Dovoli proces do izhoda ali za čas, izbran v meniju</translation>
+    </message>
+    <message>
+        <source>Allow Process</source>
+        <translation>Dovoli proces</translation>
+    </message>
+</context>
+<context>
+    <name>AllowTimeButton</name>
+    <message>
+        <source>10 seconds</source>
+        <translation>10 sekund</translation>
+    </message>
+    <message>
+        <source>30 seconds</source>
+        <translation>30 sekund</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1 minuta</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 minut</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 minut</translation>
+    </message>
+    <message>
+        <source>30 minutes</source>
+        <translation>30 minut</translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation>1 uro</translation>
+    </message>
+    <message>
+        <source>3 hours</source>
+        <translation>3 ure</translation>
+    </message>
+    <message>
+        <source>6 hours</source>
+        <translation>6 ur</translation>
+    </message>
+</context>
+<context>
     <name>AppConnsWindow</name>
     <message>
         <source>Program Connections</source>
@@ -341,10 +391,6 @@
         <translation>Začasno ustavljene povezave</translation>
     </message>
     <message>
-        <source>Allow the process till its exit or for the time by the menu</source>
-        <translation>Dovoli proces do izhoda ali za čas, izbran v meniju</translation>
-    </message>
-    <message>
         <source>Continue by the current rules: the still paused ones are blocked</source>
         <translation>Nadaljuj po trenutnih pravilih: še vedno začasno ustavljene povezave se blokirajo</translation>
     </message>
@@ -353,52 +399,12 @@
         <translation>Dovoli enkrat</translation>
     </message>
     <message>
-        <source>Allow Process</source>
-        <translation>Dovoli proces</translation>
-    </message>
-    <message>
         <source>Block once</source>
         <translation>Blokiraj enkrat</translation>
     </message>
     <message>
         <source>Continue</source>
         <translation>Nadaljuj</translation>
-    </message>
-    <message>
-        <source>10 seconds</source>
-        <translation>10 sekund</translation>
-    </message>
-    <message>
-        <source>30 seconds</source>
-        <translation>30 sekund</translation>
-    </message>
-    <message>
-        <source>1 minute</source>
-        <translation>1 minuta</translation>
-    </message>
-    <message>
-        <source>5 minutes</source>
-        <translation>5 minut</translation>
-    </message>
-    <message>
-        <source>10 minutes</source>
-        <translation>10 minut</translation>
-    </message>
-    <message>
-        <source>30 minutes</source>
-        <translation>30 minut</translation>
-    </message>
-    <message>
-        <source>1 hour</source>
-        <translation>1 uro</translation>
-    </message>
-    <message>
-        <source>3 hours</source>
-        <translation>3 ure</translation>
-    </message>
-    <message>
-        <source>6 hours</source>
-        <translation>6 ur</translation>
     </message>
 </context>
 <context>
@@ -3951,10 +3957,93 @@ da je promet blokiran pred zagonom požarnega zidu in medtem ko je ustavljen</tr
     </message>
 </context>
 <context>
+    <name>ProgPendingPage</name>
+    <message>
+        <source>Edit Program</source>
+        <translation>Uredi program</translation>
+    </message>
+    <message>
+        <source>Process:</source>
+        <translation>Proces:</translation>
+    </message>
+    <message>
+        <source>Address:</source>
+        <translation>Naslov:</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Prejšnja</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Naslednja</translation>
+    </message>
+    <message>
+        <source>Connection</source>
+        <translation>Povezava</translation>
+    </message>
+    <message>
+        <source>Allow once</source>
+        <translation>Dovoli enkrat</translation>
+    </message>
+    <message>
+        <source>Block once</source>
+        <translation>Blokiraj enkrat</translation>
+    </message>
+    <message>
+        <source>Continue</source>
+        <translation>Nadaljuj</translation>
+    </message>
+    <message>
+        <source>Continue by the current rules: the still paused ones are blocked</source>
+        <translation>Nadaljuj po trenutnih pravilih: še vedno začasno ustavljene povezave se blokirajo</translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation>Dodaj filter</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Program</translation>
+    </message>
+    <message>
+        <source>Allow</source>
+        <translation>Dovoli</translation>
+    </message>
+    <message>
+        <source>Allow the program and save, or for the time by the menu</source>
+        <translation>Dovoli program in shrani, ali za čas iz menija</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>Blokiraj</translation>
+    </message>
+    <message>
+        <source>Block the program and save</source>
+        <translation>Blokiraj program in shrani</translation>
+    </message>
+    <message>
+        <source>Rule</source>
+        <translation>Pravilo</translation>
+    </message>
+    <message>
+        <source>Add a Rule to the program, allow it and save</source>
+        <translation>Dodaj pravilo programu, ga dovoli in shrani</translation>
+    </message>
+    <message>
+        <source>Asked by a Rule: the program&apos;s action doesn&apos;t decide the connection</source>
+        <translation>Vprašanje pravila: dejanje programa ne odloča o povezavi</translation>
+    </message>
+</context>
+<context>
     <name>ProgramAlertWindow</name>
     <message>
         <source>Alert Program</source>
         <translation>Opozorilni program</translation>
+    </message>
+    <message>
+        <source>Paused Connection</source>
+        <translation>Začasno ustavljena povezava</translation>
     </message>
 </context>
 <context>

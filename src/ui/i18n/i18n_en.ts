@@ -204,6 +204,56 @@
     </message>
 </context>
 <context>
+    <name>AllowProcessButton</name>
+    <message>
+        <source>Allow the process till its exit or for the time by the menu</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Allow Process</source>
+        <translation></translation>
+    </message>
+</context>
+<context>
+    <name>AllowTimeButton</name>
+    <message>
+        <source>10 seconds</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>30 seconds</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>30 minutes</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>3 hours</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>6 hours</source>
+        <translation></translation>
+    </message>
+</context>
+<context>
     <name>AppConnsWindow</name>
     <message>
         <source>Program Connections</source>
@@ -341,10 +391,6 @@
         <translation></translation>
     </message>
     <message>
-        <source>Allow the process till its exit or for the time by the menu</source>
-        <translation></translation>
-    </message>
-    <message>
         <source>Continue by the current rules: the still paused ones are blocked</source>
         <translation></translation>
     </message>
@@ -353,51 +399,11 @@
         <translation></translation>
     </message>
     <message>
-        <source>Allow Process</source>
-        <translation></translation>
-    </message>
-    <message>
         <source>Block once</source>
         <translation></translation>
     </message>
     <message>
         <source>Continue</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>10 seconds</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>30 seconds</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>1 minute</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>5 minutes</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>10 minutes</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>30 minutes</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>1 hour</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>3 hours</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>6 hours</source>
         <translation></translation>
     </message>
 </context>
@@ -3887,9 +3893,92 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
     </message>
 </context>
 <context>
+    <name>ProgPendingPage</name>
+    <message>
+        <source>Edit Program</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Process:</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Address:</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Connection</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Allow once</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Block once</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Continue</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Continue by the current rules: the still paused ones are blocked</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Allow</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Allow the program and save, or for the time by the menu</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Block the program and save</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Rule</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Add a Rule to the program, allow it and save</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Asked by a Rule: the program&apos;s action doesn&apos;t decide the connection</source>
+        <translation></translation>
+    </message>
+</context>
+<context>
     <name>ProgramAlertWindow</name>
     <message>
         <source>Alert Program</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Paused Connection</source>
         <translation></translation>
     </message>
 </context>

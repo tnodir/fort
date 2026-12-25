@@ -204,6 +204,56 @@
     </message>
 </context>
 <context>
+    <name>AllowProcessButton</name>
+    <message>
+        <source>Allow the process till its exit or for the time by the menu</source>
+        <translation>プロセスの終了まで、またはメニューで指定した時間までプロセスを許可する</translation>
+    </message>
+    <message>
+        <source>Allow Process</source>
+        <translation>プロセスを許可</translation>
+    </message>
+</context>
+<context>
+    <name>AllowTimeButton</name>
+    <message>
+        <source>10 seconds</source>
+        <translation>10 秒</translation>
+    </message>
+    <message>
+        <source>30 seconds</source>
+        <translation>30 秒</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1 分</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 分</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 分</translation>
+    </message>
+    <message>
+        <source>30 minutes</source>
+        <translation>30 分</translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation>1 時間</translation>
+    </message>
+    <message>
+        <source>3 hours</source>
+        <translation>3 時間</translation>
+    </message>
+    <message>
+        <source>6 hours</source>
+        <translation>6 時間</translation>
+    </message>
+</context>
+<context>
     <name>AppConnsWindow</name>
     <message>
         <source>Program Connections</source>
@@ -341,10 +391,6 @@
         <translation>一時停止中の接続</translation>
     </message>
     <message>
-        <source>Allow the process till its exit or for the time by the menu</source>
-        <translation>プロセスの終了まで、またはメニューで指定した時間までプロセスを許可する</translation>
-    </message>
-    <message>
         <source>Continue by the current rules: the still paused ones are blocked</source>
         <translation>現在のルールで続行する : まだ一時停止中のものはブロックされます</translation>
     </message>
@@ -353,52 +399,12 @@
         <translation>今回のみ許可</translation>
     </message>
     <message>
-        <source>Allow Process</source>
-        <translation>プロセスを許可</translation>
-    </message>
-    <message>
         <source>Block once</source>
         <translation>今回のみブロック</translation>
     </message>
     <message>
         <source>Continue</source>
         <translation>続行</translation>
-    </message>
-    <message>
-        <source>10 seconds</source>
-        <translation>10 秒</translation>
-    </message>
-    <message>
-        <source>30 seconds</source>
-        <translation>30 秒</translation>
-    </message>
-    <message>
-        <source>1 minute</source>
-        <translation>1 分</translation>
-    </message>
-    <message>
-        <source>5 minutes</source>
-        <translation>5 分</translation>
-    </message>
-    <message>
-        <source>10 minutes</source>
-        <translation>10 分</translation>
-    </message>
-    <message>
-        <source>30 minutes</source>
-        <translation>30 分</translation>
-    </message>
-    <message>
-        <source>1 hour</source>
-        <translation>1 時間</translation>
-    </message>
-    <message>
-        <source>3 hours</source>
-        <translation>3 時間</translation>
-    </message>
-    <message>
-        <source>6 hours</source>
-        <translation>6 時間</translation>
     </message>
 </context>
 <context>
@@ -3951,10 +3957,93 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
     </message>
 </context>
 <context>
+    <name>ProgPendingPage</name>
+    <message>
+        <source>Edit Program</source>
+        <translation>プログラムの編集</translation>
+    </message>
+    <message>
+        <source>Process:</source>
+        <translation>プロセス :</translation>
+    </message>
+    <message>
+        <source>Address:</source>
+        <translation>アドレス :</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>前へ</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>次へ</translation>
+    </message>
+    <message>
+        <source>Connection</source>
+        <translation>接続</translation>
+    </message>
+    <message>
+        <source>Allow once</source>
+        <translation>今回のみ許可</translation>
+    </message>
+    <message>
+        <source>Block once</source>
+        <translation>今回のみブロック</translation>
+    </message>
+    <message>
+        <source>Continue</source>
+        <translation>続行</translation>
+    </message>
+    <message>
+        <source>Continue by the current rules: the still paused ones are blocked</source>
+        <translation>現在のルールで続行する : まだ一時停止中のものはブロックされます</translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation>フィルターを追加</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>プログラム</translation>
+    </message>
+    <message>
+        <source>Allow</source>
+        <translation>許可</translation>
+    </message>
+    <message>
+        <source>Allow the program and save, or for the time by the menu</source>
+        <translation>プログラムを許可して保存。メニューで時間を指定することもできます</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>ブロック</translation>
+    </message>
+    <message>
+        <source>Block the program and save</source>
+        <translation>プログラムをブロックして保存</translation>
+    </message>
+    <message>
+        <source>Rule</source>
+        <translation>ルール</translation>
+    </message>
+    <message>
+        <source>Add a Rule to the program, allow it and save</source>
+        <translation>プログラムにルールを追加し、許可して保存</translation>
+    </message>
+    <message>
+        <source>Asked by a Rule: the program&apos;s action doesn&apos;t decide the connection</source>
+        <translation>ルールによる確認: プログラムのアクションは接続を決定しません</translation>
+    </message>
+</context>
+<context>
     <name>ProgramAlertWindow</name>
     <message>
         <source>Alert Program</source>
         <translation>警告プログラム</translation>
+    </message>
+    <message>
+        <source>Paused Connection</source>
+        <translation>一時停止中の接続</translation>
     </message>
 </context>
 <context>
