@@ -593,8 +593,9 @@ bool FilterSimWindow::fillSimConn(FilterSimConn &simConn) const
     conn.local_port = m_spinLocalPort->value();
     conn.remote_port = m_spinRemotePort->value();
 
-    simConn.appPath = m_editAppPath->text().trimmed();
-    simConn.inheritAppPath = m_editInheritAppPath->text().trimmed();
+    // The Service doesn't see the user's network drives
+    simConn.appPath = FileUtil::networkPath(m_editAppPath->text().trimmed());
+    simConn.inheritAppPath = FileUtil::networkPath(m_editInheritAppPath->text().trimmed());
 
     return true;
 }

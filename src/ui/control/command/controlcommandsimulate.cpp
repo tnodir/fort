@@ -4,6 +4,7 @@
 #include <conf/filtersimconn.h>
 #include <fortglobal.h>
 #include <util/bitutil.h>
+#include <util/fileutil.h>
 #include <util/net/dirrange.h>
 #include <util/net/netutil.h>
 #include <util/net/profilerange.h>
@@ -191,4 +192,22 @@ bool ControlCommandSimulate::processCommand(
 bool ControlCommandSimulate::supportsJson(const QVariantList & /*args*/) const
 {
     return true;
+}
+
+bool ControlCommandSimulate::prepareClientArgs(QVariantList &args, ProcessCommandResult &r) const
+{
+    ControlCommandUtil::convertClientAppPathArg(args, 0);
+
+    static const QString inheritPrefix("inherit=");
+
+    for (QVariant &arg : args) {
+        const QString text = arg.toString();
+
+        if (text.startsWith(inheritPrefix)) {
+            const QString path = text.mid(inheritPrefix.size()).trimmed();
+            arg = QString(inheritPrefix + FileUtil::networkPath(path));
+        }
+    }
+
+    return ControlCommandBase::prepareClientArgs(args, r);
 }

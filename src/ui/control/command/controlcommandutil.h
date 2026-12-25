@@ -87,6 +87,9 @@ public:
     // Client: The absolute path of the user's path, relative to the working directory
     static QString clientFilePath(const QString &path);
 
+    // Client: Convert the program's path of the user's network drive, which the Service doesn't see
+    static void convertClientAppPathArg(QVariantList &args, int index);
+
     // Client: Replace the <file-path> argument with its file's text
     static bool readClientFileArg(QVariantList &args, ProcessCommandResult &r);
 

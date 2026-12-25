@@ -51,6 +51,12 @@ App::Action appActionByProg(ProgAction progAction)
     return appActions[progAction];
 }
 
+// Allow, Block, Kill or Ask
+bool isAppAction(ProgAction progAction)
+{
+    return progAction >= ProgActionAllow && progAction <= ProgActionAsk;
+}
+
 ProgAction progActionByApp(const App &app)
 {
     const auto it = std::find(std::begin(appActions), std::end(appActions), app.action());
@@ -462,6 +468,16 @@ bool ControlCommandProg::supportsJson(const QVariantList &args) const
     const ProgAction progAction = progActionByText(args.value(0).toString(), report);
 
     return progAction == ProgActionGet || progAction == ProgActionList;
+}
+
+bool ControlCommandProg::prepareClientArgs(QVariantList &args, ProcessCommandResult &r) const
+{
+    // The other actions find the already saved Program by its path as is
+    if (isAppAction(clientProgAction(args))) {
+        ControlCommandUtil::convertClientAppPathArg(args, 1);
+    }
+
+    return ControlCommandBase::prepareClientArgs(args, r);
 }
 
 ControlCommandBase::ClientFileArg ControlCommandProg::clientFileArg(const QVariantList &args) const

@@ -35,6 +35,7 @@
 #include <control/command/controlcommandprog.h>
 #include <control/command/controlcommandproxy.h>
 #include <control/command/controlcommandrule.h>
+#include <control/command/controlcommandsimulate.h>
 #include <control/command/controlcommandzone.h>
 #include <fortglobal.h>
 #include <manager/windowmanager.h>
@@ -500,6 +501,39 @@ TEST_F(ControlCommandListTest, backupClientPath)
         args = badArgs;
         ASSERT_FALSE(BackupCommand().prepareClientArgs(args, r));
         ASSERT_FALSE(process(ControlCommandBackup(), badArgs).ok);
+    }
+}
+
+TEST_F(ControlCommandListTest, clientAppPath)
+{
+    class ProgCommand : public ControlCommandProg
+    {
+    public:
+        using ControlCommandProg::prepareClientArgs;
+    };
+
+    class SimulateCommand : public ControlCommandSimulate
+    {
+    public:
+        using ControlCommandSimulate::prepareClientArgs;
+    };
+
+    ProcessCommandResult r;
+
+    // Not of a network drive, or without the path
+    for (const QVariantList &progArgs : { QVariantList { "block", R"(C:\a.exe)" },
+                 { "del", R"(C:\a.exe)" }, { "block" }, { "report" }, {} }) {
+        QVariantList args = progArgs;
+        ASSERT_TRUE(ProgCommand().prepareClientArgs(args, r));
+        ASSERT_EQ(args, progArgs);
+    }
+
+    for (const QVariantList &simArgs :
+            { QVariantList { R"(C:\a.exe)", "1.1.1.1", R"(inherit=C:\b.exe)", "port=80" },
+                    { R"(C:\a.exe)" }, {} }) {
+        QVariantList args = simArgs;
+        ASSERT_TRUE(SimulateCommand().prepareClientArgs(args, r));
+        ASSERT_EQ(args, simArgs);
     }
 }
 

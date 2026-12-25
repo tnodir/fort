@@ -502,6 +502,13 @@ QString ControlCommandUtil::clientFilePath(const QString &path)
     return currentDir.absoluteFilePath(path);
 }
 
+void ControlCommandUtil::convertClientAppPathArg(QVariantList &args, int index)
+{
+    if (index < args.size()) {
+        args[index] = FileUtil::networkPath(args[index].toString().trimmed());
+    }
+}
+
 bool ControlCommandUtil::readClientFileArg(QVariantList &args, ProcessCommandResult &r)
 {
     const QString filePath = clientFileArgPath(args);

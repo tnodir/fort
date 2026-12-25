@@ -14,6 +14,8 @@ public:
     bool supportsJson(const QVariantList &args) const override;
 
 protected:
+    bool prepareClientArgs(QVariantList &args, ProcessCommandResult &r) const override;
+
     ClientFileArg clientFileArg(const QVariantList &args) const override;
 };
 
