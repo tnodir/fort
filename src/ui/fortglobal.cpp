@@ -51,6 +51,7 @@
 #include <theme/iconsettings.h>
 #include <user/usersettings.h>
 #include <util/net/myipfetcher.h>
+#include <virustotal/virustotalmanager.h>
 
 namespace Fort {
 
@@ -312,6 +313,11 @@ TimePeriodListModel *timePeriodListModel()
 TranslationManager *translationManager()
 {
     return IoC<TranslationManager>();
+}
+
+VirusTotalManager *virusTotalManager()
+{
+    return IoC<VirusTotalManager>();
 }
 
 WindowManager *windowManager()

@@ -539,6 +539,7 @@ SOURCES += \
     util/zipwriter.cpp \
     virustotal/virustotalcache.cpp \
     virustotal/virustotallimiter.cpp \
+    virustotal/virustotalmanager.cpp \
     virustotal/virustotalreport.cpp \
     virustotal/virustotalutil.cpp
 
@@ -1117,6 +1118,7 @@ HEADERS += \
     util/zipwriter.h \
     virustotal/virustotalcache.h \
     virustotal/virustotallimiter.h \
+    virustotal/virustotalmanager.h \
     virustotal/virustotalreport.h \
     virustotal/virustotalutil.h
 

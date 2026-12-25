@@ -15,6 +15,7 @@ public:
         StatusLimitExceeded,
         StatusError,
         StatusNoAnswer, // a network or TLS error
+        StatusFileError, // the file can't be read or is changed meanwhile
     };
 
     // Else the found file has no engine's verdict yet
@@ -32,6 +33,7 @@ public:
 
     qint64 analysisTime = 0;
     qint64 checkTime = 0;
+    qint64 retryTime = 0; // when the exceeded limit allows the next request; not cached
 
     QString errorText; // the server's message, or its HTTP status, or the network's error
 };
