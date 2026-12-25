@@ -19,31 +19,32 @@
 
 namespace {
 
-struct Wow64FsRedirection
+// Turns the 32-bit process's file system redirection off till the scope's end
+class Wow64FsRedirectionDisabler
 {
-    BOOL disabled = false;
-    PVOID oldValue = nullptr;
-};
-
-inline Wow64FsRedirection disableWow64FsRedirection()
-{
-    Wow64FsRedirection v;
+public:
+    Wow64FsRedirectionDisabler()
+    {
 #if !defined(Q_OS_WIN64)
-    v.disabled = Wow64DisableWow64FsRedirection(&v.oldValue);
+        m_disabled = Wow64DisableWow64FsRedirection(&m_oldValue);
 #endif
-    return v;
-}
-
-inline void revertWow64FsRedirection(const Wow64FsRedirection &v)
-{
-#if !defined(Q_OS_WIN64)
-    if (v.disabled) {
-        Wow64RevertWow64FsRedirection(v.oldValue);
     }
-#else
-    Q_UNUSED(v);
+
+    ~Wow64FsRedirectionDisabler()
+    {
+#if !defined(Q_OS_WIN64)
+        if (m_disabled) {
+            Wow64RevertWow64FsRedirection(m_oldValue);
+        }
 #endif
-}
+    }
+
+    Q_DISABLE_COPY_MOVE(Wow64FsRedirectionDisabler)
+
+private:
+    BOOL m_disabled = false;
+    PVOID m_oldValue = nullptr;
+};
 
 QImage imageFromImageList(int iImageList, const SHFILEINFO &info)
 {
@@ -196,7 +197,7 @@ bool getInfo(const QString &appPath, AppInfo &appInfo, bool withSign)
         appInfo.altPath = path;
     }
 
-    const auto wow64FsRedir = disableWow64FsRedirection();
+    const Wow64FsRedirectionDisabler wow64FsRedirDisabler;
 
     // File modification time
     appInfo.fileModTime = FileUtil::fileModTime(path);
@@ -213,8 +214,6 @@ bool getInfo(const QString &appPath, AppInfo &appInfo, bool withSign)
         extractProductInfo(path, appInfo);
     }
 
-    revertWow64FsRedirection(wow64FsRedir);
-
     // File description
     if (appInfo.fileDescription.isEmpty()) {
         appInfo.fileDescription =
@@ -229,13 +228,9 @@ QImage getIcon(const QString &appPath)
     if (appPath.isEmpty() || FileUtil::isSystemApp(appPath))
         return {};
 
-    const auto wow64FsRedir = disableWow64FsRedirection();
+    const Wow64FsRedirectionDisabler wow64FsRedirDisabler;
 
-    const QImage result = extractShellIcon(appPath);
-
-    revertWow64FsRedirection(wow64FsRedir);
-
-    return result;
+    return extractShellIcon(appPath);
 }
 
 void initThread()
@@ -250,13 +245,9 @@ void doneThread()
 
 bool fileExists(const QString &appPath)
 {
-    const auto wow64FsRedir = disableWow64FsRedirection();
+    const Wow64FsRedirectionDisabler wow64FsRedirDisabler;
 
-    const bool res = FileUtil::fileExists(appPath);
-
-    revertWow64FsRedirection(wow64FsRedir);
-
-    return res;
+    return FileUtil::fileExists(appPath);
 }
 
 QDateTime fileModTime(const QString &appPath, bool &fileExists)
@@ -264,49 +255,33 @@ QDateTime fileModTime(const QString &appPath, bool &fileExists)
     if (appPath.isEmpty() || FileUtil::isSystemApp(appPath))
         return {};
 
-    const auto wow64FsRedir = disableWow64FsRedirection();
+    const Wow64FsRedirectionDisabler wow64FsRedirDisabler;
 
     const QFileInfo fi(appPath);
     fileExists = fi.exists();
 
-    const QDateTime res = fileExists ? FileUtil::fileModTime(fi) : QDateTime();
-
-    revertWow64FsRedirection(wow64FsRedir);
-
-    return res;
+    return fileExists ? FileUtil::fileModTime(fi) : QDateTime();
 }
 
 AppFileKey fileKey(const QString &appPath)
 {
-    const auto wow64FsRedir = disableWow64FsRedirection();
+    const Wow64FsRedirectionDisabler wow64FsRedirDisabler;
 
-    const AppFileKey res = AppSignUtil::readFileKey(appPath);
-
-    revertWow64FsRedirection(wow64FsRedir);
-
-    return res;
+    return AppSignUtil::readFileKey(appPath);
 }
 
 bool signInfo(const QString &appPath, AppInfo &appInfo)
 {
-    const auto wow64FsRedir = disableWow64FsRedirection();
+    const Wow64FsRedirectionDisabler wow64FsRedirDisabler;
 
-    const bool res = AppSignUtil::getSignInfo(appPath, appInfo);
-
-    revertWow64FsRedirection(wow64FsRedir);
-
-    return res;
+    return AppSignUtil::getSignInfo(appPath, appInfo);
 }
 
 bool openFolder(const QString &appPath)
 {
-    const auto wow64FsRedir = disableWow64FsRedirection();
+    const Wow64FsRedirectionDisabler wow64FsRedirDisabler;
 
-    const bool res = OsUtil::openFolder(appPath);
-
-    revertWow64FsRedirection(wow64FsRedir);
-
-    return res;
+    return OsUtil::openFolder(appPath);
 }
 
 }
