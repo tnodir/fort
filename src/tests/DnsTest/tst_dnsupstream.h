@@ -2,14 +2,13 @@
 
 #include <QEventLoop>
 #include <QNetworkDatagram>
-#include <QTcpServer>
-#include <QTcpSocket>
 #include <QTimer>
 #include <QUdpSocket>
 
 #include <ares.h>
 
 #include <googletest.h>
+#include <httpserver.h>
 
 #include <dns/dnsanswer.h>
 #include <dns/dnshttpsresolver.h>
@@ -39,82 +38,39 @@ void DnsUpstreamTest::TearDown() { }
 
 namespace {
 
-struct HttpRequest
-{
-    QByteArray header; // in lower case
-    QByteArray body;
-};
-
-// An HTTP/1.1 server answering the DNS queries with an address
-class HttpServer
+// Answers the DNS queries with an address
+class DnsHttpServer : public HttpServer
 {
 public:
-    explicit HttpServer(int status = 200) : status(status)
-    {
-        m_server.listen(QHostAddress::LocalHost);
-
-        QObject::connect(
-                &m_server, &QTcpServer::newConnection, &m_server, [&] { acceptConnections(); });
-    }
+    explicit DnsHttpServer(int status = 200) : status(status) { }
 
     DnsHttpsServer dnsServer() const
     {
-        return DnsHttpsServer(
-                QUrl(QString("http://127.0.0.1:%1/dns-query").arg(m_server.serverPort())));
+        return DnsHttpsServer(QUrl(QString("http://127.0.0.1:%1/dns-query").arg(port())));
     }
 
 public:
     bool trickling = false; // writes the response's body by a byte a second
     int status = 0;
-    QList<HttpRequest> requests;
 
-private:
-    void acceptConnections()
+protected:
+    HttpResponse createResponse(const HttpRequest &request) override
     {
-        while (QTcpSocket *socket = m_server.nextPendingConnection()) {
-            QObject::connect(
-                    socket, &QTcpSocket::readyRead, socket, [=, this] { readRequest(socket); });
-        }
+        return { .status = status,
+            .headerLines = "Content-Type: application/dns-message\r\n",
+            .body = (status == 200) ? writeAddressAnswer(request.body) : QByteArray() };
     }
 
-    void readRequest(QTcpSocket *socket)
+    void writeBody(QTcpSocket *socket, const QByteArray &body) override
     {
-        const QByteArray data = socket->peek(socket->bytesAvailable());
-
-        const qsizetype headerSize = data.indexOf("\r\n\r\n") + 4;
-        if (headerSize < 4)
-            return;
-
-        const QByteArray header = data.left(headerSize).toLower();
-        const QByteArray lengthKey = "content-length:";
-        const qsizetype lengthPos = header.indexOf(lengthKey);
-        const qsizetype bodySize =
-                (lengthPos < 0) ? 0 : atoi(header.constData() + lengthPos + lengthKey.size());
-
-        if (data.size() < headerSize + bodySize)
-            return;
-
-        socket->readAll();
-
-        const HttpRequest request = { header, data.mid(headerSize, bodySize) };
-        requests.append(request);
-
-        writeResponse(socket, (status == 200) ? writeAddressAnswer(request.body) : QByteArray());
-    }
-
-    void writeResponse(QTcpSocket *socket, const QByteArray &body)
-    {
-        socket->write("HTTP/1.1 " + QByteArray::number(status) + " Status\r\n"
-                + "Content-Type: application/dns-message\r\n"
-                + "Content-Length: " + QByteArray::number(body.size()) + "\r\n\r\n");
-
         if (trickling) {
             writeTrickle(socket, body);
         } else {
-            socket->write(body);
+            HttpServer::writeBody(socket, body);
         }
     }
 
+private:
     static void writeTrickle(QTcpSocket *socket, const QByteArray &body)
     {
         auto timer = new QTimer(socket);
@@ -123,9 +79,6 @@ private:
         QObject::connect(timer, &QTimer::timeout, socket,
                 [=, pos = qsizetype(0)]() mutable { socket->write(body.mid(pos++, 1)); });
     }
-
-private:
-    QTcpServer m_server;
 };
 
 }
@@ -217,8 +170,8 @@ TEST_F(DnsUpstreamTest, httpsServers)
 
 TEST_F(DnsUpstreamTest, httpsResolver)
 {
-    HttpServer failedServer(500);
-    HttpServer server;
+    DnsHttpServer failedServer(500);
+    DnsHttpServer server;
 
     DnsHttpsResolver resolver;
     resolver.setServers({ failedServer.dnsServer(), server.dnsServer() });
@@ -293,9 +246,9 @@ TEST_F(DnsUpstreamTest, httpsResolver)
 
 TEST_F(DnsUpstreamTest, httpsResolverTimeout)
 {
-    HttpServer slowServer;
+    DnsHttpServer slowServer;
     slowServer.trickling = true;
-    HttpServer server;
+    DnsHttpServer server;
 
     DnsHttpsResolver resolver;
     resolver.setServers({ slowServer.dnsServer(), server.dnsServer() });
