@@ -4,11 +4,27 @@
 
 `SqliteDb`, `SqliteStmt`, `DbQuery` (`src/ui/3rdparty/sqlite/`) over the amalgamation in `src/3rdparty/sqlite/`. A DB per area; the schema versions are applied from the `.sql` migrations embedded as Qt resources: `ui/conf/migrations/`, `ui/stat/migrations/<db>/` (`traf`, `conn`, `conn_pending`, `conn_traf`), `ui/activity/migrations/`, `ui/appinfo/migrations/` (the app-info cache), `ui/dns/migrations/` (the Hosts Zones' names).
 
-A DB whose data doesn't survive the restart (Activity, the pending connections, the connections with Clear on Exit) is set by `SqliteUtilBase::setDbTemporary()`: `PRAGMA synchronous = OFF` and `FILE_ATTRIBUTE_TEMPORARY` on its files, so Windows keeps their pages in its cache. Call it after the `-wal` and `-shm` files are created (the first read or write); the `-wal` is deleted on the last connection's close and recreated without the attribute, so it's set on every start. `StatConnManager` switches it by Clear on Exit at once (`setupByConfIni()`, `isDbTemporary()`).
+A DB whose data doesn't survive the restart (Activity, the pending connections, the connections with Clear on Exit) is set by `SqliteUtilBase::setDbTemporary()`: `PRAGMA synchronous = OFF` and `FILE_ATTRIBUTE_TEMPORARY` on its files, so Windows keeps their pages in its cache. Call it after the `-wal` and `-shm` files are created (the first read or write); without the service the `-wal` is deleted on the last connection's close and recreated without the attribute, so it's set on every start. `StatConnManager` switches it by Clear on Exit at once (`setupByConfIni()`, `isDbTemporary()`).
+
+With the service installed, the `-wal` (emptied) and `-shm` files stay after the last connection's close (`SqliteDb::setWalPersistent()`): a client opens the DBs read-only and may not create the files ("The service's profile" below), so without them it couldn't open the DBs while the service is stopped, and it doesn't open them again later. So a DB closed cleanly is told by the size of its `-wal`, not by its absence (`removeDbFilesToCleanOpen()`).
 
 SQLite is built with `SQLITE_OMIT_TEMPDB`: query the schema with its name (`main.sqlite_master`), a bare `sqlite_master` crashes.
 
 No foreign keys (`REFERENCES`, `ON DELETE CASCADE`): a table's rows referring to another's are deleted by hand, in the same transaction as the referred row.
+
+## The service's profile
+
+`FortManager::setupProfile()` protects the profile's folder on the service's start, before the DBs are opened (`FileSecurityUtil::protectDir()`): the SYSTEM and the Administrators own and write the files, the Users read them. The folder's protected DACL (no inheritance) is set last and marks it as done: the next starts leave the folder as is, with the rights an administrator gave after it. The rights are set file by file, by the handles, not by Windows' propagation, which may follow the links. The existing files stay, only their rights and owners are changed.
+
+The links in the folder are removed on its protection, their targets stay:
+
+- A junction or a symbolic link, whoever owns it. The link's sign is read again after the rights' change.
+- A hard link to a file not owned by the SYSTEM or the Administrators, or giving anyone else more than the read access: only this name of the file. The one to their other file is left as is, with its rights: they belong to the file, i.e. to its other names too.
+- The profile's folder itself, by `FortSettings::initialize()` (`removeDirLink()`) on each start of the service, before the ini is read and the log is opened (`setupProfile()` logs it later, by `isProfileLinkRemoved()`): an administrator moves the profile by `profileDir`, not by a junction.
+
+The service's folders are created again instead of the removed ones (`FortSettings::createPaths()`).
+
+It's for the default folder (`FortSettings::isServiceProfilePath()`): the rights of a portable one, of a `profileDir`, and of a `cacheDir`, `statDir`, `logsDir` or `updateDir` outside it are up to the administrator. A new file which a client must write goes into its `userPath()`, not into the profile.
 
 ## Traffic statistics
 
