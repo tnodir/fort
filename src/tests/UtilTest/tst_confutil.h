@@ -1898,6 +1898,19 @@ TEST_F(ConfUtilTest, autoLearnSecondsOldIni)
     ASSERT_TRUE(fileIni.contains("conf/initialAutoLearnSeconds"));
 }
 
+TEST_F(ConfUtilTest, virusTotalMode)
+{
+    QTemporaryDir tempDir;
+
+    IniFileSettings settings(tempDir.filePath("test.ini"));
+    IniOptions ini(&settings);
+    ASSERT_EQ(ini.virusTotalMode(), IniOptions::VirusTotalOff);
+
+    ini.setVirusTotalMode(IniOptions::VirusTotalAutoAlert);
+    ini.saveAndClear();
+    ASSERT_EQ(ini.virusTotalMode(), IniOptions::VirusTotalAutoAlert);
+}
+
 TEST_F(ConfUtilTest, virusTotalApiKey)
 {
     const QString apiKey = "0123456789abcdef";

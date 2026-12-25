@@ -23,6 +23,12 @@ public:
         FileChangeAskAny,
     };
 
+    enum VirusTotalMode : qint8 {
+        VirusTotalOff = 0,
+        VirusTotalByButton,
+        VirusTotalAutoAlert, // also at once for the program shown by the Alert Program window
+    };
+
     explicit IniOptions(Settings *settings = nullptr);
 
     bool logDebug() const { return valueBool("base/debug"); }
@@ -168,6 +174,10 @@ public:
     // Empty for the adapters' DNS servers
     QStringList dnsServers() const { return valueList("dns/servers"); }
     void setDnsServers(const QStringList &v) { setValue("dns/servers", v); }
+
+    // Check the programs' files by the API key
+    int virusTotalMode() const { return valueInt("virusTotal/mode", VirusTotalOff); }
+    void setVirusTotalMode(int v) { setValue("virusTotal/mode", v); }
 
     // Encrypted for the local machine: empty, when the .ini is of another one
     QString virusTotalApiKey() const;
