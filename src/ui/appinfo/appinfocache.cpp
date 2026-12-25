@@ -13,6 +13,8 @@ using namespace Fort;
 
 namespace {
 
+const char *const defaultAppIconPath = ":/icons/application-window-96.png";
+
 bool hasSignature(const QString &appPath, const AppInfo &appInfo)
 {
     return appInfo.fileExists && !FileUtil::isSystemApp(appPath);
@@ -67,12 +69,8 @@ QString AppInfoCache::appName(const QString &appPath)
 
 QIcon AppInfoCache::appIcon(const QString &appPath, const QString &nullIconPath)
 {
-    if (FileUtil::isSystemApp(appPath)) {
-        return IconCache::icon(":/icons/windows-48.png");
-    }
-
     QIcon icon;
-    if (IconCache::find(appPath, icon))
+    if (findAppIcon(appPath, icon))
         return icon;
 
     const auto info = appInfo(appPath);
@@ -80,8 +78,7 @@ QIcon AppInfoCache::appIcon(const QString &appPath, const QString &nullIconPath)
         appInfoManager()->lookupAppIcon(appPath, info.iconId);
     }
 
-    icon = IconCache::icon(
-            !nullIconPath.isEmpty() ? nullIconPath : ":/icons/application-window-96.png");
+    icon = IconCache::icon(!nullIconPath.isEmpty() ? nullIconPath : defaultAppIconPath);
 
     IconCache::insert(appPath, icon);
 
@@ -102,6 +99,32 @@ bool AppInfoCache::appFileExists(const QString &appPath)
     const auto info = appInfo(appPath);
 
     return info.fileExists;
+}
+
+QString AppInfoCache::storedAppName(const QString &appPath)
+{
+    if (FileUtil::isSystemApp(appPath)) {
+        return FileUtil::systemAppDescription();
+    }
+
+    const QString appName = storedAppInfo(appPath).fileDescription;
+
+    return !appName.isEmpty() ? appName : FileUtil::fileName(appPath);
+}
+
+QIcon AppInfoCache::storedAppIcon(const QString &appPath)
+{
+    QIcon icon;
+    if (findAppIcon(appPath, icon))
+        return icon;
+
+    const auto info = storedAppInfo(appPath);
+    if (info.isValid()) {
+        appInfoManager()->lookupAppIcon(appPath, info.iconId);
+    }
+
+    // Not cached: appIcon() is to look up the file yet
+    return IconCache::icon(defaultAppIconPath);
 }
 
 AppInfo AppInfoCache::appInfo(const QString &appPath, bool withSign)
@@ -213,6 +236,30 @@ void AppInfoCache::handleFinishedIconLookup(const QString &appPath, const QImage
     IconCache::insert(appPath, pixmap); // update cached icon
 
     emitCacheChanged();
+}
+
+bool AppInfoCache::findAppIcon(const QString &appPath, QIcon &icon)
+{
+    if (FileUtil::isSystemApp(appPath)) {
+        icon = IconCache::icon(":/icons/windows-48.png");
+        return true;
+    }
+
+    return IconCache::find(appPath, icon);
+}
+
+// The DB's one isn't cached: appInfo() is to look up the file yet
+AppInfo AppInfoCache::storedAppInfo(const QString &appPath) const
+{
+    const AppInfo *cachedInfo = m_cache.object(appPath);
+    if (cachedInfo) {
+        return *cachedInfo;
+    }
+
+    AppInfo info;
+    appInfoManager()->loadInfoFromDb(appPath, info);
+
+    return info;
 }
 
 void AppInfoCache::appInfoCached(const QString &appPath, AppInfo &info, bool &lookupRequired)

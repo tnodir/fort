@@ -117,6 +117,7 @@ private:
 
     QString appFilePath() const;
     QString checkableFilePath() const;
+    bool isFileChecked(const QString &appPath) const;
     AppInfo appFileInfo() const;
     AppFileSnapshot savedFileSnapshot() const;
 
@@ -139,6 +140,8 @@ private:
     void fillAppEndTime(App &app) const;
 
 private:
+    bool m_isStoredName = false; // filled before the file's check
+
     AppPathChecker *m_pathChecker = nullptr;
 
     QLabel *m_labelEditPath = nullptr;
