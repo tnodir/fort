@@ -33,7 +33,7 @@ private:
     bool waitLogBuffer(quint32 &errorCode);
     void emitReadLogResult(bool success, quint32 errorCode = 0);
 
-    void readLog();
+    bool readLog();
 
 private:
     volatile bool m_isLogReading = false;

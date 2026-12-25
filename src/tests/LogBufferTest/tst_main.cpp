@@ -1,3 +1,4 @@
+#include "tst_driverworker.h"
 #include "tst_logbuffer.h"
 
 #include <QCoreApplication>

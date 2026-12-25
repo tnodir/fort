@@ -10,9 +10,7 @@ void DriverWorker::run()
 {
     OsUtil::setCurrentThreadName("DriverWorker");
 
-    do {
-        readLog();
-    } while (!m_aborted);
+    while (readLog()) { }
 }
 
 bool DriverWorker::readLogAsync(LogBuffer *logBuffer)
@@ -49,21 +47,25 @@ void DriverWorker::cancelAsyncIo()
 
 void DriverWorker::close()
 {
-    if (m_aborted)
-        return;
+    // Held till the end: run() finds m_aborted under it, then the thread pool deletes this object
+    QMutexLocker locker(&m_mutex);
 
     m_aborted = true;
+    m_logBuffer = nullptr; // not read after the cancelling, its owner may delete it
 
-    readLogAsync(nullptr);
+    m_bufferWaitCondition.wakeAll();
 }
 
 bool DriverWorker::waitLogBuffer(quint32 &errorCode)
 {
     QMutexLocker locker(&m_mutex);
 
-    while (!m_logBuffer || m_cancelled) {
+    for (;;) {
         if (m_aborted)
             return false;
+
+        if (m_logBuffer && !m_cancelled)
+            break;
 
         m_bufferWaitCondition.wait(&m_mutex);
     }
@@ -94,16 +96,16 @@ void DriverWorker::emitReadLogResult(bool success, quint32 errorCode)
     }
 }
 
-void DriverWorker::readLog()
+bool DriverWorker::readLog()
 {
     quint32 errorCode = 0;
 
     if (!waitLogBuffer(errorCode))
-        return;
+        return false; // closed
 
     if (errorCode != 0) {
         emitReadLogResult(/*success=*/false, errorCode);
-        return;
+        return true;
     }
 
     qsizetype retSize = 0;
@@ -117,4 +119,6 @@ void DriverWorker::readLog()
     }
 
     emitReadLogResult(success, errorCode);
+
+    return true;
 }
