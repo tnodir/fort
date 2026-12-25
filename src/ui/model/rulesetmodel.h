@@ -4,8 +4,6 @@
 #include <conf/rule.h>
 #include <util/model/stringlistmodel.h>
 
-struct RuleRow;
-
 class RuleSetModel : public StringListModel
 {
     Q_OBJECT
@@ -24,7 +22,7 @@ signals:
     void rowCountChanged();
 
 public slots:
-    void addRule(const RuleRow &ruleRow);
+    void addRule(const Rule &rule);
 
     void remove(int row = -1) override;
 

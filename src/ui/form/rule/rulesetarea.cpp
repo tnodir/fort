@@ -6,6 +6,7 @@
 #include <conf/rule.h>
 #include <form/controls/controlutil.h>
 #include <form/controls/listview.h>
+#include <model/rulelistmodel.h>
 #include <model/rulesetmodel.h>
 
 #include "ruleswindow.h"

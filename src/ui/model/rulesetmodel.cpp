@@ -41,14 +41,14 @@ void RuleSetModel::initialize(const Rule &rule, const QStringList &ruleSetNames)
     setList(ruleSetNames);
 }
 
-void RuleSetModel::addRule(const RuleRow &ruleRow)
+void RuleSetModel::addRule(const Rule &rule)
 {
     if (m_ruleSet.size() >= ConfUtil::ruleSetMaxCount()) {
         qCDebug(LC) << "Rule Set is full";
         return;
     }
 
-    const quint16 subRuleId = ruleRow.ruleId;
+    const quint16 subRuleId = rule.ruleId;
 
     if (m_ruleSet.contains(subRuleId)) {
         qCDebug(LC) << "Sub-Rule already exists";
@@ -65,7 +65,7 @@ void RuleSetModel::addRule(const RuleRow &ruleRow)
 
     m_ruleSet.append(subRuleId);
 
-    insert(ruleRow.ruleName);
+    insert(rule.ruleName);
 
     setEdited(true);
 }
