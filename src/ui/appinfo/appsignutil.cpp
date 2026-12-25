@@ -582,4 +582,19 @@ AppFileKey readFileKey(const QString &filePath)
 
     return key;
 }
+
+QByteArray readContentHash(const QString &filePath, AppFileKey &key)
+{
+    const HANDLE hFile = openFile(filePath, GENERIC_READ, FILE_FLAG_SEQUENTIAL_SCAN);
+    if (hFile == INVALID_HANDLE_VALUE)
+        return {};
+
+    readHandleFileKey(hFile, key);
+
+    const QByteArray hash = calcContentHash(hFile);
+
+    CloseHandle(hFile);
+
+    return hash;
+}
 }
