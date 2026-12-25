@@ -1,6 +1,7 @@
 #include "inioptions.h"
 
 #include <control/control_types.h>
+#include <util/cryptutil.h>
 
 namespace {
 
@@ -38,4 +39,31 @@ int IniOptions::cmdLineMode() const
 
     // COMPAT: v3.22.5: "Disable command line management"
     return valueBool("protect/disableCmdLine") ? Control::CmdLineDisabled : Control::CmdLineFull;
+}
+
+QString IniOptions::virusTotalApiKey() const
+{
+    const QByteArray encrypted = QByteArray::fromBase64(valueText("virusTotal/apiKey").toLatin1());
+    if (encrypted.isEmpty())
+        return {};
+
+    QByteArray data;
+    CryptUtil::unprotectData(encrypted, data);
+
+    return QString::fromUtf8(data);
+}
+
+bool IniOptions::setVirusTotalApiKey(const QString &v)
+{
+    // The same key is encrypted differently each time
+    if (virusTotalApiKey() == v)
+        return true;
+
+    QByteArray encrypted;
+    if (!v.isEmpty() && !CryptUtil::protectData(v.toUtf8(), encrypted))
+        return false;
+
+    setValue("virusTotal/apiKey", QString::fromLatin1(encrypted.toBase64()));
+
+    return true;
 }
