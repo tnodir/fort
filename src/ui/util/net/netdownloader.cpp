@@ -10,6 +10,11 @@ const QLoggingCategory LC("util.net.downloader");
 inline constexpr int DownloadIdleTimeout = 60 * 1000; // 1 minute
 inline constexpr int DownloadMaxSize = 32 * 1024 * 1024;
 
+int replyStatusCode(const QNetworkReply *reply)
+{
+    return reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+}
+
 }
 
 NetDownloader::NetDownloader(QObject *parent) :
@@ -108,11 +113,16 @@ void NetDownloader::setupRequest(QNetworkRequest &request) const
     for (const auto &[name, value] : m_requestHeaders) {
         request.setRawHeader(name, value);
     }
+
+    if (!followRedirects()) {
+        request.setAttribute(
+                QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::ManualRedirectPolicy);
+    }
 }
 
 void NetDownloader::readReplyStatus()
 {
-    m_statusCode = m_reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+    m_statusCode = replyStatusCode(m_reply);
     m_replyHeaders = m_reply->rawHeaderPairs();
 }
 
@@ -143,7 +153,8 @@ void NetDownloader::onDownloadProgress(qint64 bytesReceived, qint64 /*bytesTotal
 
 void NetDownloader::onFinished()
 {
-    bool success = (m_reply->error() == QNetworkReply::NoError);
+    // A redirect that isn't followed has no error
+    bool success = (m_reply->error() == QNetworkReply::NoError && replyStatusCode(m_reply) < 300);
 
     if (success && m_buffer.isEmpty()) {
         m_errorString = "Empty reply";

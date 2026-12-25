@@ -27,6 +27,7 @@ HEADERS += \
     tst_idspackutil.h \
     tst_ioccontainer.h \
     tst_jsonfilter.h \
+    tst_netdownloader.h \
     tst_netutil.h \
     tst_regvaluebackup.h \
     tst_ruletextparser.h \

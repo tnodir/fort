@@ -3,5 +3,7 @@
         <file>data/aws-ip-ranges.json</file>
         <file>data/github-meta.json</file>
         <file>data/tasix-mrlg.html</file>
+        <file>data/tls/cert.pem</file>
+        <file>data/tls/key.pem</file>
     </qresource>
 </RCC>

@@ -25,6 +25,10 @@ public:
     bool ignoreSslErrors() const { return m_ignoreSslErrors; }
     void setIgnoreSslErrors(bool v) { m_ignoreSslErrors = v; }
 
+    // Not for the requests with a secret: a redirect is followed with the request's headers
+    bool followRedirects() const { return m_followRedirects; }
+    void setFollowRedirects(bool v) { m_followRedirects = v; }
+
     QString url() const { return m_url; }
     void setUrl(const QString &url) { m_url = url; }
 
@@ -70,6 +74,7 @@ private:
     bool m_started : 1 = false;
     bool m_aborted : 1 = false;
     bool m_ignoreSslErrors : 1 = false;
+    bool m_followRedirects : 1 = true;
 
     int m_statusCode = 0;
 
