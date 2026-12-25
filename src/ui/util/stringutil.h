@@ -14,6 +14,9 @@ public:
     static QByteArray cryptoSha1(const QByteArray &data);
     static QString cryptoHash(const QString &text);
 
+    // SHA-256 in the lower case hex
+    static QString cryptoChecksum(const QByteArray &data);
+
     static QByteArray serviceSid(const QString &serviceName);
 
     static int lineStart(const QString &text, int pos, int badPos = -1);

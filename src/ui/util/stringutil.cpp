@@ -25,6 +25,13 @@ QString StringUtil::cryptoHash(const QString &text)
     return QString::fromLatin1(hash.toHex());
 }
 
+QString StringUtil::cryptoChecksum(const QByteArray &data)
+{
+    const QByteArray hash = QCryptographicHash::hash(data, QCryptographicHash::Sha256);
+
+    return QString::fromLatin1(hash.toHex());
+}
+
 QByteArray StringUtil::serviceSid(const QString &serviceName)
 {
     const auto name = serviceName.toUpper();

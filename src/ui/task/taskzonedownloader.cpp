@@ -15,13 +15,6 @@
 namespace {
 const QLoggingCategory LC("task.zoneDownloader");
 
-QString binDataChecksum(const QByteArray &binData)
-{
-    const auto checksumData = QCryptographicHash::hash(binData, QCryptographicHash::Sha256);
-
-    return QString::fromLatin1(checksumData.toHex());
-}
-
 // The driver gets the Hosts Zone's addresses at runtime
 QByteArray emptyZoneData()
 {
@@ -303,7 +296,7 @@ bool TaskZoneDownloader::storeCacheData(const QByteArray &data)
 
     const auto binData = qCompress(data);
 
-    setBinChecksum(binDataChecksum(binData));
+    setBinChecksum(StringUtil::cryptoChecksum(binData));
 
     return FileUtil::writeFileData(cacheFileBinPath(), binData);
 }
@@ -326,7 +319,7 @@ bool TaskZoneDownloader::readCacheFile(
 {
     const auto binData = FileUtil::readFileData(filePath);
 
-    if (binChecksum != binDataChecksum(binData))
+    if (binChecksum != StringUtil::cryptoChecksum(binData))
         return false;
 
     data = qUncompress(binData);
