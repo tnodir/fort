@@ -2,11 +2,16 @@
 
 #include <thread>
 
+#include <QCryptographicHash>
+#include <QDir>
 #include <QFile>
+#include <QProcess>
 #include <QSemaphore>
 #include <QTemporaryDir>
 
 #include <qt_windows.h>
+
+#include <winioctl.h>
 
 #include <googletest.h>
 
@@ -14,6 +19,7 @@
 
 #include <appinfo/appinfo.h>
 #include <appinfo/appinfomanager.h>
+#include <util/classhelpers.h>
 #include <util/dateutil.h>
 #include <util/fileutil.h>
 #include <util/worker/workerjob.h>
@@ -36,6 +42,97 @@ private:
     QSemaphore &m_started;
     QSemaphore &m_release;
 };
+
+// Holds the next opening of the file for reading or writing till its close(). The reads of the
+// file's attributes only aren't held.
+class FileOpenLock
+{
+public:
+    explicit FileOpenLock(const QString &filePath);
+    ~FileOpenLock();
+    CLASS_DELETE_COPY_MOVE(FileOpenLock)
+
+    bool isLocked() const { return m_isLocked; }
+
+    bool waitOpening(DWORD timeoutMsecs) const;
+
+    bool rewriteFile(const QByteArray &data) const;
+
+    void close();
+
+private:
+    bool m_isLocked = false;
+
+    HANDLE m_file = INVALID_HANDLE_VALUE;
+
+    OVERLAPPED m_overlapped = {};
+};
+
+FileOpenLock::FileOpenLock(const QString &filePath)
+{
+    m_overlapped.hEvent = CreateEventW(nullptr, /*manualReset=*/TRUE, FALSE, nullptr);
+
+    m_file = CreateFileW((LPCWSTR) filePath.utf16(), GENERIC_READ | GENERIC_WRITE,
+            FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, nullptr, OPEN_EXISTING,
+            FILE_FLAG_OVERLAPPED, nullptr);
+
+    m_isLocked = !DeviceIoControl(m_file, FSCTL_REQUEST_BATCH_OPLOCK, nullptr, 0, nullptr, 0,
+                         nullptr, &m_overlapped)
+            && GetLastError() == ERROR_IO_PENDING;
+}
+
+FileOpenLock::~FileOpenLock()
+{
+    close();
+
+    // The lock's request is ended by the closed file
+    if (m_isLocked) {
+        WaitForSingleObject(m_overlapped.hEvent, INFINITE);
+    }
+
+    CloseHandle(m_overlapped.hEvent);
+}
+
+bool FileOpenLock::waitOpening(DWORD timeoutMsecs) const
+{
+    return WaitForSingleObject(m_overlapped.hEvent, timeoutMsecs) == WAIT_OBJECT_0;
+}
+
+bool FileOpenLock::rewriteFile(const QByteArray &data) const
+{
+    OVERLAPPED overlapped = {};
+    overlapped.hEvent = CreateEventW(nullptr, /*manualReset=*/TRUE, FALSE, nullptr);
+
+    DWORD size = 0;
+    const bool ok = (WriteFile(m_file, data.constData(), DWORD(data.size()), nullptr, &overlapped)
+                            || GetLastError() == ERROR_IO_PENDING)
+            && GetOverlappedResult(m_file, &overlapped, &size, /*wait=*/TRUE);
+
+    CloseHandle(overlapped.hEvent);
+
+    return ok && size == DWORD(data.size());
+}
+
+void FileOpenLock::close()
+{
+    if (m_file != INVALID_HANDLE_VALUE) {
+        CloseHandle(m_file);
+        m_file = INVALID_HANDLE_VALUE;
+    }
+}
+
+QByteArray sha256(const QByteArray &data)
+{
+    return QCryptographicHash::hash(data, QCryptographicHash::Sha256);
+}
+
+QByteArray savedContentHash(AppInfoManager &manager, const QString &appPath)
+{
+    AppInfo appInfo;
+    manager.loadInfoFromDb(appPath, appInfo);
+
+    return appInfo.contentHash;
+}
 
 }
 
@@ -396,4 +493,230 @@ TEST_F(AppInfoManagerTest, outdatedSignatureLockedFile)
     ASSERT_EQ(int(lockedInfo.signStatus), int(AppInfo::SignUnsigned));
     ASSERT_EQ(lockedInfo.fileHash, appInfo.fileHash);
     ASSERT_TRUE(lockedInfo.fileKey.isSameContent(appInfo.fileKey));
+}
+
+// The whole file's hash is calculated by the request only, once for the unchanged file
+TEST_F(AppInfoManagerTest, contentHash)
+{
+    Q_INIT_RESOURCE(appinfo_migrations);
+
+    QTemporaryDir tempDir;
+    ASSERT_TRUE(tempDir.isValid());
+
+    const QString filePath = tempDir.filePath("app.exe");
+    ASSERT_TRUE(FileUtil::writeFile(filePath, "test"));
+
+    AppInfoManager manager(":memory:");
+    manager.setUp();
+
+    AppInfo signInfo;
+    ASSERT_TRUE(manager.loadAppInfo(filePath, signInfo, /*withSign=*/true));
+    ASSERT_TRUE(signInfo.contentHash.isEmpty());
+
+    AppInfo appInfo;
+    ASSERT_FALSE(manager.loadContentHash(filePath, appInfo));
+    ASSERT_EQ(appInfo.contentHash, sha256("test"));
+    ASSERT_EQ(appInfo.iconId, signInfo.iconId);
+    ASSERT_EQ(savedContentHash(manager, filePath), appInfo.contentHash);
+
+    // Taken from the DB, kept by the signature's check
+    const QByteArray keptHash(32, 'a');
+    DbQuery(manager.sqliteDb())
+            .sql("UPDATE app SET content_hash = ?1, sign_check_time = 1;")
+            .vars({ keptHash })
+            .executeOk();
+
+    manager.loadAppInfo(filePath, signInfo, /*withSign=*/true);
+    ASSERT_GT(signInfo.signCheckTime.toMSecsSinceEpoch(), 1);
+    ASSERT_EQ(savedContentHash(manager, filePath), keptHash);
+
+    ASSERT_FALSE(manager.loadContentHash(filePath, appInfo));
+    ASSERT_EQ(appInfo.contentHash, keptHash);
+
+    // Changed
+    ASSERT_TRUE(FileUtil::writeFile(filePath, "1234"));
+
+    ASSERT_TRUE(manager.loadContentHash(filePath, appInfo));
+    ASSERT_EQ(appInfo.contentHash, sha256("1234"));
+    ASSERT_EQ(savedContentHash(manager, filePath), appInfo.contentHash);
+
+    // Deleted
+    ASSERT_TRUE(QFile::remove(filePath));
+
+    manager.loadContentHash(filePath, appInfo);
+    ASSERT_TRUE(appInfo.contentHash.isEmpty());
+}
+
+// The file is changed before its opening for the hash: the info read before isn't of its content
+TEST_F(AppInfoManagerTest, contentHashOfRewrittenFile)
+{
+    Q_INIT_RESOURCE(appinfo_migrations);
+
+    constexpr int timeoutMsecs = 5000;
+
+    QTemporaryDir tempDir;
+    ASSERT_TRUE(tempDir.isValid());
+
+    const QString filePath = tempDir.filePath("app.exe");
+    ASSERT_TRUE(FileUtil::writeFile(filePath, "test"));
+
+    AppInfoManager manager(":memory:");
+    manager.setUp();
+
+    AppInfo appInfo;
+    ASSERT_TRUE(manager.loadAppInfo(filePath, appInfo, /*withSign=*/false));
+
+    QSemaphore finished;
+    QObject::connect(
+            &manager, &AppInfoManager::lookupInfoFinished, &manager, [&] { finished.release(); },
+            Qt::DirectConnection);
+
+    FileOpenLock lock(filePath);
+    ASSERT_TRUE(lock.isLocked());
+
+    std::thread thread([&] { manager.loadContentHash(filePath, appInfo); });
+
+    const bool isOpening = lock.waitOpening(timeoutMsecs);
+
+    // The other lookups of the path don't wait for the hash
+    manager.lookupAppInfo(filePath, /*withSign=*/false);
+    const bool isLookedUp = finished.tryAcquire(1, timeoutMsecs);
+
+    const bool isRewritten = lock.rewriteFile("1234");
+
+    lock.close();
+    thread.join();
+
+    ASSERT_TRUE(isOpening);
+    ASSERT_TRUE(isLookedUp);
+    ASSERT_TRUE(isRewritten);
+
+    ASSERT_TRUE(appInfo.contentHash.isEmpty());
+    ASSERT_TRUE(savedContentHash(manager, filePath).isEmpty());
+
+    // The next request
+    ASSERT_TRUE(manager.loadContentHash(filePath, appInfo));
+    ASSERT_EQ(appInfo.contentHash, sha256("1234"));
+}
+
+// Another file is put at the path, while the former one is hashed
+TEST_F(AppInfoManagerTest, contentHashOfReplacedFile)
+{
+    Q_INIT_RESOURCE(appinfo_migrations);
+
+    constexpr int timeoutMsecs = 5000;
+
+    QTemporaryDir tempDir;
+    ASSERT_TRUE(tempDir.isValid());
+
+    const QDir dir(tempDir.path());
+    ASSERT_TRUE(dir.mkdir("old"));
+    ASSERT_TRUE(dir.mkdir("new"));
+    ASSERT_TRUE(FileUtil::writeFile(dir.filePath("old/app.exe"), "test"));
+    ASSERT_TRUE(FileUtil::writeFile(dir.filePath("new/app.exe"), "1234"));
+
+    // The file isn't touched by its path's change
+    const QString linkPath = FileUtil::toNativeSeparators(dir.filePath("link"));
+    const auto linkTo = [&](const QString &name) {
+        const QString targetPath = FileUtil::toNativeSeparators(dir.filePath(name));
+
+        QDir().rmdir(linkPath);
+
+        return QProcess::execute("cmd.exe", { "/c", "mklink", "/J", linkPath, targetPath }) == 0;
+    };
+
+    ASSERT_TRUE(linkTo("old"));
+
+    const QString filePath = linkPath + "\\app.exe";
+
+    AppInfoManager manager(":memory:");
+    manager.setUp();
+
+    AppInfo appInfo;
+    ASSERT_TRUE(manager.loadAppInfo(filePath, appInfo, /*withSign=*/false));
+
+    FileOpenLock lock(filePath);
+    ASSERT_TRUE(lock.isLocked());
+
+    std::thread thread([&] { manager.loadContentHash(filePath, appInfo); });
+
+    const bool isOpening = lock.waitOpening(timeoutMsecs);
+    const bool isReplaced = linkTo("new");
+
+    lock.close();
+    thread.join();
+
+    ASSERT_TRUE(isOpening);
+    ASSERT_TRUE(isReplaced);
+
+    ASSERT_TRUE(appInfo.contentHash.isEmpty());
+    ASSERT_TRUE(savedContentHash(manager, filePath).isEmpty());
+
+    // The next request
+    ASSERT_TRUE(manager.loadContentHash(filePath, appInfo));
+    ASSERT_EQ(appInfo.contentHash, sha256("1234"));
+}
+
+// The lookup always answers, with the empty hash too
+TEST_F(AppInfoManagerTest, lookupContentHash)
+{
+    Q_INIT_RESOURCE(appinfo_migrations);
+
+    constexpr int timeoutMsecs = 5000;
+
+    QTemporaryDir tempDir;
+    ASSERT_TRUE(tempDir.isValid());
+
+    const QString filePath = tempDir.filePath("app.exe");
+    ASSERT_TRUE(FileUtil::writeFile(filePath, "test"));
+
+    AppInfoManager manager(":memory:");
+    manager.setUp();
+
+    QSemaphore finished;
+    QStringList infoPaths;
+    QString hashPath;
+    QByteArray contentHash;
+
+    QObject::connect(
+            &manager, &AppInfoManager::lookupInfoFinished, &manager,
+            [&](const QString &appPath) { infoPaths.append(appPath); }, Qt::DirectConnection);
+    QObject::connect(
+            &manager, &AppInfoManager::lookupContentHashFinished, &manager,
+            [&](const QString &appPath, const QByteArray &hash) {
+                hashPath = appPath;
+                contentHash = hash;
+                finished.release();
+            },
+            Qt::DirectConnection);
+
+    const auto lookup = [&](const QString &appPath) {
+        manager.lookupContentHash(appPath);
+
+        return finished.tryAcquire(1, timeoutMsecs) && hashPath == appPath;
+    };
+
+    ASSERT_TRUE(lookup(filePath));
+    ASSERT_EQ(contentHash, sha256("test"));
+    // The info was read by the lookup
+    ASSERT_EQ(infoPaths, QStringList(filePath));
+
+    ASSERT_TRUE(lookup(filePath));
+    ASSERT_EQ(contentHash, sha256("test"));
+    ASSERT_EQ(infoPaths.size(), 1);
+
+    const HANDLE hFile = CreateFileW((LPCWSTR) filePath.utf16(), GENERIC_READ, /*share=*/0, nullptr,
+            OPEN_EXISTING, 0, nullptr);
+    ASSERT_NE(hFile, INVALID_HANDLE_VALUE);
+
+    DbQuery(manager.sqliteDb()).sql("UPDATE app SET content_hash = NULL;").executeOk();
+    const bool isLockedDone = lookup(filePath);
+
+    CloseHandle(hFile);
+
+    ASSERT_TRUE(isLockedDone);
+    ASSERT_TRUE(contentHash.isEmpty());
+
+    ASSERT_TRUE(lookup("System"));
+    ASSERT_TRUE(contentHash.isEmpty());
 }

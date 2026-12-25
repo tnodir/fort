@@ -13,6 +13,7 @@ SOURCES += \
     activity/activitymanager.cpp \
     appinfo/appbasejob.cpp \
     appinfo/appfilemanager.cpp \
+    appinfo/apphashjob.cpp \
     appinfo/appiconjob.cpp \
     appinfo/appinfo.cpp \
     appinfo/appinfocache.cpp \
@@ -497,6 +498,7 @@ HEADERS += \
     activity/activitymanager.h \
     appinfo/appbasejob.h \
     appinfo/appfilemanager.h \
+    appinfo/apphashjob.h \
     appinfo/appiconjob.h \
     appinfo/appinfo.h \
     appinfo/appinfocache.h \

@@ -8,6 +8,7 @@
 
 #include <util/fileutil.h>
 
+#include "apphashjob.h"
 #include "appiconjob.h"
 #include "appinfojob.h"
 #include "appinfoutil.h"
@@ -15,7 +16,7 @@
 
 namespace {
 
-inline constexpr int DATABASE_USER_VERSION = 9;
+inline constexpr int DATABASE_USER_VERSION = 10;
 
 inline constexpr int APP_CACHE_MAX_COUNT = 3000;
 inline constexpr int APP_PURGE_INTERVAL = 3000; // 3 seconds
@@ -23,7 +24,8 @@ inline constexpr int APP_PURGE_INTERVAL = 3000; // 3 seconds
 const char *const sqlSelectAppInfo =
         "SELECT alt_path, file_descr, company_name, product_name, product_ver,"
         "    sign_status, sign_check_time, signer, signer_name, signer_subject, signer_root,"
-        "    file_hash, file_mod_time, file_size, file_volume, file_id, file_usn, icon_id"
+        "    file_hash, content_hash, file_mod_time, file_size, file_volume, file_id, file_usn,"
+        "    icon_id"
         "  FROM app WHERE path = ?1;";
 
 const char *const sqlSelectIconImage = "SELECT image FROM icon WHERE icon_id = ?1;";
@@ -40,15 +42,22 @@ const char *const sqlUpdateIconRefCount = "UPDATE icon"
 const char *const sqlInsertAppInfo =
         "INSERT INTO app(path, alt_path, file_descr, company_name, product_name, product_ver,"
         "    sign_status, sign_check_time, signer, signer_name, signer_subject, signer_root,"
-        "    file_hash, file_mod_time, file_size, file_volume, file_id, file_usn, icon_id)"
+        "    file_hash, content_hash, file_mod_time, file_size, file_volume, file_id, file_usn,"
+        "    icon_id)"
         "  VALUES(?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17,"
-        "    ?18, ?19);";
+        "    ?18, ?19, ?20);";
 
 const char *const sqlUpdateSignInfo =
         "UPDATE app"
         "  SET sign_status = ?2, sign_check_time = ?3, signer = ?4, signer_name = ?5,"
         "    signer_subject = ?6, signer_root = ?7, file_hash = ?8"
         "  WHERE path = ?1;";
+
+// Only of the hashed content: the path's info may be read again meanwhile
+const char *const sqlUpdateContentHash =
+        "UPDATE app"
+        "  SET content_hash = ?2"
+        "  WHERE path = ?1 AND file_volume = ?3 AND file_id = ?4 AND file_usn = ?5;";
 
 void fillAppInfo(const SqliteStmt &stmt, AppInfo &appInfo)
 {
@@ -64,12 +73,13 @@ void fillAppInfo(const SqliteStmt &stmt, AppInfo &appInfo)
     appInfo.signerSubject = stmt.columnText(9);
     appInfo.signerRoot = stmt.columnBlob(10);
     appInfo.fileHash = stmt.columnBlob(11);
-    appInfo.fileModTime = stmt.columnDateTime(12);
-    appInfo.fileKey.size = stmt.columnInt64(13);
-    appInfo.fileKey.volumeSerial = quint32(stmt.columnInt64(14));
-    appInfo.fileKey.fileId = quint64(stmt.columnInt64(15));
-    appInfo.fileKey.usn = stmt.columnInt64(16);
-    appInfo.iconId = stmt.columnInt64(17);
+    appInfo.contentHash = stmt.columnBlob(12);
+    appInfo.fileModTime = stmt.columnDateTime(13);
+    appInfo.fileKey.size = stmt.columnInt64(14);
+    appInfo.fileKey.volumeSerial = quint32(stmt.columnInt64(15));
+    appInfo.fileKey.fileId = quint64(stmt.columnInt64(16));
+    appInfo.fileKey.usn = stmt.columnInt64(17);
+    appInfo.iconId = stmt.columnInt64(18);
 }
 
 const char *const sqlSelectAppCount = "SELECT count(*) FROM app;";
@@ -138,6 +148,13 @@ void AppInfoManager::lookupAppInfoUrgent(const QString &appPath)
             WorkerJobPtr(new AppInfoJob(this, appPath, /*withSign=*/true, /*urgent=*/true)));
 }
 
+bool AppInfoManager::lookupContentHash(const QString &appPath, QString * /*errorText*/)
+{
+    enqueueJob(WorkerJobPtr(new AppHashJob(appPath)));
+
+    return true;
+}
+
 void AppInfoManager::lookupAppIcon(const QString &appPath, qint64 iconId)
 {
     enqueueJob(WorkerJobPtr(new AppIconJob(appPath, iconId)));
@@ -161,6 +178,18 @@ bool AppInfoManager::loadAppInfo(
     const bool infoChanged = loadPathInfo(appPath, appInfo, withSign, trustCache);
 
     unlockPath(appPath);
+
+    return infoChanged;
+}
+
+bool AppInfoManager::loadContentHash(const QString &appPath, AppInfo &appInfo)
+{
+    if (FileUtil::isSystemApp(appPath))
+        return false;
+
+    const bool infoChanged = loadAppInfo(appPath, appInfo, /*withSign=*/false);
+
+    updateContentHash(appPath, appInfo);
 
     return infoChanged;
 }
@@ -267,6 +296,26 @@ bool AppInfoManager::updateSignInfo(const QString &appPath, AppInfo &appInfo)
     return true;
 }
 
+void AppInfoManager::updateContentHash(const QString &appPath, AppInfo &appInfo)
+{
+    // It's saved for a file with USN only: another one may be written with its key unchanged
+    if (!appInfo.contentHash.isEmpty() && appInfo.fileExists)
+        return;
+
+    AppFileKey fileKey;
+    const QByteArray contentHash = AppInfoUtil::contentHash(appInfo.filePath(appPath), fileKey);
+
+    // The hash is of the info's content and the path's file isn't changed or deleted meanwhile
+    const bool isUnchanged =
+            fileKey.isSameContent(appInfo.fileKey) && !appInfo.checkFileChanged(appPath);
+
+    appInfo.contentHash = (isUnchanged && appInfo.fileExists) ? contentHash : QByteArray();
+
+    if (fileKey.hasUsn() && !appInfo.contentHash.isEmpty()) {
+        saveContentHash(appPath, appInfo);
+    }
+}
+
 bool AppInfoManager::loadInfoFromDb(const QString &appPath, AppInfo &appInfo)
 {
     if (appPath.isEmpty())
@@ -345,6 +394,7 @@ void AppInfoManager::saveAppInfo(
         appInfo.signerSubject,
         appInfo.signerRoot,
         appInfo.fileHash,
+        appInfo.contentHash,
         appInfo.fileModTime,
         appInfo.fileKey.size,
         appInfo.fileKey.volumeSerial,
@@ -372,6 +422,21 @@ void AppInfoManager::saveSignInfo(const QString &appPath, const AppInfo &appInfo
     QMutexLocker locker(&m_mutex);
 
     DbQuery(sqliteDb()).sql(sqlUpdateSignInfo).vars(vars).executeOk();
+}
+
+void AppInfoManager::saveContentHash(const QString &appPath, const AppInfo &appInfo)
+{
+    const QVariantList vars = {
+        appPath,
+        appInfo.contentHash,
+        appInfo.fileKey.volumeSerial,
+        qint64(appInfo.fileKey.fileId),
+        appInfo.fileKey.usn,
+    };
+
+    QMutexLocker locker(&m_mutex);
+
+    DbQuery(sqliteDb()).sql(sqlUpdateContentHash).vars(vars).executeOk();
 }
 
 void AppInfoManager::emitAppsPurge()

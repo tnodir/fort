@@ -270,6 +270,13 @@ AppFileKey fileKey(const QString &appPath)
     return AppSignUtil::readFileKey(appPath);
 }
 
+QByteArray contentHash(const QString &appPath, AppFileKey &key)
+{
+    const Wow64FsRedirectionDisabler wow64FsRedirDisabler;
+
+    return AppSignUtil::readContentHash(appPath, key);
+}
+
 bool signInfo(const QString &appPath, AppInfo &appInfo)
 {
     const Wow64FsRedirectionDisabler wow64FsRedirDisabler;

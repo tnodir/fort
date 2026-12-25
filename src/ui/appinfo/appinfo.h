@@ -80,6 +80,7 @@ public:
     QDateTime signCheckTime;
 
     QByteArray fileHash; // Authenticode digest
+    QByteArray contentHash; // the whole file's SHA-256, by AppInfoManager::loadContentHash() only
 
     QString altPath;
     QString fileDescription;

@@ -20,6 +20,7 @@ bool fileExists(const QString &appPath);
 QDateTime fileModTime(const QString &appPath, bool &fileExists);
 
 AppFileKey fileKey(const QString &appPath);
+QByteArray contentHash(const QString &appPath, AppFileKey &key);
 bool signInfo(const QString &appPath, AppInfo &appInfo);
 
 bool openFolder(const QString &appPath);
