@@ -2992,6 +2992,15 @@ Veya bir pencereyi menüsündeki &quot;Fort&apos;a Yerleştir&quot; öğesiyle b
     </message>
 </context>
 <context>
+    <name>NetworkPathField</name>
+    <message>
+        <source>Network drive&apos;s programs are found by the network path only:
+enter %1 instead of %2</source>
+        <translation>Ağ sürücüsündeki programlar yalnızca ağ yoluyla bulunur:
+%2 yerine %1 girin</translation>
+    </message>
+</context>
+<context>
     <name>OptMainPage</name>
     <message>
         <source>Options</source>

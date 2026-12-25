@@ -2992,6 +2992,15 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
     </message>
 </context>
 <context>
+    <name>NetworkPathField</name>
+    <message>
+        <source>Network drive&apos;s programs are found by the network path only:
+enter %1 instead of %2</source>
+        <translation>برنامه‌های درایو شبکه فقط با مسیر شبکه پیدا می‌شوند:
+به جای %2 مقدار %1 را وارد کنید</translation>
+    </message>
+</context>
+<context>
     <name>OptMainPage</name>
     <message>
         <source>Options</source>

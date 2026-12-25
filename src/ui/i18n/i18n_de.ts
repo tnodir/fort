@@ -2992,6 +2992,15 @@ Oder verschieben Sie ein Fenster mit dem Eintrag &quot;In Mein Fort andocken&quo
     </message>
 </context>
 <context>
+    <name>NetworkPathField</name>
+    <message>
+        <source>Network drive&apos;s programs are found by the network path only:
+enter %1 instead of %2</source>
+        <translation>Programme eines Netzlaufwerks werden nur über den Netzwerkpfad gefunden:
+Geben Sie %1 statt %2 ein</translation>
+    </message>
+</context>
+<context>
     <name>OptMainPage</name>
     <message>
         <source>Options</source>

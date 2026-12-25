@@ -2992,6 +2992,15 @@ Lub przenieś tu okno pozycją &quot;Zadokuj w Moim Forcie&quot; jego menu.</tra
     </message>
 </context>
 <context>
+    <name>NetworkPathField</name>
+    <message>
+        <source>Network drive&apos;s programs are found by the network path only:
+enter %1 instead of %2</source>
+        <translation>Programy z dysku sieciowego są znajdowane tylko według ścieżki sieciowej:
+wpisz %1 zamiast %2</translation>
+    </message>
+</context>
+<context>
     <name>OptMainPage</name>
     <message>
         <source>Options</source>

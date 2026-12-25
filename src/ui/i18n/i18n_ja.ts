@@ -2992,6 +2992,15 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
     </message>
 </context>
 <context>
+    <name>NetworkPathField</name>
+    <message>
+        <source>Network drive&apos;s programs are found by the network path only:
+enter %1 instead of %2</source>
+        <translation>ネットワークドライブのプログラムはネットワークパスでのみ検出されます。
+%2 ではなく %1 を入力してください</translation>
+    </message>
+</context>
+<context>
     <name>OptMainPage</name>
     <message>
         <source>Options</source>

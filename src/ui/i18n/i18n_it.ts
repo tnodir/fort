@@ -2992,6 +2992,15 @@ O sposta qui una finestra con la voce &quot;Aggancia a Il mio forte&quot; del su
     </message>
 </context>
 <context>
+    <name>NetworkPathField</name>
+    <message>
+        <source>Network drive&apos;s programs are found by the network path only:
+enter %1 instead of %2</source>
+        <translation>I programmi di un&apos;unità di rete vengono trovati solo tramite il percorso di rete:
+inserisci %1 invece di %2</translation>
+    </message>
+</context>
+<context>
     <name>OptMainPage</name>
     <message>
         <source>Options</source>

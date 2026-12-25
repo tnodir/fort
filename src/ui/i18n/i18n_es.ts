@@ -2992,6 +2992,15 @@ O mueva aquí una ventana con el elemento &quot;Acoplar a My Fort&quot; de su me
     </message>
 </context>
 <context>
+    <name>NetworkPathField</name>
+    <message>
+        <source>Network drive&apos;s programs are found by the network path only:
+enter %1 instead of %2</source>
+        <translation>Los programas de una unidad de red solo se encuentran por la ruta de red:
+introduzca %1 en lugar de %2</translation>
+    </message>
+</context>
+<context>
     <name>OptMainPage</name>
     <message>
         <source>Options</source>
