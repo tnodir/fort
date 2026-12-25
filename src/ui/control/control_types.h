@@ -44,6 +44,8 @@ enum Command : quint8 {
 
     Rpc_AppInfoManager_lookupAppInfo,
     Rpc_AppInfoManager_checkLookupInfoFinished,
+    Rpc_AppInfoManager_lookupContentHash,
+    Rpc_AppInfoManager_lookupContentHashFinished,
 
     Rpc_AutoUpdateManager_startDownload,
     Rpc_AutoUpdateManager_runInstaller,

@@ -59,6 +59,7 @@ signals:
     void lookupInfoFinished(const QString &appPath, const AppInfo &appInfo, bool withSign);
     void lookupInfoUrgentFinished(const QString &appPath, const AppInfo &appInfo);
     void lookupContentHashFinished(const QString &appPath, const QByteArray &contentHash);
+    void contentHashLookupsLost(); // the started ones won't be finished
     void lookupIconFinished(const QString &appPath, const QImage &image);
     // The Service is connected again: the ends of the former lookups won't come
     void lookupsLost();

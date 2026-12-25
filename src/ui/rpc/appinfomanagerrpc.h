@@ -13,6 +13,8 @@ class AppInfoManagerRpc : public AppInfoManager
 public:
     explicit AppInfoManagerRpc(const QString &filePath, bool noCache, QObject *parent = nullptr);
 
+    void setUp() override;
+
     static bool processServerCommand(const ProcessCommandArgs &p, ProcessCommandResult &r);
 
     static void setupServerSignals(RpcManager *rpcManager);
@@ -20,6 +22,7 @@ public:
 
 public slots:
     bool lookupAppInfo(const QString &appPath, bool withSign) override;
+    bool lookupContentHash(const QString &appPath, QString *errorText = nullptr) override;
 
 private:
     bool isSignLookupRefused() const;
