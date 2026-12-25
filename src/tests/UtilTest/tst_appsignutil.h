@@ -206,6 +206,37 @@ TEST_F(AppSignUtilTest, dataAfterSignature)
                     .isChanged(snapshot, IniOptions::FileChangeAskPublisher));
 }
 
+// The whole file's hash, not the Authenticode digest
+TEST_F(AppSignUtilTest, contentHash)
+{
+    QTemporaryDir tempDir;
+    ASSERT_TRUE(tempDir.isValid());
+
+    QFile exeFile("C:/Windows/System32/cmd.exe");
+    ASSERT_TRUE(exeFile.open(QIODevice::ReadOnly));
+    const QByteArray exeData = exeFile.readAll();
+
+    const QString filePath = tempDir.filePath("cmd.exe");
+    writeFile(filePath, exeData);
+
+    AppFileKey key;
+    const QByteArray contentHash = AppSignUtil::readContentHash(filePath, key);
+
+    ASSERT_EQ(contentHash, QCryptographicHash::hash(exeData, QCryptographicHash::Sha256));
+    ASSERT_TRUE(key.hasUsn());
+    ASSERT_EQ(key.size, exeData.size());
+
+    AppInfo appInfo;
+    ASSERT_TRUE(AppSignUtil::getSignInfo(filePath, appInfo));
+    ASSERT_NE(appInfo.fileHash, contentHash);
+    ASSERT_TRUE(key.isSameContent(appInfo.fileKey));
+
+    AppFileKey missingKey;
+    ASSERT_TRUE(
+            AppSignUtil::readContentHash(tempDir.filePath("missing.exe"), missingKey).isEmpty());
+    ASSERT_FALSE(missingKey.hasUsn());
+}
+
 TEST_F(AppSignUtilTest, missingFile)
 {
     QTemporaryDir tempDir;
