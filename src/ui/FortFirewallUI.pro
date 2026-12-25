@@ -366,6 +366,7 @@ SOURCES += \
     rpc/statconnmanagerrpc.cpp \
     rpc/statmanagerrpc.cpp \
     rpc/taskmanagerrpc.cpp \
+    rpc/virustotalmanagerrpc.cpp \
     rpc/windowmanagerfake.cpp \
     stat/deleteappconnsjob.cpp \
     stat/deleteconnidsjob.cpp \
@@ -873,6 +874,7 @@ HEADERS += \
     rpc/statconnmanagerrpc.h \
     rpc/statmanagerrpc.h \
     rpc/taskmanagerrpc.h \
+    rpc/virustotalmanagerrpc.h \
     rpc/windowmanagerfake.h \
     stat/deleteappconnsjob.h \
     stat/deleteconnidsjob.h \

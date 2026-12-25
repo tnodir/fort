@@ -39,6 +39,7 @@ HEADERS += \
     tst_virustotalcache.h \
     tst_virustotallimiter.h \
     tst_virustotalmanager.h \
+    tst_virustotalmanagerrpc.h \
     tst_virustotalutil.h \
     tst_wildmatch.h \
     tst_workermanager.h

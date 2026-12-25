@@ -35,6 +35,7 @@
 #include "tst_virustotalcache.h"
 #include "tst_virustotallimiter.h"
 #include "tst_virustotalmanager.h"
+#include "tst_virustotalmanagerrpc.h"
 #include "tst_virustotalutil.h"
 #include "tst_wildmatch.h"
 #include "tst_workermanager.h"

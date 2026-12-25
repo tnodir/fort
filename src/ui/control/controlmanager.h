@@ -25,7 +25,7 @@ public:
 
     void setUp() override;
 
-    ControlWorker *newServiceClient(QObject *parent = nullptr) const;
+    virtual ControlWorker *newServiceClient(QObject *parent = nullptr) const;
 
     bool listen();
     void close();

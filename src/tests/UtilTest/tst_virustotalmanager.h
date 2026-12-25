@@ -11,6 +11,9 @@
 #include <appinfo/appinfomanager.h>
 #include <conf/confmanager.h>
 #include <conf/inioptions.h>
+#include <control/controlworker.h>
+#include <rpc/appinfomanagerrpc.h>
+#include <rpc/virustotalmanagerrpc.h>
 #include <util/ioc/ioccontainer.h>
 #include <virustotal/virustotalmanager.h>
 
@@ -531,4 +534,81 @@ TEST_F(VirusTotalManagerTest, refreshWithoutKey)
     ASSERT_EQ(m_finished.size(), 2);
     ASSERT_EQ(finishedReport(1).status, VirusTotalReport::StatusNotFound);
     ASSERT_EQ(m_server.requests.size(), 1);
+}
+
+TEST_F(VirusTotalManagerTest, reportArgs)
+{
+    VirusTotalReport report;
+    report.status = VirusTotalReport::StatusError;
+    report.maliciousCount = 1;
+    report.suspiciousCount = 2;
+    report.totalCount = 65535;
+    report.analysisTime = 1735000000;
+    report.checkTime = 5000000000;
+    report.errorText = "Error";
+
+    const QVariantList args = VirusTotalManagerRpc::reportToVarList(report);
+
+    ASSERT_FALSE(ControlWorker::buildCommandData(
+            Control::Rpc_VirusTotalManager_checkFinished, 1, { "a", QVariant(args) })
+                    .isEmpty());
+
+    const VirusTotalReport argsReport = VirusTotalManagerRpc::varListToReport(args);
+    ASSERT_EQ(argsReport.status, report.status);
+    ASSERT_EQ(argsReport.maliciousCount, report.maliciousCount);
+    ASSERT_EQ(argsReport.suspiciousCount, report.suspiciousCount);
+    ASSERT_EQ(argsReport.totalCount, report.totalCount);
+    ASSERT_EQ(argsReport.analysisTime, report.analysisTime);
+    ASSERT_EQ(argsReport.checkTime, report.checkTime);
+    ASSERT_EQ(argsReport.errorText, report.errorText);
+}
+
+TEST_F(VirusTotalManagerTest, clientRefresh)
+{
+    m_ioc.set<VirusTotalManager>(m_manager);
+
+    m_server.response = FakeVirusTotal::errorResponse(404, "NotFoundError");
+    checkFile('a');
+    ASSERT_TRUE(waitFinished(1));
+
+    for (const bool refresh : { false, true }) {
+        ProcessCommandResult r;
+        const QVariantList args = { "a", refresh };
+        ASSERT_TRUE(VirusTotalManagerRpc::processServerCommand(
+                { .command = Control::Rpc_VirusTotalManager_checkFile, .args = args }, r));
+        ASSERT_TRUE(r.ok);
+
+        m_appInfoManager.finishLookup("a", vtHash('a'));
+        ASSERT_EQ(m_finished.size(), 2);
+    }
+
+    ASSERT_TRUE(waitFinished(3));
+    ASSERT_EQ(m_server.requests.size(), 2);
+}
+
+// A client can't pass a file's hash or report to the service
+TEST_F(VirusTotalManagerTest, clientAnswers)
+{
+    m_ioc.set<VirusTotalManager>(m_manager);
+
+    m_manager.checkFile("a");
+
+    ProcessCommandResult r;
+
+    const QVariantList hashArgs = { "a", vtHash('b') };
+    ASSERT_FALSE(AppInfoManagerRpc::processServerCommand(
+            { .command = Control::Rpc_AppInfoManager_lookupContentHashFinished, .args = hashArgs },
+            r));
+
+    const QVariantList reportArgs = { "a",
+        QVariant(VirusTotalManagerRpc::reportToVarList(VirusTotalReport())) };
+    ASSERT_FALSE(VirusTotalManagerRpc::processServerCommand(
+            { .command = Control::Rpc_VirusTotalManager_checkFinished, .args = reportArgs }, r));
+
+    ASSERT_TRUE(m_finished.isEmpty());
+
+    m_appInfoManager.finishLookup("a", vtHash('a'));
+
+    ASSERT_TRUE(waitFinished(1));
+    ASSERT_EQ(m_server.requestedHash(0), vtHash('a'));
 }

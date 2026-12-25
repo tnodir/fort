@@ -189,6 +189,9 @@ static const QHash<Command, const char *> g_commandNames = {
     CASE_STRING(Rpc_ReportManager_createReport),
     CASE_STRING(Rpc_ReportManager_removeReport),
     CASE_STRING(Rpc_ReportManager_reportCreated),
+
+    CASE_STRING(Rpc_VirusTotalManager_checkFile),
+    CASE_STRING(Rpc_VirusTotalManager_checkFinished),
 };
 
 const char *const commandString(Command cmd)
@@ -265,6 +268,7 @@ static const QHash<RpcManager, const char *> g_managerNames = {
     CASE_STRING(Rpc_ServiceInfoManager),
     CASE_STRING(Rpc_TaskManager),
     CASE_STRING(Rpc_ReportManager),
+    CASE_STRING(Rpc_VirusTotalManager),
 };
 
 const char *const rpcManagerString(RpcManager rpcManager)
@@ -454,6 +458,9 @@ static const RpcManager g_commandManagers[] = {
     Rpc_ReportManager, // Rpc_ReportManager_createReport,
     Rpc_ReportManager, // Rpc_ReportManager_removeReport,
     Rpc_ReportManager, // Rpc_ReportManager_reportCreated,
+
+    Rpc_VirusTotalManager, // Rpc_VirusTotalManager_checkFile,
+    Rpc_VirusTotalManager, // Rpc_VirusTotalManager_checkFinished,
 };
 
 static_assert(std::size(g_commandManagers) == CommandCount);
@@ -645,6 +652,9 @@ static const qint8 g_commandValidations[] = {
     true, // Rpc_ReportManager_createReport,
     0, // Rpc_ReportManager_removeReport,
     0, // Rpc_ReportManager_reportCreated,
+
+    true, // Rpc_VirusTotalManager_checkFile,
+    0, // Rpc_VirusTotalManager_checkFinished,
 };
 
 static_assert(std::size(g_commandValidations) == CommandCount);

@@ -32,6 +32,7 @@
 #include <rpc/statconnmanagerrpc.h>
 #include <rpc/statmanagerrpc.h>
 #include <rpc/taskmanagerrpc.h>
+#include <rpc/virustotalmanagerrpc.h>
 #include <util/osutil.h>
 #include <util/variantutil.h>
 
@@ -115,6 +116,7 @@ void RpcManager::setupServerSignals()
     ProxyManagerRpc::setupServerSignals(this);
     TaskManagerRpc::setupServerSignals(this);
     ReportManagerRpc::setupServerSignals(this);
+    VirusTotalManagerRpc::setupServerSignals(this);
 }
 
 void RpcManager::setupClient()
@@ -293,6 +295,7 @@ static const processCommand_func processManager_funcList[] = {
     &ServiceInfoManagerRpc::processServerCommand, // Control::Rpc_ServiceInfoManager,
     &TaskManagerRpc::processServerCommand, // Control::Rpc_TaskManager,
     &ReportManagerRpc::processServerCommand, // Control::Rpc_ReportManager,
+    &VirusTotalManagerRpc::processServerCommand, // Control::Rpc_VirusTotalManager,
 };
 
 bool RpcManager::processManagerRpc(const ProcessCommandArgs &p, ProcessCommandResult &r)
@@ -305,7 +308,7 @@ bool RpcManager::processManagerRpc(const ProcessCommandArgs &p, ProcessCommandRe
 
     const Control::RpcManager rpcManager = Control::managerByCommand(p.command);
 
-    if (rpcManager < Control::Rpc_ActivityManager || rpcManager > Control::Rpc_ReportManager) {
+    if (rpcManager < Control::Rpc_ActivityManager || rpcManager > Control::Rpc_VirusTotalManager) {
         r.errorMessage = "Unknown command";
         return false;
     }

@@ -16,6 +16,7 @@ public:
         StatusError,
         StatusNoAnswer, // a network or TLS error
         StatusFileError, // the file can't be read or is changed meanwhile
+        StatusRefused, // by the service: the client isn't validated by the password
     };
 
     // Else the found file has no engine's verdict yet
