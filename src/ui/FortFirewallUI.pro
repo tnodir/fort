@@ -397,6 +397,7 @@ SOURCES += \
     util/dateutil.cpp \
     util/device.cpp \
     util/dirinfo.cpp \
+    util/filesecurityutil.cpp \
     util/fileutil.cpp \
     util/formatutil.cpp \
     util/gziputil.cpp \
@@ -886,6 +887,7 @@ HEADERS += \
     util/device.h \
     util/dirinfo.h \
     util/expiringhash.h \
+    util/filesecurityutil.h \
     util/fileutil.h \
     util/formatutil.h \
     util/gziputil.h \

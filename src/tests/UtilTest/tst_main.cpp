@@ -11,6 +11,7 @@
 #include "tst_cryptutil.h"
 #include "tst_dateutil.h"
 #include "tst_expiringhash.h"
+#include "tst_filesecurityutil.h"
 #include "tst_fileutil.h"
 #include "tst_filterline.h"
 #include "tst_formatutil.h"

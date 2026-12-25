@@ -53,10 +53,19 @@ public:
     bool isService() const { return m_isService; }
     bool hasService() const { return m_hasService; }
 
+    // The service's own folder, not one chosen by the user
+    bool isServiceProfilePath() const
+    {
+        return isService() && isDefaultProfilePath() && !isPortable();
+    }
+
     bool isMaster() const { return !hasService() || isService(); }
     bool hasMasterAdmin() const { return hasService() || isUserAdmin(); }
 
     bool isUserAdmin() const { return m_isUserAdmin; }
+
+    // The service's profile folder was a link: the log isn't opened yet on its removal
+    bool isProfileLinkRemoved() const { return m_isProfileLinkRemoved; }
 
     QString defaultLanguage() const { return m_defaultLanguage; }
 
@@ -119,6 +128,8 @@ public:
     void setupGlobalDpi(const QSettings &settings);
 
     void initialize(const QStringList &args, EnvManager *envManager);
+
+    void createPaths();
 
     static bool isPortable();
     static QString defaultProfilePath(bool isService);
@@ -183,10 +194,10 @@ private:
     void processArguments(const QStringList &args);
 
     void setupPaths(EnvManager *envManager);
-    void createPaths();
 
 private:
     uint m_isDefaultProfilePath : 1 = false;
+    uint m_isProfileLinkRemoved : 1 = false;
     uint m_noCache : 1 = false;
     uint m_noSplash : 1 = false;
     uint m_forceDebug : 1 = false;

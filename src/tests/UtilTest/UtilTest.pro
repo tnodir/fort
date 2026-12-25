@@ -15,6 +15,7 @@ HEADERS += \
     tst_cryptutil.h \
     tst_dateutil.h \
     tst_expiringhash.h \
+    tst_filesecurityutil.h \
     tst_fileutil.h \
     tst_filterline.h \
     tst_formatutil.h \

@@ -12,6 +12,7 @@
 #include <qtcompat.h>
 #include <util/consoleoutput.h>
 #include <util/dateutil.h>
+#include <util/filesecurityutil.h>
 #include <util/fileutil.h>
 #include <util/osutil.h>
 #include <util/startuputil.h>
@@ -271,6 +272,12 @@ void FortSettings::initialize(const QStringList &args, EnvManager *envManager)
     processArguments(args);
 
     setupPaths(envManager);
+
+    // Before any file of the profile is read or written
+    if (isServiceProfilePath()) {
+        m_isProfileLinkRemoved = FileSecurityUtil::removeDirLink(profilePath());
+    }
+
     createPaths();
 
     setupIni(profilePath() + APP_BASE + ".ini");
