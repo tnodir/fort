@@ -1012,6 +1012,7 @@ void FortManager::setupResources()
     Q_INIT_RESOURCE(dns_migrations);
     Q_INIT_RESOURCE(dns_provider);
     Q_INIT_RESOURCE(stat_migrations);
+    Q_INIT_RESOURCE(virustotal_migrations);
 
     Q_INIT_RESOURCE(fort_flags);
     Q_INIT_RESOURCE(fort_icons);

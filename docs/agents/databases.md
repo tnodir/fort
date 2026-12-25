@@ -2,7 +2,7 @@
 
 ## SQLite wrapper and migrations
 
-`SqliteDb`, `SqliteStmt`, `DbQuery` (`src/ui/3rdparty/sqlite/`) over the amalgamation in `src/3rdparty/sqlite/`. A DB per area; the schema versions are applied from the `.sql` migrations embedded as Qt resources: `ui/conf/migrations/`, `ui/stat/migrations/<db>/` (`traf`, `conn`, `conn_pending`, `conn_traf`), `ui/activity/migrations/`, `ui/appinfo/migrations/` (the app-info cache), `ui/dns/migrations/` (the Hosts Zones' names).
+`SqliteDb`, `SqliteStmt`, `DbQuery` (`src/ui/3rdparty/sqlite/`) over the amalgamation in `src/3rdparty/sqlite/`. A DB per area; the schema versions are applied from the `.sql` migrations embedded as Qt resources: `ui/conf/migrations/`, `ui/stat/migrations/<db>/` (`traf`, `conn`, `conn_pending`, `conn_traf`), `ui/activity/migrations/`, `ui/appinfo/migrations/` (the app-info cache), `ui/dns/migrations/` (the Hosts Zones' names), `ui/virustotal/migrations/` (the cache of VirusTotal's reports).
 
 All the DBs are re-created on a new version (`MigrateOptions::recreate`): the old file is renamed to `<db>.temp`, the new one gets the schema by `1.sql`, then the old data is imported. `user_version` is written last, after the import, and then, with the WAL written to the disk (`flushWal()`), the `.temp` is removed. So a DB without a version beside a `.temp` is an unfinished migration (an error, a killed process): the next start puts the `.temp` back in place of the new DB and migrates it again. After a failed import the managers go on with the new DB till the restart, and the retry drops what was written to it; so the import is retried once, a second failure leaves the new DB in use with the version set, and the `.temp` stays till the next version's migration overwrites it.
 

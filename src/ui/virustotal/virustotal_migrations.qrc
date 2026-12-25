@@ -1,0 +1,5 @@
+<RCC>
+    <qresource prefix="/virustotal">
+        <file>migrations/1.sql</file>
+    </qresource>
+</RCC>
