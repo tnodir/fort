@@ -95,6 +95,71 @@ TEST_F(AutoUpdateTest, sameVersionChangedInstaller)
     ASSERT_EQ(downloadedSpy.count(), 1);
 }
 
+TEST_F(AutoUpdateTest, releaseError)
+{
+    const struct
+    {
+        QByteArray data;
+        QString errorText;
+    } tests[] = {
+        { R"({"message": "Not Found"})", "No release version" },
+        { R"({"tag_name": "v99.0.0", "assets": []})", "No release files" },
+        { R"({"tag_name": "v99.0.0", "assets": [{"size": 3}]})", "No release installer" },
+        { releaseJson(""), "No release installer's checksum" },
+        { releaseJson("sha512:0f64dee1"), "No release installer's checksum" },
+        { releaseJson("sha256:0f64dee1"), "" },
+    };
+
+    for (const auto &test : tests) {
+        UpdateChecker checker;
+        checker.downloadFinished(test.data, /*success=*/true);
+
+        ASSERT_EQ(checker.errorText(), test.errorText) << test.data.constData();
+    }
+
+    UpdateChecker checker;
+    checker.downloadFinished("<html>", /*success=*/true);
+
+    ASSERT_TRUE(checker.errorText().startsWith("JSON error: "));
+}
+
+TEST_F(AutoUpdateTest, lastErrorText)
+{
+    TaskManager taskManager;
+    auto taskInfo = taskManager.taskInfoUpdateChecker();
+
+    const auto processRelease = [&](const QByteArray &data, bool success) {
+        UpdateChecker checker;
+        checker.downloadFinished(data, /*success=*/true);
+
+        taskInfo->setTaskWorker(&checker);
+        taskInfo->processResult(success);
+        taskInfo->setTaskWorker(nullptr);
+    };
+
+    processRelease(releaseJson("sha256:0f64dee1"), /*success=*/true);
+    ASSERT_EQ(taskInfo->version(), "99.0.0");
+    ASSERT_EQ(taskInfo->lastErrorText(), "");
+
+    // The found version is kept
+    processRelease("{}", /*success=*/false);
+    ASSERT_EQ(taskInfo->version(), "99.0.0");
+    ASSERT_EQ(taskInfo->lastErrorText(), "No release version");
+
+    // The client loads the service's data
+    TaskManager clientTaskManager;
+    auto clientTaskInfo = clientTaskManager.taskInfoUpdateChecker();
+
+    clientTaskInfo->setData(taskInfo->data());
+    ASSERT_EQ(clientTaskInfo->version(), "99.0.0");
+    ASSERT_EQ(clientTaskInfo->installer().checksum, "0f64dee1");
+    ASSERT_EQ(clientTaskInfo->lastErrorText(), "No release version");
+
+    // The same version
+    processRelease(releaseJson("sha256:0f64dee1"), /*success=*/true);
+    ASSERT_EQ(taskInfo->lastErrorText(), "");
+}
+
 TEST_F(AutoUpdateTest, runChangedInstaller)
 {
     QTemporaryDir tempDir;

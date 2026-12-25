@@ -20,6 +20,7 @@ NetDownloader::NetDownloader(QObject *parent) :
     connect(&m_idleTimer, &QTimer::timeout, this, [&] {
         qCDebug(LC) << "Error: Download idle timed out";
 
+        m_errorString = "Idle timed out";
         finish();
     });
 }
@@ -58,6 +59,7 @@ void NetDownloader::start()
 
     m_statusCode = 0;
     m_replyHeaders.clear();
+    m_errorString.clear();
     m_buffer.clear();
 
     m_idleTimer.start();
@@ -133,15 +135,22 @@ void NetDownloader::onDownloadProgress(qint64 bytesReceived, qint64 /*bytesTotal
         emit dataReceived(bufferSize);
     } else {
         qCWarning(LC) << "Error: Too big file";
+
+        m_errorString = "Too big file";
         finish();
     }
 }
 
 void NetDownloader::onFinished()
 {
-    const bool success = (m_reply->error() == QNetworkReply::NoError);
+    bool success = (m_reply->error() == QNetworkReply::NoError);
 
-    finish(success && !m_buffer.isEmpty());
+    if (success && m_buffer.isEmpty()) {
+        m_errorString = "Empty reply";
+        success = false;
+    }
+
+    finish(success);
 }
 
 void NetDownloader::onErrorOccurred(QNetworkReply::NetworkError error)
@@ -151,6 +160,11 @@ void NetDownloader::onErrorOccurred(QNetworkReply::NetworkError error)
 
     // The finished() signal follows: aborting the reply here would set its error again
     qCWarning(LC) << "Error:" << error << m_reply->errorString();
+
+    // The SSL error is set already: the reply's text may not have its details
+    if (m_errorString.isEmpty()) {
+        m_errorString = m_reply->errorString();
+    }
 }
 
 void NetDownloader::onSslErrors(const QList<QSslError> &errors)
@@ -164,5 +178,7 @@ void NetDownloader::onSslErrors(const QList<QSslError> &errors)
 
     if (ignoreSslErrors()) {
         m_reply->ignoreSslErrors();
+    } else if (!errors.isEmpty()) {
+        m_errorString = "SSL Error: " + errors.first().errorString();
     }
 }

@@ -21,6 +21,8 @@ public:
     QByteArray data() const override;
     void setData(const QByteArray &data) override;
 
+    QString lastErrorText() const override { return m_errorText; }
+
     TaskUpdateChecker *updateChecker() const;
 
 public slots:
@@ -34,6 +36,8 @@ private:
     QString m_releaseText;
 
     UpdateInstaller m_installer;
+
+    QString m_errorText;
 };
 
 #endif // TASKINFOUPDATECHECKER_H

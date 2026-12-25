@@ -39,6 +39,8 @@ public:
     QList<QNetworkReply::RawHeaderPair> replyHeaders() const { return m_replyHeaders; }
     QByteArray replyHeader(const QByteArray &name) const;
 
+    QString errorString() const { return m_errorString; }
+
     QByteArray buffer() const { return m_buffer; }
     void setBuffer(const QByteArray &buffer) { m_buffer = buffer; }
 
@@ -76,6 +78,8 @@ private:
 
     QList<QNetworkReply::RawHeaderPair> m_requestHeaders;
     QList<QNetworkReply::RawHeaderPair> m_replyHeaders;
+
+    QString m_errorString;
 
     QByteArray m_buffer;
 

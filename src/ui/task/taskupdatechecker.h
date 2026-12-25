@@ -16,6 +16,8 @@ public:
 
     QString releaseText() const;
 
+    QString errorText() const { return m_errorText; }
+
 protected:
     bool setupDownloader() override;
 
@@ -33,6 +35,8 @@ private:
     QString m_releaseNotes;
 
     UpdateInstaller m_installer;
+
+    QString m_errorText;
 };
 
 #endif // TASKUPDATECHECKER_H

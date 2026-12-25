@@ -43,7 +43,7 @@ QByteArray TaskInfoUpdateChecker::data() const
     const quint16 infoVersion = TASK_INFO_VERSION;
 
     stream << infoVersion << QString::fromLatin1(APP_VERSION_STR) << m_version << m_releaseText
-           << m_installer.url << m_installer.size << m_installer.checksum;
+           << m_installer.url << m_installer.size << m_installer.checksum << m_errorText;
 
     return data;
 }
@@ -72,7 +72,7 @@ void TaskInfoUpdateChecker::setData(const QByteArray &data)
         return; // app upgraded
 
     stream >> m_version >> m_releaseText >> m_installer.url >> m_installer.size
-            >> m_installer.checksum;
+            >> m_installer.checksum >> m_errorText;
 
     emitAppVersionUpdated();
 }
@@ -84,12 +84,14 @@ TaskUpdateChecker *TaskInfoUpdateChecker::updateChecker() const
 
 bool TaskInfoUpdateChecker::processResult(bool success)
 {
+    const auto worker = updateChecker();
+
+    m_errorText = worker->errorText();
+
     if (!success) {
-        qCDebug(LC) << "Failed";
+        qCDebug(LC) << "Failed:" << m_errorText;
         return false;
     }
-
-    const auto worker = updateChecker();
 
     const bool isSameVersion = (m_version == worker->version());
 
