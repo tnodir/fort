@@ -537,6 +537,7 @@ SOURCES += \
     util/worker/workermanager.cpp \
     util/worker/workerobject.cpp \
     util/zipwriter.cpp \
+    virustotal/virustotalcache.cpp \
     virustotal/virustotalreport.cpp \
     virustotal/virustotalutil.cpp
 
@@ -1113,6 +1114,7 @@ HEADERS += \
     util/worker/workermanager.h \
     util/worker/workerobject.h \
     util/zipwriter.h \
+    virustotal/virustotalcache.h \
     virustotal/virustotalreport.h \
     virustotal/virustotalutil.h
 
@@ -1131,14 +1133,16 @@ OTHER_FILES += \
     dns/migrations/*.sql \
     stat/migrations/block/*.sql \
     stat/migrations/conn/*.sql \
-    stat/migrations/traf/*.sql
+    stat/migrations/traf/*.sql \
+    virustotal/migrations/*.sql
 
 RESOURCES += \
     activity/activity_migrations.qrc \
     appinfo/appinfo_migrations.qrc \
     conf/conf_migrations.qrc \
     dns/dns_migrations.qrc \
-    stat/stat_migrations.qrc
+    stat/stat_migrations.qrc \
+    virustotal/virustotal_migrations.qrc
 
 # DNS
 OTHER_FILES += dns/data/*.json
