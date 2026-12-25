@@ -3,6 +3,7 @@
 
 #include "progbasepage.h"
 
+class Rule;
 class RuleSetArea;
 class TerminatingRuleSelector;
 
@@ -16,6 +17,9 @@ public:
     QString helpSection() const override { return "rules-tab"; }
 
     int rulesCount() const;
+
+    // False, when the Rule can't be added
+    bool addRule(const Rule &rule);
 
     void setTerminatingBlock();
 

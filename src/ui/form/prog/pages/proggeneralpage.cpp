@@ -63,6 +63,19 @@ void ProgGeneralPage::selectAction(App::Action action)
     actionButton(action)->setChecked(true);
 }
 
+void ProgGeneralPage::saveAction(App::Action action)
+{
+    selectAction(action);
+
+    ctrl()->saveChanges();
+}
+
+void ProgGeneralPage::saveTimedAllow(int minutes)
+{
+    // Asked again after the time
+    saveTimedAction(App::ActionAllow, /*nextAction=*/App::ActionAsk, minutes);
+}
+
 void ProgGeneralPage::onPageInitialize(const App &app)
 {
     initializePathNameNotesFields(isSingleSelection());
@@ -629,11 +642,7 @@ void ProgGeneralPage::setupQuickActions()
 
 QToolButton *ProgGeneralPage::createQuickActionButton(App::Action action)
 {
-    auto bt = ControlUtil::createToolButton({}, [this, action] {
-        selectAction(action);
-
-        ctrl()->saveChanges();
-    });
+    auto bt = ControlUtil::createToolButton({}, [this, action] { saveAction(action); });
     bt->setIcon(actionButton(action)->icon());
 
     return bt;
@@ -684,13 +693,9 @@ void ProgGeneralPage::setupTimedAction()
     updateTimedAction();
 
     connect(m_btTimedAction, &QToolButton::clicked, this, [&] {
-        const auto currentActionType = checkedAction();
-
-        selectAction(timedActionType());
-
         const int minutes = timedActionMinutes(m_btTimedAction);
 
-        saveScheduleAction(currentActionType, minutes);
+        saveTimedAction(timedActionType(), /*nextAction=*/checkedAction(), minutes);
     });
 }
 
@@ -940,6 +945,13 @@ void ProgGeneralPage::saveScheduleAction(App::Action actionType, int minutes)
     m_scScheduleIn->spinBox()->setValue(minutes);
 
     ctrl()->saveChanges();
+}
+
+void ProgGeneralPage::saveTimedAction(App::Action action, App::Action nextAction, int minutes)
+{
+    selectAction(action);
+
+    saveScheduleAction(nextAction, minutes);
 }
 
 bool ProgGeneralPage::validateFields() const

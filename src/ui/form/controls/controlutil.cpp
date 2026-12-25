@@ -321,16 +321,6 @@ QToolButton *ControlUtil::createIconToolButton(
     return c;
 }
 
-QToolButton *ControlUtil::createCheckableIconToolButton(
-        const QString &iconPath, const QString &checkedIconPath)
-{
-    auto c = createIconToolButton(QString());
-    c->setCheckable(true);
-    c->setIcon(IconUtil::checkableIcon(iconPath, checkedIconPath));
-
-    return c;
-}
-
 QToolButton *ControlUtil::createFlagToolButton(
         const QString &iconPath, const std::function<void()> &onClicked)
 {

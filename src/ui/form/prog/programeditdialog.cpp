@@ -93,7 +93,7 @@ void ProgramEditDialog::addConnFilter(const Conn &conn)
 
 void ProgramEditDialog::setupController()
 {
-    connect(this, &WidgetWindow::defaultKeyPressed, ctrl(), &ProgramEditController::saveChanges);
+    connect(this, &WidgetWindow::defaultKeyPressed, this, &ProgramEditDialog::onDefaultKeyPressed);
 
     connect(ctrl(), &ProgramEditController::closeOnSave, this, [&] { closeOnSave(); });
     connect(ctrl(), &ProgramEditController::closeDialog, this, &QWidget::close);
@@ -150,6 +150,11 @@ void ProgramEditDialog::retranslateWindowTitle()
     this->setWindowTitle(ctrl()->isWildcard() ? tr("Edit Wildcard") : tr("Edit Program"));
 }
 
+void ProgramEditDialog::onDefaultKeyPressed()
+{
+    ctrl()->saveChanges();
+}
+
 AppConnsWindow *ProgramEditDialog::createConnsWindow()
 {
     return new AppConnsWindow(ctrl()->app(), this);
@@ -200,7 +205,7 @@ void ProgramEditDialog::setupConnsWindow(
     ControlUtil::deleteOnClose(window);
 
     connect(window, &AppConnsWindow::aboutToClose, m_mainPage, onAboutToClose);
-    connect(window, &AppConnsWindow::addFilterRequested, m_mainPage, &ProgMainPage::addConnFilter);
+    connect(window, &AppConnsWindow::addFilterRequested, this, &ProgramEditDialog::addConnFilter);
 }
 
 void ProgramEditDialog::showConnsWindow(AppConnsWindow *window, bool visible)

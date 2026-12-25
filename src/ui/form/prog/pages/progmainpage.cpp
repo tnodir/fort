@@ -1,5 +1,6 @@
 #include "progmainpage.h"
 
+#include <QAction>
 #include <QPushButton>
 #include <QTabWidget>
 #include <QVBoxLayout>
@@ -11,6 +12,8 @@
 #include <manager/windowmanager.h>
 #include <model/appconnsearchmodel.h>
 #include <util/fileutil.h>
+#include <util/iconcache.h>
+#include <util/iconutil.h>
 #include <util/stringutil.h>
 
 #include "proggeneralpage.h"
@@ -48,21 +51,21 @@ void ProgMainPage::selectTab(int index)
 
 void ProgMainPage::setPendingConnsWindowChecked(bool checked)
 {
-    m_btPendingConns->setChecked(checked);
+    m_actPendingConns->setChecked(checked);
 }
 
 void ProgMainPage::setPendingConnsCount(int count)
 {
     m_pendingConnsCount = count;
 
-    m_btPendingConns->setText(QString::number(count));
+    m_actPendingConns->setText(QString::number(count));
 
     updatePendingConnsVisible();
 }
 
 void ProgMainPage::setConnsWindowChecked(bool checked)
 {
-    m_btConnections->setChecked(checked);
+    m_actConns->setChecked(checked);
 }
 
 void ProgMainPage::addConnFilter(const Conn &conn)
@@ -74,12 +77,39 @@ void ProgMainPage::addConnFilter(const Conn &conn)
     m_networkPage->openConnFilterForm(conn);
 }
 
+void ProgMainPage::saveAction(App::Action action)
+{
+    m_generalPage->saveAction(action);
+}
+
+void ProgMainPage::saveTimedAllow(int minutes)
+{
+    m_generalPage->saveTimedAllow(minutes);
+}
+
+void ProgMainPage::saveRule(const Rule &rule)
+{
+    if (!m_rulesPage->addRule(rule)) {
+        selectTab(rulesTabIndex);
+        emit editRequested();
+        return;
+    }
+
+    saveAction(App::ActionAllow);
+}
+
+void ProgMainPage::addCornerButton(QToolButton *bt)
+{
+    m_cornerLayout->insertWidget(m_cornerLayout->indexOf(m_btConnections) + 1, bt);
+}
+
 void ProgMainPage::onValidateFields(bool &ok)
 {
     for (int i = 0, n = m_tabWidget->count(); i < n; ++i) {
         const auto page = pageAt(i);
         if (!page->validateFields()) {
             selectTab(i);
+            emit editRequested();
             return;
         }
     }
@@ -100,8 +130,8 @@ void ProgMainPage::onPageInitialize(const App &app)
 
     const bool canFilterApp = AppConnSearchModel::canFilterApp(app);
 
-    m_btPendingConns->setEnabled(canFilterApp);
-    m_btConnections->setEnabled(canFilterApp);
+    m_actPendingConns->setEnabled(canFilterApp);
+    m_actConns->setEnabled(canFilterApp);
 
     updateServiceVisible();
 
@@ -115,8 +145,8 @@ void ProgMainPage::onRetranslateUi()
     retranslateRulesTabText();
     m_tabWidget->setTabText(moreTabIndex, tr("More"));
 
-    m_btPendingConns->setToolTip(tr("Paused Connections"));
-    m_btConnections->setToolTip(tr("Connections"));
+    m_actPendingConns->setToolTip(tr("Paused Connections"));
+    m_actConns->setToolTip(tr("Connections"));
 
     m_btService->setText(tr("Service"));
     m_btOk->setText(tr("OK"));
@@ -179,35 +209,40 @@ void ProgMainPage::setupTabBar()
     m_tabWidget->addTab(morePage, QString());
 
     // Paused Connections button: with their count
-    m_btPendingConns = ControlUtil::createIconToolButton(":/icons/pause.png");
+    m_actPendingConns = new QAction(IconCache::icon(":/icons/pause.png"), QString(), this);
+    m_actPendingConns->setCheckable(true);
+
+    m_btPendingConns = ControlUtil::createFlatToolButton(QString());
     m_btPendingConns->setObjectName("btPendingConns");
-    m_btPendingConns->setCheckable(true);
-    m_btPendingConns->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
+    m_btPendingConns->setDefaultAction(m_actPendingConns);
 
     setPendingConnsCount(0);
 
-    connect(m_btPendingConns, &QAbstractButton::clicked, this,
-            &ProgMainPage::pendingConnsWindowToggled);
-    connect(m_btPendingConns, &QAbstractButton::toggled, this,
-            &ProgMainPage::updatePendingConnsVisible);
+    connect(m_actPendingConns, &QAction::triggered, this, &ProgMainPage::pendingConnsWindowToggled);
+    connect(m_actPendingConns, &QAction::toggled, this, &ProgMainPage::updatePendingConnsVisible);
 
     // Connections button
-    m_btConnections = ControlUtil::createCheckableIconToolButton(
-            ":/icons/disconnect.png", ":/icons/connect.png");
-    m_btConnections->setObjectName("btConnections");
+    m_actConns =
+            new QAction(IconUtil::checkableIcon(":/icons/disconnect.png", ":/icons/connect.png"),
+                    QString(), this);
+    m_actConns->setCheckable(true);
 
-    connect(m_btConnections, &QAbstractButton::clicked, this, &ProgMainPage::connsWindowToggled);
+    m_btConnections = ControlUtil::createIconToolButton(QString());
+    m_btConnections->setObjectName("btConnections");
+    m_btConnections->setDefaultAction(m_actConns);
+
+    connect(m_actConns, &QAction::triggered, this, &ProgMainPage::connsWindowToggled);
 
     // Menu button
     m_btMenu = ControlUtil::createMenuButton();
     m_btMenu->setObjectName("btMenu");
 
-    auto cornerLayout = ControlUtil::createHLayoutByWidgets(
+    m_cornerLayout = ControlUtil::createHLayoutByWidgets(
             { m_btPendingConns, m_btConnections, ControlUtil::createVSeparator(), m_btMenu },
             /*margin=*/0);
 
     auto cornerWidget = new QWidget();
-    cornerWidget->setLayout(cornerLayout);
+    cornerWidget->setLayout(m_cornerLayout);
 
     m_tabWidget->setCornerWidget(cornerWidget);
 
@@ -264,7 +299,7 @@ void ProgMainPage::onFilterSaved()
 void ProgMainPage::updatePendingConnsVisible()
 {
     // Shown with the pending connections or their open window
-    const bool visible = (m_pendingConnsCount > 0 || m_btPendingConns->isChecked());
+    const bool visible = (m_pendingConnsCount > 0 || m_actPendingConns->isChecked());
 
     m_btPendingConns->setVisible(visible);
 }

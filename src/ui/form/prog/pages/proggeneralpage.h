@@ -23,6 +23,8 @@ public:
     QString helpSection() const override { return "general-tab"; }
 
     void selectAction(App::Action action);
+    void saveAction(App::Action action);
+    void saveTimedAllow(int minutes);
 
 public slots:
     bool validateFields() const override;
@@ -114,6 +116,7 @@ private:
     QIcon appIcon(bool isSingleSelection) const;
 
     void saveScheduleAction(App::Action actionType, int minutes);
+    void saveTimedAction(App::Action action, App::Action nextAction, int minutes);
 
     void fillAppPath(App &app) const;
     void fillAppApplyChild(App &app) const;

@@ -27,6 +27,15 @@ int ProgRulesPage::rulesCount() const
     return m_ruleSetArea->ruleSetModel()->rowCount();
 }
 
+bool ProgRulesPage::addRule(const Rule &rule)
+{
+    auto ruleSetModel = m_ruleSetArea->ruleSetModel();
+
+    ruleSetModel->addRule(rule);
+
+    return ruleSetModel->ruleSet().contains(rule.ruleId);
+}
+
 void ProgRulesPage::setTerminatingBlock()
 {
     m_terminatingRuleSelector->setTerminate(true);

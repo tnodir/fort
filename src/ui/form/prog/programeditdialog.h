@@ -29,9 +29,11 @@ public:
 
     bool isNew() const;
 
-    void addConnFilter(const Conn &conn);
+    virtual void addConnFilter(const Conn &conn);
 
 protected:
+    ProgMainPage *mainPage() const { return m_mainPage; }
+
     virtual void closeOnSave() { close(); }
 
     virtual AppConnsWindow *createConnsWindow();
@@ -42,6 +44,8 @@ protected:
 protected slots:
     void retranslateUi();
     virtual void retranslateWindowTitle();
+
+    virtual void onDefaultKeyPressed();
 
 private:
     void setupController();

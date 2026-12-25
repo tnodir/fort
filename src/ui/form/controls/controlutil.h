@@ -90,8 +90,6 @@ public:
     static QToolButton *createIconToolButton(const QString &iconPath);
     static QToolButton *createIconToolButton(
             const QString &iconPath, const std::function<void()> &onClicked);
-    static QToolButton *createCheckableIconToolButton(
-            const QString &iconPath, const QString &checkedIconPath);
 
     // Shows a flag: grayed, while it's unchecked
     static QToolButton *createFlagToolButton(
