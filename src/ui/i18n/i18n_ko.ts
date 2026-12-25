@@ -3887,6 +3887,10 @@ then it switches to &quot;Ask to Connect&quot; (Disabled: no limit)</source>
         <translation>연결 요청 시간 제한:</translation>
     </message>
     <message>
+        <source>Cannot encrypt the VirusTotal API key: it isn&apos;t changed</source>
+        <translation>VirusTotal API 키를 암호화할 수 없습니다: 키가 변경되지 않았습니다</translation>
+    </message>
+    <message>
         <source>How long a connection waits for your decision, then it is blocked</source>
         <translation>연결이 사용자의 결정을 기다리는 시간, 그 후 차단됨</translation>
     </message>
@@ -3943,6 +3947,52 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
     <message>
         <source>On any change</source>
         <translation>모든 변경 시</translation>
+    </message>
+    <message>
+        <source>Check the files:</source>
+        <translation>파일 검사:</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>끄기</translation>
+    </message>
+    <message>
+        <source>By the button</source>
+        <translation>버튼으로 검사</translation>
+    </message>
+    <message>
+        <source>Automatically in the Alert</source>
+        <translation>알림에서 자동 검사</translation>
+    </message>
+    <message>
+        <source>Ask VirusTotal how many antivirus engines detect a program&apos;s file.
+Only the file&apos;s SHA-256 is sent, not the file. Requires the API key.
+
+By the button: in the Alert Program window and on editing a program.
+Automatically in the Alert: also at once for the program shown there.</source>
+        <translation>프로그램의 파일을 탐지하는 바이러스 백신 엔진의 수를 VirusTotal에 조회합니다.
+파일은 전송하지 않고 파일의 SHA-256만 전송합니다. API 키가 필요합니다.
+
+버튼으로 검사: &quot;경고 프로그램&quot; 창과 프로그램을 편집할 때.
+알림에서 자동 검사: 그 창에 표시된 프로그램을 즉시 검사하기도 합니다.</translation>
+    </message>
+    <message>
+        <source>API key:</source>
+        <translation>API 키:</translation>
+    </message>
+    <message>
+        <source>The API key of your VirusTotal account.
+
+It&apos;s saved encrypted for this computer: its other users can decrypt it,
+and on another computer the key has to be entered again.</source>
+        <translation>VirusTotal 계정의 API 키입니다.
+
+이 컴퓨터용으로 암호화되어 저장됩니다: 이 컴퓨터의 다른 사용자는 해독할 수 있으며,
+다른 컴퓨터에서는 키를 다시 입력해야 합니다.</translation>
+    </message>
+    <message>
+        <source>VirusTotal&apos;s public API: up to 4 requests per minute and 500 per day, not for business use</source>
+        <translation>VirusTotal 공개 API: 분당 최대 4회, 하루 최대 500회 요청, 상업적 용도로 사용 불가</translation>
     </message>
     <message>
         <source>Write the driver&apos;s configuration changes to the System event log</source>
@@ -7278,6 +7328,105 @@ A path added as a Program of its own stays apart.</source>
     <message>
         <source>Error at line %1: %2 (%3)</source>
         <translation>%1 라인 오류: %2 (%3)</translation>
+    </message>
+</context>
+<context>
+    <name>VirusTotalField</name>
+    <message>
+        <source>Open VirusTotal Report</source>
+        <translation>VirusTotal 보고서 열기</translation>
+    </message>
+    <message>
+        <source>Cannot read the file or it was changed meanwhile:</source>
+        <translation>파일을 읽을 수 없거나 그동안 파일이 변경되었습니다:</translation>
+    </message>
+    <message>
+        <source>Checking…</source>
+        <translation>검사 중…</translation>
+    </message>
+    <message>
+        <source>No API key</source>
+        <translation>API 키 없음</translation>
+    </message>
+    <message>
+        <source>Unknown to VirusTotal</source>
+        <translation>VirusTotal에 정보 없음</translation>
+    </message>
+    <message>
+        <source>API key is rejected</source>
+        <translation>API 키가 거부됨</translation>
+    </message>
+    <message>
+        <source>Request limit is exceeded</source>
+        <translation>요청 한도 초과</translation>
+    </message>
+    <message>
+        <source>Check failed: no answer</source>
+        <translation>검사 실패: 응답 없음</translation>
+    </message>
+    <message>
+        <source>Up to 4 requests are sent per minute:
+the answer may come in a few minutes.</source>
+        <translation>요청은 분당 최대 4회 전송됩니다:
+응답이 몇 분 후에 올 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>Try again after: %1</source>
+        <translation>다음 시간 이후 다시 시도: %1</translation>
+    </message>
+    <message>
+        <source>The request is sent by FortFirewall.exe: it must be allowed</source>
+        <translation>요청은 FortFirewall.exe가 전송합니다: 허용되어 있어야 합니다</translation>
+    </message>
+    <message>
+        <source>Check failed</source>
+        <translation>검사 실패</translation>
+    </message>
+    <message>
+        <source>Cannot read the file</source>
+        <translation>파일을 읽을 수 없음</translation>
+    </message>
+    <message>
+        <source>Service requires the password</source>
+        <translation>서비스에 암호가 필요함</translation>
+    </message>
+    <message>
+        <source>Ask VirusTotal about the file by its SHA-256: the file isn&apos;t sent.
+
+The current file at this path is checked, not the running process&apos;s image.
+The engines&apos; result is kept for 7 days: it isn&apos;t requested again earlier.</source>
+        <translation>SHA-256으로 VirusTotal에 파일을 조회합니다: 파일은 전송되지 않습니다.
+
+실행 중인 프로세스의 이미지가 아니라 이 경로의 현재 파일을 검사합니다.
+엔진의 결과는 7일 동안 보관됩니다: 그 전에는 다시 요청하지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Not analyzed yet</source>
+        <translation>아직 분석되지 않음</translation>
+    </message>
+    <message>
+        <source>Flagged by %1 of %2 engines</source>
+        <translation>엔진 %2개 중 %1개가 탐지</translation>
+    </message>
+    <message>
+        <source>Enter the VirusTotal API key in the Options window</source>
+        <translation>&quot;옵션&quot; 창에서 VirusTotal API 키를 입력하세요</translation>
+    </message>
+    <message>
+        <source>Error:</source>
+        <translation>오류:</translation>
+    </message>
+    <message>
+        <source>Malicious: %1, suspicious: %2</source>
+        <translation>악성: %1, 의심: %2</translation>
+    </message>
+    <message>
+        <source>Analyzed: %1</source>
+        <translation>분석: %1</translation>
+    </message>
+    <message>
+        <source>Checked: %1</source>
+        <translation>검사: %1</translation>
     </message>
 </context>
 <context>
