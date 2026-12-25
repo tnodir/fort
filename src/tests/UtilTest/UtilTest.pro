@@ -32,6 +32,7 @@ HEADERS += \
     tst_ioccontainer.h \
     tst_jsonfilter.h \
     tst_netadapter.h \
+    tst_netdownloader.h \
     tst_netutil.h \
     tst_osutil.h \
     tst_processinfo.h \

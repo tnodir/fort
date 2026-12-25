@@ -32,6 +32,10 @@ public:
     // The download is failed after such time without a received data
     void setIdleTimeout(int msecs) { m_idleTimer.setInterval(msecs); }
 
+    // Not for the requests with a secret: a redirect is followed with the request's headers
+    bool followRedirects() const { return m_followRedirects; }
+    void setFollowRedirects(bool v) { m_followRedirects = v; }
+
     QString url() const { return m_url; }
     void setUrl(const QString &url) { m_url = url; }
 
@@ -78,6 +82,7 @@ private:
     bool m_aborted : 1 = false;
     bool m_ignoreSslErrors : 1 = false;
     bool m_logErrors : 1 = true;
+    bool m_followRedirects : 1 = true;
 
     int m_statusCode = 0;
 
