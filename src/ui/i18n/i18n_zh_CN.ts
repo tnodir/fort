@@ -3317,6 +3317,10 @@ then it switches to &quot;Ask to Connect&quot; (Disabled: no limit)</source>
         <translation>请求连接超时：</translation>
     </message>
     <message>
+        <source>Cannot encrypt the VirusTotal API key: it isn&apos;t changed</source>
+        <translation>无法加密 VirusTotal API 密钥：密钥未更改</translation>
+    </message>
+    <message>
         <source>How long a connection waits for your decision, then it is blocked</source>
         <translation>连接等待您的决定多久，之后被阻止</translation>
     </message>
@@ -3373,6 +3377,52 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
     <message>
         <source>On any change</source>
         <translation>任何更改时</translation>
+    </message>
+    <message>
+        <source>Check the files:</source>
+        <translation>检查文件：</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>关闭</translation>
+    </message>
+    <message>
+        <source>By the button</source>
+        <translation>通过按钮</translation>
+    </message>
+    <message>
+        <source>Automatically in the Alert</source>
+        <translation>在提示中自动检查</translation>
+    </message>
+    <message>
+        <source>Ask VirusTotal how many antivirus engines detect a program&apos;s file.
+Only the file&apos;s SHA-256 is sent, not the file. Requires the API key.
+
+By the button: in the Alert Program window and on editing a program.
+Automatically in the Alert: also at once for the program shown there.</source>
+        <translation>向 VirusTotal 查询有多少个反病毒引擎检测到程序的文件。
+仅发送文件的 SHA-256，不发送文件。需要 API 密钥。
+
+通过按钮：在“提示应用程序”窗口中以及编辑应用程序时。
+在提示中自动检查：还会立即检查其中显示的应用程序。</translation>
+    </message>
+    <message>
+        <source>API key:</source>
+        <translation>API 密钥：</translation>
+    </message>
+    <message>
+        <source>The API key of your VirusTotal account.
+
+It&apos;s saved encrypted for this computer: its other users can decrypt it,
+and on another computer the key has to be entered again.</source>
+        <translation>您的 VirusTotal 帐户的 API 密钥。
+
+密钥针对此计算机加密保存：此计算机的其他用户可以解密，
+在另一台计算机上需要重新输入密钥。</translation>
+    </message>
+    <message>
+        <source>VirusTotal&apos;s public API: up to 4 requests per minute and 500 per day, not for business use</source>
+        <translation>VirusTotal 的公共 API：每分钟最多 4 次请求，每天最多 500 次，不可用于商业用途</translation>
     </message>
     <message>
         <source>Write the driver&apos;s configuration changes to the System event log</source>
@@ -6122,6 +6172,93 @@ A path added as a Program of its own stays apart.</source>
     <message>
         <source>Error at line %1: %2 (%3)</source>
         <translation>第 %1 行错误：%2（%3）</translation>
+    </message>
+</context>
+<context>
+    <name>VirusTotalField</name>
+    <message>
+        <source>Open VirusTotal Report</source>
+        <translation>打开 VirusTotal 报告</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>检查</translation>
+    </message>
+    <message>
+        <source>Ask VirusTotal about the file by its SHA-256: the file isn&apos;t sent</source>
+        <translation>通过 SHA-256 向 VirusTotal 查询文件：不会发送文件</translation>
+    </message>
+    <message>
+        <source>Cannot read the file or it was changed meanwhile:</source>
+        <translation>无法读取文件，或文件在此期间已更改：</translation>
+    </message>
+    <message>
+        <source>Checking…</source>
+        <translation>正在检查…</translation>
+    </message>
+    <message>
+        <source>No API key</source>
+        <translation>没有 API 密钥</translation>
+    </message>
+    <message>
+        <source>Unknown to VirusTotal</source>
+        <translation>VirusTotal 未知</translation>
+    </message>
+    <message>
+        <source>API key is rejected</source>
+        <translation>API 密钥被拒绝</translation>
+    </message>
+    <message>
+        <source>Request limit is exceeded</source>
+        <translation>超出请求限制</translation>
+    </message>
+    <message>
+        <source>Check failed: no answer</source>
+        <translation>检查失败：无响应</translation>
+    </message>
+    <message>
+        <source>The request is sent by FortFirewall.exe: it must be allowed</source>
+        <translation>请求由 FortFirewall.exe 发送：必须允许该程序</translation>
+    </message>
+    <message>
+        <source>Check failed</source>
+        <translation>检查失败</translation>
+    </message>
+    <message>
+        <source>Cannot read the file</source>
+        <translation>无法读取文件</translation>
+    </message>
+    <message>
+        <source>Service requires the password</source>
+        <translation>服务需要密码</translation>
+    </message>
+    <message>
+        <source>Not analyzed yet</source>
+        <translation>尚未分析</translation>
+    </message>
+    <message>
+        <source>Flagged by %1 of %2 engines</source>
+        <translation>%2 个引擎中有 %1 个报毒</translation>
+    </message>
+    <message>
+        <source>Enter the VirusTotal API key in the Options window</source>
+        <translation>请在“选项”窗口中输入 VirusTotal API 密钥</translation>
+    </message>
+    <message>
+        <source>Error:</source>
+        <translation>错误：</translation>
+    </message>
+    <message>
+        <source>Malicious: %1, suspicious: %2</source>
+        <translation>恶意：%1，可疑：%2</translation>
+    </message>
+    <message>
+        <source>Analyzed: %1</source>
+        <translation>分析时间：%1</translation>
+    </message>
+    <message>
+        <source>Checked: %1</source>
+        <translation>检查时间：%1</translation>
     </message>
 </context>
 <context>

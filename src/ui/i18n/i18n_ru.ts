@@ -3317,6 +3317,10 @@ then it switches to &quot;Ask to Connect&quot; (Disabled: no limit)</source>
         <translation>Тайм-аут запроса на соединение:</translation>
     </message>
     <message>
+        <source>Cannot encrypt the VirusTotal API key: it isn&apos;t changed</source>
+        <translation>Невозможно зашифровать ключ API VirusTotal: он не изменён</translation>
+    </message>
+    <message>
         <source>How long a connection waits for your decision, then it is blocked</source>
         <translation>Как долго соединение ждёт вашего решения, затем оно блокируется</translation>
     </message>
@@ -3373,6 +3377,52 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
     <message>
         <source>On any change</source>
         <translation>При любом изменении</translation>
+    </message>
+    <message>
+        <source>Check the files:</source>
+        <translation>Проверять файлы:</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Выкл.</translation>
+    </message>
+    <message>
+        <source>By the button</source>
+        <translation>По кнопке</translation>
+    </message>
+    <message>
+        <source>Automatically in the Alert</source>
+        <translation>Авто в Оповещении</translation>
+    </message>
+    <message>
+        <source>Ask VirusTotal how many antivirus engines detect a program&apos;s file.
+Only the file&apos;s SHA-256 is sent, not the file. Requires the API key.
+
+By the button: in the Alert Program window and on editing a program.
+Automatically in the Alert: also at once for the program shown there.</source>
+        <translation>Спрашивать VirusTotal, сколько антивирусных движков обнаруживают угрозу в файле программы.
+Отправляется только SHA-256 файла, а не сам файл. Требуется ключ API.
+
+По кнопке: в окне &quot;Оповещение Программы&quot; и при редактировании программы.
+Авто в Оповещении: также сразу для показанной там программы.</translation>
+    </message>
+    <message>
+        <source>API key:</source>
+        <translation>Ключ API:</translation>
+    </message>
+    <message>
+        <source>The API key of your VirusTotal account.
+
+It&apos;s saved encrypted for this computer: its other users can decrypt it,
+and on another computer the key has to be entered again.</source>
+        <translation>Ключ API вашей учётной записи VirusTotal.
+
+Сохраняется зашифрованным для этого компьютера: другие его пользователи могут его расшифровать,
+а на другом компьютере ключ нужно ввести заново.</translation>
+    </message>
+    <message>
+        <source>VirusTotal&apos;s public API: up to 4 requests per minute and 500 per day, not for business use</source>
+        <translation>Публичный API VirusTotal: до 4 запросов в минуту и 500 в день, не для коммерческого использования</translation>
     </message>
     <message>
         <source>Write the driver&apos;s configuration changes to the System event log</source>
@@ -6122,6 +6172,93 @@ A path added as a Program of its own stays apart.</source>
     <message>
         <source>Error at line %1: %2 (%3)</source>
         <translation>Ошибка в строке %1: %2 (%3)</translation>
+    </message>
+</context>
+<context>
+    <name>VirusTotalField</name>
+    <message>
+        <source>Open VirusTotal Report</source>
+        <translation>Открыть отчёт VirusTotal</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Проверить</translation>
+    </message>
+    <message>
+        <source>Ask VirusTotal about the file by its SHA-256: the file isn&apos;t sent</source>
+        <translation>Спросить VirusTotal о файле по его SHA-256: сам файл не отправляется</translation>
+    </message>
+    <message>
+        <source>Cannot read the file or it was changed meanwhile:</source>
+        <translation>Невозможно прочитать файл, или он был изменён в это время:</translation>
+    </message>
+    <message>
+        <source>Checking…</source>
+        <translation>Проверка…</translation>
+    </message>
+    <message>
+        <source>No API key</source>
+        <translation>Нет ключа API</translation>
+    </message>
+    <message>
+        <source>Unknown to VirusTotal</source>
+        <translation>Неизвестен VirusTotal</translation>
+    </message>
+    <message>
+        <source>API key is rejected</source>
+        <translation>Ключ API отклонён</translation>
+    </message>
+    <message>
+        <source>Request limit is exceeded</source>
+        <translation>Превышен лимит API</translation>
+    </message>
+    <message>
+        <source>Check failed: no answer</source>
+        <translation>Нет ответа на проверку</translation>
+    </message>
+    <message>
+        <source>The request is sent by FortFirewall.exe: it must be allowed</source>
+        <translation>Запрос отправляет FortFirewall.exe: он должен быть разрешён</translation>
+    </message>
+    <message>
+        <source>Check failed</source>
+        <translation>Ошибка проверки</translation>
+    </message>
+    <message>
+        <source>Cannot read the file</source>
+        <translation>Файл не читается</translation>
+    </message>
+    <message>
+        <source>Service requires the password</source>
+        <translation>Служба требует пароль</translation>
+    </message>
+    <message>
+        <source>Not analyzed yet</source>
+        <translation>Ещё не проанализирован</translation>
+    </message>
+    <message>
+        <source>Flagged by %1 of %2 engines</source>
+        <translation>Обнаружений: %1 из %2</translation>
+    </message>
+    <message>
+        <source>Enter the VirusTotal API key in the Options window</source>
+        <translation>Введите ключ API VirusTotal в окне &quot;Опции&quot;</translation>
+    </message>
+    <message>
+        <source>Error:</source>
+        <translation>Ошибка:</translation>
+    </message>
+    <message>
+        <source>Malicious: %1, suspicious: %2</source>
+        <translation>Вредоносный: %1, подозрительный: %2</translation>
+    </message>
+    <message>
+        <source>Analyzed: %1</source>
+        <translation>Проанализирован: %1</translation>
+    </message>
+    <message>
+        <source>Checked: %1</source>
+        <translation>Проверен: %1</translation>
     </message>
 </context>
 <context>

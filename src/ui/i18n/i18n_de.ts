@@ -3317,6 +3317,10 @@ danach wechselt er zu „Nach Verbindung fragen“ (Deaktiviert: unbegrenzt)</tr
         <translation>Zeitlimit für „Nach Verbindung fragen“:</translation>
     </message>
     <message>
+        <source>Cannot encrypt the VirusTotal API key: it isn&apos;t changed</source>
+        <translation>Der VirusTotal-API-Schlüssel kann nicht verschlüsselt werden: Er wurde nicht geändert</translation>
+    </message>
+    <message>
         <source>How long a connection waits for your decision, then it is blocked</source>
         <translation>Wie lange eine Verbindung auf Ihre Entscheidung wartet, danach wird sie blockiert</translation>
     </message>
@@ -3373,6 +3377,52 @@ damit der Datenverkehr vor dem Start der Firewall und während sie gestoppt ist 
     <message>
         <source>On any change</source>
         <translation>Bei jeder Änderung</translation>
+    </message>
+    <message>
+        <source>Check the files:</source>
+        <translation>Dateien prüfen:</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Aus</translation>
+    </message>
+    <message>
+        <source>By the button</source>
+        <translation>Per Schaltfläche</translation>
+    </message>
+    <message>
+        <source>Automatically in the Alert</source>
+        <translation>Automatisch beim Alarm</translation>
+    </message>
+    <message>
+        <source>Ask VirusTotal how many antivirus engines detect a program&apos;s file.
+Only the file&apos;s SHA-256 is sent, not the file. Requires the API key.
+
+By the button: in the Alert Program window and on editing a program.
+Automatically in the Alert: also at once for the program shown there.</source>
+        <translation>VirusTotal fragen, wie viele Antiviren-Engines die Datei eines Programms erkennen.
+Es wird nur der SHA-256 der Datei gesendet, nicht die Datei. Erfordert den API-Schlüssel.
+
+Per Schaltfläche: im Fenster &quot;Alarmprogramm&quot; und beim Bearbeiten eines Programms.
+Automatisch beim Alarm: auch sofort für das dort angezeigte Programm.</translation>
+    </message>
+    <message>
+        <source>API key:</source>
+        <translation>API-Schlüssel:</translation>
+    </message>
+    <message>
+        <source>The API key of your VirusTotal account.
+
+It&apos;s saved encrypted for this computer: its other users can decrypt it,
+and on another computer the key has to be entered again.</source>
+        <translation>Der API-Schlüssel Ihres VirusTotal-Kontos.
+
+Er wird für diesen Computer verschlüsselt gespeichert: Dessen andere Benutzer können ihn entschlüsseln,
+und auf einem anderen Computer muss der Schlüssel erneut eingegeben werden.</translation>
+    </message>
+    <message>
+        <source>VirusTotal&apos;s public API: up to 4 requests per minute and 500 per day, not for business use</source>
+        <translation>Öffentliche API von VirusTotal: bis zu 4 Anfragen pro Minute und 500 pro Tag, nicht für geschäftliche Nutzung</translation>
     </message>
     <message>
         <source>Write the driver&apos;s configuration changes to the System event log</source>
@@ -6122,6 +6172,93 @@ Ein als eigenes Programm hinzugefügter Pfad bleibt separat.</translation>
     <message>
         <source>Error at line %1: %2 (%3)</source>
         <translation>Fehler in Zeile %1: %2 (%3)</translation>
+    </message>
+</context>
+<context>
+    <name>VirusTotalField</name>
+    <message>
+        <source>Open VirusTotal Report</source>
+        <translation>VirusTotal-Bericht öffnen</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Prüfen</translation>
+    </message>
+    <message>
+        <source>Ask VirusTotal about the file by its SHA-256: the file isn&apos;t sent</source>
+        <translation>VirusTotal anhand des SHA-256 nach der Datei fragen: Die Datei wird nicht gesendet</translation>
+    </message>
+    <message>
+        <source>Cannot read the file or it was changed meanwhile:</source>
+        <translation>Die Datei kann nicht gelesen werden oder wurde inzwischen geändert:</translation>
+    </message>
+    <message>
+        <source>Checking…</source>
+        <translation>Prüfe…</translation>
+    </message>
+    <message>
+        <source>No API key</source>
+        <translation>Kein API-Schlüssel</translation>
+    </message>
+    <message>
+        <source>Unknown to VirusTotal</source>
+        <translation>VirusTotal nicht bekannt</translation>
+    </message>
+    <message>
+        <source>API key is rejected</source>
+        <translation>API-Schlüssel abgelehnt</translation>
+    </message>
+    <message>
+        <source>Request limit is exceeded</source>
+        <translation>Anfragelimit überschritten</translation>
+    </message>
+    <message>
+        <source>Check failed: no answer</source>
+        <translation>Prüfung ohne Antwort</translation>
+    </message>
+    <message>
+        <source>The request is sent by FortFirewall.exe: it must be allowed</source>
+        <translation>Die Anfrage wird von FortFirewall.exe gesendet: Es muss zugelassen sein</translation>
+    </message>
+    <message>
+        <source>Check failed</source>
+        <translation>Prüfung fehlgeschlagen</translation>
+    </message>
+    <message>
+        <source>Cannot read the file</source>
+        <translation>Datei nicht lesbar</translation>
+    </message>
+    <message>
+        <source>Service requires the password</source>
+        <translation>Dienst erfordert Passwort</translation>
+    </message>
+    <message>
+        <source>Not analyzed yet</source>
+        <translation>Noch nicht analysiert</translation>
+    </message>
+    <message>
+        <source>Flagged by %1 of %2 engines</source>
+        <translation>Treffer: %1 von %2 Engines</translation>
+    </message>
+    <message>
+        <source>Enter the VirusTotal API key in the Options window</source>
+        <translation>Geben Sie den VirusTotal-API-Schlüssel im Fenster &quot;Optionen&quot; ein</translation>
+    </message>
+    <message>
+        <source>Error:</source>
+        <translation>Fehler:</translation>
+    </message>
+    <message>
+        <source>Malicious: %1, suspicious: %2</source>
+        <translation>Schädlich: %1, verdächtig: %2</translation>
+    </message>
+    <message>
+        <source>Analyzed: %1</source>
+        <translation>Analysiert: %1</translation>
+    </message>
+    <message>
+        <source>Checked: %1</source>
+        <translation>Geprüft: %1</translation>
     </message>
 </context>
 <context>

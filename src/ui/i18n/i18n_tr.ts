@@ -3317,6 +3317,10 @@ sonra &quot;Bağlantı Kurmayı İste&quot; moduna geçer (Devre Dışı: sını
         <translation>Bağlantı Kurmayı İste Zaman Aşımı:</translation>
     </message>
     <message>
+        <source>Cannot encrypt the VirusTotal API key: it isn&apos;t changed</source>
+        <translation>VirusTotal API anahtarı şifrelenemiyor: anahtar değiştirilmedi</translation>
+    </message>
+    <message>
         <source>How long a connection waits for your decision, then it is blocked</source>
         <translation>Bir bağlantının kararınızı ne kadar bekleyeceği, sonra engellenir</translation>
     </message>
@@ -3373,6 +3377,52 @@ böylece trafik güvenlik duvarı başlamadan önce ve durdurulmuşken engelleni
     <message>
         <source>On any change</source>
         <translation>Herhangi Bir Değişiklikte</translation>
+    </message>
+    <message>
+        <source>Check the files:</source>
+        <translation>Dosyaları Kontrol Et:</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Kapalı</translation>
+    </message>
+    <message>
+        <source>By the button</source>
+        <translation>Düğmeyle</translation>
+    </message>
+    <message>
+        <source>Automatically in the Alert</source>
+        <translation>Uyarıda Otomatik</translation>
+    </message>
+    <message>
+        <source>Ask VirusTotal how many antivirus engines detect a program&apos;s file.
+Only the file&apos;s SHA-256 is sent, not the file. Requires the API key.
+
+By the button: in the Alert Program window and on editing a program.
+Automatically in the Alert: also at once for the program shown there.</source>
+        <translation>Bir programın dosyasını kaç antivirüs motorunun algıladığını VirusTotal&apos;e sorar.
+Yalnızca dosyanın SHA-256 değeri gönderilir, dosya gönderilmez. API anahtarı gerektirir.
+
+Düğmeyle: &quot;Program Uyarısı&quot; penceresinde ve bir program düzenlenirken.
+Uyarıda Otomatik: orada gösterilen program için ayrıca hemen.</translation>
+    </message>
+    <message>
+        <source>API key:</source>
+        <translation>API Anahtarı:</translation>
+    </message>
+    <message>
+        <source>The API key of your VirusTotal account.
+
+It&apos;s saved encrypted for this computer: its other users can decrypt it,
+and on another computer the key has to be entered again.</source>
+        <translation>VirusTotal hesabınızın API anahtarı.
+
+Bu bilgisayar için şifrelenmiş olarak kaydedilir: bilgisayarın diğer kullanıcıları şifresini çözebilir,
+başka bir bilgisayarda ise anahtarın yeniden girilmesi gerekir.</translation>
+    </message>
+    <message>
+        <source>VirusTotal&apos;s public API: up to 4 requests per minute and 500 per day, not for business use</source>
+        <translation>VirusTotal&apos;in genel API&apos;si: dakikada en fazla 4 ve günde 500 istek, ticari kullanım için değildir</translation>
     </message>
     <message>
         <source>Write the driver&apos;s configuration changes to the System event log</source>
@@ -6121,6 +6171,93 @@ Ayrı bir program olarak eklenen yol grubun dışında kalır.</translation>
     <message>
         <source>Error at line %1: %2 (%3)</source>
         <translation>Hata Satırı %1: %2 (%3) </translation>
+    </message>
+</context>
+<context>
+    <name>VirusTotalField</name>
+    <message>
+        <source>Open VirusTotal Report</source>
+        <translation>VirusTotal Raporunu Aç</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Kontrol Et</translation>
+    </message>
+    <message>
+        <source>Ask VirusTotal about the file by its SHA-256: the file isn&apos;t sent</source>
+        <translation>Dosyayı SHA-256 değeriyle VirusTotal&apos;e sor: dosya gönderilmez</translation>
+    </message>
+    <message>
+        <source>Cannot read the file or it was changed meanwhile:</source>
+        <translation>Dosya okunamıyor veya bu sırada değiştirildi:</translation>
+    </message>
+    <message>
+        <source>Checking…</source>
+        <translation>Kontrol Ediliyor…</translation>
+    </message>
+    <message>
+        <source>No API key</source>
+        <translation>API Anahtarı Yok</translation>
+    </message>
+    <message>
+        <source>Unknown to VirusTotal</source>
+        <translation>VirusTotal&apos;de Bilinmiyor</translation>
+    </message>
+    <message>
+        <source>API key is rejected</source>
+        <translation>API Anahtarı Reddedildi</translation>
+    </message>
+    <message>
+        <source>Request limit is exceeded</source>
+        <translation>İstek Sınırı Aşıldı</translation>
+    </message>
+    <message>
+        <source>Check failed: no answer</source>
+        <translation>Kontrol Yanıtsız Kaldı</translation>
+    </message>
+    <message>
+        <source>The request is sent by FortFirewall.exe: it must be allowed</source>
+        <translation>İsteği FortFirewall.exe gönderir: izinli olmalıdır</translation>
+    </message>
+    <message>
+        <source>Check failed</source>
+        <translation>Kontrol Başarısız</translation>
+    </message>
+    <message>
+        <source>Cannot read the file</source>
+        <translation>Dosya Okunamıyor</translation>
+    </message>
+    <message>
+        <source>Service requires the password</source>
+        <translation>Hizmet Parola Gerektiriyor</translation>
+    </message>
+    <message>
+        <source>Not analyzed yet</source>
+        <translation>Henüz Analiz Edilmedi</translation>
+    </message>
+    <message>
+        <source>Flagged by %1 of %2 engines</source>
+        <translation>%1/%2 Motor İşaretledi</translation>
+    </message>
+    <message>
+        <source>Enter the VirusTotal API key in the Options window</source>
+        <translation>VirusTotal API anahtarını &quot;Ayarlar&quot; penceresinde girin</translation>
+    </message>
+    <message>
+        <source>Error:</source>
+        <translation>Hata:</translation>
+    </message>
+    <message>
+        <source>Malicious: %1, suspicious: %2</source>
+        <translation>Kötü Amaçlı: %1, Şüpheli: %2</translation>
+    </message>
+    <message>
+        <source>Analyzed: %1</source>
+        <translation>Analiz Edildi: %1</translation>
+    </message>
+    <message>
+        <source>Checked: %1</source>
+        <translation>Kontrol Edildi: %1</translation>
     </message>
 </context>
 <context>

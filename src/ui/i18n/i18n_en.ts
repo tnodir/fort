@@ -3253,6 +3253,10 @@ then it switches to &quot;Ask to Connect&quot; (Disabled: no limit)</source>
         <translation></translation>
     </message>
     <message>
+        <source>Cannot encrypt the VirusTotal API key: it isn&apos;t changed</source>
+        <translation></translation>
+    </message>
+    <message>
         <source>How long a connection waits for your decision, then it is blocked</source>
         <translation></translation>
     </message>
@@ -3307,6 +3311,45 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
     </message>
     <message>
         <source>On any change</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Check the files:</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>By the button</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Automatically in the Alert</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Ask VirusTotal how many antivirus engines detect a program&apos;s file.
+Only the file&apos;s SHA-256 is sent, not the file. Requires the API key.
+
+By the button: in the Alert Program window and on editing a program.
+Automatically in the Alert: also at once for the program shown there.</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>API key:</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>The API key of your VirusTotal account.
+
+It&apos;s saved encrypted for this computer: its other users can decrypt it,
+and on another computer the key has to be entered again.</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>VirusTotal&apos;s public API: up to 4 requests per minute and 500 per day, not for business use</source>
         <translation></translation>
     </message>
     <message>
@@ -6017,6 +6060,93 @@ A path added as a Program of its own stays apart.</source>
     <name>ValueRange</name>
     <message>
         <source>Error at line %1: %2 (%3)</source>
+        <translation></translation>
+    </message>
+</context>
+<context>
+    <name>VirusTotalField</name>
+    <message>
+        <source>Open VirusTotal Report</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Ask VirusTotal about the file by its SHA-256: the file isn&apos;t sent</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Cannot read the file or it was changed meanwhile:</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Checking…</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>No API key</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Unknown to VirusTotal</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>API key is rejected</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Request limit is exceeded</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Check failed: no answer</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>The request is sent by FortFirewall.exe: it must be allowed</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Check failed</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Cannot read the file</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Service requires the password</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Not analyzed yet</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Flagged by %1 of %2 engines</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Enter the VirusTotal API key in the Options window</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Error:</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Malicious: %1, suspicious: %2</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Analyzed: %1</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Checked: %1</source>
         <translation></translation>
     </message>
 </context>

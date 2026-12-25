@@ -3317,6 +3317,10 @@ potem przełącza się na „Poproś o połączenie” (Wyłączone: bez limitu)
         <translation>Limit czasu „Poproś o połączenie”:</translation>
     </message>
     <message>
+        <source>Cannot encrypt the VirusTotal API key: it isn&apos;t changed</source>
+        <translation>Nie można zaszyfrować klucza API VirusTotal: nie został zmieniony</translation>
+    </message>
+    <message>
         <source>How long a connection waits for your decision, then it is blocked</source>
         <translation>Jak długo połączenie czeka na Twoją decyzję, potem jest blokowane</translation>
     </message>
@@ -3373,6 +3377,52 @@ aby ruch był blokowany przed startem zapory i gdy jest zatrzymana</translation>
     <message>
         <source>On any change</source>
         <translation>Przy każdej zmianie</translation>
+    </message>
+    <message>
+        <source>Check the files:</source>
+        <translation>Sprawdzaj pliki:</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Wyłączone</translation>
+    </message>
+    <message>
+        <source>By the button</source>
+        <translation>Przyciskiem</translation>
+    </message>
+    <message>
+        <source>Automatically in the Alert</source>
+        <translation>Automatycznie w alercie</translation>
+    </message>
+    <message>
+        <source>Ask VirusTotal how many antivirus engines detect a program&apos;s file.
+Only the file&apos;s SHA-256 is sent, not the file. Requires the API key.
+
+By the button: in the Alert Program window and on editing a program.
+Automatically in the Alert: also at once for the program shown there.</source>
+        <translation>Pytaj VirusTotal, ile silników antywirusowych wykrywa plik programu.
+Wysyłany jest tylko SHA-256 pliku, a nie plik. Wymaga klucza API.
+
+Przyciskiem: w oknie &quot;Ostrzeżenie o programie&quot; i podczas edycji programu.
+Automatycznie w alercie: także od razu dla pokazanego tam programu.</translation>
+    </message>
+    <message>
+        <source>API key:</source>
+        <translation>Klucz API:</translation>
+    </message>
+    <message>
+        <source>The API key of your VirusTotal account.
+
+It&apos;s saved encrypted for this computer: its other users can decrypt it,
+and on another computer the key has to be entered again.</source>
+        <translation>Klucz API Twojego konta VirusTotal.
+
+Jest zapisywany w postaci zaszyfrowanej dla tego komputera: jego inni użytkownicy mogą go odszyfrować,
+a na innym komputerze trzeba wprowadzić klucz ponownie.</translation>
+    </message>
+    <message>
+        <source>VirusTotal&apos;s public API: up to 4 requests per minute and 500 per day, not for business use</source>
+        <translation>Publiczne API VirusTotal: do 4 zapytań na minutę i 500 dziennie, nie do użytku komercyjnego</translation>
     </message>
     <message>
         <source>Write the driver&apos;s configuration changes to the System event log</source>
@@ -6122,6 +6172,93 @@ A path added as a Program of its own stays apart.</source>
     <message>
         <source>Error at line %1: %2 (%3)</source>
         <translation>Błąd w wierszu %1: %2 (%3)</translation>
+    </message>
+</context>
+<context>
+    <name>VirusTotalField</name>
+    <message>
+        <source>Open VirusTotal Report</source>
+        <translation>Otwórz raport VirusTotal</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Sprawdź</translation>
+    </message>
+    <message>
+        <source>Ask VirusTotal about the file by its SHA-256: the file isn&apos;t sent</source>
+        <translation>Zapytaj VirusTotal o plik według jego SHA-256: plik nie jest wysyłany</translation>
+    </message>
+    <message>
+        <source>Cannot read the file or it was changed meanwhile:</source>
+        <translation>Nie można odczytać pliku lub został on w międzyczasie zmieniony:</translation>
+    </message>
+    <message>
+        <source>Checking…</source>
+        <translation>Sprawdzanie…</translation>
+    </message>
+    <message>
+        <source>No API key</source>
+        <translation>Brak klucza API</translation>
+    </message>
+    <message>
+        <source>Unknown to VirusTotal</source>
+        <translation>Nieznany w VirusTotal</translation>
+    </message>
+    <message>
+        <source>API key is rejected</source>
+        <translation>Klucz API odrzucony</translation>
+    </message>
+    <message>
+        <source>Request limit is exceeded</source>
+        <translation>Przekroczono limit zapytań</translation>
+    </message>
+    <message>
+        <source>Check failed: no answer</source>
+        <translation>Brak odpowiedzi</translation>
+    </message>
+    <message>
+        <source>The request is sent by FortFirewall.exe: it must be allowed</source>
+        <translation>Zapytanie wysyła FortFirewall.exe: musi być dozwolony</translation>
+    </message>
+    <message>
+        <source>Check failed</source>
+        <translation>Sprawdzenie nieudane</translation>
+    </message>
+    <message>
+        <source>Cannot read the file</source>
+        <translation>Nie można odczytać pliku</translation>
+    </message>
+    <message>
+        <source>Service requires the password</source>
+        <translation>Usługa wymaga hasła</translation>
+    </message>
+    <message>
+        <source>Not analyzed yet</source>
+        <translation>Jeszcze nie przeanalizowany</translation>
+    </message>
+    <message>
+        <source>Flagged by %1 of %2 engines</source>
+        <translation>Wykryty przez %1 z %2 silników</translation>
+    </message>
+    <message>
+        <source>Enter the VirusTotal API key in the Options window</source>
+        <translation>Wprowadź klucz API VirusTotal w oknie &quot;Opcje&quot;</translation>
+    </message>
+    <message>
+        <source>Error:</source>
+        <translation>Błąd:</translation>
+    </message>
+    <message>
+        <source>Malicious: %1, suspicious: %2</source>
+        <translation>Złośliwy: %1, podejrzany: %2</translation>
+    </message>
+    <message>
+        <source>Analyzed: %1</source>
+        <translation>Przeanalizowany: %1</translation>
+    </message>
+    <message>
+        <source>Checked: %1</source>
+        <translation>Sprawdzony: %1</translation>
     </message>
 </context>
 <context>

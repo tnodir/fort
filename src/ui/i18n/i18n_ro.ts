@@ -3317,6 +3317,10 @@ apoi trece la „Întreabă la conectare” (Dezactivat: fără limită)</transl
         <translation>Timp de așteptare pentru „Întreabă la conectare”:</translation>
     </message>
     <message>
+        <source>Cannot encrypt the VirusTotal API key: it isn&apos;t changed</source>
+        <translation>Cheia API VirusTotal nu poate fi criptată: nu a fost modificată</translation>
+    </message>
+    <message>
         <source>How long a connection waits for your decision, then it is blocked</source>
         <translation>Cât așteaptă o conexiune decizia dvs., apoi este blocată</translation>
     </message>
@@ -3373,6 +3377,52 @@ astfel încât traficul să fie blocat înainte de pornirea firewall-ului și c�
     <message>
         <source>On any change</source>
         <translation>La orice modificare</translation>
+    </message>
+    <message>
+        <source>Check the files:</source>
+        <translation>Verifică fișierele:</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Dezactivat</translation>
+    </message>
+    <message>
+        <source>By the button</source>
+        <translation>Prin buton</translation>
+    </message>
+    <message>
+        <source>Automatically in the Alert</source>
+        <translation>Automat în alertă</translation>
+    </message>
+    <message>
+        <source>Ask VirusTotal how many antivirus engines detect a program&apos;s file.
+Only the file&apos;s SHA-256 is sent, not the file. Requires the API key.
+
+By the button: in the Alert Program window and on editing a program.
+Automatically in the Alert: also at once for the program shown there.</source>
+        <translation>Întreabă VirusTotal câte motoare antivirus detectează fișierul unui program.
+Se trimite doar SHA-256 al fișierului, nu fișierul. Necesită cheia API.
+
+Prin buton: în fereastra „Alertă de program” și la editarea unui program.
+Automat în alertă: și imediat pentru programul afișat acolo.</translation>
+    </message>
+    <message>
+        <source>API key:</source>
+        <translation>Cheie API:</translation>
+    </message>
+    <message>
+        <source>The API key of your VirusTotal account.
+
+It&apos;s saved encrypted for this computer: its other users can decrypt it,
+and on another computer the key has to be entered again.</source>
+        <translation>Cheia API a contului dvs. VirusTotal.
+
+Este salvată criptat pentru acest computer: ceilalți utilizatori ai lui o pot decripta,
+iar pe alt computer cheia trebuie introdusă din nou.</translation>
+    </message>
+    <message>
+        <source>VirusTotal&apos;s public API: up to 4 requests per minute and 500 per day, not for business use</source>
+        <translation>API-ul public VirusTotal: până la 4 cereri pe minut și 500 pe zi, nu pentru uz comercial</translation>
     </message>
     <message>
         <source>Write the driver&apos;s configuration changes to the System event log</source>
@@ -6122,6 +6172,93 @@ O cale adăugată ca program propriu rămâne separată.</translation>
     <message>
         <source>Error at line %1: %2 (%3)</source>
         <translation>Eroare la rândul %1: %2 (%3)</translation>
+    </message>
+</context>
+<context>
+    <name>VirusTotalField</name>
+    <message>
+        <source>Open VirusTotal Report</source>
+        <translation>Deschide raportul VirusTotal</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Verifică</translation>
+    </message>
+    <message>
+        <source>Ask VirusTotal about the file by its SHA-256: the file isn&apos;t sent</source>
+        <translation>Întreabă VirusTotal despre fișier după SHA-256: fișierul nu este trimis</translation>
+    </message>
+    <message>
+        <source>Cannot read the file or it was changed meanwhile:</source>
+        <translation>Fișierul nu poate fi citit sau a fost modificat între timp:</translation>
+    </message>
+    <message>
+        <source>Checking…</source>
+        <translation>Se verifică…</translation>
+    </message>
+    <message>
+        <source>No API key</source>
+        <translation>Fără cheie API</translation>
+    </message>
+    <message>
+        <source>Unknown to VirusTotal</source>
+        <translation>Necunoscut de VirusTotal</translation>
+    </message>
+    <message>
+        <source>API key is rejected</source>
+        <translation>Cheia API este respinsă</translation>
+    </message>
+    <message>
+        <source>Request limit is exceeded</source>
+        <translation>Limită de cereri depășită</translation>
+    </message>
+    <message>
+        <source>Check failed: no answer</source>
+        <translation>Verificare fără răspuns</translation>
+    </message>
+    <message>
+        <source>The request is sent by FortFirewall.exe: it must be allowed</source>
+        <translation>Cererea este trimisă de FortFirewall.exe: acesta trebuie să fie permis</translation>
+    </message>
+    <message>
+        <source>Check failed</source>
+        <translation>Verificare eșuată</translation>
+    </message>
+    <message>
+        <source>Cannot read the file</source>
+        <translation>Fișierul nu poate fi citit</translation>
+    </message>
+    <message>
+        <source>Service requires the password</source>
+        <translation>Serviciul necesită parola</translation>
+    </message>
+    <message>
+        <source>Not analyzed yet</source>
+        <translation>Încă neanalizat</translation>
+    </message>
+    <message>
+        <source>Flagged by %1 of %2 engines</source>
+        <translation>Semnalat: %1 din %2 motoare</translation>
+    </message>
+    <message>
+        <source>Enter the VirusTotal API key in the Options window</source>
+        <translation>Introduceți cheia API VirusTotal în fereastra „Opțiuni”</translation>
+    </message>
+    <message>
+        <source>Error:</source>
+        <translation>Eroare:</translation>
+    </message>
+    <message>
+        <source>Malicious: %1, suspicious: %2</source>
+        <translation>Rău intenționat: %1, suspect: %2</translation>
+    </message>
+    <message>
+        <source>Analyzed: %1</source>
+        <translation>Analizat: %1</translation>
+    </message>
+    <message>
+        <source>Checked: %1</source>
+        <translation>Verificat: %1</translation>
     </message>
 </context>
 <context>

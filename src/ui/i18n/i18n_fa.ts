@@ -3317,6 +3317,10 @@ then it switches to &quot;Ask to Connect&quot; (Disabled: no limit)</source>
         <translation>مهلت پرسش برای اتصال:</translation>
     </message>
     <message>
+        <source>Cannot encrypt the VirusTotal API key: it isn&apos;t changed</source>
+        <translation>رمزگذاری کلید API مربوط به VirusTotal ممکن نیست: کلید تغییر نکرد</translation>
+    </message>
+    <message>
         <source>How long a connection waits for your decision, then it is blocked</source>
         <translation>مدتی که یک اتصال منتظر تصمیم شما می‌ماند و سپس مسدود می‌شود</translation>
     </message>
@@ -3373,6 +3377,52 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
     <message>
         <source>On any change</source>
         <translation>هنگام هر تغییر</translation>
+    </message>
+    <message>
+        <source>Check the files:</source>
+        <translation>بررسی فایل‌ها:</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>خاموش</translation>
+    </message>
+    <message>
+        <source>By the button</source>
+        <translation>با دکمه</translation>
+    </message>
+    <message>
+        <source>Automatically in the Alert</source>
+        <translation>خودکار در هشدار</translation>
+    </message>
+    <message>
+        <source>Ask VirusTotal how many antivirus engines detect a program&apos;s file.
+Only the file&apos;s SHA-256 is sent, not the file. Requires the API key.
+
+By the button: in the Alert Program window and on editing a program.
+Automatically in the Alert: also at once for the program shown there.</source>
+        <translation>پرسش از VirusTotal که چند موتور ضدویروس فایل برنامه را شناسایی می‌کنند.
+فقط SHA-256 فایل ارسال می‌شود، نه خود فایل. به کلید API نیاز دارد.
+
+با دکمه: در پنجره «هشدار برنامه» و هنگام ویرایش برنامه.
+خودکار در هشدار: همچنین بلافاصله برای برنامه‌ای که آنجا نشان داده می‌شود.</translation>
+    </message>
+    <message>
+        <source>API key:</source>
+        <translation>کلید API:</translation>
+    </message>
+    <message>
+        <source>The API key of your VirusTotal account.
+
+It&apos;s saved encrypted for this computer: its other users can decrypt it,
+and on another computer the key has to be entered again.</source>
+        <translation>کلید API حساب VirusTotal شما.
+
+برای این رایانه به‌صورت رمزگذاری‌شده ذخیره می‌شود: کاربران دیگر آن می‌توانند رمزگشایی‌اش کنند،
+و در رایانه‌ای دیگر باید کلید دوباره وارد شود.</translation>
+    </message>
+    <message>
+        <source>VirusTotal&apos;s public API: up to 4 requests per minute and 500 per day, not for business use</source>
+        <translation>API عمومی VirusTotal: حداکثر 4 درخواست در دقیقه و 500 در روز، نه برای استفاده تجاری</translation>
     </message>
     <message>
         <source>Write the driver&apos;s configuration changes to the System event log</source>
@@ -6122,6 +6172,93 @@ A path added as a Program of its own stays apart.</source>
     <message>
         <source>Error at line %1: %2 (%3)</source>
         <translation>خطا در خط %1: %2 (%3)</translation>
+    </message>
+</context>
+<context>
+    <name>VirusTotalField</name>
+    <message>
+        <source>Open VirusTotal Report</source>
+        <translation>باز کردن گزارش VirusTotal</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>بررسی</translation>
+    </message>
+    <message>
+        <source>Ask VirusTotal about the file by its SHA-256: the file isn&apos;t sent</source>
+        <translation>پرسش از VirusTotal درباره فایل با SHA-256 آن: فایل ارسال نمی‌شود</translation>
+    </message>
+    <message>
+        <source>Cannot read the file or it was changed meanwhile:</source>
+        <translation>خواندن فایل ممکن نیست یا در این بین تغییر کرده است:</translation>
+    </message>
+    <message>
+        <source>Checking…</source>
+        <translation>در حال بررسی…</translation>
+    </message>
+    <message>
+        <source>No API key</source>
+        <translation>بدون کلید API</translation>
+    </message>
+    <message>
+        <source>Unknown to VirusTotal</source>
+        <translation>ناشناخته برای VirusTotal</translation>
+    </message>
+    <message>
+        <source>API key is rejected</source>
+        <translation>کلید API رد شد</translation>
+    </message>
+    <message>
+        <source>Request limit is exceeded</source>
+        <translation>از حد درخواست‌ها فراتر رفت</translation>
+    </message>
+    <message>
+        <source>Check failed: no answer</source>
+        <translation>بررسی ناموفق: بدون پاسخ</translation>
+    </message>
+    <message>
+        <source>The request is sent by FortFirewall.exe: it must be allowed</source>
+        <translation>درخواست توسط FortFirewall.exe ارسال می‌شود: باید مجاز باشد</translation>
+    </message>
+    <message>
+        <source>Check failed</source>
+        <translation>بررسی ناموفق</translation>
+    </message>
+    <message>
+        <source>Cannot read the file</source>
+        <translation>خواندن فایل ممکن نیست</translation>
+    </message>
+    <message>
+        <source>Service requires the password</source>
+        <translation>سرویس به گذرواژه نیاز دارد</translation>
+    </message>
+    <message>
+        <source>Not analyzed yet</source>
+        <translation>هنوز تحلیل نشده</translation>
+    </message>
+    <message>
+        <source>Flagged by %1 of %2 engines</source>
+        <translation>شناسایی توسط %1 از %2 موتور</translation>
+    </message>
+    <message>
+        <source>Enter the VirusTotal API key in the Options window</source>
+        <translation>کلید API مربوط به VirusTotal را در پنجره «تنظیمات» وارد کنید</translation>
+    </message>
+    <message>
+        <source>Error:</source>
+        <translation>خطا:</translation>
+    </message>
+    <message>
+        <source>Malicious: %1, suspicious: %2</source>
+        <translation>مخرب: %1، مشکوک: %2</translation>
+    </message>
+    <message>
+        <source>Analyzed: %1</source>
+        <translation>تحلیل‌شده: %1</translation>
+    </message>
+    <message>
+        <source>Checked: %1</source>
+        <translation>بررسی‌شده: %1</translation>
     </message>
 </context>
 <context>

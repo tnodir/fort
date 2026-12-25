@@ -3317,6 +3317,10 @@ then it switches to &quot;Ask to Connect&quot; (Disabled: no limit)</source>
         <translation>مهلة &quot;نبهني عند محاولة الاتصال&quot;:</translation>
     </message>
     <message>
+        <source>Cannot encrypt the VirusTotal API key: it isn&apos;t changed</source>
+        <translation>تعذر تشفير مفتاح API الخاص بـ VirusTotal: لم يتم تغييره</translation>
+    </message>
+    <message>
         <source>How long a connection waits for your decision, then it is blocked</source>
         <translation>المدة التي ينتظر فيها الاتصال قرارك، ثم يُحظر</translation>
     </message>
@@ -3373,6 +3377,52 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
     <message>
         <source>On any change</source>
         <translation>عند أي تغيير</translation>
+    </message>
+    <message>
+        <source>Check the files:</source>
+        <translation>فحص الملفات:</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>إيقاف</translation>
+    </message>
+    <message>
+        <source>By the button</source>
+        <translation>بواسطة الزر</translation>
+    </message>
+    <message>
+        <source>Automatically in the Alert</source>
+        <translation>تلقائيًا في التنبيه</translation>
+    </message>
+    <message>
+        <source>Ask VirusTotal how many antivirus engines detect a program&apos;s file.
+Only the file&apos;s SHA-256 is sent, not the file. Requires the API key.
+
+By the button: in the Alert Program window and on editing a program.
+Automatically in the Alert: also at once for the program shown there.</source>
+        <translation>سؤال VirusTotal عن عدد محركات مكافحة الفيروسات التي تكتشف ملف البرنامج.
+يتم إرسال SHA-256 للملف فقط، وليس الملف. يتطلب مفتاح API.
+
+بواسطة الزر: في نافذة &quot;تحذير محاولة اتصال&quot; وعند تعديل برنامج.
+تلقائيًا في التنبيه: وأيضًا على الفور للبرنامج المعروض هناك.</translation>
+    </message>
+    <message>
+        <source>API key:</source>
+        <translation>مفتاح API:</translation>
+    </message>
+    <message>
+        <source>The API key of your VirusTotal account.
+
+It&apos;s saved encrypted for this computer: its other users can decrypt it,
+and on another computer the key has to be entered again.</source>
+        <translation>مفتاح API لحسابك في VirusTotal.
+
+يتم حفظه مشفرًا لهذا الحاسوب: يمكن لمستخدميه الآخرين فك تشفيره،
+وعلى حاسوب آخر يجب إدخال المفتاح من جديد.</translation>
+    </message>
+    <message>
+        <source>VirusTotal&apos;s public API: up to 4 requests per minute and 500 per day, not for business use</source>
+        <translation>واجهة API العامة لـ VirusTotal: حتى 4 طلبات في الدقيقة و500 في اليوم، وليست للاستخدام التجاري</translation>
     </message>
     <message>
         <source>Write the driver&apos;s configuration changes to the System event log</source>
@@ -6122,6 +6172,93 @@ A path added as a Program of its own stays apart.</source>
     <message>
         <source>Error at line %1: %2 (%3)</source>
         <translation>خطأ في الأسطر %1: %2 (%3)</translation>
+    </message>
+</context>
+<context>
+    <name>VirusTotalField</name>
+    <message>
+        <source>Open VirusTotal Report</source>
+        <translation>فتح تقرير VirusTotal</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>فحص</translation>
+    </message>
+    <message>
+        <source>Ask VirusTotal about the file by its SHA-256: the file isn&apos;t sent</source>
+        <translation>سؤال VirusTotal عن الملف بواسطة SHA-256: لا يتم إرسال الملف</translation>
+    </message>
+    <message>
+        <source>Cannot read the file or it was changed meanwhile:</source>
+        <translation>تعذرت قراءة الملف أو تم تغييره في هذه الأثناء:</translation>
+    </message>
+    <message>
+        <source>Checking…</source>
+        <translation>جارٍ الفحص…</translation>
+    </message>
+    <message>
+        <source>No API key</source>
+        <translation>لا يوجد مفتاح API</translation>
+    </message>
+    <message>
+        <source>Unknown to VirusTotal</source>
+        <translation>غير معروف لدى VirusTotal</translation>
+    </message>
+    <message>
+        <source>API key is rejected</source>
+        <translation>تم رفض مفتاح API</translation>
+    </message>
+    <message>
+        <source>Request limit is exceeded</source>
+        <translation>تم تجاوز حد الطلبات</translation>
+    </message>
+    <message>
+        <source>Check failed: no answer</source>
+        <translation>فشل الفحص: لا توجد استجابة</translation>
+    </message>
+    <message>
+        <source>The request is sent by FortFirewall.exe: it must be allowed</source>
+        <translation>يتم إرسال الطلب بواسطة FortFirewall.exe: يجب أن يكون مسموحًا</translation>
+    </message>
+    <message>
+        <source>Check failed</source>
+        <translation>فشل الفحص</translation>
+    </message>
+    <message>
+        <source>Cannot read the file</source>
+        <translation>تعذرت قراءة الملف</translation>
+    </message>
+    <message>
+        <source>Service requires the password</source>
+        <translation>الخدمة تتطلب كلمة المرور</translation>
+    </message>
+    <message>
+        <source>Not analyzed yet</source>
+        <translation>لم يتم تحليله بعد</translation>
+    </message>
+    <message>
+        <source>Flagged by %1 of %2 engines</source>
+        <translation>اكتشفه %1 من %2 محركًا</translation>
+    </message>
+    <message>
+        <source>Enter the VirusTotal API key in the Options window</source>
+        <translation>أدخل مفتاح API الخاص بـ VirusTotal في نافذة &quot;الخيارات&quot;</translation>
+    </message>
+    <message>
+        <source>Error:</source>
+        <translation>خطأ:</translation>
+    </message>
+    <message>
+        <source>Malicious: %1, suspicious: %2</source>
+        <translation>ضار: %1، مشبوه: %2</translation>
+    </message>
+    <message>
+        <source>Analyzed: %1</source>
+        <translation>تم التحليل: %1</translation>
+    </message>
+    <message>
+        <source>Checked: %1</source>
+        <translation>تم الفحص: %1</translation>
     </message>
 </context>
 <context>

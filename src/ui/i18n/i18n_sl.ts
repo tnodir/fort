@@ -3317,6 +3317,10 @@ nato preklopi na »Vprašaj za povezavo« (Onemogočeno: brez omejitve)</transla
         <translation>Časovna omejitev za Vprašaj za povezavo:</translation>
     </message>
     <message>
+        <source>Cannot encrypt the VirusTotal API key: it isn&apos;t changed</source>
+        <translation>Ključa API za VirusTotal ni mogoče šifrirati: ni spremenjen</translation>
+    </message>
+    <message>
         <source>How long a connection waits for your decision, then it is blocked</source>
         <translation>Kako dolgo povezava čaka na vašo odločitev, nato je blokirana</translation>
     </message>
@@ -3373,6 +3377,52 @@ da je promet blokiran pred zagonom požarnega zidu in medtem ko je ustavljen</tr
     <message>
         <source>On any change</source>
         <translation>Ob vsaki spremembi</translation>
+    </message>
+    <message>
+        <source>Check the files:</source>
+        <translation>Preverjaj datoteke:</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Izklopljeno</translation>
+    </message>
+    <message>
+        <source>By the button</source>
+        <translation>Z gumbom</translation>
+    </message>
+    <message>
+        <source>Automatically in the Alert</source>
+        <translation>Samodejno v opozorilu</translation>
+    </message>
+    <message>
+        <source>Ask VirusTotal how many antivirus engines detect a program&apos;s file.
+Only the file&apos;s SHA-256 is sent, not the file. Requires the API key.
+
+By the button: in the Alert Program window and on editing a program.
+Automatically in the Alert: also at once for the program shown there.</source>
+        <translation>Vprašaj VirusTotal, koliko protivirusnih pogonov zazna datoteko programa.
+Pošlje se samo SHA-256 datoteke, ne datoteka. Zahteva ključ API.
+
+Z gumbom: v oknu &quot;Opozorilni program&quot; in pri urejanju programa.
+Samodejno v opozorilu: tudi takoj za tam prikazani program.</translation>
+    </message>
+    <message>
+        <source>API key:</source>
+        <translation>Ključ API:</translation>
+    </message>
+    <message>
+        <source>The API key of your VirusTotal account.
+
+It&apos;s saved encrypted for this computer: its other users can decrypt it,
+and on another computer the key has to be entered again.</source>
+        <translation>Ključ API vašega računa VirusTotal.
+
+Shranjen je šifriran za ta računalnik: njegovi drugi uporabniki ga lahko dešifrirajo,
+na drugem računalniku pa je treba ključ vnesti znova.</translation>
+    </message>
+    <message>
+        <source>VirusTotal&apos;s public API: up to 4 requests per minute and 500 per day, not for business use</source>
+        <translation>Javni API VirusTotal: do 4 zahteve na minuto in 500 na dan, ni za poslovno uporabo</translation>
     </message>
     <message>
         <source>Write the driver&apos;s configuration changes to the System event log</source>
@@ -6122,6 +6172,93 @@ Pot, dodana kot samostojen program, ostane ločena.</translation>
     <message>
         <source>Error at line %1: %2 (%3)</source>
         <translation>Napaka v vrstici %1: %2 (%3)</translation>
+    </message>
+</context>
+<context>
+    <name>VirusTotalField</name>
+    <message>
+        <source>Open VirusTotal Report</source>
+        <translation>Odpri poročilo VirusTotal</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Preveri</translation>
+    </message>
+    <message>
+        <source>Ask VirusTotal about the file by its SHA-256: the file isn&apos;t sent</source>
+        <translation>Vprašaj VirusTotal o datoteki po njenem SHA-256: datoteka se ne pošlje</translation>
+    </message>
+    <message>
+        <source>Cannot read the file or it was changed meanwhile:</source>
+        <translation>Datoteke ni mogoče prebrati ali pa je bila medtem spremenjena:</translation>
+    </message>
+    <message>
+        <source>Checking…</source>
+        <translation>Preverjanje…</translation>
+    </message>
+    <message>
+        <source>No API key</source>
+        <translation>Ni ključa API</translation>
+    </message>
+    <message>
+        <source>Unknown to VirusTotal</source>
+        <translation>VirusTotal je ne pozna</translation>
+    </message>
+    <message>
+        <source>API key is rejected</source>
+        <translation>Ključ API je zavrnjen</translation>
+    </message>
+    <message>
+        <source>Request limit is exceeded</source>
+        <translation>Omejitev zahtev presežena</translation>
+    </message>
+    <message>
+        <source>Check failed: no answer</source>
+        <translation>Preverjanje brez odgovora</translation>
+    </message>
+    <message>
+        <source>The request is sent by FortFirewall.exe: it must be allowed</source>
+        <translation>Zahtevo pošlje FortFirewall.exe: mora biti dovoljen</translation>
+    </message>
+    <message>
+        <source>Check failed</source>
+        <translation>Preverjanje ni uspelo</translation>
+    </message>
+    <message>
+        <source>Cannot read the file</source>
+        <translation>Datoteke ni mogoče prebrati</translation>
+    </message>
+    <message>
+        <source>Service requires the password</source>
+        <translation>Storitev zahteva geslo</translation>
+    </message>
+    <message>
+        <source>Not analyzed yet</source>
+        <translation>Še ni analizirana</translation>
+    </message>
+    <message>
+        <source>Flagged by %1 of %2 engines</source>
+        <translation>Zaznalo %1 od %2 pogonov</translation>
+    </message>
+    <message>
+        <source>Enter the VirusTotal API key in the Options window</source>
+        <translation>Vnesite ključ API za VirusTotal v oknu &quot;Možnosti&quot;</translation>
+    </message>
+    <message>
+        <source>Error:</source>
+        <translation>Napaka:</translation>
+    </message>
+    <message>
+        <source>Malicious: %1, suspicious: %2</source>
+        <translation>Zlonamerna: %1, sumljiva: %2</translation>
+    </message>
+    <message>
+        <source>Analyzed: %1</source>
+        <translation>Analizirana: %1</translation>
+    </message>
+    <message>
+        <source>Checked: %1</source>
+        <translation>Preverjena: %1</translation>
     </message>
 </context>
 <context>

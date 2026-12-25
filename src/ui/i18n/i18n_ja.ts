@@ -3317,6 +3317,10 @@ then it switches to &quot;Ask to Connect&quot; (Disabled: no limit)</source>
         <translation>接続を確認するタイムアウト :</translation>
     </message>
     <message>
+        <source>Cannot encrypt the VirusTotal API key: it isn&apos;t changed</source>
+        <translation>VirusTotal の API キーを暗号化できません: キーは変更されていません</translation>
+    </message>
+    <message>
         <source>How long a connection waits for your decision, then it is blocked</source>
         <translation>接続があなたの判断を待つ時間。その後ブロックされます</translation>
     </message>
@@ -3373,6 +3377,52 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
     <message>
         <source>On any change</source>
         <translation>すべての変更時</translation>
+    </message>
+    <message>
+        <source>Check the files:</source>
+        <translation>ファイルの確認:</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>オフ</translation>
+    </message>
+    <message>
+        <source>By the button</source>
+        <translation>ボタンで確認</translation>
+    </message>
+    <message>
+        <source>Automatically in the Alert</source>
+        <translation>警告で自動的に確認</translation>
+    </message>
+    <message>
+        <source>Ask VirusTotal how many antivirus engines detect a program&apos;s file.
+Only the file&apos;s SHA-256 is sent, not the file. Requires the API key.
+
+By the button: in the Alert Program window and on editing a program.
+Automatically in the Alert: also at once for the program shown there.</source>
+        <translation>プログラムのファイルを検出するウイルス対策エンジンの数を VirusTotal に問い合わせます。
+ファイルの SHA-256 のみが送信され、ファイルは送信されません。API キーが必要です。
+
+ボタンで確認: 「警告プログラム」ウィンドウとプログラムの編集時。
+警告で自動的に確認: そこに表示されたプログラムをすぐに確認します。</translation>
+    </message>
+    <message>
+        <source>API key:</source>
+        <translation>API キー:</translation>
+    </message>
+    <message>
+        <source>The API key of your VirusTotal account.
+
+It&apos;s saved encrypted for this computer: its other users can decrypt it,
+and on another computer the key has to be entered again.</source>
+        <translation>お使いの VirusTotal アカウントの API キーです。
+
+このコンピューター用に暗号化して保存されます: このコンピューターの他のユーザーは復号できます。
+別のコンピューターではキーを再入力する必要があります。</translation>
+    </message>
+    <message>
+        <source>VirusTotal&apos;s public API: up to 4 requests per minute and 500 per day, not for business use</source>
+        <translation>VirusTotal のパブリック API: 1 分あたり 4 件、1 日あたり 500 件まで、商用利用は不可</translation>
     </message>
     <message>
         <source>Write the driver&apos;s configuration changes to the System event log</source>
@@ -6122,6 +6172,93 @@ A path added as a Program of its own stays apart.</source>
     <message>
         <source>Error at line %1: %2 (%3)</source>
         <translation>行 %1 でエラー : %2 (%3)</translation>
+    </message>
+</context>
+<context>
+    <name>VirusTotalField</name>
+    <message>
+        <source>Open VirusTotal Report</source>
+        <translation>VirusTotal レポートを開く</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>確認</translation>
+    </message>
+    <message>
+        <source>Ask VirusTotal about the file by its SHA-256: the file isn&apos;t sent</source>
+        <translation>SHA-256 でファイルを VirusTotal に問い合わせます: ファイルは送信されません</translation>
+    </message>
+    <message>
+        <source>Cannot read the file or it was changed meanwhile:</source>
+        <translation>ファイルを読み取れないか、途中で変更されました:</translation>
+    </message>
+    <message>
+        <source>Checking…</source>
+        <translation>確認中…</translation>
+    </message>
+    <message>
+        <source>No API key</source>
+        <translation>API キーがありません</translation>
+    </message>
+    <message>
+        <source>Unknown to VirusTotal</source>
+        <translation>VirusTotal に情報なし</translation>
+    </message>
+    <message>
+        <source>API key is rejected</source>
+        <translation>API キーが拒否されました</translation>
+    </message>
+    <message>
+        <source>Request limit is exceeded</source>
+        <translation>リクエスト数の上限を超過</translation>
+    </message>
+    <message>
+        <source>Check failed: no answer</source>
+        <translation>確認失敗: 応答なし</translation>
+    </message>
+    <message>
+        <source>The request is sent by FortFirewall.exe: it must be allowed</source>
+        <translation>リクエストは FortFirewall.exe が送信します: 許可されている必要があります</translation>
+    </message>
+    <message>
+        <source>Check failed</source>
+        <translation>確認に失敗しました</translation>
+    </message>
+    <message>
+        <source>Cannot read the file</source>
+        <translation>ファイルを読み取れません</translation>
+    </message>
+    <message>
+        <source>Service requires the password</source>
+        <translation>サービスにパスワードが必要</translation>
+    </message>
+    <message>
+        <source>Not analyzed yet</source>
+        <translation>まだ分析されていません</translation>
+    </message>
+    <message>
+        <source>Flagged by %1 of %2 engines</source>
+        <translation>%2 エンジン中 %1 件が検出</translation>
+    </message>
+    <message>
+        <source>Enter the VirusTotal API key in the Options window</source>
+        <translation>「オプション」ウィンドウで VirusTotal の API キーを入力してください</translation>
+    </message>
+    <message>
+        <source>Error:</source>
+        <translation>エラー:</translation>
+    </message>
+    <message>
+        <source>Malicious: %1, suspicious: %2</source>
+        <translation>悪意あり: %1、疑わしい: %2</translation>
+    </message>
+    <message>
+        <source>Analyzed: %1</source>
+        <translation>分析日時: %1</translation>
+    </message>
+    <message>
+        <source>Checked: %1</source>
+        <translation>確認日時: %1</translation>
     </message>
 </context>
 <context>

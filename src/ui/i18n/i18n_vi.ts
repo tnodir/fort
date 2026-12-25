@@ -3317,6 +3317,10 @@ sau đó chuyển sang &quot;Hỏi khi kết nối&quot; (Đã tắt: không gi�
         <translation>Thời gian chờ hỏi khi kết nối:</translation>
     </message>
     <message>
+        <source>Cannot encrypt the VirusTotal API key: it isn&apos;t changed</source>
+        <translation>Không thể mã hóa khóa API VirusTotal: khóa không được thay đổi</translation>
+    </message>
+    <message>
         <source>How long a connection waits for your decision, then it is blocked</source>
         <translation>Một kết nối chờ quyết định của bạn trong bao lâu, sau đó bị chặn</translation>
     </message>
@@ -3373,6 +3377,52 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
     <message>
         <source>On any change</source>
         <translation>Khi có bất kỳ thay đổi nào</translation>
+    </message>
+    <message>
+        <source>Check the files:</source>
+        <translation>Kiểm tra các tệp:</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Tắt</translation>
+    </message>
+    <message>
+        <source>By the button</source>
+        <translation>Bằng nút</translation>
+    </message>
+    <message>
+        <source>Automatically in the Alert</source>
+        <translation>Tự động trong cảnh báo</translation>
+    </message>
+    <message>
+        <source>Ask VirusTotal how many antivirus engines detect a program&apos;s file.
+Only the file&apos;s SHA-256 is sent, not the file. Requires the API key.
+
+By the button: in the Alert Program window and on editing a program.
+Automatically in the Alert: also at once for the program shown there.</source>
+        <translation>Hỏi VirusTotal có bao nhiêu công cụ diệt virus phát hiện tệp của chương trình.
+Chỉ gửi SHA-256 của tệp, không gửi tệp. Yêu cầu khóa API.
+
+Bằng nút: trong cửa sổ &quot;Chương trình cảnh báo&quot; và khi chỉnh sửa chương trình.
+Tự động trong cảnh báo: cả ngay lập tức cho chương trình hiển thị ở đó.</translation>
+    </message>
+    <message>
+        <source>API key:</source>
+        <translation>Khóa API:</translation>
+    </message>
+    <message>
+        <source>The API key of your VirusTotal account.
+
+It&apos;s saved encrypted for this computer: its other users can decrypt it,
+and on another computer the key has to be entered again.</source>
+        <translation>Khóa API của tài khoản VirusTotal của bạn.
+
+Khóa được lưu dưới dạng mã hóa cho máy tính này: những người dùng khác của máy có thể giải mã,
+và trên máy tính khác phải nhập lại khóa.</translation>
+    </message>
+    <message>
+        <source>VirusTotal&apos;s public API: up to 4 requests per minute and 500 per day, not for business use</source>
+        <translation>API công khai của VirusTotal: tối đa 4 yêu cầu mỗi phút và 500 mỗi ngày, không dùng cho mục đích thương mại</translation>
     </message>
     <message>
         <source>Write the driver&apos;s configuration changes to the System event log</source>
@@ -6122,6 +6172,93 @@ A path added as a Program of its own stays apart.</source>
     <message>
         <source>Error at line %1: %2 (%3)</source>
         <translation>Lỗi tại dòng %1: %2 (%3)</translation>
+    </message>
+</context>
+<context>
+    <name>VirusTotalField</name>
+    <message>
+        <source>Open VirusTotal Report</source>
+        <translation>Mở báo cáo VirusTotal</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Kiểm tra</translation>
+    </message>
+    <message>
+        <source>Ask VirusTotal about the file by its SHA-256: the file isn&apos;t sent</source>
+        <translation>Hỏi VirusTotal về tệp theo SHA-256: không gửi tệp</translation>
+    </message>
+    <message>
+        <source>Cannot read the file or it was changed meanwhile:</source>
+        <translation>Không thể đọc tệp hoặc tệp đã bị thay đổi trong lúc đó:</translation>
+    </message>
+    <message>
+        <source>Checking…</source>
+        <translation>Đang kiểm tra…</translation>
+    </message>
+    <message>
+        <source>No API key</source>
+        <translation>Không có khóa API</translation>
+    </message>
+    <message>
+        <source>Unknown to VirusTotal</source>
+        <translation>VirusTotal chưa biết tệp này</translation>
+    </message>
+    <message>
+        <source>API key is rejected</source>
+        <translation>Khóa API bị từ chối</translation>
+    </message>
+    <message>
+        <source>Request limit is exceeded</source>
+        <translation>Vượt quá giới hạn yêu cầu</translation>
+    </message>
+    <message>
+        <source>Check failed: no answer</source>
+        <translation>Kiểm tra không có phản hồi</translation>
+    </message>
+    <message>
+        <source>The request is sent by FortFirewall.exe: it must be allowed</source>
+        <translation>Yêu cầu do FortFirewall.exe gửi: chương trình này phải được cho phép</translation>
+    </message>
+    <message>
+        <source>Check failed</source>
+        <translation>Kiểm tra thất bại</translation>
+    </message>
+    <message>
+        <source>Cannot read the file</source>
+        <translation>Không thể đọc tệp</translation>
+    </message>
+    <message>
+        <source>Service requires the password</source>
+        <translation>Dịch vụ yêu cầu mật khẩu</translation>
+    </message>
+    <message>
+        <source>Not analyzed yet</source>
+        <translation>Chưa được phân tích</translation>
+    </message>
+    <message>
+        <source>Flagged by %1 of %2 engines</source>
+        <translation>%1/%2 công cụ phát hiện</translation>
+    </message>
+    <message>
+        <source>Enter the VirusTotal API key in the Options window</source>
+        <translation>Nhập khóa API VirusTotal trong cửa sổ &quot;Tùy chọn&quot;</translation>
+    </message>
+    <message>
+        <source>Error:</source>
+        <translation>Lỗi:</translation>
+    </message>
+    <message>
+        <source>Malicious: %1, suspicious: %2</source>
+        <translation>Độc hại: %1, đáng ngờ: %2</translation>
+    </message>
+    <message>
+        <source>Analyzed: %1</source>
+        <translation>Đã phân tích: %1</translation>
+    </message>
+    <message>
+        <source>Checked: %1</source>
+        <translation>Đã kiểm tra: %1</translation>
     </message>
 </context>
 <context>
