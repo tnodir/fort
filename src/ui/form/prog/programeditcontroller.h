@@ -36,6 +36,10 @@ public:
     bool offerTrustPublisher() const { return m_offerTrustPublisher; }
     void setOfferTrustPublisher(bool v) { m_offerTrustPublisher = v; }
 
+    // The Program's file is checked by VirusTotal at once, if the options allow it
+    bool autoCheckVirusTotal() const { return m_autoCheckVirusTotal; }
+    void setAutoCheckVirusTotal(bool v) { m_autoCheckVirusTotal = v; }
+
     void initialize(const App &app, const QVector<qint64> &appIdList = {});
 
 signals:
@@ -88,6 +92,7 @@ private:
     bool m_isWildcard = false;
     bool m_acceptFileChange = false;
     bool m_offerTrustPublisher = false;
+    bool m_autoCheckVirusTotal = false;
 
     App m_app;
     QVector<qint64> m_appIdList;

@@ -5,6 +5,7 @@
 #include "tst_filechangefield.h"
 #include "tst_stat.h"
 #include "tst_traflistmodel.h"
+#include "tst_virustotalfield.h"
 
 #include <QApplication>
 
