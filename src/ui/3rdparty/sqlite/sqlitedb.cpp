@@ -62,11 +62,6 @@ QString makeTriggerColumnNames(
     return (prefix + rowIdName) + (',' + prefix) + columnNames.join(',' + prefix);
 }
 
-const char *makeSavepointName(const char *name)
-{
-    return name ? name : "_";
-}
-
 }
 
 SqliteDb::SqliteDb(const QString &filePath, quint32 openFlags) :
@@ -139,6 +134,19 @@ void SqliteDb::truncatePersistentWal()
     sqlite3_exec(m_db, "PRAGMA journal_size_limit = 0;", nullptr, nullptr, nullptr);
 }
 
+bool SqliteDb::flushWal()
+{
+    const int res = sqlite3_wal_checkpoint_v2(
+            m_db, "main", SQLITE_CHECKPOINT_FULL, /*pnLog=*/nullptr, /*pnCkpt=*/nullptr);
+
+    if (res != SQLITE_OK) {
+        qCWarning(LC) << "WAL flush error:" << filePath() << errorMessage();
+        return false;
+    }
+
+    return true;
+}
+
 bool SqliteDb::attach(const QString &schemaName, const QString &filePath)
 {
     return DbQuery(this)
@@ -195,13 +203,6 @@ bool SqliteDb::execAlways(const char *sql)
     checkProtocolError(res);
 
     return res == SQLITE_OK;
-}
-
-bool SqliteDb::execStrAlways(const QString &sql)
-{
-    const auto sqlUtf8 = sql.toUtf8();
-
-    return execAlways(sqlUtf8.data());
 }
 
 bool SqliteDb::isProtocolBlocked() const
@@ -293,22 +294,6 @@ bool SqliteDb::rollbackTransaction()
 bool SqliteDb::isAutoCommit() const
 {
     return sqlite3_get_autocommit(m_db) != 0;
-}
-
-bool SqliteDb::beginSavepoint(const char *name)
-{
-    return executeStr(QString("SAVEPOINT %1;").arg(makeSavepointName(name)));
-}
-
-bool SqliteDb::releaseSavepoint(const char *name)
-{
-    // Ends an open savepoint, even if the DB is blocked
-    return execStrAlways(QString("RELEASE %1;").arg(makeSavepointName(name)));
-}
-
-bool SqliteDb::rollbackSavepoint(const char *name)
-{
-    return execStrAlways(QString("ROLLBACK TO %1;").arg(makeSavepointName(name)));
 }
 
 int SqliteDb::errorCode() const
@@ -469,6 +454,15 @@ bool SqliteDb::migrate(MigrateOptions &opt)
     }
     execute(opt.sqlPragmas);
 
+    opt.backupFilePath = backupFilePath();
+
+    if (isMigrationUnfinished(opt)) {
+        opt.isRetry = true;
+
+        if (!restoreBackup(opt))
+            return false;
+    }
+
     // Check version
     const int userVersion = this->userVersion();
 
@@ -486,8 +480,6 @@ bool SqliteDb::migrate(MigrateOptions &opt)
     if (isNewDb) {
         opt.recreate = false;
     }
-
-    opt.backupFilePath = backupFilePath();
 
     return migrateDb(opt, userVersion, isNewDb);
 }
@@ -530,6 +522,21 @@ bool SqliteDb::canMigrate(const MigrateOptions &opt) const
     return true;
 }
 
+bool SqliteDb::isMigrationUnfinished(const MigrateOptions &opt)
+{
+    if (!opt.recreate || isReadOnly())
+        return false;
+
+    if (!QFile::exists(opt.backupFilePath))
+        return false;
+
+    // An unreadable version isn't the unfinished DB's one
+    bool ok = false;
+    const int userVersion = DbQuery(this, &ok).sql("PRAGMA user_version;").execute().toInt();
+
+    return ok && userVersion == 0;
+}
+
 bool SqliteDb::migrateDb(const MigrateOptions &opt, int userVersion, bool isNewDb)
 {
     // Check migration options
@@ -539,24 +546,37 @@ bool SqliteDb::migrateDb(const MigrateOptions &opt, int userVersion, bool isNewD
     if (!migrateDbBegin(opt, userVersion, isNewDb))
         return false;
 
-    // Run migration SQL scripts
-    if (!migrateSqlScripts(opt, userVersion, isNewDb))
+    if (!migrateSchema(opt, userVersion, isNewDb))
         return false;
 
     return migrateDbEnd(opt);
 }
 
+bool SqliteDb::migrateSchema(const MigrateOptions &opt, int userVersion, bool isNewDb)
+{
+    if (!beginWriteTransaction()) {
+        qCCritical(LC) << "Migration begin error:" << errorMessage();
+        return false;
+    }
+
+    bool ok = migrateSqlScripts(opt, userVersion, isNewDb) && createFtsTables(opt);
+
+    // The re-created DB has no version till its old data is imported
+    if (ok && !opt.recreate) {
+        ok = setUserVersion(opt.version);
+    }
+
+    return endTransaction(ok);
+}
+
 bool SqliteDb::migrateSqlScripts(const MigrateOptions &opt, int userVersion, bool isNewDb)
 {
     const QDir sqlDir(opt.sqlDir);
-    bool ok = true;
-
-    beginWriteTransaction();
 
     while (userVersion < opt.version) {
         ++userVersion;
 
-        beginSavepoint();
+        bool ok = true;
 
         if (userVersion == 1 || !opt.recreate) {
             ok = migrateSqlScript(sqlDir, userVersion);
@@ -568,18 +588,11 @@ bool SqliteDb::migrateSqlScripts(const MigrateOptions &opt, int userVersion, boo
 
         if (!ok) {
             qCCritical(LC) << "Migration error to version:" << userVersion << errorMessage();
-            rollbackSavepoint();
-            break;
+            return false;
         }
-
-        releaseSavepoint();
     }
 
-    this->setUserVersion(userVersion);
-
-    commitTransaction();
-
-    return ok;
+    return true;
 }
 
 bool SqliteDb::migrateSqlScript(const QDir &sqlDir, int userVersion)
@@ -618,42 +631,38 @@ bool SqliteDb::migrateDbBegin(const MigrateOptions &opt, int &userVersion, bool 
 
 bool SqliteDb::migrateDbEnd(const MigrateOptions &opt)
 {
-    if (!createFtsTables(opt))
-        return false;
-
     // Re-create the DB: End
     if (!opt.recreate)
         return true;
 
-    return importBackup(opt);
+    const bool ok = importBackup(opt);
+
+    // Without the version the next start retries the migration, but only once: the DB is in use
+    // after a failed one too, and each retry drops its new data
+    if (!ok && !opt.isRetry)
+        return false;
+
+    if (!setUserVersion(opt.version))
+        return false;
+
+    // Remove the old DB, when the new one can't be lost by a power failure
+    if (ok && flushWal()) {
+        removeDbFile(opt.backupFilePath);
+    }
+
+    return ok;
 }
 
 bool SqliteDb::createFtsTables(const MigrateOptions &opt)
 {
-    if (opt.ftsTables.isEmpty())
-        return true;
-
-    bool success = true;
-
-    beginWriteTransaction();
-
     for (const FtsTable &ftsTable : opt.ftsTables) {
-        beginSavepoint();
-
-        success = createFtsTable(ftsTable);
-
-        if (success) {
-            releaseSavepoint();
-        } else {
+        if (!createFtsTable(ftsTable)) {
             qCCritical(LC) << "FTS error:" << ftsTable.contentTable << errorMessage();
-            rollbackSavepoint();
-            break;
+            return false;
         }
     }
 
-    commitTransaction();
-
-    return success;
+    return true;
 }
 
 bool SqliteDb::createFtsTable(const FtsTable &ftsTable)
@@ -703,8 +712,12 @@ bool SqliteDb::clearWithBackup(const MigrateOptions &opt)
 
     close();
 
-    if (!(renameDbFile(m_filePath, opt.backupFilePath) && open())) {
+    if (!renameDbFile(m_filePath, opt.backupFilePath))
+        return false;
+
+    if (!open()) {
         qCWarning(LC) << "Cannot re-create the DB" << m_filePath;
+        close();
         renameDbFile(opt.backupFilePath, m_filePath);
         return false;
     }
@@ -715,21 +728,29 @@ bool SqliteDb::clearWithBackup(const MigrateOptions &opt)
     return true;
 }
 
+bool SqliteDb::restoreBackup(const MigrateOptions &opt)
+{
+    qCWarning(LC) << "Retry the unfinished migration:" << m_filePath;
+
+    close();
+
+    // The unfinished DB's WAL would be merged into the restored one
+    const bool ok =
+            removeDbFile(m_filePath + "-wal") && renameDbFile(opt.backupFilePath, m_filePath);
+
+    // The unfinished DB stays in use, if it can't be replaced
+    if (!open())
+        return false;
+
+    execute(opt.sqlPragmas);
+
+    return ok;
+}
+
 bool SqliteDb::importBackup(const MigrateOptions &opt)
 {
-    bool success = true;
-
     // Re-import the DB
-    if (opt.importOldData) {
-        success = importDb(opt);
-    }
-
-    // Remove the old DB
-    if (success) {
-        removeDbFile(opt.backupFilePath);
-    }
-
-    return success;
+    return !opt.importOldData || importDb(opt);
 }
 
 QString SqliteDb::backupFilePath() const
@@ -750,12 +771,10 @@ bool SqliteDb::importDb(const MigrateOptions &opt)
     }
 
     // Import Data
-    bool success = true;
-
-    beginWriteTransaction();
+    bool success = beginWriteTransaction();
 
     // Copy tables
-    if (opt.autoCopyTables) {
+    if (success && opt.autoCopyTables) {
         success = copyTables(srcSchema, dstSchema);
     }
 
@@ -764,7 +783,11 @@ bool SqliteDb::importDb(const MigrateOptions &opt)
         success = opt.migrateFunc(this, opt.userVersion, /*isNewDb=*/false, opt.migrateContext);
     }
 
-    endTransaction(success);
+    if (!success) {
+        qCCritical(LC) << "Import error:" << sourceFilePath << errorMessage();
+    }
+
+    success = endTransaction(success);
 
     detach(srcSchema);
 

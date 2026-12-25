@@ -74,6 +74,7 @@ public:
         bool recreate = true;
         bool importOldData = true;
         bool autoCopyTables = true;
+        bool isRetry = false; // of the migration unfinished by the previous start
 
         QString backupFilePath;
 
@@ -136,10 +137,6 @@ public:
     // Blocks the DB on SQLITE_PROTOCOL of a statement's preparing, execution or step
     void checkProtocolError(int resCode);
 
-    bool beginSavepoint(const char *name = nullptr);
-    bool releaseSavepoint(const char *name = nullptr);
-    bool rollbackSavepoint(const char *name = nullptr);
-
     int errorCode() const;
     QString errorMessage() const;
 
@@ -189,7 +186,9 @@ public:
 
 private:
     bool canMigrate(const MigrateOptions &opt) const;
+    bool isMigrationUnfinished(const MigrateOptions &opt);
     bool migrateDb(const MigrateOptions &opt, int userVersion, bool isNewDb);
+    bool migrateSchema(const MigrateOptions &opt, int userVersion, bool isNewDb);
     bool migrateSqlScripts(const MigrateOptions &opt, int userVersion, bool isNewDb);
     bool migrateSqlScript(const QDir &sqlDir, int userVersion);
 
@@ -200,6 +199,7 @@ private:
     bool createFtsTable(const FtsTable &ftsTable);
 
     bool clearWithBackup(const MigrateOptions &opt);
+    bool restoreBackup(const MigrateOptions &opt);
     bool importBackup(const MigrateOptions &opt);
 
     QString backupFilePath() const;
@@ -212,8 +212,10 @@ private:
     void setupPersistentWal();
     void truncatePersistentWal();
 
+    // Writes the committed data to the disk: a commit itself doesn't wait for it (SyncNormal)
+    bool flushWal();
+
     bool execAlways(const char *sql);
-    bool execStrAlways(const QString &sql);
 
     void blockOnProtocolError();
 
