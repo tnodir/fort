@@ -2,6 +2,8 @@
 
 #include <QSignalSpy>
 
+#include <thread>
+
 #include <googletest.h>
 
 #include <util/ioc/ioccontainer.h>
@@ -70,11 +72,14 @@ TEST_F(IocContainerTest, getTypeId)
 
 TEST_F(IocContainerTest, getPinned)
 {
-    IocContainer container;
+    // The main thread may have another test's container
+    std::thread([] {
+        IocContainer container;
 
-    ASSERT_EQ(IocContainer::getPinned(), nullptr);
-    ASSERT_TRUE(container.pinToThread());
-    ASSERT_EQ(IocContainer::getPinned(), &container);
+        ASSERT_EQ(IocContainer::getPinned(), nullptr);
+        ASSERT_TRUE(container.pinToThread());
+        ASSERT_EQ(IocContainer::getPinned(), &container);
+    }).join();
 }
 
 TEST_F(IocContainerTest, insert)
