@@ -1898,6 +1898,53 @@ TEST_F(ConfUtilTest, autoLearnSecondsOldIni)
     ASSERT_TRUE(fileIni.contains("conf/initialAutoLearnSeconds"));
 }
 
+TEST_F(ConfUtilTest, virusTotalApiKey)
+{
+    const QString apiKey = "0123456789abcdef";
+
+    QTemporaryDir tempDir;
+    const QString filePath = tempDir.filePath("test.ini");
+
+    const auto savedText = [&] {
+        return QSettings(filePath, QSettings::IniFormat).value("virusTotal/apiKey").toString();
+    };
+
+    {
+        IniFileSettings settings(filePath);
+        IniOptions ini(&settings);
+        ASSERT_TRUE(ini.virusTotalApiKey().isEmpty());
+
+        ASSERT_TRUE(ini.setVirusTotalApiKey(apiKey));
+        ini.saveAndClear();
+        ASSERT_EQ(ini.virusTotalApiKey(), apiKey);
+    }
+
+    const QString text = savedText();
+    ASSERT_FALSE(text.isEmpty());
+    ASSERT_FALSE(text.contains(apiKey));
+    ASSERT_FALSE(QByteArray::fromBase64(text.toLatin1()).contains(apiKey.toLatin1()));
+
+    // Read from the file
+    IniFileSettings settings(filePath);
+    IniOptions ini(&settings);
+    ASSERT_EQ(ini.virusTotalApiKey(), apiKey);
+
+    // The same key isn't encrypted again
+    ASSERT_TRUE(ini.setVirusTotalApiKey(apiKey));
+    ASSERT_TRUE(ini.map().isEmpty());
+
+    // Encrypted by another machine
+    ini.setValue("virusTotal/apiKey", "bm90IGVuY3J5cHRlZA==");
+    ASSERT_TRUE(ini.virusTotalApiKey().isEmpty());
+
+    // Removed
+    ASSERT_TRUE(ini.setVirusTotalApiKey(apiKey));
+    ASSERT_TRUE(ini.setVirusTotalApiKey({}));
+    ini.saveAndClear();
+    ASSERT_TRUE(ini.virusTotalApiKey().isEmpty());
+    ASSERT_TRUE(savedText().isEmpty());
+}
+
 TEST_F(ConfUtilTest, setupWizardShown)
 {
     QTemporaryDir tempDir;

@@ -169,6 +169,11 @@ public:
     QStringList dnsServers() const { return valueList("dns/servers"); }
     void setDnsServers(const QStringList &v) { setValue("dns/servers", v); }
 
+    // Encrypted for the local machine: empty, when the .ini is of another one
+    QString virusTotalApiKey() const;
+    // Returns false, when it can't be encrypted: the key isn't changed
+    bool setVirusTotalApiKey(const QString &v);
+
     // "{YYYY}" and "{MM}" are of the current month by UTC; a local file's path too
     QString countryDbUrl() const { return valueText("country/dbUrl", DEFAULT_COUNTRY_DB_URL); }
     void setCountryDbUrl(const QString &v) { setValue("country/dbUrl", v); }
