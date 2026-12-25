@@ -145,6 +145,11 @@ QString FortSettings::dnsHostsFilePath() const
     return noCache() ? QString() : cachePath() + "dns-hosts.bin";
 }
 
+QString FortSettings::virusTotalFilePath() const
+{
+    return noCache() ? ":memory:" : cachePath() + "virustotal.db";
+}
+
 QString FortSettings::passwordUnlockedTillText() const
 {
     if (m_passwordUnlockTimer.isActive()) {

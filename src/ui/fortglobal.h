@@ -51,6 +51,7 @@ class TaskManager;
 class TimePeriodListModel;
 class TranslationManager;
 class UserSettings;
+class VirusTotalManager;
 class WindowManager;
 class ZoneListModel;
 
@@ -108,6 +109,7 @@ TaskManager *taskManager();
 TimePeriodListModel *timePeriodListModel();
 TranslationManager *translationManager();
 UserSettings *userSettings();
+VirusTotalManager *virusTotalManager();
 WindowManager *windowManager();
 ZoneListModel *zoneListModel();
 

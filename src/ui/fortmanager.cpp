@@ -72,6 +72,7 @@
 #include <util/ioc/ioccontainer.h>
 #include <util/osutil.h>
 #include <util/startuputil.h>
+#include <virustotal/virustotalmanager.h>
 
 using namespace Fort;
 
@@ -167,6 +168,7 @@ inline void setupMasterServices(IocContainer *ioc, const FortSettings *settings)
     ioc->setService(new ServiceInfoManager());
     ioc->setService(new TaskManager());
     ioc->setService(new ReportManager());
+    ioc->setService(new VirusTotalManager(settings->virusTotalFilePath()));
     ioc->setService(new DbErrorManager());
 }
 

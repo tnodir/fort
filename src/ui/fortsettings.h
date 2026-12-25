@@ -84,6 +84,7 @@ public:
     QString cacheFilePath() const;
     QString hostZonesFilePath() const;
     QString dnsHostsFilePath() const;
+    QString virusTotalFilePath() const;
 
     QString userPath() const { return m_userPath; }
 

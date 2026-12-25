@@ -15,6 +15,7 @@ public:
         StatusLimitExceeded,
         StatusError,
         StatusNoAnswer, // a network or TLS error
+        StatusFileError, // the file can't be read or is changed meanwhile
     };
 
     // Else the found file has no engine's verdict yet
