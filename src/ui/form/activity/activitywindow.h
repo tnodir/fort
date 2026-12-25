@@ -24,7 +24,7 @@ public:
     explicit ActivityWindow(QWidget *parent = nullptr);
 
     WindowCode windowCode() const override { return WindowActivity; }
-    QString windowIconPath() const override { return ":/icons/document_tree.png"; }
+    QString windowIconPath() const override { return ":/icons/pulse.png"; }
     QString helpSection() const override { return "activity"; }
     QString iniGroup() const override;
 

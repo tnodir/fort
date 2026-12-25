@@ -74,7 +74,7 @@ const WindowActionInfo windowActionInfos[] = {
             QT_TRANSLATE_NOOP("TrayMenu", "Services") },
     { WindowTraffic, ":/icons/chart_bar.png", "trafficAction", HotKey::traffic,
             QT_TRANSLATE_NOOP("TrayMenu", "Traffic") },
-    { WindowActivity, ":/icons/document_tree.png", "activityAction", HotKey::activity,
+    { WindowActivity, ":/icons/pulse.png", "activityAction", HotKey::activity,
             QT_TRANSLATE_NOOP("TrayMenu", "Activity") },
     { WindowConnections, ":/icons/connect.png", "connectionsAction", HotKey::connections,
             QT_TRANSLATE_NOOP("TrayMenu", "Connections") },
