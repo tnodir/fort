@@ -37,6 +37,16 @@ QVariantMap findDownloadableAsset(const QVariantList &assets)
     return assets.first().toMap();
 }
 
+// eg. "sha256:0f64dee170d12fc7..."
+QString parseAssetChecksum(const QVariantMap &assetMap)
+{
+    const QLatin1String prefix("sha256:");
+
+    const QString digest = assetMap["digest"].toString();
+
+    return digest.startsWith(prefix) ? digest.mid(prefix.size()).toLower() : QString();
+}
+
 }
 
 TaskUpdateChecker::TaskUpdateChecker(QObject *parent) : TaskDownloader(parent) { }
@@ -47,7 +57,7 @@ QString TaskUpdateChecker::releaseText() const
 
     return "[" + m_releaseName + "](" + APP_UPDATES_URL + "/tag/v" + m_version + ") (*"
             + publishedTime.toString("dd-MMM-yyyy hh:mm") + "*, "
-            + FormatUtil::formatDataSize(m_downloadSize) + ")\n\n*Release Notes:*\n"
+            + FormatUtil::formatDataSize(m_installer.size) + ")\n\n*Release Notes:*\n"
             + m_releaseNotes;
 }
 
@@ -108,8 +118,9 @@ bool TaskUpdateChecker::parseBuffer(const QByteArray &buffer)
     const QVariantMap assetMap = findDownloadableAsset(assets);
 
     // eg. "https://github.com/tnodir/fort/releases/download/v1.4.0/FortFirewall-1.4.0.exe"
-    m_downloadUrl = assetMap["browser_download_url"].toString();
-    m_downloadSize = assetMap["size"].toInt();
+    m_installer.url = assetMap["browser_download_url"].toString();
+    m_installer.size = assetMap["size"].toInt();
+    m_installer.checksum = parseAssetChecksum(assetMap);
 
-    return !m_downloadUrl.isEmpty() && m_downloadSize != 0;
+    return !m_installer.url.isEmpty() && m_installer.size != 0;
 }

@@ -9,6 +9,7 @@
 
 #include <util/fileutil.h>
 #include <util/processinfo.h>
+#include <util/stringutil.h>
 
 class FileUtilTest : public Test
 {
@@ -116,6 +117,28 @@ TEST_F(FileUtilTest, readFile)
 
     ASSERT_FALSE(FileUtil::readFile(tempDir.path(), text));
     ASSERT_FALSE(FileUtil::readFile(tempDir.filePath("none.txt"), text));
+}
+
+TEST_F(FileUtilTest, fileChecksum)
+{
+    QTemporaryDir tempDir;
+    ASSERT_TRUE(tempDir.isValid());
+
+    const QString filePath = tempDir.filePath("file.bin");
+
+    // Empty, small and larger than the read buffer
+    for (const QByteArray &data : { QByteArray(), QByteArray("abc"), QByteArray(100001, 'x') }) {
+        ASSERT_TRUE(FileUtil::writeFileData(filePath, data));
+
+        QString checksum;
+        ASSERT_TRUE(FileUtil::fileChecksum(filePath, checksum));
+        ASSERT_EQ(checksum, StringUtil::cryptoChecksum(data));
+    }
+
+    QString checksum;
+    ASSERT_FALSE(FileUtil::fileChecksum(tempDir.path(), checksum));
+    ASSERT_FALSE(FileUtil::fileChecksum(tempDir.filePath("none.bin"), checksum));
+    ASSERT_EQ(checksum, QString());
 }
 
 TEST_F(FileUtilTest, process)

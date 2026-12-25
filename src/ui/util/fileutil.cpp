@@ -1,6 +1,7 @@
 #include "fileutil.h"
 
 #include <QCoreApplication>
+#include <QCryptographicHash>
 #include <QDir>
 #include <QFileInfo>
 #include <QRegularExpression>
@@ -436,6 +437,21 @@ QByteArray readFileData(const QString &filePath, qint64 maxSize)
         return QByteArray();
 
     return (maxSize <= 0) ? file.readAll() : file.read(maxSize);
+}
+
+bool fileChecksum(const QString &filePath, QString &checksum)
+{
+    QFile file(filePath);
+    if (!file.open(QFile::ReadOnly))
+        return false;
+
+    QCryptographicHash cryptoHash(QCryptographicHash::Sha256);
+    if (!cryptoHash.addData(&file))
+        return false;
+
+    checksum = QString::fromLatin1(cryptoHash.result().toHex());
+
+    return true;
 }
 
 bool writeFile(const QString &filePath, const QString &text)

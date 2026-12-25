@@ -13,7 +13,7 @@ namespace {
 
 const QLoggingCategory LC("task.updateChecker");
 
-inline constexpr int TASK_INFO_VERSION = 3;
+inline constexpr int TASK_INFO_VERSION = 4;
 
 }
 
@@ -43,7 +43,7 @@ QByteArray TaskInfoUpdateChecker::data() const
     const quint16 infoVersion = TASK_INFO_VERSION;
 
     stream << infoVersion << QString::fromLatin1(APP_VERSION_STR) << m_version << m_releaseText
-           << m_downloadUrl << m_downloadSize;
+           << m_installer.url << m_installer.size << m_installer.checksum;
 
     return data;
 }
@@ -59,8 +59,8 @@ void TaskInfoUpdateChecker::setData(const QByteArray &data)
     if (infoVersion > TASK_INFO_VERSION)
         return;
 
-    // COMPAT: v3.1.0: Self version
-    if (infoVersion < 2)
+    // COMPAT: v3.22.6: Checksum
+    if (infoVersion < 4)
         return;
 
     // Load data
@@ -71,7 +71,8 @@ void TaskInfoUpdateChecker::setData(const QByteArray &data)
     if (appVersion != APP_VERSION_STR)
         return; // app upgraded
 
-    stream >> m_version >> m_releaseText >> m_downloadUrl >> m_downloadSize;
+    stream >> m_version >> m_releaseText >> m_installer.url >> m_installer.size
+            >> m_installer.checksum;
 
     emitAppVersionUpdated();
 }
@@ -90,19 +91,22 @@ bool TaskInfoUpdateChecker::processResult(bool success)
 
     const auto worker = updateChecker();
 
-    if (m_version == worker->version()) {
+    const bool isSameVersion = (m_version == worker->version());
+
+    if (isSameVersion && m_installer == worker->installer()) {
         qCDebug(LC) << "Same version";
         return false;
     }
 
     m_version = worker->version();
     m_releaseText = worker->releaseText();
-    m_downloadUrl = worker->downloadUrl();
-    m_downloadSize = worker->downloadSize();
+    m_installer = worker->installer();
 
     emitAppVersionUpdated();
 
-    if (isNewVersion()) {
+    if (isSameVersion) {
+        qCDebug(LC) << "Installer changed:" << m_version;
+    } else if (isNewVersion()) {
         qCDebug(LC) << "New version found:" << m_version;
 
         emit taskManager()->appVersionDownloaded(m_version);

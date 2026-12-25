@@ -5,6 +5,7 @@
 #include <QObject>
 
 QT_FORWARD_DECLARE_CLASS(QDir)
+QT_FORWARD_DECLARE_CLASS(QFile)
 QT_FORWARD_DECLARE_CLASS(QFileInfo)
 
 namespace FileUtil {
@@ -72,6 +73,9 @@ bool setFilesTemporaryByPrefix(const QString &filePath, bool temporary);
 
 bool readFile(const QString &filePath, QString &text);
 QByteArray readFileData(const QString &filePath, qint64 maxSize = -1);
+
+// The same as StringUtil::cryptoChecksum() of the file's data, but without loading it all
+bool fileChecksum(const QString &filePath, QString &checksum);
 
 bool writeFile(const QString &filePath, const QString &text);
 bool writeFileData(const QString &filePath, const QByteArray &data);

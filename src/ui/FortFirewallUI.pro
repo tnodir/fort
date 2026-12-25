@@ -854,6 +854,7 @@ HEADERS += \
     task/taskupdatechecker.h \
     task/taskworker.h \
     task/taskzonedownloader.h \
+    task/updateinstaller.h \
     theme/iconsettings.h \
     theme/iniicon.h \
     user/inigraph.h \

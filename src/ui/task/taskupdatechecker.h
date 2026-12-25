@@ -2,6 +2,7 @@
 #define TASKUPDATECHECKER_H
 
 #include "taskdownloader.h"
+#include "updateinstaller.h"
 
 class TaskUpdateChecker : public TaskDownloader
 {
@@ -11,8 +12,7 @@ public:
     explicit TaskUpdateChecker(QObject *parent = nullptr);
 
     QString version() const { return m_version; }
-    QString downloadUrl() const { return m_downloadUrl; }
-    int downloadSize() const { return m_downloadSize; }
+    const UpdateInstaller &installer() const { return m_installer; }
 
     QString releaseText() const;
 
@@ -32,8 +32,7 @@ private:
     QString m_publishedAt;
     QString m_releaseNotes;
 
-    QString m_downloadUrl;
-    int m_downloadSize = 0;
+    UpdateInstaller m_installer;
 };
 
 #endif // TASKUPDATECHECKER_H

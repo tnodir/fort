@@ -4,6 +4,7 @@
 #include <QObject>
 
 #include <task/taskdownloader.h>
+#include <task/updateinstaller.h>
 #include <util/ioc/iocservice.h>
 
 class FortSettings;
@@ -45,6 +46,9 @@ public:
 
     QString fileName() const { return m_fileName; }
     void setFileName(const QString &v);
+
+    QString downloadChecksum() const { return m_installer.checksum; }
+    void setDownloadChecksum(const QString &v) { m_installer.checksum = v; }
 
     virtual int bytesReceived() const;
 
@@ -97,7 +101,11 @@ private:
 
     void clearUpdateDir();
 
+    bool isInstallerSaved() const;
     bool saveInstaller(const QByteArray &fileData);
+
+    bool checkInstallerFile() const;
+    bool checkInstallerChecksum(const QString &checksum) const;
 
     void setupByConfIni();
 
@@ -116,8 +124,7 @@ private:
     QString m_updatePath;
 
     QString m_fileName;
-    QString m_downloadUrl;
-    int m_downloadSize = 0;
+    UpdateInstaller m_installer;
 };
 
 Q_DECLARE_OPERATORS_FOR_FLAGS(AutoUpdateManager::Flags)

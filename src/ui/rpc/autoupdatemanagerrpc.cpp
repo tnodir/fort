@@ -14,7 +14,7 @@ inline bool processAutoUpdateManager_updateState(
 {
     if (auto aum = qobject_cast<AutoUpdateManagerRpc *>(autoUpdateManager)) {
         aum->updateState(AutoUpdateManager::Flags(p.args.value(0).toInt()), p.args.value(1).toInt(),
-                p.args.value(2).toString());
+                p.args.value(2).toString(), p.args.value(3).toString());
     }
     return true;
 }
@@ -77,12 +77,13 @@ void AutoUpdateManagerRpc::setBytesReceived(int v)
     }
 }
 
-void AutoUpdateManagerRpc::updateState(
-        AutoUpdateManager::Flags flags, int bytesReceived, const QString &fileName)
+void AutoUpdateManagerRpc::updateState(AutoUpdateManager::Flags flags, int bytesReceived,
+        const QString &fileName, const QString &downloadChecksum)
 {
     setFlags(flags);
     setBytesReceived(bytesReceived);
     setFileName(fileName);
+    setDownloadChecksum(downloadChecksum);
 }
 
 QVariantList AutoUpdateManagerRpc::updateState_args()
@@ -92,8 +93,9 @@ QVariantList AutoUpdateManagerRpc::updateState_args()
     const auto flags = autoUpdateManager->flags();
     const auto bytesReceived = autoUpdateManager->bytesReceived();
     const auto fileName = autoUpdateManager->fileName();
+    const auto downloadChecksum = autoUpdateManager->downloadChecksum();
 
-    return { int(flags), bytesReceived, fileName };
+    return { int(flags), bytesReceived, fileName, downloadChecksum };
 }
 
 bool AutoUpdateManagerRpc::processInitClient(ControlWorker *w)
