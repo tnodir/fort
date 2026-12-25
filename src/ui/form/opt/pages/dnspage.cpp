@@ -295,7 +295,7 @@ void DnsPage::setupMixedServersWarning()
 {
     m_labelMixedServers = ControlUtil::createLabel();
 
-    m_mixedServersWarning = createWarning(m_labelMixedServers);
+    m_mixedServersWarning = ControlUtil::createWarning(m_labelMixedServers);
 }
 
 void DnsPage::setupTestResults()
@@ -327,7 +327,7 @@ void DnsPage::setupForwarderErrorWarning()
 {
     m_labelForwarderError = ControlUtil::createLabel();
 
-    m_forwarderErrorWarning = createWarning(m_labelForwarderError);
+    m_forwarderErrorWarning = ControlUtil::createWarning(m_labelForwarderError);
 
     // Only with the Service
     if (auto dnsManager = Fort::dnsManager()) {

@@ -104,6 +104,10 @@ public:
     static QLabel *createLabel(const QString &text = {});
     static QLabel *createIconLabel(const QSize &size);
     static QLabel *createIconLabel(const QString &iconPath, const QSize &size);
+
+    // The warning's icon with the label
+    static QWidget *createWarning(QLabel *label);
+
     static QLineEdit *createLineLabel();
     static QLineEdit *createLineEdit(
             const QString &text, const std::function<void(const QString &text)> &onChanged);

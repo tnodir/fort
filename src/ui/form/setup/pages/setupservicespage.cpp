@@ -127,7 +127,7 @@ void SetupServicesPage::setupUi()
     // Shared Processes' Warning
     m_labelTrack = ControlUtil::createLabel();
 
-    auto trackWarning = createWarning(m_labelTrack);
+    auto trackWarning = ControlUtil::createWarning(m_labelTrack);
     if (servicesToTrack.isEmpty()) {
         trackWarning->hide();
     }

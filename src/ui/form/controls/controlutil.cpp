@@ -374,6 +374,17 @@ QLabel *ControlUtil::createIconLabel(const QString &iconPath, const QSize &size)
     return c;
 }
 
+QWidget *ControlUtil::createWarning(QLabel *label)
+{
+    auto iconWarning = createIconLabel(":/icons/error.png", QSize(16, 16));
+
+    label->setWordWrap(true);
+
+    auto layout = createHLayoutByWidgets({ iconWarning, label }, /*margin=*/0);
+
+    return wrapToWidget(layout);
+}
+
 QLineEdit *ControlUtil::createLineLabel()
 {
     auto c = new LineEdit();

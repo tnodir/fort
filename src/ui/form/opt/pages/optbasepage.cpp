@@ -50,20 +50,9 @@ IniUser &OptBasePage::iniUser() const
     return ctrl()->iniUserToEdit();
 }
 
-QWidget *OptBasePage::createWarning(QLabel *label)
-{
-    auto iconWarning = ControlUtil::createIconLabel(":/icons/error.png", QSize(16, 16));
-
-    label->setWordWrap(true);
-
-    auto layout = ControlUtil::createHLayoutByWidgets({ iconWarning, label }, /*margin=*/0);
-
-    return ControlUtil::wrapToWidget(layout);
-}
-
 QWidget *OptBasePage::createNoServiceWarning(QLabel *label)
 {
-    auto w = createWarning(label);
+    auto w = ControlUtil::createWarning(label);
 
     // Shown with its parent: a parentless widget shown is a window
     if (Fort::settings()->hasService()) {

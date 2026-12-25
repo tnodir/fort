@@ -79,7 +79,7 @@ void SetupDnsPage::setupUi()
     // Ignored NRPT Rule's Warning
     m_labelNrptIgnored = ControlUtil::createLabel();
 
-    auto nrptIgnoredWarning = createWarning(m_labelNrptIgnored);
+    auto nrptIgnoredWarning = ControlUtil::createWarning(m_labelNrptIgnored);
     if (!DnsManager::isNrptRuleIgnored()) {
         nrptIgnoredWarning->hide();
     }
