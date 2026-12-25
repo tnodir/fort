@@ -33,6 +33,16 @@ The driver:
 - checks the Program's other settings first (`fort_conf_conn_app_filtered()`): its Groups' Rules and Zones may allow more than the filters; they, Block In/Out, LAN Only and a disabled Group may block a filter's address.
 - gets the filters' data aligned by 2 bytes for their UINT16s and WCHARs (`FORT_CONF_RULE_FILTER_ALIGN`: `ConfBuffer::writeRuleFilterValues()` pads an odd protocol list).
 
+## A network drive's paths
+
+The driver names a network drive's file by its UNC path (`\\server\share\…`, `IoQueryFileDosDeviceName()`), so a Program saved as `Z:\…` never matches it. The mapping is of the user's logon session: only the user's processes see it, not the Service, nor an elevated one the drives mapped without the elevation and not remembered (`/persistent:no`).
+
+- `FileUtil::networkPath()` converts the start of a path (`WNetGetConnectionW()`, which names a remembered drive not connected in this logon session too, with `ERROR_CONNECTION_UNAVAIL`; of a letter taken by a local drive it doesn't); called for a path chosen by Select File or dropped into the Programs window, and for the Filter Simulator window's program and inherited paths.
+- The console client converts its arguments before posting them (`prepareClientArgs()`), so it works without the tray too: `simulate`'s program and `inherit=` paths, the path of `prog allow|block|kill|ask`. The other `prog` actions take the path as is, to find a Program already saved as `Z:\…`; `prog add`'s window shows the warning.
+- A typed `Z:\…` isn't changed: `NetworkPathField` under the path field tells the network path to enter (of the first such line).
+- Not converted: a path() filter's values, a `subst` drive, the Programs already saved.
+- A process started before the driver has no file object from the notification, so its image's file is opened by its NT path. The driver can't open the user's file on an SMB share (`STATUS_ACCESS_DENIED`; a VMware shared folder's one opens): `GetImagePathNetworkName()` then makes the UNC path of `\Device\Mup\server\share\…` by `fort_path_mup_adjust()` (it checks the prefix of the lower case path). The connection's path is converted by `fort_path_drive_adjust()` alone, by the process's path being an UNC one. A mapped drive's process has the same plain path, without the `;LanmanRedirector\;Z:…\` parts (checked on Windows 7 and 11).
+
 ## The path() filter
 
 `path(**\ssh.exe, **\tools\**)` (`FORT_RULE_FILTER_TYPE_PATH`; in the Program's, a Group's or a Global Rule) matches the path of the connection's process itself (`conn->real_path`), not of the Program found by it: a process of an inherited Program ("Rules inheritance") has its own image's path, a svchost service's process its service's name (`\svchost\<name>`), as the CONN logs them.
