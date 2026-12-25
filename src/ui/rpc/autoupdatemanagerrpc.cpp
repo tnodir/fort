@@ -164,6 +164,7 @@ bool AutoUpdateManagerRpc::runInstaller(bool silent)
 
 void AutoUpdateManagerRpc::setupManager()
 {
+    setupConfManager();
     setupClientSignals();
 }
 

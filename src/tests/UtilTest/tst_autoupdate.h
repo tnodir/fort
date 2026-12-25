@@ -6,8 +6,10 @@
 #include <googletest.h>
 #include <inifilesettings.h>
 
+#include <conf/confmanager.h>
 #include <manager/autoupdatemanager.h>
 #include <rpc/autoupdatemanagerrpc.h>
+#include <rpc/rpcmanager.h>
 #include <task/taskinfoupdatechecker.h>
 #include <task/taskmanager.h>
 #include <task/taskupdatechecker.h>
@@ -30,6 +32,13 @@ protected:
         using AutoUpdateManager::AutoUpdateManager;
         using AutoUpdateManager::downloadFinished;
         using AutoUpdateManager::setupTaskManager;
+    };
+
+    class ClientUpdateManager : public AutoUpdateManagerRpc
+    {
+    public:
+        using AutoUpdateManagerRpc::AutoUpdateManagerRpc;
+        using AutoUpdateManagerRpc::setupManager;
     };
 
     static QByteArray releaseJson(const QByteArray &digest);
@@ -243,6 +252,42 @@ TEST_F(AutoUpdateTest, clientState)
     ASSERT_FALSE(manager.isDownloading());
 
     ASSERT_EQ(errorTexts, QStringList({ "Error" }));
+}
+
+TEST_F(AutoUpdateTest, clientKeepCurrentVersion)
+{
+    QTemporaryDir tempDir;
+    ASSERT_TRUE(tempDir.isValid());
+
+    IniFileSettings settings(tempDir.filePath("test.ini"));
+
+    IocContainer ioc;
+    ioc.pinToThread();
+
+    ConfManager confManager(":memory:");
+    RpcManager rpcManager;
+
+    ioc.set<FortSettings>(settings);
+    ioc.set<ConfManager>(confManager);
+    ioc.set<RpcManager>(rpcManager);
+
+    settings.iniOpt().setUpdateKeepCurrentVersion(true);
+
+    ClientUpdateManager manager("");
+    manager.setupManager();
+    ASSERT_TRUE(manager.hasUpdate());
+
+    // The service's state has no new version
+    manager.updateState({ int(AutoUpdateManager::NoFlag), 0, "Fort.exe", "0f64dee1", "Error" });
+    ASSERT_TRUE(manager.hasUpdate());
+
+    // The changed option
+    QSignalSpy changedSpy(&manager, &AutoUpdateManager::keepCurrentVersionChanged);
+
+    settings.iniOpt().setUpdateKeepCurrentVersion(false);
+    emit confManager.iniChanged();
+    ASSERT_EQ(changedSpy.count(), 1);
+    ASSERT_FALSE(manager.hasUpdate());
 }
 
 TEST_F(AutoUpdateTest, runChangedInstaller)

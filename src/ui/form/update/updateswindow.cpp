@@ -210,7 +210,6 @@ void UpdatesWindow::setupNewVersionUpdate()
         m_labelRelease->setText(taskInfo->releaseText());
 
         m_progressBar->setRange(0, taskInfo->installer().size);
-        m_btDownload->setVisible(hasUpdate && !m_btInstall->isVisible());
 
         retranslateNewVersionBox();
     };
