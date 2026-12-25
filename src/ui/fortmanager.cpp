@@ -67,6 +67,7 @@
 #include <rpc/statconnmanagerrpc.h>
 #include <rpc/statmanagerrpc.h>
 #include <rpc/taskmanagerrpc.h>
+#include <rpc/virustotalmanagerrpc.h>
 #include <rpc/windowmanagerfake.h>
 #include <sqlite/sqlitedb.h>
 #include <stat/conntrafmanager.h>
@@ -214,6 +215,7 @@ inline void setupClientServices(IocContainer *ioc, const FortSettings *settings)
     ioc->setService<ServiceInfoManager>(new ServiceInfoManagerRpc());
     ioc->setService<TaskManager>(new TaskManagerRpc());
     ioc->setService<ReportManager>(new ReportManagerRpc());
+    ioc->setService<VirusTotalManager>(new VirusTotalManagerRpc());
     ioc->setService<DbErrorManager>(new DbErrorManagerRpc());
     ioc->setService<DnsManager>(new DnsManagerRpc());
 }

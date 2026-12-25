@@ -403,6 +403,7 @@ SOURCES += \
     rpc/statconnmanagerrpc.cpp \
     rpc/statmanagerrpc.cpp \
     rpc/taskmanagerrpc.cpp \
+    rpc/virustotalmanagerrpc.cpp \
     rpc/windowmanagerfake.cpp \
     stat/conntrafids.cpp \
     stat/conntrafmanager.cpp \
@@ -958,6 +959,7 @@ HEADERS += \
     rpc/statconnmanagerrpc.h \
     rpc/statmanagerrpc.h \
     rpc/taskmanagerrpc.h \
+    rpc/virustotalmanagerrpc.h \
     rpc/windowmanagerfake.h \
     stat/conntrafflow.h \
     stat/conntrafids.h \

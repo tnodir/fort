@@ -215,6 +215,9 @@ enum Command : quint8 {
     Rpc_ReportManager_removeReport,
     Rpc_ReportManager_reportCreated,
 
+    Rpc_VirusTotalManager_checkFile,
+    Rpc_VirusTotalManager_checkFinished,
+
     CommandCount
 };
 
@@ -259,6 +262,7 @@ enum RpcManager : qint8 {
     Rpc_ServiceInfoManager,
     Rpc_TaskManager,
     Rpc_ReportManager,
+    Rpc_VirusTotalManager,
 };
 
 }

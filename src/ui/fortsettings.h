@@ -164,6 +164,8 @@ public slots:
     void writeConfIniOptions(IniOptions &ini);
 
 protected:
+    void setHasService(bool v) { m_hasService = v; }
+
     void migrateIniOnLoad() override;
     void migrateIniOnWrite() override;
 
