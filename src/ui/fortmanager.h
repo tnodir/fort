@@ -46,6 +46,7 @@ private:
     void setupThreadPool();
 
     void setupLogger();
+    void setupProfile();
     void updateLogger();
 
     void createManagers();

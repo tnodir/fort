@@ -21,7 +21,8 @@ void SqliteUtilBase::removeDbFiles() const
 
 void SqliteUtilBase::removeDbFilesToCleanOpen() const
 {
-    if (!FileUtil::fileExists(sqliteDb()->filePath() + "-wal"))
+    // An emptied WAL is left by a clean close (SqliteDb::setWalPersistent())
+    if (FileUtil::fileSize(sqliteDb()->filePath() + "-wal") <= 0)
         return;
 
     removeDbFiles();

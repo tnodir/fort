@@ -56,6 +56,7 @@ bool makePath(const QString &path);
 bool makePathForFile(const QString &filePath);
 bool pathExists(const QString &path);
 bool fileExists(const QString &filePath);
+qint64 fileSize(const QString &filePath); // 0 if it doesn't exist
 bool removeFile(const QString &filePath);
 // Replaces the existing new file at once: it stays on a failure
 bool renameFile(const QString &oldFilePath, const QString &newFilePath);

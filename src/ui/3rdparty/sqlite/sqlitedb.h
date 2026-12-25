@@ -182,6 +182,11 @@ public:
 
     static bool setErrorLogCallback(SQLITEDB_ERRORLOG_FUNC errorLogFunc, void *context = nullptr);
 
+    /* Of the DBs opened after it: the last connection's close leaves the emptied WAL's and the
+     * SHM's files. Without them a read-only connection creates them, or fails to open the DB if
+     * it may not. */
+    static void setWalPersistent(bool v);
+
 private:
     bool canMigrate(const MigrateOptions &opt) const;
     bool migrateDb(const MigrateOptions &opt, int userVersion, bool isNewDb);
@@ -203,6 +208,9 @@ private:
     bool copyTables(const QString &srcSchema, const QString &dstSchema);
     bool copyTable(const QString &srcSchema, const QString &dstSchema, const QString &tableName);
     bool clearTable(const QString &dstSchema, const QString &tableName);
+
+    void setupPersistentWal();
+    void truncatePersistentWal();
 
     bool execAlways(const char *sql);
     bool execStrAlways(const QString &sql);

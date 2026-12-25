@@ -345,6 +345,11 @@ bool fileExists(const QString &filePath)
     return QFileInfo::exists(filePath);
 }
 
+qint64 fileSize(const QString &filePath)
+{
+    return QFileInfo(filePath).size();
+}
+
 bool removeFile(const QString &filePath)
 {
     return QFile::remove(filePath);

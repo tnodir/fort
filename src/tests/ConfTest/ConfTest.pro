@@ -6,7 +6,8 @@ HEADERS += \
     tst_confrulemanager.h \
     tst_controlcommandlist.h \
     tst_controlcommandmode.h \
-    tst_dbquery.h
+    tst_dbquery.h \
+    tst_sqlitedb.h
 
 SOURCES += \
     tst_main.cpp

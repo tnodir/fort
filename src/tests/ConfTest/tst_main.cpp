@@ -4,6 +4,7 @@
 #include "tst_controlcommandlist.h"
 #include "tst_controlcommandmode.h"
 #include "tst_dbquery.h"
+#include "tst_sqlitedb.h"
 
 #include <QCoreApplication>
 

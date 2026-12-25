@@ -30,6 +30,8 @@ const QString ftsTableSuffix = "_fts";
 
 QAtomicInt g_sqliteInitCount;
 
+QAtomicInt g_isWalPersistent;
+
 bool removeDbFile(const QString &filePath)
 {
     if (filePath.startsWith(QLatin1Char(':')))
@@ -94,6 +96,7 @@ bool SqliteDb::open()
 
     if (ok) {
         setBusyTimeoutMs(DATABASE_BUSY_TIMEOUT);
+        setupPersistentWal();
 
         SqliteDbExt::registerExtensions(this);
     }
@@ -105,12 +108,35 @@ void SqliteDb::close()
 {
     clearStmts();
 
+    const bool wasOpened = m_isOpened;
     m_isOpened = false;
 
     if (m_db) {
+        if (wasOpened) {
+            truncatePersistentWal();
+        }
+
         sqlite3_close(m_db);
         m_db = nullptr;
     }
+}
+
+void SqliteDb::setupPersistentWal()
+{
+    if (!g_isWalPersistent)
+        return;
+
+    int on = 1;
+    sqlite3_file_control(m_db, nullptr, SQLITE_FCNTL_PERSIST_WAL, &on);
+}
+
+void SqliteDb::truncatePersistentWal()
+{
+    if (!g_isWalPersistent)
+        return;
+
+    // Only on the close: with the limit each commit checks the file's size
+    sqlite3_exec(m_db, "PRAGMA journal_size_limit = 0;", nullptr, nullptr, nullptr);
 }
 
 bool SqliteDb::attach(const QString &schemaName, const QString &filePath)
@@ -475,6 +501,7 @@ bool SqliteDb::openAndMigrate(MigrateOptions &opt)
 
     if (!migrate(opt)) {
         qCCritical(LC) << "Migration error" << filePath();
+        truncatePersistentWal(); // the close skips a not opened DB
         m_isOpened = false;
         return false;
     }
@@ -837,4 +864,9 @@ bool SqliteDb::isDebugError(int errCode)
 bool SqliteDb::setErrorLogCallback(SQLITEDB_ERRORLOG_FUNC errorLogFunc, void *context)
 {
     return sqlite3_config(SQLITE_CONFIG_LOG, errorLogFunc, context) == SQLITE_OK;
+}
+
+void SqliteDb::setWalPersistent(bool v)
+{
+    g_isWalPersistent = v;
 }

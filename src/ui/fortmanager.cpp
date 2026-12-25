@@ -277,6 +277,7 @@ void FortManager::initialize()
 
     setupThreadPool();
     setupLogger();
+    setupProfile();
 
     createManagers();
 
@@ -324,6 +325,14 @@ void FortManager::setupLogger()
     logger->setHasService(settings->hasService());
     logger->setPath(settings->logsPath());
     logger->setForceDebug(settings->forceDebug());
+}
+
+void FortManager::setupProfile()
+{
+    const auto settings = Fort::settings();
+
+    // The clients may not create the files in the service's profile, also when it is stopped
+    SqliteDb::setWalPersistent(settings->hasService());
 }
 
 void FortManager::updateLogger()
