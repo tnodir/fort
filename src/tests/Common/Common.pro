@@ -10,6 +10,7 @@ CONFIG += staticlib
 TEMPLATE = lib
 
 HEADERS += \
+    httpserver.h \
     inifilesettings.h \
     localtimezone.h
 
