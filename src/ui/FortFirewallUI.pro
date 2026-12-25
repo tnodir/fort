@@ -229,6 +229,7 @@ SOURCES += \
     form/prog/pages/general/networkpathfield.cpp \
     form/prog/pages/general/publisherfield.cpp \
     form/prog/pages/general/trustpublisherfield.cpp \
+    form/prog/pages/general/virustotalfield.cpp \
     form/prog/pages/proggeneralpage.cpp \
     form/prog/pages/progmainpage.cpp \
     form/prog/pages/progmorepage.cpp \
@@ -717,6 +718,7 @@ HEADERS += \
     form/prog/pages/general/networkpathfield.h \
     form/prog/pages/general/publisherfield.h \
     form/prog/pages/general/trustpublisherfield.h \
+    form/prog/pages/general/virustotalfield.h \
     form/prog/pages/proggeneralpage.h \
     form/prog/pages/progmainpage.h \
     form/prog/pages/progmorepage.h \

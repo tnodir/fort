@@ -1,0 +1,43 @@
+#ifndef VIRUSTOTALFIELD_H
+#define VIRUSTOTALFIELD_H
+
+#include <QWidget>
+
+#include <appinfo/appinfo.h>
+
+QT_FORWARD_DECLARE_CLASS(QToolButton)
+
+// The file's report on VirusTotal by its SHA-256, the file isn't sent: opened in the browser
+class VirusTotalField : public QWidget
+{
+    Q_OBJECT
+
+public:
+    explicit VirusTotalField(QWidget *parent = nullptr);
+
+    // Shown for an existing file
+    void setAppInfo(const AppInfo &appInfo, const QString &filePath);
+
+public slots:
+    void retranslateUi();
+
+private:
+    void setupController();
+
+    void setupUi();
+
+    bool updateFilePath(const QString &filePath);
+
+    void lookupReport();
+    void openReport(const QString &filePath, const QByteArray &contentHash);
+    void onReportLookupsLost();
+
+private:
+    bool m_isReportWaited = false; // till its file's hash is calculated
+
+    QToolButton *m_btOpenReport = nullptr;
+
+    QString m_filePath;
+};
+
+#endif // VIRUSTOTALFIELD_H

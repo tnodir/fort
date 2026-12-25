@@ -39,6 +39,7 @@
 #include "general/networkpathfield.h"
 #include "general/publisherfield.h"
 #include "general/trustpublisherfield.h"
+#include "general/virustotalfield.h"
 
 using namespace Fort;
 
@@ -184,6 +185,7 @@ void ProgGeneralPage::onRetranslateUi()
     m_labelPublisher->setText(tr("Publisher:"));
     m_publisherField->retranslateUi();
     m_fileSignatureField->retranslateUi();
+    m_virusTotalField->retranslateUi();
     m_fileChangeField->retranslateUi();
     m_trustPublisherField->retranslateUi();
 
@@ -412,6 +414,11 @@ QLayout *ProgGeneralPage::setupFormLayout()
     m_fileSignatureField = new FileSignatureField();
 
     layout->addRow(nullptr, m_fileSignatureField);
+
+    // VirusTotal
+    m_virusTotalField = new VirusTotalField();
+
+    layout->addRow(nullptr, m_virusTotalField);
 
     // File Change
     m_fileChangeField = new FileChangeField();
@@ -942,6 +949,7 @@ void ProgGeneralPage::updateAppFileInfo()
 
     m_publisherField->setAppInfo(appInfo, isWildcard());
     m_fileSignatureField->setAppInfo(appInfo);
+    m_virusTotalField->setAppInfo(appInfo, m_pathChecker->filePath());
     m_fileChangeField->setAppInfo(appInfo, savedFileSnapshot());
     m_trustPublisherField->setAppInfo(appInfo, appFilePath());
 }

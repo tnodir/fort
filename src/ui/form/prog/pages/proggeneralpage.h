@@ -20,6 +20,7 @@ class PlainTextEdit;
 class PublisherField;
 class SpinCombo;
 class TrustPublisherField;
+class VirusTotalField;
 
 class ProgGeneralPage : public ProgBasePage
 {
@@ -152,6 +153,7 @@ private:
     QLabel *m_labelPublisher = nullptr;
     PublisherField *m_publisherField = nullptr;
     FileSignatureField *m_fileSignatureField = nullptr;
+    VirusTotalField *m_virusTotalField = nullptr;
     FileChangeField *m_fileChangeField = nullptr;
     QLabel *m_labelEditName = nullptr;
     LineEdit *m_editName = nullptr;

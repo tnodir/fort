@@ -83,6 +83,12 @@ bool OsUtil::openIpLocationUrl(const QString &ip)
     return openUrl("https://www.iplocation.net/ip-lookup?query=" + ip);
 }
 
+bool OsUtil::openVirusTotalUrl(const QByteArray &contentHash)
+{
+    return openUrl(
+            "https://www.virustotal.com/gui/file/" + QString::fromLatin1(contentHash.toHex()));
+}
+
 bool OsUtil::openUserGuide(const QString &section)
 {
     return openUrl(APP_WIKI_URL "/Fort-Firewall-User-Guide#" + section);
