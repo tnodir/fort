@@ -191,6 +191,7 @@ bool RpcManager::callOnServer(
     // May call the server again
     client()->processDeferredRequests();
 
+    m_isResultTimedOut = !waited;
     m_errorMessage = waited ? QString() : tr("Service isn't responding.");
 
     return ok;
@@ -217,6 +218,7 @@ void RpcManager::invokeOnClients(Control::Command cmd, const QVariantList &args)
 
 bool RpcManager::sendToServer(Control::Command cmd, const QVariantList &args)
 {
+    m_isResultTimedOut = false;
     m_errorMessage.clear();
 
     if (!client()->isConnected() && !client()->reconnectToServer()) {

@@ -20,6 +20,9 @@ public:
     Control::Command resultCommand() const { return m_resultCommand; }
     QVariantList resultArgs() const { return m_resultArgs; }
 
+    // The last call's request is sent, but its result isn't got in time: the service may be busy
+    bool isResultTimedOut() const { return m_isResultTimedOut; }
+
     QString errorMessage() const { return m_errorMessage; }
 
     ControlWorker *client() const { return m_client; }
@@ -67,6 +70,8 @@ private:
     bool processManagerRpc(const ProcessCommandArgs &p, ProcessCommandResult &r);
 
 private:
+    bool m_isResultTimedOut = false;
+
     Control::Command m_resultCommand = Control::CommandNone;
     quint32 m_resultRequestId = 0;
     QVariantList m_resultArgs;
