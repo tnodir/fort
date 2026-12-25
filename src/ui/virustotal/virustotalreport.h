@@ -22,6 +22,11 @@ public:
     // Else the found file has no engine's verdict yet
     bool isAnalyzed() const { return totalCount != 0; }
 
+    int flaggedCount() const { return maliciousCount + suspiciousCount; }
+
+    // Else it's a failure
+    bool isFileAnswer() const { return validSecs() != 0; }
+
     // How long the answer may be reused; 0, when it isn't about the file
     qint64 validSecs() const;
 

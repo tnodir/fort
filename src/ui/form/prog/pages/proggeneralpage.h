@@ -59,6 +59,7 @@ private:
     void initializeFormFields(bool isSingleSelection = true);
     void initializePathField(bool isSingleSelection);
     void initializePublisherField(bool isSingleSelection);
+    void initializeVirusTotalField();
     void initializeFileChangeField();
     void initializeNameField(bool isSingleSelection);
     void initializeNotesField(bool isSingleSelection);

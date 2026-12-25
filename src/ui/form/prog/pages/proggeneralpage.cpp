@@ -110,6 +110,7 @@ void ProgGeneralPage::initializeFormFields(bool isSingleSelection)
 {
     initializePathField(isSingleSelection);
     initializePublisherField(isSingleSelection);
+    initializeVirusTotalField();
     initializeFileChangeField();
     initializeNameField(isSingleSelection);
     initializeNotesField(isSingleSelection);
@@ -130,6 +131,11 @@ void ProgGeneralPage::initializePublisherField(bool isSingleSelection)
 {
     m_publisherField->initialize(isSingleSelection ? app() : App(), isWildcard());
     m_publisherField->setEnabled(isSingleSelection);
+}
+
+void ProgGeneralPage::initializeVirusTotalField()
+{
+    m_virusTotalField->initialize(ctrl()->autoCheckVirusTotal());
 }
 
 void ProgGeneralPage::initializeFileChangeField()

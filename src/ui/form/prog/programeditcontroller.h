@@ -30,6 +30,10 @@ public:
     bool acceptFileChange() const { return m_acceptFileChange; }
     void setAcceptFileChange(bool v) { m_acceptFileChange = v; }
 
+    // The Program's file is checked by VirusTotal at once, if the options allow it
+    bool autoCheckVirusTotal() const { return m_autoCheckVirusTotal; }
+    void setAutoCheckVirusTotal(bool v) { m_autoCheckVirusTotal = v; }
+
     void initialize(const App &app, const QVector<qint64> &appIdList = {});
 
 signals:
@@ -81,6 +85,7 @@ private:
 private:
     bool m_isWildcard = false;
     bool m_acceptFileChange = false;
+    bool m_autoCheckVirusTotal = false;
 
     App m_app;
     QVector<qint64> m_appIdList;
