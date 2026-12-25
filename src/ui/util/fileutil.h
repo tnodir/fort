@@ -39,6 +39,16 @@ QString kernelPathToPath(const QString &kernelPath);
 // Convert Win32 path to Native kernel path
 QString pathToKernelPath(const QString &path, bool lower = true);
 
+// The share's name (\\server\share) of the user's network drive of the path (Z:\...), empty for
+// others
+QString drivePathNetworkName(const QString &path);
+
+// Replace the path's drive by the network name, if it isn't empty
+QString drivePathToNetworkPath(const QString &path, const QString &networkName);
+
+// Convert Win32 path of the user's network drive to UNC path, as the driver sees it
+QString networkPath(const QString &path);
+
 QString fileName(const QString &path);
 QString validFileName(const QString &name);
 

@@ -50,6 +50,41 @@ TEST_F(FileUtilTest, mupPath)
     ASSERT_EQ(FileUtil::kernelPathToPath(path), path);
 }
 
+TEST_F(FileUtilTest, networkPath)
+{
+    // Not of a network drive
+    const QStringList paths = { QString(), "C:", R"(C:\test\a.exe)", "C:/test/a.exe",
+        R"(\\server\share\a.exe)", FileUtil::systemApp(), FileUtil::svcHostServicePath("dnscache"),
+        R"(# Z:\a.exe)" };
+
+    for (const QString &path : paths) {
+        ASSERT_TRUE(FileUtil::drivePathNetworkName(path).isEmpty());
+        ASSERT_EQ(FileUtil::networkPath(path), path);
+    }
+}
+
+TEST_F(FileUtilTest, drivePathToNetworkPath)
+{
+    const QString networkName(R"(\\server\Shared Files)");
+
+    const auto toNetworkPath = [&](const QString &path) {
+        return FileUtil::drivePathToNetworkPath(path, networkName);
+    };
+
+    ASSERT_EQ(toNetworkPath(R"(Z:\Test\a.exe)"), R"(\\server\Shared Files\Test\a.exe)");
+    ASSERT_EQ(toNetworkPath("z:/Test/**"), R"(\\server\Shared Files/Test/**)");
+    ASSERT_EQ(toNetworkPath(R"(Z:\)"), R"(\\server\Shared Files\)");
+
+    // Only the path's start
+    for (const QString &path : { QString("Z:"), QString("Z:a.exe"), QString(R"("Z:\a.exe")"),
+                 QString(R"(\\other\share\Z:\a.exe)") }) {
+        ASSERT_EQ(toNetworkPath(path), path);
+    }
+
+    // Not a network drive
+    ASSERT_EQ(FileUtil::drivePathToNetworkPath(R"(C:\a.exe)", {}), R"(C:\a.exe)");
+}
+
 TEST_F(FileUtilTest, systemPath)
 {
     ASSERT_EQ(FileUtil::pathToKernelPath("System", /*lower=*/true), FileUtil::systemApp());

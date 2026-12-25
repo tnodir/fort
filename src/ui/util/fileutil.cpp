@@ -10,6 +10,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <qt_windows.h>
+#include <winnetwk.h>
 
 namespace FileUtil {
 
@@ -214,6 +215,45 @@ QString pathToKernelPath(const QString &path, bool lower)
     const QString kernelPath = convertPathToKernelPath(path);
 
     return lower ? kernelPath.toLower() : kernelPath;
+}
+
+// Convert "Z:" to "\\\\server\\share"
+inline QString driveToNetworkName(const QString &drive)
+{
+    wchar_t buf[1024];
+    DWORD len = DWORD(std::size(buf));
+
+    const DWORD res = WNetGetConnectionW((LPCWSTR) drive.utf16(), buf, &len);
+
+    // The remembered drive, not connected in this logon session, has the name too
+    if (res != NO_ERROR && res != ERROR_CONNECTION_UNAVAIL)
+        return {};
+
+    return QString::fromWCharArray(buf);
+}
+
+inline bool isDriveRootedPath(const QString &path)
+{
+    return path.size() > 2 && isDriveFilePath(path) && (path[2] == '\\' || path[2] == '/');
+}
+
+QString drivePathNetworkName(const QString &path)
+{
+    return isDriveRootedPath(path) ? driveToNetworkName(path.left(2)) : QString();
+}
+
+QString drivePathToNetworkPath(const QString &path, const QString &networkName)
+{
+    if (networkName.isEmpty() || !isDriveRootedPath(path))
+        return path;
+
+    return networkName + path.mid(2);
+}
+
+// Convert "Z:\\path" to "\\\\server\\share\\path"
+QString networkPath(const QString &path)
+{
+    return drivePathToNetworkPath(path, drivePathNetworkName(path));
 }
 
 void pathDriveToUpper(QString &path)
