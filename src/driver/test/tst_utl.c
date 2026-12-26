@@ -2,6 +2,7 @@
 
 #include "test.h"
 
+#include "../common/fortcmnutl.h"
 #include "../fortutl.h"
 
 static void test_utl_ascii(void)
@@ -156,6 +157,91 @@ static void test_utl_bits(void)
     assert(v == 0x33333333);
 }
 
+static void test_utl_ip6_mapped(void)
+{
+    const UINT32 ip4 = 0xC0A80105;
+    const UCHAR data[16] = { [10] = 0xFF, [11] = 0xFF, [12] = 192, [13] = 168, [14] = 1, [15] = 5 };
+
+    ip6_addr_t ip6 = fort_ip4_mapped_ip6(ip4);
+    assert(memcmp(ip6.data, data, sizeof(data)) == 0);
+    assert(fort_ip6_is_mapped(&ip6));
+    assert(fort_ip6_mapped_ip4(&ip6) == ip4);
+
+    ip6.addr16[0] = 0x20;
+    assert(!fort_ip6_is_mapped(&ip6)); /* not of ::/64 */
+
+    const ip6_addr_t any = { 0 };
+    assert(!fort_ip6_is_mapped(&any));
+    assert(fort_ip6_mapped_ip4(&any) == 0);
+
+    printf("test_utl_ip6_mapped: OK\n");
+}
+
+static void test_utl_ip6_unmap_conn(void)
+{
+    const UINT32 local_ip4 = 0xC0A80105;
+    const UINT32 remote_ip4 = 0x01010101;
+
+    /* A dual-stack socket's connect */
+    const FORT_CONF_META_CONN mapped_conn = {
+        .isIPv6 = TRUE,
+        .local_ip.v6 = fort_ip4_mapped_ip6(local_ip4),
+        .remote_ip.v6 = fort_ip4_mapped_ip6(remote_ip4),
+    };
+
+    FORT_CONF_META_CONN conn = mapped_conn;
+    fort_ip6_unmap_conn(&conn, &conn.remote_ip);
+    assert(!conn.isIPv6);
+    assert(conn.local_ip.v4 == local_ip4);
+    assert(conn.remote_ip.v4 == remote_ip4);
+
+    /* ... the IPv4 one isn't changed */
+    fort_ip6_unmap_conn(&conn, &conn.remote_ip);
+    assert(!conn.isIPv6);
+    assert(conn.local_ip.v4 == local_ip4);
+    assert(conn.remote_ip.v4 == remote_ip4);
+
+    /* ... of the unspecified local address */
+    conn = mapped_conn;
+    conn.local_ip = (ip_addr_t) { 0 };
+    fort_ip6_unmap_conn(&conn, &conn.remote_ip);
+    assert(!conn.isIPv6);
+    assert(conn.local_ip.v4 == 0);
+    assert(conn.remote_ip.v4 == remote_ip4);
+
+    /* ... of the explicit local address on Windows 7: IPv4 in the first 4 bytes */
+    conn.isIPv6 = TRUE;
+    conn.local_ip.v6 = (ip6_addr_t) { .data = { 192, 168, 1, 5 } };
+    conn.remote_ip = mapped_conn.remote_ip;
+    fort_ip6_unmap_conn(&conn, &conn.remote_ip);
+    assert(!conn.isIPv6);
+    assert(conn.local_ip.v4 == local_ip4);
+    assert(conn.remote_ip.v4 == remote_ip4);
+
+    /* The UDP socket's bind: no remote address */
+    conn = mapped_conn;
+    conn.remote_ip = (ip_addr_t) { 0 };
+    fort_ip6_unmap_conn(&conn, &conn.local_ip);
+    assert(!conn.isIPv6);
+    assert(conn.local_ip.v4 == local_ip4);
+    assert(conn.remote_ip.v4 == 0);
+
+    /* The native IPv6 */
+    const FORT_CONF_META_CONN ip6_conn = {
+        .isIPv6 = TRUE,
+        .local_ip.v6 = { .data = { 0x20, 0x01, [15] = 1 } },
+        .remote_ip.v6 = { .data = { 0x20, 0x01, [15] = 2 } },
+    };
+
+    conn = ip6_conn;
+    fort_ip6_unmap_conn(&conn, &conn.remote_ip);
+    assert(conn.isIPv6);
+    assert(fort_ip6_cmp(&conn.local_ip.v6, &ip6_conn.local_ip.v6) == 0);
+    assert(fort_ip6_cmp(&conn.remote_ip.v6, &ip6_conn.remote_ip.v6) == 0);
+
+    printf("test_utl_ip6_unmap_conn: OK\n");
+}
+
 static void tst_utl_main(void)
 {
     test_utl_ascii();
@@ -163,4 +249,6 @@ static void tst_utl_main(void)
     test_utl_path_mup_adjust();
     test_utl_path_drive_adjust();
     test_utl_bits();
+    test_utl_ip6_mapped();
+    test_utl_ip6_unmap_conn();
 }

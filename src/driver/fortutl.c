@@ -20,6 +20,9 @@
 #define FORT_PATH_PREFIX_MUP      L"\\device\\mup\\"
 #define FORT_PATH_PREFIX_MUP_SIZE (sizeof(FORT_PATH_PREFIX_MUP) - sizeof(WCHAR))
 
+/* The 3rd 32 bits of ::ffff:0:0/96 in the network order */
+#define FORT_IP6_MAPPED_PREFIX 0xFFFF0000
+
 typedef struct fort_expand_stack_arg
 {
     FORT_EXPAND_STACK_FUNC func;
@@ -462,6 +465,46 @@ FORT_API DWORD fort_le_u32_read(const char *cp, int offset)
     RtlUlongByteSwap(v);
 #endif
     return v;
+}
+
+FORT_API BOOL fort_ip6_is_mapped(const ip6_addr_t *ip6)
+{
+    return ip6->lo64 == 0 && ip6->addr32[2] == FORT_IP6_MAPPED_PREFIX;
+}
+
+FORT_API UINT32 fort_ip6_mapped_ip4(const ip6_addr_t *ip6)
+{
+    return RtlUlongByteSwap(ip6->addr32[3]);
+}
+
+FORT_API ip6_addr_t fort_ip4_mapped_ip6(UINT32 ip4)
+{
+    const ip6_addr_t ip6 = {
+        .addr32 = { [2] = FORT_IP6_MAPPED_PREFIX, [3] = RtlUlongByteSwap(ip4) },
+    };
+
+    return ip6;
+}
+
+/* Returns 0 for the unspecified address. Windows 7 gives the explicitly bound TCP socket's one as
+ * IPv4 in the first 4 bytes. */
+inline static UINT32 fort_ip6_unmap_local(const ip6_addr_t *ip6)
+{
+    if (ip6->addr32[0] != 0) {
+        return RtlUlongByteSwap(ip6->addr32[0]);
+    }
+
+    return fort_ip6_mapped_ip4(ip6);
+}
+
+FORT_API void fort_ip6_unmap_conn(PFORT_CONF_META_CONN conn, const ip_addr_t *ip)
+{
+    if (!conn->isIPv6 || !fort_ip6_is_mapped(&ip->v6))
+        return;
+
+    conn->isIPv6 = FALSE;
+    conn->local_ip.v4 = fort_ip6_unmap_local(&conn->local_ip.v6);
+    conn->remote_ip.v4 = fort_ip6_mapped_ip4(&conn->remote_ip.v6);
 }
 
 FORT_API void fort_ascii_downcase(PUNICODE_STRING dst, PCUNICODE_STRING src)

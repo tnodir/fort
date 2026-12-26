@@ -13,6 +13,7 @@
 #include "fortcoutarg.h"
 #include "fortdbg.h"
 #include "fortdev.h"
+#include "fortutl.h"
 
 /* TCP is bound by its connect: the remote is known, so the loopback and the listeners are kept.
  * The changed local address of UDP has no effect there: it's bound by its socket's bind, so its
@@ -103,6 +104,19 @@ inline static BOOL fort_callout_bind_local_loopback(PCFORT_CONF_META_CONN conn)
     return (conn->local_ip.v4 >> 24) == 127;
 }
 
+inline static BOOL fort_callout_bind_loopback(PCFORT_BIND_ARG ba, PCFORT_CONF_META_CONN conn)
+{
+    PCFORT_BIND_LAYER layer = ba->layer;
+
+    if (!layer->connect) {
+        return fort_callout_bind_local_loopback(conn);
+    }
+
+    const UINT32 classify_flags = ba->inFixedValues->incomingValue[layer->flagsIndex].value.uint32;
+
+    return fort_callout_ale_remote_loopback(conn, classify_flags);
+}
+
 static void fort_callout_bind_fill_conn(PCFORT_BIND_ARG ba, PFORT_CONF_META_CONN conn)
 {
     PCFORT_BIND_LAYER layer = ba->layer;
@@ -116,15 +130,12 @@ static void fort_callout_bind_fill_conn(PCFORT_BIND_ARG ba, PFORT_CONF_META_CONN
     fort_callout_fill_meta_ip(&ca, layer->localIpIndex, &conn->local_ip);
 
     if (layer->connect) {
-        const UINT32 classify_flags =
-                ba->inFixedValues->incomingValue[layer->flagsIndex].value.uint32;
-
         fort_callout_fill_meta_ip(&ca, layer->remoteIpIndex, &conn->remote_ip);
-
-        conn->is_loopback = (UINT16) fort_callout_ale_remote_loopback(conn, classify_flags);
-    } else {
-        conn->is_loopback = (UINT16) fort_callout_bind_local_loopback(conn);
     }
+
+    fort_ip6_unmap_conn(conn, layer->connect ? &conn->remote_ip : &conn->local_ip);
+
+    conn->is_loopback = (UINT16) fort_callout_bind_loopback(ba, conn);
 
     fort_callout_ale_fill_meta_conn_proc(&ca, conn);
 }
@@ -134,7 +145,9 @@ static void fort_callout_bind_set_address(SOCKADDR_STORAGE *address, BOOL isIPv6
     fort_callout_set_address_ip(address, isIPv6, &ip);
 
     if (isIPv6) {
-        ((SOCKADDR_IN6 *) address)->sin6_scope_id = 0; /* of the global address */
+        SOCKADDR_IN6 *sa = (SOCKADDR_IN6 *) address;
+        sa->sin6_family = AF_INET6; /* Windows 7: not set for TCP, the address is ignored then */
+        sa->sin6_scope_id = 0; /* of the global address */
     }
 }
 
@@ -209,9 +222,14 @@ static void fort_callout_bind_check_conf(PCFORT_BIND_ARG ba, PFORT_CONF_META_CON
     if (!fort_conf_conn_bind_ip(&filter, conn, app_data, &ip))
         return; /* blocked by ALE auth, when the interface has no address */
 
-    if (!fort_conf_conn_local_ip_equal(conn, &ip)) {
-        fort_callout_bind_apply(ba, ip);
+    if (fort_conf_conn_local_ip_equal(conn, &ip))
+        return;
+
+    if (ba->layer->isIPv6 && !conn->isIPv6) {
+        ip.v6 = fort_ip4_mapped_ip6(ip.v4);
     }
+
+    fort_callout_bind_apply(ba, ip);
 }
 
 static void fort_callout_bind_by_conf(PCFORT_BIND_ARG ba, PFORT_CONF_META_CONN conn)

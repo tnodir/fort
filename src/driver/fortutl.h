@@ -32,6 +32,15 @@ FORT_API NTSTATUS fort_file_open(PUNICODE_STRING filePath, HANDLE *outHandle);
 FORT_API USHORT fort_le_u16_read(const char *cp, int offset);
 FORT_API DWORD fort_le_u32_read(const char *cp, int offset);
 
+/* The IPv4-mapped IPv6 addresses (::ffff:0:0/96) of a dual-stack socket, IPv4 in the host order */
+FORT_API BOOL fort_ip6_is_mapped(const ip6_addr_t *ip6);
+FORT_API UINT32 fort_ip6_mapped_ip4(const ip6_addr_t *ip6);
+FORT_API ip6_addr_t fort_ip4_mapped_ip6(UINT32 ip4);
+
+/* A dual-stack socket's IPv4 connection is of the IPv6 layer, by the mapped addresses: makes it
+ * an IPv4 one. ip: the conn's address to check, the remote one when it's known. */
+FORT_API void fort_ip6_unmap_conn(PFORT_CONF_META_CONN conn, const ip_addr_t *ip);
+
 FORT_API void fort_ascii_downcase(PUNICODE_STRING dst, PCUNICODE_STRING src);
 
 FORT_API UINT32 fort_bits_duplicate16(UINT16 num);
