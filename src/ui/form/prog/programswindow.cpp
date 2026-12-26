@@ -174,6 +174,7 @@ void ProgramsWindow::retranslateUi()
     m_cbFilterAsk->setText(ActionRange::actionTypeText(FORT_RULE_FILTER_ACTION_ASK));
     m_cbFilterKillProcess->setText(tr("Kill Process"));
     m_cbFilterObsolete->setText(tr("Obsolete"));
+    m_cbFilterSystem->setText(tr("System"));
     m_btFilterGroups->retranslateUi();
     m_btFilterGroups->menuButton()->setToolTip(tr("Filter by Groups"));
 
@@ -464,6 +465,7 @@ void ProgramsWindow::setupFilter()
     layout->addWidget(m_cbFilterAsk);
     layout->addWidget(m_cbFilterKillProcess);
     layout->addWidget(m_cbFilterObsolete);
+    layout->addWidget(m_cbFilterSystem);
     layout->addWidget(ControlUtil::createHSeparator());
     layout->addWidget(m_btFilterGroups);
     layout->addWidget(ControlUtil::createHSeparator());
@@ -528,6 +530,13 @@ void ProgramsWindow::setupFilterCheckBoxes()
                         AppListModel::FilterObsolete, m_cbFilterObsolete->checkState());
             });
     m_cbFilterObsolete->setObjectName("cbFilterObsolete");
+
+    m_cbFilterSystem =
+            ControlUtil::createCheckStateBox(":/icons/windows-48.png", Qt::PartiallyChecked, [&] {
+                appListModel()->setFilterValue(
+                        AppListModel::FilterSystem, m_cbFilterSystem->checkState());
+            });
+    m_cbFilterSystem->setObjectName("cbFilterSystem");
 }
 
 void ProgramsWindow::setupFilterGroups()
@@ -552,6 +561,7 @@ void ProgramsWindow::setupFilterClear()
         m_cbFilterAsk->setCheckState(Qt::PartiallyChecked);
         m_cbFilterKillProcess->setCheckState(Qt::PartiallyChecked);
         m_cbFilterObsolete->setCheckState(Qt::PartiallyChecked);
+        m_cbFilterSystem->setCheckState(Qt::PartiallyChecked);
         m_btFilterGroups->setMask(0);
     });
     m_btClearFilter->setObjectName("btClearFilter");

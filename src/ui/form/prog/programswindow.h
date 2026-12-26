@@ -145,6 +145,7 @@ private:
     QCheckBox *m_cbFilterAsk = nullptr;
     QCheckBox *m_cbFilterKillProcess = nullptr;
     QCheckBox *m_cbFilterObsolete = nullptr;
+    QCheckBox *m_cbFilterSystem = nullptr;
     GroupsSelector *m_btFilterGroups = nullptr;
     QToolButton *m_btSortAllowed = nullptr;
     QToolButton *m_btSortBlocked = nullptr;
