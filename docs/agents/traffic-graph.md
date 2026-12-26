@@ -52,7 +52,7 @@ The Traffic window (`form/traf/TrafficWindow`) shows the current tab's periods a
 
 ## The Connections History's graph
 
-`TrafHistoryGraph : TrafficBaseGraph` (`form/conn/`) is under the table of the Connections History's Traffic tab, in a splitter; the checkable button after "Group by:" shows it (`IniUser::connHistoryGraph()`, `connHistoryGraphSplit()`). It shows the current row's traffic, without a row (`currentRow()` is -1) all the traffic by the filter; the line above names it (`TrafHistoryModel::rowText()`).
+`TrafHistoryGraph : TrafficBaseGraph` (`form/conn/`) is under the table of the Connections History's traffic tabs (Programs, Hosts, Ports), in a splitter; the checkable button at the end of the tabs' row shows it (`IniUser::connHistoryGraph()`, `connHistoryGraphSplit()`). It shows the current row's traffic, without a row (`currentRow()` is -1) all the traffic by the filter; the line above names it (`TrafHistoryModel::rowText()`).
 
 - The step follows the filter's period (`TrafHistoryModel::trafType()`): up to 7 days by hours, 30 days by days, a year and all the time by months. `trafficPeriods()` sums `traffic_host_hour` by hours under the loaded rows' conditions and the row's ones, adds the hours up to the local days and months and fills the gaps down to the period's start (of all the time: to the first traffic). The first day or month is partial, as the period starts inside it.
 - The row's conditions are by the program's path and the host's name, not by the ids: SQLite reuses them after the history's clearing, and a period over 30 days isn't reloaded by it.
