@@ -485,6 +485,112 @@ Make sure that you have a fresh backup.</source>
     </message>
 </context>
 <context>
+    <name>BindEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>名称：</translation>
+    </message>
+    <message>
+        <source>Network Interface:</source>
+        <translation>网络接口:</translation>
+    </message>
+    <message>
+        <source>Select the interface</source>
+        <translation>选择接口</translation>
+    </message>
+    <message>
+        <source>The interface of a VPN may be listed only while the VPN is connected.</source>
+        <translation>VPN 的接口可能仅在 VPN 连接时才会列出。</translation>
+    </message>
+    <message>
+        <source>Bind UDP</source>
+        <translation>绑定 UDP</translation>
+    </message>
+    <message>
+        <source>Bind UDP: the programs&apos; UDP goes by the interface to the local network too, and can&apos;t be sent to the localhost (127.0.0.1) from the same socket.
+When off, the programs&apos; UDP connections to the Internet are blocked.</source>
+        <translation>绑定 UDP：程序的 UDP 发往本地网络时也经过该接口，并且无法从同一套接字发送到本地主机 (127.0.0.1)。
+关闭时，程序到互联网的 UDP 连接将被阻止。</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>确定</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Edit Interface</source>
+        <translation>编辑接口</translation>
+    </message>
+    <message>
+        <source>Not found: %1</source>
+        <translation>未找到：%1</translation>
+    </message>
+</context>
+<context>
+    <name>BindListModel</name>
+    <message>
+        <source>No address</source>
+        <translation>无地址</translation>
+    </message>
+    <message>
+        <source>The interface isn&apos;t connected: its programs&apos; connections are blocked</source>
+        <translation>接口未连接：其程序的连接将被阻止</translation>
+    </message>
+    <message>
+        <source>Not found</source>
+        <translation>未找到</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <source>Network Interface</source>
+        <translation>网络接口</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>地址</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>更改时间</translation>
+    </message>
+</context>
+<context>
+    <name>BindsController</name>
+    <message>
+        <source>Interface Configuration Error</source>
+        <translation>接口配置错误</translation>
+    </message>
+    <message>
+        <source>Cannot edit Interface</source>
+        <translation>无法编辑接口</translation>
+    </message>
+    <message>
+        <source>Cannot delete Interface</source>
+        <translation>无法删除接口</translation>
+    </message>
+</context>
+<context>
+    <name>BindsWindow</name>
+    <message>
+        <source>Are you sure to remove selected interface?</source>
+        <translation>您确定要删除所选的接口吗？</translation>
+    </message>
+    <message>
+        <source>Its programs won&apos;t be bound: they&apos;ll connect by any interface.</source>
+        <translation>其程序将不再绑定：它们将通过任意接口连接。</translation>
+    </message>
+    <message>
+        <source>Interfaces</source>
+        <translation>接口</translation>
+    </message>
+</context>
+<context>
     <name>CommandPasswordDialog</name>
     <message>
         <source>Allow this command from the command line?</source>
@@ -969,6 +1075,10 @@ Make sure that you have a fresh backup.</source>
         <translation>未知应用程序的代理中继</translation>
     </message>
     <message>
+        <source>Not bound to its interface</source>
+        <translation>未绑定到其接口</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>未知</translation>
     </message>
@@ -1015,6 +1125,30 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>IPv6 isn&apos;t proxied with the &quot;Proxy IPv6&quot; option off</source>
         <translation>“代理 IPv6”选项关闭时，IPv6 不经过代理</translation>
+    </message>
+    <message>
+        <source>E.g. the connection came to the address of another interface, the program&apos;s
+interface isn&apos;t connected or has no address of the IP version</source>
+        <translation>例如连接到达了其他接口的地址，
+程序的接口未连接或没有该 IP 版本的地址</translation>
+    </message>
+    <message>
+        <source>E.g. the program&apos;s interface isn&apos;t connected, has no address of the IP version
+or the connection was opened before its address was changed</source>
+        <translation>例如程序的接口未连接、没有该 IP 版本的地址，
+或连接在接口地址更改之前已打开</translation>
+    </message>
+    <message>
+        <source>E.g. the program&apos;s interface isn&apos;t connected, has no address of the IP version,
+its &quot;Bind UDP&quot; option is off or the program&apos;s socket was opened
+before the interface was set: restart the program</source>
+        <translation>例如程序的接口未连接、没有该 IP 版本的地址、
+其“绑定 UDP”选项已关闭，
+或程序的套接字在设置接口之前已打开：请重新启动程序</translation>
+    </message>
+    <message>
+        <source>Only TCP and UDP are bound: the other protocols (e.g. ICMP) are blocked</source>
+        <translation>仅绑定 TCP 和 UDP：其他协议（例如 ICMP）将被阻止</translation>
     </message>
     <message>
         <source>Dropped</source>
@@ -3927,6 +4061,24 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <translation>代理</translation>
     </message>
     <message>
+        <source>Interface: the connections to and from the Internet go by this network
+interface only, else they&apos;re blocked.
+
+The program&apos;s DNS queries aren&apos;t bound: they&apos;re sent by the Windows DNS Client.
+
+It isn&apos;t used, when the program has a proxy.</source>
+        <translation>接口：与互联网之间的入站和出站连接仅经过此网络接口，
+否则将被阻止。
+
+程序的 DNS 查询不绑定：由 Windows 的 DNS 客户端发送。
+
+程序有代理时不使用。</translation>
+    </message>
+    <message>
+        <source>Interfaces</source>
+        <translation>接口</translation>
+    </message>
+    <message>
         <source>Download:</source>
         <translation>下载：</translation>
     </message>
@@ -3941,6 +4093,10 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
     <message>
         <source>No Proxy</source>
         <translation>不使用代理</translation>
+    </message>
+    <message>
+        <source>Any Interface</source>
+        <translation>任意接口</translation>
     </message>
     <message>
         <source>Add Filter</source>
@@ -6020,6 +6176,10 @@ A path added as a Program of its own stays apart.</source>
     <message>
         <source>Proxies</source>
         <translation>代理</translation>
+    </message>
+    <message>
+        <source>Interfaces</source>
+        <translation>接口</translation>
     </message>
     <message>
         <source>Time Periods</source>

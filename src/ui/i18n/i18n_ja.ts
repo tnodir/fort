@@ -485,6 +485,112 @@ Make sure that you have a fresh backup.</source>
     </message>
 </context>
 <context>
+    <name>BindEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>名前 :</translation>
+    </message>
+    <message>
+        <source>Network Interface:</source>
+        <translation>ネットワーク インターフェイス:</translation>
+    </message>
+    <message>
+        <source>Select the interface</source>
+        <translation>インターフェイスを選択</translation>
+    </message>
+    <message>
+        <source>The interface of a VPN may be listed only while the VPN is connected.</source>
+        <translation>VPN のインターフェイスは、VPN の接続中にのみ一覧に表示される場合があります。</translation>
+    </message>
+    <message>
+        <source>Bind UDP</source>
+        <translation>UDP をバインド</translation>
+    </message>
+    <message>
+        <source>Bind UDP: the programs&apos; UDP goes by the interface to the local network too, and can&apos;t be sent to the localhost (127.0.0.1) from the same socket.
+When off, the programs&apos; UDP connections to the Internet are blocked.</source>
+        <translation>UDP をバインド: プログラムの UDP はローカル ネットワークにもこのインターフェイス経由で送信され、同じソケットから Localhost (127.0.0.1) には送信できません。
+オフの場合、プログラムのインターネットへの UDP 接続はブロックされます。</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>キャンセル</translation>
+    </message>
+    <message>
+        <source>Edit Interface</source>
+        <translation>インターフェイスの編集</translation>
+    </message>
+    <message>
+        <source>Not found: %1</source>
+        <translation>見つかりません: %1</translation>
+    </message>
+</context>
+<context>
+    <name>BindListModel</name>
+    <message>
+        <source>No address</source>
+        <translation>アドレスなし</translation>
+    </message>
+    <message>
+        <source>The interface isn&apos;t connected: its programs&apos; connections are blocked</source>
+        <translation>インターフェイスが接続されていません: このインターフェイスのプログラムの接続はブロックされます</translation>
+    </message>
+    <message>
+        <source>Not found</source>
+        <translation>見つかりません</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>名前</translation>
+    </message>
+    <message>
+        <source>Network Interface</source>
+        <translation>ネットワーク インターフェイス</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>アドレス</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>時間の変更</translation>
+    </message>
+</context>
+<context>
+    <name>BindsController</name>
+    <message>
+        <source>Interface Configuration Error</source>
+        <translation>インターフェイスの設定エラー</translation>
+    </message>
+    <message>
+        <source>Cannot edit Interface</source>
+        <translation>インターフェイスを編集できません</translation>
+    </message>
+    <message>
+        <source>Cannot delete Interface</source>
+        <translation>インターフェイスを削除できません</translation>
+    </message>
+</context>
+<context>
+    <name>BindsWindow</name>
+    <message>
+        <source>Are you sure to remove selected interface?</source>
+        <translation>選択したインターフェイスを削除しますか?</translation>
+    </message>
+    <message>
+        <source>Its programs won&apos;t be bound: they&apos;ll connect by any interface.</source>
+        <translation>このインターフェイスのプログラムはバインドされなくなり、任意のインターフェイスで接続します。</translation>
+    </message>
+    <message>
+        <source>Interfaces</source>
+        <translation>インターフェイス</translation>
+    </message>
+</context>
+<context>
     <name>CommandPasswordDialog</name>
     <message>
         <source>Allow this command from the command line?</source>
@@ -969,6 +1075,10 @@ Make sure that you have a fresh backup.</source>
         <translation>不明なプログラムのプロキシリレー</translation>
     </message>
     <message>
+        <source>Not bound to its interface</source>
+        <translation>インターフェイスにバインドされていません</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>不明</translation>
     </message>
@@ -1015,6 +1125,30 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>IPv6 isn&apos;t proxied with the &quot;Proxy IPv6&quot; option off</source>
         <translation>「IPv6 をプロキシ経由にする」オプションがオフの場合、IPv6 はプロキシを経由しません</translation>
+    </message>
+    <message>
+        <source>E.g. the connection came to the address of another interface, the program&apos;s
+interface isn&apos;t connected or has no address of the IP version</source>
+        <translation>例: 接続が別のインターフェイスのアドレスに届いたか、プログラムのインターフェイスが
+接続されていないか、この IP バージョンのアドレスがありません</translation>
+    </message>
+    <message>
+        <source>E.g. the program&apos;s interface isn&apos;t connected, has no address of the IP version
+or the connection was opened before its address was changed</source>
+        <translation>例: プログラムのインターフェイスが接続されていないか、
+この IP バージョンのアドレスがないか、アドレスの変更前に接続が開かれました</translation>
+    </message>
+    <message>
+        <source>E.g. the program&apos;s interface isn&apos;t connected, has no address of the IP version,
+its &quot;Bind UDP&quot; option is off or the program&apos;s socket was opened
+before the interface was set: restart the program</source>
+        <translation>例: プログラムのインターフェイスが接続されていないか、この IP バージョンのアドレスがないか、
+「UDP をバインド」オプションがオフか、
+インターフェイスの設定前にプログラムのソケットが開かれました: プログラムを再起動してください</translation>
+    </message>
+    <message>
+        <source>Only TCP and UDP are bound: the other protocols (e.g. ICMP) are blocked</source>
+        <translation>バインドされるのは TCP と UDP のみです: 他のプロトコル (例: ICMP) はブロックされます</translation>
     </message>
     <message>
         <source>Dropped</source>
@@ -3927,6 +4061,24 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <translation>プロキシ</translation>
     </message>
     <message>
+        <source>Interface: the connections to and from the Internet go by this network
+interface only, else they&apos;re blocked.
+
+The program&apos;s DNS queries aren&apos;t bound: they&apos;re sent by the Windows DNS Client.
+
+It isn&apos;t used, when the program has a proxy.</source>
+        <translation>インターフェイス: インターネットとの送受信接続はこのネットワーク インターフェイスのみを経由し、
+それ以外はブロックされます。
+
+プログラムの DNS クエリはバインドされません: Windows の DNS クライアントが送信します。
+
+プログラムにプロキシがある場合は使用されません。</translation>
+    </message>
+    <message>
+        <source>Interfaces</source>
+        <translation>インターフェイス</translation>
+    </message>
+    <message>
         <source>Download:</source>
         <translation>ダウンロード :</translation>
     </message>
@@ -3941,6 +4093,10 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
     <message>
         <source>No Proxy</source>
         <translation>プロキシなし</translation>
+    </message>
+    <message>
+        <source>Any Interface</source>
+        <translation>任意のインターフェイス</translation>
     </message>
     <message>
         <source>Add Filter</source>
@@ -6020,6 +6176,10 @@ A path added as a Program of its own stays apart.</source>
     <message>
         <source>Proxies</source>
         <translation>プロキシ</translation>
+    </message>
+    <message>
+        <source>Interfaces</source>
+        <translation>インターフェイス</translation>
     </message>
     <message>
         <source>Time Periods</source>

@@ -485,6 +485,112 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
     </message>
 </context>
 <context>
+    <name>BindEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>Nume:</translation>
+    </message>
+    <message>
+        <source>Network Interface:</source>
+        <translation>Interfață de rețea:</translation>
+    </message>
+    <message>
+        <source>Select the interface</source>
+        <translation>Selectați interfața</translation>
+    </message>
+    <message>
+        <source>The interface of a VPN may be listed only while the VPN is connected.</source>
+        <translation>Interfața unui VPN poate fi listată doar cât timp VPN-ul este conectat.</translation>
+    </message>
+    <message>
+        <source>Bind UDP</source>
+        <translation>Leagă UDP</translation>
+    </message>
+    <message>
+        <source>Bind UDP: the programs&apos; UDP goes by the interface to the local network too, and can&apos;t be sent to the localhost (127.0.0.1) from the same socket.
+When off, the programs&apos; UDP connections to the Internet are blocked.</source>
+        <translation>Leagă UDP: traficul UDP al programelor trece prin interfață și către rețeaua locală și nu poate fi trimis către localhost (127.0.0.1) din același socket.
+Când este dezactivat, conexiunile UDP ale programelor la Internet sunt blocate.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Anulează</translation>
+    </message>
+    <message>
+        <source>Edit Interface</source>
+        <translation>Editează interfața</translation>
+    </message>
+    <message>
+        <source>Not found: %1</source>
+        <translation>Negăsită: %1</translation>
+    </message>
+</context>
+<context>
+    <name>BindListModel</name>
+    <message>
+        <source>No address</source>
+        <translation>Fără adresă</translation>
+    </message>
+    <message>
+        <source>The interface isn&apos;t connected: its programs&apos; connections are blocked</source>
+        <translation>Interfața nu este conectată: conexiunile programelor ei sunt blocate</translation>
+    </message>
+    <message>
+        <source>Not found</source>
+        <translation>Negăsită</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Nume</translation>
+    </message>
+    <message>
+        <source>Network Interface</source>
+        <translation>Interfață de rețea</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Adresă</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>Ora modificării</translation>
+    </message>
+</context>
+<context>
+    <name>BindsController</name>
+    <message>
+        <source>Interface Configuration Error</source>
+        <translation>Eroare de configurare a interfeței</translation>
+    </message>
+    <message>
+        <source>Cannot edit Interface</source>
+        <translation>Interfața nu poate fi editată</translation>
+    </message>
+    <message>
+        <source>Cannot delete Interface</source>
+        <translation>Interfața nu poate fi ștearsă</translation>
+    </message>
+</context>
+<context>
+    <name>BindsWindow</name>
+    <message>
+        <source>Are you sure to remove selected interface?</source>
+        <translation>Sigur doriți să eliminați interfața selectată?</translation>
+    </message>
+    <message>
+        <source>Its programs won&apos;t be bound: they&apos;ll connect by any interface.</source>
+        <translation>Programele ei nu vor fi legate: se vor conecta prin orice interfață.</translation>
+    </message>
+    <message>
+        <source>Interfaces</source>
+        <translation>Interfețe</translation>
+    </message>
+</context>
+<context>
     <name>CommandPasswordDialog</name>
     <message>
         <source>Allow this command from the command line?</source>
@@ -969,6 +1075,10 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
         <translation>Releu proxy al unui program necunoscut</translation>
     </message>
     <message>
+        <source>Not bound to its interface</source>
+        <translation>Nelegată de interfața sa</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>Necunoscut</translation>
     </message>
@@ -1015,6 +1125,30 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
     <message>
         <source>IPv6 isn&apos;t proxied with the &quot;Proxy IPv6&quot; option off</source>
         <translation>IPv6 nu trece prin proxy cu opțiunea „Proxy pentru IPv6” dezactivată</translation>
+    </message>
+    <message>
+        <source>E.g. the connection came to the address of another interface, the program&apos;s
+interface isn&apos;t connected or has no address of the IP version</source>
+        <translation>De ex. conexiunea a venit la adresa altei interfețe, interfața programului
+nu este conectată sau nu are adresă de versiunea IP</translation>
+    </message>
+    <message>
+        <source>E.g. the program&apos;s interface isn&apos;t connected, has no address of the IP version
+or the connection was opened before its address was changed</source>
+        <translation>De ex. interfața programului nu este conectată, nu are adresă de versiunea
+IP sau conexiunea a fost deschisă înainte de schimbarea adresei ei</translation>
+    </message>
+    <message>
+        <source>E.g. the program&apos;s interface isn&apos;t connected, has no address of the IP version,
+its &quot;Bind UDP&quot; option is off or the program&apos;s socket was opened
+before the interface was set: restart the program</source>
+        <translation>De ex. interfața programului nu este conectată, nu are adresă de versiunea IP,
+opțiunea ei „Leagă UDP” este dezactivată sau socketul programului
+a fost deschis înainte de alegerea interfeței: reporniți programul</translation>
+    </message>
+    <message>
+        <source>Only TCP and UDP are bound: the other protocols (e.g. ICMP) are blocked</source>
+        <translation>Doar TCP și UDP sunt legate: celelalte protocoale (de ex. ICMP) sunt blocate</translation>
     </message>
     <message>
         <source>Dropped</source>
@@ -3927,6 +4061,24 @@ astfel încât traficul să fie blocat înainte de pornirea firewall-ului și c�
         <translation>Proxy-uri</translation>
     </message>
     <message>
+        <source>Interface: the connections to and from the Internet go by this network
+interface only, else they&apos;re blocked.
+
+The program&apos;s DNS queries aren&apos;t bound: they&apos;re sent by the Windows DNS Client.
+
+It isn&apos;t used, when the program has a proxy.</source>
+        <translation>Interfață: conexiunile la și de la Internet trec doar prin această interfață de rețea,
+altfel sunt blocate.
+
+Interogările DNS ale programului nu sunt legate: le trimite clientul DNS din Windows.
+
+Nu este folosită când programul are un proxy.</translation>
+    </message>
+    <message>
+        <source>Interfaces</source>
+        <translation>Interfețe</translation>
+    </message>
+    <message>
         <source>Download:</source>
         <translation>Descărcare:</translation>
     </message>
@@ -3941,6 +4093,10 @@ astfel încât traficul să fie blocat înainte de pornirea firewall-ului și c�
     <message>
         <source>No Proxy</source>
         <translation>Fără proxy</translation>
+    </message>
+    <message>
+        <source>Any Interface</source>
+        <translation>Orice interfață</translation>
     </message>
     <message>
         <source>Add Filter</source>
@@ -6020,6 +6176,10 @@ O cale adăugată ca program propriu rămâne separată.</translation>
     <message>
         <source>Proxies</source>
         <translation>Proxy-uri</translation>
+    </message>
+    <message>
+        <source>Interfaces</source>
+        <translation>Interfețe</translation>
     </message>
     <message>
         <source>Time Periods</source>

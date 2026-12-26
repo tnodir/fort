@@ -485,6 +485,112 @@ Yeni bir yedeğiniz olduğundan emin olun.</translation>
     </message>
 </context>
 <context>
+    <name>BindEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>Ad:</translation>
+    </message>
+    <message>
+        <source>Network Interface:</source>
+        <translation>Ağ Arayüzü:</translation>
+    </message>
+    <message>
+        <source>Select the interface</source>
+        <translation>Arayüzü seçin</translation>
+    </message>
+    <message>
+        <source>The interface of a VPN may be listed only while the VPN is connected.</source>
+        <translation>Bir VPN&apos;in arayüzü yalnızca VPN bağlıyken listelenebilir.</translation>
+    </message>
+    <message>
+        <source>Bind UDP</source>
+        <translation>UDP&apos;yi Bağla</translation>
+    </message>
+    <message>
+        <source>Bind UDP: the programs&apos; UDP goes by the interface to the local network too, and can&apos;t be sent to the localhost (127.0.0.1) from the same socket.
+When off, the programs&apos; UDP connections to the Internet are blocked.</source>
+        <translation>UDP&apos;yi Bağla: programların UDP trafiği yerel ağa da bu arayüz üzerinden gider ve aynı soketten localhost&apos;a (127.0.0.1) gönderilemez.
+Kapalıyken, programların İnternet&apos;e UDP bağlantıları engellenir.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>Tamam</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>İptal Et</translation>
+    </message>
+    <message>
+        <source>Edit Interface</source>
+        <translation>Arayüzü Düzenle</translation>
+    </message>
+    <message>
+        <source>Not found: %1</source>
+        <translation>Bulunamadı: %1</translation>
+    </message>
+</context>
+<context>
+    <name>BindListModel</name>
+    <message>
+        <source>No address</source>
+        <translation>Adres yok</translation>
+    </message>
+    <message>
+        <source>The interface isn&apos;t connected: its programs&apos; connections are blocked</source>
+        <translation>Arayüz bağlı değil: programlarının bağlantıları engellenir</translation>
+    </message>
+    <message>
+        <source>Not found</source>
+        <translation>Bulunamadı</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Ad</translation>
+    </message>
+    <message>
+        <source>Network Interface</source>
+        <translation>Ağ Arayüzü</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Adres</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>Zamanı Değiştir</translation>
+    </message>
+</context>
+<context>
+    <name>BindsController</name>
+    <message>
+        <source>Interface Configuration Error</source>
+        <translation>Arayüz Yapılandırma Hatası</translation>
+    </message>
+    <message>
+        <source>Cannot edit Interface</source>
+        <translation>Arayüz Düzenlenemiyor</translation>
+    </message>
+    <message>
+        <source>Cannot delete Interface</source>
+        <translation>Arayüz Silinemiyor</translation>
+    </message>
+</context>
+<context>
+    <name>BindsWindow</name>
+    <message>
+        <source>Are you sure to remove selected interface?</source>
+        <translation>Seçilen arayüzü kaldırmak istediğinizden emin misiniz?</translation>
+    </message>
+    <message>
+        <source>Its programs won&apos;t be bound: they&apos;ll connect by any interface.</source>
+        <translation>Programları bir arayüze bağlı olmayacak: herhangi bir arayüz üzerinden bağlanacaklar.</translation>
+    </message>
+    <message>
+        <source>Interfaces</source>
+        <translation>Arayüzler</translation>
+    </message>
+</context>
+<context>
     <name>CommandPasswordDialog</name>
     <message>
         <source>Allow this command from the command line?</source>
@@ -969,6 +1075,10 @@ Yeni bir yedeğiniz olduğundan emin olun.</translation>
         <translation>Bilinmeyen Programın Proxy Aktarıcısı</translation>
     </message>
     <message>
+        <source>Not bound to its interface</source>
+        <translation>Kendi Arayüzüne Bağlı Değil</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>Bilinmeyen</translation>
     </message>
@@ -1015,6 +1125,30 @@ Yeni bir yedeğiniz olduğundan emin olun.</translation>
     <message>
         <source>IPv6 isn&apos;t proxied with the &quot;Proxy IPv6&quot; option off</source>
         <translation>&quot;IPv6 için Proxy&quot; seçeneği kapalıyken IPv6 proxy üzerinden geçmez</translation>
+    </message>
+    <message>
+        <source>E.g. the connection came to the address of another interface, the program&apos;s
+interface isn&apos;t connected or has no address of the IP version</source>
+        <translation>Örn. bağlantı başka bir arayüzün adresine geldi, programın arayüzü
+bağlı değil veya bu IP sürümünde adresi yok</translation>
+    </message>
+    <message>
+        <source>E.g. the program&apos;s interface isn&apos;t connected, has no address of the IP version
+or the connection was opened before its address was changed</source>
+        <translation>Örn. programın arayüzü bağlı değil, bu IP sürümünde adresi
+yok veya bağlantı, arayüzün adresi değişmeden önce açıldı</translation>
+    </message>
+    <message>
+        <source>E.g. the program&apos;s interface isn&apos;t connected, has no address of the IP version,
+its &quot;Bind UDP&quot; option is off or the program&apos;s socket was opened
+before the interface was set: restart the program</source>
+        <translation>Örn. programın arayüzü bağlı değil, bu IP sürümünde adresi yok,
+&quot;UDP&apos;yi Bağla&quot; seçeneği kapalı veya programın soketi
+arayüz seçilmeden önce açıldı: programı yeniden başlatın</translation>
+    </message>
+    <message>
+        <source>Only TCP and UDP are bound: the other protocols (e.g. ICMP) are blocked</source>
+        <translation>Yalnızca TCP ve UDP arayüze bağlanır: diğer protokoller (örn. ICMP) engellenir</translation>
     </message>
     <message>
         <source>Dropped</source>
@@ -3927,6 +4061,24 @@ böylece trafik güvenlik duvarı başlamadan önce ve durdurulmuşken engelleni
         <translation>Proxy&apos;ler</translation>
     </message>
     <message>
+        <source>Interface: the connections to and from the Internet go by this network
+interface only, else they&apos;re blocked.
+
+The program&apos;s DNS queries aren&apos;t bound: they&apos;re sent by the Windows DNS Client.
+
+It isn&apos;t used, when the program has a proxy.</source>
+        <translation>Arayüz: İnternete giden ve İnternetten gelen bağlantılar yalnızca bu ağ arayüzü
+üzerinden gider, aksi takdirde engellenir.
+
+Programın DNS sorguları arayüze bağlanmaz: onları Windows DNS istemcisi gönderir.
+
+Programın proxy&apos;si varsa kullanılmaz.</translation>
+    </message>
+    <message>
+        <source>Interfaces</source>
+        <translation>Arayüzler</translation>
+    </message>
+    <message>
         <source>Download:</source>
         <translation>İndir:</translation>
     </message>
@@ -3941,6 +4093,10 @@ böylece trafik güvenlik duvarı başlamadan önce ve durdurulmuşken engelleni
     <message>
         <source>No Proxy</source>
         <translation>Proxy Yok</translation>
+    </message>
+    <message>
+        <source>Any Interface</source>
+        <translation>Herhangi Bir Arayüz</translation>
     </message>
     <message>
         <source>Add Filter</source>
@@ -6019,6 +6175,10 @@ Ayrı bir program olarak eklenen yol grubun dışında kalır.</translation>
     <message>
         <source>Proxies</source>
         <translation>Proxy&apos;ler</translation>
+    </message>
+    <message>
+        <source>Interfaces</source>
+        <translation>Arayüzler</translation>
     </message>
     <message>
         <source>Time Periods</source>

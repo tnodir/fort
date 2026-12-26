@@ -485,6 +485,112 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
     </message>
 </context>
 <context>
+    <name>BindEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>Tên:</translation>
+    </message>
+    <message>
+        <source>Network Interface:</source>
+        <translation>Giao diện mạng:</translation>
+    </message>
+    <message>
+        <source>Select the interface</source>
+        <translation>Chọn giao diện</translation>
+    </message>
+    <message>
+        <source>The interface of a VPN may be listed only while the VPN is connected.</source>
+        <translation>Giao diện của VPN có thể chỉ có trong danh sách khi VPN đang kết nối.</translation>
+    </message>
+    <message>
+        <source>Bind UDP</source>
+        <translation>Gắn UDP</translation>
+    </message>
+    <message>
+        <source>Bind UDP: the programs&apos; UDP goes by the interface to the local network too, and can&apos;t be sent to the localhost (127.0.0.1) from the same socket.
+When off, the programs&apos; UDP connections to the Internet are blocked.</source>
+        <translation>Gắn UDP: UDP của các chương trình cũng đi qua giao diện này đến mạng cục bộ và không thể gửi đến localhost (127.0.0.1) từ cùng socket.
+Khi tắt, các kết nối UDP của các chương trình tới Internet bị chặn.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Hủy</translation>
+    </message>
+    <message>
+        <source>Edit Interface</source>
+        <translation>Chỉnh sửa giao diện</translation>
+    </message>
+    <message>
+        <source>Not found: %1</source>
+        <translation>Không tìm thấy: %1</translation>
+    </message>
+</context>
+<context>
+    <name>BindListModel</name>
+    <message>
+        <source>No address</source>
+        <translation>Không có địa chỉ</translation>
+    </message>
+    <message>
+        <source>The interface isn&apos;t connected: its programs&apos; connections are blocked</source>
+        <translation>Giao diện chưa kết nối: các kết nối của các chương trình thuộc giao diện bị chặn</translation>
+    </message>
+    <message>
+        <source>Not found</source>
+        <translation>Không tìm thấy</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Tên</translation>
+    </message>
+    <message>
+        <source>Network Interface</source>
+        <translation>Giao diện mạng</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Địa chỉ</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>Thời gian thay đổi</translation>
+    </message>
+</context>
+<context>
+    <name>BindsController</name>
+    <message>
+        <source>Interface Configuration Error</source>
+        <translation>Lỗi cấu hình giao diện</translation>
+    </message>
+    <message>
+        <source>Cannot edit Interface</source>
+        <translation>Không thể chỉnh sửa giao diện</translation>
+    </message>
+    <message>
+        <source>Cannot delete Interface</source>
+        <translation>Không thể xóa giao diện</translation>
+    </message>
+</context>
+<context>
+    <name>BindsWindow</name>
+    <message>
+        <source>Are you sure to remove selected interface?</source>
+        <translation>Bạn có chắc chắn muốn gỡ bỏ giao diện đã chọn không?</translation>
+    </message>
+    <message>
+        <source>Its programs won&apos;t be bound: they&apos;ll connect by any interface.</source>
+        <translation>Các chương trình của giao diện sẽ không còn được gắn: chúng sẽ kết nối qua bất kỳ giao diện nào.</translation>
+    </message>
+    <message>
+        <source>Interfaces</source>
+        <translation>Giao diện mạng</translation>
+    </message>
+</context>
+<context>
     <name>CommandPasswordDialog</name>
     <message>
         <source>Allow this command from the command line?</source>
@@ -969,6 +1075,10 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
         <translation>Bộ trung chuyển proxy của chương trình không xác định</translation>
     </message>
     <message>
+        <source>Not bound to its interface</source>
+        <translation>Không gắn với giao diện của nó</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>Không rõ</translation>
     </message>
@@ -1015,6 +1125,30 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
     <message>
         <source>IPv6 isn&apos;t proxied with the &quot;Proxy IPv6&quot; option off</source>
         <translation>IPv6 không đi qua proxy khi tùy chọn &quot;Proxy cho IPv6&quot; bị tắt</translation>
+    </message>
+    <message>
+        <source>E.g. the connection came to the address of another interface, the program&apos;s
+interface isn&apos;t connected or has no address of the IP version</source>
+        <translation>Ví dụ: kết nối đến địa chỉ của giao diện khác, giao diện của chương trình
+chưa kết nối hoặc không có địa chỉ thuộc phiên bản IP này</translation>
+    </message>
+    <message>
+        <source>E.g. the program&apos;s interface isn&apos;t connected, has no address of the IP version
+or the connection was opened before its address was changed</source>
+        <translation>Ví dụ: giao diện của chương trình chưa kết nối, không có địa chỉ thuộc phiên
+bản IP này hoặc kết nối được mở trước khi địa chỉ của giao diện thay đổi</translation>
+    </message>
+    <message>
+        <source>E.g. the program&apos;s interface isn&apos;t connected, has no address of the IP version,
+its &quot;Bind UDP&quot; option is off or the program&apos;s socket was opened
+before the interface was set: restart the program</source>
+        <translation>Ví dụ: giao diện của chương trình chưa kết nối, không có địa chỉ thuộc
+phiên bản IP này, tùy chọn &quot;Gắn UDP&quot; bị tắt hoặc socket của chương
+trình được mở trước khi chọn giao diện: hãy khởi động lại chương trình</translation>
+    </message>
+    <message>
+        <source>Only TCP and UDP are bound: the other protocols (e.g. ICMP) are blocked</source>
+        <translation>Chỉ TCP và UDP được gắn: các giao thức khác (ví dụ: ICMP) bị chặn</translation>
     </message>
     <message>
         <source>Dropped</source>
@@ -3927,6 +4061,24 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <translation>Các proxy</translation>
     </message>
     <message>
+        <source>Interface: the connections to and from the Internet go by this network
+interface only, else they&apos;re blocked.
+
+The program&apos;s DNS queries aren&apos;t bound: they&apos;re sent by the Windows DNS Client.
+
+It isn&apos;t used, when the program has a proxy.</source>
+        <translation>Giao diện: các kết nối đi tới và đến từ Internet chỉ đi qua giao diện mạng này,
+nếu không sẽ bị chặn.
+
+Các truy vấn DNS của chương trình không được gắn: chúng do máy khách DNS của Windows gửi.
+
+Không được dùng khi chương trình có proxy.</translation>
+    </message>
+    <message>
+        <source>Interfaces</source>
+        <translation>Giao diện mạng</translation>
+    </message>
+    <message>
         <source>Download:</source>
         <translation>Tải xuống:</translation>
     </message>
@@ -3941,6 +4093,10 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
     <message>
         <source>No Proxy</source>
         <translation>Không dùng proxy</translation>
+    </message>
+    <message>
+        <source>Any Interface</source>
+        <translation>Mọi giao diện</translation>
     </message>
     <message>
         <source>Add Filter</source>
@@ -6020,6 +6176,10 @@ A path added as a Program of its own stays apart.</source>
     <message>
         <source>Proxies</source>
         <translation>Các proxy</translation>
+    </message>
+    <message>
+        <source>Interfaces</source>
+        <translation>Giao diện mạng</translation>
     </message>
     <message>
         <source>Time Periods</source>

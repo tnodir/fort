@@ -485,6 +485,112 @@ Make sure that you have a fresh backup.</source>
     </message>
 </context>
 <context>
+    <name>BindEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>نام:</translation>
+    </message>
+    <message>
+        <source>Network Interface:</source>
+        <translation>رابط شبکه:</translation>
+    </message>
+    <message>
+        <source>Select the interface</source>
+        <translation>رابط را انتخاب کنید</translation>
+    </message>
+    <message>
+        <source>The interface of a VPN may be listed only while the VPN is connected.</source>
+        <translation>رابط VPN ممکن است فقط هنگام اتصال VPN در فهرست باشد.</translation>
+    </message>
+    <message>
+        <source>Bind UDP</source>
+        <translation>اتصال UDP به رابط</translation>
+    </message>
+    <message>
+        <source>Bind UDP: the programs&apos; UDP goes by the interface to the local network too, and can&apos;t be sent to the localhost (127.0.0.1) from the same socket.
+When off, the programs&apos; UDP connections to the Internet are blocked.</source>
+        <translation>اتصال UDP به رابط: UDP برنامه‌ها به شبکه محلی نیز از طریق این رابط می‌رود و از همان سوکت نمی‌توان آن را به میزبان محلی (127.0.0.1) فرستاد.
+اگر خاموش باشد، اتصال‌های UDP برنامه‌ها به اینترنت مسدود می‌شوند.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>تأیید</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>انصراف</translation>
+    </message>
+    <message>
+        <source>Edit Interface</source>
+        <translation>ویرایش رابط</translation>
+    </message>
+    <message>
+        <source>Not found: %1</source>
+        <translation>یافت نشد: %1</translation>
+    </message>
+</context>
+<context>
+    <name>BindListModel</name>
+    <message>
+        <source>No address</source>
+        <translation>بدون آدرس</translation>
+    </message>
+    <message>
+        <source>The interface isn&apos;t connected: its programs&apos; connections are blocked</source>
+        <translation>رابط متصل نیست: اتصال‌های برنامه‌های آن مسدود می‌شوند</translation>
+    </message>
+    <message>
+        <source>Not found</source>
+        <translation>یافت نشد</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>نام</translation>
+    </message>
+    <message>
+        <source>Network Interface</source>
+        <translation>رابط شبکه</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>آدرس</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>زمان تغییر</translation>
+    </message>
+</context>
+<context>
+    <name>BindsController</name>
+    <message>
+        <source>Interface Configuration Error</source>
+        <translation>خطای پیکربندی رابط</translation>
+    </message>
+    <message>
+        <source>Cannot edit Interface</source>
+        <translation>ویرایش رابط ممکن نیست</translation>
+    </message>
+    <message>
+        <source>Cannot delete Interface</source>
+        <translation>حذف رابط ممکن نیست</translation>
+    </message>
+</context>
+<context>
+    <name>BindsWindow</name>
+    <message>
+        <source>Are you sure to remove selected interface?</source>
+        <translation>آیا از حذف رابط انتخاب‌شده اطمینان دارید؟</translation>
+    </message>
+    <message>
+        <source>Its programs won&apos;t be bound: they&apos;ll connect by any interface.</source>
+        <translation>برنامه‌های آن دیگر به رابطی محدود نیستند: از طریق هر رابطی متصل می‌شوند.</translation>
+    </message>
+    <message>
+        <source>Interfaces</source>
+        <translation>رابط‌ها</translation>
+    </message>
+</context>
+<context>
     <name>CommandPasswordDialog</name>
     <message>
         <source>Allow this command from the command line?</source>
@@ -969,6 +1075,10 @@ Make sure that you have a fresh backup.</source>
         <translation>رله پروکسی برنامه ناشناخته</translation>
     </message>
     <message>
+        <source>Not bound to its interface</source>
+        <translation>خارج از رابط خود</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>ناشناخته</translation>
     </message>
@@ -1015,6 +1125,30 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>IPv6 isn&apos;t proxied with the &quot;Proxy IPv6&quot; option off</source>
         <translation>با خاموش بودن گزینه «پروکسی IPv6»، IPv6 از طریق پروکسی نمی‌رود</translation>
+    </message>
+    <message>
+        <source>E.g. the connection came to the address of another interface, the program&apos;s
+interface isn&apos;t connected or has no address of the IP version</source>
+        <translation>برای مثال اتصال به آدرس رابط دیگری رسیده است، رابط برنامه
+متصل نیست یا آدرسی از این نسخه IP ندارد</translation>
+    </message>
+    <message>
+        <source>E.g. the program&apos;s interface isn&apos;t connected, has no address of the IP version
+or the connection was opened before its address was changed</source>
+        <translation>برای مثال رابط برنامه متصل نیست، آدرسی از این نسخه
+IP ندارد یا اتصال پیش از تغییر آدرس آن باز شده است</translation>
+    </message>
+    <message>
+        <source>E.g. the program&apos;s interface isn&apos;t connected, has no address of the IP version,
+its &quot;Bind UDP&quot; option is off or the program&apos;s socket was opened
+before the interface was set: restart the program</source>
+        <translation>برای مثال رابط برنامه متصل نیست، آدرسی از این نسخه IP ندارد،
+گزینه «اتصال UDP به رابط» آن خاموش است یا سوکت برنامه پیش
+از تنظیم رابط باز شده است: برنامه را دوباره راه‌اندازی کنید</translation>
+    </message>
+    <message>
+        <source>Only TCP and UDP are bound: the other protocols (e.g. ICMP) are blocked</source>
+        <translation>فقط TCP و UDP از طریق رابط می‌روند: پروتکل‌های دیگر (مانند ICMP) مسدود می‌شوند</translation>
     </message>
     <message>
         <source>Dropped</source>
@@ -3927,6 +4061,24 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <translation>پروکسی‌ها</translation>
     </message>
     <message>
+        <source>Interface: the connections to and from the Internet go by this network
+interface only, else they&apos;re blocked.
+
+The program&apos;s DNS queries aren&apos;t bound: they&apos;re sent by the Windows DNS Client.
+
+It isn&apos;t used, when the program has a proxy.</source>
+        <translation>رابط: اتصال‌ها به اینترنت و از آن فقط از طریق این رابط شبکه می‌روند،
+در غیر این صورت مسدود می‌شوند.
+
+پرس‌وجوهای DNS برنامه به رابط متصل نمی‌شوند: کلاینت DNS ویندوز آن‌ها را می‌فرستد.
+
+وقتی برنامه پروکسی دارد استفاده نمی‌شود.</translation>
+    </message>
+    <message>
+        <source>Interfaces</source>
+        <translation>رابط‌ها</translation>
+    </message>
+    <message>
         <source>Download:</source>
         <translation>دریافت:</translation>
     </message>
@@ -3941,6 +4093,10 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
     <message>
         <source>No Proxy</source>
         <translation>بدون پروکسی</translation>
+    </message>
+    <message>
+        <source>Any Interface</source>
+        <translation>هر رابط</translation>
     </message>
     <message>
         <source>Add Filter</source>
@@ -6020,6 +6176,10 @@ A path added as a Program of its own stays apart.</source>
     <message>
         <source>Proxies</source>
         <translation>پروکسی‌ها</translation>
+    </message>
+    <message>
+        <source>Interfaces</source>
+        <translation>رابط‌ها</translation>
     </message>
     <message>
         <source>Time Periods</source>

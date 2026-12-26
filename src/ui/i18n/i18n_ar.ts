@@ -485,6 +485,112 @@ Make sure that you have a fresh backup.</source>
     </message>
 </context>
 <context>
+    <name>BindEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>الاسم:</translation>
+    </message>
+    <message>
+        <source>Network Interface:</source>
+        <translation>واجهة الشبكة:</translation>
+    </message>
+    <message>
+        <source>Select the interface</source>
+        <translation>اختر الواجهة</translation>
+    </message>
+    <message>
+        <source>The interface of a VPN may be listed only while the VPN is connected.</source>
+        <translation>قد لا تظهر واجهة VPN في القائمة إلا أثناء اتصال VPN.</translation>
+    </message>
+    <message>
+        <source>Bind UDP</source>
+        <translation>ربط UDP</translation>
+    </message>
+    <message>
+        <source>Bind UDP: the programs&apos; UDP goes by the interface to the local network too, and can&apos;t be sent to the localhost (127.0.0.1) from the same socket.
+When off, the programs&apos; UDP connections to the Internet are blocked.</source>
+        <translation>ربط UDP: يمر UDP الخاص بالبرامج عبر الواجهة إلى الشبكة المحلية أيضًا، ولا يمكن إرساله إلى المضيف المحلي (127.0.0.1) من المقبس نفسه.
+عند الإيقاف، تُحظر اتصالات UDP الخاصة بالبرامج بالإنترنت.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>موافق</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>إلغاء</translation>
+    </message>
+    <message>
+        <source>Edit Interface</source>
+        <translation>تعديل الواجهة</translation>
+    </message>
+    <message>
+        <source>Not found: %1</source>
+        <translation>غير موجودة: %1</translation>
+    </message>
+</context>
+<context>
+    <name>BindListModel</name>
+    <message>
+        <source>No address</source>
+        <translation>لا يوجد عنوان</translation>
+    </message>
+    <message>
+        <source>The interface isn&apos;t connected: its programs&apos; connections are blocked</source>
+        <translation>الواجهة غير متصلة: اتصالات برامجها محظورة</translation>
+    </message>
+    <message>
+        <source>Not found</source>
+        <translation>غير موجودة</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>الاسم</translation>
+    </message>
+    <message>
+        <source>Network Interface</source>
+        <translation>واجهة الشبكة</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>العنوان</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>تغيير الوقت</translation>
+    </message>
+</context>
+<context>
+    <name>BindsController</name>
+    <message>
+        <source>Interface Configuration Error</source>
+        <translation>خطأ في إعدادات الواجهة</translation>
+    </message>
+    <message>
+        <source>Cannot edit Interface</source>
+        <translation>لا يمكن تعديل الواجهة</translation>
+    </message>
+    <message>
+        <source>Cannot delete Interface</source>
+        <translation>لا يمكن حذف الواجهة</translation>
+    </message>
+</context>
+<context>
+    <name>BindsWindow</name>
+    <message>
+        <source>Are you sure to remove selected interface?</source>
+        <translation>هل تريد حذف الواجهة المحددة؟</translation>
+    </message>
+    <message>
+        <source>Its programs won&apos;t be bound: they&apos;ll connect by any interface.</source>
+        <translation>لن تكون برامجها مربوطة: ستتصل عبر أي واجهة.</translation>
+    </message>
+    <message>
+        <source>Interfaces</source>
+        <translation>الواجهات</translation>
+    </message>
+</context>
+<context>
     <name>CommandPasswordDialog</name>
     <message>
         <source>Allow this command from the command line?</source>
@@ -969,6 +1075,10 @@ Make sure that you have a fresh backup.</source>
         <translation>مُرحِّل الوكيل لبرنامج غير معروف</translation>
     </message>
     <message>
+        <source>Not bound to its interface</source>
+        <translation>غير مربوط بواجهته</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>مجهول</translation>
     </message>
@@ -1015,6 +1125,30 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>IPv6 isn&apos;t proxied with the &quot;Proxy IPv6&quot; option off</source>
         <translation>لا يمر IPv6 عبر الوكيل عند إيقاف خيار &quot;وكيل IPv6&quot;</translation>
+    </message>
+    <message>
+        <source>E.g. the connection came to the address of another interface, the program&apos;s
+interface isn&apos;t connected or has no address of the IP version</source>
+        <translation>مثلًا وصل الاتصال إلى عنوان واجهة أخرى، أو واجهة البرنامج
+غير متصلة، أو ليس لها عنوان من إصدار IP هذا</translation>
+    </message>
+    <message>
+        <source>E.g. the program&apos;s interface isn&apos;t connected, has no address of the IP version
+or the connection was opened before its address was changed</source>
+        <translation>مثلًا واجهة البرنامج غير متصلة، أو ليس لها عنوان
+من إصدار IP هذا، أو فُتح الاتصال قبل تغيير عنوانها</translation>
+    </message>
+    <message>
+        <source>E.g. the program&apos;s interface isn&apos;t connected, has no address of the IP version,
+its &quot;Bind UDP&quot; option is off or the program&apos;s socket was opened
+before the interface was set: restart the program</source>
+        <translation>مثلًا واجهة البرنامج غير متصلة، أو ليس لها عنوان من
+إصدار IP هذا، أو خيار &quot;ربط UDP&quot; الخاص بها متوقف، أو فُتح
+مقبس البرنامج قبل تعيين الواجهة: أعد تشغيل البرنامج</translation>
+    </message>
+    <message>
+        <source>Only TCP and UDP are bound: the other protocols (e.g. ICMP) are blocked</source>
+        <translation>يُربط TCP وUDP فقط: البروتوكولات الأخرى (مثل ICMP) محظورة</translation>
     </message>
     <message>
         <source>Dropped</source>
@@ -3927,6 +4061,24 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <translation>الوكلاء</translation>
     </message>
     <message>
+        <source>Interface: the connections to and from the Internet go by this network
+interface only, else they&apos;re blocked.
+
+The program&apos;s DNS queries aren&apos;t bound: they&apos;re sent by the Windows DNS Client.
+
+It isn&apos;t used, when the program has a proxy.</source>
+        <translation>الواجهة: تمر الاتصالات من الإنترنت وإليه عبر واجهة الشبكة هذه فقط،
+وإلا فستُحظر.
+
+لا تُربط استعلامات DNS الخاصة بالبرنامج: يرسلها عميل DNS في Windows.
+
+لا تُستخدم عندما يكون للبرنامج وكيل.</translation>
+    </message>
+    <message>
+        <source>Interfaces</source>
+        <translation>الواجهات</translation>
+    </message>
+    <message>
         <source>Download:</source>
         <translation>التنزيل:</translation>
     </message>
@@ -3941,6 +4093,10 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
     <message>
         <source>No Proxy</source>
         <translation>بلا وكيل</translation>
+    </message>
+    <message>
+        <source>Any Interface</source>
+        <translation>أي واجهة</translation>
     </message>
     <message>
         <source>Add Filter</source>
@@ -6020,6 +6176,10 @@ A path added as a Program of its own stays apart.</source>
     <message>
         <source>Proxies</source>
         <translation>الوكلاء</translation>
+    </message>
+    <message>
+        <source>Interfaces</source>
+        <translation>الواجهات</translation>
     </message>
     <message>
         <source>Time Periods</source>

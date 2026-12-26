@@ -485,6 +485,112 @@ Make sure that you have a fresh backup.</source>
     </message>
 </context>
 <context>
+    <name>BindEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>이름:</translation>
+    </message>
+    <message>
+        <source>Network Interface:</source>
+        <translation>네트워크 인터페이스:</translation>
+    </message>
+    <message>
+        <source>Select the interface</source>
+        <translation>인터페이스 선택</translation>
+    </message>
+    <message>
+        <source>The interface of a VPN may be listed only while the VPN is connected.</source>
+        <translation>VPN의 인터페이스는 VPN이 연결된 동안에만 목록에 표시될 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>Bind UDP</source>
+        <translation>UDP 바인딩</translation>
+    </message>
+    <message>
+        <source>Bind UDP: the programs&apos; UDP goes by the interface to the local network too, and can&apos;t be sent to the localhost (127.0.0.1) from the same socket.
+When off, the programs&apos; UDP connections to the Internet are blocked.</source>
+        <translation>UDP 바인딩: 프로그램의 UDP는 로컬 네트워크로도 이 인터페이스를 통해 전송되며, 같은 소켓에서 로컬 호스트(127.0.0.1)로 보낼 수 없습니다.
+꺼져 있으면 프로그램의 인터넷 UDP 연결이 차단됩니다.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>확인</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>취소</translation>
+    </message>
+    <message>
+        <source>Edit Interface</source>
+        <translation>인터페이스 편집</translation>
+    </message>
+    <message>
+        <source>Not found: %1</source>
+        <translation>찾을 수 없음: %1</translation>
+    </message>
+</context>
+<context>
+    <name>BindListModel</name>
+    <message>
+        <source>No address</source>
+        <translation>주소 없음</translation>
+    </message>
+    <message>
+        <source>The interface isn&apos;t connected: its programs&apos; connections are blocked</source>
+        <translation>인터페이스가 연결되어 있지 않음: 해당 프로그램의 연결이 차단됨</translation>
+    </message>
+    <message>
+        <source>Not found</source>
+        <translation>찾을 수 없음</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>이름</translation>
+    </message>
+    <message>
+        <source>Network Interface</source>
+        <translation>네트워크 인터페이스</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>주소</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>시간 변경</translation>
+    </message>
+</context>
+<context>
+    <name>BindsController</name>
+    <message>
+        <source>Interface Configuration Error</source>
+        <translation>인터페이스 구성 오류</translation>
+    </message>
+    <message>
+        <source>Cannot edit Interface</source>
+        <translation>인터페이스를 편집할 수 없습니다</translation>
+    </message>
+    <message>
+        <source>Cannot delete Interface</source>
+        <translation>인터페이스를 삭제할 수 없습니다</translation>
+    </message>
+</context>
+<context>
+    <name>BindsWindow</name>
+    <message>
+        <source>Are you sure to remove selected interface?</source>
+        <translation>선택한 인터페이스를 제거하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>Its programs won&apos;t be bound: they&apos;ll connect by any interface.</source>
+        <translation>해당 프로그램은 바인딩되지 않으며 모든 인터페이스로 연결합니다.</translation>
+    </message>
+    <message>
+        <source>Interfaces</source>
+        <translation>인터페이스</translation>
+    </message>
+</context>
+<context>
     <name>CommandPasswordDialog</name>
     <message>
         <source>Allow this command from the command line?</source>
@@ -969,6 +1075,10 @@ Make sure that you have a fresh backup.</source>
         <translation>알 수 없는 프로그램의 프록시 릴레이</translation>
     </message>
     <message>
+        <source>Not bound to its interface</source>
+        <translation>인터페이스에 바인딩되지 않음</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>알 수 없음</translation>
     </message>
@@ -1015,6 +1125,30 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>IPv6 isn&apos;t proxied with the &quot;Proxy IPv6&quot; option off</source>
         <translation>&quot;IPv6 프록시&quot; 옵션이 꺼져 있으면 IPv6는 프록시를 거치지 않습니다</translation>
+    </message>
+    <message>
+        <source>E.g. the connection came to the address of another interface, the program&apos;s
+interface isn&apos;t connected or has no address of the IP version</source>
+        <translation>예: 연결이 다른 인터페이스의 주소로 들어왔거나 프로그램의 인터페이스가
+연결되어 있지 않거나 해당 IP 버전의 주소가 없음</translation>
+    </message>
+    <message>
+        <source>E.g. the program&apos;s interface isn&apos;t connected, has no address of the IP version
+or the connection was opened before its address was changed</source>
+        <translation>예: 프로그램의 인터페이스가 연결되어 있지 않거나 해당
+IP 버전의 주소가 없거나 주소가 변경되기 전에 연결이 열림</translation>
+    </message>
+    <message>
+        <source>E.g. the program&apos;s interface isn&apos;t connected, has no address of the IP version,
+its &quot;Bind UDP&quot; option is off or the program&apos;s socket was opened
+before the interface was set: restart the program</source>
+        <translation>예: 프로그램의 인터페이스가 연결되어 있지 않거나 해당 IP 버전의
+주소가 없거나 &quot;UDP 바인딩&quot; 옵션이 꺼져 있거나 인터페이스를
+설정하기 전에 프로그램의 소켓이 열림: 프로그램을 다시 시작하세요</translation>
+    </message>
+    <message>
+        <source>Only TCP and UDP are bound: the other protocols (e.g. ICMP) are blocked</source>
+        <translation>TCP와 UDP만 바인딩됨: 다른 프로토콜(예: ICMP)은 차단됨</translation>
     </message>
     <message>
         <source>Dropped</source>
@@ -3927,6 +4061,24 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <translation>프록시</translation>
     </message>
     <message>
+        <source>Interface: the connections to and from the Internet go by this network
+interface only, else they&apos;re blocked.
+
+The program&apos;s DNS queries aren&apos;t bound: they&apos;re sent by the Windows DNS Client.
+
+It isn&apos;t used, when the program has a proxy.</source>
+        <translation>인터페이스: 인터넷과의 인바운드 및 아웃바운드 연결은 이 네트워크 인터페이스로만
+전송되며, 그렇지 않으면 차단됩니다.
+
+프로그램의 DNS 쿼리는 바인딩되지 않습니다: Windows의 DNS 클라이언트가 보냅니다.
+
+프로그램에 프록시가 있으면 사용되지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Interfaces</source>
+        <translation>인터페이스</translation>
+    </message>
+    <message>
         <source>Download:</source>
         <translation>다운로드:</translation>
     </message>
@@ -3941,6 +4093,10 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
     <message>
         <source>No Proxy</source>
         <translation>프록시 없음</translation>
+    </message>
+    <message>
+        <source>Any Interface</source>
+        <translation>모든 인터페이스</translation>
     </message>
     <message>
         <source>Add Filter</source>
@@ -6020,6 +6176,10 @@ A path added as a Program of its own stays apart.</source>
     <message>
         <source>Proxies</source>
         <translation>프록시</translation>
+    </message>
+    <message>
+        <source>Interfaces</source>
+        <translation>인터페이스</translation>
     </message>
     <message>
         <source>Time Periods</source>

@@ -485,6 +485,112 @@ Stellen Sie sicher, dass Sie eine neue Sicherung haben.</translation>
     </message>
 </context>
 <context>
+    <name>BindEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>Name:</translation>
+    </message>
+    <message>
+        <source>Network Interface:</source>
+        <translation>Netzwerkschnittstelle:</translation>
+    </message>
+    <message>
+        <source>Select the interface</source>
+        <translation>Schnittstelle auswählen</translation>
+    </message>
+    <message>
+        <source>The interface of a VPN may be listed only while the VPN is connected.</source>
+        <translation>Die Schnittstelle eines VPN ist eventuell nur aufgeführt, solange das VPN verbunden ist.</translation>
+    </message>
+    <message>
+        <source>Bind UDP</source>
+        <translation>UDP binden</translation>
+    </message>
+    <message>
+        <source>Bind UDP: the programs&apos; UDP goes by the interface to the local network too, and can&apos;t be sent to the localhost (127.0.0.1) from the same socket.
+When off, the programs&apos; UDP connections to the Internet are blocked.</source>
+        <translation>UDP binden: Das UDP der Programme geht auch zum lokalen Netzwerk über die Schnittstelle und kann vom selben Socket nicht an den Localhost (127.0.0.1) gesendet werden.
+Wenn ausgeschaltet, werden die UDP-Verbindungen der Programme zum Internet blockiert.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Abbrechen</translation>
+    </message>
+    <message>
+        <source>Edit Interface</source>
+        <translation>Schnittstelle bearbeiten</translation>
+    </message>
+    <message>
+        <source>Not found: %1</source>
+        <translation>Nicht gefunden: %1</translation>
+    </message>
+</context>
+<context>
+    <name>BindListModel</name>
+    <message>
+        <source>No address</source>
+        <translation>Keine Adresse</translation>
+    </message>
+    <message>
+        <source>The interface isn&apos;t connected: its programs&apos; connections are blocked</source>
+        <translation>Die Schnittstelle ist nicht verbunden: Die Verbindungen ihrer Programme werden blockiert</translation>
+    </message>
+    <message>
+        <source>Not found</source>
+        <translation>Nicht gefunden</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Name</translation>
+    </message>
+    <message>
+        <source>Network Interface</source>
+        <translation>Netzwerkschnittstelle</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Adresse</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>Zeit ändern</translation>
+    </message>
+</context>
+<context>
+    <name>BindsController</name>
+    <message>
+        <source>Interface Configuration Error</source>
+        <translation>Konfigurationsfehler der Schnittstelle</translation>
+    </message>
+    <message>
+        <source>Cannot edit Interface</source>
+        <translation>Schnittstelle kann nicht bearbeitet werden</translation>
+    </message>
+    <message>
+        <source>Cannot delete Interface</source>
+        <translation>Schnittstelle kann nicht gelöscht werden</translation>
+    </message>
+</context>
+<context>
+    <name>BindsWindow</name>
+    <message>
+        <source>Are you sure to remove selected interface?</source>
+        <translation>Sind Sie sicher, die ausgewählte Schnittstelle zu entfernen?</translation>
+    </message>
+    <message>
+        <source>Its programs won&apos;t be bound: they&apos;ll connect by any interface.</source>
+        <translation>Ihre Programme werden nicht gebunden: Sie verbinden sich über jede Schnittstelle.</translation>
+    </message>
+    <message>
+        <source>Interfaces</source>
+        <translation>Schnittstellen</translation>
+    </message>
+</context>
+<context>
     <name>CommandPasswordDialog</name>
     <message>
         <source>Allow this command from the command line?</source>
@@ -969,6 +1075,10 @@ Stellen Sie sicher, dass Sie eine neue Sicherung haben.</translation>
         <translation>Proxy-Relay eines unbekannten Programms</translation>
     </message>
     <message>
+        <source>Not bound to its interface</source>
+        <translation>Nicht an seine Schnittstelle gebunden</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>Unbekannt</translation>
     </message>
@@ -1015,6 +1125,30 @@ Stellen Sie sicher, dass Sie eine neue Sicherung haben.</translation>
     <message>
         <source>IPv6 isn&apos;t proxied with the &quot;Proxy IPv6&quot; option off</source>
         <translation>IPv6 wird bei ausgeschalteter Option &quot;Proxy für IPv6&quot; nicht über Proxy geleitet</translation>
+    </message>
+    <message>
+        <source>E.g. the connection came to the address of another interface, the program&apos;s
+interface isn&apos;t connected or has no address of the IP version</source>
+        <translation>Z. B. ging die Verbindung an der Adresse einer anderen Schnittstelle ein, die Schnittstelle
+des Programms ist nicht verbunden oder hat keine Adresse der IP-Version</translation>
+    </message>
+    <message>
+        <source>E.g. the program&apos;s interface isn&apos;t connected, has no address of the IP version
+or the connection was opened before its address was changed</source>
+        <translation>Z. B. ist die Schnittstelle des Programms nicht verbunden, hat keine Adresse
+der IP-Version oder die Verbindung wurde vor der Änderung ihrer Adresse geöffnet</translation>
+    </message>
+    <message>
+        <source>E.g. the program&apos;s interface isn&apos;t connected, has no address of the IP version,
+its &quot;Bind UDP&quot; option is off or the program&apos;s socket was opened
+before the interface was set: restart the program</source>
+        <translation>Z. B. ist die Schnittstelle des Programms nicht verbunden, hat keine Adresse der
+IP-Version, ihre Option &quot;UDP binden&quot; ist ausgeschaltet oder der Socket des Programms
+wurde vor der Auswahl der Schnittstelle geöffnet: Starten Sie das Programm neu</translation>
+    </message>
+    <message>
+        <source>Only TCP and UDP are bound: the other protocols (e.g. ICMP) are blocked</source>
+        <translation>Nur TCP und UDP werden gebunden: Die anderen Protokolle (z. B. ICMP) werden blockiert</translation>
     </message>
     <message>
         <source>Dropped</source>
@@ -3927,6 +4061,24 @@ damit der Datenverkehr vor dem Start der Firewall und während sie gestoppt ist 
         <translation>Proxys</translation>
     </message>
     <message>
+        <source>Interface: the connections to and from the Internet go by this network
+interface only, else they&apos;re blocked.
+
+The program&apos;s DNS queries aren&apos;t bound: they&apos;re sent by the Windows DNS Client.
+
+It isn&apos;t used, when the program has a proxy.</source>
+        <translation>Schnittstelle: Die Verbindungen zum und vom Internet gehen nur über diese
+Netzwerkschnittstelle, sonst werden sie blockiert.
+
+Die DNS-Anfragen des Programms werden nicht gebunden: Sie werden vom DNS-Client von Windows gesendet.
+
+Wird nicht verwendet, wenn das Programm einen Proxy hat.</translation>
+    </message>
+    <message>
+        <source>Interfaces</source>
+        <translation>Schnittstellen</translation>
+    </message>
+    <message>
         <source>Download:</source>
         <translation>Download:</translation>
     </message>
@@ -3941,6 +4093,10 @@ damit der Datenverkehr vor dem Start der Firewall und während sie gestoppt ist 
     <message>
         <source>No Proxy</source>
         <translation>Kein Proxy</translation>
+    </message>
+    <message>
+        <source>Any Interface</source>
+        <translation>Beliebige Schnittstelle</translation>
     </message>
     <message>
         <source>Add Filter</source>
@@ -6020,6 +6176,10 @@ Ein als eigenes Programm hinzugefügter Pfad bleibt separat.</translation>
     <message>
         <source>Proxies</source>
         <translation>Proxys</translation>
+    </message>
+    <message>
+        <source>Interfaces</source>
+        <translation>Schnittstellen</translation>
     </message>
     <message>
         <source>Time Periods</source>

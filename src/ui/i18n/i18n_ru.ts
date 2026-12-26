@@ -485,6 +485,112 @@ Make sure that you have a fresh backup.</source>
     </message>
 </context>
 <context>
+    <name>BindEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>Наименование:</translation>
+    </message>
+    <message>
+        <source>Network Interface:</source>
+        <translation>Сетевой интерфейс:</translation>
+    </message>
+    <message>
+        <source>Select the interface</source>
+        <translation>Выберите интерфейс</translation>
+    </message>
+    <message>
+        <source>The interface of a VPN may be listed only while the VPN is connected.</source>
+        <translation>Интерфейс VPN может быть в списке, только пока VPN подключён.</translation>
+    </message>
+    <message>
+        <source>Bind UDP</source>
+        <translation>Привязывать UDP</translation>
+    </message>
+    <message>
+        <source>Bind UDP: the programs&apos; UDP goes by the interface to the local network too, and can&apos;t be sent to the localhost (127.0.0.1) from the same socket.
+When off, the programs&apos; UDP connections to the Internet are blocked.</source>
+        <translation>Привязывать UDP: UDP программ идёт через интерфейс и в локальную сеть тоже, а на локальный хост (127.0.0.1) из того же сокета не отправляется.
+Если выключено, UDP-соединения программ с Интернетом блокируются.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>ОК</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Отмена</translation>
+    </message>
+    <message>
+        <source>Edit Interface</source>
+        <translation>Редактирование интерфейса</translation>
+    </message>
+    <message>
+        <source>Not found: %1</source>
+        <translation>Не найден: %1</translation>
+    </message>
+</context>
+<context>
+    <name>BindListModel</name>
+    <message>
+        <source>No address</source>
+        <translation>Нет адреса</translation>
+    </message>
+    <message>
+        <source>The interface isn&apos;t connected: its programs&apos; connections are blocked</source>
+        <translation>Интерфейс не подключён: соединения его программ блокируются</translation>
+    </message>
+    <message>
+        <source>Not found</source>
+        <translation>Не найден</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Наименование</translation>
+    </message>
+    <message>
+        <source>Network Interface</source>
+        <translation>Сетевой интерфейс</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Адрес</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>Время изменения</translation>
+    </message>
+</context>
+<context>
+    <name>BindsController</name>
+    <message>
+        <source>Interface Configuration Error</source>
+        <translation>Ошибка конфигурации интерфейса</translation>
+    </message>
+    <message>
+        <source>Cannot edit Interface</source>
+        <translation>Невозможно изменить интерфейс</translation>
+    </message>
+    <message>
+        <source>Cannot delete Interface</source>
+        <translation>Невозможно удалить интерфейс</translation>
+    </message>
+</context>
+<context>
+    <name>BindsWindow</name>
+    <message>
+        <source>Are you sure to remove selected interface?</source>
+        <translation>Удалить выбранный интерфейс?</translation>
+    </message>
+    <message>
+        <source>Its programs won&apos;t be bound: they&apos;ll connect by any interface.</source>
+        <translation>Его программы не будут привязаны: они будут соединяться через любой интерфейс.</translation>
+    </message>
+    <message>
+        <source>Interfaces</source>
+        <translation>Интерфейсы</translation>
+    </message>
+</context>
+<context>
     <name>CommandPasswordDialog</name>
     <message>
         <source>Allow this command from the command line?</source>
@@ -969,6 +1075,10 @@ Make sure that you have a fresh backup.</source>
         <translation>Ретранслятор прокси неизвестной программы</translation>
     </message>
     <message>
+        <source>Not bound to its interface</source>
+        <translation>Не привязано к своему интерфейсу</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>Неизвестно</translation>
     </message>
@@ -1015,6 +1125,30 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>IPv6 isn&apos;t proxied with the &quot;Proxy IPv6&quot; option off</source>
         <translation>IPv6 не проксируется с выключенной опцией &quot;Проксировать IPv6&quot;</translation>
+    </message>
+    <message>
+        <source>E.g. the connection came to the address of another interface, the program&apos;s
+interface isn&apos;t connected or has no address of the IP version</source>
+        <translation>Например, соединение пришло на адрес другого интерфейса, интерфейс
+программы не подключён или не имеет адреса этой версии IP</translation>
+    </message>
+    <message>
+        <source>E.g. the program&apos;s interface isn&apos;t connected, has no address of the IP version
+or the connection was opened before its address was changed</source>
+        <translation>Например, интерфейс программы не подключён, не имеет адреса
+этой версии IP или соединение открыто до смены его адреса</translation>
+    </message>
+    <message>
+        <source>E.g. the program&apos;s interface isn&apos;t connected, has no address of the IP version,
+its &quot;Bind UDP&quot; option is off or the program&apos;s socket was opened
+before the interface was set: restart the program</source>
+        <translation>Например, интерфейс программы не подключён, не имеет адреса
+этой версии IP, его опция &quot;Привязывать UDP&quot; выключена или сокет
+программы открыт до выбора интерфейса: перезапустите программу</translation>
+    </message>
+    <message>
+        <source>Only TCP and UDP are bound: the other protocols (e.g. ICMP) are blocked</source>
+        <translation>Привязываются только TCP и UDP: остальные протоколы (например, ICMP) блокируются</translation>
     </message>
     <message>
         <source>Dropped</source>
@@ -3927,6 +4061,24 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <translation>Прокси</translation>
     </message>
     <message>
+        <source>Interface: the connections to and from the Internet go by this network
+interface only, else they&apos;re blocked.
+
+The program&apos;s DNS queries aren&apos;t bound: they&apos;re sent by the Windows DNS Client.
+
+It isn&apos;t used, when the program has a proxy.</source>
+        <translation>Интерфейс: входящие и исходящие соединения с Интернетом идут только через этот
+сетевой интерфейс, иначе они блокируются.
+
+DNS-запросы программы не привязываются: их отправляет DNS-клиент Windows.
+
+Не используется, если у программы есть прокси.</translation>
+    </message>
+    <message>
+        <source>Interfaces</source>
+        <translation>Интерфейсы</translation>
+    </message>
+    <message>
         <source>Download:</source>
         <translation>Загрузка:</translation>
     </message>
@@ -3941,6 +4093,10 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
     <message>
         <source>No Proxy</source>
         <translation>Без прокси</translation>
+    </message>
+    <message>
+        <source>Any Interface</source>
+        <translation>Любой интерфейс</translation>
     </message>
     <message>
         <source>Add Filter</source>
@@ -6020,6 +6176,10 @@ A path added as a Program of its own stays apart.</source>
     <message>
         <source>Proxies</source>
         <translation>Прокси</translation>
+    </message>
+    <message>
+        <source>Interfaces</source>
+        <translation>Интерфейсы</translation>
     </message>
     <message>
         <source>Time Periods</source>

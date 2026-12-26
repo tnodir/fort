@@ -485,6 +485,112 @@ Assicurati di avere un nuovo backup.</translation>
     </message>
 </context>
 <context>
+    <name>BindEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>Nome:</translation>
+    </message>
+    <message>
+        <source>Network Interface:</source>
+        <translation>Interfaccia di rete:</translation>
+    </message>
+    <message>
+        <source>Select the interface</source>
+        <translation>Seleziona l&apos;interfaccia</translation>
+    </message>
+    <message>
+        <source>The interface of a VPN may be listed only while the VPN is connected.</source>
+        <translation>L&apos;interfaccia di una VPN può essere elencata solo mentre la VPN è connessa.</translation>
+    </message>
+    <message>
+        <source>Bind UDP</source>
+        <translation>Associa UDP</translation>
+    </message>
+    <message>
+        <source>Bind UDP: the programs&apos; UDP goes by the interface to the local network too, and can&apos;t be sent to the localhost (127.0.0.1) from the same socket.
+When off, the programs&apos; UDP connections to the Internet are blocked.</source>
+        <translation>Associa UDP: l&apos;UDP dei programmi passa dall&apos;interfaccia anche verso la rete locale e non può essere inviato a localhost (127.0.0.1) dallo stesso socket.
+Se disattivato, le connessioni UDP dei programmi verso Internet vengono bloccate.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>Ok</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annulla</translation>
+    </message>
+    <message>
+        <source>Edit Interface</source>
+        <translation>Modifica interfaccia</translation>
+    </message>
+    <message>
+        <source>Not found: %1</source>
+        <translation>Non trovata: %1</translation>
+    </message>
+</context>
+<context>
+    <name>BindListModel</name>
+    <message>
+        <source>No address</source>
+        <translation>Nessun indirizzo</translation>
+    </message>
+    <message>
+        <source>The interface isn&apos;t connected: its programs&apos; connections are blocked</source>
+        <translation>L&apos;interfaccia non è connessa: le connessioni dei suoi programmi vengono bloccate</translation>
+    </message>
+    <message>
+        <source>Not found</source>
+        <translation>Non trovata</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Nome</translation>
+    </message>
+    <message>
+        <source>Network Interface</source>
+        <translation>Interfaccia di rete</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Indirizzo</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>Cambia ora</translation>
+    </message>
+</context>
+<context>
+    <name>BindsController</name>
+    <message>
+        <source>Interface Configuration Error</source>
+        <translation>Errore configurazione interfaccia</translation>
+    </message>
+    <message>
+        <source>Cannot edit Interface</source>
+        <translation>Impossibile modificare l&apos;interfaccia</translation>
+    </message>
+    <message>
+        <source>Cannot delete Interface</source>
+        <translation>Impossibile eliminare l&apos;interfaccia</translation>
+    </message>
+</context>
+<context>
+    <name>BindsWindow</name>
+    <message>
+        <source>Are you sure to remove selected interface?</source>
+        <translation>Sei sicuro di rimuovere l&apos;interfaccia selezionata?</translation>
+    </message>
+    <message>
+        <source>Its programs won&apos;t be bound: they&apos;ll connect by any interface.</source>
+        <translation>I suoi programmi non saranno associati: si connetteranno da qualsiasi interfaccia.</translation>
+    </message>
+    <message>
+        <source>Interfaces</source>
+        <translation>Interfacce</translation>
+    </message>
+</context>
+<context>
     <name>CommandPasswordDialog</name>
     <message>
         <source>Allow this command from the command line?</source>
@@ -969,6 +1075,10 @@ Assicurati di avere un nuovo backup.</translation>
         <translation>Relay proxy di un programma sconosciuto</translation>
     </message>
     <message>
+        <source>Not bound to its interface</source>
+        <translation>Non associata alla sua interfaccia</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>Sconosciuto</translation>
     </message>
@@ -1015,6 +1125,30 @@ Assicurati di avere un nuovo backup.</translation>
     <message>
         <source>IPv6 isn&apos;t proxied with the &quot;Proxy IPv6&quot; option off</source>
         <translation>IPv6 non passa dal proxy con l&apos;opzione &quot;Proxy IPv6&quot; disattivata</translation>
+    </message>
+    <message>
+        <source>E.g. the connection came to the address of another interface, the program&apos;s
+interface isn&apos;t connected or has no address of the IP version</source>
+        <translation>Ad es. la connessione è arrivata all&apos;indirizzo di un&apos;altra interfaccia, l&apos;interfaccia
+del programma non è connessa o non ha un indirizzo della versione IP</translation>
+    </message>
+    <message>
+        <source>E.g. the program&apos;s interface isn&apos;t connected, has no address of the IP version
+or the connection was opened before its address was changed</source>
+        <translation>Ad es. l&apos;interfaccia del programma non è connessa, non ha un indirizzo della
+versione IP o la connessione è stata aperta prima del cambio del suo indirizzo</translation>
+    </message>
+    <message>
+        <source>E.g. the program&apos;s interface isn&apos;t connected, has no address of the IP version,
+its &quot;Bind UDP&quot; option is off or the program&apos;s socket was opened
+before the interface was set: restart the program</source>
+        <translation>Ad es. l&apos;interfaccia del programma non è connessa, non ha un indirizzo della
+versione IP, la sua opzione &quot;Associa UDP&quot; è disattivata o il socket del
+programma è stato aperto prima della scelta dell&apos;interfaccia: riavvia il programma</translation>
+    </message>
+    <message>
+        <source>Only TCP and UDP are bound: the other protocols (e.g. ICMP) are blocked</source>
+        <translation>Solo TCP e UDP vengono associati: gli altri protocolli (ad es. ICMP) vengono bloccati</translation>
     </message>
     <message>
         <source>Dropped</source>
@@ -3927,6 +4061,24 @@ così il traffico è bloccato prima dell&apos;avvio del firewall e mentre è fer
         <translation>Proxy</translation>
     </message>
     <message>
+        <source>Interface: the connections to and from the Internet go by this network
+interface only, else they&apos;re blocked.
+
+The program&apos;s DNS queries aren&apos;t bound: they&apos;re sent by the Windows DNS Client.
+
+It isn&apos;t used, when the program has a proxy.</source>
+        <translation>Interfaccia: le connessioni da e verso Internet passano solo da questa interfaccia
+di rete, altrimenti vengono bloccate.
+
+Le query DNS del programma non vengono associate: le invia il client DNS di Windows.
+
+Non è usata quando il programma ha un proxy.</translation>
+    </message>
+    <message>
+        <source>Interfaces</source>
+        <translation>Interfacce</translation>
+    </message>
+    <message>
         <source>Download:</source>
         <translation>Scarica:</translation>
     </message>
@@ -3941,6 +4093,10 @@ così il traffico è bloccato prima dell&apos;avvio del firewall e mentre è fer
     <message>
         <source>No Proxy</source>
         <translation>Nessun proxy</translation>
+    </message>
+    <message>
+        <source>Any Interface</source>
+        <translation>Qualsiasi interfaccia</translation>
     </message>
     <message>
         <source>Add Filter</source>
@@ -6020,6 +6176,10 @@ Un percorso aggiunto come programma a sé resta separato.</translation>
     <message>
         <source>Proxies</source>
         <translation>Proxy</translation>
+    </message>
+    <message>
+        <source>Interfaces</source>
+        <translation>Interfacce</translation>
     </message>
     <message>
         <source>Time Periods</source>

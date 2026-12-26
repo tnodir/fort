@@ -483,6 +483,111 @@ Make sure that you have a fresh backup.</source>
     </message>
 </context>
 <context>
+    <name>BindEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Network Interface:</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Select the interface</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>The interface of a VPN may be listed only while the VPN is connected.</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Bind UDP</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Bind UDP: the programs&apos; UDP goes by the interface to the local network too, and can&apos;t be sent to the localhost (127.0.0.1) from the same socket.
+When off, the programs&apos; UDP connections to the Internet are blocked.</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Edit Interface</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Not found: %1</source>
+        <translation></translation>
+    </message>
+</context>
+<context>
+    <name>BindListModel</name>
+    <message>
+        <source>No address</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>The interface isn&apos;t connected: its programs&apos; connections are blocked</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Not found</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Network Interface</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation></translation>
+    </message>
+</context>
+<context>
+    <name>BindsController</name>
+    <message>
+        <source>Interface Configuration Error</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Cannot edit Interface</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Cannot delete Interface</source>
+        <translation></translation>
+    </message>
+</context>
+<context>
+    <name>BindsWindow</name>
+    <message>
+        <source>Are you sure to remove selected interface?</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Its programs won&apos;t be bound: they&apos;ll connect by any interface.</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Interfaces</source>
+        <translation></translation>
+    </message>
+</context>
+<context>
     <name>CommandPasswordDialog</name>
     <message>
         <source>Allow this command from the command line?</source>
@@ -967,6 +1072,10 @@ Make sure that you have a fresh backup.</source>
         <translation></translation>
     </message>
     <message>
+        <source>Not bound to its interface</source>
+        <translation></translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation></translation>
     </message>
@@ -1012,6 +1121,26 @@ Make sure that you have a fresh backup.</source>
     </message>
     <message>
         <source>IPv6 isn&apos;t proxied with the &quot;Proxy IPv6&quot; option off</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>E.g. the connection came to the address of another interface, the program&apos;s
+interface isn&apos;t connected or has no address of the IP version</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>E.g. the program&apos;s interface isn&apos;t connected, has no address of the IP version
+or the connection was opened before its address was changed</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>E.g. the program&apos;s interface isn&apos;t connected, has no address of the IP version,
+its &quot;Bind UDP&quot; option is off or the program&apos;s socket was opened
+before the interface was set: restart the program</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Only TCP and UDP are bound: the other protocols (e.g. ICMP) are blocked</source>
         <translation></translation>
     </message>
     <message>
@@ -3863,6 +3992,19 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <translation></translation>
     </message>
     <message>
+        <source>Interface: the connections to and from the Internet go by this network
+interface only, else they&apos;re blocked.
+
+The program&apos;s DNS queries aren&apos;t bound: they&apos;re sent by the Windows DNS Client.
+
+It isn&apos;t used, when the program has a proxy.</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Interfaces</source>
+        <translation></translation>
+    </message>
+    <message>
         <source>Download:</source>
         <translation></translation>
     </message>
@@ -3876,6 +4018,10 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
     </message>
     <message>
         <source>No Proxy</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Any Interface</source>
         <translation></translation>
     </message>
     <message>
@@ -5920,6 +6066,10 @@ A path added as a Program of its own stays apart.</source>
     </message>
     <message>
         <source>Proxies</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Interfaces</source>
         <translation></translation>
     </message>
     <message>
