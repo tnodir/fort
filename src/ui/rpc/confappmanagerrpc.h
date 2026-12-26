@@ -22,6 +22,9 @@ public:
     bool purgeApps() override;
     bool updateAppsBlocked(const QVector<qint64> &appIdList, App::Action action) override;
     bool updateAppsTimer(const QVector<qint64> &appIdList, int minutes) override;
+    bool updateAppsGroup(const QVector<qint64> &appIdList, quint8 groupId, bool enabled) override;
+    bool addAppsRule(const QVector<qint64> &appIdList, quint16 ruleId) override;
+    bool updateAppsProxy(const QVector<qint64> &appIdList, quint8 proxyId) override;
 
     bool importAppsBackup(const QString &path) override;
 

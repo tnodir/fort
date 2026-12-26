@@ -24,6 +24,8 @@ public:
     static const char *const sqlDeleteAppAlerts;
     static const char *const sqlUpdateAppBlocked;
     static const char *const sqlUpdateAppTimer;
+    static const char *const sqlUpdateAppGroups;
+    static const char *const sqlUpdateAppProxy;
 };
 
 #endif // CONFAPPSQL_H
