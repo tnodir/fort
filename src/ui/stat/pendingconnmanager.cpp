@@ -229,10 +229,13 @@ void PendingConnManager::reauthApps(const QVector<qint64> &appIdList)
 
 void PendingConnManager::reauthAppConns(const App &app)
 {
+    // The blocked program's connections asked by a Rule are blocked too
+    const bool withRuleAsked = app.blocked;
+
     SqliteStmt stmt;
     if (!DbQuery(roSqliteDb())
                     .sql(StatSql::sqlSelectAppPendingConns)
-                    .vars({ app.appId, app.connFilterPath(), expireTime() })
+                    .vars({ app.appId, app.connFilterPath(), expireTime(), withRuleAsked })
                     .prepare(stmt))
         return;
 

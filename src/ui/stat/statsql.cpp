@@ -209,12 +209,12 @@ const char *const StatSql::sqlSelectOldestConnApp =
         "  WHERE t.conn_time > ?1"
         "  ORDER BY t.conn_id LIMIT 1;";
 
-/* By the app deciding the connection: the inherited one, if any */
+/* By the app deciding the connection: the inherited one, if any; ?4: asked by a Rule too */
 const char *const StatSql::sqlSelectAppPendingConns =
         "SELECT t.conn_id, t.flow_id FROM conn t"
         "  JOIN app a ON a.app_id = IFNULL(t.inherit_app_id, t.app_id)"
         "  WHERE (a.conf_app_id = ?1 OR a.path = ?2)"
-        "    AND t.conn_time > ?3 AND t.app_asked;";
+        "    AND t.conn_time > ?3 AND (t.app_asked OR ?4);";
 
 const char *const StatSql::sqlSelectAppPendingConnsCount =
         "SELECT COUNT(*) FROM conn t"
