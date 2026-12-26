@@ -4122,6 +4122,10 @@ Controllare un altro programma con lo stesso percorso.</translation>
         <translation>Impossibile aggiornare stato programma</translation>
     </message>
     <message>
+        <source>Cannot add rule: %1 already has the maximum number of rules (%2).</source>
+        <translation>Impossibile aggiungere la regola: %1 ha già il numero massimo di regole (%2).</translation>
+    </message>
+    <message>
         <source>Cannot delete program</source>
         <translation>Impossibile eliminare programma</translation>
     </message>

@@ -4122,6 +4122,10 @@ Por favor verifique se existe outro programa com o mesmo caminho.</translation>
         <translation>Não é possível atualizar o estado do programa&apos;s</translation>
     </message>
     <message>
+        <source>Cannot add rule: %1 already has the maximum number of rules (%2).</source>
+        <translation>Não é possível adicionar a regra: %1 já atingiu o número máximo de regras (%2).</translation>
+    </message>
+    <message>
         <source>Cannot delete program</source>
         <translation>Não foi possível excluir o programa</translation>
     </message>

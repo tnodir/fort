@@ -4122,6 +4122,10 @@ Please check other program with the same path.</source>
         <translation>Невозможно обновить состояние программы</translation>
     </message>
     <message>
+        <source>Cannot add rule: %1 already has the maximum number of rules (%2).</source>
+        <translation>Невозможно добавить правило: %1 уже имеет максимальное количество правил (%2).</translation>
+    </message>
+    <message>
         <source>Cannot delete program</source>
         <translation>Невозможно удалить программу</translation>
     </message>

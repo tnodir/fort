@@ -4122,6 +4122,10 @@ Vui lòng kiểm tra chương trình khác có cùng đường dẫn.</translati
         <translation>Không thể cập nhật trạng thái của chương trình</translation>
     </message>
     <message>
+        <source>Cannot add rule: %1 already has the maximum number of rules (%2).</source>
+        <translation>Không thể thêm quy tắc: %1 đã đạt số lượng quy tắc tối đa (%2).</translation>
+    </message>
+    <message>
         <source>Cannot delete program</source>
         <translation>Không thể xóa chương trình</translation>
     </message>

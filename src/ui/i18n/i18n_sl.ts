@@ -4122,6 +4122,10 @@ Preverite drug program z isto potjo.</translation>
         <translation>Ni mogoče posodobiti stanja programa</translation>
     </message>
     <message>
+        <source>Cannot add rule: %1 already has the maximum number of rules (%2).</source>
+        <translation>Pravila ni mogoče dodati: %1 že ima največje število pravil (%2).</translation>
+    </message>
+    <message>
         <source>Cannot delete program</source>
         <translation>Programa ni mogoče izbrisati</translation>
     </message>

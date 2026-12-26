@@ -4125,6 +4125,10 @@ Por favor, verifica si hay otro programa con la misma ruta.</translation>
         <translation>No se puede actualizar el estado del programa</translation>
     </message>
     <message>
+        <source>Cannot add rule: %1 already has the maximum number of rules (%2).</source>
+        <translation>No se puede añadir la regla: %1 ya tiene el número máximo de reglas (%2).</translation>
+    </message>
+    <message>
         <source>Cannot delete program</source>
         <translation>No se puede eliminar el programa</translation>
     </message>

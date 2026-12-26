@@ -4121,6 +4121,10 @@ Lütfen aynı yolu kullanan başka bir programı dene.</translation>
         <translation>&apos; Programın Durumu Güncellenemiyor</translation>
     </message>
     <message>
+        <source>Cannot add rule: %1 already has the maximum number of rules (%2).</source>
+        <translation>Kural eklenemiyor: %1 zaten maksimum kural sayısına (%2) sahip.</translation>
+    </message>
+    <message>
         <source>Cannot delete program</source>
         <translation>Program Silinemiyor</translation>
     </message>

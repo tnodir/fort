@@ -4122,6 +4122,10 @@ Please check other program with the same path.</source>
         <translation>プログラムの状態を更新できません</translation>
     </message>
     <message>
+        <source>Cannot add rule: %1 already has the maximum number of rules (%2).</source>
+        <translation>ルールを追加できません: %1 にはすでに最大数のルール (%2) が設定されています。</translation>
+    </message>
+    <message>
         <source>Cannot delete program</source>
         <translation>プログラムを削除できません</translation>
     </message>

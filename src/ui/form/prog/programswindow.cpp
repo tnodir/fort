@@ -2,6 +2,7 @@
 
 #include <QActionGroup>
 #include <QCheckBox>
+#include <QCoreApplication>
 #include <QDragEnterEvent>
 #include <QDropEvent>
 #include <QHeaderView>
@@ -24,11 +25,16 @@
 #include <form/controls/selector/groupsselector.h>
 #include <form/controls/tableview.h>
 #include <form/dialog/dialogsizekeeper.h>
+#include <form/rule/ruleswindow.h>
 #include <fortglobal.h>
 #include <fortsettings.h>
 #include <manager/windowmanager.h>
 #include <model/applistmodel.h>
+#include <model/grouplistmodel.h>
+#include <model/proxylistmodel.h>
+#include <model/rulelistmodel.h>
 #include <user/iniuser.h>
+#include <util/conf/confutil.h>
 #include <util/fileutil.h>
 #include <util/iconcache.h>
 #include <util/iconutil.h>
@@ -151,6 +157,10 @@ void ProgramsWindow::retranslateUi()
     m_actAddWildcard->setText(tr("Add Wildcard"));
     m_actEditApp->setText(tr("Edit"));
     m_actRemoveApp->setText(tr("Remove"));
+
+    m_groupsMenu->setTitle(AppListModel::columnName(AppListColumn::Groups));
+    m_actSelectRule->setText(QCoreApplication::translate("RuleSelector", "Select Rule"));
+    m_proxyMenu->setTitle(AppListModel::columnName(AppListColumn::Proxy));
 
     m_actAppCopyPath->setText(tr("Copy Path"));
     m_actAppOpenFolder->setText(tr("Open Folder"));
@@ -299,6 +309,9 @@ void ProgramsWindow::setupEditMenu()
     setupEditMenuProgramActions(menu);
     menu->addSeparator();
 
+    setupEditMenuAssignActions(menu);
+    menu->addSeparator();
+
     setupEditMenuPathActions(menu);
     menu->addSeparator();
 
@@ -361,6 +374,16 @@ void ProgramsWindow::setupEditMenuProgramActions(QMenu *menu)
     m_actRemoveApp->setShortcut(Qt::Key_Delete);
 }
 
+void ProgramsWindow::setupEditMenuAssignActions(QMenu *menu)
+{
+    setupGroupsMenu(menu);
+
+    m_actSelectRule = menu->addAction(IconCache::icon(":/icons/script.png"), QString());
+    m_actSelectRule->setObjectName("actSelectRule");
+
+    setupProxyMenu(menu);
+}
+
 void ProgramsWindow::setupEditMenuPathActions(QMenu *menu)
 {
     m_actAppCopyPath = menu->addAction(IconCache::icon(":/icons/page_copy.png"), QString());
@@ -398,6 +421,7 @@ void ProgramsWindow::setupEditMenuMiscActions(QMenu *menu)
 
 void ProgramsWindow::setupEditMenuConnections()
 {
+    connect(m_actSelectRule, &QAction::triggered, this, &ProgramsWindow::selectRuleForSelectedApps);
     connect(m_actAllowApp, &QAction::triggered, this,
             [&] { updateSelectedApps(App::ActionAllow); });
     connect(m_actBlockApp, &QAction::triggered, this,
@@ -440,6 +464,152 @@ void ProgramsWindow::setupTimerMenuActions()
         const int minutes = a->data().toInt();
         ctrl()->updateAppsTimer(selectedAppIdList(), minutes);
     });
+}
+
+void ProgramsWindow::setupGroupsMenu(QMenu *menu)
+{
+    m_groupsMenuLayout = new QVBoxLayout();
+
+    m_groupsMenu = MenuUtil::createMenuByLayout(m_groupsMenuLayout, menu);
+    m_groupsMenu->setObjectName("groupsMenu");
+    m_groupsMenu->setIcon(IconCache::icon(":/icons/application_double.png"));
+
+    menu->addMenu(m_groupsMenu);
+
+    connect(m_groupsMenu, &QMenu::aboutToShow, this, &ProgramsWindow::updateGroupsMenu);
+}
+
+void ProgramsWindow::updateGroupsMenu()
+{
+    ControlUtil::clearLayout(m_groupsMenuLayout);
+
+    const auto appIdList = selectedAppIdList();
+    const auto masks = selectedAppsGroupsMasks(appIdList);
+
+    const auto groupsModel = groupListModel();
+    const int count = qMin(groupsModel->rowCount(), ConfUtil::groupMaxCount());
+
+    for (int row = 0; row < count; ++row) {
+        const auto &groupRow = groupsModel->groupRowAt(row);
+        m_groupsMenuLayout->addWidget(createGroupMenuCheckBox(appIdList, groupRow, masks));
+    }
+}
+
+std::pair<quint32, quint32> ProgramsWindow::selectedAppsGroupsMasks(
+        const QVector<qint64> &appIdList) const
+{
+    quint32 allMask = appIdList.isEmpty() ? 0 : quint32(-1);
+    quint32 anyMask = 0;
+
+    for (const qint64 appId : appIdList) {
+        const quint32 groups = confAppManager()->appById(appId).groups;
+        allMask &= groups;
+        anyMask |= groups;
+    }
+
+    return { allMask, anyMask };
+}
+
+QCheckBox *ProgramsWindow::createGroupMenuCheckBox(const QVector<qint64> &appIdList,
+        const GroupRow &groupRow, std::pair<quint32, quint32> masks)
+{
+    const quint32 bit = (quint32(1) << (groupRow.groupId - 1));
+    const bool isAll = (masks.first & bit) != 0;
+    const bool isMixed = !isAll && (masks.second & bit) != 0;
+
+    Qt::CheckState state = Qt::Unchecked;
+    if (isAll) {
+        state = Qt::Checked;
+    } else if (isMixed) {
+        state = Qt::PartiallyChecked;
+    }
+
+    auto cb = new QCheckBox(GroupListModel::menuLabel(groupRow), m_groupsMenu);
+    cb->setTristate(isMixed);
+    cb->setCheckState(state);
+
+    connect(cb, &QCheckBox::clicked, this, [this, cb, appIdList, groupId = groupRow.groupId] {
+        if (cb->isTristate()) {
+            cb->setTristate(false);
+            cb->setCheckState(Qt::Checked);
+        }
+        ctrl()->updateAppsGroup(appIdList, groupId, cb->isChecked());
+    });
+
+    return cb;
+}
+
+void ProgramsWindow::selectRuleForSelectedApps()
+{
+    const auto appIdList = selectedAppIdList();
+    if (appIdList.isEmpty())
+        return;
+
+    auto rulesDialog = RulesWindow::showRulesDialog(Rule::assignedRuleTypes(), this);
+
+    connect(rulesDialog, &RulesWindow::ruleSelected, this,
+            [this, appIdList](const RuleRow &ruleRow) {
+                ctrl()->addAppsRule(appIdList, ruleRow.ruleId);
+            });
+}
+
+void ProgramsWindow::setupProxyMenu(QMenu *menu)
+{
+    m_proxyMenu = menu->addMenu(IconCache::icon(":/icons/link.png"), QString());
+    m_proxyMenu->setObjectName("proxyMenu");
+
+    m_proxyMenuActions = new QActionGroup(m_proxyMenu);
+    m_proxyMenuActions->setExclusive(true);
+
+    connect(m_proxyMenu, &QMenu::aboutToShow, this, &ProgramsWindow::updateProxyMenu);
+    connect(m_proxyMenuActions, &QActionGroup::triggered, this, [this](const QAction *a) {
+        ctrl()->updateAppsProxy(selectedAppIdList(), quint8(a->data().toUInt()));
+    });
+}
+
+void ProgramsWindow::updateProxyMenu()
+{
+    m_proxyMenu->clear();
+
+    const int commonProxyId = selectedAppsCommonProxyId(selectedAppIdList());
+
+    addProxyMenuAction(
+            QCoreApplication::translate("ProgNetworkPage", "No Proxy"), 0, commonProxyId);
+    addProxyMenuAction(ProxyListModel::defaultProxyText(), App::ProxyIdDefault, commonProxyId);
+
+    if (proxyListModel()->rowCount() > 0) {
+        m_proxyMenu->addSeparator();
+    }
+
+    proxyListModel()->addProxyItems([this, commonProxyId](const QString &name, int proxyId) {
+        addProxyMenuAction(name, quint8(proxyId), commonProxyId);
+    });
+}
+
+int ProgramsWindow::selectedAppsCommonProxyId(const QVector<qint64> &appIdList) const
+{
+    int commonProxyId = -1;
+
+    for (const qint64 appId : appIdList) {
+        const int proxyId = int(confAppManager()->appById(appId).proxyId);
+        if (commonProxyId < 0) {
+            commonProxyId = proxyId;
+        } else if (commonProxyId != proxyId) {
+            return -1;
+        }
+    }
+
+    return commonProxyId;
+}
+
+void ProgramsWindow::addProxyMenuAction(const QString &text, quint8 proxyId, int commonProxyId)
+{
+    auto a = m_proxyMenu->addAction(text);
+    a->setData(int(proxyId));
+    a->setCheckable(true);
+    a->setChecked(int(proxyId) == commonProxyId);
+
+    m_proxyMenuActions->addAction(a);
 }
 
 void ProgramsWindow::setupEditSearch()
@@ -682,29 +852,36 @@ void ProgramsWindow::setupAppInfoRow()
 
 void ProgramsWindow::setupTableAppsChanged()
 {
-    const auto refreshTableAppsChanged = [&] {
-        const int appIndex = appListCurrentIndex();
-        const bool appSelected = (appIndex >= 0);
-        m_timerMenu->setEnabled(appSelected);
-        m_actAllowApp->setEnabled(appSelected);
-        m_actBlockApp->setEnabled(appSelected);
-        m_actAskApp->setEnabled(appSelected);
-        m_actKillApp->setEnabled(appSelected);
-        m_actEditApp->setEnabled(appSelected);
-        m_actRemoveApp->setEnabled(appSelected);
-        m_actAppCopyPath->setEnabled(appSelected);
-        m_actAppOpenFolder->setEnabled(appSelected);
-        m_actAppConns->setEnabled(appSelected);
-        m_btAllowApp->setEnabled(appSelected);
-        m_btBlockApp->setEnabled(appSelected);
-        m_btAskApp->setEnabled(appSelected);
-        m_btRemoveApp->setEnabled(appSelected);
-        m_appInfoRow->setVisible(appSelected);
-    };
-
     refreshTableAppsChanged();
 
-    connect(m_appListView, &TableView::currentIndexChanged, this, refreshTableAppsChanged);
+    connect(m_appListView, &TableView::currentIndexChanged, this,
+            &ProgramsWindow::refreshTableAppsChanged);
+    connect(groupListModel(), &QAbstractItemModel::modelReset, this,
+            &ProgramsWindow::refreshTableAppsChanged);
+}
+
+void ProgramsWindow::refreshTableAppsChanged()
+{
+    const int appIndex = appListCurrentIndex();
+    const bool appSelected = (appIndex >= 0);
+    m_timerMenu->setEnabled(appSelected);
+    m_groupsMenu->setEnabled(appSelected && groupListModel()->rowCount() > 0);
+    m_actSelectRule->setEnabled(appSelected);
+    m_proxyMenu->setEnabled(appSelected && Proxy::isSupported());
+    m_actAllowApp->setEnabled(appSelected);
+    m_actBlockApp->setEnabled(appSelected);
+    m_actAskApp->setEnabled(appSelected);
+    m_actKillApp->setEnabled(appSelected);
+    m_actEditApp->setEnabled(appSelected);
+    m_actRemoveApp->setEnabled(appSelected);
+    m_actAppCopyPath->setEnabled(appSelected);
+    m_actAppOpenFolder->setEnabled(appSelected);
+    m_actAppConns->setEnabled(appSelected);
+    m_btAllowApp->setEnabled(appSelected);
+    m_btBlockApp->setEnabled(appSelected);
+    m_btAskApp->setEnabled(appSelected);
+    m_btRemoveApp->setEnabled(appSelected);
+    m_appInfoRow->setVisible(appSelected);
 }
 
 void ProgramsWindow::onSortStateClicked(int sortState)

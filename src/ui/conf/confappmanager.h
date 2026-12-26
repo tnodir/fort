@@ -46,6 +46,10 @@ public:
     virtual bool purgeApps();
     virtual bool updateAppsBlocked(const QVector<qint64> &appIdList, App::Action action);
     virtual bool updateAppsTimer(const QVector<qint64> &appIdList, int minutes);
+    virtual bool updateAppsGroup(const QVector<qint64> &appIdList, quint8 groupId, bool enabled);
+    virtual bool addAppsRule(const QVector<qint64> &appIdList, quint16 ruleId);
+    virtual bool updateAppsProxy(const QVector<qint64> &appIdList, quint8 proxyId);
+    qint64 ruleSetFullAppId() const { return m_ruleSetFullAppId; }
 
     bool walkApps(const std::function<walkAppsCallback> &func) const override;
 
@@ -75,6 +79,8 @@ protected:
 
     void checkAppAlerted();
 
+    void setRuleSetFullAppId(qint64 appId) { m_ruleSetFullAppId = appId; }
+
 private:
     bool addApp(App &app);
 
@@ -86,7 +92,13 @@ private:
     bool updateAppBlocked(qint64 appId, App::Action action, bool &isWildcard);
     bool checkAppBlockedChanged(App &app, App::Action action);
 
+    template<class Func>
+    bool updateAppsBatch(const QVector<qint64> &appIdList, Func &&updateFn);
+
     bool updateAppTimer(qint64 appId, QDateTime scheduleTime, bool &isWildcard);
+    bool updateAppGroup(qint64 appId, quint32 groupBit, bool enabled, bool &changed);
+    bool addAppRule(qint64 appId, quint16 ruleId, bool &changed);
+    bool updateAppProxy(qint64 appId, quint8 proxyId, bool &changed);
 
     bool saveAppBlocked(const App &app);
     bool saveAppTimer(const App &app);
@@ -114,6 +126,8 @@ private:
     // The default Proxy and the Proxies' relay ports, last written to the driver
     quint8 m_driverDefaultProxyId = 0;
     quint64 m_driverRelayPorts = 0;
+
+    qint64 m_ruleSetFullAppId = 0;
 
     TriggerTimer m_appAlertedTimer;
     TriggerTimer m_appsChangedTimer;

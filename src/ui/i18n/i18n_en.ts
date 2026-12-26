@@ -4052,6 +4052,10 @@ Please check other program with the same path.</source>
         <translation></translation>
     </message>
     <message>
+        <source>Cannot add rule: %1 already has the maximum number of rules (%2).</source>
+        <translation></translation>
+    </message>
+    <message>
         <source>Cannot delete program</source>
         <translation></translation>
     </message>

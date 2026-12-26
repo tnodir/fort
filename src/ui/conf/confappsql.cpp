@@ -139,3 +139,9 @@ const char *const ConfAppSql::sqlUpdateAppTimer =
         "UPDATE app SET blocked = ?2, ask = ?3, kill_process = ?4,"
         "    end_action = ?5, end_time = ?6"
         "  WHERE app_id = ?1;";
+
+const char *const ConfAppSql::sqlUpdateAppGroups =
+        "UPDATE app SET groups_mask = ?2 WHERE app_id = ?1;";
+
+const char *const ConfAppSql::sqlUpdateAppProxy =
+        "UPDATE app SET proxy_id = ?2 WHERE app_id = ?1;";

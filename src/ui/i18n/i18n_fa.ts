@@ -4122,6 +4122,10 @@ Please check other program with the same path.</source>
         <translation>به‌روزرسانی وضعیت برنامه ممکن نیست</translation>
     </message>
     <message>
+        <source>Cannot add rule: %1 already has the maximum number of rules (%2).</source>
+        <translation>امکان افزودن قانون وجود ندارد: %1 همین الان حداکثر تعداد قوانین (%2) را دارد.</translation>
+    </message>
+    <message>
         <source>Cannot delete program</source>
         <translation>حذف برنامه ممکن نیست</translation>
     </message>
