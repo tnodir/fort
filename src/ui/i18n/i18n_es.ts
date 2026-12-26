@@ -140,6 +140,10 @@
         <translation>Todos los procesos</translation>
     </message>
     <message>
+        <source>Show the processes without connections too</source>
+        <translation>Mostrar también los procesos sin conexiones</translation>
+    </message>
+    <message>
         <source>Expand All</source>
         <translation>Expandir todo</translation>
     </message>

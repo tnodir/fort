@@ -140,6 +140,10 @@
         <translation>همه فرایندها</translation>
     </message>
     <message>
+        <source>Show the processes without connections too</source>
+        <translation>نمایش فرایندهای بدون اتصال نیز</translation>
+    </message>
+    <message>
         <source>Expand All</source>
         <translation>گسترش همه</translation>
     </message>

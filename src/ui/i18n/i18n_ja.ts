@@ -140,6 +140,10 @@
         <translation>すべてのプロセス</translation>
     </message>
     <message>
+        <source>Show the processes without connections too</source>
+        <translation>接続のないプロセスも表示する</translation>
+    </message>
+    <message>
         <source>Expand All</source>
         <translation>すべて展開</translation>
     </message>

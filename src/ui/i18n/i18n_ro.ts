@@ -140,6 +140,10 @@
         <translation>Toate procesele</translation>
     </message>
     <message>
+        <source>Show the processes without connections too</source>
+        <translation>Afișează și procesele fără conexiuni</translation>
+    </message>
+    <message>
         <source>Expand All</source>
         <translation>Extinde tot</translation>
     </message>

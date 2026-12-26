@@ -140,6 +140,10 @@
         <translation>Tất cả tiến trình</translation>
     </message>
     <message>
+        <source>Show the processes without connections too</source>
+        <translation>Hiển thị cả các tiến trình không có kết nối</translation>
+    </message>
+    <message>
         <source>Expand All</source>
         <translation>Mở rộng tất cả</translation>
     </message>

@@ -140,6 +140,10 @@
         <translation>كل العمليات</translation>
     </message>
     <message>
+        <source>Show the processes without connections too</source>
+        <translation>عرض العمليات التي ليس لها اتصالات أيضًا</translation>
+    </message>
+    <message>
         <source>Expand All</source>
         <translation>توسيع الكل</translation>
     </message>

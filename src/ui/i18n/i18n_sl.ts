@@ -140,6 +140,10 @@
         <translation>Vsi procesi</translation>
     </message>
     <message>
+        <source>Show the processes without connections too</source>
+        <translation>Prikaži tudi procese brez povezav</translation>
+    </message>
+    <message>
         <source>Expand All</source>
         <translation>Razširi vse</translation>
     </message>

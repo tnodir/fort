@@ -140,6 +140,10 @@
         <translation>所有进程</translation>
     </message>
     <message>
+        <source>Show the processes without connections too</source>
+        <translation>同时显示没有连接的进程</translation>
+    </message>
+    <message>
         <source>Expand All</source>
         <translation>全部展开</translation>
     </message>

@@ -140,6 +140,10 @@
         <translation>모든 프로세스</translation>
     </message>
     <message>
+        <source>Show the processes without connections too</source>
+        <translation>연결이 없는 프로세스도 표시</translation>
+    </message>
+    <message>
         <source>Expand All</source>
         <translation>모두 펼치기</translation>
     </message>
