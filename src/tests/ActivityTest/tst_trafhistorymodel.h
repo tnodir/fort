@@ -150,7 +150,7 @@ TEST_F(TrafHistoryModelTest, groups)
     ASSERT_TRUE(cellText(0, TrafHistoryColumn::Download).startsWith("11"));
     ASSERT_EQ(texts(TrafHistoryColumn::Program), ",");
 
-    m_model.setGroup(TrafHistoryGroup::Details);
+    m_model.setGroup(TrafHistoryGroup::Ports);
     ASSERT_EQ(texts(TrafHistoryColumn::HostName), "b.com,a.com,b.com,a.com");
     ASSERT_EQ(texts(TrafHistoryColumn::Program), "Alpha,Zeta,Zeta,Zeta");
     ASSERT_EQ(texts(TrafHistoryColumn::Port), "443,443,443,1000");
@@ -169,7 +169,7 @@ TEST_F(TrafHistoryModelTest, groups)
     ASSERT_EQ(m_model.sortedColumn(), TrafHistoryColumn::Sum);
     ASSERT_EQ(m_model.sortOrder(), Qt::DescendingOrder);
     ASSERT_EQ(texts(TrafHistoryColumn::HostName), "b.com,a.com");
-    m_model.setGroup(TrafHistoryGroup::Details);
+    m_model.setGroup(TrafHistoryGroup::Ports);
 
     m_model.sort(int(TrafHistoryColumn::Program), Qt::AscendingOrder);
     ASSERT_EQ(texts(TrafHistoryColumn::Program), "Alpha,Zeta,Zeta,Zeta");
@@ -236,7 +236,7 @@ TEST_F(TrafHistoryModelTest, otherHosts)
     ASSERT_EQ(cellText(0, TrafHistoryColumn::HostName), "Other");
     ASSERT_TRUE(cellText(0, TrafHistoryColumn::HostName, Qt::ToolTipRole).contains("500"));
 
-    m_model.setGroup(TrafHistoryGroup::Details);
+    m_model.setGroup(TrafHistoryGroup::Ports);
     ASSERT_TRUE(m_model.isOtherHost(m_model.trafRowAt(0)));
     ASSERT_EQ(cellText(0, TrafHistoryColumn::Port), "");
 }
@@ -256,7 +256,7 @@ TEST_F(TrafHistoryModelTest, rowsLimited)
                         .arg(DateUtil::getUnixHour(m_startTime)));
     };
 
-    m_model.setGroup(TrafHistoryGroup::Details);
+    m_model.setGroup(TrafHistoryGroup::Ports);
 
     ASSERT_TRUE(addPorts(1, maxCount - 1));
     m_model.reset();
@@ -383,7 +383,7 @@ TEST_F(TrafHistoryModelTest, rowPeriods)
     setFilter({ .period = HistoryPeriod::Last24Hours });
 
     for (const auto group :
-            { TrafHistoryGroup::Programs, TrafHistoryGroup::Hosts, TrafHistoryGroup::Details }) {
+            { TrafHistoryGroup::Programs, TrafHistoryGroup::Hosts, TrafHistoryGroup::Ports }) {
         m_model.setGroup(group);
 
         bool hasOther = false;

@@ -92,7 +92,7 @@ bool TrafHistoryModel::hasColumn(TrafHistoryColumn column) const
     case TrafHistoryColumn::Port:
     case TrafHistoryColumn::Protocol:
     case TrafHistoryColumn::Direction:
-        return group() == TrafHistoryGroup::Details;
+        return group() == TrafHistoryGroup::Ports;
     default:
         return true;
     }
@@ -315,7 +315,7 @@ void TrafHistoryModel::fillRowConds(const TrafHistoryRow &trafRow, SqlConds &sql
                 trafRow.remoteHost);
     }
 
-    if (group() == TrafHistoryGroup::Details) {
+    if (group() == TrafHistoryGroup::Ports) {
         sqlConds.add("t.port = :row_port", ":row_port", int(trafRow.remotePort));
         sqlConds.add("t.ip_proto = :row_ip_proto", ":row_ip_proto", int(trafRow.ipProto));
         sqlConds.add("t.inbound = :row_inbound", ":row_inbound", bool(trafRow.inbound));

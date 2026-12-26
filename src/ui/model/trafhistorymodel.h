@@ -17,7 +17,7 @@ struct TrafHistoryRow : ConnRow
 enum class TrafHistoryGroup : qint8 {
     Programs = 0,
     Hosts,
-    Details, // by the program, host, port, protocol and direction
+    Ports, // by the program, host, port, protocol and direction
 };
 
 // The connections' history: the programs' and hosts' traffic of the period's hours

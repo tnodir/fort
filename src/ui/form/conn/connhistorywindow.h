@@ -52,7 +52,10 @@ protected:
 private:
     enum HistoryTab : qint8 {
         TabConns = 0,
-        TabTraffic,
+        // By the TrafHistoryGroup
+        TabPrograms,
+        TabHosts,
+        TabPorts,
     };
 
     void setupController();
@@ -68,7 +71,6 @@ private:
     void setupTrafUnits();
     void setupTabRow();
     void setupRowCount();
-    void setupTrafGroup();
     void setupGraphButton();
     void setupConnsView();
     void setupConnsHeader();
@@ -86,6 +88,7 @@ private:
     TrafHistoryModel *trafModel() const { return m_trafModel; }
 
     bool isTrafTab() const;
+    TrafHistoryGroup tabTrafGroup() const;
 
     HistoryModel *currentModel() const;
     QWidget *currentPage() const;
@@ -96,8 +99,8 @@ private:
     void activateTab(bool isShown);
     void onTabChanged();
 
-    void setTrafGroup(TrafHistoryGroup group);
     void updateTrafGroup();
+    void updateTrafHeader();
 
     void onGraphToggled(bool checked);
 
@@ -133,9 +136,6 @@ private:
     QTabBar *m_tabBar = nullptr;
     QWidget *m_rowCountRow = nullptr;
     QLabel *m_labelRowCount = nullptr;
-    QWidget *m_trafOptionsRow = nullptr;
-    QLabel *m_labelTrafGroup = nullptr;
-    QComboBox *m_comboTrafGroup = nullptr;
     QToolButton *m_btGraph = nullptr;
     QStackedWidget *m_stack = nullptr;
     TableView *m_connsView = nullptr;
