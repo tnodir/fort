@@ -204,6 +204,30 @@ inline static BOOL fort_callout_bind_skipped(
     return conn->is_local_net;
 }
 
+inline static BOOL fort_callout_bind_udp6_any(PCFORT_CONF_META_CONN conn)
+{
+    if (conn->ip_proto != IpProto_UDP || !conn->isIPv6)
+        return FALSE;
+
+    return IN6_IS_ADDR_UNSPECIFIED((const IN6_ADDR *) conn->local_ip.v6.data);
+}
+
+/* A dual-stack UDP socket goes by IPv4, when the interface has no IPv6. An IPv6-only one can't be
+ * told from it here: its bind fails then. */
+static BOOL fort_callout_bind_conn_ip(PCFORT_CONF_CONN_FILTER filter, PFORT_CONF_META_CONN conn,
+        const FORT_APP_DATA app_data, ip_addr_t *ip)
+{
+    if (fort_conf_conn_bind_ip(filter, conn, app_data, ip))
+        return TRUE;
+
+    if (!fort_callout_bind_udp6_any(conn))
+        return FALSE;
+
+    conn->isIPv6 = FALSE; /* its unspecified local address is the same */
+
+    return fort_conf_conn_bind_ip(filter, conn, app_data, ip);
+}
+
 static void fort_callout_bind_check_conf(PCFORT_BIND_ARG ba, PFORT_CONF_META_CONN conn,
         PFORT_CONF_REF conf_ref, const FORT_CONF_FLAGS conf_flags)
 {
@@ -219,7 +243,7 @@ static void fort_callout_bind_check_conf(PCFORT_BIND_ARG ba, PFORT_CONF_META_CON
     const FORT_APP_DATA app_data = fort_callout_ale_conf_path_app_data(conn, appId, conf_ref);
 
     ip_addr_t ip;
-    if (!fort_conf_conn_bind_ip(&filter, conn, app_data, &ip))
+    if (!fort_callout_bind_conn_ip(&filter, conn, app_data, &ip))
         return; /* blocked by ALE auth, when the interface has no address */
 
     if (fort_conf_conn_local_ip_equal(conn, &ip))
