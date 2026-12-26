@@ -350,7 +350,7 @@
     </message>
     <message>
         <source>Allow once</source>
-        <translation>Разрешить однократно</translation>
+        <translation>Разрешить разово</translation>
     </message>
     <message>
         <source>Allow Process</source>
@@ -358,7 +358,7 @@
     </message>
     <message>
         <source>Block once</source>
-        <translation>Блокировать однократно</translation>
+        <translation>Блокировать разово</translation>
     </message>
     <message>
         <source>Continue</source>
@@ -809,7 +809,7 @@ Make sure that you have a fresh backup.</source>
     </message>
     <message>
         <source>Allowed once by &quot;Ask to Connect&quot;</source>
-        <translation>Разрешено однократно функцией &quot;Запрос на соединение&quot;</translation>
+        <translation>Разрешено разово функцией &quot;Запрос на соединение&quot;</translation>
     </message>
     <message>
         <source>Blocked by &quot;Ask to Connect&quot;</source>
