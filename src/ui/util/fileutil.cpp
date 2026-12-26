@@ -66,6 +66,14 @@ bool isSvcHostExe(const QString &path)
     return QString::compare(path, exePath, Qt::CaseInsensitive) == 0;
 }
 
+QString systemWindowsPath()
+{
+    wchar_t buf[MAX_PATH];
+    const UINT len = GetSystemWindowsDirectoryW(buf, MAX_PATH);
+
+    return QString::fromWCharArray(buf, int(len));
+}
+
 bool isDriveFilePath(const QString &path)
 {
     return path.size() > 1 && path[0].isLetter() && path[1] == ':';

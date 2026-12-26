@@ -19,6 +19,9 @@ QString svcHostServicePath(const QString &serviceName);
 bool isSvcHostService(const QString &path, QString &serviceName);
 bool isSvcHostExe(const QString &path);
 
+// The shared Windows folder, not the user's private one of a terminal server
+QString systemWindowsPath();
+
 bool isDriveFilePath(const QString &path);
 
 quint32 driveMask();

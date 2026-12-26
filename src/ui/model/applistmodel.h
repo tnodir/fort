@@ -46,6 +46,7 @@ public:
         FilterKillProcess = (1 << 3),
         FilterObsolete = (1 << 4),
         FilterAsk = (1 << 5),
+        FilterSystem = (1 << 6),
     };
     Q_ENUM(FilterFlag)
     Q_DECLARE_FLAGS(FilterFlags, FilterFlag)
