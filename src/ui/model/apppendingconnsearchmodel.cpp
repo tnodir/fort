@@ -59,6 +59,12 @@ QVariant AppPendingConnSearchModel::data(const QModelIndex &index, int role) con
 
 void AppPendingConnSearchModel::updateConnIdRange()
 {
+    // The first loading too: the next search filters the listed rows
+    if (!isListedApp()) {
+        updateSearch();
+        return;
+    }
+
     // Append the new pending connections
     QVector<ConnRow> connRows;
     loadConnRows(lastConnId(), connRows);
