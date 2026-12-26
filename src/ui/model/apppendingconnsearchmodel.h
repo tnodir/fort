@@ -19,6 +19,7 @@ public:
     /* The listed connection is still pending */
     bool isConnPending(int row) const;
 
+    qint64 timeoutMsecs(int row) const;
     int timeoutPercent(int row) const;
     QString timeoutText(int row) const;
 

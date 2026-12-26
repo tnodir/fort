@@ -264,12 +264,18 @@ QString AppPendingConnSearchModel::actionToolTip(int row) const
 
 qint64 AppPendingConnSearchModel::timeoutSeconds(int row) const
 {
+    // Rounded up: the last second is shown till its end
+    return (timeoutMsecs(row) + 999) / 1000;
+}
+
+qint64 AppPendingConnSearchModel::timeoutMsecs(int row) const
+{
     const auto &connRow = connRowAt(row);
 
     const qint64 timeoutTime =
             connRow.connTime.toSecsSinceEpoch() + Fort::conf().askToConnectSeconds();
 
-    return qMax(timeoutTime - DateUtil::getUnixTime(), qint64(0));
+    return qMax(timeoutTime * 1000 - QDateTime::currentMSecsSinceEpoch(), qint64(0));
 }
 
 int AppPendingConnSearchModel::timeoutPercent(int row) const
