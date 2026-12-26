@@ -415,6 +415,7 @@ SOURCES += \
     util/conf/filterlinetext.cpp \
     util/conf/hostrefs.cpp \
     util/conf/ruletextparser.cpp \
+    util/consoleinput.cpp \
     util/consoleoutput.cpp \
     util/cryptutil.cpp \
     util/dateutil.cpp \
@@ -932,6 +933,7 @@ HEADERS += \
     util/conf/filterlinetext.h \
     util/conf/hostrefs.h \
     util/conf/ruletextparser.h \
+    util/consoleinput.h \
     util/consoleoutput.h \
     util/dateutil.h \
     util/device.h \

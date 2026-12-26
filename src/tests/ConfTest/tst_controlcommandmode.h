@@ -16,6 +16,7 @@
 #include <control/control.h>
 #include <control/controlworker.h>
 #include <manager/envmanager.h>
+#include <rpc/rpcmanager.h>
 #include <rpc/windowmanagerfake.h>
 #include <stat/conntrafmanager.h>
 #include <stat/pendingconnmanager.h>
@@ -53,6 +54,7 @@ protected:
 
 protected:
     EnvManager m_envManager;
+    RpcManager m_rpcManager;
     StatManager m_statManager { ":memory:" };
     StatConnManager m_statConnManager { ":memory:" };
     PendingConnManager m_pendingConnManager { ":memory:" };
@@ -77,6 +79,7 @@ protected:
     static Command addGroupCommand() { return { Control::CommandGroup, { "add", "Group" } }; }
 
     ProcessCommandResult addGroup(Control::CmdLineMode cmdLineMode);
+    ProcessCommandResult sendPassword(const QString &password);
     int groupsCount() const;
 
 protected:
@@ -102,6 +105,7 @@ void ControlCommandModeTest::SetUp()
     ControlCommandListTest::SetUp();
 
     m_ioc.set<EnvManager>(m_envManager);
+    m_ioc.set<RpcManager>(m_rpcManager);
     m_ioc.set<StatManager>(m_statManager);
     m_ioc.set<StatConnManager>(m_statConnManager);
     m_ioc.set<PendingConnManager>(m_pendingConnManager);
@@ -310,6 +314,12 @@ ProcessCommandResult ControlCommandClientTest::addGroup(Control::CmdLineMode cmd
     return process(addGroupCommand(), cmdLineMode, *m_worker);
 }
 
+ProcessCommandResult ControlCommandClientTest::sendPassword(const QString &password)
+{
+    return process({ Control::Rpc_ConfManager_checkPassword, { password } }, Control::CmdLineFull,
+            *m_worker);
+}
+
 int ControlCommandClientTest::groupsCount() const
 {
     return int(list(ControlCommandGroup()).size());
@@ -512,6 +522,53 @@ TEST_F(ControlCommandClientTest, noPasswordWait)
     ASSERT_EQ(m_results,
             QList<Control::Command>(
                     { Control::Rpc_Result_Ok, Control::Rpc_Result_Error, Control::Rpc_Result_Ok }));
+}
+
+TEST_F(ControlCommandClientTest, sentPassword)
+{
+    bool isAsked = false;
+    m_windowManager.onCheckPassword = [&] {
+        isAsked = true;
+        return false;
+    };
+
+    ASSERT_FALSE(sendPassword("wrong").ok);
+    ASSERT_FALSE(m_worker->isClientValidated());
+    ASSERT_EQ(addGroup(Control::CmdLineFull).errorMessage, "Password required");
+    ASSERT_TRUE(isAsked);
+
+    isAsked = false;
+    ASSERT_TRUE(sendPassword("password").ok);
+    ASSERT_TRUE(addGroup(Control::CmdLineFull).ok);
+    ASSERT_FALSE(isAsked);
+
+    // Of the client's command only
+    ASSERT_FALSE(m_settings.passwordTemporaryChecked());
+    ASSERT_FALSE(m_settings.passwordChecked());
+    ASSERT_FALSE(process(addGroupCommand(), Control::CmdLineFull).ok);
+
+    ASSERT_TRUE(receiveResults(5));
+    ASSERT_EQ(m_results,
+            QList<Control::Command>({ Control::Rpc_Result_Error, Control::Rpc_Result_PasswordWait,
+                    Control::Rpc_Result_Error, Control::Rpc_Result_Ok, Control::Rpc_Result_Ok }));
+}
+
+TEST_F(ControlCommandClientTest, sentPasswordNotSet)
+{
+    m_settings.setPassword({});
+
+    ASSERT_TRUE(sendPassword("password").ok);
+    ASSERT_TRUE(addGroup(Control::CmdLineFull).ok);
+}
+
+TEST_F(ControlCommandClientTest, sentPasswordOtherModes)
+{
+    ASSERT_TRUE(sendPassword("password").ok);
+
+    // Doesn't confirm the command
+    ASSERT_EQ(addGroup(Control::CmdLineConfirmed).errorMessage, "Command not confirmed");
+    ASSERT_EQ(addGroup(Control::CmdLineReadOnly).errorMessage, "Command line is read-only");
+    ASSERT_EQ(addGroup(Control::CmdLineDisabled).errorMessage, "Command line disabled");
 }
 
 TEST_F(ControlCommandClientTest, fullOtherDialog)

@@ -342,6 +342,15 @@ void FortSettings::processJsonOption(
     }
 }
 
+void FortSettings::processPasswordStdinOption(
+        const QCommandLineParser &parser, const QCommandLineOption &passwordStdinOption)
+{
+    // Password by the Standard Input
+    if (parser.isSet(passwordStdinOption)) {
+        m_isPasswordStdin = true;
+    }
+}
+
 void FortSettings::processNoCacheOption(
         const QCommandLineParser &parser, const QCommandLineOption &noCacheOption)
 {
@@ -428,6 +437,10 @@ void FortSettings::processArguments(const QStringList &args)
     const QCommandLineOption jsonOption("json", "Write the control command's output as JSON.");
     parser.addOption(jsonOption);
 
+    const QCommandLineOption passwordStdinOption("password-stdin",
+            "Read the control command's password from the first line of the standard input.");
+    parser.addOption(passwordStdinOption);
+
     addInstallOptions(parser);
 
     const QCommandLineOption noCacheOption(
@@ -474,6 +487,7 @@ void FortSettings::processArguments(const QStringList &args)
     processLogsOption(parser, logsOption);
     processOutputOption(parser, outputOption);
     processJsonOption(parser, jsonOption);
+    processPasswordStdinOption(parser, passwordStdinOption);
     processNoCacheOption(parser, noCacheOption);
     processNoSplashOption(parser, noSplashOption);
     processLangOption(parser, langOption);

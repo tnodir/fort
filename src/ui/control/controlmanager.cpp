@@ -11,6 +11,7 @@
 #include <fortglobal.h>
 #include <fortsettings.h>
 #include <rpc/rpcmanager.h>
+#include <util/consoleinput.h>
 #include <util/consoleoutput.h>
 #include <util/osutil.h>
 #include <util/variantutil.h>
@@ -127,7 +128,8 @@ bool ControlManager::processCommandClient(ProcessCommandResult &r)
 
     OsUtil::allowOtherForegroundWindows(); // let the running instance to activate a window
 
-    const bool ok = ControlCommandManager::processCommandClient(command, args, r);
+    const bool ok =
+            readPassword(r) && ControlCommandManager::processCommandClient(command, args, r);
 
     if (!r.errorMessage.isEmpty()) {
         out.write(QStringList { r.errorMessage });
@@ -161,6 +163,9 @@ bool ControlManager::postCommand(Control::Command command, const QVariantList &a
         return postCommandError(r, "Cannot connect to the running instance");
     }
 
+    if (!postPassword(w, commandOk, r))
+        return false;
+
     // Send data
     if (!w.postCommand(command, args)) {
         return postCommandError(r, "Cannot send the command");
@@ -174,6 +179,45 @@ bool ControlManager::postCommand(Control::Command command, const QVariantList &a
     w.closeForAsync();
 
     return (commandOk == Control::Rpc_Result_Ok);
+}
+
+bool ControlManager::readPassword(ProcessCommandResult &r)
+{
+    if (!settings()->isPasswordStdin())
+        return true;
+
+    if (!ConsoleInput::readLine(m_password) || m_password.isEmpty()) {
+        r.errorMessage = "No password in the standard input";
+        return false;
+    }
+
+    return true;
+}
+
+bool ControlManager::postPassword(
+        ControlWorker &w, Control::Command &resultCommand, ProcessCommandResult *r)
+{
+    if (m_password.isEmpty())
+        return true;
+
+    if (!w.postCommand(Control::Rpc_ConfManager_checkPassword, { m_password })) {
+        return postCommandError(r, "Cannot send the password");
+    }
+
+    if (!w.waitResult(resultCommand)) {
+        return postCommandError(r, "No result from the running instance");
+    }
+
+    if (resultCommand != Control::Rpc_Result_Ok) {
+        // The running instance may have failed to check it
+        const bool hasError = r && !r->errorMessage.isEmpty();
+
+        return hasError ? false : postCommandError(r, "Wrong password");
+    }
+
+    resultCommand = Control::CommandNone;
+
+    return true;
 }
 
 bool ControlManager::connectToAnyServer(ControlWorker &w)

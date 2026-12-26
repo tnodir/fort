@@ -258,6 +258,11 @@ bool checkCommandPassword(const ProcessCommandArgs &p, ProcessCommandResult &r)
     if (windowManager()->isPasswordUnlocked())
         return true;
 
+    if (p.worker->isClientValidated()) {
+        settings()->setPasswordTemporaryChecked(true);
+        return true;
+    }
+
     return checkClientPassword(p, r,
             {
                     .isOtherOpen = windowManager()->isPasswordDialogOpen(),

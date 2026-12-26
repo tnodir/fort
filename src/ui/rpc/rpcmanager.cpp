@@ -82,7 +82,7 @@ void RpcManager::setUp()
 {
     if (settings()->isService()) {
         setupServerSignals();
-    } else {
+    } else if (settings()->hasService()) {
         setupClient();
     }
 }

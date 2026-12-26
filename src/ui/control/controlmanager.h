@@ -47,10 +47,15 @@ private slots:
     bool processRequest(Control::Command command, quint32 requestId, const QVariantList &args);
 
 private:
+    bool readPassword(ProcessCommandResult &r);
+    bool postPassword(ControlWorker &w, Control::Command &resultCommand, ProcessCommandResult *r);
+
     static QString getServerName(bool isService = false);
 
 private:
     QLocalServer *m_server = nullptr;
+
+    QString m_password; // of the control client's command
 
     QList<ControlWorker *> m_clients;
 };

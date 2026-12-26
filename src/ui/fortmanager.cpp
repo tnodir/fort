@@ -207,9 +207,8 @@ inline void setupServices(IocContainer *ioc, const FortSettings *settings)
         setupClientServices(ioc, settings);
     }
 
-    if (settings->hasService()) {
-        ioc->setService(new RpcManager());
-    }
+    // Without the service it only processes the commands of the control clients
+    ioc->setService(new RpcManager());
 
     if (settings->isService()) {
         ioc->setService<WindowManager>(new WindowManagerFake());

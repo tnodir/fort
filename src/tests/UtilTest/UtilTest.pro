@@ -10,6 +10,7 @@ HEADERS += \
     tst_connfilterpath.h \
     tst_connfilterproxy.h \
     tst_connlistfilter.h \
+    tst_consoleinput.h \
     tst_controlcommandutil.h \
     tst_controlworkerrequest.h \
     tst_countrytable.h \
