@@ -10,8 +10,6 @@ class ConnHistoryController : public BaseController
 public:
     explicit ConnHistoryController(QObject *parent = nullptr);
 
-    bool saveHistEnabled(bool enabled);
-
     void clearHistory();
     void clearAppHistory(const QString &appPath);
 

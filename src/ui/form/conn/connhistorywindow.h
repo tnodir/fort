@@ -66,7 +66,6 @@ private:
     void setupFilterArea();
     void setupRefresh();
     void setupTrafUnits();
-    void setupHistEnabled();
     void setupTabRow();
     void setupTrafGroup();
     void setupGraphButton();
@@ -129,7 +128,6 @@ private:
     QToolButton *m_btRefresh = nullptr;
     QLabel *m_labelTrafUnits = nullptr;
     QComboBox *m_comboTrafUnit = nullptr;
-    QToolButton *m_btHistEnabled = nullptr;
     HeaderButtons *m_headerButtons = nullptr;
     QTabBar *m_tabBar = nullptr;
     QWidget *m_trafOptionsRow = nullptr;

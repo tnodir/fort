@@ -124,7 +124,11 @@ void StatisticsPage::onRetranslateUi()
 
     m_cbHistEnabled->setText(tr("Collect history of connections"));
     m_cbHistEnabled->setToolTip(
-            tr("Keep the allowed connections with their traffic, and the hosts' traffic by hours"));
+            tr("Keep the allowed connections with their traffic, and the hosts' traffic by hours")
+            + "\n\n" + tr("It's written once a minute: a new connection appears in 1-2 minutes")
+            + "\n\n"
+            + tr("Connections opened before it was enabled are not collected till the service's "
+                 "restart"));
     m_cbHistLocalNet->setText(tr("Collect Local Network connections"));
     m_cbHistLocalNet->setToolTip(tr("Collected only when 'Filter Local Network' is turned on"));
     m_lscHistConnKeepDays->label()->setText(tr("Keep connections:"));

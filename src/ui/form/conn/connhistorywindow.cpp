@@ -135,7 +135,6 @@ void ConnHistoryWindow::retranslateUi()
     retranslateTabRow();
 
     updateHistEnabled();
-    updateTotals();
 
     connsModel()->refreshTexts();
     trafModel()->refreshTexts();
@@ -240,7 +239,6 @@ QLayout *ConnHistoryWindow::setupHeader()
     setupFilterArea();
     setupRefresh();
     setupTrafUnits();
-    setupHistEnabled();
 
     // Header buttons
     m_headerButtons = new HeaderButtons(OptMainPage::TabStatistics);
@@ -248,8 +246,7 @@ QLayout *ConnHistoryWindow::setupHeader()
 
     return ControlUtil::createHLayoutByWidgets({ editButton(), ControlUtil::createVSeparator(),
             editSearch(), m_filterArea, ControlUtil::createVSeparator(), m_btRefresh,
-            /*stretch*/ nullptr, m_btHistEnabled, ControlUtil::createVSeparator(), m_labelTrafUnits,
-            m_comboTrafUnit, m_headerButtons });
+            /*stretch*/ nullptr, m_labelTrafUnits, m_comboTrafUnit, m_headerButtons });
 }
 
 void ConnHistoryWindow::setupFilterActions(QMenu *menu)
@@ -302,16 +299,6 @@ void ConnHistoryWindow::setupTrafUnits()
     });
     m_comboTrafUnit->setObjectName("comboTrafUnit");
     m_comboTrafUnit->setMinimumWidth(100);
-}
-
-void ConnHistoryWindow::setupHistEnabled()
-{
-    m_btHistEnabled = ControlUtil::createFlagToolButton(":/icons/disk.png", [&] {
-        ctrl()->saveHistEnabled(m_btHistEnabled->isChecked());
-
-        updateHistEnabled();
-    });
-    m_btHistEnabled->setObjectName("btHistEnabled");
 }
 
 void ConnHistoryWindow::setupTabRow()
@@ -700,15 +687,8 @@ void ConnHistoryWindow::updateTrafUnit()
 
 void ConnHistoryWindow::updateHistEnabled()
 {
-    ControlUtil::setFlagToolButton(m_btHistEnabled, ini().histEnabled(),
-            tr("History of connections is enabled") + "\n\n"
-                    + tr("It's written once a minute: a new connection appears in 1-2 minutes")
-                    + "\n\n"
-                    + tr("Connections opened before it was enabled are not collected till the "
-                         "service's restart"),
-            tr("History of connections is not collected"));
-
     updateDbOpened();
+    updateTotals();
 }
 
 void ConnHistoryWindow::updateDbOpened()
@@ -730,9 +710,7 @@ void ConnHistoryWindow::updateHint()
                     ? tr("No history yet: the first connections appear in 1-2 minutes.") + "\n\n"
                             + tr("If they don't, the history's file can't be opened: see the log.")
                     : tr("History of connections is not collected.") + "\n\n"
-                            + tr("Enable it by the button in the window's header or in the "
-                                 "Options' "
-                                 "Statistics page."));
+                            + tr("Enable it in the Options' Statistics page."));
 }
 
 void ConnHistoryWindow::updateTotals()
@@ -746,10 +724,13 @@ void ConnHistoryWindow::updateTotals()
 
     const auto &bytes = currentModel()->totalBytes();
 
-    const QStringList texts = { totalsCountText(),
-        trafText(TrafHistoryColumn::Download, bytes.inBytes),
+    QStringList texts = { totalsCountText(), trafText(TrafHistoryColumn::Download, bytes.inBytes),
         trafText(TrafHistoryColumn::Upload, bytes.outBytes),
         trafText(TrafHistoryColumn::Sum, bytes.sum()) };
+
+    if (!ini().histEnabled()) {
+        texts << tr("History of connections is not collected");
+    }
 
     m_labelTotals->setText(texts.join("   "));
     m_labelTotals->setToolTip(totalsToolTip());
