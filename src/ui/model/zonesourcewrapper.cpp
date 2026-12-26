@@ -74,6 +74,9 @@ int ZoneSourceWrapper::idByCode(const QString &code)
         { "aws_ip_ranges", SourceAwsIpRanges },
         { "oisd_big", SourceOisdBig },
         { "stevenblack_hosts", SourceStevenBlackHosts },
+        { "hagezi_microsoft", SourceHaGeZiMicrosoft },
+        { "oisd_nsfw_small", SourceOisdNsfwSmall },
+        { "sinfonietta_gambling", SourceSinfoniettaGambling },
     };
 
     return map.value(code, SourceText);

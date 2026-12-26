@@ -22,6 +22,9 @@ public:
         SourceAwsIpRanges,
         SourceOisdBig,
         SourceStevenBlackHosts,
+        SourceHaGeZiMicrosoft,
+        SourceOisdNsfwSmall,
+        SourceSinfoniettaGambling,
     };
 
     explicit ZoneSourceWrapper(const QVariant &var = {});

@@ -100,5 +100,29 @@
         "subdomains": true,
         "url": "https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts",
         "formData": ""
+    },
+    {
+        "code": "hagezi_microsoft",
+        "title": "HaGeZi Microsoft Tracker",
+        "zoneType": "host",
+        "subdomains": true,
+        "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/native.winoffice-onlydomains.txt",
+        "formData": ""
+    },
+    {
+        "code": "oisd_nsfw_small",
+        "title": "OISD NSFW Small",
+        "zoneType": "host",
+        "subdomains": true,
+        "url": "https://nsfw-small.oisd.nl/domainswild2",
+        "formData": ""
+    },
+    {
+        "code": "sinfonietta_gambling",
+        "title": "Sinfonietta Gambling",
+        "zoneType": "hosts_file",
+        "subdomains": true,
+        "url": "https://raw.githubusercontent.com/Sinfonietta/hostfiles/master/gambling-hosts",
+        "formData": ""
     }
 ]

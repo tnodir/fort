@@ -283,6 +283,9 @@ QString ZoneListModel::zoneSourceTitleById(const int sourceId)
         QT_TR_NOOP("AWS IP Ranges"),
         QT_TR_NOOP("OISD Big"),
         QT_TR_NOOP("StevenBlack Hosts"),
+        QT_TR_NOOP("HaGeZi Microsoft Tracker"),
+        QT_TR_NOOP("OISD NSFW Small"),
+        QT_TR_NOOP("Sinfonietta Gambling"),
     };
 
     if (sourceId >= 0 && sourceId < std::ssize(sourceTitles)) {
