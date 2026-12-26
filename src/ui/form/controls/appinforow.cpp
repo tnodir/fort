@@ -1,7 +1,6 @@
 #include "appinforow.h"
 
 #include <QHBoxLayout>
-#include <QLabel>
 #include <QLineEdit>
 #include <QToolButton>
 
@@ -10,6 +9,7 @@
 #include <fortglobal.h>
 #include <util/guiutil.h>
 
+#include "appproductrow.h"
 #include "controlutil.h"
 
 using namespace Fort;
@@ -28,6 +28,8 @@ void AppInfoRow::retranslateUi()
 {
     m_btAppCopyPath->setToolTip(tr("Copy Path"));
     m_btAppOpenFolder->setToolTip(tr("Open Folder"));
+
+    m_appProductRow->retranslateUi();
 }
 
 void AppInfoRow::setupUi()
@@ -40,10 +42,7 @@ void AppInfoRow::setupUi()
     m_lineAppPath = ControlUtil::createLineLabel();
     m_lineAppPath->setObjectName("lineAppPath");
 
-    m_labelAppProductName = ControlUtil::createLabel();
-    m_labelAppProductName->setFont(GuiUtil::fontBold());
-
-    m_labelAppCompanyName = ControlUtil::createLabel();
+    m_appProductRow = new AppProductRow();
 
     connect(m_btAppCopyPath, &QAbstractButton::clicked, this, &AppInfoRow::appCopyPath);
     connect(m_btAppOpenFolder, &QAbstractButton::clicked, this, &AppInfoRow::appOpenFolder);
@@ -52,8 +51,7 @@ void AppInfoRow::setupUi()
     layout->addWidget(m_btAppCopyPath);
     layout->addWidget(m_btAppOpenFolder);
     layout->addWidget(m_lineAppPath, 1);
-    layout->addWidget(m_labelAppProductName);
-    layout->addWidget(m_labelAppCompanyName);
+    layout->addWidget(m_appProductRow);
 
     setLayout(layout);
 }
@@ -67,11 +65,7 @@ void AppInfoRow::refresh()
 
     m_lineAppPath->setText(appPath);
 
-    m_labelAppProductName->setVisible(!appInfo.productName.isEmpty());
-    m_labelAppProductName->setText(appInfo.productName + ' ' + appInfo.productVersion);
-
-    m_labelAppCompanyName->setVisible(!appInfo.companyName.isEmpty());
-    m_labelAppCompanyName->setText(appInfo.companyName);
+    m_appProductRow->setAppInfo(appInfo);
 }
 
 void AppInfoRow::appCopyPath()

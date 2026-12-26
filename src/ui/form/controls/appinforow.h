@@ -5,9 +5,10 @@
 
 #include <functional>
 
-QT_FORWARD_DECLARE_CLASS(QLabel)
 QT_FORWARD_DECLARE_CLASS(QLineEdit)
 QT_FORWARD_DECLARE_CLASS(QToolButton)
+
+class AppProductRow;
 
 // The current program's path and version, updated by the AppInfoCache
 class AppInfoRow : public QWidget
@@ -36,8 +37,7 @@ private:
     QToolButton *m_btAppCopyPath = nullptr;
     QToolButton *m_btAppOpenFolder = nullptr;
     QLineEdit *m_lineAppPath = nullptr;
-    QLabel *m_labelAppProductName = nullptr;
-    QLabel *m_labelAppCompanyName = nullptr;
+    AppProductRow *m_appProductRow = nullptr;
 };
 
 #endif // APPINFOROW_H
