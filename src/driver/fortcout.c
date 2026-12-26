@@ -6,6 +6,7 @@
 #include "common/fortprov.h"
 
 #include "fortcout_ale.h"
+#include "fortcout_bind.h"
 #include "fortcout_pkt.h"
 #include "fortcout_redir.h"
 #include "fortdbg.h"
@@ -188,6 +189,8 @@ FORT_API NTSTATUS fort_callout_install(PDEVICE_OBJECT device)
     fort_callout_redir_install(&fort_device()->redirect, device);
 #endif
 
+    fort_callout_bind_install(&fort_device()->bind, device);
+
     return STATUS_SUCCESS;
 }
 
@@ -206,6 +209,8 @@ FORT_API void fort_callout_remove(void)
     FORT_CHECK_STACK(FORT_CALLOUT_REMOVE);
 
     PFORT_STAT stat = &fort_device()->stat;
+
+    fort_callout_bind_remove(&fort_device()->bind);
 
 #if !defined(FORT_WIN7_COMPAT)
     fort_callout_redir_remove(&fort_device()->redirect);
@@ -241,6 +246,7 @@ inline static NTSTATUS fort_callout_force_reauth_prov_conf_filters(
     fort_prov_flow_unregister(engine);
     fort_prov_redirect_unregister(engine);
     fort_prov_closure_unregister(engine);
+    fort_prov_bind_unregister(engine);
 
     NTSTATUS status;
 
@@ -252,6 +258,9 @@ inline static NTSTATUS fort_callout_force_reauth_prov_conf_filters(
         return status;
 
     if ((prov_flags & FORT_DEVICE_CLOSURE_FILTERS) && (status = fort_prov_closure_register(engine)))
+        return status;
+
+    if ((prov_flags & FORT_DEVICE_BIND_FILTERS) && (status = fort_prov_bind_register(engine)))
         return status;
 
     return STATUS_SUCCESS;

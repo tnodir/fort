@@ -198,6 +198,21 @@ static const FORT_PROV_GROUP_ARGS g_provRedirectCallouts = {
 #endif
 };
 
+/* UDP is bound by its socket's bind, TCP by its connect */
+static const FORT_PROV_GROUP_ARGS g_provBindCallouts = {
+    .add_func = &fort_prov_add_callout,
+    .objects = {
+        { &FORT_GUID_CALLOUT_BIND_UDP_V4, &FWPM_LAYER_ALE_BIND_REDIRECT_V4, L"FortCalloutBindUdp4",
+                L"Fort Firewall Callout Bind UDP V4" },
+        { &FORT_GUID_CALLOUT_BIND_UDP_V6, &FWPM_LAYER_ALE_BIND_REDIRECT_V6, L"FortCalloutBindUdp6",
+                L"Fort Firewall Callout Bind UDP V6" },
+        { &FORT_GUID_CALLOUT_BIND_TCP_V4, &FWPM_LAYER_ALE_CONNECT_REDIRECT_V4, L"FortCalloutBindTcp4",
+                L"Fort Firewall Callout Bind TCP V4" },
+        { &FORT_GUID_CALLOUT_BIND_TCP_V6, &FWPM_LAYER_ALE_CONNECT_REDIRECT_V6, L"FortCalloutBindTcp6",
+                L"Fort Firewall Callout Bind TCP V6" },
+    },
+};
+
 static const FORT_PROV_GROUP_ARGS g_provBootFilters = {
     .flags = FWPM_FILTER_FLAG_BOOTTIME | FWPM_FILTER_FLAG_CLEAR_ACTION_RIGHT,
     .actionType = FWP_ACTION_BLOCK,
@@ -357,6 +372,29 @@ static const FORT_PROV_GROUP_ARGS g_provClosureFilters = {
 #endif
 };
 
+static const FORT_PROV_GROUP_ARGS g_provBindFilters = {
+    .flags = FWPM_FILTER_FLAG_PERMIT_IF_CALLOUT_UNREGISTERED,
+    .actionType = FWP_ACTION_CALLOUT_UNKNOWN,
+    .add_func = &fort_prov_add_filter,
+    .subLayerKey = &FORT_GUID_SUBLAYER,
+    /* below the proxy's redirect */
+    .weight = { .type = FWP_UINT8, .uint8 = 8 },
+    .objects = {
+        { &FORT_GUID_FILTER_BIND_UDP_V4, &FWPM_LAYER_ALE_BIND_REDIRECT_V4, L"FortFilterBindUdp4",
+                L"Fort Firewall Filter Bind UDP V4",
+                &FORT_GUID_CALLOUT_BIND_UDP_V4 },
+        { &FORT_GUID_FILTER_BIND_UDP_V6, &FWPM_LAYER_ALE_BIND_REDIRECT_V6, L"FortFilterBindUdp6",
+                L"Fort Firewall Filter Bind UDP V6",
+                &FORT_GUID_CALLOUT_BIND_UDP_V6 },
+        { &FORT_GUID_FILTER_BIND_TCP_V4, &FWPM_LAYER_ALE_CONNECT_REDIRECT_V4, L"FortFilterBindTcp4",
+                L"Fort Firewall Filter Bind TCP V4",
+                &FORT_GUID_CALLOUT_BIND_TCP_V4 },
+        { &FORT_GUID_FILTER_BIND_TCP_V6, &FWPM_LAYER_ALE_CONNECT_REDIRECT_V6, L"FortFilterBindTcp6",
+                L"Fort Firewall Filter Bind TCP V6",
+                &FORT_GUID_CALLOUT_BIND_TCP_V6 },
+    },
+};
+
 static const FORT_PROV_GROUP_ARGS g_provReauthFilters = {
     .actionType = FWP_ACTION_CONTINUE,
     .add_func = &fort_prov_add_filter,
@@ -500,6 +538,11 @@ static void fort_prov_unregister_callouts(HANDLE engine)
     FwpmCalloutDeleteByKey0(engine, (GUID *) &FORT_GUID_CALLOUT_ENDPOINT_CLOSURE_V4);
     FwpmCalloutDeleteByKey0(engine, (GUID *) &FORT_GUID_CALLOUT_ENDPOINT_CLOSURE_V6);
 
+    FwpmCalloutDeleteByKey0(engine, (GUID *) &FORT_GUID_CALLOUT_BIND_UDP_V4);
+    FwpmCalloutDeleteByKey0(engine, (GUID *) &FORT_GUID_CALLOUT_BIND_UDP_V6);
+    FwpmCalloutDeleteByKey0(engine, (GUID *) &FORT_GUID_CALLOUT_BIND_TCP_V4);
+    FwpmCalloutDeleteByKey0(engine, (GUID *) &FORT_GUID_CALLOUT_BIND_TCP_V6);
+
     // TODO: COMPAT: Remove after v4.1.0 (via v4.0.0)
     FwpmCalloutDeleteByKey0(engine, (GUID *) &FORT_GUID_CALLOUT_STREAM_V4);
     FwpmCalloutDeleteByKey0(engine, (GUID *) &FORT_GUID_CALLOUT_STREAM_V6);
@@ -548,11 +591,20 @@ FORT_API void fort_prov_closure_unregister(HANDLE engine)
     FwpmFilterDeleteByKey0(engine, (GUID *) &FORT_GUID_FILTER_ENDPOINT_CLOSURE_V6);
 }
 
+FORT_API void fort_prov_bind_unregister(HANDLE engine)
+{
+    FwpmFilterDeleteByKey0(engine, (GUID *) &FORT_GUID_FILTER_BIND_UDP_V4);
+    FwpmFilterDeleteByKey0(engine, (GUID *) &FORT_GUID_FILTER_BIND_UDP_V6);
+    FwpmFilterDeleteByKey0(engine, (GUID *) &FORT_GUID_FILTER_BIND_TCP_V4);
+    FwpmFilterDeleteByKey0(engine, (GUID *) &FORT_GUID_FILTER_BIND_TCP_V6);
+}
+
 FORT_API void fort_prov_unregister(HANDLE engine)
 {
     fort_prov_flow_unregister(engine);
     fort_prov_redirect_unregister(engine);
     fort_prov_closure_unregister(engine);
+    fort_prov_bind_unregister(engine);
     fort_prov_unregister_provider(engine);
 }
 
@@ -635,6 +687,25 @@ static DWORD fort_prov_register_sublayer(HANDLE engine, const FORT_PROV_BOOT_CON
             sublayer->subLayerKey);
 }
 
+static DWORD fort_prov_register_callouts(HANDLE engine)
+{
+    static const PCFORT_PROV_GROUP_ARGS groups[] = {
+        &g_provAleCallouts,
+        &g_provPacketCallouts,
+        &g_provDiscardCallouts,
+        &g_provRedirectCallouts,
+        &g_provBindCallouts,
+    };
+
+    for (UINT32 i = 0; i < FORT_ARRAY_SIZE(groups); ++i) {
+        const DWORD status = fort_prov_add_group(engine, groups[i]);
+        if (status)
+            return status;
+    }
+
+    return 0;
+}
+
 FORT_API DWORD fort_prov_register(HANDLE engine, const FORT_PROV_BOOT_CONF boot_conf)
 {
     DWORD status;
@@ -645,16 +716,7 @@ FORT_API DWORD fort_prov_register(HANDLE engine, const FORT_PROV_BOOT_CONF boot_
     if ((status = fort_prov_register_sublayer(engine, boot_conf)))
         return status;
 
-    if ((status = fort_prov_add_group(engine, &g_provAleCallouts)))
-        return status;
-
-    if ((status = fort_prov_add_group(engine, &g_provPacketCallouts)))
-        return status;
-
-    if ((status = fort_prov_add_group(engine, &g_provDiscardCallouts)))
-        return status;
-
-    if ((status = fort_prov_add_group(engine, &g_provRedirectCallouts)))
+    if ((status = fort_prov_register_callouts(engine)))
         return status;
 
     if ((status = fort_prov_register_filters(engine, boot_conf)))
@@ -727,6 +789,11 @@ FORT_API DWORD fort_prov_redirect_register(HANDLE engine)
 FORT_API DWORD fort_prov_closure_register(HANDLE engine)
 {
     return fort_prov_add_group(engine, &g_provClosureFilters);
+}
+
+FORT_API DWORD fort_prov_bind_register(HANDLE engine)
+{
+    return fort_prov_add_group(engine, &g_provBindFilters);
 }
 
 FORT_API void fort_prov_reauth(HANDLE engine)

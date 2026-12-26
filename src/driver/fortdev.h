@@ -6,6 +6,7 @@
 #include "fortbuf.h"
 #include "fortcnf.h"
 #include "fortcnf_host.h"
+#include "fortcout_bind.h"
 #include "fortcout_redir.h"
 #include "fortpkt_pending.h"
 #include "fortpkt_shaper.h"
@@ -31,6 +32,7 @@ typedef struct fort_device
     FORT_BUFFER buffer;
     FORT_STAT stat;
     FORT_REDIRECT redirect;
+    FORT_BIND bind;
     FORT_PENDING pending;
     FORT_SHAPER shaper;
     FORT_PSNAMES ps_names;

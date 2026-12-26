@@ -2,6 +2,7 @@
 
 #include "fortconf_conn.h"
 
+#include "fortconf_bind.h"
 #include "fortconf_proxy.h"
 #include "fortdef.h"
 
@@ -378,12 +379,20 @@ inline static void fort_conf_conn_relay_decided(PFORT_CONF_META_CONN conn)
     fort_conf_conn_permit_proxy(conn);
 }
 
-/* The asked one, which isn't redirected to its App's proxy, is blocked whatever the user's answer:
- * it isn't asked */
-inline static void fort_conf_conn_ask_proxy_checked(
+/* The connection doesn't go by its App's proxy or interface: blocks it */
+inline static BOOL fort_conf_conn_route_blocked(
         PCFORT_CONF_CONN_FILTER filter, PFORT_CONF_META_CONN conn, const FORT_APP_DATA app_data)
 {
-    if (!conn->ask_to_connect || !fort_conf_conn_proxy_blocked(filter, conn, app_data))
+    return fort_conf_conn_proxy_blocked(filter, conn, app_data)
+            || fort_conf_conn_bind_blocked(filter, conn, app_data);
+}
+
+/* The asked one, which doesn't go by its App's proxy or interface, is blocked whatever the user's
+ * answer: it isn't asked */
+inline static void fort_conf_conn_ask_route_checked(
+        PCFORT_CONF_CONN_FILTER filter, PFORT_CONF_META_CONN conn, const FORT_APP_DATA app_data)
+{
+    if (!conn->ask_to_connect || !fort_conf_conn_route_blocked(filter, conn, app_data))
         return;
 
     fort_conf_conn_unask(conn);
@@ -404,11 +413,11 @@ FORT_API BOOL fort_conf_conn_app_allowed(
 
     /* The blocked or asked one keeps its reason */
     if (conn->act.blocked) {
-        fort_conf_conn_ask_proxy_checked(filter, conn, app_data);
+        fort_conf_conn_ask_route_checked(filter, conn, app_data);
         return FALSE;
     }
 
-    return !fort_conf_conn_proxy_blocked(filter, conn, app_data);
+    return !fort_conf_conn_route_blocked(filter, conn, app_data);
 }
 
 FORT_API BOOL fort_conf_conn_ask_allowed(PCFORT_CONF_CONN_FILTER filter, PFORT_CONF_META_CONN conn,
@@ -417,7 +426,7 @@ FORT_API BOOL fort_conf_conn_ask_allowed(PCFORT_CONF_CONN_FILTER filter, PFORT_C
     conn->act.blocked = FALSE;
     conn->reason = reason;
 
-    return !fort_conf_conn_proxy_blocked(filter, conn, app_data);
+    return !fort_conf_conn_route_blocked(filter, conn, app_data);
 }
 
 inline static BOOL fort_conf_conn_lan_flags_filtered(

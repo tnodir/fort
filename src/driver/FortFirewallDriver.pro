@@ -16,6 +16,7 @@ SOURCES += \
     fortcnf_zone.c \
     fortcout.c \
     fortcout_ale.c \
+    fortcout_bind.c \
     fortcout_pkt.c \
     fortcout_proxy.c \
     fortcout_redir.c \
@@ -67,6 +68,7 @@ HEADERS += \
     fortcnf_zone.h \
     fortcout.h \
     fortcout_ale.h \
+    fortcout_bind.h \
     fortcout_pkt.h \
     fortcout_proxy.h \
     fortcout_redir.h \

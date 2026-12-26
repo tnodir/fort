@@ -3,7 +3,9 @@
 #include "test.h"
 
 #include "../common/fortconf.h"
+#include "../common/fortconf_bind.h"
 #include "../common/fortconf_proxy.h"
+#include "../common/fortdef.h"
 
 #define TEST_ID_BIT(id) (1u << ((id) - 1))
 
@@ -214,6 +216,151 @@ static void test_conf_rule_filter_path(void)
 #undef TEST_FILTERED
 }
 
+static void test_conf_bind_blocked(void)
+{
+    FORT_CONF conf = {
+        .binds = { .udp_mask = TEST_ID_BIT(1), .ip4 = { [0] = 0x0A080002, [1] = 0xC0A80105 } },
+    };
+    FORT_CONF_CONN_FILTER filter = { .conf_flags = { .filter_enabled = TRUE }, .conf = &conf };
+    FORT_APP_DATA app_data = { .bind_id = 1 };
+    FORT_CONF_META_CONN conn = { .ip_proto = IpProto_TCP, .local_ip = { .v4 = 0x0A080002 } };
+
+#define TEST_BLOCKED() fort_conf_conn_bind_blocked(&filter, &conn, app_data)
+
+    assert(!TEST_BLOCKED()); /* of the interface's address */
+
+    app_data.bind_id = 2;
+    assert(TEST_BLOCKED()); /* of another interface's one */
+    assert(conn.act.blocked && conn.reason == FORT_CONN_REASON_BIND_BLOCKED);
+
+    app_data.bind_id = 0;
+    assert(!TEST_BLOCKED()); /* not bound */
+
+    app_data.bind_id = 3;
+    assert(TEST_BLOCKED()); /* the interface has no address */
+
+    app_data.bind_id = 33;
+    assert(TEST_BLOCKED()); /* out of range */
+
+    /* The proxy goes first, while the proxies are enabled */
+    app_data.proxy_id = 1;
+    assert(TEST_BLOCKED());
+    filter.conf_flags.proxy_enabled = TRUE;
+    assert(!TEST_BLOCKED());
+    app_data.proxy_id = 0;
+
+    /* The loopback and LAN ones aren't checked */
+    conn.is_loopback = TRUE;
+    assert(!TEST_BLOCKED());
+    conn.is_loopback = FALSE;
+    conn.is_local_net = TRUE;
+    assert(!TEST_BLOCKED());
+    conn.is_local_net = FALSE;
+
+    /* The unknown local address */
+    conn.local_ip.v4 = 0;
+    assert(TEST_BLOCKED());
+
+    /* No IPv6 address */
+    conn.isIPv6 = TRUE;
+    assert(TEST_BLOCKED());
+
+    filter.conf_flags.filter_enabled = FALSE;
+    assert(!TEST_BLOCKED());
+
+#undef TEST_BLOCKED
+}
+
+static void test_conf_bind_inbound(void)
+{
+    FORT_CONF conf = { .binds = { .ip4 = { [0] = 0x0A080002, [1] = 0xC0A80105 } } };
+    FORT_CONF_CONN_FILTER filter = { .conf_flags = { .filter_enabled = TRUE }, .conf = &conf };
+    FORT_APP_DATA app_data = { .bind_id = 1 };
+    FORT_CONF_META_CONN conn = {
+        .inbound = TRUE,
+        .ip_proto = IpProto_TCP,
+        .local_ip = { .v4 = 0x0A080002 },
+    };
+
+#define TEST_BLOCKED() fort_conf_conn_bind_blocked(&filter, &conn, app_data)
+
+    assert(!TEST_BLOCKED()); /* to the interface's address */
+
+    conn.ip_proto = IpProto_UDP;
+    assert(!TEST_BLOCKED()); /* without Bind UDP too */
+
+    app_data.bind_id = 2;
+    assert(TEST_BLOCKED()); /* to another interface's one */
+    assert(conn.act.blocked && conn.reason == FORT_CONN_REASON_BIND_BLOCKED);
+
+    app_data.bind_id = 3;
+    assert(TEST_BLOCKED()); /* the interface has no address */
+
+    app_data.bind_id = 1;
+    conn.local_ip.v4 = 0xE00000FB;
+    assert(TEST_BLOCKED()); /* a multicast out of LAN */
+    conn.is_local_net = TRUE;
+    assert(!TEST_BLOCKED());
+    conn.is_local_net = FALSE;
+    conn.is_loopback = TRUE;
+    assert(!TEST_BLOCKED());
+    conn.is_loopback = FALSE;
+
+    app_data.proxy_id = 1;
+    filter.conf_flags.proxy_enabled = TRUE;
+    assert(!TEST_BLOCKED()); /* the proxy goes first */
+
+#undef TEST_BLOCKED
+}
+
+static void test_conf_bind_ip(void)
+{
+    const FORT_CONF conf = {
+        .binds = { .udp_mask = TEST_ID_BIT(1), .ip4 = { [0] = 0x0A080002, [1] = 0xC0A80105 } },
+    };
+    FORT_CONF_CONN_FILTER filter = { .conf = &conf };
+    FORT_APP_DATA app_data = { .bind_id = 1 };
+    FORT_CONF_META_CONN conn = { .ip_proto = IpProto_TCP };
+    ip_addr_t ip = { 0 };
+
+#define TEST_BIND() fort_conf_conn_bind_ip(&filter, &conn, app_data, &ip)
+
+    assert(TEST_BIND() && ip.v4 == 0x0A080002);
+
+    conn.ip_proto = IpProto_UDP;
+    assert(TEST_BIND());
+    app_data.bind_id = 2;
+    assert(!TEST_BIND()); /* without UDP */
+    conn.ip_proto = IpProto_TCP;
+    assert(TEST_BIND() && ip.v4 == 0xC0A80105);
+    conn.ip_proto = IpProto_ICMP;
+    assert(!TEST_BIND());
+
+    conn.ip_proto = IpProto_TCP;
+    conn.isIPv6 = TRUE;
+    assert(!TEST_BIND()); /* no IPv6 address */
+    conn.isIPv6 = FALSE;
+
+    conn.is_local_net = TRUE;
+    assert(!TEST_BIND());
+    conn.is_local_net = FALSE;
+
+    conn.inbound = TRUE;
+    assert(!TEST_BIND());
+    conn.inbound = FALSE;
+
+    app_data.bind_id = 0;
+    assert(!TEST_BIND());
+
+    app_data.bind_id = 1;
+    app_data.proxy_id = 1;
+    assert(TEST_BIND());
+    filter.conf_flags.proxy_enabled = TRUE;
+    assert(!TEST_BIND()); /* the proxy goes first */
+
+#undef TEST_BIND
+}
+
 static void tst_conf_main(void)
 {
     test_conf_groups();
@@ -221,5 +368,8 @@ static void tst_conf_main(void)
     test_conf_relay_port();
     test_conf_proxy_zoned();
     test_conf_loopback_app_decided();
+    test_conf_bind_blocked();
+    test_conf_bind_inbound();
+    test_conf_bind_ip();
     test_conf_rule_filter_path();
 }

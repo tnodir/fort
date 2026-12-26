@@ -414,8 +414,10 @@ FORT_API void fort_conf_ref_set(PFORT_DEVICE_CONF device_conf, PFORT_CONF_REF co
             fort_device_flag_set(device_conf, FORT_DEVICE_TRACE_EVENTS, conf_flags.trace_events);
             fort_device_flag_set(
                     device_conf, FORT_DEVICE_FILTER_LOOPBACK, conf->proxies.loopback_mask != 0);
+            fort_device_flag_set(device_conf, FORT_DEVICE_BIND_APPS, conf->bind_apps);
         } else {
-            fort_device_flag_set(device_conf, FORT_DEVICE_FILTER_LOOPBACK, FALSE);
+            fort_device_flag_set(
+                    device_conf, FORT_DEVICE_FILTER_LOOPBACK | FORT_DEVICE_BIND_APPS, FALSE);
 
             RtlZeroMemory((void *) &conf_flags, sizeof(FORT_CONF_FLAGS));
             conf_flags.boot_filter = old_conf_flags.boot_filter;

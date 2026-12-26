@@ -359,6 +359,14 @@ FORT_API UINT32 fort_conf_proxy_id_mask(UCHAR proxy_id)
     return 1u << (proxy_id - 1);
 }
 
+FORT_API UINT32 fort_conf_bind_id_mask(UCHAR bind_id)
+{
+    if (bind_id == 0 || bind_id > FORT_CONF_BIND_MAX)
+        return 0;
+
+    return 1u << (bind_id - 1);
+}
+
 FORT_API BOOL fort_conf_groups_rules_conn_filtered(PCFORT_CONF_GROUPS groups,
         PCFORT_CONF_RULES_RT rules_rt, PFORT_CONF_META_CONN conn, UINT32 groups_mask)
 {

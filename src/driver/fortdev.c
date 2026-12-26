@@ -247,6 +247,11 @@ inline static NTSTATUS fort_device_control_app_conf(
             conf_ref->conf.proxy_apps = TRUE;
         }
 
+        if (app_entry->app_data.bind_id != 0) {
+            conf_ref->conf.bind_apps = TRUE;
+            fort_device_flag_set(&fort_device()->conf, FORT_DEVICE_BIND_APPS, TRUE);
+        }
+
         return fort_conf_ref_exe_add_entry(conf_ref, app_entry, /*locked=*/FALSE);
     } else {
         return fort_conf_ref_exe_del_entry(conf_ref, app_entry);

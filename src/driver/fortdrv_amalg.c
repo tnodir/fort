@@ -11,6 +11,7 @@
 #include "common/fortcmnutl.c"
 #include "common/fortconf.c"
 #include "common/fortconf_app.c"
+#include "common/fortconf_bind.c"
 #include "common/fortconf_conn.c"
 #include "common/fortconf_proxy.c"
 #include "common/fortconf_valid.c"
@@ -51,6 +52,7 @@
 #include "fortwrk.c"
 #include "fortcout.c"
 #include "fortcout_ale.c"
+#include "fortcout_bind.c"
 #include "fortcout_pkt.c"
 #if !defined(FORT_WIN7_COMPAT)
 #    include "fortcout_proxy.c"

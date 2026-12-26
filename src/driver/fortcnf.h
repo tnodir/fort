@@ -37,16 +37,19 @@ typedef struct fort_conf_ref
 #define FORT_DEVICE_FLOW_FILTERS     0x00000010
 #define FORT_DEVICE_REDIRECT_FILTERS 0x00000020
 #define FORT_DEVICE_CLOSURE_FILTERS  0x00000040
+#define FORT_DEVICE_BIND_FILTERS     0x00010000
 
 /* The registered provider's state: its objects, their boot conf and the conf's filters */
 #define FORT_DEVICE_PROV_MASK                                                                      \
     (FORT_DEVICE_BOOT_CONF_MASK | FORT_DEVICE_PROVIDER | FORT_DEVICE_FLOW_FILTERS                  \
-            | FORT_DEVICE_REDIRECT_FILTERS | FORT_DEVICE_CLOSURE_FILTERS)
+            | FORT_DEVICE_REDIRECT_FILTERS | FORT_DEVICE_CLOSURE_FILTERS                           \
+            | FORT_DEVICE_BIND_FILTERS)
 
 /* The conf's */
 #define FORT_DEVICE_TRACE_EVENTS    0x00000080
 #define FORT_DEVICE_FILTER_LOOPBACK 0x00000100
 #define FORT_DEVICE_PROXY_USED      0x00000200
+#define FORT_DEVICE_BIND_APPS       0x00020000
 
 /* The device's state */
 #define FORT_DEVICE_IS_LOADED           0x00000400

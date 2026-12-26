@@ -25,6 +25,7 @@
 #define FORT_CONF_GROUP_MAX             32
 #define FORT_CONF_SPEED_LIMIT_MAX       32
 #define FORT_CONF_PROXY_MAX             32
+#define FORT_CONF_BIND_MAX              32
 #define FORT_CONF_PERIOD_MAX            64
 #define FORT_CONF_APPS_LEN_MAX          (64 * 1024 * 1024)
 #define FORT_CONF_APP_PATH_MAX          (2 * 1024)
@@ -475,6 +476,7 @@ typedef struct fort_app_data
     FORT_SPEED_LIMIT_IDS speed_limits;
 
     UCHAR proxy_id; /* 0 - no Proxy */
+    UCHAR bind_id; /* 0 - not bound to an Interface */
 
     UINT32 groups; /* Group ids bit mask, 0 - no Group */
 
@@ -718,6 +720,18 @@ typedef struct fort_conf_proxies
 
 typedef const FORT_CONF_PROXIES *PCFORT_CONF_PROXIES;
 
+/* The Interfaces' local addresses by Bind id - 1: zero - the interface has no address, its Apps'
+ * connections are blocked */
+typedef struct fort_conf_binds
+{
+    UINT32 udp_mask; /* Bind ids bit mask: bind UDP too, else it's blocked */
+
+    UINT32 ip4[FORT_CONF_BIND_MAX];
+    ip6_addr_t ip6[FORT_CONF_BIND_MAX];
+} FORT_CONF_BINDS, *PFORT_CONF_BINDS;
+
+typedef const FORT_CONF_BINDS *PCFORT_CONF_BINDS;
+
 /* The redirected connection's context for the relay (SIO_QUERY_WFP_CONNECTION_REDIRECT_CONTEXT) */
 typedef struct fort_proxy_redirect_context
 {
@@ -742,6 +756,7 @@ typedef struct fort_conf
     /* an App has a Proxy, the default one too: check the redirects;
        stays set after the App's removal until the next whole conf's write */
     UCHAR proxy_apps : 1;
+    UCHAR bind_apps : 1; /* an App has a Bind: likewise */
 
     UINT16 wild_apps_n;
     UINT16 prefix_apps_n;
@@ -755,6 +770,7 @@ typedef struct fort_conf
     UINT32 exe_apps_off;
 
     FORT_CONF_PROXIES proxies;
+    FORT_CONF_BINDS binds;
 
     char data[4];
 } FORT_CONF, *PFORT_CONF;
@@ -937,6 +953,9 @@ FORT_API UINT16 fort_conf_relay_port(
 
 /* Of the proxies' masks: 0 for no proxy */
 FORT_API UINT32 fort_conf_proxy_id_mask(UCHAR proxy_id);
+
+/* Of the binds' masks: 0 for no bind */
+FORT_API UINT32 fort_conf_bind_id_mask(UCHAR bind_id);
 
 FORT_API BOOL fort_conf_groups_rules_conn_filtered(PCFORT_CONF_GROUPS groups,
         PCFORT_CONF_RULES_RT rules_rt, PFORT_CONF_META_CONN conn, UINT32 groups_mask);
