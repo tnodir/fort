@@ -1,5 +1,21 @@
 Fort Firewall ChangeLog
 
+v3.22.6, 2026-12-26:
+- UI: Add the Connections History window: the allowed connections with their traffic, kept after they are closed; the traffic by Programs, Hosts and Ports with its graph.
+- UI: Options: Statistics: Add the Connections History's options (off by default).
+- UI: Alert Program: Show the program's paused connections one by one, with the quick Allow, Block and Rule buttons.
+- UI: Ask to Connect: Blocking a program blocks its paused connections asked by a Rule too.
+- UI: Setup Wizard: Add the blocklists to the DNS page.
+- UI: Zones: Add the blocklist sources: HaGeZi Microsoft Tracker, OISD NSFW Small, Sinfonietta Gambling.
+- UI: Main Window: Add the "+" menu to dock and close the panels (#844).
+- UI: Traffic: Add Group by Programs: show the paths of a wildcard Program as one row (#845).
+- UI: Programs: Show the Block options in the Filters column (#846).
+- UI: Programs, Filter Simulator, Control: Convert a network drive's path to the network path, as the driver sees it.
+- UI: Updates: Check the installer's SHA-256 before its start.
+- UI: Updates: Show the errors of the update's check and download.
+- Driver: Fix the path of a network drive's process started before the driver.
+- Driver: Windows 7: Count the traffic of the connections opened before the driver's restart.
+
 v3.22.5, 2026-12-23:
 - UI: Options: Add the command line's modes instead of "Disable command line management": Full, Confirmed (ask for the password on each changing command), Read-only and Disabled (#843).
 - UI: Activity: Add the graph of the current row's traffic for the last 10 minutes.
