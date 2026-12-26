@@ -115,6 +115,10 @@ public:
     static QWidget *createWarning(QLabel *label);
 
     static QLineEdit *createLineLabel();
+    // The text's distance from the edge: depends on the style
+    static int lineEditTextIndent(const QLineEdit *c);
+    // The width to show the whole text
+    static int lineEditTextWidth(const QLineEdit *c);
     static QLineEdit *createLineEdit(
             const QString &text, const std::function<void(const QString &text)> &onChanged);
     static SearchField *createSearchEdit(const std::function<void(const QString &text)> &onChanged);
