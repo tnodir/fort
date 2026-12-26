@@ -1,6 +1,6 @@
 # Connections History
 
-The allowed connections with their traffic, kept after they are closed: collected by `ConnTrafManager` (`stat/`), shown by `ConnHistoryWindow` (`form/conn/`). Off by default (`IniOptions::histEnabled()`). The blocked connections stay in the `conn` DB; the current speeds are the Activity's (`activity.md`). The driver has nothing of its own for it: `LogManager` gives the same CONN, FLOW_TRAF, FLOW_CLOSED and STAT_TRAF to both managers (`driver.md`).
+The allowed connections with their traffic, kept after they are closed: collected by `ConnTrafManager` (`stat/`), shown by `ConnHistoryWindow` (`form/conn/`). Off by default (`IniOptions::histEnabled()`): the Users can read the service's profile (`databases.md`), so the hosts of all the computer's users; the Setup Wizard's Statistics page offers it and tells about it. The blocked connections stay in the `conn` DB; the current speeds are the Activity's (`activity.md`). The driver has nothing of its own for it: `LogManager` gives the same CONN, FLOW_TRAF, FLOW_CLOSED and STAT_TRAF to both managers (`driver.md`).
 
 ## Data
 
