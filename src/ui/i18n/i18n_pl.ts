@@ -5117,8 +5117,40 @@ Jeśli tego nie potrzebujesz, zostaw to wyłączone.</translation>
         <translation>Dostawca DNS:</translation>
     </message>
     <message>
+        <source>Cannot add the Zones: %1</source>
+        <translation>Nie można dodać Stref: %1</translation>
+    </message>
+    <message>
+        <source>Ads, trackers and malware.</source>
+        <translation>Reklamy, elementy śledzące i złośliwe oprogramowanie.</translation>
+    </message>
+    <message>
+        <source>Ads and malware. OISD Big already has most of its names.</source>
+        <translation>Reklamy i złośliwe oprogramowanie. OISD Big zawiera już większość tych nazw.</translation>
+    </message>
+    <message>
+        <source>Telemetry and ads of Windows and Office.</source>
+        <translation>Telemetria i reklamy systemu Windows i pakietu Office.</translation>
+    </message>
+    <message>
+        <source>Popular adult sites.</source>
+        <translation>Popularne strony dla dorosłych.</translation>
+    </message>
+    <message>
+        <source>Gambling sites.</source>
+        <translation>Strony z hazardem.</translation>
+    </message>
+    <message>
+        <source>Block the names of the lists:</source>
+        <translation>Blokuj nazwy z list:</translation>
+    </message>
+    <message>
         <source>The adapters&apos; DNS servers are the ones of your network. The providers get the names by an encrypted connection.</source>
         <translation>Serwery DNS kart sieciowych to serwery Twojej sieci. Dostawcy otrzymują nazwy przez szyfrowane połączenie.</translation>
+    </message>
+    <message>
+        <source>The checked lists are added to the Zones and downloaded on Finish, then updated by the Zones Downloader on a schedule.</source>
+        <translation>Zaznaczone listy są dodawane do Stref i pobierane po kliknięciu &quot;Zakończ&quot;, a potem aktualizowane przez zadanie &quot;Pobieranie stref&quot; według harmonogramu.</translation>
     </message>
 </context>
 <context>
@@ -6332,6 +6364,18 @@ Puste lub *: wszystkie ciągi</translation>
     <message>
         <source>StevenBlack Hosts</source>
         <translation>StevenBlack Hosts</translation>
+    </message>
+    <message>
+        <source>HaGeZi Microsoft Tracker</source>
+        <translation>HaGeZi Microsoft Tracker</translation>
+    </message>
+    <message>
+        <source>OISD NSFW Small</source>
+        <translation>OISD NSFW Small</translation>
+    </message>
+    <message>
+        <source>Sinfonietta Gambling</source>
+        <translation>Sinfonietta Gambling</translation>
     </message>
 </context>
 <context>

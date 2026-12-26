@@ -5117,8 +5117,40 @@ If you don&apos;t need it, leave it off.</source>
         <translation>DNS プロバイダー:</translation>
     </message>
     <message>
+        <source>Cannot add the Zones: %1</source>
+        <translation>ゾーンを追加できません: %1</translation>
+    </message>
+    <message>
+        <source>Ads, trackers and malware.</source>
+        <translation>広告、トラッカー、マルウェア。</translation>
+    </message>
+    <message>
+        <source>Ads and malware. OISD Big already has most of its names.</source>
+        <translation>広告とマルウェア。名前の大半は OISD Big にすでに含まれています。</translation>
+    </message>
+    <message>
+        <source>Telemetry and ads of Windows and Office.</source>
+        <translation>Windows と Office のテレメトリと広告。</translation>
+    </message>
+    <message>
+        <source>Popular adult sites.</source>
+        <translation>人気のあるアダルトサイト。</translation>
+    </message>
+    <message>
+        <source>Gambling sites.</source>
+        <translation>ギャンブルサイト。</translation>
+    </message>
+    <message>
+        <source>Block the names of the lists:</source>
+        <translation>次の一覧の名前をブロック:</translation>
+    </message>
+    <message>
         <source>The adapters&apos; DNS servers are the ones of your network. The providers get the names by an encrypted connection.</source>
         <translation>アダプターの DNS サーバーは、お使いのネットワークのものです。プロバイダーは暗号化された接続で名前を受け取ります。</translation>
+    </message>
+    <message>
+        <source>The checked lists are added to the Zones and downloaded on Finish, then updated by the Zones Downloader on a schedule.</source>
+        <translation>選択した一覧は「完了」を押すとゾーンに追加されてダウンロードされ、その後はゾーン ダウンローダーがスケジュールに従って更新します。</translation>
     </message>
 </context>
 <context>
@@ -6332,6 +6364,18 @@ Empty or *: all strings</source>
     <message>
         <source>StevenBlack Hosts</source>
         <translation>StevenBlack Hosts</translation>
+    </message>
+    <message>
+        <source>HaGeZi Microsoft Tracker</source>
+        <translation>HaGeZi Microsoft Tracker</translation>
+    </message>
+    <message>
+        <source>OISD NSFW Small</source>
+        <translation>OISD NSFW Small</translation>
+    </message>
+    <message>
+        <source>Sinfonietta Gambling</source>
+        <translation>Sinfonietta Gambling</translation>
     </message>
 </context>
 <context>

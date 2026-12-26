@@ -5117,8 +5117,40 @@ Wenn Sie das nicht brauchen, lassen Sie es ausgeschaltet.</translation>
         <translation>DNS-Anbieter:</translation>
     </message>
     <message>
+        <source>Cannot add the Zones: %1</source>
+        <translation>Die Zonen konnten nicht hinzugefügt werden: %1</translation>
+    </message>
+    <message>
+        <source>Ads, trackers and malware.</source>
+        <translation>Werbung, Tracker und Malware.</translation>
+    </message>
+    <message>
+        <source>Ads and malware. OISD Big already has most of its names.</source>
+        <translation>Werbung und Malware. OISD Big enthält die meisten dieser Namen bereits.</translation>
+    </message>
+    <message>
+        <source>Telemetry and ads of Windows and Office.</source>
+        <translation>Telemetrie und Werbung von Windows und Office.</translation>
+    </message>
+    <message>
+        <source>Popular adult sites.</source>
+        <translation>Beliebte Seiten für Erwachsene.</translation>
+    </message>
+    <message>
+        <source>Gambling sites.</source>
+        <translation>Glücksspielseiten.</translation>
+    </message>
+    <message>
+        <source>Block the names of the lists:</source>
+        <translation>Namen aus den Listen blockieren:</translation>
+    </message>
+    <message>
         <source>The adapters&apos; DNS servers are the ones of your network. The providers get the names by an encrypted connection.</source>
         <translation>Die DNS-Server der Adapter sind die Ihres Netzwerks. Die Anbieter erhalten die Namen über eine verschlüsselte Verbindung.</translation>
+    </message>
+    <message>
+        <source>The checked lists are added to the Zones and downloaded on Finish, then updated by the Zones Downloader on a schedule.</source>
+        <translation>Die ausgewählten Listen werden zu den Zonen hinzugefügt und bei &quot;Fertigstellen&quot; heruntergeladen, danach aktualisiert sie der Zonen-Downloader nach Zeitplan.</translation>
     </message>
 </context>
 <context>
@@ -6332,6 +6364,18 @@ Leer oder *: alle Zeichenketten</translation>
     <message>
         <source>StevenBlack Hosts</source>
         <translation>StevenBlack Hosts</translation>
+    </message>
+    <message>
+        <source>HaGeZi Microsoft Tracker</source>
+        <translation>HaGeZi Microsoft Tracker</translation>
+    </message>
+    <message>
+        <source>OISD NSFW Small</source>
+        <translation>OISD NSFW Small</translation>
+    </message>
+    <message>
+        <source>Sinfonietta Gambling</source>
+        <translation>Sinfonietta Gambling</translation>
     </message>
 </context>
 <context>

@@ -5120,8 +5120,40 @@ Si no lo necesita, déjelo desactivado.</translation>
         <translation>Proveedor de DNS:</translation>
     </message>
     <message>
+        <source>Cannot add the Zones: %1</source>
+        <translation>No se pueden añadir las Zonas: %1</translation>
+    </message>
+    <message>
+        <source>Ads, trackers and malware.</source>
+        <translation>Publicidad, rastreadores y malware.</translation>
+    </message>
+    <message>
+        <source>Ads and malware. OISD Big already has most of its names.</source>
+        <translation>Publicidad y malware. OISD Big ya contiene la mayoría de sus nombres.</translation>
+    </message>
+    <message>
+        <source>Telemetry and ads of Windows and Office.</source>
+        <translation>Telemetría y publicidad de Windows y Office.</translation>
+    </message>
+    <message>
+        <source>Popular adult sites.</source>
+        <translation>Sitios para adultos populares.</translation>
+    </message>
+    <message>
+        <source>Gambling sites.</source>
+        <translation>Sitios de apuestas.</translation>
+    </message>
+    <message>
+        <source>Block the names of the lists:</source>
+        <translation>Bloquear los nombres de las listas:</translation>
+    </message>
+    <message>
         <source>The adapters&apos; DNS servers are the ones of your network. The providers get the names by an encrypted connection.</source>
         <translation>Los servidores DNS de los adaptadores son los de su red. Los proveedores reciben los nombres mediante una conexión cifrada.</translation>
+    </message>
+    <message>
+        <source>The checked lists are added to the Zones and downloaded on Finish, then updated by the Zones Downloader on a schedule.</source>
+        <translation>Las listas marcadas se añaden a las Zonas y se descargan al pulsar &quot;Finalizar&quot;; después las actualiza la tarea &quot;Descarga de zonas&quot; según la programación.</translation>
     </message>
 </context>
 <context>
@@ -6335,6 +6367,18 @@ Vacío o *: todas las cadenas</translation>
     <message>
         <source>StevenBlack Hosts</source>
         <translation>StevenBlack Hosts</translation>
+    </message>
+    <message>
+        <source>HaGeZi Microsoft Tracker</source>
+        <translation>HaGeZi Microsoft Tracker</translation>
+    </message>
+    <message>
+        <source>OISD NSFW Small</source>
+        <translation>OISD NSFW Small</translation>
+    </message>
+    <message>
+        <source>Sinfonietta Gambling</source>
+        <translation>Sinfonietta Gambling</translation>
     </message>
 </context>
 <context>

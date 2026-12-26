@@ -5117,8 +5117,40 @@ If you don&apos;t need it, leave it off.</source>
         <translation>Ponudnik DNS:</translation>
     </message>
     <message>
+        <source>Cannot add the Zones: %1</source>
+        <translation>Področij ni mogoče dodati: %1</translation>
+    </message>
+    <message>
+        <source>Ads, trackers and malware.</source>
+        <translation>Oglasi, sledilniki in zlonamerna programska oprema.</translation>
+    </message>
+    <message>
+        <source>Ads and malware. OISD Big already has most of its names.</source>
+        <translation>Oglasi in zlonamerna programska oprema. OISD Big že vsebuje večino teh imen.</translation>
+    </message>
+    <message>
+        <source>Telemetry and ads of Windows and Office.</source>
+        <translation>Telemetrija in oglasi sistema Windows in paketa Office.</translation>
+    </message>
+    <message>
+        <source>Popular adult sites.</source>
+        <translation>Priljubljena spletna mesta za odrasle.</translation>
+    </message>
+    <message>
+        <source>Gambling sites.</source>
+        <translation>Spletna mesta z igrami na srečo.</translation>
+    </message>
+    <message>
+        <source>Block the names of the lists:</source>
+        <translation>Blokiraj imena s seznamov:</translation>
+    </message>
+    <message>
         <source>The adapters&apos; DNS servers are the ones of your network. The providers get the names by an encrypted connection.</source>
         <translation>Strežniki DNS vmesnikov so strežniki vašega omrežja. Ponudniki prejmejo imena po šifrirani povezavi.</translation>
+    </message>
+    <message>
+        <source>The checked lists are added to the Zones and downloaded on Finish, then updated by the Zones Downloader on a schedule.</source>
+        <translation>Označeni seznami se dodajo med Področja in prenesejo ob kliku na &quot;Dokončaj&quot;, nato jih po urniku posodablja Prenašalnik področij.</translation>
     </message>
 </context>
 <context>
@@ -6332,6 +6364,18 @@ Prazno ali *: vsi nizi</translation>
     <message>
         <source>StevenBlack Hosts</source>
         <translation>StevenBlack Hosts</translation>
+    </message>
+    <message>
+        <source>HaGeZi Microsoft Tracker</source>
+        <translation>HaGeZi Microsoft Tracker</translation>
+    </message>
+    <message>
+        <source>OISD NSFW Small</source>
+        <translation>OISD NSFW Small</translation>
+    </message>
+    <message>
+        <source>Sinfonietta Gambling</source>
+        <translation>Sinfonietta Gambling</translation>
     </message>
 </context>
 <context>

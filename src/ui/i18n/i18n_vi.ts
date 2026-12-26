@@ -5117,8 +5117,40 @@ Nếu bạn không cần, hãy để tắt.</translation>
         <translation>Nhà cung cấp DNS:</translation>
     </message>
     <message>
+        <source>Cannot add the Zones: %1</source>
+        <translation>Không thể thêm các Vùng: %1</translation>
+    </message>
+    <message>
+        <source>Ads, trackers and malware.</source>
+        <translation>Quảng cáo, trình theo dõi và phần mềm độc hại.</translation>
+    </message>
+    <message>
+        <source>Ads and malware. OISD Big already has most of its names.</source>
+        <translation>Quảng cáo và phần mềm độc hại. OISD Big đã có hầu hết các tên này.</translation>
+    </message>
+    <message>
+        <source>Telemetry and ads of Windows and Office.</source>
+        <translation>Dữ liệu đo từ xa và quảng cáo của Windows và Office.</translation>
+    </message>
+    <message>
+        <source>Popular adult sites.</source>
+        <translation>Các trang web người lớn phổ biến.</translation>
+    </message>
+    <message>
+        <source>Gambling sites.</source>
+        <translation>Các trang web cờ bạc.</translation>
+    </message>
+    <message>
+        <source>Block the names of the lists:</source>
+        <translation>Chặn các tên trong danh sách:</translation>
+    </message>
+    <message>
         <source>The adapters&apos; DNS servers are the ones of your network. The providers get the names by an encrypted connection.</source>
         <translation>Máy chủ DNS của các card mạng là máy chủ của mạng bạn. Các nhà cung cấp nhận tên qua một kết nối được mã hóa.</translation>
+    </message>
+    <message>
+        <source>The checked lists are added to the Zones and downloaded on Finish, then updated by the Zones Downloader on a schedule.</source>
+        <translation>Các danh sách được chọn sẽ được thêm vào Vùng và tải xuống khi nhấn &quot;Hoàn tất&quot;, sau đó được Trình tải xuống vùng mạng cập nhật theo lịch trình.</translation>
     </message>
 </context>
 <context>
@@ -6332,6 +6364,18 @@ Empty or *: all strings</source>
     <message>
         <source>StevenBlack Hosts</source>
         <translation>StevenBlack Hosts</translation>
+    </message>
+    <message>
+        <source>HaGeZi Microsoft Tracker</source>
+        <translation>HaGeZi Microsoft Tracker</translation>
+    </message>
+    <message>
+        <source>OISD NSFW Small</source>
+        <translation>OISD NSFW Small</translation>
+    </message>
+    <message>
+        <source>Sinfonietta Gambling</source>
+        <translation>Sinfonietta Gambling</translation>
     </message>
 </context>
 <context>

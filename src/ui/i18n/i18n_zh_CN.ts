@@ -5117,8 +5117,40 @@ If you don&apos;t need it, leave it off.</source>
         <translation>DNS 提供商：</translation>
     </message>
     <message>
+        <source>Cannot add the Zones: %1</source>
+        <translation>无法添加区域：%1</translation>
+    </message>
+    <message>
+        <source>Ads, trackers and malware.</source>
+        <translation>广告、跟踪器和恶意软件。</translation>
+    </message>
+    <message>
+        <source>Ads and malware. OISD Big already has most of its names.</source>
+        <translation>广告和恶意软件。其中大部分名称已包含在 OISD Big 中。</translation>
+    </message>
+    <message>
+        <source>Telemetry and ads of Windows and Office.</source>
+        <translation>Windows 和 Office 的遥测与广告。</translation>
+    </message>
+    <message>
+        <source>Popular adult sites.</source>
+        <translation>热门成人网站。</translation>
+    </message>
+    <message>
+        <source>Gambling sites.</source>
+        <translation>赌博网站。</translation>
+    </message>
+    <message>
+        <source>Block the names of the lists:</source>
+        <translation>阻止以下列表中的名称：</translation>
+    </message>
+    <message>
         <source>The adapters&apos; DNS servers are the ones of your network. The providers get the names by an encrypted connection.</source>
         <translation>适配器的 DNS 服务器即您网络中的服务器。提供商通过加密连接接收名称。</translation>
+    </message>
+    <message>
+        <source>The checked lists are added to the Zones and downloaded on Finish, then updated by the Zones Downloader on a schedule.</source>
+        <translation>勾选的列表会在点击“完成”后添加到区域并下载，之后由区域下载器按计划更新。</translation>
     </message>
 </context>
 <context>
@@ -6332,6 +6364,18 @@ Empty or *: all strings</source>
     <message>
         <source>StevenBlack Hosts</source>
         <translation>StevenBlack Hosts</translation>
+    </message>
+    <message>
+        <source>HaGeZi Microsoft Tracker</source>
+        <translation>HaGeZi Microsoft Tracker</translation>
+    </message>
+    <message>
+        <source>OISD NSFW Small</source>
+        <translation>OISD NSFW Small</translation>
+    </message>
+    <message>
+        <source>Sinfonietta Gambling</source>
+        <translation>Sinfonietta Gambling</translation>
     </message>
 </context>
 <context>

@@ -5117,8 +5117,40 @@ If you don&apos;t need it, leave it off.</source>
         <translation>DNS 공급자:</translation>
     </message>
     <message>
+        <source>Cannot add the Zones: %1</source>
+        <translation>영역을 추가할 수 없습니다: %1</translation>
+    </message>
+    <message>
+        <source>Ads, trackers and malware.</source>
+        <translation>광고, 추적기 및 악성코드.</translation>
+    </message>
+    <message>
+        <source>Ads and malware. OISD Big already has most of its names.</source>
+        <translation>광고 및 악성코드. 이름의 대부분이 OISD Big에 이미 있습니다.</translation>
+    </message>
+    <message>
+        <source>Telemetry and ads of Windows and Office.</source>
+        <translation>Windows 및 Office의 원격 분석과 광고.</translation>
+    </message>
+    <message>
+        <source>Popular adult sites.</source>
+        <translation>인기 있는 성인 사이트.</translation>
+    </message>
+    <message>
+        <source>Gambling sites.</source>
+        <translation>도박 사이트.</translation>
+    </message>
+    <message>
+        <source>Block the names of the lists:</source>
+        <translation>다음 목록의 이름 차단:</translation>
+    </message>
+    <message>
         <source>The adapters&apos; DNS servers are the ones of your network. The providers get the names by an encrypted connection.</source>
         <translation>어댑터의 DNS 서버는 사용 중인 네트워크의 서버입니다. 공급자는 암호화된 연결로 이름을 받습니다.</translation>
+    </message>
+    <message>
+        <source>The checked lists are added to the Zones and downloaded on Finish, then updated by the Zones Downloader on a schedule.</source>
+        <translation>선택한 목록은 &quot;마침&quot;을 누르면 영역에 추가되고 다운로드되며, 이후 대역 다운로더가 예약에 따라 업데이트합니다.</translation>
     </message>
 </context>
 <context>
@@ -6332,6 +6364,18 @@ Empty or *: all strings</source>
     <message>
         <source>StevenBlack Hosts</source>
         <translation>StevenBlack Hosts</translation>
+    </message>
+    <message>
+        <source>HaGeZi Microsoft Tracker</source>
+        <translation>HaGeZi Microsoft Tracker</translation>
+    </message>
+    <message>
+        <source>OISD NSFW Small</source>
+        <translation>OISD NSFW Small</translation>
+    </message>
+    <message>
+        <source>Sinfonietta Gambling</source>
+        <translation>Sinfonietta Gambling</translation>
     </message>
 </context>
 <context>

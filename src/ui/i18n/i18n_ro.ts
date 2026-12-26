@@ -5117,8 +5117,40 @@ Dacă nu aveți nevoie, lăsați-l dezactivat.</translation>
         <translation>Furnizor DNS:</translation>
     </message>
     <message>
+        <source>Cannot add the Zones: %1</source>
+        <translation>Nu se pot adăuga Zonele: %1</translation>
+    </message>
+    <message>
+        <source>Ads, trackers and malware.</source>
+        <translation>Reclame, elemente de urmărire și malware.</translation>
+    </message>
+    <message>
+        <source>Ads and malware. OISD Big already has most of its names.</source>
+        <translation>Reclame și malware. OISD Big conține deja majoritatea numelor din ea.</translation>
+    </message>
+    <message>
+        <source>Telemetry and ads of Windows and Office.</source>
+        <translation>Telemetria și reclamele din Windows și Office.</translation>
+    </message>
+    <message>
+        <source>Popular adult sites.</source>
+        <translation>Site-uri populare pentru adulți.</translation>
+    </message>
+    <message>
+        <source>Gambling sites.</source>
+        <translation>Site-uri de jocuri de noroc.</translation>
+    </message>
+    <message>
+        <source>Block the names of the lists:</source>
+        <translation>Blochează numele din liste:</translation>
+    </message>
+    <message>
         <source>The adapters&apos; DNS servers are the ones of your network. The providers get the names by an encrypted connection.</source>
         <translation>Serverele DNS ale adaptoarelor sunt cele ale rețelei dvs. Furnizorii primesc numele printr-o conexiune criptată.</translation>
+    </message>
+    <message>
+        <source>The checked lists are added to the Zones and downloaded on Finish, then updated by the Zones Downloader on a schedule.</source>
+        <translation>Listele bifate sunt adăugate la Zone și descărcate la apăsarea butonului &quot;Terminare&quot;, apoi actualizate de Descărcătorul de zone conform planificării.</translation>
     </message>
 </context>
 <context>
@@ -6332,6 +6364,18 @@ Gol sau *: toate șirurile</translation>
     <message>
         <source>StevenBlack Hosts</source>
         <translation>StevenBlack Hosts</translation>
+    </message>
+    <message>
+        <source>HaGeZi Microsoft Tracker</source>
+        <translation>HaGeZi Microsoft Tracker</translation>
+    </message>
+    <message>
+        <source>OISD NSFW Small</source>
+        <translation>OISD NSFW Small</translation>
+    </message>
+    <message>
+        <source>Sinfonietta Gambling</source>
+        <translation>Sinfonietta Gambling</translation>
     </message>
 </context>
 <context>

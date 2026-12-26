@@ -5117,8 +5117,40 @@ If you don&apos;t need it, leave it off.</source>
         <translation>موفر DNS:</translation>
     </message>
     <message>
+        <source>Cannot add the Zones: %1</source>
+        <translation>تعذرت إضافة المناطق: %1</translation>
+    </message>
+    <message>
+        <source>Ads, trackers and malware.</source>
+        <translation>الإعلانات وأدوات التتبع والبرامج الضارة.</translation>
+    </message>
+    <message>
+        <source>Ads and malware. OISD Big already has most of its names.</source>
+        <translation>الإعلانات والبرامج الضارة. تحتوي OISD Big بالفعل على معظم أسمائها.</translation>
+    </message>
+    <message>
+        <source>Telemetry and ads of Windows and Office.</source>
+        <translation>بيانات القياس عن بُعد والإعلانات في Windows وOffice.</translation>
+    </message>
+    <message>
+        <source>Popular adult sites.</source>
+        <translation>المواقع الشائعة للبالغين.</translation>
+    </message>
+    <message>
+        <source>Gambling sites.</source>
+        <translation>مواقع المقامرة.</translation>
+    </message>
+    <message>
+        <source>Block the names of the lists:</source>
+        <translation>حظر الأسماء الواردة في القوائم:</translation>
+    </message>
+    <message>
         <source>The adapters&apos; DNS servers are the ones of your network. The providers get the names by an encrypted connection.</source>
         <translation>خوادم DNS للمحولات هي خوادم شبكتك. يتلقى الموفرون الأسماء عبر اتصال مشفر.</translation>
+    </message>
+    <message>
+        <source>The checked lists are added to the Zones and downloaded on Finish, then updated by the Zones Downloader on a schedule.</source>
+        <translation>تُضاف القوائم المحددة إلى المناطق وتُنزَّل عند الضغط على &quot;إنهاء&quot;، ثم يحدّثها &quot;منزّل المناطق&quot; وفق الجدولة.</translation>
     </message>
 </context>
 <context>
@@ -6332,6 +6364,18 @@ Empty or *: all strings</source>
     <message>
         <source>StevenBlack Hosts</source>
         <translation>StevenBlack Hosts</translation>
+    </message>
+    <message>
+        <source>HaGeZi Microsoft Tracker</source>
+        <translation>HaGeZi Microsoft Tracker</translation>
+    </message>
+    <message>
+        <source>OISD NSFW Small</source>
+        <translation>OISD NSFW Small</translation>
+    </message>
+    <message>
+        <source>Sinfonietta Gambling</source>
+        <translation>Sinfonietta Gambling</translation>
     </message>
 </context>
 <context>

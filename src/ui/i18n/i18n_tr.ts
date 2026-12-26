@@ -5116,8 +5116,40 @@ If you don&apos;t need it, leave it off.</source>
         <translation>DNS Sağlayıcısı:</translation>
     </message>
     <message>
+        <source>Cannot add the Zones: %1</source>
+        <translation>Bölgeler eklenemiyor: %1</translation>
+    </message>
+    <message>
+        <source>Ads, trackers and malware.</source>
+        <translation>Reklamlar, izleyiciler ve kötü amaçlı yazılımlar.</translation>
+    </message>
+    <message>
+        <source>Ads and malware. OISD Big already has most of its names.</source>
+        <translation>Reklamlar ve kötü amaçlı yazılımlar. Adlarının çoğu OISD Big içinde zaten var.</translation>
+    </message>
+    <message>
+        <source>Telemetry and ads of Windows and Office.</source>
+        <translation>Windows ve Office telemetrisi ve reklamları.</translation>
+    </message>
+    <message>
+        <source>Popular adult sites.</source>
+        <translation>Popüler yetişkin siteleri.</translation>
+    </message>
+    <message>
+        <source>Gambling sites.</source>
+        <translation>Kumar siteleri.</translation>
+    </message>
+    <message>
+        <source>Block the names of the lists:</source>
+        <translation>Listelerdeki adları engelle:</translation>
+    </message>
+    <message>
         <source>The adapters&apos; DNS servers are the ones of your network. The providers get the names by an encrypted connection.</source>
         <translation>Bağdaştırıcıların DNS sunucuları ağınızın sunucularıdır. Sağlayıcılar adları şifreli bir bağlantıyla alır.</translation>
+    </message>
+    <message>
+        <source>The checked lists are added to the Zones and downloaded on Finish, then updated by the Zones Downloader on a schedule.</source>
+        <translation>İşaretli listeler &quot;Bitir&quot; ile Bölgelere eklenip indirilir, ardından Bölgesel İndirici tarafından zamanlamaya göre güncellenir.</translation>
     </message>
 </context>
 <context>
@@ -6331,6 +6363,18 @@ Boş veya *: tüm dizeler</translation>
     <message>
         <source>StevenBlack Hosts</source>
         <translation>StevenBlack Hosts</translation>
+    </message>
+    <message>
+        <source>HaGeZi Microsoft Tracker</source>
+        <translation>HaGeZi Microsoft Tracker</translation>
+    </message>
+    <message>
+        <source>OISD NSFW Small</source>
+        <translation>OISD NSFW Small</translation>
+    </message>
+    <message>
+        <source>Sinfonietta Gambling</source>
+        <translation>Sinfonietta Gambling</translation>
     </message>
 </context>
 <context>

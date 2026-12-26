@@ -5117,8 +5117,40 @@ If you don&apos;t need it, leave it off.</source>
         <translation>DNS-провайдер:</translation>
     </message>
     <message>
+        <source>Cannot add the Zones: %1</source>
+        <translation>Не удалось добавить Зоны: %1</translation>
+    </message>
+    <message>
+        <source>Ads, trackers and malware.</source>
+        <translation>Реклама, трекеры и вредоносные сайты.</translation>
+    </message>
+    <message>
+        <source>Ads and malware. OISD Big already has most of its names.</source>
+        <translation>Реклама и вредоносные сайты. Большинство имён уже есть в OISD Big.</translation>
+    </message>
+    <message>
+        <source>Telemetry and ads of Windows and Office.</source>
+        <translation>Телеметрия и реклама Windows и Office.</translation>
+    </message>
+    <message>
+        <source>Popular adult sites.</source>
+        <translation>Популярные сайты для взрослых.</translation>
+    </message>
+    <message>
+        <source>Gambling sites.</source>
+        <translation>Сайты азартных игр.</translation>
+    </message>
+    <message>
+        <source>Block the names of the lists:</source>
+        <translation>Блокировать имена из списков:</translation>
+    </message>
+    <message>
         <source>The adapters&apos; DNS servers are the ones of your network. The providers get the names by an encrypted connection.</source>
         <translation>DNS-серверы адаптеров - это серверы вашей сети. Провайдеры получают имена по зашифрованному соединению.</translation>
+    </message>
+    <message>
+        <source>The checked lists are added to the Zones and downloaded on Finish, then updated by the Zones Downloader on a schedule.</source>
+        <translation>Отмеченные списки добавляются в Зоны и загружаются по кнопке &quot;Готово&quot;, а затем обновляются по расписанию задачей &quot;Загрузка Зон&quot;.</translation>
     </message>
 </context>
 <context>
@@ -6332,6 +6364,18 @@ Empty or *: all strings</source>
     <message>
         <source>StevenBlack Hosts</source>
         <translation>StevenBlack Hosts</translation>
+    </message>
+    <message>
+        <source>HaGeZi Microsoft Tracker</source>
+        <translation>HaGeZi Microsoft Tracker</translation>
+    </message>
+    <message>
+        <source>OISD NSFW Small</source>
+        <translation>OISD NSFW Small</translation>
+    </message>
+    <message>
+        <source>Sinfonietta Gambling</source>
+        <translation>Sinfonietta Gambling</translation>
     </message>
 </context>
 <context>
