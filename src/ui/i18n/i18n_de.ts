@@ -746,16 +746,8 @@ Stellen Sie sicher, dass Sie eine neue Sicherung haben.</translation>
         <translation>Alle Verbindungen und der stündliche Datenverkehr werden entfernt.</translation>
     </message>
     <message>
-        <source>History of connections is enabled</source>
-        <translation>Der Verbindungsverlauf ist aktiviert</translation>
-    </message>
-    <message>
-        <source>It&apos;s written once a minute: a new connection appears in 1-2 minutes</source>
-        <translation>Er wird einmal pro Minute geschrieben: Eine neue Verbindung erscheint nach 1-2 Minuten</translation>
-    </message>
-    <message>
-        <source>Connections opened before it was enabled are not collected till the service&apos;s restart</source>
-        <translation>Vor der Aktivierung geöffnete Verbindungen werden erst nach dem Neustart des Dienstes gesammelt</translation>
+        <source>Enable it in the Options&apos; Statistics page.</source>
+        <translation>Aktivieren Sie ihn auf der Seite &quot;Statistiken&quot; der Optionen.</translation>
     </message>
     <message>
         <source>History of connections is not collected</source>
@@ -772,10 +764,6 @@ Stellen Sie sicher, dass Sie eine neue Sicherung haben.</translation>
     <message>
         <source>History of connections is not collected.</source>
         <translation>Der Verbindungsverlauf wird nicht gesammelt.</translation>
-    </message>
-    <message>
-        <source>Enable it by the button in the window&apos;s header or in the Options&apos; Statistics page.</source>
-        <translation>Aktivieren Sie ihn über die Schaltfläche in der Kopfzeile des Fensters oder auf der Seite &quot;Statistiken&quot; der Optionen.</translation>
     </message>
     <message>
         <source>Shown: %1</source>
@@ -5463,6 +5451,14 @@ Paketverlust: %2</translation>
     <message>
         <source>Keep the allowed connections with their traffic, and the hosts&apos; traffic by hours</source>
         <translation>Die erlaubten Verbindungen mit ihrem Datenverkehr und den Datenverkehr der Hosts nach Stunden aufbewahren</translation>
+    </message>
+    <message>
+        <source>It&apos;s written once a minute: a new connection appears in 1-2 minutes</source>
+        <translation>Er wird einmal pro Minute geschrieben: Eine neue Verbindung erscheint nach 1-2 Minuten</translation>
+    </message>
+    <message>
+        <source>Connections opened before it was enabled are not collected till the service&apos;s restart</source>
+        <translation>Vor der Aktivierung geöffnete Verbindungen werden erst nach dem Neustart des Dienstes gesammelt</translation>
     </message>
     <message>
         <source>Collect Local Network connections</source>

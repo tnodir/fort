@@ -746,16 +746,8 @@ Make sure that you have a fresh backup.</source>
         <translation>모든 연결과 시간별 트래픽이 제거됩니다.</translation>
     </message>
     <message>
-        <source>History of connections is enabled</source>
-        <translation>연결 기록이 활성화됨</translation>
-    </message>
-    <message>
-        <source>It&apos;s written once a minute: a new connection appears in 1-2 minutes</source>
-        <translation>1분에 한 번 기록됩니다: 새 연결은 1-2분 후에 나타납니다</translation>
-    </message>
-    <message>
-        <source>Connections opened before it was enabled are not collected till the service&apos;s restart</source>
-        <translation>활성화하기 전에 열린 연결은 서비스를 다시 시작할 때까지 수집되지 않습니다</translation>
+        <source>Enable it in the Options&apos; Statistics page.</source>
+        <translation>옵션의 &quot;통계&quot; 페이지에서 활성화하세요.</translation>
     </message>
     <message>
         <source>History of connections is not collected</source>
@@ -772,10 +764,6 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>History of connections is not collected.</source>
         <translation>연결 기록이 수집되지 않음.</translation>
-    </message>
-    <message>
-        <source>Enable it by the button in the window&apos;s header or in the Options&apos; Statistics page.</source>
-        <translation>창 상단의 버튼이나 옵션의 &quot;통계&quot; 페이지에서 활성화하세요.</translation>
     </message>
     <message>
         <source>Shown: %1</source>
@@ -5463,6 +5451,14 @@ Packet loss: %2</source>
     <message>
         <source>Keep the allowed connections with their traffic, and the hosts&apos; traffic by hours</source>
         <translation>허용된 연결과 그 트래픽 및 호스트의 시간별 트래픽을 보관합니다</translation>
+    </message>
+    <message>
+        <source>It&apos;s written once a minute: a new connection appears in 1-2 minutes</source>
+        <translation>1분에 한 번 기록됩니다: 새 연결은 1-2분 후에 나타납니다</translation>
+    </message>
+    <message>
+        <source>Connections opened before it was enabled are not collected till the service&apos;s restart</source>
+        <translation>활성화하기 전에 열린 연결은 서비스를 다시 시작할 때까지 수집되지 않습니다</translation>
     </message>
     <message>
         <source>Collect Local Network connections</source>

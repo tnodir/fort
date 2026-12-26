@@ -746,16 +746,8 @@ Make sure that you have a fresh backup.</source>
         <translation>所有连接和每小时流量将被删除。</translation>
     </message>
     <message>
-        <source>History of connections is enabled</source>
-        <translation>连接历史记录已启用</translation>
-    </message>
-    <message>
-        <source>It&apos;s written once a minute: a new connection appears in 1-2 minutes</source>
-        <translation>每分钟写入一次：新连接会在 1-2 分钟后出现</translation>
-    </message>
-    <message>
-        <source>Connections opened before it was enabled are not collected till the service&apos;s restart</source>
-        <translation>启用前已打开的连接在重启服务之前不会被收集</translation>
+        <source>Enable it in the Options&apos; Statistics page.</source>
+        <translation>请在选项的“统计数据”页面中启用。</translation>
     </message>
     <message>
         <source>History of connections is not collected</source>
@@ -772,10 +764,6 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>History of connections is not collected.</source>
         <translation>未收集连接历史记录。</translation>
-    </message>
-    <message>
-        <source>Enable it by the button in the window&apos;s header or in the Options&apos; Statistics page.</source>
-        <translation>请通过窗口顶部的按钮或在选项的“统计数据”页面中启用。</translation>
     </message>
     <message>
         <source>Shown: %1</source>
@@ -5463,6 +5451,14 @@ Packet loss: %2</source>
     <message>
         <source>Keep the allowed connections with their traffic, and the hosts&apos; traffic by hours</source>
         <translation>保留已允许的连接及其流量，以及主机的每小时流量</translation>
+    </message>
+    <message>
+        <source>It&apos;s written once a minute: a new connection appears in 1-2 minutes</source>
+        <translation>每分钟写入一次：新连接会在 1-2 分钟后出现</translation>
+    </message>
+    <message>
+        <source>Connections opened before it was enabled are not collected till the service&apos;s restart</source>
+        <translation>启用前已打开的连接在重启服务之前不会被收集</translation>
     </message>
     <message>
         <source>Collect Local Network connections</source>

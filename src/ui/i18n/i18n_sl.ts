@@ -746,16 +746,8 @@ Prepričajte se, da imate svežo varnostno kopijo.</translation>
         <translation>Vse povezave in urni promet bodo odstranjeni.</translation>
     </message>
     <message>
-        <source>History of connections is enabled</source>
-        <translation>Zgodovina povezav je omogočena</translation>
-    </message>
-    <message>
-        <source>It&apos;s written once a minute: a new connection appears in 1-2 minutes</source>
-        <translation>Zapiše se enkrat na minuto: nova povezava se pojavi v 1-2 minutah</translation>
-    </message>
-    <message>
-        <source>Connections opened before it was enabled are not collected till the service&apos;s restart</source>
-        <translation>Povezave, odprte pred njenim vklopom, se ne zbirajo do ponovnega zagona storitve</translation>
+        <source>Enable it in the Options&apos; Statistics page.</source>
+        <translation>Omogočite jo na strani &quot;Statistika&quot; v Možnostih.</translation>
     </message>
     <message>
         <source>History of connections is not collected</source>
@@ -772,10 +764,6 @@ Prepričajte se, da imate svežo varnostno kopijo.</translation>
     <message>
         <source>History of connections is not collected.</source>
         <translation>Zgodovina povezav se ne zbira.</translation>
-    </message>
-    <message>
-        <source>Enable it by the button in the window&apos;s header or in the Options&apos; Statistics page.</source>
-        <translation>Omogočite jo z gumbom v glavi okna ali na strani &quot;Statistika&quot; v Možnostih.</translation>
     </message>
     <message>
         <source>Shown: %1</source>
@@ -5463,6 +5451,14 @@ Izguba paketov: %2</translation>
     <message>
         <source>Keep the allowed connections with their traffic, and the hosts&apos; traffic by hours</source>
         <translation>Ohrani dovoljene povezave z njihovim prometom in promet gostiteljev po urah</translation>
+    </message>
+    <message>
+        <source>It&apos;s written once a minute: a new connection appears in 1-2 minutes</source>
+        <translation>Zapiše se enkrat na minuto: nova povezava se pojavi v 1-2 minutah</translation>
+    </message>
+    <message>
+        <source>Connections opened before it was enabled are not collected till the service&apos;s restart</source>
+        <translation>Povezave, odprte pred njenim vklopom, se ne zbirajo do ponovnega zagona storitve</translation>
     </message>
     <message>
         <source>Collect Local Network connections</source>

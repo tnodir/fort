@@ -746,16 +746,8 @@ Make sure that you have a fresh backup.</source>
         <translation>すべての接続と時間ごとのトラフィックが削除されます。</translation>
     </message>
     <message>
-        <source>History of connections is enabled</source>
-        <translation>接続履歴は有効です</translation>
-    </message>
-    <message>
-        <source>It&apos;s written once a minute: a new connection appears in 1-2 minutes</source>
-        <translation>1 分ごとに書き込まれます: 新しい接続は 1-2 分後に表示されます</translation>
-    </message>
-    <message>
-        <source>Connections opened before it was enabled are not collected till the service&apos;s restart</source>
-        <translation>有効にする前に開かれた接続は、サービスを再起動するまで収集されません</translation>
+        <source>Enable it in the Options&apos; Statistics page.</source>
+        <translation>オプションの「統計」ページで有効にしてください。</translation>
     </message>
     <message>
         <source>History of connections is not collected</source>
@@ -772,10 +764,6 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>History of connections is not collected.</source>
         <translation>接続履歴を収集していません。</translation>
-    </message>
-    <message>
-        <source>Enable it by the button in the window&apos;s header or in the Options&apos; Statistics page.</source>
-        <translation>ウィンドウ上部のボタン、またはオプションの「統計」ページで有効にしてください。</translation>
     </message>
     <message>
         <source>Shown: %1</source>
@@ -5463,6 +5451,14 @@ Packet loss: %2</source>
     <message>
         <source>Keep the allowed connections with their traffic, and the hosts&apos; traffic by hours</source>
         <translation>許可された接続とそのトラフィック、およびホストの時間ごとのトラフィックを保存する</translation>
+    </message>
+    <message>
+        <source>It&apos;s written once a minute: a new connection appears in 1-2 minutes</source>
+        <translation>1 分ごとに書き込まれます: 新しい接続は 1-2 分後に表示されます</translation>
+    </message>
+    <message>
+        <source>Connections opened before it was enabled are not collected till the service&apos;s restart</source>
+        <translation>有効にする前に開かれた接続は、サービスを再起動するまで収集されません</translation>
     </message>
     <message>
         <source>Collect Local Network connections</source>

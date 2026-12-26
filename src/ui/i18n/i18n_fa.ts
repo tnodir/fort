@@ -746,16 +746,8 @@ Make sure that you have a fresh backup.</source>
         <translation>همه اتصال‌ها و ترافیک ساعتی حذف خواهند شد.</translation>
     </message>
     <message>
-        <source>History of connections is enabled</source>
-        <translation>تاریخچه اتصال‌ها فعال است</translation>
-    </message>
-    <message>
-        <source>It&apos;s written once a minute: a new connection appears in 1-2 minutes</source>
-        <translation>هر دقیقه یک بار نوشته می‌شود: اتصال جدید پس از 1-2 دقیقه ظاهر می‌شود</translation>
-    </message>
-    <message>
-        <source>Connections opened before it was enabled are not collected till the service&apos;s restart</source>
-        <translation>اتصال‌هایی که پیش از فعال‌سازی آن باز شده‌اند تا راه‌اندازی مجدد سرویس ثبت نمی‌شوند</translation>
+        <source>Enable it in the Options&apos; Statistics page.</source>
+        <translation>آن را در صفحه «آمار» تنظیمات فعال کنید.</translation>
     </message>
     <message>
         <source>History of connections is not collected</source>
@@ -772,10 +764,6 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>History of connections is not collected.</source>
         <translation>تاریخچه اتصال‌ها ثبت نمی‌شود.</translation>
-    </message>
-    <message>
-        <source>Enable it by the button in the window&apos;s header or in the Options&apos; Statistics page.</source>
-        <translation>آن را با دکمه بالای پنجره یا در صفحه «آمار» تنظیمات فعال کنید.</translation>
     </message>
     <message>
         <source>Shown: %1</source>
@@ -5463,6 +5451,14 @@ Packet loss: %2</source>
     <message>
         <source>Keep the allowed connections with their traffic, and the hosts&apos; traffic by hours</source>
         <translation>نگهداری اتصال‌های مجاز با ترافیک آن‌ها و ترافیک ساعتی میزبان‌ها</translation>
+    </message>
+    <message>
+        <source>It&apos;s written once a minute: a new connection appears in 1-2 minutes</source>
+        <translation>هر دقیقه یک بار نوشته می‌شود: اتصال جدید پس از 1-2 دقیقه ظاهر می‌شود</translation>
+    </message>
+    <message>
+        <source>Connections opened before it was enabled are not collected till the service&apos;s restart</source>
+        <translation>اتصال‌هایی که پیش از فعال‌سازی آن باز شده‌اند تا راه‌اندازی مجدد سرویس ثبت نمی‌شوند</translation>
     </message>
     <message>
         <source>Collect Local Network connections</source>

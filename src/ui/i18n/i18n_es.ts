@@ -746,16 +746,8 @@ Asegúrese de tener una copia de seguridad reciente.</translation>
         <translation>Se eliminarán todas las conexiones y el tráfico por horas.</translation>
     </message>
     <message>
-        <source>History of connections is enabled</source>
-        <translation>El historial de conexiones está activado</translation>
-    </message>
-    <message>
-        <source>It&apos;s written once a minute: a new connection appears in 1-2 minutes</source>
-        <translation>Se escribe una vez por minuto: una conexión nueva aparece en 1-2 minutos</translation>
-    </message>
-    <message>
-        <source>Connections opened before it was enabled are not collected till the service&apos;s restart</source>
-        <translation>Las conexiones abiertas antes de activarlo no se registran hasta reiniciar el servicio</translation>
+        <source>Enable it in the Options&apos; Statistics page.</source>
+        <translation>Actívelo en la página &quot;Estadísticas&quot; de las Opciones.</translation>
     </message>
     <message>
         <source>History of connections is not collected</source>
@@ -772,10 +764,6 @@ Asegúrese de tener una copia de seguridad reciente.</translation>
     <message>
         <source>History of connections is not collected.</source>
         <translation>No se registra el historial de conexiones.</translation>
-    </message>
-    <message>
-        <source>Enable it by the button in the window&apos;s header or in the Options&apos; Statistics page.</source>
-        <translation>Actívelo con el botón del encabezado de la ventana o en la página &quot;Estadísticas&quot; de las Opciones.</translation>
     </message>
     <message>
         <source>Shown: %1</source>
@@ -5466,6 +5454,14 @@ Paquetes perdidos: %2</translation>
     <message>
         <source>Keep the allowed connections with their traffic, and the hosts&apos; traffic by hours</source>
         <translation>Conservar las conexiones permitidas con su tráfico y el tráfico de los hosts por horas</translation>
+    </message>
+    <message>
+        <source>It&apos;s written once a minute: a new connection appears in 1-2 minutes</source>
+        <translation>Se escribe una vez por minuto: una conexión nueva aparece en 1-2 minutos</translation>
+    </message>
+    <message>
+        <source>Connections opened before it was enabled are not collected till the service&apos;s restart</source>
+        <translation>Las conexiones abiertas antes de activarlo no se registran hasta reiniciar el servicio</translation>
     </message>
     <message>
         <source>Collect Local Network connections</source>

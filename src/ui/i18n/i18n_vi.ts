@@ -746,16 +746,8 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
         <translation>Tất cả kết nối và lưu lượng theo giờ sẽ bị xóa.</translation>
     </message>
     <message>
-        <source>History of connections is enabled</source>
-        <translation>Lịch sử kết nối đã được bật</translation>
-    </message>
-    <message>
-        <source>It&apos;s written once a minute: a new connection appears in 1-2 minutes</source>
-        <translation>Lịch sử được ghi mỗi phút một lần: kết nối mới xuất hiện sau 1-2 phút</translation>
-    </message>
-    <message>
-        <source>Connections opened before it was enabled are not collected till the service&apos;s restart</source>
-        <translation>Các kết nối được mở trước khi bật không được thu thập cho đến khi khởi động lại dịch vụ</translation>
+        <source>Enable it in the Options&apos; Statistics page.</source>
+        <translation>Hãy bật trong trang &quot;Thống kê&quot; của Tùy chọn.</translation>
     </message>
     <message>
         <source>History of connections is not collected</source>
@@ -772,10 +764,6 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
     <message>
         <source>History of connections is not collected.</source>
         <translation>Lịch sử kết nối không được thu thập.</translation>
-    </message>
-    <message>
-        <source>Enable it by the button in the window&apos;s header or in the Options&apos; Statistics page.</source>
-        <translation>Hãy bật bằng nút ở phần đầu cửa sổ hoặc trong trang &quot;Thống kê&quot; của Tùy chọn.</translation>
     </message>
     <message>
         <source>Shown: %1</source>
@@ -5463,6 +5451,14 @@ Mất gói tin: %2</translation>
     <message>
         <source>Keep the allowed connections with their traffic, and the hosts&apos; traffic by hours</source>
         <translation>Giữ các kết nối được cho phép cùng lưu lượng của chúng và lưu lượng của các máy theo giờ</translation>
+    </message>
+    <message>
+        <source>It&apos;s written once a minute: a new connection appears in 1-2 minutes</source>
+        <translation>Lịch sử được ghi mỗi phút một lần: kết nối mới xuất hiện sau 1-2 phút</translation>
+    </message>
+    <message>
+        <source>Connections opened before it was enabled are not collected till the service&apos;s restart</source>
+        <translation>Các kết nối được mở trước khi bật không được thu thập cho đến khi khởi động lại dịch vụ</translation>
     </message>
     <message>
         <source>Collect Local Network connections</source>

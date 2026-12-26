@@ -746,16 +746,8 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
         <translation>Toate conexiunile și traficul pe ore vor fi eliminate.</translation>
     </message>
     <message>
-        <source>History of connections is enabled</source>
-        <translation>Istoricul conexiunilor este activat</translation>
-    </message>
-    <message>
-        <source>It&apos;s written once a minute: a new connection appears in 1-2 minutes</source>
-        <translation>Este scris o dată pe minut: o conexiune nouă apare în 1-2 minute</translation>
-    </message>
-    <message>
-        <source>Connections opened before it was enabled are not collected till the service&apos;s restart</source>
-        <translation>Conexiunile deschise înainte de activarea lui nu sunt colectate până la repornirea serviciului</translation>
+        <source>Enable it in the Options&apos; Statistics page.</source>
+        <translation>Activați-l în pagina „Statistici” din Opțiuni.</translation>
     </message>
     <message>
         <source>History of connections is not collected</source>
@@ -772,10 +764,6 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
     <message>
         <source>History of connections is not collected.</source>
         <translation>Istoricul conexiunilor nu este colectat.</translation>
-    </message>
-    <message>
-        <source>Enable it by the button in the window&apos;s header or in the Options&apos; Statistics page.</source>
-        <translation>Activați-l prin butonul din antetul ferestrei sau în pagina „Statistici” din Opțiuni.</translation>
     </message>
     <message>
         <source>Shown: %1</source>
@@ -5463,6 +5451,14 @@ Pierdere de pachete: %2</translation>
     <message>
         <source>Keep the allowed connections with their traffic, and the hosts&apos; traffic by hours</source>
         <translation>Păstrează conexiunile permise cu traficul lor și traficul gazdelor pe ore</translation>
+    </message>
+    <message>
+        <source>It&apos;s written once a minute: a new connection appears in 1-2 minutes</source>
+        <translation>Este scris o dată pe minut: o conexiune nouă apare în 1-2 minute</translation>
+    </message>
+    <message>
+        <source>Connections opened before it was enabled are not collected till the service&apos;s restart</source>
+        <translation>Conexiunile deschise înainte de activarea lui nu sunt colectate până la repornirea serviciului</translation>
     </message>
     <message>
         <source>Collect Local Network connections</source>

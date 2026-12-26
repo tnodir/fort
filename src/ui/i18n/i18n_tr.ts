@@ -746,16 +746,8 @@ Yeni bir yedeğiniz olduğundan emin olun.</translation>
         <translation>Tüm bağlantılar ve saatlik trafik kaldırılacak.</translation>
     </message>
     <message>
-        <source>History of connections is enabled</source>
-        <translation>Bağlantı geçmişi etkin</translation>
-    </message>
-    <message>
-        <source>It&apos;s written once a minute: a new connection appears in 1-2 minutes</source>
-        <translation>Dakikada bir yazılır: yeni bir bağlantı 1-2 dakika içinde görünür</translation>
-    </message>
-    <message>
-        <source>Connections opened before it was enabled are not collected till the service&apos;s restart</source>
-        <translation>Etkinleştirilmeden önce açılan bağlantılar, hizmet yeniden başlatılana kadar toplanmaz</translation>
+        <source>Enable it in the Options&apos; Statistics page.</source>
+        <translation>Ayarlar&apos;ın &quot;İstatistikler&quot; sayfasında etkinleştirin.</translation>
     </message>
     <message>
         <source>History of connections is not collected</source>
@@ -772,10 +764,6 @@ Yeni bir yedeğiniz olduğundan emin olun.</translation>
     <message>
         <source>History of connections is not collected.</source>
         <translation>Bağlantı geçmişi toplanmıyor.</translation>
-    </message>
-    <message>
-        <source>Enable it by the button in the window&apos;s header or in the Options&apos; Statistics page.</source>
-        <translation>Pencerenin başlığındaki düğmeyle veya Ayarlar&apos;ın &quot;İstatistikler&quot; sayfasında etkinleştirin.</translation>
     </message>
     <message>
         <source>Shown: %1</source>
@@ -5462,6 +5450,14 @@ Paket kaybı: %2</translation>
     <message>
         <source>Keep the allowed connections with their traffic, and the hosts&apos; traffic by hours</source>
         <translation>İzin verilen bağlantıları trafikleriyle birlikte ve sunucuların saatlik trafiğini sakla</translation>
+    </message>
+    <message>
+        <source>It&apos;s written once a minute: a new connection appears in 1-2 minutes</source>
+        <translation>Dakikada bir yazılır: yeni bir bağlantı 1-2 dakika içinde görünür</translation>
+    </message>
+    <message>
+        <source>Connections opened before it was enabled are not collected till the service&apos;s restart</source>
+        <translation>Etkinleştirilmeden önce açılan bağlantılar, hizmet yeniden başlatılana kadar toplanmaz</translation>
     </message>
     <message>
         <source>Collect Local Network connections</source>

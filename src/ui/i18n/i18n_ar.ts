@@ -746,16 +746,8 @@ Make sure that you have a fresh backup.</source>
         <translation>سيتم حذف جميع الاتصالات وحركة المرور لكل ساعة.</translation>
     </message>
     <message>
-        <source>History of connections is enabled</source>
-        <translation>سجل الاتصالات مفعّل</translation>
-    </message>
-    <message>
-        <source>It&apos;s written once a minute: a new connection appears in 1-2 minutes</source>
-        <translation>تتم كتابته مرة كل دقيقة: يظهر الاتصال الجديد خلال 1-2 دقيقة</translation>
-    </message>
-    <message>
-        <source>Connections opened before it was enabled are not collected till the service&apos;s restart</source>
-        <translation>لا يتم جمع الاتصالات المفتوحة قبل تفعيله إلا بعد إعادة تشغيل الخدمة</translation>
+        <source>Enable it in the Options&apos; Statistics page.</source>
+        <translation>قم بتفعيله من صفحة &quot;الإحصائيات&quot; في الخيارات.</translation>
     </message>
     <message>
         <source>History of connections is not collected</source>
@@ -772,10 +764,6 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>History of connections is not collected.</source>
         <translation>لا يتم جمع سجل الاتصالات.</translation>
-    </message>
-    <message>
-        <source>Enable it by the button in the window&apos;s header or in the Options&apos; Statistics page.</source>
-        <translation>قم بتفعيله من الزر الموجود أعلى النافذة أو من صفحة &quot;الإحصائيات&quot; في الخيارات.</translation>
     </message>
     <message>
         <source>Shown: %1</source>
@@ -5463,6 +5451,14 @@ Packet loss: %2</source>
     <message>
         <source>Keep the allowed connections with their traffic, and the hosts&apos; traffic by hours</source>
         <translation>الاحتفاظ بالاتصالات المسموح بها مع حركة مرورها، وبحركة مرور المضيفين لكل ساعة</translation>
+    </message>
+    <message>
+        <source>It&apos;s written once a minute: a new connection appears in 1-2 minutes</source>
+        <translation>تتم كتابته مرة كل دقيقة: يظهر الاتصال الجديد خلال 1-2 دقيقة</translation>
+    </message>
+    <message>
+        <source>Connections opened before it was enabled are not collected till the service&apos;s restart</source>
+        <translation>لا يتم جمع الاتصالات المفتوحة قبل تفعيله إلا بعد إعادة تشغيل الخدمة</translation>
     </message>
     <message>
         <source>Collect Local Network connections</source>

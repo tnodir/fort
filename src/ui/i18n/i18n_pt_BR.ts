@@ -746,16 +746,8 @@ Certifique-se de que possui um backup recente.</translation>
         <translation>Todas as conexões e o tráfego por hora serão removidos.</translation>
     </message>
     <message>
-        <source>History of connections is enabled</source>
-        <translation>O histórico de conexões está ativado</translation>
-    </message>
-    <message>
-        <source>It&apos;s written once a minute: a new connection appears in 1-2 minutes</source>
-        <translation>Ele é gravado uma vez por minuto: uma nova conexão aparece em 1-2 minutos</translation>
-    </message>
-    <message>
-        <source>Connections opened before it was enabled are not collected till the service&apos;s restart</source>
-        <translation>As conexões abertas antes da ativação não são coletadas até o reinício do serviço</translation>
+        <source>Enable it in the Options&apos; Statistics page.</source>
+        <translation>Ative-o na página &quot;Estatísticas&quot; das Opções.</translation>
     </message>
     <message>
         <source>History of connections is not collected</source>
@@ -772,10 +764,6 @@ Certifique-se de que possui um backup recente.</translation>
     <message>
         <source>History of connections is not collected.</source>
         <translation>O histórico de conexões não é coletado.</translation>
-    </message>
-    <message>
-        <source>Enable it by the button in the window&apos;s header or in the Options&apos; Statistics page.</source>
-        <translation>Ative-o pelo botão no cabeçalho da janela ou na página &quot;Estatísticas&quot; das Opções.</translation>
     </message>
     <message>
         <source>Shown: %1</source>
@@ -5463,6 +5451,14 @@ Perda de pacotes: %2</translation>
     <message>
         <source>Keep the allowed connections with their traffic, and the hosts&apos; traffic by hours</source>
         <translation>Manter as conexões permitidas com seu tráfego e o tráfego dos hosts por hora</translation>
+    </message>
+    <message>
+        <source>It&apos;s written once a minute: a new connection appears in 1-2 minutes</source>
+        <translation>Ele é gravado uma vez por minuto: uma nova conexão aparece em 1-2 minutos</translation>
+    </message>
+    <message>
+        <source>Connections opened before it was enabled are not collected till the service&apos;s restart</source>
+        <translation>As conexões abertas antes da ativação não são coletadas até o reinício do serviço</translation>
     </message>
     <message>
         <source>Collect Local Network connections</source>

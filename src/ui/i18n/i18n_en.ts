@@ -744,15 +744,7 @@ Make sure that you have a fresh backup.</source>
         <translation></translation>
     </message>
     <message>
-        <source>History of connections is enabled</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>It&apos;s written once a minute: a new connection appears in 1-2 minutes</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Connections opened before it was enabled are not collected till the service&apos;s restart</source>
+        <source>Enable it in the Options&apos; Statistics page.</source>
         <translation></translation>
     </message>
     <message>
@@ -769,10 +761,6 @@ Make sure that you have a fresh backup.</source>
     </message>
     <message>
         <source>History of connections is not collected.</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Enable it by the button in the window&apos;s header or in the Options&apos; Statistics page.</source>
         <translation></translation>
     </message>
     <message>
@@ -5368,6 +5356,14 @@ Packet loss: %2</source>
     </message>
     <message>
         <source>Keep the allowed connections with their traffic, and the hosts&apos; traffic by hours</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>It&apos;s written once a minute: a new connection appears in 1-2 minutes</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Connections opened before it was enabled are not collected till the service&apos;s restart</source>
         <translation></translation>
     </message>
     <message>

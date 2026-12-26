@@ -746,16 +746,8 @@ Make sure that you have a fresh backup.</source>
         <translation>Все соединения и почасовой трафик будут удалены.</translation>
     </message>
     <message>
-        <source>History of connections is enabled</source>
-        <translation>История соединений включена</translation>
-    </message>
-    <message>
-        <source>It&apos;s written once a minute: a new connection appears in 1-2 minutes</source>
-        <translation>Она записывается раз в минуту: новое соединение появляется через 1-2 минуты</translation>
-    </message>
-    <message>
-        <source>Connections opened before it was enabled are not collected till the service&apos;s restart</source>
-        <translation>Соединения, открытые до её включения, не собираются до перезапуска службы</translation>
+        <source>Enable it in the Options&apos; Statistics page.</source>
+        <translation>Включите её на странице &quot;Статистика&quot; в Опциях.</translation>
     </message>
     <message>
         <source>History of connections is not collected</source>
@@ -772,10 +764,6 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>History of connections is not collected.</source>
         <translation>История соединений не собирается.</translation>
-    </message>
-    <message>
-        <source>Enable it by the button in the window&apos;s header or in the Options&apos; Statistics page.</source>
-        <translation>Включите её кнопкой в заголовке окна или на странице &quot;Статистика&quot; в Опциях.</translation>
     </message>
     <message>
         <source>Shown: %1</source>
@@ -5463,6 +5451,14 @@ Packet loss: %2</source>
     <message>
         <source>Keep the allowed connections with their traffic, and the hosts&apos; traffic by hours</source>
         <translation>Хранить разрешённые соединения с их трафиком и трафик хостов по часам</translation>
+    </message>
+    <message>
+        <source>It&apos;s written once a minute: a new connection appears in 1-2 minutes</source>
+        <translation>Она записывается раз в минуту: новое соединение появляется через 1-2 минуты</translation>
+    </message>
+    <message>
+        <source>Connections opened before it was enabled are not collected till the service&apos;s restart</source>
+        <translation>Соединения, открытые до её включения, не собираются до перезапуска службы</translation>
     </message>
     <message>
         <source>Collect Local Network connections</source>

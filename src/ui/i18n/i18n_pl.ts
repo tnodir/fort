@@ -746,16 +746,8 @@ Upewnij się, że masz świeżą kopię zapasową.</translation>
         <translation>Wszystkie połączenia i ruch godzinowy zostaną usunięte.</translation>
     </message>
     <message>
-        <source>History of connections is enabled</source>
-        <translation>Historia połączeń jest włączona</translation>
-    </message>
-    <message>
-        <source>It&apos;s written once a minute: a new connection appears in 1-2 minutes</source>
-        <translation>Jest zapisywana raz na minutę: nowe połączenie pojawia się po 1-2 minutach</translation>
-    </message>
-    <message>
-        <source>Connections opened before it was enabled are not collected till the service&apos;s restart</source>
-        <translation>Połączenia otwarte przed jej włączeniem nie są zbierane do ponownego uruchomienia usługi</translation>
+        <source>Enable it in the Options&apos; Statistics page.</source>
+        <translation>Włącz ją na stronie &quot;Statystyki&quot; w Opcjach.</translation>
     </message>
     <message>
         <source>History of connections is not collected</source>
@@ -772,10 +764,6 @@ Upewnij się, że masz świeżą kopię zapasową.</translation>
     <message>
         <source>History of connections is not collected.</source>
         <translation>Historia połączeń nie jest zbierana.</translation>
-    </message>
-    <message>
-        <source>Enable it by the button in the window&apos;s header or in the Options&apos; Statistics page.</source>
-        <translation>Włącz ją przyciskiem w nagłówku okna lub na stronie &quot;Statystyki&quot; w Opcjach.</translation>
     </message>
     <message>
         <source>Shown: %1</source>
@@ -5463,6 +5451,14 @@ Utrata pakietów: %2</translation>
     <message>
         <source>Keep the allowed connections with their traffic, and the hosts&apos; traffic by hours</source>
         <translation>Zachowuj dozwolone połączenia z ich ruchem oraz ruch hostów według godzin</translation>
+    </message>
+    <message>
+        <source>It&apos;s written once a minute: a new connection appears in 1-2 minutes</source>
+        <translation>Jest zapisywana raz na minutę: nowe połączenie pojawia się po 1-2 minutach</translation>
+    </message>
+    <message>
+        <source>Connections opened before it was enabled are not collected till the service&apos;s restart</source>
+        <translation>Połączenia otwarte przed jej włączeniem nie są zbierane do ponownego uruchomienia usługi</translation>
     </message>
     <message>
         <source>Collect Local Network connections</source>
