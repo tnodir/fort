@@ -90,7 +90,29 @@ QVariant dataDisplayFilters(const App &app, int role)
     if (role != Qt::ToolTipRole)
         return {};
 
-    return app.filtersText;
+    QStringList list;
+
+    if (app.blockInbound) {
+        list << AppListModel::tr("Block Inbound Connections");
+    }
+
+    if (app.blockOutbound) {
+        list << AppListModel::tr("Block Outbound Connections");
+    }
+
+    if (app.lanOnly) {
+        list << AppListModel::tr("Block Internet Traffic");
+    }
+
+    if (!app.filtersText.isEmpty()) {
+        if (!list.isEmpty()) {
+            list << QString();
+        }
+
+        list << app.filtersText;
+    }
+
+    return list.join('\n');
 }
 
 QVariant dataDisplayRule(const App &app, int role)

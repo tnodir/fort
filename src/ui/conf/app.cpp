@@ -117,7 +117,7 @@ bool App::hasZone() const
 
 bool App::hasFilters() const
 {
-    return !filtersText.isEmpty();
+    return blockInbound || blockOutbound || lanOnly || !filtersText.isEmpty();
 }
 
 bool App::hasSpeedLimit() const
