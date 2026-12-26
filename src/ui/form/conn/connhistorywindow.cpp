@@ -252,7 +252,7 @@ QLayout *ConnHistoryWindow::setupHeader()
 
 void ConnHistoryWindow::setupFilterActions(QMenu *menu)
 {
-    m_actFilterHost = menu->addAction(IconCache::icon(":/icons/hostname.png"), QString());
+    m_actFilterHost = menu->addAction(IconCache::icon(":/icons/dns.png"), QString());
     m_actFilterHost->setObjectName("actFilterHost");
 
     m_actShowConns = menu->addAction(IconCache::icon(":/icons/connect.png"), QString());

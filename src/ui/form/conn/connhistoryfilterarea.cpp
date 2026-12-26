@@ -72,7 +72,7 @@ void ConnHistoryFilterArea::retranslateUi()
 void ConnHistoryFilterArea::setupUi()
 {
     setupOnlyOpened();
-    m_cbHost = createRowBox(":/icons/hostname.png", "cbHost");
+    m_cbHost = createRowBox(":/icons/dns.png", "cbHost");
 
     setupFilterButton({ m_cbOnlyOpened }, { m_cbHost });
     setupDirectionMenu();
