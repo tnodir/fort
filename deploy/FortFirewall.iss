@@ -185,7 +185,8 @@ begin
   { The driver scripts run by ReinstallDriver() and [UninstallRun] write their log beside the Setup's one }
   LogPath := ExpandConstant('{log}');
   if LogPath <> '' then
-    SetEnvironmentVariable('FORT_DRIVER_LOG_DIR', ExtractFileDir(LogPath));
+    { The path is relative as given by /LOG= }
+    SetEnvironmentVariable('FORT_DRIVER_LOG_DIR', ExtractFileDir(ExpandFileName(LogPath)));
 end;
 
 procedure ShowMarqueeProgress();
