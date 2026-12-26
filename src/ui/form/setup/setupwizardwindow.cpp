@@ -43,7 +43,7 @@ void SetupWizardWindow::saveWindowState(bool /*wasVisible*/)
 
 void SetupWizardWindow::restoreWindowState()
 {
-    restoreIniWindowGeometry(QSize(760, 560));
+    restoreIniWindowGeometry(QSize(760, 600));
 }
 
 void SetupWizardWindow::onWindowClosed()
@@ -108,11 +108,17 @@ void SetupWizardWindow::setupUi()
 
 void SetupWizardWindow::setupPages()
 {
+    auto dnsPage = new SetupDnsPage(ctrl());
+    auto schedulePage = new SetupSchedulePage(ctrl());
+
+    connect(dnsPage, &SetupDnsPage::blocklistChecked, schedulePage,
+            &SetupSchedulePage::enableZoneDownloader);
+
     m_pages = {
         new SetupFilterModePage(ctrl()),
         new SetupServicesPage(ctrl()),
-        new SetupSchedulePage(ctrl()),
-        new SetupDnsPage(ctrl()),
+        dnsPage,
+        schedulePage,
     };
 
     m_stackedPages = new QStackedWidget();

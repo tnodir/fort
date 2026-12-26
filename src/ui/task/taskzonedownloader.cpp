@@ -58,7 +58,10 @@ QString listChecksum(const StringViewList &list)
 }
 }
 
-TaskZoneDownloader::TaskZoneDownloader(QObject *parent) : TaskDownloader(parent) { }
+TaskZoneDownloader::TaskZoneDownloader(QObject *parent) : TaskDownloader(parent)
+{
+    setDownloadMaxTryCount(3);
+}
 
 bool TaskZoneDownloader::setupDownloader()
 {

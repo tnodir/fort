@@ -42,6 +42,11 @@ QString SetupSchedulePage::descriptionText() const
               "The tasks' intervals are in the Schedule tab of the Options.");
 }
 
+void SetupSchedulePage::enableZoneDownloader()
+{
+    m_cbTasks.at(setupTaskTypes.indexOf(TaskInfo::ZoneDownloader))->setChecked(true);
+}
+
 void SetupSchedulePage::onAboutToSave()
 {
     TaskListModel model(taskManager());

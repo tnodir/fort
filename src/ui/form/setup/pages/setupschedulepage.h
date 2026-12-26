@@ -13,6 +13,8 @@ public:
     QString iconPath() const override { return ":/icons/clock.png"; }
     QString title() const override;
 
+    void enableZoneDownloader();
+
 protected:
     QString descriptionText() const override;
     QStringList hintTexts() const override;
