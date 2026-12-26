@@ -408,6 +408,13 @@
     </message>
 </context>
 <context>
+    <name>AppProductRow</name>
+    <message>
+        <source>No Publisher</source>
+        <translation>Nessun autore</translation>
+    </message>
+</context>
+<context>
     <name>AppStatModel</name>
     <message>
         <source>All</source>
