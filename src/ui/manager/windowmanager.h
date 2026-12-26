@@ -157,6 +157,7 @@ public slots:
     bool showSpeedLimitsWindow() { return showWindowByCode(WindowSpeedLimits); }
 
     bool showProxiesWindow() { return showWindowByCode(WindowProxies); }
+    bool showBindsWindow() { return showWindowByCode(WindowBinds); }
 
     bool showTimePeriodsWindow() { return showWindowByCode(WindowTimePeriods); }
 
@@ -307,6 +308,7 @@ private:
         FormPointer(WindowProxies),
         FormPointer(WindowSetupWizard),
         FormPointer(WindowConnHistory),
+        FormPointer(WindowBinds),
     };
 
     // The graphs' windows but the main one (of m_forms)

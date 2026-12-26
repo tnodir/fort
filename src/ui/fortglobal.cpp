@@ -29,6 +29,7 @@
 #include <manager/servicemanager.h>
 #include <manager/translationmanager.h>
 #include <manager/windowmanager.h>
+#include <model/bindlistmodel.h>
 #include <model/grouplistmodel.h>
 #include <model/proxylistmodel.h>
 #include <model/speedlimitlistmodel.h>
@@ -216,6 +217,11 @@ PendingConnManager *pendingConnManager()
 ProxyListModel *proxyListModel()
 {
     return IoC<ProxyListModel>();
+}
+
+BindListModel *bindListModel()
+{
+    return IoC<BindListModel>();
 }
 
 ProxyManager *proxyManager()

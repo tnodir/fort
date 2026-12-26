@@ -96,6 +96,9 @@ SOURCES += \
     driver/drivermanager.cpp \
     driver/driverworker.cpp \
     form/basecontroller.cpp \
+    form/bind/bindeditdialog.cpp \
+    form/bind/bindscontroller.cpp \
+    form/bind/bindswindow.cpp \
     form/conn/allowprocessbutton.cpp \
     form/conn/appalertconnswindow.cpp \
     form/conn/appalertpendingconnswindow.cpp \
@@ -316,6 +319,7 @@ SOURCES += \
     model/applistmodelheaderdata.cpp \
     model/apppendingconnsearchmodel.cpp \
     model/appstatmodel.cpp \
+    model/bindlistmodel.cpp \
     model/connhistoryfilter.cpp \
     model/connhistorymodel.cpp \
     model/connlistmodel.cpp \
@@ -592,6 +596,9 @@ HEADERS += \
     driver/drivermanager.h \
     driver/driverworker.h \
     form/basecontroller.h \
+    form/bind/bindeditdialog.h \
+    form/bind/bindscontroller.h \
+    form/bind/bindswindow.h \
     form/conn/allowprocessbutton.h \
     form/conn/appalertconnswindow.h \
     form/conn/appalertpendingconnswindow.h \
@@ -821,6 +828,7 @@ HEADERS += \
     model/apppendingconnsearchmodel.h \
     model/appstatcolumn.h \
     model/appstatmodel.h \
+    model/bindlistmodel.h \
     model/connhistorycolumn.h \
     model/connhistoryfilter.h \
     model/connhistorymodel.h \

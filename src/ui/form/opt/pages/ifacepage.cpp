@@ -267,6 +267,7 @@ void IfacePage::retranslateComboHotKey()
         TrayMenu::tr("Groups"),
         TrayMenu::tr("Speed Limits"),
         TrayMenu::tr("Proxies"),
+        TrayMenu::tr("Interfaces"),
         TrayMenu::tr("Time Periods"),
         TrayMenu::tr("Services"),
         TrayMenu::tr("Traffic"),

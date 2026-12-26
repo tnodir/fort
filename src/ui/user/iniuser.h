@@ -13,6 +13,7 @@ const char *const zones = "zones";
 const char *const groups = "groups";
 const char *const speedLimits = "speedLimits";
 const char *const proxies = "proxies";
+const char *const binds = "binds";
 const char *const timePeriods = "timePeriods";
 const char *const services = "services";
 const char *const traffic = "traffic";
@@ -338,6 +339,9 @@ public:
 
     static QString proxyWindowGroup() { return "proxyWindow"; }
     static QString proxyEditDialogGroup() { return "proxyEditDialog"; }
+
+    static QString bindWindowGroup() { return "bindWindow"; }
+    static QString bindEditDialogGroup() { return "bindEditDialog"; }
 
     static QString timePeriodWindowGroup() { return "timePeriodWindow"; }
     static QString timePeriodEditDialogGroup() { return "timePeriodEditDialog"; }

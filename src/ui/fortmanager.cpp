@@ -28,6 +28,7 @@
 #include <manager/nativeeventfilter.h>
 #include <manager/servicemanager.h>
 #include <manager/translationmanager.h>
+#include <model/bindlistmodel.h>
 #include <model/grouplistmodel.h>
 #include <model/proxylistmodel.h>
 #include <model/speedlimitlistmodel.h>
@@ -236,6 +237,7 @@ inline void setupServices(IocContainer *ioc, const FortSettings *settings)
     ioc->setService(new GroupListModel());
     ioc->setService(new SpeedLimitListModel());
     ioc->setService(new ProxyListModel());
+    ioc->setService(new BindListModel());
     ioc->setService(new TimePeriodListModel());
 }
 
