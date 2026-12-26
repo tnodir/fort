@@ -469,7 +469,8 @@ void ConnListModel::fillConnRow(ConnRow &connRow, const SqliteStmt &stmt)
 
     connRow.confAppId = stmt.columnInt64(28);
     connRow.appPath = stmt.columnText(29);
-    connRow.inheritAppPath = stmt.columnText(30);
+    connRow.inheritConfAppId = stmt.columnInt64(30);
+    connRow.inheritAppPath = stmt.columnText(31);
 }
 
 StatConnManager *ConnListModel::connManager() const
@@ -559,6 +560,7 @@ QString ConnListModel::sqlBase() const
            "    t.local_net,"
            "    a.conf_app_id,"
            "    a.path,"
+           "    ia.conf_app_id,"
            "    ia.path"
             + sqlExtraColumns()
             + "  FROM conn t"

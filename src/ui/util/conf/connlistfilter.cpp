@@ -36,6 +36,21 @@ void ConnListFilter::setFilterValue(FilterFlag v, Qt::CheckState checkState)
     }
 }
 
+bool ConnListFilter::isGroupMatched(quint32 groupsMask) const
+{
+    if (groupsMask == 0) {
+        if (m_noGroup == Qt::Checked)
+            return true;
+
+        return m_noGroup != Qt::Unchecked && m_includeGroups == 0;
+    }
+
+    if ((groupsMask & m_excludeGroups) != 0)
+        return false;
+
+    return !hasIncludeGroups() || (groupsMask & m_includeGroups) != 0;
+}
+
 bool ConnListFilter::isMatched(const Conn &conn) const
 {
     return (connFilterFlags(conn) & m_filters) == m_filterValues;
