@@ -6,6 +6,7 @@ HEADERS += \
     tst_bitutil.h \
     tst_confutil.h \
     tst_connfilter.h \
+    tst_connfilterbind.h \
     tst_connfiltercountry.h \
     tst_connfilterpath.h \
     tst_connfilterproxy.h \
@@ -24,6 +25,7 @@ HEADERS += \
     tst_idspackutil.h \
     tst_ioccontainer.h \
     tst_jsonfilter.h \
+    tst_netadapter.h \
     tst_netutil.h \
     tst_processinfo.h \
     tst_regvaluebackup.h \

@@ -3,6 +3,7 @@ include(../Common/Common.pri)
 HEADERS += \
     tst_applistmodel.h \
     tst_confappmanager.h \
+    tst_confbindmanager.h \
     tst_confproxymanager.h \
     tst_confrulemanager.h \
     tst_controlcommandlist.h \

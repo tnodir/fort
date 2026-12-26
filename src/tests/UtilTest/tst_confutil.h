@@ -186,6 +186,40 @@ TEST_F(ConfUtilTest, proxiesWrite)
     ASSERT_FALSE(PCFORT_CONF_FLAGS(flagsBuf.data())->proxy_enabled);
 }
 
+TEST_F(ConfUtilTest, bindsWrite)
+{
+    EnvManager envManager;
+    FirewallConf conf;
+
+    App app;
+    app.appPath = "C:\\App\\bound.exe";
+    app.bindId = 2;
+
+    conf.resetEdited(FirewallConf::AllEdited);
+
+    ConfDriverState state;
+    state.binds.udp_mask = 0x2;
+    state.binds.ip4[1] = 0x0A080002;
+
+    const auto writeConf = [&](ConfBuffer &confBuf, const TestApps &testApps) {
+        return confBuf.writeConf(conf, &testApps, &envManager, state);
+    };
+
+    ConfBuffer confBuf;
+    ASSERT_TRUE(writeConf(confBuf, TestApps({ app })));
+
+    const char *data = confBuf.data() + DriverCommon::confIoConfOff();
+    ASSERT_TRUE(PCFORT_CONF(data)->bind_apps);
+    ASSERT_EQ(PCFORT_CONF(data)->binds.udp_mask, 0x2u);
+    ASSERT_EQ(PCFORT_CONF(data)->binds.ip4[1], 0x0A080002u);
+    ASSERT_EQ(DriverCommon::confAppFind(data, app.appPath).data.bind_id, 2);
+
+    // Without the bound Apps
+    ConfBuffer emptyBuf;
+    ASSERT_TRUE(writeConf(emptyBuf, TestApps(QList<App> {})));
+    ASSERT_FALSE(PCFORT_CONF(emptyBuf.data() + DriverCommon::confIoConfOff())->bind_apps);
+}
+
 TEST_F(ConfUtilTest, defaultProxyWrite)
 {
     EnvManager envManager;
