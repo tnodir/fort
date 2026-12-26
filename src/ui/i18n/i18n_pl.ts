@@ -866,7 +866,7 @@ Upewnij się, że masz świeżą kopię zapasową.</translation>
     </message>
     <message>
         <source>Process ID</source>
-        <translation>ID usługi</translation>
+        <translation>ID procesu</translation>
     </message>
     <message>
         <source>Existing connection</source>
