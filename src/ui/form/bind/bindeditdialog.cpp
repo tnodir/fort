@@ -73,6 +73,9 @@ void BindEditDialog::retranslateUi()
     m_labelUdpHint->setText(
             tr("Bind UDP: the programs' UDP goes by the interface to the local network too, "
                "and can't be sent to the localhost (127.0.0.1) from the same socket.\n"
+               "An IPv6 socket that sends to IPv4 too goes by IPv6 only, or by IPv4 only if the "
+               "interface has no IPv6.\n"
+               "IPv6-only UDP sockets can't be opened if the interface has no IPv6.\n"
                "When off, the programs' UDP connections to the Internet are blocked."));
 
     m_btOk->setText(tr("OK"));
