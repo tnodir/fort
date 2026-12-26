@@ -34,6 +34,9 @@ class NetUtilTest : public Test
 protected:
     void SetUp();
     void TearDown();
+
+    static bool hasTcpConn(const QHostAddress &address, quint16 localPort, quint16 remotePort);
+    static void testTcpTableConns(const QHostAddress &listenAddress, const QHostAddress &address);
 };
 
 void NetUtilTest::SetUp()
@@ -46,6 +49,45 @@ void NetUtilTest::SetUp()
 void NetUtilTest::TearDown()
 {
     NetUtil::windowsSockCleanup();
+}
+
+bool NetUtilTest::hasTcpConn(const QHostAddress &address, quint16 localPort, quint16 remotePort)
+{
+    ip_addr_t ip;
+    bool isIPv6 = false;
+    NetFormatUtil::textToIp(address.toString(), ip, isIPv6);
+
+    TcpConn conn(isIPv6);
+    conn.setLocal(ip, localPort);
+    conn.setRemote(ip, remotePort);
+
+    QSet<TcpConn> conns;
+    return TcpTable::readConns(conns) && conns.contains(conn);
+}
+
+void NetUtilTest::testTcpTableConns(const QHostAddress &listenAddress, const QHostAddress &address)
+{
+    QTcpServer server;
+    ASSERT_TRUE(server.listen(listenAddress));
+    const quint16 port = server.serverPort();
+
+    QTcpSocket client;
+    client.connectToHost(address, port);
+    ASSERT_TRUE(client.waitForConnected(5000));
+    ASSERT_TRUE(server.waitForNewConnection(5000));
+
+    const quint16 clientPort = client.localPort();
+    ASSERT_TRUE(hasTcpConn(address, clientPort, port));
+    ASSERT_TRUE(hasTcpConn(address, port, clientPort));
+    ASSERT_FALSE(hasTcpConn(address, clientPort, port + 1));
+
+    // The first closed side waits in TIME_WAIT
+    QTcpSocket *peer = server.nextPendingConnection();
+    client.disconnectFromHost();
+    ASSERT_TRUE(peer->waitForDisconnected(5000));
+    peer->close();
+    ASSERT_FALSE(hasTcpConn(address, port, clientPort));
+    ASSERT_FALSE(hasTcpConn(address, clientPort, port));
 }
 
 TEST_F(NetUtilTest, ip4Text)
@@ -83,44 +125,18 @@ TEST_F(NetUtilTest, hostAddressText)
 
 TEST_F(NetUtilTest, tcpTableConns)
 {
-    const auto hasConn = [](const QHostAddress &address, quint16 localPort, quint16 remotePort) {
-        ip_addr_t ip;
-        bool isIPv6 = false;
-        NetFormatUtil::textToIp(address.toString(), ip, isIPv6);
-
-        TcpConn conn(isIPv6);
-        conn.setLocal(ip, localPort);
-        conn.setRemote(ip, remotePort);
-
-        QSet<TcpConn> conns;
-        return TcpTable::readConns(conns) && conns.contains(conn);
-    };
-
     for (const auto host : { QHostAddress::LocalHost, QHostAddress::LocalHostIPv6 }) {
-        const QHostAddress address(host);
+        testTcpTableConns(host, QHostAddress(host));
+    }
+}
 
+// Listens on all the addresses: the Windows Firewall asks to allow each new path of the program.
+// Run it on a test machine by --gtest_also_run_disabled_tests, with a rule allowing the program.
+TEST_F(NetUtilTest, DISABLED_tcpTableConnsAny)
+{
+    for (const auto host : { QHostAddress::LocalHost, QHostAddress::LocalHostIPv6 }) {
         // Of both families: its IPv4 connections are in the IPv4 table
-        QTcpServer server;
-        ASSERT_TRUE(server.listen(QHostAddress::Any));
-        const quint16 port = server.serverPort();
-
-        QTcpSocket client;
-        client.connectToHost(address, port);
-        ASSERT_TRUE(client.waitForConnected(5000));
-        ASSERT_TRUE(server.waitForNewConnection(5000));
-
-        const quint16 clientPort = client.localPort();
-        ASSERT_TRUE(hasConn(address, clientPort, port));
-        ASSERT_TRUE(hasConn(address, port, clientPort));
-        ASSERT_FALSE(hasConn(address, clientPort, port + 1));
-
-        // The first closed side waits in TIME_WAIT
-        QTcpSocket *peer = server.nextPendingConnection();
-        client.disconnectFromHost();
-        ASSERT_TRUE(peer->waitForDisconnected(5000));
-        peer->close();
-        ASSERT_FALSE(hasConn(address, port, clientPort));
-        ASSERT_FALSE(hasConn(address, clientPort, port));
+        testTcpTableConns(QHostAddress::Any, QHostAddress(host));
     }
 }
 
