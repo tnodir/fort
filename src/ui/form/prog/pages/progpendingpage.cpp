@@ -184,19 +184,25 @@ void ProgPendingPage::onRetranslateUi()
     m_appProductRow->retranslateUi();
 
     m_labelProcess->setText(tr("Process:"));
+    m_labelPid->setToolTip(tr("Process ID"));
     m_labelAddress->setText(tr("Address:"));
 
     m_btPrevious->setToolTip(tr("Previous"));
+    m_labelIndex->setToolTip(tr("Paused Connections"));
     m_btNext->setToolTip(tr("Next"));
 
     m_gbConn->setTitle(tr("Connection"));
     m_btAllowConn->setText(tr("Allow once"));
+    m_btAllowConn->setToolTip(tr("Allow only this paused connection"));
     m_btBlockConn->setText(tr("Block once"));
+    m_btBlockConn->setToolTip(tr("Block only this paused connection"));
     m_btContinueConn->setText(tr("Continue"));
     m_btContinueConn->setToolTip(
             tr("Continue by the current rules: the still paused ones are blocked"));
     m_btAllowProcess->retranslateUi();
     m_btAddFilter->setText(tr("Add Filter"));
+    m_btAddFilter->setToolTip(
+            tr("Add a filter by the connection to the program's Network Filters"));
 
     m_gbProgram->setTitle(tr("Program"));
     m_btAllow->retranslateUi(
@@ -533,6 +539,7 @@ void ProgPendingPage::updateCardProgram(const PendingConnCard &card)
     const QString &appPath = conn.inheritAppPath.isEmpty() ? conn.appPath : conn.inheritAppPath;
 
     m_labelIcon->setPixmap(appInfoCache()->appIcon(appPath).pixmap(appIconSize));
+    m_labelIcon->setToolTip(appPath);
 
     const QString appName = app.appName.isEmpty() ? appInfoCache()->appName(appPath) : app.appName;
 

@@ -34,11 +34,18 @@ void AppProductRow::setAppInfo(const AppInfo &appInfo)
 
     m_labelProductName->setVisible(!appInfo.productName.isEmpty());
     m_labelProductName->setText(appInfo.productName + ' ' + appInfo.productVersion);
+    m_labelProductName->setToolTip(m_labelProductName->text()); // may be clipped
 }
 
 void AppProductRow::retranslateUi()
 {
     m_labelNoPublisher->setText(tr("No Publisher"));
+
+    const QString publisherToolTip = tr("Publisher by the file's version info");
+
+    m_iconCompany->setToolTip(publisherToolTip);
+    m_labelCompanyName->setToolTip(publisherToolTip);
+    m_labelNoPublisher->setToolTip(publisherToolTip);
 }
 
 void AppProductRow::setupUi()
