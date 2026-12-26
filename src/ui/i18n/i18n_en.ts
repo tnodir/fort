@@ -421,6 +421,10 @@
         <source>No Publisher</source>
         <translation></translation>
     </message>
+    <message>
+        <source>Publisher by the file&apos;s version info</source>
+        <translation></translation>
+    </message>
 </context>
 <context>
     <name>AppStatModel</name>
@@ -3906,11 +3910,19 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <translation></translation>
     </message>
     <message>
+        <source>Process ID</source>
+        <translation></translation>
+    </message>
+    <message>
         <source>Address:</source>
         <translation></translation>
     </message>
     <message>
         <source>Previous</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Paused Connections</source>
         <translation></translation>
     </message>
     <message>
@@ -3926,7 +3938,15 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <translation></translation>
     </message>
     <message>
+        <source>Allow only this paused connection</source>
+        <translation></translation>
+    </message>
+    <message>
         <source>Block once</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Block only this paused connection</source>
         <translation></translation>
     </message>
     <message>
@@ -3939,6 +3959,10 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
     </message>
     <message>
         <source>Add Filter</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Add a filter by the connection to the program&apos;s Network Filters</source>
         <translation></translation>
     </message>
     <message>

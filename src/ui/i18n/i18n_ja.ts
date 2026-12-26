@@ -421,6 +421,10 @@
         <source>No Publisher</source>
         <translation>発行元なし</translation>
     </message>
+    <message>
+        <source>Publisher by the file&apos;s version info</source>
+        <translation>ファイルのバージョン情報による発行元</translation>
+    </message>
 </context>
 <context>
     <name>AppStatModel</name>
@@ -3970,12 +3974,20 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <translation>プロセス :</translation>
     </message>
     <message>
+        <source>Process ID</source>
+        <translation>プロセス ID</translation>
+    </message>
+    <message>
         <source>Address:</source>
         <translation>アドレス :</translation>
     </message>
     <message>
         <source>Previous</source>
         <translation>前へ</translation>
+    </message>
+    <message>
+        <source>Paused Connections</source>
+        <translation>一時停止中の接続</translation>
     </message>
     <message>
         <source>Next</source>
@@ -3990,8 +4002,16 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <translation>今回のみ許可</translation>
     </message>
     <message>
+        <source>Allow only this paused connection</source>
+        <translation>この一時停止中の接続のみ許可</translation>
+    </message>
+    <message>
         <source>Block once</source>
         <translation>今回のみブロック</translation>
+    </message>
+    <message>
+        <source>Block only this paused connection</source>
+        <translation>この一時停止中の接続のみブロック</translation>
     </message>
     <message>
         <source>Continue</source>
@@ -4004,6 +4024,10 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
     <message>
         <source>Add Filter</source>
         <translation>フィルターを追加</translation>
+    </message>
+    <message>
+        <source>Add a filter by the connection to the program&apos;s Network Filters</source>
+        <translation>接続に基づくフィルターをプログラムのネットワーク フィルターに追加</translation>
     </message>
     <message>
         <source>Program</source>

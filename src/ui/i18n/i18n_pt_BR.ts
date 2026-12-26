@@ -421,6 +421,10 @@
         <source>No Publisher</source>
         <translation>Sem Editor</translation>
     </message>
+    <message>
+        <source>Publisher by the file&apos;s version info</source>
+        <translation>Editor segundo as informações de versão do arquivo</translation>
+    </message>
 </context>
 <context>
     <name>AppStatModel</name>
@@ -3970,12 +3974,20 @@ para que o tráfego seja bloqueado antes de o firewall iniciar e enquanto ele es
         <translation>Processo:</translation>
     </message>
     <message>
+        <source>Process ID</source>
+        <translation>ID do Processo</translation>
+    </message>
+    <message>
         <source>Address:</source>
         <translation>Endereço:</translation>
     </message>
     <message>
         <source>Previous</source>
         <translation>Anterior</translation>
+    </message>
+    <message>
+        <source>Paused Connections</source>
+        <translation>Conexões em Pausa</translation>
     </message>
     <message>
         <source>Next</source>
@@ -3990,8 +4002,16 @@ para que o tráfego seja bloqueado antes de o firewall iniciar e enquanto ele es
         <translation>Permitir uma vez</translation>
     </message>
     <message>
+        <source>Allow only this paused connection</source>
+        <translation>Permitir somente esta conexão em pausa</translation>
+    </message>
+    <message>
         <source>Block once</source>
         <translation>Bloquear uma vez</translation>
+    </message>
+    <message>
+        <source>Block only this paused connection</source>
+        <translation>Bloquear somente esta conexão em pausa</translation>
     </message>
     <message>
         <source>Continue</source>
@@ -4004,6 +4024,10 @@ para que o tráfego seja bloqueado antes de o firewall iniciar e enquanto ele es
     <message>
         <source>Add Filter</source>
         <translation>Adicionar Filtro</translation>
+    </message>
+    <message>
+        <source>Add a filter by the connection to the program&apos;s Network Filters</source>
+        <translation>Adicionar um filtro pela conexão aos Filtros de Rede do programa</translation>
     </message>
     <message>
         <source>Program</source>

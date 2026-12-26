@@ -421,6 +421,10 @@
         <source>No Publisher</source>
         <translation>无发布者</translation>
     </message>
+    <message>
+        <source>Publisher by the file&apos;s version info</source>
+        <translation>根据文件版本信息的发布者</translation>
+    </message>
 </context>
 <context>
     <name>AppStatModel</name>
@@ -3970,12 +3974,20 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <translation>进程：</translation>
     </message>
     <message>
+        <source>Process ID</source>
+        <translation>进程 ID</translation>
+    </message>
+    <message>
         <source>Address:</source>
         <translation>地址：</translation>
     </message>
     <message>
         <source>Previous</source>
         <translation>上一个</translation>
+    </message>
+    <message>
+        <source>Paused Connections</source>
+        <translation>已暂停的连接</translation>
     </message>
     <message>
         <source>Next</source>
@@ -3990,8 +4002,16 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <translation>允许一次</translation>
     </message>
     <message>
+        <source>Allow only this paused connection</source>
+        <translation>仅允许此已暂停的连接</translation>
+    </message>
+    <message>
         <source>Block once</source>
         <translation>阻止一次</translation>
+    </message>
+    <message>
+        <source>Block only this paused connection</source>
+        <translation>仅阻止此已暂停的连接</translation>
     </message>
     <message>
         <source>Continue</source>
@@ -4004,6 +4024,10 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
     <message>
         <source>Add Filter</source>
         <translation>添加过滤器</translation>
+    </message>
+    <message>
+        <source>Add a filter by the connection to the program&apos;s Network Filters</source>
+        <translation>将基于该连接的过滤器添加到程序的网络过滤器</translation>
     </message>
     <message>
         <source>Program</source>

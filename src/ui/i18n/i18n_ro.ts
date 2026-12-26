@@ -421,6 +421,10 @@
         <source>No Publisher</source>
         <translation>Fără editor</translation>
     </message>
+    <message>
+        <source>Publisher by the file&apos;s version info</source>
+        <translation>Editor conform informațiilor de versiune ale fișierului</translation>
+    </message>
 </context>
 <context>
     <name>AppStatModel</name>
@@ -3970,12 +3974,20 @@ astfel încât traficul să fie blocat înainte de pornirea firewall-ului și c�
         <translation>Proces:</translation>
     </message>
     <message>
+        <source>Process ID</source>
+        <translation>ID proces</translation>
+    </message>
+    <message>
         <source>Address:</source>
         <translation>Adresă:</translation>
     </message>
     <message>
         <source>Previous</source>
         <translation>Precedenta</translation>
+    </message>
+    <message>
+        <source>Paused Connections</source>
+        <translation>Conexiuni suspendate</translation>
     </message>
     <message>
         <source>Next</source>
@@ -3990,8 +4002,16 @@ astfel încât traficul să fie blocat înainte de pornirea firewall-ului și c�
         <translation>Permite o dată</translation>
     </message>
     <message>
+        <source>Allow only this paused connection</source>
+        <translation>Permite doar această conexiune suspendată</translation>
+    </message>
+    <message>
         <source>Block once</source>
         <translation>Blochează o dată</translation>
+    </message>
+    <message>
+        <source>Block only this paused connection</source>
+        <translation>Blochează doar această conexiune suspendată</translation>
     </message>
     <message>
         <source>Continue</source>
@@ -4004,6 +4024,10 @@ astfel încât traficul să fie blocat înainte de pornirea firewall-ului și c�
     <message>
         <source>Add Filter</source>
         <translation>Adaugă filtru</translation>
+    </message>
+    <message>
+        <source>Add a filter by the connection to the program&apos;s Network Filters</source>
+        <translation>Adaugă un filtru după conexiune la filtrele de rețea ale programului</translation>
     </message>
     <message>
         <source>Program</source>

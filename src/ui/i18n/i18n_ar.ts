@@ -421,6 +421,10 @@
         <source>No Publisher</source>
         <translation>بدون ناشر</translation>
     </message>
+    <message>
+        <source>Publisher by the file&apos;s version info</source>
+        <translation>الناشر حسب معلومات إصدار الملف</translation>
+    </message>
 </context>
 <context>
     <name>AppStatModel</name>
@@ -3970,12 +3974,20 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <translation>العملية:</translation>
     </message>
     <message>
+        <source>Process ID</source>
+        <translation>معرّف العملية</translation>
+    </message>
+    <message>
         <source>Address:</source>
         <translation>العنوان:</translation>
     </message>
     <message>
         <source>Previous</source>
         <translation>السابق</translation>
+    </message>
+    <message>
+        <source>Paused Connections</source>
+        <translation>الاتصالات المتوقفة مؤقتًا</translation>
     </message>
     <message>
         <source>Next</source>
@@ -3990,8 +4002,16 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <translation>السماح مرة واحدة</translation>
     </message>
     <message>
+        <source>Allow only this paused connection</source>
+        <translation>السماح لهذا الاتصال المتوقف مؤقتًا فقط</translation>
+    </message>
+    <message>
         <source>Block once</source>
         <translation>الحظر مرة واحدة</translation>
+    </message>
+    <message>
+        <source>Block only this paused connection</source>
+        <translation>حظر هذا الاتصال المتوقف مؤقتًا فقط</translation>
     </message>
     <message>
         <source>Continue</source>
@@ -4004,6 +4024,10 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
     <message>
         <source>Add Filter</source>
         <translation>إضافة مرشّح</translation>
+    </message>
+    <message>
+        <source>Add a filter by the connection to the program&apos;s Network Filters</source>
+        <translation>إضافة مرشّح حسب الاتصال إلى مرشّحات الشبكة للبرنامج</translation>
     </message>
     <message>
         <source>Program</source>

@@ -421,6 +421,10 @@
         <source>No Publisher</source>
         <translation>Brak wydawcy</translation>
     </message>
+    <message>
+        <source>Publisher by the file&apos;s version info</source>
+        <translation>Wydawca według informacji o wersji pliku</translation>
+    </message>
 </context>
 <context>
     <name>AppStatModel</name>
@@ -3970,12 +3974,20 @@ aby ruch był blokowany przed startem zapory i gdy jest zatrzymana</translation>
         <translation>Proces:</translation>
     </message>
     <message>
+        <source>Process ID</source>
+        <translation>ID procesu</translation>
+    </message>
+    <message>
         <source>Address:</source>
         <translation>Adres:</translation>
     </message>
     <message>
         <source>Previous</source>
         <translation>Poprzednie</translation>
+    </message>
+    <message>
+        <source>Paused Connections</source>
+        <translation>Wstrzymane połączenia</translation>
     </message>
     <message>
         <source>Next</source>
@@ -3990,8 +4002,16 @@ aby ruch był blokowany przed startem zapory i gdy jest zatrzymana</translation>
         <translation>Zezwól raz</translation>
     </message>
     <message>
+        <source>Allow only this paused connection</source>
+        <translation>Zezwól tylko na to wstrzymane połączenie</translation>
+    </message>
+    <message>
         <source>Block once</source>
         <translation>Blokuj raz</translation>
+    </message>
+    <message>
+        <source>Block only this paused connection</source>
+        <translation>Zablokuj tylko to wstrzymane połączenie</translation>
     </message>
     <message>
         <source>Continue</source>
@@ -4004,6 +4024,10 @@ aby ruch był blokowany przed startem zapory i gdy jest zatrzymana</translation>
     <message>
         <source>Add Filter</source>
         <translation>Dodaj filtr</translation>
+    </message>
+    <message>
+        <source>Add a filter by the connection to the program&apos;s Network Filters</source>
+        <translation>Dodaj filtr według połączenia do filtrów sieciowych programu</translation>
     </message>
     <message>
         <source>Program</source>

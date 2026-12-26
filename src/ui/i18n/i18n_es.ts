@@ -421,6 +421,10 @@
         <source>No Publisher</source>
         <translation>Sin editor</translation>
     </message>
+    <message>
+        <source>Publisher by the file&apos;s version info</source>
+        <translation>Editor según la información de versión del archivo</translation>
+    </message>
 </context>
 <context>
     <name>AppStatModel</name>
@@ -3970,12 +3974,20 @@ para que el tráfico se bloquee antes de que se inicie el cortafuegos y mientras
         <translation>Proceso:</translation>
     </message>
     <message>
+        <source>Process ID</source>
+        <translation>ID del Proceso</translation>
+    </message>
+    <message>
         <source>Address:</source>
         <translation>Dirección:</translation>
     </message>
     <message>
         <source>Previous</source>
         <translation>Anterior</translation>
+    </message>
+    <message>
+        <source>Paused Connections</source>
+        <translation>Conexiones en pausa</translation>
     </message>
     <message>
         <source>Next</source>
@@ -3990,8 +4002,16 @@ para que el tráfico se bloquee antes de que se inicie el cortafuegos y mientras
         <translation>Permitir una vez</translation>
     </message>
     <message>
+        <source>Allow only this paused connection</source>
+        <translation>Permitir solo esta conexión en pausa</translation>
+    </message>
+    <message>
         <source>Block once</source>
         <translation>Bloquear una vez</translation>
+    </message>
+    <message>
+        <source>Block only this paused connection</source>
+        <translation>Bloquear solo esta conexión en pausa</translation>
     </message>
     <message>
         <source>Continue</source>
@@ -4004,6 +4024,10 @@ para que el tráfico se bloquee antes de que se inicie el cortafuegos y mientras
     <message>
         <source>Add Filter</source>
         <translation>Añadir filtro</translation>
+    </message>
+    <message>
+        <source>Add a filter by the connection to the program&apos;s Network Filters</source>
+        <translation>Añadir un filtro según la conexión a los filtros de red del programa</translation>
     </message>
     <message>
         <source>Program</source>

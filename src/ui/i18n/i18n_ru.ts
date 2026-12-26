@@ -421,6 +421,10 @@
         <source>No Publisher</source>
         <translation>Нет издателя</translation>
     </message>
+    <message>
+        <source>Publisher by the file&apos;s version info</source>
+        <translation>Издатель по сведениям о версии файла</translation>
+    </message>
 </context>
 <context>
     <name>AppStatModel</name>
@@ -3970,12 +3974,20 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <translation>Процесс:</translation>
     </message>
     <message>
+        <source>Process ID</source>
+        <translation>ИД процесса</translation>
+    </message>
+    <message>
         <source>Address:</source>
         <translation>Адрес:</translation>
     </message>
     <message>
         <source>Previous</source>
         <translation>Предыдущее</translation>
+    </message>
+    <message>
+        <source>Paused Connections</source>
+        <translation>Приостановленные соединения</translation>
     </message>
     <message>
         <source>Next</source>
@@ -3990,8 +4002,16 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <translation>Разр. разово</translation>
     </message>
     <message>
+        <source>Allow only this paused connection</source>
+        <translation>Разрешить только это приостановленное соединение</translation>
+    </message>
+    <message>
         <source>Block once</source>
         <translation>Блок. разово</translation>
+    </message>
+    <message>
+        <source>Block only this paused connection</source>
+        <translation>Блокировать только это приостановленное соединение</translation>
     </message>
     <message>
         <source>Continue</source>
@@ -4004,6 +4024,10 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
     <message>
         <source>Add Filter</source>
         <translation>Добавить фильтр</translation>
+    </message>
+    <message>
+        <source>Add a filter by the connection to the program&apos;s Network Filters</source>
+        <translation>Добавить фильтр по соединению в сетевые фильтры программы</translation>
     </message>
     <message>
         <source>Program</source>

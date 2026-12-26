@@ -421,6 +421,10 @@
         <source>No Publisher</source>
         <translation>Brez izdajatelja</translation>
     </message>
+    <message>
+        <source>Publisher by the file&apos;s version info</source>
+        <translation>Izdajatelj po podatkih o različici datoteke</translation>
+    </message>
 </context>
 <context>
     <name>AppStatModel</name>
@@ -3970,12 +3974,20 @@ da je promet blokiran pred zagonom požarnega zidu in medtem ko je ustavljen</tr
         <translation>Proces:</translation>
     </message>
     <message>
+        <source>Process ID</source>
+        <translation>ID procesa</translation>
+    </message>
+    <message>
         <source>Address:</source>
         <translation>Naslov:</translation>
     </message>
     <message>
         <source>Previous</source>
         <translation>Prejšnja</translation>
+    </message>
+    <message>
+        <source>Paused Connections</source>
+        <translation>Začasno ustavljene povezave</translation>
     </message>
     <message>
         <source>Next</source>
@@ -3990,8 +4002,16 @@ da je promet blokiran pred zagonom požarnega zidu in medtem ko je ustavljen</tr
         <translation>Dovoli enkrat</translation>
     </message>
     <message>
+        <source>Allow only this paused connection</source>
+        <translation>Dovoli samo to začasno ustavljeno povezavo</translation>
+    </message>
+    <message>
         <source>Block once</source>
         <translation>Blokiraj enkrat</translation>
+    </message>
+    <message>
+        <source>Block only this paused connection</source>
+        <translation>Blokiraj samo to začasno ustavljeno povezavo</translation>
     </message>
     <message>
         <source>Continue</source>
@@ -4004,6 +4024,10 @@ da je promet blokiran pred zagonom požarnega zidu in medtem ko je ustavljen</tr
     <message>
         <source>Add Filter</source>
         <translation>Dodaj filter</translation>
+    </message>
+    <message>
+        <source>Add a filter by the connection to the program&apos;s Network Filters</source>
+        <translation>Dodaj filter po povezavi med omrežne filtre programa</translation>
     </message>
     <message>
         <source>Program</source>

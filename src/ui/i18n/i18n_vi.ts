@@ -421,6 +421,10 @@
         <source>No Publisher</source>
         <translation>Không có nhà phát hành</translation>
     </message>
+    <message>
+        <source>Publisher by the file&apos;s version info</source>
+        <translation>Nhà phát hành theo thông tin phiên bản của tệp</translation>
+    </message>
 </context>
 <context>
     <name>AppStatModel</name>
@@ -3970,12 +3974,20 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <translation>Tiến trình:</translation>
     </message>
     <message>
+        <source>Process ID</source>
+        <translation>ID tiến trình</translation>
+    </message>
+    <message>
         <source>Address:</source>
         <translation>Địa chỉ:</translation>
     </message>
     <message>
         <source>Previous</source>
         <translation>Trước</translation>
+    </message>
+    <message>
+        <source>Paused Connections</source>
+        <translation>Các kết nối đang tạm dừng</translation>
     </message>
     <message>
         <source>Next</source>
@@ -3990,8 +4002,16 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <translation>Cho phép một lần</translation>
     </message>
     <message>
+        <source>Allow only this paused connection</source>
+        <translation>Chỉ cho phép kết nối đang tạm dừng này</translation>
+    </message>
+    <message>
         <source>Block once</source>
         <translation>Chặn một lần</translation>
+    </message>
+    <message>
+        <source>Block only this paused connection</source>
+        <translation>Chỉ chặn kết nối đang tạm dừng này</translation>
     </message>
     <message>
         <source>Continue</source>
@@ -4004,6 +4024,10 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
     <message>
         <source>Add Filter</source>
         <translation>Thêm bộ lọc</translation>
+    </message>
+    <message>
+        <source>Add a filter by the connection to the program&apos;s Network Filters</source>
+        <translation>Thêm bộ lọc theo kết nối vào Bộ lọc mạng của chương trình</translation>
     </message>
     <message>
         <source>Program</source>

@@ -421,6 +421,10 @@
         <source>No Publisher</source>
         <translation>Aucun éditeur</translation>
     </message>
+    <message>
+        <source>Publisher by the file&apos;s version info</source>
+        <translation>Éditeur d&apos;après les informations de version du fichier</translation>
+    </message>
 </context>
 <context>
     <name>AppStatModel</name>
@@ -3970,12 +3974,20 @@ pour que le trafic soit bloqué avant le démarrage du pare-feu et pendant son a
         <translation>Processus :</translation>
     </message>
     <message>
+        <source>Process ID</source>
+        <translation>ID du processus</translation>
+    </message>
+    <message>
         <source>Address:</source>
         <translation>Adresse :</translation>
     </message>
     <message>
         <source>Previous</source>
         <translation>Précédent</translation>
+    </message>
+    <message>
+        <source>Paused Connections</source>
+        <translation>Connexions en pause</translation>
     </message>
     <message>
         <source>Next</source>
@@ -3990,8 +4002,16 @@ pour que le trafic soit bloqué avant le démarrage du pare-feu et pendant son a
         <translation>Autoriser une fois</translation>
     </message>
     <message>
+        <source>Allow only this paused connection</source>
+        <translation>Autoriser uniquement cette connexion en pause</translation>
+    </message>
+    <message>
         <source>Block once</source>
         <translation>Bloquer une fois</translation>
+    </message>
+    <message>
+        <source>Block only this paused connection</source>
+        <translation>Bloquer uniquement cette connexion en pause</translation>
     </message>
     <message>
         <source>Continue</source>
@@ -4004,6 +4024,10 @@ pour que le trafic soit bloqué avant le démarrage du pare-feu et pendant son a
     <message>
         <source>Add Filter</source>
         <translation>Ajouter filtre</translation>
+    </message>
+    <message>
+        <source>Add a filter by the connection to the program&apos;s Network Filters</source>
+        <translation>Ajouter un filtre d&apos;après la connexion aux filtres de réseau du programme</translation>
     </message>
     <message>
         <source>Program</source>

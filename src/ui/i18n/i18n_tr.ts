@@ -421,6 +421,10 @@
         <source>No Publisher</source>
         <translation>Yayımcı Yok</translation>
     </message>
+    <message>
+        <source>Publisher by the file&apos;s version info</source>
+        <translation>Dosyanın sürüm bilgisine göre yayımcı</translation>
+    </message>
 </context>
 <context>
     <name>AppStatModel</name>
@@ -3970,12 +3974,20 @@ böylece trafik güvenlik duvarı başlamadan önce ve durdurulmuşken engelleni
         <translation>İşlem:</translation>
     </message>
     <message>
+        <source>Process ID</source>
+        <translation>İşlem ID</translation>
+    </message>
+    <message>
         <source>Address:</source>
         <translation>Adres:</translation>
     </message>
     <message>
         <source>Previous</source>
         <translation>Önceki</translation>
+    </message>
+    <message>
+        <source>Paused Connections</source>
+        <translation>Duraklatılan Bağlantılar</translation>
     </message>
     <message>
         <source>Next</source>
@@ -3990,8 +4002,16 @@ böylece trafik güvenlik duvarı başlamadan önce ve durdurulmuşken engelleni
         <translation>Bir kez izin ver</translation>
     </message>
     <message>
+        <source>Allow only this paused connection</source>
+        <translation>Yalnızca bu duraklatılan bağlantıya izin ver</translation>
+    </message>
+    <message>
         <source>Block once</source>
         <translation>Bir kez engelle</translation>
+    </message>
+    <message>
+        <source>Block only this paused connection</source>
+        <translation>Yalnızca bu duraklatılan bağlantıyı engelle</translation>
     </message>
     <message>
         <source>Continue</source>
@@ -4004,6 +4024,10 @@ böylece trafik güvenlik duvarı başlamadan önce ve durdurulmuşken engelleni
     <message>
         <source>Add Filter</source>
         <translation>Filtre Ekle</translation>
+    </message>
+    <message>
+        <source>Add a filter by the connection to the program&apos;s Network Filters</source>
+        <translation>Bağlantıya göre bir filtreyi programın Ağ Filtrelerine ekle</translation>
     </message>
     <message>
         <source>Program</source>

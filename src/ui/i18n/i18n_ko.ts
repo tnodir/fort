@@ -421,6 +421,10 @@
         <source>No Publisher</source>
         <translation>게시자 없음</translation>
     </message>
+    <message>
+        <source>Publisher by the file&apos;s version info</source>
+        <translation>파일의 버전 정보에 따른 게시자</translation>
+    </message>
 </context>
 <context>
     <name>AppStatModel</name>
@@ -3970,12 +3974,20 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <translation>프로세스:</translation>
     </message>
     <message>
+        <source>Process ID</source>
+        <translation>프로세스 ID</translation>
+    </message>
+    <message>
         <source>Address:</source>
         <translation>주소:</translation>
     </message>
     <message>
         <source>Previous</source>
         <translation>이전</translation>
+    </message>
+    <message>
+        <source>Paused Connections</source>
+        <translation>일시 중지된 연결</translation>
     </message>
     <message>
         <source>Next</source>
@@ -3990,8 +4002,16 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <translation>한 번만 허용</translation>
     </message>
     <message>
+        <source>Allow only this paused connection</source>
+        <translation>이 일시 중지된 연결만 허용</translation>
+    </message>
+    <message>
         <source>Block once</source>
         <translation>한 번 차단</translation>
+    </message>
+    <message>
+        <source>Block only this paused connection</source>
+        <translation>이 일시 중지된 연결만 차단</translation>
     </message>
     <message>
         <source>Continue</source>
@@ -4004,6 +4024,10 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
     <message>
         <source>Add Filter</source>
         <translation>필터 추가</translation>
+    </message>
+    <message>
+        <source>Add a filter by the connection to the program&apos;s Network Filters</source>
+        <translation>연결에 따른 필터를 프로그램의 네트워크 필터에 추가</translation>
     </message>
     <message>
         <source>Program</source>

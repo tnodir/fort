@@ -421,6 +421,10 @@
         <source>No Publisher</source>
         <translation>بدون ناشر</translation>
     </message>
+    <message>
+        <source>Publisher by the file&apos;s version info</source>
+        <translation>ناشر بر اساس اطلاعات نسخهٔ فایل</translation>
+    </message>
 </context>
 <context>
     <name>AppStatModel</name>
@@ -3970,12 +3974,20 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <translation>فرایند:</translation>
     </message>
     <message>
+        <source>Process ID</source>
+        <translation>شناسه فرایند</translation>
+    </message>
+    <message>
         <source>Address:</source>
         <translation>نشانی:</translation>
     </message>
     <message>
         <source>Previous</source>
         <translation>قبلی</translation>
+    </message>
+    <message>
+        <source>Paused Connections</source>
+        <translation>اتصال‌های متوقف‌شده</translation>
     </message>
     <message>
         <source>Next</source>
@@ -3990,8 +4002,16 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <translation>یک بار اجازه</translation>
     </message>
     <message>
+        <source>Allow only this paused connection</source>
+        <translation>اجازه فقط به این اتصال متوقف‌شده</translation>
+    </message>
+    <message>
         <source>Block once</source>
         <translation>یک بار مسدود</translation>
+    </message>
+    <message>
+        <source>Block only this paused connection</source>
+        <translation>مسدود کردن فقط این اتصال متوقف‌شده</translation>
     </message>
     <message>
         <source>Continue</source>
@@ -4004,6 +4024,10 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
     <message>
         <source>Add Filter</source>
         <translation>افزودن فیلتر</translation>
+    </message>
+    <message>
+        <source>Add a filter by the connection to the program&apos;s Network Filters</source>
+        <translation>افزودن یک فیلتر بر اساس اتصال به فیلترهای شبکه برنامه</translation>
     </message>
     <message>
         <source>Program</source>

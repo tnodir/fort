@@ -421,6 +421,10 @@
         <source>No Publisher</source>
         <translation>Kein Herausgeber</translation>
     </message>
+    <message>
+        <source>Publisher by the file&apos;s version info</source>
+        <translation>Herausgeber laut Versionsinformationen der Datei</translation>
+    </message>
 </context>
 <context>
     <name>AppStatModel</name>
@@ -3970,12 +3974,20 @@ damit der Datenverkehr vor dem Start der Firewall und während sie gestoppt ist 
         <translation>Prozess:</translation>
     </message>
     <message>
+        <source>Process ID</source>
+        <translation>Prozess-ID</translation>
+    </message>
+    <message>
         <source>Address:</source>
         <translation>Adresse:</translation>
     </message>
     <message>
         <source>Previous</source>
         <translation>Zurück</translation>
+    </message>
+    <message>
+        <source>Paused Connections</source>
+        <translation>Angehaltene Verbindungen</translation>
     </message>
     <message>
         <source>Next</source>
@@ -3990,8 +4002,16 @@ damit der Datenverkehr vor dem Start der Firewall und während sie gestoppt ist 
         <translation>Einmal zulassen</translation>
     </message>
     <message>
+        <source>Allow only this paused connection</source>
+        <translation>Nur diese angehaltene Verbindung zulassen</translation>
+    </message>
+    <message>
         <source>Block once</source>
         <translation>Einmal blockieren</translation>
+    </message>
+    <message>
+        <source>Block only this paused connection</source>
+        <translation>Nur diese angehaltene Verbindung blockieren</translation>
     </message>
     <message>
         <source>Continue</source>
@@ -4004,6 +4024,10 @@ damit der Datenverkehr vor dem Start der Firewall und während sie gestoppt ist 
     <message>
         <source>Add Filter</source>
         <translation>Filter hinzufügen</translation>
+    </message>
+    <message>
+        <source>Add a filter by the connection to the program&apos;s Network Filters</source>
+        <translation>Einen Filter anhand der Verbindung zu den Netzwerkfiltern des Programms hinzufügen</translation>
     </message>
     <message>
         <source>Program</source>
