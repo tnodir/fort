@@ -417,15 +417,6 @@ FORT_API FWPS_CONNECTION_REDIRECT_STATE fort_redirect_state(PFORT_REDIRECT redir
     return state;
 }
 
-/* Also by the IPv4 loopback's whole network */
-inline static BOOL fort_callout_redir_is_loopback(PCFORT_CONF_META_CONN conn, UINT32 classify_flags)
-{
-    if ((classify_flags & FWP_CONDITION_FLAG_IS_LOOPBACK) != 0)
-        return TRUE;
-
-    return !conn->isIPv6 && (conn->remote_ip.v4 >> 24) == 127;
-}
-
 static void fort_callout_redir_fill_conn(PCFORT_REDIRECT_ARG ra, PFORT_CONF_META_CONN conn)
 {
     PCFORT_REDIRECT_FIELD_INDEX fi = ra->fi;
@@ -446,28 +437,15 @@ static void fort_callout_redir_fill_conn(PCFORT_REDIRECT_ARG ra, PFORT_CONF_META
 
     const UINT32 classify_flags = values[fi->flags].value.uint32;
 
-    conn->is_loopback = (UINT16) fort_callout_redir_is_loopback(conn, classify_flags);
+    conn->is_loopback = (UINT16) fort_callout_ale_remote_loopback(conn, classify_flags);
 
     fort_callout_ale_fill_meta_conn_proc(&ca, conn);
-}
-
-/* The redirect layer's metadata has no process path: its ALE_APP_ID has it */
-inline static const FWP_BYTE_BLOB *fort_callout_redir_app_id(PCFORT_REDIRECT_ARG ra)
-{
-    const FWP_VALUE0 *value = &ra->inFixedValues->incomingValue[ra->fi->appId].value;
-
-    if (value->type != FWP_BYTE_BLOB_TYPE)
-        return NULL;
-
-    const FWP_BYTE_BLOB *appId = value->byteBlob;
-
-    return (appId != NULL && appId->size >= sizeof(WCHAR)) ? appId : NULL;
 }
 
 static UCHAR fort_callout_redir_app_proxy_id(
         PCFORT_REDIRECT_ARG ra, PFORT_CONF_META_CONN conn, PFORT_CONF_REF conf_ref)
 {
-    const FWP_BYTE_BLOB *appId = fort_callout_redir_app_id(ra);
+    const FWP_BYTE_BLOB *appId = fort_callout_ale_app_id(ra->inFixedValues, ra->fi->appId);
     if (appId == NULL)
         return 0;
 
@@ -484,14 +462,12 @@ static void fort_callout_redir_set_relay_address(
     ip_addr_t ip;
     fort_redirect_relay_ip(isIPv6, &ip);
 
+    fort_callout_set_address_ip(address, isIPv6, &ip);
+
     if (isIPv6) {
-        SOCKADDR_IN6 *sa = (SOCKADDR_IN6 *) address;
-        RtlCopyMemory(&sa->sin6_addr, ip.v6.data, sizeof(sa->sin6_addr));
-        sa->sin6_port = port;
+        ((SOCKADDR_IN6 *) address)->sin6_port = port;
     } else {
-        SOCKADDR_IN *sa = (SOCKADDR_IN *) address;
-        sa->sin_addr.s_addr = RtlUlongByteSwap(ip.v4);
-        sa->sin_port = port;
+        ((SOCKADDR_IN *) address)->sin_port = port;
     }
 }
 
@@ -540,9 +516,7 @@ static NTSTATUS fort_callout_redir_apply(
     FwpsReleaseClassifyHandle0(classifyHandle);
 
     if (NT_SUCCESS(status)) {
-        FWPS_CLASSIFY_OUT0 *classifyOut = ra->classifyOut;
-        classifyOut->actionType = FWP_ACTION_PERMIT;
-        classifyOut->rights &= ~FWPS_RIGHT_ACTION_WRITE;
+        fort_callout_classify_permit_hard(ra->classifyOut);
     }
 
     return status;
@@ -817,22 +791,6 @@ static void NTAPI fort_callout_redir_closure_classify(const FWPS_INCOMING_VALUES
     fort_redirect_endpoint_close(&fort_device()->redirect, endpoint_handle);
 }
 
-static NTSTATUS NTAPI fort_callout_redir_notify(
-        FWPS_CALLOUT_NOTIFY_TYPE notifyType, const GUID *filterKey, FWPS_FILTER1 *filter)
-{
-    UNUSED(notifyType);
-    UNUSED(filterKey);
-    UNUSED(filter);
-
-    return STATUS_SUCCESS;
-}
-
-typedef struct fort_redirect_callout
-{
-    const GUID *key;
-    FWPS_CALLOUT_CLASSIFY_FN1 classifyFn;
-} FORT_REDIRECT_CALLOUT;
-
 static const FORT_REDIRECT_CALLOUT g_redirCallouts[FORT_REDIRECT_CALLOUT_IDS_COUNT] = {
     [FORT_REDIRECT_CONNECT4_ID] = { &FORT_GUID_CALLOUT_CONNECT_REDIRECT_V4,
             &fort_callout_redir_classify },
@@ -847,19 +805,11 @@ static const FORT_REDIRECT_CALLOUT g_redirCallouts[FORT_REDIRECT_CALLOUT_IDS_COU
 static NTSTATUS fort_callout_redir_register(PFORT_REDIRECT redirect, PDEVICE_OBJECT device)
 {
     for (int i = 0; i < FORT_REDIRECT_CALLOUT_IDS_COUNT; ++i) {
-        const FWPS_CALLOUT1 callout = {
-            .calloutKey = *g_redirCallouts[i].key,
-            .classifyFn = g_redirCallouts[i].classifyFn,
-            .notifyFn = &fort_callout_redir_notify,
-        };
-
-        const NTSTATUS status = FwpsCalloutRegister1(device, &callout, &redirect->callout_ids[i]);
-        if (!NT_SUCCESS(status)) {
-            LOG("Callout Redirect Register: Error: %x\n", status);
-            /* The callout's index follows the stat ones' */
-            TRACE(FORT_CALLOUT_REGISTER_ERROR, status, FORT_STAT_CALLOUT_IDS_COUNT + i, 0);
+        /* The callout's index follows the stat ones' */
+        const NTSTATUS status = fort_callout_register_redirect(device, &g_redirCallouts[i],
+                &redirect->callout_ids[i], FORT_STAT_CALLOUT_IDS_COUNT + i);
+        if (!NT_SUCCESS(status))
             return status;
-        }
     }
 
     return STATUS_SUCCESS;

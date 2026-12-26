@@ -146,6 +146,27 @@ FORT_API void fort_callout_fill_meta_ip(PCFORT_CALLOUT_ARG ca, UCHAR ipIndex, ip
     }
 }
 
+FORT_API BOOL fort_callout_ale_remote_loopback(PCFORT_CONF_META_CONN conn, UINT32 classify_flags)
+{
+    if ((classify_flags & FWP_CONDITION_FLAG_IS_LOOPBACK) != 0)
+        return TRUE;
+
+    return !conn->isIPv6 && (conn->remote_ip.v4 >> 24) == 127;
+}
+
+FORT_API const FWP_BYTE_BLOB *fort_callout_ale_app_id(
+        const FWPS_INCOMING_VALUES0 *inFixedValues, UCHAR appIdIndex)
+{
+    const FWP_VALUE0 *value = &inFixedValues->incomingValue[appIdIndex].value;
+
+    if (value->type != FWP_BYTE_BLOB_TYPE)
+        return NULL;
+
+    const FWP_BYTE_BLOB *appId = value->byteBlob;
+
+    return (appId != NULL && appId->size >= sizeof(WCHAR)) ? appId : NULL;
+}
+
 FORT_API void fort_callout_ale_set_conn_proc(PFORT_CONF_META_CONN conn, UINT32 process_id)
 {
     conn->process_id = process_id;

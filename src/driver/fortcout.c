@@ -49,6 +49,18 @@ FORT_API void fort_callout_classify_continue(FWPS_CLASSIFY_OUT0 *classifyOut)
     classifyOut->actionType = FWP_ACTION_CONTINUE;
 }
 
+FORT_API void fort_callout_set_address_ip(
+        SOCKADDR_STORAGE *address, BOOL isIPv6, const ip_addr_t *ip)
+{
+    if (isIPv6) {
+        SOCKADDR_IN6 *sa = (SOCKADDR_IN6 *) address;
+        RtlCopyMemory(&sa->sin6_addr, ip->v6.data, sizeof(sa->sin6_addr));
+    } else {
+        SOCKADDR_IN *sa = (SOCKADDR_IN *) address;
+        sa->sin_addr.s_addr = RtlUlongByteSwap(ip->v4);
+    }
+}
+
 static NTSTATUS NTAPI fort_callout_notify(
         FWPS_CALLOUT_NOTIFY_TYPE notifyType, const GUID *filterKey, FWPS_FILTER0 *filter)
 {
@@ -126,6 +138,34 @@ static NTSTATUS fort_callout_register(
     };
 
     return FwpsCalloutRegister0(device, &callout, calloutId);
+}
+
+static NTSTATUS NTAPI fort_callout_redirect_notify(
+        FWPS_CALLOUT_NOTIFY_TYPE notifyType, const GUID *filterKey, FWPS_FILTER1 *filter)
+{
+    UNUSED(notifyType);
+    UNUSED(filterKey);
+    UNUSED(filter);
+
+    return STATUS_SUCCESS;
+}
+
+FORT_API NTSTATUS fort_callout_register_redirect(
+        PDEVICE_OBJECT device, PCFORT_REDIRECT_CALLOUT rc, PUINT32 calloutId, UINT32 index)
+{
+    const FWPS_CALLOUT1 callout = {
+        .calloutKey = *rc->key,
+        .classifyFn = rc->classifyFn,
+        .notifyFn = &fort_callout_redirect_notify,
+    };
+
+    const NTSTATUS status = FwpsCalloutRegister1(device, &callout, calloutId);
+    if (!NT_SUCCESS(status)) {
+        LOG("Callout Redirect Register: Error: %x\n", status);
+        TRACE(FORT_CALLOUT_REGISTER_ERROR, status, index, 0);
+    }
+
+    return status;
 }
 
 FORT_API NTSTATUS fort_callout_install(PDEVICE_OBJECT device)

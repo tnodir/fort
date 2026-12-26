@@ -177,7 +177,7 @@ static const FORT_PROV_GROUP_ARGS g_provDiscardCallouts = {
     },
 };
 
-/* The redirect and closure layers exist since Windows 8: the group is empty for Windows 7 */
+/* The proxy's redirect handle exists since Windows 8: the group is empty for Windows 7 */
 static const FORT_PROV_GROUP_ARGS g_provRedirectCallouts = {
     .add_func = &fort_prov_add_callout,
 #if !defined(FORT_WIN7_COMPAT)

@@ -14,6 +14,13 @@ extern "C" {
 
 FORT_API void fort_callout_fill_meta_ip(PCFORT_CALLOUT_ARG ca, UCHAR ipIndex, ip_addr_t *ip);
 
+/* Also by the IPv4 loopback's whole network: for the layers before ALE auth */
+FORT_API BOOL fort_callout_ale_remote_loopback(PCFORT_CONF_META_CONN conn, UINT32 classify_flags);
+
+/* The redirect layers' metadata has no process path: their ALE_APP_ID has it; NULL when absent */
+FORT_API const FWP_BYTE_BLOB *fort_callout_ale_app_id(
+        const FWPS_INCOMING_VALUES0 *inFixedValues, UCHAR appIdIndex);
+
 /* The connection's process: the Service's one too */
 FORT_API void fort_callout_ale_set_conn_proc(PFORT_CONF_META_CONN conn, UINT32 process_id);
 
