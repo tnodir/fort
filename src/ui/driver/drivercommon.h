@@ -180,6 +180,10 @@ bool confRulesConnBlocked(const void *drvRules, PFORT_CONF_META_CONN conn, quint
 bool confConnRedirected(
         const ConnFilterConf &cf, PFORT_CONF_META_CONN conn, const FORT_APP_DATA &appData);
 
+// The App's connection is bound to its interface by the driver: sets the conn's local address
+void confConnBind(
+        const ConnFilterConf &cf, PFORT_CONF_META_CONN conn, const FORT_APP_DATA &appData);
+
 // The proxy's Zones skip the host name of the Hosts Zones' mask, as a connection to its address:
 // only to the accepted ones, not to the rejected ones; the address Zones don't take a name
 bool proxyZonesNameSkipped(const FORT_CONF_PROXIES &proxies, quint8 proxyId, quint32 nameZonesMask);

@@ -37,6 +37,7 @@ struct ConfDriverState
     bool isService = false; // the driver's client is the Service
 
     FORT_CONF_PROXIES proxies = {};
+    FORT_CONF_BINDS binds = {};
 
     quint64 activePeriodsMask = 0;
 

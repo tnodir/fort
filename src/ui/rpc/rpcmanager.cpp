@@ -14,6 +14,7 @@
 #include <rpc/appinfomanagerrpc.h>
 #include <rpc/autoupdatemanagerrpc.h>
 #include <rpc/confappmanagerrpc.h>
+#include <rpc/confbindmanagerrpc.h>
 #include <rpc/confgroupmanagerrpc.h>
 #include <rpc/confmanagerrpc.h>
 #include <rpc/confproxymanagerrpc.h>
@@ -104,6 +105,7 @@ void RpcManager::setupServerSignals()
     ConfGroupManagerRpc::setupServerSignals(this);
     ConfSpeedLimitManagerRpc::setupServerSignals(this);
     ConfProxyManagerRpc::setupServerSignals(this);
+    ConfBindManagerRpc::setupServerSignals(this);
     ConfTimePeriodManagerRpc::setupServerSignals(this);
     DnsManagerRpc::setupServerSignals(this);
     DriverManagerRpc::setupServerSignals(this);
@@ -277,6 +279,7 @@ static const processCommand_func processManager_funcList[] = {
     &ConfGroupManagerRpc::processServerCommand, // Control::Rpc_ConfGroupManager,
     &ConfSpeedLimitManagerRpc::processServerCommand, // Control::Rpc_ConfSpeedLimitManager,
     &ConfProxyManagerRpc::processServerCommand, // Control::Rpc_ConfProxyManager,
+    &ConfBindManagerRpc::processServerCommand, // Control::Rpc_ConfBindManager,
     &ConfTimePeriodManagerRpc::processServerCommand, // Control::Rpc_ConfTimePeriodManager,
     &DnsManagerRpc::processServerCommand, // Control::Rpc_DnsManager,
     &DriverManagerRpc::processServerCommand, // Control::Rpc_DriverManager,

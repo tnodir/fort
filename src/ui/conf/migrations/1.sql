@@ -73,6 +73,14 @@ CREATE TABLE speed_limit(
   mod_time INTEGER NOT NULL
 );
 
+CREATE TABLE bind(
+  bind_id INTEGER PRIMARY KEY,
+  bind_udp BOOLEAN NOT NULL DEFAULT 1,
+  name TEXT NOT NULL,
+  adapter_guid TEXT NOT NULL,
+  mod_time INTEGER NOT NULL
+);
+
 CREATE TABLE proxy(
   proxy_id INTEGER PRIMARY KEY,
   proxy_type INTEGER NOT NULL DEFAULT 0, -- 0: SOCKS5, 1: HTTP
@@ -120,6 +128,7 @@ CREATE TABLE app(
   in_limit_id INTEGER,
   out_limit_id INTEGER,
   proxy_id INTEGER,
+  bind_id INTEGER,
   accept_zones INTEGER NOT NULL DEFAULT 0, -- zone ids bit mask
   reject_zones INTEGER NOT NULL DEFAULT 0, -- zone ids bit mask
   filters_text TEXT,
@@ -133,6 +142,7 @@ CREATE INDEX app_name_idx ON app(lower(name));
 CREATE INDEX app_in_limit_id_idx ON app(in_limit_id);
 CREATE INDEX app_out_limit_id_idx ON app(out_limit_id);
 CREATE INDEX app_proxy_id_idx ON app(proxy_id);
+CREATE INDEX app_bind_id_idx ON app(bind_id);
 CREATE INDEX app_end_time_idx ON app(end_time);
 
 CREATE TABLE app_alert(

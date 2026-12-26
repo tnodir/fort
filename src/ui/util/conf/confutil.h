@@ -12,6 +12,7 @@ public:
     static int groupMaxCount();
     static int speedLimitMaxCount();
     static int proxyMaxCount();
+    static int bindMaxCount();
     static int timePeriodMaxCount();
 
     static int ruleMaxCount();

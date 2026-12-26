@@ -28,6 +28,7 @@
     "    t.in_limit_id,"                                                                           \
     "    t.out_limit_id,"                                                                          \
     "    t.proxy_id,"                                                                              \
+    "    t.bind_id,"                                                                               \
     "    t.accept_zones,"                                                                          \
     "    t.reject_zones,"                                                                          \
     "    t.filters_text,"                                                                          \
@@ -70,12 +71,12 @@ const char *const ConfAppSql::sqlUpsertApp =
         "    block_inbound, block_outbound, lan_only, parked, log_stat,"
         "    log_allowed_conn, log_blocked_conn, blocked, ask,"
         "    kill_process, groups_mask, in_limit_enabled,"
-        "    out_limit_enabled, in_limit_id, out_limit_id, proxy_id,"
+        "    out_limit_enabled, in_limit_id, out_limit_id, proxy_id, bind_id,"
         "    accept_zones, reject_zones, filters_text,"
         "    end_action, end_time, creat_time)"
         "  VALUES(?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13,"
         "    ?14, ?15, ?16, ?17, ?18, ?19, ?20, ?21, ?22, ?23, ?24, ?25,"
-        "    ?26, ?27, ?28, ?29, ?30, ?31, ?32, ?33)"
+        "    ?26, ?27, ?28, ?29, ?30, ?31, ?32, ?33, ?34)"
         "  ON CONFLICT(path) DO UPDATE"
         "  SET origin_path = ?2, icon_path = ?4,"
         "    name = ?5, notes = ?6, is_wildcard = ?7,"
@@ -87,9 +88,10 @@ const char *const ConfAppSql::sqlUpsertApp =
         "    kill_process = ?21, groups_mask = ?22,"
         "    in_limit_enabled = ?23, out_limit_enabled = ?24,"
         "    in_limit_id = ?25, out_limit_id = ?26, proxy_id = ?27,"
-        "    accept_zones = ?28, reject_zones = ?29,"
-        "    filters_text = ?30,"
-        "    end_action = ?31, end_time = ?32"
+        "    bind_id = ?28,"
+        "    accept_zones = ?29, reject_zones = ?30,"
+        "    filters_text = ?31,"
+        "    end_action = ?32, end_time = ?33"
         "  RETURNING app_id;";
 
 const char *const ConfAppSql::sqlUpdateApp =
@@ -104,9 +106,10 @@ const char *const ConfAppSql::sqlUpdateApp =
         "    kill_process = ?21, groups_mask = ?22,"
         "    in_limit_enabled = ?23, out_limit_enabled = ?24,"
         "    in_limit_id = ?25, out_limit_id = ?26, proxy_id = ?27,"
-        "    accept_zones = ?28, reject_zones = ?29,"
-        "    filters_text = ?30,"
-        "    end_action = ?31, end_time = ?32"
+        "    bind_id = ?28,"
+        "    accept_zones = ?29, reject_zones = ?30,"
+        "    filters_text = ?31,"
+        "    end_action = ?32, end_time = ?33"
         "  WHERE app_id = ?1"
         "  RETURNING app_id;";
 

@@ -117,6 +117,12 @@ static const QHash<Command, const char *> g_commandNames = {
     CASE_STRING(Rpc_ConfProxyManager_proxyUpdated),
     CASE_STRING(Rpc_ConfProxyManager_proxyRenamed),
 
+    CASE_STRING(Rpc_ConfBindManager_addOrUpdateBind),
+    CASE_STRING(Rpc_ConfBindManager_deleteBind),
+    CASE_STRING(Rpc_ConfBindManager_bindAdded),
+    CASE_STRING(Rpc_ConfBindManager_bindRemoved),
+    CASE_STRING(Rpc_ConfBindManager_bindUpdated),
+
     CASE_STRING(Rpc_ConfTimePeriodManager_addOrUpdateTimePeriod),
     CASE_STRING(Rpc_ConfTimePeriodManager_deleteTimePeriod),
     CASE_STRING(Rpc_ConfTimePeriodManager_updateTimePeriodName),
@@ -248,6 +254,7 @@ static const QHash<RpcManager, const char *> g_managerNames = {
     CASE_STRING(Rpc_ConfGroupManager),
     CASE_STRING(Rpc_ConfSpeedLimitManager),
     CASE_STRING(Rpc_ConfProxyManager),
+    CASE_STRING(Rpc_ConfBindManager),
     CASE_STRING(Rpc_ConfTimePeriodManager),
     CASE_STRING(Rpc_DnsManager),
     CASE_STRING(Rpc_DriverManager),
@@ -376,6 +383,12 @@ static const RpcManager g_commandManagers[] = {
     Rpc_ConfProxyManager, // Rpc_ConfProxyManager_proxyRemoved,
     Rpc_ConfProxyManager, // Rpc_ConfProxyManager_proxyUpdated,
     Rpc_ConfProxyManager, // Rpc_ConfProxyManager_proxyRenamed,
+
+    Rpc_ConfBindManager, // Rpc_ConfBindManager_addOrUpdateBind,
+    Rpc_ConfBindManager, // Rpc_ConfBindManager_deleteBind,
+    Rpc_ConfBindManager, // Rpc_ConfBindManager_bindAdded,
+    Rpc_ConfBindManager, // Rpc_ConfBindManager_bindRemoved,
+    Rpc_ConfBindManager, // Rpc_ConfBindManager_bindUpdated,
 
     Rpc_ConfTimePeriodManager, // Rpc_ConfTimePeriodManager_addOrUpdateTimePeriod,
     Rpc_ConfTimePeriodManager, // Rpc_ConfTimePeriodManager_deleteTimePeriod,
@@ -561,6 +574,12 @@ static const qint8 g_commandValidations[] = {
     0, // Rpc_ConfProxyManager_proxyRemoved,
     0, // Rpc_ConfProxyManager_proxyUpdated,
     0, // Rpc_ConfProxyManager_proxyRenamed,
+
+    true, // Rpc_ConfBindManager_addOrUpdateBind,
+    true, // Rpc_ConfBindManager_deleteBind,
+    0, // Rpc_ConfBindManager_bindAdded,
+    0, // Rpc_ConfBindManager_bindRemoved,
+    0, // Rpc_ConfBindManager_bindUpdated,
 
     true, // Rpc_ConfTimePeriodManager_addOrUpdateTimePeriod,
     true, // Rpc_ConfTimePeriodManager_deleteTimePeriod,

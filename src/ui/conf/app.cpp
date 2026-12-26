@@ -36,8 +36,8 @@ bool App::isSpeedLimitsEqual(const App &o) const
 
 bool App::isLinksEqual(const App &o) const
 {
-    return isZonesEqual(o) && isSpeedLimitsEqual(o) && proxyId == o.proxyId && groups == o.groups
-            && ruleSet == o.ruleSet;
+    return isZonesEqual(o) && isSpeedLimitsEqual(o) && proxyId == o.proxyId && bindId == o.bindId
+            && groups == o.groups && ruleSet == o.ruleSet;
 }
 
 bool App::isPathsEqual(const App &o) const
@@ -135,6 +135,11 @@ bool App::hasProxy() const
 bool App::hasDefaultProxy() const
 {
     return proxyId == ProxyIdDefault;
+}
+
+bool App::hasBind() const
+{
+    return bindId != 0;
 }
 
 bool App::hasRule() const

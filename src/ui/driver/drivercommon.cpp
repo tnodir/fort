@@ -3,6 +3,7 @@
 #include <common/fort_wildmatch.h>
 #include <common/fortconf.h>
 #include <common/fortconf_app.h>
+#include <common/fortconf_bind.h>
 #include <common/fortconf_conn.h>
 #include <common/fortconf_proxy.h>
 #include <common/fortconf_valid.h>
@@ -712,6 +713,18 @@ bool confConnRedirected(
 
     return fort_conf_conn_proxy_relayed(&filter, conn)
             && fort_conf_conn_proxy_relay_port(&filter, conn, appData.proxy_id) != 0;
+}
+
+void confConnBind(const ConnFilterConf &cf, PFORT_CONF_META_CONN conn, const FORT_APP_DATA &appData)
+{
+    const FORT_CONF_CONN_FILTER filter = connFilter(cf);
+
+    fort_conf_conn_set_local_net(&filter, conn);
+
+    ip_addr_t ip = {};
+    if (fort_conf_conn_bind_ip(&filter, conn, appData, &ip)) {
+        conn->local_ip = ip;
+    }
 }
 
 bool proxyZonesNameSkipped(const FORT_CONF_PROXIES &proxies, quint8 proxyId, quint32 nameZonesMask)

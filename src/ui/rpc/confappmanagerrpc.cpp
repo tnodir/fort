@@ -197,9 +197,9 @@ QVariantList ConfAppManagerRpc::appToVarList(const App &app)
         app.blockInbound, app.blockOutbound, app.lanOnly, app.parked, app.logStat,
         app.logAllowedConn, app.logBlockedConn, app.blocked, app.ask, app.killProcess,
         app.inLimitEnabled, app.outLimitEnabled, app.groups, app.speedLimits.in_limit_id,
-        app.speedLimits.out_limit_id, app.proxyId, app.zones.accept_mask, app.zones.reject_mask,
-        app.appId, app.appOriginPath, app.appPath, app.iconPath, app.appName, app.notes,
-        app.scheduleAction, app.scheduleTime, app.filtersText, ruleSetList };
+        app.speedLimits.out_limit_id, app.proxyId, app.bindId, app.zones.accept_mask,
+        app.zones.reject_mask, app.appId, app.appOriginPath, app.appPath, app.iconPath, app.appName,
+        app.notes, app.scheduleAction, app.scheduleTime, app.filtersText, ruleSetList };
 }
 
 App ConfAppManagerRpc::varListToApp(const QVariantList &v)
@@ -226,18 +226,19 @@ App ConfAppManagerRpc::varListToApp(const QVariantList &v)
     app.speedLimits.in_limit_id = v.value(18).toUInt();
     app.speedLimits.out_limit_id = v.value(19).toUInt();
     app.proxyId = v.value(20).toUInt();
-    app.zones.accept_mask = v.value(21).toUInt();
-    app.zones.reject_mask = v.value(22).toUInt();
-    app.appId = v.value(23).toLongLong();
-    app.appOriginPath = v.value(24).toString();
-    app.appPath = v.value(25).toString();
-    app.iconPath = v.value(26).toString();
-    app.appName = v.value(27).toString();
-    app.notes = v.value(28).toString();
-    app.scheduleAction = v.value(29).toInt();
-    app.scheduleTime = v.value(30).toDateTime();
-    app.filtersText = v.value(31).toString();
-    VariantUtil::listToVector(v.value(32).toList(), app.ruleSet);
+    app.bindId = v.value(21).toUInt();
+    app.zones.accept_mask = v.value(22).toUInt();
+    app.zones.reject_mask = v.value(23).toUInt();
+    app.appId = v.value(24).toLongLong();
+    app.appOriginPath = v.value(25).toString();
+    app.appPath = v.value(26).toString();
+    app.iconPath = v.value(27).toString();
+    app.appName = v.value(28).toString();
+    app.notes = v.value(29).toString();
+    app.scheduleAction = v.value(30).toInt();
+    app.scheduleTime = v.value(31).toDateTime();
+    app.filtersText = v.value(32).toString();
+    VariantUtil::listToVector(v.value(33).toList(), app.ruleSet);
     return app;
 }
 

@@ -59,6 +59,7 @@ public:
     bool hasSpeedLimit() const;
     bool hasProxy() const;
     bool hasDefaultProxy() const;
+    bool hasBind() const;
     bool hasRule() const;
 
     FORT_SPEED_LIMIT_IDS activeSpeedLimits() const;
@@ -87,6 +88,7 @@ public:
     qint8 scheduleAction : 4 = ActionBlock;
 
     quint8 proxyId = 0;
+    quint8 bindId = 0;
 
     FORT_SPEED_LIMIT_IDS speedLimits = {};
 

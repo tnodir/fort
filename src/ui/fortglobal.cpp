@@ -4,6 +4,7 @@
 #include <appinfo/appinfocache.h>
 #include <appinfo/appinfomanager.h>
 #include <conf/confappmanager.h>
+#include <conf/confbindmanager.h>
 #include <conf/confgroupmanager.h>
 #include <conf/confmanager.h>
 #include <conf/confproxymanager.h>
@@ -85,6 +86,11 @@ ConfManager *confManager()
 ConfProxyManager *confProxyManager()
 {
     return IoC<ConfProxyManager>();
+}
+
+ConfBindManager *confBindManager()
+{
+    return IoC<ConfBindManager>();
 }
 
 ConfRuleManager *confRuleManager()

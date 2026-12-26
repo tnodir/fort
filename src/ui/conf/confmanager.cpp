@@ -24,6 +24,7 @@
 
 #include "addressgroup.h"
 #include "confappmanager.h"
+#include "confbindmanager.h"
 #include "confgroupmanager.h"
 #include "confmigration.h"
 #include "confproxymanager.h"
@@ -674,6 +675,7 @@ ConfDriverState ConfManager::driverConfState() const
     return {
         .isService = settings()->isService(),
         .proxies = proxies,
+        .binds = confBindManager()->driverBinds(),
         .activePeriodsMask = confTimePeriodManager()->activePeriodsMask(),
         .dnsHttp3Ips = dnsManager ? dnsManager->http3ServerIps() : QStringList(),
     };

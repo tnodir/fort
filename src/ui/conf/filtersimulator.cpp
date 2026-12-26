@@ -195,6 +195,7 @@ void FilterSimulator::simulateConn(const DriverCommon::ConnFilterConf &cf, Filte
         const FORT_CONF_APP_FIND_RESULT &app, const HostMatch &allHostMatch)
 {
     simulateConnRedirect(cf, simConn, app);
+    DriverCommon::confConnBind(cf, &simConn.conn, app.data);
 
     if (!simConn.hostName.isEmpty()) {
         simulateConnHostName(cf, simConn, app);

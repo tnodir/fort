@@ -20,6 +20,7 @@
 #include <appinfo/appinfomanager.h>
 #include <conf/app.h>
 #include <conf/confappmanager.h>
+#include <conf/confbindmanager.h>
 #include <conf/confgroupmanager.h>
 #include <conf/confmanager.h>
 #include <conf/confproxymanager.h>
@@ -105,6 +106,7 @@ protected:
     NoGuiWindowManager m_windowManager;
     ConfManager m_confManager { m_dir.filePath("test.config") };
     ConfAppManager m_confAppManager;
+    ConfBindManager m_confBindManager;
     ConfGroupManager m_confGroupManager;
     ConfProxyManager m_confProxyManager;
     ConfRuleManager m_confRuleManager;
@@ -125,6 +127,7 @@ void ControlCommandListTest::SetUp()
     m_ioc.set<WindowManager>(m_windowManager);
     m_ioc.set<ConfManager>(m_confManager);
     m_ioc.set<ConfAppManager>(m_confAppManager);
+    m_ioc.set<ConfBindManager>(m_confBindManager);
     m_ioc.set<ConfGroupManager>(m_confGroupManager);
     m_ioc.set<ConfProxyManager>(m_confProxyManager);
     m_ioc.set<ConfRuleManager>(m_confRuleManager);

@@ -52,6 +52,7 @@ void ConfData::writeConf(const WriteConfArgs &wca, AppParseOptions &opt)
 
     drvConf->proc_wild = opt.procWild;
     drvConf->proxy_apps = opt.proxyApps;
+    drvConf->bind_apps = opt.bindApps;
 
     drvConf->wild_apps_n = quint16(opt.wildAppsMap.size());
     drvConf->prefix_apps_n = quint16(opt.prefixAppsMap.size());
@@ -65,6 +66,7 @@ void ConfData::writeConf(const WriteConfArgs &wca, AppParseOptions &opt)
     drvConf->exe_apps_off = exeAppsOff;
 
     drvConf->proxies = wca.state.proxies;
+    drvConf->binds = wca.state.binds;
 }
 
 void ConfData::writeConfFlags(const FirewallConf &conf, const ConfDriverState &state)

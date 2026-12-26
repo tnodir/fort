@@ -169,6 +169,7 @@ void ConfAppManager::beginAddOrUpdateApp(App &app, bool onlyUpdate, bool &ok)
         DbVar::nullable(app.speedLimits.in_limit_id),
         DbVar::nullable(app.speedLimits.out_limit_id),
         DbVar::nullable(app.proxyId),
+        DbVar::nullable(app.bindId),
         app.zones.accept_mask,
         app.zones.reject_mask,
         DbVar::nullable(app.filtersText),
@@ -802,13 +803,14 @@ void ConfAppManager::fillApp(App &app, const SqliteStmt &stmt)
     app.speedLimits.in_limit_id = stmt.columnUInt(24);
     app.speedLimits.out_limit_id = stmt.columnUInt(25);
     app.proxyId = stmt.columnUInt(26);
-    app.zones.accept_mask = stmt.columnUInt(27);
-    app.zones.reject_mask = stmt.columnUInt(28);
-    app.filtersText = stmt.columnText(29);
-    app.ruleSet = ConfUtil::parseRuleSetIds(stmt.columnText(30));
-    app.scheduleAction = stmt.columnInt(31);
-    app.scheduleTime = stmt.columnDateTime(32);
-    app.alerted = stmt.columnBool(33);
+    app.bindId = stmt.columnUInt(27);
+    app.zones.accept_mask = stmt.columnUInt(28);
+    app.zones.reject_mask = stmt.columnUInt(29);
+    app.filtersText = stmt.columnText(30);
+    app.ruleSet = ConfUtil::parseRuleSetIds(stmt.columnText(31));
+    app.scheduleAction = stmt.columnInt(32);
+    app.scheduleTime = stmt.columnDateTime(33);
+    app.alerted = stmt.columnBool(34);
 }
 
 bool ConfAppManager::updateDriverDeleteApp(const QString &appPath)

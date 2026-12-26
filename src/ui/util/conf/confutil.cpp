@@ -76,6 +76,11 @@ int ConfUtil::proxyMaxCount()
     return FORT_CONF_PROXY_MAX;
 }
 
+int ConfUtil::bindMaxCount()
+{
+    return FORT_CONF_BIND_MAX;
+}
+
 int ConfUtil::timePeriodMaxCount()
 {
     return 64; // the UI only folds them into the Groups' and Speed Limits' flags

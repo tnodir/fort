@@ -412,6 +412,10 @@ bool ConfBuffer::parseExeApps(
             opt.proxyApps = true;
         }
 
+        if (app.hasBind()) {
+            opt.bindApps = true;
+        }
+
         if (app.isWildcard) {
             return parseAppsText(envManager, app, opt);
         } else {
@@ -509,6 +513,7 @@ bool ConfBuffer::addApp(const App &app, bool isNew, appdata_map_t &appsMap, quin
         .zones = app.zones,
         .speed_limits = app.activeSpeedLimits(),
         .proxy_id = app.activeProxyId(m_defaultProxyId),
+        .bind_id = app.bindId,
         .groups = app.groups,
         .app_id = quint32(app.appId),
     };
