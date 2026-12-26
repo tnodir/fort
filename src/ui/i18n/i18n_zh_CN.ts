@@ -512,8 +512,12 @@ Make sure that you have a fresh backup.</source>
     </message>
     <message>
         <source>Bind UDP: the programs&apos; UDP goes by the interface to the local network too, and can&apos;t be sent to the localhost (127.0.0.1) from the same socket.
+An IPv6 socket that sends to IPv4 too goes by IPv6 only, or by IPv4 only if the interface has no IPv6.
+IPv6-only UDP sockets can&apos;t be opened if the interface has no IPv6.
 When off, the programs&apos; UDP connections to the Internet are blocked.</source>
         <translation>绑定 UDP：程序的 UDP 发往本地网络时也经过该接口，并且无法从同一套接字发送到本地主机 (127.0.0.1)。
+同时向 IPv4 发送的 IPv6 套接字仅使用 IPv6；如果接口没有 IPv6，则仅使用 IPv4。
+如果接口没有 IPv6，则无法打开仅限 IPv6 的 UDP 套接字。
 关闭时，程序到互联网的 UDP 连接将被阻止。</translation>
     </message>
     <message>

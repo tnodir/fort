@@ -512,8 +512,12 @@ Make sure that you have a fresh backup.</source>
     </message>
     <message>
         <source>Bind UDP: the programs&apos; UDP goes by the interface to the local network too, and can&apos;t be sent to the localhost (127.0.0.1) from the same socket.
+An IPv6 socket that sends to IPv4 too goes by IPv6 only, or by IPv4 only if the interface has no IPv6.
+IPv6-only UDP sockets can&apos;t be opened if the interface has no IPv6.
 When off, the programs&apos; UDP connections to the Internet are blocked.</source>
         <translation>اتصال UDP به رابط: UDP برنامه‌ها به شبکه محلی نیز از طریق این رابط می‌رود و از همان سوکت نمی‌توان آن را به میزبان محلی (127.0.0.1) فرستاد.
+سوکت IPv6 که به IPv4 نیز می‌فرستد، فقط از طریق IPv6 می‌رود، یا اگر رابط IPv6 نداشته باشد، فقط از طریق IPv4.
+اگر رابط IPv6 نداشته باشد، سوکت‌های UDP فقط IPv6 باز نمی‌شوند.
 اگر خاموش باشد، اتصال‌های UDP برنامه‌ها به اینترنت مسدود می‌شوند.</translation>
     </message>
     <message>

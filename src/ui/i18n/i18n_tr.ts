@@ -512,8 +512,12 @@ Yeni bir yedeğiniz olduğundan emin olun.</translation>
     </message>
     <message>
         <source>Bind UDP: the programs&apos; UDP goes by the interface to the local network too, and can&apos;t be sent to the localhost (127.0.0.1) from the same socket.
+An IPv6 socket that sends to IPv4 too goes by IPv6 only, or by IPv4 only if the interface has no IPv6.
+IPv6-only UDP sockets can&apos;t be opened if the interface has no IPv6.
 When off, the programs&apos; UDP connections to the Internet are blocked.</source>
         <translation>UDP&apos;yi Bağla: programların UDP trafiği yerel ağa da bu arayüz üzerinden gider ve aynı soketten localhost&apos;a (127.0.0.1) gönderilemez.
+IPv4&apos;e de gönderen bir IPv6 soketi yalnızca IPv6 üzerinden, arayüzde IPv6 yoksa yalnızca IPv4 üzerinden çalışır.
+Arayüzde IPv6 yoksa yalnızca IPv6 kullanan UDP soketleri açılamaz.
 Kapalıyken, programların İnternet&apos;e UDP bağlantıları engellenir.</translation>
     </message>
     <message>

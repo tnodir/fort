@@ -512,8 +512,12 @@ Make sure that you have a fresh backup.</source>
     </message>
     <message>
         <source>Bind UDP: the programs&apos; UDP goes by the interface to the local network too, and can&apos;t be sent to the localhost (127.0.0.1) from the same socket.
+An IPv6 socket that sends to IPv4 too goes by IPv6 only, or by IPv4 only if the interface has no IPv6.
+IPv6-only UDP sockets can&apos;t be opened if the interface has no IPv6.
 When off, the programs&apos; UDP connections to the Internet are blocked.</source>
         <translation>UDP をバインド: プログラムの UDP はローカル ネットワークにもこのインターフェイス経由で送信され、同じソケットから Localhost (127.0.0.1) には送信できません。
+IPv4 にも送信する IPv6 ソケットは IPv6 のみを使用し、インターフェイスに IPv6 がない場合は IPv4 のみを使用します。
+インターフェイスに IPv6 がない場合、IPv6 専用の UDP ソケットは開けません。
 オフの場合、プログラムのインターネットへの UDP 接続はブロックされます。</translation>
     </message>
     <message>

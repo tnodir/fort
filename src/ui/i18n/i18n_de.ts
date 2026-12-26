@@ -512,8 +512,12 @@ Stellen Sie sicher, dass Sie eine neue Sicherung haben.</translation>
     </message>
     <message>
         <source>Bind UDP: the programs&apos; UDP goes by the interface to the local network too, and can&apos;t be sent to the localhost (127.0.0.1) from the same socket.
+An IPv6 socket that sends to IPv4 too goes by IPv6 only, or by IPv4 only if the interface has no IPv6.
+IPv6-only UDP sockets can&apos;t be opened if the interface has no IPv6.
 When off, the programs&apos; UDP connections to the Internet are blocked.</source>
         <translation>UDP binden: Das UDP der Programme geht auch zum lokalen Netzwerk über die Schnittstelle und kann vom selben Socket nicht an den Localhost (127.0.0.1) gesendet werden.
+Ein IPv6-Socket, der auch an IPv4 sendet, nutzt nur IPv6, oder nur IPv4, wenn die Schnittstelle kein IPv6 hat.
+Reine IPv6-UDP-Sockets können nicht geöffnet werden, wenn die Schnittstelle kein IPv6 hat.
 Wenn ausgeschaltet, werden die UDP-Verbindungen der Programme zum Internet blockiert.</translation>
     </message>
     <message>

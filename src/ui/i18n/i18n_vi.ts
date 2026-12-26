@@ -512,8 +512,12 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
     </message>
     <message>
         <source>Bind UDP: the programs&apos; UDP goes by the interface to the local network too, and can&apos;t be sent to the localhost (127.0.0.1) from the same socket.
+An IPv6 socket that sends to IPv4 too goes by IPv6 only, or by IPv4 only if the interface has no IPv6.
+IPv6-only UDP sockets can&apos;t be opened if the interface has no IPv6.
 When off, the programs&apos; UDP connections to the Internet are blocked.</source>
         <translation>Gắn UDP: UDP của các chương trình cũng đi qua giao diện này đến mạng cục bộ và không thể gửi đến localhost (127.0.0.1) từ cùng socket.
+Socket IPv6 cũng gửi đến IPv4 chỉ đi qua IPv6, hoặc chỉ qua IPv4 nếu giao diện này không có IPv6.
+Không thể mở các socket UDP chỉ dùng IPv6 nếu giao diện này không có IPv6.
 Khi tắt, các kết nối UDP của các chương trình tới Internet bị chặn.</translation>
     </message>
     <message>

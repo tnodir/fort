@@ -512,8 +512,12 @@ Asegúrese de tener una copia de seguridad reciente.</translation>
     </message>
     <message>
         <source>Bind UDP: the programs&apos; UDP goes by the interface to the local network too, and can&apos;t be sent to the localhost (127.0.0.1) from the same socket.
+An IPv6 socket that sends to IPv4 too goes by IPv6 only, or by IPv4 only if the interface has no IPv6.
+IPv6-only UDP sockets can&apos;t be opened if the interface has no IPv6.
 When off, the programs&apos; UDP connections to the Internet are blocked.</source>
         <translation>Vincular UDP: el UDP de los programas también va a la red local por la interfaz y no se puede enviar a localhost (127.0.0.1) desde el mismo socket.
+Un socket IPv6 que también envía a IPv4 va solo por IPv6, o solo por IPv4 si la interfaz no tiene IPv6.
+Los sockets UDP solo IPv6 no se pueden abrir si la interfaz no tiene IPv6.
 Si está desactivado, se bloquean las conexiones UDP de los programas a Internet.</translation>
     </message>
     <message>

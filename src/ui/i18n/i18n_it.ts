@@ -512,8 +512,12 @@ Assicurati di avere un nuovo backup.</translation>
     </message>
     <message>
         <source>Bind UDP: the programs&apos; UDP goes by the interface to the local network too, and can&apos;t be sent to the localhost (127.0.0.1) from the same socket.
+An IPv6 socket that sends to IPv4 too goes by IPv6 only, or by IPv4 only if the interface has no IPv6.
+IPv6-only UDP sockets can&apos;t be opened if the interface has no IPv6.
 When off, the programs&apos; UDP connections to the Internet are blocked.</source>
         <translation>Associa UDP: l&apos;UDP dei programmi passa dall&apos;interfaccia anche verso la rete locale e non può essere inviato a localhost (127.0.0.1) dallo stesso socket.
+Un socket IPv6 che invia anche a IPv4 usa solo IPv6, o solo IPv4 se l&apos;interfaccia non ha IPv6.
+I socket UDP solo IPv6 non possono essere aperti se l&apos;interfaccia non ha IPv6.
 Se disattivato, le connessioni UDP dei programmi verso Internet vengono bloccate.</translation>
     </message>
     <message>

@@ -512,8 +512,12 @@ Make sure that you have a fresh backup.</source>
     </message>
     <message>
         <source>Bind UDP: the programs&apos; UDP goes by the interface to the local network too, and can&apos;t be sent to the localhost (127.0.0.1) from the same socket.
+An IPv6 socket that sends to IPv4 too goes by IPv6 only, or by IPv4 only if the interface has no IPv6.
+IPv6-only UDP sockets can&apos;t be opened if the interface has no IPv6.
 When off, the programs&apos; UDP connections to the Internet are blocked.</source>
         <translation>Привязывать UDP: UDP программ идёт через интерфейс и в локальную сеть тоже, а на локальный хост (127.0.0.1) из того же сокета не отправляется.
+IPv6-сокет, из которого отправляют и на IPv4, работает только по IPv6, а если у интерфейса нет IPv6, только по IPv4.
+Если у интерфейса нет IPv6, UDP-сокеты «только IPv6» не открываются.
 Если выключено, UDP-соединения программ с Интернетом блокируются.</translation>
     </message>
     <message>

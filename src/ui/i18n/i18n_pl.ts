@@ -512,8 +512,12 @@ Upewnij się, że masz świeżą kopię zapasową.</translation>
     </message>
     <message>
         <source>Bind UDP: the programs&apos; UDP goes by the interface to the local network too, and can&apos;t be sent to the localhost (127.0.0.1) from the same socket.
+An IPv6 socket that sends to IPv4 too goes by IPv6 only, or by IPv4 only if the interface has no IPv6.
+IPv6-only UDP sockets can&apos;t be opened if the interface has no IPv6.
 When off, the programs&apos; UDP connections to the Internet are blocked.</source>
         <translation>Powiąż UDP: ruch UDP programów przechodzi przez interfejs także do sieci lokalnej i nie można go wysłać do localhost (127.0.0.1) z tego samego gniazda.
+Gniazdo IPv6, które wysyła także do IPv4, działa tylko przez IPv6, a gdy interfejs nie ma IPv6, tylko przez IPv4.
+Gniazd UDP tylko dla IPv6 nie można otworzyć, gdy interfejs nie ma IPv6.
 Gdy wyłączone, połączenia UDP programów z Internetem są blokowane.</translation>
     </message>
     <message>
