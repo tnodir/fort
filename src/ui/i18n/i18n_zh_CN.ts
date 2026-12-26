@@ -2469,6 +2469,10 @@ or, without exclusive groups, ANY of its groups is enabled.</source>
         <source>(exclusive)</source>
         <translation>(独有的)</translation>
     </message>
+    <message>
+        <source>No Group</source>
+        <translation>无组</translation>
+    </message>
 </context>
 <context>
     <name>GroupsWindow</name>

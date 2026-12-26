@@ -2469,6 +2469,10 @@ hoặc nếu không có nhóm độc quyền, BẤT KỲ nhóm nào của nó đ
         <source>(exclusive)</source>
         <translation>(độc quyền)</translation>
     </message>
+    <message>
+        <source>No Group</source>
+        <translation>Không có nhóm</translation>
+    </message>
 </context>
 <context>
     <name>GroupsWindow</name>

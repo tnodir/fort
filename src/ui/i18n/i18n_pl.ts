@@ -2469,6 +2469,10 @@ lub, bez grup wyłącznych, DOWOLNA z jego grup jest włączona.</translation>
         <source>(exclusive)</source>
         <translation>(wyłączna)</translation>
     </message>
+    <message>
+        <source>No Group</source>
+        <translation>Brak grupy</translation>
+    </message>
 </context>
 <context>
     <name>GroupsWindow</name>

@@ -2413,6 +2413,10 @@ or, without exclusive groups, ANY of its groups is enabled.</source>
         <source>(exclusive)</source>
         <translation></translation>
     </message>
+    <message>
+        <source>No Group</source>
+        <translation></translation>
+    </message>
 </context>
 <context>
     <name>GroupsWindow</name>

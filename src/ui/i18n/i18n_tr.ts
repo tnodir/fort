@@ -2469,6 +2469,10 @@ Bir program yalnızca özel gruplarından HERHANGİ BİRİ etkinse veya
         <source>(exclusive)</source>
         <translation>(özel)</translation>
     </message>
+    <message>
+        <source>No Group</source>
+        <translation>Grup yok</translation>
+    </message>
 </context>
 <context>
     <name>GroupsWindow</name>

@@ -2469,6 +2469,10 @@ or, without exclusive groups, ANY of its groups is enabled.</source>
         <source>(exclusive)</source>
         <translation>(انحصاری)</translation>
     </message>
+    <message>
+        <source>No Group</source>
+        <translation>بدون گروه</translation>
+    </message>
 </context>
 <context>
     <name>GroupsWindow</name>

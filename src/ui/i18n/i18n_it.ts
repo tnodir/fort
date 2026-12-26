@@ -2469,6 +2469,10 @@ in assenza di gruppi esclusivi, se QUALSIASI suo gruppo è abilitato.</translati
         <source>(exclusive)</source>
         <translation>(esclusivo)</translation>
     </message>
+    <message>
+        <source>No Group</source>
+        <translation>Nessun gruppo</translation>
+    </message>
 </context>
 <context>
     <name>GroupsWindow</name>

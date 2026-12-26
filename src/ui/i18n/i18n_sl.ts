@@ -2469,6 +2469,10 @@ brez ekskluzivnih skupin, KATERAKOLI od njegovih skupin.</translation>
         <source>(exclusive)</source>
         <translation>(ekskluzivna)</translation>
     </message>
+    <message>
+        <source>No Group</source>
+        <translation>Brez skupine</translation>
+    </message>
 </context>
 <context>
     <name>GroupsWindow</name>

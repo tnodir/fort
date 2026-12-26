@@ -2469,6 +2469,10 @@ fără grupuri exclusive, ORICARE dintre grupurile sale este activat.</translati
         <source>(exclusive)</source>
         <translation>(exclusiv)</translation>
     </message>
+    <message>
+        <source>No Group</source>
+        <translation>Fără grup</translation>
+    </message>
 </context>
 <context>
     <name>GroupsWindow</name>
