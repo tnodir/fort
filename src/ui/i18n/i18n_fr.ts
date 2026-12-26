@@ -702,28 +702,12 @@ Assurez-vous que vous avez une nouvelle sauvegarde.</translation>
         <translation>Connexions</translation>
     </message>
     <message>
-        <source>Traffic</source>
-        <translation>Trafic</translation>
-    </message>
-    <message>
-        <source>Group by:</source>
-        <translation>Grouper par :</translation>
-    </message>
-    <message>
         <source>Programs</source>
         <translation>Programmes</translation>
     </message>
     <message>
         <source>Hosts</source>
         <translation>Hôtes</translation>
-    </message>
-    <message>
-        <source>Details</source>
-        <translation>Détails</translation>
-    </message>
-    <message>
-        <source>By the program, host, port, protocol and direction</source>
-        <translation>Par programme, hôte, port, protocole et direction</translation>
     </message>
     <message>
         <source>Graph</source>
@@ -756,6 +740,22 @@ Assurez-vous que vous avez une nouvelle sauvegarde.</translation>
     <message>
         <source>No history yet: the first connections appear in 1-2 minutes.</source>
         <translation>Pas encore d&apos;historique : les premières connexions apparaîtront dans 1-2 minutes.</translation>
+    </message>
+    <message>
+        <source>Ports</source>
+        <translation>Ports</translation>
+    </message>
+    <message>
+        <source>Traffic by program</source>
+        <translation>Trafic par programme</translation>
+    </message>
+    <message>
+        <source>Traffic by host</source>
+        <translation>Trafic par hôte</translation>
+    </message>
+    <message>
+        <source>Traffic by program, host, port, protocol and direction</source>
+        <translation>Trafic par programme, hôte, port, protocole et direction</translation>
     </message>
     <message>
         <source>If they don&apos;t, the history&apos;s file can&apos;t be opened: see the log.</source>

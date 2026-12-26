@@ -702,28 +702,12 @@ Make sure that you have a fresh backup.</source>
         <translation>Соединения</translation>
     </message>
     <message>
-        <source>Traffic</source>
-        <translation>Трафик</translation>
-    </message>
-    <message>
-        <source>Group by:</source>
-        <translation>Группировать по:</translation>
-    </message>
-    <message>
         <source>Programs</source>
         <translation>Программы</translation>
     </message>
     <message>
         <source>Hosts</source>
         <translation>Хосты</translation>
-    </message>
-    <message>
-        <source>Details</source>
-        <translation>Подробно</translation>
-    </message>
-    <message>
-        <source>By the program, host, port, protocol and direction</source>
-        <translation>По программе, хосту, порту, протоколу и направлению</translation>
     </message>
     <message>
         <source>Graph</source>
@@ -756,6 +740,22 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>No history yet: the first connections appear in 1-2 minutes.</source>
         <translation>Истории пока нет: первые соединения появятся через 1-2 минуты.</translation>
+    </message>
+    <message>
+        <source>Ports</source>
+        <translation>Порты</translation>
+    </message>
+    <message>
+        <source>Traffic by program</source>
+        <translation>Трафик по программам</translation>
+    </message>
+    <message>
+        <source>Traffic by host</source>
+        <translation>Трафик по хостам</translation>
+    </message>
+    <message>
+        <source>Traffic by program, host, port, protocol and direction</source>
+        <translation>Трафик по программам, хостам, портам, протоколам и направлениям</translation>
     </message>
     <message>
         <source>If they don&apos;t, the history&apos;s file can&apos;t be opened: see the log.</source>

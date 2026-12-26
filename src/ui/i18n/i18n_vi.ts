@@ -702,28 +702,12 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
         <translation>Kết nối</translation>
     </message>
     <message>
-        <source>Traffic</source>
-        <translation>Lưu lượng</translation>
-    </message>
-    <message>
-        <source>Group by:</source>
-        <translation>Nhóm theo:</translation>
-    </message>
-    <message>
         <source>Programs</source>
         <translation>Chương trình</translation>
     </message>
     <message>
         <source>Hosts</source>
         <translation>Máy</translation>
-    </message>
-    <message>
-        <source>Details</source>
-        <translation>Chi tiết</translation>
-    </message>
-    <message>
-        <source>By the program, host, port, protocol and direction</source>
-        <translation>Theo chương trình, máy, cổng, giao thức và hướng</translation>
     </message>
     <message>
         <source>Graph</source>
@@ -756,6 +740,22 @@ Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation
     <message>
         <source>No history yet: the first connections appear in 1-2 minutes.</source>
         <translation>Chưa có lịch sử: các kết nối đầu tiên xuất hiện sau 1-2 phút.</translation>
+    </message>
+    <message>
+        <source>Ports</source>
+        <translation>Cổng</translation>
+    </message>
+    <message>
+        <source>Traffic by program</source>
+        <translation>Lưu lượng theo chương trình</translation>
+    </message>
+    <message>
+        <source>Traffic by host</source>
+        <translation>Lưu lượng theo máy</translation>
+    </message>
+    <message>
+        <source>Traffic by program, host, port, protocol and direction</source>
+        <translation>Lưu lượng theo chương trình, máy, cổng, giao thức và hướng</translation>
     </message>
     <message>
         <source>If they don&apos;t, the history&apos;s file can&apos;t be opened: see the log.</source>

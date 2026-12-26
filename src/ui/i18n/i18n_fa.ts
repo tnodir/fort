@@ -702,28 +702,12 @@ Make sure that you have a fresh backup.</source>
         <translation>اتصال‌ها</translation>
     </message>
     <message>
-        <source>Traffic</source>
-        <translation>ترافیک</translation>
-    </message>
-    <message>
-        <source>Group by:</source>
-        <translation>گروه‌بندی بر اساس:</translation>
-    </message>
-    <message>
         <source>Programs</source>
         <translation>برنامه‌ها</translation>
     </message>
     <message>
         <source>Hosts</source>
         <translation>میزبان‌ها</translation>
-    </message>
-    <message>
-        <source>Details</source>
-        <translation>جزئیات</translation>
-    </message>
-    <message>
-        <source>By the program, host, port, protocol and direction</source>
-        <translation>بر اساس برنامه، میزبان، پورت، پروتکل و جهت</translation>
     </message>
     <message>
         <source>Graph</source>
@@ -756,6 +740,22 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>No history yet: the first connections appear in 1-2 minutes.</source>
         <translation>هنوز تاریخچه‌ای نیست: نخستین اتصال‌ها پس از 1-2 دقیقه ظاهر می‌شوند.</translation>
+    </message>
+    <message>
+        <source>Ports</source>
+        <translation>پورت‌ها</translation>
+    </message>
+    <message>
+        <source>Traffic by program</source>
+        <translation>ترافیک بر اساس برنامه</translation>
+    </message>
+    <message>
+        <source>Traffic by host</source>
+        <translation>ترافیک بر اساس میزبان</translation>
+    </message>
+    <message>
+        <source>Traffic by program, host, port, protocol and direction</source>
+        <translation>ترافیک بر اساس برنامه، میزبان، پورت، پروتکل و جهت</translation>
     </message>
     <message>
         <source>If they don&apos;t, the history&apos;s file can&apos;t be opened: see the log.</source>

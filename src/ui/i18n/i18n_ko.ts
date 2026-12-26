@@ -702,28 +702,12 @@ Make sure that you have a fresh backup.</source>
         <translation>연결</translation>
     </message>
     <message>
-        <source>Traffic</source>
-        <translation>트래픽</translation>
-    </message>
-    <message>
-        <source>Group by:</source>
-        <translation>그룹화 기준:</translation>
-    </message>
-    <message>
         <source>Programs</source>
         <translation>프로그램</translation>
     </message>
     <message>
         <source>Hosts</source>
         <translation>호스트</translation>
-    </message>
-    <message>
-        <source>Details</source>
-        <translation>세부 정보</translation>
-    </message>
-    <message>
-        <source>By the program, host, port, protocol and direction</source>
-        <translation>프로그램, 호스트, 포트, 프로토콜 및 방향별</translation>
     </message>
     <message>
         <source>Graph</source>
@@ -756,6 +740,22 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>No history yet: the first connections appear in 1-2 minutes.</source>
         <translation>아직 기록이 없습니다: 첫 연결은 1-2분 후에 나타납니다.</translation>
+    </message>
+    <message>
+        <source>Ports</source>
+        <translation>포트</translation>
+    </message>
+    <message>
+        <source>Traffic by program</source>
+        <translation>프로그램별 트래픽</translation>
+    </message>
+    <message>
+        <source>Traffic by host</source>
+        <translation>호스트별 트래픽</translation>
+    </message>
+    <message>
+        <source>Traffic by program, host, port, protocol and direction</source>
+        <translation>프로그램, 호스트, 포트, 프로토콜 및 방향별 트래픽</translation>
     </message>
     <message>
         <source>If they don&apos;t, the history&apos;s file can&apos;t be opened: see the log.</source>

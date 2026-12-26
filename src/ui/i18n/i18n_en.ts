@@ -700,27 +700,11 @@ Make sure that you have a fresh backup.</source>
         <translation></translation>
     </message>
     <message>
-        <source>Traffic</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Group by:</source>
-        <translation></translation>
-    </message>
-    <message>
         <source>Programs</source>
         <translation></translation>
     </message>
     <message>
         <source>Hosts</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Details</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>By the program, host, port, protocol and direction</source>
         <translation></translation>
     </message>
     <message>
@@ -753,6 +737,22 @@ Make sure that you have a fresh backup.</source>
     </message>
     <message>
         <source>No history yet: the first connections appear in 1-2 minutes.</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Ports</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Traffic by program</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Traffic by host</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Traffic by program, host, port, protocol and direction</source>
         <translation></translation>
     </message>
     <message>

@@ -702,28 +702,12 @@ Yeni bir yedeğiniz olduğundan emin olun.</translation>
         <translation>Bağlantılar</translation>
     </message>
     <message>
-        <source>Traffic</source>
-        <translation>Trafik</translation>
-    </message>
-    <message>
-        <source>Group by:</source>
-        <translation>Gruplama:</translation>
-    </message>
-    <message>
         <source>Programs</source>
         <translation>Programlar</translation>
     </message>
     <message>
         <source>Hosts</source>
         <translation>Sunucular</translation>
-    </message>
-    <message>
-        <source>Details</source>
-        <translation>Ayrıntılar</translation>
-    </message>
-    <message>
-        <source>By the program, host, port, protocol and direction</source>
-        <translation>Program, sunucu, port, protokol ve yöne göre</translation>
     </message>
     <message>
         <source>Graph</source>
@@ -756,6 +740,22 @@ Yeni bir yedeğiniz olduğundan emin olun.</translation>
     <message>
         <source>No history yet: the first connections appear in 1-2 minutes.</source>
         <translation>Henüz geçmiş yok: ilk bağlantılar 1-2 dakika içinde görünür.</translation>
+    </message>
+    <message>
+        <source>Ports</source>
+        <translation>Portlar</translation>
+    </message>
+    <message>
+        <source>Traffic by program</source>
+        <translation>Programa göre trafik</translation>
+    </message>
+    <message>
+        <source>Traffic by host</source>
+        <translation>Sunucuya göre trafik</translation>
+    </message>
+    <message>
+        <source>Traffic by program, host, port, protocol and direction</source>
+        <translation>Program, sunucu, port, protokol ve yöne göre trafik</translation>
     </message>
     <message>
         <source>If they don&apos;t, the history&apos;s file can&apos;t be opened: see the log.</source>

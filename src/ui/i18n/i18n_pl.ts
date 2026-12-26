@@ -702,28 +702,12 @@ Upewnij się, że masz świeżą kopię zapasową.</translation>
         <translation>Połączenia</translation>
     </message>
     <message>
-        <source>Traffic</source>
-        <translation>Ruch</translation>
-    </message>
-    <message>
-        <source>Group by:</source>
-        <translation>Grupuj według:</translation>
-    </message>
-    <message>
         <source>Programs</source>
         <translation>Programy</translation>
     </message>
     <message>
         <source>Hosts</source>
         <translation>Hosty</translation>
-    </message>
-    <message>
-        <source>Details</source>
-        <translation>Szczegóły</translation>
-    </message>
-    <message>
-        <source>By the program, host, port, protocol and direction</source>
-        <translation>Według programu, hosta, portu, protokołu i kierunku</translation>
     </message>
     <message>
         <source>Graph</source>
@@ -756,6 +740,22 @@ Upewnij się, że masz świeżą kopię zapasową.</translation>
     <message>
         <source>No history yet: the first connections appear in 1-2 minutes.</source>
         <translation>Brak historii: pierwsze połączenia pojawią się po 1-2 minutach.</translation>
+    </message>
+    <message>
+        <source>Ports</source>
+        <translation>Porty</translation>
+    </message>
+    <message>
+        <source>Traffic by program</source>
+        <translation>Ruch według programu</translation>
+    </message>
+    <message>
+        <source>Traffic by host</source>
+        <translation>Ruch według hosta</translation>
+    </message>
+    <message>
+        <source>Traffic by program, host, port, protocol and direction</source>
+        <translation>Ruch według programu, hosta, portu, protokołu i kierunku</translation>
     </message>
     <message>
         <source>If they don&apos;t, the history&apos;s file can&apos;t be opened: see the log.</source>

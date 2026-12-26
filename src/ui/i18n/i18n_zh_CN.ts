@@ -702,28 +702,12 @@ Make sure that you have a fresh backup.</source>
         <translation>连接</translation>
     </message>
     <message>
-        <source>Traffic</source>
-        <translation>流量</translation>
-    </message>
-    <message>
-        <source>Group by:</source>
-        <translation>分组方式：</translation>
-    </message>
-    <message>
         <source>Programs</source>
         <translation>应用程序</translation>
     </message>
     <message>
         <source>Hosts</source>
         <translation>主机</translation>
-    </message>
-    <message>
-        <source>Details</source>
-        <translation>详细信息</translation>
-    </message>
-    <message>
-        <source>By the program, host, port, protocol and direction</source>
-        <translation>按应用程序、主机、端口、协议和方向</translation>
     </message>
     <message>
         <source>Graph</source>
@@ -756,6 +740,22 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>No history yet: the first connections appear in 1-2 minutes.</source>
         <translation>暂无历史记录：首批连接会在 1-2 分钟后出现。</translation>
+    </message>
+    <message>
+        <source>Ports</source>
+        <translation>端口</translation>
+    </message>
+    <message>
+        <source>Traffic by program</source>
+        <translation>按应用程序统计的流量</translation>
+    </message>
+    <message>
+        <source>Traffic by host</source>
+        <translation>按主机统计的流量</translation>
+    </message>
+    <message>
+        <source>Traffic by program, host, port, protocol and direction</source>
+        <translation>按应用程序、主机、端口、协议和方向统计的流量</translation>
     </message>
     <message>
         <source>If they don&apos;t, the history&apos;s file can&apos;t be opened: see the log.</source>

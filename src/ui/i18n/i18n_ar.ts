@@ -702,28 +702,12 @@ Make sure that you have a fresh backup.</source>
         <translation>الاتصالات</translation>
     </message>
     <message>
-        <source>Traffic</source>
-        <translation>حركة المرور</translation>
-    </message>
-    <message>
-        <source>Group by:</source>
-        <translation>التجميع حسب:</translation>
-    </message>
-    <message>
         <source>Programs</source>
         <translation>البرامج</translation>
     </message>
     <message>
         <source>Hosts</source>
         <translation>المضيفون</translation>
-    </message>
-    <message>
-        <source>Details</source>
-        <translation>التفاصيل</translation>
-    </message>
-    <message>
-        <source>By the program, host, port, protocol and direction</source>
-        <translation>حسب البرنامج والمضيف والمنفذ والبروتوكول والاتجاه</translation>
     </message>
     <message>
         <source>Graph</source>
@@ -756,6 +740,22 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>No history yet: the first connections appear in 1-2 minutes.</source>
         <translation>لا يوجد سجل بعد: تظهر الاتصالات الأولى خلال 1-2 دقيقة.</translation>
+    </message>
+    <message>
+        <source>Ports</source>
+        <translation>المنافذ</translation>
+    </message>
+    <message>
+        <source>Traffic by program</source>
+        <translation>حركة المرور حسب البرنامج</translation>
+    </message>
+    <message>
+        <source>Traffic by host</source>
+        <translation>حركة المرور حسب المضيف</translation>
+    </message>
+    <message>
+        <source>Traffic by program, host, port, protocol and direction</source>
+        <translation>حركة المرور حسب البرنامج والمضيف والمنفذ والبروتوكول والاتجاه</translation>
     </message>
     <message>
         <source>If they don&apos;t, the history&apos;s file can&apos;t be opened: see the log.</source>

@@ -702,28 +702,12 @@ Certifique-se de que possui um backup recente.</translation>
         <translation>Conexões</translation>
     </message>
     <message>
-        <source>Traffic</source>
-        <translation>Tráfego</translation>
-    </message>
-    <message>
-        <source>Group by:</source>
-        <translation>Agrupar por:</translation>
-    </message>
-    <message>
         <source>Programs</source>
         <translation>Programas</translation>
     </message>
     <message>
         <source>Hosts</source>
         <translation>Hosts</translation>
-    </message>
-    <message>
-        <source>Details</source>
-        <translation>Detalhes</translation>
-    </message>
-    <message>
-        <source>By the program, host, port, protocol and direction</source>
-        <translation>Por programa, host, porta, protocolo e direção</translation>
     </message>
     <message>
         <source>Graph</source>
@@ -756,6 +740,22 @@ Certifique-se de que possui um backup recente.</translation>
     <message>
         <source>No history yet: the first connections appear in 1-2 minutes.</source>
         <translation>Ainda não há histórico: as primeiras conexões aparecerão em 1-2 minutos.</translation>
+    </message>
+    <message>
+        <source>Ports</source>
+        <translation>Portas</translation>
+    </message>
+    <message>
+        <source>Traffic by program</source>
+        <translation>Tráfego por programa</translation>
+    </message>
+    <message>
+        <source>Traffic by host</source>
+        <translation>Tráfego por host</translation>
+    </message>
+    <message>
+        <source>Traffic by program, host, port, protocol and direction</source>
+        <translation>Tráfego por programa, host, porta, protocolo e direção</translation>
     </message>
     <message>
         <source>If they don&apos;t, the history&apos;s file can&apos;t be opened: see the log.</source>

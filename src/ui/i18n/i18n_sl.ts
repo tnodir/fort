@@ -702,28 +702,12 @@ Prepričajte se, da imate svežo varnostno kopijo.</translation>
         <translation>Povezave</translation>
     </message>
     <message>
-        <source>Traffic</source>
-        <translation>Promet</translation>
-    </message>
-    <message>
-        <source>Group by:</source>
-        <translation>Združi po:</translation>
-    </message>
-    <message>
         <source>Programs</source>
         <translation>Programi</translation>
     </message>
     <message>
         <source>Hosts</source>
         <translation>Gostitelji</translation>
-    </message>
-    <message>
-        <source>Details</source>
-        <translation>Podrobnosti</translation>
-    </message>
-    <message>
-        <source>By the program, host, port, protocol and direction</source>
-        <translation>Po programu, gostitelju, vratih, protokolu in smeri</translation>
     </message>
     <message>
         <source>Graph</source>
@@ -756,6 +740,22 @@ Prepričajte se, da imate svežo varnostno kopijo.</translation>
     <message>
         <source>No history yet: the first connections appear in 1-2 minutes.</source>
         <translation>Zgodovine še ni: prve povezave se pojavijo v 1-2 minutah.</translation>
+    </message>
+    <message>
+        <source>Ports</source>
+        <translation>Vrata</translation>
+    </message>
+    <message>
+        <source>Traffic by program</source>
+        <translation>Promet po programu</translation>
+    </message>
+    <message>
+        <source>Traffic by host</source>
+        <translation>Promet po gostitelju</translation>
+    </message>
+    <message>
+        <source>Traffic by program, host, port, protocol and direction</source>
+        <translation>Promet po programu, gostitelju, vratih, protokolu in smeri</translation>
     </message>
     <message>
         <source>If they don&apos;t, the history&apos;s file can&apos;t be opened: see the log.</source>

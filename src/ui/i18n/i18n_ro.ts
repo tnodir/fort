@@ -702,28 +702,12 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
         <translation>Conexiuni</translation>
     </message>
     <message>
-        <source>Traffic</source>
-        <translation>Trafic</translation>
-    </message>
-    <message>
-        <source>Group by:</source>
-        <translation>Grupează după:</translation>
-    </message>
-    <message>
         <source>Programs</source>
         <translation>Programe</translation>
     </message>
     <message>
         <source>Hosts</source>
         <translation>Gazde</translation>
-    </message>
-    <message>
-        <source>Details</source>
-        <translation>Detalii</translation>
-    </message>
-    <message>
-        <source>By the program, host, port, protocol and direction</source>
-        <translation>După program, gazdă, port, protocol și direcție</translation>
     </message>
     <message>
         <source>Graph</source>
@@ -756,6 +740,22 @@ Asigurați-vă că aveți o copie de rezervă recentă.</translation>
     <message>
         <source>No history yet: the first connections appear in 1-2 minutes.</source>
         <translation>Încă nu există istoric: primele conexiuni apar în 1-2 minute.</translation>
+    </message>
+    <message>
+        <source>Ports</source>
+        <translation>Porturi</translation>
+    </message>
+    <message>
+        <source>Traffic by program</source>
+        <translation>Trafic după program</translation>
+    </message>
+    <message>
+        <source>Traffic by host</source>
+        <translation>Trafic după gazdă</translation>
+    </message>
+    <message>
+        <source>Traffic by program, host, port, protocol and direction</source>
+        <translation>Trafic după program, gazdă, port, protocol și direcție</translation>
     </message>
     <message>
         <source>If they don&apos;t, the history&apos;s file can&apos;t be opened: see the log.</source>

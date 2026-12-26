@@ -702,28 +702,12 @@ Make sure that you have a fresh backup.</source>
         <translation>接続</translation>
     </message>
     <message>
-        <source>Traffic</source>
-        <translation>トラフィック</translation>
-    </message>
-    <message>
-        <source>Group by:</source>
-        <translation>グループ化 :</translation>
-    </message>
-    <message>
         <source>Programs</source>
         <translation>プログラム</translation>
     </message>
     <message>
         <source>Hosts</source>
         <translation>ホスト</translation>
-    </message>
-    <message>
-        <source>Details</source>
-        <translation>詳細</translation>
-    </message>
-    <message>
-        <source>By the program, host, port, protocol and direction</source>
-        <translation>プログラム、ホスト、ポート、プロトコル、方向ごと</translation>
     </message>
     <message>
         <source>Graph</source>
@@ -756,6 +740,22 @@ Make sure that you have a fresh backup.</source>
     <message>
         <source>No history yet: the first connections appear in 1-2 minutes.</source>
         <translation>履歴はまだありません: 最初の接続は 1-2 分後に表示されます。</translation>
+    </message>
+    <message>
+        <source>Ports</source>
+        <translation>ポート</translation>
+    </message>
+    <message>
+        <source>Traffic by program</source>
+        <translation>プログラムごとのトラフィック</translation>
+    </message>
+    <message>
+        <source>Traffic by host</source>
+        <translation>ホストごとのトラフィック</translation>
+    </message>
+    <message>
+        <source>Traffic by program, host, port, protocol and direction</source>
+        <translation>プログラム、ホスト、ポート、プロトコル、方向ごとのトラフィック</translation>
     </message>
     <message>
         <source>If they don&apos;t, the history&apos;s file can&apos;t be opened: see the log.</source>
