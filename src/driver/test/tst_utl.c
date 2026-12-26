@@ -185,6 +185,7 @@ static void test_utl_ip6_unmap_conn(void)
     /* A dual-stack socket's connect */
     const FORT_CONF_META_CONN mapped_conn = {
         .isIPv6 = TRUE,
+        .flow_ip6 = TRUE,
         .local_ip.v6 = fort_ip4_mapped_ip6(local_ip4),
         .remote_ip.v6 = fort_ip4_mapped_ip6(remote_ip4),
     };
@@ -192,6 +193,7 @@ static void test_utl_ip6_unmap_conn(void)
     FORT_CONF_META_CONN conn = mapped_conn;
     fort_ip6_unmap_conn(&conn, &conn.remote_ip);
     assert(!conn.isIPv6);
+    assert(conn.flow_ip6); /* the socket is still IPv6 */
     assert(conn.local_ip.v4 == local_ip4);
     assert(conn.remote_ip.v4 == remote_ip4);
 
@@ -229,6 +231,7 @@ static void test_utl_ip6_unmap_conn(void)
     /* The native IPv6 */
     const FORT_CONF_META_CONN ip6_conn = {
         .isIPv6 = TRUE,
+        .flow_ip6 = TRUE,
         .local_ip.v6 = { .data = { 0x20, 0x01, [15] = 1 } },
         .remote_ip.v6 = { .data = { 0x20, 0x01, [15] = 2 } },
     };

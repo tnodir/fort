@@ -71,13 +71,17 @@ static void test_conf_relay_port(void)
 
     assert(fort_conf_relay_port(relay_ports, &conn) == 1080);
 
-    conn.isIPv6 = TRUE;
+    conn.flow_ip6 = TRUE;
     assert(fort_conf_relay_port(relay_ports, &conn) == 1081);
 
     conn.ip_proto = IpProto_UDP;
     assert(fort_conf_relay_port(relay_ports, &conn) == 1091);
 
-    conn.isIPv6 = FALSE;
+    conn.flow_ip6 = FALSE;
+    assert(fort_conf_relay_port(relay_ports, &conn) == 1090);
+
+    /* Of the flow's IP version, not of the remote's */
+    conn.isIPv6 = TRUE;
     assert(fort_conf_relay_port(relay_ports, &conn) == 1090);
 }
 
@@ -263,6 +267,7 @@ static void test_conf_bind_blocked(void)
 
     /* No IPv6 address */
     conn.isIPv6 = TRUE;
+    conn.flow_ip6 = TRUE;
     assert(TEST_BLOCKED());
 
     filter.conf_flags.filter_enabled = FALSE;
@@ -338,8 +343,10 @@ static void test_conf_bind_ip(void)
 
     conn.ip_proto = IpProto_TCP;
     conn.isIPv6 = TRUE;
+    conn.flow_ip6 = TRUE;
     assert(!TEST_BIND()); /* no IPv6 address */
     conn.isIPv6 = FALSE;
+    conn.flow_ip6 = FALSE;
 
     conn.is_local_net = TRUE;
     assert(!TEST_BIND());

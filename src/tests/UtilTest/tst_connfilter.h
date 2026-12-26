@@ -43,6 +43,7 @@ FORT_CONF_META_CONN connFilterSystemConn(
     bool isIPv6 = false;
     NetFormatUtil::textToIp(ip, conn.remote_ip, isIPv6);
     conn.isIPv6 = isIPv6;
+    conn.flow_ip6 = isIPv6;
     conn.process_id = FORT_SYSTEM_PROCESS_ID;
     conn.ip_proto = ipProto;
     conn.remote_port = port;
@@ -350,6 +351,7 @@ TEST_F(ConnFilterTest, localAddresses)
 
     conn = {
         .isIPv6 = true,
+        .flow_ip6 = true,
         .is_loopback = true,
         .ip_proto = IpProto_UDP,
         .remote_port = 53,

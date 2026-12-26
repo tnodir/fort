@@ -134,6 +134,51 @@ static void test_stat_flow_conn_log(void)
     printf("test_stat_flow_conn_log: OK\n");
 }
 
+static void test_stat_flow_ip6_check(
+        PFORT_STAT stat, PFORT_CONF_META_CONN conn, BOOL flow_ip6, BOOL origin_ip6)
+{
+    ++conn->flow_id;
+    test_stat_flow_associate_conn(stat, conn);
+
+    PCFORT_FLOW flow = tommy_arrayof_ref(&stat->flows, (UINT32) conn->flow_id - 1);
+    assert(flow->flow_id == conn->flow_id);
+    assert(((flow->opt.flags & FORT_FLOW_IP6) != 0) == flow_ip6);
+    assert(((flow->opt.flags & FORT_FLOW_ORIGIN_IP6) != 0) == origin_ip6);
+}
+
+/* The flow's IP version isn't its original remote's: its context is of its own layers */
+static void test_stat_flow_ip6(void)
+{
+    FORT_STAT stat = { 0 };
+    fort_stat_open(&stat);
+    fort_stat_log_update(&stat, TRUE);
+
+    FORT_CONF_META_CONN conn = { .process_id = 11 };
+
+    /* The direct ones */
+    test_stat_flow_ip6_check(&stat, &conn, /*flow_ip6=*/FALSE, /*origin_ip6=*/FALSE);
+
+    conn.isIPv6 = TRUE;
+    conn.flow_ip6 = TRUE;
+    test_stat_flow_ip6_check(&stat, &conn, /*flow_ip6=*/TRUE, /*origin_ip6=*/FALSE);
+
+    /* The dual-stack socket's proxied IPv4 one goes to the IPv6 relay */
+    conn.proxied = TRUE;
+    conn.isIPv6 = FALSE;
+    test_stat_flow_ip6_check(&stat, &conn, /*flow_ip6=*/TRUE, /*origin_ip6=*/FALSE);
+
+    /* The relay's one of the IPv6 remote goes to the IPv4 proxy */
+    conn.proxied = FALSE;
+    conn.proxy_relay = TRUE;
+    conn.isIPv6 = TRUE;
+    conn.flow_ip6 = FALSE;
+    test_stat_flow_ip6_check(&stat, &conn, /*flow_ip6=*/FALSE, /*origin_ip6=*/TRUE);
+
+    fort_stat_close(&stat);
+
+    printf("test_stat_flow_ip6: OK\n");
+}
+
 static void test_stat_flow_reauth_blocked(void)
 {
     FORT_STAT stat = { 0 };
@@ -464,6 +509,7 @@ static void tst_stat_main(void)
 {
     test_stat_proc_named();
     test_stat_flow_conn_log();
+    test_stat_flow_ip6();
     test_stat_flow_reauth_blocked();
     test_stat_flow_traf();
     test_stat_flow_traf_deleted();

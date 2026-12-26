@@ -18,6 +18,7 @@
 #include "fortdev.h"
 #include "fortstat.h"
 #include "forttrace.h"
+#include "fortutl.h"
 
 #define FORT_REDIRECT_POOL_TAG 'RwfF'
 
@@ -198,14 +199,14 @@ static void fort_redirect_relay_ip(BOOL isIPv6, ip_addr_t *ip)
 static void fort_redirect_endpoint_remote(
         PFORT_REDIRECT_ENDPOINT endpoint, PCFORT_CONF_META_CONN conn, UINT16 relay_port)
 {
-    endpoint->remote_ip6 = (UCHAR) conn->isIPv6;
-
     if (relay_port == 0) {
+        endpoint->remote_ip6 = (UCHAR) conn->isIPv6;
         endpoint->remote_port = conn->remote_port;
         endpoint->remote_ip = conn->remote_ip;
     } else {
+        endpoint->remote_ip6 = (UCHAR) conn->flow_ip6;
         endpoint->remote_port = relay_port;
-        fort_redirect_relay_ip(conn->isIPv6, &endpoint->remote_ip);
+        fort_redirect_relay_ip(conn->flow_ip6, &endpoint->remote_ip);
     }
 }
 
@@ -435,6 +436,8 @@ static void fort_callout_redir_fill_conn(PCFORT_REDIRECT_ARG ra, PFORT_CONF_META
     fort_callout_fill_meta_ip(&ca, fi->localIp, &conn->local_ip);
     fort_callout_fill_meta_ip(&ca, fi->remoteIp, &conn->remote_ip);
 
+    fort_ip6_unmap_conn(conn, &conn->remote_ip);
+
     const UINT32 classify_flags = values[fi->flags].value.uint32;
 
     conn->is_loopback = (UINT16) fort_callout_ale_remote_loopback(conn, classify_flags);
@@ -472,46 +475,44 @@ static void fort_callout_redir_set_relay_address(
 }
 
 /* The context is freed by WFP */
-static NTSTATUS fort_callout_redir_request(PCFORT_REDIRECT_ARG ra, UINT64 classifyHandle,
-        PCFORT_PROXY_REDIRECT_CONTEXT ctx, UINT16 relay_port)
+static NTSTATUS fort_callout_redir_set_request(FWPS_CONNECT_REQUEST0 *req,
+        PCFORT_CONF_META_CONN conn, PCFORT_PROXY_REDIRECT_CONTEXT ctx, UINT16 relay_port)
 {
-    FWPS_CONNECT_REQUEST0 *req = NULL;
-
-    NTSTATUS status = FwpsAcquireWritableLayerDataPointer0(
-            classifyHandle, ra->filter->filterId, 0, (PVOID *) &req, ra->classifyOut);
-    if (!NT_SUCCESS(status))
-        return status;
-
     PFORT_PROXY_REDIRECT_CONTEXT req_ctx =
             fort_mem_alloc(sizeof(FORT_PROXY_REDIRECT_CONTEXT), FORT_REDIRECT_POOL_TAG);
 
-    if (req_ctx != NULL) {
-        RtlCopyMemory(req_ctx, ctx, sizeof(FORT_PROXY_REDIRECT_CONTEXT));
+    if (req_ctx == NULL)
+        return STATUS_INSUFFICIENT_RESOURCES;
 
-        fort_callout_redir_set_relay_address(&req->remoteAddressAndPort, ctx->is_ipv6, relay_port);
+    RtlCopyMemory(req_ctx, ctx, sizeof(FORT_PROXY_REDIRECT_CONTEXT));
 
-        req->localRedirectTargetPID = fort_device()->client_process_id;
-        req->localRedirectHandle = fort_device()->redirect.handle;
-        req->localRedirectContext = req_ctx;
-        req->localRedirectContextSize = sizeof(FORT_PROXY_REDIRECT_CONTEXT);
-    } else {
-        status = STATUS_INSUFFICIENT_RESOURCES;
-    }
+    fort_callout_redir_set_relay_address(&req->remoteAddressAndPort, conn->flow_ip6, relay_port);
 
-    FwpsApplyModifiedLayerData0(classifyHandle, req, 0);
+    req->localRedirectTargetPID = fort_device()->client_process_id;
+    req->localRedirectHandle = fort_device()->redirect.handle;
+    req->localRedirectContext = req_ctx;
+    req->localRedirectContextSize = sizeof(FORT_PROXY_REDIRECT_CONTEXT);
 
-    return status;
+    return STATUS_SUCCESS;
 }
 
-static NTSTATUS fort_callout_redir_apply(
-        PCFORT_REDIRECT_ARG ra, PCFORT_PROXY_REDIRECT_CONTEXT ctx, UINT16 relay_port)
+static NTSTATUS fort_callout_redir_apply(PCFORT_REDIRECT_ARG ra, PCFORT_CONF_META_CONN conn,
+        PCFORT_PROXY_REDIRECT_CONTEXT ctx, UINT16 relay_port)
 {
     UINT64 classifyHandle = 0;
     NTSTATUS status = FwpsAcquireClassifyHandle0((void *) ra->classifyContext, 0, &classifyHandle);
     if (!NT_SUCCESS(status))
         return status;
 
-    status = fort_callout_redir_request(ra, classifyHandle, ctx, relay_port);
+    FWPS_CONNECT_REQUEST0 *req = NULL;
+
+    status = FwpsAcquireWritableLayerDataPointer0(
+            classifyHandle, ra->filter->filterId, 0, (PVOID *) &req, ra->classifyOut);
+    if (NT_SUCCESS(status)) {
+        status = fort_callout_redir_set_request(req, conn, ctx, relay_port);
+
+        FwpsApplyModifiedLayerData0(classifyHandle, req, 0);
+    }
 
     FwpsReleaseClassifyHandle0(classifyHandle);
 
@@ -535,7 +536,7 @@ static BOOL fort_callout_redir_connect(PCFORT_REDIRECT_ARG ra, PCFORT_CONF_META_
     ctx.process_id = conn->process_id;
     ctx.remote_ip = conn->remote_ip;
 
-    const NTSTATUS status = fort_callout_redir_apply(ra, &ctx, relay_port);
+    const NTSTATUS status = fort_callout_redir_apply(ra, conn, &ctx, relay_port);
     if (!NT_SUCCESS(status)) {
         LOG("Redirect: Error: %x\n", status);
         return FALSE;
@@ -757,6 +758,7 @@ static void NTAPI fort_callout_redir_classify(const FWPS_INCOMING_VALUES0 *inFix
 
     FORT_CONF_META_CONN conn = {
         .isIPv6 = isIPv6,
+        .flow_ip6 = isIPv6,
     };
 
     fort_callout_redir_fill_conn(&ra, &conn);

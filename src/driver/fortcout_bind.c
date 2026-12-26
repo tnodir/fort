@@ -303,6 +303,7 @@ static void NTAPI fort_callout_bind_classify(const FWPS_INCOMING_VALUES0 *inFixe
 
     FORT_CONF_META_CONN conn = {
         .isIPv6 = layer->isIPv6,
+        .flow_ip6 = layer->isIPv6,
         .ip_proto = layer->ip_proto,
     };
 

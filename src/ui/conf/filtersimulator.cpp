@@ -194,6 +194,8 @@ void FilterSimulator::simulate(FilterSimConn &simConn) const
 void FilterSimulator::simulateConn(const DriverCommon::ConnFilterConf &cf, FilterSimConn &simConn,
         const FORT_CONF_APP_FIND_RESULT &app, const HostMatch &allHostMatch)
 {
+    simConn.conn.flow_ip6 = simConn.conn.isIPv6; // the socket's kind isn't known
+
     simulateConnRedirect(cf, simConn, app);
     DriverCommon::confConnBind(cf, &simConn.conn, app.data);
 

@@ -934,6 +934,7 @@ static void fort_callout_ale_classify_conn(PFORT_CALLOUT_ARG ca)
         .conn = {
             .inbound = ca->inbound,
             .isIPv6 = ca->isIPv6,
+            .flow_ip6 = ca->isIPv6,
             .is_loopback = (classify_flags & FWP_CONDITION_FLAG_IS_LOOPBACK) != 0,
             .is_reauth = (classify_flags & FWP_CONDITION_FLAG_IS_REAUTHORIZE) != 0,
         },

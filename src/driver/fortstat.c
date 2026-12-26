@@ -399,17 +399,10 @@ inline static FORT_SPEED_LIMIT_IDS fort_flow_conn_speed_limits(PCFORT_CONF_META_
     return conn->proxied ? (FORT_SPEED_LIMIT_IDS) { 0 } : conn->app.data.speed_limits;
 }
 
-/* The relay's connection is of its own IP version: the conn's one is of its original remote */
-inline static BOOL fort_flow_conn_ip6(PCFORT_CONF_META_CONN conn)
-{
-    return conn->proxy_relay ? conn->relay_ip6 : conn->isIPv6;
-}
-
 inline static UINT16 fort_flow_conn_flags(PCFORT_CONF_META_CONN conn)
 {
     return (conn->ip_proto == IPPROTO_TCP ? FORT_FLOW_TCP : 0)
-            | (fort_flow_conn_ip6(conn) ? FORT_FLOW_IP6 : 0)
-            | (conn->inbound ? FORT_FLOW_INBOUND : 0)
+            | (conn->flow_ip6 ? FORT_FLOW_IP6 : 0) | (conn->inbound ? FORT_FLOW_INBOUND : 0)
             | (conn->reason == FORT_CONN_REASON_ASK_ALLOWED ? FORT_FLOW_ASK_ALLOWED : 0)
             | (conn->sent_by_proc ? FORT_FLOW_SENT_BY_PROC : 0);
 }
@@ -488,7 +481,7 @@ inline static NTSTATUS fort_flow_add_new(PFORT_STAT stat, PFORT_FLOW_ADD_ARG faa
     }
 #endif
 
-    NTSTATUS status = fort_flow_context_set(stat, flow, fort_flow_conn_ip6(conn));
+    NTSTATUS status = fort_flow_context_set(stat, flow, conn->flow_ip6);
     if (!NT_SUCCESS(status)) {
         /* The flow's process isn't referenced yet */
         fort_flow_drop(stat, flow);

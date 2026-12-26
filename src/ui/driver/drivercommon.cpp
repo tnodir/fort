@@ -119,6 +119,7 @@ FORT_CONF_META_CONN connFilterInput(PCFORT_CONF_META_CONN conn)
     return {
         .inbound = conn->inbound,
         .isIPv6 = conn->isIPv6,
+        .flow_ip6 = conn->flow_ip6,
         .profile_id = conn->profile_id,
         .is_loopback = conn->is_loopback,
         .is_fort_service = conn->is_fort_service,

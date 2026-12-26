@@ -135,7 +135,6 @@ static void fort_callout_proxy_set_relay(PFORT_CONF_META_CONN conn, UINT32 proce
     conn->process_id = process_id;
     conn->is_fort_service = FALSE;
     conn->proxy_relay = TRUE;
-    conn->relay_ip6 = conn->isIPv6;
 }
 
 /* The proxied or relay's connection is filtered by its original remote */

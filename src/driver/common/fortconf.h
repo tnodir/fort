@@ -560,7 +560,8 @@ typedef struct fort_conf_meta_conn
 
     UINT16 is_reauth : 1;
     UINT16 inbound : 1;
-    UINT16 isIPv6 : 1;
+    UINT16 isIPv6 : 1; /* of the local and remote IPs */
+    UINT16 flow_ip6 : 1; /* of the flow: its socket's IP version */
     UINT16 profile_id : 2;
     UINT16 is_loopback : 1;
     UINT16 is_broadcast : 1;
@@ -579,7 +580,6 @@ typedef struct fort_conf_meta_conn
     UINT16 proxy_relay : 1; /* the relay's connection to the proxy: of the program of process_id */
     UINT16 relay_unknown : 1; /* the Service's proxy connection without its relay's program */
     UINT16 relay_reauth : 1; /* the reauthorized relay's flow by its kept origin: not blocked */
-    UINT16 relay_ip6 : 1; /* the relay's connection's own IP version: isIPv6 is of its remote */
     UINT16 loopback_app_decided : 1; /* the outbound loopback may be decided by its App */
 
     FORT_CONF_CONN_ACTIONS act;
@@ -948,6 +948,7 @@ FORT_API BOOL fort_conf_zones_conn_rejected(const FORT_CONF_ZONES_CONN_FILTERED_
 
 FORT_API BOOL fort_conf_groups_mask_blocked(PCFORT_CONF_GROUPS groups, UINT32 groups_mask);
 
+/* The relay is of the flow's IP version: a dual-stack socket's IPv4 one goes to the IPv6 relay */
 FORT_API UINT16 fort_conf_relay_port(
         const FORT_CONF_RELAY_PORTS relay_ports, PCFORT_CONF_META_CONN conn);
 
