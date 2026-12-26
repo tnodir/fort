@@ -138,6 +138,7 @@ private:
     void insertConnRows(qint64 idMax, int count);
 
     static QString proxyBlockedIPv6Text(bool isIPv6);
+    static QString bindBlockedText(bool inbound, quint8 ipProto);
 
 private:
     qint64 m_connIdMin = 0;

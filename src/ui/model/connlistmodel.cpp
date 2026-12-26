@@ -760,10 +760,15 @@ QString ConnListModel::reasonCauseText(const Conn &conn)
 
     const QString proxyBlocked =
             proxyBlockedText(reason, conn.ipProto, conn.remotePort, conn.isIPv6);
-    if (proxyBlocked.isEmpty())
-        return text;
+    if (!proxyBlocked.isEmpty()) {
+        return text + '\n' + proxyBlocked;
+    }
 
-    return text + '\n' + proxyBlocked;
+    if (reason == FORT_CONN_REASON_BIND_BLOCKED) {
+        return text + '\n' + bindBlockedText(conn.inbound, conn.ipProto);
+    }
+
+    return text;
 }
 
 QString ConnListModel::terminatedText()
@@ -836,6 +841,28 @@ QString ConnListModel::proxyBlockedIPv6Text(bool isIPv6)
         return {};
 
     return tr("IPv6 isn't proxied with the \"Proxy IPv6\" option off") + '\n';
+}
+
+QString ConnListModel::bindBlockedText(bool inbound, quint8 ipProto)
+{
+    if (inbound) {
+        return tr("E.g. the connection came to the address of another interface, the program's\n"
+                  "interface isn't connected or has no address of the IP version");
+    }
+
+    if (ipProto == NetUtil::ProtoTcp) {
+        return tr("E.g. the program's interface isn't connected, has no address of the IP version\n"
+                  "or the connection was opened before its address was changed");
+    }
+
+    if (ipProto == NetUtil::ProtoUdp) {
+        return tr(
+                "E.g. the program's interface isn't connected, has no address of the IP version,\n"
+                "its \"Bind UDP\" option is off or the program's socket was opened\n"
+                "before the interface was set: restart the program");
+    }
+
+    return tr("Only TCP and UDP are bound: the other protocols (e.g. ICMP) are blocked");
 }
 
 QString ConnListModel::countryIconPath(const Conn &conn)
