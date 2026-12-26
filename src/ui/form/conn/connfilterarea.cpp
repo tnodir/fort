@@ -2,11 +2,10 @@
 
 #include <QCheckBox>
 #include <QComboBox>
+#include <QCoreApplication>
 #include <QLabel>
 #include <QPushButton>
 #include <QSpinBox>
-#include <QToolButton>
-#include <QVBoxLayout>
 
 #include <algorithm>
 #include <array>
@@ -14,6 +13,8 @@
 #include <form/controls/controlutil.h>
 #include <form/controls/labelspincombo.h>
 #include <form/controls/menuutil.h>
+#include <form/controls/pushbutton.h>
+#include <form/controls/selector/groupsselector.h>
 #include <model/connlistmodel.h>
 #include <util/net/actionrange.h>
 
@@ -37,6 +38,11 @@ int ConnFilterArea::connsLimit() const
     return m_lscConnsLimit->spinBox()->value();
 }
 
+void ConnFilterArea::hideGroupFilter()
+{
+    m_btGroups->hide();
+}
+
 void ConnFilterArea::retranslateUi()
 {
     ConnBaseFilterArea::retranslateUi();
@@ -53,6 +59,10 @@ void ConnFilterArea::retranslateUi()
     MenuUtil::setSelectMenuTexts(m_actionMenu, ConnListModel::columnName(ConnListColumn::Action),
             { allText, ConnListModel::actionText(/*blocked=*/false),
                     ConnListModel::actionText(/*blocked=*/true) });
+
+    m_btGroups->retranslateUi();
+    m_btGroups->menuButton()->setToolTip(
+            QCoreApplication::translate("ProgramsWindow", "Filter by Groups"));
 }
 
 void ConnFilterArea::setupUi()
@@ -65,10 +75,11 @@ void ConnFilterArea::setupUi()
 
     setupActionMenu();
     setupDirectionMenu();
+    setupGroupsMenu();
 
     auto layout = ControlUtil::createHLayoutByWidgets(
             { filterButton(), ControlUtil::createMenuToolButton(m_actionMenu),
-                    ControlUtil::createMenuToolButton(directionMenu()) },
+                    ControlUtil::createMenuToolButton(directionMenu()), m_btGroups },
             /*margin=*/0);
 
     this->setLayout(layout);
@@ -111,6 +122,18 @@ void ConnFilterArea::setupActionMenu()
     connect(m_actionMenu, &FlagMenu::edited, this, &ConnFilterArea::onFilterEdited);
 }
 
+void ConnFilterArea::setupGroupsMenu()
+{
+    m_btGroups = new GroupsSelector();
+    m_btGroups->setObjectName("btGroups");
+    m_btGroups->menuButton()->setFlat(true);
+    m_btGroups->hideListWindowButton();
+    m_btGroups->setIsTristate(true);
+    m_btGroups->enableNoGroupItem();
+
+    connect(m_btGroups, &GroupsSelector::maskChanged, this, &ConnFilterArea::onFilterEdited);
+}
+
 std::array<QCheckBox *, 2> ConnFilterArea::menuFlagBoxes() const
 {
     return { m_cbAlerted, m_cbTerminated };
@@ -121,6 +144,9 @@ bool ConnFilterArea::updateFilter()
     ConnListFilter filter;
     filter.setFilterValue(ConnListFilter::FilterBlocked, m_actionMenu->checkState());
     filter.setFilterValue(ConnListFilter::FilterInbound, directionMenu()->checkState());
+    filter.setIncludeGroups(m_btGroups->mask());
+    filter.setExcludeGroups(m_btGroups->uncheckedMask());
+    filter.setNoGroup(m_btGroups->noGroupState());
     filter.setApp(checkedApp());
     filter.setFilterValue(ConnListFilter::FilterAlerted, m_cbAlerted->checkState());
     filter.setFilterValue(ConnListFilter::FilterTerminated, m_cbTerminated->checkState());

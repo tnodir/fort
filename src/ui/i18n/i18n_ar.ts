@@ -2469,6 +2469,10 @@ or, without exclusive groups, ANY of its groups is enabled.</source>
         <source>(exclusive)</source>
         <translation>(حصرية)</translation>
     </message>
+    <message>
+        <source>No Group</source>
+        <translation>بدون مجموعة</translation>
+    </message>
 </context>
 <context>
     <name>GroupsWindow</name>
@@ -4120,6 +4124,10 @@ Please check other program with the same path.</source>
     <message>
         <source>Cannot update program&apos;s state</source>
         <translation>لا يمكن معرفة حالة البرنامج</translation>
+    </message>
+    <message>
+        <source>Cannot add rule: %1 already has the maximum number of rules (%2).</source>
+        <translation>لا يمكن إضافة القاعدة: لدى %1 بالفعل الحد الأقصى لعدد القواعد (%2).</translation>
     </message>
     <message>
         <source>Cannot delete program</source>

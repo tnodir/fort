@@ -98,12 +98,15 @@ void AppListModel::setFilterValue(FilterFlag v, Qt::CheckState checkState)
     resetLater();
 }
 
-void AppListModel::setFilterGroups(quint32 v)
+void AppListModel::setFilterGroups(quint32 includeMask, quint32 excludeMask, Qt::CheckState noGroup)
 {
-    if (m_filterGroups == v)
+    const bool sameMasks = (m_filterGroups == includeMask && m_filterExcludeGroups == excludeMask);
+    if (sameMasks && m_filterNoGroup == noGroup)
         return;
 
-    m_filterGroups = v;
+    m_filterGroups = includeMask;
+    m_filterExcludeGroups = excludeMask;
+    m_filterNoGroup = noGroup;
     emit filtersChanged();
 
     resetLater();
@@ -114,7 +117,7 @@ void AppListModel::clearFilters()
     m_filterValues = FilterNone;
     m_obsoleteAppIds.clear();
 
-    setFilterGroups(0);
+    setFilterGroups(0, 0, Qt::PartiallyChecked);
     setFilters(FilterNone);
 }
 
@@ -378,9 +381,7 @@ QString AppListModel::sqlWhere() const
         addSqlFilter(list, sqlSystemApp, FilterSystem);
     }
 
-    if (filterGroups() != 0) {
-        list << QString("(t.groups_mask & %1) <> 0").arg(filterGroups());
-    }
+    addSqlGroupsFilter(list);
 
     if (!list.isEmpty()) {
         sql += QLatin1String(sql.isEmpty() ? " WHERE " : " AND ") + list.join(" AND ");
@@ -478,6 +479,28 @@ void AppListModel::addSqlObsoleteFilter(QStringList &list) const
         return;
 
     addSqlFilter(list, "(t.app_id IN (" + m_obsoleteAppIds + "))", FilterObsolete);
+}
+
+void AppListModel::addSqlGroupsFilter(QStringList &list) const
+{
+    QStringList includeConds;
+    if (m_filterGroups != 0) {
+        includeConds << QString("(t.groups_mask & %1) <> 0").arg(m_filterGroups);
+    }
+    if (m_filterNoGroup == Qt::Checked) {
+        includeConds << QStringLiteral("t.groups_mask = 0");
+    }
+    if (!includeConds.isEmpty()) {
+        list << (includeConds.size() > 1 ? '(' + includeConds.join(" OR ") + ')'
+                                         : includeConds.first());
+    }
+
+    if (m_filterExcludeGroups != 0) {
+        list << QString("(t.groups_mask & %1) = 0").arg(m_filterExcludeGroups);
+    }
+    if (m_filterNoGroup == Qt::Unchecked) {
+        list << QStringLiteral("t.groups_mask <> 0");
+    }
 }
 
 void AppListModel::updateObsoleteAppIds(bool enabled)

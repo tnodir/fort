@@ -2469,6 +2469,10 @@ or, without exclusive groups, ANY of its groups is enabled.</source>
         <source>(exclusive)</source>
         <translation>(독점)</translation>
     </message>
+    <message>
+        <source>No Group</source>
+        <translation>그룹 없음</translation>
+    </message>
 </context>
 <context>
     <name>GroupsWindow</name>
@@ -4120,6 +4124,10 @@ Please check other program with the same path.</source>
     <message>
         <source>Cannot update program&apos;s state</source>
         <translation>프로그램 상태를 업데이트할 수 없습니다</translation>
+    </message>
+    <message>
+        <source>Cannot add rule: %1 already has the maximum number of rules (%2).</source>
+        <translation>규칙을 추가할 수 없습니다: %1에 이미 최대 규칙 수(%2)가 있습니다.</translation>
     </message>
     <message>
         <source>Cannot delete program</source>

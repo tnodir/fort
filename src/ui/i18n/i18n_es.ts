@@ -2469,6 +2469,10 @@ sin grupos exclusivos, CUALQUIERA de sus grupos está activado.</translation>
         <source>(exclusive)</source>
         <translation>(exclusivo)</translation>
     </message>
+    <message>
+        <source>No Group</source>
+        <translation>Sin grupo</translation>
+    </message>
 </context>
 <context>
     <name>GroupsWindow</name>
@@ -4123,6 +4127,10 @@ Por favor, verifica si hay otro programa con la misma ruta.</translation>
     <message>
         <source>Cannot update program&apos;s state</source>
         <translation>No se puede actualizar el estado del programa</translation>
+    </message>
+    <message>
+        <source>Cannot add rule: %1 already has the maximum number of rules (%2).</source>
+        <translation>No se puede añadir la regla: %1 ya tiene el número máximo de reglas (%2).</translation>
     </message>
     <message>
         <source>Cannot delete program</source>

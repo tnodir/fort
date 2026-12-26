@@ -2469,6 +2469,10 @@ brez ekskluzivnih skupin, KATERAKOLI od njegovih skupin.</translation>
         <source>(exclusive)</source>
         <translation>(ekskluzivna)</translation>
     </message>
+    <message>
+        <source>No Group</source>
+        <translation>Brez skupine</translation>
+    </message>
 </context>
 <context>
     <name>GroupsWindow</name>
@@ -4120,6 +4124,10 @@ Preverite drug program z isto potjo.</translation>
     <message>
         <source>Cannot update program&apos;s state</source>
         <translation>Ni mogoče posodobiti stanja programa</translation>
+    </message>
+    <message>
+        <source>Cannot add rule: %1 already has the maximum number of rules (%2).</source>
+        <translation>Pravila ni mogoče dodati: %1 že ima največje število pravil (%2).</translation>
     </message>
     <message>
         <source>Cannot delete program</source>

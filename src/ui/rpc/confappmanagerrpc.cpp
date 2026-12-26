@@ -73,6 +73,48 @@ bool processConfAppManager_updateAppsTimer(
     return confAppManager->updateAppsTimer(appIdList, p.args.value(1).toInt());
 }
 
+bool processConfAppManager_updateAppsGroup(
+        ConfAppManager *confAppManager, const ProcessCommandArgs &p, ProcessCommandResult & /*r*/)
+{
+    QVector<qint64> appIdList;
+    VariantUtil::listToVector(p.args.value(0).toList(), appIdList);
+
+    return confAppManager->updateAppsGroup(
+            appIdList, quint8(p.args.value(1).toUInt()), p.args.value(2).toBool());
+}
+
+bool processConfAppManager_addAppsRule(
+        ConfAppManager *confAppManager, const ProcessCommandArgs &p, ProcessCommandResult &r)
+{
+    QVector<qint64> appIdList;
+    VariantUtil::listToVector(p.args.value(0).toList(), appIdList);
+
+    const bool ok = confAppManager->addAppsRule(appIdList, quint16(p.args.value(1).toUInt()));
+    if (!ok && confAppManager->ruleSetFullAppId() != 0) {
+        r.args = { confAppManager->ruleSetFullAppId() };
+    }
+    return ok;
+}
+
+bool processConfAppManager_updateAppsProxy(
+        ConfAppManager *confAppManager, const ProcessCommandArgs &p, ProcessCommandResult & /*r*/)
+{
+    QVector<qint64> appIdList;
+    VariantUtil::listToVector(p.args.value(0).toList(), appIdList);
+
+    return confAppManager->updateAppsProxy(appIdList, quint8(p.args.value(1).toUInt()));
+}
+
+QVariantList appIdListArgs(const QVector<qint64> &appIdList)
+{
+    QVariantList appIdVarList;
+    VariantUtil::vectorToList(appIdList, appIdVarList);
+
+    QVariantList args;
+    VariantUtil::addToList(args, QVariant(appIdVarList));
+    return args;
+}
+
 bool processConfAppManager_importAppsBackup(
         ConfAppManager *confAppManager, const ProcessCommandArgs &p, ProcessCommandResult & /*r*/)
 {
@@ -97,6 +139,9 @@ static const processConfAppManager_func processConfAppManager_funcList[] = {
     &processConfAppManager_purgeApps, // Rpc_ConfAppManager_purgeApps,
     &processConfAppManager_updateAppsBlocked, // Rpc_ConfAppManager_updateAppsBlocked,
     &processConfAppManager_updateAppsTimer, // Rpc_ConfAppManager_updateAppsTimer,
+    &processConfAppManager_updateAppsGroup, // Rpc_ConfAppManager_updateAppsGroup,
+    &processConfAppManager_addAppsRule, // Rpc_ConfAppManager_addAppsRule,
+    &processConfAppManager_updateAppsProxy, // Rpc_ConfAppManager_updateAppsProxy,
     &processConfAppManager_importAppsBackup, // Rpc_ConfAppManager_importAppsBackup,
     &processConfAppManager_updateDriverConf, // Rpc_ConfAppManager_updateDriverConf,
 };
@@ -167,14 +212,42 @@ bool ConfAppManagerRpc::updateAppsBlocked(const QVector<qint64> &appIdList, App:
 
 bool ConfAppManagerRpc::updateAppsTimer(const QVector<qint64> &appIdList, int minutes)
 {
-    QVariantList appIdVarList;
-    VariantUtil::vectorToList(appIdList, appIdVarList);
-
-    QVariantList args;
-    VariantUtil::addToList(args, QVariant(appIdVarList));
+    QVariantList args = appIdListArgs(appIdList);
     args << minutes;
 
     return rpcManager()->doOnServer(Control::Rpc_ConfAppManager_updateAppsTimer, args);
+}
+
+bool ConfAppManagerRpc::updateAppsGroup(
+        const QVector<qint64> &appIdList, quint8 groupId, bool enabled)
+{
+    QVariantList args = appIdListArgs(appIdList);
+    args << int(groupId) << enabled;
+
+    return rpcManager()->doOnServer(Control::Rpc_ConfAppManager_updateAppsGroup, args);
+}
+
+bool ConfAppManagerRpc::addAppsRule(const QVector<qint64> &appIdList, quint16 ruleId)
+{
+    QVariantList args = appIdListArgs(appIdList);
+    args << int(ruleId);
+
+    QVariantList resArgs;
+    if (rpcManager()->doOnServer(Control::Rpc_ConfAppManager_addAppsRule, args, &resArgs)) {
+        setRuleSetFullAppId(0);
+        return true;
+    }
+
+    setRuleSetFullAppId(resArgs.value(0).toLongLong());
+    return false;
+}
+
+bool ConfAppManagerRpc::updateAppsProxy(const QVector<qint64> &appIdList, quint8 proxyId)
+{
+    QVariantList args = appIdListArgs(appIdList);
+    args << int(proxyId);
+
+    return rpcManager()->doOnServer(Control::Rpc_ConfAppManager_updateAppsProxy, args);
 }
 
 bool ConfAppManagerRpc::importAppsBackup(const QString &path)

@@ -494,6 +494,70 @@ bool ConfAppManager::updateAppsTimer(const QVector<qint64> &appIdList, int minut
     return ok;
 }
 
+template<class Func>
+bool ConfAppManager::updateAppsBatch(const QVector<qint64> &appIdList, Func &&updateFn)
+{
+    if (appIdList.isEmpty())
+        return true;
+
+    bool ok = true;
+    QVector<qint64> changedAppIdList;
+
+    beginWriteTransaction();
+
+    for (const qint64 appId : appIdList) {
+        bool changed = false;
+        if (!updateFn(appId, changed)) {
+            ok = false;
+            break;
+        }
+        if (changed) {
+            changedAppIdList.append(appId);
+        }
+    }
+
+    endTransaction(ok);
+
+    if (ok && !changedAppIdList.isEmpty()) {
+        emitAppUpdated();
+
+        updateDriverApps(changedAppIdList);
+
+        emit appsDriverUpdated(changedAppIdList);
+    }
+
+    return ok;
+}
+
+bool ConfAppManager::updateAppsGroup(
+        const QVector<qint64> &appIdList, quint8 groupId, bool enabled)
+{
+    if (groupId == 0 || groupId > ConfUtil::groupMaxCount())
+        return false;
+
+    const quint32 groupBit = (quint32(1) << (groupId - 1));
+
+    return updateAppsBatch(appIdList, [this, groupBit, enabled](qint64 appId, bool &changed) {
+        return updateAppGroup(appId, groupBit, enabled, changed);
+    });
+}
+
+bool ConfAppManager::addAppsRule(const QVector<qint64> &appIdList, quint16 ruleId)
+{
+    m_ruleSetFullAppId = 0;
+
+    return updateAppsBatch(appIdList, [this, ruleId](qint64 appId, bool &changed) {
+        return addAppRule(appId, ruleId, changed);
+    });
+}
+
+bool ConfAppManager::updateAppsProxy(const QVector<qint64> &appIdList, quint8 proxyId)
+{
+    return updateAppsBatch(appIdList, [this, proxyId](qint64 appId, bool &changed) {
+        return updateAppProxy(appId, proxyId, changed);
+    });
+}
+
 bool ConfAppManager::updateAppBlocked(qint64 appId, App::Action action, bool &isWildcard)
 {
     App app;
@@ -544,6 +608,65 @@ bool ConfAppManager::updateAppTimer(qint64 appId, QDateTime scheduleTime, bool &
 
     updateDriverUpdateAppOrConf(app, isWildcard);
 
+    return true;
+}
+
+bool ConfAppManager::updateAppGroup(qint64 appId, quint32 groupBit, bool enabled, bool &changed)
+{
+    App app;
+    if (!loadAppById(app, appId))
+        return true;
+
+    const quint32 newGroups = enabled ? (app.groups | groupBit) : (app.groups & ~groupBit);
+    if (newGroups == app.groups)
+        return true;
+
+    app.groups = newGroups;
+    if (!DbQuery(sqliteDb())
+                    .sql(ConfAppSql::sqlUpdateAppGroups)
+                    .vars({ appId, app.groups })
+                    .executeOk()) {
+        return false;
+    }
+
+    changed = true;
+    return true;
+}
+
+bool ConfAppManager::addAppRule(qint64 appId, quint16 ruleId, bool &changed)
+{
+    App app;
+    if (!loadAppById(app, appId) || app.ruleSet.contains(ruleId))
+        return true;
+
+    if (app.ruleSet.size() >= ConfUtil::ruleSetMaxCount()) {
+        m_ruleSetFullAppId = appId;
+        qCWarning(LC) << "Rule set is full:" << appId;
+        return false;
+    }
+
+    app.ruleSet.append(ruleId);
+    saveRuleSetIds(ConfAppSql::sqlDeleteAppRules, ConfAppSql::sqlInsertAppRule, appId, app.ruleSet);
+
+    changed = true;
+    return true;
+}
+
+bool ConfAppManager::updateAppProxy(qint64 appId, quint8 proxyId, bool &changed)
+{
+    App app;
+    if (!loadAppById(app, appId) || app.proxyId == proxyId)
+        return true;
+
+    app.proxyId = proxyId;
+    if (!DbQuery(sqliteDb())
+                    .sql(ConfAppSql::sqlUpdateAppProxy)
+                    .vars({ appId, DbVar::nullable(app.proxyId) })
+                    .executeOk()) {
+        return false;
+    }
+
+    changed = true;
     return true;
 }
 

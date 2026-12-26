@@ -2469,6 +2469,10 @@ lub, bez grup wyłącznych, DOWOLNA z jego grup jest włączona.</translation>
         <source>(exclusive)</source>
         <translation>(wyłączna)</translation>
     </message>
+    <message>
+        <source>No Group</source>
+        <translation>Brak grupy</translation>
+    </message>
 </context>
 <context>
     <name>GroupsWindow</name>
@@ -4120,6 +4124,10 @@ Sprawdź inny program o tej samej ścieżce.</translation>
     <message>
         <source>Cannot update program&apos;s state</source>
         <translation>Nie można zaktualizować stanu programu</translation>
+    </message>
+    <message>
+        <source>Cannot add rule: %1 already has the maximum number of rules (%2).</source>
+        <translation>Nie można dodać reguły: %1 ma już maksymalną liczbę reguł (%2).</translation>
     </message>
     <message>
         <source>Cannot delete program</source>
