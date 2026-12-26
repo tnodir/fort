@@ -17,6 +17,7 @@
 #include <form/rule/filtereditdialog.h>
 #include <fortglobal.h>
 #include <manager/windowmanager.h>
+#include <model/bindlistmodel.h>
 #include <model/connlistmodel.h>
 #include <model/proxylistmodel.h>
 #include <model/speedlimitlistmodel.h>
@@ -54,6 +55,7 @@ void ProgNetworkPage::onPageInitialize(const App &app)
     m_btZones->setMask(app.zones.accept_mask);
     m_btZones->setUncheckedMask(app.zones.reject_mask);
     ControlUtil::selectComboBoxData(m_comboProxy, int(app.proxyId));
+    ControlUtil::selectComboBoxData(m_comboBind, int(app.bindId));
 
     initializeSpeedLimitFields();
     initializeFilters(isSingleSelection());
@@ -76,6 +78,14 @@ void ProgNetworkPage::onRetranslateUi()
                     : ProxyListModel::unsupportedText());
     m_btProxies->setToolTip(tr("Proxies"));
     retranslateProxyFields();
+
+    m_comboBind->setToolTip(
+            tr("Interface: the connections to and from the Internet go by this network\n"
+               "interface only, else they're blocked.\n\n"
+               "The program's DNS queries aren't bound: they're sent by the Windows DNS Client.\n\n"
+               "It isn't used, when the program has a proxy."));
+    m_btBinds->setToolTip(tr("Interfaces"));
+    retranslateBindFields();
 
     m_cbSpeedLimitIn->setText(tr("Download:"));
     m_cbSpeedLimitOut->setText(tr("Upload:"));
@@ -121,6 +131,11 @@ void ProgNetworkPage::retranslateProxyFields()
     m_comboProxy->setItemText(0, tr("No Proxy"));
 
     updateDefaultProxyItem();
+}
+
+void ProgNetworkPage::retranslateBindFields()
+{
+    m_comboBind->setItemText(0, tr("Any Interface"));
 }
 
 void ProgNetworkPage::retranslateFilters()
@@ -186,6 +201,9 @@ QLayout *ProgNetworkPage::setupZonesLayout()
     // Proxy
     auto proxyLayout = setupProxyLayout();
 
+    // Bind
+    auto bindLayout = setupBindLayout();
+
     auto layout = new QHBoxLayout();
     layout->addWidget(m_labelBlock);
     layout->addWidget(m_cbBlockInbound);
@@ -195,6 +213,7 @@ QLayout *ProgNetworkPage::setupZonesLayout()
     layout->addWidget(m_btZones);
     layout->addWidget(ControlUtil::createVSeparator());
     layout->addLayout(proxyLayout);
+    layout->addLayout(bindLayout);
     layout->addStretch();
 
     return layout;
@@ -264,6 +283,34 @@ void ProgNetworkPage::setupProxyChanged()
     // The Default Proxy switched from the tray
     connect(confManager(), &ConfManager::confChanged, this,
             &ProgNetworkPage::updateDefaultProxyItem);
+}
+
+QLayout *ProgNetworkPage::setupBindLayout()
+{
+    m_comboBind = ControlUtil::createComboBox();
+    m_comboBind->setObjectName("comboBind");
+    m_comboBind->setMinimumWidth(120);
+
+    setupBindChanged();
+
+    // Interfaces Window
+    m_btBinds = ControlUtil::createIconToolButton(
+            ":/icons/network_adapter.png", [] { windowManager()->showBindsWindow(); });
+    m_btBinds->setObjectName("btBinds");
+
+    auto layout = ControlUtil::createHLayoutByWidgets({ m_comboBind, m_btBinds }, /*margin=*/0);
+    layout->setSpacing(0);
+
+    return layout;
+}
+
+void ProgNetworkPage::setupBindChanged()
+{
+    updateBindCombo();
+
+    // Skip the interfaces' address updates
+    Fort::bindListModel()->connectColumnChanged(
+            int(BindListColumn::Name), this, [this] { updateBindCombo(); });
 }
 
 QLayout *ProgNetworkPage::setupFiltersHeaderLayout()
@@ -370,6 +417,18 @@ void ProgNetworkPage::updateDefaultProxyItem()
     m_comboProxy->setItemText(1, ProxyListModel::defaultProxyText());
 }
 
+void ProgNetworkPage::updateBindCombo()
+{
+    ControlUtil::refillComboBoxes({ m_comboBind }, [&] {
+        m_comboBind->addItem(QString(), 0);
+
+        Fort::bindListModel()->addBindItems(
+                [&](const QString &name, int bindId) { m_comboBind->addItem(name, bindId); });
+
+        retranslateBindFields();
+    });
+}
+
 void ProgNetworkPage::fillApp(App &app) const
 {
     app.blockInbound = m_cbBlockInbound->isChecked();
@@ -380,6 +439,7 @@ void ProgNetworkPage::fillApp(App &app) const
     app.zones.reject_mask = m_btZones->uncheckedMask();
 
     app.proxyId = m_comboProxy->currentData().toUInt();
+    app.bindId = m_comboBind->currentData().toUInt();
 
     app.inLimitEnabled = m_cbSpeedLimitIn->isChecked();
     app.outLimitEnabled = m_cbSpeedLimitOut->isChecked();
