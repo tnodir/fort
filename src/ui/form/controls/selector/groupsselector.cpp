@@ -32,6 +32,11 @@ QString GroupsSelector::titleText() const
     return tr("Groups");
 }
 
+QString GroupsSelector::zeroItemText() const
+{
+    return tr("No Group");
+}
+
 MaskSelectorItem GroupsSelector::itemAt(int row) const
 {
     const auto &groupRow = Fort::groupListModel()->groupRowAt(row);

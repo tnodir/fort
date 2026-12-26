@@ -7,6 +7,7 @@
 
 QT_FORWARD_DECLARE_CLASS(QAbstractItemModel)
 QT_FORWARD_DECLARE_CLASS(QBoxLayout)
+QT_FORWARD_DECLARE_CLASS(QCheckBox)
 QT_FORWARD_DECLARE_CLASS(QMenu)
 QT_FORWARD_DECLARE_CLASS(QToolButton)
 
@@ -28,13 +29,16 @@ public:
     void hideListWindowButton();
 
     bool isTristate() const { return m_isTristate; }
-    void setIsTristate(bool isTristate) { m_isTristate = isTristate; }
+    void setIsTristate(bool isTristate);
 
     quint32 mask() const { return m_mask; }
     void setMask(quint32 mask);
 
     quint32 uncheckedMask() const { return m_uncheckedMask; }
     void setUncheckedMask(quint32 uncheckedMask);
+
+    Qt::CheckState zeroItemState() const { return m_zeroItemState; }
+    void setZeroItemState(Qt::CheckState state);
 
     virtual void retranslateUi();
 
@@ -47,7 +51,10 @@ protected:
 
     void setMaxCount(int maxCount) { m_maxCount = maxCount; }
 
+    void setZeroItemEnabled(bool enabled);
+
     virtual QString titleText() const = 0;
+    virtual QString zeroItemText() const { return {}; }
     virtual MaskSelectorItem itemAt(int row) const = 0;
 
     // The ids of the items the menu lists
@@ -71,18 +78,24 @@ private:
     void updateMenuEnabled();
 
     void onCheckBoxClicked();
+    void onZeroCheckBoxClicked();
 
 private:
     bool m_isTristate = false;
+    bool m_zeroItemEnabled = false;
 
     int m_maxCount = 0;
+
+    Qt::CheckState m_zeroItemState = Qt::PartiallyChecked;
 
     quint32 m_mask = 0;
     quint32 m_uncheckedMask = 0;
 
     QAbstractItemModel *m_listModel = nullptr;
 
+    QBoxLayout *m_menuLayout = nullptr;
     QBoxLayout *m_listLayout = nullptr;
+    QCheckBox *m_cbZeroItem = nullptr;
     QMenu *m_menu = nullptr;
     PushButton *m_btMenu = nullptr;
     QToolButton *m_btListWindow = nullptr;

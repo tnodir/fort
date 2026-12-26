@@ -10,10 +10,16 @@ class GroupsSelector : public MaskSelector
 public:
     explicit GroupsSelector(QWidget *parent = nullptr);
 
+    void enableNoGroupItem() { setZeroItemEnabled(true); }
+
+    Qt::CheckState noGroupState() const { return zeroItemState(); }
+    void setNoGroupState(Qt::CheckState state) { setZeroItemState(state); }
+
     void retranslateUi() override;
 
 protected:
     QString titleText() const override;
+    QString zeroItemText() const override;
     MaskSelectorItem itemAt(int row) const override;
 };
 
