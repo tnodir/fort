@@ -65,6 +65,9 @@ public:
     static QString countryText(const Conn &conn);
     static QString countryToolTip(const Conn &conn);
 
+    /* The host's name or address with the port, and the protocol if not TCP */
+    static QString addressPortText(const QString &address, quint16 port, quint8 ipProto);
+
     static QString directionText(bool inbound);
     static QString directionIconPath(bool inbound);
     static QString trafficIconPath(bool inbound);

@@ -3,8 +3,6 @@
 #include <QColor>
 #include <QIcon>
 
-#include <ws2tcpip.h>
-
 #include <appinfo/appinfocache.h>
 #include <appinfo/appnamecache.h>
 #include <fortglobal.h>
@@ -176,11 +174,7 @@ quint16 flowPort(const ActivityFlowRow &f)
 
 QString flowNameOf(const ActivityFlowRow &f)
 {
-    const QString name = flowAddressText(f) + ':' + QString::number(flowPort(f));
-    if (f.ipProto == IPPROTO_TCP)
-        return name;
-
-    return name + " (" + NetUtil::protocolName(f.ipProto) + ')';
+    return ConnListModel::addressPortText(flowAddressText(f), flowPort(f), f.ipProto);
 }
 
 // A listening socket has no reason
