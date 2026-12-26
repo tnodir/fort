@@ -369,6 +369,14 @@
         <translation>المناطق المحظورة:</translation>
     </message>
     <message>
+        <source>Block Inbound Connections</source>
+        <translation>حظر الاتصالات الواردة</translation>
+    </message>
+    <message>
+        <source>Block Outbound Connections</source>
+        <translation>حظر الاتصالات الصادرة</translation>
+    </message>
+    <message>
         <source>Time left: %1</source>
         <translation>الوقت المتبقي: %1</translation>
     </message>

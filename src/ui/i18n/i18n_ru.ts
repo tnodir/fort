@@ -369,6 +369,14 @@
         <translation>Запрещённые Зоны:</translation>
     </message>
     <message>
+        <source>Block Inbound Connections</source>
+        <translation>Блокировать входящие соединения</translation>
+    </message>
+    <message>
+        <source>Block Outbound Connections</source>
+        <translation>Блокировать исходящие соединения</translation>
+    </message>
+    <message>
         <source>Time left: %1</source>
         <translation>Оставшееся время: %1</translation>
     </message>

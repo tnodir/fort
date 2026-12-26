@@ -369,6 +369,14 @@
         <translation>Zone blocate:</translation>
     </message>
     <message>
+        <source>Block Inbound Connections</source>
+        <translation>Blochează conexiunile de intrare</translation>
+    </message>
+    <message>
+        <source>Block Outbound Connections</source>
+        <translation>Blochează conexiunile de ieșire</translation>
+    </message>
+    <message>
         <source>Time left: %1</source>
         <translation>Timp rămas: %1</translation>
     </message>

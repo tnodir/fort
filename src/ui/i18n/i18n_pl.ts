@@ -369,6 +369,14 @@
         <translation>Zablokowane strefy:</translation>
     </message>
     <message>
+        <source>Block Inbound Connections</source>
+        <translation>Blokuj połączenia przychodzące</translation>
+    </message>
+    <message>
+        <source>Block Outbound Connections</source>
+        <translation>Blokuj połączenia wychodzące</translation>
+    </message>
+    <message>
         <source>Time left: %1</source>
         <translation>Pozostały czas: %1</translation>
     </message>

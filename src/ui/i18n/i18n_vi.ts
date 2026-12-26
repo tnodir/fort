@@ -369,6 +369,14 @@
         <translation>Vùng bị chặn:</translation>
     </message>
     <message>
+        <source>Block Inbound Connections</source>
+        <translation>Chặn kết nối đến</translation>
+    </message>
+    <message>
+        <source>Block Outbound Connections</source>
+        <translation>Chặn kết nối đi</translation>
+    </message>
+    <message>
         <source>Time left: %1</source>
         <translation>Thời gian còn lại: %1</translation>
     </message>

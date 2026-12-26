@@ -369,6 +369,14 @@
         <translation>Engellenen Bölgeler:</translation>
     </message>
     <message>
+        <source>Block Inbound Connections</source>
+        <translation>Gelen Bağlantıları Engelle</translation>
+    </message>
+    <message>
+        <source>Block Outbound Connections</source>
+        <translation>Giden Bağlantıları Engelle</translation>
+    </message>
+    <message>
         <source>Time left: %1</source>
         <translation>Kalan Süre: %1</translation>
     </message>

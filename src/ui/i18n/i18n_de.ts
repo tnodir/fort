@@ -369,6 +369,14 @@
         <translation>Gesperrte Zonen:</translation>
     </message>
     <message>
+        <source>Block Inbound Connections</source>
+        <translation>Eingehende Verbindungen blockieren</translation>
+    </message>
+    <message>
+        <source>Block Outbound Connections</source>
+        <translation>Ausgehende Verbindungen blockieren</translation>
+    </message>
+    <message>
         <source>Time left: %1</source>
         <translation>Verbleibende Zeit: %1</translation>
     </message>

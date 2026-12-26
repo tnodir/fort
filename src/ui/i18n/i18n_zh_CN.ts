@@ -369,6 +369,14 @@
         <translation>已阻止的区域：</translation>
     </message>
     <message>
+        <source>Block Inbound Connections</source>
+        <translation>阻止入站连接</translation>
+    </message>
+    <message>
+        <source>Block Outbound Connections</source>
+        <translation>阻止出站连接</translation>
+    </message>
+    <message>
         <source>Time left: %1</source>
         <translation>剩余时间：%1</translation>
     </message>

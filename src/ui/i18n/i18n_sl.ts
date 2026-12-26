@@ -369,6 +369,14 @@
         <translation>Blokirana območja:</translation>
     </message>
     <message>
+        <source>Block Inbound Connections</source>
+        <translation>Blokiraj dohodne povezave</translation>
+    </message>
+    <message>
+        <source>Block Outbound Connections</source>
+        <translation>Blokiraj odhodne povezave</translation>
+    </message>
+    <message>
         <source>Time left: %1</source>
         <translation>Preostali čas: %1</translation>
     </message>

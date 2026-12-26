@@ -369,6 +369,14 @@
         <translation>차단 구역:</translation>
     </message>
     <message>
+        <source>Block Inbound Connections</source>
+        <translation>인바운드 연결 차단</translation>
+    </message>
+    <message>
+        <source>Block Outbound Connections</source>
+        <translation>아웃바운드 연결 차단</translation>
+    </message>
+    <message>
         <source>Time left: %1</source>
         <translation>남은 시간: %1</translation>
     </message>

@@ -369,6 +369,14 @@
         <translation>ブロックされたゾーン :</translation>
     </message>
     <message>
+        <source>Block Inbound Connections</source>
+        <translation>受信接続をブロック</translation>
+    </message>
+    <message>
+        <source>Block Outbound Connections</source>
+        <translation>送信接続をブロック</translation>
+    </message>
+    <message>
         <source>Time left: %1</source>
         <translation>残り時間 : %1</translation>
     </message>

@@ -369,6 +369,14 @@
         <translation></translation>
     </message>
     <message>
+        <source>Block Inbound Connections</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Block Outbound Connections</source>
+        <translation></translation>
+    </message>
+    <message>
         <source>Time left: %1</source>
         <translation></translation>
     </message>
