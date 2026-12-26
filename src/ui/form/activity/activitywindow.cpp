@@ -120,6 +120,7 @@ void ActivityWindow::retranslateUi()
 
     m_cbGroupByApps->setText(tr("Group by Programs"));
     m_cbAllProcs->setText(tr("All Processes"));
+    m_cbAllProcs->setToolTip(tr("Show the processes without connections too"));
     m_cbExpandAll->setText(tr("Expand All"));
     m_btGraph->setToolTip(tr("Graph"));
 
