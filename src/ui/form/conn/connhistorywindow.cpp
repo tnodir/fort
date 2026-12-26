@@ -213,7 +213,8 @@ void ConnHistoryWindow::setupUi()
 
     // Layout
     auto tabRow = ControlUtil::createHLayoutByWidgets(
-            { m_tabBar, m_filterArea->comboPeriod(), /*stretch*/ nullptr, m_trafOptionsRow },
+            { m_tabBar, m_filterArea->comboPeriod(), m_rowCountRow, /*stretch*/ nullptr,
+                    m_trafOptionsRow },
             /*margin=*/0);
 
     auto layout = ControlUtil::createVLayout(/*margin=*/6);
@@ -310,11 +311,21 @@ void ConnHistoryWindow::setupTabRow()
     m_tabBar->addTab(IconCache::icon(":/icons/connect.png"), QString());
     m_tabBar->addTab(IconCache::icon(":/icons/chart_bar.png"), QString());
 
+    setupRowCount();
     setupTrafGroup();
     setupGraphButton();
 
     m_trafOptionsRow = ControlUtil::wrapToWidget(ControlUtil::createHLayoutByWidgets(
             { m_labelTrafGroup, m_comboTrafGroup, m_btGraph }, /*margin=*/0));
+}
+
+void ConnHistoryWindow::setupRowCount()
+{
+    m_labelRowCount = ControlUtil::createLabel();
+    m_labelRowCount->setObjectName("labelRowCount");
+
+    m_rowCountRow = ControlUtil::wrapToWidget(ControlUtil::createHLayoutByWidgets(
+            { ControlUtil::createVSeparator(), m_labelRowCount }, /*margin=*/0));
 }
 
 void ConnHistoryWindow::setupTrafGroup()
@@ -697,6 +708,7 @@ void ConnHistoryWindow::updateDbOpened()
 
     clearAllAction()->setEnabled(isDbOpened);
     m_btRefresh->setEnabled(isDbOpened);
+    m_rowCountRow->setVisible(isDbOpened);
     m_labelTotals->setVisible(isDbOpened);
 
     updateHint();
@@ -724,7 +736,7 @@ void ConnHistoryWindow::updateTotals()
 
     const auto &bytes = currentModel()->totalBytes();
 
-    QStringList texts = { totalsCountText(), trafText(TrafHistoryColumn::Download, bytes.inBytes),
+    QStringList texts = { trafText(TrafHistoryColumn::Download, bytes.inBytes),
         trafText(TrafHistoryColumn::Upload, bytes.outBytes),
         trafText(TrafHistoryColumn::Sum, bytes.sum()) };
 
@@ -733,36 +745,36 @@ void ConnHistoryWindow::updateTotals()
     }
 
     m_labelTotals->setText(texts.join("   "));
-    m_labelTotals->setToolTip(totalsToolTip());
+    m_labelTotals->setToolTip(isTrafTab()
+                    ? tr("Traffic of the period, from the start of its first hour")
+                    : tr("Traffic of the whole connections, not only of the period"));
+
+    updateRowCount();
 }
 
-QString ConnHistoryWindow::totalsCountText() const
+void ConnHistoryWindow::updateRowCount()
+{
+    m_labelRowCount->setText(rowCountText());
+    m_labelRowCount->setToolTip(tr("At most %1 first rows are shown by the sort")
+                    .arg(locale().toString(HistoryModel::maxRowCount)));
+}
+
+QString ConnHistoryWindow::rowCountText() const
 {
     const int rowCount = currentModel()->rowCount();
     const int totalCount = currentModel()->totalCount();
 
-    const QString rowCountText = locale().toString(rowCount);
+    const QString countText = locale().toString(rowCount);
 
     if (rowCount == totalCount) {
-        return tr("Shown: %1").arg(rowCountText);
+        return tr("Shown: %1").arg(countText);
     }
 
     if (totalCount < 0) {
-        return tr("Shown: first %1").arg(rowCountText);
+        return tr("Shown: first %1").arg(countText);
     }
 
-    return tr("Shown: %1 of %2").arg(rowCountText, locale().toString(totalCount));
-}
-
-QString ConnHistoryWindow::totalsToolTip() const
-{
-    const QString trafText = isTrafTab()
-            ? tr("Traffic of the period, from the start of its first hour")
-            : tr("Traffic of the whole connections, not only of the period");
-
-    return trafText + "\n\n"
-            + tr("At most %1 first rows are shown by the sort")
-                      .arg(locale().toString(HistoryModel::maxRowCount));
+    return tr("Shown: %1 of %2").arg(countText, locale().toString(totalCount));
 }
 
 void ConnHistoryWindow::updateRowActions()

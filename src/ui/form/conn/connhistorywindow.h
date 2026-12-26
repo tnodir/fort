@@ -67,6 +67,7 @@ private:
     void setupRefresh();
     void setupTrafUnits();
     void setupTabRow();
+    void setupRowCount();
     void setupTrafGroup();
     void setupGraphButton();
     void setupConnsView();
@@ -111,8 +112,8 @@ private:
     void updateDbOpened();
     void updateHint();
     void updateTotals();
-    QString totalsCountText() const;
-    QString totalsToolTip() const;
+    void updateRowCount();
+    QString rowCountText() const;
     void updateRowActions();
     void updateTabActions();
 
@@ -130,6 +131,8 @@ private:
     QComboBox *m_comboTrafUnit = nullptr;
     HeaderButtons *m_headerButtons = nullptr;
     QTabBar *m_tabBar = nullptr;
+    QWidget *m_rowCountRow = nullptr;
+    QLabel *m_labelRowCount = nullptr;
     QWidget *m_trafOptionsRow = nullptr;
     QLabel *m_labelTrafGroup = nullptr;
     QComboBox *m_comboTrafGroup = nullptr;
