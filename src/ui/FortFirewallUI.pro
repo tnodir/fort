@@ -251,6 +251,7 @@ SOURCES += \
     form/setup/pages/setupfiltermodepage.cpp \
     form/setup/pages/setupschedulepage.cpp \
     form/setup/pages/setupservicespage.cpp \
+    form/setup/pages/setupstatisticspage.cpp \
     form/setup/setupwizardcontroller.cpp \
     form/setup/setupwizardwindow.cpp \
     form/speedlimit/speedlimiteditdialog.cpp \
@@ -742,6 +743,7 @@ HEADERS += \
     form/setup/pages/setupfiltermodepage.h \
     form/setup/pages/setupschedulepage.h \
     form/setup/pages/setupservicespage.h \
+    form/setup/pages/setupstatisticspage.h \
     form/setup/setupwizardcontroller.h \
     form/setup/setupwizardwindow.h \
     form/speedlimit/speedlimiteditdialog.h \

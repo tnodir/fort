@@ -16,6 +16,7 @@
 #include "pages/setupfiltermodepage.h"
 #include "pages/setupschedulepage.h"
 #include "pages/setupservicespage.h"
+#include "pages/setupstatisticspage.h"
 #include "setupwizardcontroller.h"
 
 using namespace Fort;
@@ -118,6 +119,7 @@ void SetupWizardWindow::setupPages()
         new SetupFilterModePage(ctrl()),
         new SetupServicesPage(ctrl()),
         dnsPage,
+        new SetupStatisticsPage(ctrl()),
         schedulePage,
     };
 
