@@ -72,7 +72,7 @@ void PanelsMenu::setupUi()
 {
     setAttribute(Qt::WA_WindowPropagation); // to inherit default font
 
-    setIcon(IconCache::icon(":/icons/add.png"));
+    setIcon(IconCache::icon(":/icons/plus.png"));
 
     for (const WindowCode code : panelCodes) {
         if (code == WindowNone) {
