@@ -28,12 +28,41 @@ const QLoggingCategory LC("control");
 
 inline constexpr int maxClientsCount = 9;
 
+// Over the tray process's wait for the service, which checks the password
+inline constexpr int passwordResultWaitMsecs = 2 * ControlWorker::defaultWaitMsecs;
+
 bool postCommandError(ProcessCommandResult *r, const char *errorMessage)
 {
     if (r) {
         ControlCommandUtil::setErrorResult(*r, errorMessage);
     }
     return false;
+}
+
+struct ClientCommand
+{
+    Control::Command command = Control::CommandNone;
+    int resultWaitMsecs = ControlWorker::defaultWaitMsecs;
+    QVariantList args;
+};
+
+// The worker's requestReady() sets the result's command
+bool runClientCommand(ControlWorker &w, const ClientCommand &c, Control::Command &resultCommand,
+        ProcessCommandResult *r)
+{
+    resultCommand = Control::CommandNone;
+
+    // Send data
+    if (!w.postCommand(c.command, c.args)) {
+        return postCommandError(r, "Cannot send the command");
+    }
+
+    // Read response
+    if (!w.waitCommandResult(resultCommand, c.resultWaitMsecs)) {
+        return postCommandError(r, "No result from the running instance");
+    }
+
+    return true;
 }
 
 }
@@ -160,21 +189,22 @@ bool ControlManager::postCommand(Control::Command command, const QVariantList &a
 
     // Connect to UI process or Service
     if (!connectToAnyServer(w)) {
-        return postCommandError(r, "Cannot connect to the running instance");
+        return postCommandError(r,
+                w.isServerRejected() ? "Cannot verify the running instance"
+                                     : "Cannot connect to the running instance");
     }
 
     if (!postPassword(w, commandOk, r))
         return false;
 
-    // Send data
-    if (!w.postCommand(command, args)) {
-        return postCommandError(r, "Cannot send the command");
-    }
+    const ClientCommand clientCommand = {
+        .command = command,
+        .resultWaitMsecs = resultWaitMsecs,
+        .args = args,
+    };
 
-    // Read response
-    if (!w.waitCommandResult(commandOk, resultWaitMsecs)) {
-        return postCommandError(r, "No result from the running instance");
-    }
+    if (!runClientCommand(w, clientCommand, commandOk, r))
+        return false;
 
     w.closeForAsync();
 
@@ -200,34 +230,37 @@ bool ControlManager::postPassword(
     if (m_password.isEmpty())
         return true;
 
-    if (!w.postCommand(Control::Rpc_ConfManager_checkPassword, { m_password })) {
-        return postCommandError(r, "Cannot send the password");
-    }
+    const ClientCommand clientCommand = {
+        .command = Control::Rpc_ConfManager_checkPassword,
+        .resultWaitMsecs = passwordResultWaitMsecs,
+        .args = { m_password },
+    };
 
-    if (!w.waitResult(resultCommand)) {
-        return postCommandError(r, "No result from the running instance");
-    }
+    if (!runClientCommand(w, clientCommand, resultCommand, r))
+        return false;
 
-    if (resultCommand != Control::Rpc_Result_Ok) {
-        // The running instance may have failed to check it
-        const bool hasError = r && !r->errorMessage.isEmpty();
+    if (resultCommand == Control::Rpc_Result_Ok)
+        return true;
 
-        return hasError ? false : postCommandError(r, "Wrong password");
-    }
+    // The running instance may have failed to check it
+    if (r && !r->errorMessage.isEmpty())
+        return false;
 
-    resultCommand = Control::CommandNone;
-
-    return true;
+    return postCommandError(r, "Wrong password");
 }
 
 bool ControlManager::connectToAnyServer(ControlWorker &w)
 {
     // Connect to UI process server
+    w.setServerTrust(ControlWorker::TrustUserServer);
     w.setServerName(getServerName(/*isService=*/false));
     if (w.connectToServer())
         return true;
 
-    // Connect to Service server
+    // Connect to Service server.
+    // Not each user may query its process: checked only before sending the password.
+    w.setServerTrust(m_password.isEmpty() ? ControlWorker::TrustAnyServer
+                                          : ControlWorker::TrustServiceServer);
     w.setServerName(getServerName(/*isService=*/true));
     if (w.connectToServer())
         return true;

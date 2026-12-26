@@ -6,6 +6,12 @@
 #include <QLoggingCategory>
 #include <QTimer>
 
+#define WIN32_LEAN_AND_MEAN
+#include <qt_windows.h>
+
+#include <util/processinfo.h>
+#include <util/startuputil.h>
+
 namespace {
 
 const QLoggingCategory LC("controlWorker");
@@ -103,6 +109,13 @@ QString ControlWorker::errorString() const
     return socket()->errorString();
 }
 
+quint32 ControlWorker::serverProcessId() const
+{
+    ULONG pid = 0;
+
+    return GetNamedPipeServerProcessId(HANDLE(socket()->socketDescriptor()), &pid) ? pid : 0;
+}
+
 void ControlWorker::setupForAsync()
 {
     connect(socket(), &QLocalSocket::errorOccurred, this,
@@ -178,6 +191,11 @@ void ControlWorker::close()
 
 void ControlWorker::onConnected()
 {
+    if (!checkServerTrusted()) {
+        close();
+        return;
+    }
+
     stopReconnectTimer();
 
     emit connected();
@@ -317,6 +335,33 @@ void ControlWorker::processDeferredRequests()
 
         emit requestReady(r.command, r.requestId, r.args);
     }
+}
+
+bool ControlWorker::isServerTrusted() const
+{
+    if (serverTrust() == TrustAnyServer)
+        return true;
+
+    const quint32 pid = serverProcessId();
+    if (pid == 0)
+        return false;
+
+    return (serverTrust() == TrustServiceServer) ? (pid == StartupUtil::serviceProcessId())
+                                                 : ProcessInfo(pid).isCurrentUser();
+}
+
+bool ControlWorker::checkServerTrusted()
+{
+    const bool isRejected = !isServerTrusted();
+
+    // Once till the next successful connection, not by each reconnection
+    if (isRejected && !isServerRejected()) {
+        qCWarning(LC) << "Server is not trusted:" << id() << serverName();
+    }
+
+    m_isServerRejected = isRejected;
+
+    return !isRejected;
 }
 
 bool ControlWorker::waitResultRead(const Control::Command &resultCommand, int msecs) const

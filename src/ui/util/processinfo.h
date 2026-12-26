@@ -29,6 +29,9 @@ public:
     // FILETIME, 0 when unknown
     qint64 createTime() const;
 
+    // Runs by the user of this process
+    bool isCurrentUser() const;
+
     // Windows 8.1+, empty on Windows 7
     QString commandLine() const;
 

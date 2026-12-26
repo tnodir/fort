@@ -20,6 +20,8 @@ public:
     static void uninstallService();
 
     static bool isServiceRunning();
+    // 0, if the service is stopped
+    static quint32 serviceProcessId();
 
     static bool startService();
     static bool stopService(ServiceControlCode controlCode = ServiceControlStop);

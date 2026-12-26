@@ -223,11 +223,15 @@ void StartupUtil::uninstallService()
 bool StartupUtil::isServiceRunning()
 {
     ServiceHandle svc(serviceNameStr, SC_MANAGER_CONNECT, SERVICE_QUERY_STATUS);
-    if (svc.isServiceOpened()) {
-        return svc.queryIsRunning();
-    }
 
-    return false;
+    return svc.queryIsRunning();
+}
+
+quint32 StartupUtil::serviceProcessId()
+{
+    ServiceHandle svc(serviceNameStr, SC_MANAGER_CONNECT, SERVICE_QUERY_STATUS);
+
+    return svc.queryProcessId();
 }
 
 bool StartupUtil::startService()

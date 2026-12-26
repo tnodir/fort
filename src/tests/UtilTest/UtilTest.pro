@@ -25,6 +25,7 @@ HEADERS += \
     tst_ioccontainer.h \
     tst_jsonfilter.h \
     tst_netutil.h \
+    tst_processinfo.h \
     tst_regvaluebackup.h \
     tst_ruletextparser.h \
     tst_serviceinfomanager.h \

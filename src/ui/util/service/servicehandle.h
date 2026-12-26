@@ -29,6 +29,8 @@ public:
 
     bool queryIsRunning();
     bool queryIsStopped();
+    // 0, if the service is stopped
+    quint32 queryProcessId();
 
     bool startService();
     bool ensureServiceStarted();

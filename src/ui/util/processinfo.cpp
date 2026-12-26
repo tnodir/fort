@@ -27,6 +27,28 @@ QByteArray queryProcessInfo(ProcessHandle handle, PROCESSINFOCLASS infoClass)
     return buf;
 }
 
+// TOKEN_USER
+QByteArray queryTokenUser(ProcessHandle handle)
+{
+    HANDLE token;
+    if (!OpenProcessToken(handle, TOKEN_QUERY, &token))
+        return {};
+
+    QByteArray buf(sizeof(TOKEN_USER) + SECURITY_MAX_SID_SIZE, Qt::Uninitialized);
+
+    DWORD len = 0;
+    const bool ok = GetTokenInformation(token, TokenUser, buf.data(), DWORD(buf.size()), &len);
+
+    CloseHandle(token);
+
+    return ok ? buf : QByteArray();
+}
+
+inline PSID tokenUserSid(const QByteArray &buf)
+{
+    return reinterpret_cast<const TOKEN_USER *>(buf.constData())->User.Sid;
+}
+
 }
 
 ProcessInfo::ProcessInfo(quint32 pid, quint8 openFlags) : m_openFlags(openFlags), m_pid(pid)
@@ -91,6 +113,18 @@ qint64 ProcessInfo::createTime() const
         return 0;
 
     return (qint64(creationTime.dwHighDateTime) << 32) | creationTime.dwLowDateTime;
+}
+
+bool ProcessInfo::isCurrentUser() const
+{
+    if (!isValid())
+        return false;
+
+    const QByteArray user = queryTokenUser(m_handle);
+    const QByteArray currentUser = queryTokenUser(GetCurrentProcess());
+
+    return !user.isEmpty() && !currentUser.isEmpty()
+            && EqualSid(tokenUserSid(user), tokenUserSid(currentUser));
 }
 
 QString ProcessInfo::commandLine() const

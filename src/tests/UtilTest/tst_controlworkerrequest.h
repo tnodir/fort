@@ -10,6 +10,7 @@
 
 #include <control/command/controlcommandmanager.h>
 #include <control/controlworker.h>
+#include <util/processinfo.h>
 
 class ControlWorkerRequestTest : public Test
 {
@@ -87,6 +88,40 @@ TEST_F(ControlWorkerRequestTest, shortLastPart)
     ASSERT_TRUE(sendToWorker(serverSocket, data.last(1)));
     ASSERT_EQ(m_command, Control::CommandProg);
     ASSERT_EQ(m_args, QVariantList { "list" });
+}
+
+TEST_F(ControlWorkerRequestTest, serverProcessId)
+{
+    ASSERT_EQ(m_worker.serverProcessId(), 0);
+
+    ASSERT_NE(connectWorker(), nullptr);
+    ASSERT_EQ(m_worker.serverProcessId(), ProcessInfo::currentPid());
+}
+
+TEST_F(ControlWorkerRequestTest, trustServiceServer)
+{
+    QSignalSpy connectedSpy(&m_worker, &ControlWorker::connected);
+
+    m_worker.setServerTrust(ControlWorker::TrustServiceServer);
+
+    // Of this process, not of the service
+    ASSERT_FALSE(m_worker.connectToServer());
+    ASSERT_FALSE(m_worker.isConnected());
+    ASSERT_TRUE(m_worker.isServerRejected());
+    ASSERT_EQ(connectedSpy.count(), 0);
+}
+
+TEST_F(ControlWorkerRequestTest, trustUserServer)
+{
+    QSignalSpy connectedSpy(&m_worker, &ControlWorker::connected);
+
+    m_worker.setServerTrust(ControlWorker::TrustUserServer);
+
+    // Of this process
+    ASSERT_NE(connectWorker(), nullptr);
+    ASSERT_TRUE(m_worker.isConnected());
+    ASSERT_FALSE(m_worker.isServerRejected());
+    ASSERT_EQ(connectedSpy.count(), 1);
 }
 
 TEST_F(ControlWorkerRequestTest, reconnectAfterPart)

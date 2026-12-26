@@ -561,6 +561,31 @@ TEST_F(ControlCommandClientTest, sentPasswordNotSet)
     ASSERT_TRUE(addGroup(Control::CmdLineFull).ok);
 }
 
+TEST_F(ControlCommandClientTest, sentPasswordChanged)
+{
+    ASSERT_TRUE(sendPassword("password").ok);
+    ASSERT_TRUE(addGroup(Control::CmdLineFull).ok);
+
+    m_settings.setPassword("password2");
+    ASSERT_EQ(addGroup(Control::CmdLineFull).errorMessage, "Password required");
+
+    ASSERT_TRUE(sendPassword("password2").ok);
+    ASSERT_TRUE(addGroup(Control::CmdLineFull).ok);
+}
+
+TEST_F(ControlCommandClientTest, passwordSetAfterConnection)
+{
+    // As of a client connected without a password
+    m_worker->setIsClientValidated(true);
+    ASSERT_EQ(addGroup(Control::CmdLineFull).errorMessage, "Password required");
+
+    m_settings.setPassword({});
+    ASSERT_TRUE(sendPassword({}).ok);
+
+    m_settings.setPassword("password");
+    ASSERT_EQ(addGroup(Control::CmdLineFull).errorMessage, "Password required");
+}
+
 TEST_F(ControlCommandClientTest, sentPasswordOtherModes)
 {
     ASSERT_TRUE(sendPassword("password").ok);

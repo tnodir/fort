@@ -253,12 +253,18 @@ bool checkClientPassword(
     return true;
 }
 
+// The connection may be older than the current password
+bool isClientPasswordSent(const ControlWorker *w)
+{
+    return settings()->hasPassword() && w->passwordHash() == settings()->passwordHash();
+}
+
 bool checkCommandPassword(const ProcessCommandArgs &p, ProcessCommandResult &r)
 {
     if (windowManager()->isPasswordUnlocked())
         return true;
 
-    if (p.worker->isClientValidated()) {
+    if (isClientPasswordSent(p.worker)) {
         settings()->setPasswordTemporaryChecked(true);
         return true;
     }

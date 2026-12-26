@@ -17,6 +17,19 @@ inline constexpr int stopWaitPollMsecs = 100;
 inline constexpr int deleteWaitTimeoutMsecs = 10000;
 inline constexpr int deleteWaitPollMsecs = 100;
 
+// Zeroed on a failure
+SERVICE_STATUS_PROCESS queryServiceStatus(SvcHandle serviceHandle)
+{
+    SERVICE_STATUS_PROCESS status;
+    DWORD len = 0;
+    if (!serviceHandle
+            || !QueryServiceStatusEx(SC_HANDLE(serviceHandle), SC_STATUS_PROCESS_INFO,
+                    LPBYTE(&status), sizeof(status), &len))
+        return {};
+
+    return status;
+}
+
 }
 
 ServiceHandle::ServiceHandle(
@@ -38,6 +51,11 @@ bool ServiceHandle::queryIsRunning()
 bool ServiceHandle::queryIsStopped()
 {
     return queryState() == SERVICE_STOPPED;
+}
+
+quint32 ServiceHandle::queryProcessId()
+{
+    return queryServiceStatus(m_serviceHandle).dwProcessId;
 }
 
 bool ServiceHandle::startService()
@@ -130,11 +148,7 @@ bool ServiceHandle::setupServiceRestartConfig()
 
 quint32 ServiceHandle::queryState()
 {
-    SERVICE_STATUS status;
-    if (QueryServiceStatus(SC_HANDLE(m_serviceHandle), &status)) {
-        return status.dwCurrentState;
-    }
-    return 0;
+    return queryServiceStatus(m_serviceHandle).dwCurrentState;
 }
 
 bool ServiceHandle::tryCreateService(const CreateServiceArg &csa)

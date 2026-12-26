@@ -47,8 +47,9 @@ bool processConfManager_checkPassword(
     const bool ok =
             !settings()->hasPassword() || confManager->checkPassword(p.args.value(0).toString());
 
-    if (ok && !p.worker->isClientValidated()) {
+    if (ok) {
         p.worker->setIsClientValidated(true);
+        p.worker->setPasswordHash(settings()->passwordHash());
     }
 
     // The tray process checks the password by the service

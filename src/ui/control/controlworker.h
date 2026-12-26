@@ -14,6 +14,12 @@ class ControlWorker : public QObject
     Q_OBJECT
 
 public:
+    enum ServerTrust : qint8 {
+        TrustAnyServer = 0,
+        TrustUserServer, // a process of the current user
+        TrustServiceServer, // the running service
+    };
+
     static constexpr int defaultWaitMsecs = 700;
     // Over the usual copying of a large DB
     static constexpr int backupWaitMsecs = 5 * 60 * 1000;
@@ -32,6 +38,17 @@ public:
     bool isClientValidated() const { return m_isClientValidated; }
     void setIsClientValidated(bool v) { m_isClientValidated = v; }
 
+    // Of the password sent by the client: not valid after the password's change
+    QString passwordHash() const { return m_passwordHash; }
+    void setPasswordHash(const QString &v) { m_passwordHash = v; }
+
+    // Connect only to the trusted server's process
+    ServerTrust serverTrust() const { return m_serverTrust; }
+    void setServerTrust(ServerTrust v) { m_serverTrust = v; }
+
+    // The last answered server isn't a trusted one
+    bool isServerRejected() const { return m_isServerRejected; }
+
     bool isTryReconnect() const { return m_isTryReconnect; }
     void setIsTryReconnect(bool v) { m_isTryReconnect = v; }
 
@@ -48,6 +65,9 @@ public:
     // Unlike isConnected(), notices the disconnection not processed by the event loop yet
     bool checkConnected() const;
     QString errorString() const;
+
+    // 0, if unknown
+    quint32 serverProcessId() const;
 
     void setupForAsync();
     void closeForAsync();
@@ -97,6 +117,9 @@ private slots:
     void processRequest();
 
 private:
+    bool isServerTrusted() const;
+    bool checkServerTrusted();
+
     bool waitResultRead(const Control::Command &resultCommand, int msecs) const;
 
     bool sendRequest(Control::Command command, quint32 requestId, const QVariantList &args);
@@ -150,9 +173,12 @@ private:
 
     bool m_isServiceClient : 1 = false;
     bool m_isClientValidated : 1 = false;
+    bool m_isServerRejected : 1 = false;
     bool m_isTryReconnect : 1 = false;
     bool m_isReconnecting : 1 = false;
     bool m_isWaitingResult : 1 = false;
+
+    ServerTrust m_serverTrust = TrustAnyServer;
 
     QAtomicInt m_processing = 0;
 
@@ -164,6 +190,7 @@ private:
 
     QList<DeferredRequest> m_deferredRequests;
 
+    QString m_passwordHash;
     QString m_serverName;
     QLocalSocket *m_socket = nullptr;
     QTimer *m_reconnectTimer = nullptr;
