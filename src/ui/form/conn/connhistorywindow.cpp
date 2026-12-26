@@ -38,7 +38,7 @@ using namespace Fort;
 
 namespace {
 
-inline constexpr int connsHeaderVersion = 1;
+inline constexpr int connsHeaderVersion = 2;
 inline constexpr int trafHeaderVersion = 1;
 
 const char *const connsHeaderName = "connsHeader";
@@ -371,7 +371,7 @@ void ConnHistoryWindow::setupConnsHeader()
         { .column = ConnHistoryColumn::Protocol, .width = 60 },
         { .hidden = true, .column = ConnHistoryColumn::LocalIp, .width = 100 },
         { .hidden = true, .column = ConnHistoryColumn::LocalPort, .width = 80 },
-        { .column = ConnHistoryColumn::RemoteHostName, .width = 140 },
+        { .column = ConnHistoryColumn::RemoteHostName, .width = 155 },
         { .column = ConnHistoryColumn::RemoteIp, .width = 100 },
         { .column = ConnHistoryColumn::RemotePort, .width = 80 },
         { .column = ConnHistoryColumn::Country, .width = 30 },
@@ -380,8 +380,8 @@ void ConnHistoryWindow::setupConnsHeader()
         { .column = ConnHistoryColumn::Download, .width = 75 },
         { .column = ConnHistoryColumn::Upload, .width = 75 },
         { .column = ConnHistoryColumn::Sum, .width = 75 },
+        { .column = ConnHistoryColumn::Duration, .width = 65 },
         { .column = ConnHistoryColumn::Time, .width = 150 },
-        { .column = ConnHistoryColumn::Duration, .width = 80 },
     };
     static_assert(std::size(columnInfos) == int(ConnHistoryColumn::Count));
 

@@ -20,8 +20,8 @@ enum class ConnHistoryColumn : qint8 {
     Download,
     Upload,
     Sum,
-    Time,
     Duration,
+    Time,
     Count,
 };
 

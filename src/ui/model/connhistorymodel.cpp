@@ -32,8 +32,8 @@ inline constexpr ConnListColumn connListColumns[] = {
     ConnListColumn::Count, // Download
     ConnListColumn::Count, // Upload
     ConnListColumn::Count, // Sum
-    ConnListColumn::Time,
     ConnListColumn::Count, // Duration
+    ConnListColumn::Time,
 };
 static_assert(std::size(connListColumns) == int(ConnHistoryColumn::Count));
 
@@ -361,8 +361,8 @@ QString ConnHistoryModel::sqlOrderColumn() const
         "t.in_bytes", // Download
         "t.out_bytes", // Upload
         "t.in_bytes + t.out_bytes", // Sum
-        "t.conn_time", // Time
         "t.end_time - t.conn_time", // Duration
+        "t.conn_time", // Time
     };
 
     Q_ASSERT(sortColumn() >= 0 && sortColumn() < orderColumns.size());
