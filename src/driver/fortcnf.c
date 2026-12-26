@@ -25,23 +25,23 @@ FORT_API void fort_device_conf_open(PFORT_DEVICE_CONF device_conf)
     KeInitializeSpinLock(&device_conf->ref_lock);
 }
 
-FORT_API UINT16 fort_device_flag_set(PFORT_DEVICE_CONF device_conf, UINT16 flag, BOOL on)
+FORT_API UINT32 fort_device_flag_set(PFORT_DEVICE_CONF device_conf, UINT32 flag, BOOL on)
 {
-    return on ? InterlockedOr16(&device_conf->flags, flag)
-              : InterlockedAnd16(&device_conf->flags, ~flag);
+    return on ? InterlockedOr((volatile LONG *) &device_conf->flags, flag)
+              : InterlockedAnd((volatile LONG *) &device_conf->flags, ~flag);
 }
 
-FORT_API UINT16 fort_device_flags(PFORT_DEVICE_CONF device_conf)
+FORT_API UINT32 fort_device_flags(PFORT_DEVICE_CONF device_conf)
 {
     return fort_device_flag_set(device_conf, 0, TRUE);
 }
 
-FORT_API UINT16 fort_device_flag(PFORT_DEVICE_CONF device_conf, UINT16 flag)
+FORT_API UINT32 fort_device_flag(PFORT_DEVICE_CONF device_conf, UINT32 flag)
 {
     return fort_device_flags(device_conf) & flag;
 }
 
-FORT_API UINT16 fort_device_prov_flags_by_conf(
+FORT_API UINT32 fort_device_prov_flags_by_conf(
         PFORT_DEVICE_CONF device_conf, const FORT_CONF_FLAGS conf_flags)
 {
     const BOOL proxy_used = (fort_device_flag(device_conf, FORT_DEVICE_PROXY_USED) != 0);
@@ -54,7 +54,7 @@ FORT_API UINT16 fort_device_prov_flags_by_conf(
             | (proxy_used ? FORT_DEVICE_CLOSURE_FILTERS : 0);
 }
 
-FORT_API void fort_device_prov_flags_set(PFORT_DEVICE_CONF device_conf, UINT16 prov_flags)
+FORT_API void fort_device_prov_flags_set(PFORT_DEVICE_CONF device_conf, UINT32 prov_flags)
 {
     fort_device_flag_set(device_conf, (FORT_DEVICE_PROV_MASK & ~prov_flags), FALSE);
     fort_device_flag_set(device_conf, prov_flags, TRUE);

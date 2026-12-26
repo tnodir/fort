@@ -177,7 +177,7 @@ FORT_API void fort_callout_remove(void)
 }
 
 inline static NTSTATUS fort_callout_force_reauth_prov_recreate(
-        HANDLE engine, const FORT_CONF_FLAGS conf_flags, UINT16 changed_flags)
+        HANDLE engine, const FORT_CONF_FLAGS conf_flags, UINT32 changed_flags)
 {
     if ((changed_flags & FORT_CALLOUT_PROV_RECREATE_MASK) == 0)
         return STATUS_SUCCESS;
@@ -192,7 +192,7 @@ inline static NTSTATUS fort_callout_force_reauth_prov_recreate(
 }
 
 inline static NTSTATUS fort_callout_force_reauth_prov_conf_filters(
-        HANDLE engine, UINT16 prov_flags, UINT16 changed_flags)
+        HANDLE engine, UINT32 prov_flags, UINT32 changed_flags)
 {
     /* The provider's re-registration deletes the conf's filters too */
     if (changed_flags == 0)
@@ -218,7 +218,7 @@ inline static NTSTATUS fort_callout_force_reauth_prov_conf_filters(
 }
 
 inline static NTSTATUS fort_callout_force_reauth_prov_filters(
-        HANDLE engine, const FORT_CONF_FLAGS conf_flags, UINT16 prov_flags, UINT16 changed_flags)
+        HANDLE engine, const FORT_CONF_FLAGS conf_flags, UINT32 prov_flags, UINT32 changed_flags)
 {
     NTSTATUS status;
 
@@ -245,8 +245,8 @@ inline static NTSTATUS fort_callout_force_reauth_prov(const FORT_CONF_FLAGS conf
     PFORT_DEVICE_CONF device_conf = &fort_device()->conf;
 
     /* Compare with the registered provider's state, so the failed changes are retried */
-    const UINT16 prov_flags = fort_device_prov_flags_by_conf(device_conf, conf_flags);
-    const UINT16 changed_flags =
+    const UINT32 prov_flags = fort_device_prov_flags_by_conf(device_conf, conf_flags);
+    const UINT32 changed_flags =
             (fort_device_flags(device_conf) & FORT_DEVICE_PROV_MASK) ^ prov_flags;
 
     HANDLE engine;

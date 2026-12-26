@@ -27,16 +27,16 @@ typedef struct fort_conf_ref
     FORT_CONF conf;
 } FORT_CONF_REF, *PFORT_CONF_REF;
 
-#define FORT_DEVICE_BOOT_FILTER   0x0001
-#define FORT_DEVICE_STEALTH_MODE  0x0002
-#define FORT_DEVICE_FILTER_LOCALS 0x0004
+#define FORT_DEVICE_BOOT_FILTER   0x00000001
+#define FORT_DEVICE_STEALTH_MODE  0x00000002
+#define FORT_DEVICE_FILTER_LOCALS 0x00000004
 #define FORT_DEVICE_BOOT_CONF_MASK                                                                 \
     (FORT_DEVICE_BOOT_FILTER | FORT_DEVICE_FILTER_LOCALS | FORT_DEVICE_STEALTH_MODE)
 
-#define FORT_DEVICE_PROVIDER         0x0008
-#define FORT_DEVICE_FLOW_FILTERS     0x0010
-#define FORT_DEVICE_REDIRECT_FILTERS 0x0020
-#define FORT_DEVICE_CLOSURE_FILTERS  0x0040
+#define FORT_DEVICE_PROVIDER         0x00000008
+#define FORT_DEVICE_FLOW_FILTERS     0x00000010
+#define FORT_DEVICE_REDIRECT_FILTERS 0x00000020
+#define FORT_DEVICE_CLOSURE_FILTERS  0x00000040
 
 /* The registered provider's state: its objects, their boot conf and the conf's filters */
 #define FORT_DEVICE_PROV_MASK                                                                      \
@@ -44,21 +44,21 @@ typedef struct fort_conf_ref
             | FORT_DEVICE_REDIRECT_FILTERS | FORT_DEVICE_CLOSURE_FILTERS)
 
 /* The conf's */
-#define FORT_DEVICE_TRACE_EVENTS    0x0080
-#define FORT_DEVICE_FILTER_LOOPBACK 0x0100
-#define FORT_DEVICE_PROXY_USED      0x0200
+#define FORT_DEVICE_TRACE_EVENTS    0x00000080
+#define FORT_DEVICE_FILTER_LOOPBACK 0x00000100
+#define FORT_DEVICE_PROXY_USED      0x00000200
 
 /* The device's state */
-#define FORT_DEVICE_IS_LOADED           0x0400
-#define FORT_DEVICE_IS_OPENED           0x0800
-#define FORT_DEVICE_IS_VALIDATED        0x1000
-#define FORT_DEVICE_POWER_OFF           0x2000
-#define FORT_DEVICE_SHUTDOWN_REGISTERED 0x4000
-#define FORT_DEVICE_PS_ENUMERATED       0x8000
+#define FORT_DEVICE_IS_LOADED           0x00000400
+#define FORT_DEVICE_IS_OPENED           0x00000800
+#define FORT_DEVICE_IS_VALIDATED        0x00001000
+#define FORT_DEVICE_POWER_OFF           0x00002000
+#define FORT_DEVICE_SHUTDOWN_REGISTERED 0x00004000
+#define FORT_DEVICE_PS_ENUMERATED       0x00008000
 
 typedef struct fort_device_conf
 {
-    UINT16 volatile flags;
+    UINT32 volatile flags;
 
     FORT_CONF_RULES_GLOB volatile rules_glob; /* the unlocked hint of the rules->glob */
 
@@ -87,16 +87,16 @@ FORT_API void fort_conf_mem_free(PVOID p);
 
 FORT_API void fort_device_conf_open(PFORT_DEVICE_CONF device_conf);
 
-FORT_API UINT16 fort_device_flag_set(PFORT_DEVICE_CONF device_conf, UINT16 flag, BOOL on);
+FORT_API UINT32 fort_device_flag_set(PFORT_DEVICE_CONF device_conf, UINT32 flag, BOOL on);
 
-FORT_API UINT16 fort_device_flags(PFORT_DEVICE_CONF device_conf);
+FORT_API UINT32 fort_device_flags(PFORT_DEVICE_CONF device_conf);
 
-FORT_API UINT16 fort_device_flag(PFORT_DEVICE_CONF device_conf, UINT16 flag);
+FORT_API UINT32 fort_device_flag(PFORT_DEVICE_CONF device_conf, UINT32 flag);
 
-FORT_API UINT16 fort_device_prov_flags_by_conf(
+FORT_API UINT32 fort_device_prov_flags_by_conf(
         PFORT_DEVICE_CONF device_conf, const FORT_CONF_FLAGS conf_flags);
 
-FORT_API void fort_device_prov_flags_set(PFORT_DEVICE_CONF device_conf, UINT16 prov_flags);
+FORT_API void fort_device_prov_flags_set(PFORT_DEVICE_CONF device_conf, UINT32 prov_flags);
 
 FORT_API FORT_CONF_FLAGS fort_device_conf_flags(PFORT_DEVICE_CONF device_conf);
 
