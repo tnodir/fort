@@ -4,6 +4,9 @@
 #include <QLocalServer>
 #include <QLocalSocket>
 #include <QLoggingCategory>
+#include <QTimer>
+
+#include <memory>
 
 #include <fort_version.h>
 
@@ -19,6 +22,7 @@
 #include "command/controlcommandmanager.h"
 #include "command/controlcommandutil.h"
 #include "controlworker.h"
+#include "servicepipe.h"
 
 using namespace Fort;
 
@@ -27,6 +31,9 @@ namespace {
 const QLoggingCategory LC("control");
 
 inline constexpr int maxClientsCount = 9;
+
+// The pipe's name may be taken by another process
+inline constexpr int listenRetryMsecs = 1000;
 
 // Over the tray process's wait for the service, which checks the password
 inline constexpr int passwordResultWaitMsecs = 2 * ControlWorker::defaultWaitMsecs;
@@ -97,30 +104,76 @@ ControlWorker *ControlManager::newServiceClient(QObject *parent) const
 
 bool ControlManager::listen()
 {
-    if (m_server) {
-        return m_server->isListening();
-    }
+    if (m_server)
+        return true;
 
-    const bool isService = settings()->isService();
-
-    m_server = new QLocalServer(this);
-    m_server->setMaxPendingConnections(maxClientsCount);
-
-    m_server->setSocketOptions(
-            isService ? QLocalServer::WorldAccessOption : QLocalServer::NoOptions);
-
-    if (!m_server->listen(getServerName(isService))) {
-        qCWarning(LC) << "Server listen error:" << m_server->errorString();
+    QString errorString;
+    if (!openServer(errorString)) {
+        startListenTimer(errorString);
         return false;
     }
+
+    stopListenTimer();
+
+    return true;
+}
+
+bool ControlManager::openServer(QString &errorString)
+{
+    const bool isService = settings()->isService();
+    const QString serverName = getServerName(isService);
+
+    ServicePipe servicePipe;
+    if (isService && !servicePipe.create(serverName)) {
+        errorString = servicePipe.errorString();
+        return false;
+    }
+
+    auto server = std::make_unique<QLocalServer>();
+    server->setMaxPendingConnections(maxClientsCount);
+
+    if (!server->listen(serverName)) {
+        errorString = server->errorString();
+        return false;
+    }
+
+    m_server = server.release();
+    m_server->setParent(this);
 
     connect(m_server, &QLocalServer::newConnection, this, &ControlManager::onNewConnection);
 
     return true;
 }
 
+void ControlManager::startListenTimer(const QString &errorString)
+{
+    if (m_listenTimer && m_listenTimer->isActive())
+        return;
+
+    // Once, not by each retry
+    qCWarning(LC) << "Server listen error:" << errorString;
+
+    if (!m_listenTimer) {
+        m_listenTimer = new QTimer(this);
+        m_listenTimer->setInterval(listenRetryMsecs);
+
+        connect(m_listenTimer, &QTimer::timeout, this, &ControlManager::listen);
+    }
+
+    m_listenTimer->start();
+}
+
+void ControlManager::stopListenTimer()
+{
+    if (m_listenTimer) {
+        m_listenTimer->stop();
+    }
+}
+
 void ControlManager::close()
 {
+    stopListenTimer();
+
     if (m_server) {
         m_server->close();
         m_server = nullptr;
@@ -129,7 +182,10 @@ void ControlManager::close()
 
 void ControlManager::closeAllClients()
 {
-    for (ControlWorker *w : m_clients) {
+    // A closed client is removed from the list
+    const auto clients = m_clients;
+
+    for (ControlWorker *w : clients) {
         w->close();
     }
 }

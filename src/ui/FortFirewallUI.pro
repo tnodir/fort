@@ -78,6 +78,7 @@ SOURCES += \
     control/control.cpp \
     control/controlmanager.cpp \
     control/controlworker.cpp \
+    control/servicepipe.cpp \
     dns/dnsclientmanager.cpp \
     dns/dnshostsfile.cpp \
     dns/dnslocalnames.cpp \
@@ -567,6 +568,7 @@ HEADERS += \
     control/control_types.h \
     control/controlmanager.h \
     control/controlworker.h \
+    control/servicepipe.h \
     dns/dnsclientmanager.h \
     dns/dnshostsfile.h \
     dns/dnslocalnames.h \

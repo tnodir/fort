@@ -11,6 +11,7 @@
 #include "controlworker.h"
 
 QT_FORWARD_DECLARE_CLASS(QLocalServer)
+QT_FORWARD_DECLARE_CLASS(QTimer)
 
 class ControlManager : public QObject, public IocService
 {
@@ -27,6 +28,7 @@ public:
 
     ControlWorker *newServiceClient(QObject *parent = nullptr) const;
 
+    // Retries by the timer till close()
     bool listen();
     void close();
 
@@ -47,6 +49,11 @@ private slots:
     bool processRequest(Control::Command command, quint32 requestId, const QVariantList &args);
 
 private:
+    bool openServer(QString &errorString);
+
+    void startListenTimer(const QString &errorString);
+    void stopListenTimer();
+
     bool readPassword(ProcessCommandResult &r);
     bool postPassword(ControlWorker &w, Control::Command &resultCommand, ProcessCommandResult *r);
 
@@ -54,6 +61,7 @@ private:
 
 private:
     QLocalServer *m_server = nullptr;
+    QTimer *m_listenTimer = nullptr;
 
     QString m_password; // of the control client's command
 
