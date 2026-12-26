@@ -227,19 +227,16 @@ void FakeProxy::serveConn()
 
     TestSocket::setTimeout(socket);
 
-    if (m_options.silent) {
+    if (m_options.silent || !handshake(socket)) {
+        // The client closes it after handling the failure: wait() returns after that
         waitClose(socket);
-    } else if (handshake(socket)) {
-        if (m_options.resetAfterHandshake) {
-            ProxyRelayUtil::resetSocket(socket);
-            return;
-        }
-
-        if (m_udpSocket != INVALID_SOCKET) {
-            udpEcho(socket);
-        } else {
-            serveTunnel(socket);
-        }
+    } else if (m_options.resetAfterHandshake) {
+        ProxyRelayUtil::resetSocket(socket);
+        return;
+    } else if (m_udpSocket != INVALID_SOCKET) {
+        udpEcho(socket);
+    } else {
+        serveTunnel(socket);
     }
 
     ProxyRelayUtil::closeSocket(socket);
@@ -297,10 +294,8 @@ bool FakeProxy::socks5Connect(SOCKET socket)
 
     m_request = recvSocks5Address(socket, /*addressType=*/header.at(3));
 
-    if (m_options.silentRequest) {
-        waitClose(socket);
+    if (m_options.silentRequest)
         return false;
-    }
 
     const bool isUdp = (header.at(1) == socks5CommandUdpAssociate);
     const bool isFailedTarget =
