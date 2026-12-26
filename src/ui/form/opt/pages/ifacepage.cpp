@@ -273,6 +273,7 @@ void IfacePage::retranslateComboHotKey()
         TrayMenu::tr("Traffic"),
         TrayMenu::tr("Activity"),
         TrayMenu::tr("Connections"),
+        TrayMenu::tr("Connections History"),
         TrayMenu::tr("Filter Simulator"),
         TrayMenu::tr("Traffic Graph"),
         TrayMenu::tr("Filter Enabled"),
