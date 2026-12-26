@@ -94,6 +94,7 @@ ControlWorker *ControlManager::newServiceClient(QObject *parent) const
     socket->setParent(w);
     w->setupForAsync();
     w->setIsServiceClient(true);
+    w->setServerTrust(ControlWorker::TrustServiceServer);
 
     connect(w, &ControlWorker::requestReady, this, &ControlManager::processRequest);
 
