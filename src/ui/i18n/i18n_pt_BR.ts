@@ -4229,6 +4229,10 @@ Por favor verifique se existe outro programa com o mesmo caminho.</translation>
         <translation>Obsoletos</translation>
     </message>
     <message>
+        <source>System</source>
+        <translation>Do sistema</translation>
+    </message>
+    <message>
         <source>Filter by Groups</source>
         <translation>Filtrar por Grupos</translation>
     </message>

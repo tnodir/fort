@@ -4229,6 +4229,10 @@ Please check other program with the same path.</source>
         <translation>구식</translation>
     </message>
     <message>
+        <source>System</source>
+        <translation>시스템</translation>
+    </message>
+    <message>
         <source>Filter by Groups</source>
         <translation>그룹별로 필터링</translation>
     </message>

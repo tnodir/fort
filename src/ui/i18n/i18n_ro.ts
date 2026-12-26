@@ -4229,6 +4229,10 @@ Verificați dacă există alt program cu aceeași cale.</translation>
         <translation>Învechite</translation>
     </message>
     <message>
+        <source>System</source>
+        <translation>De sistem</translation>
+    </message>
+    <message>
         <source>Filter by Groups</source>
         <translation>Filtrează după grupuri</translation>
     </message>

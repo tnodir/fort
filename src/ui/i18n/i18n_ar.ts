@@ -4229,6 +4229,10 @@ Please check other program with the same path.</source>
         <translation>مفقود</translation>
     </message>
     <message>
+        <source>System</source>
+        <translation>النظام</translation>
+    </message>
+    <message>
         <source>Filter by Groups</source>
         <translation>تصفية حسب المجموعات</translation>
     </message>

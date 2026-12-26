@@ -4232,6 +4232,10 @@ Por favor, verifica si hay otro programa con la misma ruta.</translation>
         <translation>Obsoleto</translation>
     </message>
     <message>
+        <source>System</source>
+        <translation>Del sistema</translation>
+    </message>
+    <message>
         <source>Filter by Groups</source>
         <translation>Filtrar por grupos</translation>
     </message>

@@ -4229,6 +4229,10 @@ Please check other program with the same path.</source>
         <translation>Устаревшие</translation>
     </message>
     <message>
+        <source>System</source>
+        <translation>Системные</translation>
+    </message>
+    <message>
         <source>Filter by Groups</source>
         <translation>Фильтр по Группам</translation>
     </message>

@@ -4229,6 +4229,10 @@ Sprawdź inny program o tej samej ścieżce.</translation>
         <translation>Przestarzałe</translation>
     </message>
     <message>
+        <source>System</source>
+        <translation>Systemowe</translation>
+    </message>
+    <message>
         <source>Filter by Groups</source>
         <translation>Filtruj według grup</translation>
     </message>

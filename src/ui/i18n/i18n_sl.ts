@@ -4229,6 +4229,10 @@ Preverite drug program z isto potjo.</translation>
         <translation>Zastarelo</translation>
     </message>
     <message>
+        <source>System</source>
+        <translation>Sistemski</translation>
+    </message>
+    <message>
         <source>Filter by Groups</source>
         <translation>Filtriraj po skupinah</translation>
     </message>

@@ -4229,6 +4229,10 @@ Vui lòng kiểm tra chương trình khác có cùng đường dẫn.</translati
         <translation>Mục cũ</translation>
     </message>
     <message>
+        <source>System</source>
+        <translation>Hệ thống</translation>
+    </message>
+    <message>
         <source>Filter by Groups</source>
         <translation>Lọc theo nhóm</translation>
     </message>

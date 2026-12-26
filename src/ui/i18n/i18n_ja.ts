@@ -4229,6 +4229,10 @@ Please check other program with the same path.</source>
         <translation>廃止済み</translation>
     </message>
     <message>
+        <source>System</source>
+        <translation>システム</translation>
+    </message>
+    <message>
         <source>Filter by Groups</source>
         <translation>グループでフィルタリング</translation>
     </message>

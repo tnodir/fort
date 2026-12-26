@@ -4229,6 +4229,10 @@ Please check other program with the same path.</source>
         <translation>منسوخ</translation>
     </message>
     <message>
+        <source>System</source>
+        <translation>سیستمی</translation>
+    </message>
+    <message>
         <source>Filter by Groups</source>
         <translation>فیلتر بر اساس گروه‌ها</translation>
     </message>

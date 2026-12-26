@@ -4229,6 +4229,10 @@ Please check other program with the same path.</source>
         <translation>已废弃</translation>
     </message>
     <message>
+        <source>System</source>
+        <translation>系统</translation>
+    </message>
+    <message>
         <source>Filter by Groups</source>
         <translation>按组过滤</translation>
     </message>

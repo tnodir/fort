@@ -4229,6 +4229,10 @@ Controllare un altro programma con lo stesso percorso.</translation>
         <translation>Obsoleti</translation>
     </message>
     <message>
+        <source>System</source>
+        <translation>Di sistema</translation>
+    </message>
+    <message>
         <source>Filter by Groups</source>
         <translation>Filtra per gruppi</translation>
     </message>

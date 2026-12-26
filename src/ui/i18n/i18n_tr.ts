@@ -4228,6 +4228,10 @@ Lütfen aynı yolu kullanan başka bir programı dene.</translation>
         <translation>Eski</translation>
     </message>
     <message>
+        <source>System</source>
+        <translation>Sistem</translation>
+    </message>
+    <message>
         <source>Filter by Groups</source>
         <translation>Gruplara Göre Filtrele</translation>
     </message>
