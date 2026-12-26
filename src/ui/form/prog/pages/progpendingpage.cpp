@@ -27,6 +27,7 @@
 #include <util/iconcache.h>
 #include <util/net/netformatutil.h>
 #include <util/net/netutil.h>
+#include <util/stringutil.h>
 
 using namespace Fort;
 
@@ -48,6 +49,12 @@ inline constexpr int moveMargin = 6;
 QString textWithNote(const QString &text, const QString &note)
 {
     return QString("%1 (%2)").arg(text, note);
+}
+
+// The logged path is in lower case, the program's one is as on the disk
+QString appPathText(const App &app, const QString &appPath)
+{
+    return (app.appPath == appPath) ? StringUtil::firstLine(app.appOriginPath) : appPath;
 }
 
 QString hostText(const PendingConnCard &card)
@@ -538,12 +545,14 @@ void ProgPendingPage::updateCardProgram(const PendingConnCard &card)
     // The child process's connection is decided by the inherited program
     const QString &appPath = conn.inheritAppPath.isEmpty() ? conn.appPath : conn.inheritAppPath;
 
+    const QString appPathText = ::appPathText(app, appPath);
+
     m_labelIcon->setPixmap(appInfoCache()->appIcon(appPath).pixmap(appIconSize));
-    m_labelIcon->setToolTip(appPath);
+    m_labelIcon->setToolTip(appPathText);
 
     const QString appName = app.appName.isEmpty() ? appInfoCache()->appName(appPath) : app.appName;
 
-    setLineText(m_lineName, appName, /*toolTip=*/appPath);
+    setLineText(m_lineName, appName, /*toolTip=*/appPathText);
 
     // The line labels' indent depends on the style
     const int textIndent = ControlUtil::lineEditTextIndent(m_lineName);
@@ -557,7 +566,7 @@ void ProgPendingPage::updateCardProcess(const PendingConnCard &card)
     const auto conn = card.connRow();
 
     // The paths differ for a wildcard program's connections and a child process
-    setLineText(m_linePath, conn.appPath);
+    setLineText(m_linePath, appPathText(app(), conn.appPath));
     m_linePath->setMaximumWidth(ControlUtil::lineEditTextWidth(m_linePath));
 
     m_labelPid->setText(QString("(%1)").arg(conn.pid));
