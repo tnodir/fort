@@ -210,10 +210,15 @@ public:
     QSize dialogSize(const QString &group) const { return value(group + "/size").toSize(); }
     void setDialogSize(const QString &group, const QSize &v) { setValue(group + "/size", v); }
 
-    // The Activity window is docked by default
+    // The Activity and Connections History windows are docked by default
+    static bool defaultWindowDocked(const QString &group)
+    {
+        return group == activityWindowGroup() || group == connHistoryWindowGroup();
+    }
+
     bool windowDocked(const QString &group) const
     {
-        return valueBool(group + "/docked", group == activityWindowGroup());
+        return valueBool(group + "/docked", defaultWindowDocked(group));
     }
     void setWindowDocked(const QString &group, bool on) { setValue(group + "/docked", on); }
 
