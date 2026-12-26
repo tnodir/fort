@@ -207,6 +207,20 @@ begin
   SuppressibleMsgBox(ErrorMsg, mbError, MB_OK, IDOK);
 end;
 
+function ExecWithLog(const Filename, Params: String; var ResultCode: Integer): Boolean;
+begin
+  { Setup logs only the [Run] entries itself }
+  Log('-- Exec --');
+  Log('Filename: ' + Filename);
+  Log('Parameters: ' + Params);
+
+  { A 32-bit installer's Exec() runs a .bat by the 32-bit cmd (unlike a [Run] entry) }
+  Result := ExecWithNativeSysDir(Filename, Params, '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
+
+  if Result then
+    Log('Process exit code: ' + IntToStr(ResultCode));
+end;
+
 procedure ReinstallDriver();
 var
   LogDir: String;
@@ -218,12 +232,11 @@ begin
 
   WizardForm.StatusLabel.Caption := CustomMessage('InstallingDriver');
 
-  { The script picks the driver by PROCESSOR_ARCHITECTURE: run it by the native cmd,
-    as Exec() of a 32-bit installer runs a .bat by the 32-bit one (unlike a [Run] entry).
+  { The script picks the driver by PROCESSOR_ARCHITECTURE: run it by the native cmd.
     The hidden script reports an error by its exit code: /SILENT doesn't pause it }
-  if not ExecWithNativeSysDir(ExpandConstant('{cmd}'),
-      '/C ""' + ExpandConstant('{app}\driver\scripts\reinstall.bat') + '" /SILENT"', '',
-      SW_HIDE, ewWaitUntilTerminated, ResultCode) then
+  if not ExecWithLog(ExpandConstant('{cmd}'),
+      '/C ""' + ExpandConstant('{app}\driver\scripts\reinstall.bat') + '" /SILENT"',
+      ResultCode) then
     ErrorMsg := ExecErrorMessage(ExpandConstant('{cmd}'), ResultCode)
   else if ResultCode <> 0 then
     ErrorMsg := FmtMessage(CustomMessage('DriverInstallError'), [IntToStr(ResultCode)])
@@ -245,7 +258,7 @@ begin
   Path := ExpandConstant('{#APP_EXE}');
 
   { The exit code is the Windows error code: a [Run] entry ignores it }
-  if not Exec(Path, '-i service', '', SW_HIDE, ewWaitUntilTerminated, ResultCode) then
+  if not ExecWithLog(Path, '-i service', ResultCode) then
     ShowInstallError(ExecErrorMessage(Path, ResultCode))
   else if ResultCode <> 0 then
     ShowInstallError(FmtMessage(CustomMessage('ServiceInstallError'), [IntToStr(ResultCode)])
