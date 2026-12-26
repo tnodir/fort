@@ -158,6 +158,9 @@ void ServiceManager::setupConfManager()
     auto confManager = Fort::dependency<ConfManager>();
 
     connect(confManager, &ConfManager::iniChanged, this, &ServiceManager::setupByConfIni);
+
+    // The running state is reported before the conf is loaded, the stop is accepted since then
+    setupByConfIni();
 }
 
 void ServiceManager::setupByConfIni()
