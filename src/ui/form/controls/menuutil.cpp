@@ -57,6 +57,14 @@ QMenu *MenuUtil::createMenu(QWidget *parent)
 QMenu *MenuUtil::createMenuByLayout(QBoxLayout *layout, QWidget *parent)
 {
     auto menu = new FocusableMenu(parent);
+
+    setMenuLayout(menu, layout);
+
+    return menu;
+}
+
+void MenuUtil::setMenuLayout(QMenu *menu, QBoxLayout *layout)
+{
     auto wa = new QWidgetAction(menu);
 
     auto menuWidget = new MenuWidget(menu, wa);
@@ -64,8 +72,6 @@ QMenu *MenuUtil::createMenuByLayout(QBoxLayout *layout, QWidget *parent)
 
     wa->setDefaultWidget(menuWidget);
     menu->addAction(wa);
-
-    return menu;
 }
 
 QAction *MenuUtil::addAction(QMenu *menu, const AddActionArgs &a)

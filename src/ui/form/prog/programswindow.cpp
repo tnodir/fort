@@ -34,13 +34,13 @@
 #include <model/proxylistmodel.h>
 #include <model/rulelistmodel.h>
 #include <user/iniuser.h>
-#include <util/conf/confutil.h>
 #include <util/fileutil.h>
 #include <util/iconcache.h>
 #include <util/iconutil.h>
 #include <util/net/actionrange.h>
 #include <util/window/widgetwindowstatewatcher.h>
 
+#include "appgroupsmenu.h"
 #include "programeditdialog.h"
 #include "programscontroller.h"
 
@@ -376,12 +376,16 @@ void ProgramsWindow::setupEditMenuProgramActions(QMenu *menu)
 
 void ProgramsWindow::setupEditMenuAssignActions(QMenu *menu)
 {
-    setupGroupsMenu(menu);
+    m_groupsMenu = new AppGroupsMenu(menu);
+    m_groupsMenu->setObjectName("groupsMenu");
+    menu->addMenu(m_groupsMenu);
 
     m_actAddRule = menu->addAction(IconCache::icon(":/icons/script.png"), QString());
     m_actAddRule->setObjectName("actAddRule");
 
     setupProxyMenu(menu);
+
+    setupAssignMenuConnections();
 }
 
 void ProgramsWindow::setupEditMenuPathActions(QMenu *menu)
@@ -421,7 +425,6 @@ void ProgramsWindow::setupEditMenuMiscActions(QMenu *menu)
 
 void ProgramsWindow::setupEditMenuConnections()
 {
-    connect(m_actAddRule, &QAction::triggered, this, &ProgramsWindow::addRuleToSelectedApps);
     connect(m_actAllowApp, &QAction::triggered, this,
             [&] { updateSelectedApps(App::ActionAllow); });
     connect(m_actBlockApp, &QAction::triggered, this,
@@ -466,79 +469,16 @@ void ProgramsWindow::setupTimerMenuActions()
     });
 }
 
-void ProgramsWindow::setupGroupsMenu(QMenu *menu)
+void ProgramsWindow::setupAssignMenuConnections()
 {
-    m_groupsMenuLayout = new QVBoxLayout();
+    // The menus are applied to the programs selected at their opening: the changed ones may leave
+    // the filtered list
+    connect(m_groupsMenu, &QMenu::aboutToShow, this,
+            [&] { m_groupsMenu->setAppIdList(selectedAppIdList()); });
+    connect(m_groupsMenu, &AppGroupsMenu::groupSwitched, ctrl(),
+            &ProgramsController::updateAppsGroup);
 
-    m_groupsMenu = MenuUtil::createMenuByLayout(m_groupsMenuLayout, menu);
-    m_groupsMenu->setObjectName("groupsMenu");
-    m_groupsMenu->setIcon(IconCache::icon(":/icons/application_double.png"));
-
-    menu->addMenu(m_groupsMenu);
-
-    connect(m_groupsMenu, &QMenu::aboutToShow, this, &ProgramsWindow::updateGroupsMenu);
-}
-
-void ProgramsWindow::updateGroupsMenu()
-{
-    ControlUtil::clearLayout(m_groupsMenuLayout);
-
-    const auto appIdList = selectedAppIdList();
-    const auto masks = selectedAppsGroupsMasks(appIdList);
-
-    const auto groupsModel = groupListModel();
-    const int count = qMin(groupsModel->rowCount(), ConfUtil::groupMaxCount());
-
-    for (int row = 0; row < count; ++row) {
-        const auto &groupRow = groupsModel->groupRowAt(row);
-        m_groupsMenuLayout->addWidget(createGroupMenuCheckBox(appIdList, groupRow, masks));
-    }
-}
-
-std::pair<quint32, quint32> ProgramsWindow::selectedAppsGroupsMasks(
-        const QVector<qint64> &appIdList) const
-{
-    quint32 allMask = appIdList.isEmpty() ? 0 : quint32(-1);
-    quint32 anyMask = 0;
-
-    for (const qint64 appId : appIdList) {
-        const quint32 groups = confAppManager()->appById(appId).groups;
-        allMask &= groups;
-        anyMask |= groups;
-    }
-
-    return { allMask, anyMask };
-}
-
-QCheckBox *ProgramsWindow::createGroupMenuCheckBox(const QVector<qint64> &appIdList,
-        const GroupRow &groupRow, std::pair<quint32, quint32> masks)
-{
-    const quint32 bit = (quint32(1) << (groupRow.groupId - 1));
-    const bool isAll = (masks.first & bit) != 0;
-    const bool isMixed = !isAll && (masks.second & bit) != 0;
-
-    Qt::CheckState state = Qt::Unchecked;
-    if (isAll) {
-        state = Qt::Checked;
-    } else if (isMixed) {
-        state = Qt::PartiallyChecked;
-    }
-
-    const QString text = GroupsSelector::groupText(groupRow, GroupListModel::menuLabel(groupRow));
-
-    auto cb = new QCheckBox(text, m_groupsMenu);
-    cb->setTristate(isMixed);
-    cb->setCheckState(state);
-
-    connect(cb, &QCheckBox::clicked, this, [this, cb, appIdList, groupId = groupRow.groupId] {
-        if (cb->isTristate()) {
-            cb->setTristate(false);
-            cb->setCheckState(Qt::Checked);
-        }
-        ctrl()->updateAppsGroup(appIdList, groupId, cb->isChecked());
-    });
-
-    return cb;
+    connect(m_actAddRule, &QAction::triggered, this, &ProgramsWindow::addRuleToSelectedApps);
 }
 
 void ProgramsWindow::addRuleToSelectedApps()

@@ -24,6 +24,7 @@ public:
 
     static QMenu *createMenu(QWidget *parent = nullptr);
     static QMenu *createMenuByLayout(QBoxLayout *layout, QWidget *parent);
+    static void setMenuLayout(QMenu *menu, QBoxLayout *layout);
 
     static QAction *addAction(QMenu *menu, const AddActionArgs &a);
     static void setActionCheckable(QAction *action, bool checked = false);
