@@ -159,7 +159,7 @@ void ProgramsWindow::retranslateUi()
     m_actRemoveApp->setText(tr("Remove"));
 
     m_groupsMenu->setTitle(AppListModel::columnName(AppListColumn::Groups));
-    m_actSelectRule->setText(QCoreApplication::translate("RuleSelector", "Select Rule"));
+    m_actAddRule->setText(QCoreApplication::translate("RuleSetArea", "Add Rule"));
     m_proxyMenu->setTitle(AppListModel::columnName(AppListColumn::Proxy));
 
     m_actAppCopyPath->setText(tr("Copy Path"));
@@ -378,8 +378,8 @@ void ProgramsWindow::setupEditMenuAssignActions(QMenu *menu)
 {
     setupGroupsMenu(menu);
 
-    m_actSelectRule = menu->addAction(IconCache::icon(":/icons/script.png"), QString());
-    m_actSelectRule->setObjectName("actSelectRule");
+    m_actAddRule = menu->addAction(IconCache::icon(":/icons/script.png"), QString());
+    m_actAddRule->setObjectName("actAddRule");
 
     setupProxyMenu(menu);
 }
@@ -421,7 +421,7 @@ void ProgramsWindow::setupEditMenuMiscActions(QMenu *menu)
 
 void ProgramsWindow::setupEditMenuConnections()
 {
-    connect(m_actSelectRule, &QAction::triggered, this, &ProgramsWindow::selectRuleForSelectedApps);
+    connect(m_actAddRule, &QAction::triggered, this, &ProgramsWindow::addRuleToSelectedApps);
     connect(m_actAllowApp, &QAction::triggered, this,
             [&] { updateSelectedApps(App::ActionAllow); });
     connect(m_actBlockApp, &QAction::triggered, this,
@@ -539,7 +539,7 @@ QCheckBox *ProgramsWindow::createGroupMenuCheckBox(const QVector<qint64> &appIdL
     return cb;
 }
 
-void ProgramsWindow::selectRuleForSelectedApps()
+void ProgramsWindow::addRuleToSelectedApps()
 {
     const auto appIdList = selectedAppIdList();
     if (appIdList.isEmpty())
@@ -865,7 +865,7 @@ void ProgramsWindow::refreshTableAppsChanged()
     const bool appSelected = (appIndex >= 0);
     m_timerMenu->setEnabled(appSelected);
     m_groupsMenu->setEnabled(appSelected && groupListModel()->rowCount() > 0);
-    m_actSelectRule->setEnabled(appSelected);
+    m_actAddRule->setEnabled(appSelected);
     m_proxyMenu->setEnabled(appSelected && Proxy::isSupported());
     m_actAllowApp->setEnabled(appSelected);
     m_actBlockApp->setEnabled(appSelected);

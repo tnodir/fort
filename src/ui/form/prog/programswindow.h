@@ -74,7 +74,7 @@ private:
     std::pair<quint32, quint32> selectedAppsGroupsMasks(const QVector<qint64> &appIdList) const;
     QCheckBox *createGroupMenuCheckBox(const QVector<qint64> &appIdList, const GroupRow &groupRow,
             std::pair<quint32, quint32> masks);
-    void selectRuleForSelectedApps();
+    void addRuleToSelectedApps();
     void setupProxyMenu(QMenu *menu);
     void updateProxyMenu();
     int selectedAppsCommonProxyId(const QVector<qint64> &appIdList) const;
@@ -133,7 +133,7 @@ private:
     QActionGroup *m_timerMenuActions = nullptr;
     QMenu *m_groupsMenu = nullptr;
     QVBoxLayout *m_groupsMenuLayout = nullptr;
-    QAction *m_actSelectRule = nullptr;
+    QAction *m_actAddRule = nullptr;
     QMenu *m_proxyMenu = nullptr;
     QActionGroup *m_proxyMenuActions = nullptr;
     QAction *m_actAllowApp = nullptr;
