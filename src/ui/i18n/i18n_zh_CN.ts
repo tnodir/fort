@@ -5287,6 +5287,47 @@ The checked ones are added to the Programs list as allowed, so they aren&apos;t 
     </message>
 </context>
 <context>
+    <name>SetupStatisticsPage</name>
+    <message>
+        <source>Statistics</source>
+        <translation>统计数据</translation>
+    </message>
+    <message>
+        <source>Fort Firewall can collect the programs&apos; traffic and connections to show them later. The data stays on this computer.
+
+The time of its keeping is in the Statistics tab of the Options.</source>
+        <translation>Fort Firewall 可以收集程序的流量和连接，以便日后显示。数据保留在这台计算机上。
+
+数据的保留时间位于选项的“统计数据”选项卡中。</translation>
+    </message>
+    <message>
+        <source>Collect Traffic Statistics</source>
+        <translation>收集流量统计数据</translation>
+    </message>
+    <message>
+        <source>Collect blocked connections</source>
+        <translation>收集被阻止的连接</translation>
+    </message>
+    <message>
+        <source>Collect history of connections</source>
+        <translation>收集连接历史记录</translation>
+    </message>
+    <message>
+        <source>The programs&apos; traffic by hours, days and months: it&apos;s shown in the Traffic window.</source>
+        <translation>程序按小时、按天和按月的流量：显示在“数据流量”窗口中。</translation>
+    </message>
+    <message>
+        <source>The Connections window shows what was blocked and why.</source>
+        <translation>“连接”窗口显示被阻止的内容及其原因。</translation>
+    </message>
+    <message>
+        <source>The allowed connections with their traffic, kept after they are closed: by default %1 days, and the hosts&apos; traffic %2 days.
+With the Windows Service installed, the other users of this computer can read them.</source>
+        <translation>已允许的连接及其流量，在连接关闭后仍会保留：默认 %1 天，主机的流量默认 %2 天。
+安装 Windows 服务后，这台计算机的其他用户可以读取它们。</translation>
+    </message>
+</context>
+<context>
     <name>SetupWizardWindow</name>
     <message>
         <source>Back</source>

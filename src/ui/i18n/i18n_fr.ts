@@ -5287,6 +5287,47 @@ Ceux qui sont cochés sont ajoutés à la liste des Programmes comme autorisés 
     </message>
 </context>
 <context>
+    <name>SetupStatisticsPage</name>
+    <message>
+        <source>Statistics</source>
+        <translation>Statistiques</translation>
+    </message>
+    <message>
+        <source>Fort Firewall can collect the programs&apos; traffic and connections to show them later. The data stays on this computer.
+
+The time of its keeping is in the Statistics tab of the Options.</source>
+        <translation>Fort Firewall peut collecter le trafic et les connexions des programmes pour les afficher plus tard. Les données restent sur cet ordinateur.
+
+Leur durée de conservation se trouve dans l&apos;onglet Statistiques des Options.</translation>
+    </message>
+    <message>
+        <source>Collect Traffic Statistics</source>
+        <translation>Collecter des statistiques du trafic</translation>
+    </message>
+    <message>
+        <source>Collect blocked connections</source>
+        <translation>Collecter les connexions bloquées</translation>
+    </message>
+    <message>
+        <source>Collect history of connections</source>
+        <translation>Collecter l&apos;historique des connexions</translation>
+    </message>
+    <message>
+        <source>The programs&apos; traffic by hours, days and months: it&apos;s shown in the Traffic window.</source>
+        <translation>Le trafic des programmes par heures, jours et mois : il est affiché dans la fenêtre Trafic.</translation>
+    </message>
+    <message>
+        <source>The Connections window shows what was blocked and why.</source>
+        <translation>La fenêtre Connexions montre ce qui a été bloqué et pourquoi.</translation>
+    </message>
+    <message>
+        <source>The allowed connections with their traffic, kept after they are closed: by default %1 days, and the hosts&apos; traffic %2 days.
+With the Windows Service installed, the other users of this computer can read them.</source>
+        <translation>Les connexions autorisées avec leur trafic, conservées après leur fermeture : par défaut %1 jours, et le trafic des hôtes %2 jours.
+Avec le Service Windows installé, les autres utilisateurs de cet ordinateur peuvent les lire.</translation>
+    </message>
+</context>
+<context>
     <name>SetupWizardWindow</name>
     <message>
         <source>Back</source>

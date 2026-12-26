@@ -5287,6 +5287,47 @@ Cele bifate sunt adăugate în lista Programe ca permise, deci nu sunt blocate �
     </message>
 </context>
 <context>
+    <name>SetupStatisticsPage</name>
+    <message>
+        <source>Statistics</source>
+        <translation>Statistici</translation>
+    </message>
+    <message>
+        <source>Fort Firewall can collect the programs&apos; traffic and connections to show them later. The data stays on this computer.
+
+The time of its keeping is in the Statistics tab of the Options.</source>
+        <translation>Fort Firewall poate colecta traficul și conexiunile programelor pentru a le afișa mai târziu. Datele rămân pe acest computer.
+
+Durata păstrării lor este în fila Statistici din Opțiuni.</translation>
+    </message>
+    <message>
+        <source>Collect Traffic Statistics</source>
+        <translation>Colectează statisticile de trafic</translation>
+    </message>
+    <message>
+        <source>Collect blocked connections</source>
+        <translation>Colectează conexiunile blocate</translation>
+    </message>
+    <message>
+        <source>Collect history of connections</source>
+        <translation>Colectează istoricul conexiunilor</translation>
+    </message>
+    <message>
+        <source>The programs&apos; traffic by hours, days and months: it&apos;s shown in the Traffic window.</source>
+        <translation>Traficul programelor pe ore, zile și luni: este afișat în fereastra Trafic.</translation>
+    </message>
+    <message>
+        <source>The Connections window shows what was blocked and why.</source>
+        <translation>Fereastra Conexiuni arată ce a fost blocat și de ce.</translation>
+    </message>
+    <message>
+        <source>The allowed connections with their traffic, kept after they are closed: by default %1 days, and the hosts&apos; traffic %2 days.
+With the Windows Service installed, the other users of this computer can read them.</source>
+        <translation>Conexiunile permise cu traficul lor, păstrate după închidere: implicit %1 zile, iar traficul gazdelor %2 zile.
+Cu Serviciul Windows instalat, ceilalți utilizatori ai acestui computer le pot citi.</translation>
+    </message>
+</context>
+<context>
     <name>SetupWizardWindow</name>
     <message>
         <source>Back</source>

@@ -5287,6 +5287,47 @@ Các dịch vụ được chọn sẽ được thêm vào danh sách Chương tr
     </message>
 </context>
 <context>
+    <name>SetupStatisticsPage</name>
+    <message>
+        <source>Statistics</source>
+        <translation>Thống kê</translation>
+    </message>
+    <message>
+        <source>Fort Firewall can collect the programs&apos; traffic and connections to show them later. The data stays on this computer.
+
+The time of its keeping is in the Statistics tab of the Options.</source>
+        <translation>Fort Firewall có thể thu thập lưu lượng và kết nối của các chương trình để hiển thị sau này. Dữ liệu được giữ lại trên máy tính này.
+
+Thời gian lưu giữ nằm trong thẻ Thống kê của Tùy chọn.</translation>
+    </message>
+    <message>
+        <source>Collect Traffic Statistics</source>
+        <translation>Thu thập thống kê lưu lượng</translation>
+    </message>
+    <message>
+        <source>Collect blocked connections</source>
+        <translation>Thu thập các kết nối bị chặn</translation>
+    </message>
+    <message>
+        <source>Collect history of connections</source>
+        <translation>Thu thập lịch sử kết nối</translation>
+    </message>
+    <message>
+        <source>The programs&apos; traffic by hours, days and months: it&apos;s shown in the Traffic window.</source>
+        <translation>Lưu lượng của các chương trình theo giờ, ngày và tháng: được hiển thị trong cửa sổ Lưu lượng.</translation>
+    </message>
+    <message>
+        <source>The Connections window shows what was blocked and why.</source>
+        <translation>Cửa sổ Kết nối cho biết những gì đã bị chặn và tại sao.</translation>
+    </message>
+    <message>
+        <source>The allowed connections with their traffic, kept after they are closed: by default %1 days, and the hosts&apos; traffic %2 days.
+With the Windows Service installed, the other users of this computer can read them.</source>
+        <translation>Các kết nối được cho phép cùng lưu lượng của chúng, được giữ lại sau khi đóng: mặc định %1 ngày, và lưu lượng của các máy %2 ngày.
+Khi Dịch vụ Windows được cài đặt, những người dùng khác của máy tính này có thể đọc chúng.</translation>
+    </message>
+</context>
+<context>
     <name>SetupWizardWindow</name>
     <message>
         <source>Back</source>

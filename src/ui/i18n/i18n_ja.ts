@@ -5287,6 +5287,47 @@ The checked ones are added to the Programs list as allowed, so they aren&apos;t 
     </message>
 </context>
 <context>
+    <name>SetupStatisticsPage</name>
+    <message>
+        <source>Statistics</source>
+        <translation>統計</translation>
+    </message>
+    <message>
+        <source>Fort Firewall can collect the programs&apos; traffic and connections to show them later. The data stays on this computer.
+
+The time of its keeping is in the Statistics tab of the Options.</source>
+        <translation>Fort Firewall はプログラムのトラフィックと接続を収集し、後で表示できます。データはこのコンピューターに残ります。
+
+保存期間は、オプションの統計タブにあります。</translation>
+    </message>
+    <message>
+        <source>Collect Traffic Statistics</source>
+        <translation>トラフィック統計を収集する</translation>
+    </message>
+    <message>
+        <source>Collect blocked connections</source>
+        <translation>ブロックされた接続を収集する</translation>
+    </message>
+    <message>
+        <source>Collect history of connections</source>
+        <translation>接続履歴を収集する</translation>
+    </message>
+    <message>
+        <source>The programs&apos; traffic by hours, days and months: it&apos;s shown in the Traffic window.</source>
+        <translation>プログラムの時間、日、月ごとのトラフィックです。トラフィックウィンドウに表示されます。</translation>
+    </message>
+    <message>
+        <source>The Connections window shows what was blocked and why.</source>
+        <translation>接続ウィンドウに、何がなぜブロックされたかが表示されます。</translation>
+    </message>
+    <message>
+        <source>The allowed connections with their traffic, kept after they are closed: by default %1 days, and the hosts&apos; traffic %2 days.
+With the Windows Service installed, the other users of this computer can read them.</source>
+        <translation>許可された接続とそのトラフィックを、接続が閉じた後も保存します。既定では %1 日間、ホストのトラフィックは %2 日間です。
+Windows サービスがインストールされている場合、このコンピューターの他のユーザーも読み取れます。</translation>
+    </message>
+</context>
+<context>
     <name>SetupWizardWindow</name>
     <message>
         <source>Back</source>

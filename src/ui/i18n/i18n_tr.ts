@@ -5286,6 +5286,47 @@ The checked ones are added to the Programs list as allowed, so they aren&apos;t 
     </message>
 </context>
 <context>
+    <name>SetupStatisticsPage</name>
+    <message>
+        <source>Statistics</source>
+        <translation>İstatistikler</translation>
+    </message>
+    <message>
+        <source>Fort Firewall can collect the programs&apos; traffic and connections to show them later. The data stays on this computer.
+
+The time of its keeping is in the Statistics tab of the Options.</source>
+        <translation>Fort Firewall, programların trafiğini ve bağlantılarını daha sonra göstermek için toplayabilir. Veriler bu bilgisayarda kalır.
+
+Saklama süreleri Ayarlar&apos;ın İstatistikler sekmesindedir.</translation>
+    </message>
+    <message>
+        <source>Collect Traffic Statistics</source>
+        <translation>Trafik İstatistiklerini Topla</translation>
+    </message>
+    <message>
+        <source>Collect blocked connections</source>
+        <translation>Engellenen Bağlantıları Topla</translation>
+    </message>
+    <message>
+        <source>Collect history of connections</source>
+        <translation>Bağlantı Geçmişini Topla</translation>
+    </message>
+    <message>
+        <source>The programs&apos; traffic by hours, days and months: it&apos;s shown in the Traffic window.</source>
+        <translation>Programların saatlik, günlük ve aylık trafiği: Trafik penceresinde gösterilir.</translation>
+    </message>
+    <message>
+        <source>The Connections window shows what was blocked and why.</source>
+        <translation>Bağlantılar penceresi neyin neden engellendiğini gösterir.</translation>
+    </message>
+    <message>
+        <source>The allowed connections with their traffic, kept after they are closed: by default %1 days, and the hosts&apos; traffic %2 days.
+With the Windows Service installed, the other users of this computer can read them.</source>
+        <translation>İzin verilen bağlantılar trafikleriyle birlikte, kapandıktan sonra da saklanır: varsayılan olarak %1 gün, sunucuların trafiği %2 gün.
+Windows Hizmeti kuruluysa bu bilgisayarın diğer kullanıcıları bunları okuyabilir.</translation>
+    </message>
+</context>
+<context>
     <name>SetupWizardWindow</name>
     <message>
         <source>Back</source>

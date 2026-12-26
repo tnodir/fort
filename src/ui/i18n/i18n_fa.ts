@@ -5287,6 +5287,47 @@ The checked ones are added to the Programs list as allowed, so they aren&apos;t 
     </message>
 </context>
 <context>
+    <name>SetupStatisticsPage</name>
+    <message>
+        <source>Statistics</source>
+        <translation>آمار</translation>
+    </message>
+    <message>
+        <source>Fort Firewall can collect the programs&apos; traffic and connections to show them later. The data stays on this computer.
+
+The time of its keeping is in the Statistics tab of the Options.</source>
+        <translation>Fort Firewall می‌تواند ترافیک و اتصال‌های برنامه‌ها را جمع‌آوری کند تا بعداً نشان دهد. داده‌ها در همین رایانه می‌مانند.
+
+مدت نگهداری آن‌ها در زبانه آمار تنظیمات است.</translation>
+    </message>
+    <message>
+        <source>Collect Traffic Statistics</source>
+        <translation>جمع‌آوری آمار ترافیک</translation>
+    </message>
+    <message>
+        <source>Collect blocked connections</source>
+        <translation>ثبت اتصال‌های مسدود</translation>
+    </message>
+    <message>
+        <source>Collect history of connections</source>
+        <translation>ثبت تاریخچه اتصال‌ها</translation>
+    </message>
+    <message>
+        <source>The programs&apos; traffic by hours, days and months: it&apos;s shown in the Traffic window.</source>
+        <translation>ترافیک برنامه‌ها بر حسب ساعت، روز و ماه: در پنجره ترافیک نشان داده می‌شود.</translation>
+    </message>
+    <message>
+        <source>The Connections window shows what was blocked and why.</source>
+        <translation>پنجره اتصال‌ها نشان می‌دهد چه چیزی و چرا مسدود شده است.</translation>
+    </message>
+    <message>
+        <source>The allowed connections with their traffic, kept after they are closed: by default %1 days, and the hosts&apos; traffic %2 days.
+With the Windows Service installed, the other users of this computer can read them.</source>
+        <translation>اتصال‌های مجاز با ترافیک آن‌ها که پس از بسته شدن نیز نگهداری می‌شوند: به‌طور پیش‌فرض %1 روز، و ترافیک میزبان‌ها %2 روز.
+اگر سرویس ویندوز نصب باشد، کاربران دیگر این رایانه می‌توانند آن‌ها را بخوانند.</translation>
+    </message>
+</context>
+<context>
     <name>SetupWizardWindow</name>
     <message>
         <source>Back</source>

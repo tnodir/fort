@@ -5287,6 +5287,47 @@ Die ausgewählten werden als erlaubt zur Liste der Programme hinzugefügt, sodas
     </message>
 </context>
 <context>
+    <name>SetupStatisticsPage</name>
+    <message>
+        <source>Statistics</source>
+        <translation>Statistiken</translation>
+    </message>
+    <message>
+        <source>Fort Firewall can collect the programs&apos; traffic and connections to show them later. The data stays on this computer.
+
+The time of its keeping is in the Statistics tab of the Options.</source>
+        <translation>Fort Firewall kann den Datenverkehr und die Verbindungen der Programme sammeln, um sie später anzuzeigen. Die Daten bleiben auf diesem Computer.
+
+Ihre Aufbewahrungsdauer finden Sie im Tab Statistiken der Optionen.</translation>
+    </message>
+    <message>
+        <source>Collect Traffic Statistics</source>
+        <translation>Datenverkehrstatistik sammeln</translation>
+    </message>
+    <message>
+        <source>Collect blocked connections</source>
+        <translation>Sammle blockierte Verbindungen</translation>
+    </message>
+    <message>
+        <source>Collect history of connections</source>
+        <translation>Verbindungsverlauf sammeln</translation>
+    </message>
+    <message>
+        <source>The programs&apos; traffic by hours, days and months: it&apos;s shown in the Traffic window.</source>
+        <translation>Der Datenverkehr der Programme nach Stunden, Tagen und Monaten: Er wird im Fenster Datenverkehr angezeigt.</translation>
+    </message>
+    <message>
+        <source>The Connections window shows what was blocked and why.</source>
+        <translation>Das Fenster Verbindungen zeigt, was warum blockiert wurde.</translation>
+    </message>
+    <message>
+        <source>The allowed connections with their traffic, kept after they are closed: by default %1 days, and the hosts&apos; traffic %2 days.
+With the Windows Service installed, the other users of this computer can read them.</source>
+        <translation>Die erlaubten Verbindungen mit ihrem Datenverkehr, auch nach dem Schließen aufbewahrt: standardmäßig %1 Tage, der Datenverkehr der Hosts %2 Tage.
+Ist der Windows-Dienst installiert, können die anderen Benutzer dieses Computers sie lesen.</translation>
+    </message>
+</context>
+<context>
     <name>SetupWizardWindow</name>
     <message>
         <source>Back</source>

@@ -5287,6 +5287,47 @@ The checked ones are added to the Programs list as allowed, so they aren&apos;t 
     </message>
 </context>
 <context>
+    <name>SetupStatisticsPage</name>
+    <message>
+        <source>Statistics</source>
+        <translation>Статистика</translation>
+    </message>
+    <message>
+        <source>Fort Firewall can collect the programs&apos; traffic and connections to show them later. The data stays on this computer.
+
+The time of its keeping is in the Statistics tab of the Options.</source>
+        <translation>Fort Firewall может собирать трафик и соединения программ, чтобы показать их позже. Данные остаются на этом компьютере.
+
+Срок их хранения задаётся на вкладке «Статистика» в Опциях.</translation>
+    </message>
+    <message>
+        <source>Collect Traffic Statistics</source>
+        <translation>Собирать статистику трафика</translation>
+    </message>
+    <message>
+        <source>Collect blocked connections</source>
+        <translation>Собирать заблокированные соединения</translation>
+    </message>
+    <message>
+        <source>Collect history of connections</source>
+        <translation>Собирать историю соединений</translation>
+    </message>
+    <message>
+        <source>The programs&apos; traffic by hours, days and months: it&apos;s shown in the Traffic window.</source>
+        <translation>Трафик программ по часам, дням и месяцам: он показан в окне «Трафик».</translation>
+    </message>
+    <message>
+        <source>The Connections window shows what was blocked and why.</source>
+        <translation>Окно «Соединения» показывает, что и почему было заблокировано.</translation>
+    </message>
+    <message>
+        <source>The allowed connections with their traffic, kept after they are closed: by default %1 days, and the hosts&apos; traffic %2 days.
+With the Windows Service installed, the other users of this computer can read them.</source>
+        <translation>Разрешённые соединения с их трафиком, которые хранятся и после закрытия: по умолчанию %1 дн., а трафик хостов %2 дн.
+Если установлена Служба Windows, их могут прочитать другие пользователи этого компьютера.</translation>
+    </message>
+</context>
+<context>
     <name>SetupWizardWindow</name>
     <message>
         <source>Back</source>

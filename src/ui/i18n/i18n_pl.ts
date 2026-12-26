@@ -5287,6 +5287,47 @@ Zaznaczone są dodawane do listy Programów jako dozwolone, więc nie są blokow
     </message>
 </context>
 <context>
+    <name>SetupStatisticsPage</name>
+    <message>
+        <source>Statistics</source>
+        <translation>Statystyki</translation>
+    </message>
+    <message>
+        <source>Fort Firewall can collect the programs&apos; traffic and connections to show them later. The data stays on this computer.
+
+The time of its keeping is in the Statistics tab of the Options.</source>
+        <translation>Fort Firewall może zbierać ruch i połączenia programów, aby pokazać je później. Dane pozostają na tym komputerze.
+
+Czas ich przechowywania znajduje się na karcie Statystyki w Opcjach.</translation>
+    </message>
+    <message>
+        <source>Collect Traffic Statistics</source>
+        <translation>Zbieraj statystyki ruchu</translation>
+    </message>
+    <message>
+        <source>Collect blocked connections</source>
+        <translation>Zbieraj blokowane połączenia</translation>
+    </message>
+    <message>
+        <source>Collect history of connections</source>
+        <translation>Zbieraj historię połączeń</translation>
+    </message>
+    <message>
+        <source>The programs&apos; traffic by hours, days and months: it&apos;s shown in the Traffic window.</source>
+        <translation>Ruch programów według godzin, dni i miesięcy: jest pokazany w oknie Ruch.</translation>
+    </message>
+    <message>
+        <source>The Connections window shows what was blocked and why.</source>
+        <translation>Okno Połączenia pokazuje, co i dlaczego zostało zablokowane.</translation>
+    </message>
+    <message>
+        <source>The allowed connections with their traffic, kept after they are closed: by default %1 days, and the hosts&apos; traffic %2 days.
+With the Windows Service installed, the other users of this computer can read them.</source>
+        <translation>Dozwolone połączenia z ich ruchem, przechowywane po zamknięciu: domyślnie %1 dni, a ruch hostów %2 dni.
+Gdy Usługa Windows jest zainstalowana, mogą je odczytać inni użytkownicy tego komputera.</translation>
+    </message>
+</context>
+<context>
     <name>SetupWizardWindow</name>
     <message>
         <source>Back</source>

@@ -5287,6 +5287,47 @@ The checked ones are added to the Programs list as allowed, so they aren&apos;t 
     </message>
 </context>
 <context>
+    <name>SetupStatisticsPage</name>
+    <message>
+        <source>Statistics</source>
+        <translation>통계</translation>
+    </message>
+    <message>
+        <source>Fort Firewall can collect the programs&apos; traffic and connections to show them later. The data stays on this computer.
+
+The time of its keeping is in the Statistics tab of the Options.</source>
+        <translation>Fort Firewall은 프로그램의 트래픽과 연결을 수집하여 나중에 보여줄 수 있습니다. 데이터는 이 컴퓨터에 남습니다.
+
+보관 기간은 옵션의 통계 탭에 있습니다.</translation>
+    </message>
+    <message>
+        <source>Collect Traffic Statistics</source>
+        <translation>트래픽 통계 집계</translation>
+    </message>
+    <message>
+        <source>Collect blocked connections</source>
+        <translation>차단된 연결 집계</translation>
+    </message>
+    <message>
+        <source>Collect history of connections</source>
+        <translation>연결 기록 집계</translation>
+    </message>
+    <message>
+        <source>The programs&apos; traffic by hours, days and months: it&apos;s shown in the Traffic window.</source>
+        <translation>프로그램의 시간별, 일별, 월별 트래픽입니다. 트래픽 창에 표시됩니다.</translation>
+    </message>
+    <message>
+        <source>The Connections window shows what was blocked and why.</source>
+        <translation>연결 창에서 무엇이 왜 차단되었는지 볼 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>The allowed connections with their traffic, kept after they are closed: by default %1 days, and the hosts&apos; traffic %2 days.
+With the Windows Service installed, the other users of this computer can read them.</source>
+        <translation>허용된 연결과 그 트래픽을 연결이 닫힌 후에도 보관합니다. 기본값은 %1일이며, 호스트의 트래픽은 %2일입니다.
+Windows 서비스가 설치되어 있으면 이 컴퓨터의 다른 사용자도 읽을 수 있습니다.</translation>
+    </message>
+</context>
+<context>
     <name>SetupWizardWindow</name>
     <message>
         <source>Back</source>
