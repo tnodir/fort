@@ -122,6 +122,7 @@ void AppConnsWindow::setupUi()
 {
     // The program's name instead of the editing
     hideEditing();
+    hideGroupFilter();
 
     // The collected connections depend on the program's flags too
     disableLogConnButtons();

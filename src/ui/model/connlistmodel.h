@@ -13,6 +13,7 @@ class StatConnManager;
 struct ConnRow : TableRow, Conn
 {
     quint32 confAppId = 0;
+    quint32 inheritConfAppId = 0;
 
     qint64 connId = 0;
     qint64 appId = 0;

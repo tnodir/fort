@@ -7,6 +7,7 @@
 
 #include "connbasefilterarea.h"
 
+class GroupsSelector;
 class LabelSpinCombo;
 
 class ConnFilterArea : public ConnBaseFilterArea
@@ -19,6 +20,8 @@ public:
     int connsLimit() const;
 
     const ConnListFilter &filter() const { return m_filter; }
+
+    void hideGroupFilter();
 
     void retranslateUi() override;
 
@@ -36,6 +39,7 @@ private:
     void setupConnsLimit();
     void setupCheckBoxes();
     void setupActionMenu();
+    void setupGroupsMenu();
 
     // The Filters button's menu's check boxes of the flags
     std::array<QCheckBox *, 2> menuFlagBoxes() const;
@@ -47,6 +51,7 @@ private:
     QCheckBox *m_cbAlerted = nullptr;
     QCheckBox *m_cbTerminated = nullptr;
     FlagMenu *m_actionMenu = nullptr;
+    GroupsSelector *m_btGroups = nullptr;
 };
 
 #endif // CONNFILTERAREA_H

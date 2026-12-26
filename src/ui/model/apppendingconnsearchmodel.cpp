@@ -21,7 +21,7 @@ inline constexpr int timerPeriodMsec = 1000;
 inline constexpr int connRowsMax = 100;
 
 // After the fillConnRow()'s ones
-inline constexpr int appAskedColumn = 31;
+inline constexpr int appAskedColumn = 32;
 
 }
 

@@ -9,6 +9,8 @@
 #include <QToolButton>
 #include <QVBoxLayout>
 
+#include <conf/confappmanager.h>
+#include <conf/confgroupmanager.h>
 #include <conf/confmanager.h>
 #include <conf/firewallconf.h>
 #include <form/controls/appinforow.h>
@@ -38,6 +40,8 @@ inline constexpr auto iconSize = QSize(16, 16);
 ConnectionsWindow::ConnectionsWindow(QWidget *parent) :
     ConnectionsWindow(new ConnSearchModel(), parent, {})
 {
+    setupGroupFilterConnections();
+
     initialize();
 
     setupFormWindow(iniUser());
@@ -115,6 +119,11 @@ void ConnectionsWindow::hideEditing()
     m_actRemoveAppConns->setVisible(false);
 
     disconnect(m_connListView, &TableView::doubleClicked, addProgramAction(), &QAction::trigger);
+}
+
+void ConnectionsWindow::hideGroupFilter()
+{
+    m_filterArea->hideGroupFilter();
 }
 
 void ConnectionsWindow::hideClearAll()
@@ -353,6 +362,16 @@ void ConnectionsWindow::setupFilter()
             [&] { connListModel()->setConnsLimit(m_filterArea->connsLimit()); });
     connect(m_filterArea, &ConnFilterArea::filterChanged, this,
             [&] { connListModel()->setConnFilter(m_filterArea->filter()); });
+}
+
+void ConnectionsWindow::setupGroupFilterConnections() const
+{
+    connect(confAppManager(), &ConfAppManager::appsChanged, connListModel(),
+            &ConnSearchModel::refreshAppGroups);
+    connect(confAppManager(), &ConfAppManager::appUpdated, connListModel(),
+            &ConnSearchModel::refreshAppGroups);
+    connect(confGroupManager(), &ConfGroupManager::groupRemoved, connListModel(),
+            &ConnSearchModel::refreshAppGroups);
 }
 
 void ConnectionsWindow::setupConnsCount()
