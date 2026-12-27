@@ -151,42 +151,30 @@ static void fort_callout_bind_set_address(SOCKADDR_STORAGE *address, BOOL isIPv6
     }
 }
 
-static NTSTATUS fort_callout_bind_request(PCFORT_BIND_ARG ba, UINT64 classifyHandle, ip_addr_t ip)
+static void fort_callout_bind_set_request(PVOID req, PCFORT_BIND_LAYER layer, ip_addr_t ip)
 {
-    PVOID req = NULL;
-
-    const NTSTATUS status = FwpsAcquireWritableLayerDataPointer0(
-            classifyHandle, ba->filter->filterId, 0, &req, ba->classifyOut);
-    if (!NT_SUCCESS(status))
-        return status;
-
-    SOCKADDR_STORAGE *address = ba->layer->connect
+    SOCKADDR_STORAGE *address = layer->connect
             ? &((FWPS_CONNECT_REQUEST0 *) req)->localAddressAndPort
             : &((FWPS_BIND_REQUEST0 *) req)->localAddressAndPort;
 
-    fort_callout_bind_set_address(address, ba->layer->isIPv6, ip);
-
-    FwpsApplyModifiedLayerData0(classifyHandle, req, 0);
-
-    return STATUS_SUCCESS;
+    fort_callout_bind_set_address(address, layer->isIPv6, ip);
 }
 
 /* On an error the socket stays unbound: ALE auth blocks its connections */
 static void fort_callout_bind_apply(PCFORT_BIND_ARG ba, ip_addr_t ip)
 {
-    UINT64 classifyHandle = 0;
-    NTSTATUS status = FwpsAcquireClassifyHandle0((void *) ba->classifyContext, 0, &classifyHandle);
+    FORT_CALLOUT_REQUEST request = { 0 };
 
-    if (NT_SUCCESS(status)) {
-        status = fort_callout_bind_request(ba, classifyHandle, ip);
-
-        FwpsReleaseClassifyHandle0(classifyHandle);
-    }
-
+    const NTSTATUS status = fort_callout_request_begin(
+            ba->classifyContext, ba->filter->filterId, ba->classifyOut, &request);
     if (!NT_SUCCESS(status)) {
         LOG("Bind: Error: %x\n", status);
         return;
     }
+
+    fort_callout_bind_set_request(request.data, ba->layer, ip);
+
+    fort_callout_request_end(&request);
 
     fort_callout_classify_permit_hard(ba->classifyOut);
 }

@@ -50,6 +50,30 @@ FORT_API void fort_callout_classify_continue(FWPS_CLASSIFY_OUT0 *classifyOut)
     classifyOut->actionType = FWP_ACTION_CONTINUE;
 }
 
+FORT_API NTSTATUS fort_callout_request_begin(const void *classifyContext, UINT64 filterId,
+        FWPS_CLASSIFY_OUT0 *classifyOut, PFORT_CALLOUT_REQUEST request)
+{
+    NTSTATUS status =
+            FwpsAcquireClassifyHandle0((void *) classifyContext, 0, &request->classifyHandle);
+    if (!NT_SUCCESS(status))
+        return status;
+
+    status = FwpsAcquireWritableLayerDataPointer0(
+            request->classifyHandle, filterId, 0, &request->data, classifyOut);
+    if (!NT_SUCCESS(status)) {
+        FwpsReleaseClassifyHandle0(request->classifyHandle);
+    }
+
+    return status;
+}
+
+FORT_API void fort_callout_request_end(PCFORT_CALLOUT_REQUEST request)
+{
+    FwpsApplyModifiedLayerData0(request->classifyHandle, request->data, 0);
+
+    FwpsReleaseClassifyHandle0(request->classifyHandle);
+}
+
 FORT_API void fort_callout_set_address_ip(
         SOCKADDR_STORAGE *address, BOOL isIPv6, const ip_addr_t *ip)
 {

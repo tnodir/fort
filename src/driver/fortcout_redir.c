@@ -552,22 +552,16 @@ static NTSTATUS fort_callout_redir_set_request(FWPS_CONNECT_REQUEST0 *req,
 static NTSTATUS fort_callout_redir_apply(PCFORT_REDIRECT_ARG ra, PCFORT_CONF_META_CONN conn,
         PCFORT_PROXY_REDIRECT_CONTEXT ctx, UINT16 relay_port)
 {
-    UINT64 classifyHandle = 0;
-    NTSTATUS status = FwpsAcquireClassifyHandle0((void *) ra->classifyContext, 0, &classifyHandle);
+    FORT_CALLOUT_REQUEST request = { 0 };
+
+    NTSTATUS status = fort_callout_request_begin(
+            ra->classifyContext, ra->filter->filterId, ra->classifyOut, &request);
     if (!NT_SUCCESS(status))
         return status;
 
-    FWPS_CONNECT_REQUEST0 *req = NULL;
+    status = fort_callout_redir_set_request(request.data, conn, ctx, relay_port);
 
-    status = FwpsAcquireWritableLayerDataPointer0(
-            classifyHandle, ra->filter->filterId, 0, (PVOID *) &req, ra->classifyOut);
-    if (NT_SUCCESS(status)) {
-        status = fort_callout_redir_set_request(req, conn, ctx, relay_port);
-
-        FwpsApplyModifiedLayerData0(classifyHandle, req, 0);
-    }
-
-    FwpsReleaseClassifyHandle0(classifyHandle);
+    fort_callout_request_end(&request);
 
     if (NT_SUCCESS(status)) {
         fort_callout_classify_permit_hard(ra->classifyOut);
