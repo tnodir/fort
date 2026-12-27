@@ -90,6 +90,15 @@ void NetUtilTest::testTcpTableConns(const QHostAddress &listenAddress, const QHo
     ASSERT_FALSE(hasTcpConn(address, clientPort, port));
 }
 
+TEST_F(NetUtilTest, loopbackBroadcastNetworks)
+{
+    const QStringList localNetworks = NetUtil::localIpNetworks();
+
+    for (const QString &network : NetUtil::loopbackBroadcastNetworks()) {
+        ASSERT_TRUE(localNetworks.contains(network)) << network.toStdString();
+    }
+}
+
 TEST_F(NetUtilTest, ip4Text)
 {
     const QString ip4Str("172.16.0.1");

@@ -74,6 +74,16 @@ void TextAreaUtil::appendText(QPlainTextEdit *area, const QString &text)
     area->setFocus();
 }
 
+void TextAreaUtil::removeLines(QPlainTextEdit *area, const QStringList &lines)
+{
+    QString text = area->toPlainText();
+    if (!StringUtil::removeLines(text, lines))
+        return;
+
+    area->selectAll();
+    area->insertPlainText(text);
+}
+
 void TextAreaUtil::moveAllLines(QPlainTextEdit *srcArea, QPlainTextEdit *dstArea)
 {
     // Cut the text from srcArea

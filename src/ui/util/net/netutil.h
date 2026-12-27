@@ -40,6 +40,7 @@ public:
     // False on a failed lookup; an address without a PTR record gets the empty name
     static bool getHostName(const QString &address, QString &hostName);
 
+    static QStringList loopbackBroadcastNetworks();
     static QStringList localIpNetworks();
     static QString localIpNetworksText(int count = -1);
 

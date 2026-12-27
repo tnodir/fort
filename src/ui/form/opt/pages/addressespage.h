@@ -49,6 +49,7 @@ private:
     QCheckBox *m_cbFilterLocalNet = nullptr;
     AddressesArea *m_lanAddresses = nullptr;
     QAction *m_actAddLocalNetworks = nullptr;
+    QAction *m_actRemoveLocalhost = nullptr;
 
     AddressesArea *m_allowInetAddresses = nullptr;
     AddressesArea *m_blockInetAddresses = nullptr;

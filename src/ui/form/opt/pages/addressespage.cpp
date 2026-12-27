@@ -58,7 +58,13 @@ void AddressesPage::onRetranslateUi()
 
     m_cbFilterLocals->setText(tr("Filter Local Addresses") + " (127.0.0.0/8, 255.255.255.255)");
     m_cbFilterLocals->setToolTip(
-            tr("Filter Local Loopback (127.0.0.0/8) and Broadcast (255.255.255.255) Addresses"));
+            tr("Filter Local Loopback (127.0.0.0/8) and Broadcast (255.255.255.255) Addresses\n\n"
+               "While they are in the Local Network Addresses, as by default,\n"
+               "they are filtered only when \"Filter Local Network\" is turned on too.\n\n"
+               "To filter them without the Local Network, remove them from the list\n"
+               "by its context menu. Then \"Block Internet Traffic\" and \"Block Addresses\"\n"
+               "apply to the Localhost too.\n\n"
+               "A server program on the Localhost needs to be allowed as well."));
     m_cbFilterLocalNet->setText(tr("Filter Local Network"));
 
     for (AddressesArea *addressesArea : addressesAreas()) {
@@ -66,6 +72,7 @@ void AddressesPage::onRetranslateUi()
     }
 
     m_actAddLocalNetworks->setText(tr("Add Local Networks"));
+    m_actRemoveLocalhost->setText(tr("Remove Localhost and Broadcast"));
     retranslateEditLanPlaceholderText();
 }
 
@@ -153,7 +160,16 @@ void AddressesPage::setupEditLanTextActions()
         TextAreaUtil::appendText(m_lanAddresses->editIpText(), NetUtil::localIpNetworksText());
     });
 
+    m_actRemoveLocalhost = new QAction(IconCache::icon(":/icons/delete.png"), QString(), this);
+    m_actRemoveLocalhost->setObjectName("actRemoveLocalhost");
+
+    connect(m_actRemoveLocalhost, &QAction::triggered, this, [&] {
+        TextAreaUtil::removeLines(
+                m_lanAddresses->editIpText(), NetUtil::loopbackBroadcastNetworks());
+    });
+
     m_lanAddresses->editIpText()->addContextAction(m_actAddLocalNetworks);
+    m_lanAddresses->editIpText()->addContextAction(m_actRemoveLocalhost);
 }
 
 void AddressesPage::setupInetBox()

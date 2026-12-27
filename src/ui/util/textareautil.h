@@ -21,6 +21,9 @@ public:
 
     static void appendText(QPlainTextEdit *area, const QString &text);
 
+    // Remove the lines equal to any of the given ones, by one undo step
+    static void removeLines(QPlainTextEdit *area, const QStringList &lines);
+
     static void moveAllLines(QPlainTextEdit *srcArea, QPlainTextEdit *dstArea);
     static void interchangeAllLines(QPlainTextEdit *srcArea, QPlainTextEdit *dstArea);
 

@@ -418,6 +418,11 @@ bool NetUtil::getHostName(const QString &address, QString &hostName)
     return res == WSAHOST_NOT_FOUND || res == WSANO_DATA; // no PTR record
 }
 
+QStringList NetUtil::loopbackBroadcastNetworks()
+{
+    return { "127.0.0.0/8", "255.255.255.255/32", "::1/128" };
+}
+
 QStringList NetUtil::localIpNetworks()
 {
     static QStringList list = {
