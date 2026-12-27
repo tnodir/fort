@@ -788,6 +788,56 @@ TEST_F(ConnFilterProxyTest, askAllowed)
     ASSERT_EQ(conn.reason, FORT_CONN_REASON_ASK_ALLOWED);
 }
 
+TEST_F(ConnFilterProxyTest, redirectLost)
+{
+    App askApp = wildcardApp("C:\\App\\ask.exe");
+    askApp.setAction(App::ActionAsk);
+
+    App blockedApp = wildcardApp("C:\\App\\blocked.exe");
+    blockedApp.setAction(App::ActionBlock);
+
+    m_apps << askApp << blockedApp;
+    writeConf();
+
+    confFlags()->proxy_enabled = true;
+
+    FORT_CONF_META_CONN lostConn = connFilterConn("8.8.8.8");
+    lostConn.ip_proto = IpProto_UDP;
+    lostConn.redirect_lost = true;
+    lostConn.proxy_id = 1;
+
+    // The connection, which the relay drops, is blocked
+    FORT_CONF_META_CONN conn = lostConn;
+    ASSERT_EQ(connProxyFilter("C:\\App\\allowed.exe", conn, 1), DriverCommon::ConnFilterBlocked);
+    ASSERT_EQ(conn.reason, FORT_CONN_REASON_PROXY_REDIRECT_LOST);
+    ASSERT_EQ(conn.proxy_id, 1);
+
+    // ... of the App, whose proxy was removed after the redirect: it isn't direct
+    conn = lostConn;
+    ASSERT_EQ(connProxyFilter("C:\\App\\allowed.exe", conn, 0), DriverCommon::ConnFilterBlocked);
+    ASSERT_EQ(conn.reason, FORT_CONN_REASON_PROXY_REDIRECT_LOST);
+    ASSERT_EQ(conn.proxy_id, 1); // of its origin
+
+    // ... to the allowed LAN address
+    confFlags()->filter_local_net = false;
+
+    conn = lostConn;
+    conn.remote_ip = connFilterConn("192.168.1.1").remote_ip;
+    ASSERT_EQ(connProxyFilter("C:\\App\\allowed.exe", conn, 0), DriverCommon::ConnFilterBlocked);
+    ASSERT_EQ(conn.reason, FORT_CONN_REASON_PROXY_REDIRECT_LOST);
+
+    // ... isn't asked
+    conn = lostConn;
+    ASSERT_EQ(connProxyFilter("C:\\App\\ask.exe", conn, 1), DriverCommon::ConnFilterBlocked);
+    ASSERT_FALSE(conn.ask_to_connect);
+    ASSERT_EQ(conn.reason, FORT_CONN_REASON_PROXY_REDIRECT_LOST);
+
+    // The one blocked by its App keeps its reason
+    conn = lostConn;
+    ASSERT_EQ(connProxyFilter("C:\\App\\blocked.exe", conn, 1), DriverCommon::ConnFilterBlocked);
+    ASSERT_EQ(conn.reason, FORT_CONN_REASON_PROGRAM);
+}
+
 TEST_F(ConnFilterProxyTest, relayReauth)
 {
     App blockedApp = wildcardApp("C:\\App\\blocked.exe");
