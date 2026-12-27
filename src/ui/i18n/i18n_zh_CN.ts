@@ -4154,6 +4154,10 @@ It isn&apos;t used, when the program has a proxy.</source>
         <translation>地址：</translation>
     </message>
     <message>
+        <source>Copy as Filter</source>
+        <translation>复制为过滤器</translation>
+    </message>
+    <message>
         <source>Previous</source>
         <translation>上一个</translation>
     </message>

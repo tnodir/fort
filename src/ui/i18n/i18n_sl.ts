@@ -4154,6 +4154,10 @@ Ni v uporabi, ko ima program proxy.</translation>
         <translation>Naslov:</translation>
     </message>
     <message>
+        <source>Copy as Filter</source>
+        <translation>Kopiraj kot filter</translation>
+    </message>
+    <message>
         <source>Previous</source>
         <translation>Prejšnja</translation>
     </message>

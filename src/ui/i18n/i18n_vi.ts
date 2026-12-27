@@ -4154,6 +4154,10 @@ Không được dùng khi chương trình có proxy.</translation>
         <translation>Địa chỉ:</translation>
     </message>
     <message>
+        <source>Copy as Filter</source>
+        <translation>Sao chép thành bộ lọc</translation>
+    </message>
+    <message>
         <source>Previous</source>
         <translation>Trước</translation>
     </message>

@@ -4154,6 +4154,10 @@ DNS-запросы программы не привязываются: их от
         <translation>Адрес:</translation>
     </message>
     <message>
+        <source>Copy as Filter</source>
+        <translation>Копировать как фильтр</translation>
+    </message>
+    <message>
         <source>Previous</source>
         <translation>Предыдущее</translation>
     </message>

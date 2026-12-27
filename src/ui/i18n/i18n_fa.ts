@@ -4154,6 +4154,10 @@ It isn&apos;t used, when the program has a proxy.</source>
         <translation>نشانی:</translation>
     </message>
     <message>
+        <source>Copy as Filter</source>
+        <translation>کپی به‌عنوان فیلتر</translation>
+    </message>
+    <message>
         <source>Previous</source>
         <translation>قبلی</translation>
     </message>

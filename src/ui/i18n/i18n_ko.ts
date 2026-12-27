@@ -4154,6 +4154,10 @@ It isn&apos;t used, when the program has a proxy.</source>
         <translation>주소:</translation>
     </message>
     <message>
+        <source>Copy as Filter</source>
+        <translation>필터로 복사</translation>
+    </message>
+    <message>
         <source>Previous</source>
         <translation>이전</translation>
     </message>

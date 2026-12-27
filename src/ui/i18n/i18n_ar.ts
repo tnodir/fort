@@ -4154,6 +4154,10 @@ It isn&apos;t used, when the program has a proxy.</source>
         <translation>العنوان:</translation>
     </message>
     <message>
+        <source>Copy as Filter</source>
+        <translation>نسخ كمرشّح</translation>
+    </message>
+    <message>
         <source>Previous</source>
         <translation>السابق</translation>
     </message>

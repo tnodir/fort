@@ -4154,6 +4154,10 @@ Nu este folosită când programul are un proxy.</translation>
         <translation>Adresă:</translation>
     </message>
     <message>
+        <source>Copy as Filter</source>
+        <translation>Copiază ca filtru</translation>
+    </message>
+    <message>
         <source>Previous</source>
         <translation>Precedenta</translation>
     </message>

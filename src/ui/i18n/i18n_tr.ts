@@ -4154,6 +4154,10 @@ Programın proxy&apos;si varsa kullanılmaz.</translation>
         <translation>Adres:</translation>
     </message>
     <message>
+        <source>Copy as Filter</source>
+        <translation>Filtre Olarak Kopyala</translation>
+    </message>
+    <message>
         <source>Previous</source>
         <translation>Önceki</translation>
     </message>

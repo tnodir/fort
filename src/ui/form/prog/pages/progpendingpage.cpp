@@ -23,6 +23,7 @@
 #include <hostinfo/hostinfocache.h>
 #include <model/apppendingconnsearchmodel.h>
 #include <model/rulelistmodel.h>
+#include <util/conf/filterlinetext.h>
 #include <util/guiutil.h>
 #include <util/iconcache.h>
 #include <util/net/actionrange.h>
@@ -42,10 +43,13 @@ inline constexpr int buttonsMargin = 6;
 inline constexpr int buttonsSpacing = 4;
 inline constexpr int buttonMinWidth = 110;
 
-// The icons and PID by a line label's text: added to its indent
+// The PID by a line label's text: added to its indent
 inline constexpr int lineSpacing = 2;
-inline constexpr int countrySpacing = 4; // added to the line's one
-inline constexpr int moveMargin = 6;
+
+// The icons by a text
+inline constexpr int textSpacing = 4;
+inline constexpr int countrySpacing = 4; // added to the text's one
+inline constexpr int addressButtonsMargin = 6; // added to the text's one
 
 QString textWithNote(const QString &text, const QString &note)
 {
@@ -111,16 +115,14 @@ QString protocolText(const Conn &conn)
     return (port == 0) ? text : text + ' ' + portText(port);
 }
 
-void setLineText(QLineEdit *line, const QString &text, const QString &toolTip)
+// A long text is clipped instead of widening the window, the next widget follows a short one
+QLabel *createClippedLabel()
 {
-    line->setToolTip(toolTip);
-
-    ControlUtil::updateLineText(line, text);
-}
-
-void setLineText(QLineEdit *line, const QString &text)
-{
-    setLineText(line, text, /*toolTip=*/text);
+    auto c = ControlUtil::createLabel();
+    c->setTextFormat(Qt::PlainText); // the host names are from the network
+    c->setSizePolicy(QSizePolicy::Maximum, QSizePolicy::Preferred);
+    c->setMinimumWidth(1);
+    return c;
 }
 
 // As the other buttons of the row
@@ -189,6 +191,7 @@ void ProgPendingPage::onRetranslateUi()
     m_labelProcess->setText(tr("Process:"));
     m_labelPid->setToolTip(tr("Process ID"));
     m_labelAddress->setText(tr("Address:"));
+    m_btCopyAsFilter->setToolTip(tr("Copy as Filter"));
 
     m_btPrevious->setToolTip(tr("Previous"));
     m_labelIndex->setToolTip(tr("Paused Connections"));
@@ -329,18 +332,25 @@ QLayout *ProgPendingPage::setupAddressLayout()
     m_labelDirection = ControlUtil::createIconLabel(connIconSize);
     m_labelDirection->setObjectName("labelDirection");
 
-    m_lineConn = ControlUtil::createLineLabel();
-    m_lineConn->setObjectName("lineConn");
+    m_labelConn = createClippedLabel();
+    m_labelConn->setObjectName("labelConn");
 
     m_labelCountry = ControlUtil::createIconLabel(connIconSize);
     m_labelCountry->setObjectName("labelCountry");
 
+    m_btCopyAsFilter =
+            ControlUtil::createIconToolButton(":/icons/page_copy.png", [&] { copyAsFilter(); });
+    m_btCopyAsFilter->setObjectName("btCopyAsFilter");
+    m_btCopyAsFilter->setShortcut(Qt::ControlModifier | Qt::ShiftModifier | Qt::Key_C);
+
     // The country follows the text
     auto layout = ControlUtil::createHLayoutByWidgets(
-            { m_labelDirection, m_lineConn, m_labelCountry, /*stretch*/ nullptr }, /*margin=*/0);
-    layout->setStretchFactor(m_lineConn, 1);
-    layout->setSpacing(lineSpacing);
+            { m_labelDirection, m_labelConn, m_labelCountry, /*stretch*/ nullptr }, /*margin=*/0);
+    layout->setStretchFactor(m_labelConn, 1);
+    layout->setSpacing(textSpacing);
     layout->insertSpacing(layout->indexOf(m_labelCountry), countrySpacing);
+    layout->addSpacing(addressButtonsMargin);
+    layout->addWidget(m_btCopyAsFilter);
     layout->addLayout(setupMoveLayout());
 
     return layout;
@@ -357,10 +367,8 @@ QLayout *ProgPendingPage::setupMoveLayout()
     m_btNext = createMoveButton(Qt::RightArrow, 1);
     m_btNext->setObjectName("btNext");
 
-    auto layout = ControlUtil::createHLayoutByWidgets({ m_btPrevious, m_labelIndex, m_btNext });
-    layout->setContentsMargins(moveMargin, 0, 0, 0);
-
-    return layout;
+    return ControlUtil::createHLayoutByWidgets(
+            { m_btPrevious, m_labelIndex, m_btNext }, /*margin=*/0);
 }
 
 QToolButton *ProgPendingPage::createMoveButton(Qt::ArrowType arrowType, int offset)
@@ -482,6 +490,14 @@ void ProgPendingPage::setupModel()
     connect(m_connListModel, &QAbstractItemModel::dataChanged, this, &ProgPendingPage::updateCards);
 }
 
+void ProgPendingPage::copyAsFilter()
+{
+    FilterLineText line;
+    line.addConnAddresses(m_cards.current().connRow());
+
+    GuiUtil::setClipboardData(line.text());
+}
+
 void ProgPendingPage::selectRuleDialog()
 {
     auto rulesDialog = RulesWindow::showRulesDialog(Rule::assignedRuleTypes(), this);
@@ -560,7 +576,8 @@ void ProgPendingPage::updateCardProgram(const PendingConnCard &card)
 
     const QString appName = app.appName.isEmpty() ? appInfoCache()->appName(appPath) : app.appName;
 
-    setLineText(m_lineName, appName, /*toolTip=*/appPathText);
+    ControlUtil::updateLineText(m_lineName, appName);
+    m_lineName->setToolTip(appPathText);
 
     // The line labels' indent depends on the style
     const int textIndent = ControlUtil::lineEditTextIndent(m_lineName);
@@ -576,7 +593,10 @@ void ProgPendingPage::updateCardProcess(const PendingConnCard &card)
     const auto conn = card.connRow();
 
     // The paths differ for a wildcard program's connections and a child process
-    setLineText(m_linePath, appPathText(app(), conn.appPath));
+    const QString pathText = appPathText(app(), conn.appPath);
+
+    ControlUtil::updateLineText(m_linePath, pathText);
+    m_linePath->setToolTip(pathText);
     m_linePath->setMaximumWidth(ControlUtil::lineEditTextWidth(m_linePath));
 
     m_labelPid->setText(QString("(%1)").arg(conn.pid));
@@ -593,10 +613,9 @@ void ProgPendingPage::updateCardConn(const PendingConnCard &card)
     // The PTR name differs from the asked ones
     const bool isPtrName = card.hostNames().isEmpty() && !hostText(card).isEmpty();
 
-    m_lineConn->setFont(isPtrName ? GuiUtil::fontItalic() : QFont());
-    setLineText(m_lineConn, connText(card),
-            /*toolTip=*/addressText(card) + '\n' + protocolText(conn));
-    m_lineConn->setMaximumWidth(ControlUtil::lineEditTextWidth(m_lineConn));
+    m_labelConn->setFont(isPtrName ? GuiUtil::fontItalic() : QFont());
+    m_labelConn->setText(connText(card));
+    m_labelConn->setToolTip(addressText(card) + '\n' + protocolText(conn));
 
     const QString countryIconPath = ConnListModel::countryIconPath(conn);
 

@@ -4154,6 +4154,10 @@ Non è usata quando il programma ha un proxy.</translation>
         <translation>Indirizzo:</translation>
     </message>
     <message>
+        <source>Copy as Filter</source>
+        <translation>Copia come filtro</translation>
+    </message>
+    <message>
         <source>Previous</source>
         <translation>Precedente</translation>
     </message>

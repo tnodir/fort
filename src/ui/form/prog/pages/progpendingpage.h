@@ -73,6 +73,8 @@ private:
     void setupTimeoutAnimation();
     void setupModel();
 
+    void copyAsFilter();
+
     void selectRuleDialog();
 
     void updateButtonsMinWidth();
@@ -114,8 +116,9 @@ private:
 
     QLabel *m_labelAddress = nullptr;
     QLabel *m_labelDirection = nullptr;
-    QLineEdit *m_lineConn = nullptr;
+    QLabel *m_labelConn = nullptr;
     QLabel *m_labelCountry = nullptr;
+    QToolButton *m_btCopyAsFilter = nullptr;
 
     QToolButton *m_btPrevious = nullptr;
     QLabel *m_labelIndex = nullptr;
