@@ -22,7 +22,8 @@ FORT_API BOOL fort_conf_conn_proxy_blocked(
 /* Permits hard the relay's connection by the Proxy reason */
 FORT_API void fort_conf_conn_permit_proxy(PFORT_CONF_META_CONN conn);
 
-/* Returns TRUE for the proxied or relay's connection, the relay's program known or not */
+/* Returns TRUE for the proxied or relay's connection, the relay's program known or not, the
+ * proxied one's redirect lost or not */
 FORT_API BOOL fort_conf_conn_is_proxy(PCFORT_CONF_META_CONN conn);
 
 /* Returns TRUE, when the LAN connection allowed by fort_conf_conn_flags_filtered() may be required

@@ -126,6 +126,7 @@ FORT_CONF_META_CONN connFilterInput(PCFORT_CONF_META_CONN conn)
         .proxied = conn->proxied,
         .proxy_relay = conn->proxy_relay,
         .relay_unknown = conn->relay_unknown,
+        .redirect_lost = conn->redirect_lost,
         .relay_reauth = conn->relay_reauth,
         .ip_proto = conn->ip_proto,
         .proxy_id = conn->proxy_id,

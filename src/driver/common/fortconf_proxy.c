@@ -101,11 +101,17 @@ FORT_API BOOL fort_conf_conn_proxy_origin(PCFORT_CONF_META_CONN conn)
     return conn->proxied || conn->proxy_relay;
 }
 
+/* The relay doesn't know the connection's program or its original remote: blocked anyway */
+inline static BOOL fort_conf_conn_proxy_broken(PCFORT_CONF_META_CONN conn)
+{
+    return conn->relay_unknown || conn->redirect_lost;
+}
+
 /* The proxied connection's App keeps its proxy, the App's other one is skipped by its proxy */
 inline static BOOL fort_conf_conn_proxy_kept(
         PCFORT_CONF_CONN_FILTER filter, PCFORT_CONF_META_CONN conn, UCHAR proxy_id)
 {
-    if (conn->relay_unknown)
+    if (fort_conf_conn_proxy_broken(conn))
         return FALSE;
 
     if (fort_conf_conn_proxy_origin(conn)) {
@@ -117,6 +123,17 @@ inline static BOOL fort_conf_conn_proxy_kept(
 
     /* QUIC isn't proxied: the System's one to the DNS Forwarder's HTTP/3 servers is kept */
     return fort_conf_conn_dns_http3_allowed(filter, conn);
+}
+
+inline static UCHAR fort_conf_conn_proxy_blocked_reason(PCFORT_CONF_META_CONN conn)
+{
+    if (conn->relay_unknown)
+        return FORT_CONN_REASON_PROXY_RELAY_UNKNOWN;
+
+    if (conn->redirect_lost)
+        return FORT_CONN_REASON_PROXY_REDIRECT_LOST;
+
+    return FORT_CONN_REASON_PROXY_BLOCKED;
 }
 
 FORT_API BOOL fort_conf_conn_proxy_blocked(
@@ -134,8 +151,7 @@ FORT_API BOOL fort_conf_conn_proxy_blocked(
 
     conn->act.blocked = TRUE;
     conn->act.permit_hard = FALSE;
-    conn->reason = conn->relay_unknown ? FORT_CONN_REASON_PROXY_RELAY_UNKNOWN
-                                       : FORT_CONN_REASON_PROXY_BLOCKED;
+    conn->reason = fort_conf_conn_proxy_blocked_reason(conn);
     return TRUE; /* block the not proxied connection */
 }
 
@@ -148,7 +164,7 @@ FORT_API void fort_conf_conn_permit_proxy(PFORT_CONF_META_CONN conn)
 
 FORT_API BOOL fort_conf_conn_is_proxy(PCFORT_CONF_META_CONN conn)
 {
-    return fort_conf_conn_proxy_origin(conn) || conn->relay_unknown;
+    return fort_conf_conn_proxy_origin(conn) || fort_conf_conn_proxy_broken(conn);
 }
 
 FORT_API BOOL fort_conf_conn_lan_proxied(PCFORT_CONF_CONN_FILTER filter, PCFORT_CONF_META_CONN conn)

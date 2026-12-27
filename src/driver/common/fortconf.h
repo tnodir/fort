@@ -579,6 +579,7 @@ typedef struct fort_conf_meta_conn
     UINT16 proxied : 1; /* the program's connection to the proxy's relay: by its original remote */
     UINT16 proxy_relay : 1; /* the relay's connection to the proxy: of the program of process_id */
     UINT16 relay_unknown : 1; /* the Service's proxy connection without its relay's program */
+    UINT16 redirect_lost : 1; /* the program's connection to the relay, which will drop it */
     UINT16 relay_reauth : 1; /* the reauthorized relay's flow by its kept origin: not blocked */
     UINT16 loopback_app_decided : 1; /* the outbound loopback may be decided by its App */
 
@@ -593,7 +594,7 @@ typedef struct fort_conf_meta_conn
 
     UCHAR ip_proto;
 
-    UCHAR proxy_id; /* the proxied or relay's connection's proxy: of its origin; else of its App */
+    UCHAR proxy_id; /* the proxied, lost or relay's connection's: of its origin; else of its App */
 
     UCHAR sub_rule_ids_count;
 

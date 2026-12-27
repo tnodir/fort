@@ -63,6 +63,7 @@ enum FortConnReason {
     FORT_CONN_REASON_PROXY_BLOCKED, /* the program's connection isn't redirected to its proxy */
     FORT_CONN_REASON_PROXY_RELAY_UNKNOWN, /* the relay's connection without its program */
     FORT_CONN_REASON_BIND_BLOCKED, /* the program's connection isn't bound to its interface */
+    FORT_CONN_REASON_PROXY_REDIRECT_LOST, /* the relay would drop the proxied connection */
     FORT_CONN_REASON_COUNT,
 };
 

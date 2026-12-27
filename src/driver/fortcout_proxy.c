@@ -20,9 +20,32 @@ inline static BOOL fort_callout_proxy_reauth_origin(
     return fort_flow_origin_is_proxy(origin);
 }
 
+/* The redirected UDP connection has no redirect state to query: its reauthorization has the
+ * redirected flag, its origin is in the endpoints' table */
+static BOOL fort_callout_proxy_endpoint_origin(PCFORT_CALLOUT_ARG ca, PCFORT_CONF_META_CONN conn,
+        const FORT_CONF_FLAGS conf_flags, PFORT_FLOW_ORIGIN origin)
+{
+    PFORT_REDIRECT redirect = &fort_device()->redirect;
+
+    if (!fort_redirect_endpoint_origin(redirect, ca->inMetaValues, conn, origin)
+            || !origin->proxied)
+        return FALSE;
+
+    if ((fort_callout_ale_classify_flags(ca) & FWP_CONDITION_FLAG_IS_CONNECTION_REDIRECTED) != 0)
+        return TRUE;
+
+    /* Windows 10 loses the redirect records of the UDP socket's connect(): the relay gets its
+     * datagrams without the original remote and drops them */
+    origin->proxied = FALSE;
+    origin->redirect_lost = TRUE;
+
+    /* The disabled filter doesn't block it: it might be logged as an allowed direct connection */
+    return conf_flags.filter_enabled;
+}
+
 /* The program's connection redirected to the master's proxy relay */
-static BOOL fort_callout_proxy_proxied_origin(
-        PCFORT_CALLOUT_ARG ca, PCFORT_CALLOUT_ALE_EXTRA cx, PFORT_FLOW_ORIGIN origin)
+static BOOL fort_callout_proxy_proxied_origin(PCFORT_CALLOUT_ARG ca, PCFORT_CALLOUT_ALE_EXTRA cx,
+        const FORT_CONF_FLAGS conf_flags, PFORT_FLOW_ORIGIN origin)
 {
     PCFORT_CONF_META_CONN conn = &cx->conn;
 
@@ -41,13 +64,7 @@ static BOOL fort_callout_proxy_proxied_origin(
         return TRUE;
     }
 
-    /* The redirected UDP connection has no redirect state to query: its reauthorization has the
-     * redirected flag, its origin is in the endpoints' table */
-    if ((fort_callout_ale_classify_flags(ca) & FWP_CONDITION_FLAG_IS_CONNECTION_REDIRECTED) == 0)
-        return FALSE;
-
-    return fort_redirect_endpoint_origin(redirect, ca->inMetaValues, conn, origin)
-            && origin->proxied;
+    return fort_callout_proxy_endpoint_origin(ca, conn, conf_flags, origin);
 }
 
 inline static BOOL fort_callout_proxy_is_proxy_conn(PCFORT_CALLOUT_ARG ca)
@@ -117,7 +134,7 @@ static BOOL fort_callout_proxy_origin(PCFORT_CALLOUT_ARG ca, PFORT_CALLOUT_ALE_E
     }
 
     /* Redirected to the loopback only */
-    return conn->is_loopback && fort_callout_proxy_proxied_origin(ca, cx, origin);
+    return conn->is_loopback && fort_callout_proxy_proxied_origin(ca, cx, conf_flags, origin);
 }
 
 static void fort_callout_proxy_set_relay(PFORT_CONF_META_CONN conn, UINT32 process_id)
@@ -145,7 +162,8 @@ static void fort_callout_proxy_set_origin(PFORT_CONF_META_CONN conn, PCFORT_FLOW
         if (!conn->proxy_relay)
             return;
     } else {
-        conn->proxied = TRUE;
+        conn->proxied = origin->proxied;
+        conn->redirect_lost = origin->redirect_lost;
     }
 
     if (conn->isIPv6 != origin->remote_ip6) {
