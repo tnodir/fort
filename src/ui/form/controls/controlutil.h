@@ -117,6 +117,8 @@ public:
     static int lineEditTextIndent(const QLineEdit *c);
     // The width to show the whole text
     static int lineEditTextWidth(const QLineEdit *c);
+    // Shown from its start; the same text keeps the user's selection
+    static void updateLineText(QLineEdit *c, const QString &text);
     static QLineEdit *createLineEdit(
             const QString &text, const std::function<void(const QString &text)> &onChanged);
     static SearchField *createSearchEdit(const std::function<void(const QString &text)> &onChanged);

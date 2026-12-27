@@ -115,12 +115,7 @@ void setLineText(QLineEdit *line, const QString &text, const QString &toolTip)
 {
     line->setToolTip(toolTip);
 
-    // Keep the user's selection
-    if (line->text() == text)
-        return;
-
-    line->setText(text);
-    line->setCursorPosition(0);
+    ControlUtil::updateLineText(line, text);
 }
 
 void setLineText(QLineEdit *line, const QString &text)

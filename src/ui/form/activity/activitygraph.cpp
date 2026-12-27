@@ -152,10 +152,7 @@ void ActivityGraph::updateName()
 {
     const QString name = m_index.isValid() ? m_index.data().toString() : tr("All Traffic");
 
-    // Keep the text's selection
-    if (m_lineName->text() != name) {
-        m_lineName->setText(name);
-    }
+    ControlUtil::updateLineText(m_lineName, name);
 }
 
 void ActivityGraph::updatePeak(const GraphPoints &points)

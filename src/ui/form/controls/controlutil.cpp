@@ -428,6 +428,15 @@ int ControlUtil::lineEditTextWidth(const QLineEdit *c)
     return c->fontMetrics().horizontalAdvance(c->text()) + 2 * lineEditTextIndent(c) + cursorWidth;
 }
 
+void ControlUtil::updateLineText(QLineEdit *c, const QString &text)
+{
+    if (c->text() == text)
+        return;
+
+    c->setText(text);
+    c->setCursorPosition(0);
+}
+
 QLineEdit *ControlUtil::createLineEdit(
         const QString &text, const std::function<void(const QString &text)> &onEdited)
 {

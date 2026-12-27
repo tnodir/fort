@@ -69,10 +69,7 @@ void TrafHistoryGraph::updateName()
 {
     const QString name = (m_row >= 0) ? m_model->rowText(m_row) : tr("All Traffic");
 
-    // Keep the text's selection
-    if (m_lineName->text() != name) {
-        m_lineName->setText(name);
-    }
+    ControlUtil::updateLineText(m_lineName, name);
 }
 
 void TrafHistoryGraph::loadPeriods()
