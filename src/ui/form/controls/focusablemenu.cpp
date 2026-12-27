@@ -37,7 +37,12 @@ void FocusableMenu::mousePressEvent(QMouseEvent *e)
 
 void FocusableMenu::mouseMoveEvent(QMouseEvent *e)
 {
-    e->accept();
+    if (rect().contains(e->position().toPoint())) {
+        e->accept();
+        return;
+    }
+
+    QMenu::mouseMoveEvent(e);
 }
 
 bool FocusableMenu::focusNextPrevChild(bool next)
