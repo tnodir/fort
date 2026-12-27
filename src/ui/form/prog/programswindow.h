@@ -9,6 +9,7 @@ QT_FORWARD_DECLARE_CLASS(QMenu)
 class AppGroupsMenu;
 class AppInfoRow;
 class AppListModel;
+class AppOptionMenu;
 class GroupsSelector;
 class HeaderButtons;
 class ProgramEditController;
@@ -68,10 +69,6 @@ private:
     void setupTimerMenuActions();
     void setupAssignMenuConnections();
     void addRuleToSelectedApps();
-    void setupProxyMenu(QMenu *menu);
-    void updateProxyMenu();
-    int selectedAppsCommonProxyId(const QVector<qint64> &appIdList) const;
-    void addProxyMenuAction(const QString &text, quint8 proxyId, int commonProxyId);
     void setupEditSearch();
     void setupFilter();
     void setupFilterCheckBoxes();
@@ -126,8 +123,7 @@ private:
     QActionGroup *m_timerMenuActions = nullptr;
     AppGroupsMenu *m_groupsMenu = nullptr;
     QAction *m_actAddRule = nullptr;
-    QMenu *m_proxyMenu = nullptr;
-    QActionGroup *m_proxyMenuActions = nullptr;
+    AppOptionMenu *m_proxyMenu = nullptr;
     QAction *m_actAllowApp = nullptr;
     QAction *m_actBlockApp = nullptr;
     QAction *m_actAskApp = nullptr;

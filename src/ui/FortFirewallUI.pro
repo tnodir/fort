@@ -231,6 +231,7 @@ SOURCES += \
     form/opt/pages/schedulepage.cpp \
     form/opt/pages/statisticspage.cpp \
     form/prog/appgroupsmenu.cpp \
+    form/prog/appoptionmenu.cpp \
     form/prog/pages/progbasepage.cpp \
     form/prog/pages/general/networkpathfield.cpp \
     form/prog/pages/proggeneralpage.cpp \
@@ -734,6 +735,7 @@ HEADERS += \
     form/opt/pages/schedulepage.h \
     form/opt/pages/statisticspage.h \
     form/prog/appgroupsmenu.h \
+    form/prog/appoptionmenu.h \
     form/prog/pages/progbasepage.h \
     form/prog/pages/general/networkpathfield.h \
     form/prog/pages/proggeneralpage.h \

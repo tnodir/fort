@@ -15,6 +15,7 @@
 #include <conf/confappmanager.h>
 #include <conf/confmanager.h>
 #include <conf/firewallconf.h>
+#include <conf/proxy.h>
 #include <form/conn/appconnswindow.h>
 #include <form/controls/appinforow.h>
 #include <form/controls/controlutil.h>
@@ -41,6 +42,7 @@
 #include <util/window/widgetwindowstatewatcher.h>
 
 #include "appgroupsmenu.h"
+#include "appoptionmenu.h"
 #include "programeditdialog.h"
 #include "programscontroller.h"
 
@@ -51,6 +53,17 @@ namespace {
 inline constexpr int APPS_HEADER_VERSION = 19;
 
 const std::array timerMinuteValues = { -1, 1, 5, 10, 30, 60 * 1, 60 * 3, 60 * 6 };
+
+void addProxyOptions(AppOptionMenu &menu)
+{
+    menu.addOption(QCoreApplication::translate("ProgNetworkPage", "No Proxy"), 0);
+    menu.addOption(ProxyListModel::defaultProxyText(), App::ProxyIdDefault);
+
+    menu.addSeparator(); // hidden without the Proxies
+
+    proxyListModel()->addProxyItems(
+            [&](const QString &name, int proxyId) { menu.addOption(name, proxyId); });
+}
 
 QToolButton *createCheckableToolButton(
         const QString &iconPath, const std::function<void()> &onClicked)
@@ -383,7 +396,9 @@ void ProgramsWindow::setupEditMenuAssignActions(QMenu *menu)
     m_actAddRule = menu->addAction(IconCache::icon(":/icons/script.png"), QString());
     m_actAddRule->setObjectName("actAddRule");
 
-    setupProxyMenu(menu);
+    m_proxyMenu = new AppOptionMenu(":/icons/link.png", &App::proxyId, &addProxyOptions, menu);
+    m_proxyMenu->setObjectName("proxyMenu");
+    menu->addMenu(m_proxyMenu);
 
     setupAssignMenuConnections();
 }
@@ -479,6 +494,11 @@ void ProgramsWindow::setupAssignMenuConnections()
             &ProgramsController::updateAppsGroup);
 
     connect(m_actAddRule, &QAction::triggered, this, &ProgramsWindow::addRuleToSelectedApps);
+
+    connect(m_proxyMenu, &QMenu::aboutToShow, this,
+            [&] { m_proxyMenu->setAppIdList(selectedAppIdList()); });
+    connect(m_proxyMenu, &AppOptionMenu::optionSelected, ctrl(),
+            &ProgramsController::updateAppsProxy);
 }
 
 void ProgramsWindow::addRuleToSelectedApps()
@@ -493,65 +513,6 @@ void ProgramsWindow::addRuleToSelectedApps()
             [this, appIdList](const RuleRow &ruleRow) {
                 ctrl()->addAppsRule(appIdList, ruleRow.ruleId);
             });
-}
-
-void ProgramsWindow::setupProxyMenu(QMenu *menu)
-{
-    m_proxyMenu = menu->addMenu(IconCache::icon(":/icons/link.png"), QString());
-    m_proxyMenu->setObjectName("proxyMenu");
-
-    m_proxyMenuActions = new QActionGroup(m_proxyMenu);
-    m_proxyMenuActions->setExclusive(true);
-
-    connect(m_proxyMenu, &QMenu::aboutToShow, this, &ProgramsWindow::updateProxyMenu);
-    connect(m_proxyMenuActions, &QActionGroup::triggered, this, [this](const QAction *a) {
-        ctrl()->updateAppsProxy(selectedAppIdList(), quint8(a->data().toUInt()));
-    });
-}
-
-void ProgramsWindow::updateProxyMenu()
-{
-    m_proxyMenu->clear();
-
-    const int commonProxyId = selectedAppsCommonProxyId(selectedAppIdList());
-
-    addProxyMenuAction(
-            QCoreApplication::translate("ProgNetworkPage", "No Proxy"), 0, commonProxyId);
-    addProxyMenuAction(ProxyListModel::defaultProxyText(), App::ProxyIdDefault, commonProxyId);
-
-    if (proxyListModel()->rowCount() > 0) {
-        m_proxyMenu->addSeparator();
-    }
-
-    proxyListModel()->addProxyItems([this, commonProxyId](const QString &name, int proxyId) {
-        addProxyMenuAction(name, quint8(proxyId), commonProxyId);
-    });
-}
-
-int ProgramsWindow::selectedAppsCommonProxyId(const QVector<qint64> &appIdList) const
-{
-    int commonProxyId = -1;
-
-    for (const qint64 appId : appIdList) {
-        const int proxyId = int(confAppManager()->appById(appId).proxyId);
-        if (commonProxyId < 0) {
-            commonProxyId = proxyId;
-        } else if (commonProxyId != proxyId) {
-            return -1;
-        }
-    }
-
-    return commonProxyId;
-}
-
-void ProgramsWindow::addProxyMenuAction(const QString &text, quint8 proxyId, int commonProxyId)
-{
-    auto a = m_proxyMenu->addAction(text);
-    a->setData(int(proxyId));
-    a->setCheckable(true);
-    a->setChecked(int(proxyId) == commonProxyId);
-
-    m_proxyMenuActions->addAction(a);
 }
 
 void ProgramsWindow::setupEditSearch()
