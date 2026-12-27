@@ -112,9 +112,10 @@ void ProxyEditDialog::retranslateUi()
                "The addresses of the Hosts Zones are known by the DNS Forwarder only."));
 
     m_cbProxyUdp->setText(tr("Proxy UDP"));
-    m_cbProxyUdp->setToolTip(
-            tr("Proxy the UDP connections too (SOCKS5 only), else they're blocked.\n"
-               "QUIC (UDP port 443) isn't proxied: it's blocked, the browsers fall back to TCP"));
+    m_cbProxyUdp->setToolTip(tr(
+            "Proxy the UDP connections too (SOCKS5 only), else they're blocked.\n"
+            "QUIC (UDP port 443) isn't proxied: it's blocked, the browsers fall back to TCP.\n"
+            "On Windows 10 UDP from sockets connected by connect() isn't proxied: it's blocked"));
 
     m_cbProxyIPv6->setText(tr("Proxy IPv6"));
     m_cbProxyIPv6->setToolTip(tr("Proxy the IPv6 connections too, else they're blocked at once:\n"

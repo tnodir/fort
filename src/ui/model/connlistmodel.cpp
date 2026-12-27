@@ -816,6 +816,11 @@ QString ConnListModel::proxyText(quint8 proxyId, bool proxyOrigin, FortConnReaso
 QString ConnListModel::proxyBlockedText(
         FortConnReason reason, quint8 ipProto, quint16 remotePort, bool isIPv6)
 {
+    if (reason == FORT_CONN_REASON_PROXY_REDIRECT_LOST) {
+        return tr("A Windows 10 bug: UDP from sockets connected by connect() can't be proxied, "
+                  "so it's blocked");
+    }
+
     if (reason != FORT_CONN_REASON_PROXY_BLOCKED)
         return {};
 
