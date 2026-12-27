@@ -86,7 +86,7 @@ void ConnSearchModel::updateSearchLater()
 
 void ConnSearchModel::refreshAppGroups()
 {
-    if (!m_connFilter.hasGroupFilter())
+    if (m_connFilter.groupFilter().isEmpty())
         return;
 
     if (loadAppGroups()) {
@@ -301,7 +301,7 @@ void ConnSearchModel::applyFilters()
     m_appliedConnFilter = m_connFilter;
     m_appliedConnsLimit = m_connsLimit;
 
-    if (m_appliedConnFilter.hasGroupFilter()) {
+    if (!m_appliedConnFilter.groupFilter().isEmpty()) {
         if (!m_appGroupsLoaded) {
             loadAppGroups();
         }
@@ -366,10 +366,9 @@ bool ConnSearchModel::isConnMatched(const ConnRow &connRow, ConnTextMatcher &tex
     if (!m_appliedConnFilter.isMatched(connRow))
         return false;
 
-    if (m_appliedConnFilter.hasGroupFilter()
-            && !m_appliedConnFilter.isGroupMatched(appGroups(connRow))) {
+    const GroupFilter &groupFilter = m_appliedConnFilter.groupFilter();
+    if (!groupFilter.isEmpty() && !groupFilter.isMatched(appGroups(connRow)))
         return false;
-    }
 
     return textMatcher.isConnMatched(connRow);
 }

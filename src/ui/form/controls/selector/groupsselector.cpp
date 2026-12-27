@@ -17,6 +17,20 @@ GroupsSelector::GroupsSelector(QWidget *parent) :
             &GroupsSelector::onIdRemoved);
 }
 
+void GroupsSelector::setupFilter()
+{
+    menuButton()->setFlat(true);
+    hideListWindowButton();
+    setIsTristate(true);
+    enableZeroItem();
+}
+
+void GroupsSelector::resetFilter()
+{
+    setMask(0);
+    setUncheckedMask(0);
+}
+
 void GroupsSelector::retranslateUi()
 {
     MaskSelector::retranslateUi();

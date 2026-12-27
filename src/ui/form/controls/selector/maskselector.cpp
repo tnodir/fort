@@ -20,12 +20,12 @@ namespace {
 
 const char *const idPropertyName = "maskId";
 
-constexpr quint32 getIdMask(int id)
+constexpr quint64 getIdMask(int id)
 {
-    return quint32(1) << (id - 1);
+    return quint64(1) << id;
 }
 
-constexpr void setIdMask(quint32 &mask, int id, bool on)
+constexpr void setIdMask(quint64 &mask, int id, bool on)
 {
     mask = on ? (mask | getIdMask(id)) : (mask & ~getIdMask(id));
 }
@@ -46,74 +46,39 @@ void MaskSelector::hideListWindowButton()
     m_btListWindow->hide();
 }
 
-void MaskSelector::setIsTristate(bool isTristate)
-{
-    m_isTristate = isTristate;
-    m_zeroItemState = isTristate ? Qt::PartiallyChecked : Qt::Unchecked;
-
-    if (m_cbZeroItem) {
-        m_cbZeroItem->setTristate(isTristate);
-    }
-}
-
 void MaskSelector::setMask(quint32 mask)
 {
-    if (m_mask == mask)
+    const quint64 idMask = quint64(mask) << 1;
+    if (m_idMask == idMask)
         return;
 
-    m_mask = mask;
+    m_idMask = idMask;
 
     resetMenu();
 }
 
 void MaskSelector::setUncheckedMask(quint32 uncheckedMask)
 {
-    if (m_uncheckedMask == uncheckedMask)
+    const quint64 uncheckedIdMask = quint64(uncheckedMask) << 1;
+    if (m_uncheckedIdMask == uncheckedIdMask)
         return;
 
-    m_uncheckedMask = uncheckedMask;
+    m_uncheckedIdMask = uncheckedIdMask;
 
     resetMenu();
 }
 
-void MaskSelector::setZeroItemState(Qt::CheckState state)
+void MaskSelector::enableZeroItem()
 {
-    if (m_zeroItemState == state)
-        return;
+    m_hasZeroItem = true;
 
-    m_zeroItemState = state;
-
-    resetMenu();
-}
-
-void MaskSelector::setZeroItemEnabled(bool enabled)
-{
-    if (m_zeroItemEnabled == enabled)
-        return;
-
-    m_zeroItemEnabled = enabled;
-
-    if (enabled && !m_cbZeroItem) {
-        m_cbZeroItem = new QCheckBox(m_menu);
-        m_cbZeroItem->setTristate(isTristate());
-        connect(m_cbZeroItem, &QCheckBox::clicked, this, &MaskSelector::onZeroCheckBoxClicked);
-        m_menuLayout->insertWidget(0, m_cbZeroItem);
-    }
-
-    if (m_cbZeroItem) {
-        m_cbZeroItem->setVisible(enabled);
-    }
-
-    updateMenuEnabled();
+    refreshMenu();
 }
 
 void MaskSelector::retranslateUi()
 {
     retranslateMaskText();
-
-    if (m_cbZeroItem) {
-        m_cbZeroItem->setText(zeroItemText());
-    }
+    refreshMenu(); // the items' texts
 
     m_btListWindow->setToolTip(titleText());
 }
@@ -122,14 +87,12 @@ void MaskSelector::retranslateMaskText()
 {
     QString countText;
 
-    const int count = BitUtil::bitCount(m_mask)
-            + (m_zeroItemEnabled && m_zeroItemState == Qt::Checked ? 1 : 0);
+    const int count = BitUtil::bitCount(m_idMask);
     if (count != 0) {
         countText += QString::number(count);
     }
 
-    const int uncheckedCount = BitUtil::bitCount(m_uncheckedMask)
-            + (m_zeroItemEnabled && m_isTristate && m_zeroItemState == Qt::Unchecked ? 1 : 0);
+    const int uncheckedCount = BitUtil::bitCount(m_uncheckedIdMask);
     if (uncheckedCount != 0) {
         countText += '^' + QString::number(uncheckedCount);
     }
@@ -139,11 +102,11 @@ void MaskSelector::retranslateMaskText()
 
 void MaskSelector::onIdRemoved(int id)
 {
-    if (((m_mask | m_uncheckedMask) & getIdMask(id)) == 0)
+    if (((m_idMask | m_uncheckedIdMask) & getIdMask(id)) == 0)
         return;
 
-    setIdMask(m_mask, id, false);
-    setIdMask(m_uncheckedMask, id, false);
+    setIdMask(m_idMask, id, false);
+    setIdMask(m_uncheckedIdMask, id, false);
 
     emit maskChanged();
 
@@ -163,12 +126,8 @@ void MaskSelector::setupUi(WindowCode listWindowCode, const QString &iconPath)
     m_btMenu->setObjectName("btMenu");
 
     m_listLayout = new QVBoxLayout();
-    m_listLayout->setContentsMargins(0, 0, 0, 0);
 
-    m_menuLayout = new QVBoxLayout();
-    m_menuLayout->addLayout(m_listLayout);
-
-    m_menu = MenuUtil::createMenuByLayout(m_menuLayout, m_btMenu);
+    m_menu = MenuUtil::createMenuByLayout(m_listLayout, m_btMenu);
     m_btMenu->setMenu(m_menu);
 
     connect(m_menu, &QMenu::aboutToShow, this, &MaskSelector::updateMenu);
@@ -207,34 +166,35 @@ void MaskSelector::clearMenu()
 
 void MaskSelector::createMenu()
 {
-    const quint32 listedMask = this->listedMask();
+    if (m_hasZeroItem) {
+        addMenuItem({ .id = 0, .text = zeroItemText() });
+    }
+
+    const quint64 listedIdMask = quint64(listedMask()) << 1;
 
     const int count = qMin(m_listModel->rowCount(), m_maxCount);
     for (int row = 0; row < count; ++row) {
         const auto item = itemAt(row);
 
-        if ((listedMask & getIdMask(item.id)) == 0)
-            continue;
-
-        auto cb = new QCheckBox(item.text, m_menu);
-        cb->setTristate(isTristate());
-        cb->setProperty(idPropertyName, item.id);
-
-        connect(cb, &QCheckBox::clicked, this, &MaskSelector::onCheckBoxClicked);
-
-        m_listLayout->addWidget(cb);
+        if ((listedIdMask & getIdMask(item.id)) != 0) {
+            addMenuItem(item);
+        }
     }
+}
 
-    // A hidden menu's layout keeps its cached size when its nested layout changes
-    m_menuLayout->invalidate();
+void MaskSelector::addMenuItem(const MaskSelectorItem &item)
+{
+    auto cb = new QCheckBox(item.text, m_menu);
+    cb->setTristate(isTristate());
+    cb->setProperty(idPropertyName, item.id);
+
+    connect(cb, &QCheckBox::clicked, this, &MaskSelector::onCheckBoxClicked);
+
+    m_listLayout->addWidget(cb);
 }
 
 void MaskSelector::updateMenu()
 {
-    if (m_cbZeroItem) {
-        m_cbZeroItem->setCheckState(m_zeroItemState);
-    }
-
     if (m_listLayout->isEmpty()) {
         createMenu();
     }
@@ -245,9 +205,9 @@ void MaskSelector::updateMenu()
         auto cb = static_cast<QCheckBox *>(item->widget());
 
         const int id = cb->property(idPropertyName).toInt();
-        const quint32 idMask = getIdMask(id);
-        const bool checked = (m_mask & idMask) != 0;
-        const bool unchecked = (m_uncheckedMask & idMask) != 0;
+        const quint64 idMask = getIdMask(id);
+        const bool checked = (m_idMask & idMask) != 0;
+        const bool unchecked = (m_uncheckedIdMask & idMask) != 0;
 
         cb->setCheckState(checked
                         ? Qt::Checked
@@ -257,8 +217,7 @@ void MaskSelector::updateMenu()
 
 void MaskSelector::updateMenuEnabled()
 {
-    const bool isItemExist =
-            m_zeroItemEnabled || (m_listModel->rowCount() != 0 && listedMask() != 0);
+    const bool isItemExist = m_hasZeroItem || (m_listModel->rowCount() != 0 && listedMask() != 0);
 
     m_btMenu->setEnabled(isItemExist);
 }
@@ -269,17 +228,8 @@ void MaskSelector::onCheckBoxClicked()
     const int id = cb->property(idPropertyName).toInt();
     const Qt::CheckState state = cb->checkState();
 
-    setIdMask(m_mask, id, state == Qt::Checked);
-    setIdMask(m_uncheckedMask, id, isTristate() && state == Qt::Unchecked);
-
-    emit maskChanged();
-
-    retranslateMaskText();
-}
-
-void MaskSelector::onZeroCheckBoxClicked()
-{
-    m_zeroItemState = m_cbZeroItem->checkState();
+    setIdMask(m_idMask, id, state == Qt::Checked);
+    setIdMask(m_uncheckedIdMask, id, isTristate() && state == Qt::Unchecked);
 
     emit maskChanged();
 

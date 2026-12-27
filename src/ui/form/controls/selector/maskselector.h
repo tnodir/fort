@@ -7,7 +7,6 @@
 
 QT_FORWARD_DECLARE_CLASS(QAbstractItemModel)
 QT_FORWARD_DECLARE_CLASS(QBoxLayout)
-QT_FORWARD_DECLARE_CLASS(QCheckBox)
 QT_FORWARD_DECLARE_CLASS(QMenu)
 QT_FORWARD_DECLARE_CLASS(QToolButton)
 
@@ -29,16 +28,14 @@ public:
     void hideListWindowButton();
 
     bool isTristate() const { return m_isTristate; }
-    void setIsTristate(bool isTristate);
+    void setIsTristate(bool isTristate) { m_isTristate = isTristate; }
 
-    quint32 mask() const { return m_mask; }
+    // The masks are without the zero item; their setters reset it too
+    quint32 mask() const { return quint32(m_idMask >> 1); }
     void setMask(quint32 mask);
 
-    quint32 uncheckedMask() const { return m_uncheckedMask; }
+    quint32 uncheckedMask() const { return quint32(m_uncheckedIdMask >> 1); }
     void setUncheckedMask(quint32 uncheckedMask);
-
-    Qt::CheckState zeroItemState() const { return m_zeroItemState; }
-    void setZeroItemState(Qt::CheckState state);
 
     virtual void retranslateUi();
 
@@ -51,7 +48,11 @@ protected:
 
     void setMaxCount(int maxCount) { m_maxCount = maxCount; }
 
-    void setZeroItemEnabled(bool enabled);
+    void enableZeroItem();
+
+    // The bits are the items' ids, the zero item's one too
+    quint64 idMask() const { return m_idMask; }
+    quint64 uncheckedIdMask() const { return m_uncheckedIdMask; }
 
     virtual QString titleText() const = 0;
     virtual QString zeroItemText() const { return {}; }
@@ -74,28 +75,24 @@ private:
     void resetMenu();
     void clearMenu();
     void createMenu();
+    void addMenuItem(const MaskSelectorItem &item);
     void updateMenu();
     void updateMenuEnabled();
 
     void onCheckBoxClicked();
-    void onZeroCheckBoxClicked();
 
 private:
     bool m_isTristate = false;
-    bool m_zeroItemEnabled = false;
+    bool m_hasZeroItem = false;
 
     int m_maxCount = 0;
 
-    Qt::CheckState m_zeroItemState = Qt::PartiallyChecked;
-
-    quint32 m_mask = 0;
-    quint32 m_uncheckedMask = 0;
+    quint64 m_idMask = 0;
+    quint64 m_uncheckedIdMask = 0;
 
     QAbstractItemModel *m_listModel = nullptr;
 
-    QBoxLayout *m_menuLayout = nullptr;
     QBoxLayout *m_listLayout = nullptr;
-    QCheckBox *m_cbZeroItem = nullptr;
     QMenu *m_menu = nullptr;
     PushButton *m_btMenu = nullptr;
     QToolButton *m_btListWindow = nullptr;

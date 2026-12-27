@@ -2,7 +2,6 @@
 #include "tst_connrowcomparator.h"
 #include "tst_connselection.h"
 #include "tst_conntextmatcher.h"
-#include "tst_maskselector.h"
 #include "tst_pendingconncards.h"
 #include "tst_stat.h"
 #include "tst_traflistmodel.h"

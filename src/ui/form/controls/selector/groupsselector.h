@@ -1,6 +1,8 @@
 #ifndef GROUPSSELECTOR_H
 #define GROUPSSELECTOR_H
 
+#include <util/conf/groupfilter.h>
+
 #include "maskselector.h"
 
 class GroupsSelector : public MaskSelector
@@ -10,10 +12,11 @@ class GroupsSelector : public MaskSelector
 public:
     explicit GroupsSelector(QWidget *parent = nullptr);
 
-    void enableNoGroupItem() { setZeroItemEnabled(true); }
+    /* The filter by the Groups: a flat button, the tristate items and No Group */
+    void setupFilter();
+    void resetFilter();
 
-    Qt::CheckState noGroupState() const { return zeroItemState(); }
-    void setNoGroupState(Qt::CheckState state) { setZeroItemState(state); }
+    GroupFilter groupFilter() const { return { idMask(), uncheckedIdMask() }; }
 
     void retranslateUi() override;
 

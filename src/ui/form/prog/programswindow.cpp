@@ -713,15 +713,10 @@ void ProgramsWindow::setupFilterGroups()
 {
     m_btFilterGroups = new GroupsSelector();
     m_btFilterGroups->setObjectName("btFilterGroups");
-    m_btFilterGroups->menuButton()->setFlat(true);
-    m_btFilterGroups->hideListWindowButton();
-    m_btFilterGroups->setIsTristate(true);
-    m_btFilterGroups->enableNoGroupItem();
+    m_btFilterGroups->setupFilter();
 
-    connect(m_btFilterGroups, &GroupsSelector::maskChanged, this, [this] {
-        appListModel()->setFilterGroups(m_btFilterGroups->mask(),
-                m_btFilterGroups->uncheckedMask(), m_btFilterGroups->noGroupState());
-    });
+    connect(m_btFilterGroups, &GroupsSelector::maskChanged, this,
+            [this] { appListModel()->setGroupFilter(m_btFilterGroups->groupFilter()); });
 }
 
 void ProgramsWindow::setupFilterClear()
@@ -736,9 +731,7 @@ void ProgramsWindow::setupFilterClear()
         m_cbFilterKillProcess->setCheckState(Qt::PartiallyChecked);
         m_cbFilterObsolete->setCheckState(Qt::PartiallyChecked);
         m_cbFilterSystem->setCheckState(Qt::PartiallyChecked);
-        m_btFilterGroups->setMask(0);
-        m_btFilterGroups->setUncheckedMask(0);
-        m_btFilterGroups->setNoGroupState(Qt::PartiallyChecked);
+        m_btFilterGroups->resetFilter();
     });
     m_btClearFilter->setObjectName("btClearFilter");
 }

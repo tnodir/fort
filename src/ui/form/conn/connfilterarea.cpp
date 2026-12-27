@@ -127,10 +127,7 @@ void ConnFilterArea::setupGroupsMenu()
 {
     m_btGroups = new GroupsSelector();
     m_btGroups->setObjectName("btGroups");
-    m_btGroups->menuButton()->setFlat(true);
-    m_btGroups->hideListWindowButton();
-    m_btGroups->setIsTristate(true);
-    m_btGroups->enableNoGroupItem();
+    m_btGroups->setupFilter();
 
     connect(m_btGroups, &GroupsSelector::maskChanged, this, &ConnFilterArea::onFilterEdited);
 }
@@ -145,9 +142,7 @@ bool ConnFilterArea::updateFilter()
     ConnListFilter filter;
     filter.setFilterValue(ConnListFilter::FilterBlocked, m_actionMenu->checkState());
     filter.setFilterValue(ConnListFilter::FilterInbound, directionMenu()->checkState());
-    filter.setIncludeGroups(m_btGroups->mask());
-    filter.setExcludeGroups(m_btGroups->uncheckedMask());
-    filter.setNoGroup(m_btGroups->noGroupState());
+    filter.setGroupFilter(m_btGroups->groupFilter());
     filter.setApp(checkedApp());
     filter.setFilterValue(ConnListFilter::FilterAlerted, m_cbAlerted->checkState());
     filter.setFilterValue(ConnListFilter::FilterTerminated, m_cbTerminated->checkState());

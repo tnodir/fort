@@ -98,15 +98,12 @@ void AppListModel::setFilterValue(FilterFlag v, Qt::CheckState checkState)
     resetLater();
 }
 
-void AppListModel::setFilterGroups(quint32 includeMask, quint32 excludeMask, Qt::CheckState noGroup)
+void AppListModel::setGroupFilter(const GroupFilter &v)
 {
-    const bool sameMasks = (m_filterGroups == includeMask && m_filterExcludeGroups == excludeMask);
-    if (sameMasks && m_filterNoGroup == noGroup)
+    if (m_groupFilter == v)
         return;
 
-    m_filterGroups = includeMask;
-    m_filterExcludeGroups = excludeMask;
-    m_filterNoGroup = noGroup;
+    m_groupFilter = v;
     emit filtersChanged();
 
     resetLater();
@@ -117,7 +114,7 @@ void AppListModel::clearFilters()
     m_filterValues = FilterNone;
     m_obsoleteAppIds.clear();
 
-    setFilterGroups(0, 0, Qt::PartiallyChecked);
+    setGroupFilter({});
     setFilters(FilterNone);
 }
 
@@ -383,7 +380,7 @@ QString AppListModel::sqlWhere() const
         addSqlFilter(list, sqlSystemApp, FilterSystem);
     }
 
-    addSqlGroupsFilter(list);
+    addSqlGroupFilter(list);
 
     if (!list.isEmpty()) {
         sql += QLatin1String(sql.isEmpty() ? " WHERE " : " AND ") + list.join(" AND ");
@@ -483,25 +480,16 @@ void AppListModel::addSqlObsoleteFilter(QStringList &list) const
     addSqlFilter(list, "(t.app_id IN (" + m_obsoleteAppIds + "))", FilterObsolete);
 }
 
-void AppListModel::addSqlGroupsFilter(QStringList &list) const
+// The same as GroupFilter::isMatched()
+void AppListModel::addSqlGroupFilter(QStringList &list) const
 {
-    QStringList includeConds;
-    if (m_filterGroups != 0) {
-        includeConds << QString("(t.groups_mask & %1) <> 0").arg(m_filterGroups);
-    }
-    if (m_filterNoGroup == Qt::Checked) {
-        includeConds << QStringLiteral("t.groups_mask = 0");
-    }
-    if (!includeConds.isEmpty()) {
-        list << (includeConds.size() > 1 ? '(' + includeConds.join(" OR ") + ')'
-                                         : includeConds.first());
-    }
+    static const QString idMask = "((t.groups_mask << 1) | (t.groups_mask = 0))";
 
-    if (m_filterExcludeGroups != 0) {
-        list << QString("(t.groups_mask & %1) = 0").arg(m_filterExcludeGroups);
+    if (m_groupFilter.includeMask != 0) {
+        list << QString("(%1 & %2) <> 0").arg(idMask, QString::number(m_groupFilter.includeMask));
     }
-    if (m_filterNoGroup == Qt::Unchecked) {
-        list << QStringLiteral("t.groups_mask <> 0");
+    if (m_groupFilter.excludeMask != 0) {
+        list << QString("(%1 & %2) = 0").arg(idMask, QString::number(m_groupFilter.excludeMask));
     }
 }
 

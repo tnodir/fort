@@ -6,6 +6,7 @@
 #include <sqlite/sqlite_types.h>
 
 #include <conf/app.h>
+#include <util/conf/groupfilter.h>
 #include <util/model/ftstablesqlmodel.h>
 
 #include "applistcolumn.h"
@@ -63,19 +64,9 @@ public:
     FilterFlags filterValues() const { return m_filterValues; }
     void setFilterValue(FilterFlag v, Qt::CheckState checkState);
 
-    quint32 filterGroups() const { return m_filterGroups; }
-    quint32 filterExcludeGroups() const { return m_filterExcludeGroups; }
-    Qt::CheckState filterNoGroup() const { return m_filterNoGroup; }
-    void setFilterGroups(quint32 includeMask, quint32 excludeMask = 0,
-            Qt::CheckState noGroup = Qt::PartiallyChecked);
+    void setGroupFilter(const GroupFilter &v);
 
-    bool hasGroupFilters() const
-    {
-        const bool hasMask = (m_filterGroups != 0 || m_filterExcludeGroups != 0);
-        return hasMask || m_filterNoGroup != Qt::PartiallyChecked;
-    }
-
-    bool hasFilters() const { return m_filters != FilterNone || hasGroupFilters(); }
+    bool hasFilters() const { return m_filters != FilterNone || !m_groupFilter.isEmpty(); }
 
     void clearFilters();
 
@@ -113,7 +104,7 @@ protected:
 
     void addSqlFilter(QStringList &list, const QString &name, FilterFlag flag) const;
     void addSqlObsoleteFilter(QStringList &list) const;
-    void addSqlGroupsFilter(QStringList &list) const;
+    void addSqlGroupFilter(QStringList &list) const;
 
 private:
     void updateObsoleteAppIds(bool enabled);
@@ -131,10 +122,7 @@ private:
     FilterFlags m_filters = FilterNone;
     FilterFlags m_filterValues = FilterNone;
 
-    Qt::CheckState m_filterNoGroup = Qt::PartiallyChecked;
-
-    quint32 m_filterGroups = 0;
-    quint32 m_filterExcludeGroups = 0;
+    GroupFilter m_groupFilter;
 
     QString m_obsoleteAppIds;
 
