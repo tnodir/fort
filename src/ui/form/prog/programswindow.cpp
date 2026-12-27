@@ -524,7 +524,9 @@ QCheckBox *ProgramsWindow::createGroupMenuCheckBox(const QVector<qint64> &appIdL
         state = Qt::PartiallyChecked;
     }
 
-    auto cb = new QCheckBox(GroupListModel::menuLabel(groupRow), m_groupsMenu);
+    const QString text = GroupsSelector::groupText(groupRow, GroupListModel::menuLabel(groupRow));
+
+    auto cb = new QCheckBox(text, m_groupsMenu);
     cb->setTristate(isMixed);
     cb->setCheckState(state);
 

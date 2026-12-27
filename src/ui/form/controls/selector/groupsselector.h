@@ -5,6 +5,8 @@
 
 #include "maskselector.h"
 
+struct GroupRow;
+
 class GroupsSelector : public MaskSelector
 {
     Q_OBJECT
@@ -19,6 +21,9 @@ public:
     GroupFilter groupFilter() const { return { idMask(), uncheckedIdMask() }; }
 
     void retranslateUi() override;
+
+    // The text with the exclusive group's mark
+    static QString groupText(const GroupRow &groupRow, const QString &text);
 
 protected:
     QString titleText() const override;

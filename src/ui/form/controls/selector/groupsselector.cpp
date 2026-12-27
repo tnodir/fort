@@ -41,6 +41,11 @@ void GroupsSelector::retranslateUi()
                "or, without exclusive groups, ANY of its groups is enabled."));
 }
 
+QString GroupsSelector::groupText(const GroupRow &groupRow, const QString &text)
+{
+    return groupRow.exclusive ? text + ' ' + tr("(exclusive)") : text;
+}
+
 QString GroupsSelector::titleText() const
 {
     return tr("Groups");
@@ -55,8 +60,5 @@ MaskSelectorItem GroupsSelector::itemAt(int row) const
 {
     const auto &groupRow = Fort::groupListModel()->groupRowAt(row);
 
-    const QString groupText =
-            groupRow.exclusive ? groupRow.groupName + ' ' + tr("(exclusive)") : groupRow.groupName;
-
-    return { groupRow.groupId, groupText };
+    return { groupRow.groupId, groupText(groupRow, groupRow.groupName) };
 }
