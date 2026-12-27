@@ -25,6 +25,7 @@
 #include <model/rulelistmodel.h>
 #include <util/guiutil.h>
 #include <util/iconcache.h>
+#include <util/net/actionrange.h>
 #include <util/net/netformatutil.h>
 #include <util/net/netutil.h>
 #include <util/stringutil.h>
@@ -211,7 +212,7 @@ void ProgPendingPage::onRetranslateUi()
     m_btAddFilter->setToolTip(
             tr("Add a filter by the connection to the program's Network Filters"));
 
-    m_gbProgram->setTitle(tr("Program"));
+    updateProgramTitle();
     m_btAllow->retranslateUi(
             tr("Allow"), tr("Allow the program and save, or for the time by the menu"));
     m_btBlock->setText(tr("Block"));
@@ -506,6 +507,18 @@ void ProgPendingPage::updateButtonsMinWidth()
     }
 }
 
+void ProgPendingPage::updateProgramTitle()
+{
+    QString title = tr("Program");
+
+    // The Ask action is replaced by the group's buttons only
+    if (app().action() == App::ActionAsk) {
+        title += ": " + ActionRange::actionTypeText(FORT_RULE_FILTER_ACTION_ASK);
+    }
+
+    m_gbProgram->setTitle(title);
+}
+
 void ProgPendingPage::updateCards()
 {
     QVector<ConnRow> connRows;
@@ -559,6 +572,8 @@ void ProgPendingPage::updateCardProgram(const PendingConnCard &card)
 
     m_appProductRow->setContentsMargins(textIndent, 0, textIndent, 0);
     m_appProductRow->setAppInfo(appInfoCache()->appInfo(appPath));
+
+    updateProgramTitle();
 }
 
 void ProgPendingPage::updateCardProcess(const PendingConnCard &card)

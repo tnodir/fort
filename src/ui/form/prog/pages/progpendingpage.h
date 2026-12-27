@@ -76,6 +76,7 @@ private:
     void selectRuleDialog();
 
     void updateButtonsMinWidth();
+    void updateProgramTitle();
 
     void updateCards();
     void updateCard();
