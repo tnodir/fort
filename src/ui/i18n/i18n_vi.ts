@@ -995,6 +995,10 @@ Khi tắt, các kết nối UDP của các chương trình tới Internet bị c
         <translation>Chặn Internet</translation>
     </message>
     <message>
+        <source>A Windows 10 bug: UDP from sockets connected by connect() can&apos;t be proxied, so it&apos;s blocked</source>
+        <translation>Lỗi của Windows 10: UDP từ các socket được kết nối bằng connect() không thể đi qua proxy nên bị chặn</translation>
+    </message>
+    <message>
         <source>UDP isn&apos;t proxied by an HTTP proxy or with the &quot;Proxy UDP&quot; option off; otherwise e.g. the program&apos;s proxy was changed, removed or disabled, too many new UDP connections, redirected by another program, the proxy relay isn&apos;t listening or the driver&apos;s redirect failed (see the System event log)</source>
         <translation>UDP không đi qua proxy HTTP hoặc khi tùy chọn &quot;Proxy cho UDP&quot; bị tắt; nếu không thì ví dụ: proxy của chương trình bị thay đổi, xóa hoặc tắt, quá nhiều kết nối UDP mới, bị chương trình khác chuyển hướng, bộ trung chuyển proxy không lắng nghe hoặc trình điều khiển chuyển hướng thất bại (xem nhật ký sự kiện hệ thống)</translation>
     </message>
@@ -1085,6 +1089,10 @@ Khi tắt, các kết nối UDP của các chương trình tới Internet bị c
     <message>
         <source>Not bound to its interface</source>
         <translation>Không gắn với giao diện của nó</translation>
+    </message>
+    <message>
+        <source>Proxy redirect lost by Windows</source>
+        <translation>Windows làm mất chuyển hướng tới proxy</translation>
     </message>
     <message>
         <source>Unknown</source>
@@ -4577,9 +4585,11 @@ The addresses of the Hosts Zones are known by the DNS Forwarder only.</source>
     </message>
     <message>
         <source>Proxy the UDP connections too (SOCKS5 only), else they&apos;re blocked.
-QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall back to TCP</source>
+QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall back to TCP.
+On Windows 10 UDP from sockets connected by connect() isn&apos;t proxied: it&apos;s blocked</source>
         <translation>Cho cả các kết nối UDP đi qua proxy (chỉ SOCKS5), nếu không chúng bị chặn.
-QUIC (cổng UDP 443) không đi qua proxy: nó bị chặn, các trình duyệt chuyển sang TCP</translation>
+QUIC (cổng UDP 443) không đi qua proxy: nó bị chặn, các trình duyệt chuyển sang TCP.
+Trên Windows 10, UDP từ các socket được kết nối bằng connect() không đi qua proxy: nó bị chặn</translation>
     </message>
     <message>
         <source>Proxy IPv6</source>

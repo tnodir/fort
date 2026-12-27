@@ -995,6 +995,10 @@ Kapalıyken, programların İnternet&apos;e UDP bağlantıları engellenir.</tra
         <translation>İnterneti Engelle</translation>
     </message>
     <message>
+        <source>A Windows 10 bug: UDP from sockets connected by connect() can&apos;t be proxied, so it&apos;s blocked</source>
+        <translation>Bir Windows 10 hatası: connect() ile bağlanan soketlerin UDP trafiği proxy üzerinden geçemez, bu yüzden engellenir</translation>
+    </message>
+    <message>
         <source>UDP isn&apos;t proxied by an HTTP proxy or with the &quot;Proxy UDP&quot; option off; otherwise e.g. the program&apos;s proxy was changed, removed or disabled, too many new UDP connections, redirected by another program, the proxy relay isn&apos;t listening or the driver&apos;s redirect failed (see the System event log)</source>
         <translation>UDP, HTTP proxy üzerinden veya &quot;UDP için Proxy&quot; seçeneği kapalıyken proxy üzerinden geçmez; aksi takdirde örn. programın proxy&apos;si değiştirildi, kaldırıldı veya devre dışı bırakıldı, çok fazla yeni UDP bağlantısı, başka bir program tarafından yönlendirildi, proxy aktarıcısı dinlemiyor veya sürücünün yönlendirmesi başarısız oldu (Sistem olay günlüğüne bakın)</translation>
     </message>
@@ -1085,6 +1089,10 @@ Kapalıyken, programların İnternet&apos;e UDP bağlantıları engellenir.</tra
     <message>
         <source>Not bound to its interface</source>
         <translation>Kendi Arayüzüne Bağlı Değil</translation>
+    </message>
+    <message>
+        <source>Proxy redirect lost by Windows</source>
+        <translation>Proxy Yönlendirmesi Windows Tarafından Kaybedildi</translation>
     </message>
     <message>
         <source>Unknown</source>
@@ -4576,9 +4584,11 @@ Host Bölgelerinin adreslerini yalnızca DNS Yönlendirici bilir.</translation>
     </message>
     <message>
         <source>Proxy the UDP connections too (SOCKS5 only), else they&apos;re blocked.
-QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall back to TCP</source>
+QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall back to TCP.
+On Windows 10 UDP from sockets connected by connect() isn&apos;t proxied: it&apos;s blocked</source>
         <translation>UDP bağlantılarını da proxy üzerinden geçir (yalnızca SOCKS5), aksi halde engellenirler.
-QUIC (UDP bağlantı noktası 443) proxy üzerinden geçmez: engellenir, tarayıcılar TCP&apos;ye geri döner</translation>
+QUIC (UDP bağlantı noktası 443) proxy üzerinden geçmez: engellenir, tarayıcılar TCP&apos;ye geri döner.
+Windows 10&apos;da connect() ile bağlanan soketlerin UDP trafiği proxy üzerinden geçmez: engellenir</translation>
     </message>
     <message>
         <source>Proxy IPv6</source>

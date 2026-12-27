@@ -995,6 +995,10 @@ When off, the programs&apos; UDP connections to the Internet are blocked.</sourc
         <translation>阻止互联网</translation>
     </message>
     <message>
+        <source>A Windows 10 bug: UDP from sockets connected by connect() can&apos;t be proxied, so it&apos;s blocked</source>
+        <translation>Windows 10 的一个错误：通过 connect() 连接的套接字的 UDP 无法经过代理，因此被阻止</translation>
+    </message>
+    <message>
         <source>UDP isn&apos;t proxied by an HTTP proxy or with the &quot;Proxy UDP&quot; option off; otherwise e.g. the program&apos;s proxy was changed, removed or disabled, too many new UDP connections, redirected by another program, the proxy relay isn&apos;t listening or the driver&apos;s redirect failed (see the System event log)</source>
         <translation>UDP 不经过 HTTP 代理，或在“代理 UDP”选项关闭时不经过代理；否则，例如程序的代理被更改、删除或禁用、新的 UDP 连接过多、被其他程序重定向、代理中继未在监听，或驱动程序的重定向失败（请参阅系统事件日志）</translation>
     </message>
@@ -1085,6 +1089,10 @@ When off, the programs&apos; UDP connections to the Internet are blocked.</sourc
     <message>
         <source>Not bound to its interface</source>
         <translation>未绑定到其接口</translation>
+    </message>
+    <message>
+        <source>Proxy redirect lost by Windows</source>
+        <translation>Windows 丢失了到代理的重定向</translation>
     </message>
     <message>
         <source>Unknown</source>
@@ -4577,9 +4585,11 @@ The addresses of the Hosts Zones are known by the DNS Forwarder only.</source>
     </message>
     <message>
         <source>Proxy the UDP connections too (SOCKS5 only), else they&apos;re blocked.
-QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall back to TCP</source>
+QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall back to TCP.
+On Windows 10 UDP from sockets connected by connect() isn&apos;t proxied: it&apos;s blocked</source>
         <translation>也代理 UDP 连接（仅 SOCKS5），否则将被阻止。
-QUIC（UDP 端口 443）不经过代理：它会被阻止，浏览器会回退到 TCP</translation>
+QUIC（UDP 端口 443）不经过代理：它会被阻止，浏览器会回退到 TCP。
+在 Windows 10 上，通过 connect() 连接的套接字的 UDP 不经过代理：它会被阻止</translation>
     </message>
     <message>
         <source>Proxy IPv6</source>

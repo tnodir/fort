@@ -995,6 +995,10 @@ Si está desactivado, se bloquean las conexiones UDP de los programas a Internet
         <translation>Bloquear Internet</translation>
     </message>
     <message>
+        <source>A Windows 10 bug: UDP from sockets connected by connect() can&apos;t be proxied, so it&apos;s blocked</source>
+        <translation>Un error de Windows 10: el UDP de los sockets conectados con connect() no puede pasar por el proxy, por eso se bloquea</translation>
+    </message>
+    <message>
         <source>UDP isn&apos;t proxied by an HTTP proxy or with the &quot;Proxy UDP&quot; option off; otherwise e.g. the program&apos;s proxy was changed, removed or disabled, too many new UDP connections, redirected by another program, the proxy relay isn&apos;t listening or the driver&apos;s redirect failed (see the System event log)</source>
         <translation>UDP no pasa por un proxy HTTP ni con la opción &quot;Proxy para UDP&quot; desactivada; si no, p. ej., proxy del programa cambiado, eliminado o desactivado, demasiadas conexiones UDP nuevas, redirigida por otro programa, el relé de proxy no está escuchando o falló la redirección del controlador (consulte el registro de eventos del sistema)</translation>
     </message>
@@ -1085,6 +1089,10 @@ Si está desactivado, se bloquean las conexiones UDP de los programas a Internet
     <message>
         <source>Not bound to its interface</source>
         <translation>No vinculada a su interfaz</translation>
+    </message>
+    <message>
+        <source>Proxy redirect lost by Windows</source>
+        <translation>Redirección al proxy perdida por Windows</translation>
     </message>
     <message>
         <source>Unknown</source>
@@ -4580,9 +4588,11 @@ Las direcciones de las Zonas de hosts solo las conoce el Reenviador DNS.</transl
     </message>
     <message>
         <source>Proxy the UDP connections too (SOCKS5 only), else they&apos;re blocked.
-QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall back to TCP</source>
+QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall back to TCP.
+On Windows 10 UDP from sockets connected by connect() isn&apos;t proxied: it&apos;s blocked</source>
         <translation>Pasar también por el proxy las conexiones UDP (solo SOCKS5); si no, se bloquean.
-QUIC (puerto UDP 443) no pasa por el proxy: se bloquea, los navegadores recurren a TCP</translation>
+QUIC (puerto UDP 443) no pasa por el proxy: se bloquea, los navegadores recurren a TCP.
+En Windows 10, el UDP de los sockets conectados con connect() no pasa por el proxy: se bloquea</translation>
     </message>
     <message>
         <source>Proxy IPv6</source>

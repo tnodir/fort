@@ -995,6 +995,10 @@ When off, the programs&apos; UDP connections to the Internet are blocked.</sourc
         <translation>حظر الإنترنت</translation>
     </message>
     <message>
+        <source>A Windows 10 bug: UDP from sockets connected by connect() can&apos;t be proxied, so it&apos;s blocked</source>
+        <translation>خلل في Windows 10: لا يمكن تمرير UDP المُرسل من المقابس المتصلة بواسطة connect() عبر الوكيل، لذلك يُحظر</translation>
+    </message>
+    <message>
         <source>UDP isn&apos;t proxied by an HTTP proxy or with the &quot;Proxy UDP&quot; option off; otherwise e.g. the program&apos;s proxy was changed, removed or disabled, too many new UDP connections, redirected by another program, the proxy relay isn&apos;t listening or the driver&apos;s redirect failed (see the System event log)</source>
         <translation>لا يمر UDP عبر وكيل HTTP ولا عند إيقاف خيار &quot;وكيل UDP&quot;؛ وإلا فمثلًا تغيير وكيل البرنامج أو إزالته أو تعطيله، أو كثرة اتصالات UDP الجديدة، أو أُعيد توجيهه بواسطة برنامج آخر، أو مُرحِّل الوكيل لا يستمع، أو فشلت إعادة التوجيه بواسطة برنامج التشغيل (راجع سجل أحداث النظام)</translation>
     </message>
@@ -1085,6 +1089,10 @@ When off, the programs&apos; UDP connections to the Internet are blocked.</sourc
     <message>
         <source>Not bound to its interface</source>
         <translation>غير مربوط بواجهته</translation>
+    </message>
+    <message>
+        <source>Proxy redirect lost by Windows</source>
+        <translation>فقد Windows إعادة التوجيه إلى الوكيل</translation>
     </message>
     <message>
         <source>Unknown</source>
@@ -4577,9 +4585,11 @@ The addresses of the Hosts Zones are known by the DNS Forwarder only.</source>
     </message>
     <message>
         <source>Proxy the UDP connections too (SOCKS5 only), else they&apos;re blocked.
-QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall back to TCP</source>
+QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall back to TCP.
+On Windows 10 UDP from sockets connected by connect() isn&apos;t proxied: it&apos;s blocked</source>
         <translation>تمرير اتصالات UDP عبر الوكيل أيضًا (SOCKS5 فقط)، وإلا فإنها تُحظر.
-لا يمر QUIC (منفذ UDP 443) عبر الوكيل: إنه يُحظر، وتعود المتصفحات إلى TCP</translation>
+لا يمر QUIC (منفذ UDP 443) عبر الوكيل: إنه يُحظر، وتعود المتصفحات إلى TCP.
+في Windows 10، لا يمر عبر الوكيل UDP المُرسل من المقابس المتصلة بواسطة connect(): إنه يُحظر</translation>
     </message>
     <message>
         <source>Proxy IPv6</source>

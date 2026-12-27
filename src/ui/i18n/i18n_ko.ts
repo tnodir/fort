@@ -995,6 +995,10 @@ IPv4로도 보내는 IPv6 소켓은 IPv6로만 전송되며, 인터페이스에 
         <translation>인터넷 차단</translation>
     </message>
     <message>
+        <source>A Windows 10 bug: UDP from sockets connected by connect() can&apos;t be proxied, so it&apos;s blocked</source>
+        <translation>Windows 10 버그: connect()로 연결된 소켓의 UDP는 프록시를 거칠 수 없으므로 차단됩니다</translation>
+    </message>
+    <message>
         <source>UDP isn&apos;t proxied by an HTTP proxy or with the &quot;Proxy UDP&quot; option off; otherwise e.g. the program&apos;s proxy was changed, removed or disabled, too many new UDP connections, redirected by another program, the proxy relay isn&apos;t listening or the driver&apos;s redirect failed (see the System event log)</source>
         <translation>UDP는 HTTP 프록시를 통하거나 &quot;UDP 프록시&quot; 옵션이 꺼져 있으면 프록시를 거치지 않습니다. 그 외의 경우 예: 프로그램의 프록시가 변경, 제거 또는 비활성화되었거나 새 UDP 연결이 너무 많거나 다른 프로그램이 리디렉션했거나 프록시 릴레이가 수신 대기하지 않거나 드라이버의 리디렉션이 실패함 (시스템 이벤트 로그 참조)</translation>
     </message>
@@ -1085,6 +1089,10 @@ IPv4로도 보내는 IPv6 소켓은 IPv6로만 전송되며, 인터페이스에 
     <message>
         <source>Not bound to its interface</source>
         <translation>인터페이스에 바인딩되지 않음</translation>
+    </message>
+    <message>
+        <source>Proxy redirect lost by Windows</source>
+        <translation>Windows가 프록시 리디렉션을 잃음</translation>
     </message>
     <message>
         <source>Unknown</source>
@@ -4577,9 +4585,11 @@ The addresses of the Hosts Zones are known by the DNS Forwarder only.</source>
     </message>
     <message>
         <source>Proxy the UDP connections too (SOCKS5 only), else they&apos;re blocked.
-QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall back to TCP</source>
+QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall back to TCP.
+On Windows 10 UDP from sockets connected by connect() isn&apos;t proxied: it&apos;s blocked</source>
         <translation>UDP 연결도 프록시를 거치게 합니다(SOCKS5만). 그렇지 않으면 차단됩니다.
-QUIC(UDP 포트 443)은 프록시를 거치지 않습니다: 차단되며, 브라우저는 TCP로 대체합니다</translation>
+QUIC(UDP 포트 443)은 프록시를 거치지 않습니다: 차단되며, 브라우저는 TCP로 대체합니다.
+Windows 10에서는 connect()로 연결된 소켓의 UDP가 프록시를 거치지 않습니다: 차단됩니다</translation>
     </message>
     <message>
         <source>Proxy IPv6</source>

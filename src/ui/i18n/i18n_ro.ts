@@ -995,6 +995,10 @@ Când este dezactivat, conexiunile UDP ale programelor la Internet sunt blocate.
         <translation>Blochează internetul</translation>
     </message>
     <message>
+        <source>A Windows 10 bug: UDP from sockets connected by connect() can&apos;t be proxied, so it&apos;s blocked</source>
+        <translation>O eroare din Windows 10: traficul UDP al socketurilor conectate prin connect() nu poate trece prin proxy, de aceea este blocat</translation>
+    </message>
+    <message>
         <source>UDP isn&apos;t proxied by an HTTP proxy or with the &quot;Proxy UDP&quot; option off; otherwise e.g. the program&apos;s proxy was changed, removed or disabled, too many new UDP connections, redirected by another program, the proxy relay isn&apos;t listening or the driver&apos;s redirect failed (see the System event log)</source>
         <translation>UDP nu trece printr-un proxy HTTP și nici cu opțiunea „Proxy pentru UDP” dezactivată; altfel, de ex. proxy-ul programului schimbat, eliminat sau dezactivat, prea multe conexiuni UDP noi, redirecționată de alt program, releul proxy nu ascultă sau redirecționarea de către driver a eșuat (vezi jurnalul de evenimente al sistemului)</translation>
     </message>
@@ -1085,6 +1089,10 @@ Când este dezactivat, conexiunile UDP ale programelor la Internet sunt blocate.
     <message>
         <source>Not bound to its interface</source>
         <translation>Nelegată de interfața sa</translation>
+    </message>
+    <message>
+        <source>Proxy redirect lost by Windows</source>
+        <translation>Redirecționarea către proxy pierdută de Windows</translation>
     </message>
     <message>
         <source>Unknown</source>
@@ -4577,9 +4585,11 @@ Adresele Zonelor de gazde sunt cunoscute doar de Redirecționarea DNS.</translat
     </message>
     <message>
         <source>Proxy the UDP connections too (SOCKS5 only), else they&apos;re blocked.
-QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall back to TCP</source>
+QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall back to TCP.
+On Windows 10 UDP from sockets connected by connect() isn&apos;t proxied: it&apos;s blocked</source>
         <translation>Trece prin proxy și conexiunile UDP (doar SOCKS5), altfel sunt blocate.
-QUIC (portul UDP 443) nu trece prin proxy: este blocat, browserele revin la TCP</translation>
+QUIC (portul UDP 443) nu trece prin proxy: este blocat, browserele revin la TCP.
+În Windows 10, traficul UDP al socketurilor conectate prin connect() nu trece prin proxy: este blocat</translation>
     </message>
     <message>
         <source>Proxy IPv6</source>

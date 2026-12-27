@@ -995,6 +995,10 @@ Ko je izklopljeno, so povezave UDP programov z internetom blokirane.</translatio
         <translation>Blokiraj internet</translation>
     </message>
     <message>
+        <source>A Windows 10 bug: UDP from sockets connected by connect() can&apos;t be proxied, so it&apos;s blocked</source>
+        <translation>Napaka v sistemu Windows 10: UDP iz vtičnic, povezanih s connect(), ne more iti prek proxyja, zato je blokiran</translation>
+    </message>
+    <message>
         <source>UDP isn&apos;t proxied by an HTTP proxy or with the &quot;Proxy UDP&quot; option off; otherwise e.g. the program&apos;s proxy was changed, removed or disabled, too many new UDP connections, redirected by another program, the proxy relay isn&apos;t listening or the driver&apos;s redirect failed (see the System event log)</source>
         <translation>UDP ne gre prek proxyja HTTP niti z izklopljeno možnostjo &quot;Proxy za UDP&quot;; sicer npr. proxy programa spremenjen, odstranjen ali onemogočen, preveč novih povezav UDP, preusmerjeno z drugim programom, rele proxyja ne posluša ali preusmeritev gonilnika ni uspela (glejte sistemski dnevnik dogodkov)</translation>
     </message>
@@ -1085,6 +1089,10 @@ Ko je izklopljeno, so povezave UDP programov z internetom blokirane.</translatio
     <message>
         <source>Not bound to its interface</source>
         <translation>Ni vezano na svoj vmesnik</translation>
+    </message>
+    <message>
+        <source>Proxy redirect lost by Windows</source>
+        <translation>Windows je izgubil preusmeritev na proxy</translation>
     </message>
     <message>
         <source>Unknown</source>
@@ -4577,9 +4585,11 @@ Naslove Področij gostiteljev pozna samo Posredovalnik DNS.</translation>
     </message>
     <message>
         <source>Proxy the UDP connections too (SOCKS5 only), else they&apos;re blocked.
-QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall back to TCP</source>
+QUIC (UDP port 443) isn&apos;t proxied: it&apos;s blocked, the browsers fall back to TCP.
+On Windows 10 UDP from sockets connected by connect() isn&apos;t proxied: it&apos;s blocked</source>
         <translation>Prek proxyja usmeri tudi povezave UDP (samo SOCKS5), sicer so blokirane.
-QUIC (vrata UDP 443) ne gre prek proxyja: je blokiran, brskalniki preklopijo na TCP</translation>
+QUIC (vrata UDP 443) ne gre prek proxyja: je blokiran, brskalniki preklopijo na TCP.
+V sistemu Windows 10 UDP iz vtičnic, povezanih s connect(), ne gre prek proxyja: je blokiran</translation>
     </message>
     <message>
         <source>Proxy IPv6</source>
