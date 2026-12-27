@@ -309,7 +309,7 @@ bool ConfAppManager::addOrUpdateApp(App &app, bool onlyUpdate)
         DbQuery(sqliteDb()).sql(sql).vars({ app.appId }).executeOk();
 
         // Rules
-        saveRuleSetIds(ConfAppSql::sqlDeleteAppRules, ConfAppSql::sqlInsertAppRule, app.appId,
+        ok = saveRuleSetIds(ConfAppSql::sqlDeleteAppRules, ConfAppSql::sqlInsertAppRule, app.appId,
                 app.ruleSet);
     }
 
@@ -647,10 +647,9 @@ bool ConfAppManager::addAppRule(qint64 appId, quint16 ruleId, bool &changed)
     }
 
     app.ruleSet.append(ruleId);
-    saveRuleSetIds(ConfAppSql::sqlDeleteAppRules, ConfAppSql::sqlInsertAppRule, appId, app.ruleSet);
-
-    changed = true;
-    return true;
+    changed = saveRuleSetIds(
+            ConfAppSql::sqlDeleteAppRules, ConfAppSql::sqlInsertAppRule, app.appId, app.ruleSet);
+    return changed;
 }
 
 bool ConfAppManager::updateAppProxy(qint64 appId, quint8 proxyId, bool &changed)

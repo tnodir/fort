@@ -28,7 +28,7 @@ public:
     QVector<Rule> getRulesByName(const QString &ruleName) const;
 
     void loadRuleSet(Rule &rule, QStringList *ruleSetNames = nullptr) const;
-    void saveRuleSet(Rule &rule);
+    bool saveRuleSet(const Rule &rule);
 
     ConfUsages ruleUsages(quint16 ruleId) const;
 

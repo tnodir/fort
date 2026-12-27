@@ -19,7 +19,7 @@ public:
 
 protected:
     // The insert SQL's arguments: the owner's id, the Rule's id and its order index
-    void saveRuleSetIds(const char *sqlDelete, const char *sqlInsert, qint64 ownerId,
+    bool saveRuleSetIds(const char *sqlDelete, const char *sqlInsert, qint64 ownerId,
             const RuleSetList &ruleSet);
 
     // The SQL's columns: the usage's category, id and name

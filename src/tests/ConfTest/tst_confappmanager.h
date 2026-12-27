@@ -6,6 +6,7 @@
 #include <mocks/mockdrivermanager.h>
 
 #include <sqlite/dbquery.h>
+#include <sqlite/sqlitedb.h>
 
 #include <common/fortconf.h>
 
@@ -225,6 +226,47 @@ TEST_F(ConfAppManagerTest, addAppsRule)
     ASSERT_EQ(env.confAppManager.ruleSetFullAppId(), appId1);
     ASSERT_TRUE(env.confAppManager.appById(appId2).ruleSet.isEmpty());
     ASSERT_EQ(env.confAppManager.appById(appId1).ruleSet.size(), maxRules);
+}
+
+TEST_F(ConfAppManagerTest, rollbackOnRuleSetError)
+{
+    ConfAppTestEnv env;
+    ON_CALL(env.driverManager, writeApp).WillByDefault(Return(true));
+
+    const qint64 appId1 = env.addApp("c:\\test\\app1.exe");
+    const qint64 appId2 = env.addApp("c:\\test\\app2.exe");
+    ASSERT_NE(appId1, 0);
+    ASSERT_NE(appId2, 0);
+
+    ASSERT_TRUE(env.confAppManager.addAppsRule({ appId1 }, 10));
+
+    // The rule 20 isn't inserted for app1
+    ASSERT_TRUE(env.confManager.sqliteDb()->executeStr(
+            QString("CREATE TRIGGER app_rule_insert BEFORE INSERT ON app_rule"
+                    "  WHEN NEW.app_id = %1 AND NEW.rule_id = 20"
+                    "  BEGIN SELECT RAISE(ABORT, 'test'); END;")
+                    .arg(appId1)));
+
+    EXPECT_CALL(env.driverManager, writeApp).Times(0);
+
+    ASSERT_FALSE(env.confAppManager.addAppsRule({ appId2, appId1 }, 20));
+    ASSERT_EQ(env.confAppManager.appById(appId1).ruleSet, (RuleSetList { 10 }));
+    ASSERT_TRUE(env.confAppManager.appById(appId2).ruleSet.isEmpty());
+
+    App app = env.confAppManager.appById(appId1);
+    app.notes = "edited";
+    app.ruleSet = { 10, 20 };
+    ASSERT_FALSE(env.confAppManager.updateApp(app));
+    ASSERT_TRUE(env.confAppManager.appById(appId1).notes.isEmpty());
+    ASSERT_EQ(env.confAppManager.appById(appId1).ruleSet, (RuleSetList { 10 }));
+
+    // The old rules aren't deleted
+    ASSERT_TRUE(env.confManager.sqliteDb()->executeStr(
+            "CREATE TRIGGER app_rule_delete BEFORE DELETE ON app_rule"
+            "  BEGIN SELECT RAISE(ABORT, 'test'); END;"));
+
+    ASSERT_FALSE(env.confAppManager.addAppsRule({ appId1 }, 30));
+    ASSERT_EQ(env.confAppManager.appById(appId1).ruleSet, (RuleSetList { 10 }));
 }
 
 TEST_F(ConfAppManagerTest, updateAppsProxy)

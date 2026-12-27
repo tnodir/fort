@@ -14,14 +14,15 @@ SqliteDb *ConfManagerBase::sqliteDb() const
     return Fort::confManager()->sqliteDb();
 }
 
-void ConfManagerBase::saveRuleSetIds(
+bool ConfManagerBase::saveRuleSetIds(
         const char *sqlDelete, const char *sqlInsert, qint64 ownerId, const RuleSetList &ruleSet)
 {
-    DbQuery(sqliteDb()).sql(sqlDelete).vars({ ownerId }).executeOk();
+    if (!DbQuery(sqliteDb()).sql(sqlDelete).vars({ ownerId }).executeOk())
+        return false;
 
     SqliteStmt stmt;
     if (!DbQuery(sqliteDb()).sql(sqlInsert).prepare(stmt))
-        return;
+        return false;
 
     stmt.bindInt64(1, ownerId);
 
@@ -30,9 +31,13 @@ void ConfManagerBase::saveRuleSetIds(
         stmt.bindInt(2, ruleId);
         stmt.bindInt(3, ++orderIndex);
 
-        stmt.step();
+        if (stmt.step() != SqliteStmt::StepDone)
+            return false;
+
         stmt.reset();
     }
+
+    return true;
 }
 
 ConfUsages ConfManagerBase::loadUsages(const char *sql, const QVariantList &vars) const

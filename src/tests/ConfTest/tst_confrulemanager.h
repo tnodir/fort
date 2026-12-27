@@ -116,3 +116,45 @@ TEST_F(ConfRuleManagerTest, updateDriverRulesOnError)
     confRuleManager.updateDriverRules();
     ASSERT_EQ(writesCount, 2);
 }
+
+TEST_F(ConfRuleManagerTest, rollbackOnRuleSetError)
+{
+    IocContainer ioc;
+    ioc.pinToThread();
+
+    ConfManager confManager(":memory:");
+    ConfRuleManager confRuleManager;
+    NiceMock<MockDriverManager> driverManager;
+
+    ioc.set<ConfManager>(confManager);
+    ioc.set<ConfRuleManager>(confRuleManager);
+    ioc.set<DriverManager>(driverManager);
+
+    confManager.setUp();
+
+    ON_CALL(driverManager, writeRules).WillByDefault(Return(true));
+
+    Rule rule;
+    rule.ruleName = "Rule";
+    rule.ruleSet = { 10 };
+    rule.ruleSetEdited = true;
+    ASSERT_TRUE(confRuleManager.addOrUpdateRule(rule));
+
+    ASSERT_TRUE(confManager.sqliteDb()->executeStr(
+            "CREATE TRIGGER rule_set_insert BEFORE INSERT ON rule_set WHEN NEW.sub_rule_id = 20"
+            "  BEGIN SELECT RAISE(ABORT, 'test'); END;"));
+
+    EXPECT_CALL(driverManager, writeRules).Times(0);
+
+    rule.ruleName = "Edited";
+    rule.ruleSet = { 10, 20 };
+    ASSERT_FALSE(confRuleManager.addOrUpdateRule(rule));
+
+    const auto selectValue = [&](const char *sql) {
+        return DbQuery(confManager.sqliteDb()).sql(sql).vars({ rule.ruleId }).execute();
+    };
+
+    ASSERT_EQ(selectValue("SELECT name FROM rule WHERE rule_id = ?1;"), "Rule");
+    ASSERT_EQ(selectValue("SELECT group_concat(sub_rule_id) FROM rule_set WHERE rule_id = ?1;"),
+            "10");
+}

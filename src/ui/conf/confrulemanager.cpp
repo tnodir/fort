@@ -313,12 +313,12 @@ ConfUsages ConfRuleManager::ruleUsages(quint16 ruleId) const
                     ConfUsages::CategoryRules });
 }
 
-void ConfRuleManager::saveRuleSet(Rule &rule)
+bool ConfRuleManager::saveRuleSet(const Rule &rule)
 {
     if (!rule.ruleSetEdited)
-        return;
+        return true;
 
-    saveRuleSetIds(sqlDeleteRuleSet, sqlInsertRuleSet, rule.ruleId, rule.ruleSet);
+    return saveRuleSetIds(sqlDeleteRuleSet, sqlInsertRuleSet, rule.ruleId, rule.ruleSet);
 }
 
 int ConfRuleManager::rulesCountByType(Rule::RuleType ruleType)
@@ -452,7 +452,7 @@ bool ConfRuleManager::doAddOrUpdateRule(Rule &rule, bool &isNew, bool &isTrayMen
             isTrayMenuUpdated = DbQuery(sqliteDb()).sql(sql).vars({ rule.ruleId }).executeOk();
         }
 
-        saveRuleSet(rule);
+        ok = saveRuleSet(rule);
     }
 
     endTransaction(ok);
