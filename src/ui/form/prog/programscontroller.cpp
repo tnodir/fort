@@ -7,6 +7,7 @@
 #include <task/taskinfoapppurger.h>
 #include <task/taskmanager.h>
 #include <util/conf/confutil.h>
+#include <util/stringutil.h>
 
 using namespace Fort;
 
@@ -15,6 +16,21 @@ namespace {
 void showErrorMessage(const QString &errorMessage)
 {
     windowManager()->showErrorBox(errorMessage, ProgramsController::tr("App Configuration Error"));
+}
+
+/* The programs of different paths may have the same name */
+QString appNameWithPath(const App &app)
+{
+    if (app.appName.isEmpty()) {
+        return app.appPath;
+    }
+
+    return StringUtil::textWithDetails(app.appName, app.appPath);
+}
+
+bool canAddRule(const App &app, quint16 ruleId)
+{
+    return app.ruleSet.size() < ConfUtil::ruleSetMaxCount() || app.ruleSet.contains(ruleId);
 }
 
 }
@@ -53,22 +69,20 @@ void ProgramsController::updateAppsGroup(
 
 void ProgramsController::addAppsRule(const QVector<qint64> &appIdList, quint16 ruleId)
 {
-    if (confAppManager()->addAppsRule(appIdList, ruleId))
-        return;
+    for (const qint64 appId : appIdList) {
+        const App app = confAppManager()->appById(appId);
 
-    const qint64 fullAppId = confAppManager()->ruleSetFullAppId();
-    if (fullAppId != 0) {
-        const App app = confAppManager()->appById(fullAppId);
-        const QString appName = !app.appName.isEmpty() ? app.appName
-                : !app.appOriginPath.isEmpty()         ? app.appOriginPath
-                                                       : QString::number(fullAppId);
-        showErrorMessage(tr("Cannot add rule: %1 already has the maximum number of rules (%2).")
-                                 .arg(appName)
-                                 .arg(ConfUtil::ruleSetMaxCount()));
-        return;
+        if (!canAddRule(app, ruleId)) {
+            showErrorMessage(tr("Cannot add rule: %1 already has the maximum number of rules (%2).")
+                            .arg(appNameWithPath(app),
+                                    QString::number(ConfUtil::ruleSetMaxCount())));
+            return;
+        }
     }
 
-    showErrorMessage(tr("Cannot update program's state"));
+    if (!confAppManager()->addAppsRule(appIdList, ruleId)) {
+        showErrorMessage(tr("Cannot update program's state"));
+    }
 }
 
 void ProgramsController::updateAppsProxy(const QVector<qint64> &appIdList, quint8 proxyId)

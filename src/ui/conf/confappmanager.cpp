@@ -545,8 +545,6 @@ bool ConfAppManager::updateAppsGroup(
 
 bool ConfAppManager::addAppsRule(const QVector<qint64> &appIdList, quint16 ruleId)
 {
-    m_ruleSetFullAppId = 0;
-
     return updateAppsBatch(appIdList, [this, ruleId](qint64 appId, bool &changed) {
         return addAppRule(appId, ruleId, changed);
     });
@@ -641,7 +639,6 @@ bool ConfAppManager::addAppRule(qint64 appId, quint16 ruleId, bool &changed)
         return true;
 
     if (app.ruleSet.size() >= ConfUtil::ruleSetMaxCount()) {
-        m_ruleSetFullAppId = appId;
         qCWarning(LC) << "Rule set is full:" << appId;
         return false;
     }

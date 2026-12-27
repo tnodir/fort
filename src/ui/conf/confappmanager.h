@@ -49,7 +49,6 @@ public:
     virtual bool updateAppsGroup(const QVector<qint64> &appIdList, quint8 groupId, bool enabled);
     virtual bool addAppsRule(const QVector<qint64> &appIdList, quint16 ruleId);
     virtual bool updateAppsProxy(const QVector<qint64> &appIdList, quint8 proxyId);
-    qint64 ruleSetFullAppId() const { return m_ruleSetFullAppId; }
 
     bool walkApps(const std::function<walkAppsCallback> &func) const override;
 
@@ -78,8 +77,6 @@ protected:
     void updateAppEndTimer();
 
     void checkAppAlerted();
-
-    void setRuleSetFullAppId(qint64 appId) { m_ruleSetFullAppId = appId; }
 
 private:
     bool addApp(App &app);
@@ -126,8 +123,6 @@ private:
     // The default Proxy and the Proxies' relay ports, last written to the driver
     quint8 m_driverDefaultProxyId = 0;
     quint64 m_driverRelayPorts = 0;
-
-    qint64 m_ruleSetFullAppId = 0;
 
     TriggerTimer m_appAlertedTimer;
     TriggerTimer m_appsChangedTimer;

@@ -176,7 +176,7 @@ bool RpcManager::callOnServer(
     const bool waited = waitResult(waitMsecs);
     const bool ok = (resultCommand() == Control::Rpc_Result_Ok);
 
-    if (waited && resArgs) {
+    if (ok && resArgs) {
         *resArgs = resultArgs();
     }
 

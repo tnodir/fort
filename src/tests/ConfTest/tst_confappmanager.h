@@ -220,12 +220,12 @@ TEST_F(ConfAppManagerTest, addAppsRule)
         ASSERT_TRUE(env.confAppManager.addAppsRule({ appId1 }, ruleId));
     }
 
-    // Adding to { app2, app1 } fails and rolls back app2, reporting app1
+    // Adding to { app2, app1 } fails and rolls back app2
     EXPECT_CALL(env.driverManager, writeApp).Times(0);
     ASSERT_FALSE(env.confAppManager.addAppsRule({ appId2, appId1 }, 999));
-    ASSERT_EQ(env.confAppManager.ruleSetFullAppId(), appId1);
     ASSERT_TRUE(env.confAppManager.appById(appId2).ruleSet.isEmpty());
     ASSERT_EQ(env.confAppManager.appById(appId1).ruleSet.size(), maxRules);
+    Mock::VerifyAndClearExpectations(&env.driverManager);
 }
 
 TEST_F(ConfAppManagerTest, rollbackOnRuleSetError)

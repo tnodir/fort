@@ -84,16 +84,12 @@ bool processConfAppManager_updateAppsGroup(
 }
 
 bool processConfAppManager_addAppsRule(
-        ConfAppManager *confAppManager, const ProcessCommandArgs &p, ProcessCommandResult &r)
+        ConfAppManager *confAppManager, const ProcessCommandArgs &p, ProcessCommandResult & /*r*/)
 {
     QVector<qint64> appIdList;
     VariantUtil::listToVector(p.args.value(0).toList(), appIdList);
 
-    const bool ok = confAppManager->addAppsRule(appIdList, quint16(p.args.value(1).toUInt()));
-    if (!ok && confAppManager->ruleSetFullAppId() != 0) {
-        r.args = { confAppManager->ruleSetFullAppId() };
-    }
-    return ok;
+    return confAppManager->addAppsRule(appIdList, quint16(p.args.value(1).toUInt()));
 }
 
 bool processConfAppManager_updateAppsProxy(
@@ -232,14 +228,7 @@ bool ConfAppManagerRpc::addAppsRule(const QVector<qint64> &appIdList, quint16 ru
     QVariantList args = appIdListArgs(appIdList);
     args << int(ruleId);
 
-    QVariantList resArgs;
-    if (rpcManager()->doOnServer(Control::Rpc_ConfAppManager_addAppsRule, args, &resArgs)) {
-        setRuleSetFullAppId(0);
-        return true;
-    }
-
-    setRuleSetFullAppId(resArgs.value(0).toLongLong());
-    return false;
+    return rpcManager()->doOnServer(Control::Rpc_ConfAppManager_addAppsRule, args);
 }
 
 bool ConfAppManagerRpc::updateAppsProxy(const QVector<qint64> &appIdList, quint8 proxyId)
