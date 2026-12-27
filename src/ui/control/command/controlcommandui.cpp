@@ -34,6 +34,8 @@ inline constexpr int defaultWaitTimeoutMsecs = 5 * 1000;
 inline constexpr int maxWaitTimeoutMsecs = 10 * 60 * 1000;
 inline constexpr int waitCheckMsecs = 50;
 
+inline constexpr int menuMouseMoveCount = 8;
+
 inline constexpr Qt::MouseButton mouseButtons[] = {
     Qt::LeftButton,
     Qt::RightButton,
@@ -471,6 +473,15 @@ QWidget *visibleMenuOfAction(QAction *action)
     return nullptr;
 }
 
+// QMenu ignores a click, when the mouse hasn't moved since the menu's opening: neither far enough
+// from the real cursor nor by more than 6 moves
+bool sendMenuMouseMoves(QWidget *menu, const QPoint &pos)
+{
+    const MouseStep step = { .type = QEvent::MouseMove, .pos = pos };
+
+    return sendMouseSteps(menu, QList<MouseStep>(menuMouseMoveCount, step), Qt::NoButton);
+}
+
 // An action of an open menu or of a menu bar is clicked in it,
 // so the menu is closed or opened as by the user
 void triggerAction(QAction *action)
@@ -482,6 +493,9 @@ void triggerAction(QAction *action)
     }
 
     const QPoint pos = menuActionGeometry(menu, action).center();
+
+    if (qobject_cast<QMenu *>(menu) && !sendMenuMouseMoves(menu, pos))
+        return;
 
     sendMouseSteps(menu,
             {
