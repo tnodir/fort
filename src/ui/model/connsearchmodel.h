@@ -15,6 +15,15 @@
 
 class ConnTextMatcher;
 
+// The Programs' Groups, without the Programs without Groups
+struct ConnAppGroups
+{
+    bool operator==(const ConnAppGroups &o) const = default;
+
+    QHash<qint64, quint32> byId; // by conf_app_id
+    QHash<QString, quint32> byPath; // of the not wildcard Programs
+};
+
 class ConnSearchModel : public ConnListModel
 {
     Q_OBJECT
@@ -134,8 +143,7 @@ private:
     /* The applied limit, else the maximum */
     int foundConnsLimit() const;
 
-    bool loadAppGroups();
-    void clearAppGroups();
+    static ConnAppGroups loadAppGroups();
     quint32 appGroups(const ConnRow &connRow) const;
     bool isConnMatched(const ConnRow &connRow, ConnTextMatcher &textMatcher) const;
 
@@ -176,8 +184,6 @@ private:
     void changePersistentRows(const QVector<int> &oldIndexes);
 
 private:
-    bool m_appGroupsLoaded = false;
-
     ConnListFilter m_connFilter;
     ConnListFilter m_appliedConnFilter;
 
@@ -192,8 +198,7 @@ private:
     TextMatcher m_textMatcher;
 
     QHash<qint64, QString> m_appPaths; // by app_id-s of the loaded rows
-    QHash<qint64, quint32> m_appGroupsById; // by conf_app_id while group filtering
-    QHash<QString, quint32> m_appGroupsByPath; // fallback for non-wildcard apps
+    ConnAppGroups m_appGroups; // for the applied filter by Groups, else empty
 
     QVector<ConnRow> m_connRows; // matched, ascending by conn_id
     SortedIndexes m_sortedIndexes; // of m_connRows by the rows, when sorted by another column

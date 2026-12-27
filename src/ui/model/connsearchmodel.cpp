@@ -89,7 +89,8 @@ void ConnSearchModel::refreshAppGroups()
     if (m_connFilter.groupFilter().isEmpty())
         return;
 
-    if (loadAppGroups()) {
+    // The search applies them
+    if (loadAppGroups() != m_appGroups) {
         updateSearchLater();
     }
 }
@@ -301,49 +302,25 @@ void ConnSearchModel::applyFilters()
     m_appliedConnFilter = m_connFilter;
     m_appliedConnsLimit = m_connsLimit;
 
-    if (!m_appliedConnFilter.groupFilter().isEmpty()) {
-        if (!m_appGroupsLoaded) {
-            loadAppGroups();
-        }
-    } else {
-        clearAppGroups();
-    }
+    m_appGroups = m_appliedConnFilter.groupFilter().isEmpty() ? ConnAppGroups() : loadAppGroups();
 }
 
-bool ConnSearchModel::loadAppGroups()
+ConnAppGroups ConnSearchModel::loadAppGroups()
 {
-    QHash<qint64, quint32> appGroupsById;
-    QHash<QString, quint32> appGroupsByPath;
+    ConnAppGroups appGroups;
 
     confAppManager()->walkApps([&](App &app) {
         if (app.groups == 0)
             return true;
 
-        appGroupsById.insert(app.appId, app.groups);
+        appGroups.byId.insert(app.appId, app.groups);
         if (!app.isWildcard && !app.appPath.isEmpty()) {
-            appGroupsByPath.insert(app.appPath, app.groups);
+            appGroups.byPath.insert(app.appPath, app.groups);
         }
         return true;
     });
 
-    const bool changed = (m_appGroupsById != appGroupsById)
-            || (m_appGroupsByPath != appGroupsByPath);
-
-    if (m_appGroupsLoaded && !changed)
-        return false;
-
-    m_appGroupsById = std::move(appGroupsById);
-    m_appGroupsByPath = std::move(appGroupsByPath);
-    m_appGroupsLoaded = true;
-
-    return true;
-}
-
-void ConnSearchModel::clearAppGroups()
-{
-    m_appGroupsById.clear();
-    m_appGroupsByPath.clear();
-    m_appGroupsLoaded = false;
+    return appGroups;
 }
 
 quint32 ConnSearchModel::appGroups(const ConnRow &connRow) const
@@ -352,13 +329,10 @@ quint32 ConnSearchModel::appGroups(const ConnRow &connRow) const
     const quint32 confAppId = hasInherit ? connRow.inheritConfAppId : connRow.confAppId;
     const QString &appPath = hasInherit ? connRow.inheritAppPath : connRow.appPath;
 
-    if (confAppId != 0) {
-        const auto it = m_appGroupsById.constFind(confAppId);
-        if (it != m_appGroupsById.constEnd())
-            return it.value();
-    }
+    // Only the programs with Groups are kept
+    const quint32 groups = m_appGroups.byId.value(confAppId);
 
-    return m_appGroupsByPath.value(appPath, 0);
+    return (groups != 0) ? groups : m_appGroups.byPath.value(appPath);
 }
 
 bool ConnSearchModel::isConnMatched(const ConnRow &connRow, ConnTextMatcher &textMatcher) const
