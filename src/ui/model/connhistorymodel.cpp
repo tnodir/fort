@@ -198,9 +198,11 @@ void ConnHistoryModel::appendRow(const SqliteStmt &stmt)
     ConnHistoryRow connRow;
     ConnListModel::fillConnRow(connRow, stmt);
 
-    connRow.endTime = stmt.columnInt64(32);
-    connRow.bytes = { stmt.columnInt64(33), stmt.columnInt64(34) };
-    connRow.opened = stmt.columnBool(35);
+    constexpr int column = ConnListModel::connRowColumnCount;
+
+    connRow.endTime = stmt.columnInt64(column);
+    connRow.bytes = { stmt.columnInt64(column + 1), stmt.columnInt64(column + 2) };
+    connRow.opened = stmt.columnBool(column + 3);
 
     m_connRows.append(connRow);
 }

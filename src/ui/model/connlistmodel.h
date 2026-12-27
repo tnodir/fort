@@ -41,6 +41,7 @@ public:
     QString rowsAsFilter(const QVector<int> &rows) const;
 
     // The columns are of the sqlBase(), without the sqlExtraColumns()
+    static constexpr int connRowColumnCount = 32;
     static void fillConnRow(ConnRow &connRow, const SqliteStmt &stmt);
 
     // The connection's text, tool tip, icon or font

@@ -20,9 +20,6 @@ inline constexpr int timerPeriodMsec = 1000;
 
 inline constexpr int connRowsMax = 100;
 
-// After the fillConnRow()'s ones
-inline constexpr int appAskedColumn = 32;
-
 }
 
 AppPendingConnSearchModel::AppPendingConnSearchModel(QObject *parent) : AppConnSearchModel(parent)
@@ -134,7 +131,7 @@ void AppPendingConnSearchModel::loadConnRow(ConnRow &connRow, const SqliteStmt &
 {
     AppConnSearchModel::loadConnRow(connRow, stmt);
 
-    connRow.appAsked = stmt.columnBool(appAskedColumn);
+    connRow.appAsked = stmt.columnBool(connRowColumnCount);
 }
 
 QString AppPendingConnSearchModel::sqlSearchConds() const
