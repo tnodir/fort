@@ -2,7 +2,7 @@
 
 #include <QtAlgorithms>
 
-int BitUtil::bitCount(quint32 v)
+int BitUtil::bitCount(quint64 v)
 {
     return qPopulationCount(v);
 }

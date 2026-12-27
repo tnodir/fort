@@ -6,7 +6,7 @@
 class BitUtil
 {
 public:
-    static int bitCount(quint32 v);
+    static int bitCount(quint64 v);
 
     static int firstZeroBit(quint32 v);
 

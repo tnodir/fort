@@ -22,6 +22,7 @@ TEST_F(BitUtilTest, bitCount)
 {
     ASSERT_EQ(BitUtil::bitCount(0x03), 2);
     ASSERT_EQ(BitUtil::bitCount(0x8F), 5);
+    ASSERT_EQ(BitUtil::bitCount((quint64(1) << 32) | 1), 2);
 }
 
 TEST_F(BitUtilTest, firstZeroBit)
