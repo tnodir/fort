@@ -183,6 +183,10 @@
         <translation>Dodaj lokalna omrežja</translation>
     </message>
     <message>
+        <source>Remove Localhost and Broadcast</source>
+        <translation>Odstrani Localhost in oddajanje</translation>
+    </message>
+    <message>
         <source># Examples:</source>
         <translation>#Primeri:</translation>
     </message>
@@ -199,8 +203,26 @@
         <translation>Filtriraj lokalne naslove</translation>
     </message>
     <message>
-        <source>Filter Local Loopback (127.0.0.0/8) and Broadcast (255.255.255.255) Addresses</source>
-        <translation>Filtriraj naslove lokalne povratne zanke (127.0.0.0/8) in oddajne (255.255.255.255) naslove</translation>
+        <source>Filter Local Loopback (127.0.0.0/8) and Broadcast (255.255.255.255) Addresses
+
+While they are in the Local Network Addresses, as by default,
+they are filtered only when &quot;Filter Local Network&quot; is turned on too.
+
+To filter them without the Local Network, remove them from the list
+by its context menu. Then &quot;Block Internet Traffic&quot; and &quot;Block Addresses&quot;
+apply to the Localhost too.
+
+A server program on the Localhost needs to be allowed as well.</source>
+        <translation>Filtriraj naslove lokalne povratne zanke (127.0.0.0/8) in oddajne (255.255.255.255) naslove
+
+Dokler so med naslovi lokalnega omrežja, kot je privzeto,
+se filtrirajo le, če je vklopljena tudi možnost &quot;Filtriraj lokalno omrežje&quot;.
+
+Če jih želite filtrirati brez lokalnega omrežja, jih odstranite s seznama
+z njegovim priročnim menijem. Takrat &quot;Blokirajte internetni promet&quot;
+in &quot;Blokiraj naslove&quot; veljata tudi za Localhost.
+
+Dovoliti je treba tudi strežniški program na Localhost.</translation>
     </message>
     <message>
         <source>Filter Local Network</source>

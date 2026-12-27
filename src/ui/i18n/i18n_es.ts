@@ -183,6 +183,10 @@
         <translation>Añadir redes locales</translation>
     </message>
     <message>
+        <source>Remove Localhost and Broadcast</source>
+        <translation>Eliminar Localhost y transmisión</translation>
+    </message>
+    <message>
         <source># Examples:</source>
         <translation># Ejemplos:</translation>
     </message>
@@ -199,8 +203,26 @@
         <translation>Filtrar direcciones locales</translation>
     </message>
     <message>
-        <source>Filter Local Loopback (127.0.0.0/8) and Broadcast (255.255.255.255) Addresses</source>
-        <translation>Filtrar bucle local (127.0.0.0/8) y dirección de transmisión (255.255.255.255)</translation>
+        <source>Filter Local Loopback (127.0.0.0/8) and Broadcast (255.255.255.255) Addresses
+
+While they are in the Local Network Addresses, as by default,
+they are filtered only when &quot;Filter Local Network&quot; is turned on too.
+
+To filter them without the Local Network, remove them from the list
+by its context menu. Then &quot;Block Internet Traffic&quot; and &quot;Block Addresses&quot;
+apply to the Localhost too.
+
+A server program on the Localhost needs to be allowed as well.</source>
+        <translation>Filtrar bucle local (127.0.0.0/8) y dirección de transmisión (255.255.255.255)
+
+Mientras estén en las direcciones de la red local, como por defecto,
+solo se filtran si &quot;Filtrar red local&quot; también está activado.
+
+Para filtrarlas sin la red local, elimínelas de la lista
+con su menú contextual. Entonces &quot;Bloquear tráfico de Internet&quot;
+y &quot;Bloquear direcciones&quot; también se aplican al Localhost.
+
+También hay que permitir el programa servidor que esté en el Localhost.</translation>
     </message>
     <message>
         <source>Filter Local Network</source>

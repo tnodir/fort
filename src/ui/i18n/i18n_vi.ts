@@ -183,6 +183,10 @@
         <translation>Thêm mạng nội bộ</translation>
     </message>
     <message>
+        <source>Remove Localhost and Broadcast</source>
+        <translation>Gỡ bỏ Localhost và Broadcast</translation>
+    </message>
+    <message>
         <source># Examples:</source>
         <translation># Ví dụ:</translation>
     </message>
@@ -199,8 +203,26 @@
         <translation>Lọc địa chỉ nội bộ</translation>
     </message>
     <message>
-        <source>Filter Local Loopback (127.0.0.0/8) and Broadcast (255.255.255.255) Addresses</source>
-        <translation>Lọc địa chỉ Loopback cục bộ (127.0.0.0/8) và Broadcast (255.255.255.255)</translation>
+        <source>Filter Local Loopback (127.0.0.0/8) and Broadcast (255.255.255.255) Addresses
+
+While they are in the Local Network Addresses, as by default,
+they are filtered only when &quot;Filter Local Network&quot; is turned on too.
+
+To filter them without the Local Network, remove them from the list
+by its context menu. Then &quot;Block Internet Traffic&quot; and &quot;Block Addresses&quot;
+apply to the Localhost too.
+
+A server program on the Localhost needs to be allowed as well.</source>
+        <translation>Lọc địa chỉ Loopback cục bộ (127.0.0.0/8) và Broadcast (255.255.255.255)
+
+Khi chúng còn nằm trong địa chỉ mạng nội bộ, như mặc định,
+chúng chỉ được lọc nếu &quot;Lọc mạng nội bộ&quot; cũng được bật.
+
+Để lọc chúng mà không lọc mạng nội bộ, hãy gỡ bỏ chúng khỏi danh sách
+bằng menu ngữ cảnh của danh sách. Khi đó &quot;Chặn lưu lượng Internet&quot;
+và &quot;Chặn địa chỉ&quot; cũng áp dụng cho Localhost.
+
+Chương trình máy chủ trên Localhost cũng cần được cho phép.</translation>
     </message>
     <message>
         <source>Filter Local Network</source>

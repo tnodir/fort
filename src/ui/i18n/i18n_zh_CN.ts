@@ -183,6 +183,10 @@
         <translation>添加本地网络</translation>
     </message>
     <message>
+        <source>Remove Localhost and Broadcast</source>
+        <translation>删除本地主机和广播</translation>
+    </message>
+    <message>
         <source># Examples:</source>
         <translation># 示例：</translation>
     </message>
@@ -199,8 +203,26 @@
         <translation>过滤本地地址</translation>
     </message>
     <message>
-        <source>Filter Local Loopback (127.0.0.0/8) and Broadcast (255.255.255.255) Addresses</source>
-        <translation>过滤本地回环（127.0.0.0/8）和广播（255.255.255.255）地址</translation>
+        <source>Filter Local Loopback (127.0.0.0/8) and Broadcast (255.255.255.255) Addresses
+
+While they are in the Local Network Addresses, as by default,
+they are filtered only when &quot;Filter Local Network&quot; is turned on too.
+
+To filter them without the Local Network, remove them from the list
+by its context menu. Then &quot;Block Internet Traffic&quot; and &quot;Block Addresses&quot;
+apply to the Localhost too.
+
+A server program on the Localhost needs to be allowed as well.</source>
+        <translation>过滤本地回环（127.0.0.0/8）和广播（255.255.255.255）地址
+
+当它们位于本地网络地址中时（默认如此），
+仅在同时启用“过滤本地网络”时才会被过滤。
+
+要在不过滤本地网络的情况下过滤它们，请通过列表的右键菜单
+将其从列表中删除。此时“阻止互联网流量”
+和“阻止的地址”也适用于本地主机。
+
+本地主机上的服务器程序也需要被允许。</translation>
     </message>
     <message>
         <source>Filter Local Network</source>

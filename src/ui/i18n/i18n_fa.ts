@@ -183,6 +183,10 @@
         <translation>افزودن شبکه‌های محلی</translation>
     </message>
     <message>
+        <source>Remove Localhost and Broadcast</source>
+        <translation>حذف میزبان محلی و همه‌پخشی</translation>
+    </message>
+    <message>
         <source># Examples:</source>
         <translation># مثال‌ها:</translation>
     </message>
@@ -199,8 +203,26 @@
         <translation>فیلتر کردن آدرس‌های محلی</translation>
     </message>
     <message>
-        <source>Filter Local Loopback (127.0.0.0/8) and Broadcast (255.255.255.255) Addresses</source>
-        <translation>فیلتر کردن آدرس‌های حلقه‌بازگشت محلی (127.0.0.0/8) و همه‌پخشی (255.255.255.255)</translation>
+        <source>Filter Local Loopback (127.0.0.0/8) and Broadcast (255.255.255.255) Addresses
+
+While they are in the Local Network Addresses, as by default,
+they are filtered only when &quot;Filter Local Network&quot; is turned on too.
+
+To filter them without the Local Network, remove them from the list
+by its context menu. Then &quot;Block Internet Traffic&quot; and &quot;Block Addresses&quot;
+apply to the Localhost too.
+
+A server program on the Localhost needs to be allowed as well.</source>
+        <translation>فیلتر کردن آدرس‌های حلقه‌بازگشت محلی (127.0.0.0/8) و همه‌پخشی (255.255.255.255)
+
+تا وقتی در آدرس‌های شبکه محلی هستند، مانند حالت پیش‌فرض،
+فقط زمانی فیلتر می‌شوند که &quot;فیلتر کردن شبکه محلی&quot; نیز روشن باشد.
+
+برای فیلتر کردن آن‌ها بدون شبکه محلی، آن‌ها را از منوی زمینه فهرست
+حذف کنید. در این صورت &quot;مسدود کردن ترافیک اینترنت&quot;
+و &quot;مسدود کردن آدرس‌ها&quot; بر میزبان محلی نیز اعمال می‌شوند.
+
+برنامه سرور روی میزبان محلی نیز باید مجاز شود.</translation>
     </message>
     <message>
         <source>Filter Local Network</source>

@@ -183,6 +183,10 @@
         <translation>إضافة شبكة محلية</translation>
     </message>
     <message>
+        <source>Remove Localhost and Broadcast</source>
+        <translation>إزالة المضيف المحلي والبث</translation>
+    </message>
+    <message>
         <source># Examples:</source>
         <translation># أمثلة:</translation>
     </message>
@@ -199,8 +203,26 @@
         <translation>تفعيل المرشّح للعناوين المحلية</translation>
     </message>
     <message>
-        <source>Filter Local Loopback (127.0.0.0/8) and Broadcast (255.255.255.255) Addresses</source>
-        <translation>ترشيح العنوان الداخلي (127.0.0.0/8) و عناوين البث (255.255.255.255)</translation>
+        <source>Filter Local Loopback (127.0.0.0/8) and Broadcast (255.255.255.255) Addresses
+
+While they are in the Local Network Addresses, as by default,
+they are filtered only when &quot;Filter Local Network&quot; is turned on too.
+
+To filter them without the Local Network, remove them from the list
+by its context menu. Then &quot;Block Internet Traffic&quot; and &quot;Block Addresses&quot;
+apply to the Localhost too.
+
+A server program on the Localhost needs to be allowed as well.</source>
+        <translation>ترشيح العنوان الداخلي (127.0.0.0/8) و عناوين البث (255.255.255.255)
+
+ما دامت ضمن عناوين الشبكة المحلية، كما هو افتراضيًا،
+فلا يتم ترشيحها إلا عند تفعيل &quot;تصفية الشبكة المحلية&quot; أيضًا.
+
+لترشيحها دون الشبكة المحلية، أزلها من القائمة
+عبر قائمتها السياقية. عندها ينطبق &quot;منع حركة المرور على الإنترنت&quot;
+و&quot;حظر العناوين&quot; على المضيف المحلي أيضًا.
+
+يجب كذلك السماح لبرنامج الخادم العامل على المضيف المحلي.</translation>
     </message>
     <message>
         <source>Filter Local Network</source>

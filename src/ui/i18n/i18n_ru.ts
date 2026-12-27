@@ -183,6 +183,10 @@
         <translation>Добавить локальные сети</translation>
     </message>
     <message>
+        <source>Remove Localhost and Broadcast</source>
+        <translation>Удалить локальный хост и Broadcast</translation>
+    </message>
+    <message>
         <source># Examples:</source>
         <translation># Примеры:</translation>
     </message>
@@ -199,8 +203,26 @@
         <translation>Фильтр локальных адресов</translation>
     </message>
     <message>
-        <source>Filter Local Loopback (127.0.0.0/8) and Broadcast (255.255.255.255) Addresses</source>
-        <translation>Фильтр локальных адресов Loopback (127.0.0.0/8) и Broadcast (255.255.255.255)</translation>
+        <source>Filter Local Loopback (127.0.0.0/8) and Broadcast (255.255.255.255) Addresses
+
+While they are in the Local Network Addresses, as by default,
+they are filtered only when &quot;Filter Local Network&quot; is turned on too.
+
+To filter them without the Local Network, remove them from the list
+by its context menu. Then &quot;Block Internet Traffic&quot; and &quot;Block Addresses&quot;
+apply to the Localhost too.
+
+A server program on the Localhost needs to be allowed as well.</source>
+        <translation>Фильтр локальных адресов Loopback (127.0.0.0/8) и Broadcast (255.255.255.255)
+
+Пока они есть в адресах локальной сети, как по умолчанию,
+они фильтруются, только когда включён и &quot;Фильтр локальной сети&quot;.
+
+Чтобы фильтровать их без локальной сети, удалите их из списка
+через его контекстное меню. Тогда &quot;Блокировать интернет-трафик&quot;
+и &quot;Заблокированные адреса&quot; действуют и на локальный хост.
+
+Серверную программу на локальном хосте тоже нужно разрешить.</translation>
     </message>
     <message>
         <source>Filter Local Network</source>

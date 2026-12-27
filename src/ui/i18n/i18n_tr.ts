@@ -183,6 +183,10 @@
         <translation>Yerel Ağları Ekle</translation>
     </message>
     <message>
+        <source>Remove Localhost and Broadcast</source>
+        <translation>Localhost ve Broadcast&apos;i Kaldır</translation>
+    </message>
+    <message>
         <source># Examples:</source>
         <translation># Örnekler:</translation>
     </message>
@@ -199,8 +203,26 @@
         <translation>Yerel Ağları Filtrele</translation>
     </message>
     <message>
-        <source>Filter Local Loopback (127.0.0.0/8) and Broadcast (255.255.255.255) Addresses</source>
-        <translation>Yerel Loopback (127.0.0.0/8) ve Broadcast (255.255.255.255) Adreslerini Filtrele</translation>
+        <source>Filter Local Loopback (127.0.0.0/8) and Broadcast (255.255.255.255) Addresses
+
+While they are in the Local Network Addresses, as by default,
+they are filtered only when &quot;Filter Local Network&quot; is turned on too.
+
+To filter them without the Local Network, remove them from the list
+by its context menu. Then &quot;Block Internet Traffic&quot; and &quot;Block Addresses&quot;
+apply to the Localhost too.
+
+A server program on the Localhost needs to be allowed as well.</source>
+        <translation>Yerel Loopback (127.0.0.0/8) ve Broadcast (255.255.255.255) Adreslerini Filtrele
+
+Varsayılan olarak olduğu gibi Yerel Ağ Adresleri içinde oldukları sürece,
+yalnızca &quot;Yerel Ağı Filtrele&quot; de açıkken filtrelenirler.
+
+Bunları yerel ağ olmadan filtrelemek için, bağlam menüsünü kullanarak
+listeden kaldırın. O zaman &quot;İnternet Trafiğini Engelle&quot;
+ve &quot;Adresleri Engelle&quot; Localhost için de geçerli olur.
+
+Localhost üzerindeki sunucu programına da izin verilmesi gerekir.</translation>
     </message>
     <message>
         <source>Filter Local Network</source>

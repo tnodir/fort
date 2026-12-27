@@ -183,6 +183,10 @@
         <translation>Adaugă rețelele locale</translation>
     </message>
     <message>
+        <source>Remove Localhost and Broadcast</source>
+        <translation>Elimină Localhost și difuzarea</translation>
+    </message>
+    <message>
         <source># Examples:</source>
         <translation># Exemple:</translation>
     </message>
@@ -199,8 +203,26 @@
         <translation>Filtrează adresele locale</translation>
     </message>
     <message>
-        <source>Filter Local Loopback (127.0.0.0/8) and Broadcast (255.255.255.255) Addresses</source>
-        <translation>Filtrează adresele locale de loopback (127.0.0.0/8) și de difuzare (255.255.255.255)</translation>
+        <source>Filter Local Loopback (127.0.0.0/8) and Broadcast (255.255.255.255) Addresses
+
+While they are in the Local Network Addresses, as by default,
+they are filtered only when &quot;Filter Local Network&quot; is turned on too.
+
+To filter them without the Local Network, remove them from the list
+by its context menu. Then &quot;Block Internet Traffic&quot; and &quot;Block Addresses&quot;
+apply to the Localhost too.
+
+A server program on the Localhost needs to be allowed as well.</source>
+        <translation>Filtrează adresele locale de loopback (127.0.0.0/8) și de difuzare (255.255.255.255)
+
+Cât timp sunt în adresele de rețea locală, ca în mod implicit,
+sunt filtrate numai dacă este activată și opțiunea &quot;Filtrează rețeaua locală&quot;.
+
+Pentru a le filtra fără rețeaua locală, eliminați-le din listă
+din meniul ei contextual. Atunci &quot;Blochează traficul de internet&quot;
+și &quot;Blochează adresele&quot; se aplică și pentru Localhost.
+
+Un program server de pe Localhost trebuie și el permis.</translation>
     </message>
     <message>
         <source>Filter Local Network</source>

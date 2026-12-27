@@ -183,6 +183,10 @@
         <translation>로컬 네트워크 추가</translation>
     </message>
     <message>
+        <source>Remove Localhost and Broadcast</source>
+        <translation>로컬 호스트 및 브로드캐스트 제거</translation>
+    </message>
+    <message>
         <source># Examples:</source>
         <translation># 예제:</translation>
     </message>
@@ -199,8 +203,26 @@
         <translation>로컬 주소 필터링</translation>
     </message>
     <message>
-        <source>Filter Local Loopback (127.0.0.0/8) and Broadcast (255.255.255.255) Addresses</source>
-        <translation>로컬 루프백 필터링 (127.0.0.0/8) 및 브로드캐스트 (255.255.255.255) 주소</translation>
+        <source>Filter Local Loopback (127.0.0.0/8) and Broadcast (255.255.255.255) Addresses
+
+While they are in the Local Network Addresses, as by default,
+they are filtered only when &quot;Filter Local Network&quot; is turned on too.
+
+To filter them without the Local Network, remove them from the list
+by its context menu. Then &quot;Block Internet Traffic&quot; and &quot;Block Addresses&quot;
+apply to the Localhost too.
+
+A server program on the Localhost needs to be allowed as well.</source>
+        <translation>로컬 루프백 필터링 (127.0.0.0/8) 및 브로드캐스트 (255.255.255.255) 주소
+
+기본값처럼 로컬 네트워크 주소에 포함되어 있는 동안에는
+&quot;로컬 네트워크 필터링&quot;도 켜져 있을 때만 필터링됩니다.
+
+로컬 네트워크 없이 필터링하려면 컨텍스트 메뉴를 사용하여
+목록에서 제거하세요. 그러면 &quot;인터넷 트래픽 차단&quot; 및
+&quot;차단 주소&quot;가 로컬 호스트에도 적용됩니다.
+
+로컬 호스트의 서버 프로그램도 허용해야 합니다.</translation>
     </message>
     <message>
         <source>Filter Local Network</source>
