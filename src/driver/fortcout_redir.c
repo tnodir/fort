@@ -90,21 +90,56 @@ FORT_API UINT64 fort_redirect_endpoint_handle(const FWPS_INCOMING_METADATA_VALUE
 
 #define fort_redirect_endpoint_hash(id) ((tommy_hash_t) tommy_inthash_u64(id))
 
+typedef struct fort_redirect_endpoint_key
+{
+    BOOL flow_ip6;
+
+    UINT64 endpoint_handle;
+} FORT_REDIRECT_ENDPOINT_KEY, *PFORT_REDIRECT_ENDPOINT_KEY;
+
+typedef const FORT_REDIRECT_ENDPOINT_KEY *PCFORT_REDIRECT_ENDPOINT_KEY;
+
+/* A program's dual-stack socket has a flow of each IP version: its sendto() to IPv4 is of the IPv4
+ * layers, its connect() of the IPv6 ones */
 static int fort_redirect_endpoint_cmp(const void *arg, const void *elem)
 {
-    const UINT64 endpoint_handle = *((const UINT64 *) arg);
+    PCFORT_REDIRECT_ENDPOINT_KEY key = arg;
     PCFORT_REDIRECT_ENDPOINT endpoint = elem;
 
-    return endpoint->endpoint_handle != endpoint_handle;
+    if (endpoint->endpoint_handle != key->endpoint_handle)
+        return 1;
+
+    return !endpoint->relay && endpoint->remote_ip6 != key->flow_ip6;
+}
+
+/* The program's one lives till its socket's closure: its ALE auth comes at the first send(), any
+ * time after the connect() */
+static void fort_redirect_endpoint_expire_add(
+        PFORT_REDIRECT redirect, PFORT_REDIRECT_ENDPOINT endpoint)
+{
+    if (!endpoint->relay)
+        return;
+
+    endpoint->expire_time = (INT64) KeQueryInterruptTime()
+            + (INT64) FORT_REDIRECT_RELAY_ENDPOINT_SECONDS * 10000000;
+
+    tommy_list_insert_tail(&redirect->expire_endpoints, &endpoint->expire_node, endpoint);
+}
+
+static void fort_redirect_endpoint_expire_del(
+        PFORT_REDIRECT redirect, PFORT_REDIRECT_ENDPOINT endpoint)
+{
+    if (!endpoint->relay)
+        return;
+
+    tommy_list_remove_existing(&redirect->expire_endpoints, &endpoint->expire_node);
 }
 
 static void fort_redirect_endpoint_del(PFORT_REDIRECT redirect, PFORT_REDIRECT_ENDPOINT endpoint)
 {
     tommy_hashdyn_remove_existing(&redirect->endpoints_map, &endpoint->node);
 
-    if (!endpoint->bound) {
-        tommy_list_remove_existing(&redirect->expire_endpoints, &endpoint->expire_node);
-    }
+    fort_redirect_endpoint_expire_del(redirect, endpoint);
 
     --redirect->endpoints_counts[endpoint->relay];
 
@@ -125,19 +160,34 @@ static void fort_redirect_endpoints_purge(PFORT_REDIRECT redirect, INT64 now)
     }
 }
 
-/* The connection's endpoint, NULL when absent. It's returned under the redirect's lock, the expired
- * endpoints purged: the caller releases the lock */
-static PFORT_REDIRECT_ENDPOINT fort_redirect_endpoint_lock_find(
-        PFORT_REDIRECT redirect, UINT64 endpoint_handle, PKLOCK_QUEUE_HANDLE lock_queue)
+inline static PFORT_REDIRECT_ENDPOINT fort_redirect_endpoint_find(
+        PFORT_REDIRECT redirect, UINT64 endpoint_handle, BOOL flow_ip6)
 {
-    const tommy_hash_t hash = fort_redirect_endpoint_hash(endpoint_handle);
+    const FORT_REDIRECT_ENDPOINT_KEY key = {
+        .flow_ip6 = flow_ip6,
+        .endpoint_handle = endpoint_handle,
+    };
 
+    return tommy_hashdyn_search(&redirect->endpoints_map, &fort_redirect_endpoint_cmp, &key,
+            fort_redirect_endpoint_hash(endpoint_handle));
+}
+
+/* The expired endpoints are purged under the redirect's lock: the caller releases it */
+static void fort_redirect_endpoints_lock(PFORT_REDIRECT redirect, PKLOCK_QUEUE_HANDLE lock_queue)
+{
     KeAcquireInStackQueuedSpinLock(&redirect->lock, lock_queue);
 
     fort_redirect_endpoints_purge(redirect, (INT64) KeQueryInterruptTime());
+}
 
-    return tommy_hashdyn_search(
-            &redirect->endpoints_map, &fort_redirect_endpoint_cmp, &endpoint_handle, hash);
+/* The connection's flow's endpoint, NULL when absent. It's returned under the redirect's lock:
+ * the caller releases it */
+static PFORT_REDIRECT_ENDPOINT fort_redirect_endpoint_lock_find(PFORT_REDIRECT redirect,
+        UINT64 endpoint_handle, PCFORT_CONF_META_CONN conn, PKLOCK_QUEUE_HANDLE lock_queue)
+{
+    fort_redirect_endpoints_lock(redirect, lock_queue);
+
+    return fort_redirect_endpoint_find(redirect, endpoint_handle, conn->flow_ip6);
 }
 
 /* The socket's new endpoint, neither expiring nor bound yet */
@@ -248,7 +298,7 @@ inline static BOOL fort_redirect_endpoint_conn_equal(
             || (endpoint->relay && fort_redirect_origin_equal(&endpoint->origin, conn));
 }
 
-/* The program's UDP socket's bound endpoint keeps its first destination's origin */
+/* The program's UDP socket's flow's bound endpoint keeps its first destination's origin */
 static FORT_REDIRECT_DEST fort_redirect_endpoint_dest(PFORT_REDIRECT redirect,
         const FWPS_INCOMING_METADATA_VALUES0 *inMetaValues, PCFORT_CONF_META_CONN conn)
 {
@@ -260,7 +310,7 @@ static FORT_REDIRECT_DEST fort_redirect_endpoint_dest(PFORT_REDIRECT redirect,
 
     KLOCK_QUEUE_HANDLE lock_queue;
     PCFORT_REDIRECT_ENDPOINT endpoint =
-            fort_redirect_endpoint_lock_find(redirect, endpoint_handle, &lock_queue);
+            fort_redirect_endpoint_lock_find(redirect, endpoint_handle, conn, &lock_queue);
 
     if (endpoint == NULL) {
         if (redirect->endpoints_counts[/*relay=*/0] >= FORT_REDIRECT_ENDPOINTS_MAX) {
@@ -275,9 +325,9 @@ static FORT_REDIRECT_DEST fort_redirect_endpoint_dest(PFORT_REDIRECT redirect,
     return dest;
 }
 
-/* Replaces the socket's expiring endpoint: NULL when it's bound to the socket, or when the
- * endpoints of its kind are too many */
-static PFORT_REDIRECT_ENDPOINT fort_redirect_endpoint_expiring(PFORT_REDIRECT redirect,
+/* Replaces the socket's not bound endpoint: NULL when it's bound, or when the endpoints of its
+ * kind are too many */
+static PFORT_REDIRECT_ENDPOINT fort_redirect_endpoint_replace(PFORT_REDIRECT redirect,
         PFORT_REDIRECT_ENDPOINT endpoint, UINT64 endpoint_handle, BOOL relay)
 {
     if (endpoint != NULL) {
@@ -292,9 +342,7 @@ static PFORT_REDIRECT_ENDPOINT fort_redirect_endpoint_expiring(PFORT_REDIRECT re
 
     endpoint = fort_redirect_endpoint_new(redirect, endpoint_handle, relay);
 
-    endpoint->expire_time =
-            (INT64) KeQueryInterruptTime() + (INT64) FORT_REDIRECT_ENDPOINT_SECONDS * 10000000;
-    tommy_list_insert_tail(&redirect->expire_endpoints, &endpoint->expire_node, endpoint);
+    fort_redirect_endpoint_expire_add(redirect, endpoint);
 
     return endpoint;
 }
@@ -315,9 +363,9 @@ static void fort_redirect_endpoint_add(PCFORT_REDIRECT_ARG ra, PCFORT_CONF_META_
 
     KLOCK_QUEUE_HANDLE lock_queue;
     PFORT_REDIRECT_ENDPOINT endpoint =
-            fort_redirect_endpoint_lock_find(redirect, endpoint_handle, &lock_queue);
+            fort_redirect_endpoint_lock_find(redirect, endpoint_handle, conn, &lock_queue);
 
-    endpoint = fort_redirect_endpoint_expiring(redirect, endpoint, endpoint_handle, relay);
+    endpoint = fort_redirect_endpoint_replace(redirect, endpoint, endpoint_handle, relay);
     if (endpoint != NULL) {
         fort_redirect_endpoint_remote(endpoint, conn, relay_port);
         fort_redirect_context_origin(ctx, relay, &endpoint->origin);
@@ -334,22 +382,29 @@ FORT_API void fort_redirect_endpoint_bind(
 
     KLOCK_QUEUE_HANDLE lock_queue;
     PFORT_REDIRECT_ENDPOINT endpoint =
-            fort_redirect_endpoint_lock_find(redirect, endpoint_handle, &lock_queue);
+            fort_redirect_endpoint_lock_find(redirect, endpoint_handle, conn, &lock_queue);
 
-    if (endpoint == NULL) {
-        /* Expired by a long Ask: of no remote, its flow's reauthorization has the origin */
-        endpoint = fort_redirect_endpoint_new(redirect, endpoint_handle, /*relay=*/FALSE);
-    } else if (!endpoint->bound) {
-        tommy_list_remove_existing(&redirect->expire_endpoints, &endpoint->expire_node);
+    /* None, when the socket is closed already, e.g. while it was asked */
+    if (endpoint != NULL && !endpoint->relay) {
+        endpoint->bound = TRUE;
+        endpoint->origin = origin;
     }
-
-    endpoint->bound = TRUE;
-    endpoint->origin = origin;
 
     KeReleaseInStackQueuedSpinLock(&lock_queue);
 }
 
-/* The closed socket's endpoint, bound or expiring: its handle may be reused by another socket */
+static void fort_redirect_endpoint_find_del(
+        PFORT_REDIRECT redirect, UINT64 endpoint_handle, BOOL flow_ip6)
+{
+    PFORT_REDIRECT_ENDPOINT endpoint =
+            fort_redirect_endpoint_find(redirect, endpoint_handle, flow_ip6);
+
+    if (endpoint != NULL) {
+        fort_redirect_endpoint_del(redirect, endpoint);
+    }
+}
+
+/* The closed socket's endpoints, bound or not: its handle may be reused by another socket */
 static void fort_redirect_endpoint_close(PFORT_REDIRECT redirect, UINT64 endpoint_handle)
 {
     /* Most sockets are closed while no endpoints */
@@ -357,12 +412,10 @@ static void fort_redirect_endpoint_close(PFORT_REDIRECT redirect, UINT64 endpoin
         return;
 
     KLOCK_QUEUE_HANDLE lock_queue;
-    PFORT_REDIRECT_ENDPOINT endpoint =
-            fort_redirect_endpoint_lock_find(redirect, endpoint_handle, &lock_queue);
+    fort_redirect_endpoints_lock(redirect, &lock_queue);
 
-    if (endpoint != NULL) {
-        fort_redirect_endpoint_del(redirect, endpoint);
-    }
+    fort_redirect_endpoint_find_del(redirect, endpoint_handle, /*flow_ip6=*/FALSE);
+    fort_redirect_endpoint_find_del(redirect, endpoint_handle, /*flow_ip6=*/TRUE);
 
     KeReleaseInStackQueuedSpinLock(&lock_queue);
 }
@@ -378,7 +431,7 @@ FORT_API BOOL fort_redirect_endpoint_origin(PFORT_REDIRECT redirect,
 
     KLOCK_QUEUE_HANDLE lock_queue;
     PCFORT_REDIRECT_ENDPOINT endpoint =
-            fort_redirect_endpoint_lock_find(redirect, endpoint_handle, &lock_queue);
+            fort_redirect_endpoint_lock_find(redirect, endpoint_handle, conn, &lock_queue);
 
     const BOOL found = (endpoint != NULL && fort_redirect_endpoint_conn_equal(endpoint, conn));
     if (found) {

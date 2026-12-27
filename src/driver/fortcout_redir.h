@@ -7,8 +7,8 @@
 #include "fortstat.h"
 #include "forttds.h"
 
-#define FORT_REDIRECT_ENDPOINTS_MAX    4096 /* of each kind: the programs' and the relay's */
-#define FORT_REDIRECT_ENDPOINT_SECONDS 10
+#define FORT_REDIRECT_ENDPOINTS_MAX          4096 /* of each kind: the programs' and the relay's */
+#define FORT_REDIRECT_RELAY_ENDPOINT_SECONDS 10
 
 typedef enum FORT_REDIRECT_CALLOUT_ID_TYPE {
     FORT_REDIRECT_CONNECT4_ID = 0,
@@ -23,15 +23,15 @@ typedef enum FORT_REDIRECT_CALLOUT_ID_TYPE {
 typedef struct fort_redirect_endpoint
 {
     tommy_hashdyn_node node; /* in the map, or in the free list */
-    tommy_node expire_node; /* in the expire list, when not bound */
+    tommy_node expire_node; /* the relay's: in the expire list */
 
-    UCHAR remote_ip6 : 1;
-    UCHAR bound : 1; /* to the program's UDP socket: lives till the socket's closure */
-    UCHAR relay : 1; /* counted as the relay's: the binding replaces the origin */
+    UCHAR remote_ip6 : 1; /* the program's: its flow's IP version */
+    UCHAR bound : 1; /* the program's UDP socket has its first destination's flow */
+    UCHAR relay : 1; /* the relay's connection's: it expires, isn't bound */
 
     UINT16 remote_port; /* the remote seen by ALE auth: of the proxy or the relay */
 
-    INT64 expire_time;
+    INT64 expire_time; /* the relay's: the program's one lives till its socket's closure */
 
     UINT64 endpoint_handle; /* the socket's: equal at the redirect and ALE auth layers */
 
@@ -55,7 +55,7 @@ typedef struct fort_redirect
      * connection by itself, as the connection isn't redirected there, nor the program's redirected
      * UDP connection, as its redirect state isn't seen there */
     tommy_list free_endpoints;
-    tommy_list expire_endpoints; /* the oldest first: of the same lifetime */
+    tommy_list expire_endpoints; /* the relay's, the oldest first: of the same lifetime */
     tommy_arrayof endpoints;
     tommy_hashdyn endpoints_map; /* by the endpoint handle */
 
@@ -102,7 +102,7 @@ FORT_API BOOL fort_redirect_endpoint_origin(PFORT_REDIRECT redirect,
         const FWPS_INCOMING_METADATA_VALUES0 *inMetaValues, PCFORT_CONF_META_CONN conn,
         PFORT_FLOW_ORIGIN origin);
 
-/* The program's redirected UDP socket's endpoint lives till the socket's closure */
+/* The program's redirected UDP socket's endpoint keeps its first destination's origin */
 FORT_API void fort_redirect_endpoint_bind(
         PFORT_REDIRECT redirect, UINT64 endpoint_handle, PCFORT_CONF_META_CONN conn);
 
