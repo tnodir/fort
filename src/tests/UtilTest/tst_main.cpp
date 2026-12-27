@@ -18,6 +18,7 @@
 #include "tst_fileutil.h"
 #include "tst_filterline.h"
 #include "tst_formatutil.h"
+#include "tst_groupfilter.h"
 #include "tst_idspackutil.h"
 #include "tst_ioccontainer.h"
 #include "tst_jsonfilter.h"

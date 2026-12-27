@@ -422,6 +422,7 @@ SOURCES += \
     util/conf/connlistfilter.cpp \
     util/conf/filterline.cpp \
     util/conf/filterlinetext.cpp \
+    util/conf/groupfilter.cpp \
     util/conf/hostrefs.cpp \
     util/conf/ruletextparser.cpp \
     util/consoleinput.cpp \
@@ -951,6 +952,7 @@ HEADERS += \
     util/conf/connlistfilter.h \
     util/conf/filterline.h \
     util/conf/filterlinetext.h \
+    util/conf/groupfilter.h \
     util/conf/hostrefs.h \
     util/conf/ruletextparser.h \
     util/consoleinput.h \
