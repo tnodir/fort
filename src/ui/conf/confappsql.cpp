@@ -147,4 +147,4 @@ const char *const ConfAppSql::sqlUpdateAppGroups =
         "UPDATE app SET groups_mask = ?2 WHERE app_id = ?1;";
 
 const char *const ConfAppSql::sqlUpdateAppProxy =
-        "UPDATE app SET proxy_id = ?2 WHERE app_id = ?1;";
+        "UPDATE app SET proxy_id = NULLIF(?2, 0) WHERE app_id = ?1;";

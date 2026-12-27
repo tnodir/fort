@@ -83,6 +83,7 @@ private:
 
     void beginAddOrUpdateApp(App &app, bool onlyUpdate, bool &ok);
     void endAddOrUpdateApp(const App &app, bool onlyUpdate);
+    void endUpdateApps(const QVector<qint64> &changedAppIdList);
 
     bool deleteApp(qint64 appId, bool &isWildcard);
 
@@ -92,10 +93,13 @@ private:
     template<class Func>
     bool updateAppsBatch(const QVector<qint64> &appIdList, Func &&updateFn);
 
+    // The newValue gets the program's old one
+    template<class T, class Func>
+    bool updateAppsField(
+            const QVector<qint64> &appIdList, T App::*field, const char *sql, Func &&newValue);
+
     bool updateAppTimer(qint64 appId, QDateTime scheduleTime, bool &isWildcard);
-    bool updateAppGroup(qint64 appId, quint32 groupBit, bool enabled, bool &changed);
-    bool addAppRule(qint64 appId, quint16 ruleId, bool &changed);
-    bool updateAppProxy(qint64 appId, quint8 proxyId, bool &changed);
+    bool addAppRule(App &app, quint16 ruleId, bool &changed);
 
     bool saveAppBlocked(const App &app);
     bool saveAppTimer(const App &app);

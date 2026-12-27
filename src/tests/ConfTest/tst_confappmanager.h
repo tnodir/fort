@@ -53,6 +53,14 @@ struct ConfAppTestEnv
         app.groups = groups;
         return confAppManager.addOrUpdateApp(app) ? app.appId : 0;
     }
+
+    int countApps(const char *cond)
+    {
+        return DbQuery(confManager.sqliteDb())
+                .sql(QString("SELECT count(*) FROM app WHERE %1;").arg(cond))
+                .execute()
+                .toInt();
+    }
 };
 
 }
@@ -303,4 +311,5 @@ TEST_F(ConfAppManagerTest, updateAppsProxy)
     ASSERT_TRUE(env.confAppManager.updateAppsProxy({ appId1, appId2 }, 0));
     ASSERT_EQ(env.confAppManager.appById(appId1).proxyId, 0);
     ASSERT_EQ(env.confAppManager.appById(appId2).proxyId, 0);
+    ASSERT_EQ(env.countApps("proxy_id IS NULL"), 2);
 }
