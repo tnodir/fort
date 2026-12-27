@@ -86,6 +86,9 @@ public:
 
     static QString columnName(const AppListColumn column);
 
+public slots:
+    void refresh() override;
+
 signals:
     void sortStateChanged();
     void filtersChanged();

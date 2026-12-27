@@ -512,6 +512,21 @@ void AppListModel::updateObsoleteAppIds(bool enabled)
     m_obsoleteAppIds = list.join(',');
 }
 
+void AppListModel::refresh()
+{
+    const int oldRowCount = sqlRowCount();
+
+    invalidateRowCache();
+
+    // The changed programs may leave the filtered list or come back to it
+    if (oldRowCount >= 0 && rowCount() != oldRowCount) {
+        reset();
+        return;
+    }
+
+    emitColumnsChanged(0, columnCount() - 1);
+}
+
 QString AppListModel::columnName(const AppListColumn column)
 {
     static QStringList g_columnNames;

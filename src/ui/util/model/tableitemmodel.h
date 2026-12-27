@@ -47,7 +47,7 @@ public slots:
     virtual void reset();
 
     void refreshLater();
-    void refresh();
+    virtual void refresh();
 
     // Also the header's texts, on the language's change
     void refreshTexts();
