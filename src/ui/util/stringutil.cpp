@@ -111,6 +111,21 @@ QString StringUtil::firstLine(const QString &text)
     return (pos != -1) ? text.left(pos) : text;
 }
 
+bool StringUtil::removeLines(QString &text, const QStringList &lines)
+{
+    QStringList textLines = text.split('\n');
+
+    const auto removedCount =
+            textLines.removeIf([&](const QString &line) { return lines.contains(line.trimmed()); });
+
+    if (removedCount == 0)
+        return false;
+
+    text = textLines.join('\n');
+
+    return true;
+}
+
 QString StringUtil::textWithDetails(const QString &text, const QString &details)
 {
     if (details.isEmpty())

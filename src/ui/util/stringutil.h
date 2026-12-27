@@ -33,6 +33,9 @@ public:
 
     static QString firstLine(const QString &text);
 
+    // Remove the lines equal to any of the given ones, ignoring the spaces around
+    static bool removeLines(QString &text, const QStringList &lines);
+
     // The text with its details in parentheses, without them when empty: e.g. "Groups (2)"
     static QString textWithDetails(const QString &text, const QString &details);
     static QString textWithCount(const QString &text, int count);

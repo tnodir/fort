@@ -33,6 +33,29 @@ TEST_F(StringUtilTest, multiStringBad)
     ASSERT_FALSE(StringUtil::buildMultiString(buffer, { "1", "", "2" }));
 }
 
+TEST_F(StringUtilTest, removeLines)
+{
+    const auto removeLines = [](QString text, const QStringList &lines) {
+        return StringUtil::removeLines(text, lines) ? text : QString("not removed");
+    };
+
+    ASSERT_EQ(removeLines("1\n2\n3\n", { "1" }), "2\n3\n");
+    ASSERT_EQ(removeLines("1\n2\n3\n", { "2" }), "1\n3\n");
+    ASSERT_EQ(removeLines("1\n2\n3", { "3" }), "1\n2");
+    ASSERT_EQ(removeLines("1\n \t2 \n3", { "2" }), "1\n3");
+    ASSERT_EQ(removeLines("1\n2\n3\n2\n4", { "2", "4", "5" }), "1\n3");
+    ASSERT_EQ(removeLines("1", { "1" }), "");
+}
+
+TEST_F(StringUtilTest, removeLinesNone)
+{
+    const QString oldText("1\n 22 \n\n3\n");
+
+    QString text = oldText;
+    ASSERT_FALSE(StringUtil::removeLines(text, { "2", "4" }));
+    ASSERT_EQ(text, oldText);
+}
+
 TEST_F(StringUtilTest, textWithDetails)
 {
     ASSERT_EQ(StringUtil::textWithDetails("Zones", "2^1"), "Zones (2^1)");

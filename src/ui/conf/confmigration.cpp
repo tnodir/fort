@@ -14,6 +14,7 @@
 #include <util/conf/confutil.h>
 #include <util/dateutil.h>
 #include <util/fileutil.h>
+#include <util/stringutil.h>
 
 #include "timeperiod.h"
 
@@ -126,13 +127,10 @@ bool fillAddrGroupExcludeTextsMap(
 
     while (stmt.step() == SqliteStmt::StepRow) {
         const qint64 addrGroupId = stmt.columnInt64(0);
-        QStringList lines = stmt.columnText(1).split('\n');
+        QString excludeText = stmt.columnText(1);
 
-        const auto removedCount =
-                lines.removeIf([&](const QString &line) { return line.trimmed() == removedLine; });
-
-        if (removedCount > 0) {
-            textsMap.insert(addrGroupId, lines.join('\n'));
+        if (StringUtil::removeLines(excludeText, { removedLine })) {
+            textsMap.insert(addrGroupId, excludeText);
         }
     }
 
