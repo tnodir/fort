@@ -59,6 +59,16 @@ QString formatPort(const quint16 port, int role)
     return QString::number(port);
 }
 
+// The port's service name, if known; an ICMP type or code isn't a port
+QString portServiceText(quint16 port, quint8 ipProto)
+{
+    if (ipProto != IPPROTO_TCP && ipProto != IPPROTO_UDP) {
+        return QString::number(port);
+    }
+
+    return NetUtil::serviceName(port).toLower();
+}
+
 bool isProxyBlockedReason(FortConnReason reason)
 {
     return reason == FORT_CONN_REASON_PROXY_BLOCKED
@@ -912,7 +922,7 @@ QString ConnListModel::countryToolTip(const Conn &conn)
 
 QString ConnListModel::addressPortText(const QString &address, quint16 port, quint8 ipProto)
 {
-    const QString text = address + ':' + QString::number(port);
+    const QString text = address + ':' + portServiceText(port, ipProto);
     if (ipProto == IPPROTO_TCP)
         return text;
 

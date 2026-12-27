@@ -10,6 +10,7 @@
 #include <log/logentryconn.h>
 #include <log/logentryprocstart.h>
 #include <model/activitytreemodel.h>
+#include <model/connlistmodel.h>
 #include <util/dateutil.h>
 #include <util/ioc/ioccontainer.h>
 
@@ -377,4 +378,18 @@ TEST_F(ActivityTreeModelTest, speedBackgroundByLevels)
     setSpeeds(0, 1024 * kb);
     ASSERT_FALSE(background(flowIndex, ActivityColumn::DownloadSpeed).isValid());
     ASSERT_EQ(background(flowIndex, ActivityColumn::UploadSpeed), medium);
+}
+
+TEST_F(ActivityTreeModelTest, addressPortText)
+{
+    const auto text = [](quint16 port, quint8 ipProto) {
+        return ConnListModel::addressPortText("example.com", port, ipProto);
+    };
+
+    ASSERT_EQ(text(443, IpProto_TCP), "example.com:https");
+    ASSERT_EQ(text(443, IpProto_UDP), "example.com:https (UDP)");
+    ASSERT_EQ(text(50000, IpProto_TCP), "example.com:50000");
+
+    // The MLDv2 report's type isn't the IMAP's port
+    ASSERT_EQ(text(143, IpProto_ICMPV6), "example.com:143 (ICMPv6)");
 }
