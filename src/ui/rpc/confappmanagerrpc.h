@@ -25,6 +25,7 @@ public:
     bool updateAppsGroup(const QVector<qint64> &appIdList, quint8 groupId, bool enabled) override;
     bool addAppsRule(const QVector<qint64> &appIdList, quint16 ruleId) override;
     bool updateAppsProxy(const QVector<qint64> &appIdList, quint8 proxyId) override;
+    bool updateAppsBind(const QVector<qint64> &appIdList, quint8 bindId) override;
 
     bool importAppsBackup(const QString &path) override;
 

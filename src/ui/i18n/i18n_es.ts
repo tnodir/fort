@@ -4378,6 +4378,10 @@ Por favor, verifica si hay otro programa con la misma ruta.</translation>
         <translation>Añadir comodín</translation>
     </message>
     <message>
+        <source>Interface</source>
+        <translation>Interfaz</translation>
+    </message>
+    <message>
         <source>Review Alerts</source>
         <translation>Revisar alertas</translation>
     </message>

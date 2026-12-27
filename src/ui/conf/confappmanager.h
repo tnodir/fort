@@ -49,6 +49,7 @@ public:
     virtual bool updateAppsGroup(const QVector<qint64> &appIdList, quint8 groupId, bool enabled);
     virtual bool addAppsRule(const QVector<qint64> &appIdList, quint16 ruleId);
     virtual bool updateAppsProxy(const QVector<qint64> &appIdList, quint8 proxyId);
+    virtual bool updateAppsBind(const QVector<qint64> &appIdList, quint8 bindId);
 
     bool walkApps(const std::function<walkAppsCallback> &func) const override;
 

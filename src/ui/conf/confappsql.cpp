@@ -148,3 +148,6 @@ const char *const ConfAppSql::sqlUpdateAppGroups =
 
 const char *const ConfAppSql::sqlUpdateAppProxy =
         "UPDATE app SET proxy_id = NULLIF(?2, 0) WHERE app_id = ?1;";
+
+const char *const ConfAppSql::sqlUpdateAppBind =
+        "UPDATE app SET bind_id = NULLIF(?2, 0) WHERE app_id = ?1;";

@@ -4375,6 +4375,10 @@ Please check other program with the same path.</source>
         <translation>添加通配符</translation>
     </message>
     <message>
+        <source>Interface</source>
+        <translation>接口</translation>
+    </message>
+    <message>
         <source>Review Alerts</source>
         <translation>查看提示</translation>
     </message>

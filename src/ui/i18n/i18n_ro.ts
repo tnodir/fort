@@ -4375,6 +4375,10 @@ Verificați dacă există alt program cu aceeași cale.</translation>
         <translation>Adaugă șablon</translation>
     </message>
     <message>
+        <source>Interface</source>
+        <translation>Interfață</translation>
+    </message>
+    <message>
         <source>Review Alerts</source>
         <translation>Revizuiește alertele</translation>
     </message>

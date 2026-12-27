@@ -313,3 +313,34 @@ TEST_F(ConfAppManagerTest, updateAppsProxy)
     ASSERT_EQ(env.confAppManager.appById(appId2).proxyId, 0);
     ASSERT_EQ(env.countApps("proxy_id IS NULL"), 2);
 }
+
+TEST_F(ConfAppManagerTest, updateAppsBind)
+{
+    ConfAppTestEnv env;
+    ON_CALL(env.driverManager, writeApp).WillByDefault(Return(true));
+
+    const qint64 appId1 = env.addApp("c:\\test\\app1.exe");
+    const qint64 appId2 = env.addApp("c:\\test\\app2.exe");
+    ASSERT_NE(appId1, 0);
+    ASSERT_NE(appId2, 0);
+
+    // Assign interface 2 to both apps
+    EXPECT_CALL(env.driverManager, writeApp(_, false)).Times(2).WillRepeatedly(Return(true));
+    ASSERT_TRUE(env.confAppManager.updateAppsBind({ appId1, appId2 }, 2));
+    ASSERT_EQ(env.confAppManager.appById(appId1).bindId, 2);
+    ASSERT_EQ(env.confAppManager.appById(appId2).bindId, 2);
+    ASSERT_EQ(env.confAppManager.appById(appId1).proxyId, 0);
+    Mock::VerifyAndClearExpectations(&env.driverManager);
+
+    // No change: driver is not updated
+    EXPECT_CALL(env.driverManager, writeApp).Times(0);
+    ASSERT_TRUE(env.confAppManager.updateAppsBind({ appId1, appId2 }, 2));
+    Mock::VerifyAndClearExpectations(&env.driverManager);
+
+    // Clear interface on both apps
+    EXPECT_CALL(env.driverManager, writeApp(_, false)).Times(2).WillRepeatedly(Return(true));
+    ASSERT_TRUE(env.confAppManager.updateAppsBind({ appId1, appId2 }, 0));
+    ASSERT_EQ(env.confAppManager.appById(appId1).bindId, 0);
+    ASSERT_EQ(env.confAppManager.appById(appId2).bindId, 0);
+    ASSERT_EQ(env.countApps("bind_id IS NULL"), 2);
+}

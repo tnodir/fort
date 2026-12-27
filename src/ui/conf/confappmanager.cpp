@@ -581,6 +581,12 @@ bool ConfAppManager::updateAppsProxy(const QVector<qint64> &appIdList, quint8 pr
             [&](quint8) { return proxyId; });
 }
 
+bool ConfAppManager::updateAppsBind(const QVector<qint64> &appIdList, quint8 bindId)
+{
+    return updateAppsField(
+            appIdList, &App::bindId, ConfAppSql::sqlUpdateAppBind, [&](quint8) { return bindId; });
+}
+
 bool ConfAppManager::updateAppBlocked(qint64 appId, App::Action action, bool &isWildcard)
 {
     App app;

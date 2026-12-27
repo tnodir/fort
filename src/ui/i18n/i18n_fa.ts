@@ -4375,6 +4375,10 @@ Please check other program with the same path.</source>
         <translation>افزودن الگوی عام</translation>
     </message>
     <message>
+        <source>Interface</source>
+        <translation>رابط</translation>
+    </message>
+    <message>
         <source>Review Alerts</source>
         <translation>بررسی هشدارها</translation>
     </message>

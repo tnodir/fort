@@ -113,6 +113,14 @@ bool processConfAppManager_updateAppsProxy(
     return confAppManager->updateAppsProxy(appIdList, quint8(p.args.value(1).toUInt()));
 }
 
+bool processConfAppManager_updateAppsBind(
+        ConfAppManager *confAppManager, const ProcessCommandArgs &p, ProcessCommandResult & /*r*/)
+{
+    const auto appIdList = argsAppIdList(p.args);
+
+    return confAppManager->updateAppsBind(appIdList, quint8(p.args.value(1).toUInt()));
+}
+
 bool processConfAppManager_importAppsBackup(
         ConfAppManager *confAppManager, const ProcessCommandArgs &p, ProcessCommandResult & /*r*/)
 {
@@ -140,6 +148,7 @@ static const processConfAppManager_func processConfAppManager_funcList[] = {
     &processConfAppManager_updateAppsGroup, // Rpc_ConfAppManager_updateAppsGroup,
     &processConfAppManager_addAppsRule, // Rpc_ConfAppManager_addAppsRule,
     &processConfAppManager_updateAppsProxy, // Rpc_ConfAppManager_updateAppsProxy,
+    &processConfAppManager_updateAppsBind, // Rpc_ConfAppManager_updateAppsBind,
     &processConfAppManager_importAppsBackup, // Rpc_ConfAppManager_importAppsBackup,
     &processConfAppManager_updateDriverConf, // Rpc_ConfAppManager_updateDriverConf,
 };
@@ -230,6 +239,14 @@ bool ConfAppManagerRpc::updateAppsProxy(const QVector<qint64> &appIdList, quint8
     args << int(proxyId);
 
     return rpcManager()->doOnServer(Control::Rpc_ConfAppManager_updateAppsProxy, args);
+}
+
+bool ConfAppManagerRpc::updateAppsBind(const QVector<qint64> &appIdList, quint8 bindId)
+{
+    QVariantList args = appIdListArgs(appIdList);
+    args << int(bindId);
+
+    return rpcManager()->doOnServer(Control::Rpc_ConfAppManager_updateAppsBind, args);
 }
 
 bool ConfAppManagerRpc::importAppsBackup(const QString &path)

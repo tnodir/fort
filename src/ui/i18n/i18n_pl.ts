@@ -4375,6 +4375,10 @@ Sprawdź inny program o tej samej ścieżce.</translation>
         <translation>Dodaj wieloznaczne</translation>
     </message>
     <message>
+        <source>Interface</source>
+        <translation>Interfejs</translation>
+    </message>
+    <message>
         <source>Review Alerts</source>
         <translation>Przeglądaj alerty</translation>
     </message>

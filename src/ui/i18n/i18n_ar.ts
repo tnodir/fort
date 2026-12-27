@@ -4375,6 +4375,10 @@ Please check other program with the same path.</source>
         <translation>إضافة حرف استبدال (Wildcard)</translation>
     </message>
     <message>
+        <source>Interface</source>
+        <translation>الواجهة</translation>
+    </message>
+    <message>
         <source>Review Alerts</source>
         <translation>عرض التحذير</translation>
     </message>

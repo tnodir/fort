@@ -4375,6 +4375,10 @@ Please check other program with the same path.</source>
         <translation>Добавить маску</translation>
     </message>
     <message>
+        <source>Interface</source>
+        <translation>Интерфейс</translation>
+    </message>
+    <message>
         <source>Review Alerts</source>
         <translation>Просмотр оповещений</translation>
     </message>

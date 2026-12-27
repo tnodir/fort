@@ -40,7 +40,7 @@ public:
 
     const BindRow &bindRowAt(int row) const;
 
-    // Adds the interfaces' items to a combo box
+    // Adds the interfaces' items to a combo box or a menu
     void addBindItems(const std::function<void(const QString &name, int bindId)> &addItem) const;
 
     static QString columnName(const BindListColumn column);

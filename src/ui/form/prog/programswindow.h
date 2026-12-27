@@ -124,6 +124,7 @@ private:
     AppGroupsMenu *m_groupsMenu = nullptr;
     QAction *m_actAddRule = nullptr;
     AppOptionMenu *m_proxyMenu = nullptr;
+    AppOptionMenu *m_bindMenu = nullptr;
     QAction *m_actAllowApp = nullptr;
     QAction *m_actBlockApp = nullptr;
     QAction *m_actAskApp = nullptr;

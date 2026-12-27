@@ -4375,6 +4375,10 @@ Please check other program with the same path.</source>
         <translation>와일드카드 추가</translation>
     </message>
     <message>
+        <source>Interface</source>
+        <translation>인터페이스</translation>
+    </message>
+    <message>
         <source>Review Alerts</source>
         <translation>경고 검토</translation>
     </message>

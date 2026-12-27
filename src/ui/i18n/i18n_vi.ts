@@ -4375,6 +4375,10 @@ Vui lòng kiểm tra chương trình khác có cùng đường dẫn.</translati
         <translation>Thêm ký tự đại diện</translation>
     </message>
     <message>
+        <source>Interface</source>
+        <translation>Giao diện mạng</translation>
+    </message>
+    <message>
         <source>Review Alerts</source>
         <translation>Xem lại cảnh báo</translation>
     </message>

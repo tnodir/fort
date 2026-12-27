@@ -4374,6 +4374,10 @@ Lütfen aynı yolu kullanan başka bir programı dene.</translation>
         <translation>Joker Ekle</translation>
     </message>
     <message>
+        <source>Interface</source>
+        <translation>Arayüz</translation>
+    </message>
+    <message>
         <source>Review Alerts</source>
         <translation>Uyarıları İncele</translation>
     </message>

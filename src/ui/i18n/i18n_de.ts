@@ -4375,6 +4375,10 @@ Bitte prüfen Sie ein anderes Programm mit demselben Pfad.</translation>
         <translation>Platzhalter hinzufügen</translation>
     </message>
     <message>
+        <source>Interface</source>
+        <translation>Schnittstelle</translation>
+    </message>
+    <message>
         <source>Review Alerts</source>
         <translation>Alarmmeldungen überprüfen</translation>
     </message>

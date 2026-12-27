@@ -31,6 +31,7 @@
 #include <fortsettings.h>
 #include <manager/windowmanager.h>
 #include <model/applistmodel.h>
+#include <model/bindlistmodel.h>
 #include <model/grouplistmodel.h>
 #include <model/proxylistmodel.h>
 #include <model/rulelistmodel.h>
@@ -43,6 +44,7 @@
 
 #include "appgroupsmenu.h"
 #include "appoptionmenu.h"
+#include "pages/prognetworkpage.h"
 #include "programeditdialog.h"
 #include "programscontroller.h"
 
@@ -63,6 +65,17 @@ void addProxyOptions(AppOptionMenu &menu)
 
     proxyListModel()->addProxyItems(
             [&](const QString &name, int proxyId) { menu.addOption(name, proxyId); });
+}
+
+void addBindOptions(AppOptionMenu &menu)
+{
+    menu.addOption(QCoreApplication::translate("ProgNetworkPage", "Any Interface"), 0);
+
+    menu.addSeparator(); // hidden without the Interfaces
+
+    bindListModel()->addBindItems([&](const QString &name, int bindId) {
+        menu.addOption(name, bindId)->setToolTip(ProgNetworkPage::bindToolTip());
+    });
 }
 
 QToolButton *createCheckableToolButton(
@@ -174,6 +187,7 @@ void ProgramsWindow::retranslateUi()
     m_groupsMenu->setTitle(AppListModel::columnName(AppListColumn::Groups));
     m_actAddRule->setText(QCoreApplication::translate("RuleSetArea", "Add Rule"));
     m_proxyMenu->setTitle(AppListModel::columnName(AppListColumn::Proxy));
+    m_bindMenu->setTitle(tr("Interface"));
 
     m_actAppCopyPath->setText(tr("Copy Path"));
     m_actAppOpenFolder->setText(tr("Open Folder"));
@@ -400,6 +414,12 @@ void ProgramsWindow::setupEditMenuAssignActions(QMenu *menu)
     m_proxyMenu->setObjectName("proxyMenu");
     menu->addMenu(m_proxyMenu);
 
+    m_bindMenu =
+            new AppOptionMenu(":/icons/network_adapter.png", &App::bindId, &addBindOptions, menu);
+    m_bindMenu->setObjectName("bindMenu");
+    m_bindMenu->setToolTipsVisible(true);
+    menu->addMenu(m_bindMenu);
+
     setupAssignMenuConnections();
 }
 
@@ -495,10 +515,15 @@ void ProgramsWindow::setupAssignMenuConnections()
 
     connect(m_actAddRule, &QAction::triggered, this, &ProgramsWindow::addRuleToSelectedApps);
 
-    connect(m_proxyMenu, &QMenu::aboutToShow, this,
-            [&] { m_proxyMenu->setAppIdList(selectedAppIdList()); });
+    for (auto menu : { m_proxyMenu, m_bindMenu }) {
+        connect(menu, &QMenu::aboutToShow, this,
+                [=, this] { menu->setAppIdList(selectedAppIdList()); });
+    }
+
     connect(m_proxyMenu, &AppOptionMenu::optionSelected, ctrl(),
             &ProgramsController::updateAppsProxy);
+    connect(m_bindMenu, &AppOptionMenu::optionSelected, ctrl(),
+            &ProgramsController::updateAppsBind);
 }
 
 void ProgramsWindow::addRuleToSelectedApps()
@@ -772,6 +797,7 @@ void ProgramsWindow::refreshTableAppsChanged()
     m_groupsMenu->menuAction()->setEnabled(appSelected && groupListModel()->rowCount() > 0);
     m_actAddRule->setEnabled(appSelected);
     m_proxyMenu->setEnabled(appSelected && Proxy::isSupported());
+    m_bindMenu->setEnabled(appSelected);
     m_actAllowApp->setEnabled(appSelected);
     m_actBlockApp->setEnabled(appSelected);
     m_actAskApp->setEnabled(appSelected);

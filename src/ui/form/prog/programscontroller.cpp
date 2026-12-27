@@ -92,6 +92,13 @@ void ProgramsController::updateAppsProxy(const QVector<qint64> &appIdList, quint
     }
 }
 
+void ProgramsController::updateAppsBind(const QVector<qint64> &appIdList, quint8 bindId)
+{
+    if (!confAppManager()->updateAppsBind(appIdList, bindId)) {
+        showErrorMessage(tr("Cannot update program's state"));
+    }
+}
+
 void ProgramsController::deleteApps(const QVector<qint64> &appIdList)
 {
     if (!confAppManager()->deleteApps(appIdList)) {

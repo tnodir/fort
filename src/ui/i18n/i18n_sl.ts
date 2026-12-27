@@ -4375,6 +4375,10 @@ Preverite drug program z isto potjo.</translation>
         <translation>Dodaj nadomestni znak</translation>
     </message>
     <message>
+        <source>Interface</source>
+        <translation>Vmesnik</translation>
+    </message>
+    <message>
         <source>Review Alerts</source>
         <translation>Pregled opozoril</translation>
     </message>

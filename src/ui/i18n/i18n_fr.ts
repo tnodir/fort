@@ -4375,6 +4375,10 @@ Veuillez vérifier un autre programme avec le même chemin.</translation>
         <translation>Ajouter un caractère générique</translation>
     </message>
     <message>
+        <source>Interface</source>
+        <translation>Interface</translation>
+    </message>
+    <message>
         <source>Review Alerts</source>
         <translation>Revoir les alertes</translation>
     </message>

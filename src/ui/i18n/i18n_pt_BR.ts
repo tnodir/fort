@@ -4375,6 +4375,10 @@ Por favor verifique se existe outro programa com o mesmo caminho.</translation>
         <translation>Adicionar caractere curinga</translation>
     </message>
     <message>
+        <source>Interface</source>
+        <translation>Interface</translation>
+    </message>
+    <message>
         <source>Review Alerts</source>
         <translation>Alertas de Revisão</translation>
     </message>

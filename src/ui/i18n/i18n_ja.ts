@@ -4375,6 +4375,10 @@ Please check other program with the same path.</source>
         <translation>ワイルドカードの追加</translation>
     </message>
     <message>
+        <source>Interface</source>
+        <translation>インターフェイス</translation>
+    </message>
+    <message>
         <source>Review Alerts</source>
         <translation>警告の確認</translation>
     </message>

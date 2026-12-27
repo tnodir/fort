@@ -4375,6 +4375,10 @@ Controllare un altro programma con lo stesso percorso.</translation>
         <translation>Aggiungi Wildcard</translation>
     </message>
     <message>
+        <source>Interface</source>
+        <translation>Interfaccia</translation>
+    </message>
+    <message>
         <source>Review Alerts</source>
         <translation>Rivedi allerte</translation>
     </message>

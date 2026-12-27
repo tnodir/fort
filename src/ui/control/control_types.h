@@ -70,6 +70,7 @@ enum Command : quint8 {
     Rpc_ConfAppManager_updateAppsGroup,
     Rpc_ConfAppManager_addAppsRule,
     Rpc_ConfAppManager_updateAppsProxy,
+    Rpc_ConfAppManager_updateAppsBind,
     Rpc_ConfAppManager_importAppsBackup,
     Rpc_ConfAppManager_updateDriverConf,
     Rpc_ConfAppManager_appEndTimesUpdated,

@@ -22,6 +22,8 @@ public:
     // Adds the connection's filter
     void openConnFilterForm(const Conn &conn);
 
+    static QString bindToolTip();
+
 signals:
     void filterSaved();
 

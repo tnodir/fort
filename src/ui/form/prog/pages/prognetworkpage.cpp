@@ -79,11 +79,7 @@ void ProgNetworkPage::onRetranslateUi()
     m_btProxies->setToolTip(tr("Proxies"));
     retranslateProxyFields();
 
-    m_comboBind->setToolTip(
-            tr("Interface: the connections to and from the Internet go by this network\n"
-               "interface only, else they're blocked.\n\n"
-               "The program's DNS queries aren't bound: they're sent by the Windows DNS Client.\n\n"
-               "It isn't used, when the program has a proxy."));
+    m_comboBind->setToolTip(bindToolTip());
     m_btBinds->setToolTip(tr("Interfaces"));
     retranslateBindFields();
 
@@ -415,6 +411,14 @@ void ProgNetworkPage::updateProxyCombo()
 void ProgNetworkPage::updateDefaultProxyItem()
 {
     m_comboProxy->setItemText(1, ProxyListModel::defaultProxyText());
+}
+
+QString ProgNetworkPage::bindToolTip()
+{
+    return tr("Interface: the connections to and from the Internet go by this network\n"
+              "interface only, else they're blocked.\n\n"
+              "The program's DNS queries aren't bound: they're sent by the Windows DNS Client.\n\n"
+              "It isn't used, when the program has a proxy.");
 }
 
 void ProgNetworkPage::updateBindCombo()

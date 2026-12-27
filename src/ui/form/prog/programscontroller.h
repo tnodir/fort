@@ -22,6 +22,7 @@ public slots:
     void updateAppsGroup(const QVector<qint64> &appIdList, quint8 groupId, bool enabled);
     void addAppsRule(const QVector<qint64> &appIdList, quint16 ruleId);
     void updateAppsProxy(const QVector<qint64> &appIdList, quint8 proxyId);
+    void updateAppsBind(const QVector<qint64> &appIdList, quint8 bindId);
     void deleteApps(const QVector<qint64> &appIdList);
     void deleteAlertedApps();
     void clearAlerts();

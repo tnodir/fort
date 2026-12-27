@@ -26,6 +26,7 @@ public:
     static const char *const sqlUpdateAppTimer;
     static const char *const sqlUpdateAppGroups;
     static const char *const sqlUpdateAppProxy;
+    static const char *const sqlUpdateAppBind;
 };
 
 #endif // CONFAPPSQL_H
