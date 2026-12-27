@@ -866,7 +866,9 @@ void ProgramsWindow::refreshTableAppsChanged()
     const int appIndex = appListCurrentIndex();
     const bool appSelected = (appIndex >= 0);
     m_timerMenu->setEnabled(appSelected);
-    m_groupsMenu->setEnabled(appSelected && groupListModel()->rowCount() > 0);
+    // Only its action: the open menu stays usable, when the changed programs leave the filtered
+    // list
+    m_groupsMenu->menuAction()->setEnabled(appSelected && groupListModel()->rowCount() > 0);
     m_actAddRule->setEnabled(appSelected);
     m_proxyMenu->setEnabled(appSelected && Proxy::isSupported());
     m_actAllowApp->setEnabled(appSelected);
