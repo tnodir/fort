@@ -6,6 +6,7 @@
 #include <QApplication>
 #include <QBuffer>
 #include <QDeadlineTimer>
+#include <QHelpEvent>
 #include <QKeyEvent>
 #include <QKeySequence>
 #include <QMenu>
@@ -183,19 +184,27 @@ bool checkNotBlocked(const QWidget *w, QString &errorMessage)
     return false;
 }
 
-bool checkInputWidget(const QWidget *w, QString &errorMessage)
+bool checkShownWidget(const QWidget *w, QString &errorMessage)
 {
     if (!w->isVisible()) {
         errorMessage = "The widget is hidden";
         return false;
     }
 
+    return checkNotBlocked(w, errorMessage);
+}
+
+bool checkInputWidget(const QWidget *w, QString &errorMessage)
+{
+    if (!checkShownWidget(w, errorMessage))
+        return false;
+
     if (!w->isEnabled()) {
         errorMessage = "The widget is disabled";
         return false;
     }
 
-    return checkNotBlocked(w, errorMessage);
+    return true;
 }
 
 bool checkInputAction(const QAction *action, QString &errorMessage)
@@ -369,6 +378,35 @@ void sendMouseHover(QWidget *widget)
     if (w) {
         sendMouseEvent(w, QEvent::MouseMove, pos, Qt::NoButton);
     }
+}
+
+// An item view's tooltip is of its current cell
+QPoint toolTipPos(QWidget *w, const QWidget *target)
+{
+    const QRect targetRect = target->rect();
+
+    if (auto view = qobject_cast<QAbstractItemView *>(w)) {
+        const QModelIndex index = view->currentIndex();
+        view->scrollTo(index);
+
+        const QRect cellRect = view->visualRect(index).intersected(targetRect);
+        if (!cellRect.isEmpty()) {
+            return cellRect.center();
+        }
+    }
+
+    return targetRect.center();
+}
+
+bool sendToolTipEvent(QWidget *w)
+{
+    QWidget *target = mouseTarget(w);
+    const QPoint pos = toolTipPos(w, target);
+
+    QHelpEvent event(QEvent::ToolTip, pos, target->mapToGlobal(pos));
+    QCoreApplication::sendEvent(target, &event);
+
+    return event.isAccepted();
 }
 
 void sendMouseDrag(QWidget *w, const QPoint &offset)
@@ -669,6 +707,21 @@ bool processHover(const ProcessCommandArgs &p, ProcessCommandResult &r)
 
     QWidget *target = mouseTarget(w);
     postInput(target, [target] { sendMouseHover(target); });
+
+    return true;
+}
+
+bool processToolTip(const ProcessCommandArgs &p, ProcessCommandResult &r)
+{
+    // A disabled widget shows its tooltip too
+    QWidget *w = findArgObject<QWidget>(p, r, "a widget");
+    if (!w || !checkShownWidget(w, r.errorMessage))
+        return false;
+
+    if (!sendToolTipEvent(w)) {
+        r.errorMessage = "No tooltip";
+        return false;
+    }
 
     return true;
 }
@@ -977,6 +1030,7 @@ inline constexpr UiCommand uiCommands[] = {
             .usage = "click <path> [button=left|right|middle] [count=1|2]",
             .func = &processClick },
     { .argsCount = 2, .name = "hover", .usage = "hover <path>", .func = &processHover },
+    { .argsCount = 2, .name = "tooltip", .usage = "tooltip <path>", .func = &processToolTip },
     { .argsCount = 2, .name = "drag", .usage = "drag <path> [dx=N] [dy=N]", .func = &processDrag },
     { .argsCount = 3, .name = "type", .usage = "type <path> <text>", .func = &processType },
     { .argsCount = 3, .name = "key", .usage = "key <path> <keys>", .func = &processKey },
