@@ -267,7 +267,12 @@ bool FormPointer::isIniDocked() const
 {
     const auto w = this->window();
 
-    return w->isDockable() && iniUser().windowDocked(w->iniGroup());
+    if (!w->isDockable())
+        return false;
+
+    const bool defaultDocked = (w->windowCode() & WindowDockedByDefault) != 0;
+
+    return iniUser().windowDocked(w->iniGroup(), defaultDocked);
 }
 
 void FormPointer::setIniDocked(bool docked)
