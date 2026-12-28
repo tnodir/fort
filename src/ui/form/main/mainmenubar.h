@@ -40,8 +40,8 @@ private:
     QMenu *m_toolsMenu = nullptr;
     QAction *m_actReviewAlerts = nullptr;
     QMenu *m_windowMenu = nullptr;
-    QAction *m_actSetupWizard = nullptr;
     QAction *m_actInstallation = nullptr;
+    QAction *m_actSetupWizard = nullptr;
     QAction *m_actResetLayout = nullptr;
     QMenu *m_helpMenu = nullptr;
     QAction *m_actHelp = nullptr;

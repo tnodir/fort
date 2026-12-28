@@ -36,8 +36,8 @@ void MainMenuBar::retranslateUi()
     m_actReviewAlerts->setText(tr("Review Alerts"));
 
     m_windowMenu->setTitle(tr("Window"));
-    m_actSetupWizard->setText(tr("Setup Wizard"));
     m_actInstallation->setText(tr("Installation"));
+    m_actSetupWizard->setText(tr("Setup Wizard"));
     m_actResetLayout->setText(tr("Reset Layout"));
 
     m_helpMenu->setTitle(tr("Help"));
@@ -122,16 +122,16 @@ void MainMenuBar::setupWindowMenu()
 {
     m_windowMenu = addMenu(QString());
 
-    m_actSetupWizard = m_windowMenu->addAction(IconCache::icon(":/icons/wand.png"), QString());
-    m_actSetupWizard->setObjectName("actSetupWizard");
-    connect(m_actSetupWizard, &QAction::triggered, windowManager(),
-            &WindowManager::showSetupWizardWindow);
-
     m_actInstallation =
             m_windowMenu->addAction(IconCache::icon(":/icons/server_components.png"), QString());
     m_actInstallation->setObjectName("actInstallation");
     connect(m_actInstallation, &QAction::triggered, windowManager(),
             &WindowManager::showInstallationWindow);
+
+    m_actSetupWizard = m_windowMenu->addAction(IconCache::icon(":/icons/wand.png"), QString());
+    m_actSetupWizard->setObjectName("actSetupWizard");
+    connect(m_actSetupWizard, &QAction::triggered, windowManager(),
+            &WindowManager::showSetupWizardWindow);
 
     m_windowMenu->addSeparator();
 
