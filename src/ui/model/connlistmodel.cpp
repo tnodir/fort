@@ -155,10 +155,15 @@ QVariant dataDisplayRemotePort(const ConnRow &connRow, int role)
     return formatPort(connRow.remotePort, role);
 }
 
+bool isCountryKnown(const Conn &conn)
+{
+    return conn.country != 0 && conn.country != FORT_COUNTRY_UNKNOWN;
+}
+
 // The local addresses have no country
 QString localAreaIconPath(const Conn &conn)
 {
-    if (conn.country != FORT_COUNTRY_UNKNOWN)
+    if (isCountryKnown(conn))
         return {};
 
     if (conn.loopback)
@@ -169,7 +174,7 @@ QString localAreaIconPath(const Conn &conn)
 
 QString localAreaName(const Conn &conn)
 {
-    if (conn.country != FORT_COUNTRY_UNKNOWN)
+    if (isCountryKnown(conn))
         return {};
 
     if (conn.loopback) {

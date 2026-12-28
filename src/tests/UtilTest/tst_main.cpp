@@ -7,6 +7,7 @@
 #include "tst_connfilterpath.h"
 #include "tst_connfilterproxy.h"
 #include "tst_connlistfilter.h"
+#include "tst_connlistmodel.h"
 #include "tst_consoleinput.h"
 #include "tst_controlcommandutil.h"
 #include "tst_controlworkerrequest.h"
