@@ -36,6 +36,9 @@ public:
     QSpinBox *spinBox() const { return m_spinBox; }
     QComboBox *comboBox() const { return m_comboBox; }
 
+    // Let the fields grow with the layout instead of their fixed width
+    void setMinimumFieldWidth(int width);
+
     int getIndexByValue(int value) const;
 
     template<size_t N>

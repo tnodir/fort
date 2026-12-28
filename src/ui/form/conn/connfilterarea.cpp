@@ -1,7 +1,6 @@
 #include "connfilterarea.h"
 
 #include <QCheckBox>
-#include <QComboBox>
 #include <QCoreApplication>
 #include <QFrame>
 #include <QLabel>
@@ -13,10 +12,10 @@
 #include <array>
 
 #include <form/controls/controlutil.h>
-#include <form/controls/labelspincombo.h>
 #include <form/controls/menuutil.h>
 #include <form/controls/pushbutton.h>
 #include <form/controls/selector/groupsselector.h>
+#include <form/controls/spincombo.h>
 #include <model/connlistmodel.h>
 #include <util/net/actionrange.h>
 
@@ -37,7 +36,7 @@ ConnFilterArea::ConnFilterArea(QWidget *parent) : ConnBaseFilterArea(parent)
 
 int ConnFilterArea::connsLimit() const
 {
-    return m_lscConnsLimit->spinBox()->value();
+    return m_scConnsLimit->spinBox()->value();
 }
 
 void ConnFilterArea::hideGroupFilter()
@@ -52,9 +51,9 @@ void ConnFilterArea::retranslateUi()
 
     const QString allText = tr("All");
 
-    m_lscConnsLimit->label()->setText(tr("Last connections:"));
-    m_lscConnsLimit->spinBox()->setSpecialValueText(allText);
-    m_lscConnsLimit->setNames({ tr("Custom"), allText, "100", "500", "1K", "5K" });
+    m_labelConnsLimit->setText(tr("Last connections:"));
+    m_scConnsLimit->spinBox()->setSpecialValueText(allText);
+    m_scConnsLimit->setNames({ tr("Custom"), allText, "100", "500", "1K", "5K" });
 
     m_cbAlerted->setText(tr("Alerted"));
     m_cbTerminated->setText(ConnListModel::terminatedText());
@@ -74,8 +73,8 @@ void ConnFilterArea::setupUi()
     setupCheckBoxes();
     setupGroupsMenu();
 
-    setupFilterButton({ m_lscConnsLimit, ControlUtil::createHSeparator(), m_cbAlerted,
-            m_cbTerminated, m_groupsSeparator, m_btGroups });
+    setupFilterButton({ m_labelConnsLimit, m_scConnsLimit, ControlUtil::createHSeparator(),
+            m_cbAlerted, m_cbTerminated, m_groupsSeparator, m_btGroups });
 
     setupActionMenu();
     setupDirectionMenu();
@@ -92,12 +91,17 @@ void ConnFilterArea::setupUi()
 
 void ConnFilterArea::setupConnsLimit()
 {
-    const auto connsLimitList = SpinCombo::makeValuesList(connsLimitValues);
-    m_lscConnsLimit = ControlUtil::createSpinCombo({ /*all*/ 0, 0, connsLimitMax }, connsLimitList,
-            {}, [&](int /*value*/) { emit connsLimitChanged(); });
-    m_lscConnsLimit->setObjectName("lscConnsLimit");
-    m_lscConnsLimit->spinBox()->setFixedWidth(60);
-    m_lscConnsLimit->comboBox()->setFixedWidth(60);
+    m_labelConnsLimit = ControlUtil::createLabel();
+
+    m_scConnsLimit = new SpinCombo();
+    m_scConnsLimit->setObjectName("scConnsLimit");
+    m_scConnsLimit->setValues(connsLimitValues);
+    m_scConnsLimit->setMinimumFieldWidth(60);
+
+    auto spinBox = m_scConnsLimit->spinBox();
+    spinBox->setRange(/*all*/ 0, connsLimitMax);
+
+    connect(spinBox, &QSpinBox::valueChanged, this, &ConnFilterArea::connsLimitChanged);
 }
 
 void ConnFilterArea::setupCheckBoxes()

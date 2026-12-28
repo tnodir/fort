@@ -41,6 +41,15 @@ QHBoxLayout *SpinCombo::boxLayout() const
     return static_cast<QHBoxLayout *>(layout());
 }
 
+void SpinCombo::setMinimumFieldWidth(int width)
+{
+    m_spinBox->setMinimumWidth(width);
+    m_spinBox->setMaximumWidth(QWIDGETSIZE_MAX);
+
+    m_comboBox->setMinimumWidth(width);
+    m_comboBox->setMaximumWidth(QWIDGETSIZE_MAX);
+}
+
 void SpinCombo::setupUi()
 {
     setupSpin();

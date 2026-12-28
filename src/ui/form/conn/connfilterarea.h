@@ -7,8 +7,10 @@
 
 #include "connbasefilterarea.h"
 
+QT_FORWARD_DECLARE_CLASS(QLabel)
+
 class GroupsSelector;
-class LabelSpinCombo;
+class SpinCombo;
 
 class ConnFilterArea : public ConnBaseFilterArea
 {
@@ -47,7 +49,8 @@ private:
 private:
     ConnListFilter m_filter;
 
-    LabelSpinCombo *m_lscConnsLimit = nullptr;
+    QLabel *m_labelConnsLimit = nullptr;
+    SpinCombo *m_scConnsLimit = nullptr;
     QCheckBox *m_cbAlerted = nullptr;
     QCheckBox *m_cbTerminated = nullptr;
     QFrame *m_groupsSeparator = nullptr;
