@@ -97,6 +97,8 @@ void TaskInfo::run()
     if (taskWorker())
         return;
 
+    m_aborted = false;
+
     setRunning(true);
     emit workStarted();
 
@@ -151,10 +153,8 @@ void TaskInfo::handleFinished(bool success)
         setLastSuccess(lastRun());
 
         m_failedCount = 0;
-    } else {
-        if (++m_failedCount > maxRetries()) {
-            m_failedCount = 0;
-        }
+    } else if (aborted() || ++m_failedCount > maxRetries()) {
+        m_failedCount = 0; // an aborted run isn't retried
     }
 
     finishRun(success);

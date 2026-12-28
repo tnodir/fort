@@ -35,6 +35,8 @@ HEADERS += \
     tst_servicepipe.h \
     tst_sortedindexes.h \
     tst_stringutil.h \
+    tst_taskinfo.h \
+    tst_taskinfozonedownloader.h \
     tst_timeperiod.h \
     tst_uitestutil.h \
     tst_wildmatch.h \

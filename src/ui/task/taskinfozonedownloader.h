@@ -83,6 +83,8 @@ public:
 public slots:
     // Runs all Zones: after the current run of some Zones
     void run() override;
+    // Runs the failed Zones only
+    void runRetry() override;
 
     bool processResult(bool success) override;
 
@@ -106,6 +108,8 @@ private:
     void finishRunZones(bool allZones);
     void runPendingZones(bool aborted);
     void setupTaskWorkerByZone(TaskZoneDownloader *worker, const Zone &zone) const;
+
+    void setZoneFailed(int zoneId, bool failed);
 
     QString zoneUrl(const Zone &zone) const;
     static QString zoneUrl(const Zone &zone, const ZoneSourceWrapper &zoneSource);
@@ -131,10 +135,12 @@ private:
     static constexpr quint32 allZonesMask = ~quint32(0);
 
     bool m_success = false; // of all the run's enabled Zones
+    bool m_retryRun = false; // of the failed Zones: it's the task's run too
     int m_zoneIndex = 0;
 
     quint32 m_runZonesMask = allZonesMask;
     quint32 m_pendingZonesMask = 0;
+    quint32 m_failedZonesMask = 0; // the enabled Zones failed by their last run
 
     QStringList m_zoneNames;
 

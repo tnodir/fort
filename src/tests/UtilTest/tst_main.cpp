@@ -31,6 +31,8 @@
 #include "tst_servicepipe.h"
 #include "tst_sortedindexes.h"
 #include "tst_stringutil.h"
+#include "tst_taskinfo.h"
+#include "tst_taskinfozonedownloader.h"
 #include "tst_timeperiod.h"
 #include "tst_uitestutil.h"
 #include "tst_wildmatch.h"

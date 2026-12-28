@@ -186,6 +186,9 @@ void TaskManager::handleTaskFinished(bool success)
 
     saveSettings();
 
+    // Plan the next run or the retry: the timer may sleep till the time planned before a manual run
+    setupTimer(TIMER_DEFAULT_SECONDS);
+
     emit taskFinished(taskInfo->type());
 }
 
@@ -214,7 +217,8 @@ bool TaskManager::runExpiredTask(
     if (!taskInfo->enabled())
         return false;
 
-    if (taskInfo->running()) {
+    // The Zones' forced run follows the current one, which may be a retry of some Zones
+    if (taskInfo->running() && !force) {
         secsToRun = TIMER_DEFAULT_SECONDS;
         return true;
     }
@@ -224,7 +228,11 @@ bool TaskManager::runExpiredTask(
     if (secsToRun <= 1) {
         secsToRun = TIMER_DEFAULT_SECONDS;
 
-        taskInfo->run();
+        if (taskInfo->hasFailedRun() && !force) {
+            taskInfo->runRetry();
+        } else {
+            taskInfo->run();
+        }
     }
 
     return true;

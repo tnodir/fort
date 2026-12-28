@@ -59,6 +59,17 @@ void TaskInfoZoneDownloader::run()
     runZones(allZonesMask);
 }
 
+void TaskInfoZoneDownloader::runRetry()
+{
+    if (taskWorker())
+        return;
+
+    m_retryRun = true;
+    m_runZonesMask = m_failedZonesMask;
+
+    TaskInfo::run();
+}
+
 bool TaskInfoZoneDownloader::processResult(bool /*success*/)
 {
     // Some Zones may be updated by a failed run too
@@ -187,6 +198,10 @@ void TaskInfoZoneDownloader::setupTaskWorker()
     m_zoneIndex = 0;
     m_zoneNames.clear();
 
+    if (isAllZonesRun()) {
+        m_failedZonesMask = 0;
+    }
+
     clearSubResults();
 
     setupNextTaskWorker();
@@ -254,10 +269,10 @@ void TaskInfoZoneDownloader::finishZones()
     runPendingZones(aborted);
 }
 
-// A run of some Zones doesn't delay the next run of all
+// A run of some Zones doesn't delay the next run of all, unless it's the task's retry
 void TaskInfoZoneDownloader::finishRunZones(bool allZones)
 {
-    if (allZones) {
+    if (allZones || m_retryRun) {
         TaskInfo::handleFinished(m_success);
     } else {
         finishRun(m_success);
@@ -269,6 +284,7 @@ void TaskInfoZoneDownloader::runPendingZones(bool aborted)
 {
     const quint32 pendingZonesMask = m_pendingZonesMask;
 
+    m_retryRun = false;
     m_runZonesMask = allZonesMask;
     m_pendingZonesMask = 0;
 
@@ -305,6 +321,15 @@ void TaskInfoZoneDownloader::setupTaskWorkerByZone(
     worker->setLastSuccess(zone.lastSuccess);
 }
 
+void TaskInfoZoneDownloader::setZoneFailed(int zoneId, bool failed)
+{
+    m_failedZonesMask &= ~Zone::zoneBit(zoneId);
+
+    if (failed) {
+        insertZoneId(m_failedZonesMask, zoneId);
+    }
+}
+
 QString TaskInfoZoneDownloader::zoneUrl(const Zone &zone) const
 {
     const ZoneSourceWrapper zoneSource(zoneListModel()->zoneSourceByCode(zone.sourceCode));
@@ -337,7 +362,11 @@ void TaskInfoZoneDownloader::handleFinished(bool success)
         m_zoneIndex = INT_MAX;
     } else {
         // A failed disabled Zone doesn't fail the run
-        if (!success && zoneDownloader()->zoneEnabled()) {
+        const bool failed = !success && zoneDownloader()->zoneEnabled();
+
+        setZoneFailed(zoneDownloader()->zoneId(), failed);
+
+        if (failed) {
             m_success = false;
         }
 
