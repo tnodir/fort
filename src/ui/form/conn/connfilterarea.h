@@ -38,8 +38,8 @@ private:
     void setupUi();
     void setupConnsLimit();
     void setupCheckBoxes();
-    void setupActionMenu();
     void setupGroupsMenu();
+    void setupActionMenu();
 
     // The Filters button's menu's check boxes of the flags
     std::array<QCheckBox *, 2> menuFlagBoxes() const;
@@ -50,8 +50,9 @@ private:
     LabelSpinCombo *m_lscConnsLimit = nullptr;
     QCheckBox *m_cbAlerted = nullptr;
     QCheckBox *m_cbTerminated = nullptr;
-    FlagMenu *m_actionMenu = nullptr;
+    QFrame *m_groupsSeparator = nullptr;
     GroupsSelector *m_btGroups = nullptr;
+    FlagMenu *m_actionMenu = nullptr;
 };
 
 #endif // CONNFILTERAREA_H

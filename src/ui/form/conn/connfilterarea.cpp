@@ -3,6 +3,7 @@
 #include <QCheckBox>
 #include <QComboBox>
 #include <QCoreApplication>
+#include <QFrame>
 #include <QLabel>
 #include <QPushButton>
 #include <QSpinBox>
@@ -41,6 +42,7 @@ int ConnFilterArea::connsLimit() const
 
 void ConnFilterArea::hideGroupFilter()
 {
+    m_groupsSeparator->hide();
     m_btGroups->hide();
 }
 
@@ -70,17 +72,17 @@ void ConnFilterArea::setupUi()
 {
     setupConnsLimit();
     setupCheckBoxes();
+    setupGroupsMenu();
 
-    setupFilterButton(
-            { m_lscConnsLimit, ControlUtil::createHSeparator(), m_cbAlerted, m_cbTerminated });
+    setupFilterButton({ m_lscConnsLimit, ControlUtil::createHSeparator(), m_cbAlerted,
+            m_cbTerminated, m_groupsSeparator, m_btGroups });
 
     setupActionMenu();
     setupDirectionMenu();
-    setupGroupsMenu();
 
     auto layout = ControlUtil::createHLayoutByWidgets(
             { filterButton(), ControlUtil::createMenuToolButton(m_actionMenu),
-                    ControlUtil::createMenuToolButton(directionMenu()), m_btGroups },
+                    ControlUtil::createMenuToolButton(directionMenu()) },
             /*margin=*/0);
 
     this->setLayout(layout);
@@ -111,6 +113,17 @@ void ConnFilterArea::setupCheckBoxes()
     m_cbTerminated->setObjectName("cbTerminated");
 }
 
+void ConnFilterArea::setupGroupsMenu()
+{
+    m_groupsSeparator = ControlUtil::createHSeparator();
+
+    m_btGroups = new GroupsSelector();
+    m_btGroups->setObjectName("btGroups");
+    m_btGroups->setupFilter();
+
+    connect(m_btGroups, &GroupsSelector::maskChanged, this, &ConnFilterArea::onFilterEdited);
+}
+
 void ConnFilterArea::setupActionMenu()
 {
     m_actionMenu =
@@ -121,15 +134,6 @@ void ConnFilterArea::setupActionMenu()
     m_actionMenu->setObjectName("actionMenu");
 
     connect(m_actionMenu, &FlagMenu::edited, this, &ConnFilterArea::onFilterEdited);
-}
-
-void ConnFilterArea::setupGroupsMenu()
-{
-    m_btGroups = new GroupsSelector();
-    m_btGroups->setObjectName("btGroups");
-    m_btGroups->setupFilter();
-
-    connect(m_btGroups, &GroupsSelector::maskChanged, this, &ConnFilterArea::onFilterEdited);
 }
 
 std::array<QCheckBox *, 2> ConnFilterArea::menuFlagBoxes() const
@@ -157,9 +161,11 @@ bool ConnFilterArea::updateFilter()
 
 bool ConnFilterArea::isMenuFiltered() const
 {
-    return ConnBaseFilterArea::isMenuFiltered()
-            || std::ranges::any_of(menuFlagBoxes(),
-                    [](QCheckBox *cb) { return cb->checkState() != Qt::PartiallyChecked; });
+    if (ConnBaseFilterArea::isMenuFiltered() || !m_btGroups->groupFilter().isEmpty())
+        return true;
+
+    return std::ranges::any_of(menuFlagBoxes(),
+            [](QCheckBox *cb) { return cb->checkState() != Qt::PartiallyChecked; });
 }
 
 void ConnFilterArea::resetMenuFilters()
@@ -169,4 +175,6 @@ void ConnFilterArea::resetMenuFilters()
     for (auto cb : menuFlagBoxes()) {
         cb->setCheckState(Qt::PartiallyChecked);
     }
+
+    m_btGroups->resetFilter();
 }
