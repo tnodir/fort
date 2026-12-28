@@ -489,7 +489,7 @@ void MainWindow::setupUi()
     this->setFont(WindowManager::defaultFont());
 
     // Size
-    this->setMinimumSize(500, 400);
+    this->setMinimumSize(600, 400);
 }
 
 void MainWindow::setupLockActions()
