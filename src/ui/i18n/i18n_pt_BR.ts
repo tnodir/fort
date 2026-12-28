@@ -355,6 +355,10 @@ Um programa servidor no Localhost também precisa ser permitido.</translation>
         <translation>Proxy</translation>
     </message>
     <message>
+        <source>Interface</source>
+        <translation>Interface</translation>
+    </message>
+    <message>
         <source>File Path</source>
         <translation>Local do Arquivo</translation>
     </message>
@@ -4430,10 +4434,6 @@ Por favor verifique se existe outro programa com o mesmo caminho.</translation>
     <message>
         <source>Add Wildcard</source>
         <translation>Adicionar caractere curinga</translation>
-    </message>
-    <message>
-        <source>Interface</source>
-        <translation>Interface</translation>
     </message>
     <message>
         <source>Review Alerts</source>

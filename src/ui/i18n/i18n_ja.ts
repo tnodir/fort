@@ -355,6 +355,10 @@ Localhost 上のサーバープログラムも許可する必要があります�
         <translation>プロキシ</translation>
     </message>
     <message>
+        <source>Interface</source>
+        <translation>インターフェイス</translation>
+    </message>
+    <message>
         <source>File Path</source>
         <translation>ファイルのパス</translation>
     </message>
@@ -4430,10 +4434,6 @@ Please check other program with the same path.</source>
     <message>
         <source>Add Wildcard</source>
         <translation>ワイルドカードの追加</translation>
-    </message>
-    <message>
-        <source>Interface</source>
-        <translation>インターフェイス</translation>
     </message>
     <message>
         <source>Review Alerts</source>

@@ -8,19 +8,29 @@
 
 namespace {
 
-bool isIconColumn(AppListColumn column)
+// Null: the column's header is a text
+const char *headerIconPath(int column)
 {
-    switch (column) {
-    case AppListColumn::Zones:
-    case AppListColumn::Filters:
-    case AppListColumn::Rule:
-    case AppListColumn::Groups:
-    case AppListColumn::SpeedLimits:
-    case AppListColumn::Proxy:
-    case AppListColumn::Scheduled:
-        return true;
-    }
-    return false;
+    static constexpr const char *iconPaths[] = {
+        nullptr, // Name
+        ":/icons/ip_class.png", // Zones
+        ":/icons/filter.png", // Filters
+        ":/icons/script.png", // Rule
+        ":/icons/application_double.png", // Groups
+        nullptr, // Group
+        ":/icons/speedometer.png", // Speed Limits
+        ":/icons/link.png", // Proxy
+        ":/icons/network_adapter.png", // Interface
+        ":/icons/time.png", // Scheduled
+        nullptr, // Action
+        nullptr, // File Path
+        nullptr, // Creation Time
+        nullptr, // Notes
+    };
+
+    static_assert(std::size(iconPaths) == int(AppListColumn::Count));
+
+    return iconPaths[column];
 }
 
 }
@@ -32,7 +42,7 @@ AppListModelHeaderData::AppListModelHeaderData(int column, int role) :
 
 QVariant AppListModelHeaderData::headerDataDisplay() const
 {
-    if (role() != Qt::ToolTipRole && isIconColumn(AppListColumn(column())))
+    if (role() != Qt::ToolTipRole && headerIconPath(column()))
         return {};
 
     return AppListModel::columnName(AppListColumn(column()));
@@ -40,21 +50,9 @@ QVariant AppListModelHeaderData::headerDataDisplay() const
 
 QVariant AppListModelHeaderData::headerDataDecoration() const
 {
-    switch (AppListColumn(column())) {
-    case AppListColumn::Zones:
-        return IconCache::icon(":/icons/ip_class.png");
-    case AppListColumn::Filters:
-        return IconCache::icon(":/icons/filter.png");
-    case AppListColumn::Rule:
-        return IconCache::icon(":/icons/script.png");
-    case AppListColumn::Groups:
-        return IconCache::icon(":/icons/application_double.png");
-    case AppListColumn::SpeedLimits:
-        return IconCache::icon(":/icons/speedometer.png");
-    case AppListColumn::Proxy:
-        return IconCache::icon(":/icons/link.png");
-    case AppListColumn::Scheduled:
-        return IconCache::icon(":/icons/time.png");
-    }
-    return {};
+    const char *iconPath = headerIconPath(column());
+    if (!iconPath)
+        return {};
+
+    return IconCache::icon(iconPath);
 }

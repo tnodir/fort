@@ -355,6 +355,10 @@ A server program on the Localhost needs to be allowed as well.</source>
         <translation>الوكيل</translation>
     </message>
     <message>
+        <source>Interface</source>
+        <translation>الواجهة</translation>
+    </message>
+    <message>
         <source>File Path</source>
         <translation>مسار الملف</translation>
     </message>
@@ -4430,10 +4434,6 @@ Please check other program with the same path.</source>
     <message>
         <source>Add Wildcard</source>
         <translation>إضافة حرف استبدال (Wildcard)</translation>
-    </message>
-    <message>
-        <source>Interface</source>
-        <translation>الواجهة</translation>
     </message>
     <message>
         <source>Review Alerts</source>

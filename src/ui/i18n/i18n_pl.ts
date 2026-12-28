@@ -355,6 +355,10 @@ Program serwerowy działający na Localhost również musi być dozwolony.</tran
         <translation>Proxy</translation>
     </message>
     <message>
+        <source>Interface</source>
+        <translation>Interfejs</translation>
+    </message>
+    <message>
         <source>File Path</source>
         <translation>Ścieżka pliku</translation>
     </message>
@@ -4430,10 +4434,6 @@ Sprawdź inny program o tej samej ścieżce.</translation>
     <message>
         <source>Add Wildcard</source>
         <translation>Dodaj wieloznaczne</translation>
-    </message>
-    <message>
-        <source>Interface</source>
-        <translation>Interfejs</translation>
     </message>
     <message>
         <source>Review Alerts</source>

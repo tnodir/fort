@@ -355,6 +355,10 @@ Chương trình máy chủ trên Localhost cũng cần được cho phép.</tran
         <translation>Proxy</translation>
     </message>
     <message>
+        <source>Interface</source>
+        <translation>Giao diện mạng</translation>
+    </message>
+    <message>
         <source>File Path</source>
         <translation>Đường dẫn tệp</translation>
     </message>
@@ -4430,10 +4434,6 @@ Vui lòng kiểm tra chương trình khác có cùng đường dẫn.</translati
     <message>
         <source>Add Wildcard</source>
         <translation>Thêm ký tự đại diện</translation>
-    </message>
-    <message>
-        <source>Interface</source>
-        <translation>Giao diện mạng</translation>
     </message>
     <message>
         <source>Review Alerts</source>

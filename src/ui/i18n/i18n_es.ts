@@ -355,6 +355,10 @@ También hay que permitir el programa servidor que esté en el Localhost.</trans
         <translation>Proxy</translation>
     </message>
     <message>
+        <source>Interface</source>
+        <translation>Interfaz</translation>
+    </message>
+    <message>
         <source>File Path</source>
         <translation>Ruta de Archivo</translation>
     </message>
@@ -4433,10 +4437,6 @@ Por favor, verifica si hay otro programa con la misma ruta.</translation>
     <message>
         <source>Add Wildcard</source>
         <translation>Añadir comodín</translation>
-    </message>
-    <message>
-        <source>Interface</source>
-        <translation>Interfaz</translation>
     </message>
     <message>
         <source>Review Alerts</source>

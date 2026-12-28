@@ -355,6 +355,10 @@ A server program on the Localhost needs to be allowed as well.</source>
         <translation>프록시</translation>
     </message>
     <message>
+        <source>Interface</source>
+        <translation>인터페이스</translation>
+    </message>
+    <message>
         <source>File Path</source>
         <translation>파일 경로</translation>
     </message>
@@ -4430,10 +4434,6 @@ Please check other program with the same path.</source>
     <message>
         <source>Add Wildcard</source>
         <translation>와일드카드 추가</translation>
-    </message>
-    <message>
-        <source>Interface</source>
-        <translation>인터페이스</translation>
     </message>
     <message>
         <source>Review Alerts</source>

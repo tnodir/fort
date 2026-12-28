@@ -10,6 +10,7 @@ enum class AppListColumn : qint8 {
     Group,
     SpeedLimits,
     Proxy,
+    Bind,
     Scheduled,
     Action,
     FilePath,

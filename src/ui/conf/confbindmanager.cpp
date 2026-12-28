@@ -32,6 +32,8 @@ const char *const sqlDeleteBind = "DELETE FROM bind WHERE bind_id = ?1;";
 
 const char *const sqlDeleteAppBind = "UPDATE app SET bind_id = NULL WHERE bind_id = ?1;";
 
+const char *const sqlSelectBindNameById = "SELECT name FROM bind WHERE bind_id = ?1;";
+
 bool isDriverBindsEqual(const FORT_CONF_BINDS &a, const FORT_CONF_BINDS &b)
 {
     return a.udp_mask == b.udp_mask && memcmp(a.ip4, b.ip4, sizeof(a.ip4)) == 0
@@ -40,10 +42,16 @@ bool isDriverBindsEqual(const FORT_CONF_BINDS &a, const FORT_CONF_BINDS &b)
 
 }
 
-ConfBindManager::ConfBindManager(QObject *parent) : ConfManagerBase(parent) { }
+ConfBindManager::ConfBindManager(QObject *parent) :
+    ConfManagerBase(parent), m_bindNamesCache(sqlSelectBindNameById)
+{
+    setupBindNamesCache();
+}
 
 void ConfBindManager::setUp()
 {
+    m_bindNamesCache.setUp();
+
     auto confManager = Fort::dependency<ConfManager>();
 
     connect(confManager, &ConfManager::imported, this, &ConfBindManager::resetDriverBinds);
@@ -60,6 +68,16 @@ void ConfBindManager::setupAddressWatcher()
     connect(&m_addressesChangedTimer, &QTimer::timeout, this, &ConfBindManager::onAddressesChanged);
 
     m_addressWatcher.start();
+}
+
+void ConfBindManager::setupBindNamesCache()
+{
+    auto cache = &m_bindNamesCache;
+
+    // A cached missing Bind's id may be reused
+    connect(this, &ConfBindManager::bindAdded, cache, &ConfNamesCache::clear);
+    connect(this, &ConfBindManager::bindRemoved, cache, &ConfNamesCache::clear);
+    connect(this, &ConfBindManager::bindUpdated, cache, &ConfNamesCache::clear);
 }
 
 bool ConfBindManager::addOrUpdateBind(Bind &bind)
@@ -106,6 +124,11 @@ bool ConfBindManager::deleteBind(quint8 bindId)
     }
 
     return ok;
+}
+
+QString ConfBindManager::bindNameById(quint8 bindId)
+{
+    return m_bindNamesCache.nameById(bindId);
 }
 
 bool ConfBindManager::walkBinds(const std::function<walkBindsCallback> &func) const

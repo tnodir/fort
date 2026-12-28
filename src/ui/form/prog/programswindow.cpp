@@ -52,7 +52,7 @@ using namespace Fort;
 
 namespace {
 
-inline constexpr int APPS_HEADER_VERSION = 19;
+inline constexpr int APPS_HEADER_VERSION = 20;
 
 const std::array timerMinuteValues = { -1, 1, 5, 10, 30, 60 * 1, 60 * 3, 60 * 6 };
 
@@ -187,7 +187,7 @@ void ProgramsWindow::retranslateUi()
     m_groupsMenu->setTitle(AppListModel::columnName(AppListColumn::Groups));
     m_actAddRule->setText(QCoreApplication::translate("RuleSetArea", "Add Rule"));
     m_proxyMenu->setTitle(AppListModel::columnName(AppListColumn::Proxy));
-    m_bindMenu->setTitle(tr("Interface"));
+    m_bindMenu->setTitle(AppListModel::columnName(AppListColumn::Bind));
 
     m_actAppCopyPath->setText(tr("Copy Path"));
     m_actAppOpenFolder->setText(tr("Open Folder"));
@@ -735,6 +735,7 @@ void ProgramsWindow::setupTableAppsHeader()
     header->setSectionResizeMode(int(AppListColumn::Group), QHeaderView::Interactive);
     header->setSectionResizeMode(int(AppListColumn::SpeedLimits), QHeaderView::Fixed);
     header->setSectionResizeMode(int(AppListColumn::Proxy), QHeaderView::Fixed);
+    header->setSectionResizeMode(int(AppListColumn::Bind), QHeaderView::Fixed);
     header->setSectionResizeMode(int(AppListColumn::Scheduled), QHeaderView::Fixed);
     header->setSectionResizeMode(int(AppListColumn::Action), QHeaderView::Interactive);
     header->setSectionResizeMode(int(AppListColumn::FilePath), QHeaderView::Interactive);
@@ -750,6 +751,7 @@ void ProgramsWindow::setupTableAppsHeader()
     header->resizeSection(int(AppListColumn::Group), 150);
     header->resizeSection(int(AppListColumn::SpeedLimits), 30);
     header->resizeSection(int(AppListColumn::Proxy), 30);
+    header->resizeSection(int(AppListColumn::Bind), 30);
     header->resizeSection(int(AppListColumn::Scheduled), 30);
     header->resizeSection(int(AppListColumn::Action), 100);
     header->resizeSection(int(AppListColumn::FilePath), 270);
@@ -758,6 +760,7 @@ void ProgramsWindow::setupTableAppsHeader()
 
     // Hidden columns
     header->setSectionHidden(int(AppListColumn::Group), /*hide=*/true);
+    header->setSectionHidden(int(AppListColumn::Bind), /*hide=*/true);
     header->setSectionHidden(int(AppListColumn::Notes), /*hide=*/true);
 
     header->setSectionsMovable(true);

@@ -355,6 +355,10 @@ Un programme serveur sur l&apos;hôte local doit également être autorisé.</tr
         <translation>Proxy</translation>
     </message>
     <message>
+        <source>Interface</source>
+        <translation>Interface</translation>
+    </message>
+    <message>
         <source>File Path</source>
         <translation>Chemin du fichier</translation>
     </message>
@@ -4430,10 +4434,6 @@ Veuillez vérifier un autre programme avec le même chemin.</translation>
     <message>
         <source>Add Wildcard</source>
         <translation>Ajouter un caractère générique</translation>
-    </message>
-    <message>
-        <source>Interface</source>
-        <translation>Interface</translation>
     </message>
     <message>
         <source>Review Alerts</source>

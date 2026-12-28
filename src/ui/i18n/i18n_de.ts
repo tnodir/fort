@@ -355,6 +355,10 @@ Ein Serverprogramm auf dem Localhost muss ebenfalls erlaubt werden.</translation
         <translation>Proxy</translation>
     </message>
     <message>
+        <source>Interface</source>
+        <translation>Schnittstelle</translation>
+    </message>
+    <message>
         <source>File Path</source>
         <translation>Dateipfad</translation>
     </message>
@@ -4430,10 +4434,6 @@ Bitte prüfen Sie ein anderes Programm mit demselben Pfad.</translation>
     <message>
         <source>Add Wildcard</source>
         <translation>Platzhalter hinzufügen</translation>
-    </message>
-    <message>
-        <source>Interface</source>
-        <translation>Schnittstelle</translation>
     </message>
     <message>
         <source>Review Alerts</source>

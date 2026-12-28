@@ -6,6 +6,7 @@
 
 #include <appinfo/appinfocache.h>
 #include <conf/confappmanager.h>
+#include <conf/confbindmanager.h>
 #include <conf/confgroupmanager.h>
 #include <conf/confmanager.h>
 #include <conf/confproxymanager.h>
@@ -142,6 +143,8 @@ void AppListModel::initialize()
             &TableItemModel::refresh);
 
     connect(confProxyManager(), &ConfProxyManager::proxyRemoved, this, &TableItemModel::reset);
+
+    connect(confBindManager(), &ConfBindManager::bindRemoved, this, &TableItemModel::reset);
 
     connect(appInfoCache(), &AppInfoCache::cacheChanged, this, &AppListModel::refresh);
 }
@@ -421,6 +424,7 @@ QString AppListModel::sqlOrderColumn() const
         "t.groups_mask%1", // Group
         "t.in_limit_id%1, t.out_limit_id%1", // Speed Limits
         "t.proxy_id%1", // Proxy
+        "t.bind_id%1", // Interface
         "t.end_action%1, t.end_time%1", // Scheduled
         "t.blocked%1, t.ask%1", // Action
         pathColumn + "%1", // File Path
@@ -437,6 +441,7 @@ QString AppListModel::sqlOrderColumn() const
         nameColumn, // Group
         nameColumn, // Speed Limits
         nameColumn, // Proxy
+        nameColumn, // Interface
         nameColumn, // Scheduled
         nameColumn, // Action
         nameColumn, // File Path
@@ -545,6 +550,7 @@ QString AppListModel::columnName(const AppListColumn column)
             tr("Group"),
             tr("Speed Limits"),
             tr("Proxy"),
+            tr("Interface"),
             tr("Scheduled"),
             tr("Action"),
             tr("File Path"),

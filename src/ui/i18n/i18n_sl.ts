@@ -355,6 +355,10 @@ Dovoliti je treba tudi strežniški program na Localhost.</translation>
         <translation>Proxy</translation>
     </message>
     <message>
+        <source>Interface</source>
+        <translation>Vmesnik</translation>
+    </message>
+    <message>
         <source>File Path</source>
         <translation>Pot do datoteke</translation>
     </message>
@@ -4430,10 +4434,6 @@ Preverite drug program z isto potjo.</translation>
     <message>
         <source>Add Wildcard</source>
         <translation>Dodaj nadomestni znak</translation>
-    </message>
-    <message>
-        <source>Interface</source>
-        <translation>Vmesnik</translation>
     </message>
     <message>
         <source>Review Alerts</source>

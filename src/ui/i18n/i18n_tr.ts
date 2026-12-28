@@ -355,6 +355,10 @@ Localhost üzerindeki sunucu programına da izin verilmesi gerekir.</translation
         <translation>Proxy</translation>
     </message>
     <message>
+        <source>Interface</source>
+        <translation>Arayüz</translation>
+    </message>
+    <message>
         <source>File Path</source>
         <translation>Dosya Yolu </translation>
     </message>
@@ -4429,10 +4433,6 @@ Lütfen aynı yolu kullanan başka bir programı dene.</translation>
     <message>
         <source>Add Wildcard</source>
         <translation>Joker Ekle</translation>
-    </message>
-    <message>
-        <source>Interface</source>
-        <translation>Arayüz</translation>
     </message>
     <message>
         <source>Review Alerts</source>

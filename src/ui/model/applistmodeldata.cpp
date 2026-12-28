@@ -3,6 +3,7 @@
 #include <appinfo/appinfocache.h>
 #include <conf/app.h>
 #include <conf/confappmanager.h>
+#include <conf/confbindmanager.h>
 #include <conf/confgroupmanager.h>
 #include <conf/confproxymanager.h>
 #include <conf/confrulemanager.h>
@@ -204,6 +205,14 @@ QVariant dataDisplayProxy(const App &app, int role)
     return ProxyListModel::defaultProxyText();
 }
 
+QVariant dataDisplayBind(const App &app, int role)
+{
+    if (role != Qt::ToolTipRole)
+        return {};
+
+    return confBindManager()->bindNameById(app.bindId);
+}
+
 QVariant dataDisplayFilePath(const App &app, int /*role*/)
 {
     return app.appOriginPath;
@@ -230,13 +239,13 @@ static const dataDisplay_func dataDisplay_funcList[] = {
     &dataDisplayGroup,
     &dataDisplaySpeedLimits,
     &dataDisplayProxy,
+    &dataDisplayBind,
     &dataDisplayScheduled,
     &dataDisplayAction,
     &dataDisplayFilePath,
     &dataDisplayCreationTime,
     &dataDisplayNotes,
 };
-
 }
 
 AppListModelData::AppListModelData(const App &app, const QModelIndex &index, int role) :
@@ -342,6 +351,11 @@ QIcon AppListModelData::appProxyIcon() const
     return IconCache::icon(":/icons/link.png");
 }
 
+QIcon AppListModelData::appBindIcon() const
+{
+    return app().hasBind() ? IconCache::icon(":/icons/network_adapter.png") : QIcon();
+}
+
 QIcon AppListModelData::appScheduledIcon() const
 {
     if (!app().scheduleTime.isNull()) {
@@ -369,6 +383,7 @@ QVariant AppListModelData::dataDecorationIcon() const
         nullptr, // Group
         &AppListModelData::appSpeedLimitsIcon, // Speed Limits
         &AppListModelData::appProxyIcon, // Proxy
+        &AppListModelData::appBindIcon, // Interface
         &AppListModelData::appScheduledIcon, // Scheduled
         &AppListModelData::appActionIcon, // Action
         nullptr, // File Path

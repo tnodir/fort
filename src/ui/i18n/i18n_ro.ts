@@ -355,6 +355,10 @@ Un program server de pe Localhost trebuie și el permis.</translation>
         <translation>Proxy</translation>
     </message>
     <message>
+        <source>Interface</source>
+        <translation>Interfață</translation>
+    </message>
+    <message>
         <source>File Path</source>
         <translation>Calea fișierului</translation>
     </message>
@@ -4430,10 +4434,6 @@ Verificați dacă există alt program cu aceeași cale.</translation>
     <message>
         <source>Add Wildcard</source>
         <translation>Adaugă șablon</translation>
-    </message>
-    <message>
-        <source>Interface</source>
-        <translation>Interfață</translation>
     </message>
     <message>
         <source>Review Alerts</source>

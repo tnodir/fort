@@ -346,6 +346,10 @@ A server program on the Localhost needs to be allowed as well.</source>
         <translation></translation>
     </message>
     <message>
+        <source>Interface</source>
+        <translation></translation>
+    </message>
+    <message>
         <source>File Path</source>
         <translation></translation>
     </message>
@@ -4329,10 +4333,6 @@ Please check other program with the same path.</source>
     </message>
     <message>
         <source>Add Wildcard</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Interface</source>
         <translation></translation>
     </message>
     <message>

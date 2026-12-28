@@ -14,6 +14,7 @@
 #include <util/triggertimer.h>
 
 #include "confmanagerbase.h"
+#include "confnamescache.h"
 
 class Bind;
 
@@ -31,6 +32,8 @@ public:
 
     virtual bool addOrUpdateBind(Bind &bind);
     virtual bool deleteBind(quint8 bindId);
+
+    QString bindNameById(quint8 bindId);
 
     bool walkBinds(const std::function<walkBindsCallback> &func) const;
 
@@ -62,6 +65,8 @@ protected:
 private:
     void setupAddressWatcher();
 
+    void setupBindNamesCache();
+
     void checkDriverBindsLoaded();
     void loadDriverBinds();
     void addDriverBind(FORT_CONF_BINDS &binds, const Bind &bind) const;
@@ -76,6 +81,8 @@ private:
     FORT_CONF_BINDS m_driverBinds = {};
 
     QVector<NetAdapter> m_adapters;
+
+    ConfNamesCache m_bindNamesCache;
 
     NetAddressWatcher m_addressWatcher;
     TriggerTimer m_addressesChangedTimer;

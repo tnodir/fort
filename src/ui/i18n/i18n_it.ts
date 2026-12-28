@@ -355,6 +355,10 @@ Anche un programma server sul Localhost deve essere consentito.</translation>
         <translation>Proxy</translation>
     </message>
     <message>
+        <source>Interface</source>
+        <translation>Interfaccia</translation>
+    </message>
+    <message>
         <source>File Path</source>
         <translation>Percorso file</translation>
     </message>
@@ -4430,10 +4434,6 @@ Controllare un altro programma con lo stesso percorso.</translation>
     <message>
         <source>Add Wildcard</source>
         <translation>Aggiungi Wildcard</translation>
-    </message>
-    <message>
-        <source>Interface</source>
-        <translation>Interfaccia</translation>
     </message>
     <message>
         <source>Review Alerts</source>

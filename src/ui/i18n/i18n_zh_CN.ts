@@ -355,6 +355,10 @@ A server program on the Localhost needs to be allowed as well.</source>
         <translation>代理</translation>
     </message>
     <message>
+        <source>Interface</source>
+        <translation>接口</translation>
+    </message>
+    <message>
         <source>File Path</source>
         <translation>文件路径</translation>
     </message>
@@ -4430,10 +4434,6 @@ Please check other program with the same path.</source>
     <message>
         <source>Add Wildcard</source>
         <translation>添加通配符</translation>
-    </message>
-    <message>
-        <source>Interface</source>
-        <translation>接口</translation>
     </message>
     <message>
         <source>Review Alerts</source>
