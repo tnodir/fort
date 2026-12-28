@@ -59,9 +59,9 @@ private:
     QLayout *setupHeader();
     QLayout *setupToolbarButtonsLayout();
     void setupEditMenu();
+    void setupEditMenuAssignActions(QMenu *menu);
     void setupEditMenuStateActions(QMenu *menu);
     void setupEditMenuProgramActions(QMenu *menu);
-    void setupEditMenuAssignActions(QMenu *menu);
     void setupEditMenuPathActions(QMenu *menu);
     void setupEditMenuAlertActions(QMenu *menu);
     void setupEditMenuMiscActions(QMenu *menu);
