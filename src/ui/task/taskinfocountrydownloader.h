@@ -21,7 +21,7 @@ public:
     TaskCountryDownloader *countryDownloader() const;
 
 public slots:
-    bool processResult(bool success) override;
+    void processResult(bool success) override;
 
 protected slots:
     void setupTaskWorker() override;

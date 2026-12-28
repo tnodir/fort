@@ -70,19 +70,17 @@ void TaskInfoZoneDownloader::runRetry()
     TaskInfo::run();
 }
 
-bool TaskInfoZoneDownloader::processResult(bool /*success*/)
+void TaskInfoZoneDownloader::processResult(bool /*success*/)
 {
     // Some Zones may be updated by a failed run too
     if (m_zoneNames.isEmpty()) {
         qCDebug(LC) << "No updates";
-        return false;
+        return;
     }
 
     qCDebug(LC) << "Updated:" << m_zoneNames;
 
     emit taskManager()->zonesDownloaded(m_zoneNames);
-
-    return true;
 }
 
 ZonesData TaskInfoZoneDownloader::loadZonesData() const

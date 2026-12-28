@@ -102,7 +102,7 @@ public slots:
     virtual void runRetry() { run(); }
     void abortTask();
 
-    virtual bool processResult(bool success) = 0;
+    virtual void processResult(bool success) = 0;
 
 protected slots:
     virtual void setupTaskWorker();

@@ -26,7 +26,7 @@ public:
     TaskUpdateChecker *updateChecker() const;
 
 public slots:
-    bool processResult(bool success) override;
+    void processResult(bool success) override;
 
 private:
     void emitAppVersionUpdated();

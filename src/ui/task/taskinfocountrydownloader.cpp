@@ -85,7 +85,7 @@ TaskCountryDownloader *TaskInfoCountryDownloader::countryDownloader() const
     return static_cast<TaskCountryDownloader *>(taskWorker());
 }
 
-bool TaskInfoCountryDownloader::processResult(bool success)
+void TaskInfoCountryDownloader::processResult(bool success)
 {
     const auto worker = countryDownloader();
 
@@ -93,19 +93,17 @@ bool TaskInfoCountryDownloader::processResult(bool success)
         m_error = worker->error();
 
         qCDebug(LC) << "Failed:" << m_error.text();
-        return false;
+        return;
     }
 
     m_error = {};
 
     if (!worker->changed())
-        return false;
+        return;
 
     m_info = worker->info();
 
     emit taskManager()->countriesUpdated();
-
-    return true;
 }
 
 void TaskInfoCountryDownloader::setupTaskWorker()

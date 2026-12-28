@@ -13,7 +13,7 @@ public:
     explicit TaskInfoAppPurger(TaskManager &taskManager);
 
 public slots:
-    bool processResult(bool success) override { return success; }
+    void processResult(bool /*success*/) override { }
 
 protected slots:
     void setupTaskWorker() override { }

@@ -82,7 +82,7 @@ TaskUpdateChecker *TaskInfoUpdateChecker::updateChecker() const
     return static_cast<TaskUpdateChecker *>(taskWorker());
 }
 
-bool TaskInfoUpdateChecker::processResult(bool success)
+void TaskInfoUpdateChecker::processResult(bool success)
 {
     const auto worker = updateChecker();
 
@@ -90,14 +90,14 @@ bool TaskInfoUpdateChecker::processResult(bool success)
 
     if (!success) {
         qCDebug(LC) << "Failed:" << m_errorText;
-        return false;
+        return;
     }
 
     const bool isSameVersion = (m_version == worker->version());
 
     if (isSameVersion && m_installer == worker->installer()) {
         qCDebug(LC) << "Same version";
-        return false;
+        return;
     }
 
     m_version = worker->version();
@@ -115,8 +115,6 @@ bool TaskInfoUpdateChecker::processResult(bool success)
     } else {
         qCDebug(LC) << "Old version found:" << m_version;
     }
-
-    return true;
 }
 
 void TaskInfoUpdateChecker::emitAppVersionUpdated()

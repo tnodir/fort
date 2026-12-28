@@ -30,7 +30,7 @@ public:
         setRetrySeconds(testRetrySeconds);
     }
 
-    bool processResult(bool success) override { return success; }
+    void processResult(bool /*success*/) override { }
 
     void runAndFinish(bool success)
     {

@@ -86,7 +86,7 @@ public slots:
     // Runs the failed Zones only
     void runRetry() override;
 
-    bool processResult(bool success) override;
+    void processResult(bool success) override;
 
     bool saveZoneAsText(const QString &filePath, int zoneIndex) const;
 
