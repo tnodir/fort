@@ -4144,12 +4144,20 @@ così il traffico è bloccato prima dell&apos;avvio del firewall e mentre è fer
         <translation>Blocca traffico internet</translation>
     </message>
     <message>
+        <source>Proxy:</source>
+        <translation>Proxy:</translation>
+    </message>
+    <message>
         <source>Proxy: the connections that can&apos;t be proxied (QUIC, UDP by an HTTP proxy) are blocked</source>
         <translation>Proxy: le connessioni che non possono passare dal proxy (QUIC, UDP tramite un proxy HTTP) vengono bloccate</translation>
     </message>
     <message>
         <source>Proxies</source>
         <translation>Proxy</translation>
+    </message>
+    <message>
+        <source>Interface:</source>
+        <translation>Interfaccia:</translation>
     </message>
     <message>
         <source>Interface: the connections to and from the Internet go by this network

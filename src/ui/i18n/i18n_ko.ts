@@ -4144,12 +4144,20 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <translation>인터넷 트래픽 차단</translation>
     </message>
     <message>
+        <source>Proxy:</source>
+        <translation>프록시:</translation>
+    </message>
+    <message>
         <source>Proxy: the connections that can&apos;t be proxied (QUIC, UDP by an HTTP proxy) are blocked</source>
         <translation>프록시: 프록시를 거칠 수 없는 연결(QUIC, HTTP 프록시를 통한 UDP)은 차단됩니다</translation>
     </message>
     <message>
         <source>Proxies</source>
         <translation>프록시</translation>
+    </message>
+    <message>
+        <source>Interface:</source>
+        <translation>인터페이스:</translation>
     </message>
     <message>
         <source>Interface: the connections to and from the Internet go by this network

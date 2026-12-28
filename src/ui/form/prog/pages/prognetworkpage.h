@@ -48,6 +48,7 @@ private:
     QLayout *setupZonesLayout();
     QLayout *setupSpeedLimitsLayout();
     void setupSpeedLimitsChanged();
+    QLayout *setupProxyBindLayout();
     QLayout *setupProxyLayout();
     void setupProxyChanged();
     QLayout *setupBindLayout();
@@ -77,8 +78,10 @@ private:
     QCheckBox *m_cbBlockOutbound = nullptr;
     QCheckBox *m_cbLanOnly = nullptr;
     ZonesSelector *m_btZones = nullptr;
+    QLabel *m_labelProxy = nullptr;
     QComboBox *m_comboProxy = nullptr;
     QToolButton *m_btProxies = nullptr;
+    QLabel *m_labelBind = nullptr;
     QComboBox *m_comboBind = nullptr;
     QToolButton *m_btBinds = nullptr;
     QCheckBox *m_cbSpeedLimitIn = nullptr;

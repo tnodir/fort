@@ -4144,12 +4144,20 @@ pour que le trafic soit bloqué avant le démarrage du pare-feu et pendant son a
         <translation>Bloquer le trafic Internet</translation>
     </message>
     <message>
+        <source>Proxy:</source>
+        <translation>Proxy:</translation>
+    </message>
+    <message>
         <source>Proxy: the connections that can&apos;t be proxied (QUIC, UDP by an HTTP proxy) are blocked</source>
         <translation>Proxy : les connexions qui ne peuvent pas passer par le proxy (QUIC, UDP via un proxy HTTP) sont bloquées</translation>
     </message>
     <message>
         <source>Proxies</source>
         <translation>Proxys</translation>
+    </message>
+    <message>
+        <source>Interface:</source>
+        <translation>Interface:</translation>
     </message>
     <message>
         <source>Interface: the connections to and from the Internet go by this network

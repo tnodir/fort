@@ -4144,12 +4144,20 @@ böylece trafik güvenlik duvarı başlamadan önce ve durdurulmuşken engelleni
         <translation>İnternet Trafiğini Engelle </translation>
     </message>
     <message>
+        <source>Proxy:</source>
+        <translation>Proxy:</translation>
+    </message>
+    <message>
         <source>Proxy: the connections that can&apos;t be proxied (QUIC, UDP by an HTTP proxy) are blocked</source>
         <translation>Proxy: proxy üzerinden geçemeyen bağlantılar (QUIC, HTTP proxy üzerinden UDP) engellenir</translation>
     </message>
     <message>
         <source>Proxies</source>
         <translation>Proxy&apos;ler</translation>
+    </message>
+    <message>
+        <source>Interface:</source>
+        <translation>Arayüz:</translation>
     </message>
     <message>
         <source>Interface: the connections to and from the Internet go by this network

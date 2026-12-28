@@ -4144,12 +4144,20 @@ da je promet blokiran pred zagonom požarnega zidu in medtem ko je ustavljen</tr
         <translation>Onemogoči internetni promet</translation>
     </message>
     <message>
+        <source>Proxy:</source>
+        <translation>Proxy:</translation>
+    </message>
+    <message>
         <source>Proxy: the connections that can&apos;t be proxied (QUIC, UDP by an HTTP proxy) are blocked</source>
         <translation>Proxy: povezave, ki ne morejo iti prek proxyja (QUIC, UDP prek proxyja HTTP), so blokirane</translation>
     </message>
     <message>
         <source>Proxies</source>
         <translation>Proxyji</translation>
+    </message>
+    <message>
+        <source>Interface:</source>
+        <translation>Vmesnik:</translation>
     </message>
     <message>
         <source>Interface: the connections to and from the Internet go by this network

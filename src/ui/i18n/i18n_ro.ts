@@ -4144,12 +4144,20 @@ astfel încât traficul să fie blocat înainte de pornirea firewall-ului și c�
         <translation>Blochează traficul de internet</translation>
     </message>
     <message>
+        <source>Proxy:</source>
+        <translation>Proxy:</translation>
+    </message>
+    <message>
         <source>Proxy: the connections that can&apos;t be proxied (QUIC, UDP by an HTTP proxy) are blocked</source>
         <translation>Proxy: conexiunile care nu pot trece prin proxy (QUIC, UDP printr-un proxy HTTP) sunt blocate</translation>
     </message>
     <message>
         <source>Proxies</source>
         <translation>Proxy-uri</translation>
+    </message>
+    <message>
+        <source>Interface:</source>
+        <translation>Interfață:</translation>
     </message>
     <message>
         <source>Interface: the connections to and from the Internet go by this network

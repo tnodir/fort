@@ -4144,12 +4144,20 @@ para que o tráfego seja bloqueado antes de o firewall iniciar e enquanto ele es
         <translation>Bloquear tráfego de Internet</translation>
     </message>
     <message>
+        <source>Proxy:</source>
+        <translation>Proxy:</translation>
+    </message>
+    <message>
         <source>Proxy: the connections that can&apos;t be proxied (QUIC, UDP by an HTTP proxy) are blocked</source>
         <translation>Proxy: as conexões que não podem passar pelo proxy (QUIC, UDP por um proxy HTTP) são bloqueadas</translation>
     </message>
     <message>
         <source>Proxies</source>
         <translation>Proxies</translation>
+    </message>
+    <message>
+        <source>Interface:</source>
+        <translation>Interface:</translation>
     </message>
     <message>
         <source>Interface: the connections to and from the Internet go by this network

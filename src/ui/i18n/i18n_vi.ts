@@ -4144,12 +4144,20 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <translation>Chặn lưu lượng Internet</translation>
     </message>
     <message>
+        <source>Proxy:</source>
+        <translation>Proxy:</translation>
+    </message>
+    <message>
         <source>Proxy: the connections that can&apos;t be proxied (QUIC, UDP by an HTTP proxy) are blocked</source>
         <translation>Proxy: các kết nối không thể đi qua proxy (QUIC, UDP qua proxy HTTP) bị chặn</translation>
     </message>
     <message>
         <source>Proxies</source>
         <translation>Các proxy</translation>
+    </message>
+    <message>
+        <source>Interface:</source>
+        <translation>Giao diện mạng:</translation>
     </message>
     <message>
         <source>Interface: the connections to and from the Internet go by this network

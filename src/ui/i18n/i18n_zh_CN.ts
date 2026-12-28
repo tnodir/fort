@@ -4144,12 +4144,20 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <translation>阻止互联网流量</translation>
     </message>
     <message>
+        <source>Proxy:</source>
+        <translation>代理:</translation>
+    </message>
+    <message>
         <source>Proxy: the connections that can&apos;t be proxied (QUIC, UDP by an HTTP proxy) are blocked</source>
         <translation>代理：无法代理的连接（QUIC、经 HTTP 代理的 UDP）将被阻止</translation>
     </message>
     <message>
         <source>Proxies</source>
         <translation>代理</translation>
+    </message>
+    <message>
+        <source>Interface:</source>
+        <translation>接口:</translation>
     </message>
     <message>
         <source>Interface: the connections to and from the Internet go by this network

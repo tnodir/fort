@@ -4144,12 +4144,20 @@ aby ruch był blokowany przed startem zapory i gdy jest zatrzymana</translation>
         <translation>Blokuj ruch internetowy</translation>
     </message>
     <message>
+        <source>Proxy:</source>
+        <translation>Proxy:</translation>
+    </message>
+    <message>
         <source>Proxy: the connections that can&apos;t be proxied (QUIC, UDP by an HTTP proxy) are blocked</source>
         <translation>Proxy: połączenia, które nie mogą przejść przez proxy (QUIC, UDP przez proxy HTTP), są blokowane</translation>
     </message>
     <message>
         <source>Proxies</source>
         <translation>Serwery proxy</translation>
+    </message>
+    <message>
+        <source>Interface:</source>
+        <translation>Interfejs:</translation>
     </message>
     <message>
         <source>Interface: the connections to and from the Internet go by this network

@@ -31,7 +31,7 @@ namespace {
 QComboBox *createComboSpeedLimit(QCheckBox *cb)
 {
     auto c = ControlUtil::createComboBox();
-    c->setMinimumWidth(150);
+    c->setMinimumWidth(140);
     c->setEnabled(false);
 
     QObject::connect(cb, &QCheckBox::toggled, c, &QComboBox::setEnabled);
@@ -72,6 +72,7 @@ void ProgNetworkPage::onRetranslateUi()
     m_cbLanOnly->setToolTip(tr("Block Internet Traffic"));
     m_btZones->retranslateUi();
 
+    m_labelProxy->setText(tr("Proxy:"));
     m_comboProxy->setToolTip(Proxy::isSupported()
                     ? tr("Proxy: the connections that can't be proxied (QUIC, UDP by an "
                          "HTTP proxy) are blocked")
@@ -79,6 +80,7 @@ void ProgNetworkPage::onRetranslateUi()
     m_btProxies->setToolTip(tr("Proxies"));
     retranslateProxyFields();
 
+    m_labelBind->setText(tr("Interface:"));
     m_comboBind->setToolTip(bindToolTip());
     m_btBinds->setToolTip(tr("Interfaces"));
     retranslateBindFields();
@@ -148,6 +150,9 @@ void ProgNetworkPage::setupUi()
     // Speed Limits
     auto speedLimitsLayout = setupSpeedLimitsLayout();
 
+    // Proxy, Bind
+    auto proxyBindLayout = setupProxyBindLayout();
+
     // Zones
     auto zonesLayout = setupZonesLayout();
 
@@ -163,6 +168,7 @@ void ProgNetworkPage::setupUi()
     // Main Layout
     auto layout = new QVBoxLayout();
     layout->addLayout(speedLimitsLayout);
+    layout->addLayout(proxyBindLayout);
     layout->addWidget(ControlUtil::createSeparator());
     layout->addLayout(zonesLayout);
     layout->addWidget(ControlUtil::createSeparator());
@@ -194,12 +200,6 @@ QLayout *ProgNetworkPage::setupZonesLayout()
     m_btZones->setObjectName("btZones");
     m_btZones->setIsTristate(true);
 
-    // Proxy
-    auto proxyLayout = setupProxyLayout();
-
-    // Bind
-    auto bindLayout = setupBindLayout();
-
     auto layout = new QHBoxLayout();
     layout->addWidget(m_labelBlock);
     layout->addWidget(m_cbBlockInbound);
@@ -207,9 +207,6 @@ QLayout *ProgNetworkPage::setupZonesLayout()
     layout->addWidget(m_cbLanOnly);
     layout->addWidget(ControlUtil::createVSeparator());
     layout->addWidget(m_btZones);
-    layout->addWidget(ControlUtil::createVSeparator());
-    layout->addLayout(proxyLayout);
-    layout->addLayout(bindLayout);
     layout->addStretch();
 
     return layout;
@@ -234,7 +231,8 @@ QLayout *ProgNetworkPage::setupSpeedLimitsLayout()
     setupSpeedLimitsChanged();
 
     auto layout = ControlUtil::createHLayoutByWidgets({ m_cbSpeedLimitIn, m_comboSpeedLimitIn,
-            /*stretch*/ nullptr, m_cbSpeedLimitOut, m_comboSpeedLimitOut, /*stretch*/ nullptr });
+            ControlUtil::createVSeparator(), m_cbSpeedLimitOut, m_comboSpeedLimitOut,
+            /*stretch*/ nullptr });
 
     return layout;
 }
@@ -246,6 +244,27 @@ void ProgNetworkPage::setupSpeedLimitsChanged()
     // Skip the queues' status updates
     Fort::speedLimitListModel()->connectColumnChanged(
             int(SpeedLimitListColumn::Name), this, [this] { updateSpeedLimitCombos(); });
+}
+
+QLayout *ProgNetworkPage::setupProxyBindLayout()
+{
+    // Proxy
+    m_labelProxy = ControlUtil::createLabel();
+    auto proxyLayout = setupProxyLayout();
+
+    // Bind
+    m_labelBind = ControlUtil::createLabel();
+    auto bindLayout = setupBindLayout();
+
+    auto layout = new QHBoxLayout();
+    layout->addWidget(m_labelProxy);
+    layout->addLayout(proxyLayout);
+    layout->addWidget(ControlUtil::createVSeparator());
+    layout->addWidget(m_labelBind);
+    layout->addLayout(bindLayout);
+    layout->addStretch();
+
+    return layout;
 }
 
 QLayout *ProgNetworkPage::setupProxyLayout()

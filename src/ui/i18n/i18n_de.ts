@@ -4144,12 +4144,20 @@ damit der Datenverkehr vor dem Start der Firewall und während sie gestoppt ist 
         <translation>Internetdatenverkehr blockieren</translation>
     </message>
     <message>
+        <source>Proxy:</source>
+        <translation>Proxy:</translation>
+    </message>
+    <message>
         <source>Proxy: the connections that can&apos;t be proxied (QUIC, UDP by an HTTP proxy) are blocked</source>
         <translation>Proxy: Die Verbindungen, die nicht über Proxy geleitet werden können (QUIC, UDP über einen HTTP-Proxy), werden blockiert</translation>
     </message>
     <message>
         <source>Proxies</source>
         <translation>Proxys</translation>
+    </message>
+    <message>
+        <source>Interface:</source>
+        <translation>Schnittstelle:</translation>
     </message>
     <message>
         <source>Interface: the connections to and from the Internet go by this network

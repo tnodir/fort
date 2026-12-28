@@ -4144,12 +4144,20 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <translation>إيقاف حركة الإنترنت</translation>
     </message>
     <message>
+        <source>Proxy:</source>
+        <translation>الوكيل:</translation>
+    </message>
+    <message>
         <source>Proxy: the connections that can&apos;t be proxied (QUIC, UDP by an HTTP proxy) are blocked</source>
         <translation>الوكيل: تُحظر الاتصالات التي لا يمكن تمريرها عبر الوكيل (QUIC، وUDP عبر وكيل HTTP)</translation>
     </message>
     <message>
         <source>Proxies</source>
         <translation>الوكلاء</translation>
+    </message>
+    <message>
+        <source>Interface:</source>
+        <translation>الواجهة:</translation>
     </message>
     <message>
         <source>Interface: the connections to and from the Internet go by this network

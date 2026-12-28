@@ -4144,12 +4144,20 @@ para que el tráfico se bloquee antes de que se inicie el cortafuegos y mientras
         <translation>Bloquear tráfico de Internet</translation>
     </message>
     <message>
+        <source>Proxy:</source>
+        <translation>Proxy:</translation>
+    </message>
+    <message>
         <source>Proxy: the connections that can&apos;t be proxied (QUIC, UDP by an HTTP proxy) are blocked</source>
         <translation>Proxy: las conexiones que no pueden pasar por el proxy (QUIC, UDP por un proxy HTTP) se bloquean</translation>
     </message>
     <message>
         <source>Proxies</source>
         <translation>Proxies</translation>
+    </message>
+    <message>
+        <source>Interface:</source>
+        <translation>Interfaz:</translation>
     </message>
     <message>
         <source>Interface: the connections to and from the Internet go by this network
