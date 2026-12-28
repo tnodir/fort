@@ -68,6 +68,12 @@ FORT_API BOOL fort_packet_is_ipsec_protected(PCFORT_CALLOUT_ARG ca)
     return info.isSecure;
 }
 
+/* The re-injected packet has no receiver: a usual packet loss, e.g. of UDP */
+inline static BOOL fort_packet_status_is_lost(NTSTATUS status)
+{
+    return status == STATUS_NOT_FOUND || status == STATUS_DATA_NOT_ACCEPTED;
+}
+
 static void fort_packet_free_cloned(PNET_BUFFER_LIST clonedNetBufList)
 {
     if (clonedNetBufList == NULL)
@@ -75,7 +81,7 @@ static void fort_packet_free_cloned(PNET_BUFFER_LIST clonedNetBufList)
 
     const NTSTATUS status = clonedNetBufList->Status;
 
-    if (!NT_SUCCESS(status) && status != STATUS_NOT_FOUND) {
+    if (!NT_SUCCESS(status) && !fort_packet_status_is_lost(status)) {
         LOG("Shaper: Packet injection error: %x\n", status);
         TRACE(FORT_SHAPER_PACKET_INJECTION_ERROR, status, 0, 0);
     }
