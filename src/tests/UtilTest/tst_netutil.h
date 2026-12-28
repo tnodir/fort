@@ -900,7 +900,20 @@ TEST_F(NetUtilTest, taskLocalFile)
     ASSERT_FALSE(runZone(zone));
     ASSERT_FALSE(zone.changed());
 
-    // Nor is a missing file
+    // The previous addresses are kept with their cache
+    ASSERT_TRUE(zone.textChecksum().isEmpty());
+    ASSERT_EQ(zone.addressCount(), 2);
+
+    QString text;
+    ASSERT_TRUE(zone.loadAddressesText(text));
+    ASSERT_EQ(text, QString("1.1.1.1\n2.2.2.2\n"));
+
+    // They aren't kept without it
+    ASSERT_TRUE(FileUtil::removeFile(zone.cacheFileBinPath()));
+    ASSERT_FALSE(runZone(zone));
+    ASSERT_EQ(zone.addressCount(), 0);
+
+    // A missing file isn't taken for an unchanged one either
     ASSERT_TRUE(FileUtil::removeFile(filePath));
     zone.setAddressCount(2);
     ASSERT_FALSE(runZone(zone));

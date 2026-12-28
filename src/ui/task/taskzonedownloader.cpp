@@ -167,13 +167,25 @@ bool TaskZoneDownloader::storeChangedList(
     if (isSameList && isCacheValid())
         return true;
 
-    setTextChecksum(newChecksum);
-
     m_changed = store();
 
-    setAddressCount(m_changed ? list.size() : 0);
+    if (m_changed) {
+        setTextChecksum(newChecksum);
+        setAddressCount(list.size());
+    } else {
+        handleStoreFailed();
+    }
 
     return m_changed;
+}
+
+void TaskZoneDownloader::handleStoreFailed()
+{
+    setTextChecksum({}); // the next run stores the same list again
+
+    if (!isCacheValid()) {
+        setAddressCount(0);
+    }
 }
 
 bool TaskZoneDownloader::isTextInlineEmpty() const

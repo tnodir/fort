@@ -124,6 +124,8 @@ private:
 
     // Calls the store function when the cache is outdated
     bool storeChangedList(const StringViewList &list, const std::function<bool()> &store);
+    // The previous addresses are kept with their valid cache
+    void handleStoreFailed();
 
     bool storeIpRange(const IpRange &ipRange);
 
@@ -144,7 +146,8 @@ private:
     bool isTextInlineEmpty() const;
 
     bool isFileStored(const QDateTime &fileModTime) const;
-    // Whether the last list was stored: a failed one has no addresses
+    // Whether the last list was stored: the older versions kept a failed one's checksum
+    // without addresses
     bool isListStored() const;
     bool hasCache() const;
     bool isCacheValid() const;
