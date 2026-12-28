@@ -502,10 +502,10 @@ Dovoliti je treba tudi strežniški program na Localhost.</translation>
         <translation>Ni mogoče uvoziti varnostno kopijo</translation>
     </message>
     <message>
-        <source>All Options, Programs and Statistics will be replaced after successful import. Continue?
+        <source>All Options, Programs and Statistics (if exported) will be replaced after successful import. Continue?
 
 Make sure that you have a fresh backup.</source>
-        <translation>Vse možnosti, programi in statistika bodo po uspešnem uvozu zamenjani. Želite nadaljevati?
+        <translation>Vse možnosti, programi in statistika (če je izvožena) bodo po uspešnem uvozu zamenjani. Želite nadaljevati?
 
 Prepričajte se, da imate svežo varnostno kopijo.</translation>
     </message>
@@ -3371,6 +3371,10 @@ brez ekskluzivnih skupin, KATERAKOLI od njegovih skupin.</translation>
     <message>
         <source>Export</source>
         <translation>Izvozi</translation>
+    </message>
+    <message>
+        <source>Export settings only</source>
+        <translation>Izvozi samo nastavitve</translation>
     </message>
     <message>
         <source>Import</source>

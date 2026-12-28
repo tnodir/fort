@@ -502,10 +502,10 @@ Chương trình máy chủ trên Localhost cũng cần được cho phép.</tran
         <translation>Không thể nhập bản sao lưu</translation>
     </message>
     <message>
-        <source>All Options, Programs and Statistics will be replaced after successful import. Continue?
+        <source>All Options, Programs and Statistics (if exported) will be replaced after successful import. Continue?
 
 Make sure that you have a fresh backup.</source>
-        <translation>Tất cả tùy chọn, chương trình và thống kê sẽ bị thay thế sau khi nhập thành công. Tiếp tục?
+        <translation>Tất cả tùy chọn, chương trình và thống kê (nếu đã xuất) sẽ bị thay thế sau khi nhập thành công. Tiếp tục?
 
 Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation>
     </message>
@@ -3371,6 +3371,10 @@ hoặc nếu không có nhóm độc quyền, BẤT KỲ nhóm nào của nó đ
     <message>
         <source>Export</source>
         <translation>Xuất</translation>
+    </message>
+    <message>
+        <source>Export settings only</source>
+        <translation>Chỉ xuất cài đặt</translation>
     </message>
     <message>
         <source>Import</source>

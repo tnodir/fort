@@ -30,6 +30,7 @@ void MainMenuBar::retranslateUi()
 
     m_backupMenu->setTitle(tr("Backup"));
     m_actExport->setText(tr("Export"));
+    m_actExportSettings->setText(tr("Export settings only"));
     m_actImport->setText(tr("Import"));
     m_actImportApps->setText(tr("Import new programs"));
 
@@ -111,6 +112,8 @@ void MainMenuBar::setupBackupMenu()
 
     m_actExport = m_backupMenu->addAction(IconCache::icon(":/icons/disk.png"), QString());
     m_actExport->setObjectName("actExport");
+    m_actExportSettings = m_backupMenu->addAction(IconCache::icon(":/icons/cog.png"), QString());
+    m_actExportSettings->setObjectName("actExportSettings");
     m_actImport = m_backupMenu->addAction(IconCache::icon(":/icons/folder.png"), QString());
     m_actImport->setObjectName("actImport");
     m_actImportApps =
@@ -119,7 +122,9 @@ void MainMenuBar::setupBackupMenu()
 
     auto ctrl = new BackupController(this);
 
-    connect(m_actExport, &QAction::triggered, ctrl, &BackupController::exportBackup);
+    connect(m_actExport, &QAction::triggered, ctrl, [ctrl] { ctrl->exportBackup(); });
+    connect(m_actExportSettings, &QAction::triggered, ctrl,
+            [ctrl] { ctrl->exportBackup(/*withStat=*/false); });
     connect(m_actImport, &QAction::triggered, ctrl, &BackupController::confirmImportBackup);
     connect(m_actImportApps, &QAction::triggered, ctrl, &BackupController::confirmImportAppsBackup);
 }

@@ -502,10 +502,10 @@ A server program on the Localhost needs to be allowed as well.</source>
         <translation>لايمكن استيراد النسخ الاحتياطية</translation>
     </message>
     <message>
-        <source>All Options, Programs and Statistics will be replaced after successful import. Continue?
+        <source>All Options, Programs and Statistics (if exported) will be replaced after successful import. Continue?
 
 Make sure that you have a fresh backup.</source>
-        <translation>جميع الخيارات والبرامج والإحصائيات ستستبدل بعد الاستيراد الناجح. هل ترغب في المتابعة؟
+        <translation>جميع الخيارات والبرامج والإحصائيات (إن صُدّرت) ستستبدل بعد الاستيراد الناجح. هل ترغب في المتابعة؟
 
 تأكد من أنك قد قمت بعمل نسخة احتياطية جديدة.</translation>
     </message>
@@ -3371,6 +3371,10 @@ or, without exclusive groups, ANY of its groups is enabled.</source>
     <message>
         <source>Export</source>
         <translation>تصدير</translation>
+    </message>
+    <message>
+        <source>Export settings only</source>
+        <translation>تصدير الإعدادات فقط</translation>
     </message>
     <message>
         <source>Import</source>

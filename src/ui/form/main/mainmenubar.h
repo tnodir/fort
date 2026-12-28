@@ -40,6 +40,7 @@ private:
     QMenu *m_fileMenu = nullptr;
     QMenu *m_backupMenu = nullptr;
     QAction *m_actExport = nullptr;
+    QAction *m_actExportSettings = nullptr;
     QAction *m_actImport = nullptr;
     QAction *m_actImportApps = nullptr;
     QMenu *m_toolsMenu = nullptr;

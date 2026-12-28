@@ -493,7 +493,7 @@ A server program on the Localhost needs to be allowed as well.</source>
         <translation></translation>
     </message>
     <message>
-        <source>All Options, Programs and Statistics will be replaced after successful import. Continue?
+        <source>All Options, Programs and Statistics (if exported) will be replaced after successful import. Continue?
 
 Make sure that you have a fresh backup.</source>
         <translation></translation>
@@ -3289,6 +3289,10 @@ or, without exclusive groups, ANY of its groups is enabled.</source>
     </message>
     <message>
         <source>Export</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Export settings only</source>
         <translation></translation>
     </message>
     <message>

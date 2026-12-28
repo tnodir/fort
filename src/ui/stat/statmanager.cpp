@@ -771,6 +771,18 @@ bool StatManager::exportMasterBackup(const QString &path)
     return true;
 }
 
+bool StatManager::removeBackup(const QString &path)
+{
+    const QString filePath = backupDbFilePath(FileUtil::pathSlash(path));
+
+    if (FileUtil::fileExists(filePath) && !FileUtil::removeFile(filePath)) {
+        qCWarning(LC) << "Remove backup error:" << filePath;
+        return false;
+    }
+
+    return true;
+}
+
 bool StatManager::importBackup(const QString &path)
 {
     const QString inPath = FileUtil::pathSlash(path);

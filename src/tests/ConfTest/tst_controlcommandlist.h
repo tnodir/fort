@@ -759,6 +759,34 @@ TEST_F(ControlCommandBackupTest, exportStatFailed)
     }
 }
 
+TEST_F(ControlCommandBackupTest, exportNoStat)
+{
+    ASSERT_TRUE(setTraffic(1));
+    ASSERT_TRUE(process("export"));
+
+    ASSERT_TRUE(setTraffic(2));
+    ASSERT_TRUE(addApp());
+
+    // The statistics of the earlier export are removed
+    ASSERT_TRUE(m_confManager.exportBackup(m_backupPath, /*withStat=*/false));
+    ASSERT_FALSE(FileUtil::fileExists(m_backupPath + "test.stat"));
+
+    ASSERT_TRUE(process("import"));
+    ASSERT_EQ(traffic(), 2);
+    ASSERT_EQ(appCount(), 1);
+}
+
+TEST_F(ControlCommandBackupTest, exportNoStatFailed)
+{
+    // The file can't be removed
+    ASSERT_TRUE(FileUtil::makePath(m_backupPath + "test.stat"));
+
+    ASSERT_FALSE(m_confManager.exportBackup(m_backupPath, /*withStat=*/false));
+
+    // The options are exported anyway
+    ASSERT_TRUE(FileUtil::fileExists(m_backupPath + "test.config"));
+}
+
 // The UI client's DB of a running Service
 TEST_F(ControlCommandListTest, readOnlyDb)
 {

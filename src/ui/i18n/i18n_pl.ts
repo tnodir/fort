@@ -502,10 +502,10 @@ Program serwerowy działający na Localhost również musi być dozwolony.</tran
         <translation>Nie można zaimportować kopii zapasowej</translation>
     </message>
     <message>
-        <source>All Options, Programs and Statistics will be replaced after successful import. Continue?
+        <source>All Options, Programs and Statistics (if exported) will be replaced after successful import. Continue?
 
 Make sure that you have a fresh backup.</source>
-        <translation>Wszystkie opcje, programy i statystyki zostaną zastąpione po pomyślnym zaimportowaniu. Kontynuować?
+        <translation>Wszystkie opcje, programy i statystyki (jeśli wyeksportowano) zostaną zastąpione po pomyślnym zaimportowaniu. Kontynuować?
 
 Upewnij się, że masz świeżą kopię zapasową.</translation>
     </message>
@@ -3371,6 +3371,10 @@ lub, bez grup wyłącznych, DOWOLNA z jego grup jest włączona.</translation>
     <message>
         <source>Export</source>
         <translation>Eksport</translation>
+    </message>
+    <message>
+        <source>Export settings only</source>
+        <translation>Eksport tylko ustawień</translation>
     </message>
     <message>
         <source>Import</source>

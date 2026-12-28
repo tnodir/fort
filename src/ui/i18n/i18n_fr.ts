@@ -502,10 +502,10 @@ Un programme serveur sur l&apos;hôte local doit également être autorisé.</tr
         <translation>Impossible d&apos;importer la sauvegarde</translation>
     </message>
     <message>
-        <source>All Options, Programs and Statistics will be replaced after successful import. Continue?
+        <source>All Options, Programs and Statistics (if exported) will be replaced after successful import. Continue?
 
 Make sure that you have a fresh backup.</source>
-        <translation>Toutes les options, tous les programmes et toutes les statistiques seront remplacés après l&apos;importation réussie. Continuer?
+        <translation>Toutes les options, tous les programmes et toutes les statistiques (si exportées) seront remplacés après l&apos;importation réussie. Continuer?
 
 Assurez-vous que vous avez une nouvelle sauvegarde.</translation>
     </message>
@@ -3371,6 +3371,10 @@ en l&apos;absence de groupes exclusifs, si l&apos;un de ses groupes est activé.
     <message>
         <source>Export</source>
         <translation>Exporter</translation>
+    </message>
+    <message>
+        <source>Export settings only</source>
+        <translation>Exporter uniquement les paramètres</translation>
     </message>
     <message>
         <source>Import</source>

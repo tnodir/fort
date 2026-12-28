@@ -502,10 +502,10 @@ Um programa servidor no Localhost também precisa ser permitido.</translation>
         <translation>Não é possível importar backup</translation>
     </message>
     <message>
-        <source>All Options, Programs and Statistics will be replaced after successful import. Continue?
+        <source>All Options, Programs and Statistics (if exported) will be replaced after successful import. Continue?
 
 Make sure that you have a fresh backup.</source>
-        <translation>Após a importação, todas as opções, programas e estatísticas serão substituídos. Continuar?
+        <translation>Após a importação, todas as opções, programas e estatísticas (se exportadas) serão substituídos. Continuar?
 
 Certifique-se de que possui um backup recente.</translation>
     </message>
@@ -3371,6 +3371,10 @@ sem grupos exclusivos, se QUALQUER um de seus grupos estiver ativado.</translati
     <message>
         <source>Export</source>
         <translation>Exportar</translation>
+    </message>
+    <message>
+        <source>Export settings only</source>
+        <translation>Exportar somente as configurações</translation>
     </message>
     <message>
         <source>Import</source>

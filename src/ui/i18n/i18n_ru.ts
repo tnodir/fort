@@ -502,10 +502,10 @@ A server program on the Localhost needs to be allowed as well.</source>
         <translation>Невозможно импортировать резервную копию</translation>
     </message>
     <message>
-        <source>All Options, Programs and Statistics will be replaced after successful import. Continue?
+        <source>All Options, Programs and Statistics (if exported) will be replaced after successful import. Continue?
 
 Make sure that you have a fresh backup.</source>
-        <translation>Все опции, программы и статистика будут заменены после успешного импорта. Продолжить?
+        <translation>Все опции, программы и статистика (если экспортирована) будут заменены после успешного импорта. Продолжить?
 
 Убедитесь, что у вас есть свежая резервная копия.</translation>
     </message>
@@ -3371,6 +3371,10 @@ or, without exclusive groups, ANY of its groups is enabled.</source>
     <message>
         <source>Export</source>
         <translation>Экспорт</translation>
+    </message>
+    <message>
+        <source>Export settings only</source>
+        <translation>Экспорт только настроек</translation>
     </message>
     <message>
         <source>Import</source>

@@ -502,10 +502,10 @@ Localhost 上のサーバープログラムも許可する必要があります�
         <translation>バックアップをインポートできません</translation>
     </message>
     <message>
-        <source>All Options, Programs and Statistics will be replaced after successful import. Continue?
+        <source>All Options, Programs and Statistics (if exported) will be replaced after successful import. Continue?
 
 Make sure that you have a fresh backup.</source>
-        <translation>インポートが成功すると、すべてのオプション、プログラム、統計が置き換えられます。続行しますか?
+        <translation>インポートが成功すると、すべてのオプション、プログラム、統計 (エクスポートした場合) が置き換えられます。続行しますか?
 
 最新のバックアップがあることを確認してください。</translation>
     </message>
@@ -3371,6 +3371,10 @@ or, without exclusive groups, ANY of its groups is enabled.</source>
     <message>
         <source>Export</source>
         <translation>エクスポート</translation>
+    </message>
+    <message>
+        <source>Export settings only</source>
+        <translation>設定のみエクスポート</translation>
     </message>
     <message>
         <source>Import</source>

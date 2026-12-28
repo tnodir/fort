@@ -502,10 +502,10 @@ Ein Serverprogramm auf dem Localhost muss ebenfalls erlaubt werden.</translation
         <translation>Sicherung konnte nicht importiert werden</translation>
     </message>
     <message>
-        <source>All Options, Programs and Statistics will be replaced after successful import. Continue?
+        <source>All Options, Programs and Statistics (if exported) will be replaced after successful import. Continue?
 
 Make sure that you have a fresh backup.</source>
-        <translation>Alle Optionen, Programme und Statistiken werden mit erfolgreichem Import ersetzt. Fortfahren?
+        <translation>Alle Optionen, Programme und Statistiken (falls exportiert) werden mit erfolgreichem Import ersetzt. Fortfahren?
 
 Stellen Sie sicher, dass Sie eine neue Sicherung haben.</translation>
     </message>
@@ -3371,6 +3371,10 @@ oder, ohne exklusive Gruppen, IRGENDEINE seiner Gruppen aktiviert ist.</translat
     <message>
         <source>Export</source>
         <translation>Exportieren</translation>
+    </message>
+    <message>
+        <source>Export settings only</source>
+        <translation>Nur Einstellungen exportieren</translation>
     </message>
     <message>
         <source>Import</source>

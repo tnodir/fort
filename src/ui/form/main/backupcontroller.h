@@ -11,7 +11,7 @@ public:
     explicit BackupController(QObject *parent = nullptr);
 
 public slots:
-    void exportBackup();
+    void exportBackup(bool withStat = true);
     void importBackup(bool onlyNewApps = false);
     void confirmImportBackup();
     void confirmImportAppsBackup();

@@ -502,10 +502,10 @@ Localhost üzerindeki sunucu programına da izin verilmesi gerekir.</translation
         <translation>Yedekleme İçe Aktarılamıyor</translation>
     </message>
     <message>
-        <source>All Options, Programs and Statistics will be replaced after successful import. Continue?
+        <source>All Options, Programs and Statistics (if exported) will be replaced after successful import. Continue?
 
 Make sure that you have a fresh backup.</source>
-        <translation>Başarılı içe aktarma işleminden sonra tüm Ayarlar, Programlar ve İstatistikler değiştirilecektir. Devam edilsin mi?
+        <translation>Başarılı içe aktarma işleminden sonra tüm Ayarlar, Programlar ve İstatistikler (dışa aktarıldıysa) değiştirilecektir. Devam edilsin mi?
 
 Yeni bir yedeğiniz olduğundan emin olun.</translation>
     </message>
@@ -3371,6 +3371,10 @@ Bir program yalnızca özel gruplarından HERHANGİ BİRİ etkinse veya
     <message>
         <source>Export</source>
         <translation>Dışa Aktar</translation>
+    </message>
+    <message>
+        <source>Export settings only</source>
+        <translation>Yalnızca Ayarları Dışa Aktar</translation>
     </message>
     <message>
         <source>Import</source>

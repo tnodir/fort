@@ -520,9 +520,11 @@ bool ConfManager::saveTasks(const QList<TaskInfo *> &taskInfos)
     return ok;
 }
 
-bool ConfManager::exportBackup(const QString &path)
+bool ConfManager::exportBackup(const QString &path, bool withStat)
 {
-    const bool statOk = statManager()->exportBackup(path);
+    // An import would replace the statistics by the ones left from an earlier export
+    const bool statOk =
+            withStat ? statManager()->exportBackup(path) : statManager()->removeBackup(path);
 
     return exportConfBackup(path) && statOk;
 }

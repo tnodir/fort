@@ -80,6 +80,9 @@ public:
     bool exportBackup(const QString &path);
     virtual bool exportMasterBackup(const QString &path);
 
+    // Removes the statistics of an earlier export
+    bool removeBackup(const QString &path);
+
     bool importBackup(const QString &path);
     virtual bool importMasterBackup(const QString &path);
 

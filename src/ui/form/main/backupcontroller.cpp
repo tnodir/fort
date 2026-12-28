@@ -22,13 +22,13 @@ QString selectBackupDir(const QString &title)
 
 BackupController::BackupController(QObject *parent) : BaseController(parent) { }
 
-void BackupController::exportBackup()
+void BackupController::exportBackup(bool withStat)
 {
     const auto path = selectBackupDir(tr("Export Backup"));
     if (path.isEmpty())
         return;
 
-    const bool ok = confManager()->exportBackup(path);
+    const bool ok = confManager()->exportBackup(path, withStat);
 
     const auto icon = ok ? QMessageBox::Information : QMessageBox::Critical;
     const auto title = ok ? tr("Backup Exported Successfully") : tr("Cannot Export Backup");
@@ -55,8 +55,8 @@ void BackupController::confirmImportBackup()
 {
     windowManager()->showConfirmBox(
             this, [&] { importBackup(); },
-            tr("All Options, Programs and Statistics will be replaced after successful import. "
-               "Continue?\n\n"
+            tr("All Options, Programs and Statistics (if exported) will be replaced after "
+               "successful import. Continue?\n\n"
                "Make sure that you have a fresh backup."),
             tr("Import Backup"));
 }

@@ -502,10 +502,10 @@ Un program server de pe Localhost trebuie și el permis.</translation>
         <translation>Copia de rezervă nu poate fi importată</translation>
     </message>
     <message>
-        <source>All Options, Programs and Statistics will be replaced after successful import. Continue?
+        <source>All Options, Programs and Statistics (if exported) will be replaced after successful import. Continue?
 
 Make sure that you have a fresh backup.</source>
-        <translation>Toate opțiunile, programele și statisticile vor fi înlocuite după importul reușit. Continuați?
+        <translation>Toate opțiunile, programele și statisticile (dacă au fost exportate) vor fi înlocuite după importul reușit. Continuați?
 
 Asigurați-vă că aveți o copie de rezervă recentă.</translation>
     </message>
@@ -3371,6 +3371,10 @@ fără grupuri exclusive, ORICARE dintre grupurile sale este activat.</translati
     <message>
         <source>Export</source>
         <translation>Exportă</translation>
+    </message>
+    <message>
+        <source>Export settings only</source>
+        <translation>Exportă doar setările</translation>
     </message>
     <message>
         <source>Import</source>
