@@ -26,10 +26,11 @@ public:
     static bool processServerCommand(const ProcessCommandArgs &p, ProcessCommandResult &r);
 
     static void setupServerSignals(RpcManager *rpcManager);
+    static void setupClientSignals(RpcManager *rpcManager);
 
 public slots:
     bool openDevice() override;
-    bool closeDevice() override;
+    bool closeDevice(quint32 errorCode = 0) override;
 
     bool readSpeedLimitStatus(QByteArray &buf) override;
 

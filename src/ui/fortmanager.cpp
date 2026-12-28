@@ -508,7 +508,7 @@ bool FortManager::setupDriver()
         return false;
 
     if (!setupDriverConf()) {
-        driverManager->closeDevice();
+        driverManager->closeDevice(DriverCommon::driverVersionErrorCode());
         return false;
     }
 
@@ -535,14 +535,25 @@ void FortManager::setupDriverManager()
         return;
 
     // Warn after the windows' initialization
-    connect(
-            driverManager(), &DriverManager::errorCodeChanged, this,
-            [&] {
-                if (driverManager()->isDriverBlocked()) {
-                    showDriverBlockedWarning();
-                }
-            },
-            Qt::QueuedConnection);
+    connect(driverManager(), &DriverManager::errorCodeChanged, this,
+            &FortManager::checkDriverBlocked, Qt::QueuedConnection);
+}
+
+// Warns once till the driver is opened: the client's error code is reset by each lost connection
+// to the service
+void FortManager::checkDriverBlocked()
+{
+    if (driverManager()->isDeviceOpened()) {
+        m_driverBlockedWarned = false;
+        return;
+    }
+
+    if (m_driverBlockedWarned || !driverManager()->isDriverBlocked())
+        return;
+
+    m_driverBlockedWarned = true;
+
+    showDriverBlockedWarning();
 }
 
 void FortManager::showDriverBlockedWarning()

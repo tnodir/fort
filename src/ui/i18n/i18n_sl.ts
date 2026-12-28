@@ -1664,6 +1664,25 @@ Samo s pravilom NRPT zgoraj</translation>
     </message>
 </context>
 <context>
+    <name>DriverManager</name>
+    <message>
+        <source>Blocked by Memory Integrity (HVCI)</source>
+        <translation>Blokira ga celovitost pomnilnika (HVCI)</translation>
+    </message>
+    <message>
+        <source>Version mismatch: reinstall the Driver</source>
+        <translation>Neujemanje različice: znova namestite gonilnik</translation>
+    </message>
+    <message>
+        <source>No connection to the Service</source>
+        <translation>Ni povezave s storitvijo</translation>
+    </message>
+    <message>
+        <source>Error: %1</source>
+        <translation>Napaka: %1</translation>
+    </message>
+</context>
+<context>
     <name>FilterEditDialog</name>
     <message>
         <source>Action:</source>

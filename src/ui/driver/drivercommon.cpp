@@ -317,6 +317,21 @@ quint32 driverBlockedErrorCode()
     return ERROR_DRIVER_BLOCKED;
 }
 
+quint32 driverVersionErrorCode()
+{
+    return ERROR_REVISION_MISMATCH;
+}
+
+quint32 driverNotInstalledErrorCode()
+{
+    return ERROR_SERVICE_DOES_NOT_EXIST;
+}
+
+quint32 serviceStoppedErrorCode()
+{
+    return ERROR_SERVICE_NOT_ACTIVE;
+}
+
 qint64 systemToUnixTime(qint64 systemTime)
 {
     return fort_system_to_unix_time(systemTime);

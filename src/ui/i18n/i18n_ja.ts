@@ -1664,6 +1664,25 @@ Fort Firewall のサービスは DNS のフィルター中に DNS クライア�
     </message>
 </context>
 <context>
+    <name>DriverManager</name>
+    <message>
+        <source>Blocked by Memory Integrity (HVCI)</source>
+        <translation>メモリ整合性 (HVCI) によりブロックされています</translation>
+    </message>
+    <message>
+        <source>Version mismatch: reinstall the Driver</source>
+        <translation>バージョン不一致: ドライバーを再インストールしてください</translation>
+    </message>
+    <message>
+        <source>No connection to the Service</source>
+        <translation>サービスに接続されていません</translation>
+    </message>
+    <message>
+        <source>Error: %1</source>
+        <translation>エラー: %1</translation>
+    </message>
+</context>
+<context>
     <name>FilterEditDialog</name>
     <message>
         <source>Action:</source>

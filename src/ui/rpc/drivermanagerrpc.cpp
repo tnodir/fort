@@ -1,6 +1,7 @@
 #include "drivermanagerrpc.h"
 
 #include <control/controlworker.h>
+#include <driver/drivercommon.h>
 #include <fortglobal.h>
 #include <rpc/rpcmanager.h>
 
@@ -27,9 +28,9 @@ bool DriverManagerRpc::openDevice()
     return false;
 }
 
-bool DriverManagerRpc::closeDevice()
+bool DriverManagerRpc::closeDevice(quint32 errorCode)
 {
-    updateState(/*errorCode=*/0, /*isDeviceOpened=*/false);
+    updateState(errorCode, /*isDeviceOpened=*/false);
 
     return false;
 }
@@ -96,4 +97,17 @@ void DriverManagerRpc::setupServerSignals(RpcManager *rpcManager)
 
     connect(driverManager, &DriverManager::errorCodeChanged, rpcManager, updateClientStates);
     connect(driverManager, &DriverManager::isDeviceOpenedChanged, rpcManager, updateClientStates);
+}
+
+void DriverManagerRpc::setupClientSignals(RpcManager *rpcManager)
+{
+    auto driverManager = Fort::driverManager();
+
+    const auto setServiceStopped = [=] {
+        driverManager->closeDevice(DriverCommon::serviceStoppedErrorCode());
+    };
+
+    connect(rpcManager->client(), &ControlWorker::disconnected, driverManager, setServiceStopped);
+
+    setServiceStopped(); // till the connected service sends its state
 }

@@ -25,6 +25,7 @@ public:
     DriverWorker *driverWorker() const { return m_driverWorker.data(); }
 
     quint32 errorCode() const { return m_errorCode; }
+    QString errorText() const; // short
     QString errorMessage() const;
     bool isDeviceError() const;
     bool isDriverBlocked() const;
@@ -43,7 +44,7 @@ signals:
 
 public slots:
     virtual bool openDevice();
-    virtual bool closeDevice();
+    virtual bool closeDevice(quint32 errorCode = 0);
 
     bool validate(QByteArray &buf);
 

@@ -1664,6 +1664,25 @@ Only with the NRPT rule above</source>
     </message>
 </context>
 <context>
+    <name>DriverManager</name>
+    <message>
+        <source>Blocked by Memory Integrity (HVCI)</source>
+        <translation>Заблокирован целостностью памяти (HVCI)</translation>
+    </message>
+    <message>
+        <source>Version mismatch: reinstall the Driver</source>
+        <translation>Другая версия: переустановите драйвер</translation>
+    </message>
+    <message>
+        <source>No connection to the Service</source>
+        <translation>Нет связи со службой</translation>
+    </message>
+    <message>
+        <source>Error: %1</source>
+        <translation>Ошибка: %1</translation>
+    </message>
+</context>
+<context>
     <name>FilterEditDialog</name>
     <message>
         <source>Action:</source>

@@ -69,6 +69,9 @@ quint32 ioctlGetProcProxy();
 
 quint32 userErrorCode();
 quint32 driverBlockedErrorCode();
+quint32 driverVersionErrorCode();
+quint32 driverNotInstalledErrorCode();
+quint32 serviceStoppedErrorCode();
 
 qint64 systemToUnixTime(qint64 systemTime);
 

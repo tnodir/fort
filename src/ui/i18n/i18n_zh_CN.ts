@@ -1664,6 +1664,25 @@ Fort Firewall 服务在过滤 DNS 时设置 DNS 客户端的“AllowUnqualifiedQ
     </message>
 </context>
 <context>
+    <name>DriverManager</name>
+    <message>
+        <source>Blocked by Memory Integrity (HVCI)</source>
+        <translation>被内存完整性（HVCI）阻止</translation>
+    </message>
+    <message>
+        <source>Version mismatch: reinstall the Driver</source>
+        <translation>版本不匹配：请重新安装驱动</translation>
+    </message>
+    <message>
+        <source>No connection to the Service</source>
+        <translation>未连接到服务</translation>
+    </message>
+    <message>
+        <source>Error: %1</source>
+        <translation>错误：%1</translation>
+    </message>
+</context>
+<context>
     <name>FilterEditDialog</name>
     <message>
         <source>Action:</source>

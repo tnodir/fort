@@ -1664,6 +1664,25 @@ Chỉ với quy tắc NRPT ở trên</translation>
     </message>
 </context>
 <context>
+    <name>DriverManager</name>
+    <message>
+        <source>Blocked by Memory Integrity (HVCI)</source>
+        <translation>Bị chặn bởi Tính toàn vẹn bộ nhớ (HVCI)</translation>
+    </message>
+    <message>
+        <source>Version mismatch: reinstall the Driver</source>
+        <translation>Sai phiên bản: hãy cài đặt lại trình điều khiển</translation>
+    </message>
+    <message>
+        <source>No connection to the Service</source>
+        <translation>Không có kết nối đến dịch vụ</translation>
+    </message>
+    <message>
+        <source>Error: %1</source>
+        <translation>Lỗi: %1</translation>
+    </message>
+</context>
+<context>
     <name>FilterEditDialog</name>
     <message>
         <source>Action:</source>

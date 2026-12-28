@@ -41,6 +41,18 @@ QString enabledText(bool enabled)
     return enabled ? TrayStatusWindow::tr("Enabled") : TrayStatusWindow::tr("Disabled");
 }
 
+QString driverText()
+{
+    const auto driverManager = Fort::driverManager();
+
+    if (driverManager->isDeviceError()) {
+        return driverManager->errorText();
+    }
+
+    return driverManager->isDeviceOpened() ? TrayStatusWindow::tr("Installed")
+                                           : TrayStatusWindow::tr("Not Installed");
+}
+
 QString myIpText(const MyIpInfo &info)
 {
     if (!info.errorText.isEmpty()) {
@@ -197,10 +209,8 @@ void TrayStatusWindow::updateState()
     setRow(RowFilter, tr("Filter"), enabledText(filterEnabled),
             filterEnabled ? ":/icons/tick.png" : ":/icons/cancel.png");
 
-    const bool driverInstalled = driverManager()->isDeviceOpened();
-    setRow(RowDriver, tr("Driver"), driverInstalled ? tr("Installed") : tr("Not Installed"),
-            ":/icons/server_components.png");
-    m_iconLabels[RowDriver]->setEnabled(driverInstalled);
+    setRow(RowDriver, tr("Driver"), driverText(), ":/icons/server_components.png");
+    m_iconLabels[RowDriver]->setEnabled(driverManager()->isDeviceOpened());
 
     const int filterMode = conf.filterMode();
     setRow(RowFilterMode, tr("Filter Mode"), FirewallConf::filterModeNames().value(filterMode),

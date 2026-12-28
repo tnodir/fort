@@ -247,13 +247,16 @@ void InstallationWindow::setupDriverIcon()
 {
     m_iconDriver = ControlUtil::createIconLabel(":/icons/server_components.png", iconSize);
 
-    const auto refreshDriverInfo = [&] {
+    const auto refreshDriverIcon = [&] {
         m_iconDriver->setEnabled(driverManager()->isDeviceOpened());
     };
 
-    refreshDriverInfo();
+    refreshDriverIcon();
 
-    connect(driverManager(), &DriverManager::isDeviceOpenedChanged, this, refreshDriverInfo);
+    connect(driverManager(), &DriverManager::isDeviceOpenedChanged, this, [=, this] {
+        refreshDriverIcon();
+        retranslateDriverMessage();
+    });
     connect(driverManager(), &DriverManager::errorCodeChanged, this,
             &InstallationWindow::retranslateDriverMessage);
 }

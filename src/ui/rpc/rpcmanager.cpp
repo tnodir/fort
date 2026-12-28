@@ -128,6 +128,8 @@ void RpcManager::setupClient()
     connect(client(), &ControlWorker::connected, this,
             [&] { invokeOnServer(Control::Rpc_RpcManager_initClient); });
 
+    DriverManagerRpc::setupClientSignals(this);
+
     client()->setIsTryReconnect(true);
     client()->reconnectToServer();
 }

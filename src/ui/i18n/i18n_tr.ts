@@ -1664,6 +1664,25 @@ Yalnızca yukarıdaki NRPT kuralıyla</translation>
     </message>
 </context>
 <context>
+    <name>DriverManager</name>
+    <message>
+        <source>Blocked by Memory Integrity (HVCI)</source>
+        <translation>Bellek Bütünlüğü (HVCI) tarafından engellendi</translation>
+    </message>
+    <message>
+        <source>Version mismatch: reinstall the Driver</source>
+        <translation>Sürüm uyuşmazlığı: Sürücüyü yeniden yükleyin</translation>
+    </message>
+    <message>
+        <source>No connection to the Service</source>
+        <translation>Hizmetle bağlantı yok</translation>
+    </message>
+    <message>
+        <source>Error: %1</source>
+        <translation>Hata: %1</translation>
+    </message>
+</context>
+<context>
     <name>FilterEditDialog</name>
     <message>
         <source>Action:</source>

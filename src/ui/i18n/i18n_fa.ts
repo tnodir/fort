@@ -1664,6 +1664,25 @@ Only with the NRPT rule above</source>
     </message>
 </context>
 <context>
+    <name>DriverManager</name>
+    <message>
+        <source>Blocked by Memory Integrity (HVCI)</source>
+        <translation>مسدود شده توسط یکپارچگی حافظه (HVCI)</translation>
+    </message>
+    <message>
+        <source>Version mismatch: reinstall the Driver</source>
+        <translation>عدم تطابق نسخه: درایور را مجدداً نصب کنید</translation>
+    </message>
+    <message>
+        <source>No connection to the Service</source>
+        <translation>اتصال به سرویس برقرار نیست</translation>
+    </message>
+    <message>
+        <source>Error: %1</source>
+        <translation>خطا: %1</translation>
+    </message>
+</context>
+<context>
     <name>FilterEditDialog</name>
     <message>
         <source>Action:</source>

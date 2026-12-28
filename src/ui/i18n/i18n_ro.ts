@@ -1664,6 +1664,25 @@ Doar cu regula NRPT de mai sus</translation>
     </message>
 </context>
 <context>
+    <name>DriverManager</name>
+    <message>
+        <source>Blocked by Memory Integrity (HVCI)</source>
+        <translation>Blocat de Integritatea memoriei (HVCI)</translation>
+    </message>
+    <message>
+        <source>Version mismatch: reinstall the Driver</source>
+        <translation>Versiune diferită: reinstalați driverul</translation>
+    </message>
+    <message>
+        <source>No connection to the Service</source>
+        <translation>Fără conexiune la serviciu</translation>
+    </message>
+    <message>
+        <source>Error: %1</source>
+        <translation>Eroare: %1</translation>
+    </message>
+</context>
+<context>
     <name>FilterEditDialog</name>
     <message>
         <source>Action:</source>

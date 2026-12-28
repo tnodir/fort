@@ -9,6 +9,30 @@
 #include <util/osutil.h>
 #include <util/startuputil.h>
 
+namespace {
+
+QString stateErrorText(quint32 errorCode, const QString &defaultText)
+{
+    if (errorCode == 0)
+        return {};
+
+    if (errorCode == DriverCommon::driverBlockedErrorCode()) {
+        return DriverManager::tr("Blocked by Memory Integrity (HVCI)");
+    }
+
+    if (errorCode == DriverCommon::driverVersionErrorCode()) {
+        return DriverManager::tr("Version mismatch: reinstall the Driver");
+    }
+
+    if (errorCode == DriverCommon::serviceStoppedErrorCode()) {
+        return DriverManager::tr("No connection to the Service");
+    }
+
+    return defaultText;
+}
+
+}
+
 DriverManager::DriverManager(QObject *parent, bool useDevice) : QObject(parent)
 {
     if (useDevice) {
@@ -21,9 +45,14 @@ DriverManager::~DriverManager()
     closeWorker();
 }
 
+QString DriverManager::errorText() const
+{
+    return stateErrorText(errorCode(), tr("Error: %1").arg(errorCode()));
+}
+
 QString DriverManager::errorMessage() const
 {
-    return (errorCode() == 0) ? QString() : OsUtil::errorMessage(errorCode());
+    return stateErrorText(errorCode(), OsUtil::errorMessage(errorCode()));
 }
 
 void DriverManager::setErrorCode(quint32 v)
@@ -41,6 +70,10 @@ void DriverManager::updateErrorCode(bool success)
 
 bool DriverManager::isDeviceError() const
 {
+    // The missing driver is a state, not an error
+    if (errorCode() == DriverCommon::driverNotInstalledErrorCode())
+        return false;
+
     return errorCode() != 0 && errorCode() != DriverCommon::userErrorCode();
 }
 
@@ -103,11 +136,11 @@ bool DriverManager::openDevice()
     return ok;
 }
 
-bool DriverManager::closeDevice()
+bool DriverManager::closeDevice(quint32 errorCode)
 {
     const bool ok = device().close();
 
-    updateErrorCode(true);
+    setErrorCode(errorCode);
 
     emit isDeviceOpenedChanged();
 

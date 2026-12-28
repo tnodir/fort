@@ -1664,6 +1664,25 @@ Fort Firewall 서비스는 DNS를 필터링하는 동안 DNS 클라이언트의 
     </message>
 </context>
 <context>
+    <name>DriverManager</name>
+    <message>
+        <source>Blocked by Memory Integrity (HVCI)</source>
+        <translation>메모리 무결성(HVCI)에 의해 차단됨</translation>
+    </message>
+    <message>
+        <source>Version mismatch: reinstall the Driver</source>
+        <translation>버전 불일치: 드라이버를 재설치하세요</translation>
+    </message>
+    <message>
+        <source>No connection to the Service</source>
+        <translation>서비스에 연결되어 있지 않습니다</translation>
+    </message>
+    <message>
+        <source>Error: %1</source>
+        <translation>오류: %1</translation>
+    </message>
+</context>
+<context>
     <name>FilterEditDialog</name>
     <message>
         <source>Action:</source>

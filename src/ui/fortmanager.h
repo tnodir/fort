@@ -56,6 +56,7 @@ private:
     void closeDriver();
 
     void setupDriverManager();
+    void checkDriverBlocked();
     void showDriverBlockedWarning();
 
     void checkStopDriver();
@@ -99,6 +100,7 @@ private:
 
 private:
     bool m_initialized : 1 = false;
+    bool m_driverBlockedWarned : 1 = false;
 
     void *m_instanceMutex = nullptr;
 };
