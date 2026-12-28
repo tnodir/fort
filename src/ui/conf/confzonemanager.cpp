@@ -29,6 +29,16 @@ const char *const sqlInsertZone = "INSERT INTO zone(zone_id, name, enabled, cust
                                   "    mod_time)"
                                   "  VALUES(?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10);";
 
+// The changed source is loaded anew: the fields are of Zone::isSourceEqual()
+const char *const sqlResetZoneSource = "UPDATE zone"
+                                       "  SET text_checksum = NULL, source_modtime = NULL"
+                                       "  WHERE zone_id = ?1"
+                                       "    AND (custom_url <> ?2 OR source_code <> ?3"
+                                       "      OR IFNULL(url, '') <> IFNULL(?4, '')"
+                                       "      OR IFNULL(form_data, '') <> IFNULL(?5, '')"
+                                       "      OR IFNULL(json_filter, '') <> IFNULL(?6, '')"
+                                       "      OR IFNULL(text_inline, '') <> IFNULL(?7, ''));";
+
 const char *const sqlUpdateZone = "UPDATE zone"
                                   "  SET name = ?2, enabled = ?3, custom_url = ?4,"
                                   "    source_code = ?5, url = ?6,"
@@ -200,6 +210,18 @@ bool ConfZoneManager::addOrUpdateZone(Zone &zone)
                               .getFreeId(/*maxId=*/ConfUtil::zoneMaxCount());
     } else {
         updateDriverZoneFlag(zone.zoneId, zone.enabled);
+
+        const QVariantList vars = {
+            zone.zoneId,
+            zone.customUrl,
+            zone.sourceCode,
+            zone.url,
+            zone.formData,
+            zone.jsonFilter,
+            zone.textInline,
+        };
+
+        DbQuery(sqliteDb(), &ok).sql(sqlResetZoneSource).vars(vars).executeOk();
     }
 
     if (ok) {
@@ -294,12 +316,15 @@ bool ConfZoneManager::updateZoneEnabled(quint8 zoneId, bool enabled)
 
 bool ConfZoneManager::updateZoneResult(const Zone &zone)
 {
+    // The source changed during the run is loaded anew
+    const bool sourceActual = isZoneSourceActual(zone);
+
     const QVariantList vars = {
         zone.zoneId,
         zone.addressCount,
-        zone.textChecksum,
+        sourceActual ? zone.textChecksum : QString(),
         zone.binChecksum,
-        zone.sourceModTime,
+        sourceActual ? zone.sourceModTime : QDateTime(),
         zone.lastRun,
         zone.lastSuccess,
     };
@@ -336,6 +361,13 @@ bool ConfZoneManager::walkZones(const std::function<walkZonesCallback> &func) co
 
                 return func(zone);
             });
+}
+
+bool ConfZoneManager::isZoneSourceActual(const Zone &zone) const
+{
+    Zone storedZone;
+
+    return loadZoneById(storedZone, zone.zoneId) && storedZone.isSourceEqual(zone);
 }
 
 QString ConfZoneManager::sqlSelectZones()

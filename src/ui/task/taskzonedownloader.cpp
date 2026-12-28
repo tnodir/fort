@@ -4,6 +4,8 @@
 #include <QJsonDocument>
 #include <QLoggingCategory>
 
+#include <algorithm>
+
 #include <util/conf/confbuffer.h>
 #include <util/fileutil.h>
 #include <util/json/jsonfilter.h>
@@ -24,13 +26,30 @@ QByteArray emptyZoneData()
     return confBuf.buffer();
 }
 
+bool isCommentLine(const QStringView line)
+{
+    return line.startsWith('#') || line.startsWith(';');
+}
+
+// No lines but the commented ones
+bool isTextEmpty(const QString &text)
+{
+    const auto lines = StringUtil::splitView(text, QLatin1Char('\n'), /*skipEmptyParts=*/true);
+
+    return std::all_of(lines.begin(), lines.end(), [](const QStringView line) {
+        const auto lineTrimmed = line.trimmed();
+
+        return lineTrimmed.isEmpty() || isCommentLine(lineTrimmed);
+    });
+}
+
 template<typename Lines>
 StringViewList parseLines(const QRegularExpression &re, const Lines &lines)
 {
     StringViewList list;
 
     for (const QStringView line : lines) {
-        if (line.startsWith('#') || line.startsWith(';')) // commented line
+        if (isCommentLine(line))
             continue;
 
         // A pattern may match several addresses of a line, e.g. the hosts file's aliases
@@ -66,6 +85,8 @@ TaskZoneDownloader::TaskZoneDownloader(QObject *parent) : TaskDownloader(parent)
 bool TaskZoneDownloader::setupDownloader()
 {
     TaskDownloader::setupDownloader();
+
+    m_changed = false;
 
     // Load addresses from text inline
     if (url().isEmpty()) {
@@ -103,44 +124,83 @@ void TaskZoneDownloader::downloadFinished(const QByteArray &data, bool success)
 
 bool TaskZoneDownloader::storeData(const QByteArray &data)
 {
-    if (isJson()) {
-        return storeJsonData(data);
+    const bool success = isJson() ? storeJsonData(data) : storeTextData(data);
+
+    if (!success) {
+        setSourceModTime({}); // the next run reads the local file again
     }
-
-    const auto text = QString::fromLatin1(data);
-    const auto list = parseAddresses(text);
-
-    if (!updateTextChecksum(list))
-        return false;
-
-    const bool success = isHosts() ? storeHosts(list) : storeAddresses(list);
-    setAddressCount(success ? list.size() : 0);
 
     return success;
 }
 
-bool TaskZoneDownloader::updateTextChecksum(const StringViewList &list)
+bool TaskZoneDownloader::storeFile(const QString &filePath)
 {
-    if (list.isEmpty())
+    const auto fileModTime = FileUtil::fileModTime(filePath);
+
+    if (isFileStored(fileModTime))
+        return true;
+
+    setSourceModTime(fileModTime);
+
+    return TaskDownloader::storeFile(filePath);
+}
+
+bool TaskZoneDownloader::storeTextData(const QByteArray &data)
+{
+    const auto text = QString::fromLatin1(data);
+    const auto list = parseAddresses(text);
+
+    return storeChangedList(
+            list, [&] { return isHosts() ? storeHosts(list) : storeAddresses(list); });
+}
+
+bool TaskZoneDownloader::storeChangedList(
+        const StringViewList &list, const std::function<bool()> &store)
+{
+    m_changed = false;
+
+    if (list.isEmpty() && !isTextInlineEmpty())
         return false;
 
     const auto newChecksum = listChecksum(list);
-    if (!isCacheOutdated(newChecksum))
-        return false;
+    const bool isSameList = textChecksum() == newChecksum && addressCount() == list.size();
+    if (isSameList && isCacheValid())
+        return true;
 
     setTextChecksum(newChecksum);
 
-    return true;
+    m_changed = store();
+
+    setAddressCount(m_changed ? list.size() : 0);
+
+    return m_changed;
 }
 
-bool TaskZoneDownloader::isCacheOutdated(const QString &newChecksum) const
+bool TaskZoneDownloader::isTextInlineEmpty() const
 {
-    return textChecksum() != newChecksum || !hasCache();
+    return url().isEmpty() && isTextEmpty(textInline());
+}
+
+bool TaskZoneDownloader::isFileStored(const QDateTime &fileModTime) const
+{
+    return fileModTime.isValid() && sourceModTime() == fileModTime && isListStored();
+}
+
+bool TaskZoneDownloader::isListStored() const
+{
+    return addressCount() > 0 && isCacheValid();
 }
 
 bool TaskZoneDownloader::hasCache() const
 {
     return FileUtil::fileExists(cacheFileBinPath());
+}
+
+bool TaskZoneDownloader::isCacheValid() const
+{
+    QByteArray binData;
+
+    return readCacheBinData(cacheFileBinPath(), binChecksum(), binData);
 }
 
 void TaskZoneDownloader::loadTextInline()
@@ -152,15 +212,6 @@ void TaskZoneDownloader::loadTextInline()
 
 void TaskZoneDownloader::loadLocalFile()
 {
-    const auto fileModTime = FileUtil::fileModTime(url());
-
-    if (sourceModTime() == fileModTime && hasCache()) {
-        finish();
-        return;
-    }
-
-    setSourceModTime(fileModTime);
-
     startStoreFile(url());
 }
 
@@ -205,13 +256,7 @@ bool TaskZoneDownloader::storeJsonData(const QByteArray &data)
 
     const auto list = ipRange.fromValidList(lines, sort());
 
-    if (!updateTextChecksum(list))
-        return false;
-
-    const bool success = storeIpRange(ipRange);
-    setAddressCount(success ? list.size() : 0);
-
-    return success;
+    return storeChangedList(list, [&] { return storeIpRange(ipRange); });
 }
 
 bool TaskZoneDownloader::storeAddresses(const StringViewList &list)
@@ -318,12 +363,19 @@ bool TaskZoneDownloader::loadCacheData(QByteArray &data)
     return true;
 }
 
+bool TaskZoneDownloader::readCacheBinData(
+        const QString &filePath, const QString &binChecksum, QByteArray &binData)
+{
+    binData = FileUtil::readFileData(filePath);
+
+    return binChecksum == StringUtil::cryptoChecksum(binData);
+}
+
 bool TaskZoneDownloader::readCacheFile(
         const QString &filePath, const QString &binChecksum, QByteArray &data)
 {
-    const auto binData = FileUtil::readFileData(filePath);
-
-    if (binChecksum != StringUtil::cryptoChecksum(binData))
+    QByteArray binData;
+    if (!readCacheBinData(filePath, binChecksum, binData))
         return false;
 
     data = qUncompress(binData);

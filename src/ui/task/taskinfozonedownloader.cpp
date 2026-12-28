@@ -59,9 +59,10 @@ void TaskInfoZoneDownloader::run()
     runZones(allZonesMask);
 }
 
-bool TaskInfoZoneDownloader::processResult(bool success)
+bool TaskInfoZoneDownloader::processResult(bool /*success*/)
 {
-    if (!success) {
+    // Some Zones may be updated by a failed run too
+    if (m_zoneNames.isEmpty()) {
         qCDebug(LC) << "No updates";
         return false;
     }
@@ -182,7 +183,7 @@ bool TaskInfoZoneDownloader::saveZoneAsText(const QString &filePath, int zoneInd
 
 void TaskInfoZoneDownloader::setupTaskWorker()
 {
-    m_success = false;
+    m_success = true;
     m_zoneIndex = 0;
     m_zoneNames.clear();
 
@@ -215,7 +216,9 @@ bool TaskInfoZoneDownloader::setupNextTaskWorker()
     TaskInfo::setupTaskWorker();
     auto worker = zoneDownloader();
 
-    setupTaskWorkerByZone(worker, zoneListModel()->zoneRowAt(m_zoneIndex));
+    m_zone = zoneListModel()->zoneRowAt(m_zoneIndex);
+
+    setupTaskWorkerByZone(worker, m_zone);
 
     insertZoneId(m_zones.zonesMask, worker->zoneId());
 
@@ -329,13 +332,15 @@ void TaskInfoZoneDownloader::handleFinished(bool success)
 {
     processSubResult(success);
 
-    if (success) {
-        m_success = true;
-    }
-
     if (aborted()) {
+        m_success = false;
         m_zoneIndex = INT_MAX;
     } else {
+        // A failed disabled Zone doesn't fail the run
+        if (!success && zoneDownloader()->zoneEnabled()) {
+            m_success = false;
+        }
+
         ++m_zoneIndex;
     }
 
@@ -351,8 +356,7 @@ void TaskInfoZoneDownloader::processSubResult(bool success)
 
     auto worker = zoneDownloader();
 
-    Zone zone;
-    zone.zoneId = worker->zoneId();
+    Zone zone = m_zone;
     zone.addressCount = worker->addressCount();
     zone.textChecksum = worker->textChecksum();
     zone.binChecksum = worker->binChecksum();
@@ -363,7 +367,7 @@ void TaskInfoZoneDownloader::processSubResult(bool success)
 
     confZoneManager()->updateZoneResult(zone);
 
-    addSubResult(worker, success);
+    addSubResult(worker);
 }
 
 void TaskInfoZoneDownloader::clearSubResults()
@@ -371,9 +375,9 @@ void TaskInfoZoneDownloader::clearSubResults()
     m_zones = {};
 }
 
-void TaskInfoZoneDownloader::addSubResult(TaskZoneDownloader *worker, bool success)
+void TaskInfoZoneDownloader::addSubResult(TaskZoneDownloader *worker)
 {
-    if (success) {
+    if (worker->changed()) {
         m_zoneNames.append(worker->zoneName());
     }
 
@@ -381,7 +385,7 @@ void TaskInfoZoneDownloader::addSubResult(TaskZoneDownloader *worker, bool succe
     if (!isAllZonesRun())
         return;
 
-    if (!success && !worker->loadAddresses())
+    if (!worker->changed() && !worker->loadAddresses())
         return;
 
     addZoneData(m_zones, *worker);

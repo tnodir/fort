@@ -3,6 +3,8 @@
 
 #include <QDateTime>
 
+#include <functional>
+
 #include <util/util_types.h>
 
 #include "taskdownloader.h"
@@ -74,6 +76,9 @@ public:
     QDateTime lastSuccess() const { return m_lastSuccess; }
     void setLastSuccess(const QDateTime &v) { m_lastSuccess = v; }
 
+    // Whether new addresses are stored: the source's unchanged ones are a success too
+    bool changed() const { return m_changed; }
+
     const QByteArray &zoneData() const { return m_zoneData; }
 
     // The addresses of the inline text (no URL) or of a local file aren't downloaded
@@ -105,6 +110,9 @@ protected:
 
     bool storeData(const QByteArray &data) override;
 
+    // The unchanged file isn't read, when its addresses are stored
+    bool storeFile(const QString &filePath) override;
+
 protected slots:
     void downloadFinished(const QByteArray &data, bool success) override;
 
@@ -112,10 +120,19 @@ private:
     void loadTextInline();
     void loadLocalFile();
 
+    bool storeTextData(const QByteArray &data);
+
+    // Calls the store function when the cache is outdated
+    bool storeChangedList(const StringViewList &list, const std::function<bool()> &store);
+
     bool storeIpRange(const IpRange &ipRange);
 
     bool storeCacheData(const QByteArray &data);
     bool loadCacheData(QByteArray &data);
+
+    // The compressed data of the checksum
+    static bool readCacheBinData(
+            const QString &filePath, const QString &binChecksum, QByteArray &binData);
 
     // The file of another checksum is kept
     static bool readCacheFile(
@@ -123,10 +140,14 @@ private:
 
     bool cacheDataToText(const QByteArray &data, QString &text) const;
 
-    // The list's checksum is set when the cache is outdated
-    bool updateTextChecksum(const StringViewList &list);
-    bool isCacheOutdated(const QString &newChecksum) const;
+    // The user's text without addresses is stored, unlike an empty file or response
+    bool isTextInlineEmpty() const;
+
+    bool isFileStored(const QDateTime &fileModTime) const;
+    // Whether the last list was stored: a failed one has no addresses
+    bool isListStored() const;
     bool hasCache() const;
+    bool isCacheValid() const;
 
 private:
     bool m_zoneEnabled : 1 = false;
@@ -134,6 +155,8 @@ private:
     bool m_isHosts : 1 = false;
     bool m_isJson : 1 = false;
     bool m_hostSubdomains : 1 = false;
+
+    bool m_changed = false; // written by the store's thread
 
     int m_emptyNetMask = 32;
 

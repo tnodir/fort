@@ -35,6 +35,7 @@ public:
     virtual bool updateZoneName(quint8 zoneId, const QString &zoneName);
     virtual bool updateZoneEnabled(quint8 zoneId, bool enabled);
 
+    // The Zone has the source of the run
     bool updateZoneResult(const Zone &zone);
 
     bool loadZoneById(Zone &zone, int zoneId) const;
@@ -55,6 +56,8 @@ signals:
     void zoneUpdated();
 
 private:
+    bool isZoneSourceActual(const Zone &zone) const;
+
     bool updateDriverZoneFlag(quint8 zoneId, bool enabled);
 
     void updateDnsBlockZones();

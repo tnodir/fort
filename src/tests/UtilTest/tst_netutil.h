@@ -37,6 +37,8 @@ protected:
 
     static bool hasTcpConn(const QHostAddress &address, quint16 localPort, quint16 remotePort);
     static void testTcpTableConns(const QHostAddress &listenAddress, const QHostAddress &address);
+
+    static bool runZone(TaskZoneDownloader &zone);
 };
 
 void NetUtilTest::SetUp()
@@ -862,6 +864,101 @@ TEST_F(NetUtilTest, taskTasix)
     ASSERT_GT(out.size(), 0);
 }
 
+bool NetUtilTest::runZone(TaskZoneDownloader &zone)
+{
+    QSignalSpy spy(&zone, &TaskWorker::finished);
+    zone.run();
+    return (!spy.isEmpty() || spy.wait(5000)) && spy.first().first().toBool();
+}
+
+TEST_F(NetUtilTest, taskLocalFile)
+{
+    const QString filePath = QFileInfo("./zone-local.txt").absoluteFilePath();
+    ASSERT_TRUE(FileUtil::writeFile(filePath, "1.1.1.1\n2.2.2.2\n"));
+
+    TaskZoneDownloader zone;
+    zone.setZoneId(6);
+    zone.setSort(true);
+    zone.setPattern(R"(^\s*(\S+))");
+    zone.setUrl(filePath);
+    zone.setCachePath("./zones/");
+
+    ASSERT_TRUE(runZone(zone));
+    ASSERT_TRUE(zone.changed());
+    ASSERT_EQ(zone.addressCount(), 2);
+    ASSERT_TRUE(zone.sourceModTime().isValid());
+
+    // The unchanged file isn't read: its list would be stored without the checksum
+    zone.setTextChecksum({});
+    ASSERT_TRUE(runZone(zone));
+    ASSERT_FALSE(zone.changed());
+
+    // A list not parsed isn't taken for an unchanged one by the next run
+    ASSERT_TRUE(FileUtil::writeFile(filePath, "1.1.1.1\nbad\n"));
+    zone.setSourceModTime({});
+    ASSERT_FALSE(runZone(zone));
+    ASSERT_FALSE(runZone(zone));
+    ASSERT_FALSE(zone.changed());
+
+    // Nor is a missing file
+    ASSERT_TRUE(FileUtil::removeFile(filePath));
+    zone.setAddressCount(2);
+    ASSERT_FALSE(runZone(zone));
+    ASSERT_FALSE(runZone(zone));
+}
+
+TEST_F(NetUtilTest, taskTextInline)
+{
+    TaskZoneDownloader zone;
+    zone.setZoneId(7);
+    zone.setSort(true);
+    zone.setPattern(R"(^\s*([\d./-]+))");
+    zone.setTextInline("1.1.1.1\n2.2.2.2\n");
+    zone.setCachePath("./zones/");
+
+    ASSERT_TRUE(runZone(zone));
+    ASSERT_EQ(zone.addressCount(), 2);
+
+    // A text not of addresses is an error: the previous ones are kept
+    zone.setTextInline("# comment\nbad\n");
+    ASSERT_FALSE(runZone(zone));
+    ASSERT_EQ(zone.addressCount(), 2);
+
+    // The cleared text clears the addresses
+    for (const bool isHosts : { false, true }) {
+        zone.setIsHosts(isHosts);
+
+        for (const char *text : { "", "# comment\n; 1.1.1.1\n \n" }) {
+            zone.setTextInline("1.1.1.1\n");
+            ASSERT_TRUE(runZone(zone));
+            ASSERT_EQ(zone.addressCount(), 1);
+
+            zone.setTextInline(text);
+            ASSERT_TRUE(runZone(zone));
+            ASSERT_TRUE(zone.changed());
+            ASSERT_EQ(zone.addressCount(), 0);
+
+            QString cachedText;
+            ASSERT_TRUE(zone.loadAddressesText(cachedText));
+            ASSERT_TRUE(cachedText.trimmed().isEmpty());
+
+            ASSERT_TRUE(zone.loadAddresses());
+            ASSERT_FALSE(zone.zoneData().isEmpty());
+
+            // The cache is up to date
+            ASSERT_TRUE(runZone(zone));
+            ASSERT_FALSE(zone.changed());
+        }
+    }
+
+    // An empty file is an error
+    const QString filePath = QFileInfo("./zone-empty.txt").absoluteFilePath();
+    ASSERT_TRUE(FileUtil::writeFile(filePath, "# comment\n"));
+
+    zone.setUrl(filePath);
+    ASSERT_FALSE(runZone(zone));
+}
+
 TEST_F(NetUtilTest, taskJson)
 {
     const QByteArray buf = FileUtil::readFileData(":/data/aws-ip-ranges.json");
@@ -872,6 +969,7 @@ TEST_F(NetUtilTest, taskJson)
     aws.setIsJson(true);
     aws.setSort(true);
     aws.setPattern(R"(^\s*(\S+))");
+    aws.setUrl("https://ip-ranges.amazonaws.com/ip-ranges.json");
 
     aws.setCachePath("./zones/");
 
@@ -896,8 +994,23 @@ TEST_F(NetUtilTest, taskJson)
     ASSERT_EQ(ipRange.pair4Size(), 2);
     ASSERT_EQ(ipRange.pair6Size(), 1);
 
+    ASSERT_TRUE(aws.changed());
+
     // The cache is up to date
-    ASSERT_FALSE(aws.storeJsonData(buf));
+    ASSERT_TRUE(aws.storeJsonData(buf));
+    ASSERT_FALSE(aws.changed());
+    ASSERT_EQ(aws.addressCount(), 3);
+
+    // No addresses: the cached ones are kept
+    ASSERT_FALSE(aws.storeJsonData(R"({ "a": "b" })"));
+    ASSERT_FALSE(aws.changed());
+    ASSERT_EQ(aws.addressCount(), 3);
+
+    // The same list is stored again after a failure
+    aws.setAddressCount(0);
+    ASSERT_TRUE(aws.storeJsonData(buf));
+    ASSERT_TRUE(aws.changed());
+    ASSERT_EQ(aws.addressCount(), 3);
 
     // A string isn't split into lines
     aws.setJsonFilter({});
@@ -970,6 +1083,36 @@ TEST_F(NetUtilTest, taskHosts)
     ASSERT_FALSE(FileUtil::fileExists(badFilePath));
 
     ASSERT_FALSE(hosts.storeHosts({ u"bad..name" }));
+}
+
+TEST_F(NetUtilTest, taskBadCache)
+{
+    for (const bool isHosts : { false, true }) {
+        TaskZoneDownloader zone;
+        zone.setZoneId(7);
+        zone.setIsHosts(isHosts);
+        zone.setSort(true);
+        zone.setPattern(R"(^\s*(\S+))");
+        zone.setCachePath("./zones/");
+        zone.setTextInline(isHosts ? "www.example.com\n" : "1.1.1.1\n");
+
+        ASSERT_TRUE(runZone(zone));
+        ASSERT_TRUE(runZone(zone));
+        ASSERT_FALSE(zone.changed());
+
+        // The unchanged list is stored again, when its cache file is damaged
+        ASSERT_TRUE(FileUtil::writeFileData(zone.cacheFileBinPath(), "bad"));
+
+        QString text;
+        ASSERT_FALSE(zone.loadAddressesText(text));
+
+        ASSERT_TRUE(runZone(zone));
+        ASSERT_TRUE(zone.changed());
+        ASSERT_EQ(zone.addressCount(), 1);
+
+        ASSERT_TRUE(zone.loadAddressesText(text));
+        ASSERT_EQ(text.trimmed(), zone.textInline().trimmed());
+    }
 }
 
 TEST_F(NetUtilTest, taskStoreThread)

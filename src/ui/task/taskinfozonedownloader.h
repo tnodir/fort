@@ -5,12 +5,13 @@
 #include <QList>
 #include <QString>
 
+#include <conf/zone.h>
+
 #include "taskinfo.h"
 
 class HostRange;
 class HostZonesDb;
 class TaskZoneDownloader;
-class Zone;
 class ZoneSourceWrapper;
 
 struct ZonesData
@@ -111,7 +112,7 @@ private:
     static QString zoneFormData(const Zone &zone, const ZoneSourceWrapper &zoneSource);
     static QString zoneJsonFilter(const Zone &zone, const ZoneSourceWrapper &zoneSource);
 
-    void addSubResult(TaskZoneDownloader *worker, bool success);
+    void addSubResult(TaskZoneDownloader *worker);
 
     static void addZoneData(ZonesData &zones, const TaskZoneDownloader &worker);
 
@@ -129,13 +130,15 @@ private:
 private:
     static constexpr quint32 allZonesMask = ~quint32(0);
 
-    bool m_success = false;
+    bool m_success = false; // of all the run's enabled Zones
     int m_zoneIndex = 0;
 
     quint32 m_runZonesMask = allZonesMask;
     quint32 m_pendingZonesMask = 0;
 
     QStringList m_zoneNames;
+
+    Zone m_zone; // of the current worker, as of its start
 
     ZonesData m_zones;
 };
