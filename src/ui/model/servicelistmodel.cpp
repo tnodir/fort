@@ -220,7 +220,8 @@ QVariant ServiceListModel::dataToolTip(const QModelIndex &index) const
     if (trackText.isEmpty())
         return text;
 
-    return text.toString() + "\n\n" + trackText;
+    // The isolated name doesn't set the text's direction
+    return QString(QChar(0x2068) + text.toString() + QChar(0x2069) + "\n\n" + trackText);
 }
 
 QVariant ServiceListModel::dataDecoration(const QModelIndex &index) const
