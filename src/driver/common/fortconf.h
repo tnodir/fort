@@ -74,8 +74,9 @@ typedef struct fort_conf_flags
             UINT32 log_allowed_conn : 1;
             UINT32 log_blocked_conn : 1;
             UINT32 log_alerted_conn : 1;
+            UINT32 log_dns_queries : 1; /* to the DNS Forwarder */
 
-            UINT32 reserved_flags : 4; /* not used */
+            UINT32 reserved_flags : 3; /* not used */
         };
     };
 } FORT_CONF_FLAGS, *PFORT_CONF_FLAGS;

@@ -33,6 +33,7 @@ protected slots:
 
 private:
     void retranslateServers();
+    void retranslateLogQueries();
 
     void setupUi();
     void setupForwarderBox();
@@ -85,6 +86,7 @@ private:
     QCheckBox *m_cbRedirectByNrpt = nullptr;
     QCheckBox *m_cbAllowUnqualifiedQuery = nullptr;
     QCheckBox *m_cbBlockPorts = nullptr;
+    QCheckBox *m_cbLogQueries = nullptr;
     QLabel *m_labelBlockZones = nullptr;
     HostZonesSelector *m_btBlockZones = nullptr;
 

@@ -1117,6 +1117,10 @@ Si está desactivado, se bloquean las conexiones UDP de los programas a Internet
         <translation>Redirección al proxy perdida por Windows</translation>
     </message>
     <message>
+        <source>Query to the DNS Forwarder</source>
+        <translation>Consulta al Reenviador DNS</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>Desconocido</translation>
     </message>
@@ -1401,6 +1405,32 @@ aunque un filtro host() los incluya</translation>
     <message>
         <source>Block ports 53 and 853 for other programs</source>
         <translation>Bloquear los puertos 53 y 853 para otros programas</translation>
+    </message>
+    <message>
+        <source>Collect the programs&apos; queries to the DNS Forwarder</source>
+        <translation>Registrar las consultas de los programas al Reenviador DNS</translation>
+    </message>
+    <message>
+        <source>Show the programs&apos; connections to the DNS Forwarder in the Connections,
+when the &quot;Collect allowed connections&quot; option is on,
+both in the Options and for the program itself.
+
+With &quot;Alerted only&quot; on, only the alerted programs&apos; queries are shown.
+
+Each query takes a row: the old connections are removed sooner by their limit.
+
+The names resolved by the system are asked by its DNS Client (svchost.exe),
+not by the program itself</source>
+        <translation>Mostrar en Conexiones las conexiones de los programas al Reenviador DNS,
+cuando la opción &quot;Registrar conexiones permitidas&quot; está activada,
+tanto en las Opciones como en el propio programa.
+
+Con &quot;Solo alertas&quot; activado, solo se muestran las consultas de los programas con alerta.
+
+Cada consulta ocupa una fila: las conexiones antiguas se eliminan antes por su límite.
+
+Los nombres resueltos por el sistema los consulta su cliente DNS (svchost.exe),
+no el propio programa</translation>
     </message>
     <message>
         <source>Upstream DNS servers:</source>

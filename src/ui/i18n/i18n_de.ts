@@ -1117,6 +1117,10 @@ Wenn ausgeschaltet, werden die UDP-Verbindungen der Programme zum Internet block
         <translation>Proxy-Umleitung von Windows verloren</translation>
     </message>
     <message>
+        <source>Query to the DNS Forwarder</source>
+        <translation>Anfrage an die DNS-Weiterleitung</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>Unbekannt</translation>
     </message>
@@ -1401,6 +1405,32 @@ auch wenn ein host()-Filter sie aufführt</translation>
     <message>
         <source>Block ports 53 and 853 for other programs</source>
         <translation>Ports 53 und 853 für andere Programme blockieren</translation>
+    </message>
+    <message>
+        <source>Collect the programs&apos; queries to the DNS Forwarder</source>
+        <translation>Anfragen der Programme an die DNS-Weiterleitung sammeln</translation>
+    </message>
+    <message>
+        <source>Show the programs&apos; connections to the DNS Forwarder in the Connections,
+when the &quot;Collect allowed connections&quot; option is on,
+both in the Options and for the program itself.
+
+With &quot;Alerted only&quot; on, only the alerted programs&apos; queries are shown.
+
+Each query takes a row: the old connections are removed sooner by their limit.
+
+The names resolved by the system are asked by its DNS Client (svchost.exe),
+not by the program itself</source>
+        <translation>Die Verbindungen der Programme zur DNS-Weiterleitung unter Verbindungen anzeigen,
+wenn die Option &quot;Sammle erlaubte Verbindungen&quot; aktiviert ist,
+sowohl in den Optionen als auch beim Programm selbst.
+
+Mit &quot;Nur gewarnt&quot; werden nur die Anfragen der Programme mit Alarm angezeigt.
+
+Jede Anfrage belegt eine Zeile: Alte Verbindungen werden durch ihr Limit früher entfernt.
+
+Die vom System aufgelösten Namen fragt dessen DNS-Client (svchost.exe) ab,
+nicht das Programm selbst</translation>
     </message>
     <message>
         <source>Upstream DNS servers:</source>

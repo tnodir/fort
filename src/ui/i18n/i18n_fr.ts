@@ -1117,6 +1117,10 @@ Si désactivé, les connexions UDP des programmes vers Internet sont bloquées.<
         <translation>Redirection vers le proxy perdue par Windows</translation>
     </message>
     <message>
+        <source>Query to the DNS Forwarder</source>
+        <translation>Requête au Redirecteur DNS</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>Inconnu</translation>
     </message>
@@ -1401,6 +1405,32 @@ même si un filtre host() les liste</translation>
     <message>
         <source>Block ports 53 and 853 for other programs</source>
         <translation>Bloquer les ports 53 et 853 pour les autres programmes</translation>
+    </message>
+    <message>
+        <source>Collect the programs&apos; queries to the DNS Forwarder</source>
+        <translation>Collecter les requêtes des programmes au Redirecteur DNS</translation>
+    </message>
+    <message>
+        <source>Show the programs&apos; connections to the DNS Forwarder in the Connections,
+when the &quot;Collect allowed connections&quot; option is on,
+both in the Options and for the program itself.
+
+With &quot;Alerted only&quot; on, only the alerted programs&apos; queries are shown.
+
+Each query takes a row: the old connections are removed sooner by their limit.
+
+The names resolved by the system are asked by its DNS Client (svchost.exe),
+not by the program itself</source>
+        <translation>Afficher dans les Connexions les connexions des programmes au Redirecteur DNS,
+lorsque l&apos;option « Collecter les connexions autorisées » est activée,
+à la fois dans les Options et pour le programme lui-même.
+
+Avec « Alerté seulement », seules les requêtes des programmes avec alerte sont affichées.
+
+Chaque requête occupe une ligne : les anciennes connexions sont supprimées plus tôt par leur limite.
+
+Les noms résolus par le système sont demandés par son client DNS (svchost.exe),
+et non par le programme lui-même</translation>
     </message>
     <message>
         <source>Upstream DNS servers:</source>

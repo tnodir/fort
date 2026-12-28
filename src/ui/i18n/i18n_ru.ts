@@ -1117,6 +1117,10 @@ IPv6-сокет, из которого отправляют и на IPv4, раб
         <translation>Перенаправление на прокси потеряно Windows</translation>
     </message>
     <message>
+        <source>Query to the DNS Forwarder</source>
+        <translation>Запрос к DNS-ретранслятору</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>Неизвестно</translation>
     </message>
@@ -1401,6 +1405,32 @@ even if a host() filter lists them</source>
     <message>
         <source>Block ports 53 and 853 for other programs</source>
         <translation>Блокировать порты 53 и 853 для других программ</translation>
+    </message>
+    <message>
+        <source>Collect the programs&apos; queries to the DNS Forwarder</source>
+        <translation>Собирать запросы программ к DNS-ретранслятору</translation>
+    </message>
+    <message>
+        <source>Show the programs&apos; connections to the DNS Forwarder in the Connections,
+when the &quot;Collect allowed connections&quot; option is on,
+both in the Options and for the program itself.
+
+With &quot;Alerted only&quot; on, only the alerted programs&apos; queries are shown.
+
+Each query takes a row: the old connections are removed sooner by their limit.
+
+The names resolved by the system are asked by its DNS Client (svchost.exe),
+not by the program itself</source>
+        <translation>Показывать соединения программ с DNS-ретранслятором в Соединениях,
+когда опция &quot;Собирать разрешённые соединения&quot; включена
+и в Опциях, и у самой программы.
+
+При включённом &quot;Только оповещения&quot; видны запросы только программ с оповещением.
+
+Каждый запрос занимает строку: старые соединения раньше удаляются по их лимиту.
+
+Имена, разрешаемые системой, запрашивает её DNS-клиент (svchost.exe),
+а не сама программа</translation>
     </message>
     <message>
         <source>Upstream DNS servers:</source>

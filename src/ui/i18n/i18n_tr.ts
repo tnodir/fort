@@ -1117,6 +1117,10 @@ Kapalıyken, programların İnternet&apos;e UDP bağlantıları engellenir.</tra
         <translation>Proxy Yönlendirmesi Windows Tarafından Kaybedildi</translation>
     </message>
     <message>
+        <source>Query to the DNS Forwarder</source>
+        <translation>DNS Yönlendiriciye Sorgu</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>Bilinmeyen</translation>
     </message>
@@ -1401,6 +1405,32 @@ bir host() filtresi listelese bile bulunmaz</translation>
     <message>
         <source>Block ports 53 and 853 for other programs</source>
         <translation>Diğer Programlar için 53 ve 853 Portlarını Engelle</translation>
+    </message>
+    <message>
+        <source>Collect the programs&apos; queries to the DNS Forwarder</source>
+        <translation>Programların DNS Yönlendiriciye Sorgularını Topla</translation>
+    </message>
+    <message>
+        <source>Show the programs&apos; connections to the DNS Forwarder in the Connections,
+when the &quot;Collect allowed connections&quot; option is on,
+both in the Options and for the program itself.
+
+With &quot;Alerted only&quot; on, only the alerted programs&apos; queries are shown.
+
+Each query takes a row: the old connections are removed sooner by their limit.
+
+The names resolved by the system are asked by its DNS Client (svchost.exe),
+not by the program itself</source>
+        <translation>&quot;İzin Verilen Bağlantıları Topla&quot; seçeneği
+hem Ayarlar&apos;da hem de programın kendisinde açıkken
+programların DNS Yönlendiriciye bağlantılarını Bağlantılar&apos;da gösterin.
+
+&quot;Yalnızca Uyarı Verilenler&quot; açıkken yalnızca uyarılı programların sorguları gösterilir.
+
+Her sorgu bir satır kaplar: eski bağlantılar sınırları nedeniyle daha erken silinir.
+
+Sistemin çözümlediği adları programın kendisi değil,
+sistemin DNS İstemcisi (svchost.exe) sorgular</translation>
     </message>
     <message>
         <source>Upstream DNS servers:</source>

@@ -1117,6 +1117,10 @@ Gdy wyłączone, połączenia UDP programów z Internetem są blokowane.</transl
         <translation>Przekierowanie do proxy utracone przez Windows</translation>
     </message>
     <message>
+        <source>Query to the DNS Forwarder</source>
+        <translation>Zapytanie do Przekazywania DNS</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>Nieznany</translation>
     </message>
@@ -1401,6 +1405,32 @@ nawet jeśli wymienia je filtr host()</translation>
     <message>
         <source>Block ports 53 and 853 for other programs</source>
         <translation>Blokuj porty 53 i 853 dla innych programów</translation>
+    </message>
+    <message>
+        <source>Collect the programs&apos; queries to the DNS Forwarder</source>
+        <translation>Zbieraj zapytania programów do Przekazywania DNS</translation>
+    </message>
+    <message>
+        <source>Show the programs&apos; connections to the DNS Forwarder in the Connections,
+when the &quot;Collect allowed connections&quot; option is on,
+both in the Options and for the program itself.
+
+With &quot;Alerted only&quot; on, only the alerted programs&apos; queries are shown.
+
+Each query takes a row: the old connections are removed sooner by their limit.
+
+The names resolved by the system are asked by its DNS Client (svchost.exe),
+not by the program itself</source>
+        <translation>Pokazuj w Połączeniach połączenia programów z Przekazywaniem DNS,
+gdy opcja „Zbieraj dozwolone połączenia” jest włączona
+zarówno w Opcjach, jak i dla samego programu.
+
+Z włączoną opcją „Tylko ostrzeżenia” widać tylko zapytania programów z alertem.
+
+Każde zapytanie zajmuje wiersz: stare połączenia są wcześniej usuwane przez ich limit.
+
+O nazwy rozwiązywane przez system pyta jego klient DNS (svchost.exe),
+a nie sam program</translation>
     </message>
     <message>
         <source>Upstream DNS servers:</source>

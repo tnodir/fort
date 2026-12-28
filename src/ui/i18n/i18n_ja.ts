@@ -1117,6 +1117,10 @@ IPv4 にも送信する IPv6 ソケットは IPv6 のみを使用し、インタ
         <translation>Windows がプロキシへのリダイレクトを消失</translation>
     </message>
     <message>
+        <source>Query to the DNS Forwarder</source>
+        <translation>DNS フォワーダーへのクエリ</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>不明</translation>
     </message>
@@ -1401,6 +1405,32 @@ host() フィルターに記載されていても見つかりません</translat
     <message>
         <source>Block ports 53 and 853 for other programs</source>
         <translation>他のプログラムのポート 53 と 853 をブロック</translation>
+    </message>
+    <message>
+        <source>Collect the programs&apos; queries to the DNS Forwarder</source>
+        <translation>プログラムの DNS フォワーダーへのクエリを収集する</translation>
+    </message>
+    <message>
+        <source>Show the programs&apos; connections to the DNS Forwarder in the Connections,
+when the &quot;Collect allowed connections&quot; option is on,
+both in the Options and for the program itself.
+
+With &quot;Alerted only&quot; on, only the alerted programs&apos; queries are shown.
+
+Each query takes a row: the old connections are removed sooner by their limit.
+
+The names resolved by the system are asked by its DNS Client (svchost.exe),
+not by the program itself</source>
+        <translation>「許可された接続を収集する」オプションが
+オプションとプログラム自体の両方でオンのとき、
+プログラムの DNS フォワーダーへの接続を「接続」に表示します。
+
+「警告のみ」がオンのときは、警告のあるプログラムのクエリのみが表示されます。
+
+クエリごとに 1 行を使うため、古い接続は上限により早く削除されます。
+
+システムが解決する名前は、プログラム自身ではなく
+システムの DNS クライアント (svchost.exe) が問い合わせます</translation>
     </message>
     <message>
         <source>Upstream DNS servers:</source>

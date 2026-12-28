@@ -57,6 +57,7 @@ inline static BOOL fort_conf_conn_loopback_allowed(PFORT_CONF_META_CONN conn,
     if (conf_flags.dns_forwarder_enabled && fort_conf_conn_is_forwarder_query(conn)) {
         /* The Service's DNS Forwarder asked by the loopback, even with the locals filtered */
         conn->act.permit_hard = TRUE;
+        conn->reason = FORT_CONN_REASON_DNS_FORWARDER_QUERY;
         return TRUE;
     }
 
@@ -91,6 +92,19 @@ FORT_API BOOL fort_conf_conn_local_allowed(PFORT_CONF_META_CONN conn,
     }
 
     return FALSE;
+}
+
+FORT_API BOOL fort_conf_conn_dns_query_logged(
+        PCFORT_CONF_META_CONN conn, const FORT_CONF_FLAGS conf_flags)
+{
+    if (conn->reason != FORT_CONN_REASON_DNS_FORWARDER_QUERY)
+        return FALSE;
+
+    /* Without a flow context, the reauthorized one isn't known to be logged already */
+    if (conn->is_reauth)
+        return FALSE;
+
+    return conf_flags.filter_enabled && conf_flags.log_dns_queries;
 }
 
 inline static BOOL fort_conf_conn_zone_filtered(

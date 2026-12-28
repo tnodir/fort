@@ -1103,6 +1103,10 @@ When off, the programs&apos; UDP connections to the Internet are blocked.</sourc
         <translation></translation>
     </message>
     <message>
+        <source>Query to the DNS Forwarder</source>
+        <translation></translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation></translation>
     </message>
@@ -1374,6 +1378,23 @@ even if a host() filter lists them</source>
     </message>
     <message>
         <source>Block ports 53 and 853 for other programs</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Collect the programs&apos; queries to the DNS Forwarder</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Show the programs&apos; connections to the DNS Forwarder in the Connections,
+when the &quot;Collect allowed connections&quot; option is on,
+both in the Options and for the program itself.
+
+With &quot;Alerted only&quot; on, only the alerted programs&apos; queries are shown.
+
+Each query takes a row: the old connections are removed sooner by their limit.
+
+The names resolved by the system are asked by its DNS Client (svchost.exe),
+not by the program itself</source>
         <translation></translation>
     </message>
     <message>

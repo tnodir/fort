@@ -1117,6 +1117,10 @@ Când este dezactivat, conexiunile UDP ale programelor la Internet sunt blocate.
         <translation>Redirecționarea către proxy pierdută de Windows</translation>
     </message>
     <message>
+        <source>Query to the DNS Forwarder</source>
+        <translation>Interogare către Redirecționarea DNS</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>Necunoscut</translation>
     </message>
@@ -1401,6 +1405,32 @@ chiar dacă un filtru host() le enumeră</translation>
     <message>
         <source>Block ports 53 and 853 for other programs</source>
         <translation>Blochează porturile 53 și 853 pentru alte programe</translation>
+    </message>
+    <message>
+        <source>Collect the programs&apos; queries to the DNS Forwarder</source>
+        <translation>Colectează interogările programelor către Redirecționarea DNS</translation>
+    </message>
+    <message>
+        <source>Show the programs&apos; connections to the DNS Forwarder in the Connections,
+when the &quot;Collect allowed connections&quot; option is on,
+both in the Options and for the program itself.
+
+With &quot;Alerted only&quot; on, only the alerted programs&apos; queries are shown.
+
+Each query takes a row: the old connections are removed sooner by their limit.
+
+The names resolved by the system are asked by its DNS Client (svchost.exe),
+not by the program itself</source>
+        <translation>Afișează în Conexiuni conexiunile programelor către Redirecționarea DNS,
+când opțiunea „Colectează conexiunile permise” este activată
+atât în Opțiuni, cât și pentru programul însuși.
+
+Cu „Doar alertate” activat, sunt afișate doar interogările programelor cu alertă.
+
+Fiecare interogare ocupă un rând: conexiunile vechi sunt eliminate mai devreme de limita lor.
+
+Numele rezolvate de sistem sunt interogate de clientul DNS al acestuia (svchost.exe),
+nu de programul însuși</translation>
     </message>
     <message>
         <source>Upstream DNS servers:</source>

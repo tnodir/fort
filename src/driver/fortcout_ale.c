@@ -878,26 +878,55 @@ inline static void fort_callout_ale_check_conf(PCFORT_CALLOUT_ARG ca, PFORT_CALL
     fort_callout_ale_classify_action(ca, conn);
 }
 
-inline static void fort_callout_ale_by_conf(PCFORT_CALLOUT_ARG ca, PFORT_CALLOUT_ALE_EXTRA cx,
-        PFORT_DEVICE_CONF device_conf, const FORT_CONF_FLAGS conf_flags)
+inline static PFORT_CONF_REF fort_callout_ale_conf_ref_take(PFORT_DEVICE_CONF device_conf)
 {
     const BOOL ps_enumerated = fort_device_flag(device_conf, FORT_DEVICE_PS_ENUMERATED) != 0;
 
-    PFORT_CONF_REF conf_ref = ps_enumerated ? fort_conf_ref_take(device_conf) : NULL;
+    return ps_enumerated ? fort_conf_ref_take(device_conf) : NULL;
+}
+
+/* Completes the log's read request filled by the Conf's check */
+inline static void fort_callout_ale_conf_ref_put(
+        PFORT_CALLOUT_ALE_EXTRA cx, PFORT_DEVICE_CONF device_conf, PFORT_CONF_REF conf_ref)
+{
+    fort_conf_ref_put(device_conf, conf_ref);
+
+    fort_buffer_irp_complete(&cx->irp_info, STATUS_SUCCESS);
+}
+
+/* The DNS Forwarder's query is allowed without the Conf: its App is found to log it only */
+inline static void fort_callout_ale_log_dns_query(PCFORT_CALLOUT_ARG ca, PFORT_CALLOUT_ALE_EXTRA cx,
+        PFORT_DEVICE_CONF device_conf, const FORT_CONF_FLAGS conf_flags)
+{
+    PFORT_CONF_META_CONN conn = &cx->conn;
+
+    if (!fort_conf_conn_dns_query_logged(conn, conf_flags))
+        return;
+
+    PFORT_CONF_REF conf_ref = fort_callout_ale_conf_ref_take(device_conf);
+    if (conf_ref == NULL)
+        return;
+
+    if (fort_callout_ale_log_conn_check(ca, conn, conf_ref, conf_flags)) {
+        fort_callout_ale_log_conn(cx);
+    }
+
+    fort_callout_ale_conf_ref_put(cx, device_conf, conf_ref);
+}
+
+inline static void fort_callout_ale_by_conf(PCFORT_CALLOUT_ARG ca, PFORT_CALLOUT_ALE_EXTRA cx,
+        PFORT_DEVICE_CONF device_conf, const FORT_CONF_FLAGS conf_flags)
+{
+    PFORT_CONF_REF conf_ref = fort_callout_ale_conf_ref_take(device_conf);
 
     if (conf_ref == NULL) {
         fort_callout_ale_classify_boot_action(ca, device_conf);
         return;
     }
 
-    PFORT_IRP_INFO irp_info = &cx->irp_info;
-    irp_info->irp = NULL;
-
     fort_callout_ale_check_conf(ca, cx, conf_ref, conf_flags);
 
-    fort_conf_ref_put(device_conf, conf_ref);
-
-    fort_buffer_irp_complete(irp_info, STATUS_SUCCESS);
+    fort_callout_ale_conf_ref_put(cx, device_conf, conf_ref);
 }
 
 FORT_API void fort_callout_ale_conn_free(PFORT_CONF_META_CONN conn)
@@ -955,6 +984,7 @@ static void fort_callout_ale_classify_conn(PFORT_CALLOUT_ARG ca)
     fort_callout_proxy_fill_meta(ca, &cx, conf_flags);
 
     if (fort_conf_conn_local_allowed(conn, conf_flags, cx.relay_ports, filter_loopback)) {
+        fort_callout_ale_log_dns_query(ca, &cx, device_conf, conf_flags);
         fort_callout_ale_classify_permit(ca, conn);
     } else {
         fort_callout_ale_by_conf(ca, &cx, device_conf, conf_flags);

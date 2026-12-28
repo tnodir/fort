@@ -676,6 +676,7 @@ QString ConnListModel::reasonText(FortConnReason reason)
         QT_TR_NOOP("Proxy relay of unknown program"),
         QT_TR_NOOP("Not bound to its interface"),
         QT_TR_NOOP("Proxy redirect lost by Windows"),
+        QT_TR_NOOP("Query to the DNS Forwarder"),
     };
     static_assert(
             std::size(reasonTexts) == FORT_CONN_REASON_COUNT - FORT_CONN_REASON_IP_BLOCK_INET);
@@ -719,6 +720,7 @@ QString ConnListModel::reasonIconPath(FortConnReason reason)
         ":/icons/error.png",
         ":/icons/disconnect.png",
         ":/icons/disconnect.png",
+        ":/icons/server_components.png",
     };
     static_assert(
             std::size(reasonIcons) == FORT_CONN_REASON_COUNT - FORT_CONN_REASON_IP_BLOCK_INET);

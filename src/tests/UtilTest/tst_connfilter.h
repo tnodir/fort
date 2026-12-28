@@ -347,7 +347,7 @@ TEST_F(ConnFilterTest, localAddresses)
     conn.remote_port = 53;
     ASSERT_TRUE(connAllowed("C:\\App\\unknown.exe", conn));
     ASSERT_TRUE(conn.act.permit_hard);
-    ASSERT_EQ(conn.reason, FORT_CONN_REASON_UNKNOWN);
+    ASSERT_EQ(conn.reason, FORT_CONN_REASON_DNS_FORWARDER_QUERY);
 
     conn = {
         .isIPv6 = true,
@@ -380,6 +380,51 @@ TEST_F(ConnFilterTest, localAddresses)
     conn.is_loopback = true;
     conn.remote_port = 53;
     ASSERT_FALSE(connAllowed("C:\\App\\unknown.exe", conn));
+}
+
+TEST_F(ConnFilterTest, dnsQueryLogged)
+{
+    const auto queryLogged = [&](const char *ip, UINT16 port = 53, bool isReauth = false) {
+        FORT_CONF_META_CONN conn = connFilterConn(ip);
+        conn.is_loopback = true;
+        conn.remote_port = port;
+
+        if (!connAllowed("C:\\App\\unknown.exe", conn))
+            return false;
+
+        conn.is_reauth = isReauth; // reset by the filter
+
+        return bool(fort_conf_conn_dns_query_logged(&conn, *confFlags()));
+    };
+
+    // Not logged by default
+    ASSERT_FALSE(m_conf.logDnsQueries());
+
+    confFlags()->dns_forwarder_enabled = true;
+    ASSERT_FALSE(queryLogged("127.0.0.1"));
+
+    // Logged by the option, with the locals filtered or not
+    m_conf.setLogDnsQueries(true);
+    writeConf({ .isService = true });
+    ASSERT_FALSE(queryLogged("127.0.0.1")); // the DNS Forwarder is disabled
+
+    confFlags()->dns_forwarder_enabled = true;
+    ASSERT_TRUE(queryLogged("127.0.0.1"));
+
+    confFlags()->filter_locals = true;
+    ASSERT_TRUE(queryLogged("127.0.0.1"));
+
+    // Once
+    ASSERT_FALSE(queryLogged("127.0.0.1", 53, /*isReauth=*/true));
+
+    // Not the DNS Forwarder's address or port
+    confFlags()->filter_locals = false;
+    ASSERT_FALSE(queryLogged("127.0.0.2"));
+    ASSERT_FALSE(queryLogged("127.0.0.1", 80));
+
+    // Not with the filter disabled
+    confFlags()->filter_enabled = false;
+    ASSERT_FALSE(queryLogged("127.0.0.1"));
 }
 
 TEST_F(ConnFilterTest, blockInetTraffic)

@@ -1117,6 +1117,10 @@ IPv4로도 보내는 IPv6 소켓은 IPv6로만 전송되며, 인터페이스에 
         <translation>Windows가 프록시 리디렉션을 잃음</translation>
     </message>
     <message>
+        <source>Query to the DNS Forwarder</source>
+        <translation>DNS 전달자에 대한 쿼리</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>알 수 없음</translation>
     </message>
@@ -1401,6 +1405,32 @@ host() 필터에 나열되어 있어도 찾을 수 없습니다</translation>
     <message>
         <source>Block ports 53 and 853 for other programs</source>
         <translation>다른 프로그램의 포트 53 및 853 차단</translation>
+    </message>
+    <message>
+        <source>Collect the programs&apos; queries to the DNS Forwarder</source>
+        <translation>프로그램의 DNS 전달자 쿼리 집계</translation>
+    </message>
+    <message>
+        <source>Show the programs&apos; connections to the DNS Forwarder in the Connections,
+when the &quot;Collect allowed connections&quot; option is on,
+both in the Options and for the program itself.
+
+With &quot;Alerted only&quot; on, only the alerted programs&apos; queries are shown.
+
+Each query takes a row: the old connections are removed sooner by their limit.
+
+The names resolved by the system are asked by its DNS Client (svchost.exe),
+not by the program itself</source>
+        <translation>&quot;허용된 연결 집계&quot; 옵션이
+옵션과 프로그램 자체에서 모두 켜져 있을 때
+프로그램의 DNS 전달자 연결을 연결에 표시합니다.
+
+&quot;경고만&quot;이 켜져 있으면 알림이 있는 프로그램의 쿼리만 표시됩니다.
+
+쿼리마다 한 행을 차지하므로 오래된 연결이 개수 제한에 따라 더 빨리 삭제됩니다.
+
+시스템이 확인하는 이름은 프로그램 자체가 아니라
+시스템의 DNS 클라이언트(svchost.exe)가 질의합니다</translation>
     </message>
     <message>
         <source>Upstream DNS servers:</source>

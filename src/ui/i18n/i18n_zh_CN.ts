@@ -1117,6 +1117,10 @@ When off, the programs&apos; UDP connections to the Internet are blocked.</sourc
         <translation>Windows 丢失了到代理的重定向</translation>
     </message>
     <message>
+        <source>Query to the DNS Forwarder</source>
+        <translation>对 DNS 转发器的查询</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>未知</translation>
     </message>
@@ -1401,6 +1405,32 @@ even if a host() filter lists them</source>
     <message>
         <source>Block ports 53 and 853 for other programs</source>
         <translation>为其他应用程序阻止端口 53 和 853</translation>
+    </message>
+    <message>
+        <source>Collect the programs&apos; queries to the DNS Forwarder</source>
+        <translation>收集应用程序对 DNS 转发器的查询</translation>
+    </message>
+    <message>
+        <source>Show the programs&apos; connections to the DNS Forwarder in the Connections,
+when the &quot;Collect allowed connections&quot; option is on,
+both in the Options and for the program itself.
+
+With &quot;Alerted only&quot; on, only the alerted programs&apos; queries are shown.
+
+Each query takes a row: the old connections are removed sooner by their limit.
+
+The names resolved by the system are asked by its DNS Client (svchost.exe),
+not by the program itself</source>
+        <translation>在选项中和应用程序自身都启用
+“收集已允许的连接”选项时，
+在“连接”中显示应用程序到 DNS 转发器的连接。
+
+启用“仅提示”时，仅显示有提示的应用程序的查询。
+
+每个查询占一行：旧连接会因其数量上限而更早被删除。
+
+由系统解析的名称由其 DNS 客户端 (svchost.exe) 查询，
+而不是由应用程序本身查询</translation>
     </message>
     <message>
         <source>Upstream DNS servers:</source>

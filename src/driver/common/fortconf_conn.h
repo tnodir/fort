@@ -60,6 +60,10 @@ FORT_API BOOL fort_conf_conn_local_allowed(PFORT_CONF_META_CONN conn,
         const FORT_CONF_FLAGS conf_flags, const FORT_CONF_RELAY_PORTS relay_ports,
         BOOL filter_loopback);
 
+/* Is the query to the DNS Forwarder, allowed by fort_conf_conn_local_allowed(), to be logged */
+FORT_API BOOL fort_conf_conn_dns_query_logged(
+        PCFORT_CONF_META_CONN conn, const FORT_CONF_FLAGS conf_flags);
+
 /* Returns TRUE, when the connection is decided by the Conf's flags and addresses.
  * Returns FALSE for the allowed one (act.blocked is unset), whose traffic is collected. */
 FORT_API BOOL fort_conf_conn_flags_filtered(

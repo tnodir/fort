@@ -36,6 +36,7 @@ void DnsPage::onResetToDefault()
     m_cbRedirectByNrpt->setChecked(true);
     m_cbAllowUnqualifiedQuery->setChecked(true);
     m_cbBlockPorts->setChecked(false);
+    m_cbLogQueries->setChecked(false);
 
     m_btBlockZones->setMask(0);
     onBlockZonesEdited();
@@ -97,6 +98,7 @@ void DnsPage::onRetranslateUi()
                "no name is resolved.\n"
                "\n"
                "DNS over HTTPS goes to the port 443 of the web sites, which isn't blocked"));
+    retranslateLogQueries();
     m_labelBlockZones->setText(tr("Block Zones:"));
     m_labelBlockZones->setToolTip(tr("The names of the enabled Hosts Zones are not found,\n"
                                      "even if a host() filter lists them"));
@@ -129,6 +131,22 @@ void DnsPage::retranslateServers()
 #endif
     m_labelMixedServers->setText(mixedServersText());
     updateTestResults();
+}
+
+void DnsPage::retranslateLogQueries()
+{
+    m_cbLogQueries->setText(tr("Collect the programs' queries to the DNS Forwarder"));
+    m_cbLogQueries->setToolTip(
+            tr("Show the programs' connections to the DNS Forwarder in the Connections,\n"
+               "when the \"Collect allowed connections\" option is on,\n"
+               "both in the Options and for the program itself.\n"
+               "\n"
+               "With \"Alerted only\" on, only the alerted programs' queries are shown.\n"
+               "\n"
+               "Each query takes a row: the old connections are removed sooner by their limit.\n"
+               "\n"
+               "The names resolved by the system are asked by its DNS Client (svchost.exe),\n"
+               "not by the program itself"));
 }
 
 void DnsPage::retranslateServersComboBox(QComboBox *c)
@@ -200,6 +218,12 @@ void DnsPage::setupForwarderBox()
     });
     m_cbBlockPorts->setObjectName("cbBlockPorts");
 
+    m_cbLogQueries = ControlUtil::createCheckBox(conf().logDnsQueries(), [&](bool checked) {
+        conf().setLogDnsQueries(checked);
+        ctrl()->setFlagsEdited();
+    });
+    m_cbLogQueries->setObjectName("cbLogQueries");
+
     // Block Zones Row
     auto blockZonesLayout = setupBlockZonesLayout();
 
@@ -210,6 +234,7 @@ void DnsPage::setupForwarderBox()
     layout->addWidget(m_cbRedirectByNrpt);
     layout->addWidget(m_cbAllowUnqualifiedQuery);
     layout->addWidget(m_cbBlockPorts);
+    layout->addWidget(m_cbLogQueries);
     layout->addLayout(blockZonesLayout);
 
     m_gbForwarder = new QGroupBox();

@@ -619,6 +619,7 @@ void FortSettings::readConfIni(FirewallConf &conf) const
     conf.setLogAllowedConn(iniBool("logAllowedConn"));
     conf.setLogBlockedConn(iniBool("logBlockedConn", true));
     conf.setLogAlertedConn(iniBool("logAlertedConn"));
+    conf.setLogDnsQueries(iniBool("logDnsQueries"));
     conf.setAppBlockAll(iniBool("appBlockAll", true));
     conf.setAppAllowAll(iniBool("appAllowAll"));
     ini()->endGroup();
@@ -671,6 +672,7 @@ void FortSettings::writeConfIni(const FirewallConf &conf, IniOptions &iniOpt)
         setIniValue("logAllowedConn", conf.logAllowedConn());
         setIniValue("logBlockedConn", conf.logBlockedConn());
         setIniValue("logAlertedConn", conf.logAlertedConn());
+        setIniValue("logDnsQueries", conf.logDnsQueries());
         setIniValue("appBlockAll", conf.appBlockAll());
         setIniValue("appAllowAll", conf.appAllowAll());
         ini()->endGroup();

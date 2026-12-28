@@ -1117,6 +1117,10 @@ Ko je izklopljeno, so povezave UDP programov z internetom blokirane.</translatio
         <translation>Windows je izgubil preusmeritev na proxy</translation>
     </message>
     <message>
+        <source>Query to the DNS Forwarder</source>
+        <translation>Poizvedba Posredovalniku DNS</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>Neznano</translation>
     </message>
@@ -1401,6 +1405,32 @@ tudi če jih navaja filter host()</translation>
     <message>
         <source>Block ports 53 and 853 for other programs</source>
         <translation>Blokiraj vrata 53 in 853 za druge programe</translation>
+    </message>
+    <message>
+        <source>Collect the programs&apos; queries to the DNS Forwarder</source>
+        <translation>Zberi poizvedbe programov Posredovalniku DNS</translation>
+    </message>
+    <message>
+        <source>Show the programs&apos; connections to the DNS Forwarder in the Connections,
+when the &quot;Collect allowed connections&quot; option is on,
+both in the Options and for the program itself.
+
+With &quot;Alerted only&quot; on, only the alerted programs&apos; queries are shown.
+
+Each query takes a row: the old connections are removed sooner by their limit.
+
+The names resolved by the system are asked by its DNS Client (svchost.exe),
+not by the program itself</source>
+        <translation>Prikaži povezave programov s Posredovalnikom DNS v Povezavah,
+ko je možnost »Zberi dovoljene povezave« vklopljena
+tako v Možnostih kot pri samem programu.
+
+Ko je vklopljeno »Samo opozorjeno«, so prikazane le poizvedbe programov z opozorilom.
+
+Vsaka poizvedba zasede vrstico: stare povezave so zaradi njihove omejitve odstranjene prej.
+
+Po imenih, ki jih razrešuje sistem, poizveduje njegov odjemalec DNS (svchost.exe),
+ne program sam</translation>
     </message>
     <message>
         <source>Upstream DNS servers:</source>

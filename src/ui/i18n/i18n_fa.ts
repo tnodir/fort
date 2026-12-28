@@ -1117,6 +1117,10 @@ When off, the programs&apos; UDP connections to the Internet are blocked.</sourc
         <translation>تغییر مسیر به پروکسی توسط Windows از دست رفت</translation>
     </message>
     <message>
+        <source>Query to the DNS Forwarder</source>
+        <translation>پرس‌وجو از بازارسال‌کننده DNS</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>ناشناخته</translation>
     </message>
@@ -1401,6 +1405,32 @@ even if a host() filter lists them</source>
     <message>
         <source>Block ports 53 and 853 for other programs</source>
         <translation>مسدود کردن پورت‌های 53 و 853 برای برنامه‌های دیگر</translation>
+    </message>
+    <message>
+        <source>Collect the programs&apos; queries to the DNS Forwarder</source>
+        <translation>ثبت پرس‌وجوهای برنامه‌ها از بازارسال‌کننده DNS</translation>
+    </message>
+    <message>
+        <source>Show the programs&apos; connections to the DNS Forwarder in the Connections,
+when the &quot;Collect allowed connections&quot; option is on,
+both in the Options and for the program itself.
+
+With &quot;Alerted only&quot; on, only the alerted programs&apos; queries are shown.
+
+Each query takes a row: the old connections are removed sooner by their limit.
+
+The names resolved by the system are asked by its DNS Client (svchost.exe),
+not by the program itself</source>
+        <translation>نمایش اتصال‌های برنامه‌ها به بازارسال‌کننده DNS در اتصال‌ها،
+وقتی گزینه «ثبت اتصال‌های مجاز»
+هم در تنظیمات و هم برای خود برنامه روشن است.
+
+با روشن بودن «فقط موارد هشدار»، تنها پرس‌وجوهای برنامه‌های دارای هشدار نمایش داده می‌شوند.
+
+هر پرس‌وجو یک ردیف می‌گیرد: اتصال‌های قدیمی طبق سقف تعدادشان زودتر حذف می‌شوند.
+
+نام‌هایی را که سیستم تفکیک می‌کند، کلاینت DNS آن (svchost.exe) می‌پرسد،
+نه خود برنامه</translation>
     </message>
     <message>
         <source>Upstream DNS servers:</source>

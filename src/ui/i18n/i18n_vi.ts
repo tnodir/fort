@@ -1117,6 +1117,10 @@ Khi tắt, các kết nối UDP của các chương trình tới Internet bị c
         <translation>Windows làm mất chuyển hướng tới proxy</translation>
     </message>
     <message>
+        <source>Query to the DNS Forwarder</source>
+        <translation>Truy vấn đến Bộ chuyển tiếp DNS</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>Không rõ</translation>
     </message>
@@ -1401,6 +1405,32 @@ ngay cả khi một bộ lọc host() liệt kê chúng</translation>
     <message>
         <source>Block ports 53 and 853 for other programs</source>
         <translation>Chặn cổng 53 và 853 cho các chương trình khác</translation>
+    </message>
+    <message>
+        <source>Collect the programs&apos; queries to the DNS Forwarder</source>
+        <translation>Thu thập các truy vấn của chương trình đến Bộ chuyển tiếp DNS</translation>
+    </message>
+    <message>
+        <source>Show the programs&apos; connections to the DNS Forwarder in the Connections,
+when the &quot;Collect allowed connections&quot; option is on,
+both in the Options and for the program itself.
+
+With &quot;Alerted only&quot; on, only the alerted programs&apos; queries are shown.
+
+Each query takes a row: the old connections are removed sooner by their limit.
+
+The names resolved by the system are asked by its DNS Client (svchost.exe),
+not by the program itself</source>
+        <translation>Hiển thị các kết nối của chương trình đến Bộ chuyển tiếp DNS trong Kết nối,
+khi tùy chọn &quot;Thu thập các kết nối được cho phép&quot; được bật
+cả trong Tùy chọn lẫn cho chính chương trình.
+
+Khi bật &quot;Chỉ cảnh báo&quot;, chỉ hiển thị truy vấn của các chương trình có cảnh báo.
+
+Mỗi truy vấn chiếm một dòng: các kết nối cũ bị xóa sớm hơn theo giới hạn của chúng.
+
+Các tên do hệ thống phân giải được truy vấn bởi DNS Client của hệ thống (svchost.exe),
+không phải bởi chính chương trình</translation>
     </message>
     <message>
         <source>Upstream DNS servers:</source>

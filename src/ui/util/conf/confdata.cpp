@@ -105,6 +105,7 @@ void ConfData::writeConfFlags(const FirewallConf &conf, const ConfDriverState &s
     confFlags->log_allowed_conn = conf.logAllowedConn();
     confFlags->log_blocked_conn = conf.logBlockedConn();
     confFlags->log_alerted_conn = conf.logAlertedConn();
+    confFlags->log_dns_queries = conf.logDnsQueries();
 }
 
 void ConfData::writeAddressRanges(const addrranges_arr_t &addressRanges)

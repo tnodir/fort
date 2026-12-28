@@ -1117,6 +1117,10 @@ Se disattivato, le connessioni UDP dei programmi verso Internet vengono bloccate
         <translation>Reindirizzamento al proxy perso da Windows</translation>
     </message>
     <message>
+        <source>Query to the DNS Forwarder</source>
+        <translation>Query all&apos;Inoltro DNS</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>Sconosciuto</translation>
     </message>
@@ -1401,6 +1405,32 @@ anche se un filtro host() li elenca</translation>
     <message>
         <source>Block ports 53 and 853 for other programs</source>
         <translation>Blocca le porte 53 e 853 per gli altri programmi</translation>
+    </message>
+    <message>
+        <source>Collect the programs&apos; queries to the DNS Forwarder</source>
+        <translation>Raccogli le query dei programmi all&apos;Inoltro DNS</translation>
+    </message>
+    <message>
+        <source>Show the programs&apos; connections to the DNS Forwarder in the Connections,
+when the &quot;Collect allowed connections&quot; option is on,
+both in the Options and for the program itself.
+
+With &quot;Alerted only&quot; on, only the alerted programs&apos; queries are shown.
+
+Each query takes a row: the old connections are removed sooner by their limit.
+
+The names resolved by the system are asked by its DNS Client (svchost.exe),
+not by the program itself</source>
+        <translation>Mostra in Connessioni le connessioni dei programmi all&apos;Inoltro DNS,
+quando l&apos;opzione &quot;Raccogli le connessioni consentite&quot; è attiva,
+sia nelle Opzioni sia per il programma stesso.
+
+Con &quot;Solo in allerta&quot; attivo, sono mostrate solo le query dei programmi con avviso.
+
+Ogni query occupa una riga: le vecchie connessioni sono rimosse prima dal loro limite.
+
+I nomi risolti dal sistema sono richiesti dal suo client DNS (svchost.exe),
+non dal programma stesso</translation>
     </message>
     <message>
         <source>Upstream DNS servers:</source>
