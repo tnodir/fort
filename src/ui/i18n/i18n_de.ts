@@ -3179,13 +3179,6 @@ oder, ohne exklusive Gruppen, IRGENDEINE seiner Gruppen aktiviert ist.</translat
     </message>
 </context>
 <context>
-    <name>InstallationButton</name>
-    <message>
-        <source>Installation</source>
-        <translation>Installation</translation>
-    </message>
-</context>
-<context>
     <name>InstallationWindow</name>
     <message>
         <source>Driver</source>

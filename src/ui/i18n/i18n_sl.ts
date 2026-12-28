@@ -3179,13 +3179,6 @@ brez ekskluzivnih skupin, KATERAKOLI od njegovih skupin.</translation>
     </message>
 </context>
 <context>
-    <name>InstallationButton</name>
-    <message>
-        <source>Installation</source>
-        <translation>Namestitev</translation>
-    </message>
-</context>
-<context>
     <name>InstallationWindow</name>
     <message>
         <source>Driver</source>

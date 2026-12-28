@@ -1,5 +1,6 @@
 #include "mainmenubar.h"
 
+#include <driver/drivermanager.h>
 #include <form/controls/applinks.h>
 #include <form/tray/trayicon.h>
 #include <fortglobal.h>
@@ -56,6 +57,21 @@ void MainMenuBar::setLocked(bool locked)
 
     m_backupMenu->setEnabled(!locked);
     updateCreateReportEnabled();
+}
+
+void MainMenuBar::updateInstallationIcon()
+{
+    QIcon icon = IconCache::icon(":/icons/server_components.png");
+
+    // The action stays enabled: the gray icon is the icon's disabled mode shown as the normal one
+    if (!driverManager()->isDeviceOpened()) {
+        // The tool bar's icon size isn't known yet: take the icon's own one, it's scaled when drawn
+        const QSize size = icon.actualSize(QSize(256, 256));
+
+        icon = QIcon(icon.pixmap(size, QIcon::Disabled));
+    }
+
+    m_actInstallation->setIcon(icon);
 }
 
 void MainMenuBar::updateCreateReportEnabled()
@@ -122,11 +138,13 @@ void MainMenuBar::setupWindowMenu()
 {
     m_windowMenu = addMenu(QString());
 
-    m_actInstallation =
-            m_windowMenu->addAction(IconCache::icon(":/icons/server_components.png"), QString());
+    m_actInstallation = m_windowMenu->addAction(QString());
     m_actInstallation->setObjectName("actInstallation");
     connect(m_actInstallation, &QAction::triggered, windowManager(),
             &WindowManager::showInstallationWindow);
+    connect(driverManager(), &DriverManager::isDeviceOpenedChanged, this,
+            &MainMenuBar::updateInstallationIcon);
+    updateInstallationIcon();
 
     m_actSetupWizard = m_windowMenu->addAction(IconCache::icon(":/icons/wand.png"), QString());
     m_actSetupWizard->setObjectName("actSetupWizard");

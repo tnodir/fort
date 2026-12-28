@@ -3179,13 +3179,6 @@ fără grupuri exclusive, ORICARE dintre grupurile sale este activat.</translati
     </message>
 </context>
 <context>
-    <name>InstallationButton</name>
-    <message>
-        <source>Installation</source>
-        <translation>Instalare</translation>
-    </message>
-</context>
-<context>
     <name>InstallationWindow</name>
     <message>
         <source>Driver</source>

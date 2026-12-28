@@ -3179,13 +3179,6 @@ Bir program yalnızca özel gruplarından HERHANGİ BİRİ etkinse veya
     </message>
 </context>
 <context>
-    <name>InstallationButton</name>
-    <message>
-        <source>Installation</source>
-        <translation>Kurulum</translation>
-    </message>
-</context>
-<context>
     <name>InstallationWindow</name>
     <message>
         <source>Driver</source>

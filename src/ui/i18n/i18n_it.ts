@@ -3179,13 +3179,6 @@ in assenza di gruppi esclusivi, se QUALSIASI suo gruppo è abilitato.</translati
     </message>
 </context>
 <context>
-    <name>InstallationButton</name>
-    <message>
-        <source>Installation</source>
-        <translation>Installazione</translation>
-    </message>
-</context>
-<context>
     <name>InstallationWindow</name>
     <message>
         <source>Driver</source>

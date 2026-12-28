@@ -3179,13 +3179,6 @@ lub, bez grup wyłącznych, DOWOLNA z jego grup jest włączona.</translation>
     </message>
 </context>
 <context>
-    <name>InstallationButton</name>
-    <message>
-        <source>Installation</source>
-        <translation>Instalacja</translation>
-    </message>
-</context>
-<context>
     <name>InstallationWindow</name>
     <message>
         <source>Driver</source>

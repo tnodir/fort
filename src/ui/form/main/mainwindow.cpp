@@ -519,7 +519,7 @@ QWidget *MainWindow::setupHeader()
     m_menuBar = new MainMenuBar(this);
     m_menuBar->setObjectName("menuBar");
 
-    m_toolBar = new MainToolBar(this);
+    m_toolBar = new MainToolBar(this, m_menuBar);
     m_toolBar->setObjectName("toolBar");
 
     layout->addWidget(m_menuBar, 0, 0);

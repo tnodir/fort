@@ -5,19 +5,19 @@
 
 #include <form/controls/actioncheckbox.h>
 #include <form/controls/headerbuttons.h>
-#include <form/controls/installationbutton.h>
 #include <form/tray/trayicon.h>
 #include <fortglobal.h>
 #include <manager/windowmanager.h>
 
+#include "mainmenubar.h"
 #include "mainwindow.h"
 #include "panelsmenu.h"
 
 using namespace Fort;
 
-MainToolBar::MainToolBar(MainWindow *mainWindow) : QToolBar(mainWindow)
+MainToolBar::MainToolBar(MainWindow *mainWindow, MainMenuBar *menuBar) : QToolBar(mainWindow)
 {
-    setupUi(mainWindow);
+    setupUi(mainWindow, menuBar);
 }
 
 void MainToolBar::setLocked(bool locked)
@@ -25,7 +25,7 @@ void MainToolBar::setLocked(bool locked)
     m_panelsMenu->setEnabled(!locked);
 }
 
-void MainToolBar::setupUi(MainWindow *mainWindow)
+void MainToolBar::setupUi(MainWindow *mainWindow, MainMenuBar *menuBar)
 {
     const auto trayMenu = windowManager()->trayIcon()->menu();
 
@@ -43,7 +43,9 @@ void MainToolBar::setupUi(MainWindow *mainWindow)
     addAction(mainWindow->lockAction());
     addAction(mainWindow->unlockAction());
 
-    addWidget(new InstallationButton());
+    addAction(menuBar->installationAction());
+    addAction(menuBar->setupWizardAction());
+    addMenu(menuBar->backupMenu());
 
     auto headerButtons = new HeaderButtons();
     headerButtons->setSeparatorVisible(true);
