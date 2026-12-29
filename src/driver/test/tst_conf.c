@@ -3,6 +3,7 @@
 #include "test.h"
 
 #include "../common/fortconf.h"
+#include "../common/fortconf_app.h"
 #include "../common/fortconf_bind.h"
 #include "../common/fortconf_proxy.h"
 #include "../common/fortdef.h"
@@ -130,6 +131,23 @@ static void test_conf_loopback_app_decided(void)
     conn = (FORT_CONF_META_CONN) { .is_loopback = TRUE, .ip_proto = IpProto_TCP };
     assert(fort_conf_conn_local_allowed(&conn, conf.flags, conf.proxies.relay_ports, TRUE));
     assert(!conn.loopback_app_decided);
+}
+
+static void test_conf_unknown_app_proxy(void)
+{
+    const FORT_APP_PATH path = { .len = 2 * sizeof(WCHAR), .buffer = L"a" };
+
+    FORT_CONF conf = { 0 };
+
+    FORT_CONF_APP_FIND_RESULT app = fort_conf_app_find(&conf, &path, fort_conf_app_exe_find, NULL);
+    assert(app.data.flags.found == 0);
+    assert(app.data.proxy_id == 0);
+
+    conf.proxies.unknown_app_proxy_id = 2;
+
+    app = fort_conf_app_find(&conf, &path, fort_conf_app_exe_find, NULL);
+    assert(app.data.flags.found == 0);
+    assert(app.data.proxy_id == 2);
 }
 
 #define TEST_PATH_WILD   L"**\\ssh.exe"
@@ -375,6 +393,7 @@ static void tst_conf_main(void)
     test_conf_relay_port();
     test_conf_proxy_zoned();
     test_conf_loopback_app_decided();
+    test_conf_unknown_app_proxy();
     test_conf_bind_blocked();
     test_conf_bind_inbound();
     test_conf_bind_ip();

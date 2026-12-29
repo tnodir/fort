@@ -710,6 +710,8 @@ typedef struct fort_conf_relay_ports
 
 typedef struct fort_conf_proxies
 {
+    UCHAR unknown_app_proxy_id; /* of the programs without an App, 0 - no Proxy */
+
     FORT_CONF_RELAY_PORTS relay_ports;
 
     UINT32 locals_mask; /* Proxy ids bit mask: proxy the local addresses too */
@@ -756,7 +758,7 @@ typedef struct fort_conf
     FORT_CONF_FLAGS flags;
 
     UCHAR proc_wild : 1; /* check also wildcard paths on process creation */
-    /* an App has a Proxy, the default one too: check the redirects;
+    /* an App has a Proxy, the default one too, or the unknown Apps: check the redirects;
        stays set after the App's removal until the next whole conf's write */
     UCHAR proxy_apps : 1;
     UCHAR bind_apps : 1; /* an App has a Bind: likewise */

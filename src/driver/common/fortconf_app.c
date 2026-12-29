@@ -171,6 +171,15 @@ inline static PCFORT_APP_ENTRY fort_conf_app_prefix_find(PCFORT_CONF conf, PCFOR
     return NULL;
 }
 
+inline static FORT_CONF_APP_FIND_RESULT fort_conf_app_unknown_result(PCFORT_CONF conf)
+{
+    const FORT_CONF_APP_FIND_RESULT app = {
+        .data.proxy_id = conf->proxies.unknown_app_proxy_id,
+    };
+
+    return app;
+}
+
 FORT_API FORT_CONF_APP_FIND_RESULT fort_conf_app_find(PCFORT_CONF conf, PCFORT_APP_PATH path,
         fort_conf_app_exe_find_func *exe_find_func, PVOID exe_context)
 {
@@ -183,5 +192,6 @@ FORT_API FORT_CONF_APP_FIND_RESULT fort_conf_app_find(PCFORT_CONF conf, PCFORT_A
         app_entry = fort_conf_app_prefix_find(conf, path);
     }
 
-    return fort_conf_app_entry_find_result(app_entry);
+    return (app_entry != NULL) ? fort_conf_app_entry_find_result(app_entry)
+                               : fort_conf_app_unknown_result(conf);
 }
