@@ -14,6 +14,7 @@
 #include "confnamescache.h"
 
 class Proxy;
+struct DefaultProxy;
 
 using walkProxiesCallback = bool(const Proxy &proxy);
 
@@ -34,8 +35,7 @@ public:
     virtual bool deleteProxy(quint8 proxyId);
     virtual bool updateProxyName(quint8 proxyId, const QString &name);
 
-    // 0: Off
-    bool setDefaultProxy(quint8 proxyId);
+    bool setDefaultProxy(const DefaultProxy &defaultProxy);
 
     // The ini's default Proxy may be missing: by a failed save or an imported DB
     void resetMissingDefaultProxy();

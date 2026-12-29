@@ -349,7 +349,7 @@ QIcon AppListModelData::appProxyIcon() const
         return {};
 
     // The Default one is off
-    if (app().hasDefaultProxy() && Fort::conf().defaultProxyId() == 0)
+    if (app().hasDefaultProxy() && Fort::conf().defaultProxy().proxyId == 0)
         return {};
 
     return IconCache::icon(":/icons/link.png");

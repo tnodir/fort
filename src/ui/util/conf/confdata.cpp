@@ -66,6 +66,7 @@ void ConfData::writeConf(const WriteConfArgs &wca, AppParseOptions &opt)
     drvConf->exe_apps_off = exeAppsOff;
 
     drvConf->proxies = wca.state.proxies;
+    drvConf->proxies.unknown_app_proxy_id = wca.conf.defaultProxy().unsetProxyId();
     drvConf->binds = wca.state.binds;
 }
 

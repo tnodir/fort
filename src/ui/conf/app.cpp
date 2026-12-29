@@ -131,16 +131,6 @@ bool App::hasSpeedLimit() const
     return limits.in_limit_id != 0 || limits.out_limit_id != 0;
 }
 
-bool App::hasProxy() const
-{
-    return proxyId != 0;
-}
-
-bool App::hasDefaultProxy() const
-{
-    return proxyId == ProxyIdDefault;
-}
-
 bool App::hasBind() const
 {
     return bindId != 0;
@@ -159,7 +149,26 @@ FORT_SPEED_LIMIT_IDS App::activeSpeedLimits() const
     };
 }
 
-quint8 App::activeProxyId(quint8 defaultProxyId) const
+bool App::hasProxy() const
 {
-    return hasDefaultProxy() ? defaultProxyId : proxyId;
+    return proxyId != ProxyIdUnset;
+}
+
+bool App::hasDefaultProxy() const
+{
+    return proxyId == ProxyIdDefault;
+}
+
+quint8 App::activeProxyId(const DefaultProxy &defaultProxy) const
+{
+    switch (proxyId) {
+    case ProxyIdUnset:
+        return defaultProxy.unsetProxyId();
+    case ProxyIdNone:
+        return 0;
+    case ProxyIdDefault:
+        return defaultProxy.proxyId;
+    default:
+        return proxyId;
+    }
 }

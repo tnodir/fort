@@ -245,7 +245,7 @@ TEST_F(ConfUtilTest, defaultProxyWrite)
     };
 
     conf.resetEdited(FirewallConf::AllEdited);
-    conf.setDefaultProxyId(2);
+    conf.setDefaultProxy({ .proxyId = 2 });
 
     ConfDriverState state;
     state.proxies.zones[1] = { .accept_mask = 0x1 };
@@ -266,7 +266,7 @@ TEST_F(ConfUtilTest, defaultProxyWrite)
     ASSERT_EQ(hostRefs.zonesMask(), 0x3u);
 
     // Without the default Proxy
-    conf.setDefaultProxyId(0);
+    conf.setDefaultProxy({});
 
     ConfBuffer offBuf;
     offBuf.setHostRefs(&hostRefs);
@@ -285,12 +285,89 @@ TEST_F(ConfUtilTest, defaultProxyWrite)
 
     ASSERT_FALSE(proxyApps(noProxyBuf));
 
-    conf.setDefaultProxyId(2);
+    conf.setDefaultProxy({ .proxyId = 2 });
 
     ConfBuffer defaultBuf;
     ASSERT_TRUE(defaultBuf.writeConf(conf, &defaultApps, &envManager));
 
     ASSERT_TRUE(proxyApps(defaultBuf));
+}
+
+TEST_F(ConfUtilTest, defaultProxyAllProgramsWrite)
+{
+    EnvManager envManager;
+    FirewallConf conf;
+
+    App unsetApp;
+    unsetApp.appPath = "C:\\App\\unset.exe";
+
+    App noneApp;
+    noneApp.appPath = "C:\\App\\none.exe";
+    noneApp.proxyId = App::ProxyIdNone;
+
+    App ownApp;
+    ownApp.appPath = "C:\\App\\own.exe";
+    ownApp.proxyId = 3;
+
+    const TestApps testApps({ unsetApp, noneApp, ownApp });
+
+    ConfDriverState state;
+    state.proxies.zones[1] = { .accept_mask = 0x1 };
+
+    conf.resetEdited(FirewallConf::AllEdited);
+
+    const auto appProxyId = [](const ConfBuffer &confBuf, const char *appPath) {
+        const char *data = confBuf.data() + DriverCommon::confIoConfOff();
+        return DriverCommon::confAppFind(data, appPath).data.proxy_id;
+    };
+
+    // Of the Programs selecting it only
+    conf.setDefaultProxy({ .proxyId = 2 });
+
+    HostRefs hostRefs;
+
+    ConfBuffer confBuf;
+    confBuf.setHostRefs(&hostRefs);
+    ASSERT_TRUE(confBuf.writeConf(conf, &testApps, &envManager, state));
+
+    ASSERT_EQ(appProxyId(confBuf, "C:\\App\\unset.exe"), 0);
+    ASSERT_EQ(appProxyId(confBuf, "C:\\App\\none.exe"), 0);
+    ASSERT_EQ(appProxyId(confBuf, "C:\\App\\own.exe"), 3);
+    ASSERT_EQ(appProxyId(confBuf, "C:\\App\\unknown.exe"), 0);
+    ASSERT_EQ(hostRefs.zonesMask(), 0u);
+
+    // Of all Programs
+    conf.setDefaultProxy({ .allPrograms = true, .proxyId = 2 });
+
+    ConfBuffer allBuf;
+    allBuf.setHostRefs(&hostRefs);
+    ASSERT_TRUE(allBuf.writeConf(conf, &testApps, &envManager, state));
+
+    ASSERT_EQ(appProxyId(allBuf, "C:\\App\\unset.exe"), 2);
+    ASSERT_EQ(appProxyId(allBuf, "C:\\App\\none.exe"), 0);
+    ASSERT_EQ(appProxyId(allBuf, "C:\\App\\own.exe"), 3);
+    ASSERT_EQ(appProxyId(allBuf, "C:\\App\\unknown.exe"), 2);
+    ASSERT_EQ(hostRefs.zonesMask(), 0x1u);
+
+    // Without the Programs in the list
+    const TestApps noApps(QList<App> {});
+
+    ConfBuffer unknownBuf;
+    unknownBuf.setHostRefs(&hostRefs);
+    ASSERT_TRUE(unknownBuf.writeConf(conf, &noApps, &envManager, state));
+
+    ASSERT_TRUE(PCFORT_CONF(unknownBuf.data() + DriverCommon::confIoConfOff())->proxy_apps);
+    ASSERT_EQ(appProxyId(unknownBuf, "C:\\App\\unknown.exe"), 2);
+    ASSERT_EQ(hostRefs.zonesMask(), 0x1u);
+
+    // The switched off one
+    conf.setDefaultProxy({ .allPrograms = true });
+
+    ConfBuffer offBuf;
+    ASSERT_TRUE(offBuf.writeConf(conf, &testApps, &envManager));
+
+    ASSERT_EQ(appProxyId(offBuf, "C:\\App\\unset.exe"), 0);
+    ASSERT_EQ(appProxyId(offBuf, "C:\\App\\unknown.exe"), 0);
 }
 
 TEST_F(ConfUtilTest, stringCmp)
@@ -1577,7 +1654,7 @@ TEST_F(ConfUtilTest, flagsToSave)
 
     const QStringList groupsKeys = { "activePeriodEnabled", "activePeriodId", "allowAllNew",
         "appAllowAll", "appBlockAll", "askToConnect", "blockInetTraffic", "blockLanTraffic",
-        "blockTraffic", "defaultProxyId", "filterEnabled" };
+        "blockTraffic", "defaultProxyAll", "defaultProxyId", "filterEnabled" };
 
     QStringList otherKeys = allKeys;
     for (const auto &key : groupsKeys) {

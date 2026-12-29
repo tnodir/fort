@@ -538,6 +538,7 @@ HEADERS += \
     conf/conftimeperiodmanager.h \
     conf/confusages.h \
     conf/confzonemanager.h \
+    conf/defaultproxy.h \
     conf/filtersimconn.h \
     conf/filtersimulator.h \
     conf/firewallconf.h \

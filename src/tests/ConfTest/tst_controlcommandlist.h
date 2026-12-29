@@ -344,7 +344,7 @@ TEST_F(ControlCommandListTest, proxy)
         ASSERT_TRUE(m_confProxyManager.addOrUpdateProxy(proxy));
     }
 
-    Fort::conf().setDefaultProxyId(2);
+    Fort::conf().setDefaultProxy({ .proxyId = 2 });
 
     // Without the password
     const QString line = "acceptZones= default=%1 filterLocalhost=0 host=127.0.0.1 id=%2 name=%3"

@@ -514,7 +514,7 @@ void TrayMenu::updateMenuFlags()
     MenuUtil::selectMenuAction(m_filterModeMenu, conf().filterMode());
 
     m_proxyMenu->setEnabled(editEnabled);
-    selectProxyMenuAction(m_proxyMenu, conf().defaultProxyId());
+    selectProxyMenuAction(m_proxyMenu, conf().defaultProxy().proxyId);
 
     updateActionsEnabled(m_groupFlagActions, editEnabled);
     updateActionsEnabled(m_ruleActions, editEnabled);
@@ -602,7 +602,10 @@ void TrayMenu::saveTrayFlags()
 
     const QAction *proxyAction = m_proxyMenu->defaultAction();
     if (proxyAction) {
-        conf().setDefaultProxyId(proxyAction->data().toUInt());
+        conf().setDefaultProxy({
+                .allPrograms = conf().defaultProxy().allPrograms,
+                .proxyId = quint8(proxyAction->data().toUInt()),
+        });
     }
 
     confManager()->saveFlags();

@@ -1,6 +1,7 @@
 #include "proxiescontroller.h"
 
 #include <conf/confproxymanager.h>
+#include <conf/firewallconf.h>
 #include <fortglobal.h>
 
 using namespace Fort;
@@ -30,5 +31,8 @@ bool ProxiesController::updateProxyName(int proxyId, const QString &name)
 
 void ProxiesController::setDefaultProxy(int proxyId)
 {
-    checkResult(confProxyManager()->setDefaultProxy(proxyId), tr("Cannot set Default Proxy"));
+    DefaultProxy defaultProxy = conf().defaultProxy();
+    defaultProxy.proxyId = proxyId;
+
+    checkResult(confProxyManager()->setDefaultProxy(defaultProxy), tr("Cannot set Default Proxy"));
 }

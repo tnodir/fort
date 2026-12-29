@@ -174,7 +174,7 @@ bool ProxyListModel::isDefaultProxy(const QModelIndex &index) const
     if (ProxyListColumn(index.column()) != ProxyListColumn::Name)
         return false;
 
-    const quint8 defaultProxyId = Fort::conf().defaultProxyId();
+    const quint8 defaultProxyId = Fort::conf().defaultProxy().proxyId;
     if (defaultProxyId == 0)
         return false;
 
@@ -215,7 +215,7 @@ void ProxyListModel::addProxyItems(
 
 QString ProxyListModel::defaultProxyText()
 {
-    const quint8 defaultProxyId = Fort::conf().defaultProxyId();
+    const quint8 defaultProxyId = Fort::conf().defaultProxy().proxyId;
     const QString proxyName =
             (defaultProxyId != 0) ? confProxyManager()->proxyNameById(defaultProxyId) : tr("Off");
 

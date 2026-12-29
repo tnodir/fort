@@ -354,17 +354,17 @@ TEST_F(ConfProxyManagerTest, resetDefaultProxy)
     const auto savedDefaultProxyId = [&] {
         FirewallConf savedConf;
         settings.readConfIni(savedConf);
-        return savedConf.defaultProxyId();
+        return savedConf.defaultProxy().proxyId;
     };
 
     FirewallConf &conf = confManager.conf();
-    conf.setDefaultProxyId(proxy.proxyId);
+    conf.setDefaultProxy({ .allPrograms = true, .proxyId = proxy.proxyId });
     ASSERT_TRUE(confManager.saveFlags());
     ASSERT_EQ(savedDefaultProxyId(), proxy.proxyId);
 
     // The existing default Proxy stays
     confProxyManager.resetMissingDefaultProxy();
-    ASSERT_EQ(conf.defaultProxyId(), proxy.proxyId);
+    ASSERT_EQ(conf.defaultProxy().proxyId, proxy.proxyId);
 
     QSignalSpy removedSpy(&confProxyManager, &ConfProxyManager::proxyRemoved);
 
@@ -373,15 +373,17 @@ TEST_F(ConfProxyManagerTest, resetDefaultProxy)
     ASSERT_TRUE(removedSpy.at(0).at(1).toBool()); // the default Proxy
 
     // The default Proxy is reset and saved
-    ASSERT_EQ(conf.defaultProxyId(), 0);
+    ASSERT_EQ(conf.defaultProxy().proxyId, 0);
+    ASSERT_TRUE(conf.defaultProxy().allPrograms); // stays for the next default Proxy
     ASSERT_EQ(savedDefaultProxyId(), 0);
 
     // The missing default Proxy is reset and saved
-    conf.setDefaultProxyId(proxy.proxyId);
+    conf.setDefaultProxy({ .allPrograms = true, .proxyId = proxy.proxyId });
     ASSERT_TRUE(confManager.saveFlags());
 
     confProxyManager.resetMissingDefaultProxy();
-    ASSERT_EQ(conf.defaultProxyId(), 0);
+    ASSERT_EQ(conf.defaultProxy().proxyId, 0);
+    ASSERT_TRUE(conf.defaultProxy().allPrograms); // stays for the next default Proxy
     ASSERT_EQ(savedDefaultProxyId(), 0);
 }
 

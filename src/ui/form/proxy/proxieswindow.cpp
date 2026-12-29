@@ -209,7 +209,7 @@ void ProxiesWindow::resetDefaultProxy()
 
 void ProxiesWindow::updateDefaultProxyActions()
 {
-    const quint8 defaultProxyId = conf().defaultProxyId();
+    const quint8 defaultProxyId = conf().defaultProxy().proxyId;
     const quint8 proxyId = proxyIdAt(listCurrentIndex());
 
     const bool canSetDefault = (proxyId != 0 && proxyId != defaultProxyId);

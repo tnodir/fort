@@ -194,7 +194,10 @@ bool setDefaultProxy(ProcessCommandResult &r, const QVariantList &args)
         return true;
     }
 
-    if (!Fort::confProxyManager()->setDefaultProxy(proxyId)) {
+    DefaultProxy defaultProxy = Fort::conf().defaultProxy();
+    defaultProxy.proxyId = proxyId;
+
+    if (!Fort::confProxyManager()->setDefaultProxy(defaultProxy)) {
         r.errorMessage = "Cannot set the Default Proxy";
         return false;
     }
@@ -208,7 +211,7 @@ QVariantMap proxyObject(const Proxy &proxy)
     fields.insert("name", proxy.name);
     fields.insert("host", proxy.host);
     fields.insert("port", proxy.port);
-    fields.insert("default", proxy.proxyId == Fort::conf().defaultProxyId());
+    fields.insert("default", proxy.proxyId == Fort::conf().defaultProxy().proxyId);
     fields.insert("id", QVariant::fromValue(proxy.proxyId));
 
     return fields;

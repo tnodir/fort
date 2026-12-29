@@ -7,14 +7,17 @@
 
 #include <common/common_types.h>
 
+#include <conf/defaultproxy.h>
 #include <conf/rule.h>
 #include <util/conf/connapp.h>
 
 class App
 {
 public:
-    // The proxyId of the conf's default Proxy
-    static constexpr quint8 ProxyIdDefault = 0xFF;
+    // The special proxyId-s
+    static constexpr quint8 ProxyIdUnset = 0; // the default Proxy, when it's of all Programs
+    static constexpr quint8 ProxyIdNone = 0xFE; // always without a Proxy
+    static constexpr quint8 ProxyIdDefault = 0xFF; // the conf's default Proxy
 
     enum Action : qint8 {
         ActionBlock = 0,
@@ -58,13 +61,13 @@ public:
     bool hasZone() const;
     bool hasFilters() const;
     bool hasSpeedLimit() const;
-    bool hasProxy() const;
-    bool hasDefaultProxy() const;
     bool hasBind() const;
     bool hasRule() const;
 
     FORT_SPEED_LIMIT_IDS activeSpeedLimits() const;
-    quint8 activeProxyId(quint8 defaultProxyId) const;
+    bool hasProxy() const;
+    bool hasDefaultProxy() const;
+    quint8 activeProxyId(const DefaultProxy &defaultProxy) const;
 
 public:
     bool isWildcard : 1 = false;

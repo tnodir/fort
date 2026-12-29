@@ -4,6 +4,7 @@
 #include <QObject>
 #include <QVariant>
 
+#include "defaultproxy.h"
 #include "inioptions.h"
 
 class AddressGroup;
@@ -145,8 +146,8 @@ public:
     bool proxyEnabled() const { return m_proxyEnabled; }
     void setProxyEnabled(bool v) { m_proxyEnabled = v; }
 
-    quint8 defaultProxyId() const { return m_defaultProxyId; }
-    void setDefaultProxyId(quint8 v) { m_defaultProxyId = v; }
+    const DefaultProxy &defaultProxy() const { return m_defaultProxy; }
+    void setDefaultProxy(const DefaultProxy &v) { m_defaultProxy = v; }
 
     bool dnsForwarderEnabled() const { return m_dnsForwarderEnabled; }
     void setDnsForwarderEnabled(bool v) { m_dnsForwarderEnabled = v; }
@@ -281,8 +282,9 @@ private:
 
     uint m_activePeriodEnabled : 1 = false;
 
-    quint8 m_defaultProxyId = 0;
     quint8 m_activePeriodId = 0;
+
+    DefaultProxy m_defaultProxy;
 
     quint16 m_askToConnectSeconds = DEFAULT_ASK_TO_CONNECT_SECONDS;
 

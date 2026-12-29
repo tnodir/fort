@@ -128,7 +128,7 @@ private:
     bool m_alerted = false;
 
     // The default Proxy and the Proxies' relay ports, last written to the driver
-    quint8 m_driverDefaultProxyId = 0;
+    DefaultProxy m_driverDefaultProxy;
     quint64 m_driverRelayPorts = 0;
 
     TriggerTimer m_appAlertedTimer;

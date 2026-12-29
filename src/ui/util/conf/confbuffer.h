@@ -40,8 +40,8 @@ public:
     // Without the references set the buffer's own ones are used: only to validate the text
     void setHostRefs(HostRefs *v) { m_hostRefs = v; }
 
-    // The id of the Apps' default Proxy: writeConf() sets it by the conf
-    void setDefaultProxyId(quint8 v) { m_defaultProxyId = v; }
+    // The Apps' default Proxy: writeConf() sets it by the conf
+    void setDefaultProxy(const DefaultProxy &v) { m_defaultProxy = v; }
 
     // The Proxies' Zones referenced by their Apps: writeConf() sets them by the state
     void setProxies(const FORT_CONF_PROXIES &v) { m_proxies = v; }
@@ -92,6 +92,7 @@ private:
     bool parseAddressGroups(const QList<AddressGroup *> &addressGroups, ParseAddressGroupsArgs &ad,
             quint32 &addressGroupsSize);
 
+    void parseUnknownAppsProxy(AppParseOptions &opt);
     bool parseExeApps(
             EnvManager &envManager, const ConfAppsWalker *confAppsWalker, AppParseOptions &opt);
 
@@ -102,7 +103,7 @@ private:
     bool addApp(const App &app, bool isNew, appdata_map_t &appsMap, quint32 &appsSize);
 
     bool parseAppRefsRule(const App &app, const QString &appPath, QByteArray &ruleData);
-    void addAppProxyZones(const App &app);
+    void addProxyZones(quint8 proxyId);
     bool parseAppRule(const App &app, QByteArray &ruleData);
 
     bool writeRule(const Rule &rule, const WalkRulesArgs &wra);
@@ -113,7 +114,7 @@ private:
     bool writeRuleFilterValues(const RuleFilter &ruleFilter);
 
 private:
-    quint8 m_defaultProxyId = 0;
+    DefaultProxy m_defaultProxy;
 
     HostRefs *m_hostRefs = &m_ownHostRefs;
 

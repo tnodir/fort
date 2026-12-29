@@ -216,9 +216,9 @@ bool ConfProxyManager::updateProxyName(quint8 proxyId, const QString &name)
     return true;
 }
 
-bool ConfProxyManager::setDefaultProxy(quint8 proxyId)
+bool ConfProxyManager::setDefaultProxy(const DefaultProxy &defaultProxy)
 {
-    Fort::conf().setDefaultProxyId(proxyId);
+    Fort::conf().setDefaultProxy(defaultProxy);
 
     // Writes the driver's whole conf: the Apps' Proxy is changed
     return Fort::confManager()->saveFlags();
@@ -226,7 +226,7 @@ bool ConfProxyManager::setDefaultProxy(quint8 proxyId)
 
 void ConfProxyManager::resetMissingDefaultProxy()
 {
-    const quint8 proxyId = Fort::conf().defaultProxyId();
+    const quint8 proxyId = Fort::conf().defaultProxy().proxyId;
 
     if (proxyId == 0 || !proxyNameById(proxyId).isEmpty())
         return;
@@ -366,11 +366,15 @@ bool ConfProxyManager::saveProxy(Proxy &proxy, bool isNew)
 
 bool ConfProxyManager::resetDefaultProxy(quint8 proxyId)
 {
-    if (Fort::conf().defaultProxyId() != proxyId)
+    DefaultProxy defaultProxy = Fort::conf().defaultProxy();
+
+    if (defaultProxy.proxyId != proxyId)
         return false;
 
     // The Proxy's id can be reused
-    return setDefaultProxy(0);
+    defaultProxy.proxyId = 0;
+
+    return setDefaultProxy(defaultProxy);
 }
 
 void ConfProxyManager::checkProxyDnsMaskChanged(quint32 oldDnsMask)
