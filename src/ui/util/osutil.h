@@ -58,6 +58,7 @@ public:
     static bool registerAppRestart();
 
     static void beginRestartClients();
+    static void waitRestartClients();
     static void endRestartClients();
     static void restartClient();
 

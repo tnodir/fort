@@ -28,6 +28,7 @@ HEADERS += \
     tst_jsonfilter.h \
     tst_netadapter.h \
     tst_netutil.h \
+    tst_osutil.h \
     tst_processinfo.h \
     tst_regvaluebackup.h \
     tst_ruletextparser.h \

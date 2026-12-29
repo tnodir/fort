@@ -113,8 +113,12 @@ int main(int argc, char *argv[])
 
     EnvManager envManager;
 
-    // Initialize settings from command line arguments
-    settings.initialize(QCoreApplication::arguments(), &envManager);
+    settings.processArguments(QCoreApplication::arguments());
+
+    // The Installer deletes the service and creates it anew: the settings depend on it
+    FortManager::waitInstaller(settings);
+
+    settings.initialize(&envManager);
 
     // Setup Crash Handler
 #ifndef QT_DEBUG

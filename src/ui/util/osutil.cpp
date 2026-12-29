@@ -1,11 +1,13 @@
 #include "osutil.h"
 
 #include <QCoreApplication>
+#include <QDeadlineTimer>
 #include <QDesktopServices>
 #include <QDir>
 #include <QLoggingCategory>
 #include <QOperatingSystemVersion>
 #include <QProcess>
+#include <QThread>
 #include <QUrl>
 #include <QWidget>
 
@@ -26,6 +28,16 @@
 namespace {
 
 const QLoggingCategory LC("util.osUtil");
+
+// Longer than restart.bat's one, after which it launches the client anyway
+inline constexpr qint64 instWaitTimeoutSecs = 10 * 60;
+inline constexpr int instWaitPollMsecs = 100;
+
+// Exists while the Installer runs
+QString instTmpFilePath()
+{
+    return FileUtil::pathSlash(FileUtil::appBinLocation()) + "inst.tmp";
+}
 
 void setupCommandProcess(
         QProcess &process, const QStringList &commandArgs, const QString &workingDir = {})
@@ -231,12 +243,11 @@ bool OsUtil::registerAppRestart()
 
 void OsUtil::beginRestartClients()
 {
-    const auto appPath = FileUtil::pathSlash(FileUtil::appBinLocation());
-
-    FileUtil::writeFileData(appPath + "inst.tmp", {});
+    FileUtil::writeFileData(instTmpFilePath(), {});
 
     // Create a restart script
     {
+        const auto appPath = FileUtil::pathSlash(FileUtil::appBinLocation());
         const auto restartScriptPath = appPath + "restart.bat";
 
         FileUtil::removeFile(restartScriptPath);
@@ -245,11 +256,27 @@ void OsUtil::beginRestartClients()
     }
 }
 
+void OsUtil::waitRestartClients()
+{
+    const QString filePath = instTmpFilePath();
+
+    // An interrupted installation leaves the file: count the timeout from its creation
+    const qint64 fileSecs = QFileInfo(filePath).birthTime().secsTo(QDateTime::currentDateTime());
+    const qint64 waitedSecs = qBound<qint64>(0, fileSecs, instWaitTimeoutSecs);
+
+    const QDeadlineTimer deadline((instWaitTimeoutSecs - waitedSecs) * 1000);
+
+    while (FileUtil::fileExists(filePath) && !deadline.hasExpired()) {
+        // Qt's hidden windows get the broadcast messages
+        QCoreApplication::processEvents();
+
+        QThread::msleep(instWaitPollMsecs);
+    }
+}
+
 void OsUtil::endRestartClients()
 {
-    const auto appPath = FileUtil::pathSlash(FileUtil::appBinLocation());
-
-    FileUtil::removeFile(appPath + "inst.tmp");
+    FileUtil::removeFile(instTmpFilePath());
 }
 
 void OsUtil::restartClient()

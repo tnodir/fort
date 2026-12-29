@@ -6,6 +6,7 @@
 #include <util/classhelpers.h>
 
 class FirewallConf;
+class FortSettings;
 
 struct ZonesData;
 
@@ -17,6 +18,8 @@ public:
     explicit FortManager(QObject *parent = nullptr);
     ~FortManager() override;
     CLASS_DELETE_COPY_MOVE(FortManager)
+
+    static void waitInstaller(const FortSettings &settings);
 
     bool checkRunningInstance(bool isService, bool isLaunch);
 

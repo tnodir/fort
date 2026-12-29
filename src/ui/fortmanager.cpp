@@ -263,6 +263,14 @@ FortManager::~FortManager()
     OsUtil::closeMutex(m_instanceMutex);
 }
 
+void FortManager::waitInstaller(const FortSettings &settings)
+{
+    if (settings.isService() || settings.hasControlCommand())
+        return;
+
+    OsUtil::waitRestartClients();
+}
+
 bool FortManager::checkRunningInstance(bool isService, bool isLaunch)
 {
     bool isSingleInstance;

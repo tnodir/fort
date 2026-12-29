@@ -130,7 +130,8 @@ public:
     void setupGlobal();
     void setupGlobalDpi(const QSettings &settings);
 
-    void initialize(const QStringList &args, EnvManager *envManager);
+    void processArguments(const QStringList &args);
+    void initialize(EnvManager *envManager);
 
     void createPaths();
 
@@ -196,7 +197,6 @@ private:
     void processControlOption(
             const QCommandLineParser &parser, const QCommandLineOption &controlOption);
     void processOtherOptions(const QCommandLineParser &parser);
-    void processArguments(const QStringList &args);
 
     void setupPaths(EnvManager *envManager);
 

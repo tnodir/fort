@@ -239,7 +239,6 @@ void FortSettings::setupGlobal()
 
     setupGlobalDpi(settings);
 
-    m_hasService = StartupUtil::isServiceInstalled();
     m_isUserAdmin = OsUtil::isUserAdmin();
 
     m_noCache = settings.value("global/noCache").toBool();
@@ -272,9 +271,9 @@ void FortSettings::setupGlobalDpi(const QSettings &settings)
     }
 }
 
-void FortSettings::initialize(const QStringList &args, EnvManager *envManager)
+void FortSettings::initialize(EnvManager *envManager)
 {
-    processArguments(args);
+    m_hasService = isService() || StartupUtil::isServiceInstalled();
 
     setupPaths(envManager);
 
@@ -392,7 +391,7 @@ void FortSettings::processServiceOption(
 {
     // Is service
     if (parser.isSet(serviceOption)) {
-        m_isService = m_hasService = true;
+        m_isService = true;
     }
 }
 
