@@ -38,6 +38,9 @@ public:
 
     const MyIpInfo &info() const { return m_info; }
 
+    void setUp() override;
+
+    // Does nothing while the session is locked
     void fetchIfExpired();
 
 signals:
@@ -49,6 +52,7 @@ private slots:
 
 private:
     void setupAddressWatcher();
+    void setupSessionLock();
 
     void onAddressesChanged();
 
@@ -63,6 +67,8 @@ private:
     void logError(const QString &errorString);
 
 private:
+    bool m_sessionLocked = false;
+
     qint64 m_pauseMsec = 0; // since the request's start, by the site's limit
 
     NetDownloader *m_downloader = nullptr;

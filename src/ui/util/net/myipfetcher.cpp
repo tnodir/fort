@@ -5,6 +5,7 @@
 #include <common/fortcountry.h>
 
 #include <fortglobal.h>
+#include <manager/nativeeventfilter.h>
 #include <user/iniuser.h>
 #include <util/json/jsonutil.h>
 
@@ -87,8 +88,16 @@ MyIpFetcher::MyIpFetcher(QObject *parent) :
     setupAddressWatcher();
 }
 
+void MyIpFetcher::setUp()
+{
+    setupSessionLock();
+}
+
 void MyIpFetcher::fetchIfExpired()
 {
+    if (m_sessionLocked)
+        return;
+
     if (m_downloader || !isExpired())
         return;
 
@@ -122,6 +131,17 @@ void MyIpFetcher::setupAddressWatcher()
     connect(&m_addressWatcher, &NetAddressWatcher::addressesChanged, &m_addressesChangedTimer,
             qOverload<>(&QTimer::start));
     connect(&m_addressesChangedTimer, &QTimer::timeout, this, &MyIpFetcher::onAddressesChanged);
+}
+
+void MyIpFetcher::setupSessionLock()
+{
+    // The graph is still shown under the lock screen
+    auto nativeEventFilter = Fort::dependency<NativeEventFilter>();
+
+    connect(nativeEventFilter, &NativeEventFilter::sessionLocked, this,
+            [&] { m_sessionLocked = true; });
+    connect(nativeEventFilter, &NativeEventFilter::sessionUnlocked, this,
+            [&] { m_sessionLocked = false; });
 }
 
 void MyIpFetcher::onAddressesChanged()

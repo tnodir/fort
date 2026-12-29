@@ -203,6 +203,8 @@ void NativeEventFilter::processWmWtsSessionChange(void *message)
 
     if (msg->wParam == WTS_SESSION_LOCK) {
         emit sessionLocked();
+    } else if (msg->wParam == WTS_SESSION_UNLOCK) {
+        emit sessionUnlocked();
     }
 }
 

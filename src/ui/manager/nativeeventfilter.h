@@ -32,6 +32,7 @@ signals:
     void environmentChanged();
     void themeChanged();
     void sessionLocked();
+    void sessionUnlocked();
 
 private:
     void setKeyId(int hotKeyId, quint32 nativeMod, quint32 nativeKey);
