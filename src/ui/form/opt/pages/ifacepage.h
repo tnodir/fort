@@ -7,6 +7,7 @@ QT_FORWARD_DECLARE_CLASS(QKeySequenceEdit)
 
 class FontSelector;
 class LabelSpin;
+class LabelSpinCombo;
 
 class IfacePage : public OptBasePage
 {
@@ -48,6 +49,7 @@ private:
     void retranslateComboTheme();
     void retranslateComboStyle();
     void retranslateComboHotKey();
+    void retranslateMyIpCheckSeconds();
     void retranslateComboTrayEvent();
     void retranslateComboTrayAction();
 
@@ -79,6 +81,7 @@ private:
     void setupTrayBox();
     QLayout *setupTrayMaxGroupsLayout();
     void refreshComboTrayAction();
+    void setupMyIpCheckSeconds();
     QLayout *setupTrayEventLayout();
     QLayout *setupTrayActionLayout();
     void setupConfirmationsBox();
@@ -152,6 +155,7 @@ private:
     QComboBox *m_comboTrayAction = nullptr;
     QCheckBox *m_cbTraySwitchWindow = nullptr;
     QCheckBox *m_cbTrayShowMyIp = nullptr;
+    LabelSpinCombo *m_lscMyIpCheckSeconds = nullptr;
     QCheckBox *m_cbConfirmTrayFlags = nullptr;
     QCheckBox *m_cbConfirmQuit = nullptr;
 };

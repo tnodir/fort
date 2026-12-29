@@ -16,6 +16,7 @@
 #include <conf/firewallconf.h>
 #include <form/controls/controlutil.h>
 #include <form/controls/labelspin.h>
+#include <form/controls/labelspincombo.h>
 #include <form/controls/menuutil.h>
 #include <form/controls/selector/fontselector.h>
 #include <form/dialog/dialogutil.h>
@@ -36,6 +37,10 @@ using namespace Fort;
 namespace {
 
 inline constexpr int trayMaxGroups = 16;
+
+// Sync with IfacePage::retranslateMyIpCheckSeconds()
+inline constexpr std::array myIpCheckSecondsValues = { 20, 3, 5, 10, 15, 30, 60 };
+inline constexpr int myIpCheckSecondsMax = 3600; // 1 hour
 
 void setAlertModeIcon(QCheckBox *cb, FirewallConf::FilterMode mode)
 {
@@ -105,6 +110,7 @@ void IfacePage::onResetToDefault()
 
     m_cbTraySwitchWindow->setChecked(false);
     m_cbTrayShowMyIp->setChecked(false);
+    m_lscMyIpCheckSeconds->spinBox()->setValue(IniUser::myIpCheckSecondsDefault);
 
     m_cbConfirmTrayFlags->setChecked(false);
     m_cbConfirmQuit->setChecked(true);
@@ -221,6 +227,7 @@ void IfacePage::onRetranslateUi()
     m_cbTrayShowMyIp->setText(tr("Show My IP"));
     m_cbTrayShowMyIp->setToolTip(
             tr("Request the public IP address from ip-api.com on showing the tray icon's popup"));
+    retranslateMyIpCheckSeconds();
 
     m_cbConfirmTrayFlags->setText(tr("Operations from Tray Menu"));
     m_cbConfirmQuit->setText(tr("Quit"));
@@ -299,6 +306,19 @@ void IfacePage::retranslateComboHotKey()
     const int currentIndex = qMax(m_comboHotKey->currentIndex(), 0);
 
     ControlUtil::setComboBoxTexts(m_comboHotKey, list, currentIndex);
+}
+
+void IfacePage::retranslateMyIpCheckSeconds()
+{
+    m_lscMyIpCheckSeconds->label()->setText(tr("My IP check interval:"));
+    m_lscMyIpCheckSeconds->setToolTip(
+            tr("A shorter interval notices a change sooner, but makes more connections.\n"
+               "ip-api.com allows 45 requests per minute from an IP address."));
+
+    // Sync with myIpCheckSecondsValues
+    m_lscMyIpCheckSeconds->setNames({ tr("Custom"), tr("3 seconds"), tr("5 seconds"),
+            tr("10 seconds"), tr("15 seconds"), tr("30 seconds"), tr("1 minute") });
+    m_lscMyIpCheckSeconds->spinBox()->setSuffix(tr(" second(s)"));
 }
 
 void IfacePage::retranslateComboTrayEvent()
@@ -842,6 +862,9 @@ void IfacePage::setupTrayBox()
     m_cbTrayShowMyIp = createIniUserCheckBox(&IniUser::trayShowMyIp, &IniUser::setTrayShowMyIp);
     m_cbTrayShowMyIp->setObjectName("cbTrayShowMyIp");
 
+    // My IP Check Interval
+    setupMyIpCheckSeconds();
+
     auto layout = new QVBoxLayout();
     layout->addWidget(m_cbTrayShowIcon);
     layout->addWidget(m_cbTrayShowDisabled);
@@ -854,6 +877,7 @@ void IfacePage::setupTrayBox()
     layout->addWidget(m_cbTraySwitchWindow);
     layout->addWidget(ControlUtil::createSeparator());
     layout->addWidget(m_cbTrayShowMyIp);
+    layout->addWidget(m_lscMyIpCheckSeconds);
 
     m_gbTray = new QGroupBox();
     m_gbTray->setLayout(layout);
@@ -876,6 +900,17 @@ QLayout *IfacePage::setupTrayMaxGroupsLayout()
     });
 
     return ControlUtil::createRowLayout(m_labelTrayMaxGroups, m_spinTrayMaxGroups);
+}
+
+void IfacePage::setupMyIpCheckSeconds()
+{
+    m_lscMyIpCheckSeconds = ControlUtil::createSpinCombo(
+            { iniUser().myIpCheckSeconds(), IniUser::myIpCheckSecondsMin, myIpCheckSecondsMax },
+            SpinCombo::makeValuesList(myIpCheckSecondsValues), {}, [&](int value) {
+                iniUser().setMyIpCheckSeconds(value);
+                ctrl()->setIniUserEdited();
+            });
+    m_lscMyIpCheckSeconds->setObjectName("lscMyIpCheckSeconds");
 }
 
 void IfacePage::refreshComboTrayAction()
