@@ -257,6 +257,9 @@ SOURCES += \
     form/rule/rulescontroller.cpp \
     form/rule/rulesetarea.cpp \
     form/rule/ruleswindow.cpp \
+    form/scenario/scenarioeditdialog.cpp \
+    form/scenario/scenarioscontroller.cpp \
+    form/scenario/scenarioswindow.cpp \
     form/setup/pages/setupbasepage.cpp \
     form/setup/pages/setupdnspage.cpp \
     form/setup/pages/setupfiltermodepage.cpp \
@@ -769,6 +772,9 @@ HEADERS += \
     form/rule/rulescontroller.h \
     form/rule/rulesetarea.h \
     form/rule/ruleswindow.h \
+    form/scenario/scenarioeditdialog.h \
+    form/scenario/scenarioscontroller.h \
+    form/scenario/scenarioswindow.h \
     form/setup/pages/setupbasepage.h \
     form/setup/pages/setupdnspage.h \
     form/setup/pages/setupfiltermodepage.h \

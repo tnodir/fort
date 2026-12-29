@@ -16,9 +16,12 @@ public:
     static constexpr quint8 DefaultId = 1; // never deleted
     static constexpr int MaxCount = 32;
 
+    static QString defaultName();
+
     // The name to show: the default Scenario may have no own one
     QString displayName() const;
 
+    bool isEqual(const Scenario &o) const;
     bool isValuesEqual(const Scenario &o) const;
 
     // Takes the edited fields only, the flags by their whole groups

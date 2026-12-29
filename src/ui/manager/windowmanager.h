@@ -310,6 +310,7 @@ private:
         FormPointer(WindowSetupWizard),
         FormPointer(WindowConnHistory),
         FormPointer(WindowBinds),
+        FormPointer(WindowScenarios),
     };
 
     // The graphs' windows but the main one (of m_forms)

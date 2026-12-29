@@ -21,6 +21,7 @@
 #include <conf/proxy.h>
 #include <conf/scenario.h>
 #include <control/control.h>
+#include <form/scenario/scenarioscontroller.h>
 #include <fortglobal.h>
 #include <model/scenariolistmodel.h>
 #include <rpc/confscenariomanagerrpc.h>
@@ -774,6 +775,83 @@ TEST_F(ConfScenarioManagerTest, displayName)
 
     scenario.name = "Home";
     ASSERT_EQ(scenario.displayName(), "Home");
+}
+
+TEST_F(ConfScenarioManagerTest, learntAppsDeletedWarning)
+{
+    Fort::ini().setAutoLearnSeconds(0);
+    Fort::ini().setProgRemoveLearntApps(true);
+    Fort::ini().saveAndClear();
+
+    conf().setFilterMode(FirewallConf::ModeAutoLearn);
+    ASSERT_TRUE(m_confManager.saveFlags());
+    ASSERT_EQ(addScenario("Learn"), 2);
+
+    conf().setFilterMode(FirewallConf::ModeAskToConnect);
+    ASSERT_TRUE(m_confManager.saveFlags());
+    ASSERT_EQ(addScenario("Ask"), 3);
+
+    // Not in the Auto-Learn
+    ASSERT_TRUE(ScenariosController::learntAppsDeletedWarning(2).isEmpty());
+
+    conf().setFilterMode(FirewallConf::ModeAutoLearn);
+    ASSERT_TRUE(m_confManager.saveFlags());
+
+    ASSERT_TRUE(ScenariosController::learntAppsDeletedWarning(2).isEmpty());
+    ASSERT_FALSE(ScenariosController::learntAppsDeletedWarning(3).isEmpty());
+
+    Fort::ini().setProgRemoveLearntApps(false);
+    Fort::ini().saveAndClear();
+    ASSERT_TRUE(ScenariosController::learntAppsDeletedWarning(3).isEmpty());
+}
+
+TEST_F(ConfScenarioManagerTest, learntAppsDeletedWarningByEdit)
+{
+    Fort::ini().setAutoLearnSeconds(0);
+    Fort::ini().setProgRemoveLearntApps(true);
+    Fort::ini().saveAndClear();
+
+    const auto setFilterMode = [](Scenario &scenario, FirewallConf::FilterMode mode) {
+        FirewallConf conf(scenario.flags);
+        conf.setFilterMode(mode);
+        scenario.flags = conf.scenarioFlags();
+    };
+    const auto isWarned = [](const Scenario &edited, const Scenario &original) {
+        return !ScenariosController::learntAppsDeletedWarning(edited, original).isEmpty();
+    };
+
+    conf().setFilterMode(FirewallConf::ModeAskToConnect);
+    ASSERT_TRUE(m_confManager.saveFlags());
+    const Scenario askOriginal = loadScenario(Scenario::DefaultId);
+
+    conf().setFilterMode(FirewallConf::ModeAutoLearn);
+    ASSERT_TRUE(m_confManager.saveFlags());
+    ASSERT_EQ(addScenario("Learn"), 2);
+    const Scenario original = loadScenario(Scenario::DefaultId);
+
+    // Another field
+    Scenario scenario = original;
+    scenario.flags["filterLocals"] = !scenario.flags["filterLocals"].toBool();
+    ASSERT_FALSE(isWarned(scenario, original));
+
+    // The mode
+    setFilterMode(scenario, FirewallConf::ModeBlockAll);
+    ASSERT_TRUE(isWarned(scenario, original));
+
+    // The mode isn't edited: the current one stays, changed since the original was loaded
+    scenario = askOriginal;
+    scenario.name = "Home";
+    ASSERT_FALSE(isWarned(scenario, askOriginal));
+
+    // An inactive one
+    const Scenario inactiveOriginal = loadScenario(2);
+    scenario = inactiveOriginal;
+    setFilterMode(scenario, FirewallConf::ModeBlockAll);
+    ASSERT_FALSE(isWarned(scenario, inactiveOriginal));
+
+    // A new one
+    scenario.scenarioId = 0;
+    ASSERT_FALSE(isWarned(scenario, inactiveOriginal));
 }
 
 TEST_F(ConfScenarioManagerTest, listModel)

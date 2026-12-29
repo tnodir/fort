@@ -27,15 +27,16 @@ enum WindowCode {
     WindowSetupWizard = (1 << 19),
     WindowConnHistory = (1 << 20),
     WindowBinds = (1 << 21),
-    WindowCount = 22,
-    WindowPasswordDialog = (1 << 22),
+    WindowScenarios = (1 << 22),
+    WindowCount = 23,
+    WindowPasswordDialog = (1 << 23),
 };
 
 constexpr quint32 WindowPasswordProtected = (WindowPrograms | WindowProgramAlert | WindowServices
         | WindowOptions | WindowRules | WindowTraffic | WindowConnections | WindowZones
         | WindowGroups | WindowSpeedLimits | WindowTimePeriods | WindowFilterSim
         | WindowInstallation | WindowUpdates | WindowActivity | WindowGraphs | WindowProxies
-        | WindowSetupWizard | WindowConnHistory | WindowBinds);
+        | WindowSetupWizard | WindowConnHistory | WindowBinds | WindowScenarios);
 
 /* The windows, which keep the password unlocked while they are open: the Main window is shown
  * without the password, its docked windows are disabled while the password is required */
@@ -44,7 +45,7 @@ constexpr quint32 WindowPasswordUnlocking = (WindowMain | WindowPasswordProtecte
 /* The windows, which can be docked into the Main window */
 constexpr quint32 WindowDockable = (WindowPrograms | WindowServices | WindowRules | WindowTraffic
         | WindowConnections | WindowZones | WindowGroups | WindowSpeedLimits | WindowTimePeriods
-        | WindowActivity | WindowProxies | WindowConnHistory | WindowBinds);
+        | WindowActivity | WindowProxies | WindowConnHistory | WindowBinds | WindowScenarios);
 
 /* The dockable windows, which are docked by default */
 constexpr quint32 WindowDockedByDefault = (WindowPrograms | WindowActivity | WindowConnHistory);

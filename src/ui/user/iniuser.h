@@ -357,6 +357,9 @@ public:
     static QString bindWindowGroup() { return "bindWindow"; }
     static QString bindEditDialogGroup() { return "bindEditDialog"; }
 
+    static QString scenarioWindowGroup() { return "scenarioWindow"; }
+    static QString scenarioEditDialogGroup() { return "scenarioEditDialog"; }
+
     static QString timePeriodWindowGroup() { return "timePeriodWindow"; }
     static QString timePeriodEditDialogGroup() { return "timePeriodEditDialog"; }
 

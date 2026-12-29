@@ -2,9 +2,19 @@
 
 #include "firewallconf.h"
 
+QString Scenario::defaultName()
+{
+    return tr("Default");
+}
+
 QString Scenario::displayName() const
 {
-    return (name.isEmpty() && scenarioId == DefaultId) ? tr("Default") : name;
+    return (name.isEmpty() && scenarioId == DefaultId) ? defaultName() : name;
+}
+
+bool Scenario::isEqual(const Scenario &o) const
+{
+    return isValuesEqual(o) && name == o.name && notes == o.notes;
 }
 
 bool Scenario::isValuesEqual(const Scenario &o) const

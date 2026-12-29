@@ -14,6 +14,8 @@ public:
 
     QString helpSection() const override { return "ip-addresses-tab"; }
 
+    static QString filterLocalsToolTip();
+
 public slots:
     void onResetToDefault() override;
 

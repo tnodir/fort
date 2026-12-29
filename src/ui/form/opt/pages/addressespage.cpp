@@ -36,6 +36,17 @@ AddressesPage::AddressesPage(OptionsController *ctrl, QWidget *parent) : OptBase
     updateUi();
 }
 
+QString AddressesPage::filterLocalsToolTip()
+{
+    return tr("Filter Local Loopback (127.0.0.0/8) and Broadcast (255.255.255.255) Addresses\n\n"
+              "While they are in the Local Network Addresses, as by default,\n"
+              "they are filtered only when \"Filter Local Network\" is turned on too.\n\n"
+              "To filter them without the Local Network, remove them from the list\n"
+              "by its context menu. Then \"Block Internet Traffic\" and \"Block Addresses\"\n"
+              "apply to the Localhost too.\n\n"
+              "A server program on the Localhost needs to be allowed as well.");
+}
+
 void AddressesPage::onResetToDefault()
 {
     m_cbFilterLocals->setChecked(false);
@@ -57,14 +68,7 @@ void AddressesPage::onRetranslateUi()
     m_gbInet->setTitle(tr("Internet"));
 
     m_cbFilterLocals->setText(tr("Filter Local Addresses") + " (127.0.0.0/8, 255.255.255.255)");
-    m_cbFilterLocals->setToolTip(
-            tr("Filter Local Loopback (127.0.0.0/8) and Broadcast (255.255.255.255) Addresses\n\n"
-               "While they are in the Local Network Addresses, as by default,\n"
-               "they are filtered only when \"Filter Local Network\" is turned on too.\n\n"
-               "To filter them without the Local Network, remove them from the list\n"
-               "by its context menu. Then \"Block Internet Traffic\" and \"Block Addresses\"\n"
-               "apply to the Localhost too.\n\n"
-               "A server program on the Localhost needs to be allowed as well."));
+    m_cbFilterLocals->setToolTip(filterLocalsToolTip());
     m_cbFilterLocalNet->setText(tr("Filter Local Network"));
 
     for (AddressesArea *addressesArea : addressesAreas()) {
