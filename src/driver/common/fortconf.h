@@ -573,6 +573,7 @@ typedef struct fort_conf_meta_conn
     UINT16 sent_by_proc : 1; /* the System's packet sent by the process of process_id */
     UINT16 injected : 1; /* the System's packet injected by the process of process_id */
     UINT16 ignore : 1;
+    UINT16 app_ignored : 1; /* of the Ignore mode's unknown App: not added to the Programs */
     UINT16 ask_to_connect : 1;
     UINT16 app_asked : 1; /* asked by the App's data, else by a Rule */
     UINT16 proc_logged : 1; /* the process's PROC_NEW is logged */

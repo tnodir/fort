@@ -622,10 +622,8 @@ static FORT_REDIRECT_AUTH fort_callout_redir_auth(PCFORT_CALLOUT_ARG ca, PFORT_C
     if (other)
         return FORT_REDIRECT_AUTH_BLOCKED;
 
-    /* The first destination is asked or ignored by ALE auth */
-    const BOOL asked = conn->ask_to_connect || conn->ignore;
-
-    return asked ? FORT_REDIRECT_AUTH_ALE : FORT_REDIRECT_AUTH_BLOCKED;
+    /* The first destination is asked by ALE auth */
+    return conn->ask_to_connect ? FORT_REDIRECT_AUTH_ALE : FORT_REDIRECT_AUTH_BLOCKED;
 }
 
 /* The allowed other destination has no ALE auth to log it */

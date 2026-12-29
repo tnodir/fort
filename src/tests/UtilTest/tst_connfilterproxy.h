@@ -725,6 +725,51 @@ TEST_F(ConnFilterProxyTest, decidedFirst)
     ASSERT_EQ(conn.reason, FORT_CONN_REASON_PROXY_RELAY_UNKNOWN);
 }
 
+TEST_F(ConnFilterProxyTest, ignored)
+{
+    setFilterMode(FirewallConf::ModeIgnore);
+
+    confFlags()->proxy_enabled = true;
+
+    // The unknown App without a proxy, or skipped by its proxy, is ignored
+    FORT_CONF_META_CONN conn = connFilterConn("8.8.8.8");
+    ASSERT_EQ(connProxyFilter("C:\\App\\unknown.exe", conn, 0), DriverCommon::ConnFilterIgnored);
+
+    conn = connFilterConn("8.8.8.8", /*inbound=*/true);
+    ASSERT_EQ(connProxyFilter("C:\\App\\unknown.exe", conn, 1), DriverCommon::ConnFilterIgnored);
+
+    // ... the one not going by its proxy is blocked
+    conn = connFilterConn("8.8.8.8");
+    ASSERT_EQ(connProxyFilter("C:\\App\\unknown.exe", conn, 1), DriverCommon::ConnFilterBlocked);
+    ASSERT_EQ(conn.reason, FORT_CONN_REASON_PROXY_BLOCKED);
+    ASSERT_TRUE(conn.app_ignored);
+
+    // ... the proxied and the relay's ones are allowed
+    conn = connFilterConn("8.8.8.8");
+    conn.proxied = true;
+    conn.proxy_id = 1;
+    ASSERT_EQ(connProxyFilter("C:\\App\\unknown.exe", conn, 1), DriverCommon::ConnFilterAllowed);
+    ASSERT_EQ(conn.reason, FORT_CONN_REASON_FILTER_MODE);
+
+    conn = connFilterConn("8.8.8.8");
+    conn.proxy_relay = true;
+    conn.proxy_id = 1;
+    ASSERT_EQ(connProxyFilter("C:\\App\\unknown.exe", conn, 1), DriverCommon::ConnFilterAllowed);
+    ASSERT_EQ(conn.reason, FORT_CONN_REASON_PROXY);
+
+    // ... unless of another proxy
+    conn = connFilterConn("8.8.8.8");
+    conn.proxied = true;
+    conn.proxy_id = 1;
+    ASSERT_EQ(connProxyFilter("C:\\App\\unknown.exe", conn, 2), DriverCommon::ConnFilterBlocked);
+    ASSERT_EQ(conn.reason, FORT_CONN_REASON_PROXY_BLOCKED);
+
+    // ... the Service's own one is ignored
+    conn = connFilterConn("8.8.8.8");
+    conn.is_fort_service = true;
+    ASSERT_EQ(connProxyFilter("C:\\App\\unknown.exe", conn, 1), DriverCommon::ConnFilterIgnored);
+}
+
 TEST_F(ConnFilterProxyTest, askAllowed)
 {
     App askApp = wildcardApp("C:\\App\\ask.exe");
