@@ -44,6 +44,23 @@
     "  FROM app t"                                                                                 \
     "    LEFT JOIN app_alert alert ON alert.app_id = t.app_id"
 
+// The values are bound as ConfAppManager::beginAddOrUpdateApp() orders them
+#define UPDATE_APP_FIELDS                                                                          \
+    "    origin_path = ?2,"                                                                        \
+    "    icon_path = ?4, name = ?5, notes = ?6, is_wildcard = ?7,"                                 \
+    "    apply_parent = ?8, apply_child = ?9, apply_spec_child = ?10,"                             \
+    "    kill_child = ?11, block_inbound = ?12, block_outbound = ?13,"                             \
+    "    block_inet = ?14, block_lan = ?15, parked = ?16,"                                         \
+    "    log_stat = ?17, log_allowed_conn = ?18,"                                                  \
+    "    log_blocked_conn = ?19, blocked = ?20, ask = ?21,"                                        \
+    "    kill_process = ?22, groups_mask = ?23,"                                                   \
+    "    in_limit_enabled = ?24, out_limit_enabled = ?25,"                                         \
+    "    in_limit_id = ?26, out_limit_id = ?27, proxy_id = ?28,"                                   \
+    "    bind_id = ?29,"                                                                           \
+    "    accept_zones = ?30, reject_zones = ?31,"                                                  \
+    "    filters_text = ?32,"                                                                      \
+    "    end_action = ?33, end_time = ?34"
+
 const char *const ConfAppSql::sqlSelectApp = "SELECT" SELECT_APP_FIELDS SELECT_APP_TABLES;
 
 const char *const ConfAppSql::sqlSelectAppById =
@@ -82,39 +99,11 @@ const char *const ConfAppSql::sqlUpsertApp =
         "    ?14, ?15, ?16, ?17, ?18, ?19, ?20, ?21, ?22, ?23, ?24, ?25, ?26,"
         "    ?27, ?28, ?29, ?30, ?31, ?32, ?33, ?34, ?35)"
         "  ON CONFLICT(path) DO UPDATE"
-        "  SET origin_path = ?2, icon_path = ?4,"
-        "    name = ?5, notes = ?6, is_wildcard = ?7,"
-        "    apply_parent = ?8, apply_child = ?9, apply_spec_child = ?10,"
-        "    kill_child = ?11, block_inbound = ?12, block_outbound = ?13,"
-        "    block_inet = ?14, block_lan = ?15, parked = ?16,"
-        "    log_stat = ?17, log_allowed_conn = ?18,"
-        "    log_blocked_conn = ?19, blocked = ?20, ask = ?21,"
-        "    kill_process = ?22, groups_mask = ?23,"
-        "    in_limit_enabled = ?24, out_limit_enabled = ?25,"
-        "    in_limit_id = ?26, out_limit_id = ?27, proxy_id = ?28,"
-        "    bind_id = ?29,"
-        "    accept_zones = ?30, reject_zones = ?31,"
-        "    filters_text = ?32,"
-        "    end_action = ?33, end_time = ?34"
-        "  RETURNING app_id;";
+        "  SET" UPDATE_APP_FIELDS "  RETURNING app_id;";
 
 const char *const ConfAppSql::sqlUpdateApp =
         "UPDATE app"
-        "  SET origin_path = ?2, path = ?3,"
-        "    icon_path = ?4, name = ?5, notes = ?6, is_wildcard = ?7,"
-        "    apply_parent = ?8, apply_child = ?9, apply_spec_child = ?10,"
-        "    kill_child = ?11, block_inbound = ?12, block_outbound = ?13,"
-        "    block_inet = ?14, block_lan = ?15, parked = ?16,"
-        "    log_stat = ?17, log_allowed_conn = ?18,"
-        "    log_blocked_conn = ?19, blocked = ?20, ask = ?21,"
-        "    kill_process = ?22, groups_mask = ?23,"
-        "    in_limit_enabled = ?24, out_limit_enabled = ?25,"
-        "    in_limit_id = ?26, out_limit_id = ?27, proxy_id = ?28,"
-        "    bind_id = ?29,"
-        "    accept_zones = ?30, reject_zones = ?31,"
-        "    filters_text = ?32,"
-        "    end_action = ?33, end_time = ?34"
-        "  WHERE app_id = ?1"
+        "  SET path = ?3," UPDATE_APP_FIELDS "  WHERE app_id = ?1"
         "  RETURNING app_id;";
 
 const char *const ConfAppSql::sqlUpdateAppName = "UPDATE app SET name = ?2 WHERE app_id = ?1;";
