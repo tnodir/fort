@@ -72,7 +72,7 @@ const WindowActionInfo windowActionInfos[] = {
             QT_TRANSLATE_NOOP("TrayMenu", "Interfaces") },
     { WindowTimePeriods, ":/icons/clock.png", "timePeriodsAction", HotKey::timePeriods,
             QT_TRANSLATE_NOOP("TrayMenu", "Time Periods") },
-    { WindowScenarios, ":/icons/luggage_brown.png", "scenariosAction", /*hotKey=*/nullptr,
+    { WindowScenarios, ":/icons/luggage_brown.png", "scenariosAction", HotKey::scenarios,
             QT_TRANSLATE_NOOP("TrayMenu", "Scenarios") },
     { WindowServices, ":/icons/windows-48.png", "servicesAction", HotKey::services,
             QT_TRANSLATE_NOOP("TrayMenu", "Services") },

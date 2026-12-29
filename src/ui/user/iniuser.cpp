@@ -19,6 +19,7 @@ const char *const list[] = {
     proxies,
     binds,
     timePeriods,
+    scenarios,
     services,
     traffic,
     activity,

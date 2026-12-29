@@ -15,6 +15,7 @@ const char *const speedLimits = "speedLimits";
 const char *const proxies = "proxies";
 const char *const binds = "binds";
 const char *const timePeriods = "timePeriods";
+const char *const scenarios = "scenarios";
 const char *const services = "services";
 const char *const traffic = "traffic";
 const char *const activity = "activity";

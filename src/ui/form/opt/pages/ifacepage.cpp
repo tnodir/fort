@@ -276,6 +276,7 @@ void IfacePage::retranslateComboHotKey()
         TrayMenu::tr("Proxies"),
         TrayMenu::tr("Interfaces"),
         TrayMenu::tr("Time Periods"),
+        TrayMenu::tr("Scenarios"),
         TrayMenu::tr("Services"),
         TrayMenu::tr("Traffic"),
         TrayMenu::tr("Activity"),
