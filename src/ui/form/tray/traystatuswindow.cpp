@@ -235,7 +235,7 @@ void TrayStatusWindow::onMyIpFetched()
     if (!m_valueLabels[RowMyIp]->isVisible())
         return;
 
-    setMyIpRow();
+    updateMyIp(); // requests the address again after its reset
     updatePlacement();
 }
 

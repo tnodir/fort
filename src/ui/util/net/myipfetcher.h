@@ -41,6 +41,7 @@ public:
     void fetchIfExpired();
 
 signals:
+    // Also on the info's reset by the addresses' change
     void fetched();
 
 private slots:

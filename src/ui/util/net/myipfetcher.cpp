@@ -130,6 +130,10 @@ void MyIpFetcher::onAddressesChanged()
     // The site's limit is by the public IP address: it may be another one now
     m_requestTimer.invalidate();
 
+    // The shown address and country may be the old ones
+    m_info = {};
+    emit fetched();
+
     if (wasRequested) {
         fetchIfExpired(); // its caller waits for the reply
     }
