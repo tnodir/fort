@@ -1,6 +1,7 @@
 #include "setupwizardwindow.h"
 
 #include <QButtonGroup>
+#include <QEvent>
 #include <QPushButton>
 #include <QStackedWidget>
 #include <QToolButton>
@@ -11,6 +12,7 @@
 #include <fortglobal.h>
 #include <manager/windowmanager.h>
 #include <user/iniuser.h>
+#include <util/guiutil.h>
 
 #include "pages/setupdnspage.h"
 #include "pages/setupfiltermodepage.h"
@@ -20,6 +22,15 @@
 #include "setupwizardcontroller.h"
 
 using namespace Fort;
+
+namespace {
+
+QFont categoryFont(bool isCurrent)
+{
+    return isCurrent ? GuiUtil::fontBold() : QFont();
+}
+
+}
 
 SetupWizardWindow::SetupWizardWindow(QWidget *parent) :
     FormWindow(parent), m_ctrl(new SetupWizardController(this))
@@ -52,6 +63,22 @@ void SetupWizardWindow::onWindowClosed()
     ctrl()->saveWizardShown();
 }
 
+void SetupWizardWindow::changeEvent(QEvent *event)
+{
+    FormWindow::changeEvent(event);
+
+    switch (event->type()) {
+    case QEvent::FontChange:
+    case QEvent::StyleChange:
+        // The buttons may get the change after the window
+        QMetaObject::invokeMethod(
+                this, &SetupWizardWindow::updateCategoriesWidth, Qt::QueuedConnection);
+        break;
+    default:
+        break;
+    }
+}
+
 void SetupWizardWindow::setupController()
 {
     connect(ctrl(), &SetupWizardController::retranslateUi, this, &SetupWizardWindow::retranslateUi);
@@ -64,8 +91,10 @@ void SetupWizardWindow::retranslateUi()
     this->unsetLocale();
 
     for (int i = 0; i < m_pages.size(); ++i) {
-        m_btgCategories->button(i)->setText(m_pages.at(i)->title());
+        // The space widens the icon's gap, fixed in the styles
+        m_btgCategories->button(i)->setText(' ' + m_pages.at(i)->title());
     }
+    updateCategoriesWidth();
 
     m_btBack->setText(tr("Back"));
     m_btNext->setText(tr("Next"));
@@ -153,6 +182,8 @@ QLayout *SetupWizardWindow::setupCategoriesLayout()
 
     connect(m_btgCategories, &QButtonGroup::idClicked, this,
             &SetupWizardWindow::setCurrentPageIndex);
+    connect(m_btgCategories, &QButtonGroup::buttonToggled, this,
+            [](QAbstractButton *button, bool checked) { button->setFont(categoryFont(checked)); });
 
     return layout;
 }
@@ -177,6 +208,18 @@ QLayout *SetupWizardWindow::setupButtonsLayout()
 
     return ControlUtil::createHLayoutByWidgets(
             { /*stretch*/ nullptr, m_btBack, m_btNext, m_btFinish, m_btCancel }, /*margin=*/0);
+}
+
+void SetupWizardWindow::updateCategoriesWidth()
+{
+    const auto buttons = m_btgCategories->buttons();
+
+    // The width doesn't depend on the current page
+    for (QAbstractButton *button : buttons) {
+        button->setFont(categoryFont(/*isCurrent=*/true));
+        button->setMinimumWidth(button->sizeHint().width());
+        button->setFont(categoryFont(button->isChecked()));
+    }
 }
 
 int SetupWizardWindow::currentPageIndex() const

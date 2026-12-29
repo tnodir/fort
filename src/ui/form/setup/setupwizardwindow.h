@@ -27,6 +27,9 @@ public:
 
     void onWindowClosed() override;
 
+protected:
+    void changeEvent(QEvent *event) override;
+
 private:
     void setupController();
 
@@ -36,6 +39,8 @@ private:
     void setupPages();
     QLayout *setupCategoriesLayout();
     QLayout *setupButtonsLayout();
+
+    void updateCategoriesWidth();
 
     int currentPageIndex() const;
     void setCurrentPageIndex(int index);
