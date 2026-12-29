@@ -4211,10 +4211,6 @@ Non è usata quando il programma ha un proxy.</translation>
         <translation>Nessun limite</translation>
     </message>
     <message>
-        <source>No Proxy</source>
-        <translation>Nessun proxy</translation>
-    </message>
-    <message>
         <source>Any Interface</source>
         <translation>Qualsiasi interfaccia</translation>
     </message>
@@ -4763,12 +4759,40 @@ Richiede l&apos;Inoltro DNS con i suoi server DNS upstream.</translation>
         <translation>Proxy predefinito</translation>
     </message>
     <message>
+        <source>No Proxy</source>
+        <translation>Nessun proxy</translation>
+    </message>
+    <message>
+        <source>Not set (%1)</source>
+        <translation>Non impostato (%1)</translation>
+    </message>
+    <message>
         <source>Off</source>
         <translation>Disattivato</translation>
     </message>
     <message>
         <source>Default (%1)</source>
         <translation>Predefinito (%1)</translation>
+    </message>
+    <message>
+        <source>Default Proxy for All Programs</source>
+        <translation>Proxy predefinito per tutti i programmi</translation>
+    </message>
+    <message>
+        <source>The programs without a selected proxy use the Default Proxy, also the ones not in
+the list, the Windows services and System.
+
+Select &quot;No Proxy&quot; for:
+- the program of a local proxy, which connects to the Internet;
+- \SvcHost\Dnscache, if the proxy is local or set by a host name and Windows
+uses a public DNS server.</source>
+        <translation>I programmi senza un proxy selezionato usano il proxy predefinito, anche quelli non presenti
+nell&apos;elenco, i servizi Windows e System.
+
+Seleziona &quot;Nessun proxy&quot; per:
+- il programma di un proxy locale, che si connette a Internet;
+- \SvcHost\Dnscache, se il proxy è locale o indicato da un nome host e Windows
+usa un server DNS pubblico.</translation>
     </message>
     <message>
         <source>Proxy requires Windows 8 or newer</source>

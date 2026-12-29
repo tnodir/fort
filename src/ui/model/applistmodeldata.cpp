@@ -194,19 +194,26 @@ QVariant dataDisplaySpeedLimits(const App &app, int role)
     return list.join('\n');
 }
 
+bool isAppProxied(const App &app)
+{
+    return app.activeProxyId(Fort::conf().defaultProxy()) != 0;
+}
+
 QVariant dataDisplayProxy(const App &app, int role)
 {
     if (role != Qt::ToolTipRole)
         return {};
 
-    if (!app.hasProxy())
-        return {};
-
-    if (!app.hasDefaultProxy()) {
+    switch (app.proxyId) {
+    case App::ProxyIdUnset:
+        return isAppProxied(app) ? ProxyListModel::unsetProxyText() : QVariant();
+    case App::ProxyIdNone:
+        return ProxyListModel::noProxyText();
+    case App::ProxyIdDefault:
+        return ProxyListModel::defaultProxyText();
+    default:
         return confProxyManager()->proxyNameById(app.proxyId);
     }
-
-    return ProxyListModel::defaultProxyText();
 }
 
 QVariant dataDisplayBind(const App &app, int role)
@@ -345,14 +352,7 @@ QIcon AppListModelData::appSpeedLimitsIcon() const
 
 QIcon AppListModelData::appProxyIcon() const
 {
-    if (!app().hasProxy())
-        return {};
-
-    // The Default one is off
-    if (app().hasDefaultProxy() && Fort::conf().defaultProxy().proxyId == 0)
-        return {};
-
-    return IconCache::icon(":/icons/link.png");
+    return isAppProxied(app()) ? IconCache::icon(":/icons/link.png") : QIcon();
 }
 
 QIcon AppListModelData::appBindIcon() const

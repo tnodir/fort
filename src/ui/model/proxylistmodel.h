@@ -47,7 +47,13 @@ public:
     // Adds the proxies' items to a combo box or a menu
     void addProxyItems(const std::function<void(const QString &name, int proxyId)> &addItem) const;
 
+    static QString noProxyText();
+    static QString unsetProxyText();
     static QString defaultProxyText();
+
+    // The default Proxy of all programs
+    static QString allProgramsText();
+    static QString allProgramsToolTip();
 
     static QString unsupportedText();
 

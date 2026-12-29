@@ -60,7 +60,7 @@ private:
     void updateSpeedLimitCombos();
     void fillSpeedLimitCombos();
     void updateProxyCombo();
-    void updateDefaultProxyItem();
+    void updateDefaultProxyItems();
     void updateBindCombo();
 
     int filterListCurrentIndex() const;

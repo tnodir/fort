@@ -4211,10 +4211,6 @@ Programın proxy&apos;si varsa kullanılmaz.</translation>
         <translation>Sınır Yok</translation>
     </message>
     <message>
-        <source>No Proxy</source>
-        <translation>Proxy Yok</translation>
-    </message>
-    <message>
         <source>Any Interface</source>
         <translation>Herhangi Bir Arayüz</translation>
     </message>
@@ -4762,12 +4758,40 @@ DNS Yönlendirici&apos;nin üst DNS sunucularına gönderir.
         <translation>Varsayılan Proxy</translation>
     </message>
     <message>
+        <source>No Proxy</source>
+        <translation>Proxy Yok</translation>
+    </message>
+    <message>
+        <source>Not set (%1)</source>
+        <translation>Ayarlanmadı (%1)</translation>
+    </message>
+    <message>
         <source>Off</source>
         <translation>Kapalı</translation>
     </message>
     <message>
         <source>Default (%1)</source>
         <translation>Varsayılan (%1)</translation>
+    </message>
+    <message>
+        <source>Default Proxy for All Programs</source>
+        <translation>Tüm Programlar için Varsayılan Proxy</translation>
+    </message>
+    <message>
+        <source>The programs without a selected proxy use the Default Proxy, also the ones not in
+the list, the Windows services and System.
+
+Select &quot;No Proxy&quot; for:
+- the program of a local proxy, which connects to the Internet;
+- \SvcHost\Dnscache, if the proxy is local or set by a host name and Windows
+uses a public DNS server.</source>
+        <translation>Proxy seçilmemiş programlar Varsayılan Proxy&apos;yi kullanır; listede olmayanlar,
+Windows hizmetleri ve System de buna dahildir.
+
+Şunlar için &quot;Proxy Yok&quot; seçin:
+- internete bağlanan yerel proxy&apos;nin programı;
+- proxy yerelse veya ana bilgisayar adıyla belirtilmişse ve Windows genel bir
+DNS sunucusu kullanıyorsa \SvcHost\Dnscache.</translation>
     </message>
     <message>
         <source>Proxy requires Windows 8 or newer</source>

@@ -62,6 +62,7 @@ private:
 private:
     QAction *m_actSetDefault = nullptr;
     QAction *m_actResetDefault = nullptr;
+    QAction *m_actDefaultAllPrograms = nullptr;
     QLabel *m_iconRelayError = nullptr;
     QLabel *m_labelRelayStatus = nullptr;
 

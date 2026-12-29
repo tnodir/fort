@@ -4211,10 +4211,6 @@ No se usa cuando el programa tiene un proxy.</translation>
         <translation>Sin límite</translation>
     </message>
     <message>
-        <source>No Proxy</source>
-        <translation>Sin proxy</translation>
-    </message>
-    <message>
         <source>Any Interface</source>
         <translation>Cualquier interfaz</translation>
     </message>
@@ -4766,12 +4762,40 @@ Requiere el Reenviador DNS con sus servidores DNS superiores.</translation>
         <translation>Proxy predeterminado</translation>
     </message>
     <message>
+        <source>No Proxy</source>
+        <translation>Sin proxy</translation>
+    </message>
+    <message>
+        <source>Not set (%1)</source>
+        <translation>Sin definir (%1)</translation>
+    </message>
+    <message>
         <source>Off</source>
         <translation>Desactivado</translation>
     </message>
     <message>
         <source>Default (%1)</source>
         <translation>Predeterminado (%1)</translation>
+    </message>
+    <message>
+        <source>Default Proxy for All Programs</source>
+        <translation>Proxy predeterminado para todos los programas</translation>
+    </message>
+    <message>
+        <source>The programs without a selected proxy use the Default Proxy, also the ones not in
+the list, the Windows services and System.
+
+Select &quot;No Proxy&quot; for:
+- the program of a local proxy, which connects to the Internet;
+- \SvcHost\Dnscache, if the proxy is local or set by a host name and Windows
+uses a public DNS server.</source>
+        <translation>Los programas sin un proxy seleccionado usan el proxy predeterminado, también los que no están
+en la lista, los servicios de Windows y System.
+
+Seleccione «Sin proxy» para:
+- el programa de un proxy local, que se conecta a Internet;
+- \SvcHost\Dnscache, si el proxy es local o está indicado por un nombre de host y Windows
+usa un servidor DNS público.</translation>
     </message>
     <message>
         <source>Proxy requires Windows 8 or newer</source>

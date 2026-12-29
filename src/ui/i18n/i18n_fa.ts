@@ -4211,10 +4211,6 @@ It isn&apos;t used, when the program has a proxy.</source>
         <translation>بدون محدودیت</translation>
     </message>
     <message>
-        <source>No Proxy</source>
-        <translation>بدون پروکسی</translation>
-    </message>
-    <message>
         <source>Any Interface</source>
         <translation>هر رابط</translation>
     </message>
@@ -4763,12 +4759,40 @@ Needs the DNS Forwarder with its upstream DNS servers.</source>
         <translation>پروکسی پیش‌فرض</translation>
     </message>
     <message>
+        <source>No Proxy</source>
+        <translation>بدون پروکسی</translation>
+    </message>
+    <message>
+        <source>Not set (%1)</source>
+        <translation>تعیین نشده (%1)</translation>
+    </message>
+    <message>
         <source>Off</source>
         <translation>خاموش</translation>
     </message>
     <message>
         <source>Default (%1)</source>
         <translation>پیش‌فرض (%1)</translation>
+    </message>
+    <message>
+        <source>Default Proxy for All Programs</source>
+        <translation>پروکسی پیش‌فرض برای همهٔ برنامه‌ها</translation>
+    </message>
+    <message>
+        <source>The programs without a selected proxy use the Default Proxy, also the ones not in
+the list, the Windows services and System.
+
+Select &quot;No Proxy&quot; for:
+- the program of a local proxy, which connects to the Internet;
+- \SvcHost\Dnscache, if the proxy is local or set by a host name and Windows
+uses a public DNS server.</source>
+        <translation>برنامه‌هایی که پروکسی برایشان انتخاب نشده از پروکسی پیش‌فرض استفاده می‌کنند، از جمله
+برنامه‌های خارج از فهرست، سرویس‌های ویندوز و System.
+
+«بدون پروکسی» را برای این‌ها انتخاب کنید:
+- برنامهٔ پروکسی محلی که به اینترنت وصل می‌شود؛
+- \SvcHost\Dnscache، اگر پروکسی محلی باشد یا با نام میزبان تعیین شده باشد و ویندوز
+از سرور DNS عمومی استفاده کند.</translation>
     </message>
     <message>
         <source>Proxy requires Windows 8 or newer</source>

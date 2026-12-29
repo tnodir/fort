@@ -4211,10 +4211,6 @@ Wird nicht verwendet, wenn das Programm einen Proxy hat.</translation>
         <translation>Keine Begrenzung</translation>
     </message>
     <message>
-        <source>No Proxy</source>
-        <translation>Kein Proxy</translation>
-    </message>
-    <message>
         <source>Any Interface</source>
         <translation>Beliebige Schnittstelle</translation>
     </message>
@@ -4763,12 +4759,40 @@ Benötigt die DNS-Weiterleitung mit ihren Upstream-DNS-Servern.</translation>
         <translation>Standard-Proxy</translation>
     </message>
     <message>
+        <source>No Proxy</source>
+        <translation>Kein Proxy</translation>
+    </message>
+    <message>
+        <source>Not set (%1)</source>
+        <translation>Nicht festgelegt (%1)</translation>
+    </message>
+    <message>
         <source>Off</source>
         <translation>Aus</translation>
     </message>
     <message>
         <source>Default (%1)</source>
         <translation>Standard (%1)</translation>
+    </message>
+    <message>
+        <source>Default Proxy for All Programs</source>
+        <translation>Standard-Proxy für alle Programme</translation>
+    </message>
+    <message>
+        <source>The programs without a selected proxy use the Default Proxy, also the ones not in
+the list, the Windows services and System.
+
+Select &quot;No Proxy&quot; for:
+- the program of a local proxy, which connects to the Internet;
+- \SvcHost\Dnscache, if the proxy is local or set by a host name and Windows
+uses a public DNS server.</source>
+        <translation>Die Programme ohne ausgewählten Proxy verwenden den Standard-Proxy, auch die nicht in der
+Liste stehenden, die Windows-Dienste und System.
+
+Wählen Sie „Kein Proxy“ für:
+- das Programm eines lokalen Proxys, das sich mit dem Internet verbindet;
+- \SvcHost\Dnscache, wenn der Proxy lokal oder per Hostname angegeben ist und Windows
+einen öffentlichen DNS-Server verwendet.</translation>
     </message>
     <message>
         <source>Proxy requires Windows 8 or newer</source>

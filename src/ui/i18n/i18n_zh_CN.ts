@@ -4211,10 +4211,6 @@ It isn&apos;t used, when the program has a proxy.</source>
         <translation>无限制</translation>
     </message>
     <message>
-        <source>No Proxy</source>
-        <translation>不使用代理</translation>
-    </message>
-    <message>
         <source>Any Interface</source>
         <translation>任意接口</translation>
     </message>
@@ -4763,12 +4759,39 @@ Needs the DNS Forwarder with its upstream DNS servers.</source>
         <translation>默认代理</translation>
     </message>
     <message>
+        <source>No Proxy</source>
+        <translation>不使用代理</translation>
+    </message>
+    <message>
+        <source>Not set (%1)</source>
+        <translation>未设置（%1）</translation>
+    </message>
+    <message>
         <source>Off</source>
         <translation>关闭</translation>
     </message>
     <message>
         <source>Default (%1)</source>
         <translation>默认（%1）</translation>
+    </message>
+    <message>
+        <source>Default Proxy for All Programs</source>
+        <translation>所有程序使用默认代理</translation>
+    </message>
+    <message>
+        <source>The programs without a selected proxy use the Default Proxy, also the ones not in
+the list, the Windows services and System.
+
+Select &quot;No Proxy&quot; for:
+- the program of a local proxy, which connects to the Internet;
+- \SvcHost\Dnscache, if the proxy is local or set by a host name and Windows
+uses a public DNS server.</source>
+        <translation>未选择代理的程序使用默认代理，包括不在列表中的程序、Windows 服务和 System。
+
+请为以下程序选择“不使用代理”：
+- 连接互联网的本地代理程序；
+- \SvcHost\Dnscache（如果代理在本机或以主机名指定，且 Windows
+使用公共 DNS 服务器）。</translation>
     </message>
     <message>
         <source>Proxy requires Windows 8 or newer</source>

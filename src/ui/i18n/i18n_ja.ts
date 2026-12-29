@@ -4211,10 +4211,6 @@ It isn&apos;t used, when the program has a proxy.</source>
         <translation>制限なし</translation>
     </message>
     <message>
-        <source>No Proxy</source>
-        <translation>プロキシなし</translation>
-    </message>
-    <message>
         <source>Any Interface</source>
         <translation>任意のインターフェイス</translation>
     </message>
@@ -4763,12 +4759,40 @@ DNS フォワーダーの上位 DNS サーバーに送信します。
         <translation>デフォルトのプロキシ</translation>
     </message>
     <message>
+        <source>No Proxy</source>
+        <translation>プロキシなし</translation>
+    </message>
+    <message>
+        <source>Not set (%1)</source>
+        <translation>未設定 (%1)</translation>
+    </message>
+    <message>
         <source>Off</source>
         <translation>オフ</translation>
     </message>
     <message>
         <source>Default (%1)</source>
         <translation>デフォルト (%1)</translation>
+    </message>
+    <message>
+        <source>Default Proxy for All Programs</source>
+        <translation>すべてのプログラムにデフォルトのプロキシを使用</translation>
+    </message>
+    <message>
+        <source>The programs without a selected proxy use the Default Proxy, also the ones not in
+the list, the Windows services and System.
+
+Select &quot;No Proxy&quot; for:
+- the program of a local proxy, which connects to the Internet;
+- \SvcHost\Dnscache, if the proxy is local or set by a host name and Windows
+uses a public DNS server.</source>
+        <translation>プロキシが選択されていないプログラムは、一覧にないもの、Windows サービス、System も含めて
+デフォルトのプロキシを使用します。
+
+次のものには「プロキシなし」を選択してください:
+- インターネットに接続するローカルプロキシのプログラム
+- \SvcHost\Dnscache (プロキシがローカルかホスト名で指定されていて、Windows が
+パブリック DNS サーバーを使用する場合)</translation>
     </message>
     <message>
         <source>Proxy requires Windows 8 or newer</source>

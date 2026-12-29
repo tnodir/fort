@@ -4211,10 +4211,6 @@ It isn&apos;t used, when the program has a proxy.</source>
         <translation>بدون حد</translation>
     </message>
     <message>
-        <source>No Proxy</source>
-        <translation>بلا وكيل</translation>
-    </message>
-    <message>
         <source>Any Interface</source>
         <translation>أي واجهة</translation>
     </message>
@@ -4763,12 +4759,40 @@ Needs the DNS Forwarder with its upstream DNS servers.</source>
         <translation>الوكيل الافتراضي</translation>
     </message>
     <message>
+        <source>No Proxy</source>
+        <translation>بلا وكيل</translation>
+    </message>
+    <message>
+        <source>Not set (%1)</source>
+        <translation>غير محدد (%1)</translation>
+    </message>
+    <message>
         <source>Off</source>
         <translation>إيقاف</translation>
     </message>
     <message>
         <source>Default (%1)</source>
         <translation>الافتراضي (%1)</translation>
+    </message>
+    <message>
+        <source>Default Proxy for All Programs</source>
+        <translation>الوكيل الافتراضي لكل البرامج</translation>
+    </message>
+    <message>
+        <source>The programs without a selected proxy use the Default Proxy, also the ones not in
+the list, the Windows services and System.
+
+Select &quot;No Proxy&quot; for:
+- the program of a local proxy, which connects to the Internet;
+- \SvcHost\Dnscache, if the proxy is local or set by a host name and Windows
+uses a public DNS server.</source>
+        <translation>البرامج التي لم يُحدد لها وكيل تستخدم الوكيل الافتراضي، بما فيها البرامج غير الموجودة
+في القائمة وخدمات Windows والنظام (System).
+
+حدد «بلا وكيل» لـ:
+- برنامج الوكيل المحلي الذي يتصل بالإنترنت؛
+- \SvcHost\Dnscache، إذا كان الوكيل محليًا أو محددًا باسم مضيف وكان Windows
+يستخدم خادم DNS عامًا.</translation>
     </message>
     <message>
         <source>Proxy requires Windows 8 or newer</source>

@@ -14,6 +14,15 @@
 
 using namespace Fort;
 
+namespace {
+
+QString proxyNameOr(quint8 proxyId, const QString &noneText)
+{
+    return (proxyId != 0) ? confProxyManager()->proxyNameById(proxyId) : noneText;
+}
+
+}
+
 ProxyListModel::ProxyListModel(QObject *parent) : TableSqlModel(parent) { }
 
 SqliteDb *ProxyListModel::sqliteDb() const
@@ -125,7 +134,10 @@ QVariant ProxyListModel::dataToolTip(const QModelIndex &index) const
     }
 
     if (isDefaultProxy(index)) {
-        return dataDisplay(index).toString() + '\n' + tr("Default Proxy");
+        const bool allPrograms = Fort::conf().defaultProxy().allPrograms;
+
+        return dataDisplay(index).toString() + '\n'
+                + (allPrograms ? allProgramsText() : tr("Default Proxy"));
     }
 
     return dataDisplay(index);
@@ -213,13 +225,38 @@ void ProxyListModel::addProxyItems(
     }
 }
 
+QString ProxyListModel::noProxyText()
+{
+    return tr("No Proxy");
+}
+
+QString ProxyListModel::unsetProxyText()
+{
+    const quint8 proxyId = Fort::conf().defaultProxy().unsetProxyId();
+
+    return tr("Not set (%1)").arg(proxyNameOr(proxyId, noProxyText()));
+}
+
 QString ProxyListModel::defaultProxyText()
 {
-    const quint8 defaultProxyId = Fort::conf().defaultProxy().proxyId;
-    const QString proxyName =
-            (defaultProxyId != 0) ? confProxyManager()->proxyNameById(defaultProxyId) : tr("Off");
+    const quint8 proxyId = Fort::conf().defaultProxy().proxyId;
 
-    return tr("Default (%1)").arg(proxyName);
+    return tr("Default (%1)").arg(proxyNameOr(proxyId, tr("Off")));
+}
+
+QString ProxyListModel::allProgramsText()
+{
+    return tr("Default Proxy for All Programs");
+}
+
+QString ProxyListModel::allProgramsToolTip()
+{
+    return tr("The programs without a selected proxy use the Default Proxy, also the ones not in\n"
+              "the list, the Windows services and System.\n\n"
+              "Select \"No Proxy\" for:\n"
+              "- the program of a local proxy, which connects to the Internet;\n"
+              "- \\SvcHost\\Dnscache, if the proxy is local or set by a host name and Windows\n"
+              "uses a public DNS server.");
 }
 
 QString ProxyListModel::unsupportedText()

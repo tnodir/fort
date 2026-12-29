@@ -4211,10 +4211,6 @@ It isn&apos;t used, when the program has a proxy.</source>
         <translation>제한 없음</translation>
     </message>
     <message>
-        <source>No Proxy</source>
-        <translation>프록시 없음</translation>
-    </message>
-    <message>
         <source>Any Interface</source>
         <translation>모든 인터페이스</translation>
     </message>
@@ -4763,12 +4759,40 @@ DNS 전달자의 업스트림 DNS 서버로 보냅니다.
         <translation>기본 프록시</translation>
     </message>
     <message>
+        <source>No Proxy</source>
+        <translation>프록시 없음</translation>
+    </message>
+    <message>
+        <source>Not set (%1)</source>
+        <translation>설정 안 됨 (%1)</translation>
+    </message>
+    <message>
         <source>Off</source>
         <translation>끄기</translation>
     </message>
     <message>
         <source>Default (%1)</source>
         <translation>기본값 (%1)</translation>
+    </message>
+    <message>
+        <source>Default Proxy for All Programs</source>
+        <translation>모든 프로그램에 기본 프록시 사용</translation>
+    </message>
+    <message>
+        <source>The programs without a selected proxy use the Default Proxy, also the ones not in
+the list, the Windows services and System.
+
+Select &quot;No Proxy&quot; for:
+- the program of a local proxy, which connects to the Internet;
+- \SvcHost\Dnscache, if the proxy is local or set by a host name and Windows
+uses a public DNS server.</source>
+        <translation>프록시를 선택하지 않은 프로그램은 기본 프록시를 사용합니다. 목록에 없는 프로그램,
+Windows 서비스, System도 포함됩니다.
+
+다음에는 &quot;프록시 없음&quot;을 선택하세요:
+- 인터넷에 연결하는 로컬 프록시의 프로그램
+- \SvcHost\Dnscache(프록시가 로컬이거나 호스트 이름으로 지정되어 있고 Windows가
+공용 DNS 서버를 사용하는 경우)</translation>
     </message>
     <message>
         <source>Proxy requires Windows 8 or newer</source>

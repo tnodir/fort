@@ -130,9 +130,9 @@ void ProgNetworkPage::retranslateSpeedLimitFields()
 
 void ProgNetworkPage::retranslateProxyFields()
 {
-    m_comboProxy->setItemText(0, tr("No Proxy"));
+    m_comboProxy->setItemText(1, ProxyListModel::noProxyText());
 
-    updateDefaultProxyItem();
+    updateDefaultProxyItems();
 }
 
 void ProgNetworkPage::retranslateBindFields()
@@ -306,7 +306,7 @@ void ProgNetworkPage::setupProxyChanged()
 
     // The Default Proxy switched from the tray
     connect(confManager(), &ConfManager::confChanged, this,
-            &ProgNetworkPage::updateDefaultProxyItem);
+            &ProgNetworkPage::updateDefaultProxyItems);
 }
 
 QLayout *ProgNetworkPage::setupBindLayout()
@@ -426,7 +426,8 @@ void ProgNetworkPage::fillSpeedLimitCombos()
 void ProgNetworkPage::updateProxyCombo()
 {
     ControlUtil::refillComboBoxes({ m_comboProxy }, [&] {
-        m_comboProxy->addItem(QString(), 0);
+        m_comboProxy->addItem(QString(), App::ProxyIdUnset);
+        m_comboProxy->addItem(QString(), App::ProxyIdNone);
         m_comboProxy->addItem(QString(), App::ProxyIdDefault);
 
         Fort::proxyListModel()->addProxyItems(
@@ -436,9 +437,10 @@ void ProgNetworkPage::updateProxyCombo()
     });
 }
 
-void ProgNetworkPage::updateDefaultProxyItem()
+void ProgNetworkPage::updateDefaultProxyItems()
 {
-    m_comboProxy->setItemText(1, ProxyListModel::defaultProxyText());
+    m_comboProxy->setItemText(0, ProxyListModel::unsetProxyText());
+    m_comboProxy->setItemText(2, ProxyListModel::defaultProxyText());
 }
 
 QString ProgNetworkPage::bindToolTip()

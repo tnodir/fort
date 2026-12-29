@@ -149,16 +149,6 @@ FORT_SPEED_LIMIT_IDS App::activeSpeedLimits() const
     };
 }
 
-bool App::hasProxy() const
-{
-    return proxyId != ProxyIdUnset;
-}
-
-bool App::hasDefaultProxy() const
-{
-    return proxyId == ProxyIdDefault;
-}
-
 quint8 App::activeProxyId(const DefaultProxy &defaultProxy) const
 {
     switch (proxyId) {

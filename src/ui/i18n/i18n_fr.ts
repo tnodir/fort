@@ -4211,10 +4211,6 @@ Elle n&apos;est pas utilisée lorsque le programme a un proxy.</translation>
         <translation>Sans limite</translation>
     </message>
     <message>
-        <source>No Proxy</source>
-        <translation>Aucun proxy</translation>
-    </message>
-    <message>
         <source>Any Interface</source>
         <translation>Toute interface</translation>
     </message>
@@ -4763,12 +4759,40 @@ Nécessite le Redirecteur DNS avec ses serveurs DNS en amont.</translation>
         <translation>Proxy par défaut</translation>
     </message>
     <message>
+        <source>No Proxy</source>
+        <translation>Aucun proxy</translation>
+    </message>
+    <message>
+        <source>Not set (%1)</source>
+        <translation>Non défini (%1)</translation>
+    </message>
+    <message>
         <source>Off</source>
         <translation>Désactivé</translation>
     </message>
     <message>
         <source>Default (%1)</source>
         <translation>Par défaut (%1)</translation>
+    </message>
+    <message>
+        <source>Default Proxy for All Programs</source>
+        <translation>Proxy par défaut pour tous les programmes</translation>
+    </message>
+    <message>
+        <source>The programs without a selected proxy use the Default Proxy, also the ones not in
+the list, the Windows services and System.
+
+Select &quot;No Proxy&quot; for:
+- the program of a local proxy, which connects to the Internet;
+- \SvcHost\Dnscache, if the proxy is local or set by a host name and Windows
+uses a public DNS server.</source>
+        <translation>Les programmes sans proxy sélectionné utilisent le proxy par défaut, y compris ceux absents
+de la liste, les services Windows et System.
+
+Sélectionnez « Aucun proxy » pour :
+- le programme d&apos;un proxy local, qui se connecte à Internet ;
+- \SvcHost\Dnscache, si le proxy est local ou indiqué par un nom d&apos;hôte et que Windows
+utilise un serveur DNS public.</translation>
     </message>
     <message>
         <source>Proxy requires Windows 8 or newer</source>

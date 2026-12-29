@@ -4211,10 +4211,6 @@ Ni v uporabi, ko ima program proxy.</translation>
         <translation>Brez omejitve</translation>
     </message>
     <message>
-        <source>No Proxy</source>
-        <translation>Brez proxyja</translation>
-    </message>
-    <message>
         <source>Any Interface</source>
         <translation>Kateri koli vmesnik</translation>
     </message>
@@ -4763,12 +4759,40 @@ Zahteva Posredovalnik DNS z njegovimi nadrejenimi strežniki DNS.</translation>
         <translation>Privzeti proxy</translation>
     </message>
     <message>
+        <source>No Proxy</source>
+        <translation>Brez proxyja</translation>
+    </message>
+    <message>
+        <source>Not set (%1)</source>
+        <translation>Ni nastavljeno (%1)</translation>
+    </message>
+    <message>
         <source>Off</source>
         <translation>Izklopljeno</translation>
     </message>
     <message>
         <source>Default (%1)</source>
         <translation>Privzeto (%1)</translation>
+    </message>
+    <message>
+        <source>Default Proxy for All Programs</source>
+        <translation>Privzeti proxy za vse programe</translation>
+    </message>
+    <message>
+        <source>The programs without a selected proxy use the Default Proxy, also the ones not in
+the list, the Windows services and System.
+
+Select &quot;No Proxy&quot; for:
+- the program of a local proxy, which connects to the Internet;
+- \SvcHost\Dnscache, if the proxy is local or set by a host name and Windows
+uses a public DNS server.</source>
+        <translation>Programi brez izbranega proxyja uporabljajo privzeti proxy, tudi tisti, ki niso
+na seznamu, storitve Windows in System.
+
+Izberite »Brez proxyja« za:
+- program lokalnega proxyja, ki se povezuje z internetom;
+- \SvcHost\Dnscache, če je proxy lokalen ali določen z imenom gostitelja in Windows
+uporablja javni strežnik DNS.</translation>
     </message>
     <message>
         <source>Proxy requires Windows 8 or newer</source>

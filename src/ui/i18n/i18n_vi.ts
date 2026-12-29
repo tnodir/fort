@@ -4211,10 +4211,6 @@ Không được dùng khi chương trình có proxy.</translation>
         <translation>Không giới hạn</translation>
     </message>
     <message>
-        <source>No Proxy</source>
-        <translation>Không dùng proxy</translation>
-    </message>
-    <message>
         <source>Any Interface</source>
         <translation>Mọi giao diện</translation>
     </message>
@@ -4763,12 +4759,40 @@ Cần Bộ chuyển tiếp DNS cùng các máy chủ DNS thượng nguồn của
         <translation>Proxy mặc định</translation>
     </message>
     <message>
+        <source>No Proxy</source>
+        <translation>Không dùng proxy</translation>
+    </message>
+    <message>
+        <source>Not set (%1)</source>
+        <translation>Chưa đặt (%1)</translation>
+    </message>
+    <message>
         <source>Off</source>
         <translation>Tắt</translation>
     </message>
     <message>
         <source>Default (%1)</source>
         <translation>Mặc định (%1)</translation>
+    </message>
+    <message>
+        <source>Default Proxy for All Programs</source>
+        <translation>Proxy mặc định cho mọi chương trình</translation>
+    </message>
+    <message>
+        <source>The programs without a selected proxy use the Default Proxy, also the ones not in
+the list, the Windows services and System.
+
+Select &quot;No Proxy&quot; for:
+- the program of a local proxy, which connects to the Internet;
+- \SvcHost\Dnscache, if the proxy is local or set by a host name and Windows
+uses a public DNS server.</source>
+        <translation>Các chương trình chưa chọn proxy sẽ dùng proxy mặc định, kể cả các chương trình không có
+trong danh sách, các dịch vụ Windows và System.
+
+Chọn &quot;Không dùng proxy&quot; cho:
+- chương trình của proxy cục bộ, vốn kết nối ra Internet;
+- \SvcHost\Dnscache, nếu proxy là cục bộ hoặc được đặt bằng tên máy chủ và Windows
+dùng máy chủ DNS công cộng.</translation>
     </message>
     <message>
         <source>Proxy requires Windows 8 or newer</source>

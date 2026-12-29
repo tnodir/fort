@@ -4115,10 +4115,6 @@ It isn&apos;t used, when the program has a proxy.</source>
         <translation></translation>
     </message>
     <message>
-        <source>No Proxy</source>
-        <translation></translation>
-    </message>
-    <message>
         <source>Any Interface</source>
         <translation></translation>
     </message>
@@ -4651,11 +4647,33 @@ Needs the DNS Forwarder with its upstream DNS servers.</source>
         <translation></translation>
     </message>
     <message>
+        <source>No Proxy</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Not set (%1)</source>
+        <translation></translation>
+    </message>
+    <message>
         <source>Off</source>
         <translation></translation>
     </message>
     <message>
         <source>Default (%1)</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Default Proxy for All Programs</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>The programs without a selected proxy use the Default Proxy, also the ones not in
+the list, the Windows services and System.
+
+Select &quot;No Proxy&quot; for:
+- the program of a local proxy, which connects to the Internet;
+- \SvcHost\Dnscache, if the proxy is local or set by a host name and Windows
+uses a public DNS server.</source>
         <translation></translation>
     </message>
     <message>

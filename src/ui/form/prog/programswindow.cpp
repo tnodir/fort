@@ -58,7 +58,8 @@ const std::array timerMinuteValues = { -1, 1, 5, 10, 30, 60 * 1, 60 * 3, 60 * 6 
 
 void addProxyOptions(AppOptionMenu &menu)
 {
-    menu.addOption(QCoreApplication::translate("ProgNetworkPage", "No Proxy"), 0);
+    menu.addOption(ProxyListModel::unsetProxyText(), App::ProxyIdUnset);
+    menu.addOption(ProxyListModel::noProxyText(), App::ProxyIdNone);
     menu.addOption(ProxyListModel::defaultProxyText(), App::ProxyIdDefault);
 
     menu.addSeparator(); // hidden without the Proxies

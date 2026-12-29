@@ -78,6 +78,7 @@ private:
     void updateGraphActions();
 
     void selectTrayFlag(QMenu *menu, QAction *action);
+    void confirmSwitchTrayFlag(const QAction *action);
     void confirmSaveTrayFlags(const QString &question);
 
     void onWindowVisibilityChanged(WindowCode code, bool isVisible);
@@ -96,6 +97,7 @@ private:
     QAction *m_filterModeMenuAction = nullptr;
     QMenu *m_filterModeMenu = nullptr;
     QMenu *m_proxyMenu = nullptr;
+    QAction *m_proxyAllProgramsAction = nullptr;
     QAction *m_quitAction = nullptr;
     QAction *m_trayMenuAction = nullptr;
     QList<QAction *> m_windowActions;

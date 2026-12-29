@@ -65,8 +65,6 @@ public:
     bool hasRule() const;
 
     FORT_SPEED_LIMIT_IDS activeSpeedLimits() const;
-    bool hasProxy() const;
-    bool hasDefaultProxy() const;
     quint8 activeProxyId(const DefaultProxy &defaultProxy) const;
 
 public:

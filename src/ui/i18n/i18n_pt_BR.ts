@@ -4211,10 +4211,6 @@ Não é usada quando o programa tem um proxy.</translation>
         <translation>Sem Limite</translation>
     </message>
     <message>
-        <source>No Proxy</source>
-        <translation>Sem Proxy</translation>
-    </message>
-    <message>
         <source>Any Interface</source>
         <translation>Qualquer Interface</translation>
     </message>
@@ -4763,12 +4759,40 @@ Requer o Encaminhador DNS com seus servidores DNS superiores.</translation>
         <translation>Proxy Padrão</translation>
     </message>
     <message>
+        <source>No Proxy</source>
+        <translation>Sem Proxy</translation>
+    </message>
+    <message>
+        <source>Not set (%1)</source>
+        <translation>Não definido (%1)</translation>
+    </message>
+    <message>
         <source>Off</source>
         <translation>Desativado</translation>
     </message>
     <message>
         <source>Default (%1)</source>
         <translation>Padrão (%1)</translation>
+    </message>
+    <message>
+        <source>Default Proxy for All Programs</source>
+        <translation>Proxy Padrão para Todos os Programas</translation>
+    </message>
+    <message>
+        <source>The programs without a selected proxy use the Default Proxy, also the ones not in
+the list, the Windows services and System.
+
+Select &quot;No Proxy&quot; for:
+- the program of a local proxy, which connects to the Internet;
+- \SvcHost\Dnscache, if the proxy is local or set by a host name and Windows
+uses a public DNS server.</source>
+        <translation>Os programas sem um proxy selecionado usam o Proxy Padrão, também os que não estão
+na lista, os serviços do Windows e o System.
+
+Selecione &quot;Sem Proxy&quot; para:
+- o programa de um proxy local, que se conecta à Internet;
+- \SvcHost\Dnscache, se o proxy for local ou definido por um nome de host e o Windows
+usar um servidor DNS público.</translation>
     </message>
     <message>
         <source>Proxy requires Windows 8 or newer</source>

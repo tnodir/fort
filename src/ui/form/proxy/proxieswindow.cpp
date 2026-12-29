@@ -113,6 +113,8 @@ void ProxiesWindow::retranslateUi()
 
     m_actSetDefault->setText(tr("Set as Default Proxy"));
     m_actResetDefault->setText(tr("Reset Default Proxy"));
+    m_actDefaultAllPrograms->setText(ProxyListModel::allProgramsText());
+    m_actDefaultAllPrograms->setToolTip(ProxyListModel::allProgramsToolTip());
 
     updateRelayStatus();
 }
@@ -143,8 +145,16 @@ void ProxiesWindow::setupEditMenu()
     m_actResetDefault = editMenu->addAction(QString());
     m_actResetDefault->setObjectName("actResetDefault");
 
+    m_actDefaultAllPrograms = editMenu->addAction(QString());
+    m_actDefaultAllPrograms->setObjectName("actDefaultAllPrograms");
+    m_actDefaultAllPrograms->setCheckable(true);
+
+    editMenu->setToolTipsVisible(true);
+
     connect(m_actSetDefault, &QAction::triggered, this, &ProxiesWindow::setDefaultSelectedProxy);
     connect(m_actResetDefault, &QAction::triggered, this, &ProxiesWindow::resetDefaultProxy);
+    connect(m_actDefaultAllPrograms, &QAction::triggered, ctrl(),
+            &ProxiesController::setDefaultProxyAllPrograms);
 
     updateDefaultProxyActions();
 
@@ -199,23 +209,26 @@ void ProxiesWindow::setDefaultSelectedProxy()
     if (proxyId == 0)
         return;
 
-    ctrl()->setDefaultProxy(proxyId);
+    ctrl()->setDefaultProxyId(proxyId);
 }
 
 void ProxiesWindow::resetDefaultProxy()
 {
-    ctrl()->setDefaultProxy(0);
+    ctrl()->setDefaultProxyId(0);
 }
 
 void ProxiesWindow::updateDefaultProxyActions()
 {
-    const quint8 defaultProxyId = conf().defaultProxy().proxyId;
+    const DefaultProxy &defaultProxy = conf().defaultProxy();
     const quint8 proxyId = proxyIdAt(listCurrentIndex());
 
-    const bool canSetDefault = (proxyId != 0 && proxyId != defaultProxyId);
+    const bool canSetDefault = (proxyId != 0 && proxyId != defaultProxy.proxyId);
 
     m_actSetDefault->setEnabled(Proxy::isSupported() && canSetDefault);
-    m_actResetDefault->setEnabled(Proxy::isSupported() && defaultProxyId != 0);
+    m_actResetDefault->setEnabled(Proxy::isSupported() && defaultProxy.proxyId != 0);
+
+    m_actDefaultAllPrograms->setEnabled(m_actResetDefault->isEnabled());
+    m_actDefaultAllPrograms->setChecked(defaultProxy.allPrograms);
 }
 
 void ProxiesWindow::updateRelayStatus()

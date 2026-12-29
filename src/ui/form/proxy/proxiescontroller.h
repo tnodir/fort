@@ -4,6 +4,7 @@
 #include <form/basecontroller.h>
 
 class Proxy;
+struct DefaultProxy;
 
 class ProxiesController : public BaseController
 {
@@ -19,7 +20,11 @@ public slots:
     bool addOrUpdateProxy(Proxy &proxy);
     void deleteProxy(int proxyId);
     bool updateProxyName(int proxyId, const QString &name);
-    void setDefaultProxy(int proxyId);
+    void setDefaultProxyId(int proxyId);
+    void setDefaultProxyAllPrograms(bool allPrograms);
+
+private:
+    void setDefaultProxy(const DefaultProxy &defaultProxy);
 };
 
 #endif // PROXIESCONTROLLER_H

@@ -4211,10 +4211,6 @@ Nu este folosită când programul are un proxy.</translation>
         <translation>Fără limită</translation>
     </message>
     <message>
-        <source>No Proxy</source>
-        <translation>Fără proxy</translation>
-    </message>
-    <message>
         <source>Any Interface</source>
         <translation>Orice interfață</translation>
     </message>
@@ -4763,12 +4759,40 @@ Necesită Redirecționarea DNS cu serverele ei DNS din amonte.</translation>
         <translation>Proxy implicit</translation>
     </message>
     <message>
+        <source>No Proxy</source>
+        <translation>Fără proxy</translation>
+    </message>
+    <message>
+        <source>Not set (%1)</source>
+        <translation>Nesetat (%1)</translation>
+    </message>
+    <message>
         <source>Off</source>
         <translation>Dezactivat</translation>
     </message>
     <message>
         <source>Default (%1)</source>
         <translation>Implicit (%1)</translation>
+    </message>
+    <message>
+        <source>Default Proxy for All Programs</source>
+        <translation>Proxy implicit pentru toate programele</translation>
+    </message>
+    <message>
+        <source>The programs without a selected proxy use the Default Proxy, also the ones not in
+the list, the Windows services and System.
+
+Select &quot;No Proxy&quot; for:
+- the program of a local proxy, which connects to the Internet;
+- \SvcHost\Dnscache, if the proxy is local or set by a host name and Windows
+uses a public DNS server.</source>
+        <translation>Programele fără un proxy selectat folosesc proxy-ul implicit, inclusiv cele care nu sunt
+în listă, serviciile Windows și System.
+
+Selectați „Fără proxy” pentru:
+- programul unui proxy local, care se conectează la Internet;
+- \SvcHost\Dnscache, dacă proxy-ul este local sau indicat printr-un nume de gazdă și Windows
+folosește un server DNS public.</translation>
     </message>
     <message>
         <source>Proxy requires Windows 8 or newer</source>

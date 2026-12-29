@@ -4211,10 +4211,6 @@ DNS-запросы программы не привязываются: их от
         <translation>Без ограничения</translation>
     </message>
     <message>
-        <source>No Proxy</source>
-        <translation>Без прокси</translation>
-    </message>
-    <message>
         <source>Any Interface</source>
         <translation>Любой интерфейс</translation>
     </message>
@@ -4763,12 +4759,40 @@ Needs the DNS Forwarder with its upstream DNS servers.</source>
         <translation>Прокси по умолчанию</translation>
     </message>
     <message>
+        <source>No Proxy</source>
+        <translation>Без прокси</translation>
+    </message>
+    <message>
+        <source>Not set (%1)</source>
+        <translation>Не задан (%1)</translation>
+    </message>
+    <message>
         <source>Off</source>
         <translation>Выкл.</translation>
     </message>
     <message>
         <source>Default (%1)</source>
         <translation>По умолчанию (%1)</translation>
+    </message>
+    <message>
+        <source>Default Proxy for All Programs</source>
+        <translation>Прокси по умолчанию для всех программ</translation>
+    </message>
+    <message>
+        <source>The programs without a selected proxy use the Default Proxy, also the ones not in
+the list, the Windows services and System.
+
+Select &quot;No Proxy&quot; for:
+- the program of a local proxy, which connects to the Internet;
+- \SvcHost\Dnscache, if the proxy is local or set by a host name and Windows
+uses a public DNS server.</source>
+        <translation>Программы без выбранного прокси используют прокси по умолчанию, в том числе программы
+не из списка, службы Windows и System.
+
+Выберите «Без прокси» для:
+- программы локального прокси, которая соединяется с Интернетом;
+- \SvcHost\Dnscache, если прокси локальный или задан именем хоста, а Windows
+использует публичный DNS-сервер.</translation>
     </message>
     <message>
         <source>Proxy requires Windows 8 or newer</source>
