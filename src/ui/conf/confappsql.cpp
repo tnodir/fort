@@ -15,6 +15,7 @@
     "    t.block_inbound,"                                                                         \
     "    t.block_outbound,"                                                                        \
     "    t.block_inet,"                                                                            \
+    "    t.block_lan,"                                                                             \
     "    t.parked,"                                                                                \
     "    t.log_stat,"                                                                              \
     "    t.log_allowed_conn,"                                                                      \
@@ -68,30 +69,30 @@ const char *const ConfAppSql::sqlUpsertApp =
         "INSERT INTO app(origin_path, path,"
         "    icon_path, name, notes, is_wildcard,"
         "    apply_parent, apply_child, apply_spec_child, kill_child,"
-        "    block_inbound, block_outbound, block_inet, parked, log_stat,"
+        "    block_inbound, block_outbound, block_inet, block_lan, parked, log_stat,"
         "    log_allowed_conn, log_blocked_conn, blocked, ask,"
         "    kill_process, groups_mask, in_limit_enabled,"
         "    out_limit_enabled, in_limit_id, out_limit_id, proxy_id, bind_id,"
         "    accept_zones, reject_zones, filters_text,"
         "    end_action, end_time, creat_time)"
         "  VALUES(?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13,"
-        "    ?14, ?15, ?16, ?17, ?18, ?19, ?20, ?21, ?22, ?23, ?24, ?25,"
-        "    ?26, ?27, ?28, ?29, ?30, ?31, ?32, ?33, ?34)"
+        "    ?14, ?15, ?16, ?17, ?18, ?19, ?20, ?21, ?22, ?23, ?24, ?25, ?26,"
+        "    ?27, ?28, ?29, ?30, ?31, ?32, ?33, ?34, ?35)"
         "  ON CONFLICT(path) DO UPDATE"
         "  SET origin_path = ?2, icon_path = ?4,"
         "    name = ?5, notes = ?6, is_wildcard = ?7,"
         "    apply_parent = ?8, apply_child = ?9, apply_spec_child = ?10,"
         "    kill_child = ?11, block_inbound = ?12, block_outbound = ?13,"
-        "    block_inet = ?14, parked = ?15,"
-        "    log_stat = ?16, log_allowed_conn = ?17,"
-        "    log_blocked_conn = ?18, blocked = ?19, ask = ?20,"
-        "    kill_process = ?21, groups_mask = ?22,"
-        "    in_limit_enabled = ?23, out_limit_enabled = ?24,"
-        "    in_limit_id = ?25, out_limit_id = ?26, proxy_id = ?27,"
-        "    bind_id = ?28,"
-        "    accept_zones = ?29, reject_zones = ?30,"
-        "    filters_text = ?31,"
-        "    end_action = ?32, end_time = ?33"
+        "    block_inet = ?14, block_lan = ?15, parked = ?16,"
+        "    log_stat = ?17, log_allowed_conn = ?18,"
+        "    log_blocked_conn = ?19, blocked = ?20, ask = ?21,"
+        "    kill_process = ?22, groups_mask = ?23,"
+        "    in_limit_enabled = ?24, out_limit_enabled = ?25,"
+        "    in_limit_id = ?26, out_limit_id = ?27, proxy_id = ?28,"
+        "    bind_id = ?29,"
+        "    accept_zones = ?30, reject_zones = ?31,"
+        "    filters_text = ?32,"
+        "    end_action = ?33, end_time = ?34"
         "  RETURNING app_id;";
 
 const char *const ConfAppSql::sqlUpdateApp =
@@ -100,16 +101,16 @@ const char *const ConfAppSql::sqlUpdateApp =
         "    icon_path = ?4, name = ?5, notes = ?6, is_wildcard = ?7,"
         "    apply_parent = ?8, apply_child = ?9, apply_spec_child = ?10,"
         "    kill_child = ?11, block_inbound = ?12, block_outbound = ?13,"
-        "    block_inet = ?14, parked = ?15,"
-        "    log_stat = ?16, log_allowed_conn = ?17,"
-        "    log_blocked_conn = ?18, blocked = ?19, ask = ?20,"
-        "    kill_process = ?21, groups_mask = ?22,"
-        "    in_limit_enabled = ?23, out_limit_enabled = ?24,"
-        "    in_limit_id = ?25, out_limit_id = ?26, proxy_id = ?27,"
-        "    bind_id = ?28,"
-        "    accept_zones = ?29, reject_zones = ?30,"
-        "    filters_text = ?31,"
-        "    end_action = ?32, end_time = ?33"
+        "    block_inet = ?14, block_lan = ?15, parked = ?16,"
+        "    log_stat = ?17, log_allowed_conn = ?18,"
+        "    log_blocked_conn = ?19, blocked = ?20, ask = ?21,"
+        "    kill_process = ?22, groups_mask = ?23,"
+        "    in_limit_enabled = ?24, out_limit_enabled = ?25,"
+        "    in_limit_id = ?26, out_limit_id = ?27, proxy_id = ?28,"
+        "    bind_id = ?29,"
+        "    accept_zones = ?30, reject_zones = ?31,"
+        "    filters_text = ?32,"
+        "    end_action = ?33, end_time = ?34"
         "  WHERE app_id = ?1"
         "  RETURNING app_id;";
 

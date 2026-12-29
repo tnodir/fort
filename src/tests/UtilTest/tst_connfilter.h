@@ -952,7 +952,10 @@ TEST_F(ConnFilterTest, appFlags)
     App lanApp = wildcardApp("C:\\App\\lan.exe");
     lanApp.blockInet = true;
 
-    m_apps << blockedApp << inboundApp << outboundApp << lanApp;
+    App inetApp = wildcardApp("C:\\App\\inet.exe");
+    inetApp.blockLan = true;
+
+    m_apps << blockedApp << inboundApp << outboundApp << lanApp << inetApp;
     writeConf();
 
     confFlags()->filter_local_net = true;
@@ -986,6 +989,22 @@ TEST_F(ConnFilterTest, appFlags)
 
     conn = connFilterConn("192.168.1.1");
     ASSERT_TRUE(connAllowed("C:\\App\\lan.exe", conn));
+    ASSERT_EQ(conn.reason, FORT_CONN_REASON_PROGRAM);
+
+    // Block LAN, except the filtered loopback
+    conn = connFilterConn("192.168.1.1");
+    ASSERT_FALSE(connAllowed("C:\\App\\inet.exe", conn));
+    ASSERT_EQ(conn.reason, FORT_CONN_REASON_BLOCK_LAN);
+
+    conn = connFilterConn("8.8.8.8");
+    ASSERT_TRUE(connAllowed("C:\\App\\inet.exe", conn));
+
+    confFlags()->filter_locals = true;
+
+    conn = connFilterConn("127.0.0.1");
+    conn.is_loopback = true;
+    ASSERT_TRUE(connAllowed("C:\\App\\inet.exe", conn));
+    ASSERT_TRUE(conn.is_local_net);
     ASSERT_EQ(conn.reason, FORT_CONN_REASON_PROGRAM);
 }
 

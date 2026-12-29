@@ -26,6 +26,7 @@ public:
 
     bool isFlagsEqual(const App &o) const;
     bool isBaseFlagsEqual(const App &o) const;
+    bool isBlockFlagsEqual(const App &o) const;
     bool isExtraFlagsEqual(const App &o) const;
     bool isZonesEqual(const App &o) const;
     bool isSpeedLimitsEqual(const App &o) const;
@@ -74,6 +75,7 @@ public:
     bool blockInbound : 1 = false;
     bool blockOutbound : 1 = false;
     bool blockInet : 1 = false;
+    bool blockLan : 1 = false;
     bool parked : 1 = false;
     bool logStat : 1 = true;
     bool logAllowedConn : 1 = true;

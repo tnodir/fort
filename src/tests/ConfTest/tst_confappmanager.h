@@ -14,6 +14,7 @@
 #include <conf/confappmanager.h>
 #include <conf/confmanager.h>
 #include <conf/confproxymanager.h>
+#include <rpc/confappmanagerrpc.h>
 #include <util/conf/confutil.h>
 #include <util/ioc/ioccontainer.h>
 
@@ -343,4 +344,47 @@ TEST_F(ConfAppManagerTest, updateAppsBind)
     ASSERT_EQ(env.confAppManager.appById(appId1).bindId, 0);
     ASSERT_EQ(env.confAppManager.appById(appId2).bindId, 0);
     ASSERT_EQ(env.countApps("bind_id IS NULL"), 2);
+}
+
+TEST_F(ConfAppManagerTest, appFieldsSaved)
+{
+    ConfAppTestEnv env;
+    ON_CALL(env.driverManager, writeApp).WillByDefault(Return(true));
+
+    // The neighboring fields differ
+    App app;
+    app.appOriginPath = app.appPath = "c:\\test\\app1.exe";
+    app.appName = "App1";
+    app.notes = "Notes";
+    app.killChild = true;
+    app.blockOutbound = true;
+    app.blockLan = true;
+    app.logAllowedConn = false;
+    app.ask = true;
+    app.groups = 0b101u;
+    app.inLimitEnabled = false;
+    app.speedLimits = { .in_limit_id = 1, .out_limit_id = 2 };
+    app.proxyId = 3;
+    app.bindId = 4;
+    app.zones.accept_mask = 0b01u;
+    app.zones.reject_mask = 0b10u;
+    app.filtersText = "tcp(443)";
+    app.scheduleAction = App::ActionAllow;
+    app.scheduleTime = QDateTime::currentDateTime().addDays(1);
+
+    ASSERT_TRUE(ConfAppManagerRpc::varListToApp(ConfAppManagerRpc::appToVarList(app))
+                    .isOptionsEqual(app));
+
+    // Inserted
+    ASSERT_TRUE(env.confAppManager.addOrUpdateApp(app));
+    app.scheduleTime = env.confAppManager.appById(app.appId).scheduleTime; // stored in seconds
+    ASSERT_TRUE(app.scheduleTime.isValid());
+    ASSERT_TRUE(env.confAppManager.appById(app.appId).isOptionsEqual(app));
+
+    // Updated
+    app.blockInet = true;
+    app.blockLan = false;
+    app.parked = true;
+    ASSERT_TRUE(env.confAppManager.updateApp(app));
+    ASSERT_TRUE(env.confAppManager.appById(app.appId).isOptionsEqual(app));
 }

@@ -293,28 +293,29 @@ bool AppListModel::updateTableRow(const QVariantHash &vars, int /*row*/) const
     m_appRow.blockInbound = stmt.columnBool(11);
     m_appRow.blockOutbound = stmt.columnBool(12);
     m_appRow.blockInet = stmt.columnBool(13);
-    m_appRow.parked = stmt.columnBool(14);
-    m_appRow.logStat = stmt.columnBool(15);
-    m_appRow.logAllowedConn = stmt.columnBool(16);
-    m_appRow.logBlockedConn = stmt.columnBool(17);
-    m_appRow.blocked = stmt.columnBool(18);
-    m_appRow.ask = stmt.columnBool(19);
-    m_appRow.killProcess = stmt.columnBool(20);
-    m_appRow.groups = stmt.columnUInt(21);
-    m_appRow.inLimitEnabled = stmt.columnBool(22);
-    m_appRow.outLimitEnabled = stmt.columnBool(23);
-    m_appRow.speedLimits.in_limit_id = stmt.columnUInt(24);
-    m_appRow.speedLimits.out_limit_id = stmt.columnUInt(25);
-    m_appRow.proxyId = stmt.columnUInt(26);
-    m_appRow.bindId = stmt.columnUInt(27);
-    m_appRow.zones.accept_mask = stmt.columnUInt(28);
-    m_appRow.zones.reject_mask = stmt.columnUInt(29);
-    m_appRow.filtersText = stmt.columnText(30);
-    m_appRow.ruleSet = ConfUtil::parseRuleSetIds(stmt.columnText(31));
-    m_appRow.scheduleAction = stmt.columnInt(32);
-    m_appRow.scheduleTime = stmt.columnDateTime(33);
-    m_appRow.creatTime = stmt.columnDateTime(34);
-    m_appRow.alerted = stmt.columnBool(35);
+    m_appRow.blockLan = stmt.columnBool(14);
+    m_appRow.parked = stmt.columnBool(15);
+    m_appRow.logStat = stmt.columnBool(16);
+    m_appRow.logAllowedConn = stmt.columnBool(17);
+    m_appRow.logBlockedConn = stmt.columnBool(18);
+    m_appRow.blocked = stmt.columnBool(19);
+    m_appRow.ask = stmt.columnBool(20);
+    m_appRow.killProcess = stmt.columnBool(21);
+    m_appRow.groups = stmt.columnUInt(22);
+    m_appRow.inLimitEnabled = stmt.columnBool(23);
+    m_appRow.outLimitEnabled = stmt.columnBool(24);
+    m_appRow.speedLimits.in_limit_id = stmt.columnUInt(25);
+    m_appRow.speedLimits.out_limit_id = stmt.columnUInt(26);
+    m_appRow.proxyId = stmt.columnUInt(27);
+    m_appRow.bindId = stmt.columnUInt(28);
+    m_appRow.zones.accept_mask = stmt.columnUInt(29);
+    m_appRow.zones.reject_mask = stmt.columnUInt(30);
+    m_appRow.filtersText = stmt.columnText(31);
+    m_appRow.ruleSet = ConfUtil::parseRuleSetIds(stmt.columnText(32));
+    m_appRow.scheduleAction = stmt.columnInt(33);
+    m_appRow.scheduleTime = stmt.columnDateTime(34);
+    m_appRow.creatTime = stmt.columnDateTime(35);
+    m_appRow.alerted = stmt.columnBool(36);
 
     return true;
 }
@@ -336,6 +337,7 @@ QString AppListModel::sqlBase() const
            "    t.block_inbound,"
            "    t.block_outbound,"
            "    t.block_inet,"
+           "    t.block_lan,"
            "    t.parked,"
            "    t.log_stat,"
            "    t.log_allowed_conn,"
@@ -418,7 +420,8 @@ QString AppListModel::sqlOrderColumn() const
     static const QStringList orderColumns = {
         nameColumn + "%1", // Name
         "t.accept_zones%1, t.reject_zones%1", // Zones
-        "t.filters_text%1, t.block_inbound%1, t.block_outbound%1, t.block_inet%1", // Filters
+        "t.filters_text%1, t.block_inbound%1, t.block_outbound%1, t.block_inet%1,"
+        " t.block_lan%1", // Filters
         "r.rule_type ASC NULLS LAST, lower(r.name)%1", // Rule
         "t.groups_mask%1", // Groups
         "t.groups_mask%1", // Group

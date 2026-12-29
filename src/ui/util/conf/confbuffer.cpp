@@ -499,6 +499,7 @@ bool ConfBuffer::addApp(const App &app, bool isNew, appdata_map_t &appsMap, quin
                 .block_inbound = app.blockInbound,
                 .block_outbound = app.blockOutbound,
                 .block_inet = app.blockInet,
+                .block_lan = app.blockLan,
                 .log_stat = app.logStat,
                 .log_allowed_conn = app.logAllowedConn,
                 .log_blocked_conn = app.logBlockedConn,

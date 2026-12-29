@@ -266,7 +266,7 @@ QVariantList ConfAppManagerRpc::appToVarList(const App &app)
     VariantUtil::vectorToList(app.ruleSet, ruleSetList);
 
     return { app.isWildcard, app.applyParent, app.applyChild, app.applySpecChild, app.killChild,
-        app.blockInbound, app.blockOutbound, app.blockInet, app.parked, app.logStat,
+        app.blockInbound, app.blockOutbound, app.blockInet, app.blockLan, app.parked, app.logStat,
         app.logAllowedConn, app.logBlockedConn, app.blocked, app.ask, app.killProcess,
         app.inLimitEnabled, app.outLimitEnabled, app.groups, app.speedLimits.in_limit_id,
         app.speedLimits.out_limit_id, app.proxyId, app.bindId, app.zones.accept_mask,
@@ -285,32 +285,33 @@ App ConfAppManagerRpc::varListToApp(const QVariantList &v)
     app.blockInbound = v.value(5).toBool();
     app.blockOutbound = v.value(6).toBool();
     app.blockInet = v.value(7).toBool();
-    app.parked = v.value(8).toBool();
-    app.logStat = v.value(9).toBool();
-    app.logAllowedConn = v.value(10).toBool();
-    app.logBlockedConn = v.value(11).toBool();
-    app.blocked = v.value(12).toBool();
-    app.ask = v.value(13).toBool();
-    app.killProcess = v.value(14).toBool();
-    app.inLimitEnabled = v.value(15).toBool();
-    app.outLimitEnabled = v.value(16).toBool();
-    app.groups = v.value(17).toUInt();
-    app.speedLimits.in_limit_id = v.value(18).toUInt();
-    app.speedLimits.out_limit_id = v.value(19).toUInt();
-    app.proxyId = v.value(20).toUInt();
-    app.bindId = v.value(21).toUInt();
-    app.zones.accept_mask = v.value(22).toUInt();
-    app.zones.reject_mask = v.value(23).toUInt();
-    app.appId = v.value(24).toLongLong();
-    app.appOriginPath = v.value(25).toString();
-    app.appPath = v.value(26).toString();
-    app.iconPath = v.value(27).toString();
-    app.appName = v.value(28).toString();
-    app.notes = v.value(29).toString();
-    app.scheduleAction = v.value(30).toInt();
-    app.scheduleTime = v.value(31).toDateTime();
-    app.filtersText = v.value(32).toString();
-    VariantUtil::listToVector(v.value(33).toList(), app.ruleSet);
+    app.blockLan = v.value(8).toBool();
+    app.parked = v.value(9).toBool();
+    app.logStat = v.value(10).toBool();
+    app.logAllowedConn = v.value(11).toBool();
+    app.logBlockedConn = v.value(12).toBool();
+    app.blocked = v.value(13).toBool();
+    app.ask = v.value(14).toBool();
+    app.killProcess = v.value(15).toBool();
+    app.inLimitEnabled = v.value(16).toBool();
+    app.outLimitEnabled = v.value(17).toBool();
+    app.groups = v.value(18).toUInt();
+    app.speedLimits.in_limit_id = v.value(19).toUInt();
+    app.speedLimits.out_limit_id = v.value(20).toUInt();
+    app.proxyId = v.value(21).toUInt();
+    app.bindId = v.value(22).toUInt();
+    app.zones.accept_mask = v.value(23).toUInt();
+    app.zones.reject_mask = v.value(24).toUInt();
+    app.appId = v.value(25).toLongLong();
+    app.appOriginPath = v.value(26).toString();
+    app.appPath = v.value(27).toString();
+    app.iconPath = v.value(28).toString();
+    app.appName = v.value(29).toString();
+    app.notes = v.value(30).toString();
+    app.scheduleAction = v.value(31).toInt();
+    app.scheduleTime = v.value(32).toDateTime();
+    app.filtersText = v.value(33).toString();
+    VariantUtil::listToVector(v.value(34).toList(), app.ruleSet);
     return app;
 }
 

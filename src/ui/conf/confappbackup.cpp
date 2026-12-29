@@ -9,8 +9,8 @@ namespace {
 
 inline constexpr const char *appBackupColumns[] = { "origin_path", "path", "name", "notes",
     "is_wildcard", "apply_parent", "apply_child", "apply_spec_child", "kill_child", "block_inbound",
-    "block_outbound", "block_inet", "parked", "log_stat", "log_allowed_conn", "log_blocked_conn",
-    "blocked", "ask", "kill_process", "end_action", "end_time", "creat_time" };
+    "block_outbound", "block_inet", "block_lan", "parked", "log_stat", "log_allowed_conn",
+    "log_blocked_conn", "blocked", "ask", "kill_process", "end_action", "end_time", "creat_time" };
 
 /* An older backup may have less columns */
 QStringList appBackupColumnNames(const QStringList &backupColumns)

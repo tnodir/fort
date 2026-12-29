@@ -203,3 +203,24 @@ TEST_F(AppListModelTest, groupFilterMatched)
         ASSERT_EQ(filterAppIds(filter), matchedAppIds) << i;
     }
 }
+
+TEST_F(AppListModelTest, appRowFields)
+{
+    App app;
+    app.appOriginPath = app.appPath = "c:\\test\\app1.exe";
+    app.blockOutbound = true;
+    app.blockLan = true;
+    app.logAllowedConn = false;
+    app.ask = true;
+    app.groups = 0b101u;
+    app.inLimitEnabled = false;
+    app.proxyId = 3;
+    app.bindId = 4;
+    app.filtersText = "tcp(443)";
+    ASSERT_TRUE(m_confAppManager.addOrUpdateApp(app));
+
+    m_model.reset();
+    ASSERT_EQ(m_model.rowCount(), 1);
+    ASSERT_TRUE(m_model.appRowAt(0).isOptionsEqual(app));
+    ASSERT_TRUE(m_model.appRowAt(0).creatTime.isValid());
+}

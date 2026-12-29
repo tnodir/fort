@@ -130,6 +130,7 @@ QVariantMap appFields(const App &app)
         { "blockInbound", app.blockInbound },
         { "blockOutbound", app.blockOutbound },
         { "blockInet", app.blockInet },
+        { "blockLan", app.blockLan },
         { "parked", app.parked },
         { "logStat", app.logStat },
         { "logAllowedConn", app.logAllowedConn },
@@ -154,6 +155,7 @@ void fillAppFlags(App &app, const QVariantMap &fields)
     app.blockInbound = fields["blockInbound"].toBool();
     app.blockOutbound = fields["blockOutbound"].toBool();
     app.blockInet = fields["blockInet"].toBool();
+    app.blockLan = fields["blockLan"].toBool();
     app.parked = fields["parked"].toBool();
     app.logStat = fields["logStat"].toBool();
     app.logAllowedConn = fields["logAllowedConn"].toBool();

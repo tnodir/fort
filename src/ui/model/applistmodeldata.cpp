@@ -105,6 +105,10 @@ QVariant dataDisplayFilters(const App &app, int role)
         list << AppListModel::tr("Block Internet Traffic");
     }
 
+    if (app.blockLan) {
+        list << AppListModel::tr("Block LAN Traffic");
+    }
+
     if (!app.filtersText.isEmpty()) {
         if (!list.isEmpty()) {
             list << QString();
