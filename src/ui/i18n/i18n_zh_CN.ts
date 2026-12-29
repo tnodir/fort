@@ -5503,12 +5503,12 @@ so Fort can see it separately from the other services</source>
         <translation>DNS</translation>
     </message>
     <message>
-        <source>Fort Firewall can resolve the host names of the sites itself. It&apos;s needed to filter the programs&apos; connections by the host names and to block the names of the Hosts Zones, e.g. of the ads.
-
-If you don&apos;t need it, leave it off.</source>
-        <translation>Fort Firewall 可以自行解析网站的主机名。若要按主机名过滤应用程序的连接，或阻止主机区域中的名称（例如广告），就需要此功能。
-
-如果您不需要，请保持关闭。</translation>
+        <source>Fort Firewall can resolve the host names of the sites itself. It&apos;s needed to filter the programs&apos; connections by the host names and to block the names of the Hosts Zones, e.g. of the ads.</source>
+        <translation>Fort Firewall 可以自行解析网站的主机名。若要按主机名过滤应用程序的连接，或阻止主机区域中的名称（例如广告），就需要此功能。</translation>
+    </message>
+    <message>
+        <source>If you don&apos;t need it, leave it off.</source>
+        <translation>如果您不需要，请保持关闭。</translation>
     </message>
     <message>
         <source>The DNS filter works only with Fort Firewall&apos;s Windows Service: install it first</source>
@@ -5570,12 +5570,12 @@ If you don&apos;t need it, leave it off.</source>
         <translation>过滤模式</translation>
     </message>
     <message>
-        <source>The Filter Mode decides about the programs, which are not in the Programs list yet.
-
-It can be changed at any time by the tray icon&apos;s menu or in the Options.</source>
-        <translation>过滤模式决定如何处理尚未在应用程序列表中的应用程序。
-
-可随时通过托盘图标菜单或在选项中更改。</translation>
+        <source>The Filter Mode decides about the programs, which are not in the Programs list yet.</source>
+        <translation>过滤模式决定如何处理尚未在应用程序列表中的应用程序。</translation>
+    </message>
+    <message>
+        <source>It can be changed at any time by the tray icon&apos;s menu or in the Options.</source>
+        <translation>可随时通过托盘图标菜单或在选项中更改。</translation>
     </message>
     <message>
         <source>Allow the new programs and add them to the list: start the programs you use, while it lasts. Then the Filter Mode switches to &quot;Ask to Connect&quot;.</source>
@@ -5605,12 +5605,12 @@ It can be changed at any time by the tray icon&apos;s menu or in the Options.</s
         <translation>计划</translation>
     </message>
     <message>
-        <source>Fort Firewall can download the fresh data by itself on a schedule.
-
-The tasks&apos; intervals are in the Schedule tab of the Options.</source>
-        <translation>Fort Firewall 可以按计划自行下载最新数据。
-
-任务的间隔时间位于选项的“计划”选项卡中。</translation>
+        <source>Fort Firewall can download the fresh data by itself on a schedule.</source>
+        <translation>Fort Firewall 可以按计划自行下载最新数据。</translation>
+    </message>
+    <message>
+        <source>The tasks&apos; intervals are in the Schedule tab of the Options.</source>
+        <translation>任务的间隔时间位于选项的“计划”选项卡中。</translation>
     </message>
     <message>
         <source>Checks for a new version of Fort Firewall and notifies you about it.</source>
@@ -5632,12 +5632,12 @@ The tasks&apos; intervals are in the Schedule tab of the Options.</source>
         <translation>基本服务</translation>
     </message>
     <message>
-        <source>Windows and most of the programs need these services to work with the network.
-
-The checked ones are added to the Programs list as allowed, so they aren&apos;t blocked or asked about in any Filter Mode.</source>
-        <translation>Windows 和大多数应用程序需要这些服务才能使用网络。
-
-勾选的服务会以允许状态添加到应用程序列表，因此在任何过滤模式下都不会被阻止或询问。</translation>
+        <source>Windows and most of the programs need these services to work with the network.</source>
+        <translation>Windows 和大多数应用程序需要这些服务才能使用网络。</translation>
+    </message>
+    <message>
+        <source>The checked ones are added to the Programs list as allowed, so they aren&apos;t blocked or asked about in any Filter Mode.</source>
+        <translation>勾选的服务会以允许状态添加到应用程序列表，因此在任何过滤模式下都不会被阻止或询问。</translation>
     </message>
     <message>
         <source>Already allowed in the Programs list</source>
@@ -5679,12 +5679,12 @@ The checked ones are added to the Programs list as allowed, so they aren&apos;t 
         <translation>统计数据</translation>
     </message>
     <message>
-        <source>Fort Firewall can collect the programs&apos; traffic and connections to show them later. The data stays on this computer.
-
-The time of its keeping is in the Statistics tab of the Options.</source>
-        <translation>Fort Firewall 可以收集程序的流量和连接，以便日后显示。数据保留在这台计算机上。
-
-数据的保留时间位于选项的“统计数据”选项卡中。</translation>
+        <source>Fort Firewall can collect the programs&apos; traffic and connections to show them later. The data stays on this computer.</source>
+        <translation>Fort Firewall 可以收集程序的流量和连接，以便日后显示。数据保留在这台计算机上。</translation>
+    </message>
+    <message>
+        <source>The time of its keeping is in the Statistics tab of the Options.</source>
+        <translation>数据的保留时间位于选项的“统计数据”选项卡中。</translation>
     </message>
     <message>
         <source>Collect Traffic Statistics</source>

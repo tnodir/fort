@@ -5505,12 +5505,12 @@ so Fort can see it separately from the other services</source>
         <translation>DNS</translation>
     </message>
     <message>
-        <source>Fort Firewall can resolve the host names of the sites itself. It&apos;s needed to filter the programs&apos; connections by the host names and to block the names of the Hosts Zones, e.g. of the ads.
-
-If you don&apos;t need it, leave it off.</source>
-        <translation>Fort Firewall может сам определять адреса по именам хостов. Это нужно, чтобы фильтровать соединения программ по именам хостов и блокировать имена из Зон хостов, например рекламные.
-
-Если вам это не нужно, оставьте выключенным.</translation>
+        <source>Fort Firewall can resolve the host names of the sites itself. It&apos;s needed to filter the programs&apos; connections by the host names and to block the names of the Hosts Zones, e.g. of the ads.</source>
+        <translation>Fort Firewall может сам определять адреса по именам хостов. Это нужно, чтобы фильтровать соединения программ по именам хостов и блокировать имена из Зон хостов, например рекламные.</translation>
+    </message>
+    <message>
+        <source>If you don&apos;t need it, leave it off.</source>
+        <translation>Если вам это не нужно, оставьте выключенным.</translation>
     </message>
     <message>
         <source>The DNS filter works only with Fort Firewall&apos;s Windows Service: install it first</source>
@@ -5572,12 +5572,12 @@ If you don&apos;t need it, leave it off.</source>
         <translation>Режим фильтра</translation>
     </message>
     <message>
-        <source>The Filter Mode decides about the programs, which are not in the Programs list yet.
-
-It can be changed at any time by the tray icon&apos;s menu or in the Options.</source>
-        <translation>Режим фильтра решает, что делать с программами, которых ещё нет в списке Программ.
-
-Его можно в любой момент изменить в меню значка в трее или в Опциях.</translation>
+        <source>The Filter Mode decides about the programs, which are not in the Programs list yet.</source>
+        <translation>Режим фильтра решает, что делать с программами, которых ещё нет в списке Программ.</translation>
+    </message>
+    <message>
+        <source>It can be changed at any time by the tray icon&apos;s menu or in the Options.</source>
+        <translation>Его можно в любой момент изменить в меню значка в трее или в Опциях.</translation>
     </message>
     <message>
         <source>Allow the new programs and add them to the list: start the programs you use, while it lasts. Then the Filter Mode switches to &quot;Ask to Connect&quot;.</source>
@@ -5607,12 +5607,12 @@ It can be changed at any time by the tray icon&apos;s menu or in the Options.</s
         <translation>Расписание</translation>
     </message>
     <message>
-        <source>Fort Firewall can download the fresh data by itself on a schedule.
-
-The tasks&apos; intervals are in the Schedule tab of the Options.</source>
-        <translation>Fort Firewall может сам загружать свежие данные по расписанию.
-
-Интервалы задач задаются на вкладке «Расписание» в Опциях.</translation>
+        <source>Fort Firewall can download the fresh data by itself on a schedule.</source>
+        <translation>Fort Firewall может сам загружать свежие данные по расписанию.</translation>
+    </message>
+    <message>
+        <source>The tasks&apos; intervals are in the Schedule tab of the Options.</source>
+        <translation>Интервалы задач задаются на вкладке «Расписание» в Опциях.</translation>
     </message>
     <message>
         <source>Checks for a new version of Fort Firewall and notifies you about it.</source>
@@ -5634,12 +5634,12 @@ The tasks&apos; intervals are in the Schedule tab of the Options.</source>
         <translation>Основные службы</translation>
     </message>
     <message>
-        <source>Windows and most of the programs need these services to work with the network.
-
-The checked ones are added to the Programs list as allowed, so they aren&apos;t blocked or asked about in any Filter Mode.</source>
-        <translation>Эти службы нужны Windows и большинству программ для работы с сетью.
-
-Отмеченные добавляются в список Программ как разрешённые, поэтому они не блокируются и по ним не задаются вопросы ни в одном режиме фильтра.</translation>
+        <source>Windows and most of the programs need these services to work with the network.</source>
+        <translation>Эти службы нужны Windows и большинству программ для работы с сетью.</translation>
+    </message>
+    <message>
+        <source>The checked ones are added to the Programs list as allowed, so they aren&apos;t blocked or asked about in any Filter Mode.</source>
+        <translation>Отмеченные добавляются в список Программ как разрешённые, поэтому они не блокируются и по ним не задаются вопросы ни в одном режиме фильтра.</translation>
     </message>
     <message>
         <source>Already allowed in the Programs list</source>
@@ -5681,12 +5681,12 @@ The checked ones are added to the Programs list as allowed, so they aren&apos;t 
         <translation>Статистика</translation>
     </message>
     <message>
-        <source>Fort Firewall can collect the programs&apos; traffic and connections to show them later. The data stays on this computer.
-
-The time of its keeping is in the Statistics tab of the Options.</source>
-        <translation>Fort Firewall может собирать трафик и соединения программ, чтобы показать их позже. Данные остаются на этом компьютере.
-
-Срок их хранения задаётся на вкладке «Статистика» в Опциях.</translation>
+        <source>Fort Firewall can collect the programs&apos; traffic and connections to show them later. The data stays on this computer.</source>
+        <translation>Fort Firewall может собирать трафик и соединения программ, чтобы показать их позже. Данные остаются на этом компьютере.</translation>
+    </message>
+    <message>
+        <source>The time of its keeping is in the Statistics tab of the Options.</source>
+        <translation>Срок их хранения задаётся на вкладке «Статистика» в Опциях.</translation>
     </message>
     <message>
         <source>Collect Traffic Statistics</source>

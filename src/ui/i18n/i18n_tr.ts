@@ -5504,12 +5504,12 @@ böylece Fort onu diğer hizmetlerden ayrı görebilir</translation>
         <translation>DNS</translation>
     </message>
     <message>
-        <source>Fort Firewall can resolve the host names of the sites itself. It&apos;s needed to filter the programs&apos; connections by the host names and to block the names of the Hosts Zones, e.g. of the ads.
-
-If you don&apos;t need it, leave it off.</source>
-        <translation>Fort Firewall sitelerin host adlarını kendisi çözümleyebilir. Programların bağlantılarını host adlarına göre filtrelemek ve Host Bölgelerindeki adları (ör. reklamları) engellemek için gereklidir.
-
-İhtiyacınız yoksa kapalı bırakın.</translation>
+        <source>Fort Firewall can resolve the host names of the sites itself. It&apos;s needed to filter the programs&apos; connections by the host names and to block the names of the Hosts Zones, e.g. of the ads.</source>
+        <translation>Fort Firewall sitelerin host adlarını kendisi çözümleyebilir. Programların bağlantılarını host adlarına göre filtrelemek ve Host Bölgelerindeki adları (ör. reklamları) engellemek için gereklidir.</translation>
+    </message>
+    <message>
+        <source>If you don&apos;t need it, leave it off.</source>
+        <translation>İhtiyacınız yoksa kapalı bırakın.</translation>
     </message>
     <message>
         <source>The DNS filter works only with Fort Firewall&apos;s Windows Service: install it first</source>
@@ -5571,12 +5571,12 @@ If you don&apos;t need it, leave it off.</source>
         <translation>Filtreleme Modu</translation>
     </message>
     <message>
-        <source>The Filter Mode decides about the programs, which are not in the Programs list yet.
-
-It can be changed at any time by the tray icon&apos;s menu or in the Options.</source>
-        <translation>Filtreleme Modu, henüz Programlar listesinde olmayan programlar hakkında karar verir.
-
-Tepsi simgesinin menüsünden veya Ayarlar&apos;dan istediğiniz zaman değiştirilebilir.</translation>
+        <source>The Filter Mode decides about the programs, which are not in the Programs list yet.</source>
+        <translation>Filtreleme Modu, henüz Programlar listesinde olmayan programlar hakkında karar verir.</translation>
+    </message>
+    <message>
+        <source>It can be changed at any time by the tray icon&apos;s menu or in the Options.</source>
+        <translation>Tepsi simgesinin menüsünden veya Ayarlar&apos;dan istediğiniz zaman değiştirilebilir.</translation>
     </message>
     <message>
         <source>Allow the new programs and add them to the list: start the programs you use, while it lasts. Then the Filter Mode switches to &quot;Ask to Connect&quot;.</source>
@@ -5606,12 +5606,12 @@ Tepsi simgesinin menüsünden veya Ayarlar&apos;dan istediğiniz zaman değişti
         <translation>Zamanlama</translation>
     </message>
     <message>
-        <source>Fort Firewall can download the fresh data by itself on a schedule.
-
-The tasks&apos; intervals are in the Schedule tab of the Options.</source>
-        <translation>Fort Firewall güncel verileri bir zamanlamaya göre kendisi indirebilir.
-
-Görevlerin aralıkları Ayarlar&apos;ın Zamanlama sekmesindedir.</translation>
+        <source>Fort Firewall can download the fresh data by itself on a schedule.</source>
+        <translation>Fort Firewall güncel verileri bir zamanlamaya göre kendisi indirebilir.</translation>
+    </message>
+    <message>
+        <source>The tasks&apos; intervals are in the Schedule tab of the Options.</source>
+        <translation>Görevlerin aralıkları Ayarlar&apos;ın Zamanlama sekmesindedir.</translation>
     </message>
     <message>
         <source>Checks for a new version of Fort Firewall and notifies you about it.</source>
@@ -5633,12 +5633,12 @@ Görevlerin aralıkları Ayarlar&apos;ın Zamanlama sekmesindedir.</translation>
         <translation>Temel Hizmetler</translation>
     </message>
     <message>
-        <source>Windows and most of the programs need these services to work with the network.
-
-The checked ones are added to the Programs list as allowed, so they aren&apos;t blocked or asked about in any Filter Mode.</source>
-        <translation>Windows ve programların çoğu ağ ile çalışmak için bu hizmetlere ihtiyaç duyar.
-
-İşaretli olanlar Programlar listesine izinli olarak eklenir; böylece hiçbir Filtreleme Modunda engellenmez veya sorulmazlar.</translation>
+        <source>Windows and most of the programs need these services to work with the network.</source>
+        <translation>Windows ve programların çoğu ağ ile çalışmak için bu hizmetlere ihtiyaç duyar.</translation>
+    </message>
+    <message>
+        <source>The checked ones are added to the Programs list as allowed, so they aren&apos;t blocked or asked about in any Filter Mode.</source>
+        <translation>İşaretli olanlar Programlar listesine izinli olarak eklenir; böylece hiçbir Filtreleme Modunda engellenmez veya sorulmazlar.</translation>
     </message>
     <message>
         <source>Already allowed in the Programs list</source>
@@ -5680,12 +5680,12 @@ The checked ones are added to the Programs list as allowed, so they aren&apos;t 
         <translation>İstatistikler</translation>
     </message>
     <message>
-        <source>Fort Firewall can collect the programs&apos; traffic and connections to show them later. The data stays on this computer.
-
-The time of its keeping is in the Statistics tab of the Options.</source>
-        <translation>Fort Firewall, programların trafiğini ve bağlantılarını daha sonra göstermek için toplayabilir. Veriler bu bilgisayarda kalır.
-
-Saklama süreleri Ayarlar&apos;ın İstatistikler sekmesindedir.</translation>
+        <source>Fort Firewall can collect the programs&apos; traffic and connections to show them later. The data stays on this computer.</source>
+        <translation>Fort Firewall, programların trafiğini ve bağlantılarını daha sonra göstermek için toplayabilir. Veriler bu bilgisayarda kalır.</translation>
+    </message>
+    <message>
+        <source>The time of its keeping is in the Statistics tab of the Options.</source>
+        <translation>Saklama süreleri Ayarlar&apos;ın İstatistikler sekmesindedir.</translation>
     </message>
     <message>
         <source>Collect Traffic Statistics</source>

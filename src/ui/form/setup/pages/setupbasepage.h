@@ -20,16 +20,21 @@ public:
     virtual QString title() const = 0;
 
 protected:
+    // Shown in bold above the description
+    virtual QString summaryText() const = 0;
     virtual QString descriptionText() const = 0;
 
     // The explanations of the hint labels, in the order of their creation
     virtual QStringList hintTexts() const = 0;
 
-    // The description and the content under it
+    // The summary, the description and the content under them
     void setupPageLayout(QLayout *content);
 
-    // The widget with its explanation under it
-    void addWidgetWithHint(QBoxLayout *layout, QWidget *widget);
+    // The widget with its explanation under it. The title is the widget's part to highlight,
+    // the whole widget by default
+    void addWidgetWithHint(QBoxLayout *layout, QWidget *widget, QWidget *title = nullptr);
+
+    void changeEvent(QEvent *event) override;
 
 protected slots:
     void onRetranslateUi() override;
@@ -37,7 +42,11 @@ protected slots:
 private:
     QLabel *createHintLabel();
 
+    // Smaller than the page's font
+    void updateHintFonts();
+
 private:
+    QLabel *m_labelSummary = nullptr;
     QLabel *m_labelDescription = nullptr;
     QList<QLabel *> m_hintLabels;
 };

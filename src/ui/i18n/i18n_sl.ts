@@ -5505,12 +5505,12 @@ da jo Fort vidi ločeno od drugih storitev</translation>
         <translation>DNS</translation>
     </message>
     <message>
-        <source>Fort Firewall can resolve the host names of the sites itself. It&apos;s needed to filter the programs&apos; connections by the host names and to block the names of the Hosts Zones, e.g. of the ads.
-
-If you don&apos;t need it, leave it off.</source>
-        <translation>Fort Firewall lahko sam razreši imena gostiteljev spletnih mest. To je potrebno za filtriranje povezav programov po imenih gostiteljev in za blokiranje imen iz Področij gostiteljev, npr. oglasov.
-
-Če tega ne potrebujete, pustite izklopljeno.</translation>
+        <source>Fort Firewall can resolve the host names of the sites itself. It&apos;s needed to filter the programs&apos; connections by the host names and to block the names of the Hosts Zones, e.g. of the ads.</source>
+        <translation>Fort Firewall lahko sam razreši imena gostiteljev spletnih mest. To je potrebno za filtriranje povezav programov po imenih gostiteljev in za blokiranje imen iz Področij gostiteljev, npr. oglasov.</translation>
+    </message>
+    <message>
+        <source>If you don&apos;t need it, leave it off.</source>
+        <translation>Če tega ne potrebujete, pustite izklopljeno.</translation>
     </message>
     <message>
         <source>The DNS filter works only with Fort Firewall&apos;s Windows Service: install it first</source>
@@ -5572,12 +5572,12 @@ If you don&apos;t need it, leave it off.</source>
         <translation>Način filtra</translation>
     </message>
     <message>
-        <source>The Filter Mode decides about the programs, which are not in the Programs list yet.
-
-It can be changed at any time by the tray icon&apos;s menu or in the Options.</source>
-        <translation>Način filtra odloča o programih, ki še niso na seznamu Programi.
-
-Kadar koli ga lahko spremenite v meniju ikone v pladnju ali v Možnostih.</translation>
+        <source>The Filter Mode decides about the programs, which are not in the Programs list yet.</source>
+        <translation>Način filtra odloča o programih, ki še niso na seznamu Programi.</translation>
+    </message>
+    <message>
+        <source>It can be changed at any time by the tray icon&apos;s menu or in the Options.</source>
+        <translation>Kadar koli ga lahko spremenite v meniju ikone v pladnju ali v Možnostih.</translation>
     </message>
     <message>
         <source>Allow the new programs and add them to the list: start the programs you use, while it lasts. Then the Filter Mode switches to &quot;Ask to Connect&quot;.</source>
@@ -5607,12 +5607,12 @@ Kadar koli ga lahko spremenite v meniju ikone v pladnju ali v Možnostih.</trans
         <translation>Načrtuj</translation>
     </message>
     <message>
-        <source>Fort Firewall can download the fresh data by itself on a schedule.
-
-The tasks&apos; intervals are in the Schedule tab of the Options.</source>
-        <translation>Fort Firewall lahko sam po urniku prenaša sveže podatke.
-
-Intervali opravil so na zavihku Načrtuj v Možnostih.</translation>
+        <source>Fort Firewall can download the fresh data by itself on a schedule.</source>
+        <translation>Fort Firewall lahko sam po urniku prenaša sveže podatke.</translation>
+    </message>
+    <message>
+        <source>The tasks&apos; intervals are in the Schedule tab of the Options.</source>
+        <translation>Intervali opravil so na zavihku Načrtuj v Možnostih.</translation>
     </message>
     <message>
         <source>Checks for a new version of Fort Firewall and notifies you about it.</source>
@@ -5634,12 +5634,12 @@ Intervali opravil so na zavihku Načrtuj v Možnostih.</translation>
         <translation>Osnovne storitve</translation>
     </message>
     <message>
-        <source>Windows and most of the programs need these services to work with the network.
-
-The checked ones are added to the Programs list as allowed, so they aren&apos;t blocked or asked about in any Filter Mode.</source>
-        <translation>Windows in večina programov potrebujejo te storitve za delo z omrežjem.
-
-Označene se dodajo na seznam Programi kot dovoljene, zato v nobenem Načinu filtra niso blokirane in zanje ni vprašanj.</translation>
+        <source>Windows and most of the programs need these services to work with the network.</source>
+        <translation>Windows in večina programov potrebujejo te storitve za delo z omrežjem.</translation>
+    </message>
+    <message>
+        <source>The checked ones are added to the Programs list as allowed, so they aren&apos;t blocked or asked about in any Filter Mode.</source>
+        <translation>Označene se dodajo na seznam Programi kot dovoljene, zato v nobenem Načinu filtra niso blokirane in zanje ni vprašanj.</translation>
     </message>
     <message>
         <source>Already allowed in the Programs list</source>
@@ -5681,12 +5681,12 @@ Označene se dodajo na seznam Programi kot dovoljene, zato v nobenem Načinu fil
         <translation>Statistika</translation>
     </message>
     <message>
-        <source>Fort Firewall can collect the programs&apos; traffic and connections to show them later. The data stays on this computer.
-
-The time of its keeping is in the Statistics tab of the Options.</source>
-        <translation>Fort Firewall lahko zbira promet in povezave programov, da jih pokaže pozneje. Podatki ostanejo na tem računalniku.
-
-Čas njihove hrambe je na zavihku Statistika v Možnostih.</translation>
+        <source>Fort Firewall can collect the programs&apos; traffic and connections to show them later. The data stays on this computer.</source>
+        <translation>Fort Firewall lahko zbira promet in povezave programov, da jih pokaže pozneje. Podatki ostanejo na tem računalniku.</translation>
+    </message>
+    <message>
+        <source>The time of its keeping is in the Statistics tab of the Options.</source>
+        <translation>Čas njihove hrambe je na zavihku Statistika v Možnostih.</translation>
     </message>
     <message>
         <source>Collect Traffic Statistics</source>

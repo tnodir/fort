@@ -18,6 +18,7 @@ public:
     QString title() const override;
 
 protected:
+    QString summaryText() const override;
     QString descriptionText() const override;
     QStringList hintTexts() const override;
 

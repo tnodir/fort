@@ -5505,12 +5505,12 @@ Fort が他のサービスと区別して認識できるようにする</transla
         <translation>DNS</translation>
     </message>
     <message>
-        <source>Fort Firewall can resolve the host names of the sites itself. It&apos;s needed to filter the programs&apos; connections by the host names and to block the names of the Hosts Zones, e.g. of the ads.
-
-If you don&apos;t need it, leave it off.</source>
-        <translation>Fort Firewall はサイトのホスト名を自身で解決できます。プログラムの接続をホスト名でフィルターしたり、広告などのホストゾーンの名前をブロックしたりするには、この機能が必要です。
-
-不要な場合はオフのままにしてください。</translation>
+        <source>Fort Firewall can resolve the host names of the sites itself. It&apos;s needed to filter the programs&apos; connections by the host names and to block the names of the Hosts Zones, e.g. of the ads.</source>
+        <translation>Fort Firewall はサイトのホスト名を自身で解決できます。プログラムの接続をホスト名でフィルターしたり、広告などのホストゾーンの名前をブロックしたりするには、この機能が必要です。</translation>
+    </message>
+    <message>
+        <source>If you don&apos;t need it, leave it off.</source>
+        <translation>不要な場合はオフのままにしてください。</translation>
     </message>
     <message>
         <source>The DNS filter works only with Fort Firewall&apos;s Windows Service: install it first</source>
@@ -5572,12 +5572,12 @@ If you don&apos;t need it, leave it off.</source>
         <translation>フィルターモード</translation>
     </message>
     <message>
-        <source>The Filter Mode decides about the programs, which are not in the Programs list yet.
-
-It can be changed at any time by the tray icon&apos;s menu or in the Options.</source>
-        <translation>フィルターモードは、まだプログラムの一覧にないプログラムの扱いを決めます。
-
-トレイアイコンのメニューまたはオプションでいつでも変更できます。</translation>
+        <source>The Filter Mode decides about the programs, which are not in the Programs list yet.</source>
+        <translation>フィルターモードは、まだプログラムの一覧にないプログラムの扱いを決めます。</translation>
+    </message>
+    <message>
+        <source>It can be changed at any time by the tray icon&apos;s menu or in the Options.</source>
+        <translation>トレイアイコンのメニューまたはオプションでいつでも変更できます。</translation>
     </message>
     <message>
         <source>Allow the new programs and add them to the list: start the programs you use, while it lasts. Then the Filter Mode switches to &quot;Ask to Connect&quot;.</source>
@@ -5607,12 +5607,12 @@ It can be changed at any time by the tray icon&apos;s menu or in the Options.</s
         <translation>スケジュール</translation>
     </message>
     <message>
-        <source>Fort Firewall can download the fresh data by itself on a schedule.
-
-The tasks&apos; intervals are in the Schedule tab of the Options.</source>
-        <translation>Fort Firewall はスケジュールに従って最新のデータを自動でダウンロードできます。
-
-タスクの間隔は、オプションのスケジュールタブにあります。</translation>
+        <source>Fort Firewall can download the fresh data by itself on a schedule.</source>
+        <translation>Fort Firewall はスケジュールに従って最新のデータを自動でダウンロードできます。</translation>
+    </message>
+    <message>
+        <source>The tasks&apos; intervals are in the Schedule tab of the Options.</source>
+        <translation>タスクの間隔は、オプションのスケジュールタブにあります。</translation>
     </message>
     <message>
         <source>Checks for a new version of Fort Firewall and notifies you about it.</source>
@@ -5634,12 +5634,12 @@ The tasks&apos; intervals are in the Schedule tab of the Options.</source>
         <translation>基本サービス</translation>
     </message>
     <message>
-        <source>Windows and most of the programs need these services to work with the network.
-
-The checked ones are added to the Programs list as allowed, so they aren&apos;t blocked or asked about in any Filter Mode.</source>
-        <translation>Windows とほとんどのプログラムは、ネットワークを使うためにこれらのサービスを必要とします。
-
-チェックしたものは許可としてプログラムの一覧に追加されるため、どのフィルターモードでもブロックや確認はされません。</translation>
+        <source>Windows and most of the programs need these services to work with the network.</source>
+        <translation>Windows とほとんどのプログラムは、ネットワークを使うためにこれらのサービスを必要とします。</translation>
+    </message>
+    <message>
+        <source>The checked ones are added to the Programs list as allowed, so they aren&apos;t blocked or asked about in any Filter Mode.</source>
+        <translation>チェックしたものは許可としてプログラムの一覧に追加されるため、どのフィルターモードでもブロックや確認はされません。</translation>
     </message>
     <message>
         <source>Already allowed in the Programs list</source>
@@ -5681,12 +5681,12 @@ The checked ones are added to the Programs list as allowed, so they aren&apos;t 
         <translation>統計</translation>
     </message>
     <message>
-        <source>Fort Firewall can collect the programs&apos; traffic and connections to show them later. The data stays on this computer.
-
-The time of its keeping is in the Statistics tab of the Options.</source>
-        <translation>Fort Firewall はプログラムのトラフィックと接続を収集し、後で表示できます。データはこのコンピューターに残ります。
-
-保存期間は、オプションの統計タブにあります。</translation>
+        <source>Fort Firewall can collect the programs&apos; traffic and connections to show them later. The data stays on this computer.</source>
+        <translation>Fort Firewall はプログラムのトラフィックと接続を収集し、後で表示できます。データはこのコンピューターに残ります。</translation>
+    </message>
+    <message>
+        <source>The time of its keeping is in the Statistics tab of the Options.</source>
+        <translation>保存期間は、オプションの統計タブにあります。</translation>
     </message>
     <message>
         <source>Collect Traffic Statistics</source>

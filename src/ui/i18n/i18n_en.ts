@@ -5374,9 +5374,11 @@ so Fort can see it separately from the other services</source>
         <translation></translation>
     </message>
     <message>
-        <source>Fort Firewall can resolve the host names of the sites itself. It&apos;s needed to filter the programs&apos; connections by the host names and to block the names of the Hosts Zones, e.g. of the ads.
-
-If you don&apos;t need it, leave it off.</source>
+        <source>Fort Firewall can resolve the host names of the sites itself. It&apos;s needed to filter the programs&apos; connections by the host names and to block the names of the Hosts Zones, e.g. of the ads.</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>If you don&apos;t need it, leave it off.</source>
         <translation></translation>
     </message>
     <message>
@@ -5439,9 +5441,11 @@ If you don&apos;t need it, leave it off.</source>
         <translation></translation>
     </message>
     <message>
-        <source>The Filter Mode decides about the programs, which are not in the Programs list yet.
-
-It can be changed at any time by the tray icon&apos;s menu or in the Options.</source>
+        <source>The Filter Mode decides about the programs, which are not in the Programs list yet.</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>It can be changed at any time by the tray icon&apos;s menu or in the Options.</source>
         <translation></translation>
     </message>
     <message>
@@ -5472,9 +5476,11 @@ It can be changed at any time by the tray icon&apos;s menu or in the Options.</s
         <translation></translation>
     </message>
     <message>
-        <source>Fort Firewall can download the fresh data by itself on a schedule.
-
-The tasks&apos; intervals are in the Schedule tab of the Options.</source>
+        <source>Fort Firewall can download the fresh data by itself on a schedule.</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>The tasks&apos; intervals are in the Schedule tab of the Options.</source>
         <translation></translation>
     </message>
     <message>
@@ -5497,9 +5503,11 @@ The tasks&apos; intervals are in the Schedule tab of the Options.</source>
         <translation></translation>
     </message>
     <message>
-        <source>Windows and most of the programs need these services to work with the network.
-
-The checked ones are added to the Programs list as allowed, so they aren&apos;t blocked or asked about in any Filter Mode.</source>
+        <source>Windows and most of the programs need these services to work with the network.</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>The checked ones are added to the Programs list as allowed, so they aren&apos;t blocked or asked about in any Filter Mode.</source>
         <translation></translation>
     </message>
     <message>
@@ -5542,9 +5550,11 @@ The checked ones are added to the Programs list as allowed, so they aren&apos;t 
         <translation></translation>
     </message>
     <message>
-        <source>Fort Firewall can collect the programs&apos; traffic and connections to show them later. The data stays on this computer.
-
-The time of its keeping is in the Statistics tab of the Options.</source>
+        <source>Fort Firewall can collect the programs&apos; traffic and connections to show them later. The data stays on this computer.</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>The time of its keeping is in the Statistics tab of the Options.</source>
         <translation></translation>
     </message>
     <message>

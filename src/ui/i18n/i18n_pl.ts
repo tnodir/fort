@@ -5505,12 +5505,12 @@ aby Fort widział ją oddzielnie od innych usług</translation>
         <translation>DNS</translation>
     </message>
     <message>
-        <source>Fort Firewall can resolve the host names of the sites itself. It&apos;s needed to filter the programs&apos; connections by the host names and to block the names of the Hosts Zones, e.g. of the ads.
-
-If you don&apos;t need it, leave it off.</source>
-        <translation>Fort Firewall może sam rozwiązywać nazwy hostów stron. Jest to potrzebne, aby filtrować połączenia programów według nazw hostów i blokować nazwy ze Stref hostów, np. reklam.
-
-Jeśli tego nie potrzebujesz, zostaw to wyłączone.</translation>
+        <source>Fort Firewall can resolve the host names of the sites itself. It&apos;s needed to filter the programs&apos; connections by the host names and to block the names of the Hosts Zones, e.g. of the ads.</source>
+        <translation>Fort Firewall może sam rozwiązywać nazwy hostów stron. Jest to potrzebne, aby filtrować połączenia programów według nazw hostów i blokować nazwy ze Stref hostów, np. reklam.</translation>
+    </message>
+    <message>
+        <source>If you don&apos;t need it, leave it off.</source>
+        <translation>Jeśli tego nie potrzebujesz, zostaw to wyłączone.</translation>
     </message>
     <message>
         <source>The DNS filter works only with Fort Firewall&apos;s Windows Service: install it first</source>
@@ -5572,12 +5572,12 @@ Jeśli tego nie potrzebujesz, zostaw to wyłączone.</translation>
         <translation>Tryb filtrowania</translation>
     </message>
     <message>
-        <source>The Filter Mode decides about the programs, which are not in the Programs list yet.
-
-It can be changed at any time by the tray icon&apos;s menu or in the Options.</source>
-        <translation>Tryb filtrowania decyduje o programach, których nie ma jeszcze na liście Programów.
-
-Można go w każdej chwili zmienić w menu ikony w zasobniku lub w Opcjach.</translation>
+        <source>The Filter Mode decides about the programs, which are not in the Programs list yet.</source>
+        <translation>Tryb filtrowania decyduje o programach, których nie ma jeszcze na liście Programów.</translation>
+    </message>
+    <message>
+        <source>It can be changed at any time by the tray icon&apos;s menu or in the Options.</source>
+        <translation>Można go w każdej chwili zmienić w menu ikony w zasobniku lub w Opcjach.</translation>
     </message>
     <message>
         <source>Allow the new programs and add them to the list: start the programs you use, while it lasts. Then the Filter Mode switches to &quot;Ask to Connect&quot;.</source>
@@ -5607,12 +5607,12 @@ Można go w każdej chwili zmienić w menu ikony w zasobniku lub w Opcjach.</tra
         <translation>Harmonogram</translation>
     </message>
     <message>
-        <source>Fort Firewall can download the fresh data by itself on a schedule.
-
-The tasks&apos; intervals are in the Schedule tab of the Options.</source>
-        <translation>Fort Firewall może sam pobierać aktualne dane według harmonogramu.
-
-Odstępy zadań znajdują się na karcie Harmonogram w Opcjach.</translation>
+        <source>Fort Firewall can download the fresh data by itself on a schedule.</source>
+        <translation>Fort Firewall może sam pobierać aktualne dane według harmonogramu.</translation>
+    </message>
+    <message>
+        <source>The tasks&apos; intervals are in the Schedule tab of the Options.</source>
+        <translation>Odstępy zadań znajdują się na karcie Harmonogram w Opcjach.</translation>
     </message>
     <message>
         <source>Checks for a new version of Fort Firewall and notifies you about it.</source>
@@ -5634,12 +5634,12 @@ Odstępy zadań znajdują się na karcie Harmonogram w Opcjach.</translation>
         <translation>Podstawowe usługi</translation>
     </message>
     <message>
-        <source>Windows and most of the programs need these services to work with the network.
-
-The checked ones are added to the Programs list as allowed, so they aren&apos;t blocked or asked about in any Filter Mode.</source>
-        <translation>System Windows i większość programów potrzebują tych usług do pracy z siecią.
-
-Zaznaczone są dodawane do listy Programów jako dozwolone, więc nie są blokowane ani nie są o nie zadawane pytania w żadnym Trybie filtrowania.</translation>
+        <source>Windows and most of the programs need these services to work with the network.</source>
+        <translation>System Windows i większość programów potrzebują tych usług do pracy z siecią.</translation>
+    </message>
+    <message>
+        <source>The checked ones are added to the Programs list as allowed, so they aren&apos;t blocked or asked about in any Filter Mode.</source>
+        <translation>Zaznaczone są dodawane do listy Programów jako dozwolone, więc nie są blokowane ani nie są o nie zadawane pytania w żadnym Trybie filtrowania.</translation>
     </message>
     <message>
         <source>Already allowed in the Programs list</source>
@@ -5681,12 +5681,12 @@ Zaznaczone są dodawane do listy Programów jako dozwolone, więc nie są blokow
         <translation>Statystyki</translation>
     </message>
     <message>
-        <source>Fort Firewall can collect the programs&apos; traffic and connections to show them later. The data stays on this computer.
-
-The time of its keeping is in the Statistics tab of the Options.</source>
-        <translation>Fort Firewall może zbierać ruch i połączenia programów, aby pokazać je później. Dane pozostają na tym komputerze.
-
-Czas ich przechowywania znajduje się na karcie Statystyki w Opcjach.</translation>
+        <source>Fort Firewall can collect the programs&apos; traffic and connections to show them later. The data stays on this computer.</source>
+        <translation>Fort Firewall może zbierać ruch i połączenia programów, aby pokazać je później. Dane pozostają na tym komputerze.</translation>
+    </message>
+    <message>
+        <source>The time of its keeping is in the Statistics tab of the Options.</source>
+        <translation>Czas ich przechowywania znajduje się na karcie Statystyki w Opcjach.</translation>
     </message>
     <message>
         <source>Collect Traffic Statistics</source>

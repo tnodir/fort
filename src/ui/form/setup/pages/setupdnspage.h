@@ -17,6 +17,7 @@ signals:
     void blocklistChecked(); // by the user
 
 protected:
+    QString summaryText() const override;
     QString descriptionText() const override;
     QStringList hintTexts() const override;
 

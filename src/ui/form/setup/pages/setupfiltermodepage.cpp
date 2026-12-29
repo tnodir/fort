@@ -25,12 +25,15 @@ QString SetupFilterModePage::title() const
     return tr("Filter Mode");
 }
 
-QString SetupFilterModePage::descriptionText() const
+QString SetupFilterModePage::summaryText() const
 {
     return tr("The Filter Mode decides about the programs, which are not in the Programs list "
-              "yet.\n"
-              "\n"
-              "It can be changed at any time by the tray icon's menu or in the Options.");
+              "yet.");
+}
+
+QString SetupFilterModePage::descriptionText() const
+{
+    return tr("It can be changed at any time by the tray icon's menu or in the Options.");
 }
 
 void SetupFilterModePage::onAboutToSave()

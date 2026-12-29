@@ -5505,12 +5505,12 @@ so Fort can see it separately from the other services</source>
         <translation>DNS</translation>
     </message>
     <message>
-        <source>Fort Firewall can resolve the host names of the sites itself. It&apos;s needed to filter the programs&apos; connections by the host names and to block the names of the Hosts Zones, e.g. of the ads.
-
-If you don&apos;t need it, leave it off.</source>
-        <translation>يستطيع Fort Firewall تحليل أسماء مضيفي المواقع بنفسه. هذا مطلوب لتصفية اتصالات البرامج حسب أسماء المضيفين ولحظر أسماء مناطق المضيفين، مثل أسماء الإعلانات.
-
-إذا لم تكن بحاجة إليه، فاتركه معطلاً.</translation>
+        <source>Fort Firewall can resolve the host names of the sites itself. It&apos;s needed to filter the programs&apos; connections by the host names and to block the names of the Hosts Zones, e.g. of the ads.</source>
+        <translation>يستطيع Fort Firewall تحليل أسماء مضيفي المواقع بنفسه. هذا مطلوب لتصفية اتصالات البرامج حسب أسماء المضيفين ولحظر أسماء مناطق المضيفين، مثل أسماء الإعلانات.</translation>
+    </message>
+    <message>
+        <source>If you don&apos;t need it, leave it off.</source>
+        <translation>إذا لم تكن بحاجة إليه، فاتركه معطلاً.</translation>
     </message>
     <message>
         <source>The DNS filter works only with Fort Firewall&apos;s Windows Service: install it first</source>
@@ -5572,12 +5572,12 @@ If you don&apos;t need it, leave it off.</source>
         <translation>نمط المرشّح</translation>
     </message>
     <message>
-        <source>The Filter Mode decides about the programs, which are not in the Programs list yet.
-
-It can be changed at any time by the tray icon&apos;s menu or in the Options.</source>
-        <translation>يقرر نمط المرشّح ما يحدث للبرامج غير الموجودة بعد في قائمة البرامج.
-
-يمكن تغييره في أي وقت من قائمة أيقونة الدُرج أو من الخيارات.</translation>
+        <source>The Filter Mode decides about the programs, which are not in the Programs list yet.</source>
+        <translation>يقرر نمط المرشّح ما يحدث للبرامج غير الموجودة بعد في قائمة البرامج.</translation>
+    </message>
+    <message>
+        <source>It can be changed at any time by the tray icon&apos;s menu or in the Options.</source>
+        <translation>يمكن تغييره في أي وقت من قائمة أيقونة الدُرج أو من الخيارات.</translation>
     </message>
     <message>
         <source>Allow the new programs and add them to the list: start the programs you use, while it lasts. Then the Filter Mode switches to &quot;Ask to Connect&quot;.</source>
@@ -5607,12 +5607,12 @@ It can be changed at any time by the tray icon&apos;s menu or in the Options.</s
         <translation>الجدولة</translation>
     </message>
     <message>
-        <source>Fort Firewall can download the fresh data by itself on a schedule.
-
-The tasks&apos; intervals are in the Schedule tab of the Options.</source>
-        <translation>يستطيع Fort Firewall تنزيل البيانات الحديثة بنفسه وفق جدول.
-
-فترات المهام في تبويب الجدولة ضمن الخيارات.</translation>
+        <source>Fort Firewall can download the fresh data by itself on a schedule.</source>
+        <translation>يستطيع Fort Firewall تنزيل البيانات الحديثة بنفسه وفق جدول.</translation>
+    </message>
+    <message>
+        <source>The tasks&apos; intervals are in the Schedule tab of the Options.</source>
+        <translation>فترات المهام في تبويب الجدولة ضمن الخيارات.</translation>
     </message>
     <message>
         <source>Checks for a new version of Fort Firewall and notifies you about it.</source>
@@ -5634,12 +5634,12 @@ The tasks&apos; intervals are in the Schedule tab of the Options.</source>
         <translation>الخدمات الأساسية</translation>
     </message>
     <message>
-        <source>Windows and most of the programs need these services to work with the network.
-
-The checked ones are added to the Programs list as allowed, so they aren&apos;t blocked or asked about in any Filter Mode.</source>
-        <translation>يحتاج Windows ومعظم البرامج إلى هذه الخدمات للعمل مع الشبكة.
-
-تُضاف المحددة منها إلى قائمة البرامج على أنها مسموحة، فلا تُحظر ولا يُسأل عنها في أي نمط للمرشّح.</translation>
+        <source>Windows and most of the programs need these services to work with the network.</source>
+        <translation>يحتاج Windows ومعظم البرامج إلى هذه الخدمات للعمل مع الشبكة.</translation>
+    </message>
+    <message>
+        <source>The checked ones are added to the Programs list as allowed, so they aren&apos;t blocked or asked about in any Filter Mode.</source>
+        <translation>تُضاف المحددة منها إلى قائمة البرامج على أنها مسموحة، فلا تُحظر ولا يُسأل عنها في أي نمط للمرشّح.</translation>
     </message>
     <message>
         <source>Already allowed in the Programs list</source>
@@ -5681,12 +5681,12 @@ The checked ones are added to the Programs list as allowed, so they aren&apos;t 
         <translation>الإحصائيات</translation>
     </message>
     <message>
-        <source>Fort Firewall can collect the programs&apos; traffic and connections to show them later. The data stays on this computer.
-
-The time of its keeping is in the Statistics tab of the Options.</source>
-        <translation>يستطيع Fort Firewall جمع حركة مرور البرامج واتصالاتها لعرضها لاحقاً. تبقى البيانات على هذا الحاسوب.
-
-مدة الاحتفاظ بها في تبويب الإحصائيات ضمن الخيارات.</translation>
+        <source>Fort Firewall can collect the programs&apos; traffic and connections to show them later. The data stays on this computer.</source>
+        <translation>يستطيع Fort Firewall جمع حركة مرور البرامج واتصالاتها لعرضها لاحقاً. تبقى البيانات على هذا الحاسوب.</translation>
+    </message>
+    <message>
+        <source>The time of its keeping is in the Statistics tab of the Options.</source>
+        <translation>مدة الاحتفاظ بها في تبويب الإحصائيات ضمن الخيارات.</translation>
     </message>
     <message>
         <source>Collect Traffic Statistics</source>

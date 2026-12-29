@@ -122,13 +122,16 @@ QString SetupDnsPage::title() const
     return tr("DNS");
 }
 
-QString SetupDnsPage::descriptionText() const
+QString SetupDnsPage::summaryText() const
 {
     return tr("Fort Firewall can resolve the host names of the sites itself. It's needed to filter "
               "the programs' connections by the host names and to block the names of the Hosts "
-              "Zones, e.g. of the ads.\n"
-              "\n"
-              "If you don't need it, leave it off.");
+              "Zones, e.g. of the ads.");
+}
+
+QString SetupDnsPage::descriptionText() const
+{
+    return tr("If you don't need it, leave it off.");
 }
 
 void SetupDnsPage::onAboutToSave()
@@ -205,7 +208,7 @@ void SetupDnsPage::setupUi()
     auto layout = new QVBoxLayout();
     layout->addWidget(noServiceWarning);
     addWidgetWithHint(layout, m_cbDnsFilterEnabled);
-    addWidgetWithHint(layout, serversRow);
+    addWidgetWithHint(layout, serversRow, m_labelServers);
     layout->addWidget(nrptIgnoredWarning);
     layout->addWidget(ControlUtil::createHSeparator());
 

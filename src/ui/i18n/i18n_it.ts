@@ -5505,12 +5505,12 @@ così Fort lo vede separatamente dagli altri servizi</translation>
         <translation>DNS</translation>
     </message>
     <message>
-        <source>Fort Firewall can resolve the host names of the sites itself. It&apos;s needed to filter the programs&apos; connections by the host names and to block the names of the Hosts Zones, e.g. of the ads.
-
-If you don&apos;t need it, leave it off.</source>
-        <translation>Fort Firewall può risolvere da sé i nomi host dei siti. È necessario per filtrare le connessioni dei programmi in base ai nomi host e per bloccare i nomi delle Zone host, ad es. quelli delle pubblicità.
-
-Se non ti serve, lascialo disattivato.</translation>
+        <source>Fort Firewall can resolve the host names of the sites itself. It&apos;s needed to filter the programs&apos; connections by the host names and to block the names of the Hosts Zones, e.g. of the ads.</source>
+        <translation>Fort Firewall può risolvere da sé i nomi host dei siti. È necessario per filtrare le connessioni dei programmi in base ai nomi host e per bloccare i nomi delle Zone host, ad es. quelli delle pubblicità.</translation>
+    </message>
+    <message>
+        <source>If you don&apos;t need it, leave it off.</source>
+        <translation>Se non ti serve, lascialo disattivato.</translation>
     </message>
     <message>
         <source>The DNS filter works only with Fort Firewall&apos;s Windows Service: install it first</source>
@@ -5572,12 +5572,12 @@ Se non ti serve, lascialo disattivato.</translation>
         <translation>Modalità filtro</translation>
     </message>
     <message>
-        <source>The Filter Mode decides about the programs, which are not in the Programs list yet.
-
-It can be changed at any time by the tray icon&apos;s menu or in the Options.</source>
-        <translation>La Modalità filtro decide per i programmi che non sono ancora nell&apos;elenco dei Programmi.
-
-Puoi cambiarla in qualsiasi momento dal menu dell&apos;icona nell&apos;area di notifica o nelle Opzioni.</translation>
+        <source>The Filter Mode decides about the programs, which are not in the Programs list yet.</source>
+        <translation>La Modalità filtro decide per i programmi che non sono ancora nell&apos;elenco dei Programmi.</translation>
+    </message>
+    <message>
+        <source>It can be changed at any time by the tray icon&apos;s menu or in the Options.</source>
+        <translation>Puoi cambiarla in qualsiasi momento dal menu dell&apos;icona nell&apos;area di notifica o nelle Opzioni.</translation>
     </message>
     <message>
         <source>Allow the new programs and add them to the list: start the programs you use, while it lasts. Then the Filter Mode switches to &quot;Ask to Connect&quot;.</source>
@@ -5607,12 +5607,12 @@ Puoi cambiarla in qualsiasi momento dal menu dell&apos;icona nell&apos;area di n
         <translation>Programma</translation>
     </message>
     <message>
-        <source>Fort Firewall can download the fresh data by itself on a schedule.
-
-The tasks&apos; intervals are in the Schedule tab of the Options.</source>
-        <translation>Fort Firewall può scaricare da sé i dati aggiornati secondo un programma.
-
-Gli intervalli delle attività sono nella scheda Programma delle Opzioni.</translation>
+        <source>Fort Firewall can download the fresh data by itself on a schedule.</source>
+        <translation>Fort Firewall può scaricare da sé i dati aggiornati secondo un programma.</translation>
+    </message>
+    <message>
+        <source>The tasks&apos; intervals are in the Schedule tab of the Options.</source>
+        <translation>Gli intervalli delle attività sono nella scheda Programma delle Opzioni.</translation>
     </message>
     <message>
         <source>Checks for a new version of Fort Firewall and notifies you about it.</source>
@@ -5634,12 +5634,12 @@ Gli intervalli delle attività sono nella scheda Programma delle Opzioni.</trans
         <translation>Servizi di base</translation>
     </message>
     <message>
-        <source>Windows and most of the programs need these services to work with the network.
-
-The checked ones are added to the Programs list as allowed, so they aren&apos;t blocked or asked about in any Filter Mode.</source>
-        <translation>Windows e la maggior parte dei programmi hanno bisogno di questi servizi per funzionare con la rete.
-
-Quelli selezionati vengono aggiunti all&apos;elenco dei Programmi come consentiti, quindi non vengono bloccati né richiesti in nessuna Modalità filtro.</translation>
+        <source>Windows and most of the programs need these services to work with the network.</source>
+        <translation>Windows e la maggior parte dei programmi hanno bisogno di questi servizi per funzionare con la rete.</translation>
+    </message>
+    <message>
+        <source>The checked ones are added to the Programs list as allowed, so they aren&apos;t blocked or asked about in any Filter Mode.</source>
+        <translation>Quelli selezionati vengono aggiunti all&apos;elenco dei Programmi come consentiti, quindi non vengono bloccati né richiesti in nessuna Modalità filtro.</translation>
     </message>
     <message>
         <source>Already allowed in the Programs list</source>
@@ -5681,12 +5681,12 @@ Quelli selezionati vengono aggiunti all&apos;elenco dei Programmi come consentit
         <translation>Statistiche</translation>
     </message>
     <message>
-        <source>Fort Firewall can collect the programs&apos; traffic and connections to show them later. The data stays on this computer.
-
-The time of its keeping is in the Statistics tab of the Options.</source>
-        <translation>Fort Firewall può raccogliere il traffico e le connessioni dei programmi per mostrarli in seguito. I dati restano su questo computer.
-
-Il tempo della loro conservazione è nella scheda Statistiche delle Opzioni.</translation>
+        <source>Fort Firewall can collect the programs&apos; traffic and connections to show them later. The data stays on this computer.</source>
+        <translation>Fort Firewall può raccogliere il traffico e le connessioni dei programmi per mostrarli in seguito. I dati restano su questo computer.</translation>
+    </message>
+    <message>
+        <source>The time of its keeping is in the Statistics tab of the Options.</source>
+        <translation>Il tempo della loro conservazione è nella scheda Statistiche delle Opzioni.</translation>
     </message>
     <message>
         <source>Collect Traffic Statistics</source>

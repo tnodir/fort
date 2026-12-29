@@ -5505,12 +5505,12 @@ so Fort can see it separately from the other services</source>
         <translation>DNS</translation>
     </message>
     <message>
-        <source>Fort Firewall can resolve the host names of the sites itself. It&apos;s needed to filter the programs&apos; connections by the host names and to block the names of the Hosts Zones, e.g. of the ads.
-
-If you don&apos;t need it, leave it off.</source>
-        <translation>Fort Firewall có thể tự phân giải tên máy của các trang web. Cần có chức năng này để lọc kết nối của các chương trình theo tên máy và để chặn các tên trong Vùng tên máy, ví dụ tên quảng cáo.
-
-Nếu bạn không cần, hãy để tắt.</translation>
+        <source>Fort Firewall can resolve the host names of the sites itself. It&apos;s needed to filter the programs&apos; connections by the host names and to block the names of the Hosts Zones, e.g. of the ads.</source>
+        <translation>Fort Firewall có thể tự phân giải tên máy của các trang web. Cần có chức năng này để lọc kết nối của các chương trình theo tên máy và để chặn các tên trong Vùng tên máy, ví dụ tên quảng cáo.</translation>
+    </message>
+    <message>
+        <source>If you don&apos;t need it, leave it off.</source>
+        <translation>Nếu bạn không cần, hãy để tắt.</translation>
     </message>
     <message>
         <source>The DNS filter works only with Fort Firewall&apos;s Windows Service: install it first</source>
@@ -5572,12 +5572,12 @@ Nếu bạn không cần, hãy để tắt.</translation>
         <translation>Chế độ lọc</translation>
     </message>
     <message>
-        <source>The Filter Mode decides about the programs, which are not in the Programs list yet.
-
-It can be changed at any time by the tray icon&apos;s menu or in the Options.</source>
-        <translation>Chế độ lọc quyết định đối với các chương trình chưa có trong danh sách Chương trình.
-
-Bạn có thể đổi bất cứ lúc nào bằng menu của biểu tượng khay hệ thống hoặc trong Tùy chọn.</translation>
+        <source>The Filter Mode decides about the programs, which are not in the Programs list yet.</source>
+        <translation>Chế độ lọc quyết định đối với các chương trình chưa có trong danh sách Chương trình.</translation>
+    </message>
+    <message>
+        <source>It can be changed at any time by the tray icon&apos;s menu or in the Options.</source>
+        <translation>Bạn có thể đổi bất cứ lúc nào bằng menu của biểu tượng khay hệ thống hoặc trong Tùy chọn.</translation>
     </message>
     <message>
         <source>Allow the new programs and add them to the list: start the programs you use, while it lasts. Then the Filter Mode switches to &quot;Ask to Connect&quot;.</source>
@@ -5607,12 +5607,12 @@ Bạn có thể đổi bất cứ lúc nào bằng menu của biểu tượng kh
         <translation>Lịch trình</translation>
     </message>
     <message>
-        <source>Fort Firewall can download the fresh data by itself on a schedule.
-
-The tasks&apos; intervals are in the Schedule tab of the Options.</source>
-        <translation>Fort Firewall có thể tự tải dữ liệu mới theo lịch trình.
-
-Khoảng thời gian của các tác vụ nằm trong thẻ Lịch trình của Tùy chọn.</translation>
+        <source>Fort Firewall can download the fresh data by itself on a schedule.</source>
+        <translation>Fort Firewall có thể tự tải dữ liệu mới theo lịch trình.</translation>
+    </message>
+    <message>
+        <source>The tasks&apos; intervals are in the Schedule tab of the Options.</source>
+        <translation>Khoảng thời gian của các tác vụ nằm trong thẻ Lịch trình của Tùy chọn.</translation>
     </message>
     <message>
         <source>Checks for a new version of Fort Firewall and notifies you about it.</source>
@@ -5634,12 +5634,12 @@ Khoảng thời gian của các tác vụ nằm trong thẻ Lịch trình của 
         <translation>Dịch vụ cơ bản</translation>
     </message>
     <message>
-        <source>Windows and most of the programs need these services to work with the network.
-
-The checked ones are added to the Programs list as allowed, so they aren&apos;t blocked or asked about in any Filter Mode.</source>
-        <translation>Windows và phần lớn chương trình cần các dịch vụ này để làm việc với mạng.
-
-Các dịch vụ được chọn sẽ được thêm vào danh sách Chương trình ở trạng thái cho phép, nên không bị chặn hay bị hỏi trong bất kỳ Chế độ lọc nào.</translation>
+        <source>Windows and most of the programs need these services to work with the network.</source>
+        <translation>Windows và phần lớn chương trình cần các dịch vụ này để làm việc với mạng.</translation>
+    </message>
+    <message>
+        <source>The checked ones are added to the Programs list as allowed, so they aren&apos;t blocked or asked about in any Filter Mode.</source>
+        <translation>Các dịch vụ được chọn sẽ được thêm vào danh sách Chương trình ở trạng thái cho phép, nên không bị chặn hay bị hỏi trong bất kỳ Chế độ lọc nào.</translation>
     </message>
     <message>
         <source>Already allowed in the Programs list</source>
@@ -5681,12 +5681,12 @@ Các dịch vụ được chọn sẽ được thêm vào danh sách Chương tr
         <translation>Thống kê</translation>
     </message>
     <message>
-        <source>Fort Firewall can collect the programs&apos; traffic and connections to show them later. The data stays on this computer.
-
-The time of its keeping is in the Statistics tab of the Options.</source>
-        <translation>Fort Firewall có thể thu thập lưu lượng và kết nối của các chương trình để hiển thị sau này. Dữ liệu được giữ lại trên máy tính này.
-
-Thời gian lưu giữ nằm trong thẻ Thống kê của Tùy chọn.</translation>
+        <source>Fort Firewall can collect the programs&apos; traffic and connections to show them later. The data stays on this computer.</source>
+        <translation>Fort Firewall có thể thu thập lưu lượng và kết nối của các chương trình để hiển thị sau này. Dữ liệu được giữ lại trên máy tính này.</translation>
+    </message>
+    <message>
+        <source>The time of its keeping is in the Statistics tab of the Options.</source>
+        <translation>Thời gian lưu giữ nằm trong thẻ Thống kê của Tùy chọn.</translation>
     </message>
     <message>
         <source>Collect Traffic Statistics</source>

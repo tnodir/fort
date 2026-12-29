@@ -35,11 +35,14 @@ QString SetupSchedulePage::title() const
     return tr("Schedule");
 }
 
+QString SetupSchedulePage::summaryText() const
+{
+    return tr("Fort Firewall can download the fresh data by itself on a schedule.");
+}
+
 QString SetupSchedulePage::descriptionText() const
 {
-    return tr("Fort Firewall can download the fresh data by itself on a schedule.\n"
-              "\n"
-              "The tasks' intervals are in the Schedule tab of the Options.");
+    return tr("The tasks' intervals are in the Schedule tab of the Options.");
 }
 
 void SetupSchedulePage::enableZoneDownloader()

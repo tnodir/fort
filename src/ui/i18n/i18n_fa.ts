@@ -5505,12 +5505,12 @@ so Fort can see it separately from the other services</source>
         <translation>DNS</translation>
     </message>
     <message>
-        <source>Fort Firewall can resolve the host names of the sites itself. It&apos;s needed to filter the programs&apos; connections by the host names and to block the names of the Hosts Zones, e.g. of the ads.
-
-If you don&apos;t need it, leave it off.</source>
-        <translation>Fort Firewall می‌تواند نام میزبان سایت‌ها را خودش تبدیل کند. این کار برای فیلتر کردن اتصال‌های برنامه‌ها بر اساس نام میزبان و مسدود کردن نام‌های مناطق میزبان‌ها، مثلاً تبلیغات، لازم است.
-
-اگر به آن نیاز ندارید، خاموش بگذاریدش.</translation>
+        <source>Fort Firewall can resolve the host names of the sites itself. It&apos;s needed to filter the programs&apos; connections by the host names and to block the names of the Hosts Zones, e.g. of the ads.</source>
+        <translation>Fort Firewall می‌تواند نام میزبان سایت‌ها را خودش تبدیل کند. این کار برای فیلتر کردن اتصال‌های برنامه‌ها بر اساس نام میزبان و مسدود کردن نام‌های مناطق میزبان‌ها، مثلاً تبلیغات، لازم است.</translation>
+    </message>
+    <message>
+        <source>If you don&apos;t need it, leave it off.</source>
+        <translation>اگر به آن نیاز ندارید، خاموش بگذاریدش.</translation>
     </message>
     <message>
         <source>The DNS filter works only with Fort Firewall&apos;s Windows Service: install it first</source>
@@ -5572,12 +5572,12 @@ If you don&apos;t need it, leave it off.</source>
         <translation>حالت فیلتر</translation>
     </message>
     <message>
-        <source>The Filter Mode decides about the programs, which are not in the Programs list yet.
-
-It can be changed at any time by the tray icon&apos;s menu or in the Options.</source>
-        <translation>حالت فیلتر درباره برنامه‌هایی تصمیم می‌گیرد که هنوز در فهرست برنامه‌ها نیستند.
-
-هر زمان می‌توان آن را از منوی آیکون سینی یا در تنظیمات تغییر داد.</translation>
+        <source>The Filter Mode decides about the programs, which are not in the Programs list yet.</source>
+        <translation>حالت فیلتر درباره برنامه‌هایی تصمیم می‌گیرد که هنوز در فهرست برنامه‌ها نیستند.</translation>
+    </message>
+    <message>
+        <source>It can be changed at any time by the tray icon&apos;s menu or in the Options.</source>
+        <translation>هر زمان می‌توان آن را از منوی آیکون سینی یا در تنظیمات تغییر داد.</translation>
     </message>
     <message>
         <source>Allow the new programs and add them to the list: start the programs you use, while it lasts. Then the Filter Mode switches to &quot;Ask to Connect&quot;.</source>
@@ -5607,12 +5607,12 @@ It can be changed at any time by the tray icon&apos;s menu or in the Options.</s
         <translation>زمان‌بندی</translation>
     </message>
     <message>
-        <source>Fort Firewall can download the fresh data by itself on a schedule.
-
-The tasks&apos; intervals are in the Schedule tab of the Options.</source>
-        <translation>Fort Firewall می‌تواند داده‌های تازه را خودش طبق زمان‌بندی دانلود کند.
-
-فاصله‌های زمانی وظایف در زبانه زمان‌بندی تنظیمات است.</translation>
+        <source>Fort Firewall can download the fresh data by itself on a schedule.</source>
+        <translation>Fort Firewall می‌تواند داده‌های تازه را خودش طبق زمان‌بندی دانلود کند.</translation>
+    </message>
+    <message>
+        <source>The tasks&apos; intervals are in the Schedule tab of the Options.</source>
+        <translation>فاصله‌های زمانی وظایف در زبانه زمان‌بندی تنظیمات است.</translation>
     </message>
     <message>
         <source>Checks for a new version of Fort Firewall and notifies you about it.</source>
@@ -5634,12 +5634,12 @@ The tasks&apos; intervals are in the Schedule tab of the Options.</source>
         <translation>سرویس‌های پایه</translation>
     </message>
     <message>
-        <source>Windows and most of the programs need these services to work with the network.
-
-The checked ones are added to the Programs list as allowed, so they aren&apos;t blocked or asked about in any Filter Mode.</source>
-        <translation>ویندوز و بیشتر برنامه‌ها برای کار با شبکه به این سرویس‌ها نیاز دارند.
-
-موارد انتخاب‌شده به‌صورت مجاز به فهرست برنامه‌ها افزوده می‌شوند، بنابراین در هیچ حالت فیلتری مسدود یا درباره آن‌ها پرسیده نمی‌شود.</translation>
+        <source>Windows and most of the programs need these services to work with the network.</source>
+        <translation>ویندوز و بیشتر برنامه‌ها برای کار با شبکه به این سرویس‌ها نیاز دارند.</translation>
+    </message>
+    <message>
+        <source>The checked ones are added to the Programs list as allowed, so they aren&apos;t blocked or asked about in any Filter Mode.</source>
+        <translation>موارد انتخاب‌شده به‌صورت مجاز به فهرست برنامه‌ها افزوده می‌شوند، بنابراین در هیچ حالت فیلتری مسدود یا درباره آن‌ها پرسیده نمی‌شود.</translation>
     </message>
     <message>
         <source>Already allowed in the Programs list</source>
@@ -5681,12 +5681,12 @@ The checked ones are added to the Programs list as allowed, so they aren&apos;t 
         <translation>آمار</translation>
     </message>
     <message>
-        <source>Fort Firewall can collect the programs&apos; traffic and connections to show them later. The data stays on this computer.
-
-The time of its keeping is in the Statistics tab of the Options.</source>
-        <translation>Fort Firewall می‌تواند ترافیک و اتصال‌های برنامه‌ها را جمع‌آوری کند تا بعداً نشان دهد. داده‌ها در همین رایانه می‌مانند.
-
-مدت نگهداری آن‌ها در زبانه آمار تنظیمات است.</translation>
+        <source>Fort Firewall can collect the programs&apos; traffic and connections to show them later. The data stays on this computer.</source>
+        <translation>Fort Firewall می‌تواند ترافیک و اتصال‌های برنامه‌ها را جمع‌آوری کند تا بعداً نشان دهد. داده‌ها در همین رایانه می‌مانند.</translation>
+    </message>
+    <message>
+        <source>The time of its keeping is in the Statistics tab of the Options.</source>
+        <translation>مدت نگهداری آن‌ها در زبانه آمار تنظیمات است.</translation>
     </message>
     <message>
         <source>Collect Traffic Statistics</source>

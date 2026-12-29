@@ -1,9 +1,11 @@
 #include "setupbasepage.h"
 
+#include <QEvent>
 #include <QLabel>
 #include <QVBoxLayout>
 
 #include <form/controls/controlutil.h>
+#include <util/guiutil.h>
 
 namespace {
 
@@ -17,11 +19,16 @@ SetupBasePage::SetupBasePage(OptionsController *ctrl, QWidget *parent) : OptBase
 
 void SetupBasePage::setupPageLayout(QLayout *content)
 {
-    m_labelDescription = ControlUtil::createLabel();
-    m_labelDescription->setWordWrap(true);
+    m_labelSummary = ControlUtil::createWordWrapLabel();
+    m_labelSummary->setFont(GuiUtil::fontBold());
+
+    m_labelDescription = ControlUtil::createWordWrapLabel();
+
+    updateHintFonts();
 
     auto layout = new QVBoxLayout();
     layout->setSpacing(10);
+    layout->addWidget(m_labelSummary);
     layout->addWidget(m_labelDescription);
     layout->addWidget(ControlUtil::createHSeparator());
     layout->addLayout(content);
@@ -30,10 +37,18 @@ void SetupBasePage::setupPageLayout(QLayout *content)
     this->setLayout(layout);
 }
 
+void SetupBasePage::changeEvent(QEvent *event)
+{
+    OptBasePage::changeEvent(event);
+
+    if (event->type() == QEvent::FontChange) {
+        updateHintFonts();
+    }
+}
+
 QLabel *SetupBasePage::createHintLabel()
 {
-    auto c = ControlUtil::createLabel();
-    c->setWordWrap(true);
+    auto c = ControlUtil::createWordWrapLabel();
     c->setIndent(hintIndent);
 
     m_hintLabels.append(c);
@@ -41,8 +56,22 @@ QLabel *SetupBasePage::createHintLabel()
     return c;
 }
 
-void SetupBasePage::addWidgetWithHint(QBoxLayout *layout, QWidget *widget)
+void SetupBasePage::updateHintFonts()
 {
+    // Only the size is set, the rest is inherited
+    QFont font;
+    font.setPointSize(this->font().pointSize() - 1);
+
+    for (QLabel *label : std::as_const(m_hintLabels)) {
+        label->setFont(font);
+    }
+}
+
+void SetupBasePage::addWidgetWithHint(QBoxLayout *layout, QWidget *widget, QWidget *title)
+{
+    // The default Tahoma has no Medium weight
+    (title ? title : widget)->setFont(GuiUtil::fontBold(QFont::DemiBold));
+
     auto pairLayout = new QVBoxLayout();
     pairLayout->setSpacing(2);
     pairLayout->addWidget(widget);
@@ -53,6 +82,7 @@ void SetupBasePage::addWidgetWithHint(QBoxLayout *layout, QWidget *widget)
 
 void SetupBasePage::onRetranslateUi()
 {
+    m_labelSummary->setText(summaryText());
     m_labelDescription->setText(descriptionText());
 
     const QStringList hints = hintTexts();

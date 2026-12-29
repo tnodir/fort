@@ -5505,12 +5505,12 @@ Fort가 다른 서비스와 별도로 볼 수 있게 함</translation>
         <translation>DNS</translation>
     </message>
     <message>
-        <source>Fort Firewall can resolve the host names of the sites itself. It&apos;s needed to filter the programs&apos; connections by the host names and to block the names of the Hosts Zones, e.g. of the ads.
-
-If you don&apos;t need it, leave it off.</source>
-        <translation>Fort Firewall은 사이트의 호스트 이름을 직접 확인할 수 있습니다. 호스트 이름으로 프로그램의 연결을 필터링하고 광고와 같은 호스트 영역의 이름을 차단하려면 필요합니다.
-
-필요하지 않으면 끈 채로 두세요.</translation>
+        <source>Fort Firewall can resolve the host names of the sites itself. It&apos;s needed to filter the programs&apos; connections by the host names and to block the names of the Hosts Zones, e.g. of the ads.</source>
+        <translation>Fort Firewall은 사이트의 호스트 이름을 직접 확인할 수 있습니다. 호스트 이름으로 프로그램의 연결을 필터링하고 광고와 같은 호스트 영역의 이름을 차단하려면 필요합니다.</translation>
+    </message>
+    <message>
+        <source>If you don&apos;t need it, leave it off.</source>
+        <translation>필요하지 않으면 끈 채로 두세요.</translation>
     </message>
     <message>
         <source>The DNS filter works only with Fort Firewall&apos;s Windows Service: install it first</source>
@@ -5572,12 +5572,12 @@ If you don&apos;t need it, leave it off.</source>
         <translation>필터 모드</translation>
     </message>
     <message>
-        <source>The Filter Mode decides about the programs, which are not in the Programs list yet.
-
-It can be changed at any time by the tray icon&apos;s menu or in the Options.</source>
-        <translation>필터 모드는 아직 프로그램 목록에 없는 프로그램을 어떻게 처리할지 정합니다.
-
-트레이 아이콘 메뉴나 옵션에서 언제든지 바꿀 수 있습니다.</translation>
+        <source>The Filter Mode decides about the programs, which are not in the Programs list yet.</source>
+        <translation>필터 모드는 아직 프로그램 목록에 없는 프로그램을 어떻게 처리할지 정합니다.</translation>
+    </message>
+    <message>
+        <source>It can be changed at any time by the tray icon&apos;s menu or in the Options.</source>
+        <translation>트레이 아이콘 메뉴나 옵션에서 언제든지 바꿀 수 있습니다.</translation>
     </message>
     <message>
         <source>Allow the new programs and add them to the list: start the programs you use, while it lasts. Then the Filter Mode switches to &quot;Ask to Connect&quot;.</source>
@@ -5607,12 +5607,12 @@ It can be changed at any time by the tray icon&apos;s menu or in the Options.</s
         <translation>예약</translation>
     </message>
     <message>
-        <source>Fort Firewall can download the fresh data by itself on a schedule.
-
-The tasks&apos; intervals are in the Schedule tab of the Options.</source>
-        <translation>Fort Firewall은 예약에 따라 최신 데이터를 직접 다운로드할 수 있습니다.
-
-작업 간격은 옵션의 예약 탭에 있습니다.</translation>
+        <source>Fort Firewall can download the fresh data by itself on a schedule.</source>
+        <translation>Fort Firewall은 예약에 따라 최신 데이터를 직접 다운로드할 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>The tasks&apos; intervals are in the Schedule tab of the Options.</source>
+        <translation>작업 간격은 옵션의 예약 탭에 있습니다.</translation>
     </message>
     <message>
         <source>Checks for a new version of Fort Firewall and notifies you about it.</source>
@@ -5634,12 +5634,12 @@ The tasks&apos; intervals are in the Schedule tab of the Options.</source>
         <translation>기본 서비스</translation>
     </message>
     <message>
-        <source>Windows and most of the programs need these services to work with the network.
-
-The checked ones are added to the Programs list as allowed, so they aren&apos;t blocked or asked about in any Filter Mode.</source>
-        <translation>Windows와 대부분의 프로그램은 네트워크를 사용하려면 이 서비스가 필요합니다.
-
-선택한 항목은 허용 상태로 프로그램 목록에 추가되므로 어떤 필터 모드에서도 차단되거나 묻지 않습니다.</translation>
+        <source>Windows and most of the programs need these services to work with the network.</source>
+        <translation>Windows와 대부분의 프로그램은 네트워크를 사용하려면 이 서비스가 필요합니다.</translation>
+    </message>
+    <message>
+        <source>The checked ones are added to the Programs list as allowed, so they aren&apos;t blocked or asked about in any Filter Mode.</source>
+        <translation>선택한 항목은 허용 상태로 프로그램 목록에 추가되므로 어떤 필터 모드에서도 차단되거나 묻지 않습니다.</translation>
     </message>
     <message>
         <source>Already allowed in the Programs list</source>
@@ -5681,12 +5681,12 @@ The checked ones are added to the Programs list as allowed, so they aren&apos;t 
         <translation>통계</translation>
     </message>
     <message>
-        <source>Fort Firewall can collect the programs&apos; traffic and connections to show them later. The data stays on this computer.
-
-The time of its keeping is in the Statistics tab of the Options.</source>
-        <translation>Fort Firewall은 프로그램의 트래픽과 연결을 수집하여 나중에 보여줄 수 있습니다. 데이터는 이 컴퓨터에 남습니다.
-
-보관 기간은 옵션의 통계 탭에 있습니다.</translation>
+        <source>Fort Firewall can collect the programs&apos; traffic and connections to show them later. The data stays on this computer.</source>
+        <translation>Fort Firewall은 프로그램의 트래픽과 연결을 수집하여 나중에 보여줄 수 있습니다. 데이터는 이 컴퓨터에 남습니다.</translation>
+    </message>
+    <message>
+        <source>The time of its keeping is in the Statistics tab of the Options.</source>
+        <translation>보관 기간은 옵션의 통계 탭에 있습니다.</translation>
     </message>
     <message>
         <source>Collect Traffic Statistics</source>

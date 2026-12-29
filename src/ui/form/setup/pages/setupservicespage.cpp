@@ -76,11 +76,14 @@ QString SetupServicesPage::title() const
     return tr("Basic Services");
 }
 
+QString SetupServicesPage::summaryText() const
+{
+    return tr("Windows and most of the programs need these services to work with the network.");
+}
+
 QString SetupServicesPage::descriptionText() const
 {
-    return tr("Windows and most of the programs need these services to work with the network.\n"
-              "\n"
-              "The checked ones are added to the Programs list as allowed, so they aren't blocked "
+    return tr("The checked ones are added to the Programs list as allowed, so they aren't blocked "
               "or asked about in any Filter Mode.");
 }
 

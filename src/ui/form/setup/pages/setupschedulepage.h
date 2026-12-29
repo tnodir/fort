@@ -16,6 +16,7 @@ public:
     void enableZoneDownloader();
 
 protected:
+    QString summaryText() const override;
     QString descriptionText() const override;
     QStringList hintTexts() const override;
 

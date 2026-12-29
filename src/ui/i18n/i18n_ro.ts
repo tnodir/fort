@@ -5505,12 +5505,12 @@ astfel încât Fort să îl vadă separat de celelalte servicii</translation>
         <translation>DNS</translation>
     </message>
     <message>
-        <source>Fort Firewall can resolve the host names of the sites itself. It&apos;s needed to filter the programs&apos; connections by the host names and to block the names of the Hosts Zones, e.g. of the ads.
-
-If you don&apos;t need it, leave it off.</source>
-        <translation>Fort Firewall poate rezolva singur numele gazdelor site-urilor. Este necesar pentru a filtra conexiunile programelor după numele gazdelor și pentru a bloca numele din Zonele de gazde, de ex. cele ale reclamelor.
-
-Dacă nu aveți nevoie, lăsați-l dezactivat.</translation>
+        <source>Fort Firewall can resolve the host names of the sites itself. It&apos;s needed to filter the programs&apos; connections by the host names and to block the names of the Hosts Zones, e.g. of the ads.</source>
+        <translation>Fort Firewall poate rezolva singur numele gazdelor site-urilor. Este necesar pentru a filtra conexiunile programelor după numele gazdelor și pentru a bloca numele din Zonele de gazde, de ex. cele ale reclamelor.</translation>
+    </message>
+    <message>
+        <source>If you don&apos;t need it, leave it off.</source>
+        <translation>Dacă nu aveți nevoie, lăsați-l dezactivat.</translation>
     </message>
     <message>
         <source>The DNS filter works only with Fort Firewall&apos;s Windows Service: install it first</source>
@@ -5572,12 +5572,12 @@ Dacă nu aveți nevoie, lăsați-l dezactivat.</translation>
         <translation>Mod de filtrare</translation>
     </message>
     <message>
-        <source>The Filter Mode decides about the programs, which are not in the Programs list yet.
-
-It can be changed at any time by the tray icon&apos;s menu or in the Options.</source>
-        <translation>Modul de filtrare decide pentru programele care nu sunt încă în lista Programe.
-
-Poate fi schimbat oricând din meniul pictogramei din bara de sistem sau în Opțiuni.</translation>
+        <source>The Filter Mode decides about the programs, which are not in the Programs list yet.</source>
+        <translation>Modul de filtrare decide pentru programele care nu sunt încă în lista Programe.</translation>
+    </message>
+    <message>
+        <source>It can be changed at any time by the tray icon&apos;s menu or in the Options.</source>
+        <translation>Poate fi schimbat oricând din meniul pictogramei din bara de sistem sau în Opțiuni.</translation>
     </message>
     <message>
         <source>Allow the new programs and add them to the list: start the programs you use, while it lasts. Then the Filter Mode switches to &quot;Ask to Connect&quot;.</source>
@@ -5607,12 +5607,12 @@ Poate fi schimbat oricând din meniul pictogramei din bara de sistem sau în Op�
         <translation>Planificare</translation>
     </message>
     <message>
-        <source>Fort Firewall can download the fresh data by itself on a schedule.
-
-The tasks&apos; intervals are in the Schedule tab of the Options.</source>
-        <translation>Fort Firewall poate descărca singur datele actualizate conform unei planificări.
-
-Intervalele sarcinilor sunt în fila Planificare din Opțiuni.</translation>
+        <source>Fort Firewall can download the fresh data by itself on a schedule.</source>
+        <translation>Fort Firewall poate descărca singur datele actualizate conform unei planificări.</translation>
+    </message>
+    <message>
+        <source>The tasks&apos; intervals are in the Schedule tab of the Options.</source>
+        <translation>Intervalele sarcinilor sunt în fila Planificare din Opțiuni.</translation>
     </message>
     <message>
         <source>Checks for a new version of Fort Firewall and notifies you about it.</source>
@@ -5634,12 +5634,12 @@ Intervalele sarcinilor sunt în fila Planificare din Opțiuni.</translation>
         <translation>Servicii de bază</translation>
     </message>
     <message>
-        <source>Windows and most of the programs need these services to work with the network.
-
-The checked ones are added to the Programs list as allowed, so they aren&apos;t blocked or asked about in any Filter Mode.</source>
-        <translation>Windows și majoritatea programelor au nevoie de aceste servicii pentru a funcționa cu rețeaua.
-
-Cele bifate sunt adăugate în lista Programe ca permise, deci nu sunt blocate și nu se întreabă despre ele în niciun Mod de filtrare.</translation>
+        <source>Windows and most of the programs need these services to work with the network.</source>
+        <translation>Windows și majoritatea programelor au nevoie de aceste servicii pentru a funcționa cu rețeaua.</translation>
+    </message>
+    <message>
+        <source>The checked ones are added to the Programs list as allowed, so they aren&apos;t blocked or asked about in any Filter Mode.</source>
+        <translation>Cele bifate sunt adăugate în lista Programe ca permise, deci nu sunt blocate și nu se întreabă despre ele în niciun Mod de filtrare.</translation>
     </message>
     <message>
         <source>Already allowed in the Programs list</source>
@@ -5681,12 +5681,12 @@ Cele bifate sunt adăugate în lista Programe ca permise, deci nu sunt blocate �
         <translation>Statistici</translation>
     </message>
     <message>
-        <source>Fort Firewall can collect the programs&apos; traffic and connections to show them later. The data stays on this computer.
-
-The time of its keeping is in the Statistics tab of the Options.</source>
-        <translation>Fort Firewall poate colecta traficul și conexiunile programelor pentru a le afișa mai târziu. Datele rămân pe acest computer.
-
-Durata păstrării lor este în fila Statistici din Opțiuni.</translation>
+        <source>Fort Firewall can collect the programs&apos; traffic and connections to show them later. The data stays on this computer.</source>
+        <translation>Fort Firewall poate colecta traficul și conexiunile programelor pentru a le afișa mai târziu. Datele rămân pe acest computer.</translation>
+    </message>
+    <message>
+        <source>The time of its keeping is in the Statistics tab of the Options.</source>
+        <translation>Durata păstrării lor este în fila Statistici din Opțiuni.</translation>
     </message>
     <message>
         <source>Collect Traffic Statistics</source>

@@ -20,12 +20,15 @@ QString SetupStatisticsPage::title() const
     return tr("Statistics");
 }
 
-QString SetupStatisticsPage::descriptionText() const
+QString SetupStatisticsPage::summaryText() const
 {
     return tr("Fort Firewall can collect the programs' traffic and connections to show them "
-              "later. The data stays on this computer.\n"
-              "\n"
-              "The time of its keeping is in the Statistics tab of the Options.");
+              "later. The data stays on this computer.");
+}
+
+QString SetupStatisticsPage::descriptionText() const
+{
+    return tr("The time of its keeping is in the Statistics tab of the Options.");
 }
 
 void SetupStatisticsPage::onAboutToSave()

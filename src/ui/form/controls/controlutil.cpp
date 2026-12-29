@@ -367,6 +367,13 @@ QLabel *ControlUtil::createLabel(const QString &text)
     return c;
 }
 
+QLabel *ControlUtil::createWordWrapLabel()
+{
+    auto c = createLabel();
+    c->setWordWrap(true);
+    return c;
+}
+
 QLabel *ControlUtil::createIconLabel(const QSize &size)
 {
     auto c = createLabel();
