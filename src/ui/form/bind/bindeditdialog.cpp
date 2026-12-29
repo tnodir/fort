@@ -121,8 +121,7 @@ QLayout *BindEditDialog::setupMainLayout()
     auto fieldsLayout = setupFieldsLayout();
 
     // UDP Hint
-    m_labelUdpHint = ControlUtil::createLabel();
-    m_labelUdpHint->setWordWrap(true);
+    m_labelUdpHint = ControlUtil::createWordWrapLabel();
 
     // OK/Cancel
     auto buttonsLayout = setupButtons();

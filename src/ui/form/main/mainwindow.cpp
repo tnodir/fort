@@ -531,10 +531,9 @@ QWidget *MainWindow::setupHeader()
 
 void MainWindow::setupDockHost()
 {
-    m_labelHint = ControlUtil::createLabel();
+    m_labelHint = ControlUtil::createWordWrapLabel();
     m_labelHint->setAlignment(Qt::AlignCenter);
     m_labelHint->setForegroundRole(QPalette::PlaceholderText);
-    m_labelHint->setWordWrap(true);
 
     // QMainWindow's constructor adds Qt::Window to the flags
     m_dockHost = new QMainWindow(this);

@@ -47,8 +47,7 @@ QVBoxLayout *groupBoxLayout(QGroupBox *c)
 
 QLabel *createMessageLabel()
 {
-    auto c = ControlUtil::createLabel();
-    c->setWordWrap(true);
+    auto c = ControlUtil::createWordWrapLabel();
     c->setFont(GuiUtil::fontBold());
     return c;
 }

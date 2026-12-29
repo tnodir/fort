@@ -316,8 +316,7 @@ QLayout *ProxyEditDialog::setupButtons()
     m_btCheck = ControlUtil::createButton(":/icons/play.png", [&] { checkProxy(); });
     m_btCheck->setObjectName("btCheck");
 
-    m_labelCheck = ControlUtil::createLabel();
-    m_labelCheck->setWordWrap(true);
+    m_labelCheck = ControlUtil::createWordWrapLabel();
 
     // OK
     m_btOk = ControlUtil::createButton(QString(), [&] {

@@ -101,9 +101,8 @@ void UpdatesWindow::setupUi()
 void UpdatesWindow::setupNewVersionBox()
 {
     // Label
-    m_labelRelease = ControlUtil::createLabel();
+    m_labelRelease = ControlUtil::createWordWrapLabel();
     m_labelRelease->setTextFormat(Qt::MarkdownText);
-    m_labelRelease->setWordWrap(true);
     m_labelRelease->setOpenExternalLinks(true);
 
     m_labelArea = ControlUtil::wrapToScrollArea(m_labelRelease);

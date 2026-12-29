@@ -540,8 +540,7 @@ QLayout *FilterSimWindow::setupResultLayout()
     m_labelProgram = ControlUtil::formRowLabel(layout, m_resultProgram);
 
     // Host Note
-    m_resultHostNote = ControlUtil::createLabel();
-    m_resultHostNote->setWordWrap(true);
+    m_resultHostNote = ControlUtil::createWordWrapLabel();
     m_resultHostNote->setVisible(false);
 
     layout->addRow(m_resultHostNote);

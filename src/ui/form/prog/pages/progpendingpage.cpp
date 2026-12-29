@@ -455,9 +455,8 @@ void ProgPendingPage::setupProgramButtons()
     m_btRule = ControlUtil::createButton(":/icons/script.png", [&] { selectRuleDialog(); });
     m_btRule->setObjectName("btRule");
 
-    m_labelRuleAsked = ControlUtil::createLabel();
+    m_labelRuleAsked = ControlUtil::createWordWrapLabel();
     m_labelRuleAsked->setObjectName("labelRuleAsked");
-    m_labelRuleAsked->setWordWrap(true);
 }
 
 void ProgPendingPage::setupAllowButton()

@@ -450,10 +450,9 @@ void ConnHistoryWindow::setupTrafSplitter()
 
 void ConnHistoryWindow::setupHintLabel()
 {
-    m_labelHint = ControlUtil::createLabel();
+    m_labelHint = ControlUtil::createWordWrapLabel();
     m_labelHint->setObjectName("labelHint");
     m_labelHint->setAlignment(Qt::AlignCenter);
-    m_labelHint->setWordWrap(true);
 }
 
 void ConnHistoryWindow::setupModel(HistoryModel *model, TableView *view)
