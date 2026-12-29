@@ -254,18 +254,8 @@ void OsUtil::endRestartClients()
 
 void OsUtil::restartClient()
 {
-    const QFileInfo fi(QCoreApplication::applicationFilePath());
-
-    QString command;
-    if (FileUtil::fileExists("restart.bat")) {
-        command = "restart.bat";
-    } else {
-        command = QString("ping -n 4 127.0.0.1 >NUL"
-                          " & if not exist inst.tmp start %1 --launch")
-                          .arg(fi.fileName());
-    }
-
-    runCommand(command, /*workingDir=*/fi.path());
+    // Created by beginRestartClients()
+    runCommand("restart.bat", /*workingDir=*/FileUtil::appBinLocation());
 
     quit("client required restart");
 }

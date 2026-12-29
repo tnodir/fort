@@ -1,7 +1,7 @@
 @rem Restart the UI process after Installer
 
 @rem Timeout seconds
-@set seconds=30
+@set seconds=300
 
 :LOOP
 
