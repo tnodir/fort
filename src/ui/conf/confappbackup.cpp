@@ -9,14 +9,12 @@ namespace {
 
 inline constexpr const char *appBackupColumns[] = { "origin_path", "path", "name", "notes",
     "is_wildcard", "apply_parent", "apply_child", "apply_spec_child", "kill_child", "block_inbound",
-    "block_outbound", "lan_only", "parked", "log_stat", "log_allowed_conn", "log_blocked_conn",
+    "block_outbound", "block_inet", "parked", "log_stat", "log_allowed_conn", "log_blocked_conn",
     "blocked", "ask", "kill_process", "end_action", "end_time", "creat_time" };
 
 /* An older backup may have less columns */
-QString appBackupColumnNames(SqliteDb *sqliteDb, const QString &schemaName)
+QStringList appBackupColumnNames(const QStringList &backupColumns)
 {
-    const QStringList backupColumns = sqliteDb->columnNames("app", schemaName);
-
     QStringList columns;
     for (const char *name : appBackupColumns) {
         const QLatin1String column(name);
@@ -26,15 +24,24 @@ QString appBackupColumnNames(SqliteDb *sqliteDb, const QString &schemaName)
         }
     }
 
-    return columns.join(", ");
+    return columns;
 }
 
 bool importAppsRows(SqliteDb *sqliteDb, const QString &schemaName)
 {
-    const QString columnNames = appBackupColumnNames(sqliteDb, schemaName);
+    const QStringList backupColumns = sqliteDb->columnNames("app", schemaName);
 
-    const QString sql = "INSERT INTO app(" + columnNames + ") SELECT " + columnNames + " FROM "
-            + SqliteDb::entityName(schemaName, "app")
+    QStringList columns = appBackupColumnNames(backupColumns);
+    QStringList srcColumns = columns;
+
+    // COMPAT: The "block_inet" column was named "lan_only"
+    if (backupColumns.contains("lan_only")) {
+        columns.append("block_inet");
+        srcColumns.append("lan_only");
+    }
+
+    const QString sql = "INSERT INTO app(" + columns.join(", ") + ") SELECT "
+            + srcColumns.join(", ") + " FROM " + SqliteDb::entityName(schemaName, "app")
             + " ba WHERE NOT EXISTS (SELECT 1 FROM app WHERE path = ba.path);";
 
     return DbQuery(sqliteDb).sql(sql).executeOk();

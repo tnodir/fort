@@ -1,6 +1,7 @@
 #include "tst_applistmodel.h"
 #include "tst_confappmanager.h"
 #include "tst_confbindmanager.h"
+#include "tst_confmigration.h"
 #include "tst_confproxymanager.h"
 #include "tst_confrulemanager.h"
 #include "tst_confzonemanager.h"

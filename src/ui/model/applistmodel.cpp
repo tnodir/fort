@@ -292,7 +292,7 @@ bool AppListModel::updateTableRow(const QVariantHash &vars, int /*row*/) const
     m_appRow.killChild = stmt.columnBool(10);
     m_appRow.blockInbound = stmt.columnBool(11);
     m_appRow.blockOutbound = stmt.columnBool(12);
-    m_appRow.lanOnly = stmt.columnBool(13);
+    m_appRow.blockInet = stmt.columnBool(13);
     m_appRow.parked = stmt.columnBool(14);
     m_appRow.logStat = stmt.columnBool(15);
     m_appRow.logAllowedConn = stmt.columnBool(16);
@@ -335,7 +335,7 @@ QString AppListModel::sqlBase() const
            "    t.kill_child,"
            "    t.block_inbound,"
            "    t.block_outbound,"
-           "    t.lan_only,"
+           "    t.block_inet,"
            "    t.parked,"
            "    t.log_stat,"
            "    t.log_allowed_conn,"
@@ -418,7 +418,7 @@ QString AppListModel::sqlOrderColumn() const
     static const QStringList orderColumns = {
         nameColumn + "%1", // Name
         "t.accept_zones%1, t.reject_zones%1", // Zones
-        "t.filters_text%1, t.block_inbound%1, t.block_outbound%1, t.lan_only%1", // Filters
+        "t.filters_text%1, t.block_inbound%1, t.block_outbound%1, t.block_inet%1", // Filters
         "r.rule_type ASC NULLS LAST, lower(r.name)%1", // Rule
         "t.groups_mask%1", // Groups
         "t.groups_mask%1", // Group

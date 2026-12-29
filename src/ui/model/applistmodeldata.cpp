@@ -51,7 +51,7 @@ QVariant dataDisplayAction(const App &app, int role)
         return ActionRange::actionTypeText(FORT_RULE_FILTER_ACTION_ASK);
     }
 
-    if (role == Qt::ToolTipRole && app.lanOnly) {
+    if (role == Qt::ToolTipRole && app.blockInet) {
         return AppListModel::tr("Block Internet Traffic");
     }
 
@@ -101,7 +101,7 @@ QVariant dataDisplayFilters(const App &app, int role)
         list << AppListModel::tr("Block Outbound Connections");
     }
 
-    if (app.lanOnly) {
+    if (app.blockInet) {
         list << AppListModel::tr("Block Internet Traffic");
     }
 
@@ -270,8 +270,8 @@ QString AppListModelData::appActionIconPath() const
 
     const App::Action action = app().action();
 
-    if (action == App::ActionAllow && app().lanOnly)
-        return ":/icons/hostname.png";
+    if (action == App::ActionAllow && app().blockInet)
+        return ":/icons/global_telecom_block.png";
 
     return App::actionIconPaths().value(action);
 }

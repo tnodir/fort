@@ -188,9 +188,9 @@ inline static BOOL fort_conf_conn_app_flags_blocked(
     if (fort_conf_conn_app_direction_blocked(conn, app_data.flags))
         return TRUE;
 
-    if (app_data.flags.lan_only && !conn->is_local_net) {
-        conn->reason = FORT_CONN_REASON_LAN_ONLY;
-        return TRUE; /* block LAN Only */
+    if (app_data.flags.block_inet && !conn->is_local_net) {
+        conn->reason = FORT_CONN_REASON_BLOCK_INET;
+        return TRUE; /* block Internet */
     }
 
     if (filter->conf_flags.group_blocked

@@ -449,7 +449,7 @@ typedef struct fort_app_flags
     UINT32 kill_child : 1;
     UINT32 block_inbound : 1;
     UINT32 block_outbound : 1;
-    UINT32 lan_only : 1;
+    UINT32 block_inet : 1;
 
     UINT32 log_stat : 1;
     UINT32 log_allowed_conn : 1;

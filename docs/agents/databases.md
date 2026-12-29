@@ -6,11 +6,13 @@
 
 All the DBs are re-created on a new version (`MigrateOptions::recreate`): the old file is renamed to `<db>.temp`, the new one gets the schema by `1.sql`, then the old data is imported. `user_version` is written last, after the import, and then, with the WAL written to the disk (`flushWal()`), the `.temp` is removed. So a DB without a version beside a `.temp` is an unfinished migration (an error, a killed process): the next start puts the `.temp` back in place of the new DB and migrates it again. After a failed import the managers go on with the new DB till the restart, and the retry drops what was written to it; so the import is retried once, a second failure leaves the new DB in use with the version set, and the `.temp` stays till the next version's migration overwrites it.
 
+The old data is imported by the columns' names (`SqliteDb::copyTable()`), the apps backup's too (`ConfAppBackup`): a renamed column loses its values silently, unless both copy them from the old name (cf. `lan_only` → `block_inet`).
+
 A DB whose data doesn't survive the restart (Activity, the pending connections, the connections with Clear on Exit) is set by `SqliteUtilBase::setDbTemporary()`: `PRAGMA synchronous = OFF` and `FILE_ATTRIBUTE_TEMPORARY` on its files, so Windows keeps their pages in its cache. Call it after the `-wal` and `-shm` files are created (the first read or write); without the service the `-wal` is deleted on the last connection's close and recreated without the attribute, so it's set on every start. `StatConnManager` switches it by Clear on Exit at once (`setupByConfIni()`, `isDbTemporary()`).
 
 With the service installed, the `-wal` (emptied) and `-shm` files stay after the last connection's close (`SqliteDb::setWalPersistent()`): a client opens the DBs read-only and may not create the files ("The service's profile" below), so without them it couldn't open the DBs while the service is stopped, and it doesn't open them again later. So a DB closed cleanly is told by the size of its `-wal`, not by its absence (`removeDbFilesToCleanOpen()`).
 
-SQLite is built with `SQLITE_OMIT_TEMPDB`: query the schema with its name (`main.sqlite_master`), a bare `sqlite_master` crashes.
+SQLite is built with `SQLITE_OMIT_TEMPDB`: query the schema with its name (`main.sqlite_master`), a bare `sqlite_master` crashes, and so does `ALTER TABLE ... RENAME COLUMN`.
 
 No foreign keys (`REFERENCES`, `ON DELETE CASCADE`): a table's rows referring to another's are deleted by hand, in the same transaction as the referred row.
 

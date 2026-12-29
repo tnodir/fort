@@ -30,7 +30,7 @@ The driver:
 - logs `conn->rule_id`, the top filtered Rule (the Program's, a Group's or a Global one); `conn->sub_rule_ids` lists its filtered sub-Rules down to the deepest, shown by the Filter Simulator as a chain;
 - checks the rule without the conf's lock (`conn->app.rule`), so an exe entry with a rule is never changed in place nor freed before the conf (`fort_conf_ref_exe_free_entry()`); its set under the Rules' lock (`fort_devconf_app_rule_conn_filtered()`: a rule without a set doesn't lock);
 - skips the filters and Rules of a Program with the Block or Kill Process action (its Network Filters and Rules tabs are disabled). A filter saved for it from "Add Filter" (`ProgMainPage::onFilterSaved()`) switches the form to Allow with the blocking Terminating Rule;
-- checks the Program's other settings first (`fort_conf_conn_app_filtered()`): its Groups' Rules and Zones may allow more than the filters; they, Block In/Out, LAN Only and a disabled Group may block a filter's address.
+- checks the Program's other settings first (`fort_conf_conn_app_filtered()`): its Groups' Rules and Zones may allow more than the filters; they, Block In/Out, Block Internet and a disabled Group may block a filter's address.
 - gets the filters' data aligned by 2 bytes for their UINT16s and WCHARs (`FORT_CONF_RULE_FILTER_ALIGN`: `ConfBuffer::writeRuleFilterValues()` pads an odd protocol list).
 
 ## A network drive's paths

@@ -266,7 +266,7 @@ QVariantList ConfAppManagerRpc::appToVarList(const App &app)
     VariantUtil::vectorToList(app.ruleSet, ruleSetList);
 
     return { app.isWildcard, app.applyParent, app.applyChild, app.applySpecChild, app.killChild,
-        app.blockInbound, app.blockOutbound, app.lanOnly, app.parked, app.logStat,
+        app.blockInbound, app.blockOutbound, app.blockInet, app.parked, app.logStat,
         app.logAllowedConn, app.logBlockedConn, app.blocked, app.ask, app.killProcess,
         app.inLimitEnabled, app.outLimitEnabled, app.groups, app.speedLimits.in_limit_id,
         app.speedLimits.out_limit_id, app.proxyId, app.bindId, app.zones.accept_mask,
@@ -284,7 +284,7 @@ App ConfAppManagerRpc::varListToApp(const QVariantList &v)
     app.killChild = v.value(4).toBool();
     app.blockInbound = v.value(5).toBool();
     app.blockOutbound = v.value(6).toBool();
-    app.lanOnly = v.value(7).toBool();
+    app.blockInet = v.value(7).toBool();
     app.parked = v.value(8).toBool();
     app.logStat = v.value(9).toBool();
     app.logAllowedConn = v.value(10).toBool();

@@ -155,7 +155,7 @@ void ConfAppManager::beginAddOrUpdateApp(App &app, bool onlyUpdate, bool &ok)
         app.killChild,
         app.blockInbound,
         app.blockOutbound,
-        app.lanOnly,
+        app.blockInet,
         app.parked,
         app.logStat,
         app.logAllowedConn,
@@ -897,7 +897,7 @@ void ConfAppManager::fillApp(App &app, const SqliteStmt &stmt)
     app.killChild = stmt.columnBool(10);
     app.blockInbound = stmt.columnBool(11);
     app.blockOutbound = stmt.columnBool(12);
-    app.lanOnly = stmt.columnBool(13);
+    app.blockInet = stmt.columnBool(13);
     app.parked = stmt.columnBool(14);
     app.logStat = stmt.columnBool(15);
     app.logAllowedConn = stmt.columnBool(16);

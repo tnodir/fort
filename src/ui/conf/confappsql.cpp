@@ -14,7 +14,7 @@
     "    t.kill_child,"                                                                            \
     "    t.block_inbound,"                                                                         \
     "    t.block_outbound,"                                                                        \
-    "    t.lan_only,"                                                                              \
+    "    t.block_inet,"                                                                            \
     "    t.parked,"                                                                                \
     "    t.log_stat,"                                                                              \
     "    t.log_allowed_conn,"                                                                      \
@@ -68,7 +68,7 @@ const char *const ConfAppSql::sqlUpsertApp =
         "INSERT INTO app(origin_path, path,"
         "    icon_path, name, notes, is_wildcard,"
         "    apply_parent, apply_child, apply_spec_child, kill_child,"
-        "    block_inbound, block_outbound, lan_only, parked, log_stat,"
+        "    block_inbound, block_outbound, block_inet, parked, log_stat,"
         "    log_allowed_conn, log_blocked_conn, blocked, ask,"
         "    kill_process, groups_mask, in_limit_enabled,"
         "    out_limit_enabled, in_limit_id, out_limit_id, proxy_id, bind_id,"
@@ -82,7 +82,7 @@ const char *const ConfAppSql::sqlUpsertApp =
         "    name = ?5, notes = ?6, is_wildcard = ?7,"
         "    apply_parent = ?8, apply_child = ?9, apply_spec_child = ?10,"
         "    kill_child = ?11, block_inbound = ?12, block_outbound = ?13,"
-        "    lan_only = ?14, parked = ?15,"
+        "    block_inet = ?14, parked = ?15,"
         "    log_stat = ?16, log_allowed_conn = ?17,"
         "    log_blocked_conn = ?18, blocked = ?19, ask = ?20,"
         "    kill_process = ?21, groups_mask = ?22,"
@@ -100,7 +100,7 @@ const char *const ConfAppSql::sqlUpdateApp =
         "    icon_path = ?4, name = ?5, notes = ?6, is_wildcard = ?7,"
         "    apply_parent = ?8, apply_child = ?9, apply_spec_child = ?10,"
         "    kill_child = ?11, block_inbound = ?12, block_outbound = ?13,"
-        "    lan_only = ?14, parked = ?15,"
+        "    block_inet = ?14, parked = ?15,"
         "    log_stat = ?16, log_allowed_conn = ?17,"
         "    log_blocked_conn = ?18, blocked = ?19, ask = ?20,"
         "    kill_process = ?21, groups_mask = ?22,"

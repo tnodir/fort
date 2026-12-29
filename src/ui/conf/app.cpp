@@ -12,7 +12,7 @@ bool App::isBaseFlagsEqual(const App &o) const
     return isWildcard == o.isWildcard && applyParent == o.applyParent && applyChild == o.applyChild
             && applySpecChild == o.applySpecChild && killChild == o.killChild
             && blockInbound == o.blockInbound && blockOutbound == o.blockOutbound
-            && lanOnly == o.lanOnly;
+            && blockInet == o.blockInet;
 }
 
 bool App::isExtraFlagsEqual(const App &o) const
@@ -117,7 +117,7 @@ bool App::hasZone() const
 
 bool App::hasFilters() const
 {
-    return blockInbound || blockOutbound || lanOnly || !filtersText.isEmpty();
+    return blockInbound || blockOutbound || blockInet || !filtersText.isEmpty();
 }
 
 bool App::hasSpeedLimit() const

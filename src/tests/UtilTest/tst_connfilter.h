@@ -950,7 +950,7 @@ TEST_F(ConnFilterTest, appFlags)
     outboundApp.blockOutbound = true;
 
     App lanApp = wildcardApp("C:\\App\\lan.exe");
-    lanApp.lanOnly = true;
+    lanApp.blockInet = true;
 
     m_apps << blockedApp << inboundApp << outboundApp << lanApp;
     writeConf();
@@ -979,10 +979,10 @@ TEST_F(ConnFilterTest, appFlags)
     ASSERT_TRUE(connAllowed("C:\\App\\outbound.exe", conn));
     ASSERT_EQ(conn.reason, FORT_CONN_REASON_PROGRAM);
 
-    // LAN Only
+    // Block Internet
     conn = connFilterConn("8.8.8.8");
     ASSERT_FALSE(connAllowed("C:\\App\\lan.exe", conn));
-    ASSERT_EQ(conn.reason, FORT_CONN_REASON_LAN_ONLY);
+    ASSERT_EQ(conn.reason, FORT_CONN_REASON_BLOCK_INET);
 
     conn = connFilterConn("192.168.1.1");
     ASSERT_TRUE(connAllowed("C:\\App\\lan.exe", conn));

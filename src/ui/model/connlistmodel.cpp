@@ -697,7 +697,7 @@ QString ConnListModel::reasonIconPath(FortConnReason reason)
         ":/icons/application.png",
         ":/icons/application_double.png",
         ":/icons/lightbulb.png",
-        ":/icons/hostname.png",
+        ":/icons/global_telecom_block.png",
         ":/icons/ip_class.png",
         ":/icons/script.png",
         ":/icons/script_code.png",

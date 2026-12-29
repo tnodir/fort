@@ -24,7 +24,7 @@ namespace {
 
 const QLoggingCategory LC("conf");
 
-inline constexpr int DATABASE_USER_VERSION = 80;
+inline constexpr int DATABASE_USER_VERSION = 81;
 
 using AppsMap = QHash<qint64, QString>;
 using AppIdsArray = QVector<qint64>;
@@ -537,6 +537,19 @@ bool migrateAppFiltersTexts(SqliteDb *db)
             .executeOk();
 }
 
+// The Program's "lan_only" flag is renamed to "block_inet"
+bool migrateAppBlockInet(SqliteDb *db)
+{
+    if (!db->columnNames("app", SqliteDb::migrationOldSchemaName()).contains("lan_only"))
+        return true;
+
+    const QString sql = "UPDATE app SET block_inet = 1"
+                        "  WHERE app_id IN (SELECT t.app_id FROM "
+            + oldEntityName("app") + " t WHERE t.lan_only);";
+
+    return DbQuery(db).sql(sql).executeOk();
+}
+
 void migrateApps(SqliteDb *db, int version)
 {
     // COMPAT: The Program's Rule is in its Rules
@@ -548,6 +561,9 @@ void migrateApps(SqliteDb *db, int version)
     if (version < 72) {
         migrateAppFiltersTexts(db);
     }
+
+    // COMPAT: The renamed "lan_only" flag
+    migrateAppBlockInet(db);
 }
 
 bool migrateFunc(SqliteDb *db, int version, bool isNewDb, void *ctx)

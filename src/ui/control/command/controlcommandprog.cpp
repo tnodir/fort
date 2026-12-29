@@ -129,7 +129,7 @@ QVariantMap appFields(const App &app)
         { "killChild", app.killChild },
         { "blockInbound", app.blockInbound },
         { "blockOutbound", app.blockOutbound },
-        { "lanOnly", app.lanOnly },
+        { "blockInet", app.blockInet },
         { "parked", app.parked },
         { "logStat", app.logStat },
         { "logAllowedConn", app.logAllowedConn },
@@ -153,7 +153,7 @@ void fillAppFlags(App &app, const QVariantMap &fields)
     app.killChild = fields["killChild"].toBool();
     app.blockInbound = fields["blockInbound"].toBool();
     app.blockOutbound = fields["blockOutbound"].toBool();
-    app.lanOnly = fields["lanOnly"].toBool();
+    app.blockInet = fields["blockInet"].toBool();
     app.parked = fields["parked"].toBool();
     app.logStat = fields["logStat"].toBool();
     app.logAllowedConn = fields["logAllowedConn"].toBool();
