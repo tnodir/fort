@@ -108,6 +108,12 @@ public:
 
     // The Proxy of the id exists
     static bool proxyExists(uint proxyId);
+
+    // Sync with enum FirewallConf::BlockTrafficType
+    static QStringList blockTrafficNames();
+
+    // Sync with enum FirewallConf::FilterMode
+    static QStringList filterModeNames();
 };
 
 #endif // CONTROLCOMMANDUTIL_H

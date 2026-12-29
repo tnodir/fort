@@ -606,3 +606,13 @@ bool ControlCommandUtil::proxyExists(uint proxyId)
 
     return !confProxyManager()->proxyNameById(proxyId).isEmpty();
 }
+
+QStringList ControlCommandUtil::blockTrafficNames()
+{
+    return { "no", "inet", "lan", "inet-lan", "all" };
+}
+
+QStringList ControlCommandUtil::filterModeNames()
+{
+    return { "learn", "ask", "block", "allow", "ignore" };
+}

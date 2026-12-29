@@ -4,38 +4,18 @@
 #include <conf/firewallconf.h>
 #include <fortglobal.h>
 
+#include "controlcommandutil.h"
+
 using namespace Fort;
 
 namespace {
 
-QStringList blockTrafficNames()
-{
-    // Sync with enum FirewallConf::BlockTrafficType
-    return { "no", "inet", "lan", "inet-lan", "all" };
-}
-
 FirewallConf::BlockTrafficType blockActionByText(const QString &commandText, bool &report)
 {
-    if (commandText == "no")
-        return FirewallConf::BlockTrafficNone;
+    report = (commandText == "report");
 
-    if (commandText == "inet")
-        return FirewallConf::BlockTrafficInet;
-
-    if (commandText == "lan")
-        return FirewallConf::BlockTrafficLan;
-
-    if (commandText == "inet-lan")
-        return FirewallConf::BlockTrafficInetLan;
-
-    if (commandText == "all")
-        return FirewallConf::BlockTrafficAll;
-
-    if (commandText == "report") {
-        report = true;
-    }
-
-    return FirewallConf::BlockTrafficInvalid;
+    return FirewallConf::BlockTrafficType(
+            ControlCommandUtil::blockTrafficNames().indexOf(commandText));
 }
 
 bool reportCommandBlock(ProcessCommandResult &r, const FirewallConf &conf)
@@ -44,7 +24,7 @@ bool reportCommandBlock(ProcessCommandResult &r, const FirewallConf &conf)
 
     r.commandResult = Control::CommandResult(Control::CommandResultBase + blockTrafficIndex);
 
-    r.errorMessage = blockTrafficNames().value(blockTrafficIndex);
+    r.errorMessage = ControlCommandUtil::blockTrafficNames().value(blockTrafficIndex);
 
     return true;
 }

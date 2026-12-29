@@ -4,38 +4,17 @@
 #include <conf/firewallconf.h>
 #include <fortglobal.h>
 
+#include "controlcommandutil.h"
+
 using namespace Fort;
 
 namespace {
 
-QStringList filterModeNames()
-{
-    // Sync with enum FirewallConf::FilterMode
-    return { "learn", "ask", "block", "allow", "ignore" };
-}
-
 FirewallConf::FilterMode filterModeByText(const QString &commandText, bool &report)
 {
-    if (commandText == "learn")
-        return FirewallConf::ModeAutoLearn;
+    report = (commandText == "report");
 
-    if (commandText == "ask")
-        return FirewallConf::ModeAskToConnect;
-
-    if (commandText == "block")
-        return FirewallConf::ModeBlockAll;
-
-    if (commandText == "allow")
-        return FirewallConf::ModeAllowAll;
-
-    if (commandText == "ignore")
-        return FirewallConf::ModeIgnore;
-
-    if (commandText == "report") {
-        report = true;
-    }
-
-    return FirewallConf::ModeInvalid;
+    return FirewallConf::FilterMode(ControlCommandUtil::filterModeNames().indexOf(commandText));
 }
 
 bool reportCommandFilterMode(ProcessCommandResult &r, const FirewallConf &conf)
@@ -44,7 +23,7 @@ bool reportCommandFilterMode(ProcessCommandResult &r, const FirewallConf &conf)
 
     r.commandResult = Control::CommandResult(Control::CommandResultBase + filterMode);
 
-    r.errorMessage = filterModeNames().value(filterMode);
+    r.errorMessage = ControlCommandUtil::filterModeNames().value(filterMode);
 
     return true;
 }
