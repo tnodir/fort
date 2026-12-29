@@ -148,6 +148,7 @@ private:
     FontSelector *m_graphTickLabelFont = nullptr;
 
     QCheckBox *m_cbGraphShowSpeed = nullptr;
+    QCheckBox *m_cbGraphShowFlag = nullptr;
     QLabel *m_labelSpeedLabelFont = nullptr;
     FontSelector *m_graphSpeedLabelFont = nullptr;
     QLabel *m_labelSpeedPosition = nullptr;

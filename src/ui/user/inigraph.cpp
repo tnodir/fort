@@ -90,6 +90,7 @@ void IniGraph::setDefaults(const GraphDefaults &d)
     setHideOnHover(d.hideOnHover);
     setYAxisLabels(d.yAxisLabels);
     setShowSpeed(d.showSpeed);
+    setShowFlag(d.showFlag);
     setAnimation(d.animation);
     setAxisTicks(d.axisTicks);
     setGridLines(d.gridLines);

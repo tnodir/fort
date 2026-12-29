@@ -43,6 +43,7 @@ private:
     void setupTimer();
 
     void updateSpeed(qint64 unixTime);
+    void updateFlag();
 
     static GraphPlot::ColorArray getColors(const IniGraph &ini);
 

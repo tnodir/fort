@@ -21,6 +21,7 @@ struct GraphDefaults
     bool hideOnHover = false;
     bool yAxisLabels = true;
     bool showSpeed = false;
+    bool showFlag = false;
     bool animation = false;
     bool axisTicks = false;
     bool gridLines = true;
@@ -123,6 +124,10 @@ public:
 
     bool showSpeed() const { return valueBool("showSpeed", defaults().showSpeed); }
     void setShowSpeed(bool on) { setValue("showSpeed", on); }
+
+    // The flag of the public IP address's country
+    bool showFlag() const { return valueBool("showFlag", defaults().showFlag); }
+    void setShowFlag(bool on) { setValue("showFlag", on); }
 
     bool animation() const { return valueBool("animation", defaults().animation); }
     void setAnimation(bool on) { setValue("animation", on); }

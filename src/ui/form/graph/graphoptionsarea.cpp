@@ -78,6 +78,7 @@ void GraphOptionsArea::resetToDefaults(const GraphDefaults &d)
     resetGraphFont(m_graphTickLabelFont, GraphFontTickLabel);
 
     m_cbGraphShowSpeed->setChecked(d.showSpeed);
+    m_cbGraphShowFlag->setChecked(d.showFlag);
     resetGraphFont(m_graphSpeedLabelFont, GraphFontSpeedLabel);
     ControlUtil::activateComboBox(m_comboSpeedPosition, d.speedPosition);
     m_cbGraphSpeedInside->setChecked(d.speedInside);
@@ -148,6 +149,10 @@ void GraphOptionsArea::retranslateUi()
     m_graphTickLabelFont->retranslateUi();
 
     m_cbGraphShowSpeed->setText(tr("Show speed"));
+    m_cbGraphShowFlag->setText(tr("Show my country's flag"));
+    m_cbGraphShowFlag->setToolTip(
+            tr("Request the public IP address's country from ip-api.com by unencrypted HTTP,\n"
+               "while the graph is shown, by the \"My IP check interval\" of the Options"));
     m_labelSpeedLabelFont->setText(tr("Speed label font:"));
     m_graphSpeedLabelFont->retranslateUi();
     m_labelSpeedPosition->setText(tr("Position:"));
@@ -655,6 +660,9 @@ void GraphOptionsArea::setupSpeedBox()
     m_cbGraphShowSpeed = createIniGraphCheckBox(&IniGraph::showSpeed, &IniGraph::setShowSpeed);
     m_cbGraphShowSpeed->setObjectName("cbGraphShowSpeed");
 
+    m_cbGraphShowFlag = createIniGraphCheckBox(&IniGraph::showFlag, &IniGraph::setShowFlag);
+    m_cbGraphShowFlag->setObjectName("cbGraphShowFlag");
+
     m_labelSpeedLabelFont = ControlUtil::createLabel();
 
     m_graphSpeedLabelFont = createGraphFont(GraphFontSpeedLabel);
@@ -680,7 +688,7 @@ void GraphOptionsArea::setupSpeedBox()
     // Precision
     auto speedPrecisionLayout = setupSpeedPrecisionLayout();
 
-    auto layout = ControlUtil::createVLayoutByWidgets({ m_cbGraphShowSpeed });
+    auto layout = ControlUtil::createVLayoutByWidgets({ m_cbGraphShowSpeed, m_cbGraphShowFlag });
     layout->addLayout(ControlUtil::createRowLayout(
             m_labelSpeedLabelFont, m_graphSpeedLabelFont, /*stretch1=*/0));
     layout->addLayout(speedPositionLayout);

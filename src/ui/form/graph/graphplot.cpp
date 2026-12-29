@@ -104,7 +104,7 @@ void GraphPlot::setGraphType(GraphType v)
 
 bool GraphPlot::speedVisible() const
 {
-    return m_speedBox->isVisible();
+    return m_speedBox->textVisible();
 }
 
 QString GraphPlot::formatSpeed(qint64 bitsPerSecond) const
@@ -114,10 +114,10 @@ QString GraphPlot::formatSpeed(qint64 bitsPerSecond) const
 
 void GraphPlot::setSpeedVisible(bool v)
 {
-    if (m_speedBox->isVisible() == v)
+    if (m_speedBox->textVisible() == v)
         return;
 
-    m_speedBox->setVisible(v);
+    m_speedBox->setTextVisible(v);
 
     setAxesChanged(); // the speed column is changed
 }
@@ -156,6 +156,28 @@ void GraphPlot::setSpeedText(const QString &inText, const QString &outText)
     if (m_speedBox->setText(inText, outText)) {
         setAxesChanged(); // the speed column may be widened
     }
+}
+
+void GraphPlot::setFlagVisible(bool v)
+{
+    if (m_flagVisible == v)
+        return;
+
+    m_flagVisible = v;
+
+    if (!v) {
+        setFlagIconPath({});
+    }
+}
+
+void GraphPlot::setFlagIconPath(const QString &iconPath)
+{
+    if (m_speedBox->flagIconPath() == iconPath)
+        return;
+
+    m_speedBox->setFlagIconPath(iconPath);
+
+    setAxesChanged(); // the speed column may be changed
 }
 
 GraphPoint GraphPlot::pointAt(qint64 unixTime) const
@@ -678,7 +700,7 @@ QMargins GraphPlot::speedMargins() const
         return {};
 
     const int width = qCeil(m_speedBox->rowsWidth()) + GraphAxes::axisPadding * 2;
-    const int height = qCeil(m_speedBox->textHeight()) + GraphAxes::axisPadding * 2;
+    const int height = qCeil(m_speedBox->lineHeight()) + GraphAxes::axisPadding * 2;
 
     switch (m_speedPosition) {
     case GraphSideBottom:
