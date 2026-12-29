@@ -2439,9 +2439,13 @@ Without the Service it&apos;s filtered as the other programs&apos; ones.</source
     </message>
     <message>
         <source>Request the public IP address&apos;s country from ip-api.com by unencrypted HTTP,
-while the graph is shown, by the &quot;My IP check interval&quot; of the Options</source>
+while the graph is shown, by the &quot;My IP check interval&quot; of the Options.
+
+The address and its city are shown in the graph&apos;s popup.</source>
         <translation>طلب دولة عنوان IP العام من ip-api.com عبر HTTP غير المشفر
-أثناء عرض المخطط، حسب &quot;فترة فحص عنوان IP الخاص بي&quot; في الخيارات</translation>
+أثناء عرض المخطط، حسب &quot;فترة فحص عنوان IP الخاص بي&quot; في الخيارات.
+
+يظهر العنوان ومدينته في النافذة المنبثقة للمخطط.</translation>
     </message>
     <message>
         <source>Speed label font:</source>
@@ -2553,6 +2557,10 @@ while the graph is shown, by the &quot;My IP check interval&quot; of the Options
     <message>
         <source>Other</source>
         <translation>أخرى</translation>
+    </message>
+    <message>
+        <source>My IP</source>
+        <translation>عنوان IP الخاص بي</translation>
     </message>
 </context>
 <context>

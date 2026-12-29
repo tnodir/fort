@@ -2439,9 +2439,13 @@ Brez Storitve je filtrirana kot povezave drugih programov.</translation>
     </message>
     <message>
         <source>Request the public IP address&apos;s country from ip-api.com by unencrypted HTTP,
-while the graph is shown, by the &quot;My IP check interval&quot; of the Options</source>
+while the graph is shown, by the &quot;My IP check interval&quot; of the Options.
+
+The address and its city are shown in the graph&apos;s popup.</source>
         <translation>Zahtevaj državo javnega naslova IP od ip-api.com prek nešifriranega HTTP,
-dokler je graf prikazan, glede na »Interval preverjanja mojega IP« v Možnostih</translation>
+dokler je graf prikazan, glede na »Interval preverjanja mojega IP« v Možnostih.
+
+Naslov in njegovo mesto sta prikazana v pojavnem oknu grafa.</translation>
     </message>
     <message>
         <source>Speed label font:</source>
@@ -2553,6 +2557,10 @@ dokler je graf prikazan, glede na »Interval preverjanja mojega IP« v Možnosti
     <message>
         <source>Other</source>
         <translation>Drugo</translation>
+    </message>
+    <message>
+        <source>My IP</source>
+        <translation>Moj IP</translation>
     </message>
 </context>
 <context>

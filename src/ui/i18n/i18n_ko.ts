@@ -2439,9 +2439,13 @@ Without the Service it&apos;s filtered as the other programs&apos; ones.</source
     </message>
     <message>
         <source>Request the public IP address&apos;s country from ip-api.com by unencrypted HTTP,
-while the graph is shown, by the &quot;My IP check interval&quot; of the Options</source>
+while the graph is shown, by the &quot;My IP check interval&quot; of the Options.
+
+The address and its city are shown in the graph&apos;s popup.</source>
         <translation>그래프가 표시되는 동안 옵션의 &quot;내 IP 확인 간격&quot;에 따라
-암호화되지 않은 HTTP로 ip-api.com에서 공용 IP 주소의 국가를 요청</translation>
+암호화되지 않은 HTTP로 ip-api.com에서 공용 IP 주소의 국가를 요청.
+
+주소와 해당 도시는 그래프의 팝업에 표시됩니다.</translation>
     </message>
     <message>
         <source>Speed label font:</source>
@@ -2553,6 +2557,10 @@ while the graph is shown, by the &quot;My IP check interval&quot; of the Options
     <message>
         <source>Other</source>
         <translation>기타</translation>
+    </message>
+    <message>
+        <source>My IP</source>
+        <translation>내 IP</translation>
     </message>
 </context>
 <context>

@@ -2439,9 +2439,13 @@ Senza il Servizio viene filtrata come quelle degli altri programmi.</translation
     </message>
     <message>
         <source>Request the public IP address&apos;s country from ip-api.com by unencrypted HTTP,
-while the graph is shown, by the &quot;My IP check interval&quot; of the Options</source>
+while the graph is shown, by the &quot;My IP check interval&quot; of the Options.
+
+The address and its city are shown in the graph&apos;s popup.</source>
         <translation>Richiedi il paese dell&apos;indirizzo IP pubblico a ip-api.com tramite HTTP non cifrato,
-mentre il grafico è mostrato, secondo &quot;Intervallo di controllo del mio IP&quot; delle Opzioni</translation>
+mentre il grafico è mostrato, secondo &quot;Intervallo di controllo del mio IP&quot; delle Opzioni.
+
+L&apos;indirizzo e la sua città sono mostrati nel popup del grafico.</translation>
     </message>
     <message>
         <source>Speed label font:</source>
@@ -2553,6 +2557,10 @@ mentre il grafico è mostrato, secondo &quot;Intervallo di controllo del mio IP&
     <message>
         <source>Other</source>
         <translation>Altro</translation>
+    </message>
+    <message>
+        <source>My IP</source>
+        <translation>Il mio IP</translation>
     </message>
 </context>
 <context>

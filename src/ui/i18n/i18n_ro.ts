@@ -2439,9 +2439,13 @@ Fără Serviciu, este filtrată ca ale celorlalte programe.</translation>
     </message>
     <message>
         <source>Request the public IP address&apos;s country from ip-api.com by unencrypted HTTP,
-while the graph is shown, by the &quot;My IP check interval&quot; of the Options</source>
+while the graph is shown, by the &quot;My IP check interval&quot; of the Options.
+
+The address and its city are shown in the graph&apos;s popup.</source>
         <translation>Solicită țara adresei IP publice de la ip-api.com prin HTTP necriptat,
-cât timp graficul este afișat, conform „Interval de verificare a IP-ului meu” din Opțiuni</translation>
+cât timp graficul este afișat, conform „Interval de verificare a IP-ului meu” din Opțiuni.
+
+Adresa și orașul ei sunt afișate în fereastra pop-up a graficului.</translation>
     </message>
     <message>
         <source>Speed label font:</source>
@@ -2553,6 +2557,10 @@ cât timp graficul este afișat, conform „Interval de verificare a IP-ului meu
     <message>
         <source>Other</source>
         <translation>Altele</translation>
+    </message>
+    <message>
+        <source>My IP</source>
+        <translation>IP-ul meu</translation>
     </message>
 </context>
 <context>

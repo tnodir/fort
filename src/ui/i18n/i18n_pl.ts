@@ -2439,9 +2439,13 @@ Bez Usługi jest filtrowane jak połączenia innych programów.</translation>
     </message>
     <message>
         <source>Request the public IP address&apos;s country from ip-api.com by unencrypted HTTP,
-while the graph is shown, by the &quot;My IP check interval&quot; of the Options</source>
+while the graph is shown, by the &quot;My IP check interval&quot; of the Options.
+
+The address and its city are shown in the graph&apos;s popup.</source>
         <translation>Pobieraj kraj publicznego adresu IP z ip-api.com przez nieszyfrowany HTTP,
-gdy wykres jest wyświetlany, zgodnie z opcją „Odstęp sprawdzania mojego adresu IP”</translation>
+gdy wykres jest wyświetlany, zgodnie z opcją „Odstęp sprawdzania mojego adresu IP”.
+
+Adres i jego miasto są wyświetlane w okienku wykresu.</translation>
     </message>
     <message>
         <source>Speed label font:</source>
@@ -2553,6 +2557,10 @@ gdy wykres jest wyświetlany, zgodnie z opcją „Odstęp sprawdzania mojego adr
     <message>
         <source>Other</source>
         <translation>Pozostałe</translation>
+    </message>
+    <message>
+        <source>My IP</source>
+        <translation>Mój adres IP</translation>
     </message>
 </context>
 <context>

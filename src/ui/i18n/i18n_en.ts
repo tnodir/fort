@@ -2362,7 +2362,9 @@ Without the Service it&apos;s filtered as the other programs&apos; ones.</source
     </message>
     <message>
         <source>Request the public IP address&apos;s country from ip-api.com by unencrypted HTTP,
-while the graph is shown, by the &quot;My IP check interval&quot; of the Options</source>
+while the graph is shown, by the &quot;My IP check interval&quot; of the Options.
+
+The address and its city are shown in the graph&apos;s popup.</source>
         <translation></translation>
     </message>
     <message>
@@ -2474,6 +2476,10 @@ while the graph is shown, by the &quot;My IP check interval&quot; of the Options
     </message>
     <message>
         <source>Other</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>My IP</source>
         <translation></translation>
     </message>
 </context>

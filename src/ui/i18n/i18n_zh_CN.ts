@@ -2439,9 +2439,13 @@ Without the Service it&apos;s filtered as the other programs&apos; ones.</source
     </message>
     <message>
         <source>Request the public IP address&apos;s country from ip-api.com by unencrypted HTTP,
-while the graph is shown, by the &quot;My IP check interval&quot; of the Options</source>
+while the graph is shown, by the &quot;My IP check interval&quot; of the Options.
+
+The address and its city are shown in the graph&apos;s popup.</source>
         <translation>显示图表时，按选项中的“我的 IP 检查间隔”，
-通过未加密的 HTTP 从 ip-api.com 请求公网 IP 地址所属国家</translation>
+通过未加密的 HTTP 从 ip-api.com 请求公网 IP 地址所属国家。
+
+地址及其所在城市显示在图表的弹窗中。</translation>
     </message>
     <message>
         <source>Speed label font:</source>
@@ -2553,6 +2557,10 @@ while the graph is shown, by the &quot;My IP check interval&quot; of the Options
     <message>
         <source>Other</source>
         <translation>其他</translation>
+    </message>
+    <message>
+        <source>My IP</source>
+        <translation>我的 IP</translation>
     </message>
 </context>
 <context>

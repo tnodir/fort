@@ -2439,9 +2439,13 @@ Without the Service it&apos;s filtered as the other programs&apos; ones.</source
     </message>
     <message>
         <source>Request the public IP address&apos;s country from ip-api.com by unencrypted HTTP,
-while the graph is shown, by the &quot;My IP check interval&quot; of the Options</source>
+while the graph is shown, by the &quot;My IP check interval&quot; of the Options.
+
+The address and its city are shown in the graph&apos;s popup.</source>
         <translation>Запрашивать страну публичного IP-адреса у ip-api.com по незашифрованному HTTP,
-пока график показан, с периодом &quot;Интервал проверки моего IP&quot; из Опций</translation>
+пока график показан, с периодом &quot;Интервал проверки моего IP&quot; из Опций.
+
+Адрес и его город показаны во всплывающем окне графика.</translation>
     </message>
     <message>
         <source>Speed label font:</source>
@@ -2553,6 +2557,10 @@ while the graph is shown, by the &quot;My IP check interval&quot; of the Options
     <message>
         <source>Other</source>
         <translation>Другие</translation>
+    </message>
+    <message>
+        <source>My IP</source>
+        <translation>Мой IP</translation>
     </message>
 </context>
 <context>

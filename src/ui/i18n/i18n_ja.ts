@@ -2439,9 +2439,13 @@ Without the Service it&apos;s filtered as the other programs&apos; ones.</source
     </message>
     <message>
         <source>Request the public IP address&apos;s country from ip-api.com by unencrypted HTTP,
-while the graph is shown, by the &quot;My IP check interval&quot; of the Options</source>
+while the graph is shown, by the &quot;My IP check interval&quot; of the Options.
+
+The address and its city are shown in the graph&apos;s popup.</source>
         <translation>グラフの表示中、オプションの「自分の IP の確認間隔」ごとに、
-暗号化されていない HTTP で ip-api.com からパブリック IP アドレスの国を要求する</translation>
+暗号化されていない HTTP で ip-api.com からパブリック IP アドレスの国を要求する。
+
+アドレスとその都市はグラフのポップアップに表示されます。</translation>
     </message>
     <message>
         <source>Speed label font:</source>
@@ -2553,6 +2557,10 @@ while the graph is shown, by the &quot;My IP check interval&quot; of the Options
     <message>
         <source>Other</source>
         <translation>その他</translation>
+    </message>
+    <message>
+        <source>My IP</source>
+        <translation>自分の IP</translation>
     </message>
 </context>
 <context>

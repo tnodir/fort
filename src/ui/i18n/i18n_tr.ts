@@ -2439,9 +2439,13 @@ Hizmet olmadan diğer programlarınkiler gibi filtrelenir.</translation>
     </message>
     <message>
         <source>Request the public IP address&apos;s country from ip-api.com by unencrypted HTTP,
-while the graph is shown, by the &quot;My IP check interval&quot; of the Options</source>
+while the graph is shown, by the &quot;My IP check interval&quot; of the Options.
+
+The address and its city are shown in the graph&apos;s popup.</source>
         <translation>Tablo gösterilirken, Ayarlar&apos;daki &quot;IP adresimi denetleme aralığı&quot; değerine göre
-genel IP adresinin ülkesini şifrelenmemiş HTTP ile ip-api.com adresinden iste</translation>
+genel IP adresinin ülkesini şifrelenmemiş HTTP ile ip-api.com adresinden iste.
+
+Adres ve şehri tablonun açılır penceresinde gösterilir.</translation>
     </message>
     <message>
         <source>Speed label font:</source>
@@ -2553,6 +2557,10 @@ genel IP adresinin ülkesini şifrelenmemiş HTTP ile ip-api.com adresinden iste
     <message>
         <source>Other</source>
         <translation>Diğer</translation>
+    </message>
+    <message>
+        <source>My IP</source>
+        <translation>IP Adresim</translation>
     </message>
 </context>
 <context>

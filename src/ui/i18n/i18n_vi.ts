@@ -2439,9 +2439,13 @@ Khi không có Dịch vụ, nó được lọc như kết nối của các chư�
     </message>
     <message>
         <source>Request the public IP address&apos;s country from ip-api.com by unencrypted HTTP,
-while the graph is shown, by the &quot;My IP check interval&quot; of the Options</source>
+while the graph is shown, by the &quot;My IP check interval&quot; of the Options.
+
+The address and its city are shown in the graph&apos;s popup.</source>
         <translation>Yêu cầu quốc gia của địa chỉ IP công khai từ ip-api.com qua HTTP không mã hóa,
-khi biểu đồ đang hiển thị, theo &quot;Khoảng thời gian kiểm tra IP của tôi&quot; trong Tùy chọn</translation>
+khi biểu đồ đang hiển thị, theo &quot;Khoảng thời gian kiểm tra IP của tôi&quot; trong Tùy chọn.
+
+Địa chỉ và thành phố của nó được hiển thị trong cửa sổ bật lên của biểu đồ.</translation>
     </message>
     <message>
         <source>Speed label font:</source>
@@ -2553,6 +2557,10 @@ khi biểu đồ đang hiển thị, theo &quot;Khoảng thời gian kiểm tra 
     <message>
         <source>Other</source>
         <translation>Khác</translation>
+    </message>
+    <message>
+        <source>My IP</source>
+        <translation>IP của tôi</translation>
     </message>
 </context>
 <context>
