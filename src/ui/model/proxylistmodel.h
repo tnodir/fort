@@ -51,6 +51,9 @@ public:
     static QString unsetProxyText();
     static QString defaultProxyText();
 
+    // The default Proxy's name or Off
+    static QString defaultProxyName(quint8 proxyId);
+
     // The default Proxy of all programs
     static QString allProgramsText();
     static QString allProgramsToolTip();

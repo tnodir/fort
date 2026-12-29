@@ -241,7 +241,12 @@ QString ProxyListModel::defaultProxyText()
 {
     const quint8 proxyId = Fort::conf().defaultProxy().proxyId;
 
-    return tr("Default (%1)").arg(proxyNameOr(proxyId, tr("Off")));
+    return tr("Default (%1)").arg(defaultProxyName(proxyId));
+}
+
+QString ProxyListModel::defaultProxyName(quint8 proxyId)
+{
+    return proxyNameOr(proxyId, tr("Off"));
 }
 
 QString ProxyListModel::allProgramsText()
