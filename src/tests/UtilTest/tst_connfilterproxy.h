@@ -1093,7 +1093,7 @@ TEST_F(ConnFilterProxyTest, dnsClient)
         simConn.appPath = appPath;
         simConn.conn = conn;
 
-        const DriverCommon::ConnRealPath realPath(simConn.conn, appPath);
+        const DriverCommon::ConnPaths paths(simConn.conn, appPath, appPath);
 
         FORT_CONF_APP_FIND_RESULT app = confAppFind(appPath);
         if (selectedProxyId != 0) {

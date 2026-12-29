@@ -3,6 +3,7 @@
 #include "fortconf_proxy.h"
 
 #include "fortcmnutl.h"
+#include "fortconf_app.h"
 #include "fortdef.h"
 
 /* The DNS Client service */
@@ -214,6 +215,34 @@ FORT_API BOOL fort_conf_conn_lan_proxied(PCFORT_CONF_CONN_FILTER filter, PCFORT_
     return conn->is_local_net && filter->conf->proxies.locals_mask != 0;
 }
 
+/* The program's connection: the relay's one follows it, the broken one is blocked anyway */
+inline static BOOL fort_conf_conn_proxy_changeable(
+        PCFORT_CONF_META_CONN conn, const FORT_CONF_FLAGS conf_flags)
+{
+    if (!(conf_flags.filter_enabled && conf_flags.proxy_enabled))
+        return FALSE;
+
+    if (conn->proxy_relay || fort_conf_conn_proxy_broken(conn))
+        return FALSE;
+
+    return fort_conf_conn_proxy_outbound(conn);
+}
+
+FORT_API BOOL fort_conf_conn_file_proxy_differs(
+        PCFORT_CONF_CONN_FILTER filter, PCFORT_CONF_META_CONN conn, const FORT_APP_DATA app_data)
+{
+    if (!conn->file_unknown || app_data.flags.found)
+        return FALSE;
+
+    if (!fort_conf_conn_proxy_changeable(conn, filter->conf_flags))
+        return FALSE;
+
+    /* Skipped by the unknown Apps' proxy */
+    const BOOL direct = !conn->proxied && fort_conf_conn_proxy_kept(filter, conn, app_data);
+
+    return fort_conf_app_publisher_proxy_differs(filter->conf, &conn->path, direct);
+}
+
 FORT_API BOOL fort_conf_conn_loopback_unfiltered(
         PCFORT_CONF_CONN_FILTER filter, PFORT_CONF_META_CONN conn, const FORT_APP_DATA app_data)
 {
@@ -278,7 +307,25 @@ FORT_API UINT16 fort_conf_conn_proxy_relay_port(
     if (relay_port == 0)
         return 0;
 
+    /* The UDP socket keeps its first proxy till its closure: it waits for the file by ALE auth */
+    if (conn->ip_proto == IpProto_UDP && fort_conf_conn_file_proxy_differs(filter, conn, app_data))
+        return 0;
+
     return fort_conf_conn_proxy_skipped(filter, conn, app_data) ? 0 : relay_port;
+}
+
+FORT_API BOOL fort_conf_conn_lan_file_waited(
+        PCFORT_CONF_CONN_FILTER filter, PCFORT_CONF_META_CONN conn, const FORT_APP_DATA app_data)
+{
+    /* The broken one is blocked anyway */
+    if (!conn->file_unknown || fort_conf_conn_proxy_broken(conn))
+        return FALSE;
+
+    if (fort_conf_conn_file_proxy_differs(filter, conn, app_data))
+        return TRUE;
+
+    return fort_conf_conn_proxy_redirectable(conn, filter->conf_flags)
+            && fort_conf_conn_proxy_relay_port(filter, conn, app_data) != 0;
 }
 
 FORT_API BOOL fort_conf_conn_proxy_zoned(PCFORT_CONF_CONN_FILTER filter, UCHAR proxy_id)

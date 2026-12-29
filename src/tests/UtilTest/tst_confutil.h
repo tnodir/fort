@@ -666,6 +666,69 @@ TEST_F(ConfUtilTest, confAppFileUnknownProxy)
     }
 }
 
+TEST_F(ConfUtilTest, confAppPublisherProxyDiffers)
+{
+    EnvManager envManager;
+    FirewallConf conf;
+
+    App prefixApp = publisherApp(1, "C:\\Proxied\\**\n");
+    prefixApp.proxyId = 2;
+
+    App wildApp = publisherApp(2, "C:\\Default\\*.exe\n");
+    wildApp.proxyId = App::ProxyIdDefault;
+
+    App maskApp = wildcardApp("C:\\Other\\**\n");
+    maskApp.proxyId = 2;
+
+    App noProxyApp = publisherApp(3, "C:\\NoProxy\\**\n");
+    noProxyApp.proxyId = App::ProxyIdNone;
+
+    // The trusted publisher's files go by the unknown programs' Proxy
+    const TestApps testApps(
+            { publisherApp(1, "C:\\Unset\\**\n"), prefixApp, wildApp, maskApp, noProxyApp },
+            /*trustedPublisherIds=*/ { 4 });
+
+    ConfBuffer confBuf;
+
+    const auto writeDefaultProxy = [&](const DefaultProxy &defaultProxy) {
+        conf.resetEdited(FirewallConf::AllEdited);
+        conf.setDefaultProxy(defaultProxy);
+
+        ASSERT_TRUE(confBuf.writeConf(conf, &testApps, &envManager));
+    };
+
+    const auto proxyDiffers = [&](const char *path, bool direct = false) {
+        return DriverCommon::confAppPublisherProxyDiffers(
+                confBuf.data() + DriverCommon::confIoConfOff(), path, direct);
+    };
+
+    // The unknown programs go directly
+    writeDefaultProxy({ .proxyId = 3 });
+
+    ASSERT_TRUE(proxyDiffers("C:\\Proxied\\Sub\\x.exe"));
+    ASSERT_TRUE(proxyDiffers("C:\\Default\\x.exe"));
+
+    ASSERT_FALSE(proxyDiffers("C:\\NoProxy\\x.exe"));
+    ASSERT_FALSE(proxyDiffers("C:\\Unset\\x.exe"));
+    ASSERT_FALSE(proxyDiffers("C:\\Other\\x.exe"));
+    ASSERT_FALSE(proxyDiffers("D:\\any.exe"));
+
+    // ... by the Default Proxy for all programs
+    writeDefaultProxy({ .allPrograms = true, .proxyId = 3 });
+
+    ASSERT_TRUE(proxyDiffers("C:\\Proxied\\Sub\\x.exe"));
+    ASSERT_TRUE(proxyDiffers("C:\\NoProxy\\x.exe"));
+
+    // The direct connection isn't changed by "No Proxy"
+    ASSERT_TRUE(proxyDiffers("C:\\Proxied\\Sub\\x.exe", /*direct=*/true));
+    ASSERT_FALSE(proxyDiffers("C:\\NoProxy\\x.exe", /*direct=*/true));
+
+    ASSERT_FALSE(proxyDiffers("C:\\Default\\x.exe"));
+    ASSERT_FALSE(proxyDiffers("C:\\Unset\\x.exe"));
+    ASSERT_FALSE(proxyDiffers("C:\\Other\\x.exe"));
+    ASSERT_FALSE(proxyDiffers("D:\\any.exe"));
+}
+
 TEST_F(ConfUtilTest, appTextPathMatched)
 {
     const QString text = "# C:\\Comment\\a.exe\n"

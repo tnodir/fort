@@ -262,7 +262,7 @@ void FilterSimulator::simulate(FilterSimConn &simConn) const
 {
     const char *drvConf = m_confBuf.data() + DriverCommon::confIoConfOff();
 
-    const DriverCommon::ConnRealPath realPath(simConn.conn, simConn.appPath);
+    const DriverCommon::ConnPaths paths(simConn.conn, simAppPath(simConn), simConn.appPath);
     const DriverCommon::ConnFilterConf cf = connFilterConf();
 
     simConn.conn.country = connCountry(simConn.conn);

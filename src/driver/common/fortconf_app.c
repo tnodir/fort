@@ -199,6 +199,8 @@ typedef BOOL fort_conf_app_publisher_equal_func(
 
 struct fort_conf_app_publisher_find_opt
 {
+    BOOL direct;
+    UCHAR unknown_proxy_id;
     FORT_APP_FILE file; /* publisher ID 0 - of any publisher */
     PCFORT_APP_PATH path;
     fort_conf_app_publisher_equal_func *app_equal_func;
@@ -328,6 +330,36 @@ static BOOL fort_conf_app_publisher_mask_equal(
 {
     return app_entry->app_data.app_id != 0
             && fort_conf_app_publisher_path_equal(app_entry, opt->path);
+}
+
+/* The Program without a Proxy keeps the direct connection */
+inline static BOOL fort_conf_app_proxy_differs(
+        const FORT_APP_DATA app_data, UCHAR unknown_proxy_id, BOOL direct)
+{
+    if (direct && app_data.proxy_id == 0)
+        return FALSE;
+
+    return app_data.proxy_id != unknown_proxy_id;
+}
+
+static BOOL fort_conf_app_publisher_proxy_equal(
+        PCFORT_APP_ENTRY app_entry, PCFORT_CONF_APP_PUBLISHER_FIND_OPT opt)
+{
+    return fort_conf_app_proxy_differs(app_entry->app_data, opt->unknown_proxy_id, opt->direct)
+            && fort_conf_app_publisher_path_equal(app_entry, opt->path);
+}
+
+FORT_API BOOL fort_conf_app_publisher_proxy_differs(
+        PCFORT_CONF conf, PCFORT_APP_PATH path, BOOL direct)
+{
+    const FORT_CONF_APP_PUBLISHER_FIND_OPT opt = {
+        .direct = direct,
+        .unknown_proxy_id = conf->proxies.unknown_app_proxy_id,
+        .path = path,
+        .app_equal_func = fort_conf_app_publisher_proxy_equal,
+    };
+
+    return fort_conf_app_publisher_find(conf, &opt) != NULL;
 }
 
 FORT_API BOOL fort_conf_app_file_mismatch(

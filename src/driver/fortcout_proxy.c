@@ -2,6 +2,8 @@
 
 #include "fortcout_proxy.h"
 
+#include "common/fortconf_proxy.h"
+
 #include "fortcout_ale.h"
 #include "fortcout_redir.h"
 #include "fortdev.h"
@@ -197,4 +199,27 @@ FORT_API void fort_callout_proxy_fill_meta(
 
         cx->endpoint_handle = (endpoint_handle != 0) ? endpoint_handle : cx->reauth_endpoint_handle;
     }
+}
+
+FORT_API BOOL fort_callout_proxy_lan_file_waited(
+        PCFORT_CONF_META_CONN conn, PCFORT_CONF_CONN_FILTER filter)
+{
+    if (conn->is_reauth || !fort_conf_conn_lan_proxied(filter, conn))
+        return FALSE;
+
+    return fort_conf_conn_lan_file_waited(filter, conn, conn->app.data);
+}
+
+FORT_API void fort_callout_proxy_check_lan(PCFORT_CALLOUT_ARG ca, PFORT_CONF_META_CONN conn,
+        PFORT_CONF_REF conf_ref, PCFORT_CONF_CONN_FILTER filter)
+{
+    if (!fort_conf_conn_lan_proxied(filter, conn))
+        return;
+
+    const FORT_APP_DATA app_data = fort_callout_ale_conf_app_data(ca, conn, conf_ref);
+
+    if (fort_callout_proxy_lan_file_waited(conn, filter))
+        return; /* by fort_callout_ale_check_lan_file() */
+
+    fort_conf_conn_proxy_blocked(filter, conn, app_data);
 }

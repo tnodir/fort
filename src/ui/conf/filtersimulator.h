@@ -23,8 +23,8 @@ public:
     // The process's file as the Service checks it for the path's Program, the given values applied
     static void fillConnFile(FilterSimConn &simConn, quint32 appId);
 
-    // Filters the App's connection as the driver redirects and filters it; its real_path for the
-    // path() filters is set by the caller (DriverCommon::ConnRealPath)
+    // Filters the App's connection as the driver redirects and filters it; its paths are set by the
+    // caller (DriverCommon::ConnPaths)
     static void simulateConn(const DriverCommon::ConnFilterConf &cf, FilterSimConn &simConn,
             const FORT_CONF_APP_FIND_RESULT &app, const HostMatch &allHostMatch);
 

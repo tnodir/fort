@@ -36,6 +36,12 @@ FORT_API BOOL fort_conf_conn_is_proxy(PCFORT_CONF_META_CONN conn);
 FORT_API BOOL fort_conf_conn_lan_proxied(
         PCFORT_CONF_CONN_FILTER filter, PCFORT_CONF_META_CONN conn);
 
+/* Returns TRUE, when the process's file, not checked yet, may give the outbound connection a
+ * publisher's Program with another proxy, than the unknown Apps' one: even the one allowed by the
+ * flags waits for the check, the one proxied already too */
+FORT_API BOOL fort_conf_conn_file_proxy_differs(
+        PCFORT_CONF_CONN_FILTER filter, PCFORT_CONF_META_CONN conn, const FORT_APP_DATA app_data);
+
 /* Returns TRUE, when the loopback_app_decided connection is allowed: its App's proxy doesn't
  * filter the loopback and the locals aren't filtered. Else filter it: loopback_app_decided stays
  * set, when the App's proxy filters it, so it's decided by the App, as a proxied LAN connection. */
@@ -59,15 +65,23 @@ FORT_API BOOL fort_conf_conn_proxy_relayed(
         PCFORT_CONF_CONN_FILTER filter, PFORT_CONF_META_CONN conn);
 
 /* Returns the relay's port of the connection's protocol, when the App's connection is redirected
- * to its proxy's relay; else 0 (of UDP: also when the proxy doesn't take UDP; also when the
+ * to its proxy's relay; else 0 (of UDP: also when the proxy doesn't take UDP, or till the process's
+ * file check, which may change its proxy: fort_conf_conn_file_proxy_differs(); also when the
  * proxy's Zones skip it, also of the DNS Client's UDP query by the proxy not selected). Call it
  * after fort_conf_conn_proxy_relayed(), which sets the conn's is_local_net, and with the conn's
- * real_path and its host_zones_mask of the proxy with Zones. */
+ * paths and its host_zones_mask of the proxy with Zones. */
 FORT_API UINT16 fort_conf_conn_proxy_relay_port(
         PCFORT_CONF_CONN_FILTER filter, PCFORT_CONF_META_CONN conn, const FORT_APP_DATA app_data);
 
 /* Returns TRUE, when the proxy has Zones: checked by the remote IP after its other conditions */
 FORT_API BOOL fort_conf_conn_proxy_zoned(PCFORT_CONF_CONN_FILTER filter, UCHAR proxy_id);
+
+/* Returns TRUE, when the not redirected LAN connection allowed by the flags waits for its process's
+ * file check: the file may change its proxy, or the App's proxy takes it, but the redirect passed
+ * it (the UDP socket's other destination) till the check. Call it as
+ * fort_conf_conn_proxy_relay_port(). */
+FORT_API BOOL fort_conf_conn_lan_file_waited(
+        PCFORT_CONF_CONN_FILTER filter, PCFORT_CONF_META_CONN conn, const FORT_APP_DATA app_data);
 
 /* Returns the App's proxy, which takes its connection by the networks; else 0: the proxies are
  * disabled, the App has no proxy, the connection isn't redirectable or the proxy skips its LAN

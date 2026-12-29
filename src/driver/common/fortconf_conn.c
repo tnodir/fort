@@ -496,6 +496,14 @@ inline static BOOL fort_conf_conn_ignored(
     return FALSE;
 }
 
+/* Allowed by the flags (Filter Disabled, the address allowed), else decided by the Program or waits
+ * for the file, which may change its proxy */
+inline static BOOL fort_conf_conn_flags_allowed(
+        PCFORT_CONF_CONN_FILTER filter, PCFORT_CONF_META_CONN conn, const FORT_APP_DATA app_data)
+{
+    return !conn->act.blocked && !fort_conf_conn_file_proxy_differs(filter, conn, app_data);
+}
+
 FORT_API BOOL fort_conf_conn_app_allowed(
         PCFORT_CONF_CONN_FILTER filter, PFORT_CONF_META_CONN conn, const FORT_APP_DATA app_data)
 {
@@ -503,8 +511,7 @@ FORT_API BOOL fort_conf_conn_app_allowed(
     if (conn->relay_unknown && fort_conf_conn_proxy_blocked(filter, conn, app_data))
         return FALSE;
 
-    /* Allowed by the flags (Filter Disabled, the address allowed), else decided by the Program */
-    const BOOL flags_allowed = !conn->act.blocked;
+    const BOOL flags_allowed = fort_conf_conn_flags_allowed(filter, conn, app_data);
 
     fort_conf_conn_app_checked(filter, conn, app_data);
 

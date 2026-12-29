@@ -923,16 +923,27 @@ inline static void fort_callout_ale_check_app(PCFORT_CALLOUT_ARG ca, PFORT_CALLO
     }
 }
 
-/* The LAN connection allowed by the flags is blocked, when its App's proxy takes the LAN */
-inline static void fort_callout_ale_check_lan_proxy(PCFORT_CALLOUT_ARG ca,
-        PFORT_CONF_META_CONN conn, PFORT_CONF_REF conf_ref, PCFORT_CONF_CONN_FILTER filter)
+static void fort_callout_ale_check_lan_file(PCFORT_CALLOUT_ARG ca, PFORT_CALLOUT_ALE_EXTRA cx,
+        PFORT_CONF_REF conf_ref, PCFORT_CONF_CONN_FILTER filter)
 {
-    if (!fort_conf_conn_lan_proxied(filter, conn))
+    PFORT_CONF_META_CONN conn = &cx->conn;
+
+    if (!fort_callout_proxy_lan_file_waited(conn, filter))
         return;
 
-    const FORT_APP_DATA app_data = fort_callout_ale_conf_app_data(ca, conn, conf_ref);
+    conn->act.blocked = TRUE;
 
-    fort_conf_conn_proxy_blocked(filter, conn, app_data);
+    fort_callout_ale_pend(ca, cx, /*log_conn=*/FALSE, FORT_CONN_REASON_PUBLISHER_PENDING);
+
+    if (conn->file_unknown)
+        return;
+
+    /* The process's file is checked meanwhile */
+    conn->act.blocked = FALSE;
+
+    fort_callout_ale_conf_app_file(conn, conf_ref);
+
+    fort_conf_conn_proxy_blocked(filter, conn, conn->app.data);
 }
 
 /* The outbound loopback is decided as without the proxies, unless its App's proxy filters it */
@@ -1027,7 +1038,7 @@ FORT_API BOOL fort_callout_ale_conn_decide(PCFORT_CALLOUT_ARG ca, PFORT_CONF_MET
     conn->country = fort_devconf_country_find(&fort_device()->conf, conn);
 
     if (fort_conf_conn_flags_filtered(filter, conn)) {
-        fort_callout_ale_check_lan_proxy(ca, conn, conf_ref, filter);
+        fort_callout_proxy_check_lan(ca, conn, conf_ref, filter);
         return FALSE;
     }
 
@@ -1134,6 +1145,8 @@ inline static void fort_callout_ale_check_conf(PCFORT_CALLOUT_ARG ca, PFORT_CALL
 
     if (fort_callout_ale_conn_decide(ca, conn, conf_ref, &filter)) {
         fort_callout_ale_check_app(ca, cx, conf_ref, &filter);
+    } else {
+        fort_callout_ale_check_lan_file(ca, cx, conf_ref, &filter);
     }
 
     if (fort_conf_conn_relay_kept(conn)) {

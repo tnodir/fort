@@ -28,6 +28,12 @@ FORT_API BOOL fort_conf_app_file_checked(const FORT_APP_DATA app_data);
  * the process's file: its check_file is cleared, only its publisher is checked */
 FORT_API BOOL fort_conf_app_file_needed(PCFORT_CONF conf, PFORT_APP_DATA app_data, BOOL inherited);
 
+/* May the process's file give the unknown path a publisher's Program with another Proxy (or without
+ * it), than the one of the unknown Apps? The direct connection, kept so by the unknown Apps' Proxy,
+ * isn't changed by the Program without a Proxy */
+FORT_API BOOL fort_conf_app_publisher_proxy_differs(
+        PCFORT_CONF conf, PCFORT_APP_PATH path, BOOL direct);
+
 /* Returns TRUE, when the found Program doesn't match the process's file: fills the mismatch */
 FORT_API BOOL fort_conf_app_file_mismatch(
         const FORT_APP_DATA app_data, const FORT_APP_FILE file, PFORT_APP_FLAGS mismatch);
