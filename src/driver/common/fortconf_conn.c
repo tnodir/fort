@@ -177,6 +177,24 @@ inline static BOOL fort_conf_conn_app_direction_blocked(
     return TRUE; /* block Outbound */
 }
 
+inline static BOOL fort_conf_conn_app_net_blocked(
+        PFORT_CONF_META_CONN conn, const FORT_APP_FLAGS app_flags)
+{
+    if (!conn->is_local_net) {
+        if (!app_flags.block_inet)
+            return FALSE;
+
+        conn->reason = FORT_CONN_REASON_BLOCK_INET;
+        return TRUE; /* block Internet */
+    }
+
+    if (!app_flags.block_lan || conn->is_loopback)
+        return FALSE;
+
+    conn->reason = FORT_CONN_REASON_BLOCK_LAN;
+    return TRUE; /* block LAN */
+}
+
 inline static BOOL fort_conf_conn_app_flags_blocked(
         PCFORT_CONF_CONN_FILTER filter, PFORT_CONF_META_CONN conn, const FORT_APP_DATA app_data)
 {
@@ -188,10 +206,8 @@ inline static BOOL fort_conf_conn_app_flags_blocked(
     if (fort_conf_conn_app_direction_blocked(conn, app_data.flags))
         return TRUE;
 
-    if (app_data.flags.block_inet && !conn->is_local_net) {
-        conn->reason = FORT_CONN_REASON_BLOCK_INET;
-        return TRUE; /* block Internet */
-    }
+    if (fort_conf_conn_app_net_blocked(conn, app_data.flags))
+        return TRUE;
 
     if (filter->conf_flags.group_blocked
             && filter->funcs->groups_mask_blocked(filter->ctx, app_data.groups)) {

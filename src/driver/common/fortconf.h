@@ -450,6 +450,7 @@ typedef struct fort_app_flags
     UINT32 block_inbound : 1;
     UINT32 block_outbound : 1;
     UINT32 block_inet : 1;
+    UINT32 block_lan : 1;
 
     UINT32 log_stat : 1;
     UINT32 log_allowed_conn : 1;
@@ -465,7 +466,7 @@ typedef struct fort_app_flags
 
     UINT32 has_wildcard_app : 1; /* is the path listed by a wildcard app? */
 
-    UINT32 reserved : 15; /* not used */
+    UINT32 reserved : 14; /* not used */
 } FORT_APP_FLAGS, *PFORT_APP_FLAGS;
 
 typedef struct fort_app_data
