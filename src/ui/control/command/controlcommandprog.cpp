@@ -190,10 +190,14 @@ bool fillAppAction(ProcessCommandResult &r, App &app, const QVariantMap &fields)
 
 bool isAppProxyIdValid(uint proxyId)
 {
-    if (proxyId == 0 || proxyId == App::ProxyIdDefault)
+    switch (proxyId) {
+    case App::ProxyIdUnset:
+    case App::ProxyIdNone:
+    case App::ProxyIdDefault:
         return true;
-
-    return ControlCommandUtil::proxyExists(proxyId);
+    default:
+        return ControlCommandUtil::proxyExists(proxyId);
+    }
 }
 
 bool fillAppProxy(ProcessCommandResult &r, App &app, const QVariantMap &fields)

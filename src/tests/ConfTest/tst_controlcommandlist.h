@@ -347,9 +347,10 @@ TEST_F(ControlCommandListTest, proxy)
     Fort::conf().setDefaultProxy({ .proxyId = 2 });
 
     // Without the password
-    const QString line = "acceptZones= default=%1 filterLocalhost=0 host=127.0.0.1 id=%2 name=%3"
-                         " notes= port=1080 proxyDns=0 proxyIPv6=1 proxyLocals=0 proxyUdp=1"
-                         " rejectZones= type=socks5 userName=user";
+    const QString line =
+            "acceptZones= allPrograms=0 default=%1 filterLocalhost=0 host=127.0.0.1 id=%2 name=%3"
+            " notes= port=1080 proxyDns=0 proxyIPv6=1 proxyLocals=0 proxyUdp=1"
+            " rejectZones= type=socks5 userName=user";
 
     ASSERT_EQ(list(ControlCommandProxy()),
             QStringList({ line.arg("0", "1", "A"), line.arg("1", "2", "B") }));
@@ -370,6 +371,24 @@ TEST_F(ControlCommandListTest, proxy)
 
     // The proxy id is required
     ASSERT_FALSE(process(ControlCommandProxy(), { "get" }).ok);
+
+    // The default Proxy of all programs
+    const auto &conf = Fort::conf();
+
+    ASSERT_TRUE(process(ControlCommandProxy(), { "default", "1", "allPrograms=1" }).ok);
+    ASSERT_EQ(conf.defaultProxy(), DefaultProxy({ .allPrograms = true, .proxyId = 1 }));
+    ASSERT_TRUE(json(ControlCommandProxy(), { "get", "1" }).object()["allPrograms"].toBool());
+    ASSERT_FALSE(json(ControlCommandProxy(), { "get", "2" }).object()["allPrograms"].toBool());
+
+    // ... stays without the key
+    ASSERT_TRUE(process(ControlCommandProxy(), { "default", "2" }).ok);
+    ASSERT_EQ(conf.defaultProxy(), DefaultProxy({ .allPrograms = true, .proxyId = 2 }));
+
+    ASSERT_TRUE(process(ControlCommandProxy(), { "default", "off", "allPrograms=0" }).ok);
+    ASSERT_EQ(conf.defaultProxy(), DefaultProxy());
+
+    ASSERT_FALSE(process(ControlCommandProxy(), { "default", "1", "unknown=1" }).ok);
+    ASSERT_EQ(conf.defaultProxy(), DefaultProxy());
 }
 
 TEST_F(ControlCommandListTest, zone)

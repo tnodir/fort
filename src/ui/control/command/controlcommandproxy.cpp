@@ -189,13 +189,20 @@ bool setDefaultProxy(ProcessCommandResult &r, const QVariantList &args)
     const bool isOff = (proxyText == "off");
     const uint proxyId = isOff ? 0 : proxyText.toUInt();
 
+    QVariantMap fields = { { "allPrograms", Fort::conf().defaultProxy().allPrograms } };
+
+    if (!ControlCommandUtil::parseFieldArgs(args, 2, fields, r.errorMessage))
+        return false;
+
     if (!isOff && !ControlCommandUtil::proxyExists(proxyId)) {
         ControlCommandUtil::setErrorResult(r, "Proxy not found");
         return true;
     }
 
-    DefaultProxy defaultProxy = Fort::conf().defaultProxy();
-    defaultProxy.proxyId = proxyId;
+    const DefaultProxy defaultProxy = {
+        .allPrograms = fields["allPrograms"].toBool(),
+        .proxyId = quint8(proxyId),
+    };
 
     if (!Fort::confProxyManager()->setDefaultProxy(defaultProxy)) {
         r.errorMessage = "Cannot set the Default Proxy";
@@ -207,11 +214,14 @@ bool setDefaultProxy(ProcessCommandResult &r, const QVariantList &args)
 
 QVariantMap proxyObject(const Proxy &proxy)
 {
+    const DefaultProxy &defaultProxy = Fort::conf().defaultProxy();
+
     QVariantMap fields = proxyFields(proxy);
     fields.insert("name", proxy.name);
     fields.insert("host", proxy.host);
     fields.insert("port", proxy.port);
-    fields.insert("default", proxy.proxyId == Fort::conf().defaultProxy().proxyId);
+    fields.insert("default", proxy.proxyId == defaultProxy.proxyId);
+    fields.insert("allPrograms", proxy.proxyId == defaultProxy.unsetProxyId());
     fields.insert("id", QVariant::fromValue(proxy.proxyId));
 
     return fields;
@@ -339,6 +349,7 @@ bool ControlCommandProxy::checkArgs(const QVariantList &args, ProcessCommandResu
     if (proxyAction == ProxyActionInvalid || args.size() < proxyActionArgsCount(proxyAction)) {
         r.errorMessage = "Usage: proxy add <proxy-name> <host> <port> [<key>=<value>...]"
                          " | proxy del|get <proxy-id> | proxy default <proxy-id>|off"
+                         " [allPrograms=0|1]"
                          " | proxy report | proxy list;"
                          " <key>: type (socks5|http), userName, password, proxyLocals,"
                          " filterLocalhost, proxyIPv6, proxyUdp, proxyDns, acceptZones,"
