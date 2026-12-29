@@ -5,14 +5,17 @@
 #include <conf/confgroupmanager.h>
 #include <conf/confmanager.h>
 #include <conf/confrulemanager.h>
+#include <conf/confscenariomanager.h>
 #include <conf/firewallconf.h>
 #include <form/controls/menuutil.h>
+#include <form/scenario/scenarioscontroller.h>
 #include <fortglobal.h>
 #include <fortsettings.h>
 #include <manager/hotkeymanager.h>
 #include <manager/windowmanager.h>
 #include <model/grouplistmodel.h>
 #include <model/proxylistmodel.h>
+#include <model/scenariolistmodel.h>
 #include <user/inigraph.h>
 #include <user/iniuser.h>
 #include <util/iconcache.h>
@@ -108,6 +111,12 @@ void setFlagAction(QAction *action, int id, bool checked, const QString &text)
     action->setChecked(checked);
 }
 
+void addSelectAction(QMenu *menu, int id, const QString &text)
+{
+    QAction *a = MenuUtil::addAction(menu, { QString(), nullptr, nullptr, id });
+    a->setText(text);
+}
+
 void updateActionsVisible(const QList<QAction *> &actions, int visibleCount)
 {
     int index = 0;
@@ -123,23 +132,36 @@ void updateActionsEnabled(const QList<QAction *> &actions, bool editEnabled)
     }
 }
 
-void selectProxyMenuAction(QMenu *menu, int proxyId)
+// Only the selected action has an icon
+void selectMenuActionByIcon(QMenu *menu, QAction *action, const QIcon &icon)
 {
     const auto actions = menu->actions();
+    for (QAction *a : actions) {
+        a->setIcon((a == action) ? icon : QIcon());
+    }
 
-    QAction *offAction = actions.constFirst();
+    MenuUtil::selectMenuAction(menu, action);
+}
+
+void selectProxyMenuAction(QMenu *menu, int proxyId)
+{
+    QAction *offAction = menu->actions().constFirst();
     QAction *proxyAction = MenuUtil::menuActionByData(menu, proxyId);
     if (!proxyAction) {
         proxyAction = offAction;
     }
 
-    const QIcon proxyIcon = IconCache::icon(":/icons/link.png");
+    selectMenuActionByIcon(menu, proxyAction,
+            (proxyAction != offAction) ? IconCache::icon(":/icons/link.png") : QIcon());
+}
 
-    for (QAction *a : actions) {
-        a->setIcon((a == proxyAction && a != offAction) ? proxyIcon : QIcon());
-    }
+void selectScenarioMenuAction(QMenu *menu, int scenarioId)
+{
+    QAction *scenarioAction = MenuUtil::menuActionByData(menu, scenarioId);
+    if (!scenarioAction)
+        return; // the menu isn't filled yet
 
-    MenuUtil::selectMenuAction(menu, proxyAction);
+    selectMenuActionByIcon(menu, scenarioAction, IconCache::icon(":/icons/luggage_brown.png"));
 }
 
 }
@@ -206,6 +228,9 @@ void TrayMenu::retranslateUi()
 
     retranslateProxyMenu();
 
+    m_scenarioMenu->setTitle(tr("Scenario"));
+    updateScenarioActions(); // the default Scenario's name
+
     m_quitAction->setText(tr("Quit"));
 }
 
@@ -245,6 +270,13 @@ void TrayMenu::setupConnections()
         updateProxyActions();
         updateMenuFlags();
     });
+
+    // Queued: a menu's action may be the one that has changed the Scenarios.
+    // The model's data is changed on each conf change too: only the renamed Scenario matters
+    connect(scenarioListModel(), &ScenarioListModel::modelReset, this,
+            &TrayMenu::updateScenarioActions, Qt::QueuedConnection);
+    connect(confScenarioManager(), &ConfScenarioManager::scenarioUpdated, this,
+            &TrayMenu::updateScenarioActions, Qt::QueuedConnection);
 
     connect(groupListModel(), &GroupListModel::modelReset, this, &TrayMenu::updateGroupFlagActions,
             Qt::QueuedConnection);
@@ -337,6 +369,10 @@ void TrayMenu::setupTopActions()
 
     m_proxyMenu = addSelectMenu();
     m_proxyMenu->setToolTipsVisible(true);
+
+    m_scenarioMenu = MenuUtil::createMenu(this);
+    connect(m_scenarioMenu, &QMenu::triggered, this, &TrayMenu::selectScenario);
+    addMenu(m_scenarioMenu);
 }
 
 void TrayMenu::setupOptionsMenu()
@@ -525,6 +561,9 @@ void TrayMenu::updateMenuFlags()
     m_proxyAllProgramsAction->setEnabled(conf().defaultProxy().proxyId != 0);
     m_proxyAllProgramsAction->setChecked(conf().defaultProxy().allPrograms);
 
+    m_scenarioMenu->setEnabled(editEnabled);
+    selectScenarioMenuAction(m_scenarioMenu, conf().scenarioId());
+
     updateActionsEnabled(m_groupFlagActions, editEnabled);
     updateActionsEnabled(m_ruleActions, editEnabled);
 }
@@ -571,10 +610,8 @@ void TrayMenu::updateProxyActions()
 
     MenuUtil::addAction(m_proxyMenu, { QString(), nullptr, nullptr, /*userData=*/0 });
 
-    proxyListModel->addProxyItems([&](const QString &name, int proxyId) {
-        QAction *a = MenuUtil::addAction(m_proxyMenu, { QString(), nullptr, nullptr, proxyId });
-        a->setText(name);
-    });
+    proxyListModel->addProxyItems(
+            [&](const QString &name, int proxyId) { addSelectAction(m_proxyMenu, proxyId, name); });
 
     m_proxyMenu->addSeparator();
 
@@ -586,6 +623,25 @@ void TrayMenu::updateProxyActions()
     const bool isProxyVisible = (Proxy::isSupported() && proxyListModel->rowCount() > 0);
 
     m_proxyMenu->menuAction()->setVisible(isProxyVisible);
+}
+
+void TrayMenu::updateScenarioActions()
+{
+    const auto scenarioListModel = Fort::scenarioListModel();
+    const int scenariosCount = scenarioListModel->rowCount();
+
+    m_scenarioMenu->clear();
+
+    for (int row = 0; row < scenariosCount; ++row) {
+        const auto &scenarioRow = scenarioListModel->scenarioRowAt(row);
+
+        addSelectAction(m_scenarioMenu, scenarioRow.scenarioId, scenarioRow.displayName());
+    }
+
+    selectScenarioMenuAction(m_scenarioMenu, conf().scenarioId());
+
+    // Nothing to select from
+    m_scenarioMenu->menuAction()->setVisible(scenariosCount > 1);
 }
 
 void TrayMenu::updateGraphActions()
@@ -684,21 +740,41 @@ void TrayMenu::confirmSwitchTrayFlag(const QAction *action)
 
 void TrayMenu::confirmSaveTrayFlags(const QString &question)
 {
-    if (!iniUser().confirmTrayFlags()) {
-        saveTrayFlags();
+    confirmTrayChange(question, [this] { saveTrayFlags(); });
+}
+
+void TrayMenu::confirmTrayChange(
+        const QString &question, const std::function<void()> &onConfirmed, bool isRequired)
+{
+    if (!isRequired && !iniUser().confirmTrayFlags()) {
+        onConfirmed();
         return;
     }
 
     windowManager()->showQuestionBox(
             this,
-            [this](bool confirmed) {
+            [=, this](bool confirmed) {
                 if (confirmed) {
-                    saveTrayFlags();
+                    onConfirmed();
                 } else {
                     updateMenuFlags();
                 }
             },
             question);
+}
+
+void TrayMenu::selectScenario(const QAction *action)
+{
+    const int scenarioId = action->data().toInt();
+    if (scenarioId == conf().scenarioId())
+        return;
+
+    const QString warning = ScenariosController::learntAppsDeletedWarning(scenarioId);
+
+    confirmTrayChange(
+            ScenariosController::switchQuestion(action->text(), warning),
+            [=] { ScenariosController().switchScenario(scenarioId); },
+            /*isRequired=*/!warning.isEmpty());
 }
 
 void TrayMenu::switchTrayGroupFlag(bool checked)

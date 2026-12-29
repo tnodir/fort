@@ -1,6 +1,8 @@
 #ifndef TRAYMENU_H
 #define TRAYMENU_H
 
+#include <functional>
+
 #include <form/controls/clickablemenu.h>
 #include <form/form_types.h>
 
@@ -75,11 +77,16 @@ private:
     void updateGroupFlagActions();
     void updateRuleActions();
     void updateProxyActions();
+    void updateScenarioActions();
     void updateGraphActions();
 
     void selectTrayFlag(QMenu *menu, QAction *action);
     void confirmSwitchTrayFlag(const QAction *action);
     void confirmSaveTrayFlags(const QString &question);
+    void confirmTrayChange(const QString &question, const std::function<void()> &onConfirmed,
+            bool isRequired = false);
+
+    void selectScenario(const QAction *action);
 
     void onWindowVisibilityChanged(WindowCode code, bool isVisible);
 
@@ -98,6 +105,7 @@ private:
     QMenu *m_filterModeMenu = nullptr;
     QMenu *m_proxyMenu = nullptr;
     QAction *m_proxyAllProgramsAction = nullptr;
+    QMenu *m_scenarioMenu = nullptr;
     QAction *m_quitAction = nullptr;
     QAction *m_trayMenuAction = nullptr;
     QList<QAction *> m_windowActions;
