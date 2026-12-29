@@ -32,6 +32,7 @@
 #include <model/bindlistmodel.h>
 #include <model/grouplistmodel.h>
 #include <model/proxylistmodel.h>
+#include <model/scenariolistmodel.h>
 #include <model/speedlimitlistmodel.h>
 #include <model/timeperiodlistmodel.h>
 #include <model/zonelistmodel.h>
@@ -245,6 +246,7 @@ inline void setupServices(IocContainer *ioc, const FortSettings *settings)
     ioc->setService(new ProxyListModel());
     ioc->setService(new BindListModel());
     ioc->setService(new TimePeriodListModel());
+    ioc->setService(new ScenarioListModel());
 }
 
 }

@@ -340,6 +340,7 @@ SOURCES += \
     model/proxylistmodel.cpp \
     model/rulelistmodel.cpp \
     model/rulesetmodel.cpp \
+    model/scenariolistmodel.cpp \
     model/servicelistmodel.cpp \
     model/speedlimitlistmodel.cpp \
     model/timeperiodlistmodel.cpp \
@@ -861,6 +862,7 @@ HEADERS += \
     model/proxylistmodel.h \
     model/rulelistmodel.h \
     model/rulesetmodel.h \
+    model/scenariolistmodel.h \
     model/servicelistmodel.h \
     model/speedlimitlistmodel.h \
     model/timeperiodlistmodel.h \

@@ -33,6 +33,7 @@
 #include <model/bindlistmodel.h>
 #include <model/grouplistmodel.h>
 #include <model/proxylistmodel.h>
+#include <model/scenariolistmodel.h>
 #include <model/speedlimitlistmodel.h>
 #include <model/timeperiodlistmodel.h>
 #include <model/zonelistmodel.h>
@@ -254,6 +255,11 @@ ReportManager *reportManager()
 RpcManager *rpcManager()
 {
     return IoC<RpcManager>();
+}
+
+ScenarioListModel *scenarioListModel()
+{
+    return IoC<ScenarioListModel>();
 }
 
 ServiceInfoManager *serviceInfoManager()

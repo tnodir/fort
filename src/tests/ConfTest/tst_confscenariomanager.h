@@ -22,6 +22,7 @@
 #include <conf/scenario.h>
 #include <control/control.h>
 #include <fortglobal.h>
+#include <model/scenariolistmodel.h>
 #include <rpc/confscenariomanagerrpc.h>
 #include <util/ioc/ioccontainer.h>
 #include <util/json/jsonutil.h>
@@ -773,6 +774,95 @@ TEST_F(ConfScenarioManagerTest, displayName)
 
     scenario.name = "Home";
     ASSERT_EQ(scenario.displayName(), "Home");
+}
+
+TEST_F(ConfScenarioManagerTest, listModel)
+{
+    ScenarioListModel model;
+    model.setUp();
+
+    const auto text = [&](int row, ScenarioListColumn column, int role = Qt::DisplayRole) {
+        return model.data(model.index(row, int(column)), role).toString();
+    };
+    const auto groupsText = [&](int row) {
+        return text(row, ScenarioListColumn::Groups, Qt::ToolTipRole);
+    };
+
+    ASSERT_EQ(model.rowCount(), 1);
+    ASSERT_EQ(text(0, ScenarioListColumn::Name), "1) Default");
+    ASSERT_EQ(text(0, ScenarioListColumn::DefaultProxy), "Off");
+
+    const quint8 groupId = addGroup(/*enabled=*/true);
+    const quint8 proxyId = addProxy();
+    const quint8 scenarioId = addScenario("Home");
+    ASSERT_EQ(model.rowCount(), 2);
+    ASSERT_EQ(text(1, ScenarioListColumn::Name), "2) Home");
+    ASSERT_EQ(groupsText(1), "Group");
+
+    // The active Scenario's row follows the current settings
+    conf().setFilterMode(FirewallConf::ModeBlockAll);
+    conf().setBlockTrafficIndex(FirewallConf::BlockTrafficInet);
+    conf().setDefaultProxy({ .proxyId = proxyId });
+    ASSERT_TRUE(m_confManager.saveFlags());
+    ASSERT_TRUE(m_confGroupManager.updateGroupEnabled(groupId, false));
+
+    ASSERT_EQ(model.scenarioRowAt(0).filterMode, FirewallConf::ModeBlockAll);
+    ASSERT_EQ(model.scenarioRowAt(0).blockTrafficIndex, FirewallConf::BlockTrafficInet);
+    ASSERT_EQ(text(0, ScenarioListColumn::DefaultProxy), "Proxy (Proxy disabled)");
+    ASSERT_EQ(groupsText(0), "");
+
+    conf().setProxyEnabled(true);
+    ASSERT_TRUE(m_confManager.saveFlags());
+    ASSERT_EQ(text(0, ScenarioListColumn::DefaultProxy), "Proxy");
+
+    ASSERT_NE(model.scenarioRowAt(1).filterMode, FirewallConf::ModeBlockAll);
+    ASSERT_EQ(text(1, ScenarioListColumn::DefaultProxy), "Off");
+    ASSERT_EQ(groupsText(1), "Group");
+
+    ASSERT_TRUE(m_confProxyManager.deleteProxy(proxyId));
+    ASSERT_EQ(text(0, ScenarioListColumn::DefaultProxy), "Off");
+
+    ASSERT_TRUE(m_confScenarioManager.deleteScenario(scenarioId));
+    ASSERT_EQ(model.rowCount(), 1);
+}
+
+TEST_F(ConfScenarioManagerTest, listModelActiveScenario)
+{
+    ScenarioListModel model;
+    model.setUp();
+
+    const auto isActive = [&](int row) {
+        const auto index = model.index(row, int(ScenarioListColumn::Name));
+        return model.data(index, Qt::ToolTipRole).toString().contains("Active Scenario");
+    };
+
+    ASSERT_EQ(model.activeScenarioName(), ""); // the only one
+
+    ASSERT_EQ(addScenario("Home"), 2);
+    ASSERT_TRUE(isActive(0));
+    ASSERT_FALSE(isActive(1));
+    ASSERT_EQ(model.activeScenarioName(), "Default");
+
+    QSignalSpy dataSpy(&model, &QAbstractItemModel::dataChanged);
+
+    ASSERT_TRUE(m_confScenarioManager.switchScenario(2));
+    ASSERT_GE(dataSpy.count(), 1);
+    ASSERT_FALSE(isActive(0));
+    ASSERT_TRUE(isActive(1));
+    ASSERT_EQ(model.activeScenarioName(), "Home");
+
+    // The imported DB, then the imported ini's active Scenario
+    ASSERT_TRUE(DbQuery(m_confManager.sqliteDb())
+                    .sql("DELETE FROM scenario WHERE scenario_id = 2;")
+                    .executeOk());
+    emit m_confManager.imported();
+    ASSERT_EQ(model.rowCount(), 1);
+    ASSERT_FALSE(isActive(0));
+
+    dataSpy.clear();
+    m_confScenarioManager.resetMissingScenario();
+    ASSERT_GE(dataSpy.count(), 1);
+    ASSERT_TRUE(isActive(0));
 }
 
 TEST_F(ConfScenarioManagerTest, rpcVarList)
