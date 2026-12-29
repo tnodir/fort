@@ -159,7 +159,9 @@ void NetDownloader::onErrorOccurred(QNetworkReply::NetworkError error)
         return;
 
     // The finished() signal follows: aborting the reply here would set its error again
-    qCWarning(LC) << "Error:" << error << m_reply->errorString();
+    if (logErrors()) {
+        qCWarning(LC) << "Error:" << error << m_reply->errorString();
+    }
 
     // The SSL error is set already: the reply's text may not have its details
     if (m_errorString.isEmpty()) {

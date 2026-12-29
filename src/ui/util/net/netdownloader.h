@@ -25,6 +25,13 @@ public:
     bool ignoreSslErrors() const { return m_ignoreSslErrors; }
     void setIgnoreSslErrors(bool v) { m_ignoreSslErrors = v; }
 
+    // Off: the caller logs the errorString() itself
+    bool logErrors() const { return m_logErrors; }
+    void setLogErrors(bool v) { m_logErrors = v; }
+
+    // The download is failed after such time without a received data
+    void setIdleTimeout(int msecs) { m_idleTimer.setInterval(msecs); }
+
     QString url() const { return m_url; }
     void setUrl(const QString &url) { m_url = url; }
 
@@ -70,6 +77,7 @@ private:
     bool m_started : 1 = false;
     bool m_aborted : 1 = false;
     bool m_ignoreSslErrors : 1 = false;
+    bool m_logErrors : 1 = true;
 
     int m_statusCode = 0;
 
