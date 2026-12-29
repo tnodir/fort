@@ -407,6 +407,10 @@ Um programa servidor no Localhost também precisa ser permitido.</translation>
         <translation>Bloquear Conexões de Saída</translation>
     </message>
     <message>
+        <source>Block LAN Traffic</source>
+        <translation>Bloquear tráfego da rede local (LAN)</translation>
+    </message>
+    <message>
         <source>Time left: %1</source>
         <translation>Tempo restante: %1</translation>
     </message>
@@ -1123,6 +1127,10 @@ Quando desativado, as conexões UDP dos programas com a Internet são bloqueadas
     <message>
         <source>Query to the DNS Forwarder</source>
         <translation>Consulta ao Encaminhador DNS</translation>
+    </message>
+    <message>
+        <source>Block LAN</source>
+        <translation>Bloquear LAN</translation>
     </message>
     <message>
         <source>Unknown</source>
@@ -4143,6 +4151,18 @@ para que o tráfego seja bloqueado antes de o firewall iniciar e enquanto ele es
     <message>
         <source>Block Internet Traffic</source>
         <translation>Bloquear tráfego de Internet</translation>
+    </message>
+    <message>
+        <source>LAN</source>
+        <translation>LAN</translation>
+    </message>
+    <message>
+        <source>Block LAN Traffic
+
+Applied only when &apos;Filter Local Network&apos; is turned on</source>
+        <translation>Bloquear tráfego da rede local (LAN)
+
+Aplicado somente quando &apos;Filtrar rede local&apos; está ativado</translation>
     </message>
     <message>
         <source>Proxy:</source>

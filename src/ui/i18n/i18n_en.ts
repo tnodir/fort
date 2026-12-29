@@ -398,6 +398,10 @@ A server program on the Localhost needs to be allowed as well.</source>
         <translation></translation>
     </message>
     <message>
+        <source>Block LAN Traffic</source>
+        <translation></translation>
+    </message>
+    <message>
         <source>Time left: %1</source>
         <translation></translation>
     </message>
@@ -1108,6 +1112,10 @@ When off, the programs&apos; UDP connections to the Internet are blocked.</sourc
     </message>
     <message>
         <source>Query to the DNS Forwarder</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Block LAN</source>
         <translation></translation>
     </message>
     <message>
@@ -4053,6 +4061,16 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
     </message>
     <message>
         <source>Block Internet Traffic</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>LAN</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Block LAN Traffic
+
+Applied only when &apos;Filter Local Network&apos; is turned on</source>
         <translation></translation>
     </message>
     <message>

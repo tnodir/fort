@@ -407,6 +407,10 @@ A server program on the Localhost needs to be allowed as well.</source>
         <translation>حظر الاتصالات الصادرة</translation>
     </message>
     <message>
+        <source>Block LAN Traffic</source>
+        <translation>حظر حركة مرور LAN</translation>
+    </message>
+    <message>
         <source>Time left: %1</source>
         <translation>الوقت المتبقي: %1</translation>
     </message>
@@ -1123,6 +1127,10 @@ When off, the programs&apos; UDP connections to the Internet are blocked.</sourc
     <message>
         <source>Query to the DNS Forwarder</source>
         <translation>استعلام إلى مُعيد توجيه DNS</translation>
+    </message>
+    <message>
+        <source>Block LAN</source>
+        <translation>حظر LAN</translation>
     </message>
     <message>
         <source>Unknown</source>
@@ -4143,6 +4151,18 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
     <message>
         <source>Block Internet Traffic</source>
         <translation>إيقاف حركة الإنترنت</translation>
+    </message>
+    <message>
+        <source>LAN</source>
+        <translation>LAN</translation>
+    </message>
+    <message>
+        <source>Block LAN Traffic
+
+Applied only when &apos;Filter Local Network&apos; is turned on</source>
+        <translation>حظر حركة مرور LAN
+
+يُطبَّق فقط عند تفعيل &apos;تصفية الشبكة المحلية&apos;</translation>
     </message>
     <message>
         <source>Proxy:</source>

@@ -407,6 +407,10 @@ Un programme serveur sur l&apos;hôte local doit également être autorisé.</tr
         <translation>Bloquer les connexions sortantes</translation>
     </message>
     <message>
+        <source>Block LAN Traffic</source>
+        <translation>Bloquer le trafic LAN</translation>
+    </message>
+    <message>
         <source>Time left: %1</source>
         <translation>Temps restant&#xa0;: %1</translation>
     </message>
@@ -1123,6 +1127,10 @@ Si désactivé, les connexions UDP des programmes vers Internet sont bloquées.<
     <message>
         <source>Query to the DNS Forwarder</source>
         <translation>Requête au Redirecteur DNS</translation>
+    </message>
+    <message>
+        <source>Block LAN</source>
+        <translation>Bloquer le LAN</translation>
     </message>
     <message>
         <source>Unknown</source>
@@ -4143,6 +4151,18 @@ pour que le trafic soit bloqué avant le démarrage du pare-feu et pendant son a
     <message>
         <source>Block Internet Traffic</source>
         <translation>Bloquer le trafic Internet</translation>
+    </message>
+    <message>
+        <source>LAN</source>
+        <translation>LAN</translation>
+    </message>
+    <message>
+        <source>Block LAN Traffic
+
+Applied only when &apos;Filter Local Network&apos; is turned on</source>
+        <translation>Bloquer le trafic LAN
+
+Appliqué seulement quand &apos;Filtrer le réseau local&apos; est activé</translation>
     </message>
     <message>
         <source>Proxy:</source>

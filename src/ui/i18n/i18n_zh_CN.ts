@@ -407,6 +407,10 @@ A server program on the Localhost needs to be allowed as well.</source>
         <translation>阻止出站连接</translation>
     </message>
     <message>
+        <source>Block LAN Traffic</source>
+        <translation>阻止局域网流量</translation>
+    </message>
+    <message>
         <source>Time left: %1</source>
         <translation>剩余时间：%1</translation>
     </message>
@@ -1123,6 +1127,10 @@ When off, the programs&apos; UDP connections to the Internet are blocked.</sourc
     <message>
         <source>Query to the DNS Forwarder</source>
         <translation>对 DNS 转发器的查询</translation>
+    </message>
+    <message>
+        <source>Block LAN</source>
+        <translation>阻止局域网</translation>
     </message>
     <message>
         <source>Unknown</source>
@@ -4143,6 +4151,18 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
     <message>
         <source>Block Internet Traffic</source>
         <translation>阻止互联网流量</translation>
+    </message>
+    <message>
+        <source>LAN</source>
+        <translation>局域网</translation>
+    </message>
+    <message>
+        <source>Block LAN Traffic
+
+Applied only when &apos;Filter Local Network&apos; is turned on</source>
+        <translation>阻止局域网流量
+
+仅在启用“过滤本地网络”时应用</translation>
     </message>
     <message>
         <source>Proxy:</source>

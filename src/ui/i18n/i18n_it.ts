@@ -407,6 +407,10 @@ Anche un programma server sul Localhost deve essere consentito.</translation>
         <translation>Blocca connessioni in uscita</translation>
     </message>
     <message>
+        <source>Block LAN Traffic</source>
+        <translation>Blocca traffico LAN</translation>
+    </message>
+    <message>
         <source>Time left: %1</source>
         <translation>Tempo rimasto: %1</translation>
     </message>
@@ -1123,6 +1127,10 @@ Se disattivato, le connessioni UDP dei programmi verso Internet vengono bloccate
     <message>
         <source>Query to the DNS Forwarder</source>
         <translation>Query all&apos;Inoltro DNS</translation>
+    </message>
+    <message>
+        <source>Block LAN</source>
+        <translation>Blocca LAN</translation>
     </message>
     <message>
         <source>Unknown</source>
@@ -4143,6 +4151,18 @@ così il traffico è bloccato prima dell&apos;avvio del firewall e mentre è fer
     <message>
         <source>Block Internet Traffic</source>
         <translation>Blocca traffico internet</translation>
+    </message>
+    <message>
+        <source>LAN</source>
+        <translation>LAN</translation>
+    </message>
+    <message>
+        <source>Block LAN Traffic
+
+Applied only when &apos;Filter Local Network&apos; is turned on</source>
+        <translation>Blocca traffico LAN
+
+Applicato solo quando &apos;Filtra rete locale&apos; è attivato</translation>
     </message>
     <message>
         <source>Proxy:</source>

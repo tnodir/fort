@@ -407,6 +407,10 @@ Un program server de pe Localhost trebuie și el permis.</translation>
         <translation>Blochează conexiunile de ieșire</translation>
     </message>
     <message>
+        <source>Block LAN Traffic</source>
+        <translation>Blochează traficul LAN</translation>
+    </message>
+    <message>
         <source>Time left: %1</source>
         <translation>Timp rămas: %1</translation>
     </message>
@@ -1123,6 +1127,10 @@ Când este dezactivat, conexiunile UDP ale programelor la Internet sunt blocate.
     <message>
         <source>Query to the DNS Forwarder</source>
         <translation>Interogare către Redirecționarea DNS</translation>
+    </message>
+    <message>
+        <source>Block LAN</source>
+        <translation>Blochează LAN</translation>
     </message>
     <message>
         <source>Unknown</source>
@@ -4143,6 +4151,18 @@ astfel încât traficul să fie blocat înainte de pornirea firewall-ului și c�
     <message>
         <source>Block Internet Traffic</source>
         <translation>Blochează traficul de internet</translation>
+    </message>
+    <message>
+        <source>LAN</source>
+        <translation>LAN</translation>
+    </message>
+    <message>
+        <source>Block LAN Traffic
+
+Applied only when &apos;Filter Local Network&apos; is turned on</source>
+        <translation>Blochează traficul LAN
+
+Se aplică doar când „Filtrează rețeaua locală” este activat</translation>
     </message>
     <message>
         <source>Proxy:</source>

@@ -407,6 +407,10 @@ A server program on the Localhost needs to be allowed as well.</source>
         <translation>مسدود کردن اتصال‌های خروجی</translation>
     </message>
     <message>
+        <source>Block LAN Traffic</source>
+        <translation>مسدود کردن ترافیک شبکه محلی</translation>
+    </message>
+    <message>
         <source>Time left: %1</source>
         <translation>زمان باقی‌مانده: %1</translation>
     </message>
@@ -1123,6 +1127,10 @@ When off, the programs&apos; UDP connections to the Internet are blocked.</sourc
     <message>
         <source>Query to the DNS Forwarder</source>
         <translation>پرس‌وجو از بازارسال‌کننده DNS</translation>
+    </message>
+    <message>
+        <source>Block LAN</source>
+        <translation>مسدود کردن شبکه محلی</translation>
     </message>
     <message>
         <source>Unknown</source>
@@ -4143,6 +4151,18 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
     <message>
         <source>Block Internet Traffic</source>
         <translation>مسدود کردن ترافیک اینترنت</translation>
+    </message>
+    <message>
+        <source>LAN</source>
+        <translation>شبکه محلی</translation>
+    </message>
+    <message>
+        <source>Block LAN Traffic
+
+Applied only when &apos;Filter Local Network&apos; is turned on</source>
+        <translation>مسدود کردن ترافیک شبکه محلی
+
+فقط وقتی «فیلتر کردن شبکه محلی» روشن است اعمال می‌شود</translation>
     </message>
     <message>
         <source>Proxy:</source>

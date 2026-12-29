@@ -407,6 +407,10 @@ A server program on the Localhost needs to be allowed as well.</source>
         <translation>Блокировать исходящие соединения</translation>
     </message>
     <message>
+        <source>Block LAN Traffic</source>
+        <translation>Блокировать LAN-трафик</translation>
+    </message>
+    <message>
         <source>Time left: %1</source>
         <translation>Оставшееся время: %1</translation>
     </message>
@@ -1123,6 +1127,10 @@ IPv6-сокет, из которого отправляют и на IPv4, раб
     <message>
         <source>Query to the DNS Forwarder</source>
         <translation>Запрос к DNS-ретранслятору</translation>
+    </message>
+    <message>
+        <source>Block LAN</source>
+        <translation>Блокировка локальной сети</translation>
     </message>
     <message>
         <source>Unknown</source>
@@ -4143,6 +4151,18 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
     <message>
         <source>Block Internet Traffic</source>
         <translation>Блокировать интернет-трафик</translation>
+    </message>
+    <message>
+        <source>LAN</source>
+        <translation>Локальная сеть</translation>
+    </message>
+    <message>
+        <source>Block LAN Traffic
+
+Applied only when &apos;Filter Local Network&apos; is turned on</source>
+        <translation>Блокировать LAN-трафик
+
+Применяется, только когда включён &apos;Фильтр локальной сети&apos;</translation>
     </message>
     <message>
         <source>Proxy:</source>

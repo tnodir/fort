@@ -407,6 +407,10 @@ Localhost üzerindeki sunucu programına da izin verilmesi gerekir.</translation
         <translation>Giden Bağlantıları Engelle</translation>
     </message>
     <message>
+        <source>Block LAN Traffic</source>
+        <translation>LAN Trafiğini Engelle</translation>
+    </message>
+    <message>
         <source>Time left: %1</source>
         <translation>Kalan Süre: %1</translation>
     </message>
@@ -1123,6 +1127,10 @@ Kapalıyken, programların İnternet&apos;e UDP bağlantıları engellenir.</tra
     <message>
         <source>Query to the DNS Forwarder</source>
         <translation>DNS Yönlendiriciye Sorgu</translation>
+    </message>
+    <message>
+        <source>Block LAN</source>
+        <translation>LAN&apos;ı Engelle</translation>
     </message>
     <message>
         <source>Unknown</source>
@@ -4143,6 +4151,18 @@ böylece trafik güvenlik duvarı başlamadan önce ve durdurulmuşken engelleni
     <message>
         <source>Block Internet Traffic</source>
         <translation>İnternet Trafiğini Engelle </translation>
+    </message>
+    <message>
+        <source>LAN</source>
+        <translation>LAN</translation>
+    </message>
+    <message>
+        <source>Block LAN Traffic
+
+Applied only when &apos;Filter Local Network&apos; is turned on</source>
+        <translation>LAN Trafiğini Engelle
+
+Yalnızca &apos;Yerel Ağı Filtrele&apos; açıkken uygulanır</translation>
     </message>
     <message>
         <source>Proxy:</source>

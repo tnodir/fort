@@ -407,6 +407,10 @@ Localhost 上のサーバープログラムも許可する必要があります�
         <translation>送信接続をブロック</translation>
     </message>
     <message>
+        <source>Block LAN Traffic</source>
+        <translation>LANトラフィックをブロックする</translation>
+    </message>
+    <message>
         <source>Time left: %1</source>
         <translation>残り時間 : %1</translation>
     </message>
@@ -1123,6 +1127,10 @@ IPv4 にも送信する IPv6 ソケットは IPv6 のみを使用し、インタ
     <message>
         <source>Query to the DNS Forwarder</source>
         <translation>DNS フォワーダーへのクエリ</translation>
+    </message>
+    <message>
+        <source>Block LAN</source>
+        <translation>LANをブロック</translation>
     </message>
     <message>
         <source>Unknown</source>
@@ -4143,6 +4151,18 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
     <message>
         <source>Block Internet Traffic</source>
         <translation>インターネット トラフィックをブロック</translation>
+    </message>
+    <message>
+        <source>LAN</source>
+        <translation>LAN</translation>
+    </message>
+    <message>
+        <source>Block LAN Traffic
+
+Applied only when &apos;Filter Local Network&apos; is turned on</source>
+        <translation>LANトラフィックをブロックする
+
+「ローカルネットワークのフィルタリング」が有効な場合のみ適用されます</translation>
     </message>
     <message>
         <source>Proxy:</source>

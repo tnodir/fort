@@ -407,6 +407,10 @@ A server program on the Localhost needs to be allowed as well.</source>
         <translation>아웃바운드 연결 차단</translation>
     </message>
     <message>
+        <source>Block LAN Traffic</source>
+        <translation>LAN 트래픽 차단</translation>
+    </message>
+    <message>
         <source>Time left: %1</source>
         <translation>남은 시간: %1</translation>
     </message>
@@ -1123,6 +1127,10 @@ IPv4로도 보내는 IPv6 소켓은 IPv6로만 전송되며, 인터페이스에 
     <message>
         <source>Query to the DNS Forwarder</source>
         <translation>DNS 전달자에 대한 쿼리</translation>
+    </message>
+    <message>
+        <source>Block LAN</source>
+        <translation>LAN 차단</translation>
     </message>
     <message>
         <source>Unknown</source>
@@ -4143,6 +4151,18 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
     <message>
         <source>Block Internet Traffic</source>
         <translation>인터넷 트래픽 차단</translation>
+    </message>
+    <message>
+        <source>LAN</source>
+        <translation>LAN</translation>
+    </message>
+    <message>
+        <source>Block LAN Traffic
+
+Applied only when &apos;Filter Local Network&apos; is turned on</source>
+        <translation>LAN 트래픽 차단
+
+&apos;로컬 네트워크 필터링&apos;이 켜져 있을 때만 적용됩니다</translation>
     </message>
     <message>
         <source>Proxy:</source>

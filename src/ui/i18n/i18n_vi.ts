@@ -407,6 +407,10 @@ Chương trình máy chủ trên Localhost cũng cần được cho phép.</tran
         <translation>Chặn kết nối đi</translation>
     </message>
     <message>
+        <source>Block LAN Traffic</source>
+        <translation>Chặn lưu lượng LAN</translation>
+    </message>
+    <message>
         <source>Time left: %1</source>
         <translation>Thời gian còn lại: %1</translation>
     </message>
@@ -1123,6 +1127,10 @@ Khi tắt, các kết nối UDP của các chương trình tới Internet bị c
     <message>
         <source>Query to the DNS Forwarder</source>
         <translation>Truy vấn đến Bộ chuyển tiếp DNS</translation>
+    </message>
+    <message>
+        <source>Block LAN</source>
+        <translation>Chặn LAN</translation>
     </message>
     <message>
         <source>Unknown</source>
@@ -4143,6 +4151,18 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
     <message>
         <source>Block Internet Traffic</source>
         <translation>Chặn lưu lượng Internet</translation>
+    </message>
+    <message>
+        <source>LAN</source>
+        <translation>LAN</translation>
+    </message>
+    <message>
+        <source>Block LAN Traffic
+
+Applied only when &apos;Filter Local Network&apos; is turned on</source>
+        <translation>Chặn lưu lượng LAN
+
+Chỉ được áp dụng khi &apos;Lọc mạng nội bộ&apos; được bật</translation>
     </message>
     <message>
         <source>Proxy:</source>

@@ -407,6 +407,10 @@ También hay que permitir el programa servidor que esté en el Localhost.</trans
         <translation>Bloquear conexiones salientes</translation>
     </message>
     <message>
+        <source>Block LAN Traffic</source>
+        <translation>Bloquear tráfico LAN</translation>
+    </message>
+    <message>
         <source>Time left: %1</source>
         <translation>Tiempo restante: %1</translation>
     </message>
@@ -1123,6 +1127,10 @@ Si está desactivado, se bloquean las conexiones UDP de los programas a Internet
     <message>
         <source>Query to the DNS Forwarder</source>
         <translation>Consulta al Reenviador DNS</translation>
+    </message>
+    <message>
+        <source>Block LAN</source>
+        <translation>Bloquear LAN</translation>
     </message>
     <message>
         <source>Unknown</source>
@@ -4143,6 +4151,18 @@ para que el tráfico se bloquee antes de que se inicie el cortafuegos y mientras
     <message>
         <source>Block Internet Traffic</source>
         <translation>Bloquear tráfico de Internet</translation>
+    </message>
+    <message>
+        <source>LAN</source>
+        <translation>LAN</translation>
+    </message>
+    <message>
+        <source>Block LAN Traffic
+
+Applied only when &apos;Filter Local Network&apos; is turned on</source>
+        <translation>Bloquear tráfico LAN
+
+Se aplica solo cuando &apos;Filtrar red local&apos; está activado</translation>
     </message>
     <message>
         <source>Proxy:</source>

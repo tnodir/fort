@@ -407,6 +407,10 @@ Ein Serverprogramm auf dem Localhost muss ebenfalls erlaubt werden.</translation
         <translation>Ausgehende Verbindungen blockieren</translation>
     </message>
     <message>
+        <source>Block LAN Traffic</source>
+        <translation>LAN-Verkehr blockieren</translation>
+    </message>
+    <message>
         <source>Time left: %1</source>
         <translation>Verbleibende Zeit: %1</translation>
     </message>
@@ -1123,6 +1127,10 @@ Wenn ausgeschaltet, werden die UDP-Verbindungen der Programme zum Internet block
     <message>
         <source>Query to the DNS Forwarder</source>
         <translation>Anfrage an die DNS-Weiterleitung</translation>
+    </message>
+    <message>
+        <source>Block LAN</source>
+        <translation>LAN blockieren</translation>
     </message>
     <message>
         <source>Unknown</source>
@@ -4143,6 +4151,18 @@ damit der Datenverkehr vor dem Start der Firewall und während sie gestoppt ist 
     <message>
         <source>Block Internet Traffic</source>
         <translation>Internetdatenverkehr blockieren</translation>
+    </message>
+    <message>
+        <source>LAN</source>
+        <translation>LAN</translation>
+    </message>
+    <message>
+        <source>Block LAN Traffic
+
+Applied only when &apos;Filter Local Network&apos; is turned on</source>
+        <translation>LAN-Verkehr blockieren
+
+Wird nur angewendet, wenn &apos;Lokale Netzwerke filtern&apos; eingeschaltet ist</translation>
     </message>
     <message>
         <source>Proxy:</source>

@@ -407,6 +407,10 @@ Dovoliti je treba tudi strežniški program na Localhost.</translation>
         <translation>Blokiraj odhodne povezave</translation>
     </message>
     <message>
+        <source>Block LAN Traffic</source>
+        <translation>Blokiraj LAN promet</translation>
+    </message>
+    <message>
         <source>Time left: %1</source>
         <translation>Preostali čas: %1</translation>
     </message>
@@ -1123,6 +1127,10 @@ Ko je izklopljeno, so povezave UDP programov z internetom blokirane.</translatio
     <message>
         <source>Query to the DNS Forwarder</source>
         <translation>Poizvedba Posredovalniku DNS</translation>
+    </message>
+    <message>
+        <source>Block LAN</source>
+        <translation>Blokiraj LAN</translation>
     </message>
     <message>
         <source>Unknown</source>
@@ -4143,6 +4151,18 @@ da je promet blokiran pred zagonom požarnega zidu in medtem ko je ustavljen</tr
     <message>
         <source>Block Internet Traffic</source>
         <translation>Onemogoči internetni promet</translation>
+    </message>
+    <message>
+        <source>LAN</source>
+        <translation>LAN</translation>
+    </message>
+    <message>
+        <source>Block LAN Traffic
+
+Applied only when &apos;Filter Local Network&apos; is turned on</source>
+        <translation>Blokiraj LAN promet
+
+Uporablja se samo, ko je vklopljeno &apos;Filtriraj lokalno omrežje&apos;</translation>
     </message>
     <message>
         <source>Proxy:</source>

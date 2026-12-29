@@ -407,6 +407,10 @@ Program serwerowy działający na Localhost również musi być dozwolony.</tran
         <translation>Blokuj połączenia wychodzące</translation>
     </message>
     <message>
+        <source>Block LAN Traffic</source>
+        <translation>Blokuj ruch LAN</translation>
+    </message>
+    <message>
         <source>Time left: %1</source>
         <translation>Pozostały czas: %1</translation>
     </message>
@@ -1123,6 +1127,10 @@ Gdy wyłączone, połączenia UDP programów z Internetem są blokowane.</transl
     <message>
         <source>Query to the DNS Forwarder</source>
         <translation>Zapytanie do Przekazywania DNS</translation>
+    </message>
+    <message>
+        <source>Block LAN</source>
+        <translation>Blokuj LAN</translation>
     </message>
     <message>
         <source>Unknown</source>
@@ -4143,6 +4151,18 @@ aby ruch był blokowany przed startem zapory i gdy jest zatrzymana</translation>
     <message>
         <source>Block Internet Traffic</source>
         <translation>Blokuj ruch internetowy</translation>
+    </message>
+    <message>
+        <source>LAN</source>
+        <translation>LAN</translation>
+    </message>
+    <message>
+        <source>Block LAN Traffic
+
+Applied only when &apos;Filter Local Network&apos; is turned on</source>
+        <translation>Blokuj ruch LAN
+
+Stosowane tylko, gdy włączone jest &apos;Filtruj sieć lokalną&apos;</translation>
     </message>
     <message>
         <source>Proxy:</source>
