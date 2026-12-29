@@ -1,5 +1,23 @@
 Fort Firewall ChangeLog
 
+v3.22.8, 2026-12-29:
+- UI: Proxies: Add the "Default Proxy for All Programs": for the programs without a selected proxy, also the ones not in the list, the Windows services and System; the DNS Client's UDP queries go directly.
+- UI: Edit Program: Add the "No Proxy" option: connect directly despite the Default Proxy.
+- UI: Edit Program: Add the "LAN" option to Block.
+- UI: Graph: Add the "Show my country's flag" option; Show My IP with the country's flag in the graph's popup.
+- UI: Options: Add the "My IP check interval"; Check My IP again on a change of the network addresses, e.g. by a VPN.
+- UI: Main Window: Add the "Export settings only" item to the Backup menu: export without the statistics.
+- UI: Main Window: Add the Setup Wizard and Backup buttons to the toolbar.
+- UI: Programs: Dock to My Fort by default.
+- UI: Proxies: Refuse the connections of the proxy's own program through itself.
+- UI: DNS: Send the queries of nslookup and the programs' own resolvers through the Program's proxy.
+- Installer: Fix the client not started, or asking to install the service, after a long update.
+- Driver: Add blocking of a Program's LAN connections.
+- Driver: Proxy: Add the Default Proxy for all programs.
+- Driver: Proxy: Fix the blocked connections of System through a proxy.
+- Driver: Proxy: Don't block the Fort's service own connections by its Program's proxy.
+- Driver: Proxy: Apply the Default Proxy to the programs not in the list in the Ignore mode.
+
 v3.22.7, 2026-12-28:
 - UI: Add the Interfaces window: bind the Programs to a network interface, e.g. of a VPN; their Internet connections by another interface are blocked (#222).
 - UI: Connections: Add the filter by Groups (#847).
