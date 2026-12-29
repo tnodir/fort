@@ -3511,6 +3511,10 @@ Lub przenieś tu okno pozycją &quot;Zadokuj w Moim Forcie&quot; jego menu.</tra
         <source>Request failed</source>
         <translation>Żądanie nie powiodło się</translation>
     </message>
+    <message>
+        <source>Request limit reached</source>
+        <translation>Osiągnięto limit żądań</translation>
+    </message>
 </context>
 <context>
     <name>NetworkPathField</name>

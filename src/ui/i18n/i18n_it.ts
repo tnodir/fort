@@ -3511,6 +3511,10 @@ O sposta qui una finestra con la voce &quot;Aggancia a Il mio forte&quot; del su
         <source>Request failed</source>
         <translation>Richiesta non riuscita</translation>
     </message>
+    <message>
+        <source>Request limit reached</source>
+        <translation>Raggiunto il limite di richieste</translation>
+    </message>
 </context>
 <context>
     <name>NetworkPathField</name>

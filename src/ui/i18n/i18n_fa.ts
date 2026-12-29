@@ -3511,6 +3511,10 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
         <source>Request failed</source>
         <translation>درخواست ناموفق بود</translation>
     </message>
+    <message>
+        <source>Request limit reached</source>
+        <translation>به محدودیت درخواست‌ها رسیده است</translation>
+    </message>
 </context>
 <context>
     <name>NetworkPathField</name>

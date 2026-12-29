@@ -3511,6 +3511,10 @@ Veya bir pencereyi menüsündeki &quot;Fort&apos;a Yerleştir&quot; öğesiyle b
         <source>Request failed</source>
         <translation>İstek başarısız oldu</translation>
     </message>
+    <message>
+        <source>Request limit reached</source>
+        <translation>İstek sınırına ulaşıldı</translation>
+    </message>
 </context>
 <context>
     <name>NetworkPathField</name>

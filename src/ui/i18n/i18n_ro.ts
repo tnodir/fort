@@ -3511,6 +3511,10 @@ Sau mutați aici o fereastră cu elementul &quot;Andochează în Fortul meu&quot
         <source>Request failed</source>
         <translation>Cererea a eșuat</translation>
     </message>
+    <message>
+        <source>Request limit reached</source>
+        <translation>S-a atins limita de cereri</translation>
+    </message>
 </context>
 <context>
     <name>NetworkPathField</name>

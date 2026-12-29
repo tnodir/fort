@@ -99,14 +99,18 @@ void MyIpFetcher::fetchIfExpired()
 
 void MyIpFetcher::onDownloaded(const QByteArray &data, bool success)
 {
-    updatePause();
+    const bool limitReached = isLimitReached();
+    if (limitReached) {
+        setupPause();
+    }
+
     logError(success ? QString() : m_downloader->errorString());
     closeDownloader();
 
     m_info = success ? parseReply(data) : MyIpInfo {};
 
     if (m_info.ip.isEmpty() && m_info.errorText.isEmpty()) {
-        m_info.errorText = tr("Request failed");
+        m_info.errorText = limitReached ? tr("Request limit reached") : tr("Request failed");
     }
 
     emit fetched();
@@ -175,14 +179,15 @@ void MyIpFetcher::closeDownloader()
     m_downloader = nullptr;
 }
 
-void MyIpFetcher::updatePause()
+bool MyIpFetcher::isLimitReached() const
+{
+    return m_downloader->statusCode() == httpTooManyRequests
+            || m_downloader->replyHeader("X-Rl") == "0";
+}
+
+void MyIpFetcher::setupPause()
 {
     // The requests over the limit are rejected, then the address is banned for an hour
-    const bool isLimited = m_downloader->statusCode() == httpTooManyRequests
-            || m_downloader->replyHeader("X-Rl") == "0";
-    if (!isLimited)
-        return;
-
     bool ok = false;
     const int seconds = m_downloader->replyHeader("X-Ttl").toInt(&ok);
 

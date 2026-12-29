@@ -3511,6 +3511,10 @@ Oder verschieben Sie ein Fenster mit dem Eintrag &quot;In Mein Fort andocken&quo
         <source>Request failed</source>
         <translation>Anfrage fehlgeschlagen</translation>
     </message>
+    <message>
+        <source>Request limit reached</source>
+        <translation>Anfragelimit erreicht</translation>
+    </message>
 </context>
 <context>
     <name>NetworkPathField</name>

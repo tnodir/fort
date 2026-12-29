@@ -3511,6 +3511,10 @@ Hoặc chuyển một cửa sổ vào đây bằng mục &quot;Gắn vào Fort c
         <source>Request failed</source>
         <translation>Yêu cầu thất bại</translation>
     </message>
+    <message>
+        <source>Request limit reached</source>
+        <translation>Đã đạt giới hạn yêu cầu</translation>
+    </message>
 </context>
 <context>
     <name>NetworkPathField</name>

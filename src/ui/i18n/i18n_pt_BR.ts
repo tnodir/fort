@@ -3511,6 +3511,10 @@ Ou mova uma janela para cá pelo item &quot;Acoplar ao Meu Forte&quot; do seu me
         <source>Request failed</source>
         <translation>Falha na solicitação</translation>
     </message>
+    <message>
+        <source>Request limit reached</source>
+        <translation>Limite de solicitações atingido</translation>
+    </message>
 </context>
 <context>
     <name>NetworkPathField</name>

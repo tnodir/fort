@@ -3511,6 +3511,10 @@ O mueva aquí una ventana con el elemento &quot;Acoplar a My Fort&quot; de su me
         <source>Request failed</source>
         <translation>Error en la solicitud</translation>
     </message>
+    <message>
+        <source>Request limit reached</source>
+        <translation>Se alcanzó el límite de solicitudes</translation>
+    </message>
 </context>
 <context>
     <name>NetworkPathField</name>

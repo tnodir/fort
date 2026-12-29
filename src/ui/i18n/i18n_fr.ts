@@ -3511,6 +3511,10 @@ Ou déplacez une fenêtre ici avec l&apos;élément &quot;Ancrer dans Mon Fort&q
         <source>Request failed</source>
         <translation>Échec de la requête</translation>
     </message>
+    <message>
+        <source>Request limit reached</source>
+        <translation>Limite de requêtes atteinte</translation>
+    </message>
 </context>
 <context>
     <name>NetworkPathField</name>

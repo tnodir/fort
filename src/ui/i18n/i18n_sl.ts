@@ -3511,6 +3511,10 @@ Ali premaknite okno sem z elementom &quot;Zasidraj v Mojo trdnjavo&quot; njegove
         <source>Request failed</source>
         <translation>Zahteva ni uspela</translation>
     </message>
+    <message>
+        <source>Request limit reached</source>
+        <translation>Dosežena omejitev zahtev</translation>
+    </message>
 </context>
 <context>
     <name>NetworkPathField</name>

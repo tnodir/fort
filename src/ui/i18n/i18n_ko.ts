@@ -3511,6 +3511,10 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
         <source>Request failed</source>
         <translation>요청 실패</translation>
     </message>
+    <message>
+        <source>Request limit reached</source>
+        <translation>요청 제한에 도달함</translation>
+    </message>
 </context>
 <context>
     <name>NetworkPathField</name>

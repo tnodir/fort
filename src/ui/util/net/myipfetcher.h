@@ -57,7 +57,9 @@ private:
     void startDownloader();
     void closeDownloader();
 
-    void updatePause();
+    // By the reply; the last allowed one has the address too
+    bool isLimitReached() const;
+    void setupPause();
     void logError(const QString &errorString);
 
 private:
