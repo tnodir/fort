@@ -16,6 +16,7 @@ struct ProxyRelayProxyState
     void clearErrors()
     {
         failed = false;
+        looped = false;
         udpRefused = false;
         errorTime = 0;
         errorMessage.clear();
@@ -23,6 +24,7 @@ struct ProxyRelayProxyState
 
     bool failed = false; // the last connection to the proxy failed, till a tunnel's start or
                          // the proxy's reply of the target's failure
+    bool looped = false; // the last error is of the proxy's own program relayed to the proxy
     bool udpRefused = false; // the proxy refused UDP ASSOCIATE, till its server's change
 
     quint8 proxyId = 0;

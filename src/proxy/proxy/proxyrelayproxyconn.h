@@ -46,7 +46,8 @@ protected:
     // Its started tunnel is counted as a UDP association in the proxy's state
     virtual bool isUdpAssoc() const { return false; }
 
-    bool setupProxy(quint8 proxyId, const QByteArray &records);
+    // The connection's process is the program's one
+    bool setupProxy(quint8 proxyId, quint32 processId, const QByteArray &records);
 
     void connectProxy();
 
@@ -92,6 +93,11 @@ private:
     };
 
     void connectCompleted(int error);
+
+    // The relayed connection is of the proxy's own program: it would be relayed endlessly
+    bool isLooped() const;
+    void looped();
+
     bool handshakeSent(DWORD bytes);
     bool downReceived();
 
@@ -112,6 +118,8 @@ private:
     bool m_handshakeSending = false;
     bool m_timerActive = false;
     bool m_tunnelCounted = false; // in the proxy's state
+
+    quint32 m_processId = 0;
 
     int m_addressIndex = 0;
     int m_connectError = 0; // of the last address

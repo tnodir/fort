@@ -6,7 +6,19 @@
 
 #include <iphlpapi.h>
 
+#include <algorithm>
+
 namespace {
+
+bool isIpEqual(const ip_addr_t &a, const ip_addr_t &b, bool isIPv6)
+{
+    return isIPv6 ? memcmp(&a.v6, &b.v6, sizeof(ip6_addr_t)) == 0 : a.v4 == b.v4;
+}
+
+bool isAnyIp(const TcpListener &listener)
+{
+    return isIpEqual(listener.ip, ip_addr_t { .data = {} }, listener.isIPv6);
+}
 
 // The family's TCP sockets' table, empty on error
 QByteArray tcpTable(ULONG family, TCP_TABLE_CLASS tableClass)
@@ -115,6 +127,23 @@ bool TcpTable::readListeners(QList<TcpListener> &list)
         listener.ip = rowLocalIp(row);
 
         list.append(listener);
+    });
+}
+
+bool TcpTable::isProcessListening(quint32 pid, const ip_addr_t &ip, bool isIPv6, quint16 port)
+{
+    QList<TcpListener> list;
+    if (!readListeners(list))
+        return false;
+
+    return std::any_of(list.cbegin(), list.cend(), [&](const TcpListener &listener) {
+        if (listener.pid != pid || listener.port != port)
+            return false;
+
+        // The IPv6 one of all addresses may take IPv4 too
+        const bool isAny = isAnyIp(listener) && (listener.isIPv6 || !isIPv6);
+
+        return isAny || (bool(listener.isIPv6) == isIPv6 && isIpEqual(listener.ip, ip, isIPv6));
     });
 }
 

@@ -10,6 +10,14 @@
 
 namespace {
 
+// The other connections' results, following from the loop, don't replace its error for this time
+inline constexpr qint64 loopErrorMsec = 10 * 1000;
+
+bool isLoopErrorKept(const ProxyRelayProxyState &state, qint64 now)
+{
+    return state.looped && now - state.errorTime < loopErrorMsec;
+}
+
 QHostAddress redirectAddress(const FORT_PROXY_REDIRECT_CONTEXT &ctx)
 {
     if (ctx.is_ipv6) {
@@ -223,8 +231,10 @@ void ProxyRelay::clearProxiesErrors()
 
 void ProxyRelay::proxyTunnelStarted(quint8 proxyId, bool isUdp)
 {
+    const qint64 now = QDateTime::currentMSecsSinceEpoch();
+
     updateProxyState(proxyId, [&](ProxyRelayProxyState &state) {
-        state.failed = false;
+        state.failed = isLoopErrorKept(state, now);
         ++(isUdp ? state.udpAssocsCount : state.tunnelsCount);
     });
 }
@@ -254,6 +264,24 @@ void ProxyRelay::proxyUdpRefused(quint8 proxyId)
     m_udpRefusedMask |= ProxyServer::idBit(proxyId);
 
     updateProxyState(proxyId, [](ProxyRelayProxyState &state) { state.udpRefused = true; });
+}
+
+void ProxyRelay::proxyLooped(quint8 proxyId, const QString &errorMessage)
+{
+    const qint64 now = QDateTime::currentMSecsSinceEpoch();
+
+    updateProxyState(proxyId, [&](ProxyRelayProxyState &state) {
+        state.failed = true;
+        state.looped = true;
+        state.errorTime = now;
+        state.errorMessage = errorMessage;
+    });
+}
+
+bool ProxyRelay::isProcessListening(
+        quint32 processId, const QHostAddress &address, quint16 port) const
+{
+    return m_processListeningFunc && m_processListeningFunc(processId, address, port);
 }
 
 void ProxyRelay::loopFailed() const
@@ -296,7 +324,11 @@ void ProxyRelay::setProxyError(quint8 proxyId, bool failed, const QString &error
     const qint64 now = QDateTime::currentMSecsSinceEpoch();
 
     updateProxyState(proxyId, [&](ProxyRelayProxyState &state) {
+        if (isLoopErrorKept(state, now))
+            return;
+
         state.failed = failed;
+        state.looped = false;
         state.errorTime = now;
         state.errorMessage = errorMessage;
     });

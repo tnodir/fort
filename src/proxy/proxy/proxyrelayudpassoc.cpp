@@ -45,12 +45,12 @@ ProxyRelayUdpAssoc::~ProxyRelayUdpAssoc()
     ProxyRelayUtil::closeSocket(m_udpSocket);
 }
 
-void ProxyRelayUdpAssoc::start(const QByteArray &records)
+void ProxyRelayUdpAssoc::start(quint32 processId, const QByteArray &records)
 {
     m_records = records;
 
     // The control connection is the proxy's own one
-    if (!setupProxy(m_key.proxyId, /*records=*/ {})) {
+    if (!setupProxy(m_key.proxyId, processId, /*records=*/ {})) {
         close();
         return;
     }

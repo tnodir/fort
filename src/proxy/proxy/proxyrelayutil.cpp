@@ -123,6 +123,17 @@ quint16 ProxyRelayUtil::localPort(SOCKET socket)
                                           : reinterpret_cast<const SOCKADDR_IN *>(&sa)->sin_port);
 }
 
+QHostAddress ProxyRelayUtil::localAddress(SOCKET socket)
+{
+    SOCKADDR_STORAGE sa = {};
+    int saLen = sizeof(sa);
+
+    if (getsockname(socket, reinterpret_cast<SOCKADDR *>(&sa), &saLen) != 0)
+        return {};
+
+    return QHostAddress(reinterpret_cast<const SOCKADDR *>(&sa));
+}
+
 bool ProxyRelayUtil::setKeepAlive(SOCKET socket)
 {
     tcp_keepalive keepAlive = {

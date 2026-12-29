@@ -38,6 +38,7 @@ public:
     static bool bindAny(SOCKET socket, int family);
 
     static quint16 localPort(SOCKET socket);
+    static QHostAddress localAddress(SOCKET socket); // null on error
 
     static bool setKeepAlive(SOCKET socket);
 

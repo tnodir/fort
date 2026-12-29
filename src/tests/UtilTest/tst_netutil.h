@@ -141,6 +141,34 @@ TEST_F(NetUtilTest, tcpTableConns)
     }
 }
 
+TEST_F(NetUtilTest, tcpTableProcessListening)
+{
+    const quint32 pid = quint32(QCoreApplication::applicationPid());
+
+    for (const auto host : { QHostAddress::LocalHost, QHostAddress::LocalHostIPv6 }) {
+        const QHostAddress address(host);
+
+        QTcpServer server;
+        ASSERT_TRUE(server.listen(address));
+
+        const quint16 port = server.serverPort();
+
+        bool isIPv6 = false;
+        const ip_addr_t ip = NetUtil::hostAddressToIp(address, isIPv6);
+
+        ASSERT_TRUE(TcpTable::isProcessListening(pid, ip, isIPv6, port));
+        ASSERT_FALSE(TcpTable::isProcessListening(pid + 1, ip, isIPv6, port));
+
+        // Another address
+        ip_addr_t otherIp = ip;
+        otherIp.data[isIPv6 ? 15 : 0] ^= 2;
+        ASSERT_FALSE(TcpTable::isProcessListening(pid, otherIp, isIPv6, port));
+
+        server.close();
+        ASSERT_FALSE(TcpTable::isProcessListening(pid, ip, isIPv6, port));
+    }
+}
+
 // Listens on all the addresses: the Windows Firewall asks to allow each new path of the program.
 // Run it on a test machine by --gtest_also_run_disabled_tests, with a rule allowing the program.
 TEST_F(NetUtilTest, DISABLED_tcpTableConnsAny)

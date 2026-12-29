@@ -91,7 +91,7 @@ bool ProxyRelayConn::setupRedirect()
 
     m_target = redirect.target;
 
-    return setupProxy(redirect.proxyId, redirect.records);
+    return setupProxy(redirect.proxyId, redirect.processId, redirect.records);
 }
 
 bool ProxyRelayConn::setupClient()

@@ -45,7 +45,7 @@ public:
     void detachListener() { m_listener = nullptr; }
 
     // The records are set on the datagrams to the proxy
-    void start(const QByteArray &records);
+    void start(quint32 processId, const QByteArray &records);
 
     // Queued till the association is started
     void sendUp(const ProxyTarget &target, const char *data, int size);

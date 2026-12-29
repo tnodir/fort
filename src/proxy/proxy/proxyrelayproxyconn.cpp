@@ -53,13 +53,14 @@ void ProxyRelayProxyConn::proxiesChanged()
     close();
 }
 
-bool ProxyRelayProxyConn::setupProxy(quint8 proxyId, const QByteArray &records)
+bool ProxyRelayProxyConn::setupProxy(quint8 proxyId, quint32 processId, const QByteArray &records)
 {
     if (!loop()->relay()->proxyById(proxyId, m_proxy)) {
         qCWarning(LC) << "Proxy not found:" << proxyId;
         return false;
     }
 
+    m_processId = processId;
     m_records = records;
 
     return true;
@@ -186,6 +187,12 @@ void ProxyRelayProxyConn::connectCompleted(int error)
         return;
     }
 
+    if (isLooped()) {
+        looped();
+        close();
+        return;
+    }
+
     m_records.clear();
 
     m_down.setFrom(m_proxySocket);
@@ -193,6 +200,28 @@ void ProxyRelayProxyConn::connectCompleted(int error)
     if (!(ProxyRelayUtil::setNonBlocking(m_proxySocket) && startHandshake())) {
         close();
     }
+}
+
+bool ProxyRelayProxyConn::isLooped() const
+{
+    const QHostAddress &address = proxyAddress();
+
+    // The proxy is on another computer
+    if (!address.isLoopback() && ProxyRelayUtil::localAddress(m_proxySocket) != address)
+        return false;
+
+    return loop()->relay()->isProcessListening(m_processId, address, m_proxy.port);
+}
+
+void ProxyRelayProxyConn::looped()
+{
+    const QString errorMessage =
+            QString("The proxy's own program (PID %1) is proxied by it: select \"No Proxy\" for it")
+                    .arg(m_processId);
+
+    qCWarning(LC).noquote() << "Proxy" << m_proxy.id << "error:" << errorMessage;
+
+    loop()->relay()->proxyLooped(m_proxy.id, errorMessage);
 }
 
 bool ProxyRelayProxyConn::handshakeSent(DWORD bytes)

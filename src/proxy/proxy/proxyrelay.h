@@ -54,6 +54,15 @@ public:
         m_proxyStatesChangedHandler = handler;
     }
 
+    // Before start(): called from the relay's thread, whether the process listens on the address of
+    // this computer. Without it the proxy's own relayed connections aren't detected
+    using ProcessListeningFunc =
+            std::function<bool(quint32 processId, const QHostAddress &address, quint16 port)>;
+    void setProcessListeningFunc(const ProcessListeningFunc &func)
+    {
+        m_processListeningFunc = func;
+    }
+
     bool start();
     void stop();
 
@@ -74,12 +83,15 @@ public:
 
     // Called from the relay's thread
     void loopFailed() const;
+    bool isProcessListening(quint32 processId, const QHostAddress &address, quint16 port) const;
     void proxyTunnelStarted(quint8 proxyId, bool isUdp);
     void proxyTunnelClosed(quint8 proxyId, bool isUdp);
     void proxyConnFailed(quint8 proxyId, const QString &errorMessage);
     // The proxy replied by its protocol: not failed, the error is kept as the last one
     void proxyTargetFailed(quint8 proxyId, const QString &errorMessage);
     void proxyUdpRefused(quint8 proxyId);
+    // Its own program's connection: the error is kept, while it repeats
+    void proxyLooped(quint8 proxyId, const QString &errorMessage);
 
     virtual qintptr createAcceptSocket(int family) const;
     virtual bool queryRedirect(qintptr socket, ProxyRedirect &redirect) const;
@@ -114,6 +126,7 @@ private:
 
     ProxyRelayProxyState m_proxyStates[FORT_CONF_PROXY_MAX]; // by the proxy's id - 1
 
+    ProcessListeningFunc m_processListeningFunc;
     std::function<void()> m_failedHandler;
     std::function<void()> m_proxyStatesChangedHandler;
 

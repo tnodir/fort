@@ -319,6 +319,66 @@ TEST_F(ProxyRelayTest, proxyStates)
     ASSERT_TRUE(m_relay.takeProxyStates().isEmpty());
 }
 
+TEST_F(ProxyRelayTest, proxyLooped)
+{
+    FakeProxy fakeProxy({});
+    ASSERT_TRUE(fakeProxy.start());
+
+    const ProxyServer proxy = fakeProxy.server();
+
+    m_relay.setProcessListeningFunc(
+            [&](quint32 processId, const QHostAddress &address, quint16 port) {
+                return processId == 1234 && address == QHostAddress(QHostAddress::LocalHost)
+                        && port == proxy.port;
+            });
+
+    // The proxy's own program
+    startRelay(proxy);
+    checkReset();
+    checkProxyFailed("The proxy's own program (PID 1234) is proxied by it:"
+                     " select \"No Proxy\" for it");
+
+    // The error stays by another program's tunnel
+    m_relay.proxyTunnelStarted(1, /*isUdp=*/false);
+
+    const ProxyRelayProxyState state = takeProxyState();
+    ASSERT_TRUE(state.failed);
+    ASSERT_EQ(state.tunnelsCount, 1);
+
+    // ... and by its target's failure
+    m_relay.proxyTargetFailed(1, "error");
+    ASSERT_EQ(takeProxyState().errorMessage, state.errorMessage);
+
+    m_relay.clearProxyErrors(1);
+    ASSERT_FALSE(takeProxyState().failed);
+
+    m_relay.proxyTunnelClosed(1, /*isUdp=*/false);
+}
+
+TEST_F(ProxyRelayTest, udpProxyLooped)
+{
+    FakeProxy fakeProxy({});
+    ASSERT_TRUE(fakeProxy.start());
+
+    m_relay.setProcessListeningFunc([](quint32, const QHostAddress &, quint16) { return true; });
+
+    HANDLE changedEvent = CreateEventW(nullptr, /*manualReset=*/TRUE, FALSE, nullptr);
+    m_relay.setProxyStatesChangedHandler([&] { SetEvent(changedEvent); });
+
+    startUdpRelay(fakeProxy.server());
+    sendUdp("ping");
+
+    ASSERT_EQ(WaitForSingleObject(changedEvent, 5000), WAIT_OBJECT_0);
+
+    const ProxyRelayProxyState state = takeProxyState();
+    ASSERT_TRUE(state.failed);
+    ASSERT_TRUE(state.looped);
+    ASSERT_EQ(state.udpAssocsCount, 0);
+
+    m_relay.stop();
+    CloseHandle(changedEvent);
+}
+
 TEST_F(ProxyRelayTest, httpAuthGreeting)
 {
     FakeProxy fakeProxy({ .type = ProxyTypeHttp,

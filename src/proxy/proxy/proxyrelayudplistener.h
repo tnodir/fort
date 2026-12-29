@@ -46,7 +46,8 @@ private:
 
     // Its records are parsed for a new association only; null of a refused one or of the proxy
     // refusing UDP
-    ProxyRelayUdpAssoc *assocOf(const ProxyRelayUdpAssocKey &key, const WSAMSG &msg);
+    ProxyRelayUdpAssoc *assocOf(
+            const ProxyRelayUdpAssocKey &key, quint32 processId, const WSAMSG &msg);
 
     bool isRefused(const ProxyRelayUdpAssocKey &key);
     void addRefusal(const ProxyRelayUdpAssocKey &key);

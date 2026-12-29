@@ -9,6 +9,8 @@
 #include <conf/confproxymanager.h>
 #include <conf/proxy.h>
 #include <fortglobal.h>
+#include <util/net/netutil.h>
+#include <util/net/tcptable.h>
 
 using namespace Fort;
 
@@ -31,6 +33,14 @@ void appendError(QString &errorMessage, const QString &error)
         errorMessage += '\n';
     }
     errorMessage += error;
+}
+
+bool isProcessListening(quint32 processId, const QHostAddress &address, quint16 port)
+{
+    bool isIPv6 = false;
+    const ip_addr_t ip = NetUtil::hostAddressToIp(address, isIPv6);
+
+    return TcpTable::isProcessListening(processId, ip, isIPv6, port);
 }
 
 void appendOffListeners(QStringList &list, const char *protocol, quint16 port4, quint16 port6)
@@ -224,6 +234,8 @@ void ProxyManager::setupRelay()
     m_relay->setFailedHandler([this] {
         QMetaObject::invokeMethod(this, &ProxyManager::onRelayFailed, Qt::QueuedConnection);
     });
+
+    m_relay->setProcessListeningFunc(&isProcessListening);
 
     m_relay->setProxyStatesChangedHandler([this] {
         QMetaObject::invokeMethod(this, &ProxyManager::onProxyStatesChanged, Qt::QueuedConnection);

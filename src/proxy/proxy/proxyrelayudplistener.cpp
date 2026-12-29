@@ -127,7 +127,7 @@ void ProxyRelayUdpListener::processDatagram(const WSAMSG &msg, const char *data,
 
     const auto key = ProxyRelayUdpAssocKey::make(msg.name, msg.namelen, redirect.proxyId);
 
-    ProxyRelayUdpAssoc *assoc = assocOf(key, msg);
+    ProxyRelayUdpAssoc *assoc = assocOf(key, redirect.processId, msg);
     if (!assoc)
         return;
 
@@ -137,7 +137,7 @@ void ProxyRelayUdpListener::processDatagram(const WSAMSG &msg, const char *data,
 }
 
 ProxyRelayUdpAssoc *ProxyRelayUdpListener::assocOf(
-        const ProxyRelayUdpAssocKey &key, const WSAMSG &msg)
+        const ProxyRelayUdpAssocKey &key, quint32 processId, const WSAMSG &msg)
 {
     ProxyRelayUdpAssoc *assoc = m_assocs.value(key);
     if (assoc)
@@ -156,7 +156,7 @@ ProxyRelayUdpAssoc *ProxyRelayUdpListener::assocOf(
     loop()->addIo(assoc);
 
     // Removes itself on a failure
-    assoc->start(ProxyRelay::datagramRecords(msg.Control.buf, int(msg.Control.len)));
+    assoc->start(processId, ProxyRelay::datagramRecords(msg.Control.buf, int(msg.Control.len)));
 
     return assoc;
 }
