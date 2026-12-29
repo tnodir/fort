@@ -1165,6 +1165,10 @@ IPv4로도 보내는 IPv6 소켓은 IPv6로만 전송되며, 인터페이스에 
         <translation>프록시: %1</translation>
     </message>
     <message>
+        <source>Direct, as a DNS Client&apos;s query, not through Proxy: %1</source>
+        <translation>직접, DNS 클라이언트의 쿼리이므로 프록시를 거치지 않음: %1</translation>
+    </message>
+    <message>
         <source>Direct, by the networks or Zones of Proxy: %1</source>
         <translation>직접, 프록시의 네트워크 또는 대역 기준: %1</translation>
     </message>
@@ -4782,17 +4786,23 @@ DNS 전달자의 업스트림 DNS 서버로 보냅니다.
         <source>The programs without a selected proxy use the Default Proxy, also the ones not in
 the list, the Windows services and System.
 
-Select &quot;No Proxy&quot; for:
-- the program of a local proxy, which connects to the Internet;
-- \SvcHost\Dnscache, if the proxy is local or set by a host name and Windows
-uses a public DNS server.</source>
+The DNS queries of Windows (\SvcHost\Dnscache) go directly. To send them through
+the proxy, turn on the DNS Forwarder and the proxy&apos;s &quot;Proxy DNS&quot; option.
+
+Only TCP and UDP are proxied: ping and the other protocols to the Internet are blocked,
+as is UDP with an HTTP proxy.
+
+Select &quot;No Proxy&quot; for the program of a local proxy, which connects to the Internet.</source>
         <translation>프록시를 선택하지 않은 프로그램은 기본 프록시를 사용합니다. 목록에 없는 프로그램,
 Windows 서비스, System도 포함됩니다.
 
-다음에는 &quot;프록시 없음&quot;을 선택하세요:
-- 인터넷에 연결하는 로컬 프록시의 프로그램
-- \SvcHost\Dnscache(프록시가 로컬이거나 호스트 이름으로 지정되어 있고 Windows가
-공용 DNS 서버를 사용하는 경우)</translation>
+Windows의 DNS 쿼리(\SvcHost\Dnscache)는 직접 전송됩니다. 프록시를 통해 보내려면
+DNS 전달자와 프록시의 &quot;DNS 프록시&quot; 옵션을 켜세요.
+
+TCP와 UDP만 프록시를 거칩니다. 인터넷으로 가는 ping과 다른 프로토콜은 차단되며,
+HTTP 프록시에서는 UDP도 차단됩니다.
+
+인터넷에 연결하는 로컬 프록시의 프로그램에는 &quot;프록시 없음&quot;을 선택하세요.</translation>
     </message>
     <message>
         <source>Proxy requires Windows 8 or newer</source>

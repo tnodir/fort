@@ -1165,6 +1165,10 @@ When off, the programs&apos; UDP connections to the Internet are blocked.</sourc
         <translation>代理: %1</translation>
     </message>
     <message>
+        <source>Direct, as a DNS Client&apos;s query, not through Proxy: %1</source>
+        <translation>直连，作为 DNS 客户端的查询，不经过代理: %1</translation>
+    </message>
+    <message>
         <source>Direct, by the networks or Zones of Proxy: %1</source>
         <translation>直连，按代理的网络或区域: %1</translation>
     </message>
@@ -4782,16 +4786,21 @@ Needs the DNS Forwarder with its upstream DNS servers.</source>
         <source>The programs without a selected proxy use the Default Proxy, also the ones not in
 the list, the Windows services and System.
 
-Select &quot;No Proxy&quot; for:
-- the program of a local proxy, which connects to the Internet;
-- \SvcHost\Dnscache, if the proxy is local or set by a host name and Windows
-uses a public DNS server.</source>
+The DNS queries of Windows (\SvcHost\Dnscache) go directly. To send them through
+the proxy, turn on the DNS Forwarder and the proxy&apos;s &quot;Proxy DNS&quot; option.
+
+Only TCP and UDP are proxied: ping and the other protocols to the Internet are blocked,
+as is UDP with an HTTP proxy.
+
+Select &quot;No Proxy&quot; for the program of a local proxy, which connects to the Internet.</source>
         <translation>未选择代理的程序使用默认代理，包括不在列表中的程序、Windows 服务和 System。
 
-请为以下程序选择“不使用代理”：
-- 连接互联网的本地代理程序；
-- \SvcHost\Dnscache（如果代理在本机或以主机名指定，且 Windows
-使用公共 DNS 服务器）。</translation>
+Windows 的 DNS 查询（\SvcHost\Dnscache）直接发送。要通过代理发送，请打开 DNS 转发器
+和代理的“代理 DNS”选项。
+
+仅 TCP 和 UDP 经过代理：发往互联网的 ping 和其他协议会被阻止，使用 HTTP 代理时 UDP 也会被阻止。
+
+请为连接互联网的本地代理程序选择“不使用代理”。</translation>
     </message>
     <message>
         <source>Proxy requires Windows 8 or newer</source>

@@ -1165,6 +1165,10 @@ Kapalıyken, programların İnternet&apos;e UDP bağlantıları engellenir.</tra
         <translation>Proxy: %1</translation>
     </message>
     <message>
+        <source>Direct, as a DNS Client&apos;s query, not through Proxy: %1</source>
+        <translation>Doğrudan, DNS İstemcisinin sorgusu olarak, proxy üzerinden değil: %1</translation>
+    </message>
+    <message>
         <source>Direct, by the networks or Zones of Proxy: %1</source>
         <translation>Doğrudan, proxy&apos;nin ağlarına veya bölgelerine göre: %1</translation>
     </message>
@@ -4781,17 +4785,23 @@ DNS Yönlendirici&apos;nin üst DNS sunucularına gönderir.
         <source>The programs without a selected proxy use the Default Proxy, also the ones not in
 the list, the Windows services and System.
 
-Select &quot;No Proxy&quot; for:
-- the program of a local proxy, which connects to the Internet;
-- \SvcHost\Dnscache, if the proxy is local or set by a host name and Windows
-uses a public DNS server.</source>
+The DNS queries of Windows (\SvcHost\Dnscache) go directly. To send them through
+the proxy, turn on the DNS Forwarder and the proxy&apos;s &quot;Proxy DNS&quot; option.
+
+Only TCP and UDP are proxied: ping and the other protocols to the Internet are blocked,
+as is UDP with an HTTP proxy.
+
+Select &quot;No Proxy&quot; for the program of a local proxy, which connects to the Internet.</source>
         <translation>Proxy seçilmemiş programlar Varsayılan Proxy&apos;yi kullanır; listede olmayanlar,
 Windows hizmetleri ve System de buna dahildir.
 
-Şunlar için &quot;Proxy Yok&quot; seçin:
-- internete bağlanan yerel proxy&apos;nin programı;
-- proxy yerelse veya ana bilgisayar adıyla belirtilmişse ve Windows genel bir
-DNS sunucusu kullanıyorsa \SvcHost\Dnscache.</translation>
+Windows&apos;un DNS sorguları (\SvcHost\Dnscache) doğrudan gider. Bunları proxy üzerinden göndermek
+için DNS Yönlendirici&apos;yi ve proxy&apos;nin &quot;DNS&apos;i Proxy&apos;le&quot; seçeneğini açın.
+
+Yalnızca TCP ve UDP proxy üzerinden geçer: İnternet&apos;e giden ping ve diğer protokoller
+engellenir, HTTP proxy ile UDP de engellenir.
+
+İnternete bağlanan yerel proxy&apos;nin programı için &quot;Proxy Yok&quot; seçin.</translation>
     </message>
     <message>
         <source>Proxy requires Windows 8 or newer</source>

@@ -2,6 +2,9 @@
 
 #include <common/fortconf_proxy.h>
 
+#include <model/connlistmodel.h>
+#include <util/fileutil.h>
+
 #include "tst_connfilter.h"
 
 class ConnFilterProxyTest : public ConnFilterTest
@@ -1217,4 +1220,22 @@ TEST_F(ConnFilterProxyTest, zonesNameSkipped)
 
     // No proxy
     ASSERT_FALSE(DriverCommon::proxyZonesNameSkipped(proxies, 0, connFilterZone1));
+}
+
+TEST_F(ConnFilterProxyTest, dnsClientQuery)
+{
+    const auto isQuery = [](const QString &serviceName, quint8 ipProto, quint16 remotePort,
+                                 bool localNet = false) {
+        return ConnListModel::directProxyRoute(
+                       FileUtil::svcHostServicePath(serviceName), ipProto, remotePort, localNet)
+                == ConnListModel::ProxyRouteDirectDns;
+    };
+
+    ASSERT_TRUE(isQuery("Dnscache", IpProto_UDP, 53));
+    ASSERT_TRUE(isQuery("dnscache", IpProto_UDP, 53));
+
+    ASSERT_FALSE(isQuery("Dnscachx", IpProto_UDP, 53));
+    ASSERT_FALSE(isQuery("Dnscache", IpProto_TCP, 53));
+    ASSERT_FALSE(isQuery("Dnscache", IpProto_UDP, 5353));
+    ASSERT_FALSE(isQuery("Dnscache", IpProto_UDP, 53, /*localNet=*/true));
 }

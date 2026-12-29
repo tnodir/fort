@@ -1165,6 +1165,10 @@ IPv4 にも送信する IPv6 ソケットは IPv6 のみを使用し、インタ
         <translation>プロキシ: %1</translation>
     </message>
     <message>
+        <source>Direct, as a DNS Client&apos;s query, not through Proxy: %1</source>
+        <translation>直接、DNS クライアントのクエリのため、プロキシを経由しない: %1</translation>
+    </message>
+    <message>
         <source>Direct, by the networks or Zones of Proxy: %1</source>
         <translation>直接、プロキシのネットワークまたはゾーンによる: %1</translation>
     </message>
@@ -4782,17 +4786,23 @@ DNS フォワーダーの上位 DNS サーバーに送信します。
         <source>The programs without a selected proxy use the Default Proxy, also the ones not in
 the list, the Windows services and System.
 
-Select &quot;No Proxy&quot; for:
-- the program of a local proxy, which connects to the Internet;
-- \SvcHost\Dnscache, if the proxy is local or set by a host name and Windows
-uses a public DNS server.</source>
+The DNS queries of Windows (\SvcHost\Dnscache) go directly. To send them through
+the proxy, turn on the DNS Forwarder and the proxy&apos;s &quot;Proxy DNS&quot; option.
+
+Only TCP and UDP are proxied: ping and the other protocols to the Internet are blocked,
+as is UDP with an HTTP proxy.
+
+Select &quot;No Proxy&quot; for the program of a local proxy, which connects to the Internet.</source>
         <translation>プロキシが選択されていないプログラムは、一覧にないもの、Windows サービス、System も含めて
 デフォルトのプロキシを使用します。
 
-次のものには「プロキシなし」を選択してください:
-- インターネットに接続するローカルプロキシのプログラム
-- \SvcHost\Dnscache (プロキシがローカルかホスト名で指定されていて、Windows が
-パブリック DNS サーバーを使用する場合)</translation>
+Windows の DNS クエリ (\SvcHost\Dnscache) は直接送信されます。プロキシ経由で送信するには、
+DNS フォワーダーとプロキシの「DNS をプロキシ」オプションを有効にしてください。
+
+プロキシを経由するのは TCP と UDP のみです。インターネットへの ping とその他のプロトコルは
+ブロックされます。HTTP プロキシの場合は UDP もブロックされます。
+
+インターネットに接続するローカルプロキシのプログラムには「プロキシなし」を選択してください。</translation>
     </message>
     <message>
         <source>Proxy requires Windows 8 or newer</source>

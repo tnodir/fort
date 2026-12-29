@@ -24,6 +24,13 @@ class ConnListModel : public TableSqlModel
     Q_OBJECT
 
 public:
+    // The connection's way by its App's proxy
+    enum ProxyRoute : qint8 {
+        ProxyRouteProxied = 0,
+        ProxyRouteDirect, // skipped by the proxy's networks or Zones
+        ProxyRouteDirectDns, // the DNS Client's query, skipped by the proxy of all programs
+    };
+
     explicit ConnListModel(QObject *parent = nullptr);
 
     SqliteDb *sqliteDb() const override;
@@ -57,9 +64,13 @@ public:
     static QString terminatedText();
     static QString inheritedText(const Conn &conn);
     static QString injectedText();
-    static QString proxyText(quint8 proxyId, bool proxyOrigin, FortConnReason reason);
+    static QString proxyText(quint8 proxyId, ProxyRoute route, FortConnReason reason);
     static QString proxyBlockedText(
             FortConnReason reason, quint8 ipProto, quint16 remotePort, bool isIPv6);
+
+    // Of a not proxied one; the DNS Client's query to a LAN's server is skipped by the networks
+    static ProxyRoute directProxyRoute(
+            const QString &appPath, quint8 ipProto, quint16 remotePort, bool localNet);
 
     // The country's flag; a local address without a country by its area's icon
     static QString countryIconPath(const Conn &conn);

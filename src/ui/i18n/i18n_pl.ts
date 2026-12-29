@@ -1165,6 +1165,10 @@ Gdy wyłączone, połączenia UDP programów z Internetem są blokowane.</transl
         <translation>Proxy: %1</translation>
     </message>
     <message>
+        <source>Direct, as a DNS Client&apos;s query, not through Proxy: %1</source>
+        <translation>Bezpośrednio, jako zapytanie Klienta DNS, nie przez proxy: %1</translation>
+    </message>
+    <message>
         <source>Direct, by the networks or Zones of Proxy: %1</source>
         <translation>Bezpośrednio, według sieci lub stref proxy: %1</translation>
     </message>
@@ -4782,17 +4786,23 @@ Wymaga Przekazywania DNS z jego nadrzędnymi serwerami DNS.</translation>
         <source>The programs without a selected proxy use the Default Proxy, also the ones not in
 the list, the Windows services and System.
 
-Select &quot;No Proxy&quot; for:
-- the program of a local proxy, which connects to the Internet;
-- \SvcHost\Dnscache, if the proxy is local or set by a host name and Windows
-uses a public DNS server.</source>
+The DNS queries of Windows (\SvcHost\Dnscache) go directly. To send them through
+the proxy, turn on the DNS Forwarder and the proxy&apos;s &quot;Proxy DNS&quot; option.
+
+Only TCP and UDP are proxied: ping and the other protocols to the Internet are blocked,
+as is UDP with an HTTP proxy.
+
+Select &quot;No Proxy&quot; for the program of a local proxy, which connects to the Internet.</source>
         <translation>Programy bez wybranego proxy używają domyślnego proxy, także te spoza listy,
 usługi systemu Windows i System.
 
-Wybierz „Bez proxy” dla:
-- programu lokalnego proxy, który łączy się z Internetem;
-- \SvcHost\Dnscache, jeśli proxy jest lokalne lub podane nazwą hosta, a Windows
-używa publicznego serwera DNS.</translation>
+Zapytania DNS systemu Windows (\SvcHost\Dnscache) są wysyłane bezpośrednio. Aby wysyłać je
+przez proxy, włącz Przekazywanie DNS i opcję „Proxy dla DNS” tego proxy.
+
+Przez proxy przechodzą tylko TCP i UDP: ping i pozostałe protokoły do Internetu są blokowane,
+podobnie jak UDP przy proxy HTTP.
+
+Wybierz „Bez proxy” dla programu lokalnego proxy, który łączy się z Internetem.</translation>
     </message>
     <message>
         <source>Proxy requires Windows 8 or newer</source>

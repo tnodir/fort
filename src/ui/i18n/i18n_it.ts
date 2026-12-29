@@ -1165,6 +1165,10 @@ Se disattivato, le connessioni UDP dei programmi verso Internet vengono bloccate
         <translation>Proxy: %1</translation>
     </message>
     <message>
+        <source>Direct, as a DNS Client&apos;s query, not through Proxy: %1</source>
+        <translation>Diretto, come query del Client DNS, non attraverso il proxy: %1</translation>
+    </message>
+    <message>
         <source>Direct, by the networks or Zones of Proxy: %1</source>
         <translation>Diretto, per le reti o le zone del proxy: %1</translation>
     </message>
@@ -4782,17 +4786,23 @@ Richiede l&apos;Inoltro DNS con i suoi server DNS upstream.</translation>
         <source>The programs without a selected proxy use the Default Proxy, also the ones not in
 the list, the Windows services and System.
 
-Select &quot;No Proxy&quot; for:
-- the program of a local proxy, which connects to the Internet;
-- \SvcHost\Dnscache, if the proxy is local or set by a host name and Windows
-uses a public DNS server.</source>
+The DNS queries of Windows (\SvcHost\Dnscache) go directly. To send them through
+the proxy, turn on the DNS Forwarder and the proxy&apos;s &quot;Proxy DNS&quot; option.
+
+Only TCP and UDP are proxied: ping and the other protocols to the Internet are blocked,
+as is UDP with an HTTP proxy.
+
+Select &quot;No Proxy&quot; for the program of a local proxy, which connects to the Internet.</source>
         <translation>I programmi senza un proxy selezionato usano il proxy predefinito, anche quelli non presenti
 nell&apos;elenco, i servizi Windows e System.
 
-Seleziona &quot;Nessun proxy&quot; per:
-- il programma di un proxy locale, che si connette a Internet;
-- \SvcHost\Dnscache, se il proxy è locale o indicato da un nome host e Windows
-usa un server DNS pubblico.</translation>
+Le query DNS di Windows (\SvcHost\Dnscache) vanno direttamente. Per inviarle attraverso
+il proxy, attiva l&apos;Inoltro DNS e l&apos;opzione &quot;Proxy DNS&quot; del proxy.
+
+Solo TCP e UDP passano dal proxy: il ping e gli altri protocolli verso Internet sono bloccati,
+come anche UDP con un proxy HTTP.
+
+Seleziona &quot;Nessun proxy&quot; per il programma di un proxy locale, che si connette a Internet.</translation>
     </message>
     <message>
         <source>Proxy requires Windows 8 or newer</source>

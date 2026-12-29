@@ -1165,6 +1165,10 @@ IPv6-сокет, из которого отправляют и на IPv4, раб
         <translation>Прокси: %1</translation>
     </message>
     <message>
+        <source>Direct, as a DNS Client&apos;s query, not through Proxy: %1</source>
+        <translation>Напрямую, как запрос DNS-клиента, не через прокси: %1</translation>
+    </message>
+    <message>
         <source>Direct, by the networks or Zones of Proxy: %1</source>
         <translation>Напрямую, по сетям или зонам прокси: %1</translation>
     </message>
@@ -4782,17 +4786,23 @@ Needs the DNS Forwarder with its upstream DNS servers.</source>
         <source>The programs without a selected proxy use the Default Proxy, also the ones not in
 the list, the Windows services and System.
 
-Select &quot;No Proxy&quot; for:
-- the program of a local proxy, which connects to the Internet;
-- \SvcHost\Dnscache, if the proxy is local or set by a host name and Windows
-uses a public DNS server.</source>
+The DNS queries of Windows (\SvcHost\Dnscache) go directly. To send them through
+the proxy, turn on the DNS Forwarder and the proxy&apos;s &quot;Proxy DNS&quot; option.
+
+Only TCP and UDP are proxied: ping and the other protocols to the Internet are blocked,
+as is UDP with an HTTP proxy.
+
+Select &quot;No Proxy&quot; for the program of a local proxy, which connects to the Internet.</source>
         <translation>Программы без выбранного прокси используют прокси по умолчанию, в том числе программы
 не из списка, службы Windows и System.
 
-Выберите «Без прокси» для:
-- программы локального прокси, которая соединяется с Интернетом;
-- \SvcHost\Dnscache, если прокси локальный или задан именем хоста, а Windows
-использует публичный DNS-сервер.</translation>
+DNS-запросы Windows (\SvcHost\Dnscache) идут напрямую. Чтобы отправлять их через прокси,
+включите DNS-ретранслятор и опцию прокси «Проксировать DNS».
+
+Проксируются только TCP и UDP: ping и другие протоколы в Интернет блокируются,
+как и UDP с HTTP-прокси.
+
+Выберите «Без прокси» для программы локального прокси, которая соединяется с Интернетом.</translation>
     </message>
     <message>
         <source>Proxy requires Windows 8 or newer</source>

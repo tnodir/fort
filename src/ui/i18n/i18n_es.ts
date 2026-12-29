@@ -1165,6 +1165,10 @@ Si está desactivado, se bloquean las conexiones UDP de los programas a Internet
         <translation>Proxy: %1</translation>
     </message>
     <message>
+        <source>Direct, as a DNS Client&apos;s query, not through Proxy: %1</source>
+        <translation>Directo, como consulta del Cliente DNS, no a través del proxy: %1</translation>
+    </message>
+    <message>
         <source>Direct, by the networks or Zones of Proxy: %1</source>
         <translation>Directo, por las redes o zonas del proxy: %1</translation>
     </message>
@@ -4785,17 +4789,23 @@ Requiere el Reenviador DNS con sus servidores DNS superiores.</translation>
         <source>The programs without a selected proxy use the Default Proxy, also the ones not in
 the list, the Windows services and System.
 
-Select &quot;No Proxy&quot; for:
-- the program of a local proxy, which connects to the Internet;
-- \SvcHost\Dnscache, if the proxy is local or set by a host name and Windows
-uses a public DNS server.</source>
+The DNS queries of Windows (\SvcHost\Dnscache) go directly. To send them through
+the proxy, turn on the DNS Forwarder and the proxy&apos;s &quot;Proxy DNS&quot; option.
+
+Only TCP and UDP are proxied: ping and the other protocols to the Internet are blocked,
+as is UDP with an HTTP proxy.
+
+Select &quot;No Proxy&quot; for the program of a local proxy, which connects to the Internet.</source>
         <translation>Los programas sin un proxy seleccionado usan el proxy predeterminado, también los que no están
 en la lista, los servicios de Windows y System.
 
-Seleccione «Sin proxy» para:
-- el programa de un proxy local, que se conecta a Internet;
-- \SvcHost\Dnscache, si el proxy es local o está indicado por un nombre de host y Windows
-usa un servidor DNS público.</translation>
+Las consultas DNS de Windows (\SvcHost\Dnscache) van directamente. Para enviarlas a través
+del proxy, active el Reenviador DNS y la opción «Proxy para DNS» del proxy.
+
+Solo TCP y UDP pasan por el proxy: ping y los demás protocolos hacia Internet se bloquean,
+al igual que UDP con un proxy HTTP.
+
+Seleccione «Sin proxy» para el programa de un proxy local, que se conecta a Internet.</translation>
     </message>
     <message>
         <source>Proxy requires Windows 8 or newer</source>

@@ -75,6 +75,15 @@ bool isProxyBlockedReason(FortConnReason reason)
             || reason == FORT_CONN_REASON_PROXY_REDIRECT_LOST;
 }
 
+ConnListModel::ProxyRoute connProxyRoute(const Conn &conn)
+{
+    if (conn.proxyOrigin())
+        return ConnListModel::ProxyRouteProxied;
+
+    return ConnListModel::directProxyRoute(
+            conn.appPath, conn.ipProto, conn.remotePort, conn.localNet);
+}
+
 // The removed one is shown by its id
 QString nameOrId(const QString &name, int id)
 {
@@ -770,7 +779,7 @@ QString ConnListModel::reasonDetailsText(const Conn &conn)
     }
 
     if (conn.proxyId != 0) {
-        list << proxyText(conn.proxyId, conn.proxyOrigin(), FortConnReason(conn.reason));
+        list << proxyText(conn.proxyId, connProxyRoute(conn), FortConnReason(conn.reason));
     }
 
     return list.join('\n');
@@ -818,15 +827,31 @@ QString ConnListModel::injectedText()
 }
 
 // The connection's proxy, else the App's one which skips it
-QString ConnListModel::proxyText(quint8 proxyId, bool proxyOrigin, FortConnReason reason)
+QString ConnListModel::proxyText(quint8 proxyId, ProxyRoute route, FortConnReason reason)
 {
     const QString proxyName = nameOrId(confProxyManager()->proxyNameById(proxyId), proxyId);
 
-    if (proxyOrigin || isProxyBlockedReason(reason)) {
+    if (route == ProxyRouteProxied || isProxyBlockedReason(reason)) {
         return tr("Proxy: %1").arg(proxyName);
     }
 
+    if (route == ProxyRouteDirectDns) {
+        return tr("Direct, as a DNS Client's query, not through Proxy: %1").arg(proxyName);
+    }
+
     return tr("Direct, by the networks or Zones of Proxy: %1").arg(proxyName);
+}
+
+ConnListModel::ProxyRoute ConnListModel::directProxyRoute(
+        const QString &appPath, quint8 ipProto, quint16 remotePort, bool localNet)
+{
+    if (localNet || ipProto != NetUtil::ProtoUdp)
+        return ProxyRouteDirect;
+
+    const bool isDnsQuery = remotePort == FORT_CONF_DNS_PORT
+            && appPath.compare(FileUtil::svcHostServicePath("Dnscache"), Qt::CaseInsensitive) == 0;
+
+    return isDnsQuery ? ProxyRouteDirectDns : ProxyRouteDirect;
 }
 
 QString ConnListModel::proxyBlockedText(

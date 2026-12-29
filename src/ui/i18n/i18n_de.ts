@@ -1165,6 +1165,10 @@ Wenn ausgeschaltet, werden die UDP-Verbindungen der Programme zum Internet block
         <translation>Proxy: %1</translation>
     </message>
     <message>
+        <source>Direct, as a DNS Client&apos;s query, not through Proxy: %1</source>
+        <translation>Direkt, als Anfrage des DNS-Clients, nicht über den Proxy: %1</translation>
+    </message>
+    <message>
         <source>Direct, by the networks or Zones of Proxy: %1</source>
         <translation>Direkt, nach Netzwerken oder Zonen des Proxys: %1</translation>
     </message>
@@ -4782,17 +4786,24 @@ Benötigt die DNS-Weiterleitung mit ihren Upstream-DNS-Servern.</translation>
         <source>The programs without a selected proxy use the Default Proxy, also the ones not in
 the list, the Windows services and System.
 
-Select &quot;No Proxy&quot; for:
-- the program of a local proxy, which connects to the Internet;
-- \SvcHost\Dnscache, if the proxy is local or set by a host name and Windows
-uses a public DNS server.</source>
+The DNS queries of Windows (\SvcHost\Dnscache) go directly. To send them through
+the proxy, turn on the DNS Forwarder and the proxy&apos;s &quot;Proxy DNS&quot; option.
+
+Only TCP and UDP are proxied: ping and the other protocols to the Internet are blocked,
+as is UDP with an HTTP proxy.
+
+Select &quot;No Proxy&quot; for the program of a local proxy, which connects to the Internet.</source>
         <translation>Die Programme ohne ausgewählten Proxy verwenden den Standard-Proxy, auch die nicht in der
 Liste stehenden, die Windows-Dienste und System.
 
-Wählen Sie „Kein Proxy“ für:
-- das Programm eines lokalen Proxys, das sich mit dem Internet verbindet;
-- \SvcHost\Dnscache, wenn der Proxy lokal oder per Hostname angegeben ist und Windows
-einen öffentlichen DNS-Server verwendet.</translation>
+Die DNS-Anfragen von Windows (\SvcHost\Dnscache) gehen direkt. Um sie über den Proxy zu
+senden, aktivieren Sie die DNS-Weiterleitung und die Option „DNS über Proxy“ des Proxys.
+
+Nur TCP und UDP werden über den Proxy geleitet: Ping und die anderen Protokolle ins Internet
+werden blockiert, ebenso UDP bei einem HTTP-Proxy.
+
+Wählen Sie „Kein Proxy“ für das Programm eines lokalen Proxys, das sich mit dem Internet
+verbindet.</translation>
     </message>
     <message>
         <source>Proxy requires Windows 8 or newer</source>

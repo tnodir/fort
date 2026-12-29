@@ -112,8 +112,12 @@ QString actionText(const FilterSimConn &simConn)
 {
     const FORT_CONF_META_CONN &conn = simConn.conn;
 
+    const auto route = conn.proxied ? ConnListModel::ProxyRouteProxied
+                                    : ConnListModel::directProxyRoute(simConn.appPath,
+                                              conn.ip_proto, conn.remote_port, conn.is_local_net);
+
     const QString details = (conn.proxy_id != 0)
-            ? ConnListModel::proxyText(conn.proxy_id, conn.proxied, FortConnReason(conn.reason))
+            ? ConnListModel::proxyText(conn.proxy_id, route, FortConnReason(conn.reason))
             : QString();
 
     return StringUtil::textWithDetails(resultText(simConn.result), details);

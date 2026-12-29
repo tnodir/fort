@@ -1165,6 +1165,10 @@ When off, the programs&apos; UDP connections to the Internet are blocked.</sourc
         <translation>الوكيل: %1</translation>
     </message>
     <message>
+        <source>Direct, as a DNS Client&apos;s query, not through Proxy: %1</source>
+        <translation>مباشر، كاستعلام من عميل DNS، وليس عبر الوكيل: %1</translation>
+    </message>
+    <message>
         <source>Direct, by the networks or Zones of Proxy: %1</source>
         <translation>مباشر، حسب شبكات أو مناطق الوكيل: %1</translation>
     </message>
@@ -4782,17 +4786,23 @@ Needs the DNS Forwarder with its upstream DNS servers.</source>
         <source>The programs without a selected proxy use the Default Proxy, also the ones not in
 the list, the Windows services and System.
 
-Select &quot;No Proxy&quot; for:
-- the program of a local proxy, which connects to the Internet;
-- \SvcHost\Dnscache, if the proxy is local or set by a host name and Windows
-uses a public DNS server.</source>
+The DNS queries of Windows (\SvcHost\Dnscache) go directly. To send them through
+the proxy, turn on the DNS Forwarder and the proxy&apos;s &quot;Proxy DNS&quot; option.
+
+Only TCP and UDP are proxied: ping and the other protocols to the Internet are blocked,
+as is UDP with an HTTP proxy.
+
+Select &quot;No Proxy&quot; for the program of a local proxy, which connects to the Internet.</source>
         <translation>البرامج التي لم يُحدد لها وكيل تستخدم الوكيل الافتراضي، بما فيها البرامج غير الموجودة
 في القائمة وخدمات Windows والنظام (System).
 
-حدد «بلا وكيل» لـ:
-- برنامج الوكيل المحلي الذي يتصل بالإنترنت؛
-- \SvcHost\Dnscache، إذا كان الوكيل محليًا أو محددًا باسم مضيف وكان Windows
-يستخدم خادم DNS عامًا.</translation>
+تذهب استعلامات DNS الخاصة بنظام Windows (\SvcHost\Dnscache) مباشرةً. لإرسالها عبر الوكيل،
+فعّل مُعيد توجيه DNS وخيار «وكيل DNS» في الوكيل.
+
+يمر TCP وUDP فقط عبر الوكيل: يُحظر ping والبروتوكولات الأخرى إلى الإنترنت،
+وكذلك UDP مع وكيل HTTP.
+
+حدد «بلا وكيل» لبرنامج الوكيل المحلي الذي يتصل بالإنترنت.</translation>
     </message>
     <message>
         <source>Proxy requires Windows 8 or newer</source>

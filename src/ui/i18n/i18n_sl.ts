@@ -1165,6 +1165,10 @@ Ko je izklopljeno, so povezave UDP programov z internetom blokirane.</translatio
         <translation>Proxy: %1</translation>
     </message>
     <message>
+        <source>Direct, as a DNS Client&apos;s query, not through Proxy: %1</source>
+        <translation>Neposredno, kot poizvedba Odjemalca DNS, ne prek proxyja: %1</translation>
+    </message>
+    <message>
         <source>Direct, by the networks or Zones of Proxy: %1</source>
         <translation>Neposredno, po omrežjih ali področjih proxyja: %1</translation>
     </message>
@@ -4782,17 +4786,23 @@ Zahteva Posredovalnik DNS z njegovimi nadrejenimi strežniki DNS.</translation>
         <source>The programs without a selected proxy use the Default Proxy, also the ones not in
 the list, the Windows services and System.
 
-Select &quot;No Proxy&quot; for:
-- the program of a local proxy, which connects to the Internet;
-- \SvcHost\Dnscache, if the proxy is local or set by a host name and Windows
-uses a public DNS server.</source>
+The DNS queries of Windows (\SvcHost\Dnscache) go directly. To send them through
+the proxy, turn on the DNS Forwarder and the proxy&apos;s &quot;Proxy DNS&quot; option.
+
+Only TCP and UDP are proxied: ping and the other protocols to the Internet are blocked,
+as is UDP with an HTTP proxy.
+
+Select &quot;No Proxy&quot; for the program of a local proxy, which connects to the Internet.</source>
         <translation>Programi brez izbranega proxyja uporabljajo privzeti proxy, tudi tisti, ki niso
 na seznamu, storitve Windows in System.
 
-Izberite »Brez proxyja« za:
-- program lokalnega proxyja, ki se povezuje z internetom;
-- \SvcHost\Dnscache, če je proxy lokalen ali določen z imenom gostitelja in Windows
-uporablja javni strežnik DNS.</translation>
+Poizvedbe DNS sistema Windows (\SvcHost\Dnscache) gredo neposredno. Če jih želite pošiljati
+prek proxyja, vklopite Posredovalnik DNS in možnost proxyja »Proxy za DNS«.
+
+Prek proxyja gresta le TCP in UDP: ping in drugi protokoli v internet so blokirani,
+prav tako UDP s proxyjem HTTP.
+
+Izberite »Brez proxyja« za program lokalnega proxyja, ki se povezuje z internetom.</translation>
     </message>
     <message>
         <source>Proxy requires Windows 8 or newer</source>

@@ -253,10 +253,13 @@ QString ProxyListModel::allProgramsToolTip()
 {
     return tr("The programs without a selected proxy use the Default Proxy, also the ones not in\n"
               "the list, the Windows services and System.\n\n"
-              "Select \"No Proxy\" for:\n"
-              "- the program of a local proxy, which connects to the Internet;\n"
-              "- \\SvcHost\\Dnscache, if the proxy is local or set by a host name and Windows\n"
-              "uses a public DNS server.");
+              "The DNS queries of Windows (\\SvcHost\\Dnscache) go directly. To send them through\n"
+              "the proxy, turn on the DNS Forwarder and the proxy's \"Proxy DNS\" option.\n\n"
+              "Only TCP and UDP are proxied: ping and the other protocols to the Internet are "
+              "blocked,\n"
+              "as is UDP with an HTTP proxy.\n\n"
+              "Select \"No Proxy\" for the program of a local proxy, which connects to the "
+              "Internet.");
 }
 
 QString ProxyListModel::unsupportedText()
