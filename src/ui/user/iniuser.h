@@ -144,6 +144,15 @@ public:
     bool trayShowMyIp() const { return valueBool("tray/showMyIp"); }
     void setTrayShowMyIp(bool v) { setValue("tray/showMyIp", v); }
 
+    static constexpr int myIpCheckSecondsMin = 3;
+    static constexpr int myIpCheckSecondsDefault = 60;
+
+    int myIpCheckSeconds() const
+    {
+        return qMax(valueInt("myIp/checkSeconds", myIpCheckSecondsDefault), myIpCheckSecondsMin);
+    }
+    void setMyIpCheckSeconds(int v) { setValue("myIp/checkSeconds", v, myIpCheckSecondsDefault); }
+
     bool confirmTrayFlags() const { return valueBool("confirm/trayFlags"); }
     void setConfirmTrayFlags(bool v) { setValue("confirm/trayFlags", v); }
 

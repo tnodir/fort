@@ -4,6 +4,11 @@
 #include <QElapsedTimer>
 #include <QObject>
 
+#include <util/ioc/iocservice.h>
+#include <util/triggertimer.h>
+
+#include "netaddresswatcher.h"
+
 class NetDownloader;
 
 struct MyIpInfo
@@ -16,8 +21,9 @@ struct MyIpInfo
     QString errorText;
 };
 
-// The public IP address and its location by ip-api.com
-class MyIpFetcher : public QObject
+// The public IP address and its location by ip-api.com: requested only while someone shows it,
+// by calling fetchIfExpired()
+class MyIpFetcher : public QObject, public IocService
 {
     Q_OBJECT
 
@@ -35,9 +41,29 @@ private slots:
     void onDownloaded(const QByteArray &data, bool success);
 
 private:
+    void setupAddressWatcher();
+
+    void onAddressesChanged();
+
+    bool isExpired() const;
+
+    void startDownloader();
+    void closeDownloader();
+
+    void updatePause();
+    void logError(const QString &errorString);
+
+private:
+    qint64 m_pauseMsec = 0; // since the request's start, by the site's limit
+
     NetDownloader *m_downloader = nullptr;
 
-    QElapsedTimer m_fetchedTimer;
+    QElapsedTimer m_requestTimer;
+    TriggerTimer m_addressesChangedTimer;
+
+    NetAddressWatcher m_addressWatcher;
+
+    QString m_loggedError;
 
     MyIpInfo m_info;
 };

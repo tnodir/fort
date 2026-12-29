@@ -46,6 +46,7 @@
 #include <task/taskmanager.h>
 #include <theme/iconsettings.h>
 #include <user/usersettings.h>
+#include <util/net/myipfetcher.h>
 
 namespace Fort {
 
@@ -202,6 +203,11 @@ IniUser &iniUser()
 LogManager *logManager()
 {
     return IoC<LogManager>();
+}
+
+MyIpFetcher *myIpFetcher()
+{
+    return IoC<MyIpFetcher>();
 }
 
 NativeEventFilter *nativeEventFilter()

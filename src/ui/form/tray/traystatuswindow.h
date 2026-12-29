@@ -9,7 +9,6 @@ QT_FORWARD_DECLARE_CLASS(QFrame)
 QT_FORWARD_DECLARE_CLASS(QGridLayout)
 QT_FORWARD_DECLARE_CLASS(QLabel)
 
-class MyIpFetcher;
 class NotifyIcon;
 
 // The firewall's state, shown on hover over the tray icon instead of its tooltip
@@ -48,9 +47,11 @@ private:
     void setupRows(QGridLayout *layout);
     void setupTimers();
     void setupNotifyIcon();
+    void setupMyIpFetcher();
 
     void updateState();
     void updateMyIp();
+    void onMyIpFetched();
     void updatePlacement();
 
     void setRowVisible(StatusRow row, bool visible);
@@ -59,7 +60,6 @@ private:
 
 private:
     NotifyIcon *m_notifyIcon = nullptr;
-    MyIpFetcher *m_myIpFetcher = nullptr;
 
     QLabel *m_labelTitle = nullptr;
     QFrame *m_separatorMyIp = nullptr;

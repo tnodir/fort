@@ -80,6 +80,7 @@ TrayStatusWindow::TrayStatusWindow(NotifyIcon *notifyIcon, QWidget *parent) :
     setupUi();
     setupTimers();
     setupNotifyIcon();
+    setupMyIpFetcher();
 }
 
 void TrayStatusWindow::showPopupLater()
@@ -199,6 +200,11 @@ void TrayStatusWindow::setupNotifyIcon()
     connect(m_notifyIcon, &NotifyIcon::activated, this, &TrayStatusWindow::hidePopup);
 }
 
+void TrayStatusWindow::setupMyIpFetcher()
+{
+    connect(myIpFetcher(), &MyIpFetcher::fetched, this, &TrayStatusWindow::onMyIpFetched);
+}
+
 void TrayStatusWindow::updateState()
 {
     const FirewallConf &conf = Fort::conf();
@@ -238,21 +244,19 @@ void TrayStatusWindow::updateMyIp()
     if (!showMyIp)
         return;
 
-    if (!m_myIpFetcher) {
-        m_myIpFetcher = new MyIpFetcher(this);
-
-        connect(m_myIpFetcher, &MyIpFetcher::fetched, this, [&] {
-            setMyIpRow();
-
-            if (isVisible()) {
-                updatePlacement();
-            }
-        });
-    }
-
-    m_myIpFetcher->fetchIfExpired();
+    myIpFetcher()->fetchIfExpired();
 
     setMyIpRow();
+}
+
+void TrayStatusWindow::onMyIpFetched()
+{
+    // The hidden window or row is updated on showing
+    if (!m_valueLabels[RowMyIp]->isVisible())
+        return;
+
+    setMyIpRow();
+    updatePlacement();
 }
 
 // Next to the icon, not covering it (an auto-hidden taskbar and the hidden icons' flyout are in
@@ -299,7 +303,7 @@ void TrayStatusWindow::setRow(
 
 void TrayStatusWindow::setMyIpRow()
 {
-    const MyIpInfo &info = m_myIpFetcher->info();
+    const MyIpInfo &info = myIpFetcher()->info();
 
     setRow(RowMyIp, tr("My IP"), myIpText(info), CountryRange::countryIconPath(info.country));
 }
