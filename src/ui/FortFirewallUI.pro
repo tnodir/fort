@@ -71,6 +71,7 @@ SOURCES += \
     control/command/controlcommandreport.cpp \
     control/command/controlcommandrpc.cpp \
     control/command/controlcommandrule.cpp \
+    control/command/controlcommandscenario.cpp \
     control/command/controlcommandsimulate.cpp \
     control/command/controlcommandtraffic.cpp \
     control/command/controlcommandui.cpp \
@@ -579,6 +580,7 @@ HEADERS += \
     control/command/controlcommandreport.h \
     control/command/controlcommandrpc.h \
     control/command/controlcommandrule.h \
+    control/command/controlcommandscenario.h \
     control/command/controlcommandsimulate.h \
     control/command/controlcommandtraffic.h \
     control/command/controlcommandui.h \

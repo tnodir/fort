@@ -26,6 +26,7 @@ enum Command : quint8 {
     CommandDns,
     CommandPeriod,
     CommandProxy,
+    CommandScenario,
     CommandSimulate,
     CommandConn,
     CommandTraffic,

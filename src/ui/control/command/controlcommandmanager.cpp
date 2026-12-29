@@ -25,6 +25,7 @@
 #include "controlcommandreport.h"
 #include "controlcommandrpc.h"
 #include "controlcommandrule.h"
+#include "controlcommandscenario.h"
 #include "controlcommandsimulate.h"
 #include "controlcommandtraffic.h"
 #include "controlcommandui.h"
@@ -49,6 +50,7 @@ inline constexpr ControlCommandAddr commandAddr;
 inline constexpr ControlCommandDns commandDns;
 inline constexpr ControlCommandPeriod commandPeriod;
 inline constexpr ControlCommandProxy commandProxy;
+inline constexpr ControlCommandScenario commandScenario;
 inline constexpr ControlCommandSimulate commandSimulate;
 inline constexpr ControlCommandConn commandConn;
 inline constexpr ControlCommandTraffic commandTraffic;
@@ -76,6 +78,7 @@ inline constexpr const ControlCommandBase *commandList[] = {
     &commandDns, // Control::CommandDns,
     &commandPeriod, // Control::CommandPeriod,
     &commandProxy, // Control::CommandProxy,
+    &commandScenario, // Control::CommandScenario,
     &commandSimulate, // Control::CommandSimulate,
     &commandConn, // Control::CommandConn,
     &commandTraffic, // Control::CommandTraffic,

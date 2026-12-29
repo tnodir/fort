@@ -1,0 +1,314 @@
+#include "controlcommandscenario.h"
+
+#include <conf/confscenariomanager.h>
+#include <conf/firewallconf.h>
+#include <conf/scenario.h>
+#include <fortglobal.h>
+
+#include "controlcommandutil.h"
+
+using namespace Fort;
+
+namespace {
+
+enum ScenarioAction : qint8 {
+    ScenarioActionInvalid = -1,
+    ScenarioActionList = 0,
+    ScenarioActionReport,
+    ScenarioActionSwitch,
+    ScenarioActionAdd,
+    ScenarioActionSet,
+    ScenarioActionDel,
+};
+
+ScenarioAction scenarioActionByText(const QString &commandText)
+{
+    // Sync with enum ScenarioAction
+    static const QStringList names = { "list", "report", "switch", "add", "set", "del" };
+
+    return ScenarioAction(names.indexOf(commandText));
+}
+
+int scenarioActionArgsCount(ScenarioAction scenarioAction)
+{
+    switch (scenarioAction) {
+    case ScenarioActionList:
+    case ScenarioActionReport:
+        return 1;
+    case ScenarioActionSet:
+        return 3; // with the fields' arguments
+    default:
+        return 2;
+    }
+}
+
+QVariantMap scenarioFields(const Scenario &scenario, const FirewallConf &conf)
+{
+    return {
+        { "filterMode", ControlCommandUtil::filterModeNames().value(conf.filterMode()) },
+        { "block", ControlCommandUtil::blockTrafficNames().value(conf.blockTrafficIndex()) },
+        { "filterLocals", conf.filterLocals() },
+        { "filterLocalNet", conf.filterLocalNet() },
+        { "speedLimiterEnabled", conf.speedLimiterEnabled() },
+        { "proxyEnabled", conf.proxyEnabled() },
+        { "allPrograms", scenario.defaultProxy.allPrograms },
+        { "proxy", QVariant::fromValue(scenario.defaultProxy.proxyId) },
+        { "groups", ControlCommandUtil::maskIds(scenario.groupsOnMask) },
+        { "name", scenario.name },
+        { "notes", scenario.notes },
+    };
+}
+
+bool fillScenarioName(ProcessCommandResult &r, Scenario &scenario, const QString &name)
+{
+    if (name.isEmpty() && scenario.scenarioId != Scenario::DefaultId) {
+        r.errorMessage = ControlCommandUtil::invalidValueText("name", name);
+        return false;
+    }
+
+    scenario.name = name;
+
+    return true;
+}
+
+bool fillScenarioProxy(ProcessCommandResult &r, Scenario &scenario, const QVariantMap &fields)
+{
+    const uint proxyId = fields["proxy"].toUInt();
+
+    if (proxyId != 0 && !ControlCommandUtil::proxyExists(proxyId)) {
+        r.errorMessage = "Proxy not found";
+        return false;
+    }
+
+    scenario.defaultProxy = {
+        .allPrograms = fields["allPrograms"].toBool(),
+        .proxyId = quint8(proxyId),
+    };
+
+    return true;
+}
+
+bool fillScenarioGroups(ProcessCommandResult &r, Scenario &scenario, const QVariantMap &fields)
+{
+    const quint32 groupsMask = ControlCommandUtil::idsMask(fields["groups"]);
+
+    if (!ControlCommandUtil::groupsExist(groupsMask)) {
+        r.errorMessage = "Group not found";
+        return false;
+    }
+
+    scenario.groupsOnMask = groupsMask;
+
+    return true;
+}
+
+bool fillScenarioOptions(ProcessCommandResult &r, Scenario &scenario, const QVariantMap &fields)
+{
+    if (!fillScenarioName(r, scenario, fields["name"].toString()))
+        return false;
+
+    scenario.notes = fields["notes"].toString();
+
+    return fillScenarioProxy(r, scenario, fields) && fillScenarioGroups(r, scenario, fields);
+}
+
+bool fillScenarioFlags(ProcessCommandResult &r, FirewallConf &conf, const QVariantMap &fields)
+{
+    const int filterMode = ControlCommandUtil::nameIndex(
+            fields, "filterMode", ControlCommandUtil::filterModeNames(), r.errorMessage);
+    if (filterMode < 0)
+        return false;
+
+    const int blockTrafficIndex = ControlCommandUtil::nameIndex(
+            fields, "block", ControlCommandUtil::blockTrafficNames(), r.errorMessage);
+    if (blockTrafficIndex < 0)
+        return false;
+
+    conf.setFilterMode(FirewallConf::FilterMode(filterMode));
+    conf.setBlockTrafficIndex(blockTrafficIndex);
+    conf.setFilterLocals(fields["filterLocals"].toBool());
+    conf.setFilterLocalNet(fields["filterLocalNet"].toBool());
+    conf.setSpeedLimiterEnabled(fields["speedLimiterEnabled"].toBool());
+    conf.setProxyEnabled(fields["proxyEnabled"].toBool());
+
+    return true;
+}
+
+bool parseScenarioFields(ProcessCommandResult &r, Scenario &scenario, const Scenario &original,
+        const QVariantList &args)
+{
+    FirewallConf conf(original.flags);
+
+    QVariantMap fields = scenarioFields(original, conf);
+
+    scenario = original;
+
+    if (!ControlCommandUtil::parseFieldArgs(args, 2, fields, r.errorMessage))
+        return false;
+
+    if (!fillScenarioOptions(r, scenario, fields) || !fillScenarioFlags(r, conf, fields))
+        return false;
+
+    scenario.flags = conf.scenarioFlags();
+
+    return true;
+}
+
+QVariantMap scenarioObject(const Scenario &scenario)
+{
+    const FirewallConf conf(scenario.flags);
+
+    QVariantMap fields = scenarioFields(scenario, conf);
+    fields.insert("name", scenario.displayName());
+    fields.insert("active", scenario.scenarioId == Fort::conf().scenarioId());
+    fields.insert("id", QVariant::fromValue(scenario.scenarioId));
+
+    return fields;
+}
+
+bool listScenarios(ProcessCommandResult &r)
+{
+    return ControlCommandUtil::listObjects(
+            r, [](const auto &func) { return confScenarioManager()->walkScenarios(func); },
+            scenarioObject);
+}
+
+bool reportActiveScenario(ProcessCommandResult &r)
+{
+    Scenario scenario;
+
+    if (!confScenarioManager()->loadScenarioById(scenario, Fort::conf().scenarioId())) {
+        ControlCommandUtil::setErrorResult(r, "Scenario not found");
+        return true;
+    }
+
+    return ControlCommandUtil::setObjectResult(r, scenarioObject(scenario));
+}
+
+bool addScenario(ProcessCommandResult &r, const QVariantList &args)
+{
+    Scenario original = confScenarioManager()->newScenario();
+    original.name = args.value(1).toString();
+
+    Scenario scenario;
+    if (!parseScenarioFields(r, scenario, original, args))
+        return false;
+
+    if (!confScenarioManager()->addScenario(scenario)) {
+        r.errorMessage = "Cannot add the Scenario";
+        return false;
+    }
+
+    r.errorMessage = QString::number(scenario.scenarioId);
+
+    return true;
+}
+
+bool setScenario(ProcessCommandResult &r, const Scenario &original, const QVariantList &args)
+{
+    Scenario scenario;
+    if (!parseScenarioFields(r, scenario, original, args))
+        return false;
+
+    if (!confScenarioManager()->updateScenario(scenario, original)) {
+        r.errorMessage = "Cannot change the Scenario";
+        return false;
+    }
+
+    return true;
+}
+
+bool switchScenario(ProcessCommandResult &r, const Scenario &scenario)
+{
+    if (!confScenarioManager()->switchScenario(scenario.scenarioId)) {
+        r.errorMessage = "Cannot switch the Scenario";
+        return false;
+    }
+
+    return true;
+}
+
+bool deleteScenario(ProcessCommandResult &r, const Scenario &scenario)
+{
+    if (scenario.scenarioId == Scenario::DefaultId) {
+        r.errorMessage = "The default Scenario cannot be deleted";
+        return false;
+    }
+
+    if (!confScenarioManager()->deleteScenario(scenario.scenarioId)) {
+        r.errorMessage = "Cannot delete the Scenario";
+        return false;
+    }
+
+    return true;
+}
+
+bool processSavedScenarioAction(
+        ProcessCommandResult &r, ScenarioAction scenarioAction, const QVariantList &args)
+{
+    Scenario scenario;
+
+    if (!confScenarioManager()->loadScenarioById(scenario, args.value(1).toInt())) {
+        ControlCommandUtil::setErrorResult(r, "Scenario not found");
+        return true;
+    }
+
+    switch (scenarioAction) {
+    case ScenarioActionSet:
+        return setScenario(r, scenario, args);
+    case ScenarioActionDel:
+        return deleteScenario(r, scenario);
+    default:
+        return switchScenario(r, scenario);
+    }
+}
+
+}
+
+bool ControlCommandScenario::checkArgs(const QVariantList &args, ProcessCommandResult &r) const
+{
+    const ScenarioAction scenarioAction = scenarioActionByText(args.value(0).toString());
+
+    if (scenarioAction == ScenarioActionInvalid
+            || args.size() < scenarioActionArgsCount(scenarioAction)) {
+        r.errorMessage = "Usage: scenario list|report | scenario switch|del <scenario-id>"
+                         " | scenario add <scenario-name> [<key>=<value>...]"
+                         " | scenario set <scenario-id> <key>=<value>...;"
+                         " <key>: filterMode (learn|ask|block|allow|ignore),"
+                         " block (no|inet|lan|inet-lan|all), filterLocals, filterLocalNet,"
+                         " speedLimiterEnabled, proxyEnabled, proxy (<proxy-id>, 0 is off),"
+                         " allPrograms, groups (<group-id>,...), name, notes";
+        return false;
+    }
+
+    return true;
+}
+
+bool ControlCommandScenario::processCommand(
+        const ProcessCommandArgs &p, ProcessCommandResult &r) const
+{
+    const ScenarioAction scenarioAction = scenarioActionByText(p.args.value(0).toString());
+
+    switch (scenarioAction) {
+    case ScenarioActionList:
+        return listScenarios(r);
+    case ScenarioActionReport:
+        return reportActiveScenario(r);
+    case ScenarioActionAdd:
+        return addScenario(r, p.args);
+    default:
+        return processSavedScenarioAction(r, scenarioAction, p.args);
+    }
+}
+
+bool ControlCommandScenario::isReadOnly(const QVariantList &args) const
+{
+    const ScenarioAction scenarioAction = scenarioActionByText(args.value(0).toString());
+
+    return scenarioAction == ScenarioActionList || scenarioAction == ScenarioActionReport;
+}
+
+bool ControlCommandScenario::supportsJson(const QVariantList &args) const
+{
+    return isReadOnly(args);
+}

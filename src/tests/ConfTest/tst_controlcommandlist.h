@@ -39,6 +39,7 @@
 #include <control/command/controlcommandprog.h>
 #include <control/command/controlcommandproxy.h>
 #include <control/command/controlcommandrule.h>
+#include <control/command/controlcommandscenario.h>
 #include <control/command/controlcommandsimulate.h>
 #include <control/command/controlcommandzone.h>
 #include <fortglobal.h>
@@ -187,6 +188,9 @@ TEST_F(ControlCommandListTest, supportsJson)
     ASSERT_FALSE(ControlCommandZone().supportsJson({ "get-text", "1", "a.txt" }));
     ASSERT_TRUE(ControlCommandGroup().supportsJson({ "list" }));
     ASSERT_FALSE(ControlCommandGroup().supportsJson({ "report", "1" }));
+    ASSERT_TRUE(ControlCommandScenario().supportsJson({ "list" }));
+    ASSERT_TRUE(ControlCommandScenario().supportsJson({ "report" }));
+    ASSERT_FALSE(ControlCommandScenario().supportsJson({ "switch", "1" }));
 
     // The missing <zone-id> is reported by the command's usage
     ASSERT_TRUE(ControlCommandZone().supportsJson({ "get" }));
@@ -543,6 +547,138 @@ TEST_F(ControlCommandListTest, group)
 
     // The report's codes stay
     ASSERT_EQ(int(process(ControlCommandGroup(), { "report", "1" }).commandResult), 71);
+}
+
+TEST_F(ControlCommandListTest, scenario)
+{
+    const ControlCommandScenario command;
+
+    auto &conf = Fort::conf();
+    conf.setFilterMode(FirewallConf::ModeAskToConnect);
+    conf.setSpeedLimiterEnabled(true);
+
+    Group group;
+    group.groupName = "Main";
+    ASSERT_TRUE(m_confGroupManager.addOrUpdateGroup(group));
+
+    // The current values
+    const QString line = "active=%1 allPrograms=0 block=%2 filterLocalNet=0 filterLocals=0"
+                         " filterMode=ask groups=1 id=%3 name=%4 notes= proxy=0 proxyEnabled=0"
+                         " speedLimiterEnabled=1";
+    const QString defaultLine = line.arg("1", "no", "1", "Default");
+
+    ASSERT_EQ(list(command), QStringList(defaultLine));
+    ASSERT_EQ(process(command, { "report" }).errorMessage, defaultLine);
+
+    // Add a copy of the current values with the edited ones
+    const ProcessCommandResult addResult = process(command, { "add", "Public", "block=lan" });
+    ASSERT_TRUE(addResult.ok) << addResult.errorMessage.toStdString();
+    ASSERT_EQ(addResult.errorMessage, "2");
+    ASSERT_EQ(list(command), QStringList({ defaultLine, line.arg("0", "lan", "2", "Public") }));
+    ASSERT_EQ(conf.blockTrafficIndex(), FirewallConf::BlockTrafficNone);
+
+    ASSERT_TRUE(process(command, { "switch", "2" }).ok);
+    ASSERT_EQ(conf.blockTrafficIndex(), FirewallConf::BlockTrafficLan);
+
+    const QJsonObject object = json(command, { "report" }).object();
+    ASSERT_EQ(object["id"].toInt(), 2);
+    ASSERT_TRUE(object["active"].toBool());
+    ASSERT_EQ(object["groups"].toArray(), QJsonArray { 1 });
+    ASSERT_EQ(json(command, { "list" }).array().at(1).toObject(), object);
+
+    // The active one is deleted: the default one gets active
+    ASSERT_TRUE(process(command, { "del", "2" }).ok);
+    ASSERT_EQ(list(command), QStringList(defaultLine));
+    ASSERT_EQ(conf.blockTrafficIndex(), FirewallConf::BlockTrafficNone);
+}
+
+TEST_F(ControlCommandListTest, scenarioSet)
+{
+    const ControlCommandScenario command;
+
+    ASSERT_TRUE(process(command, { "add", "Public" }).ok);
+
+    for (const char *groupName : { "Main", "Games", "Work" }) {
+        Group group;
+        group.groupName = groupName;
+        ASSERT_TRUE(m_confGroupManager.addOrUpdateGroup(group));
+    }
+
+    Proxy proxy;
+    proxy.name = "Proxy";
+    proxy.host = "127.0.0.1";
+    proxy.port = 1080;
+    ASSERT_TRUE(m_confProxyManager.addOrUpdateProxy(proxy));
+
+    ASSERT_TRUE(process(command,
+            { "set", "2", "filterMode=allow", "block=inet", "filterLocals=1", "filterLocalNet=1",
+                    "speedLimiterEnabled=0", "proxyEnabled=1", "proxy=1", "allPrograms=1",
+                    "groups=1,3", "name=Cafe", "notes=N" })
+                    .ok);
+    ASSERT_EQ(list(command).value(1),
+            "active=0 allPrograms=1 block=inet filterLocalNet=1 filterLocals=1 filterMode=allow"
+            " groups=1,3 id=2 name=Cafe notes=N proxy=1 proxyEnabled=1 speedLimiterEnabled=0");
+
+    // The shown name isn't saved with other fields
+    Scenario scenario;
+    ASSERT_TRUE(process(command, { "set", "1", "notes=N" }).ok);
+    ASSERT_TRUE(m_confScenarioManager.loadScenarioById(scenario, 1));
+    ASSERT_TRUE(scenario.name.isEmpty());
+
+    // The flags missing in the Scenario are the current ones
+    ASSERT_TRUE(DbQuery(m_confManager.sqliteDb())
+                    .sql("UPDATE scenario SET flags = '{\"proxyEnabled\":true}'"
+                         "  WHERE scenario_id = 2;")
+                    .executeOk());
+    ASSERT_TRUE(process(command, { "set", "2", "filterLocals=1" }).ok);
+    ASSERT_TRUE(m_confScenarioManager.loadScenarioById(scenario, 2));
+    QVariantMap flags = Fort::conf().scenarioFlags();
+    flags["filterLocals"] = true;
+    flags["proxyEnabled"] = true;
+    ASSERT_EQ(scenario.flags, flags);
+}
+
+TEST_F(ControlCommandListTest, scenarioErrors)
+{
+    const ControlCommandScenario command;
+
+    ASSERT_TRUE(process(command, { "add", "Public" }).ok);
+
+    const QStringList lines = list(command);
+
+    // Not in the DB; 257 isn't cut to 1
+    for (const char *scenarioId : { "3", "0", "257", "A" }) {
+        for (const QVariantList &args : { QVariantList { "switch", scenarioId },
+                     { "del", scenarioId }, { "set", scenarioId, "notes=N" } }) {
+            const ProcessCommandResult r = process(command, args);
+            ASSERT_EQ(r.commandResult, Control::CommandResultError) << scenarioId;
+            ASSERT_EQ(r.errorMessage, "Scenario not found") << scenarioId;
+        }
+    }
+
+    for (const QVariantList &args : { QVariantList {}, { "off" }, { "switch" }, { "set", "2" },
+                 { "add" }, { "add", "" }, { "del", "1" }, { "set", "2", "name=" },
+                 { "set", "2", "filterMode=no" }, { "set", "2", "block=ask" },
+                 { "set", "2", "proxy=1" }, { "set", "2", "groups=33" }, { "set", "2", "id=3" } }) {
+        const ProcessCommandResult r = process(command, args);
+        ASSERT_FALSE(r.ok) << args.value(2).toString().toStdString();
+        ASSERT_FALSE(r.errorMessage.isEmpty());
+    }
+
+    // One of the Groups is missing
+    Group group;
+    group.groupName = "Main";
+    group.enabled = false;
+    ASSERT_TRUE(m_confGroupManager.addOrUpdateGroup(group));
+
+    for (const QVariantList &args :
+            { QVariantList { "set", "2", "groups=1,2" }, { "add", "Work", "groups=1,2" } }) {
+        const ProcessCommandResult r = process(command, args);
+        ASSERT_FALSE(r.ok);
+        ASSERT_EQ(r.errorMessage, "Group not found");
+    }
+
+    ASSERT_EQ(list(command), lines);
 }
 
 TEST_F(ControlCommandListTest, backupClientPath)
@@ -916,6 +1052,7 @@ TEST_F(ControlCommandListTest, readOnlyDb)
     ASSERT_EQ(list(ControlCommandProxy()).size(), 1);
     ASSERT_EQ(list(ControlCommandZone()).size(), 1);
     ASSERT_EQ(list(ControlCommandGroup()).size(), 1);
+    ASSERT_EQ(list(ControlCommandScenario()).size(), 1);
 
     m_ioc.set<ConfManager>(m_confManager);
 }
