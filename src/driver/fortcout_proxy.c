@@ -144,7 +144,8 @@ static void fort_callout_proxy_set_relay(PFORT_CONF_META_CONN conn, UINT32 proce
 
     conn->image_name = fort_pstree_get_proc_image_name(&fort_device()->ps_tree, process_id);
 
-    if (conn->image_name == NULL) {
+    /* The System isn't in the processes' tree */
+    if (conn->image_name == NULL && process_id != FORT_SYSTEM_PROCESS_ID) {
         conn->relay_unknown = TRUE;
         return; /* the client's process has exited */
     }

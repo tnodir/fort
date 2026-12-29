@@ -83,15 +83,27 @@ inline static FORT_APP_PATH fort_callout_meta_process_path(const FWP_BYTE_BLOB *
     return emptyPath;
 }
 
+inline static FORT_APP_PATH fort_callout_system_process_path(void)
+{
+    const FORT_APP_PATH path = {
+        .len = sizeof(L"System") - sizeof(WCHAR), /* chop terminating zero */
+        .buffer = L"System",
+    };
+
+    return path;
+}
+
 /* The path is followed by its terminating zero */
 inline static FORT_APP_PATH fort_callout_ale_process_path(
         PCFORT_CONF_META_CONN conn, const FWP_BYTE_BLOB *metaPath)
 {
-    if (conn->image_name == NULL) {
-        return fort_callout_meta_process_path(metaPath);
+    if (conn->image_name != NULL) {
+        return fort_psname_path(conn->image_name);
     }
 
-    return fort_psname_path(conn->image_name);
+    /* The meta path of the relay's connection is the Service's */
+    return conn->proxy_relay ? fort_callout_system_process_path()
+                             : fort_callout_meta_process_path(metaPath);
 }
 
 static void fort_callout_ale_fill_meta_path(
