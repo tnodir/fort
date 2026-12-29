@@ -40,8 +40,13 @@ bool setConfFlags(ProcessCommandResult &r, const QVariantList &args)
 
     QVariantMap flags = conf.flagsToVariant().toMap();
 
+    // Changed by ConfScenarioManager only, with the Scenario's values
+    const QVariant scenarioId = flags.take("scenarioId");
+
     if (!ControlCommandUtil::parseFieldArgs(args, 1, flags, r.errorMessage))
         return false;
+
+    flags.insert("scenarioId", scenarioId);
 
     conf.flagsFromVariant(flags);
 

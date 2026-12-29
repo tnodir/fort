@@ -66,6 +66,16 @@ const char *const sqlUpdateGroupName = "UPDATE app_group SET name = ?2 WHERE gro
 
 const char *const sqlUpdateGroupEnabled = "UPDATE app_group SET enabled = ?2 WHERE group_id = ?1;";
 
+const char *const sqlSelectEnabledGroupsMask =
+        "SELECT COALESCE(SUM(1 << (group_id - 1)), 0) FROM app_group"
+        "  WHERE enabled AND group_id BETWEEN 1 AND ?1;";
+
+const char *const sqlUpdateEnabledGroupsMask =
+        "UPDATE app_group SET enabled = (?1 >> (group_id - 1)) & 1;";
+
+const char *const sqlUpdateScenariosGroup = "UPDATE scenario"
+                                            "  SET groups_on_mask = (groups_on_mask & ~?1) | ?2;";
+
 bool driverWriteGroups(ConfBuffer &confBuf, bool onlyFlags = false)
 {
     if (confBuf.hasError()) {
@@ -142,40 +152,9 @@ QStringList ConfGroupManager::groupNamesByMask(quint32 groupsMask)
 
 bool ConfGroupManager::addOrUpdateGroup(Group &group)
 {
-    bool ok = true;
-
-    beginWriteTransaction();
-
     const bool isNew = (group.groupId == 0);
-    if (isNew) {
-        group.groupId = DbQuery(sqliteDb(), &ok)
-                                .sql(sqlSelectGroupIds)
-                                .vars({ ConfUtil::groupMaxCount() })
-                                .getFreeId(/*maxId=*/ConfUtil::groupMaxCount());
-    }
 
-    if (ok) {
-        const QVariantList vars = {
-            group.groupId,
-            group.groupName,
-            group.notes,
-            group.enabled,
-            group.exclusive,
-            group.periodEnabled,
-            DbVar::nullable(group.periodId),
-            DbVar::nullable(group.ruleId),
-            DateUtil::now(),
-        };
-
-        DbQuery(sqliteDb(), &ok)
-                .sql(isNew ? sqlInsertGroup : sqlUpdateGroup)
-                .vars(vars)
-                .executeOk();
-    }
-
-    endTransaction(ok);
-
-    if (!ok)
+    if (!saveGroup(group, isNew))
         return false;
 
     if (isNew) {
@@ -199,11 +178,11 @@ bool ConfGroupManager::deleteGroup(quint8 groupId)
     beginWriteTransaction();
 
     if (DbQuery(sqliteDb(), &ok).sql(sqlDeleteGroup).vars({ groupId }).executeOk()) {
-        const quint32 groupBit = (quint32(1) << (groupId - 1));
-        const QVariantList vars = { groupBit };
+        const QVariantList vars = { Group::groupBit(groupId) };
 
-        // Delete the Group from Programs
-        DbQuery(sqliteDb(), &ok).sql(sqlDeleteAppGroup).vars(vars).executeOk();
+        // Delete the Group from Programs and Scenarios
+        ok = DbQuery(sqliteDb()).sql(sqlDeleteAppGroup).vars(vars).executeOk()
+                && saveScenariosGroup(groupId, /*enabled=*/false);
     }
 
     endTransaction(ok);
@@ -232,11 +211,30 @@ bool ConfGroupManager::updateGroupEnabled(quint8 groupId, bool enabled)
     if (!executeWrite(sqlUpdateGroupEnabled, { groupId, enabled }))
         return false;
 
-    emit groupUpdated();
-
-    updateDriverGroupFlags(); // the Group's Time Period may keep it inactive
+    applyEnabledGroups();
 
     return true;
+}
+
+quint32 ConfGroupManager::enabledGroupsMask() const
+{
+    return DbQuery(sqliteDb())
+            .sql(sqlSelectEnabledGroupsMask)
+            .vars({ ConfUtil::groupMaxCount() })
+            .execute()
+            .toUInt();
+}
+
+bool ConfGroupManager::saveEnabledGroupsMask(quint32 groupsMask)
+{
+    return DbQuery(sqliteDb()).sql(sqlUpdateEnabledGroupsMask).vars({ groupsMask }).executeOk();
+}
+
+void ConfGroupManager::applyEnabledGroups()
+{
+    emit groupUpdated();
+
+    updateDriverGroupFlags(); // the Groups' Time Periods may keep them inactive
 }
 
 bool ConfGroupManager::loadGroupById(Group &group, int groupId) const
@@ -301,7 +299,7 @@ quint32 ConfGroupManager::activeGroupsMask() const
 
         if (group.enabled
                 && confTimePeriodManager->isTimePeriodActive(group.periodEnabled, group.periodId)) {
-            activeMask |= (quint32(1) << (group.groupId - 1));
+            activeMask |= Group::groupBit(group.groupId);
         }
 
         return true;
@@ -319,6 +317,56 @@ void ConfGroupManager::setupGroupNamesCache()
 void ConfGroupManager::clearGroupNamesCache()
 {
     m_groupNamesCache.clear();
+}
+
+bool ConfGroupManager::saveGroup(Group &group, bool isNew)
+{
+    bool ok = true;
+
+    beginWriteTransaction();
+
+    if (isNew) {
+        group.groupId = DbQuery(sqliteDb(), &ok)
+                                .sql(sqlSelectGroupIds)
+                                .vars({ ConfUtil::groupMaxCount() })
+                                .getFreeId(/*maxId=*/ConfUtil::groupMaxCount());
+
+        // Else the Group is off in the other Scenarios
+        ok = ok && saveScenariosGroup(group.groupId, group.enabled);
+    }
+
+    if (ok) {
+        const QVariantList vars = {
+            group.groupId,
+            group.groupName,
+            group.notes,
+            group.enabled,
+            group.exclusive,
+            group.periodEnabled,
+            DbVar::nullable(group.periodId),
+            DbVar::nullable(group.ruleId),
+            DateUtil::now(),
+        };
+
+        DbQuery(sqliteDb(), &ok)
+                .sql(isNew ? sqlInsertGroup : sqlUpdateGroup)
+                .vars(vars)
+                .executeOk();
+    }
+
+    endTransaction(ok);
+
+    return ok;
+}
+
+bool ConfGroupManager::saveScenariosGroup(quint8 groupId, bool enabled)
+{
+    const quint32 groupBit = Group::groupBit(groupId);
+
+    return DbQuery(sqliteDb())
+            .sql(sqlUpdateScenariosGroup)
+            .vars({ groupBit, enabled ? groupBit : 0 })
+            .executeOk();
 }
 
 void ConfGroupManager::fillGroup(Group &group, const SqliteStmt &stmt)

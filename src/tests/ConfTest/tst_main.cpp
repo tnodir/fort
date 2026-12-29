@@ -4,6 +4,7 @@
 #include "tst_confmigration.h"
 #include "tst_confproxymanager.h"
 #include "tst_confrulemanager.h"
+#include "tst_confscenariomanager.h"
 #include "tst_confzonemanager.h"
 #include "tst_controlcommandlist.h"
 #include "tst_controlcommandmode.h"

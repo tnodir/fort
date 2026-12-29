@@ -1664,7 +1664,7 @@ TEST_F(ConfUtilTest, flagsToSave)
     const QStringList groupsKeys = { "activePeriodEnabled", "activePeriodId", "allowAllNew",
         "appAllowAll", "appBlockAll", "askToConnect", "blockInetTraffic", "blockLanTraffic",
         "blockTraffic", "defaultProxyAll", "defaultProxyId", "filterEnabled", "filterLocalNet",
-        "filterLocals", "proxyEnabled", "speedLimiterEnabled" };
+        "filterLocals", "proxyEnabled", "scenarioId", "speedLimiterEnabled" };
 
     QStringList otherKeys = allKeys;
     for (const auto &key : groupsKeys) {
@@ -1789,9 +1789,11 @@ TEST_F(ConfUtilTest, autoLearnSeconds)
     // The initial one: the default duration
     ASSERT_EQ(ini.initialAutoLearnSeconds(), DEFAULT_AUTO_LEARN_SECONDS);
     ASSERT_EQ(ini.autoLearnSeconds(), DEFAULT_AUTO_LEARN_SECONDS);
+    ASSERT_TRUE(ini.isInitialAutoLearn());
 
     // Left
     ini.saveInitialAutoLearnSeconds(0);
+    ASSERT_FALSE(ini.isInitialAutoLearn());
     ASSERT_EQ(ini.initialAutoLearnSeconds(), 0);
     ASSERT_EQ(ini.autoLearnSeconds(), 0);
 
@@ -1805,6 +1807,7 @@ TEST_F(ConfUtilTest, autoLearnSeconds)
     ini.setAutoLearnSeconds(0);
     ini.saveAndClear();
     ASSERT_EQ(ini.autoLearnSeconds(), 0);
+    ASSERT_FALSE(ini.isInitialAutoLearn());
 
     // Read from the file
     IniFileSettings fileSettings(filePath);

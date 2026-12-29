@@ -25,13 +25,16 @@
 #include <conf/confmanager.h>
 #include <conf/confproxymanager.h>
 #include <conf/confrulemanager.h>
+#include <conf/confscenariomanager.h>
 #include <conf/conftimeperiodmanager.h>
 #include <conf/confzonemanager.h>
 #include <conf/firewallconf.h>
 #include <conf/group.h>
 #include <conf/proxy.h>
+#include <conf/scenario.h>
 #include <conf/zone.h>
 #include <control/command/controlcommandbackup.h>
+#include <control/command/controlcommandconf.h>
 #include <control/command/controlcommandgroup.h>
 #include <control/command/controlcommandprog.h>
 #include <control/command/controlcommandproxy.h>
@@ -110,6 +113,7 @@ protected:
     ConfGroupManager m_confGroupManager;
     ConfProxyManager m_confProxyManager;
     ConfRuleManager m_confRuleManager;
+    ConfScenarioManager m_confScenarioManager;
     ConfTimePeriodManager m_confTimePeriodManager;
     ConfZoneManager m_confZoneManager;
     ZoneListModel m_zoneListModel;
@@ -131,6 +135,7 @@ void ControlCommandListTest::SetUp()
     m_ioc.set<ConfGroupManager>(m_confGroupManager);
     m_ioc.set<ConfProxyManager>(m_confProxyManager);
     m_ioc.set<ConfRuleManager>(m_confRuleManager);
+    m_ioc.set<ConfScenarioManager>(m_confScenarioManager);
     m_ioc.set<ConfTimePeriodManager>(m_confTimePeriodManager);
     m_ioc.set<ConfZoneManager>(m_confZoneManager);
     m_ioc.set<ZoneListModel>(m_zoneListModel);
@@ -235,6 +240,48 @@ TEST_F(ControlCommandListTest, json)
     zone.sourceCode = "tasix";
     ASSERT_TRUE(m_confZoneManager.addOrUpdateZone(zone));
     ASSERT_FALSE(json(ControlCommandZone(), { "get", "1" }).object().contains("text"));
+}
+
+// The active Scenario is changed by its switch only
+TEST_F(ControlCommandListTest, confScenarioId)
+{
+    const ControlCommandConf command;
+
+    const auto &conf = Fort::conf();
+
+    Scenario scenario = m_confScenarioManager.newScenario();
+    scenario.name = "Home";
+    ASSERT_TRUE(m_confScenarioManager.addScenario(scenario));
+    ASSERT_TRUE(m_confScenarioManager.switchScenario(scenario.scenarioId));
+    ASSERT_EQ(json(command, { "get" }).object()["scenarioId"].toInt(), 2);
+
+    // Nothing is set with the rejected key
+    const ProcessCommandResult r = process(command, { "set", "stealthMode=1", "scenarioId=1" });
+    ASSERT_FALSE(r.ok);
+    ASSERT_EQ(r.errorMessage, "Invalid field: scenarioId=1");
+    ASSERT_FALSE(conf.stealthMode());
+    ASSERT_EQ(conf.scenarioId(), 2);
+
+    ASSERT_TRUE(process(command, { "set", "stealthMode=1" }).ok);
+    ASSERT_TRUE(conf.stealthMode());
+    ASSERT_EQ(conf.scenarioId(), 2);
+
+    // The client's stale one
+    FirewallConf clientConf;
+    clientConf.copyFlags(conf);
+    clientConf.setStealthMode(false);
+    clientConf.setScenarioId(Scenario::DefaultId);
+    clientConf.resetEdited();
+    clientConf.setFlagsEdited(FirewallConf::AllFlagGroups);
+
+    ASSERT_TRUE(m_confManager.saveVariant(clientConf.toVariant(Fort::ini(), /*onlyEdited=*/true)));
+    ASSERT_FALSE(conf.stealthMode());
+    ASSERT_EQ(conf.scenarioId(), 2);
+
+    FirewallConf iniConf;
+    m_settings.readConfIni(iniConf);
+    ASSERT_FALSE(iniConf.stealthMode());
+    ASSERT_EQ(iniConf.scenarioId(), 2);
 }
 
 TEST_F(ControlCommandListTest, prog)
@@ -700,6 +747,32 @@ TEST_F(ControlCommandBackupTest, exportImport)
     ASSERT_EQ(closedTraffic, 1);
     ASSERT_EQ(appCount(), 0);
     ASSERT_EQ(m_closeCount, 1);
+}
+
+// The ini's active Scenario is of the imported DB
+TEST_F(ControlCommandBackupTest, importScenarios)
+{
+    const auto addScenario = [&](const QString &name) {
+        Scenario scenario = m_confScenarioManager.newScenario();
+        scenario.name = name;
+        return m_confScenarioManager.addScenario(scenario) ? scenario.scenarioId : 0;
+    };
+    const auto activeName = [&] {
+        Scenario scenario;
+        m_confScenarioManager.loadScenarioById(scenario, m_confManager.conf().scenarioId());
+        return scenario.name;
+    };
+
+    ASSERT_EQ(addScenario("Home"), 2);
+    ASSERT_TRUE(m_confScenarioManager.switchScenario(2));
+    ASSERT_TRUE(process("export"));
+
+    ASSERT_TRUE(m_confScenarioManager.deleteScenario(2));
+    ASSERT_EQ(addScenario("Work"), 2);
+    ASSERT_TRUE(process("import"));
+
+    ASSERT_EQ(m_confManager.conf().scenarioId(), 2);
+    ASSERT_EQ(activeName(), "Home");
 }
 
 TEST_F(ControlCommandBackupTest, importNoConf)

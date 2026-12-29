@@ -7,6 +7,8 @@
 class Group
 {
 public:
+    static constexpr quint32 groupBit(int groupId) { return quint32(1) << (groupId - 1); }
+
     bool isFlagsEqual(const Group &o) const;
     bool isOptionsEqual(const Group &o) const;
     bool isNameEqual(const Group &o) const;

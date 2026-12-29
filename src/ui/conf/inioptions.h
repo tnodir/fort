@@ -61,6 +61,12 @@ public:
     }
     void setAutoLearnSeconds(int v) { setValue("conf/autoLearnSeconds", v); }
 
+    // The Auto-Learn has the default duration, not the user's one
+    bool isInitialAutoLearn() const
+    {
+        return value("conf/autoLearnSeconds").isNull() && initialAutoLearnSeconds() != 0;
+    }
+
     // The Setup Wizard is shown on the start with a new conf, till it's closed
     bool setupWizardShown() const { return valueBool("conf/setupWizardShown"); }
     void setSetupWizardShown(bool v) { setValue("conf/setupWizardShown", v); }

@@ -100,6 +100,20 @@ CREATE TABLE proxy(
   mod_time INTEGER NOT NULL
 );
 
+CREATE TABLE scenario(
+  scenario_id INTEGER PRIMARY KEY, -- 1: the default one
+  proxy_all BOOLEAN NOT NULL DEFAULT 0,
+  proxy_id INTEGER, -- the Default Proxy
+  groups_on_mask INTEGER NOT NULL DEFAULT 0, -- enabled group ids bit mask
+  name TEXT NOT NULL,
+  notes TEXT,
+  flags TEXT NOT NULL DEFAULT '{}', -- JSON
+  mod_time INTEGER NOT NULL
+);
+
+-- The active scenario's values are saved on the switch to another one
+INSERT INTO scenario(scenario_id, name, mod_time) VALUES(1, '', 0);
+
 CREATE TABLE app(
   app_id INTEGER PRIMARY KEY AUTOINCREMENT, -- not reused: the driver's log refers to the ids
   origin_path TEXT,

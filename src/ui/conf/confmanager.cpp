@@ -29,6 +29,7 @@
 #include "confmigration.h"
 #include "confproxymanager.h"
 #include "confrulemanager.h"
+#include "confscenariomanager.h"
 #include "conftimeperiodmanager.h"
 #include "filtersimulator.h"
 
@@ -358,6 +359,7 @@ void ConfManager::load()
     applySavedConf(conf());
 
     if (settings()->isMaster()) {
+        confScenarioManager()->resetMissingScenario();
         confProxyManager()->resetMissingDefaultProxy();
     }
 }
@@ -482,7 +484,12 @@ bool ConfManager::saveVariant(const QVariant &confVar)
 {
     auto &ini = Fort::ini();
 
+    const quint8 scenarioId = conf().scenarioId();
+
     conf().fromVariant(ini, confVar, /*onlyEdited=*/true);
+
+    // Changed by ConfScenarioManager only: the client's one may be stale
+    conf().setScenarioId(scenarioId);
 
     if (!saveConf(conf(), ini))
         return false;

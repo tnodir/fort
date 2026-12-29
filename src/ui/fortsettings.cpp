@@ -624,6 +624,7 @@ void FortSettings::readConfIni(FirewallConf &conf) const
     conf.setLogDnsQueries(iniBool("logDnsQueries"));
     conf.setAppBlockAll(iniBool("appBlockAll", true));
     conf.setAppAllowAll(iniBool("appAllowAll"));
+    conf.setScenarioId(iniUInt("scenarioId", Scenario::DefaultId));
     ini()->endGroup();
 
     ini()->beginGroup("stat");
@@ -678,6 +679,7 @@ void FortSettings::writeConfIni(const FirewallConf &conf, IniOptions &iniOpt)
         setIniValue("logDnsQueries", conf.logDnsQueries());
         setIniValue("appBlockAll", conf.appBlockAll());
         setIniValue("appAllowAll", conf.appAllowAll());
+        setIniValue("scenarioId", conf.scenarioId());
         ini()->endGroup();
 
         ini()->beginGroup("stat");

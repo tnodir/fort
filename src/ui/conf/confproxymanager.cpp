@@ -71,6 +71,9 @@ const char *const sqlDeleteProxy = "DELETE FROM proxy WHERE proxy_id = ?1;";
 
 const char *const sqlDeleteAppProxy = "UPDATE app SET proxy_id = NULL WHERE proxy_id = ?1;";
 
+const char *const sqlDeleteScenarioProxy =
+        "UPDATE scenario SET proxy_id = NULL WHERE proxy_id = ?1;";
+
 const char *const sqlUpdateProxyName = "UPDATE proxy SET name = ?2 WHERE proxy_id = ?1;";
 
 // From sqlSelectProxyMasks' row
@@ -187,8 +190,9 @@ bool ConfProxyManager::deleteProxy(quint8 proxyId)
     const QVariantList vars = { proxyId };
 
     if (DbQuery(sqliteDb(), &ok).sql(sqlDeleteProxy).vars(vars).executeOk()) {
-        // Delete the Proxy from Programs
-        DbQuery(sqliteDb(), &ok).sql(sqlDeleteAppProxy).vars(vars).executeOk();
+        // Delete the Proxy from Programs and Scenarios
+        ok = DbQuery(sqliteDb()).sql(sqlDeleteAppProxy).vars(vars).executeOk()
+                && DbQuery(sqliteDb()).sql(sqlDeleteScenarioProxy).vars(vars).executeOk();
     }
 
     endTransaction(ok);

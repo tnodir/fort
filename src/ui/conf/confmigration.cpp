@@ -24,7 +24,7 @@ namespace {
 
 const QLoggingCategory LC("conf");
 
-inline constexpr int DATABASE_USER_VERSION = 81;
+inline constexpr int DATABASE_USER_VERSION = 82;
 
 using AppsMap = QHash<qint64, QString>;
 using AppIdsArray = QVector<qint64>;
@@ -566,6 +566,13 @@ void migrateApps(SqliteDb *db, int version)
     migrateAppBlockInet(db);
 }
 
+// The old DB has no Scenarios: on import the current ones are of the replaced Groups and Proxies
+bool resetScenarios(SqliteDb *db)
+{
+    return db->execute("DELETE FROM scenario WHERE scenario_id <> 1;"
+                       "UPDATE scenario SET name = '', notes = NULL;");
+}
+
 bool migrateFunc(SqliteDb *db, int version, bool isNewDb, void *ctx)
 {
     Q_UNUSED(ctx);
@@ -606,7 +613,8 @@ bool migrateFunc(SqliteDb *db, int version, bool isNewDb, void *ctx)
     // COMPAT: Migrate the Programs' Rules and filters
     migrateApps(db, version);
 
-    return true;
+    // COMPAT: Without the Scenarios
+    return version >= 82 || resetScenarios(db);
 }
 
 }

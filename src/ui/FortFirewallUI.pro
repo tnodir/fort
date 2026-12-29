@@ -34,6 +34,7 @@ SOURCES += \
     conf/confproxymanager.cpp \
     conf/confmigration.cpp \
     conf/confrulemanager.cpp \
+    conf/confscenariomanager.cpp \
     conf/confspeedlimitmanager.cpp \
     conf/conftimeperiodmanager.cpp \
     conf/confzonemanager.cpp \
@@ -45,6 +46,7 @@ SOURCES += \
     conf/presetrulesmanager.cpp \
     conf/proxy.cpp \
     conf/rule.cpp \
+    conf/scenario.cpp \
     conf/speedlimit.cpp \
     conf/timeperiod.cpp \
     conf/zone.cpp \
@@ -537,6 +539,7 @@ HEADERS += \
     conf/confproxymanager.h \
     conf/confmigration.h \
     conf/confrulemanager.h \
+    conf/confscenariomanager.h \
     conf/confspeedlimitmanager.h \
     conf/conftimeperiodmanager.h \
     conf/confusages.h \
@@ -550,6 +553,7 @@ HEADERS += \
     conf/presetrulesmanager.h \
     conf/proxy.h \
     conf/rule.h \
+    conf/scenario.h \
     conf/speedlimit.h \
     conf/timeperiod.h \
     conf/zone.h \

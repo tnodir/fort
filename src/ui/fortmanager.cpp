@@ -11,6 +11,7 @@
 #include <appinfo/appinfocache.h>
 #include <conf/confbindmanager.h>
 #include <conf/confproxymanager.h>
+#include <conf/confscenariomanager.h>
 #include <conf/firewallconf.h>
 #include <conf/proxy.h>
 #include <control/controlmanager.h>
@@ -153,6 +154,7 @@ inline void setupMasterServices(IocContainer *ioc, const FortSettings *settings)
     ioc->setService(new ConfSpeedLimitManager());
     ioc->setService(new ConfProxyManager());
     ioc->setService(new ConfBindManager());
+    ioc->setService(new ConfScenarioManager());
     ioc->setService(new QuotaManager());
     ioc->setService(new StatManager(settings->statFilePath()));
     ioc->setService(new StatConnManager(settings->statConnFilePath()));

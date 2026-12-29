@@ -9,6 +9,7 @@
 #include <conf/confmanager.h>
 #include <conf/confproxymanager.h>
 #include <conf/confrulemanager.h>
+#include <conf/confscenariomanager.h>
 #include <conf/confspeedlimitmanager.h>
 #include <conf/conftimeperiodmanager.h>
 #include <conf/confzonemanager.h>
@@ -98,6 +99,11 @@ ConfBindManager *confBindManager()
 ConfRuleManager *confRuleManager()
 {
     return IoC<ConfRuleManager>();
+}
+
+ConfScenarioManager *confScenarioManager()
+{
+    return IoC<ConfScenarioManager>();
 }
 
 ConfSpeedLimitManager *confSpeedLimitManager()

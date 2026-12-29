@@ -7,6 +7,7 @@ HEADERS += \
     tst_confmigration.h \
     tst_confproxymanager.h \
     tst_confrulemanager.h \
+    tst_confscenariomanager.h \
     tst_confzonemanager.h \
     tst_controlcommandlist.h \
     tst_controlcommandmode.h \

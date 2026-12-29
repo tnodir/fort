@@ -30,6 +30,12 @@ public:
     virtual bool updateGroupName(quint8 groupId, const QString &groupName);
     virtual bool updateGroupEnabled(quint8 groupId, bool enabled);
 
+    quint32 enabledGroupsMask() const;
+
+    // In the caller's transaction: applyEnabledGroups() is called after it
+    bool saveEnabledGroupsMask(quint32 groupsMask);
+    void applyEnabledGroups();
+
     bool loadGroupById(Group &group, int groupId) const;
 
     bool walkGroups(const std::function<walkGroupsCallback> &func) const override;
@@ -47,6 +53,9 @@ signals:
 private:
     void setupGroupNamesCache();
     void clearGroupNamesCache();
+
+    bool saveGroup(Group &group, bool isNew);
+    bool saveScenariosGroup(quint8 groupId, bool enabled);
 
     static void fillGroup(Group &group, const SqliteStmt &stmt);
 
