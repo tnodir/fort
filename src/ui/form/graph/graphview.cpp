@@ -5,8 +5,6 @@
 #include <QResizeEvent>
 #include <QStyleHints>
 
-#include <common/fortcountry.h>
-
 #include <conf/confmanager.h>
 #include <form/controls/controlutil.h>
 #include <form/tray/trayicon.h>
@@ -17,7 +15,6 @@
 #include <user/iniuser.h>
 #include <util/dateutil.h>
 #include <util/guiutil.h>
-#include <util/net/countryrange.h>
 #include <util/net/myipfetcher.h>
 #include <util/osutil.h>
 
@@ -230,10 +227,7 @@ void GraphView::updateFlag()
 
     fetcher->fetchIfExpired();
 
-    const quint16 country = fetcher->info().country;
-
-    m_plot->setFlagIconPath(
-            CountryRange::countryIconPath(country != 0 ? country : FORT_COUNTRY_UNKNOWN));
+    m_plot->setFlagIconPath(fetcher->info().flagIconPath());
 }
 
 GraphPlot::ColorArray GraphView::getColors(const IniGraph &ini)

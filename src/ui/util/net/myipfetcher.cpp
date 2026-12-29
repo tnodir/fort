@@ -2,6 +2,8 @@
 
 #include <QLoggingCategory>
 
+#include <common/fortcountry.h>
+
 #include <fortglobal.h>
 #include <user/iniuser.h>
 #include <util/json/jsonutil.h>
@@ -53,6 +55,30 @@ MyIpInfo parseReply(const QByteArray &data)
     return info;
 }
 
+}
+
+QString MyIpInfo::flagIconPath() const
+{
+    return CountryRange::countryIconPath(country != 0 ? country : FORT_COUNTRY_UNKNOWN);
+}
+
+QString MyIpInfo::text() const
+{
+    if (!errorText.isEmpty()) {
+        return errorText;
+    }
+
+    if (ip.isEmpty())
+        return "...";
+
+    QStringList names = { countryName, city };
+    names.removeAll(QString());
+
+    if (names.isEmpty()) {
+        return ip;
+    }
+
+    return names.join(", ") + '\n' + ip;
 }
 
 MyIpFetcher::MyIpFetcher(QObject *parent) :

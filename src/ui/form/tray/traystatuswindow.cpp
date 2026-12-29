@@ -14,7 +14,6 @@
 #include <user/iniuser.h>
 #include <util/guiutil.h>
 #include <util/iconcache.h>
-#include <util/net/countryrange.h>
 #include <util/net/myipfetcher.h>
 #include <util/notifyicon.h>
 
@@ -51,25 +50,6 @@ QString driverText()
 
     return driverManager->isDeviceOpened() ? TrayStatusWindow::tr("Installed")
                                            : TrayStatusWindow::tr("Not Installed");
-}
-
-QString myIpText(const MyIpInfo &info)
-{
-    if (!info.errorText.isEmpty()) {
-        return info.errorText;
-    }
-
-    if (info.ip.isEmpty())
-        return "...";
-
-    QStringList names = { info.countryName, info.city };
-    names.removeAll(QString());
-
-    if (names.isEmpty()) {
-        return info.ip;
-    }
-
-    return names.join(", ") + '\n' + info.ip;
 }
 
 }
@@ -305,5 +285,5 @@ void TrayStatusWindow::setMyIpRow()
 {
     const MyIpInfo &info = myIpFetcher()->info();
 
-    setRow(RowMyIp, tr("My IP"), myIpText(info), CountryRange::countryIconPath(info.country));
+    setRow(RowMyIp, tr("My IP"), info.text(), info.flagIconPath());
 }

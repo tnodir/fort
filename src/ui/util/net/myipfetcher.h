@@ -19,6 +19,12 @@ struct MyIpInfo
     QString city;
     QString ip;
     QString errorText;
+
+    // The unknown country has its own flag
+    QString flagIconPath() const;
+
+    // The location and the address by lines, or the error
+    QString text() const;
 };
 
 // The public IP address and its location by ip-api.com: requested only while someone shows it,
