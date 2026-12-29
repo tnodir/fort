@@ -37,11 +37,14 @@
     "      FROM app_rule r WHERE r.app_id = t.app_id) AS rule_ids,"                                \
     "    t.end_action,"                                                                            \
     "    t.end_time,"                                                                              \
+    "    t.creat_time,"                                                                            \
     "    (alert.app_id IS NOT NULL) as alerted"
 
 #define SELECT_APP_TABLES                                                                          \
     "  FROM app t"                                                                                 \
     "    LEFT JOIN app_alert alert ON alert.app_id = t.app_id"
+
+const char *const ConfAppSql::sqlSelectApp = "SELECT" SELECT_APP_FIELDS SELECT_APP_TABLES;
 
 const char *const ConfAppSql::sqlSelectAppById =
         "SELECT" SELECT_APP_FIELDS SELECT_APP_TABLES "  WHERE t.app_id = ?1;";

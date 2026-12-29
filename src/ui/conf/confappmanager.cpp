@@ -920,7 +920,8 @@ void ConfAppManager::fillApp(App &app, const SqliteStmt &stmt)
     app.ruleSet = ConfUtil::parseRuleSetIds(stmt.columnText(32));
     app.scheduleAction = stmt.columnInt(33);
     app.scheduleTime = stmt.columnDateTime(34);
-    app.alerted = stmt.columnBool(35);
+    app.creatTime = stmt.columnDateTime(35);
+    app.alerted = stmt.columnBool(36);
 }
 
 bool ConfAppManager::updateDriverDeleteApp(const QString &appPath)

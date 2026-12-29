@@ -6,6 +6,7 @@
 
 #include <appinfo/appinfocache.h>
 #include <conf/confappmanager.h>
+#include <conf/confappsql.h>
 #include <conf/confbindmanager.h>
 #include <conf/confgroupmanager.h>
 #include <conf/confmanager.h>
@@ -13,7 +14,6 @@
 #include <conf/confspeedlimitmanager.h>
 #include <fortglobal.h>
 #include <manager/translationmanager.h>
-#include <util/conf/confutil.h>
 #include <util/fileutil.h>
 #include <util/net/netutil.h>
 
@@ -279,87 +279,24 @@ bool AppListModel::updateTableRow(const QVariantHash &vars, int /*row*/) const
         return false;
     }
 
-    m_appRow.appId = stmt.columnInt64(0);
-    m_appRow.appOriginPath = stmt.columnText(1);
-    m_appRow.appPath = stmt.columnText(2);
-    m_appRow.iconPath = stmt.columnText(3);
-    m_appRow.appName = stmt.columnText(4);
-    m_appRow.notes = stmt.columnText(5);
-    m_appRow.isWildcard = stmt.columnBool(6);
-    m_appRow.applyParent = stmt.columnBool(7);
-    m_appRow.applyChild = stmt.columnBool(8);
-    m_appRow.applySpecChild = stmt.columnBool(9);
-    m_appRow.killChild = stmt.columnBool(10);
-    m_appRow.blockInbound = stmt.columnBool(11);
-    m_appRow.blockOutbound = stmt.columnBool(12);
-    m_appRow.blockInet = stmt.columnBool(13);
-    m_appRow.blockLan = stmt.columnBool(14);
-    m_appRow.parked = stmt.columnBool(15);
-    m_appRow.logStat = stmt.columnBool(16);
-    m_appRow.logAllowedConn = stmt.columnBool(17);
-    m_appRow.logBlockedConn = stmt.columnBool(18);
-    m_appRow.blocked = stmt.columnBool(19);
-    m_appRow.ask = stmt.columnBool(20);
-    m_appRow.killProcess = stmt.columnBool(21);
-    m_appRow.groups = stmt.columnUInt(22);
-    m_appRow.inLimitEnabled = stmt.columnBool(23);
-    m_appRow.outLimitEnabled = stmt.columnBool(24);
-    m_appRow.speedLimits.in_limit_id = stmt.columnUInt(25);
-    m_appRow.speedLimits.out_limit_id = stmt.columnUInt(26);
-    m_appRow.proxyId = stmt.columnUInt(27);
-    m_appRow.bindId = stmt.columnUInt(28);
-    m_appRow.zones.accept_mask = stmt.columnUInt(29);
-    m_appRow.zones.reject_mask = stmt.columnUInt(30);
-    m_appRow.filtersText = stmt.columnText(31);
-    m_appRow.ruleSet = ConfUtil::parseRuleSetIds(stmt.columnText(32));
-    m_appRow.scheduleAction = stmt.columnInt(33);
-    m_appRow.scheduleTime = stmt.columnDateTime(34);
-    m_appRow.creatTime = stmt.columnDateTime(35);
-    m_appRow.alerted = stmt.columnBool(36);
+    ConfAppManager::fillApp(m_appRow, stmt);
 
     return true;
 }
 
+QString AppListModel::sql() const
+{
+    return ConfAppSql::sqlSelectApp
+            + ("  WHERE t.app_id = (SELECT app_id FROM (" + sqlRows() + sqlLimitOffset() + "));");
+}
+
+// The rows' ids with the columns of appStatesCount(): the row's other ones are read by sql()
 QString AppListModel::sqlBase() const
 {
     return "SELECT"
            "    t.app_id,"
-           "    t.origin_path,"
-           "    t.path,"
-           "    t.icon_path,"
-           "    t.name,"
-           "    t.notes,"
-           "    t.is_wildcard,"
-           "    t.apply_parent,"
-           "    t.apply_child,"
-           "    t.apply_spec_child,"
-           "    t.kill_child,"
-           "    t.block_inbound,"
-           "    t.block_outbound,"
-           "    t.block_inet,"
-           "    t.block_lan,"
-           "    t.parked,"
-           "    t.log_stat,"
-           "    t.log_allowed_conn,"
-           "    t.log_blocked_conn,"
            "    t.blocked,"
            "    t.ask,"
-           "    t.kill_process,"
-           "    t.groups_mask,"
-           "    t.in_limit_enabled,"
-           "    t.out_limit_enabled,"
-           "    t.in_limit_id,"
-           "    t.out_limit_id,"
-           "    t.proxy_id,"
-           "    t.bind_id,"
-           "    t.accept_zones,"
-           "    t.reject_zones,"
-           "    t.filters_text,"
-           "    (SELECT group_concat(ar.rule_id ORDER BY ar.order_index)"
-           "      FROM app_rule ar WHERE ar.app_id = t.app_id) AS rule_ids,"
-           "    t.end_action,"
-           "    t.end_time,"
-           "    t.creat_time,"
            "    (a.app_id IS NOT NULL) as alerted"
            "  FROM app t"
            "    LEFT JOIN app_alert a ON a.app_id = t.app_id"

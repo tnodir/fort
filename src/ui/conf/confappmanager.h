@@ -62,6 +62,9 @@ public:
     virtual bool canUpdateDriverConf() const { return true; }
     virtual bool updateDriverConf(bool onlyFlags = false);
 
+    /* By the columns of ConfAppSql::sqlSelectApp */
+    static void fillApp(App &app, const SqliteStmt &stmt);
+
 signals:
     void appAlerted(bool alerted = true);
     void appsChanged();
@@ -114,7 +117,6 @@ private:
     void emitAppUpdated();
 
     bool loadAppById(App &app, qint64 appId);
-    static void fillApp(App &app, const SqliteStmt &stmt);
 
     bool updateDriverDeleteApp(const QString &appPath);
     bool updateDriverUpdateApp(const App &app, bool remove = false);

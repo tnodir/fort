@@ -4,6 +4,7 @@
 class ConfAppSql
 {
 public:
+    static const char *const sqlSelectApp; // without a WHERE
     static const char *const sqlSelectAppById;
     static const char *const sqlSelectApps;
     static const char *const sqlSelectAppsToPurge;

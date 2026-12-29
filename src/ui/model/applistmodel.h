@@ -97,6 +97,7 @@ protected:
     bool updateTableRow(const QVariantHash &vars, int row) const override;
     TableRow &tableRow() const override { return m_appRow; }
 
+    QString sql() const override;
     QString sqlBase() const override;
     QString sqlWhere() const override;
     QString sqlWhereRegexp() const override;
