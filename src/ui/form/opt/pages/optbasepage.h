@@ -6,6 +6,8 @@
 
 #include <functional>
 
+#include <conf/firewallconf.h>
+
 QT_FORWARD_DECLARE_CLASS(QAction)
 QT_FORWARD_DECLARE_CLASS(QCheckBox)
 QT_FORWARD_DECLARE_CLASS(QComboBox)
@@ -20,7 +22,6 @@ QT_FORWARD_DECLARE_CLASS(QSplitter)
 QT_FORWARD_DECLARE_CLASS(QTabBar)
 QT_FORWARD_DECLARE_CLASS(QToolButton)
 
-class FirewallConf;
 class IniOptions;
 class IniUser;
 class OptionsController;
@@ -46,6 +47,10 @@ public slots:
 protected:
     // The warning by the label, shown only without the Service
     static QWidget *createNoServiceWarning(QLabel *label);
+
+    // The conf flag's check box: takes the value saved elsewhere, unless the flag's group is edited
+    void updateFlagCheckBox(QCheckBox *checkBox, FirewallConf::FlagGroup group,
+            bool (FirewallConf::*flag)() const, void (FirewallConf::*setFlag)(bool));
 
     // The ini option's check box: its toggling sets the option and marks the ini edited
     QCheckBox *createIniCheckBox(

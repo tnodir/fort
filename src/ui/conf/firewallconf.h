@@ -34,9 +34,12 @@ public:
         FlagFilterEnabled = (1 << 0),
         FlagBlockTraffic = (1 << 1),
         FlagFilterMode = (1 << 2),
-        FlagActivePeriod = (1 << 3),
-        FlagDefaultProxy = (1 << 4),
-        AllFlagGroups = (1 << 5) - 1,
+        FlagFilterLocals = (1 << 3),
+        FlagSpeedLimiter = (1 << 4),
+        FlagProxyEnabled = (1 << 5),
+        FlagActivePeriod = (1 << 6),
+        FlagDefaultProxy = (1 << 7),
+        AllFlagGroups = (1 << 8) - 1,
     };
     Q_DECLARE_FLAGS(FlagGroups, FlagGroup)
 
@@ -248,7 +251,7 @@ private:
 
 private:
     uint m_editedFlags : 8 = AllEdited; // update all on load()!
-    uint m_editedFlagGroups : 5 = AllFlagGroups;
+    uint m_editedFlagGroups : 8 = AllFlagGroups;
 
     uint m_bootFilter : 1 = false;
     uint m_stealthMode : 1 = false;

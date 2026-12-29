@@ -1,5 +1,6 @@
 #include "optbasepage.h"
 
+#include <QCheckBox>
 #include <QLabel>
 
 #include <conf/inioptions.h>
@@ -60,6 +61,21 @@ QWidget *OptBasePage::createNoServiceWarning(QLabel *label)
     }
 
     return w;
+}
+
+void OptBasePage::updateFlagCheckBox(QCheckBox *checkBox, FirewallConf::FlagGroup group,
+        bool (FirewallConf::*flag)() const, void (FirewallConf::*setFlag)(bool))
+{
+    if (conf().flagEdited(group))
+        return;
+
+    const bool checked = (Fort::conf().*flag)();
+
+    (conf().*setFlag)(checked);
+
+    const QSignalBlocker blocker(checkBox);
+
+    checkBox->setChecked(checked);
 }
 
 QCheckBox *OptBasePage::createIniCheckBox(

@@ -127,13 +127,13 @@ void AddressesPage::setupLanBox()
 {
     m_cbFilterLocals = ControlUtil::createCheckBox(conf().filterLocals(), [&](bool checked) {
         conf().setFilterLocals(checked);
-        ctrl()->setFlagsEdited();
+        ctrl()->setFlagsEdited(FirewallConf::FlagFilterLocals);
     });
     m_cbFilterLocals->setObjectName("cbFilterLocals");
 
     m_cbFilterLocalNet = ControlUtil::createCheckBox(conf().filterLocalNet(), [&](bool checked) {
         conf().setFilterLocalNet(checked);
-        ctrl()->setFlagsEdited();
+        ctrl()->setFlagsEdited(FirewallConf::FlagFilterLocals);
     });
     m_cbFilterLocalNet->setObjectName("cbFilterLocalNet");
 
@@ -149,6 +149,17 @@ void AddressesPage::setupLanBox()
 
     m_gbLan = new QGroupBox();
     m_gbLan->setLayout(layout);
+
+    connect(confManager(), &ConfManager::confChanged, this,
+            &AddressesPage::updateFilterLocalsFlags);
+}
+
+void AddressesPage::updateFilterLocalsFlags()
+{
+    updateFlagCheckBox(m_cbFilterLocals, FirewallConf::FlagFilterLocals,
+            &FirewallConf::filterLocals, &FirewallConf::setFilterLocals);
+    updateFlagCheckBox(m_cbFilterLocalNet, FirewallConf::FlagFilterLocals,
+            &FirewallConf::filterLocalNet, &FirewallConf::setFilterLocalNet);
 }
 
 void AddressesPage::setupEditLanTextActions()

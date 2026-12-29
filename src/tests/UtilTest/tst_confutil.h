@@ -1663,7 +1663,8 @@ TEST_F(ConfUtilTest, flagsToSave)
 
     const QStringList groupsKeys = { "activePeriodEnabled", "activePeriodId", "allowAllNew",
         "appAllowAll", "appBlockAll", "askToConnect", "blockInetTraffic", "blockLanTraffic",
-        "blockTraffic", "defaultProxyAll", "defaultProxyId", "filterEnabled" };
+        "blockTraffic", "defaultProxyAll", "defaultProxyId", "filterEnabled", "filterLocalNet",
+        "filterLocals", "proxyEnabled", "speedLimiterEnabled" };
 
     QStringList otherKeys = allKeys;
     for (const auto &key : groupsKeys) {

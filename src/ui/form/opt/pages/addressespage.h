@@ -1,8 +1,6 @@
 #ifndef ADDRESSESPAGE_H
 #define ADDRESSESPAGE_H
 
-#include <conf/firewallconf.h>
-
 #include "optbasepage.h"
 
 class AddressesArea;
@@ -30,6 +28,7 @@ private:
     QLayout *setupColumn2();
 
     void setupLanBox();
+    void updateFilterLocalsFlags();
     void setupEditLanTextActions();
 
     void setupInetBox();

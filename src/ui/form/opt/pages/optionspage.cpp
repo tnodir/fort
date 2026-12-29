@@ -341,14 +341,14 @@ void OptionsPage::setupTrafficBox()
     m_cbSpeedLimiterEnabled =
             ControlUtil::createCheckBox(conf().speedLimiterEnabled(), [&](bool checked) {
                 conf().setSpeedLimiterEnabled(checked);
-                ctrl()->setFlagsEdited();
+                ctrl()->setFlagsEdited(FirewallConf::FlagSpeedLimiter);
             });
     m_cbSpeedLimiterEnabled->setObjectName("cbSpeedLimiterEnabled");
 
     // Proxy Enabled
     m_cbProxyEnabled = ControlUtil::createCheckBox(conf().proxyEnabled(), [&](bool checked) {
         conf().setProxyEnabled(checked);
-        ctrl()->setFlagsEdited();
+        ctrl()->setFlagsEdited(FirewallConf::FlagProxyEnabled);
     });
     m_cbProxyEnabled->setObjectName("cbProxyEnabled");
     m_cbProxyEnabled->setEnabled(Proxy::isSupported());
@@ -642,13 +642,8 @@ void OptionsPage::updateTrafficFlags()
 {
     const auto &savedConf = Fort::conf();
 
-    if (!conf().flagEdited(FirewallConf::FlagFilterEnabled)) {
-        conf().setFilterEnabled(savedConf.filterEnabled());
-
-        const QSignalBlocker blocker(m_cbFilterEnabled);
-
-        m_cbFilterEnabled->setChecked(conf().filterEnabled());
-    }
+    updateFlagCheckBox(m_cbFilterEnabled, FirewallConf::FlagFilterEnabled,
+            &FirewallConf::filterEnabled, &FirewallConf::setFilterEnabled);
 
     if (!conf().flagEdited(FirewallConf::FlagBlockTraffic)) {
         conf().setBlockTrafficIndex(savedConf.blockTrafficIndex());
@@ -661,6 +656,11 @@ void OptionsPage::updateTrafficFlags()
 
         m_comboFilterMode->setCurrentIndex(conf().filterMode());
     }
+
+    updateFlagCheckBox(m_cbSpeedLimiterEnabled, FirewallConf::FlagSpeedLimiter,
+            &FirewallConf::speedLimiterEnabled, &FirewallConf::setSpeedLimiterEnabled);
+    updateFlagCheckBox(m_cbProxyEnabled, FirewallConf::FlagProxyEnabled,
+            &FirewallConf::proxyEnabled, &FirewallConf::setProxyEnabled);
 
     // The default duration ends with the initial Auto-Learn
     m_lscAutoLearnSeconds->spinBox()->setValue(ini().autoLearnSeconds());
