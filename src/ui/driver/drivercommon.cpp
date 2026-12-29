@@ -729,7 +729,7 @@ bool confConnRedirected(
         return false;
 
     return fort_conf_conn_proxy_relayed(&filter, conn)
-            && fort_conf_conn_proxy_relay_port(&filter, conn, appData.proxy_id) != 0;
+            && fort_conf_conn_proxy_relay_port(&filter, conn, appData) != 0;
 }
 
 void confConnBind(const ConnFilterConf &cf, PFORT_CONF_META_CONN conn, const FORT_APP_DATA &appData)

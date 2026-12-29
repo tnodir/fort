@@ -8,10 +8,6 @@
 #include "fortpool.h"
 #include "forttds.h"
 
-#define FORT_SVCHOST_PREFIX L"\\svchost\\"
-#define FORT_SVCHOST_PREFIX_SIZE                                                                   \
-    (sizeof(FORT_SVCHOST_PREFIX) - sizeof(WCHAR)) /* skip terminating zero */
-
 typedef struct fort_conf_ref
 {
     UINT32 volatile refcount;

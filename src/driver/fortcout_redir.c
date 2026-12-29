@@ -498,16 +498,16 @@ static void fort_callout_redir_fill_conn(PCFORT_REDIRECT_ARG ra, PFORT_CONF_META
     fort_callout_ale_fill_meta_conn_proc(&ca, conn);
 }
 
-static UCHAR fort_callout_redir_app_proxy_id(
+static FORT_APP_DATA fort_callout_redir_app_data(
         PCFORT_REDIRECT_ARG ra, PFORT_CONF_META_CONN conn, PFORT_CONF_REF conf_ref)
 {
     const FWP_BYTE_BLOB *appId = fort_callout_ale_app_id(ra->inFixedValues, ra->fi->appId);
-    if (appId == NULL)
-        return 0;
+    if (appId == NULL) {
+        const FORT_APP_DATA app_data = { 0 };
+        return app_data; /* no proxy */
+    }
 
-    const FORT_APP_DATA app_data = fort_callout_ale_conf_path_app_data(conn, appId, conf_ref);
-
-    return app_data.proxy_id;
+    return fort_callout_ale_conf_path_app_data(conn, appId, conf_ref);
 }
 
 static void fort_callout_redir_set_relay_address(
@@ -648,19 +648,19 @@ static void fort_callout_redir_check_conf(PCFORT_REDIRECT_ARG ra, PFORT_CONF_MET
     if (!fort_conf_conn_proxy_relayed(&filter, conn))
         return; /* no proxy takes it: without the App's lookup */
 
-    const UCHAR proxy_id = fort_callout_redir_app_proxy_id(ra, conn, conf_ref);
+    const FORT_APP_DATA app_data = fort_callout_redir_app_data(ra, conn, conf_ref);
 
-    if (fort_conf_conn_proxy_zoned(&filter, proxy_id)) {
+    if (fort_conf_conn_proxy_zoned(&filter, app_data.proxy_id)) {
         conn->host_zones_mask = fort_host_ips_zones_mask(&fort_device()->host_ips, conn);
     }
 
-    const UINT16 relay_port = fort_conf_conn_proxy_relay_port(&filter, conn, proxy_id);
+    const UINT16 relay_port = fort_conf_conn_proxy_relay_port(&filter, conn, app_data);
     if (relay_port == 0)
         return;
 
-    conn->proxy_id = proxy_id; /* of the connection redirected as proxied */
+    conn->proxy_id = app_data.proxy_id; /* of the connection redirected as proxied */
 
-    /* The App's data is found by fort_callout_redir_app_proxy_id() already: no process path */
+    /* The App's data is found by fort_callout_redir_app_data() already: no process path */
     const FORT_CALLOUT_ARG ca = { .inMetaValues = ra->inMetaValues };
 
     const FORT_REDIRECT_AUTH auth = fort_callout_redir_auth(&ca, conn, conf_ref, &filter);

@@ -174,6 +174,7 @@ inline static PCFORT_APP_ENTRY fort_conf_app_prefix_find(PCFORT_CONF conf, PCFOR
 inline static FORT_CONF_APP_FIND_RESULT fort_conf_app_unknown_result(PCFORT_CONF conf)
 {
     const FORT_CONF_APP_FIND_RESULT app = {
+        .data.flags.proxy_unset = TRUE,
         .data.proxy_id = conf->proxies.unknown_app_proxy_id,
     };
 

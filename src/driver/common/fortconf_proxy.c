@@ -2,7 +2,12 @@
 
 #include "fortconf_proxy.h"
 
+#include "fortcmnutl.h"
 #include "fortdef.h"
+
+/* The DNS Client service */
+#define FORT_DNSCACHE_PATH      FORT_SVCHOST_PREFIX L"dnscache"
+#define FORT_DNSCACHE_PATH_SIZE (sizeof(FORT_DNSCACHE_PATH) - sizeof(WCHAR))
 
 FORT_API BOOL fort_conf_conn_is_relay_accept(
         PCFORT_CONF_META_CONN conn, const FORT_CONF_RELAY_PORTS relay_ports)
@@ -48,11 +53,31 @@ inline static BOOL fort_conf_conn_proxy_skipped_zones(
             && fort_conf_zones_conn_rejected(&opt);
 }
 
-/* The App's proxy skips the connection by its network, then by its Zones */
-inline static BOOL fort_conf_conn_proxy_skipped(
-        PCFORT_CONF_CONN_FILTER filter, PCFORT_CONF_META_CONN conn, UCHAR proxy_id)
+inline static BOOL fort_conf_conn_is_dns_client(PCFORT_CONF_META_CONN conn)
 {
+    return conn->real_path.len == FORT_DNSCACHE_PATH_SIZE
+            && fort_mem_eql(conn->real_path.buffer, FORT_DNSCACHE_PATH, FORT_DNSCACHE_PATH_SIZE);
+}
+
+/* The DNS Client drops the replies from the relay's address: its UDP queries go directly, unless
+ * its proxy is selected */
+inline static BOOL fort_conf_conn_proxy_skipped_dns(
+        PCFORT_CONF_META_CONN conn, const FORT_APP_DATA app_data)
+{
+    if (conn->ip_proto != IpProto_UDP || conn->remote_port != FORT_CONF_DNS_PORT)
+        return FALSE;
+
+    return app_data.flags.proxy_unset && fort_conf_conn_is_dns_client(conn);
+}
+
+/* The App's proxy skips the connection by its network, as the DNS Client's, then by its Zones */
+inline static BOOL fort_conf_conn_proxy_skipped(
+        PCFORT_CONF_CONN_FILTER filter, PCFORT_CONF_META_CONN conn, const FORT_APP_DATA app_data)
+{
+    const UCHAR proxy_id = app_data.proxy_id;
+
     return fort_conf_conn_proxy_skipped_net(filter, conn, fort_conf_proxy_id_mask(proxy_id))
+            || fort_conf_conn_proxy_skipped_dns(conn, app_data)
             || fort_conf_conn_proxy_skipped_zones(filter, conn, proxy_id);
 }
 
@@ -112,16 +137,18 @@ inline static BOOL fort_conf_conn_proxy_broken(PCFORT_CONF_META_CONN conn)
 
 /* The proxied connection's App keeps its proxy, the App's other one is skipped by its proxy */
 inline static BOOL fort_conf_conn_proxy_kept(
-        PCFORT_CONF_CONN_FILTER filter, PCFORT_CONF_META_CONN conn, UCHAR proxy_id)
+        PCFORT_CONF_CONN_FILTER filter, PCFORT_CONF_META_CONN conn, const FORT_APP_DATA app_data)
 {
     if (fort_conf_conn_proxy_broken(conn))
         return FALSE;
+
+    const UCHAR proxy_id = fort_conf_conn_app_proxy_id(filter, conn, app_data);
 
     if (fort_conf_conn_proxy_origin(conn)) {
         return proxy_id != 0 && proxy_id == conn->proxy_id;
     }
 
-    if (proxy_id == 0 || fort_conf_conn_proxy_skipped(filter, conn, proxy_id))
+    if (proxy_id == 0 || fort_conf_conn_proxy_skipped(filter, conn, app_data))
         return TRUE;
 
     /* QUIC isn't proxied: the System's one to the DNS Forwarder's HTTP/3 servers is kept */
@@ -142,14 +169,12 @@ inline static UCHAR fort_conf_conn_proxy_blocked_reason(PCFORT_CONF_META_CONN co
 FORT_API BOOL fort_conf_conn_proxy_blocked(
         PCFORT_CONF_CONN_FILTER filter, PFORT_CONF_META_CONN conn, const FORT_APP_DATA app_data)
 {
-    const UCHAR proxy_id = fort_conf_conn_app_proxy_id(filter, conn, app_data);
-
     /* The not redirected outbound connection logs its App's proxy, which skips or blocks it */
     if (!fort_conf_conn_is_proxy(conn) && fort_conf_conn_proxy_outbound(conn)) {
-        conn->proxy_id = proxy_id;
+        conn->proxy_id = fort_conf_conn_app_proxy_id(filter, conn, app_data);
     }
 
-    if (!filter->conf_flags.filter_enabled || fort_conf_conn_proxy_kept(filter, conn, proxy_id))
+    if (!filter->conf_flags.filter_enabled || fort_conf_conn_proxy_kept(filter, conn, app_data))
         return FALSE;
 
     conn->act.blocked = TRUE;
@@ -239,15 +264,15 @@ FORT_API BOOL fort_conf_conn_proxy_relayed(
 }
 
 FORT_API UINT16 fort_conf_conn_proxy_relay_port(
-        PCFORT_CONF_CONN_FILTER filter, PCFORT_CONF_META_CONN conn, UCHAR proxy_id)
+        PCFORT_CONF_CONN_FILTER filter, PCFORT_CONF_META_CONN conn, const FORT_APP_DATA app_data)
 {
-    const UINT32 proxies_mask = fort_conf_proxy_id_mask(proxy_id);
+    const UINT32 proxies_mask = fort_conf_proxy_id_mask(app_data.proxy_id);
 
     const UINT16 relay_port = fort_conf_conn_proxy_port(filter, conn, proxies_mask);
     if (relay_port == 0)
         return 0;
 
-    return fort_conf_conn_proxy_skipped(filter, conn, proxy_id) ? 0 : relay_port;
+    return fort_conf_conn_proxy_skipped(filter, conn, app_data) ? 0 : relay_port;
 }
 
 FORT_API BOOL fort_conf_conn_proxy_zoned(PCFORT_CONF_CONN_FILTER filter, UCHAR proxy_id)

@@ -34,6 +34,10 @@
 #define FORT_CONF_STR_HEADER_SIZE(n)    (((n) + 1) * sizeof(UINT32))
 #define FORT_CONF_STR_DATA_SIZE(size)   FORT_ALIGN_SIZE((size), FORT_CONF_STR_ALIGN)
 
+#define FORT_SVCHOST_PREFIX L"\\svchost\\"
+#define FORT_SVCHOST_PREFIX_SIZE                                                                   \
+    (sizeof(FORT_SVCHOST_PREFIX) - sizeof(WCHAR)) /* skip terminating zero */
+
 typedef struct fort_conf_flags
 {
     union {
@@ -460,13 +464,15 @@ typedef struct fort_app_flags
     UINT32 ask : 1; /* the not filtered connections ask the user, instead of allowed */
     UINT32 kill_process : 1;
 
+    UINT32 proxy_unset : 1; /* the proxy isn't selected: the Default one of all programs */
+
     UINT32 is_new : 1; /* can not replace an existing app data? */
     UINT32 found : 1; /* is app data not empty? */
     UINT32 alerted : 1;
 
     UINT32 has_wildcard_app : 1; /* is the path listed by a wildcard app? */
 
-    UINT32 reserved : 14; /* not used */
+    UINT32 reserved : 13; /* not used */
 } FORT_APP_FLAGS, *PFORT_APP_FLAGS;
 
 typedef struct fort_app_data

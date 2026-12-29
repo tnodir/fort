@@ -321,6 +321,11 @@ TEST_F(ConfUtilTest, defaultProxyAllProgramsWrite)
         return DriverCommon::confAppFind(data, appPath).data.proxy_id;
     };
 
+    const auto isProxyUnset = [](const ConfBuffer &confBuf, const char *appPath) {
+        const char *data = confBuf.data() + DriverCommon::confIoConfOff();
+        return DriverCommon::confAppFind(data, appPath).data.flags.proxy_unset != 0;
+    };
+
     // Of the Programs selecting it only
     conf.setDefaultProxy({ .proxyId = 2 });
 
@@ -347,6 +352,10 @@ TEST_F(ConfUtilTest, defaultProxyAllProgramsWrite)
     ASSERT_EQ(appProxyId(allBuf, "C:\\App\\none.exe"), 0);
     ASSERT_EQ(appProxyId(allBuf, "C:\\App\\own.exe"), 3);
     ASSERT_EQ(appProxyId(allBuf, "C:\\App\\unknown.exe"), 2);
+    ASSERT_TRUE(isProxyUnset(allBuf, "C:\\App\\unset.exe"));
+    ASSERT_FALSE(isProxyUnset(allBuf, "C:\\App\\none.exe"));
+    ASSERT_FALSE(isProxyUnset(allBuf, "C:\\App\\own.exe"));
+    ASSERT_TRUE(isProxyUnset(allBuf, "C:\\App\\unknown.exe"));
     ASSERT_EQ(hostRefs.zonesMask(), 0x1u);
 
     // Without the Programs in the list

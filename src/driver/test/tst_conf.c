@@ -147,6 +147,7 @@ static void test_conf_unknown_app_proxy(void)
 
     app = fort_conf_app_find(&conf, &path, fort_conf_app_exe_find, NULL);
     assert(app.data.flags.found == 0);
+    assert(app.data.flags.proxy_unset);
     assert(app.data.proxy_id == 2);
 }
 

@@ -519,6 +519,7 @@ bool ConfBuffer::addApp(const App &app, bool isNew, appdata_map_t &appsMap, quin
                 .blocked = app.blocked,
                 .ask = app.ask,
                 .kill_process = app.killProcess,
+                .proxy_unset = (app.proxyId == App::ProxyIdUnset),
                 .is_new = isNew,
                 .found = true,
                 .alerted = app.alerted,
