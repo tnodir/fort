@@ -82,6 +82,7 @@ SOURCES += \
     control/controlworker.cpp \
     control/servicepipe.cpp \
     dns/dnsclientmanager.cpp \
+    dns/dnsclientprocess.cpp \
     dns/dnshostsfile.cpp \
     dns/dnslocalnames.cpp \
     dns/dnsmanager.cpp \
@@ -475,6 +476,7 @@ SOURCES += \
     util/net/protorange.cpp \
     util/net/tcptable.cpp \
     util/net/textrange.cpp \
+    util/net/udptable.cpp \
     util/net/valuerange.cpp \
     util/net/valuerangeutil.cpp \
     util/net/zonesrange.cpp \
@@ -585,6 +587,7 @@ HEADERS += \
     control/controlworker.h \
     control/servicepipe.h \
     dns/dnsclientmanager.h \
+    dns/dnsclientprocess.h \
     dns/dnshostsfile.h \
     dns/dnslocalnames.h \
     dns/dnsmanager.h \
@@ -1008,10 +1011,12 @@ HEADERS += \
     util/net/processipkey.h \
     util/net/profilerange.h \
     util/net/protorange.h \
+    util/net/sockettable.h \
     util/net/tcpconn.h \
     util/net/tcplistener.h \
     util/net/tcptable.h \
     util/net/textrange.h \
+    util/net/udptable.h \
     util/net/valuerange.h \
     util/net/valuerangeutil.h \
     util/net/zonesrange.h \

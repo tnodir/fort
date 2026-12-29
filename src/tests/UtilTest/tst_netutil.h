@@ -6,6 +6,7 @@
 #include <QSignalSpy>
 #include <QTcpServer>
 #include <QTcpSocket>
+#include <QUdpSocket>
 
 #include <googletest.h>
 
@@ -27,6 +28,7 @@
 #include <util/net/portrange.h>
 #include <util/net/protorange.h>
 #include <util/net/tcptable.h>
+#include <util/net/udptable.h>
 
 class NetUtilTest : public Test
 {
@@ -35,6 +37,7 @@ protected:
     void SetUp();
     void TearDown();
 
+    static TcpConn tcpConn(const QHostAddress &address, quint16 localPort, quint16 remotePort);
     static bool hasTcpConn(const QHostAddress &address, quint16 localPort, quint16 remotePort);
     static void testTcpTableConns(const QHostAddress &listenAddress, const QHostAddress &address);
 
@@ -53,7 +56,7 @@ void NetUtilTest::TearDown()
     NetUtil::windowsSockCleanup();
 }
 
-bool NetUtilTest::hasTcpConn(const QHostAddress &address, quint16 localPort, quint16 remotePort)
+TcpConn NetUtilTest::tcpConn(const QHostAddress &address, quint16 localPort, quint16 remotePort)
 {
     ip_addr_t ip;
     bool isIPv6 = false;
@@ -63,8 +66,13 @@ bool NetUtilTest::hasTcpConn(const QHostAddress &address, quint16 localPort, qui
     conn.setLocal(ip, localPort);
     conn.setRemote(ip, remotePort);
 
+    return conn;
+}
+
+bool NetUtilTest::hasTcpConn(const QHostAddress &address, quint16 localPort, quint16 remotePort)
+{
     QSet<TcpConn> conns;
-    return TcpTable::readConns(conns) && conns.contains(conn);
+    return TcpTable::readConns(conns) && conns.contains(tcpConn(address, localPort, remotePort));
 }
 
 void NetUtilTest::testTcpTableConns(const QHostAddress &listenAddress, const QHostAddress &address)
@@ -83,6 +91,10 @@ void NetUtilTest::testTcpTableConns(const QHostAddress &listenAddress, const QHo
     ASSERT_TRUE(hasTcpConn(address, port, clientPort));
     ASSERT_FALSE(hasTcpConn(address, clientPort, port + 1));
 
+    const quint32 pid = quint32(QCoreApplication::applicationPid());
+    ASSERT_EQ(TcpTable::processId(tcpConn(address, clientPort, port)), pid);
+    ASSERT_EQ(TcpTable::processId(tcpConn(address, clientPort, port + 1)), 0);
+
     // The first closed side waits in TIME_WAIT
     QTcpSocket *peer = server.nextPendingConnection();
     client.disconnectFromHost();
@@ -90,6 +102,7 @@ void NetUtilTest::testTcpTableConns(const QHostAddress &listenAddress, const QHo
     peer->close();
     ASSERT_FALSE(hasTcpConn(address, port, clientPort));
     ASSERT_FALSE(hasTcpConn(address, clientPort, port));
+    ASSERT_EQ(TcpTable::processId(tcpConn(address, clientPort, port)), 0);
 }
 
 TEST_F(NetUtilTest, loopbackBroadcastNetworks)
@@ -166,6 +179,43 @@ TEST_F(NetUtilTest, tcpTableProcessListening)
 
         server.close();
         ASSERT_FALSE(TcpTable::isProcessListening(pid, ip, isIPv6, port));
+    }
+}
+
+TEST_F(NetUtilTest, udpTableProcessId)
+{
+    const quint32 pid = quint32(QCoreApplication::applicationPid());
+
+    for (const auto host : { QHostAddress::LocalHost, QHostAddress::LocalHostIPv6 }) {
+        const QHostAddress address(host);
+
+        bool isIPv6 = false;
+        const ip_addr_t ip = NetUtil::hostAddressToIp(address, isIPv6);
+
+        ip_addr_t otherIp = ip;
+        otherIp.data[isIPv6 ? 15 : 0] ^= 2;
+
+        QUdpSocket socket;
+        ASSERT_TRUE(socket.bind(address));
+
+        const quint16 port = socket.localPort();
+        ASSERT_EQ(UdpTable::processId(ip, isIPv6, port), pid);
+        ASSERT_EQ(UdpTable::processId(otherIp, isIPv6, port), 0);
+
+        // Bound to all addresses by the sending
+        QUdpSocket client;
+        ASSERT_EQ(client.writeDatagram("1", address, port), 1);
+
+        const quint16 clientPort = client.localPort();
+        ASSERT_NE(clientPort, 0);
+        ASSERT_EQ(UdpTable::processId(ip, isIPv6, clientPort), pid);
+        ASSERT_EQ(UdpTable::processId(otherIp, isIPv6, clientPort), pid);
+
+        client.close();
+        ASSERT_EQ(UdpTable::processId(ip, isIPv6, clientPort), 0);
+
+        socket.close();
+        ASSERT_EQ(UdpTable::processId(ip, isIPv6, port), 0);
     }
 }
 

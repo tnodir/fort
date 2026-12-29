@@ -4,6 +4,7 @@ HEADERS += \
     ../ProxyTest/fakeproxy.h \
     dnstestutil.h \
     tst_dns.h \
+    tst_dnsclientprocess.h \
     tst_dnslocalnames.h \
     tst_dnsproxyresolver.h \
     tst_dnsproxyrouter.h \

@@ -43,6 +43,9 @@ public:
         // The Proxies' servers with their addresses
         std::function<QList<ProxyServer>()> proxies;
 
+        // The process of the query's client by its socket: 0 if not found, or the DNS Client
+        std::function<quint32(const DnsClient &client)> clientProcessId;
+
         // The process's Proxy (0: none) for a TCP connection to the server: none on the failure
         std::function<std::optional<quint8>(quint32 pid, const ProxyTarget &server)> procProxyId;
 
@@ -127,6 +130,7 @@ private:
     DnsProxyResolver *proxyResolver(quint8 proxyId);
 
     void onQueryMatched(quint64 queryId, quint32 pid);
+    void routeRequest(const DnsRequest &request, quint32 pid);
 
     // 0: directly
     quint8 queryProxyId(quint32 pid, const QString &name);

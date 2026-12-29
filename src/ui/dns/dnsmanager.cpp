@@ -16,6 +16,7 @@
 #include <conf/firewallconf.h>
 #include <conf/inioptions.h>
 #include <dns/dnsclientmanager.h>
+#include <dns/dnsclientprocess.h>
 #include <driver/drivercommon.h>
 #include <driver/drivermanager.h>
 #include <fortglobal.h>
@@ -239,6 +240,7 @@ void DnsManager::setupProxyRouterFuncs(DnsEtwListener *listener)
     funcs.proxyDnsMask = &enabledProxyDnsMask;
     funcs.proxyMasks = &proxyMasks;
     funcs.proxies = &proxyServers;
+    funcs.clientProcessId = &DnsClientProcess::processId;
     funcs.procProxyId = [this](quint32 pid, const ProxyTarget &server) {
         return readProcProxyId(pid, server);
     };

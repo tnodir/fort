@@ -1,4 +1,5 @@
 #include "tst_dns.h"
+#include "tst_dnsclientprocess.h"
 #include "tst_dnslocalnames.h"
 #include "tst_dnsproxyresolver.h"
 #include "tst_dnsproxyrouter.h"

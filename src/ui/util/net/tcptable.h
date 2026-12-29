@@ -19,6 +19,9 @@ public:
 
     // The opened connections, false on error
     static bool readConns(QSet<TcpConn> &conns);
+
+    // Of the opened connection's local side, 0 if not found
+    static quint32 processId(const TcpConn &conn);
 };
 
 #endif // TCPTABLE_H

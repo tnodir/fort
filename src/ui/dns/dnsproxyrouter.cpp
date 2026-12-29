@@ -249,6 +249,16 @@ void DnsProxyRouter::onQueryMatched(quint64 queryId, quint32 pid)
     const DnsRequest request = it.value();
     m_requests.erase(it);
 
+    // Not of the DNS Client: the process sent the query itself
+    if (pid == 0) {
+        pid = m_funcs.clientProcessId(request.client);
+    }
+
+    routeRequest(request, pid);
+}
+
+void DnsProxyRouter::routeRequest(const DnsRequest &request, quint32 pid)
+{
     const quint8 proxyId = queryProxyId(pid, request.query.name());
     if (proxyId == 0) {
         emit routedDirectly(request);

@@ -27,7 +27,7 @@ protected:
     // The query's sent event with the process comes first: routed at once
     void resolveByProcess(quint16 id, const char *name, quint32 pid);
     // Waits for the process
-    void resolvePending(quint16 id, const char *name);
+    void resolvePending(quint16 id, const char *name, quint16 clientPort = 0);
     void timeoutPending();
 
     bool isDirect(quint16 id) const { return m_directIds.contains(id); }
@@ -41,6 +41,7 @@ protected:
     bool m_queryEventsFailed = false; // of the next enabling
     bool m_sessionLost = false;
 
+    int m_clientProcessReads = 0;
     int m_procProxyReads = 0;
     int m_flushRequests = 0;
     int m_errorChanges = 0;
@@ -50,6 +51,8 @@ protected:
     FORT_CONF_PROXIES m_proxyMasks {};
 
     ProxyTarget m_procProxyServer; // of the last read
+
+    QHash<quint16, quint32> m_clientPids; // by the clients' ports
 
     QHash<quint32, quint8> m_procProxyIds; // a process not listed: the read fails
 
@@ -86,6 +89,10 @@ void DnsProxyRouterTest::SetUp()
     funcs.proxyDnsMask = [&] { return m_proxyDnsMask; };
     funcs.proxyMasks = [&]() -> const FORT_CONF_PROXIES & { return m_proxyMasks; };
     funcs.proxies = [&] { return m_proxies; };
+    funcs.clientProcessId = [&](const DnsClient &client) {
+        ++m_clientProcessReads;
+        return m_clientPids.value(client.port);
+    };
     funcs.procProxyId = [&](quint32 pid, const ProxyTarget &server) -> std::optional<quint8> {
         ++m_procProxyReads;
         m_procProxyServer = server;
@@ -144,9 +151,12 @@ void DnsProxyRouterTest::resolveByProcess(quint16 id, const char *name, quint32 
     m_router.resolve(createRequest(id, name));
 }
 
-void DnsProxyRouterTest::resolvePending(quint16 id, const char *name)
+void DnsProxyRouterTest::resolvePending(quint16 id, const char *name, quint16 clientPort)
 {
-    m_router.resolve(createRequest(id, name));
+    DnsRequest request = createRequest(id, name);
+    request.client.port = clientPort;
+
+    m_router.resolve(request);
 }
 
 // The matcher's timeout: 5 ms and 2 rounds
@@ -204,6 +214,7 @@ TEST_F(DnsProxyRouterTest, routeByProcess)
     resolveByProcess(1, "a.example", 100);
     ASSERT_EQ(refusedError(1), "No proxy addresses");
     ASSERT_NE(m_router.createdProxyResolver(1), nullptr);
+    ASSERT_EQ(m_clientProcessReads, 0);
 
     // Of the first server, for the Proxy's networks
     ASSERT_EQ(m_procProxyServer.address, QHostAddress("192.0.2.53"));
@@ -237,6 +248,29 @@ TEST_F(DnsProxyRouterTest, noProcessDirect)
     timeoutPending();
     ASSERT_TRUE(isDirect(1));
     ASSERT_EQ(m_procProxyReads, 0);
+}
+
+TEST_F(DnsProxyRouterTest, routeByClientProcess)
+{
+    m_clientPids = { { 5001, 100 }, { 5002, 200 }, { 5003, 400 } };
+    m_procProxyIds = { { 100, 1 }, { 200, 0 } };
+
+    open();
+
+    resolvePending(1, "a.example", 5001);
+    ASSERT_EQ(m_clientProcessReads, 0);
+
+    resolvePending(2, "b.example", 5002);
+    resolvePending(3, "c.example", 5003);
+    resolvePending(4, "d.example", 5004);
+    timeoutPending();
+
+    ASSERT_EQ(m_clientProcessReads, 4);
+    ASSERT_EQ(refusedError(1), "No proxy addresses");
+
+    // No Proxy, the Proxy's read failed, the client isn't found
+    ASSERT_EQ(m_directIds, QList<quint16>({ 2, 3, 4 }));
+    ASSERT_EQ(m_procProxyReads, 3);
 }
 
 TEST_F(DnsProxyRouterTest, proxyNotListed)
