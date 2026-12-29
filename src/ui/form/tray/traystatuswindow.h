@@ -36,6 +36,7 @@ private:
     enum StatusRow : qint8 {
         RowFilter = 0,
         RowDriver,
+        RowScenario,
         RowFilterMode,
         RowBlockTraffic,
         RowSnoozeAlerts,
@@ -50,6 +51,7 @@ private:
     void setupMyIpFetcher();
 
     void updateState();
+    void updateScenario();
     void updateMyIp();
     void onMyIpFetched();
     void updatePlacement();

@@ -11,6 +11,7 @@
 #include <driver/drivermanager.h>
 #include <form/controls/controlutil.h>
 #include <fortglobal.h>
+#include <model/scenariolistmodel.h>
 #include <user/iniuser.h>
 #include <util/guiutil.h>
 #include <util/iconcache.h>
@@ -198,6 +199,8 @@ void TrayStatusWindow::updateState()
     setRow(RowDriver, tr("Driver"), driverText(), ":/icons/server_components.png");
     m_iconLabels[RowDriver]->setEnabled(driverManager()->isDeviceOpened());
 
+    updateScenario();
+
     const int filterMode = conf.filterMode();
     setRow(RowFilterMode, tr("Filter Mode"), FirewallConf::filterModeNames().value(filterMode),
             FirewallConf::filterModeIconPaths().value(filterMode));
@@ -212,6 +215,18 @@ void TrayStatusWindow::updateState()
             TrayMenu::snoozeAlertsIconPath(snoozeAlerts));
 
     updateMyIp();
+}
+
+void TrayStatusWindow::updateScenario()
+{
+    const QString scenarioName = scenarioListModel()->activeScenarioName();
+    const bool showScenario = !scenarioName.isEmpty();
+
+    setRowVisible(RowScenario, showScenario);
+
+    if (showScenario) {
+        setRow(RowScenario, tr("Scenario"), scenarioName, ":/icons/luggage_brown.png");
+    }
 }
 
 void TrayStatusWindow::updateMyIp()
