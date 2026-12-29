@@ -20,7 +20,9 @@
 #include <conf/inioptions.h>
 #include <conf/proxy.h>
 #include <conf/scenario.h>
+#include <control/control.h>
 #include <fortglobal.h>
+#include <rpc/confscenariomanagerrpc.h>
 #include <util/ioc/ioccontainer.h>
 #include <util/json/jsonutil.h>
 
@@ -40,6 +42,9 @@ protected:
     Scenario loadScenario(int scenarioId) const;
 
     static FirewallConf::FilterMode filterMode(const Scenario &scenario);
+
+    // The service's side of the client's call
+    static ProcessCommandResult processRpc(Control::Command command, const QVariantList &args);
 
     // The value in the DB's row, not the active Scenario's current one
     QVariant rowValue(const char *column, int scenarioId);
@@ -122,6 +127,20 @@ Scenario ConfScenarioManagerTest::loadScenario(int scenarioId) const
 FirewallConf::FilterMode ConfScenarioManagerTest::filterMode(const Scenario &scenario)
 {
     return FirewallConf(scenario.flags).filterMode();
+}
+
+ProcessCommandResult ConfScenarioManagerTest::processRpc(
+        Control::Command command, const QVariantList &args)
+{
+    EXPECT_EQ(Control::managerByCommand(command), Control::Rpc_ConfScenarioManager);
+
+    ProcessCommandResult r;
+    EXPECT_TRUE(
+            ConfScenarioManagerRpc::processServerCommand({ .command = command, .args = args }, r));
+
+    EXPECT_EQ(r.isSendResult, Control::commandRequiresValidation(command));
+
+    return r;
 }
 
 QVariant ConfScenarioManagerTest::rowValue(const char *column, int scenarioId)
@@ -754,4 +773,70 @@ TEST_F(ConfScenarioManagerTest, displayName)
 
     scenario.name = "Home";
     ASSERT_EQ(scenario.displayName(), "Home");
+}
+
+TEST_F(ConfScenarioManagerTest, rpcVarList)
+{
+    Scenario scenario = m_confScenarioManager.newScenario();
+    scenario.scenarioId = 2;
+    scenario.defaultProxy = { .allPrograms = true, .proxyId = 3 };
+    scenario.groupsOnMask = 0x80000001u;
+    scenario.name = "Home";
+    scenario.notes = "Notes";
+
+    const Scenario res = ConfScenarioManagerRpc::varListToScenario(
+            ConfScenarioManagerRpc::scenarioToVarList(scenario));
+    ASSERT_EQ(res.scenarioId, scenario.scenarioId);
+    ASSERT_TRUE(res.isValuesEqual(scenario));
+    ASSERT_EQ(res.name, scenario.name);
+    ASSERT_EQ(res.notes, scenario.notes);
+}
+
+TEST_F(ConfScenarioManagerTest, rpcServer)
+{
+    Scenario scenario = m_confScenarioManager.newScenario();
+    scenario.name = "Home";
+
+    const ProcessCommandResult addResult = processRpc(Control::Rpc_ConfScenarioManager_addScenario,
+            ConfScenarioManagerRpc::scenarioToVarList(scenario));
+    ASSERT_TRUE(addResult.ok);
+    ASSERT_EQ(addResult.args, QVariantList { 2 });
+
+    // Only the edited fields are saved
+    const Scenario original = loadScenario(2);
+    scenario = original;
+    scenario.notes = "Notes";
+    ASSERT_TRUE(addGroup(true)); // turned on in all the Scenarios since the original's load
+
+    const QVariantList updateArgs = {
+        QVariant(ConfScenarioManagerRpc::scenarioToVarList(scenario)),
+        QVariant(ConfScenarioManagerRpc::scenarioToVarList(original)),
+    };
+    ASSERT_TRUE(processRpc(Control::Rpc_ConfScenarioManager_updateScenario, updateArgs).ok);
+    ASSERT_EQ(loadScenario(2).notes, "Notes");
+    ASSERT_EQ(loadScenario(2).groupsOnMask, 1u);
+
+    ASSERT_TRUE(processRpc(Control::Rpc_ConfScenarioManager_switchScenario, { 2 }).ok);
+    ASSERT_EQ(conf().scenarioId(), 2);
+
+    ASSERT_TRUE(processRpc(Control::Rpc_ConfScenarioManager_deleteScenario, { 2 }).ok);
+    ASSERT_EQ(conf().scenarioId(), Scenario::DefaultId);
+    ASSERT_FALSE(processRpc(Control::Rpc_ConfScenarioManager_deleteScenario, { 1 }).ok);
+}
+
+TEST_F(ConfScenarioManagerTest, rpcSignals)
+{
+    QSignalSpy addedSpy(&m_confScenarioManager, &ConfScenarioManager::scenarioAdded);
+    QSignalSpy removedSpy(&m_confScenarioManager, &ConfScenarioManager::scenarioRemoved);
+    QSignalSpy updatedSpy(&m_confScenarioManager, &ConfScenarioManager::scenarioUpdated);
+
+    processRpc(Control::Rpc_ConfScenarioManager_scenarioAdded, {});
+    processRpc(Control::Rpc_ConfScenarioManager_scenarioRemoved, { 2 });
+    processRpc(Control::Rpc_ConfScenarioManager_scenarioUpdated, { 3 });
+
+    ASSERT_EQ(addedSpy.size(), 1);
+    ASSERT_EQ(removedSpy.size(), 1);
+    ASSERT_EQ(removedSpy.at(0).at(0).toInt(), 2);
+    ASSERT_EQ(updatedSpy.size(), 1);
+    ASSERT_EQ(updatedSpy.at(0).at(0).toInt(), 3);
 }

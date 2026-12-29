@@ -45,6 +45,7 @@
 #include <rpc/confmanagerrpc.h>
 #include <rpc/confproxymanagerrpc.h>
 #include <rpc/confrulemanagerrpc.h>
+#include <rpc/confscenariomanagerrpc.h>
 #include <rpc/confspeedlimitmanagerrpc.h>
 #include <rpc/conftimeperiodmanagerrpc.h>
 #include <rpc/confzonemanagerrpc.h>
@@ -186,6 +187,7 @@ inline void setupClientServices(IocContainer *ioc, const FortSettings *settings)
     ioc->setService<ConfSpeedLimitManager>(new ConfSpeedLimitManagerRpc());
     ioc->setService<ConfProxyManager>(new ConfProxyManagerRpc());
     ioc->setService<ConfBindManager>(new ConfBindManagerRpc());
+    ioc->setService<ConfScenarioManager>(new ConfScenarioManagerRpc());
     ioc->setService<QuotaManager>(new QuotaManagerRpc());
     ioc->setService<StatManager>(new StatManagerRpc(settings->statFilePath()));
     ioc->setService<StatConnManager>(new StatConnManagerRpc(settings->statConnFilePath()));

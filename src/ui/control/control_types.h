@@ -128,6 +128,14 @@ enum Command : quint8 {
     Rpc_ConfBindManager_bindRemoved,
     Rpc_ConfBindManager_bindUpdated,
 
+    Rpc_ConfScenarioManager_addScenario,
+    Rpc_ConfScenarioManager_updateScenario,
+    Rpc_ConfScenarioManager_deleteScenario,
+    Rpc_ConfScenarioManager_switchScenario,
+    Rpc_ConfScenarioManager_scenarioAdded,
+    Rpc_ConfScenarioManager_scenarioRemoved,
+    Rpc_ConfScenarioManager_scenarioUpdated,
+
     Rpc_ConfTimePeriodManager_addOrUpdateTimePeriod,
     Rpc_ConfTimePeriodManager_deleteTimePeriod,
     Rpc_ConfTimePeriodManager_updateTimePeriodName,
@@ -225,6 +233,7 @@ enum RpcManager : qint8 {
     Rpc_ConfSpeedLimitManager,
     Rpc_ConfProxyManager,
     Rpc_ConfBindManager,
+    Rpc_ConfScenarioManager,
     Rpc_ConfTimePeriodManager,
     Rpc_DnsManager,
     Rpc_DriverManager,

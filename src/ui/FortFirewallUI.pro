@@ -361,6 +361,7 @@ SOURCES += \
     rpc/confmanagerrpc.cpp \
     rpc/confproxymanagerrpc.cpp \
     rpc/confrulemanagerrpc.cpp \
+    rpc/confscenariomanagerrpc.cpp \
     rpc/confspeedlimitmanagerrpc.cpp \
     rpc/conftimeperiodmanagerrpc.cpp \
     rpc/confzonemanagerrpc.cpp \
@@ -883,6 +884,7 @@ HEADERS += \
     rpc/confmanagerrpc.h \
     rpc/confproxymanagerrpc.h \
     rpc/confrulemanagerrpc.h \
+    rpc/confscenariomanagerrpc.h \
     rpc/confspeedlimitmanagerrpc.h \
     rpc/conftimeperiodmanagerrpc.h \
     rpc/confzonemanagerrpc.h \

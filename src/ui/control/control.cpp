@@ -127,6 +127,14 @@ static const QHash<Command, const char *> g_commandNames = {
     CASE_STRING(Rpc_ConfBindManager_bindRemoved),
     CASE_STRING(Rpc_ConfBindManager_bindUpdated),
 
+    CASE_STRING(Rpc_ConfScenarioManager_addScenario),
+    CASE_STRING(Rpc_ConfScenarioManager_updateScenario),
+    CASE_STRING(Rpc_ConfScenarioManager_deleteScenario),
+    CASE_STRING(Rpc_ConfScenarioManager_switchScenario),
+    CASE_STRING(Rpc_ConfScenarioManager_scenarioAdded),
+    CASE_STRING(Rpc_ConfScenarioManager_scenarioRemoved),
+    CASE_STRING(Rpc_ConfScenarioManager_scenarioUpdated),
+
     CASE_STRING(Rpc_ConfTimePeriodManager_addOrUpdateTimePeriod),
     CASE_STRING(Rpc_ConfTimePeriodManager_deleteTimePeriod),
     CASE_STRING(Rpc_ConfTimePeriodManager_updateTimePeriodName),
@@ -259,6 +267,7 @@ static const QHash<RpcManager, const char *> g_managerNames = {
     CASE_STRING(Rpc_ConfSpeedLimitManager),
     CASE_STRING(Rpc_ConfProxyManager),
     CASE_STRING(Rpc_ConfBindManager),
+    CASE_STRING(Rpc_ConfScenarioManager),
     CASE_STRING(Rpc_ConfTimePeriodManager),
     CASE_STRING(Rpc_DnsManager),
     CASE_STRING(Rpc_DriverManager),
@@ -397,6 +406,14 @@ static const RpcManager g_commandManagers[] = {
     Rpc_ConfBindManager, // Rpc_ConfBindManager_bindAdded,
     Rpc_ConfBindManager, // Rpc_ConfBindManager_bindRemoved,
     Rpc_ConfBindManager, // Rpc_ConfBindManager_bindUpdated,
+
+    Rpc_ConfScenarioManager, // Rpc_ConfScenarioManager_addScenario,
+    Rpc_ConfScenarioManager, // Rpc_ConfScenarioManager_updateScenario,
+    Rpc_ConfScenarioManager, // Rpc_ConfScenarioManager_deleteScenario,
+    Rpc_ConfScenarioManager, // Rpc_ConfScenarioManager_switchScenario,
+    Rpc_ConfScenarioManager, // Rpc_ConfScenarioManager_scenarioAdded,
+    Rpc_ConfScenarioManager, // Rpc_ConfScenarioManager_scenarioRemoved,
+    Rpc_ConfScenarioManager, // Rpc_ConfScenarioManager_scenarioUpdated,
 
     Rpc_ConfTimePeriodManager, // Rpc_ConfTimePeriodManager_addOrUpdateTimePeriod,
     Rpc_ConfTimePeriodManager, // Rpc_ConfTimePeriodManager_deleteTimePeriod,
@@ -592,6 +609,14 @@ static const qint8 g_commandValidations[] = {
     0, // Rpc_ConfBindManager_bindAdded,
     0, // Rpc_ConfBindManager_bindRemoved,
     0, // Rpc_ConfBindManager_bindUpdated,
+
+    true, // Rpc_ConfScenarioManager_addScenario,
+    true, // Rpc_ConfScenarioManager_updateScenario,
+    true, // Rpc_ConfScenarioManager_deleteScenario,
+    true, // Rpc_ConfScenarioManager_switchScenario,
+    0, // Rpc_ConfScenarioManager_scenarioAdded,
+    0, // Rpc_ConfScenarioManager_scenarioRemoved,
+    0, // Rpc_ConfScenarioManager_scenarioUpdated,
 
     true, // Rpc_ConfTimePeriodManager_addOrUpdateTimePeriod,
     true, // Rpc_ConfTimePeriodManager_deleteTimePeriod,
