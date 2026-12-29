@@ -152,7 +152,8 @@ void GraphOptionsArea::retranslateUi()
     m_cbGraphShowFlag->setText(tr("Show my country's flag"));
     m_cbGraphShowFlag->setToolTip(
             tr("Request the public IP address's country from ip-api.com by unencrypted HTTP,\n"
-               "while the graph is shown, by the \"My IP check interval\" of the Options"));
+               "while the graph is shown, by the \"My IP check interval\" of the Options.\n\n"
+               "The address and its city are shown in the graph's popup."));
     m_labelSpeedLabelFont->setText(tr("Speed label font:"));
     m_graphSpeedLabelFont->retranslateUi();
     m_labelSpeedPosition->setText(tr("Position:"));

@@ -39,6 +39,7 @@ public:
     // The sides of the window to place the popup at, by priority
     virtual QList<GraphSide> popupSides() const = 0;
     virtual bool popupOnTop() const = 0;
+    bool popupMyIp() const { return iniGraph().showFlag(); }
 
     GraphPlot *plot() const { return m_view->plot(); }
 

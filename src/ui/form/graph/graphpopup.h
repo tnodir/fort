@@ -12,7 +12,8 @@ class GraphBaseWindow;
 
 struct TrafBytes;
 
-// The traffic of today and of the month and the fastest Programs, shown on hover over the graph
+// The traffic of today and of the month, the fastest Programs and the public IP address of the
+// graph's flag, shown on hover over the graph
 class GraphPopup : public ToolTipWidget
 {
     Q_OBJECT
@@ -28,6 +29,7 @@ public:
 private slots:
     void updateTraffic();
     void updateTopApps();
+    void updateMyIp();
 
     void updatePlacement();
 
@@ -43,6 +45,7 @@ private:
     void setupUi();
     void setupHeader(QGridLayout *layout);
     void setupRows(QGridLayout *layout);
+    void setupMyIpRow(QGridLayout *layout);
     void setupRefresh();
 
     void updateStatRows();
@@ -73,6 +76,9 @@ private:
     QFrame *m_statSeparator = nullptr;
     QList<Row> m_appRows;
     Row m_otherRow;
+
+    QLabel *m_myIpFlag = nullptr; // only with the graph's flag
+    QLabel *m_myIpText = nullptr;
 };
 
 #endif // GRAPHPOPUP_H

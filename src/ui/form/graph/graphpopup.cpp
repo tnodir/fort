@@ -18,6 +18,8 @@
 #include <stat/statmanager.h>
 #include <util/dateutil.h>
 #include <util/formatutil.h>
+#include <util/iconcache.h>
+#include <util/net/myipfetcher.h>
 
 using namespace Fort;
 
@@ -26,6 +28,7 @@ namespace {
 inline constexpr int topAppsCount = 7;
 
 inline constexpr int appIconSize = 16;
+inline constexpr QSize flagIconSize(16, 16);
 inline constexpr int maxNameChars = 32;
 
 enum PopupColumn : qint8 {
@@ -115,6 +118,7 @@ void GraphPopup::showPopup()
 {
     updateTraffic();
     updateTopApps();
+    updateMyIp();
 
     growSize();
 
@@ -131,6 +135,10 @@ void GraphPopup::setupUi()
 
     setupHeader(layout);
     setupRows(layout);
+
+    if (m_graphWindow->popupMyIp()) {
+        setupMyIpRow(layout);
+    }
 
     setLayout(layout);
 
@@ -176,6 +184,28 @@ void GraphPopup::setupRows(QGridLayout *layout)
     layout->setRowStretch(rowIndex, 1);
 }
 
+void GraphPopup::setupMyIpRow(QGridLayout *layout)
+{
+    auto nameLabel = ControlUtil::createLabel(tr("My IP"));
+
+    m_myIpFlag = ControlUtil::createIconLabel(flagIconSize);
+    m_myIpText = ControlUtil::createLabel();
+
+    // Out of the columns: a long location would widen the traffic's ones
+    auto rowLayout = new QHBoxLayout();
+    rowLayout->setSpacing(layout->horizontalSpacing());
+    rowLayout->addWidget(nameLabel, 0, Qt::AlignTop);
+    rowLayout->addWidget(m_myIpFlag, 0, Qt::AlignTop);
+    rowLayout->addWidget(m_myIpText, 1);
+
+    // Under the stretched row, at the popup's bottom
+    const int rowIndex = layout->rowCount();
+    layout->addWidget(ControlUtil::createHSeparator(), rowIndex, 0, 1, ColumnCount);
+    layout->addLayout(rowLayout, rowIndex + 1, 0, 1, ColumnCount);
+
+    connect(myIpFetcher(), &MyIpFetcher::fetched, this, &GraphPopup::updateMyIp);
+}
+
 void GraphPopup::setupRefresh()
 {
     connect(statManager(), &StatManager::trafficAdded, this, &GraphPopup::updateTraffic);
@@ -213,6 +243,22 @@ void GraphPopup::updateTopApps()
     }
 
     updateOtherSpeed();
+    updateSize();
+}
+
+// The shown graph requests the address for its flag
+void GraphPopup::updateMyIp()
+{
+    if (!m_myIpText)
+        return;
+
+    const MyIpInfo &info = myIpFetcher()->info();
+
+    m_myIpFlag->setPixmap(IconCache::pixmap(info.flagIconPath(), flagIconSize));
+    m_myIpText->setText(info.text());
+
+    layout()->activate(); // else a nested layout's size is of the old texts
+
     updateSize();
 }
 
