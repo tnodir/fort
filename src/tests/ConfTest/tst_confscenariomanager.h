@@ -745,3 +745,13 @@ TEST_F(ConfScenarioManagerTest, resetMissingScenario)
     // The current values stay
     ASSERT_NO_FATAL_FAILURE(checkHomeValues(proxyId));
 }
+
+TEST_F(ConfScenarioManagerTest, displayName)
+{
+    Scenario scenario = loadScenario(Scenario::DefaultId);
+    ASSERT_TRUE(scenario.name.isEmpty());
+    ASSERT_EQ(scenario.displayName(), "Default");
+
+    scenario.name = "Home";
+    ASSERT_EQ(scenario.displayName(), "Home");
+}

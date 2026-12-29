@@ -2,6 +2,11 @@
 
 #include "firewallconf.h"
 
+QString Scenario::displayName() const
+{
+    return (name.isEmpty() && scenarioId == DefaultId) ? tr("Default") : name;
+}
+
 bool Scenario::isValuesEqual(const Scenario &o) const
 {
     return defaultProxy == o.defaultProxy && groupsOnMask == o.groupsOnMask && flags == o.flags;

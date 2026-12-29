@@ -1,6 +1,7 @@
 #ifndef SCENARIO_H
 #define SCENARIO_H
 
+#include <QCoreApplication>
 #include <QDateTime>
 #include <QVariantMap>
 
@@ -9,9 +10,14 @@
 // The settings' values switched at once
 class Scenario
 {
+    Q_DECLARE_TR_FUNCTIONS(Scenario)
+
 public:
     static constexpr quint8 DefaultId = 1; // never deleted
     static constexpr int MaxCount = 32;
+
+    // The name to show: the default Scenario may have no own one
+    QString displayName() const;
 
     bool isValuesEqual(const Scenario &o) const;
 
