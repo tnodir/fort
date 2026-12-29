@@ -2434,6 +2434,16 @@ Without the Service it&apos;s filtered as the other programs&apos; ones.</source
         <translation>속도 표시</translation>
     </message>
     <message>
+        <source>Show my country&apos;s flag</source>
+        <translation>내 국가의 국기 표시</translation>
+    </message>
+    <message>
+        <source>Request the public IP address&apos;s country from ip-api.com by unencrypted HTTP,
+while the graph is shown, by the &quot;My IP check interval&quot; of the Options</source>
+        <translation>그래프가 표시되는 동안 옵션의 &quot;내 IP 확인 간격&quot;에 따라
+암호화되지 않은 HTTP로 ip-api.com에서 공용 IP 주소의 국가를 요청</translation>
+    </message>
+    <message>
         <source>Speed label font:</source>
         <translation>속도 레이블 글꼴:</translation>
     </message>
@@ -3032,6 +3042,48 @@ or, without exclusive groups, ANY of its groups is enabled.</source>
     <message>
         <source>Filter Mode:</source>
         <translation>필터 모드:</translation>
+    </message>
+    <message>
+        <source>My IP check interval:</source>
+        <translation>내 IP 확인 간격:</translation>
+    </message>
+    <message>
+        <source>A shorter interval notices a change sooner, but makes more connections.
+ip-api.com allows 45 requests per minute from an IP address.</source>
+        <translation>간격이 짧을수록 변경을 더 빨리 감지하지만 연결이 많아집니다.
+ip-api.com은 IP 주소당 분당 45개의 요청을 허용합니다.</translation>
+    </message>
+    <message>
+        <source>3 seconds</source>
+        <translation>3초</translation>
+    </message>
+    <message>
+        <source>5 seconds</source>
+        <translation>5초</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>사용자 지정</translation>
+    </message>
+    <message>
+        <source>10 seconds</source>
+        <translation>10초</translation>
+    </message>
+    <message>
+        <source>15 seconds</source>
+        <translation>15초</translation>
+    </message>
+    <message>
+        <source>30 seconds</source>
+        <translation>30초</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1분</translation>
+    </message>
+    <message>
+        <source> second(s)</source>
+        <translation> 초</translation>
     </message>
     <message>
         <source>Single Click</source>

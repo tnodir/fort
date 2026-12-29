@@ -2357,6 +2357,15 @@ Without the Service it&apos;s filtered as the other programs&apos; ones.</source
         <translation></translation>
     </message>
     <message>
+        <source>Show my country&apos;s flag</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Request the public IP address&apos;s country from ip-api.com by unencrypted HTTP,
+while the graph is shown, by the &quot;My IP check interval&quot; of the Options</source>
+        <translation></translation>
+    </message>
+    <message>
         <source>Speed label font:</source>
         <translation></translation>
     </message>
@@ -2950,6 +2959,47 @@ or, without exclusive groups, ANY of its groups is enabled.</source>
     </message>
     <message>
         <source>Filter Mode:</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>My IP check interval:</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>A shorter interval notices a change sooner, but makes more connections.
+ip-api.com allows 45 requests per minute from an IP address.</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>3 seconds</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>5 seconds</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>10 seconds</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>15 seconds</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>30 seconds</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source> second(s)</source>
         <translation></translation>
     </message>
     <message>

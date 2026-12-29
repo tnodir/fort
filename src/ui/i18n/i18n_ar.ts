@@ -2434,6 +2434,16 @@ Without the Service it&apos;s filtered as the other programs&apos; ones.</source
         <translation>عرض السرعة</translation>
     </message>
     <message>
+        <source>Show my country&apos;s flag</source>
+        <translation>إظهار علم دولتي</translation>
+    </message>
+    <message>
+        <source>Request the public IP address&apos;s country from ip-api.com by unencrypted HTTP,
+while the graph is shown, by the &quot;My IP check interval&quot; of the Options</source>
+        <translation>طلب دولة عنوان IP العام من ip-api.com عبر HTTP غير المشفر
+أثناء عرض المخطط، حسب &quot;فترة فحص عنوان IP الخاص بي&quot; في الخيارات</translation>
+    </message>
+    <message>
         <source>Speed label font:</source>
         <translation>خط تسمية السرعة:</translation>
     </message>
@@ -3032,6 +3042,48 @@ or, without exclusive groups, ANY of its groups is enabled.</source>
     <message>
         <source>Filter Mode:</source>
         <translation>نمط المرّشح:</translation>
+    </message>
+    <message>
+        <source>My IP check interval:</source>
+        <translation>فترة فحص عنوان IP الخاص بي:</translation>
+    </message>
+    <message>
+        <source>A shorter interval notices a change sooner, but makes more connections.
+ip-api.com allows 45 requests per minute from an IP address.</source>
+        <translation>الفترة الأقصر تكشف التغيير أسرع، لكنها تنشئ اتصالات أكثر.
+يسمح ip-api.com بـ 45 طلبًا في الدقيقة من عنوان IP واحد.</translation>
+    </message>
+    <message>
+        <source>3 seconds</source>
+        <translation>3 ثوانٍ</translation>
+    </message>
+    <message>
+        <source>5 seconds</source>
+        <translation>5 ثوانٍ</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>مخصص</translation>
+    </message>
+    <message>
+        <source>10 seconds</source>
+        <translation>10 ثوانٍ</translation>
+    </message>
+    <message>
+        <source>15 seconds</source>
+        <translation>15 ثانية</translation>
+    </message>
+    <message>
+        <source>30 seconds</source>
+        <translation>30 ثانية</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>دقيقة واحدة</translation>
+    </message>
+    <message>
+        <source> second(s)</source>
+        <translation> ثوانٍ</translation>
     </message>
     <message>
         <source>Single Click</source>

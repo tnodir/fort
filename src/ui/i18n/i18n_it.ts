@@ -2434,6 +2434,16 @@ Senza il Servizio viene filtrata come quelle degli altri programmi.</translation
         <translation>Mostra velocità</translation>
     </message>
     <message>
+        <source>Show my country&apos;s flag</source>
+        <translation>Mostra la bandiera del mio paese</translation>
+    </message>
+    <message>
+        <source>Request the public IP address&apos;s country from ip-api.com by unencrypted HTTP,
+while the graph is shown, by the &quot;My IP check interval&quot; of the Options</source>
+        <translation>Richiedi il paese dell&apos;indirizzo IP pubblico a ip-api.com tramite HTTP non cifrato,
+mentre il grafico è mostrato, secondo &quot;Intervallo di controllo del mio IP&quot; delle Opzioni</translation>
+    </message>
+    <message>
         <source>Speed label font:</source>
         <translation>Font etichetta velocità:</translation>
     </message>
@@ -3032,6 +3042,48 @@ in assenza di gruppi esclusivi, se QUALSIASI suo gruppo è abilitato.</translati
     <message>
         <source>Filter Mode:</source>
         <translation>Modalità filtro:</translation>
+    </message>
+    <message>
+        <source>My IP check interval:</source>
+        <translation>Intervallo di controllo del mio IP:</translation>
+    </message>
+    <message>
+        <source>A shorter interval notices a change sooner, but makes more connections.
+ip-api.com allows 45 requests per minute from an IP address.</source>
+        <translation>Un intervallo più breve rileva prima un cambiamento, ma crea più connessioni.
+ip-api.com consente 45 richieste al minuto da un indirizzo IP.</translation>
+    </message>
+    <message>
+        <source>3 seconds</source>
+        <translation>3 secondi</translation>
+    </message>
+    <message>
+        <source>5 seconds</source>
+        <translation>5 secondi</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Personalizzato</translation>
+    </message>
+    <message>
+        <source>10 seconds</source>
+        <translation>10 secondi</translation>
+    </message>
+    <message>
+        <source>15 seconds</source>
+        <translation>15 secondi</translation>
+    </message>
+    <message>
+        <source>30 seconds</source>
+        <translation>30 secondi</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1 minuto</translation>
+    </message>
+    <message>
+        <source> second(s)</source>
+        <translation> secondo/i</translation>
     </message>
     <message>
         <source>Single Click</source>

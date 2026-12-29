@@ -2434,6 +2434,16 @@ Bez Usługi jest filtrowane jak połączenia innych programów.</translation>
         <translation>Pokaż szybkość</translation>
     </message>
     <message>
+        <source>Show my country&apos;s flag</source>
+        <translation>Pokaż flagę mojego kraju</translation>
+    </message>
+    <message>
+        <source>Request the public IP address&apos;s country from ip-api.com by unencrypted HTTP,
+while the graph is shown, by the &quot;My IP check interval&quot; of the Options</source>
+        <translation>Pobieraj kraj publicznego adresu IP z ip-api.com przez nieszyfrowany HTTP,
+gdy wykres jest wyświetlany, zgodnie z opcją „Odstęp sprawdzania mojego adresu IP”</translation>
+    </message>
+    <message>
         <source>Speed label font:</source>
         <translation>Czcionka etykiety prędkości:</translation>
     </message>
@@ -3032,6 +3042,48 @@ lub, bez grup wyłącznych, DOWOLNA z jego grup jest włączona.</translation>
     <message>
         <source>Filter Mode:</source>
         <translation>Tryb filtrowania:</translation>
+    </message>
+    <message>
+        <source>My IP check interval:</source>
+        <translation>Odstęp sprawdzania mojego adresu IP:</translation>
+    </message>
+    <message>
+        <source>A shorter interval notices a change sooner, but makes more connections.
+ip-api.com allows 45 requests per minute from an IP address.</source>
+        <translation>Krótszy odstęp pozwala szybciej zauważyć zmianę, ale tworzy więcej połączeń.
+ip-api.com zezwala na 45 żądań na minutę z jednego adresu IP.</translation>
+    </message>
+    <message>
+        <source>3 seconds</source>
+        <translation>3 sekundy</translation>
+    </message>
+    <message>
+        <source>5 seconds</source>
+        <translation>5 sekund</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Własne</translation>
+    </message>
+    <message>
+        <source>10 seconds</source>
+        <translation>10 sekund</translation>
+    </message>
+    <message>
+        <source>15 seconds</source>
+        <translation>15 sekund</translation>
+    </message>
+    <message>
+        <source>30 seconds</source>
+        <translation>30 sekund</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1 minuta</translation>
+    </message>
+    <message>
+        <source> second(s)</source>
+        <translation> sekund(y)</translation>
     </message>
     <message>
         <source>Single Click</source>

@@ -2434,6 +2434,16 @@ Brez Storitve je filtrirana kot povezave drugih programov.</translation>
         <translation>Prikaži hitrost</translation>
     </message>
     <message>
+        <source>Show my country&apos;s flag</source>
+        <translation>Prikaži zastavo moje države</translation>
+    </message>
+    <message>
+        <source>Request the public IP address&apos;s country from ip-api.com by unencrypted HTTP,
+while the graph is shown, by the &quot;My IP check interval&quot; of the Options</source>
+        <translation>Zahtevaj državo javnega naslova IP od ip-api.com prek nešifriranega HTTP,
+dokler je graf prikazan, glede na »Interval preverjanja mojega IP« v Možnostih</translation>
+    </message>
+    <message>
         <source>Speed label font:</source>
         <translation>Pisava oznake hitrosti:</translation>
     </message>
@@ -3032,6 +3042,48 @@ brez ekskluzivnih skupin, KATERAKOLI od njegovih skupin.</translation>
     <message>
         <source>Filter Mode:</source>
         <translation>Način filtra:</translation>
+    </message>
+    <message>
+        <source>My IP check interval:</source>
+        <translation>Interval preverjanja mojega IP:</translation>
+    </message>
+    <message>
+        <source>A shorter interval notices a change sooner, but makes more connections.
+ip-api.com allows 45 requests per minute from an IP address.</source>
+        <translation>Krajši interval prej zazna spremembo, vendar ustvari več povezav.
+ip-api.com dovoljuje 45 zahtev na minuto z enega naslova IP.</translation>
+    </message>
+    <message>
+        <source>3 seconds</source>
+        <translation>3 sekunde</translation>
+    </message>
+    <message>
+        <source>5 seconds</source>
+        <translation>5 sekund</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Po meri</translation>
+    </message>
+    <message>
+        <source>10 seconds</source>
+        <translation>10 sekund</translation>
+    </message>
+    <message>
+        <source>15 seconds</source>
+        <translation>15 sekund</translation>
+    </message>
+    <message>
+        <source>30 seconds</source>
+        <translation>30 sekund</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1 minuta</translation>
+    </message>
+    <message>
+        <source> second(s)</source>
+        <translation> sekundo(i)</translation>
     </message>
     <message>
         <source>Single Click</source>

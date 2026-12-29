@@ -2434,6 +2434,16 @@ Without the Service it&apos;s filtered as the other programs&apos; ones.</source
         <translation>نمایش سرعت</translation>
     </message>
     <message>
+        <source>Show my country&apos;s flag</source>
+        <translation>نمایش پرچم کشور من</translation>
+    </message>
+    <message>
+        <source>Request the public IP address&apos;s country from ip-api.com by unencrypted HTTP,
+while the graph is shown, by the &quot;My IP check interval&quot; of the Options</source>
+        <translation>درخواست کشور آدرس IP عمومی از ip-api.com با HTTP رمزنگاری‌نشده،
+تا زمانی که نمودار نمایش داده می‌شود، طبق «فاصله بررسی IP من» در تنظیمات</translation>
+    </message>
+    <message>
         <source>Speed label font:</source>
         <translation>قلم برچسب سرعت:</translation>
     </message>
@@ -3032,6 +3042,48 @@ or, without exclusive groups, ANY of its groups is enabled.</source>
     <message>
         <source>Filter Mode:</source>
         <translation>حالت فیلتر:</translation>
+    </message>
+    <message>
+        <source>My IP check interval:</source>
+        <translation>فاصله بررسی IP من:</translation>
+    </message>
+    <message>
+        <source>A shorter interval notices a change sooner, but makes more connections.
+ip-api.com allows 45 requests per minute from an IP address.</source>
+        <translation>فاصله کوتاه‌تر تغییر را زودتر تشخیص می‌دهد، اما اتصال‌های بیشتری ایجاد می‌کند.
+ip-api.com از هر آدرس IP تا 45 درخواست در دقیقه را مجاز می‌داند.</translation>
+    </message>
+    <message>
+        <source>3 seconds</source>
+        <translation>3 ثانیه</translation>
+    </message>
+    <message>
+        <source>5 seconds</source>
+        <translation>5 ثانیه</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>سفارشی</translation>
+    </message>
+    <message>
+        <source>10 seconds</source>
+        <translation>10 ثانیه</translation>
+    </message>
+    <message>
+        <source>15 seconds</source>
+        <translation>15 ثانیه</translation>
+    </message>
+    <message>
+        <source>30 seconds</source>
+        <translation>30 ثانیه</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1 دقیقه</translation>
+    </message>
+    <message>
+        <source> second(s)</source>
+        <translation> ثانیه</translation>
     </message>
     <message>
         <source>Single Click</source>

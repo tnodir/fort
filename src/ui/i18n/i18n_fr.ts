@@ -2434,6 +2434,16 @@ Sans le Service, elle est filtrée comme celles des autres programmes.</translat
         <translation>Afficher la vitesse</translation>
     </message>
     <message>
+        <source>Show my country&apos;s flag</source>
+        <translation>Afficher le drapeau de mon pays</translation>
+    </message>
+    <message>
+        <source>Request the public IP address&apos;s country from ip-api.com by unencrypted HTTP,
+while the graph is shown, by the &quot;My IP check interval&quot; of the Options</source>
+        <translation>Demander le pays de l&apos;adresse IP publique à ip-api.com par HTTP non chiffré,
+tant que le graphique est affiché, selon « Intervalle de vérification de mon IP » des Options</translation>
+    </message>
+    <message>
         <source>Speed label font:</source>
         <translation>Police de l&apos;étiquette de vitesse :</translation>
     </message>
@@ -3032,6 +3042,48 @@ en l&apos;absence de groupes exclusifs, si l&apos;un de ses groupes est activé.
     <message>
         <source>Filter Mode:</source>
         <translation>Mode de filtrage&#xa0;:</translation>
+    </message>
+    <message>
+        <source>My IP check interval:</source>
+        <translation>Intervalle de vérification de mon IP :</translation>
+    </message>
+    <message>
+        <source>A shorter interval notices a change sooner, but makes more connections.
+ip-api.com allows 45 requests per minute from an IP address.</source>
+        <translation>Un intervalle plus court détecte un changement plus tôt, mais crée plus de connexions.
+ip-api.com autorise 45 requêtes par minute depuis une adresse IP.</translation>
+    </message>
+    <message>
+        <source>3 seconds</source>
+        <translation>3 secondes</translation>
+    </message>
+    <message>
+        <source>5 seconds</source>
+        <translation>5 secondes</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Personnalisé</translation>
+    </message>
+    <message>
+        <source>10 seconds</source>
+        <translation>10 secondes</translation>
+    </message>
+    <message>
+        <source>15 seconds</source>
+        <translation>15 secondes</translation>
+    </message>
+    <message>
+        <source>30 seconds</source>
+        <translation>30 secondes</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1 minute</translation>
+    </message>
+    <message>
+        <source> second(s)</source>
+        <translation> seconde(s)</translation>
     </message>
     <message>
         <source>Single Click</source>

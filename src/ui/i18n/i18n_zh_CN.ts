@@ -2434,6 +2434,16 @@ Without the Service it&apos;s filtered as the other programs&apos; ones.</source
         <translation>显示速度</translation>
     </message>
     <message>
+        <source>Show my country&apos;s flag</source>
+        <translation>显示我所在国家的国旗</translation>
+    </message>
+    <message>
+        <source>Request the public IP address&apos;s country from ip-api.com by unencrypted HTTP,
+while the graph is shown, by the &quot;My IP check interval&quot; of the Options</source>
+        <translation>显示图表时，按选项中的“我的 IP 检查间隔”，
+通过未加密的 HTTP 从 ip-api.com 请求公网 IP 地址所属国家</translation>
+    </message>
+    <message>
         <source>Speed label font:</source>
         <translation>速度标签字体：</translation>
     </message>
@@ -3032,6 +3042,48 @@ or, without exclusive groups, ANY of its groups is enabled.</source>
     <message>
         <source>Filter Mode:</source>
         <translation>过滤模式：</translation>
+    </message>
+    <message>
+        <source>My IP check interval:</source>
+        <translation>我的 IP 检查间隔：</translation>
+    </message>
+    <message>
+        <source>A shorter interval notices a change sooner, but makes more connections.
+ip-api.com allows 45 requests per minute from an IP address.</source>
+        <translation>间隔越短，越早发现变化，但会产生更多连接。
+ip-api.com 允许每个 IP 地址每分钟 45 次请求。</translation>
+    </message>
+    <message>
+        <source>3 seconds</source>
+        <translation>3 秒</translation>
+    </message>
+    <message>
+        <source>5 seconds</source>
+        <translation>5 秒</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>自定义</translation>
+    </message>
+    <message>
+        <source>10 seconds</source>
+        <translation>10 秒</translation>
+    </message>
+    <message>
+        <source>15 seconds</source>
+        <translation>15 秒</translation>
+    </message>
+    <message>
+        <source>30 seconds</source>
+        <translation>30 秒</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1 分钟</translation>
+    </message>
+    <message>
+        <source> second(s)</source>
+        <translation> 秒</translation>
     </message>
     <message>
         <source>Single Click</source>

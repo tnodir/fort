@@ -2434,6 +2434,16 @@ Fără Serviciu, este filtrată ca ale celorlalte programe.</translation>
         <translation>Afișează viteza</translation>
     </message>
     <message>
+        <source>Show my country&apos;s flag</source>
+        <translation>Afișează steagul țării mele</translation>
+    </message>
+    <message>
+        <source>Request the public IP address&apos;s country from ip-api.com by unencrypted HTTP,
+while the graph is shown, by the &quot;My IP check interval&quot; of the Options</source>
+        <translation>Solicită țara adresei IP publice de la ip-api.com prin HTTP necriptat,
+cât timp graficul este afișat, conform „Interval de verificare a IP-ului meu” din Opțiuni</translation>
+    </message>
+    <message>
         <source>Speed label font:</source>
         <translation>Fontul etichetei vitezei:</translation>
     </message>
@@ -3032,6 +3042,48 @@ fără grupuri exclusive, ORICARE dintre grupurile sale este activat.</translati
     <message>
         <source>Filter Mode:</source>
         <translation>Mod de filtrare:</translation>
+    </message>
+    <message>
+        <source>My IP check interval:</source>
+        <translation>Interval de verificare a IP-ului meu:</translation>
+    </message>
+    <message>
+        <source>A shorter interval notices a change sooner, but makes more connections.
+ip-api.com allows 45 requests per minute from an IP address.</source>
+        <translation>Un interval mai scurt observă mai repede o schimbare, dar creează mai multe conexiuni.
+ip-api.com permite 45 de cereri pe minut de la o adresă IP.</translation>
+    </message>
+    <message>
+        <source>3 seconds</source>
+        <translation>3 secunde</translation>
+    </message>
+    <message>
+        <source>5 seconds</source>
+        <translation>5 secunde</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Personalizat</translation>
+    </message>
+    <message>
+        <source>10 seconds</source>
+        <translation>10 secunde</translation>
+    </message>
+    <message>
+        <source>15 seconds</source>
+        <translation>15 secunde</translation>
+    </message>
+    <message>
+        <source>30 seconds</source>
+        <translation>30 de secunde</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1 minut</translation>
+    </message>
+    <message>
+        <source> second(s)</source>
+        <translation> secundă(e)</translation>
     </message>
     <message>
         <source>Single Click</source>

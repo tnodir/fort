@@ -2434,6 +2434,16 @@ Without the Service it&apos;s filtered as the other programs&apos; ones.</source
         <translation>Показать скорость</translation>
     </message>
     <message>
+        <source>Show my country&apos;s flag</source>
+        <translation>Показать флаг моей страны</translation>
+    </message>
+    <message>
+        <source>Request the public IP address&apos;s country from ip-api.com by unencrypted HTTP,
+while the graph is shown, by the &quot;My IP check interval&quot; of the Options</source>
+        <translation>Запрашивать страну публичного IP-адреса у ip-api.com по незашифрованному HTTP,
+пока график показан, с периодом &quot;Интервал проверки моего IP&quot; из Опций</translation>
+    </message>
+    <message>
         <source>Speed label font:</source>
         <translation>Шрифт метки скорости:</translation>
     </message>
@@ -3032,6 +3042,48 @@ or, without exclusive groups, ANY of its groups is enabled.</source>
     <message>
         <source>Filter Mode:</source>
         <translation>Режим фильтра:</translation>
+    </message>
+    <message>
+        <source>My IP check interval:</source>
+        <translation>Интервал проверки моего IP:</translation>
+    </message>
+    <message>
+        <source>A shorter interval notices a change sooner, but makes more connections.
+ip-api.com allows 45 requests per minute from an IP address.</source>
+        <translation>При меньшем интервале изменение заметно раньше, но создаётся больше соединений.
+ip-api.com допускает 45 запросов в минуту с одного IP-адреса.</translation>
+    </message>
+    <message>
+        <source>3 seconds</source>
+        <translation>3 секунды</translation>
+    </message>
+    <message>
+        <source>5 seconds</source>
+        <translation>5 секунд</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Другое</translation>
+    </message>
+    <message>
+        <source>10 seconds</source>
+        <translation>10 секунд</translation>
+    </message>
+    <message>
+        <source>15 seconds</source>
+        <translation>15 секунд</translation>
+    </message>
+    <message>
+        <source>30 seconds</source>
+        <translation>30 секунд</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1 минута</translation>
+    </message>
+    <message>
+        <source> second(s)</source>
+        <translation> секунд(ы)</translation>
     </message>
     <message>
         <source>Single Click</source>

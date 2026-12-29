@@ -2434,6 +2434,16 @@ Khi không có Dịch vụ, nó được lọc như kết nối của các chư�
         <translation>Hiển thị tốc độ</translation>
     </message>
     <message>
+        <source>Show my country&apos;s flag</source>
+        <translation>Hiển thị cờ quốc gia của tôi</translation>
+    </message>
+    <message>
+        <source>Request the public IP address&apos;s country from ip-api.com by unencrypted HTTP,
+while the graph is shown, by the &quot;My IP check interval&quot; of the Options</source>
+        <translation>Yêu cầu quốc gia của địa chỉ IP công khai từ ip-api.com qua HTTP không mã hóa,
+khi biểu đồ đang hiển thị, theo &quot;Khoảng thời gian kiểm tra IP của tôi&quot; trong Tùy chọn</translation>
+    </message>
+    <message>
         <source>Speed label font:</source>
         <translation>Phông chữ nhãn tốc độ:</translation>
     </message>
@@ -3032,6 +3042,48 @@ hoặc nếu không có nhóm độc quyền, BẤT KỲ nhóm nào của nó đ
     <message>
         <source>Filter Mode:</source>
         <translation>Chế độ lọc:</translation>
+    </message>
+    <message>
+        <source>My IP check interval:</source>
+        <translation>Khoảng thời gian kiểm tra IP của tôi:</translation>
+    </message>
+    <message>
+        <source>A shorter interval notices a change sooner, but makes more connections.
+ip-api.com allows 45 requests per minute from an IP address.</source>
+        <translation>Khoảng thời gian ngắn hơn phát hiện thay đổi sớm hơn, nhưng tạo nhiều kết nối hơn.
+ip-api.com cho phép 45 yêu cầu mỗi phút từ một địa chỉ IP.</translation>
+    </message>
+    <message>
+        <source>3 seconds</source>
+        <translation>3 giây</translation>
+    </message>
+    <message>
+        <source>5 seconds</source>
+        <translation>5 giây</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Tùy chỉnh</translation>
+    </message>
+    <message>
+        <source>10 seconds</source>
+        <translation>10 giây</translation>
+    </message>
+    <message>
+        <source>15 seconds</source>
+        <translation>15 giây</translation>
+    </message>
+    <message>
+        <source>30 seconds</source>
+        <translation>30 giây</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1 phút</translation>
+    </message>
+    <message>
+        <source> second(s)</source>
+        <translation> giây</translation>
     </message>
     <message>
         <source>Single Click</source>

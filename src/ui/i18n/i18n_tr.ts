@@ -2434,6 +2434,16 @@ Hizmet olmadan diğer programlarınkiler gibi filtrelenir.</translation>
         <translation>Hızı göster</translation>
     </message>
     <message>
+        <source>Show my country&apos;s flag</source>
+        <translation>Ülkemin bayrağını göster</translation>
+    </message>
+    <message>
+        <source>Request the public IP address&apos;s country from ip-api.com by unencrypted HTTP,
+while the graph is shown, by the &quot;My IP check interval&quot; of the Options</source>
+        <translation>Tablo gösterilirken, Ayarlar&apos;daki &quot;IP adresimi denetleme aralığı&quot; değerine göre
+genel IP adresinin ülkesini şifrelenmemiş HTTP ile ip-api.com adresinden iste</translation>
+    </message>
+    <message>
         <source>Speed label font:</source>
         <translation>Hız Etiketi Yazı Tipi:</translation>
     </message>
@@ -3032,6 +3042,48 @@ Bir program yalnızca özel gruplarından HERHANGİ BİRİ etkinse veya
     <message>
         <source>Filter Mode:</source>
         <translation>Filtreleme Modu: </translation>
+    </message>
+    <message>
+        <source>My IP check interval:</source>
+        <translation>IP adresimi denetleme aralığı:</translation>
+    </message>
+    <message>
+        <source>A shorter interval notices a change sooner, but makes more connections.
+ip-api.com allows 45 requests per minute from an IP address.</source>
+        <translation>Daha kısa aralık değişikliği daha erken fark eder, ancak daha çok bağlantı oluşturur.
+ip-api.com bir IP adresinden dakikada 45 isteğe izin verir.</translation>
+    </message>
+    <message>
+        <source>3 seconds</source>
+        <translation>3 saniye</translation>
+    </message>
+    <message>
+        <source>5 seconds</source>
+        <translation>5 saniye</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Özel</translation>
+    </message>
+    <message>
+        <source>10 seconds</source>
+        <translation>10 saniye</translation>
+    </message>
+    <message>
+        <source>15 seconds</source>
+        <translation>15 saniye</translation>
+    </message>
+    <message>
+        <source>30 seconds</source>
+        <translation>30 saniye</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1 Dakika</translation>
+    </message>
+    <message>
+        <source> second(s)</source>
+        <translation> Saniye</translation>
     </message>
     <message>
         <source>Single Click</source>
