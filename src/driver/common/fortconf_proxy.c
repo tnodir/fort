@@ -89,11 +89,14 @@ inline static UINT16 fort_conf_conn_proxy_port(
     return fort_conf_relay_port(proxies->relay_ports, conn);
 }
 
-/* The App's proxy, none while the proxies are disabled */
+/* The App's proxy, none while the proxies are disabled or of the Service, which isn't redirected */
 inline static UCHAR fort_conf_conn_app_proxy_id(
-        PCFORT_CONF_CONN_FILTER filter, const FORT_APP_DATA app_data)
+        PCFORT_CONF_CONN_FILTER filter, PCFORT_CONF_META_CONN conn, const FORT_APP_DATA app_data)
 {
-    return filter->conf_flags.proxy_enabled ? app_data.proxy_id : 0;
+    if (!filter->conf_flags.proxy_enabled || conn->is_fort_service)
+        return 0;
+
+    return app_data.proxy_id;
 }
 
 FORT_API BOOL fort_conf_conn_proxy_origin(PCFORT_CONF_META_CONN conn)
@@ -139,7 +142,7 @@ inline static UCHAR fort_conf_conn_proxy_blocked_reason(PCFORT_CONF_META_CONN co
 FORT_API BOOL fort_conf_conn_proxy_blocked(
         PCFORT_CONF_CONN_FILTER filter, PFORT_CONF_META_CONN conn, const FORT_APP_DATA app_data)
 {
-    const UCHAR proxy_id = fort_conf_conn_app_proxy_id(filter, app_data);
+    const UCHAR proxy_id = fort_conf_conn_app_proxy_id(filter, conn, app_data);
 
     /* The not redirected outbound connection logs its App's proxy, which skips or blocks it */
     if (!fort_conf_conn_is_proxy(conn) && fort_conf_conn_proxy_outbound(conn)) {
@@ -183,7 +186,7 @@ FORT_API BOOL fort_conf_conn_lan_proxied(PCFORT_CONF_CONN_FILTER filter, PCFORT_
 FORT_API BOOL fort_conf_conn_loopback_unfiltered(
         PCFORT_CONF_CONN_FILTER filter, PFORT_CONF_META_CONN conn, const FORT_APP_DATA app_data)
 {
-    const UCHAR proxy_id = fort_conf_conn_app_proxy_id(filter, app_data);
+    const UCHAR proxy_id = fort_conf_conn_app_proxy_id(filter, conn, app_data);
 
     if ((filter->conf->proxies.loopback_mask & fort_conf_proxy_id_mask(proxy_id)) != 0)
         return FALSE; /* filtered by its App */

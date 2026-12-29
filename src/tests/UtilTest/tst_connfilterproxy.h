@@ -165,6 +165,13 @@ TEST_F(ConnFilterProxyTest, connections)
 
     confFlags()->dns_forwarder_enabled = false;
 
+    // The Service's own one isn't redirected: decided by its App without the proxy
+    conn = connFilterConn("8.8.8.8");
+    conn.is_fort_service = true;
+    ASSERT_EQ(connProxyFilter("C:\\App\\allowed.exe", conn, 1), DriverCommon::ConnFilterAllowed);
+    ASSERT_EQ(conn.reason, FORT_CONN_REASON_PROGRAM);
+    ASSERT_EQ(conn.proxy_id, 0);
+
     // The proxied connection is asked, the relay's one is permitted hard
     conn = connFilterConn("8.8.8.8");
     conn.proxied = true;
