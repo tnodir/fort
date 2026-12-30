@@ -102,7 +102,7 @@ Filename: "{#APP_EXE}"; Parameters: "-u explorer"; Flags: runasoriginaluser; \
 Filename: "{#APP_EXE}"; Parameters: "-u most"; AfterInstall: ReinstallDriver
 
 Filename: "{#APP_EXE}"; Parameters: "-i portable"; Tasks: portable
-Filename: "sc.exe"; Parameters: "start {#APP_SVC_NAME}"; Description: "Start service"; \
+Filename: "{sys}\sc.exe"; Parameters: "start {#APP_SVC_NAME}"; Description: "Start service"; \
   Flags: nowait runhidden; Tasks: service; BeforeInstall: InstallService
 
 Filename: "{#APP_EXE}"; Parameters: "-i auto-run"; Tasks: service; Check: (not IsUpgrade)
@@ -111,7 +111,7 @@ Filename: "{#APP_EXE}"; Parameters: "-i explorer"; Flags: runasoriginaluser; Tas
 Filename: "{#APP_EXE}"; Parameters: "--launch --lang {code:LanguageName}"; \
   Description: {cm:LaunchProgram,{#APP_NAME}}; Flags: nowait postinstall; Check: ShouldLaunch
 
-Filename: "notepad"; Parameters: "{app}\README.portable"; Description: "README.portable"; \
+Filename: "{sys}\notepad.exe"; Parameters: "{app}\README.portable"; Description: "README.portable"; \
   Flags: nowait postinstall skipifsilent runasoriginaluser; Tasks: portable
 
 [UninstallRun]
@@ -362,7 +362,8 @@ begin
   Command := '-Command "if ((Get-AuthenticodeSignature ' + DriverName
       + ').status -eq ''UnknownError'') {exit 2} else {exit 0}"';
 
-  Exec('powershell.exe', Command, WorkingDir, SW_HIDE, ewWaitUntilTerminated, ResultCode)
+  Exec(ExpandConstant('{sys}\WindowsPowerShell\v1.0\powershell.exe'), Command, WorkingDir,
+      SW_HIDE, ewWaitUntilTerminated, ResultCode)
   Result := ResultCode = 0;
 end;
 
@@ -500,7 +501,8 @@ begin
 
   params := ExpandConstant('"{tmp}') + '\{app}\*" "' + path + '\" /Q /Y /E /H';
 
-  Exec('xcopy.exe', params, GetCurrentDir(), SW_HIDE, ewWaitUntilTerminated, ResultCode)
+  Exec(ExpandConstant('{sys}\xcopy.exe'), params, GetCurrentDir(), SW_HIDE,
+      ewWaitUntilTerminated, ResultCode)
 
   Result := True;
 end;
