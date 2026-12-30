@@ -65,6 +65,7 @@ private:
     QLayout *setupMoveLayout();
     QToolButton *createMoveButton(Qt::ArrowType arrowType, int offset);
     void setupProgressTimeout();
+    QLayout *setupConnGroupLayout();
     void setupConnGroupBox();
     void setupConnButtons();
     void setupProgramGroupBox();
@@ -88,6 +89,9 @@ private:
     void updateCardStatus(const PendingConnCard &card);
     void updateCardTimeout(const PendingConnCard &card);
     void updateCardButtons(const PendingConnCard &card);
+    void updateCardConnGroup(const PendingConnCard &card);
+
+    void toggleConnGroupBox();
 
     void moveCard(int offset);
 
@@ -125,6 +129,7 @@ private:
     QProgressBar *m_progressTimeout = nullptr;
     GraphAnimation *m_timeoutAnimation = nullptr;
 
+    QToolButton *m_btToggleConn = nullptr;
     QGroupBox *m_gbConn = nullptr;
     QPushButton *m_btAllowConn = nullptr;
     QPushButton *m_btBlockConn = nullptr;

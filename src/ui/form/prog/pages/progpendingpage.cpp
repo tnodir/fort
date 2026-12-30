@@ -22,6 +22,7 @@
 #include <hostinfo/hostinfocache.h>
 #include <model/apppendingconnsearchmodel.h>
 #include <model/rulelistmodel.h>
+#include <user/iniuser.h>
 #include <util/conf/filterlinetext.h>
 #include <util/guiutil.h>
 #include <util/iconcache.h>
@@ -193,7 +194,7 @@ void ProgPendingPage::onRetranslateUi()
     m_labelIndex->setToolTip(tr("Paused Connections"));
     m_btNext->setToolTip(tr("Next"));
 
-    m_gbConn->setTitle(tr("Connection"));
+    m_btToggleConn->setText(tr("Connection"));
     m_btAllowConn->setText(tr("Allow once"));
     m_btAllowConn->setToolTip(tr("Allow only this paused connection"));
     m_btBlockConn->setText(tr("Block once"));
@@ -227,7 +228,6 @@ void ProgPendingPage::setupUi()
     this->setFocusPolicy(Qt::ClickFocus);
 
     setupProgressTimeout();
-    setupConnGroupBox();
     setupProgramGroupBox();
 
     auto layout = ControlUtil::createVLayout(/*margin=*/10);
@@ -236,8 +236,8 @@ void ProgPendingPage::setupUi()
     layout->addWidget(ControlUtil::createSeparator());
     layout->addLayout(setupConnLayout());
     layout->addWidget(m_progressTimeout);
-    layout->addWidget(m_gbConn);
     layout->addWidget(m_gbProgram);
+    layout->addLayout(setupConnGroupLayout());
     layout->addStretch();
 
     this->setLayout(layout);
@@ -376,6 +376,22 @@ void ProgPendingPage::setupProgressTimeout()
     m_progressTimeout->setObjectName("progressTimeout");
     m_progressTimeout->setTextVisible(false);
     m_progressTimeout->setFixedHeight(6);
+}
+
+QLayout *ProgPendingPage::setupConnGroupLayout()
+{
+    // The group's title, when it may be hidden
+    m_btToggleConn = ControlUtil::createFlatToolButton(QString(), [&] { toggleConnGroupBox(); });
+    m_btToggleConn->setObjectName("btToggleConn");
+
+    setupConnGroupBox();
+
+    auto layout = ControlUtil::createVLayout();
+    layout->setSpacing(2);
+    layout->addWidget(m_btToggleConn, 0, Qt::AlignLeft);
+    layout->addWidget(m_gbConn);
+
+    return layout;
 }
 
 void ProgPendingPage::setupConnGroupBox()
@@ -549,6 +565,7 @@ void ProgPendingPage::updateCard()
     updateCardConn(card);
     updateCardStatus(card);
     updateCardButtons(card);
+    updateCardConnGroup(card);
 }
 
 void ProgPendingPage::updateCardProgram(const PendingConnCard &card)
@@ -665,6 +682,27 @@ void ProgPendingPage::updateCardButtons(const PendingConnCard &card)
     m_btContinueConn->setEnabled(card.pending);
 
     m_btAllowProcess->setEnabled(card.pending);
+}
+
+void ProgPendingPage::updateCardConnGroup(const PendingConnCard &card)
+{
+    const bool appAsked = card.appAsked();
+
+    // The connection asked by a Rule is decided by its buttons only
+    const bool visible = (iniUser().progAlertWindowConnExpanded() || !appAsked);
+
+    m_gbConn->setTitle(appAsked ? QString() : m_btToggleConn->text());
+    m_gbConn->setVisible(visible);
+
+    m_btToggleConn->setArrowType(visible ? Qt::UpArrow : Qt::DownArrow);
+    m_btToggleConn->setVisible(appAsked);
+}
+
+void ProgPendingPage::toggleConnGroupBox()
+{
+    iniUser().setProgAlertWindowConnExpanded(!iniUser().progAlertWindowConnExpanded());
+
+    updateCard();
 }
 
 void ProgPendingPage::moveCard(int offset)

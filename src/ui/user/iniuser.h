@@ -305,6 +305,10 @@ public:
         setValue("progAlertWindow/pendingView", on, true);
     }
 
+    // The paused connection's own buttons are shown
+    bool progAlertWindowConnExpanded() const { return valueBool("progAlertWindow/connExpanded"); }
+    void setProgAlertWindowConnExpanded(bool on) { setValue("progAlertWindow/connExpanded", on); }
+
     static QString progAlertWindowTimedActionMinutesKey()
     {
         return "progAlertWindow/timedActionMinutes";
