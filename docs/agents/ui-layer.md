@@ -10,11 +10,11 @@
 
 ## Exclude from screen capture
 
-`WindowManager` applies the option by itself (`updateWindowCapture()`) to the top-level `FormWindow`s: to each new native window on its `QEvent::WinIdChange` (the application's event filter; an undocked window's one too) and to the open windows on the option's change (`updateWindowsCapture()`). Not by `winId()` before the native window's creation: it makes the window native for good, which breaks the docks (`main-window.md`).
+`WindowManager` applies the option by itself (`updateWindowCapture()`) to the top-level `FormWindow`s, `QDialog`s (the edit dialogs, message boxes, the password, color and font ones) and `PanelDock`s (a dock is a top-level window while it's dragged): to each new native window on its `QEvent::WinIdChange` (the application's event filter; an undocked window's one too) and to the open windows on the option's change (`updateWindowsCapture()`). Not by `winId()` before the native window's creation: it makes the window native for good, which breaks the docks (`main-window.md`).
 
-The option is of the nearest top-level `FormWindow` with a `captureIniGroup()`, from the window itself up its parents (Edit Program has no group of its own, a docked window isn't top-level: they follow the Programs or the Main window), without one the common option. A window's own `<captureIniGroup()>/excludeFromCapture`, set only by hand in the ini, overrides the common one (`IniUser::windowExcludeFromCapture()`). The Main window's exclusion covers its docks.
+The option is of the nearest top-level `FormWindow` with a `captureIniGroup()`, from the window itself up its parents (Edit Program has no group of its own, a docked window isn't top-level: their dialogs follow the Programs or the Main window), without one the common option. A window's own `<captureIniGroup()>/excludeFromCapture`, set only by hand in the ini, overrides the common one (`IniUser::windowExcludeFromCapture()`). The Main window's exclusion covers its docks.
 
-Not excluded: the dialogs, the menus and tooltips (the graph's popup is one too), the splash screen, the taskbar's graph (a child of the taskbar's window).
+Not excluded: the system file dialogs, the menus and tooltips (the graph's popup is one too), the splash screen, the taskbar's graph (a child of the taskbar's window).
 
 ## Form code
 

@@ -1,6 +1,7 @@
 #include "windowmanager.h"
 
 #include <QApplication>
+#include <QDialog>
 #include <QDir>
 #include <QLoggingCategory>
 #include <QMouseEvent>
@@ -26,6 +27,7 @@
 #include <form/graph/taskbarhost.h>
 #include <form/group/groupswindow.h>
 #include <form/main/mainwindow.h>
+#include <form/main/paneldock.h>
 #include <form/opt/optionswindow.h>
 #include <form/prog/programalertwindow.h>
 #include <form/prog/programswindow.h>
@@ -120,7 +122,8 @@ void refreshToolTipPalette()
 
 bool isCapturableWindow(const QWidget *w)
 {
-    return qobject_cast<const FormWindow *>(w);
+    return qobject_cast<const FormWindow *>(w) || qobject_cast<const QDialog *>(w)
+            || qobject_cast<const PanelDock *>(w);
 }
 
 // By the nearest top-level form: a docked window's dialogs follow the Main window
