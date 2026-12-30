@@ -62,6 +62,9 @@ int FirewallConf::blockTrafficIndex() const
 
 void FirewallConf::setBlockTrafficIndex(int index)
 {
+    if (index == blockTrafficIndex())
+        return;
+
     m_blockTraffic = false;
     m_blockLanTraffic = false;
     m_blockInetTraffic = false;
@@ -100,6 +103,9 @@ FirewallConf::FilterMode FirewallConf::filterMode() const
 
 void FirewallConf::setFilterMode(FirewallConf::FilterMode mode)
 {
+    if (mode == filterMode())
+        return;
+
     m_allowAllNew = false;
     m_askToConnect = false;
     m_appBlockAll = false;

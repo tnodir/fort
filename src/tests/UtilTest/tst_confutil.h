@@ -1695,6 +1695,33 @@ TEST_F(ConfUtilTest, flagsToSave)
     ASSERT_FALSE(conf.flagEdited(FirewallConf::FlagFilterMode));
 }
 
+TEST_F(ConfUtilTest, sameModeFlags)
+{
+    // The ini's flags edited by hand
+    FirewallConf conf;
+    conf.setAllowAllNew(true);
+    conf.setAppBlockAll(false);
+    conf.setAppAllowAll(true);
+    conf.setBlockTraffic(true);
+    conf.setBlockInetTraffic(true);
+    const QVariant oldFlags = conf.flagsToVariant();
+
+    // The same modes keep them as is
+    conf.setFilterMode(FirewallConf::ModeAutoLearn);
+    conf.setBlockTrafficIndex(FirewallConf::BlockTrafficAll);
+    ASSERT_EQ(conf.flagsToVariant(), oldFlags);
+
+    // The other ones
+    conf.setFilterMode(FirewallConf::ModeBlockAll);
+    conf.setBlockTrafficIndex(FirewallConf::BlockTrafficLan);
+    ASSERT_TRUE(conf.appBlockAll());
+    ASSERT_FALSE(conf.appAllowAll());
+    ASSERT_FALSE(conf.allowAllNew());
+    ASSERT_TRUE(conf.blockLanTraffic());
+    ASSERT_FALSE(conf.blockTraffic());
+    ASSERT_FALSE(conf.blockInetTraffic());
+}
+
 namespace {
 
 // The window's copy: stale flags, the Filter Mode edited to Allow

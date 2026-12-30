@@ -186,10 +186,10 @@ public:
     void setAppAllowAll(bool appAllowAll) { m_appAllowAll = appAllowAll; }
 
     int blockTrafficIndex() const;
-    void setBlockTrafficIndex(int index);
+    void setBlockTrafficIndex(int index); // the same one keeps its flags as is
 
     FirewallConf::FilterMode filterMode() const;
-    void setFilterMode(FirewallConf::FilterMode mode);
+    void setFilterMode(FirewallConf::FilterMode mode); // the same one keeps its flags as is
 
     static QStringList blockTrafficNames();
     static QStringList blockTrafficIconPaths();
