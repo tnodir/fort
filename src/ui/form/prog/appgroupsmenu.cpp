@@ -59,7 +59,7 @@ void AppGroupsMenu::updateGroupMasks()
 
 Qt::CheckState AppGroupsMenu::groupCheckState(quint8 groupId) const
 {
-    const quint32 groupBit = (quint32(1) << (groupId - 1));
+    const quint32 groupBit = Group::groupBit(groupId);
 
     if ((m_allGroups & groupBit) != 0)
         return Qt::Checked;

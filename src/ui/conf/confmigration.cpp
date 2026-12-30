@@ -16,6 +16,7 @@
 #include <util/fileutil.h>
 #include <util/stringutil.h>
 
+#include "group.h"
 #include "timeperiod.h"
 
 using namespace Fort;
@@ -332,7 +333,7 @@ bool migrateOldAppGroup(SqliteDb *db, OldAppGroup &appGroup)
     if (!ok)
         return false;
 
-    const quint32 groupBit = (quint32(1) << (groupId - 1));
+    const quint32 groupBit = Group::groupBit(groupId);
 
     DbQuery(db, &ok)
             .sql("UPDATE app SET groups_mask = groups_mask | ?2"

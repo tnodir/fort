@@ -10,6 +10,7 @@
 #include <appinfo/appinfocache.h>
 #include <appinfo/appinfoutil.h>
 #include <conf/app.h>
+#include <conf/group.h>
 #include <driver/drivermanager.h>
 #include <fortglobal.h>
 #include <fortsettings.h>
@@ -564,7 +565,7 @@ bool ConfAppManager::updateAppsGroup(
     if (groupId == 0 || groupId > ConfUtil::groupMaxCount())
         return false;
 
-    const quint32 groupBit = (quint32(1) << (groupId - 1));
+    const quint32 groupBit = Group::groupBit(groupId);
 
     return updateAppsField(appIdList, &App::groups, ConfAppSql::sqlUpdateAppGroups,
             [&](quint32 groups) { return enabled ? (groups | groupBit) : (groups & ~groupBit); });
