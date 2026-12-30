@@ -22,7 +22,6 @@ QT_FORWARD_DECLARE_CLASS(QRadioButton)
 QT_FORWARD_DECLARE_CLASS(QToolButton)
 
 class HeaderButtons;
-class IniUser;
 class WidgetWindowStateWatcher;
 
 class FormWindow : public WidgetWindow
@@ -72,7 +71,7 @@ signals:
     void aboutToDelete();
 
 protected:
-    void setupFormWindow(IniUser &iniUser);
+    void setupFormWindow();
 
     QWidget *createHeaderWidget(QLayout *headerLayout);
 
@@ -86,7 +85,7 @@ protected:
     void changeEvent(QEvent *event) override;
 
 private:
-    void setupWindowIcon(IniUser &iniUser);
+    void setupWindowIcon();
 
     void setupActionShortcuts();
     void setupWindowMenuButton();

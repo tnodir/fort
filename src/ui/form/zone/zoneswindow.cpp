@@ -48,7 +48,7 @@ ZonesWindow::ZonesWindow(QWidget *parent) :
     // Size
     this->setMinimumSize(500, 400);
 
-    setupFormWindow(iniUser());
+    setupFormWindow();
 }
 
 QString ZonesWindow::iniGroup() const

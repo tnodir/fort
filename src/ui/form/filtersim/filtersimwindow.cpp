@@ -206,7 +206,7 @@ FilterSimWindow::FilterSimWindow(QWidget *parent) :
     setupUi();
     setupController();
 
-    setupFormWindow(iniUser());
+    setupFormWindow();
 }
 
 QString FilterSimWindow::iniGroup() const

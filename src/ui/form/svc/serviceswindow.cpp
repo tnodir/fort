@@ -45,7 +45,7 @@ ServicesWindow::ServicesWindow(QWidget *parent) :
     setupUi();
     setupController();
 
-    setupFormWindow(iniUser());
+    setupFormWindow();
 }
 
 QString ServicesWindow::iniGroup() const

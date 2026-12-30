@@ -71,7 +71,7 @@ InstallationWindow::InstallationWindow(QWidget *parent) : FormWindow(parent)
             &InstallationWindow::retranslateUi);
     retranslateUi();
 
-    setupFormWindow(iniUser());
+    setupFormWindow();
 }
 
 QString InstallationWindow::iniGroup() const

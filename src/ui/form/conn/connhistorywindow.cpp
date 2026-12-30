@@ -59,7 +59,7 @@ ConnHistoryWindow::ConnHistoryWindow(QWidget *parent) :
 
     setupController();
 
-    setupFormWindow(iniUser());
+    setupFormWindow();
 }
 
 QString ConnHistoryWindow::iniGroup() const

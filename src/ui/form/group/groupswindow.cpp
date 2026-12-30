@@ -29,7 +29,7 @@ GroupsWindow::GroupsWindow(QWidget *parent) :
 
     initialize();
 
-    setupFormWindow(iniUser());
+    setupFormWindow();
 }
 
 QString GroupsWindow::iniGroup() const

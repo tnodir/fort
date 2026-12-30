@@ -105,7 +105,7 @@ MainWindow::MainWindow(QWidget *parent) : FormWindow(parent)
             &MainWindow::retranslateUi);
     retranslateUi();
 
-    setupFormWindow(iniUser());
+    setupFormWindow();
 
     connect(confManager(), &ConfManager::iniChanged, this, &MainWindow::updateLocked);
     connect(settings(), &FortSettings::passwordCheckedChanged, this, &MainWindow::updateLocked);

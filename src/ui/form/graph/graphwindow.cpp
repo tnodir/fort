@@ -39,7 +39,7 @@ GraphWindow::GraphWindow(int graphId, QWidget *parent) : GraphBaseWindow(graphId
     setupUi();
     setupWindowOptions();
 
-    setupFormWindow(iniUser());
+    setupFormWindow();
 
     connect(confManager(), &ConfManager::iniUserChanged, this, &GraphWindow::updateWindowGeometry);
 }

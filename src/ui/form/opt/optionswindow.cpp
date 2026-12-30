@@ -21,7 +21,7 @@ OptionsWindow::OptionsWindow(QWidget *parent) :
     setupUi();
     setupController();
 
-    setupFormWindow(iniUser());
+    setupFormWindow();
 
     connect(this, &OptionsWindow::aboutToDelete, this, &OptionsWindow::cancelChanges);
 }

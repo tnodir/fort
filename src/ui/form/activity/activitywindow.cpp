@@ -56,7 +56,7 @@ ActivityWindow::ActivityWindow(QWidget *parent) :
     setupUi();
     setupController();
 
-    setupFormWindow(iniUser());
+    setupFormWindow();
 }
 
 QString ActivityWindow::iniGroup() const

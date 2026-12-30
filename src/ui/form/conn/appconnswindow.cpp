@@ -215,7 +215,7 @@ void AppConnsWindow::setupWindow()
 {
     initialize();
 
-    setupFormWindow(iniUser());
+    setupFormWindow();
 
     // Save the state on close
     connect(this, &WidgetWindow::aboutToClose, this, [&] { saveWindowState(/*wasVisible=*/true); });

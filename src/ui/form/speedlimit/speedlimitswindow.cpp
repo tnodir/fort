@@ -34,7 +34,7 @@ SpeedLimitsWindow::SpeedLimitsWindow(QWidget *parent) :
 
     initialize();
 
-    setupFormWindow(iniUser());
+    setupFormWindow();
 }
 
 QString SpeedLimitsWindow::iniGroup() const

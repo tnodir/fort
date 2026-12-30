@@ -54,7 +54,7 @@ TrafficWindow::TrafficWindow(QWidget *parent) :
 
     setupController();
 
-    setupFormWindow(iniUser());
+    setupFormWindow();
 }
 
 QString TrafficWindow::iniGroup() const

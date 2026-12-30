@@ -34,7 +34,7 @@ GraphsWindow::GraphsWindow(QWidget *parent) :
     // Size
     this->setMinimumSize(300, 200);
 
-    setupFormWindow(iniUser());
+    setupFormWindow();
 }
 
 QString GraphsWindow::iniGroup() const

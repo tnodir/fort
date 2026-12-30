@@ -60,7 +60,7 @@ ProgramAlertWindow::ProgramAlertWindow(QWidget *parent) : ProgramEditDialog(pare
 {
     setupUi();
 
-    setupFormWindow(iniUser());
+    setupFormWindow();
 
     initialize();
 

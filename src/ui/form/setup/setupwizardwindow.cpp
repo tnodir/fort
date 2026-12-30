@@ -38,7 +38,7 @@ SetupWizardWindow::SetupWizardWindow(QWidget *parent) :
     setupUi();
     setupController();
 
-    setupFormWindow(iniUser());
+    setupFormWindow();
 }
 
 QString SetupWizardWindow::iniGroup() const

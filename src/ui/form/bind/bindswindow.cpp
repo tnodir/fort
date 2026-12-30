@@ -26,7 +26,7 @@ BindsWindow::BindsWindow(QWidget *parent) :
 
     initialize();
 
-    setupFormWindow(iniUser());
+    setupFormWindow();
 }
 
 QString BindsWindow::iniGroup() const

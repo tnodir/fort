@@ -37,7 +37,7 @@ ProxiesWindow::ProxiesWindow(QWidget *parent) :
 
     initialize();
 
-    setupFormWindow(iniUser());
+    setupFormWindow();
 }
 
 QString ProxiesWindow::iniGroup() const

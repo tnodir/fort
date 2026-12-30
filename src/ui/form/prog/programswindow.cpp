@@ -106,7 +106,7 @@ ProgramsWindow::ProgramsWindow(QWidget *parent) :
     setupUi();
     setupController();
 
-    setupFormWindow(iniUser());
+    setupFormWindow();
 }
 
 QString ProgramsWindow::iniGroup() const

@@ -62,9 +62,9 @@ void FormWindow::shrinkToContentsLater()
     QMetaObject::invokeMethod(this, &FormWindow::shrinkToContents, Qt::QueuedConnection);
 }
 
-void FormWindow::setupFormWindow(IniUser &iniUser)
+void FormWindow::setupFormWindow()
 {
-    setupWindowIcon(iniUser);
+    setupWindowIcon();
 
     if (isDockable()) {
         setupActionShortcuts();
@@ -130,7 +130,7 @@ void FormWindow::changeEvent(QEvent *event)
     }
 }
 
-void FormWindow::setupWindowIcon(IniUser &iniUser)
+void FormWindow::setupWindowIcon()
 {
     const auto refreshWindowIcon = [&](const QString &iconPath) {
         this->setWindowIcon(IconUtil::overlayIcon(iconPath, windowIconPath()));
@@ -138,7 +138,7 @@ void FormWindow::setupWindowIcon(IniUser &iniUser)
 
     QString iconPath;
 
-    if (iniUser.updateWindowIcons()) {
+    if (iniUser().updateWindowIcons()) {
         auto trayIcon = windowManager()->trayIcon();
 
         iconPath = trayIcon->stateIconPath();

@@ -31,7 +31,7 @@ UpdatesWindow::UpdatesWindow(QWidget *parent) : FormWindow(parent)
             &UpdatesWindow::retranslateUi);
     retranslateUi();
 
-    setupFormWindow(iniUser());
+    setupFormWindow();
 }
 
 QString UpdatesWindow::iniGroup() const

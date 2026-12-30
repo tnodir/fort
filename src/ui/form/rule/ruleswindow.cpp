@@ -39,7 +39,7 @@ RulesWindow::RulesWindow(quint8 selectRuleTypes, QWidget *parent, Qt::WindowFlag
     setupUi();
     setupController();
 
-    setupFormWindow(iniUser());
+    setupFormWindow();
 }
 
 QString RulesWindow::iniGroup() const

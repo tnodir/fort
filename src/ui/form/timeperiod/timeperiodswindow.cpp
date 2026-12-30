@@ -27,7 +27,7 @@ TimePeriodsWindow::TimePeriodsWindow(QWidget *parent) :
 
     initialize();
 
-    setupFormWindow(iniUser());
+    setupFormWindow();
 }
 
 QString TimePeriodsWindow::iniGroup() const

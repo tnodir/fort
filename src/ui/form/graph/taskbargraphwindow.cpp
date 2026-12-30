@@ -8,7 +8,6 @@
 #include <form/graph/taskbarhost.h>
 #include <fortglobal.h>
 #include <manager/windowmanager.h>
-#include <user/iniuser.h>
 #include <util/window/nativewindowutil.h>
 
 using namespace Fort;
@@ -18,7 +17,7 @@ TaskbarGraphWindow::TaskbarGraphWindow(int graphId, QWidget *parent) :
 {
     setupUi();
 
-    setupFormWindow(iniUser());
+    setupFormWindow();
 
     setupTaskbarHost();
 }

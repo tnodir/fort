@@ -44,7 +44,7 @@ ConnectionsWindow::ConnectionsWindow(QWidget *parent) :
 
     initialize();
 
-    setupFormWindow(iniUser());
+    setupFormWindow();
 }
 
 ConnectionsWindow::ConnectionsWindow(
