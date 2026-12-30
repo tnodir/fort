@@ -48,6 +48,9 @@ signals:
     // it on the Explorer's restart, or the new mode needs another layering
     void windowsInvalidated();
 
+    // The window isn't embedded: it stays a top-level one over the taskbar
+    void windowOverlaid(QWidget *window);
+
 private:
     struct TaskbarWindows
     {

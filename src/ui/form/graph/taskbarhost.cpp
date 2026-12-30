@@ -10,6 +10,7 @@
 #include <algorithm>
 #include <utility>
 
+#include <util/osutil.h>
 #include <util/window/nativewindowutil.h>
 
 namespace {
@@ -500,8 +501,13 @@ void TaskbarHost::unembedWindows()
 void TaskbarHost::embedWindow(QWidget *window)
 {
     const WId parent = parentHandle();
-    if (!parent)
-        return; // the overlay
+    if (!parent) {
+        emit windowOverlaid(window);
+        return;
+    }
+
+    // A child window keeps it, but can't change it
+    OsUtil::excludeWindowFromCapture(window, false);
 
     if (!m_parentWindow) {
         m_parentWindow = QWindow::fromWinId(parent);
@@ -530,6 +536,8 @@ void TaskbarHost::useOverlay()
     unembedWindows();
 
     m_mode = ModeOverlay;
+
+    embedWindows();
 }
 
 void TaskbarHost::releaseParentWindow()

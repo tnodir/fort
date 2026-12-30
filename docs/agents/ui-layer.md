@@ -14,7 +14,7 @@
 
 The option is of the nearest top-level `FormWindow` with a `captureIniGroup()`, from the window itself up its parents (Edit Program has no group of its own, a docked window isn't top-level: their dialogs follow the Programs or the Main window), without one the common option. A window's own `<captureIniGroup()>/excludeFromCapture`, set only by hand in the ini, overrides the common one (`IniUser::windowExcludeFromCapture()`). The Main window's exclusion covers its docks.
 
-Not excluded: the system file dialogs, the menus and tooltips (the graph's popup is one too), the splash screen, the taskbar's graph (a child of the taskbar's window).
+Not excluded: the system file dialogs, the menus and tooltips (the graph's popup is one too), the splash screen, the graph embedded in the taskbar (a native child of the taskbar's window: Windows changes the exclusion of the top-level windows only, but a child keeps the one set before its embedding, so `TaskbarHost::embedWindow()` clears the one set on its `WinIdChange`, when it's still top-level). The graph left top-level over the taskbar (`ModeOverlay`), maybe unembedded before, is excluded by `TaskbarHost::windowOverlaid()`. Windows 10 refuses any change (error 8) for a window drawn by `UpdateLayeredWindow()` (`WA_TranslucentBackground` without a frame: the overlay, the frameless floating graph), but keeps the exclusion set before the layering: `OsUtil::excludeWindowFromCapture()` drops the layered style for the call. Windows' refusal to exclude a window (e.g. before Windows 10 2004) is logged as a warning.
 
 ## Form code
 

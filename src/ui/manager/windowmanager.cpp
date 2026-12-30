@@ -10,6 +10,7 @@
 #include <QStyle>
 #include <QStyleHints>
 #include <QToolTip>
+#include <QWindow>
 
 #include <conf/confmanager.h>
 #include <form/conn/connectionswindow.h>
@@ -143,15 +144,29 @@ bool isExcludedFromCapture(const QWidget *window)
     return ini.excludeFromCapture();
 }
 
+// The taskbar's graph is a top-level widget, but a native child of the taskbar's window
+bool isEmbeddedWindow(const QWidget *w)
+{
+    const QWindow *window = w->windowHandle();
+
+    return window && window->parent();
+}
+
 void updateWindowCapture(QWidget *w)
 {
-    if (!isCapturableWindow(w))
+    if (!isCapturableWindow(w) || !w->isWindow())
         return;
 
     // Not by winId() before the native window's creation: it makes the window native for good, also
     // as a child, and its parent's children too. Qt misplaces the native windows docked into tabs.
-    if (w->isWindow() && w->internalWinId()) {
-        OsUtil::excludeWindowFromCapture(w, isExcludedFromCapture(w));
+    if (!w->internalWinId() || isEmbeddedWindow(w))
+        return;
+
+    const bool exclude = isExcludedFromCapture(w);
+
+    if (!OsUtil::excludeWindowFromCapture(w, exclude) && exclude) {
+        qCWarning(LC) << "Exclude from capture error:" << OsUtil::lastErrorCode()
+                      << w->metaObject()->className();
     }
 }
 
@@ -278,6 +293,8 @@ void WindowManager::setUp()
     setupConfManager();
 
     qApp->installEventFilter(this);
+
+    connect(m_taskbarHost, &TaskbarHost::windowOverlaid, this, &updateWindowCapture);
 
     connect(qApp, &QCoreApplication::aboutToQuit, this, &WindowManager::quitApp);
 

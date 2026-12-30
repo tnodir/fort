@@ -233,7 +233,30 @@ bool OsUtil::allowOtherForegroundWindows()
 
 bool OsUtil::excludeWindowFromCapture(QWidget *window, bool on)
 {
-    return SetWindowDisplayAffinity((HWND) window->winId(), on ? WDA_EXCLUDEFROMCAPTURE : WDA_NONE);
+    const HWND hwnd = (HWND) window->winId();
+    const DWORD affinity = on ? WDA_EXCLUDEFROMCAPTURE : WDA_NONE;
+
+    DWORD oldAffinity = 0;
+    if (GetWindowDisplayAffinity(hwnd, &oldAffinity) && oldAffinity == affinity)
+        return true;
+
+    if (SetWindowDisplayAffinity(hwnd, affinity))
+        return true;
+
+    if (GetLastError() != ERROR_NOT_ENOUGH_MEMORY)
+        return false;
+
+    // Windows 10 can't change it for a window drawn by UpdateLayeredWindow(), but keeps the one
+    // set before the layering
+    const LONG_PTR exStyle = GetWindowLongPtr(hwnd, GWL_EXSTYLE);
+
+    SetWindowLongPtr(hwnd, GWL_EXSTYLE, exStyle & ~WS_EX_LAYERED);
+    const bool ok = SetWindowDisplayAffinity(hwnd, affinity);
+    SetWindowLongPtr(hwnd, GWL_EXSTYLE, exStyle);
+
+    window->update(); // the layered window's contents are to be set anew
+
+    return ok;
 }
 
 bool OsUtil::registerAppRestart()
