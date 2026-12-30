@@ -10,6 +10,7 @@
 #include <form/controls/controlutil.h>
 #include <form/controls/lineedit.h>
 #include <form/controls/plaintextedit.h>
+#include <form/controls/scenarioinfo.h>
 #include <form/controls/selector/ruleselector.h>
 #include <form/controls/selector/timeperiodselector.h>
 #include <form/dialog/dialogsizekeeper.h>
@@ -62,6 +63,12 @@ void GroupEditDialog::retranslateUi()
     m_labelNotes->setText(tr("Notes:"));
 
     m_cbEnabled->setText(tr("Enabled"));
+
+    // A new Group's state is set in all the Scenarios
+    m_scenarioInfo->setInfoText(isEmpty()
+                    ? QString()
+                    : tr("\"Enabled\" is changed in the active Scenario \"%1\" only."));
+
     m_cbExclusive->setText(tr("Exclusive"));
     m_cbExclusive->setToolTip(
             tr("A program is enabled only if ANY of its exclusive groups is enabled,\n"
@@ -165,6 +172,11 @@ QLayout *GroupEditDialog::setupNameLayout()
     m_cbEnabled->setObjectName("cbEnabled");
 
     layout->addRow(QString(), m_cbEnabled);
+
+    // Active Scenario
+    m_scenarioInfo = new ScenarioInfo();
+
+    layout->addRow(QString(), m_scenarioInfo);
 
     // Exclusive
     m_cbExclusive = new QCheckBox();

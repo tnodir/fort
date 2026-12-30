@@ -43,6 +43,13 @@ void ListWindow::initialize()
     emit ctrl()->retranslateUi();
 }
 
+void ListWindow::insertInfoWidget(QWidget *w)
+{
+    auto boxLayout = static_cast<QBoxLayout *>(layout());
+
+    boxLayout->insertWidget(boxLayout->indexOf(m_listView), w);
+}
+
 void ListWindow::saveListWindowState(const QString &headerName, int headerVersion)
 {
     saveIniWindowGeometry();

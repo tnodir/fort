@@ -16,6 +16,7 @@ class GroupsController;
 class LineEdit;
 class PlainTextEdit;
 class RuleSelector;
+class ScenarioInfo;
 class TimePeriodSelector;
 
 class GroupEditDialog : public QDialog
@@ -58,6 +59,7 @@ private:
     QLabel *m_labelNotes = nullptr;
     PlainTextEdit *m_editNotes = nullptr;
     QCheckBox *m_cbEnabled = nullptr;
+    ScenarioInfo *m_scenarioInfo = nullptr;
     QCheckBox *m_cbExclusive = nullptr;
     QLabel *m_labelRule = nullptr;
     RuleSelector *m_ruleSelector = nullptr;

@@ -8,6 +8,7 @@ class QLabel;
 
 class ProxiesController;
 class ProxyEditDialog;
+class ScenarioInfo;
 
 struct ProxyRelayStatus;
 
@@ -44,6 +45,7 @@ protected slots:
 
 private:
     void setupHeader();
+    void setupScenarioInfo();
     void setupEditMenu();
     void setupRelayStatus();
     void setupTableProxiesHeader();
@@ -65,6 +67,7 @@ private:
     QAction *m_actDefaultAllPrograms = nullptr;
     QLabel *m_iconRelayError = nullptr;
     QLabel *m_labelRelayStatus = nullptr;
+    ScenarioInfo *m_scenarioInfo = nullptr;
 
     ProxyEditDialog *m_formProxyEdit = nullptr;
 };

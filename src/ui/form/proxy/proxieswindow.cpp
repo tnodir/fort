@@ -8,6 +8,7 @@
 #include <conf/confproxymanager.h>
 #include <conf/firewallconf.h>
 #include <form/controls/controlutil.h>
+#include <form/controls/scenarioinfo.h>
 #include <form/controls/tableview.h>
 #include <form/dialog/dialogutil.h>
 #include <fortglobal.h>
@@ -32,6 +33,7 @@ ProxiesWindow::ProxiesWindow(QWidget *parent) :
     ListWindow(new ProxiesController(), proxyListModel(), parent)
 {
     setupHeader();
+    setupScenarioInfo();
     setupEditMenu();
     setupTableProxiesHeader();
 
@@ -116,6 +118,9 @@ void ProxiesWindow::retranslateUi()
     m_actDefaultAllPrograms->setText(ProxyListModel::allProgramsText());
     m_actDefaultAllPrograms->setToolTip(ProxyListModel::allProgramsToolTip());
 
+    m_scenarioInfo->setInfoText(
+            tr("The Default Proxy is changed in the active Scenario \"%1\" only."));
+
     updateRelayStatus();
 }
 
@@ -132,6 +137,13 @@ void ProxiesWindow::setupHeader()
     auto layout = headerLayout();
     layout->insertWidget(1, m_iconRelayError);
     layout->insertWidget(2, m_labelRelayStatus);
+}
+
+void ProxiesWindow::setupScenarioInfo()
+{
+    m_scenarioInfo = new ScenarioInfo();
+
+    insertInfoWidget(m_scenarioInfo);
 }
 
 void ProxiesWindow::setupEditMenu()

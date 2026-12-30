@@ -24,6 +24,9 @@ protected:
 
     void initialize();
 
+    // Above the list
+    void insertInfoWidget(QWidget *w);
+
     void saveListWindowState(const QString &headerName, int headerVersion);
     void restoreListWindowState(
             const QString &headerName, int headerVersion, const QSize &defaultSize);

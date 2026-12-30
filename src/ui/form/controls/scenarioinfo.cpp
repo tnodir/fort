@@ -49,7 +49,9 @@ void ScenarioInfo::updateInfo()
 {
     const QString scenarioName = scenarioListModel()->activeScenarioName();
 
-    m_label->setText(m_infoText.arg(scenarioName));
+    const bool isInfoVisible = !m_infoText.isEmpty() && !scenarioName.isEmpty();
 
-    this->setVisible(!scenarioName.isEmpty());
+    m_label->setText(isInfoVisible ? m_infoText.arg(scenarioName) : QString());
+
+    this->setVisible(isInfoVisible);
 }

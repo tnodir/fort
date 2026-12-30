@@ -13,7 +13,7 @@ class ScenarioInfo : public QWidget
 public:
     explicit ScenarioInfo(QWidget *parent = nullptr);
 
-    // The text with "%1" for the active Scenario's name
+    // The text with "%1" for the active Scenario's name; an empty one hides the info
     void setInfoText(const QString &text);
 
 private:
