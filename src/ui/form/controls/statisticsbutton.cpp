@@ -8,6 +8,8 @@
 #include <manager/windowmanager.h>
 #include <util/iconcache.h>
 
+#include "controlutil.h"
+
 using namespace Fort;
 
 StatisticsButton::StatisticsButton(QWidget *parent) : ToolButton(parent)
@@ -25,6 +27,8 @@ void StatisticsButton::showTrafficWindow()
 void StatisticsButton::setupUi()
 {
     setIcon(IconCache::icon(":/icons/chart_bar.png"));
+
+    ControlUtil::setToolButtonFlat(this);
 
     setPopupMode(QToolButton::MenuButtonPopup);
     setMenu(windowManager()->trayIcon()->menu()->statisticsMenu());

@@ -191,10 +191,6 @@ public:
     // The row added by its label's text and a field widget, the label's buddy
     static void setFormRowVisible(QLabel *label, bool visible);
 
-    static QPushButton *createMenuButton();
-    static QToolButton *createOptionsButton(int tabIndex = 0);
-    static QToolButton *createStatisticsButton();
-
     static void deleteOnClose(QWidget *w);
 
     // F1 opens the User Guide's section

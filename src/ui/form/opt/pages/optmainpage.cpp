@@ -10,6 +10,7 @@
 
 #include <conf/firewallconf.h>
 #include <form/controls/controlutil.h>
+#include <form/controls/menubutton.h>
 #include <form/controls/menuutil.h>
 #include <form/opt/optionscontroller.h>
 #include <form/tray/trayicon.h>
@@ -104,7 +105,7 @@ void OptMainPage::setupTabBar()
     m_tabWidget->addTab(schedulePage, IconCache::icon(":/icons/clock.png"), QString());
 
     // Menu button
-    m_btMenu = ControlUtil::createMenuButton();
+    m_btMenu = new MenuButton();
     m_btMenu->setObjectName("btMenu");
 
     m_tabWidget->setCornerWidget(m_btMenu);

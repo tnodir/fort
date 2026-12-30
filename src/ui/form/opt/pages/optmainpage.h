@@ -41,7 +41,7 @@ private:
 private:
     QTabWidget *m_tabWidget = nullptr;
 
-    QPushButton *m_btMenu = nullptr;
+    QToolButton *m_btMenu = nullptr;
 
     QPushButton *m_btDefault = nullptr;
     QAction *m_actDefaultAll = nullptr;

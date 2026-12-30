@@ -96,7 +96,7 @@ private:
     QBoxLayout *m_cornerLayout = nullptr;
     QToolButton *m_btPendingConns = nullptr;
     QToolButton *m_btConnections = nullptr;
-    QPushButton *m_btMenu = nullptr;
+    QToolButton *m_btMenu = nullptr;
 
     QToolButton *m_btService = nullptr;
     QPushButton *m_btOk = nullptr;

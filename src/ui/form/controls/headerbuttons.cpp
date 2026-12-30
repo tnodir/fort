@@ -2,10 +2,12 @@
 
 #include <QBoxLayout>
 #include <QFrame>
-#include <QPushButton>
 #include <QToolButton>
 
 #include "controlutil.h"
+#include "menubutton.h"
+#include "optionsbutton.h"
+#include "statisticsbutton.h"
 #include "windowmenubutton.h"
 
 HeaderButtons::HeaderButtons(int optionsTabIndex, QWidget *parent) : QWidget(parent)
@@ -33,15 +35,15 @@ void HeaderButtons::setupUi(int optionsTabIndex)
     m_separator->setVisible(false);
 
     // Options button
-    m_btOptions = ControlUtil::createOptionsButton(optionsTabIndex);
+    m_btOptions = new OptionsButton(optionsTabIndex);
     m_btOptions->setObjectName("btOptions");
 
     // Statistics button
-    m_btStatistics = ControlUtil::createStatisticsButton();
+    m_btStatistics = new StatisticsButton();
     m_btStatistics->setObjectName("btStatistics");
 
     // Menu button
-    m_btMenu = ControlUtil::createMenuButton();
+    m_btMenu = new MenuButton();
     m_btMenu->setObjectName("btMenu");
 
     // Window Menu button: shown by a dockable window

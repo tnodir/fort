@@ -10,6 +10,8 @@
 #include <manager/windowmanager.h>
 #include <util/iconcache.h>
 
+#include "controlutil.h"
+
 using namespace Fort;
 
 namespace {
@@ -19,9 +21,18 @@ TrayIcon *trayIcon()
     return windowManager()->trayIcon();
 }
 
+// Such a click shows the menu, the other ones are the tray icon's events
+bool isMenuClick(const QMouseEvent *e)
+{
+    const bool isLeftRightButton =
+            (e->button() == Qt::LeftButton || e->button() == Qt::RightButton);
+
+    return isLeftRightButton && e->modifiers() == Qt::NoModifier;
 }
 
-MenuButton::MenuButton(QWidget *parent) : PushButton(parent)
+}
+
+MenuButton::MenuButton(QWidget *parent) : ToolButton(parent)
 {
     setupUi();
 }
@@ -30,6 +41,9 @@ void MenuButton::setupUi()
 {
     setIcon(IconCache::icon(":/icons/large_tiles.png"));
 
+    ControlUtil::setToolButtonFlat(this);
+
+    setPopupMode(QToolButton::InstantPopup);
     setMenu(trayIcon()->menu());
 
     connect(translationManager(), &TranslationManager::languageChanged, this,
@@ -44,27 +58,21 @@ void MenuButton::retranslateUi()
 
 void MenuButton::mousePressEvent(QMouseEvent *e)
 {
-    const bool isLeftRightButton =
-            (e->button() == Qt::LeftButton || e->button() == Qt::RightButton);
+    m_trayPressed = !isMenuClick(e);
 
-    if (isLeftRightButton && e->modifiers() == Qt::NoModifier) {
-        PushButton::mousePressEvent(e);
-    } else {
-        setMousePressed(true);
+    if (!m_trayPressed) {
+        ToolButton::mousePressEvent(e);
     }
 }
 
 void MenuButton::mouseReleaseEvent(QMouseEvent *e)
 {
-    const bool mousePressed = this->mousePressed();
-
-    PushButton::mouseReleaseEvent(e);
-
-    if (!mousePressed)
+    if (!m_trayPressed) {
+        ToolButton::mouseReleaseEvent(e);
         return;
+    }
 
-    if (menu()->isVisible())
-        return; // standard behavior
+    m_trayPressed = false;
 
     trayIcon()->processMouseClick(e->button(), e->modifiers());
 }

@@ -8,6 +8,8 @@
 #include <manager/windowmanager.h>
 #include <util/iconcache.h>
 
+#include "controlutil.h"
+
 using namespace Fort;
 
 namespace {
@@ -35,6 +37,8 @@ void OptionsButton::showOptionsWindow()
 void OptionsButton::setupUi()
 {
     setIcon(IconCache::icon(":/icons/cog.png"));
+
+    ControlUtil::setToolButtonFlat(this);
 
     setPopupMode(QToolButton::MenuButtonPopup);
     setMenu(trayIcon()->menu()->optionsMenu());

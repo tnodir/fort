@@ -25,14 +25,11 @@
 #include "labelspin.h"
 #include "labelspincombo.h"
 #include "lineedit.h"
-#include "menubutton.h"
 #include "menuutil.h"
-#include "optionsbutton.h"
 #include "pushbutton.h"
 #include "searchfield.h"
 #include "sidebutton.h"
 #include "spinbox.h"
-#include "statisticsbutton.h"
 #include "toolbutton.h"
 
 namespace {
@@ -761,21 +758,6 @@ void ControlUtil::setFormRowVisible(QLabel *label, bool visible)
 {
     label->setVisible(visible);
     label->buddy()->setVisible(visible);
-}
-
-QPushButton *ControlUtil::createMenuButton()
-{
-    return new MenuButton();
-}
-
-QToolButton *ControlUtil::createOptionsButton(int tabIndex)
-{
-    return new OptionsButton(tabIndex);
-}
-
-QToolButton *ControlUtil::createStatisticsButton()
-{
-    return new StatisticsButton();
 }
 
 void ControlUtil::deleteOnClose(QWidget *w)

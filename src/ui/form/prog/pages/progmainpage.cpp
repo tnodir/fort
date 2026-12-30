@@ -6,6 +6,7 @@
 #include <QVBoxLayout>
 
 #include <form/controls/controlutil.h>
+#include <form/controls/menubutton.h>
 #include <form/controls/toolbutton.h>
 #include <form/prog/programeditcontroller.h>
 #include <fortglobal.h>
@@ -234,7 +235,7 @@ void ProgMainPage::setupTabBar()
     connect(m_actConns, &QAction::triggered, this, &ProgMainPage::connsWindowToggled);
 
     // Menu button
-    m_btMenu = ControlUtil::createMenuButton();
+    m_btMenu = new MenuButton();
     m_btMenu->setObjectName("btMenu");
 
     m_cornerLayout = ControlUtil::createHLayoutByWidgets(
