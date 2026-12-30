@@ -228,6 +228,10 @@ Localhost üzerindeki sunucu programına da izin verilmesi gerekir.</translation
         <source>Filter Local Network</source>
         <translation>Yerel Ağı Filtrele </translation>
     </message>
+    <message>
+        <source>These flags are changed in the active Scenario &quot;%1&quot; only.</source>
+        <translation>Bu seçenekler yalnızca etkin &quot;%1&quot; senaryosunda değiştirilir.</translation>
+    </message>
 </context>
 <context>
     <name>AllowProcessButton</name>
@@ -2640,6 +2644,10 @@ Adres ve şehri tablonun açılır penceresinde gösterilir.</translation>
         <translation>Etkin</translation>
     </message>
     <message>
+        <source>&quot;Enabled&quot; is changed in the active Scenario &quot;%1&quot; only.</source>
+        <translation>&quot;Etkin&quot; yalnızca etkin &quot;%1&quot; senaryosunda değiştirilir.</translation>
+    </message>
+    <message>
         <source>Exclusive</source>
         <translation>Ayrıcalıklı</translation>
     </message>
@@ -3619,6 +3627,10 @@ enter %1 instead of %2</source>
     <message>
         <source>How long the filter stays disabled, then it is enabled again (Disabled: no limit)</source>
         <translation>Filtrenin ne kadar süre devre dışı kalacağı, sonra tekrar etkinleştirilir (Devre Dışı: sınırsız)</translation>
+    </message>
+    <message>
+        <source>Filter Mode, Block Traffic, Speed Limiter and Proxy Enabled are changed in the active Scenario &quot;%1&quot; only.</source>
+        <translation>Filtreleme Modu, Trafiği Engelle, Hız Sınırlayıcı ve Proxy Etkin yalnızca etkin &quot;%1&quot; senaryosunda değiştirilir.</translation>
     </message>
     <message>
         <source>Command Line:</source>
@@ -4688,6 +4700,10 @@ Lütfen aynı yolu kullanan başka bir programı dene.</translation>
         <translation>Varsayılan Proxy&apos;yi Sıfırla</translation>
     </message>
     <message>
+        <source>The Default Proxy is changed in the active Scenario &quot;%1&quot; only.</source>
+        <translation>Varsayılan Proxy yalnızca etkin &quot;%1&quot; senaryosunda değiştirilir.</translation>
+    </message>
+    <message>
         <source>Relay is running with errors. Not listening: %1</source>
         <translation>Aktarıcı Hatalarla Çalışıyor. Dinlemiyor: %1</translation>
     </message>
@@ -5255,6 +5271,161 @@ Değişiklikler kaydedilsin mi?</translation>
     <message>
         <source>Select Rule</source>
         <translation>Kural Seç</translation>
+    </message>
+</context>
+<context>
+    <name>Scenario</name>
+    <message>
+        <source>Default</source>
+        <translation>Varsayılan</translation>
+    </message>
+</context>
+<context>
+    <name>ScenarioEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>Ad:</translation>
+    </message>
+    <message>
+        <source>Notes:</source>
+        <translation>Notlar:</translation>
+    </message>
+    <message>
+        <source>Block Traffic:</source>
+        <translation>Trafiği Engelle: </translation>
+    </message>
+    <message>
+        <source>Filter Mode:</source>
+        <translation>Filtreleme Modu: </translation>
+    </message>
+    <message>
+        <source>Filter Local Addresses</source>
+        <translation>Yerel Ağları Filtrele</translation>
+    </message>
+    <message>
+        <source>Filter Local Network</source>
+        <translation>Yerel Ağı Filtrele </translation>
+    </message>
+    <message>
+        <source>Speed Limiter Enabled</source>
+        <translation>Hız Sınırlayıcı Etkin</translation>
+    </message>
+    <message>
+        <source>Proxy Enabled</source>
+        <translation>Proxy Etkin</translation>
+    </message>
+    <message>
+        <source>Default Proxy:</source>
+        <translation>Varsayılan Proxy:</translation>
+    </message>
+    <message>
+        <source>Groups:</source>
+        <translation>Gruplar:</translation>
+    </message>
+    <message>
+        <source>The disabled Groups don&apos;t block their programs now: &quot;Block traffic for disabled Groups&quot; is off in the Options.</source>
+        <translation>Devre dışı Gruplar şu anda programlarını engellemiyor: Ayarlar&apos;da &quot;Devre dışı Gruplar için trafiği engelle&quot; kapalı.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>Tamam</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>İptal Et</translation>
+    </message>
+    <message>
+        <source>Edit Scenario</source>
+        <translation>Senaryoyu Düzenle</translation>
+    </message>
+    <message>
+        <source>Save the changes?</source>
+        <translation>Değişiklikler kaydedilsin mi?</translation>
+    </message>
+</context>
+<context>
+    <name>ScenarioListModel</name>
+    <message>
+        <source>Active Scenario</source>
+        <translation>Etkin Senaryo</translation>
+    </message>
+    <message>
+        <source>%1 (Proxy disabled)</source>
+        <translation>%1 (Proxy devre dışı)</translation>
+    </message>
+    <message>
+        <source>Scenario</source>
+        <translation>Senaryo</translation>
+    </message>
+    <message>
+        <source>Block Traffic</source>
+        <translation>Trafiği Engelle </translation>
+    </message>
+    <message>
+        <source>Filter Mode</source>
+        <translation>Filtreleme Modu</translation>
+    </message>
+    <message>
+        <source>Default Proxy</source>
+        <translation>Varsayılan Proxy</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>Gruplar</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>Zamanı Değiştir</translation>
+    </message>
+</context>
+<context>
+    <name>ScenariosController</name>
+    <message>
+        <source>Are you sure to select the &quot;%1&quot;?</source>
+        <translation>Seçmek istediğinden emin misin: &quot;%1&quot;?</translation>
+    </message>
+    <message>
+        <source>The Auto-Learn mode will be left: the learnt programs will be deleted.</source>
+        <translation>Otomatik Öğren modundan çıkılacak: öğrenilen programlar silinecek.</translation>
+    </message>
+    <message>
+        <source>Scenario Configuration Error</source>
+        <translation>Senaryo Yapılandırma Hatası</translation>
+    </message>
+    <message>
+        <source>Cannot add Scenario</source>
+        <translation>Senaryo Eklenemiyor</translation>
+    </message>
+    <message>
+        <source>Cannot edit Scenario</source>
+        <translation>Senaryo Düzenlenemiyor</translation>
+    </message>
+    <message>
+        <source>Cannot delete Scenario</source>
+        <translation>Senaryo Silinemiyor</translation>
+    </message>
+    <message>
+        <source>Cannot switch Scenario</source>
+        <translation>Senaryo Değiştirilemiyor</translation>
+    </message>
+</context>
+<context>
+    <name>ScenariosWindow</name>
+    <message>
+        <source>Are you sure to remove selected scenario?</source>
+        <translation>Seçili senaryoyu kaldırmak istediğinden emin misin?</translation>
+    </message>
+    <message>
+        <source>It&apos;s active: the default scenario will be switched on, the current values of the removed one will be lost.</source>
+        <translation>Bu senaryo etkin: varsayılan senaryo açılacak, kaldırılanın geçerli değerleri kaybolacak.</translation>
+    </message>
+    <message>
+        <source>Switch to Scenario</source>
+        <translation>Senaryoya Geç</translation>
+    </message>
+    <message>
+        <source>Scenarios</source>
+        <translation>Senaryolar</translation>
     </message>
 </context>
 <context>
@@ -6413,6 +6584,10 @@ Ayrı bir program olarak eklenen yol grubun dışında kalır.</translation>
         <translation>Zaman Dilimleri</translation>
     </message>
     <message>
+        <source>Scenarios</source>
+        <translation>Senaryolar</translation>
+    </message>
+    <message>
         <source>Activity</source>
         <translation>Etkinlik</translation>
     </message>
@@ -6459,6 +6634,10 @@ Ayrı bir program olarak eklenen yol grubun dışında kalır.</translation>
     <message>
         <source>Filter Mode</source>
         <translation>Filtreleme Modu </translation>
+    </message>
+    <message>
+        <source>Scenario</source>
+        <translation>Senaryo</translation>
     </message>
     <message>
         <source>Default Proxy</source>
@@ -6542,6 +6721,10 @@ Ayrı bir program olarak eklenen yol grubun dışında kalır.</translation>
     <message>
         <source>Snooze Alerts</source>
         <translation>Uyarıları Ertele</translation>
+    </message>
+    <message>
+        <source>Scenario</source>
+        <translation>Senaryo</translation>
     </message>
     <message>
         <source>My IP</source>

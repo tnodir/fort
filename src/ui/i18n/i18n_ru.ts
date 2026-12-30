@@ -228,6 +228,10 @@ A server program on the Localhost needs to be allowed as well.</source>
         <source>Filter Local Network</source>
         <translation>Фильтр локальной сети</translation>
     </message>
+    <message>
+        <source>These flags are changed in the active Scenario &quot;%1&quot; only.</source>
+        <translation>Эти флаги меняются только в активном Сценарии &quot;%1&quot;.</translation>
+    </message>
 </context>
 <context>
     <name>AllowProcessButton</name>
@@ -2640,6 +2644,10 @@ The address and its city are shown in the graph&apos;s popup.</source>
         <translation>Включено</translation>
     </message>
     <message>
+        <source>&quot;Enabled&quot; is changed in the active Scenario &quot;%1&quot; only.</source>
+        <translation>&quot;Включено&quot; меняется только в активном Сценарии &quot;%1&quot;.</translation>
+    </message>
+    <message>
         <source>Exclusive</source>
         <translation>Эксклюзивная</translation>
     </message>
@@ -3619,6 +3627,10 @@ enter %1 instead of %2</source>
     <message>
         <source>How long the filter stays disabled, then it is enabled again (Disabled: no limit)</source>
         <translation>Как долго фильтр остаётся отключённым, затем включается снова (Отключено: без ограничения)</translation>
+    </message>
+    <message>
+        <source>Filter Mode, Block Traffic, Speed Limiter and Proxy Enabled are changed in the active Scenario &quot;%1&quot; only.</source>
+        <translation>Режим фильтра, блокировка трафика, ограничение скорости и включение прокси меняются только в активном Сценарии &quot;%1&quot;.</translation>
     </message>
     <message>
         <source>Command Line:</source>
@@ -4689,6 +4701,10 @@ Please check other program with the same path.</source>
         <translation>Сбросить прокси по умолчанию</translation>
     </message>
     <message>
+        <source>The Default Proxy is changed in the active Scenario &quot;%1&quot; only.</source>
+        <translation>Прокси по умолчанию меняется только в активном Сценарии &quot;%1&quot;.</translation>
+    </message>
+    <message>
         <source>Relay is running with errors. Not listening: %1</source>
         <translation>Ретранслятор работает с ошибками. Не слушает: %1</translation>
     </message>
@@ -5256,6 +5272,161 @@ Save the changes?</source>
     <message>
         <source>Select Rule</source>
         <translation>Выбрать правило</translation>
+    </message>
+</context>
+<context>
+    <name>Scenario</name>
+    <message>
+        <source>Default</source>
+        <translation>По умолчанию</translation>
+    </message>
+</context>
+<context>
+    <name>ScenarioEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>Наименование:</translation>
+    </message>
+    <message>
+        <source>Notes:</source>
+        <translation>Заметки:</translation>
+    </message>
+    <message>
+        <source>Block Traffic:</source>
+        <translation>Блокировка трафика:</translation>
+    </message>
+    <message>
+        <source>Filter Mode:</source>
+        <translation>Режим фильтра:</translation>
+    </message>
+    <message>
+        <source>Filter Local Addresses</source>
+        <translation>Фильтр локальных адресов</translation>
+    </message>
+    <message>
+        <source>Filter Local Network</source>
+        <translation>Фильтр локальной сети</translation>
+    </message>
+    <message>
+        <source>Speed Limiter Enabled</source>
+        <translation>Ограничение скорости включено</translation>
+    </message>
+    <message>
+        <source>Proxy Enabled</source>
+        <translation>Прокси включён</translation>
+    </message>
+    <message>
+        <source>Default Proxy:</source>
+        <translation>Прокси по умолчанию:</translation>
+    </message>
+    <message>
+        <source>Groups:</source>
+        <translation>Группы:</translation>
+    </message>
+    <message>
+        <source>The disabled Groups don&apos;t block their programs now: &quot;Block traffic for disabled Groups&quot; is off in the Options.</source>
+        <translation>Выключенные Группы сейчас не блокируют свои программы: «Блокировать трафик выключенных Групп» отключено в Опциях.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>ОК</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Отмена</translation>
+    </message>
+    <message>
+        <source>Edit Scenario</source>
+        <translation>Редактирование Сценария</translation>
+    </message>
+    <message>
+        <source>Save the changes?</source>
+        <translation>Сохранить изменения?</translation>
+    </message>
+</context>
+<context>
+    <name>ScenarioListModel</name>
+    <message>
+        <source>Active Scenario</source>
+        <translation>Активный Сценарий</translation>
+    </message>
+    <message>
+        <source>%1 (Proxy disabled)</source>
+        <translation>%1 (Прокси отключён)</translation>
+    </message>
+    <message>
+        <source>Scenario</source>
+        <translation>Сценарий</translation>
+    </message>
+    <message>
+        <source>Block Traffic</source>
+        <translation>Блокировка трафика</translation>
+    </message>
+    <message>
+        <source>Filter Mode</source>
+        <translation>Режим фильтра</translation>
+    </message>
+    <message>
+        <source>Default Proxy</source>
+        <translation>Прокси по умолчанию</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>Группы</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>Время изменения</translation>
+    </message>
+</context>
+<context>
+    <name>ScenariosController</name>
+    <message>
+        <source>Are you sure to select the &quot;%1&quot;?</source>
+        <translation>Установить &quot;%1&quot;?</translation>
+    </message>
+    <message>
+        <source>The Auto-Learn mode will be left: the learnt programs will be deleted.</source>
+        <translation>Режим автообучения будет выключен: изученные программы будут удалены.</translation>
+    </message>
+    <message>
+        <source>Scenario Configuration Error</source>
+        <translation>Ошибка конфигурации Сценария</translation>
+    </message>
+    <message>
+        <source>Cannot add Scenario</source>
+        <translation>Невозможно добавить Сценарий</translation>
+    </message>
+    <message>
+        <source>Cannot edit Scenario</source>
+        <translation>Невозможно изменить Сценарий</translation>
+    </message>
+    <message>
+        <source>Cannot delete Scenario</source>
+        <translation>Невозможно удалить Сценарий</translation>
+    </message>
+    <message>
+        <source>Cannot switch Scenario</source>
+        <translation>Невозможно переключить Сценарий</translation>
+    </message>
+</context>
+<context>
+    <name>ScenariosWindow</name>
+    <message>
+        <source>Are you sure to remove selected scenario?</source>
+        <translation>Удалить выбранный сценарий?</translation>
+    </message>
+    <message>
+        <source>It&apos;s active: the default scenario will be switched on, the current values of the removed one will be lost.</source>
+        <translation>Он активен: будет включён сценарий по умолчанию, текущие значения удаляемого пропадут.</translation>
+    </message>
+    <message>
+        <source>Switch to Scenario</source>
+        <translation>Переключиться на Сценарий</translation>
+    </message>
+    <message>
+        <source>Scenarios</source>
+        <translation>Сценарии</translation>
     </message>
 </context>
 <context>
@@ -6414,6 +6585,10 @@ A path added as a Program of its own stays apart.</source>
         <translation>Периоды времени</translation>
     </message>
     <message>
+        <source>Scenarios</source>
+        <translation>Сценарии</translation>
+    </message>
+    <message>
         <source>Activity</source>
         <translation>Активность</translation>
     </message>
@@ -6460,6 +6635,10 @@ A path added as a Program of its own stays apart.</source>
     <message>
         <source>Filter Mode</source>
         <translation>Режим фильтра</translation>
+    </message>
+    <message>
+        <source>Scenario</source>
+        <translation>Сценарий</translation>
     </message>
     <message>
         <source>Default Proxy</source>
@@ -6543,6 +6722,10 @@ A path added as a Program of its own stays apart.</source>
     <message>
         <source>Snooze Alerts</source>
         <translation>Отложить оповещения</translation>
+    </message>
+    <message>
+        <source>Scenario</source>
+        <translation>Сценарий</translation>
     </message>
     <message>
         <source>My IP</source>

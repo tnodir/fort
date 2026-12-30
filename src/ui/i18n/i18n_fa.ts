@@ -228,6 +228,10 @@ A server program on the Localhost needs to be allowed as well.</source>
         <source>Filter Local Network</source>
         <translation>فیلتر کردن شبکه محلی</translation>
     </message>
+    <message>
+        <source>These flags are changed in the active Scenario &quot;%1&quot; only.</source>
+        <translation>این گزینه‌ها فقط در سناریوی فعال «%1» تغییر می‌کنند.</translation>
+    </message>
 </context>
 <context>
     <name>AllowProcessButton</name>
@@ -2640,6 +2644,10 @@ The address and its city are shown in the graph&apos;s popup.</source>
         <translation>فعال</translation>
     </message>
     <message>
+        <source>&quot;Enabled&quot; is changed in the active Scenario &quot;%1&quot; only.</source>
+        <translation>«فعال» فقط در سناریوی فعال «%1» تغییر می‌کند.</translation>
+    </message>
+    <message>
         <source>Exclusive</source>
         <translation>انحصاری</translation>
     </message>
@@ -3619,6 +3627,10 @@ enter %1 instead of %2</source>
     <message>
         <source>How long the filter stays disabled, then it is enabled again (Disabled: no limit)</source>
         <translation>مدتی که فیلتر غیرفعال می‌ماند و سپس دوباره فعال می‌شود (غیرفعال: بدون محدودیت)</translation>
+    </message>
+    <message>
+        <source>Filter Mode, Block Traffic, Speed Limiter and Proxy Enabled are changed in the active Scenario &quot;%1&quot; only.</source>
+        <translation>حالت فیلتر، مسدودسازی ترافیک، محدودکننده سرعت و فعال بودن پروکسی فقط در سناریوی فعال «%1» تغییر می‌کنند.</translation>
     </message>
     <message>
         <source>Command Line:</source>
@@ -4689,6 +4701,10 @@ Please check other program with the same path.</source>
         <translation>بازنشانی پروکسی پیش‌فرض</translation>
     </message>
     <message>
+        <source>The Default Proxy is changed in the active Scenario &quot;%1&quot; only.</source>
+        <translation>پروکسی پیش‌فرض فقط در سناریوی فعال «%1» تغییر می‌کند.</translation>
+    </message>
+    <message>
         <source>Relay is running with errors. Not listening: %1</source>
         <translation>رله با خطا در حال اجرا است. در حال گوش دادن نیست: %1</translation>
     </message>
@@ -5256,6 +5272,161 @@ Save the changes?</source>
     <message>
         <source>Select Rule</source>
         <translation>انتخاب قانون</translation>
+    </message>
+</context>
+<context>
+    <name>Scenario</name>
+    <message>
+        <source>Default</source>
+        <translation>پیش‌فرض</translation>
+    </message>
+</context>
+<context>
+    <name>ScenarioEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>نام:</translation>
+    </message>
+    <message>
+        <source>Notes:</source>
+        <translation>یادداشت‌ها:</translation>
+    </message>
+    <message>
+        <source>Block Traffic:</source>
+        <translation>مسدودسازی ترافیک:</translation>
+    </message>
+    <message>
+        <source>Filter Mode:</source>
+        <translation>حالت فیلتر:</translation>
+    </message>
+    <message>
+        <source>Filter Local Addresses</source>
+        <translation>فیلتر کردن آدرس‌های محلی</translation>
+    </message>
+    <message>
+        <source>Filter Local Network</source>
+        <translation>فیلتر کردن شبکه محلی</translation>
+    </message>
+    <message>
+        <source>Speed Limiter Enabled</source>
+        <translation>محدودکننده سرعت فعال</translation>
+    </message>
+    <message>
+        <source>Proxy Enabled</source>
+        <translation>پروکسی فعال</translation>
+    </message>
+    <message>
+        <source>Default Proxy:</source>
+        <translation>پروکسی پیش‌فرض:</translation>
+    </message>
+    <message>
+        <source>Groups:</source>
+        <translation>گروه‌ها:</translation>
+    </message>
+    <message>
+        <source>The disabled Groups don&apos;t block their programs now: &quot;Block traffic for disabled Groups&quot; is off in the Options.</source>
+        <translation>گروه‌های غیرفعال اکنون برنامه‌های خود را مسدود نمی‌کنند: «مسدود کردن ترافیک گروه‌های غیرفعال» در تنظیمات خاموش است.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>تأیید</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>انصراف</translation>
+    </message>
+    <message>
+        <source>Edit Scenario</source>
+        <translation>ویرایش سناریو</translation>
+    </message>
+    <message>
+        <source>Save the changes?</source>
+        <translation>تغییرات ذخیره شوند؟</translation>
+    </message>
+</context>
+<context>
+    <name>ScenarioListModel</name>
+    <message>
+        <source>Active Scenario</source>
+        <translation>سناریوی فعال</translation>
+    </message>
+    <message>
+        <source>%1 (Proxy disabled)</source>
+        <translation>%1 (پروکسی غیرفعال)</translation>
+    </message>
+    <message>
+        <source>Scenario</source>
+        <translation>سناریو</translation>
+    </message>
+    <message>
+        <source>Block Traffic</source>
+        <translation>مسدودسازی ترافیک</translation>
+    </message>
+    <message>
+        <source>Filter Mode</source>
+        <translation>حالت فیلتر</translation>
+    </message>
+    <message>
+        <source>Default Proxy</source>
+        <translation>پروکسی پیش‌فرض</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>گروه‌ها</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>زمان تغییر</translation>
+    </message>
+</context>
+<context>
+    <name>ScenariosController</name>
+    <message>
+        <source>Are you sure to select the &quot;%1&quot;?</source>
+        <translation>آیا از انتخاب «%1» اطمینان دارید؟</translation>
+    </message>
+    <message>
+        <source>The Auto-Learn mode will be left: the learnt programs will be deleted.</source>
+        <translation>از حالت یادگیری خودکار خارج می‌شوید: برنامه‌های یادگرفته‌شده حذف خواهند شد.</translation>
+    </message>
+    <message>
+        <source>Scenario Configuration Error</source>
+        <translation>خطای پیکربندی سناریو</translation>
+    </message>
+    <message>
+        <source>Cannot add Scenario</source>
+        <translation>افزودن سناریو ممکن نیست</translation>
+    </message>
+    <message>
+        <source>Cannot edit Scenario</source>
+        <translation>ویرایش سناریو ممکن نیست</translation>
+    </message>
+    <message>
+        <source>Cannot delete Scenario</source>
+        <translation>حذف سناریو ممکن نیست</translation>
+    </message>
+    <message>
+        <source>Cannot switch Scenario</source>
+        <translation>تعویض سناریو ممکن نیست</translation>
+    </message>
+</context>
+<context>
+    <name>ScenariosWindow</name>
+    <message>
+        <source>Are you sure to remove selected scenario?</source>
+        <translation>آیا از حذف سناریوی انتخاب‌شده اطمینان دارید؟</translation>
+    </message>
+    <message>
+        <source>It&apos;s active: the default scenario will be switched on, the current values of the removed one will be lost.</source>
+        <translation>این سناریو فعال است: سناریوی پیش‌فرض روشن می‌شود و مقادیر فعلی سناریوی حذف‌شده از دست می‌روند.</translation>
+    </message>
+    <message>
+        <source>Switch to Scenario</source>
+        <translation>تعویض به سناریو</translation>
+    </message>
+    <message>
+        <source>Scenarios</source>
+        <translation>سناریوها</translation>
     </message>
 </context>
 <context>
@@ -6414,6 +6585,10 @@ A path added as a Program of its own stays apart.</source>
         <translation>بازه‌های زمانی</translation>
     </message>
     <message>
+        <source>Scenarios</source>
+        <translation>سناریوها</translation>
+    </message>
+    <message>
         <source>Activity</source>
         <translation>فعالیت</translation>
     </message>
@@ -6460,6 +6635,10 @@ A path added as a Program of its own stays apart.</source>
     <message>
         <source>Filter Mode</source>
         <translation>حالت فیلتر</translation>
+    </message>
+    <message>
+        <source>Scenario</source>
+        <translation>سناریو</translation>
     </message>
     <message>
         <source>Default Proxy</source>
@@ -6543,6 +6722,10 @@ A path added as a Program of its own stays apart.</source>
     <message>
         <source>Snooze Alerts</source>
         <translation>تعویق هشدارها</translation>
+    </message>
+    <message>
+        <source>Scenario</source>
+        <translation>سناریو</translation>
     </message>
     <message>
         <source>My IP</source>

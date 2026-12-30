@@ -228,6 +228,10 @@ A server program on the Localhost needs to be allowed as well.</source>
         <source>Filter Local Network</source>
         <translation>过滤本地网络</translation>
     </message>
+    <message>
+        <source>These flags are changed in the active Scenario &quot;%1&quot; only.</source>
+        <translation>这些选项仅在当前场景“%1”中更改。</translation>
+    </message>
 </context>
 <context>
     <name>AllowProcessButton</name>
@@ -2640,6 +2644,10 @@ The address and its city are shown in the graph&apos;s popup.</source>
         <translation>已启用</translation>
     </message>
     <message>
+        <source>&quot;Enabled&quot; is changed in the active Scenario &quot;%1&quot; only.</source>
+        <translation>“已启用”仅在当前场景“%1”中更改。</translation>
+    </message>
+    <message>
         <source>Exclusive</source>
         <translation>独有的</translation>
     </message>
@@ -3619,6 +3627,10 @@ enter %1 instead of %2</source>
     <message>
         <source>How long the filter stays disabled, then it is enabled again (Disabled: no limit)</source>
         <translation>过滤器保持禁用多久，之后重新启用（已禁用：无限制）</translation>
+    </message>
+    <message>
+        <source>Filter Mode, Block Traffic, Speed Limiter and Proxy Enabled are changed in the active Scenario &quot;%1&quot; only.</source>
+        <translation>过滤模式、阻止流量、限速器和代理启用状态仅在当前场景“%1”中更改。</translation>
     </message>
     <message>
         <source>Command Line:</source>
@@ -4689,6 +4701,10 @@ Please check other program with the same path.</source>
         <translation>重置默认代理</translation>
     </message>
     <message>
+        <source>The Default Proxy is changed in the active Scenario &quot;%1&quot; only.</source>
+        <translation>默认代理仅在当前场景“%1”中更改。</translation>
+    </message>
+    <message>
         <source>Relay is running with errors. Not listening: %1</source>
         <translation>中继正在运行但有错误。未在监听：%1</translation>
     </message>
@@ -5254,6 +5270,161 @@ Save the changes?</source>
     <message>
         <source>Select Rule</source>
         <translation>选择规则</translation>
+    </message>
+</context>
+<context>
+    <name>Scenario</name>
+    <message>
+        <source>Default</source>
+        <translation>默认</translation>
+    </message>
+</context>
+<context>
+    <name>ScenarioEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>名称：</translation>
+    </message>
+    <message>
+        <source>Notes:</source>
+        <translation>注意：</translation>
+    </message>
+    <message>
+        <source>Block Traffic:</source>
+        <translation>阻止流量：</translation>
+    </message>
+    <message>
+        <source>Filter Mode:</source>
+        <translation>过滤模式：</translation>
+    </message>
+    <message>
+        <source>Filter Local Addresses</source>
+        <translation>过滤本地地址</translation>
+    </message>
+    <message>
+        <source>Filter Local Network</source>
+        <translation>过滤本地网络</translation>
+    </message>
+    <message>
+        <source>Speed Limiter Enabled</source>
+        <translation>限速器已启用</translation>
+    </message>
+    <message>
+        <source>Proxy Enabled</source>
+        <translation>代理已启用</translation>
+    </message>
+    <message>
+        <source>Default Proxy:</source>
+        <translation>默认代理：</translation>
+    </message>
+    <message>
+        <source>Groups:</source>
+        <translation>分组：</translation>
+    </message>
+    <message>
+        <source>The disabled Groups don&apos;t block their programs now: &quot;Block traffic for disabled Groups&quot; is off in the Options.</source>
+        <translation>已禁用的组现在不会阻止其程序：选项中的“阻止已禁用组的流量”已关闭。</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>确定</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Edit Scenario</source>
+        <translation>编辑场景</translation>
+    </message>
+    <message>
+        <source>Save the changes?</source>
+        <translation>要保存更改吗？</translation>
+    </message>
+</context>
+<context>
+    <name>ScenarioListModel</name>
+    <message>
+        <source>Active Scenario</source>
+        <translation>当前场景</translation>
+    </message>
+    <message>
+        <source>%1 (Proxy disabled)</source>
+        <translation>%1（代理已禁用）</translation>
+    </message>
+    <message>
+        <source>Scenario</source>
+        <translation>场景</translation>
+    </message>
+    <message>
+        <source>Block Traffic</source>
+        <translation>阻止流量</translation>
+    </message>
+    <message>
+        <source>Filter Mode</source>
+        <translation>过滤模式</translation>
+    </message>
+    <message>
+        <source>Default Proxy</source>
+        <translation>默认代理</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>分组</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>更改时间</translation>
+    </message>
+</context>
+<context>
+    <name>ScenariosController</name>
+    <message>
+        <source>Are you sure to select the &quot;%1&quot;?</source>
+        <translation>您确定要选择“%1”吗？</translation>
+    </message>
+    <message>
+        <source>The Auto-Learn mode will be left: the learnt programs will be deleted.</source>
+        <translation>将退出自动学习模式：已学习的应用程序将被删除。</translation>
+    </message>
+    <message>
+        <source>Scenario Configuration Error</source>
+        <translation>场景配置错误</translation>
+    </message>
+    <message>
+        <source>Cannot add Scenario</source>
+        <translation>无法添加场景</translation>
+    </message>
+    <message>
+        <source>Cannot edit Scenario</source>
+        <translation>无法编辑场景</translation>
+    </message>
+    <message>
+        <source>Cannot delete Scenario</source>
+        <translation>无法删除场景</translation>
+    </message>
+    <message>
+        <source>Cannot switch Scenario</source>
+        <translation>无法切换场景</translation>
+    </message>
+</context>
+<context>
+    <name>ScenariosWindow</name>
+    <message>
+        <source>Are you sure to remove selected scenario?</source>
+        <translation>您确定要删除选定的场景吗？</translation>
+    </message>
+    <message>
+        <source>It&apos;s active: the default scenario will be switched on, the current values of the removed one will be lost.</source>
+        <translation>该场景处于启用状态：将切换到默认场景，被删除场景的当前值将丢失。</translation>
+    </message>
+    <message>
+        <source>Switch to Scenario</source>
+        <translation>切换到场景</translation>
+    </message>
+    <message>
+        <source>Scenarios</source>
+        <translation>场景</translation>
     </message>
 </context>
 <context>
@@ -6412,6 +6583,10 @@ A path added as a Program of its own stays apart.</source>
         <translation>时间段</translation>
     </message>
     <message>
+        <source>Scenarios</source>
+        <translation>场景</translation>
+    </message>
+    <message>
         <source>Activity</source>
         <translation>活动</translation>
     </message>
@@ -6458,6 +6633,10 @@ A path added as a Program of its own stays apart.</source>
     <message>
         <source>Filter Mode</source>
         <translation>过滤模式</translation>
+    </message>
+    <message>
+        <source>Scenario</source>
+        <translation>场景</translation>
     </message>
     <message>
         <source>Default Proxy</source>
@@ -6541,6 +6720,10 @@ A path added as a Program of its own stays apart.</source>
     <message>
         <source>Snooze Alerts</source>
         <translation>稍后提醒</translation>
+    </message>
+    <message>
+        <source>Scenario</source>
+        <translation>场景</translation>
     </message>
     <message>
         <source>My IP</source>

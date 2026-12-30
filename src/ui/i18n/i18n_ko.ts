@@ -228,6 +228,10 @@ A server program on the Localhost needs to be allowed as well.</source>
         <source>Filter Local Network</source>
         <translation>로컬 네트워크 필터링</translation>
     </message>
+    <message>
+        <source>These flags are changed in the active Scenario &quot;%1&quot; only.</source>
+        <translation>이 옵션은 활성 시나리오 &quot;%1&quot;에서만 변경됩니다.</translation>
+    </message>
 </context>
 <context>
     <name>AllowProcessButton</name>
@@ -2640,6 +2644,10 @@ The address and its city are shown in the graph&apos;s popup.</source>
         <translation>사용함</translation>
     </message>
     <message>
+        <source>&quot;Enabled&quot; is changed in the active Scenario &quot;%1&quot; only.</source>
+        <translation>&quot;사용함&quot;은 활성 시나리오 &quot;%1&quot;에서만 변경됩니다.</translation>
+    </message>
+    <message>
         <source>Exclusive</source>
         <translation>독점</translation>
     </message>
@@ -3619,6 +3627,10 @@ enter %1 instead of %2</source>
     <message>
         <source>How long the filter stays disabled, then it is enabled again (Disabled: no limit)</source>
         <translation>필터가 비활성화된 채로 유지되는 시간, 그 후 다시 활성화됨 (비활성화: 제한 없음)</translation>
+    </message>
+    <message>
+        <source>Filter Mode, Block Traffic, Speed Limiter and Proxy Enabled are changed in the active Scenario &quot;%1&quot; only.</source>
+        <translation>필터 모드, 트래픽 차단, 속도 제한, 프록시 사용은 활성 시나리오 &quot;%1&quot;에서만 변경됩니다.</translation>
     </message>
     <message>
         <source>Command Line:</source>
@@ -4689,6 +4701,10 @@ Please check other program with the same path.</source>
         <translation>기본 프록시 재설정</translation>
     </message>
     <message>
+        <source>The Default Proxy is changed in the active Scenario &quot;%1&quot; only.</source>
+        <translation>기본 프록시는 활성 시나리오 &quot;%1&quot;에서만 변경됩니다.</translation>
+    </message>
+    <message>
         <source>Relay is running with errors. Not listening: %1</source>
         <translation>릴레이가 오류와 함께 실행 중. 수신 대기 안 함: %1</translation>
     </message>
@@ -5256,6 +5272,161 @@ Save the changes?</source>
     <message>
         <source>Select Rule</source>
         <translation>규칙 선택</translation>
+    </message>
+</context>
+<context>
+    <name>Scenario</name>
+    <message>
+        <source>Default</source>
+        <translation>기본값</translation>
+    </message>
+</context>
+<context>
+    <name>ScenarioEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>이름:</translation>
+    </message>
+    <message>
+        <source>Notes:</source>
+        <translation>참고:</translation>
+    </message>
+    <message>
+        <source>Block Traffic:</source>
+        <translation>트래픽 차단:</translation>
+    </message>
+    <message>
+        <source>Filter Mode:</source>
+        <translation>필터 모드:</translation>
+    </message>
+    <message>
+        <source>Filter Local Addresses</source>
+        <translation>로컬 주소 필터링</translation>
+    </message>
+    <message>
+        <source>Filter Local Network</source>
+        <translation>로컬 네트워크 필터링</translation>
+    </message>
+    <message>
+        <source>Speed Limiter Enabled</source>
+        <translation>속도 제한 기능 포함</translation>
+    </message>
+    <message>
+        <source>Proxy Enabled</source>
+        <translation>프록시 사용</translation>
+    </message>
+    <message>
+        <source>Default Proxy:</source>
+        <translation>기본 프록시:</translation>
+    </message>
+    <message>
+        <source>Groups:</source>
+        <translation>그룹:</translation>
+    </message>
+    <message>
+        <source>The disabled Groups don&apos;t block their programs now: &quot;Block traffic for disabled Groups&quot; is off in the Options.</source>
+        <translation>비활성화된 그룹은 지금 프로그램을 차단하지 않습니다: 옵션의 &quot;비활성화된 그룹의 트래픽 차단&quot;이 꺼져 있습니다.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>확인</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>취소</translation>
+    </message>
+    <message>
+        <source>Edit Scenario</source>
+        <translation>시나리오 편집</translation>
+    </message>
+    <message>
+        <source>Save the changes?</source>
+        <translation>변경 사항을 저장하시겠습니까?</translation>
+    </message>
+</context>
+<context>
+    <name>ScenarioListModel</name>
+    <message>
+        <source>Active Scenario</source>
+        <translation>활성 시나리오</translation>
+    </message>
+    <message>
+        <source>%1 (Proxy disabled)</source>
+        <translation>%1 (프록시 비활성화)</translation>
+    </message>
+    <message>
+        <source>Scenario</source>
+        <translation>시나리오</translation>
+    </message>
+    <message>
+        <source>Block Traffic</source>
+        <translation>트래픽 차단</translation>
+    </message>
+    <message>
+        <source>Filter Mode</source>
+        <translation>필터 모드</translation>
+    </message>
+    <message>
+        <source>Default Proxy</source>
+        <translation>기본 프록시</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>그룹</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>시간 변경</translation>
+    </message>
+</context>
+<context>
+    <name>ScenariosController</name>
+    <message>
+        <source>Are you sure to select the &quot;%1&quot;?</source>
+        <translation>&quot;%1&quot;을(를) 선택하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>The Auto-Learn mode will be left: the learnt programs will be deleted.</source>
+        <translation>자동 학습 모드가 종료됩니다: 학습된 프로그램이 삭제됩니다.</translation>
+    </message>
+    <message>
+        <source>Scenario Configuration Error</source>
+        <translation>시나리오 구성 오류</translation>
+    </message>
+    <message>
+        <source>Cannot add Scenario</source>
+        <translation>시나리오를 추가할 수 없습니다</translation>
+    </message>
+    <message>
+        <source>Cannot edit Scenario</source>
+        <translation>시나리오를 편집할 수 없습니다</translation>
+    </message>
+    <message>
+        <source>Cannot delete Scenario</source>
+        <translation>시나리오를 삭제할 수 없습니다</translation>
+    </message>
+    <message>
+        <source>Cannot switch Scenario</source>
+        <translation>시나리오를 전환할 수 없습니다</translation>
+    </message>
+</context>
+<context>
+    <name>ScenariosWindow</name>
+    <message>
+        <source>Are you sure to remove selected scenario?</source>
+        <translation>선택한 시나리오를 제거하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>It&apos;s active: the default scenario will be switched on, the current values of the removed one will be lost.</source>
+        <translation>활성 상태입니다: 기본 시나리오가 켜지고, 제거하는 시나리오의 현재 값은 사라집니다.</translation>
+    </message>
+    <message>
+        <source>Switch to Scenario</source>
+        <translation>시나리오로 전환</translation>
+    </message>
+    <message>
+        <source>Scenarios</source>
+        <translation>시나리오</translation>
     </message>
 </context>
 <context>
@@ -6414,6 +6585,10 @@ A path added as a Program of its own stays apart.</source>
         <translation>기간</translation>
     </message>
     <message>
+        <source>Scenarios</source>
+        <translation>시나리오</translation>
+    </message>
+    <message>
         <source>Activity</source>
         <translation>활동</translation>
     </message>
@@ -6460,6 +6635,10 @@ A path added as a Program of its own stays apart.</source>
     <message>
         <source>Filter Mode</source>
         <translation>필터 모드</translation>
+    </message>
+    <message>
+        <source>Scenario</source>
+        <translation>시나리오</translation>
     </message>
     <message>
         <source>Default Proxy</source>
@@ -6543,6 +6722,10 @@ A path added as a Program of its own stays apart.</source>
     <message>
         <source>Snooze Alerts</source>
         <translation>스누즈 알림</translation>
+    </message>
+    <message>
+        <source>Scenario</source>
+        <translation>시나리오</translation>
     </message>
     <message>
         <source>My IP</source>

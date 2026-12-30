@@ -228,6 +228,10 @@ A server program on the Localhost needs to be allowed as well.</source>
         <source>Filter Local Network</source>
         <translation>تصفية الشبكة المحلية</translation>
     </message>
+    <message>
+        <source>These flags are changed in the active Scenario &quot;%1&quot; only.</source>
+        <translation>تتغير هذه الخيارات في السيناريو النشط &quot;%1&quot; فقط.</translation>
+    </message>
 </context>
 <context>
     <name>AllowProcessButton</name>
@@ -2640,6 +2644,10 @@ The address and its city are shown in the graph&apos;s popup.</source>
         <translation>تفعيل</translation>
     </message>
     <message>
+        <source>&quot;Enabled&quot; is changed in the active Scenario &quot;%1&quot; only.</source>
+        <translation>يتغير &quot;تفعيل&quot; في السيناريو النشط &quot;%1&quot; فقط.</translation>
+    </message>
+    <message>
         <source>Exclusive</source>
         <translation>استثناء</translation>
     </message>
@@ -3619,6 +3627,10 @@ enter %1 instead of %2</source>
     <message>
         <source>How long the filter stays disabled, then it is enabled again (Disabled: no limit)</source>
         <translation>المدة التي يبقى فيها المرشّح معطلاً، ثم يُفعَّل مجدداً (معطل: بلا حد)</translation>
+    </message>
+    <message>
+        <source>Filter Mode, Block Traffic, Speed Limiter and Proxy Enabled are changed in the active Scenario &quot;%1&quot; only.</source>
+        <translation>يتغير نمط المرشّح وحظر حركة المرور ومحدد السرعة وتفعيل الوكيل في السيناريو النشط &quot;%1&quot; فقط.</translation>
     </message>
     <message>
         <source>Command Line:</source>
@@ -4689,6 +4701,10 @@ Please check other program with the same path.</source>
         <translation>إعادة ضبط الوكيل الافتراضي</translation>
     </message>
     <message>
+        <source>The Default Proxy is changed in the active Scenario &quot;%1&quot; only.</source>
+        <translation>يتغير الوكيل الافتراضي في السيناريو النشط &quot;%1&quot; فقط.</translation>
+    </message>
+    <message>
         <source>Relay is running with errors. Not listening: %1</source>
         <translation>المُرحِّل يعمل مع أخطاء. لا يستمع: %1</translation>
     </message>
@@ -5256,6 +5272,161 @@ Save the changes?</source>
     <message>
         <source>Select Rule</source>
         <translation>تحديد القواعد</translation>
+    </message>
+</context>
+<context>
+    <name>Scenario</name>
+    <message>
+        <source>Default</source>
+        <translation>الافتراضي</translation>
+    </message>
+</context>
+<context>
+    <name>ScenarioEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>الاسم:</translation>
+    </message>
+    <message>
+        <source>Notes:</source>
+        <translation>ملاحظات:</translation>
+    </message>
+    <message>
+        <source>Block Traffic:</source>
+        <translation>منع حركة المرور:</translation>
+    </message>
+    <message>
+        <source>Filter Mode:</source>
+        <translation>نمط المرّشح:</translation>
+    </message>
+    <message>
+        <source>Filter Local Addresses</source>
+        <translation>تفعيل المرشّح للعناوين المحلية</translation>
+    </message>
+    <message>
+        <source>Filter Local Network</source>
+        <translation>تصفية الشبكة المحلية</translation>
+    </message>
+    <message>
+        <source>Speed Limiter Enabled</source>
+        <translation>تفعيل محدد السرعة</translation>
+    </message>
+    <message>
+        <source>Proxy Enabled</source>
+        <translation>تفعيل الوكيل</translation>
+    </message>
+    <message>
+        <source>Default Proxy:</source>
+        <translation>الوكيل الافتراضي:</translation>
+    </message>
+    <message>
+        <source>Groups:</source>
+        <translation>المجموعات:</translation>
+    </message>
+    <message>
+        <source>The disabled Groups don&apos;t block their programs now: &quot;Block traffic for disabled Groups&quot; is off in the Options.</source>
+        <translation>المجموعات المعطلة لا تحظر برامجها الآن: «حظر حركة المرور للمجموعات المعطلة» متوقف في الخيارات.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>موافق</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>إلغاء</translation>
+    </message>
+    <message>
+        <source>Edit Scenario</source>
+        <translation>تعديل السيناريو</translation>
+    </message>
+    <message>
+        <source>Save the changes?</source>
+        <translation>حفظ التغييرات؟</translation>
+    </message>
+</context>
+<context>
+    <name>ScenarioListModel</name>
+    <message>
+        <source>Active Scenario</source>
+        <translation>السيناريو النشط</translation>
+    </message>
+    <message>
+        <source>%1 (Proxy disabled)</source>
+        <translation>%1 (الوكيل معطل)</translation>
+    </message>
+    <message>
+        <source>Scenario</source>
+        <translation>السيناريو</translation>
+    </message>
+    <message>
+        <source>Block Traffic</source>
+        <translation>منع حركة المرور</translation>
+    </message>
+    <message>
+        <source>Filter Mode</source>
+        <translation>نمط المرشّح</translation>
+    </message>
+    <message>
+        <source>Default Proxy</source>
+        <translation>الوكيل الافتراضي</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>المجموعات</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>تغيير الوقت</translation>
+    </message>
+</context>
+<context>
+    <name>ScenariosController</name>
+    <message>
+        <source>Are you sure to select the &quot;%1&quot;?</source>
+        <translation>هل تريد تحديد &quot;%1&quot;؟</translation>
+    </message>
+    <message>
+        <source>The Auto-Learn mode will be left: the learnt programs will be deleted.</source>
+        <translation>سيتم الخروج من نمط التعلم التلقائي: ستُحذف البرامج المتعلَّمة.</translation>
+    </message>
+    <message>
+        <source>Scenario Configuration Error</source>
+        <translation>خطأ في إعدادات السيناريو</translation>
+    </message>
+    <message>
+        <source>Cannot add Scenario</source>
+        <translation>لا يمكن إضافة السيناريو</translation>
+    </message>
+    <message>
+        <source>Cannot edit Scenario</source>
+        <translation>لا يمكن تعديل السيناريو</translation>
+    </message>
+    <message>
+        <source>Cannot delete Scenario</source>
+        <translation>لا يمكن حذف السيناريو</translation>
+    </message>
+    <message>
+        <source>Cannot switch Scenario</source>
+        <translation>لا يمكن التبديل إلى السيناريو</translation>
+    </message>
+</context>
+<context>
+    <name>ScenariosWindow</name>
+    <message>
+        <source>Are you sure to remove selected scenario?</source>
+        <translation>هل تريد حذف السيناريو المحدد؟</translation>
+    </message>
+    <message>
+        <source>It&apos;s active: the default scenario will be switched on, the current values of the removed one will be lost.</source>
+        <translation>إنه نشط: سيتم تشغيل السيناريو الافتراضي، وستُفقد القيم الحالية للسيناريو المحذوف.</translation>
+    </message>
+    <message>
+        <source>Switch to Scenario</source>
+        <translation>التبديل إلى السيناريو</translation>
+    </message>
+    <message>
+        <source>Scenarios</source>
+        <translation>السيناريوهات</translation>
     </message>
 </context>
 <context>
@@ -6414,6 +6585,10 @@ A path added as a Program of its own stays apart.</source>
         <translation>الفترات الزمنية</translation>
     </message>
     <message>
+        <source>Scenarios</source>
+        <translation>السيناريوهات</translation>
+    </message>
+    <message>
         <source>Activity</source>
         <translation>النشاط</translation>
     </message>
@@ -6460,6 +6635,10 @@ A path added as a Program of its own stays apart.</source>
     <message>
         <source>Filter Mode</source>
         <translation>نمط المرشّح</translation>
+    </message>
+    <message>
+        <source>Scenario</source>
+        <translation>السيناريو</translation>
     </message>
     <message>
         <source>Default Proxy</source>
@@ -6543,6 +6722,10 @@ A path added as a Program of its own stays apart.</source>
     <message>
         <source>Snooze Alerts</source>
         <translation>تأجيل التنبيهات</translation>
+    </message>
+    <message>
+        <source>Scenario</source>
+        <translation>السيناريو</translation>
     </message>
     <message>
         <source>My IP</source>

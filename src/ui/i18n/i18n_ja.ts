@@ -228,6 +228,10 @@ Localhost 上のサーバープログラムも許可する必要があります�
         <source>Filter Local Network</source>
         <translation>ローカルネットワークのフィルタリング</translation>
     </message>
+    <message>
+        <source>These flags are changed in the active Scenario &quot;%1&quot; only.</source>
+        <translation>これらのオプションは、有効なシナリオ「%1」でのみ変更されます。</translation>
+    </message>
 </context>
 <context>
     <name>AllowProcessButton</name>
@@ -2640,6 +2644,10 @@ The address and its city are shown in the graph&apos;s popup.</source>
         <translation>有効</translation>
     </message>
     <message>
+        <source>&quot;Enabled&quot; is changed in the active Scenario &quot;%1&quot; only.</source>
+        <translation>「有効」は、有効なシナリオ「%1」でのみ変更されます。</translation>
+    </message>
+    <message>
         <source>Exclusive</source>
         <translation>排他的</translation>
     </message>
@@ -3619,6 +3627,10 @@ enter %1 instead of %2</source>
     <message>
         <source>How long the filter stays disabled, then it is enabled again (Disabled: no limit)</source>
         <translation>フィルターを無効にしておく時間。その後再び有効になります (無効: 無制限)</translation>
+    </message>
+    <message>
+        <source>Filter Mode, Block Traffic, Speed Limiter and Proxy Enabled are changed in the active Scenario &quot;%1&quot; only.</source>
+        <translation>フィルターモード、トラフィックのブロック、速度制限、プロキシの有効化は、有効なシナリオ「%1」でのみ変更されます。</translation>
     </message>
     <message>
         <source>Command Line:</source>
@@ -4689,6 +4701,10 @@ Please check other program with the same path.</source>
         <translation>デフォルトのプロキシをリセット</translation>
     </message>
     <message>
+        <source>The Default Proxy is changed in the active Scenario &quot;%1&quot; only.</source>
+        <translation>デフォルトのプロキシは、有効なシナリオ「%1」でのみ変更されます。</translation>
+    </message>
+    <message>
         <source>Relay is running with errors. Not listening: %1</source>
         <translation>リレーはエラーありで実行中です。待ち受けていません: %1</translation>
     </message>
@@ -5256,6 +5272,161 @@ Save the changes?</source>
     <message>
         <source>Select Rule</source>
         <translation>ルールの選択</translation>
+    </message>
+</context>
+<context>
+    <name>Scenario</name>
+    <message>
+        <source>Default</source>
+        <translation>デフォルト</translation>
+    </message>
+</context>
+<context>
+    <name>ScenarioEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>名前 :</translation>
+    </message>
+    <message>
+        <source>Notes:</source>
+        <translation>備考 :</translation>
+    </message>
+    <message>
+        <source>Block Traffic:</source>
+        <translation>トラフィックのブロック :</translation>
+    </message>
+    <message>
+        <source>Filter Mode:</source>
+        <translation>フィルターモード :</translation>
+    </message>
+    <message>
+        <source>Filter Local Addresses</source>
+        <translation>ローカルアドレスのフィルタリング</translation>
+    </message>
+    <message>
+        <source>Filter Local Network</source>
+        <translation>ローカルネットワークのフィルタリング</translation>
+    </message>
+    <message>
+        <source>Speed Limiter Enabled</source>
+        <translation>速度制限を有効にする</translation>
+    </message>
+    <message>
+        <source>Proxy Enabled</source>
+        <translation>プロキシを有効にする</translation>
+    </message>
+    <message>
+        <source>Default Proxy:</source>
+        <translation>デフォルトのプロキシ :</translation>
+    </message>
+    <message>
+        <source>Groups:</source>
+        <translation>グループ :</translation>
+    </message>
+    <message>
+        <source>The disabled Groups don&apos;t block their programs now: &quot;Block traffic for disabled Groups&quot; is off in the Options.</source>
+        <translation>無効なグループは現在プログラムをブロックしません: オプションの「無効なグループのトラフィックをブロックする」がオフです。</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>キャンセル</translation>
+    </message>
+    <message>
+        <source>Edit Scenario</source>
+        <translation>シナリオの編集</translation>
+    </message>
+    <message>
+        <source>Save the changes?</source>
+        <translation>変更を保存しますか?</translation>
+    </message>
+</context>
+<context>
+    <name>ScenarioListModel</name>
+    <message>
+        <source>Active Scenario</source>
+        <translation>有効なシナリオ</translation>
+    </message>
+    <message>
+        <source>%1 (Proxy disabled)</source>
+        <translation>%1 (プロキシ無効)</translation>
+    </message>
+    <message>
+        <source>Scenario</source>
+        <translation>シナリオ</translation>
+    </message>
+    <message>
+        <source>Block Traffic</source>
+        <translation>トラフィックのブロック</translation>
+    </message>
+    <message>
+        <source>Filter Mode</source>
+        <translation>フィルターモード</translation>
+    </message>
+    <message>
+        <source>Default Proxy</source>
+        <translation>デフォルトのプロキシ</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>グループ</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>時間の変更</translation>
+    </message>
+</context>
+<context>
+    <name>ScenariosController</name>
+    <message>
+        <source>Are you sure to select the &quot;%1&quot;?</source>
+        <translation>「%1」を選択しますか?</translation>
+    </message>
+    <message>
+        <source>The Auto-Learn mode will be left: the learnt programs will be deleted.</source>
+        <translation>自動学習モードを終了します: 学習したプログラムは削除されます。</translation>
+    </message>
+    <message>
+        <source>Scenario Configuration Error</source>
+        <translation>シナリオの設定エラー</translation>
+    </message>
+    <message>
+        <source>Cannot add Scenario</source>
+        <translation>シナリオを追加できません</translation>
+    </message>
+    <message>
+        <source>Cannot edit Scenario</source>
+        <translation>シナリオを編集できません</translation>
+    </message>
+    <message>
+        <source>Cannot delete Scenario</source>
+        <translation>シナリオを削除できません</translation>
+    </message>
+    <message>
+        <source>Cannot switch Scenario</source>
+        <translation>シナリオを切り替えできません</translation>
+    </message>
+</context>
+<context>
+    <name>ScenariosWindow</name>
+    <message>
+        <source>Are you sure to remove selected scenario?</source>
+        <translation>選択したシナリオを削除してもよろしいですか?</translation>
+    </message>
+    <message>
+        <source>It&apos;s active: the default scenario will be switched on, the current values of the removed one will be lost.</source>
+        <translation>このシナリオは有効です: デフォルトのシナリオに切り替わり、削除するシナリオの現在の値は失われます。</translation>
+    </message>
+    <message>
+        <source>Switch to Scenario</source>
+        <translation>シナリオに切り替え</translation>
+    </message>
+    <message>
+        <source>Scenarios</source>
+        <translation>シナリオ</translation>
     </message>
 </context>
 <context>
@@ -6414,6 +6585,10 @@ A path added as a Program of its own stays apart.</source>
         <translation>時間帯</translation>
     </message>
     <message>
+        <source>Scenarios</source>
+        <translation>シナリオ</translation>
+    </message>
+    <message>
         <source>Activity</source>
         <translation>アクティビティ</translation>
     </message>
@@ -6460,6 +6635,10 @@ A path added as a Program of its own stays apart.</source>
     <message>
         <source>Filter Mode</source>
         <translation>フィルターモード</translation>
+    </message>
+    <message>
+        <source>Scenario</source>
+        <translation>シナリオ</translation>
     </message>
     <message>
         <source>Default Proxy</source>
@@ -6543,6 +6722,10 @@ A path added as a Program of its own stays apart.</source>
     <message>
         <source>Snooze Alerts</source>
         <translation>スヌーズ通知</translation>
+    </message>
+    <message>
+        <source>Scenario</source>
+        <translation>シナリオ</translation>
     </message>
     <message>
         <source>My IP</source>

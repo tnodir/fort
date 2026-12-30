@@ -228,6 +228,10 @@ Dovoliti je treba tudi strežniški program na Localhost.</translation>
         <source>Filter Local Network</source>
         <translation>Filtriraj lokalno omrežje</translation>
     </message>
+    <message>
+        <source>These flags are changed in the active Scenario &quot;%1&quot; only.</source>
+        <translation>Te možnosti se spremenijo samo v aktivnem scenariju &quot;%1&quot;.</translation>
+    </message>
 </context>
 <context>
     <name>AllowProcessButton</name>
@@ -2640,6 +2644,10 @@ Naslov in njegovo mesto sta prikazana v pojavnem oknu grafa.</translation>
         <translation>Omogočeno</translation>
     </message>
     <message>
+        <source>&quot;Enabled&quot; is changed in the active Scenario &quot;%1&quot; only.</source>
+        <translation>&quot;Omogočeno&quot; se spremeni samo v aktivnem scenariju &quot;%1&quot;.</translation>
+    </message>
+    <message>
         <source>Exclusive</source>
         <translation>Izključno</translation>
     </message>
@@ -3619,6 +3627,10 @@ vnesite %1 namesto %2</translation>
     <message>
         <source>How long the filter stays disabled, then it is enabled again (Disabled: no limit)</source>
         <translation>Kako dolgo filter ostane onemogočen, nato se spet omogoči (Onemogočeno: brez omejitve)</translation>
+    </message>
+    <message>
+        <source>Filter Mode, Block Traffic, Speed Limiter and Proxy Enabled are changed in the active Scenario &quot;%1&quot; only.</source>
+        <translation>Način filtra, blokiranje prometa, omejevalnik hitrosti in &quot;Proxy omogočen&quot; se spremenijo samo v aktivnem scenariju &quot;%1&quot;.</translation>
     </message>
     <message>
         <source>Command Line:</source>
@@ -4689,6 +4701,10 @@ Preverite drug program z isto potjo.</translation>
         <translation>Ponastavi privzeti proxy</translation>
     </message>
     <message>
+        <source>The Default Proxy is changed in the active Scenario &quot;%1&quot; only.</source>
+        <translation>Privzeti proxy se spremeni samo v aktivnem scenariju &quot;%1&quot;.</translation>
+    </message>
+    <message>
         <source>Relay is running with errors. Not listening: %1</source>
         <translation>Rele deluje z napakami. Ne posluša: %1</translation>
     </message>
@@ -5256,6 +5272,161 @@ Shraniti spremembe?</translation>
     <message>
         <source>Select Rule</source>
         <translation>Izberite Pravilo</translation>
+    </message>
+</context>
+<context>
+    <name>Scenario</name>
+    <message>
+        <source>Default</source>
+        <translation>Privzeto</translation>
+    </message>
+</context>
+<context>
+    <name>ScenarioEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>Ime:</translation>
+    </message>
+    <message>
+        <source>Notes:</source>
+        <translation>Opombe:</translation>
+    </message>
+    <message>
+        <source>Block Traffic:</source>
+        <translation>Blokiraj promet:</translation>
+    </message>
+    <message>
+        <source>Filter Mode:</source>
+        <translation>Način filtra:</translation>
+    </message>
+    <message>
+        <source>Filter Local Addresses</source>
+        <translation>Filtriraj lokalne naslove</translation>
+    </message>
+    <message>
+        <source>Filter Local Network</source>
+        <translation>Filtriraj lokalno omrežje</translation>
+    </message>
+    <message>
+        <source>Speed Limiter Enabled</source>
+        <translation>Omejevalnik hitrosti omogočen</translation>
+    </message>
+    <message>
+        <source>Proxy Enabled</source>
+        <translation>Proxy omogočen</translation>
+    </message>
+    <message>
+        <source>Default Proxy:</source>
+        <translation>Privzeti proxy:</translation>
+    </message>
+    <message>
+        <source>Groups:</source>
+        <translation>Skupine:</translation>
+    </message>
+    <message>
+        <source>The disabled Groups don&apos;t block their programs now: &quot;Block traffic for disabled Groups&quot; is off in the Options.</source>
+        <translation>Onemogočene skupine zdaj ne blokirajo svojih programov: »Blokiraj promet za onemogočene skupine« je v Možnostih izklopljeno.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>Vredu</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Prekliči</translation>
+    </message>
+    <message>
+        <source>Edit Scenario</source>
+        <translation>Uredi scenarij</translation>
+    </message>
+    <message>
+        <source>Save the changes?</source>
+        <translation>Shraniti spremembe?</translation>
+    </message>
+</context>
+<context>
+    <name>ScenarioListModel</name>
+    <message>
+        <source>Active Scenario</source>
+        <translation>Aktivni scenarij</translation>
+    </message>
+    <message>
+        <source>%1 (Proxy disabled)</source>
+        <translation>%1 (Proxy onemogočen)</translation>
+    </message>
+    <message>
+        <source>Scenario</source>
+        <translation>Scenarij</translation>
+    </message>
+    <message>
+        <source>Block Traffic</source>
+        <translation>Blokiraj promet</translation>
+    </message>
+    <message>
+        <source>Filter Mode</source>
+        <translation>Način filtra</translation>
+    </message>
+    <message>
+        <source>Default Proxy</source>
+        <translation>Privzeti proxy</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>Skupine</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>Spremeni čas</translation>
+    </message>
+</context>
+<context>
+    <name>ScenariosController</name>
+    <message>
+        <source>Are you sure to select the &quot;%1&quot;?</source>
+        <translation>Ali ste prepričani, da želite izbrati &quot;%1&quot;?</translation>
+    </message>
+    <message>
+        <source>The Auto-Learn mode will be left: the learnt programs will be deleted.</source>
+        <translation>Način samodejnega učenja bo izklopljen: naučeni programi bodo izbrisani.</translation>
+    </message>
+    <message>
+        <source>Scenario Configuration Error</source>
+        <translation>Napaka nastavitev scenarija</translation>
+    </message>
+    <message>
+        <source>Cannot add Scenario</source>
+        <translation>Scenarija ni mogoče dodati</translation>
+    </message>
+    <message>
+        <source>Cannot edit Scenario</source>
+        <translation>Scenarija ni mogoče urejati</translation>
+    </message>
+    <message>
+        <source>Cannot delete Scenario</source>
+        <translation>Scenarija ni mogoče izbrisati</translation>
+    </message>
+    <message>
+        <source>Cannot switch Scenario</source>
+        <translation>Scenarija ni mogoče preklopiti</translation>
+    </message>
+</context>
+<context>
+    <name>ScenariosWindow</name>
+    <message>
+        <source>Are you sure to remove selected scenario?</source>
+        <translation>Ali ste prepričani, da želite odstraniti izbrani scenarij?</translation>
+    </message>
+    <message>
+        <source>It&apos;s active: the default scenario will be switched on, the current values of the removed one will be lost.</source>
+        <translation>Aktiven je: vklopil se bo privzeti scenarij, trenutne vrednosti odstranjenega bodo izgubljene.</translation>
+    </message>
+    <message>
+        <source>Switch to Scenario</source>
+        <translation>Preklopi na scenarij</translation>
+    </message>
+    <message>
+        <source>Scenarios</source>
+        <translation>Scenariji</translation>
     </message>
 </context>
 <context>
@@ -6414,6 +6585,10 @@ Pot, dodana kot samostojen program, ostane ločena.</translation>
         <translation>Časovna obdobja</translation>
     </message>
     <message>
+        <source>Scenarios</source>
+        <translation>Scenariji</translation>
+    </message>
+    <message>
         <source>Activity</source>
         <translation>Dejavnost</translation>
     </message>
@@ -6460,6 +6635,10 @@ Pot, dodana kot samostojen program, ostane ločena.</translation>
     <message>
         <source>Filter Mode</source>
         <translation>Način filtra</translation>
+    </message>
+    <message>
+        <source>Scenario</source>
+        <translation>Scenarij</translation>
     </message>
     <message>
         <source>Default Proxy</source>
@@ -6543,6 +6722,10 @@ Pot, dodana kot samostojen program, ostane ločena.</translation>
     <message>
         <source>Snooze Alerts</source>
         <translation>Dremež opozoril</translation>
+    </message>
+    <message>
+        <source>Scenario</source>
+        <translation>Scenarij</translation>
     </message>
     <message>
         <source>My IP</source>

@@ -228,6 +228,10 @@ Chương trình máy chủ trên Localhost cũng cần được cho phép.</tran
         <source>Filter Local Network</source>
         <translation>Lọc mạng nội bộ</translation>
     </message>
+    <message>
+        <source>These flags are changed in the active Scenario &quot;%1&quot; only.</source>
+        <translation>Các tùy chọn này chỉ được thay đổi trong kịch bản đang dùng &quot;%1&quot;.</translation>
+    </message>
 </context>
 <context>
     <name>AllowProcessButton</name>
@@ -2640,6 +2644,10 @@ khi biểu đồ đang hiển thị, theo &quot;Khoảng thời gian kiểm tra 
         <translation>Đã bật</translation>
     </message>
     <message>
+        <source>&quot;Enabled&quot; is changed in the active Scenario &quot;%1&quot; only.</source>
+        <translation>&quot;Đã bật&quot; chỉ được thay đổi trong kịch bản đang dùng &quot;%1&quot;.</translation>
+    </message>
+    <message>
         <source>Exclusive</source>
         <translation>Loại trừ</translation>
     </message>
@@ -3619,6 +3627,10 @@ hãy nhập %1 thay vì %2</translation>
     <message>
         <source>How long the filter stays disabled, then it is enabled again (Disabled: no limit)</source>
         <translation>Bộ lọc bị tắt trong bao lâu, sau đó được bật lại (Đã tắt: không giới hạn)</translation>
+    </message>
+    <message>
+        <source>Filter Mode, Block Traffic, Speed Limiter and Proxy Enabled are changed in the active Scenario &quot;%1&quot; only.</source>
+        <translation>Chế độ lọc, chặn lưu lượng, bộ giới hạn tốc độ và việc bật proxy chỉ được thay đổi trong kịch bản đang dùng &quot;%1&quot;.</translation>
     </message>
     <message>
         <source>Command Line:</source>
@@ -4689,6 +4701,10 @@ Vui lòng kiểm tra chương trình khác có cùng đường dẫn.</translati
         <translation>Đặt lại proxy mặc định</translation>
     </message>
     <message>
+        <source>The Default Proxy is changed in the active Scenario &quot;%1&quot; only.</source>
+        <translation>Proxy mặc định chỉ được thay đổi trong kịch bản đang dùng &quot;%1&quot;.</translation>
+    </message>
+    <message>
         <source>Relay is running with errors. Not listening: %1</source>
         <translation>Bộ trung chuyển đang chạy với lỗi. Không lắng nghe: %1</translation>
     </message>
@@ -5256,6 +5272,161 @@ Lưu các thay đổi?</translation>
     <message>
         <source>Select Rule</source>
         <translation>Chọn quy tắc</translation>
+    </message>
+</context>
+<context>
+    <name>Scenario</name>
+    <message>
+        <source>Default</source>
+        <translation>Mặc định</translation>
+    </message>
+</context>
+<context>
+    <name>ScenarioEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>Tên:</translation>
+    </message>
+    <message>
+        <source>Notes:</source>
+        <translation>Ghi chú:</translation>
+    </message>
+    <message>
+        <source>Block Traffic:</source>
+        <translation>Chặn lưu lượng:</translation>
+    </message>
+    <message>
+        <source>Filter Mode:</source>
+        <translation>Chế độ lọc:</translation>
+    </message>
+    <message>
+        <source>Filter Local Addresses</source>
+        <translation>Lọc địa chỉ nội bộ</translation>
+    </message>
+    <message>
+        <source>Filter Local Network</source>
+        <translation>Lọc mạng nội bộ</translation>
+    </message>
+    <message>
+        <source>Speed Limiter Enabled</source>
+        <translation>Đã bật bộ giới hạn tốc độ</translation>
+    </message>
+    <message>
+        <source>Proxy Enabled</source>
+        <translation>Đã bật proxy</translation>
+    </message>
+    <message>
+        <source>Default Proxy:</source>
+        <translation>Proxy mặc định:</translation>
+    </message>
+    <message>
+        <source>Groups:</source>
+        <translation>Nhóm:</translation>
+    </message>
+    <message>
+        <source>The disabled Groups don&apos;t block their programs now: &quot;Block traffic for disabled Groups&quot; is off in the Options.</source>
+        <translation>Các nhóm đã tắt hiện không chặn chương trình của chúng: &quot;Chặn lưu lượng đối với các nhóm đã tắt&quot; đang tắt trong Tùy chọn.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Hủy</translation>
+    </message>
+    <message>
+        <source>Edit Scenario</source>
+        <translation>Chỉnh sửa kịch bản</translation>
+    </message>
+    <message>
+        <source>Save the changes?</source>
+        <translation>Lưu các thay đổi?</translation>
+    </message>
+</context>
+<context>
+    <name>ScenarioListModel</name>
+    <message>
+        <source>Active Scenario</source>
+        <translation>Kịch bản đang dùng</translation>
+    </message>
+    <message>
+        <source>%1 (Proxy disabled)</source>
+        <translation>%1 (Đã tắt proxy)</translation>
+    </message>
+    <message>
+        <source>Scenario</source>
+        <translation>Kịch bản</translation>
+    </message>
+    <message>
+        <source>Block Traffic</source>
+        <translation>Chặn lưu lượng</translation>
+    </message>
+    <message>
+        <source>Filter Mode</source>
+        <translation>Chế độ lọc</translation>
+    </message>
+    <message>
+        <source>Default Proxy</source>
+        <translation>Proxy mặc định</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>Nhóm</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>Thời gian thay đổi</translation>
+    </message>
+</context>
+<context>
+    <name>ScenariosController</name>
+    <message>
+        <source>Are you sure to select the &quot;%1&quot;?</source>
+        <translation>Bạn có chắc chắn muốn chọn &quot;%1&quot; không?</translation>
+    </message>
+    <message>
+        <source>The Auto-Learn mode will be left: the learnt programs will be deleted.</source>
+        <translation>Chế độ tự học sẽ được tắt: các chương trình đã học sẽ bị xóa.</translation>
+    </message>
+    <message>
+        <source>Scenario Configuration Error</source>
+        <translation>Lỗi cấu hình kịch bản</translation>
+    </message>
+    <message>
+        <source>Cannot add Scenario</source>
+        <translation>Không thể thêm kịch bản</translation>
+    </message>
+    <message>
+        <source>Cannot edit Scenario</source>
+        <translation>Không thể chỉnh sửa kịch bản</translation>
+    </message>
+    <message>
+        <source>Cannot delete Scenario</source>
+        <translation>Không thể xóa kịch bản</translation>
+    </message>
+    <message>
+        <source>Cannot switch Scenario</source>
+        <translation>Không thể chuyển kịch bản</translation>
+    </message>
+</context>
+<context>
+    <name>ScenariosWindow</name>
+    <message>
+        <source>Are you sure to remove selected scenario?</source>
+        <translation>Bạn có chắc chắn muốn gỡ bỏ kịch bản đã chọn không?</translation>
+    </message>
+    <message>
+        <source>It&apos;s active: the default scenario will be switched on, the current values of the removed one will be lost.</source>
+        <translation>Kịch bản này đang được dùng: kịch bản mặc định sẽ được bật, các giá trị hiện tại của kịch bản bị gỡ sẽ mất.</translation>
+    </message>
+    <message>
+        <source>Switch to Scenario</source>
+        <translation>Chuyển sang kịch bản</translation>
+    </message>
+    <message>
+        <source>Scenarios</source>
+        <translation>Các kịch bản</translation>
     </message>
 </context>
 <context>
@@ -6414,6 +6585,10 @@ A path added as a Program of its own stays apart.</source>
         <translation>Khoảng thời gian</translation>
     </message>
     <message>
+        <source>Scenarios</source>
+        <translation>Các kịch bản</translation>
+    </message>
+    <message>
         <source>Activity</source>
         <translation>Hoạt động</translation>
     </message>
@@ -6460,6 +6635,10 @@ A path added as a Program of its own stays apart.</source>
     <message>
         <source>Filter Mode</source>
         <translation>Chế độ lọc</translation>
+    </message>
+    <message>
+        <source>Scenario</source>
+        <translation>Kịch bản</translation>
     </message>
     <message>
         <source>Default Proxy</source>
@@ -6543,6 +6722,10 @@ A path added as a Program of its own stays apart.</source>
     <message>
         <source>Snooze Alerts</source>
         <translation>Tạm hoãn cảnh báo</translation>
+    </message>
+    <message>
+        <source>Scenario</source>
+        <translation>Kịch bản</translation>
     </message>
     <message>
         <source>My IP</source>

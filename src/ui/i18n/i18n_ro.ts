@@ -228,6 +228,10 @@ Un program server de pe Localhost trebuie și el permis.</translation>
         <source>Filter Local Network</source>
         <translation>Filtrează rețeaua locală</translation>
     </message>
+    <message>
+        <source>These flags are changed in the active Scenario &quot;%1&quot; only.</source>
+        <translation>Aceste opțiuni se modifică doar în scenariul activ „%1”.</translation>
+    </message>
 </context>
 <context>
     <name>AllowProcessButton</name>
@@ -2640,6 +2644,10 @@ Adresa și orașul ei sunt afișate în fereastra pop-up a graficului.</translat
         <translation>Activat</translation>
     </message>
     <message>
+        <source>&quot;Enabled&quot; is changed in the active Scenario &quot;%1&quot; only.</source>
+        <translation>„Activat” se modifică doar în scenariul activ „%1”.</translation>
+    </message>
+    <message>
         <source>Exclusive</source>
         <translation>Exclusiv</translation>
     </message>
@@ -3619,6 +3627,10 @@ introduceți %1 în loc de %2</translation>
     <message>
         <source>How long the filter stays disabled, then it is enabled again (Disabled: no limit)</source>
         <translation>Cât timp rămâne filtrul dezactivat, apoi este activat din nou (Dezactivat: fără limită)</translation>
+    </message>
+    <message>
+        <source>Filter Mode, Block Traffic, Speed Limiter and Proxy Enabled are changed in the active Scenario &quot;%1&quot; only.</source>
+        <translation>Modul de filtrare, blocarea traficului, limitatorul de viteză și „Proxy activat” se modifică doar în scenariul activ „%1”.</translation>
     </message>
     <message>
         <source>Command Line:</source>
@@ -4689,6 +4701,10 @@ Verificați dacă există alt program cu aceeași cale.</translation>
         <translation>Resetează proxy-ul implicit</translation>
     </message>
     <message>
+        <source>The Default Proxy is changed in the active Scenario &quot;%1&quot; only.</source>
+        <translation>Proxy-ul implicit se modifică doar în scenariul activ „%1”.</translation>
+    </message>
+    <message>
         <source>Relay is running with errors. Not listening: %1</source>
         <translation>Releul rulează cu erori. Nu ascultă: %1</translation>
     </message>
@@ -5256,6 +5272,161 @@ Salvați modificările?</translation>
     <message>
         <source>Select Rule</source>
         <translation>Selectați regula</translation>
+    </message>
+</context>
+<context>
+    <name>Scenario</name>
+    <message>
+        <source>Default</source>
+        <translation>Implicit</translation>
+    </message>
+</context>
+<context>
+    <name>ScenarioEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>Nume:</translation>
+    </message>
+    <message>
+        <source>Notes:</source>
+        <translation>Note:</translation>
+    </message>
+    <message>
+        <source>Block Traffic:</source>
+        <translation>Blocare trafic:</translation>
+    </message>
+    <message>
+        <source>Filter Mode:</source>
+        <translation>Mod de filtrare:</translation>
+    </message>
+    <message>
+        <source>Filter Local Addresses</source>
+        <translation>Filtrează adresele locale</translation>
+    </message>
+    <message>
+        <source>Filter Local Network</source>
+        <translation>Filtrează rețeaua locală</translation>
+    </message>
+    <message>
+        <source>Speed Limiter Enabled</source>
+        <translation>Limitator de viteză activat</translation>
+    </message>
+    <message>
+        <source>Proxy Enabled</source>
+        <translation>Proxy activat</translation>
+    </message>
+    <message>
+        <source>Default Proxy:</source>
+        <translation>Proxy implicit:</translation>
+    </message>
+    <message>
+        <source>Groups:</source>
+        <translation>Grupuri:</translation>
+    </message>
+    <message>
+        <source>The disabled Groups don&apos;t block their programs now: &quot;Block traffic for disabled Groups&quot; is off in the Options.</source>
+        <translation>Grupurile dezactivate nu își blochează acum programele: „Blochează traficul pentru grupurile dezactivate” este oprit în Opțiuni.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Anulează</translation>
+    </message>
+    <message>
+        <source>Edit Scenario</source>
+        <translation>Editează scenariul</translation>
+    </message>
+    <message>
+        <source>Save the changes?</source>
+        <translation>Salvați modificările?</translation>
+    </message>
+</context>
+<context>
+    <name>ScenarioListModel</name>
+    <message>
+        <source>Active Scenario</source>
+        <translation>Scenariu activ</translation>
+    </message>
+    <message>
+        <source>%1 (Proxy disabled)</source>
+        <translation>%1 (Proxy dezactivat)</translation>
+    </message>
+    <message>
+        <source>Scenario</source>
+        <translation>Scenariu</translation>
+    </message>
+    <message>
+        <source>Block Traffic</source>
+        <translation>Blocare trafic</translation>
+    </message>
+    <message>
+        <source>Filter Mode</source>
+        <translation>Mod de filtrare</translation>
+    </message>
+    <message>
+        <source>Default Proxy</source>
+        <translation>Proxy implicit</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>Grupuri</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>Ora modificării</translation>
+    </message>
+</context>
+<context>
+    <name>ScenariosController</name>
+    <message>
+        <source>Are you sure to select the &quot;%1&quot;?</source>
+        <translation>Sigur doriți să selectați „%1”?</translation>
+    </message>
+    <message>
+        <source>The Auto-Learn mode will be left: the learnt programs will be deleted.</source>
+        <translation>Se va ieși din modul Învățare automată: programele învățate vor fi șterse.</translation>
+    </message>
+    <message>
+        <source>Scenario Configuration Error</source>
+        <translation>Eroare de configurare a scenariului</translation>
+    </message>
+    <message>
+        <source>Cannot add Scenario</source>
+        <translation>Scenariul nu poate fi adăugat</translation>
+    </message>
+    <message>
+        <source>Cannot edit Scenario</source>
+        <translation>Scenariul nu poate fi editat</translation>
+    </message>
+    <message>
+        <source>Cannot delete Scenario</source>
+        <translation>Scenariul nu poate fi șters</translation>
+    </message>
+    <message>
+        <source>Cannot switch Scenario</source>
+        <translation>Scenariul nu poate fi schimbat</translation>
+    </message>
+</context>
+<context>
+    <name>ScenariosWindow</name>
+    <message>
+        <source>Are you sure to remove selected scenario?</source>
+        <translation>Sigur doriți să eliminați scenariul selectat?</translation>
+    </message>
+    <message>
+        <source>It&apos;s active: the default scenario will be switched on, the current values of the removed one will be lost.</source>
+        <translation>Este activ: va fi activat scenariul implicit, iar valorile curente ale celui eliminat se vor pierde.</translation>
+    </message>
+    <message>
+        <source>Switch to Scenario</source>
+        <translation>Comută la scenariu</translation>
+    </message>
+    <message>
+        <source>Scenarios</source>
+        <translation>Scenarii</translation>
     </message>
 </context>
 <context>
@@ -6414,6 +6585,10 @@ O cale adăugată ca program propriu rămâne separată.</translation>
         <translation>Perioade de timp</translation>
     </message>
     <message>
+        <source>Scenarios</source>
+        <translation>Scenarii</translation>
+    </message>
+    <message>
         <source>Activity</source>
         <translation>Activitate</translation>
     </message>
@@ -6460,6 +6635,10 @@ O cale adăugată ca program propriu rămâne separată.</translation>
     <message>
         <source>Filter Mode</source>
         <translation>Mod de filtrare</translation>
+    </message>
+    <message>
+        <source>Scenario</source>
+        <translation>Scenariu</translation>
     </message>
     <message>
         <source>Default Proxy</source>
@@ -6543,6 +6722,10 @@ O cale adăugată ca program propriu rămâne separată.</translation>
     <message>
         <source>Snooze Alerts</source>
         <translation>Amână alertele</translation>
+    </message>
+    <message>
+        <source>Scenario</source>
+        <translation>Scenariu</translation>
     </message>
     <message>
         <source>My IP</source>

@@ -228,6 +228,10 @@ También hay que permitir el programa servidor que esté en el Localhost.</trans
         <source>Filter Local Network</source>
         <translation>Filtrar red local</translation>
     </message>
+    <message>
+        <source>These flags are changed in the active Scenario &quot;%1&quot; only.</source>
+        <translation>Estas opciones solo se cambian en el escenario activo &quot;%1&quot;.</translation>
+    </message>
 </context>
 <context>
     <name>AllowProcessButton</name>
@@ -2640,6 +2644,10 @@ La dirección y su ciudad se muestran en la ventana emergente de la gráfica.</t
         <translation>Activado</translation>
     </message>
     <message>
+        <source>&quot;Enabled&quot; is changed in the active Scenario &quot;%1&quot; only.</source>
+        <translation>&quot;Activado&quot; solo se cambia en el escenario activo &quot;%1&quot;.</translation>
+    </message>
+    <message>
         <source>Exclusive</source>
         <translation>Exclusivo</translation>
     </message>
@@ -3619,6 +3627,10 @@ introduzca %1 en lugar de %2</translation>
     <message>
         <source>How long the filter stays disabled, then it is enabled again (Disabled: no limit)</source>
         <translation>Cuánto tiempo permanece desactivado el filtro; después se activa de nuevo (Desactivado: sin límite)</translation>
+    </message>
+    <message>
+        <source>Filter Mode, Block Traffic, Speed Limiter and Proxy Enabled are changed in the active Scenario &quot;%1&quot; only.</source>
+        <translation>El modo de filtrado, el bloqueo de tráfico, el limitador de velocidad y &quot;Proxy activado&quot; solo se cambian en el escenario activo &quot;%1&quot;.</translation>
     </message>
     <message>
         <source>Command Line:</source>
@@ -4692,6 +4704,10 @@ Por favor, verifica si hay otro programa con la misma ruta.</translation>
         <translation>Restablecer proxy predeterminado</translation>
     </message>
     <message>
+        <source>The Default Proxy is changed in the active Scenario &quot;%1&quot; only.</source>
+        <translation>El proxy predeterminado solo se cambia en el escenario activo &quot;%1&quot;.</translation>
+    </message>
+    <message>
         <source>Relay is running with errors. Not listening: %1</source>
         <translation>El relé está en ejecución con errores. No está escuchando: %1</translation>
     </message>
@@ -5259,6 +5275,161 @@ Save the changes?</source>
     <message>
         <source>Select Rule</source>
         <translation>Seleccionar regla</translation>
+    </message>
+</context>
+<context>
+    <name>Scenario</name>
+    <message>
+        <source>Default</source>
+        <translation>Predeterminado</translation>
+    </message>
+</context>
+<context>
+    <name>ScenarioEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>Nombre:</translation>
+    </message>
+    <message>
+        <source>Notes:</source>
+        <translation>Notas:</translation>
+    </message>
+    <message>
+        <source>Block Traffic:</source>
+        <translation>Bloquear tráfico:</translation>
+    </message>
+    <message>
+        <source>Filter Mode:</source>
+        <translation>Modo de filtrado:</translation>
+    </message>
+    <message>
+        <source>Filter Local Addresses</source>
+        <translation>Filtrar direcciones locales</translation>
+    </message>
+    <message>
+        <source>Filter Local Network</source>
+        <translation>Filtrar red local</translation>
+    </message>
+    <message>
+        <source>Speed Limiter Enabled</source>
+        <translation>Limitador de velocidad activado</translation>
+    </message>
+    <message>
+        <source>Proxy Enabled</source>
+        <translation>Proxy activado</translation>
+    </message>
+    <message>
+        <source>Default Proxy:</source>
+        <translation>Proxy predeterminado:</translation>
+    </message>
+    <message>
+        <source>Groups:</source>
+        <translation>Grupos:</translation>
+    </message>
+    <message>
+        <source>The disabled Groups don&apos;t block their programs now: &quot;Block traffic for disabled Groups&quot; is off in the Options.</source>
+        <translation>Los grupos desactivados no bloquean ahora sus programas: &quot;Bloquear tráfico de los grupos desactivados&quot; está apagado en las Opciones.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>Aceptar</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Edit Scenario</source>
+        <translation>Editar escenario</translation>
+    </message>
+    <message>
+        <source>Save the changes?</source>
+        <translation>¿Guardar los cambios?</translation>
+    </message>
+</context>
+<context>
+    <name>ScenarioListModel</name>
+    <message>
+        <source>Active Scenario</source>
+        <translation>Escenario activo</translation>
+    </message>
+    <message>
+        <source>%1 (Proxy disabled)</source>
+        <translation>%1 (Proxy desactivado)</translation>
+    </message>
+    <message>
+        <source>Scenario</source>
+        <translation>Escenario</translation>
+    </message>
+    <message>
+        <source>Block Traffic</source>
+        <translation>Bloquear tráfico</translation>
+    </message>
+    <message>
+        <source>Filter Mode</source>
+        <translation>Modo de filtrado</translation>
+    </message>
+    <message>
+        <source>Default Proxy</source>
+        <translation>Proxy predeterminado</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>Grupos</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>Cambio de Tiempo</translation>
+    </message>
+</context>
+<context>
+    <name>ScenariosController</name>
+    <message>
+        <source>Are you sure to select the &quot;%1&quot;?</source>
+        <translation>¿Está seguro de que desea seleccionar el &apos;%1&apos;?</translation>
+    </message>
+    <message>
+        <source>The Auto-Learn mode will be left: the learnt programs will be deleted.</source>
+        <translation>Se saldrá del modo Autoaprendizaje: los programas aprendidos se eliminarán.</translation>
+    </message>
+    <message>
+        <source>Scenario Configuration Error</source>
+        <translation>Error de configuración de escenario</translation>
+    </message>
+    <message>
+        <source>Cannot add Scenario</source>
+        <translation>No se puede añadir el escenario</translation>
+    </message>
+    <message>
+        <source>Cannot edit Scenario</source>
+        <translation>No se puede editar el escenario</translation>
+    </message>
+    <message>
+        <source>Cannot delete Scenario</source>
+        <translation>No se puede eliminar el escenario</translation>
+    </message>
+    <message>
+        <source>Cannot switch Scenario</source>
+        <translation>No se puede cambiar de escenario</translation>
+    </message>
+</context>
+<context>
+    <name>ScenariosWindow</name>
+    <message>
+        <source>Are you sure to remove selected scenario?</source>
+        <translation>¿Está seguro de que desea eliminar el escenario seleccionado?</translation>
+    </message>
+    <message>
+        <source>It&apos;s active: the default scenario will be switched on, the current values of the removed one will be lost.</source>
+        <translation>Está activo: se activará el escenario predeterminado y los valores actuales del eliminado se perderán.</translation>
+    </message>
+    <message>
+        <source>Switch to Scenario</source>
+        <translation>Cambiar al escenario</translation>
+    </message>
+    <message>
+        <source>Scenarios</source>
+        <translation>Escenarios</translation>
     </message>
 </context>
 <context>
@@ -6417,6 +6588,10 @@ Una ruta añadida como programa propio queda aparte.</translation>
         <translation>Períodos de tiempo</translation>
     </message>
     <message>
+        <source>Scenarios</source>
+        <translation>Escenarios</translation>
+    </message>
+    <message>
         <source>Activity</source>
         <translation>Actividad</translation>
     </message>
@@ -6463,6 +6638,10 @@ Una ruta añadida como programa propio queda aparte.</translation>
     <message>
         <source>Filter Mode</source>
         <translation>Modo de filtrado</translation>
+    </message>
+    <message>
+        <source>Scenario</source>
+        <translation>Escenario</translation>
     </message>
     <message>
         <source>Default Proxy</source>
@@ -6546,6 +6725,10 @@ Una ruta añadida como programa propio queda aparte.</translation>
     <message>
         <source>Snooze Alerts</source>
         <translation>Posponer alertas</translation>
+    </message>
+    <message>
+        <source>Scenario</source>
+        <translation>Escenario</translation>
     </message>
     <message>
         <source>My IP</source>
