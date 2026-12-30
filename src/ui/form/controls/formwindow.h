@@ -37,6 +37,9 @@ public:
     virtual QString helpSection() const { return {}; }
     virtual QString iniGroup() const { return {}; }
 
+    // The group of the "Exclude from capture" option
+    virtual QString captureIniGroup() const { return iniGroup(); }
+
     virtual bool isDockable() const { return (windowCode() & WindowDockable) != 0; }
     bool isDocked() const { return !isWindow(); }
 
@@ -47,9 +50,6 @@ public:
     virtual bool isHostChanged() const { return false; }
 
     virtual bool deleteOnClose() const { return true; }
-
-    bool excludeFromCapture() const { return m_excludeFromCapture; }
-    void setExcludeFromCapture(bool v);
 
     WidgetWindowStateWatcher *stateWatcher() const { return m_stateWatcher; }
 
@@ -72,8 +72,7 @@ signals:
     void aboutToDelete();
 
 protected:
-    // The capture option is of the captureIniGroup, by default of the window's ini group
-    void setupFormWindow(IniUser &iniUser, const QString &captureIniGroup = {});
+    void setupFormWindow(IniUser &iniUser);
 
     QWidget *createHeaderWidget(QLayout *headerLayout);
 
@@ -96,11 +95,8 @@ private:
     void updateDockedMinimumSize(bool docked);
 
     void setupStateWatcher();
-    void setupWindowCapture(IniUser &iniUser, const QString &iniGroup);
 
 private:
-    bool m_excludeFromCapture : 1 = false;
-
     int m_headerIndex = -1;
 
     WidgetWindowStateWatcher *m_stateWatcher = nullptr;

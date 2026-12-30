@@ -8,6 +8,14 @@
 
 `WindowManager` holds one window per `WindowCode` (`FormPointer`). Its confirmation boxes (`showConfirmBox()`, `showQuestionBox()`, `showChoiceBox()`) are application-modal and call back by the context object passed, the caller: the box is closed with it, without calling back. Other windows are created by their owner with `Qt::WA_DeleteOnClose`: a dialog's child window (e.g. its Program Connections window) stays above it and is closed with it explicitly (the dialog may be only hidden and reused); an independent one (the Programs window's Program Connections windows) closes on `WindowManager::aboutToCloseAllWindows()` (quit, the settings' import). `FormPointer` calls a window's `saveWindowState()` on its closing; a window without one that keeps its state calls it on its `aboutToClose` itself (cf. `AppAlertConnsWindow`).
 
+## Exclude from screen capture
+
+`WindowManager` applies the option by itself (`updateWindowCapture()`) to the top-level `FormWindow`s: to each new native window on its `QEvent::WinIdChange` (the application's event filter; an undocked window's one too). Not by `winId()` before the native window's creation: it makes the window native for good, which breaks the docks (`main-window.md`).
+
+The option is of the nearest top-level `FormWindow` with a `captureIniGroup()`, from the window itself up its parents (Edit Program has no group of its own, a docked window isn't top-level: they follow the Programs or the Main window), without one the common option. A window's own `<captureIniGroup()>/excludeFromCapture`, set only by hand in the ini, overrides the common one (`IniUser::windowExcludeFromCapture()`). The Main window's exclusion covers its docks.
+
+Not excluded: the dialogs, the menus and tooltips (the graph's popup is one too), the splash screen, the taskbar's graph (a child of the taskbar's window).
+
 ## Form code
 
 - Keep a form's code in the order of its controls: the members in the header, their creation in the `setup*Layout()` functions and their lines in `initialize()`, `retranslateUi()`, `fill*()`. Moving a control on the form moves all of them.

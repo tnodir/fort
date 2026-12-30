@@ -251,11 +251,6 @@ bool FormPointer::moveToWindow(const std::optional<QPoint> &pos)
         w->centerTo(windowManager->mainWindow());
     }
 
-    // A new native window of the undocked one
-    if (w->excludeFromCapture()) {
-        WidgetWindow::excludeWindowFromCapture(w);
-    }
-
     w->showWindow();
 
     windowManager->taskbarButton().setWindowBadge(w->windowHandle());

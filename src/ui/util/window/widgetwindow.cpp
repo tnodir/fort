@@ -3,8 +3,6 @@
 #include <QGuiApplication>
 #include <QWindowStateChangeEvent>
 
-#include <util/osutil.h>
-
 namespace {
 
 bool isInRange(int pos, int length, int min, int max)
@@ -119,11 +117,6 @@ void WidgetWindow::exposeWidget(QWidget *w)
     w->show();
 
     w->activateWindow();
-}
-
-void WidgetWindow::excludeWindowFromCapture(QWidget *w, bool exclude)
-{
-    OsUtil::excludeWindowFromCapture(w, exclude);
 }
 
 void WidgetWindow::moveEvent(QMoveEvent *event)

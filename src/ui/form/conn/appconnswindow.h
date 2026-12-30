@@ -31,6 +31,7 @@ signals:
 
 protected:
     QString iniGroup() const override;
+    QString captureIniGroup() const override;
 
     void addConnFilter(const ConnRow &connRow) override;
 

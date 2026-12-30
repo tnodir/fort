@@ -22,16 +22,6 @@ FormWindow::FormWindow(QWidget *parent, Qt::WindowFlags f) :
     m_helpAction = ControlUtil::setupHelpShortcut(this, [this] { return helpSection(); });
 }
 
-void FormWindow::setExcludeFromCapture(bool v)
-{
-    if (m_excludeFromCapture == v)
-        return;
-
-    m_excludeFromCapture = v;
-
-    excludeWindowFromCapture(this, excludeFromCapture());
-}
-
 QWidget *FormWindow::takeHeaderWidget()
 {
     auto boxLayout = qobject_cast<QBoxLayout *>(layout());
@@ -72,7 +62,7 @@ void FormWindow::shrinkToContentsLater()
     QMetaObject::invokeMethod(this, &FormWindow::shrinkToContents, Qt::QueuedConnection);
 }
 
-void FormWindow::setupFormWindow(IniUser &iniUser, const QString &captureIniGroup)
+void FormWindow::setupFormWindow(IniUser &iniUser)
 {
     setupWindowIcon(iniUser);
 
@@ -82,7 +72,6 @@ void FormWindow::setupFormWindow(IniUser &iniUser, const QString &captureIniGrou
     }
 
     setupStateWatcher();
-    setupWindowCapture(iniUser, !captureIniGroup.isEmpty() ? captureIniGroup : iniGroup());
 }
 
 QWidget *FormWindow::createHeaderWidget(QLayout *headerLayout)
@@ -227,11 +216,4 @@ void FormWindow::setupStateWatcher()
     restoreWindowState();
 
     ensureWindowScreenBounds();
-}
-
-void FormWindow::setupWindowCapture(IniUser &iniUser, const QString &iniGroup)
-{
-    if (iniUser.valueBool(iniGroup + "/excludeFromCapture", iniUser.excludeFromCapture())) {
-        setExcludeFromCapture(true);
-    }
 }

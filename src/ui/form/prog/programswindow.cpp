@@ -978,9 +978,6 @@ void ProgramsWindow::openAppEditDialog(const OpenAppEditDialogArgs &a)
     if (!a.dialog) {
         a.dialog = new ProgramEditDialog(a.parentForm);
 
-        a.dialog->setExcludeFromCapture(
-                a.parentForm ? a.parentForm->excludeFromCapture() : iniUser().excludeFromCapture());
-
         new DialogSizeKeeper(a.dialog, IniUser::progEditDialogGroup(), Qt::Horizontal);
     }
 

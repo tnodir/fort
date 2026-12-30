@@ -118,6 +118,40 @@ void refreshToolTipPalette()
 }
 #endif
 
+bool isCapturableWindow(const QWidget *w)
+{
+    return qobject_cast<const FormWindow *>(w);
+}
+
+// By the nearest top-level form: a docked window's dialogs follow the Main window
+bool isExcludedFromCapture(const QWidget *window)
+{
+    const auto &ini = Fort::iniUser();
+
+    for (auto w = window; w; w = w->parentWidget()) {
+        const auto form = w->isWindow() ? qobject_cast<const FormWindow *>(w) : nullptr;
+        const QString iniGroup = form ? form->captureIniGroup() : QString();
+
+        if (!iniGroup.isEmpty()) {
+            return ini.windowExcludeFromCapture(iniGroup);
+        }
+    }
+
+    return ini.excludeFromCapture();
+}
+
+void updateWindowCapture(QWidget *w)
+{
+    if (!isCapturableWindow(w))
+        return;
+
+    // Not by winId() before the native window's creation: it makes the window native for good, also
+    // as a child, and its parent's children too. Qt misplaces the native windows docked into tabs.
+    if (w->isWindow() && w->internalWinId()) {
+        OsUtil::excludeWindowFromCapture(w, isExcludedFromCapture(w));
+    }
+}
+
 }
 
 WindowManager::WindowManager(QObject *parent) :
@@ -755,6 +789,11 @@ bool WindowManager::eventFilter(QObject *watched, QEvent *event)
     // The Quit event closes the windows as by the user: close them before as on quit
     if (event->type() == QEvent::Quit) {
         quitApp();
+    }
+
+    // A new native window, e.g. of an undocked one
+    if (event->type() == QEvent::WinIdChange) {
+        updateWindowCapture(qobject_cast<QWidget *>(watched));
     }
 
 #if QT_VERSION < QT_VERSION_CHECK(6, 8, 0)

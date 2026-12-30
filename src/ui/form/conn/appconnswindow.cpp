@@ -169,6 +169,11 @@ QString AppConnsWindow::iniGroup() const
     return IniUser::progConnWindowGroup();
 }
 
+QString AppConnsWindow::captureIniGroup() const
+{
+    return IniUser::connWindowGroup();
+}
+
 void AppConnsWindow::addConnFilter(const ConnRow &connRow)
 {
     emit addFilterRequested(connRow);
@@ -210,7 +215,7 @@ void AppConnsWindow::setupWindow()
 {
     initialize();
 
-    setupFormWindow(iniUser(), IniUser::connWindowGroup());
+    setupFormWindow(iniUser());
 
     // Save the state on close
     connect(this, &WidgetWindow::aboutToClose, this, [&] { saveWindowState(/*wasVisible=*/true); });

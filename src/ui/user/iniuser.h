@@ -220,6 +220,13 @@ public:
     QSize dialogSize(const QString &group) const { return value(group + "/size").toSize(); }
     void setDialogSize(const QString &group, const QSize &v) { setValue(group + "/size", v); }
 
+    bool windowExcludeFromCapture(const QString &group) const
+    {
+        // Not as the default value: the settings would cache it
+        const QVariant v = value(group + "/excludeFromCapture");
+        return v.isNull() ? excludeFromCapture() : v.toBool();
+    }
+
     bool windowDocked(const QString &group, bool defaultDocked) const
     {
         return valueBool(group + "/docked", defaultDocked);
