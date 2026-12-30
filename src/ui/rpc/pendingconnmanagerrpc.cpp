@@ -2,6 +2,7 @@
 
 #include <sqlite/sqlitedb.h>
 
+#include <control/controlworker.h>
 #include <fortglobal.h>
 #include <rpc/rpcmanager.h>
 
@@ -40,6 +41,12 @@ bool PendingConnManagerRpc::allowProcess(quint32 processId, quint32 seconds)
 {
     return rpcManager()->doOnServer(
             Control::Rpc_PendingConnManager_allowProcess, { processId, seconds });
+}
+
+bool PendingConnManagerRpc::processInitClient(ControlWorker *w)
+{
+    // The connections paused before the client's connection
+    return w->sendCommand(Control::Rpc_PendingConnManager_connChanged);
 }
 
 bool PendingConnManagerRpc::processServerCommand(

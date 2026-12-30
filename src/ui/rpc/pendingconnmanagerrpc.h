@@ -4,6 +4,7 @@
 #include <control/control_types.h>
 #include <stat/pendingconnmanager.h>
 
+class ControlWorker;
 class RpcManager;
 
 class PendingConnManagerRpc : public PendingConnManager
@@ -15,6 +16,8 @@ public:
 
     bool decideConn(qint64 connId, ConnDecision decision) override;
     bool allowProcess(quint32 processId, quint32 seconds) override;
+
+    static bool processInitClient(ControlWorker *w);
 
     static bool processServerCommand(const ProcessCommandArgs &p, ProcessCommandResult &r);
 

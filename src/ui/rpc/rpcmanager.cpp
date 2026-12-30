@@ -246,6 +246,7 @@ void RpcManager::initClientOnServer(ControlWorker *w) const
     AutoUpdateManagerRpc::processInitClient(w);
     DnsManagerRpc::processInitClient(w);
     DriverManagerRpc::processInitClient(w);
+    PendingConnManagerRpc::processInitClient(w);
     ProxyManagerRpc::processInitClient(w);
 }
 
