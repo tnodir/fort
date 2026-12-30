@@ -272,23 +272,12 @@ end;
 function IsDriverSignatureValid(): Boolean;
 var
   DriverPath: String;
-  DriverName: String;
-  WorkingDir: String;
-  Command: String;
-  ResultCode: Integer;
 begin
-  DriverPath := '{app}\driver\x86';
-  DriverName := 'fortfw.sys';
-  WorkingDir := ExpandConstant('{tmp}\') + DriverPath;
+  DriverPath := '{app}\driver\x86\fortfw.sys';
 
-  ExtractTemporaryFiles(DriverPath + '\' + DriverName);
+  ExtractTemporaryFiles(DriverPath);
 
-  Command := '-Command "if ((Get-AuthenticodeSignature ' + DriverName
-      + ').status -eq ''UnknownError'') {exit 2} else {exit 0}"';
-
-  Exec(ExpandConstant('{sys}\WindowsPowerShell\v1.0\powershell.exe'), Command, WorkingDir,
-      SW_HIDE, ewWaitUntilTerminated, ResultCode)
-  Result := ResultCode = 0;
+  Result := IsFileSignatureValid(ExpandConstant('{tmp}\') + DriverPath);
 end;
 
 function AskPassword(): String;
