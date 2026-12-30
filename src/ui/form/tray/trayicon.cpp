@@ -87,6 +87,9 @@ TrayIcon::TrayIcon(QObject *parent) :
 
     connect(driverManager(), &DriverManager::isDeviceOpenedChanged, this,
             &TrayIcon::updateTrayIconShape);
+
+    // The connections paused before the start
+    QMetaObject::invokeMethod(this, &TrayIcon::onPendingConnChanged, Qt::QueuedConnection);
 }
 
 void TrayIcon::setStateIconPath(const QString &v)
@@ -168,7 +171,8 @@ void TrayIcon::onPendingConnChanged()
 
     m_lastPendingConnId = lastConnId;
 
-    if (isNewConn) {
+    // The timed out ones may be not deleted yet
+    if (isNewConn && !pendingConnManager()->oldestConnApp().isNull()) {
         windowManager()->showProgramAlertWindow(/*activate=*/false);
     }
 }
