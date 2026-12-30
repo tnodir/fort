@@ -1,5 +1,14 @@
 Fort Firewall ChangeLog
 
+v3.22.9, 2026-12-30:
+- UI: Add the Scenarios window: switch the Filter Mode, Block Traffic, LAN filtering, Speed Limiter, Proxy and the enabled Groups at once.
+- UI: Tray: Add the Scenario menu; Show the active Scenario in the tray icon's tool tip.
+- UI: Apply "Exclude from screen capture" to the open windows at once, to the dialogs and dragged windows too.
+- UI: Main Window: Fix the shifted contents of the docked windows by "Exclude from screen capture".
+- UI: Connections: Show the Loopback and LAN icons without the country too (#852).
+- UI: Make the windows' header buttons flat; Lighten the plus and close icons.
+- Installer: Windows 7: Check the driver's signature without PowerShell (#853).
+
 v3.22.8, 2026-12-29:
 - UI: Proxies: Add the "Default Proxy for All Programs": for the programs without a selected proxy, also the ones not in the list, the Windows services and System; the DNS Client's UDP queries go directly.
 - UI: Edit Program: Add the "No Proxy" option: connect directly despite the Default Proxy.
