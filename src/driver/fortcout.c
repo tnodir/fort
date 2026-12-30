@@ -341,10 +341,8 @@ inline static NTSTATUS fort_callout_force_reauth_prov(const FORT_CONF_FLAGS conf
     return status;
 }
 
-FORT_API NTSTATUS fort_callout_force_reauth(void)
+static NTSTATUS fort_callout_force_reauth_locked(void)
 {
-    FORT_CHECK_STACK(FORT_CALLOUT_FORCE_REAUTH);
-
     NTSTATUS status;
 
     const FORT_CONF_FLAGS conf_flags = fort_device_conf_flags(&fort_device()->conf);
@@ -365,6 +363,23 @@ FORT_API NTSTATUS fort_callout_force_reauth(void)
 
     /* Reauthorize the pending connections of the decided Apps */
     fort_pending_reauth(&fort_device()->pending);
+
+    return status;
+}
+
+FORT_API NTSTATUS fort_callout_force_reauth(void)
+{
+    FORT_CHECK_STACK(FORT_CALLOUT_FORCE_REAUTH);
+
+    PRKMUTEX mutex = &fort_device()->reauth_mutex;
+
+    /* The conf's flags are read under the mutex too, so the last reauth applies the last conf.
+     * Not a fast mutex: the WFP management functions need the PASSIVE_LEVEL */
+    KeWaitForSingleObject(mutex, Executive, KernelMode, /*alertable=*/FALSE, /*timeout=*/NULL);
+
+    const NTSTATUS status = fort_callout_force_reauth_locked();
+
+    KeReleaseMutex(mutex, /*wait=*/FALSE);
 
     return status;
 }

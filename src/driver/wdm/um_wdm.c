@@ -343,6 +343,19 @@ LONG KeSetEvent(PRKEVENT event, KPRIORITY increment, BOOLEAN wait)
     return 0;
 }
 
+void KeInitializeMutex(PRKMUTEX mutex, ULONG level)
+{
+    UNUSED(mutex);
+    UNUSED(level);
+}
+
+LONG KeReleaseMutex(PRKMUTEX mutex, BOOLEAN wait)
+{
+    UNUSED(mutex);
+    UNUSED(wait);
+    return 0;
+}
+
 NTSTATUS KeWaitForSingleObject(PVOID object, KWAIT_REASON waitReason, KPROCESSOR_MODE waitMode,
         BOOLEAN alertable, PLARGE_INTEGER timeout)
 {

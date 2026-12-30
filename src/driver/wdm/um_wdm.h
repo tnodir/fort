@@ -233,6 +233,8 @@ typedef struct _EX_RUNDOWN_REF
 
 typedef LONG KEVENT, *PKEVENT, *PRKEVENT;
 
+typedef LONG KMUTEX, *PKMUTEX, *PRKMUTEX;
+
 typedef enum _EVENT_TYPE {
     NotificationEvent,
     SynchronizationEvent,
@@ -468,6 +470,9 @@ FORT_API void ExReleaseRundownProtection(PEX_RUNDOWN_REF runRef);
 FORT_API void KeInitializeEvent(PRKEVENT event, EVENT_TYPE type, BOOLEAN state);
 FORT_API void KeClearEvent(PRKEVENT event);
 FORT_API LONG KeSetEvent(PRKEVENT event, KPRIORITY increment, BOOLEAN wait);
+
+FORT_API void KeInitializeMutex(PRKMUTEX mutex, ULONG level);
+FORT_API LONG KeReleaseMutex(PRKMUTEX mutex, BOOLEAN wait);
 
 FORT_API NTSTATUS KeWaitForSingleObject(PVOID object, KWAIT_REASON waitReason,
         KPROCESSOR_MODE waitMode, BOOLEAN alertable, PLARGE_INTEGER timeout);

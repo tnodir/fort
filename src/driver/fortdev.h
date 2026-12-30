@@ -27,6 +27,8 @@ typedef struct fort_device
     PCALLBACK_OBJECT systime_cb_obj;
     PVOID systime_cb_reg;
 
+    KMUTEX reauth_mutex; /* serializes the reauths by the worker and the device's IRPs */
+
     FORT_DEVICE_CONF conf;
     FORT_HOST_IPS host_ips;
     FORT_BUFFER buffer;
