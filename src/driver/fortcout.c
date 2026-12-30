@@ -257,7 +257,14 @@ inline static NTSTATUS fort_callout_force_reauth_prov_recreate(
         .stealth_mode = conf_flags.stealth_mode,
     };
 
-    return fort_prov_reregister(engine, boot_conf);
+    BOOL unregistered;
+    const NTSTATUS status = fort_prov_reregister(engine, boot_conf, &unregistered);
+
+    if (unregistered) {
+        fort_device_prov_flags_set(&fort_device()->conf, /*prov_flags=*/0);
+    }
+
+    return status;
 }
 
 inline static NTSTATUS fort_callout_force_reauth_prov_conf_filters(
@@ -333,9 +340,6 @@ inline static NTSTATUS fort_callout_force_reauth_prov(const FORT_CONF_FLAGS conf
 
     if (NT_SUCCESS(status)) {
         fort_device_prov_flags_set(device_conf, prov_flags);
-    } else if ((changed_flags & FORT_CALLOUT_PROV_RECREATE_MASK) != 0) {
-        /* The re-registration's deletions may be committed */
-        fort_device_prov_flags_set(device_conf, /*prov_flags=*/0);
     }
 
     return status;

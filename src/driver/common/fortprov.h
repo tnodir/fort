@@ -54,7 +54,9 @@ FORT_API void fort_prov_trans_unregister(void);
 
 FORT_API DWORD fort_prov_register(HANDLE engine, const FORT_PROV_BOOT_CONF boot_conf);
 
-FORT_API DWORD fort_prov_reregister(HANDLE engine, const FORT_PROV_BOOT_CONF boot_conf);
+/* Sets unregistered, if the deletions are committed: the caller's abort doesn't restore them */
+FORT_API DWORD fort_prov_reregister(
+        HANDLE engine, const FORT_PROV_BOOT_CONF boot_conf, BOOL *unregistered);
 
 FORT_API DWORD fort_prov_trans_register(const FORT_PROV_BOOT_CONF boot_conf);
 

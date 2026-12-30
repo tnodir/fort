@@ -698,7 +698,8 @@ static NTSTATUS fort_device_register_provider(void)
 
     fort_device_conf_flags_set(&fort_device()->conf, conf_flags);
 
-    status = fort_prov_reregister(engine, boot_conf);
+    BOOL unregistered; /* the device's provider flags aren't set yet */
+    status = fort_prov_reregister(engine, boot_conf, &unregistered);
 
     status = fort_prov_trans_close(engine, status);
 

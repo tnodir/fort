@@ -725,21 +725,45 @@ FORT_API DWORD fort_prov_register(HANDLE engine, const FORT_PROV_BOOT_CONF boot_
     return 0;
 }
 
-FORT_API DWORD fort_prov_reregister(HANDLE engine, const FORT_PROV_BOOT_CONF boot_conf)
+static DWORD fort_prov_reregister_split(
+        HANDLE engine, const FORT_PROV_BOOT_CONF boot_conf, BOOL *unregistered)
 {
     DWORD status;
 
+    fort_prov_trans_abort(engine);
+
+    if ((status = fort_prov_trans_begin(engine)))
+        return status;
+
     fort_prov_unregister(engine);
 
-    /* Commit the deletions: some Windows builds (e.g. Insider 29639) fail to add
-     * a callout deleted in the same transaction with STATUS_INVALID_PARAMETER */
     if ((status = fort_prov_trans_commit(engine)))
         return status;
+
+    *unregistered = TRUE;
 
     if ((status = fort_prov_trans_begin(engine)))
         return status;
 
     return fort_prov_register(engine, boot_conf);
+}
+
+FORT_API DWORD fort_prov_reregister(
+        HANDLE engine, const FORT_PROV_BOOT_CONF boot_conf, BOOL *unregistered)
+{
+    *unregistered = FALSE;
+
+    fort_prov_unregister(engine);
+
+    const DWORD status = fort_prov_register(engine, boot_conf);
+
+    /* Retry with the deletions committed: some Windows builds (e.g. Insider 29639) fail to add
+     * a callout deleted in the same transaction with STATUS_INVALID_PARAMETER */
+    if (status == (DWORD) STATUS_INVALID_PARAMETER) {
+        return fort_prov_reregister_split(engine, boot_conf, unregistered);
+    }
+
+    return status;
 }
 
 FORT_API DWORD fort_prov_trans_register(const FORT_PROV_BOOT_CONF boot_conf)
