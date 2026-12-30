@@ -410,6 +410,7 @@ void WindowManager::setupByIniUser()
     updateStyleSheet(ini);
     updateFont(ini);
     updateListIconSize(ini);
+    updateWindowsCapture();
     updateTrayIconVisibility(ini);
     updateGraphWindowsVisibility();
 }
@@ -496,6 +497,14 @@ void WindowManager::updateListIconSize(const IniUser &ini)
         if (auto view = listView(w)) {
             view->setIconSize(size);
         }
+    }
+}
+
+void WindowManager::updateWindowsCapture()
+{
+    const auto widgets = QApplication::topLevelWidgets();
+    for (QWidget *w : widgets) {
+        updateWindowCapture(w);
     }
 }
 

@@ -10,7 +10,7 @@
 
 ## Exclude from screen capture
 
-`WindowManager` applies the option by itself (`updateWindowCapture()`) to the top-level `FormWindow`s: to each new native window on its `QEvent::WinIdChange` (the application's event filter; an undocked window's one too). Not by `winId()` before the native window's creation: it makes the window native for good, which breaks the docks (`main-window.md`).
+`WindowManager` applies the option by itself (`updateWindowCapture()`) to the top-level `FormWindow`s: to each new native window on its `QEvent::WinIdChange` (the application's event filter; an undocked window's one too) and to the open windows on the option's change (`updateWindowsCapture()`). Not by `winId()` before the native window's creation: it makes the window native for good, which breaks the docks (`main-window.md`).
 
 The option is of the nearest top-level `FormWindow` with a `captureIniGroup()`, from the window itself up its parents (Edit Program has no group of its own, a docked window isn't top-level: they follow the Programs or the Main window), without one the common option. A window's own `<captureIniGroup()>/excludeFromCapture`, set only by hand in the ini, overrides the common one (`IniUser::windowExcludeFromCapture()`). The Main window's exclusion covers its docks.
 
