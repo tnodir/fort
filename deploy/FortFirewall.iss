@@ -143,40 +143,16 @@ Root: HKLM; Subkey: "SOFTWARE\{#APP_NAME}"; Flags: dontcreatekey uninsdeletekeyi
 Root: HKLM; Subkey: "SOFTWARE\{#APP_NAME}"; ValueName: "passwordHash"; Flags: dontcreatekey uninsdeletevalue
 
 [Code]
+#include "FortUtils.iss"
+
 var 
   IsUpgradeVar: boolean;
   IsServiceStoppedVar: Boolean;
-
-function ParamExists(const Value: string): Boolean;
-var
-  I: Integer;  
-begin
-  Result := False;
-  for I := 1 to ParamCount do
-    if CompareText(ParamStr(I), Value) = 0 then
-    begin
-      Result := True;
-      Exit;
-    end;
-end;
-
-function IsSilentInstall: Boolean;
-begin
-  Result := ParamExists('/SILENT') or ParamExists('/VERYSILENT');
-end;
-
-function IsNoCancel: Boolean;
-begin
-  Result := ParamExists('/NOCANCEL');
-end;
 
 function ShouldLaunch: Boolean;
 begin
   Result := ParamExists('/LAUNCH') or not IsSilentInstall;
 end;
-
-function SetEnvironmentVariable(lpName, lpValue: String): Boolean;
-external 'SetEnvironmentVariableW@kernel32.dll stdcall';
 
 procedure SetDriverLogDir();
 var
@@ -193,32 +169,6 @@ procedure ShowMarqueeProgress();
 begin
   { The [Run] entries' duration is unknown: the gauge filled by the files would look finished }
   WizardForm.ProgressGauge.Style := npbstMarquee;
-end;
-
-function ExecErrorMessage(const Filename: String; ErrorCode: Integer): String;
-begin
-  Result := FmtMessage(SetupMessage(msgErrorExecutingProgram), [Filename])
-      + #13#10#13#10 + SysErrorMessage(ErrorCode);
-end;
-
-procedure ShowInstallError(const ErrorMsg: String);
-begin
-  Log(ErrorMsg);
-  SuppressibleMsgBox(ErrorMsg, mbError, MB_OK, IDOK);
-end;
-
-function ExecWithLog(const Filename, Params: String; var ResultCode: Integer): Boolean;
-begin
-  { Setup logs only the [Run] entries itself }
-  Log('-- Exec --');
-  Log('Filename: ' + Filename);
-  Log('Parameters: ' + Params);
-
-  { A 32-bit installer's Exec() runs a .bat by the 32-bit cmd (unlike a [Run] entry) }
-  Result := ExecWithNativeSysDir(Filename, Params, '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
-
-  if Result then
-    Log('Process exit code: ' + IntToStr(ResultCode));
 end;
 
 procedure ReinstallDriver();
@@ -264,16 +214,6 @@ begin
     ShowInstallError(FmtMessage(CustomMessage('ServiceInstallError'), [IntToStr(ResultCode)])
         + #13#10#13#10 + SysErrorMessage(ResultCode));
 end;
-
-#if CHECK_WIN10 == "Y"
-function IsProcessorFeaturePresent(Feature: Integer): Boolean;
-external 'IsProcessorFeaturePresent@kernel32.dll stdcall';
-
-function IsSSE4Supported(): Boolean;
-begin
-  Result := IsProcessorFeaturePresent(38); // PF_SSE4_2_INSTRUCTIONS_AVAILABLE
-end;
-#endif
 
 function LanguageName(Param: String): String;
 begin
@@ -327,22 +267,6 @@ begin
     keep the one of the previous install in the same directory }
   Result := (CompareText(WizardForm.PrevAppDir, ExpandConstant('{app}')) = 0)
       and FileExists(ExpandConstant('{commondesktop}\{#APP_NAME}.lnk'));
-end;
-
-function IsWindows10OrNewer(): Boolean;
-var
-  Version: TWindowsVersion;
-begin
-  GetWindowsVersionEx(Version);
-  Result := (Version.Major > 10) or ((Version.Major = 10) and (Version.Build >= 17763));
-end;
-
-function IsWindows7(): Boolean;
-var
-  Version: TWindowsVersion;
-begin
-  GetWindowsVersionEx(Version);
-  Result := (Version.Major = 6) and (Version.Minor = 1);
 end;
 
 function IsDriverSignatureValid(): Boolean;
@@ -505,13 +429,6 @@ begin
       ewWaitUntilTerminated, ResultCode)
 
   Result := True;
-end;
-
-function OpenUrl(Url: String): Boolean;
-var
-  ErrCode: Integer;
-begin
-  Result := ShellExec('open', Url, '', '', SW_SHOW, ewNoWait, ErrCode);
 end;
 
 function InitializeSetup: Boolean;
