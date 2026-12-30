@@ -3872,6 +3872,14 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <source>Close</source>
         <translation>닫기</translation>
     </message>
+    <message>
+        <source>Undock from My Fort</source>
+        <translation>내 Fort에서 도킹 해제</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>도움말</translation>
+    </message>
 </context>
 <context>
     <name>PanelsMenu</name>
@@ -6829,29 +6837,6 @@ A path added as a Program of its own stays apart.</source>
     <message>
         <source>Restart Required</source>
         <translation>재시작 필요</translation>
-    </message>
-</context>
-<context>
-    <name>WindowMenuButton</name>
-    <message>
-        <source>Window Menu</source>
-        <translation>창 메뉴</translation>
-    </message>
-    <message>
-        <source>Undock from My Fort</source>
-        <translation>내 Fort에서 도킹 해제</translation>
-    </message>
-    <message>
-        <source>Dock to My Fort</source>
-        <translation>내 Fort에 도킹</translation>
-    </message>
-    <message>
-        <source>Help</source>
-        <translation>도움말</translation>
-    </message>
-    <message>
-        <source>Close</source>
-        <translation>닫기</translation>
     </message>
 </context>
 <context>

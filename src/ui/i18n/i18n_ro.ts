@@ -3872,6 +3872,14 @@ astfel încât traficul să fie blocat înainte de pornirea firewall-ului și c�
         <source>Close</source>
         <translation>Închide</translation>
     </message>
+    <message>
+        <source>Undock from My Fort</source>
+        <translation>Detașează din Fortul meu</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Ajutor</translation>
+    </message>
 </context>
 <context>
     <name>PanelsMenu</name>
@@ -6829,29 +6837,6 @@ O cale adăugată ca program propriu rămâne separată.</translation>
     <message>
         <source>Restart Required</source>
         <translation>Repornire necesară</translation>
-    </message>
-</context>
-<context>
-    <name>WindowMenuButton</name>
-    <message>
-        <source>Window Menu</source>
-        <translation>Meniul ferestrei</translation>
-    </message>
-    <message>
-        <source>Undock from My Fort</source>
-        <translation>Detașează din Fortul meu</translation>
-    </message>
-    <message>
-        <source>Dock to My Fort</source>
-        <translation>Andochează în Fortul meu</translation>
-    </message>
-    <message>
-        <source>Help</source>
-        <translation>Ajutor</translation>
-    </message>
-    <message>
-        <source>Close</source>
-        <translation>Închide</translation>
     </message>
 </context>
 <context>

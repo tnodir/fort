@@ -3780,6 +3780,14 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <source>Close</source>
         <translation></translation>
     </message>
+    <message>
+        <source>Undock from My Fort</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation></translation>
+    </message>
 </context>
 <context>
     <name>PanelsMenu</name>
@@ -6693,29 +6701,6 @@ A path added as a Program of its own stays apart.</source>
     </message>
     <message>
         <source>Restart Required</source>
-        <translation></translation>
-    </message>
-</context>
-<context>
-    <name>WindowMenuButton</name>
-    <message>
-        <source>Window Menu</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Undock from My Fort</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Dock to My Fort</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Help</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Close</source>
         <translation></translation>
     </message>
 </context>

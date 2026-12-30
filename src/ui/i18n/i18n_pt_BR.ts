@@ -3872,6 +3872,14 @@ para que o tráfego seja bloqueado antes de o firewall iniciar e enquanto ele es
         <source>Close</source>
         <translation>Fechar</translation>
     </message>
+    <message>
+        <source>Undock from My Fort</source>
+        <translation>Desacoplar do Meu Forte</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Ajuda</translation>
+    </message>
 </context>
 <context>
     <name>PanelsMenu</name>
@@ -6829,29 +6837,6 @@ Um caminho adicionado como programa próprio fica separado.</translation>
     <message>
         <source>Restart Required</source>
         <translation>É Necessário Reiniciar</translation>
-    </message>
-</context>
-<context>
-    <name>WindowMenuButton</name>
-    <message>
-        <source>Window Menu</source>
-        <translation>Menu da janela</translation>
-    </message>
-    <message>
-        <source>Undock from My Fort</source>
-        <translation>Desacoplar do Meu Forte</translation>
-    </message>
-    <message>
-        <source>Dock to My Fort</source>
-        <translation>Acoplar ao Meu Forte</translation>
-    </message>
-    <message>
-        <source>Help</source>
-        <translation>Ajuda</translation>
-    </message>
-    <message>
-        <source>Close</source>
-        <translation>Fechar</translation>
     </message>
 </context>
 <context>

@@ -3872,6 +3872,14 @@ damit der Datenverkehr vor dem Start der Firewall und während sie gestoppt ist 
         <source>Close</source>
         <translation>Schließen</translation>
     </message>
+    <message>
+        <source>Undock from My Fort</source>
+        <translation>Von Mein Fort abdocken</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Hilfe</translation>
+    </message>
 </context>
 <context>
     <name>PanelsMenu</name>
@@ -6830,29 +6838,6 @@ Ein als eigenes Programm hinzugefügter Pfad bleibt separat.</translation>
     <message>
         <source>Restart Required</source>
         <translation>Neustart erforderlich</translation>
-    </message>
-</context>
-<context>
-    <name>WindowMenuButton</name>
-    <message>
-        <source>Window Menu</source>
-        <translation>Fenstermenü</translation>
-    </message>
-    <message>
-        <source>Undock from My Fort</source>
-        <translation>Von Mein Fort abdocken</translation>
-    </message>
-    <message>
-        <source>Dock to My Fort</source>
-        <translation>In Mein Fort andocken</translation>
-    </message>
-    <message>
-        <source>Help</source>
-        <translation>Hilfe</translation>
-    </message>
-    <message>
-        <source>Close</source>
-        <translation>Schließen</translation>
     </message>
 </context>
 <context>

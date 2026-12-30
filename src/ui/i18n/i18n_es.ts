@@ -3872,6 +3872,14 @@ para que el tráfico se bloquee antes de que se inicie el cortafuegos y mientras
         <source>Close</source>
         <translation>Cerrar</translation>
     </message>
+    <message>
+        <source>Undock from My Fort</source>
+        <translation>Desacoplar de My Fort</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Ayuda</translation>
+    </message>
 </context>
 <context>
     <name>PanelsMenu</name>
@@ -6832,29 +6840,6 @@ Una ruta añadida como programa propio queda aparte.</translation>
     <message>
         <source>Restart Required</source>
         <translation>Es necesario reiniciar</translation>
-    </message>
-</context>
-<context>
-    <name>WindowMenuButton</name>
-    <message>
-        <source>Window Menu</source>
-        <translation>Menú de la ventana</translation>
-    </message>
-    <message>
-        <source>Undock from My Fort</source>
-        <translation>Desacoplar de My Fort</translation>
-    </message>
-    <message>
-        <source>Dock to My Fort</source>
-        <translation>Acoplar a My Fort</translation>
-    </message>
-    <message>
-        <source>Help</source>
-        <translation>Ayuda</translation>
-    </message>
-    <message>
-        <source>Close</source>
-        <translation>Cerrar</translation>
     </message>
 </context>
 <context>

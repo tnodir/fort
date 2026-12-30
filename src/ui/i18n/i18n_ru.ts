@@ -3872,6 +3872,14 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <source>Close</source>
         <translation>Закрыть</translation>
     </message>
+    <message>
+        <source>Undock from My Fort</source>
+        <translation>Вынести из Моего Форта</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Справка</translation>
+    </message>
 </context>
 <context>
     <name>PanelsMenu</name>
@@ -6829,29 +6837,6 @@ A path added as a Program of its own stays apart.</source>
     <message>
         <source>Restart Required</source>
         <translation>Требуется перезапуск</translation>
-    </message>
-</context>
-<context>
-    <name>WindowMenuButton</name>
-    <message>
-        <source>Window Menu</source>
-        <translation>Меню окна</translation>
-    </message>
-    <message>
-        <source>Undock from My Fort</source>
-        <translation>Вынести из Моего Форта</translation>
-    </message>
-    <message>
-        <source>Dock to My Fort</source>
-        <translation>Встроить в Мой Форт</translation>
-    </message>
-    <message>
-        <source>Help</source>
-        <translation>Справка</translation>
-    </message>
-    <message>
-        <source>Close</source>
-        <translation>Закрыть</translation>
     </message>
 </context>
 <context>

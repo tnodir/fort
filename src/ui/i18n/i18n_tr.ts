@@ -3872,6 +3872,14 @@ böylece trafik güvenlik duvarı başlamadan önce ve durdurulmuşken engelleni
         <source>Close</source>
         <translation>Kapat</translation>
     </message>
+    <message>
+        <source>Undock from My Fort</source>
+        <translation>Fort&apos;tan Ayır</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Yardım</translation>
+    </message>
 </context>
 <context>
     <name>PanelsMenu</name>
@@ -6828,29 +6836,6 @@ Ayrı bir program olarak eklenen yol grubun dışında kalır.</translation>
     <message>
         <source>Restart Required</source>
         <translation>Yeniden Başlatma Gerekli</translation>
-    </message>
-</context>
-<context>
-    <name>WindowMenuButton</name>
-    <message>
-        <source>Window Menu</source>
-        <translation>Pencere Menüsü</translation>
-    </message>
-    <message>
-        <source>Undock from My Fort</source>
-        <translation>Fort&apos;tan Ayır</translation>
-    </message>
-    <message>
-        <source>Dock to My Fort</source>
-        <translation>Fort&apos;a Yerleştir</translation>
-    </message>
-    <message>
-        <source>Help</source>
-        <translation>Yardım</translation>
-    </message>
-    <message>
-        <source>Close</source>
-        <translation>Kapat</translation>
     </message>
 </context>
 <context>

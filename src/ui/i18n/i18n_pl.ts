@@ -3872,6 +3872,14 @@ aby ruch był blokowany przed startem zapory i gdy jest zatrzymana</translation>
         <source>Close</source>
         <translation>Zamknij</translation>
     </message>
+    <message>
+        <source>Undock from My Fort</source>
+        <translation>Oddokuj z Mojego Fortu</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Pomoc</translation>
+    </message>
 </context>
 <context>
     <name>PanelsMenu</name>
@@ -6829,29 +6837,6 @@ A path added as a Program of its own stays apart.</source>
     <message>
         <source>Restart Required</source>
         <translation>Wymagane ponowne uruchomienie</translation>
-    </message>
-</context>
-<context>
-    <name>WindowMenuButton</name>
-    <message>
-        <source>Window Menu</source>
-        <translation>Menu okna</translation>
-    </message>
-    <message>
-        <source>Undock from My Fort</source>
-        <translation>Oddokuj z Mojego Fortu</translation>
-    </message>
-    <message>
-        <source>Dock to My Fort</source>
-        <translation>Zadokuj w Moim Forcie</translation>
-    </message>
-    <message>
-        <source>Help</source>
-        <translation>Pomoc</translation>
-    </message>
-    <message>
-        <source>Close</source>
-        <translation>Zamknij</translation>
     </message>
 </context>
 <context>

@@ -3872,6 +3872,14 @@ da je promet blokiran pred zagonom požarnega zidu in medtem ko je ustavljen</tr
         <source>Close</source>
         <translation>Zapri</translation>
     </message>
+    <message>
+        <source>Undock from My Fort</source>
+        <translation>Odsidraj iz Moje trdnjave</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Pomoč</translation>
+    </message>
 </context>
 <context>
     <name>PanelsMenu</name>
@@ -6829,29 +6837,6 @@ Pot, dodana kot samostojen program, ostane ločena.</translation>
     <message>
         <source>Restart Required</source>
         <translation>Potreben je ponovni zagon</translation>
-    </message>
-</context>
-<context>
-    <name>WindowMenuButton</name>
-    <message>
-        <source>Window Menu</source>
-        <translation>Meni okna</translation>
-    </message>
-    <message>
-        <source>Undock from My Fort</source>
-        <translation>Odsidraj iz Moje trdnjave</translation>
-    </message>
-    <message>
-        <source>Dock to My Fort</source>
-        <translation>Zasidraj v Mojo trdnjavo</translation>
-    </message>
-    <message>
-        <source>Help</source>
-        <translation>Pomoč</translation>
-    </message>
-    <message>
-        <source>Close</source>
-        <translation>Zapri</translation>
     </message>
 </context>
 <context>

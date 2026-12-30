@@ -3872,6 +3872,14 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
         <source>Close</source>
         <translation>Đóng</translation>
     </message>
+    <message>
+        <source>Undock from My Fort</source>
+        <translation>Tách khỏi Fort của tôi</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Trợ giúp</translation>
+    </message>
 </context>
 <context>
     <name>PanelsMenu</name>
@@ -6829,29 +6837,6 @@ A path added as a Program of its own stays apart.</source>
     <message>
         <source>Restart Required</source>
         <translation>Yêu cầu khởi động lại</translation>
-    </message>
-</context>
-<context>
-    <name>WindowMenuButton</name>
-    <message>
-        <source>Window Menu</source>
-        <translation>Menu cửa sổ</translation>
-    </message>
-    <message>
-        <source>Undock from My Fort</source>
-        <translation>Tách khỏi Fort của tôi</translation>
-    </message>
-    <message>
-        <source>Dock to My Fort</source>
-        <translation>Gắn vào Fort của tôi</translation>
-    </message>
-    <message>
-        <source>Help</source>
-        <translation>Trợ giúp</translation>
-    </message>
-    <message>
-        <source>Close</source>
-        <translation>Đóng</translation>
     </message>
 </context>
 <context>

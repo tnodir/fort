@@ -3872,6 +3872,14 @@ pour que le trafic soit bloqué avant le démarrage du pare-feu et pendant son a
         <source>Close</source>
         <translation>Fermer</translation>
     </message>
+    <message>
+        <source>Undock from My Fort</source>
+        <translation>Détacher de Mon Fort</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Aide</translation>
+    </message>
 </context>
 <context>
     <name>PanelsMenu</name>
@@ -6829,29 +6837,6 @@ Un chemin ajouté comme programme distinct reste à part.</translation>
     <message>
         <source>Restart Required</source>
         <translation>Redémarrage requis</translation>
-    </message>
-</context>
-<context>
-    <name>WindowMenuButton</name>
-    <message>
-        <source>Window Menu</source>
-        <translation>Menu de la fenêtre</translation>
-    </message>
-    <message>
-        <source>Undock from My Fort</source>
-        <translation>Détacher de Mon Fort</translation>
-    </message>
-    <message>
-        <source>Dock to My Fort</source>
-        <translation>Ancrer dans Mon Fort</translation>
-    </message>
-    <message>
-        <source>Help</source>
-        <translation>Aide</translation>
-    </message>
-    <message>
-        <source>Close</source>
-        <translation>Fermer</translation>
     </message>
 </context>
 <context>

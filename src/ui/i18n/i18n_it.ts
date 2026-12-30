@@ -3872,6 +3872,14 @@ così il traffico è bloccato prima dell&apos;avvio del firewall e mentre è fer
         <source>Close</source>
         <translation>Chiudi</translation>
     </message>
+    <message>
+        <source>Undock from My Fort</source>
+        <translation>Sgancia da Il mio forte</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Aiuto</translation>
+    </message>
 </context>
 <context>
     <name>PanelsMenu</name>
@@ -6829,29 +6837,6 @@ Un percorso aggiunto come programma a sé resta separato.</translation>
     <message>
         <source>Restart Required</source>
         <translation>Riavvio richiesto</translation>
-    </message>
-</context>
-<context>
-    <name>WindowMenuButton</name>
-    <message>
-        <source>Window Menu</source>
-        <translation>Menu della finestra</translation>
-    </message>
-    <message>
-        <source>Undock from My Fort</source>
-        <translation>Sgancia da Il mio forte</translation>
-    </message>
-    <message>
-        <source>Dock to My Fort</source>
-        <translation>Aggancia a Il mio forte</translation>
-    </message>
-    <message>
-        <source>Help</source>
-        <translation>Aiuto</translation>
-    </message>
-    <message>
-        <source>Close</source>
-        <translation>Chiudi</translation>
     </message>
 </context>
 <context>
