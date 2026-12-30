@@ -16,6 +16,7 @@
 #include <conf/firewallconf.h>
 #include <form/controls/controlutil.h>
 #include <form/controls/plaintextedit.h>
+#include <form/controls/scenarioinfo.h>
 #include <form/opt/optionscontroller.h>
 #include <fortglobal.h>
 #include <fortmanager.h>
@@ -70,6 +71,7 @@ void AddressesPage::onRetranslateUi()
     m_cbFilterLocals->setText(tr("Filter Local Addresses") + " (127.0.0.0/8, 255.255.255.255)");
     m_cbFilterLocals->setToolTip(filterLocalsToolTip());
     m_cbFilterLocalNet->setText(tr("Filter Local Network"));
+    m_scenarioInfo->setInfoText(tr("These flags are changed in the active Scenario \"%1\" only."));
 
     for (AddressesArea *addressesArea : addressesAreas()) {
         addressesArea->retranslateUi();
@@ -141,14 +143,17 @@ void AddressesPage::setupLanBox()
     });
     m_cbFilterLocalNet->setObjectName("cbFilterLocalNet");
 
+    // Active Scenario
+    m_scenarioInfo = new ScenarioInfo();
+
     // LAN Addresses
     m_lanAddresses = createAddressesArea(FirewallConf::AddressListLan, ":/icons/hostname.png");
     m_lanAddresses->setObjectName("lanAddresses");
     setupEditLanTextActions();
 
     // Layout
-    auto layout = ControlUtil::createVLayoutByWidgets(
-            { m_cbFilterLocals, m_cbFilterLocalNet, ControlUtil::createHSeparator() });
+    auto layout = ControlUtil::createVLayoutByWidgets({ m_cbFilterLocals, m_cbFilterLocalNet,
+            m_scenarioInfo, ControlUtil::createHSeparator() });
     layout->addWidget(m_lanAddresses, 1);
 
     m_gbLan = new QGroupBox();

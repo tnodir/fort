@@ -4,6 +4,7 @@
 #include "optbasepage.h"
 
 class AddressesArea;
+class ScenarioInfo;
 
 class AddressesPage : public OptBasePage
 {
@@ -48,6 +49,7 @@ private:
 
     QCheckBox *m_cbFilterLocals = nullptr;
     QCheckBox *m_cbFilterLocalNet = nullptr;
+    ScenarioInfo *m_scenarioInfo = nullptr;
     AddressesArea *m_lanAddresses = nullptr;
     QAction *m_actAddLocalNetworks = nullptr;
     QAction *m_actRemoveLocalhost = nullptr;

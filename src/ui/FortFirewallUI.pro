@@ -153,6 +153,7 @@ SOURCES += \
     form/controls/plaintextedit.cpp \
     form/controls/progressitemdelegate.cpp \
     form/controls/pushbutton.cpp \
+    form/controls/scenarioinfo.cpp \
     form/controls/searchfield.cpp \
     form/controls/selector/fontselector.cpp \
     form/controls/selector/groupsselector.cpp \
@@ -667,6 +668,7 @@ HEADERS += \
     form/controls/plaintextedit.h \
     form/controls/progressitemdelegate.h \
     form/controls/pushbutton.h \
+    form/controls/scenarioinfo.h \
     form/controls/searchfield.h \
     form/controls/selector/fontselector.h \
     form/controls/selector/groupsselector.h \

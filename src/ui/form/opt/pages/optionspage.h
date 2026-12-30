@@ -4,6 +4,7 @@
 #include "optbasepage.h"
 
 class LabelSpinCombo;
+class ScenarioInfo;
 
 class OptionsPage : public OptBasePage
 {
@@ -80,6 +81,7 @@ private:
     QCheckBox *m_cbGroupBlocked = nullptr;
     QCheckBox *m_cbSpeedLimiterEnabled = nullptr;
     QCheckBox *m_cbProxyEnabled = nullptr;
+    ScenarioInfo *m_scenarioInfo = nullptr;
     LabelSpinCombo *m_lscFilterOffSeconds = nullptr;
     LabelSpinCombo *m_lscAutoLearnSeconds = nullptr;
     LabelSpinCombo *m_lscAskToConnectSeconds = nullptr;
