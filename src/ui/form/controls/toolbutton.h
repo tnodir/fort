@@ -10,6 +10,8 @@ class ToolButton : public QToolButton
 public:
     explicit ToolButton(QWidget *parent = nullptr);
 
+    QSize sizeHint() const override;
+
 signals:
     void aboutToShowMenu();
 

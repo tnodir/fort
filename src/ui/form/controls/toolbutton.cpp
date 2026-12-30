@@ -6,6 +6,22 @@
 
 ToolButton::ToolButton(QWidget *parent) : QToolButton(parent) { }
 
+QSize ToolButton::sizeHint() const
+{
+    const QSize size = QToolButton::sizeHint();
+
+    QStyleOptionToolButton opt;
+    initStyleOption(&opt);
+
+    if (opt.toolButtonStyle != Qt::ToolButtonTextBesideIcon)
+        return size;
+
+    // QToolButton adds 2 spaces to its text
+    const int spacesWidth = fontMetrics().horizontalAdvance(' ') * 2;
+
+    return size - QSize(spacesWidth, 0);
+}
+
 void ToolButton::mousePressEvent(QMouseEvent *e)
 {
     if (e->button() == Qt::LeftButton && popupMode() == MenuButtonPopup) {
