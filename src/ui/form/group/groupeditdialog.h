@@ -40,6 +40,9 @@ private:
 
     void setupController();
 
+    // Takes the saved state, changed by the tray or a Scenario, unless it's edited
+    void updateEnabled();
+
     void setupUi();
     QLayout *setupMainLayout();
     QLayout *setupNameLayout();
@@ -52,6 +55,8 @@ private:
     void fillGroup(Group &group) const;
 
 private:
+    bool m_enabledEdited = false;
+
     GroupsController *m_ctrl = nullptr;
 
     QLabel *m_labelName = nullptr;

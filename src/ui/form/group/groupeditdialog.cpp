@@ -7,6 +7,7 @@
 #include <QPushButton>
 #include <QVBoxLayout>
 
+#include <conf/confgroupmanager.h>
 #include <form/controls/controlutil.h>
 #include <form/controls/lineedit.h>
 #include <form/controls/plaintextedit.h>
@@ -34,6 +35,7 @@ GroupEditDialog::GroupEditDialog(GroupsController *ctrl, QWidget *parent) :
 void GroupEditDialog::initialize(const Group &group)
 {
     m_group = group;
+    m_enabledEdited = false;
 
     retranslateUi();
 
@@ -92,6 +94,25 @@ void GroupEditDialog::retranslateUi()
 void GroupEditDialog::setupController()
 {
     connect(ctrl(), &GroupsController::retranslateUi, this, &GroupEditDialog::retranslateUi);
+
+    connect(confGroupManager(), &ConfGroupManager::groupUpdated, this,
+            &GroupEditDialog::updateEnabled);
+}
+
+void GroupEditDialog::updateEnabled()
+{
+    if (isEmpty())
+        return;
+
+    Group group;
+    if (!confGroupManager()->loadGroupById(group, m_group.groupId))
+        return;
+
+    m_group.enabled = group.enabled;
+
+    if (!m_enabledEdited) {
+        m_cbEnabled->setChecked(group.enabled);
+    }
 }
 
 void GroupEditDialog::setupUi()
@@ -170,6 +191,7 @@ QLayout *GroupEditDialog::setupNameLayout()
     // Enabled
     m_cbEnabled = new QCheckBox();
     m_cbEnabled->setObjectName("cbEnabled");
+    connect(m_cbEnabled, &QCheckBox::clicked, this, [&] { m_enabledEdited = true; });
 
     layout->addRow(QString(), m_cbEnabled);
 
