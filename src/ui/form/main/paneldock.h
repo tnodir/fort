@@ -3,12 +3,13 @@
 
 #include <QDockWidget>
 
+QT_FORWARD_DECLARE_CLASS(QAction)
 QT_FORWARD_DECLARE_CLASS(QLabel)
+QT_FORWARD_DECLARE_CLASS(QMenu)
 QT_FORWARD_DECLARE_CLASS(QToolButton)
 
 class ClipContainer;
 class FormWindow;
-class WindowMenuButton;
 
 class PanelDock : public QDockWidget
 {
@@ -28,6 +29,8 @@ protected:
     bool eventFilter(QObject *watched, QEvent *event) override;
 
 private:
+    void undockFormWindow();
+    void showFormWindowHelp();
     void closeFormWindow();
 
     void onDroppedFloating();
@@ -35,6 +38,7 @@ private:
     void retranslateUi();
 
     void setupUi();
+    void setupWindowMenu();
     QWidget *setupTitleBar();
 
     void updateTitle();
@@ -45,8 +49,12 @@ private:
     QLabel *m_iconLabel = nullptr;
     QLabel *m_titleLabel = nullptr;
     ClipContainer *m_headerArea = nullptr;
-    WindowMenuButton *m_btWindowMenu = nullptr;
     QToolButton *m_btClose = nullptr;
+
+    QMenu *m_windowMenu = nullptr;
+    QAction *m_actUndock = nullptr;
+    QAction *m_actHelp = nullptr;
+    QAction *m_actClose = nullptr;
 };
 
 #endif // PANELDOCK_H

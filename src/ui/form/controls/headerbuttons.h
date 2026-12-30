@@ -6,16 +6,12 @@
 QT_FORWARD_DECLARE_CLASS(QFrame)
 QT_FORWARD_DECLARE_CLASS(QToolButton)
 
-class WindowMenuButton;
-
 class HeaderButtons : public QWidget
 {
     Q_OBJECT
 
 public:
     explicit HeaderButtons(int optionsTabIndex = 0, QWidget *parent = nullptr);
-
-    WindowMenuButton *windowMenuButton() const { return m_btWindowMenu; }
 
     void setSeparatorVisible(bool visible);
     void setButtonsVisible(bool visible);
@@ -28,7 +24,6 @@ private:
     QToolButton *m_btOptions = nullptr;
     QToolButton *m_btStatistics = nullptr;
     QToolButton *m_btMenu = nullptr;
-    WindowMenuButton *m_btWindowMenu = nullptr;
 };
 
 #endif // HEADERBUTTONS_H

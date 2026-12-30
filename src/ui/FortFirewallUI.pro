@@ -179,7 +179,6 @@ SOURCES += \
     form/controls/tooltipwidget.cpp \
     form/controls/treeitemdelegate.cpp \
     form/controls/treeview.cpp \
-    form/controls/windowmenubutton.cpp \
     form/dialog/aboutdialog.cpp \
     form/dialog/commandpassworddialog.cpp \
     form/dialog/dialogsizekeeper.cpp \
@@ -694,7 +693,6 @@ HEADERS += \
     form/controls/tooltipwidget.h \
     form/controls/treeitemdelegate.h \
     form/controls/treeview.h \
-    form/controls/windowmenubutton.h \
     form/dialog/aboutdialog.h \
     form/dialog/commandpassworddialog.h \
     form/dialog/dialogsizekeeper.h \

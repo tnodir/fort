@@ -1,5 +1,6 @@
 #include "paneldock.h"
 
+#include <QAction>
 #include <QCursor>
 #include <QEvent>
 #include <QHBoxLayout>
@@ -7,14 +8,17 @@
 #include <QMenu>
 #include <QToolButton>
 
+#include <form/controls/applinks.h>
 #include <form/controls/clipcontainer.h>
 #include <form/controls/controlutil.h>
 #include <form/controls/formwindow.h>
-#include <form/controls/windowmenubutton.h>
+#include <form/controls/menuutil.h>
 #include <fortglobal.h>
 #include <manager/translationmanager.h>
 #include <manager/windowmanager.h>
 #include <util/iconcache.h>
+#include <util/iconutil.h>
+#include <util/osutil.h>
 
 #include "mainwindow.h"
 
@@ -79,7 +83,7 @@ void PanelDock::takeFormWindow()
 
 void PanelDock::popupWindowMenu(const QPoint &globalPos)
 {
-    m_btWindowMenu->menu()->popup(globalPos);
+    m_windowMenu->popup(globalPos);
 }
 
 bool PanelDock::event(QEvent *event)
@@ -111,6 +115,16 @@ bool PanelDock::eventFilter(QObject *watched, QEvent *event)
     return QDockWidget::eventFilter(watched, event);
 }
 
+void PanelDock::undockFormWindow()
+{
+    windowManager()->undockWindowByCode(m_formWindow->windowCode());
+}
+
+void PanelDock::showFormWindowHelp()
+{
+    OsUtil::openUserGuide(m_formWindow->helpSection());
+}
+
 void PanelDock::closeFormWindow()
 {
     windowManager()->closeWindowByCode(m_formWindow->windowCode());
@@ -136,6 +150,10 @@ void PanelDock::onDroppedFloating()
 void PanelDock::retranslateUi()
 {
     m_btClose->setToolTip(tr("Close"));
+
+    m_actUndock->setText(tr("Undock from My Fort"));
+    m_actHelp->setText(tr("Help"));
+    m_actClose->setText(tr("Close"));
 }
 
 void PanelDock::setupUi()
@@ -143,7 +161,31 @@ void PanelDock::setupUi()
     // Floatable while dragged only: a dock dropped outside the Main window becomes a regular window
     setFeatures(QDockWidget::DockWidgetMovable | QDockWidget::DockWidgetFloatable);
 
+    setupWindowMenu();
+
     setTitleBarWidget(setupTitleBar());
+}
+
+void PanelDock::setupWindowMenu()
+{
+    m_windowMenu = MenuUtil::createMenu(this);
+    m_windowMenu->setObjectName("windowMenu");
+
+    m_actUndock = m_windowMenu->addAction(QString());
+    m_actUndock->setObjectName("actUndock");
+
+    m_windowMenu->addSeparator();
+
+    m_actHelp = m_windowMenu->addAction(
+            IconCache::icon(AppLinks::iconPath(AppLinks::LinkHelp)), QString());
+    m_actHelp->setObjectName("actHelp");
+
+    m_actClose = m_windowMenu->addAction(IconUtil::closeIcon(), QString());
+    m_actClose->setObjectName("actClose");
+
+    connect(m_actUndock, &QAction::triggered, this, &PanelDock::undockFormWindow);
+    connect(m_actHelp, &QAction::triggered, this, &PanelDock::showFormWindowHelp);
+    connect(m_actClose, &QAction::triggered, this, &PanelDock::closeFormWindow);
 }
 
 QWidget *PanelDock::setupTitleBar()
@@ -156,16 +198,11 @@ QWidget *PanelDock::setupTitleBar()
     m_headerArea = new ClipContainer();
     m_headerArea->setWidget(m_formWindow->takeHeaderWidget());
 
-    m_btWindowMenu = new WindowMenuButton();
-    m_btWindowMenu->setObjectName("btWindowMenu");
-    m_btWindowMenu->setFormWindow(m_formWindow);
-    m_btWindowMenu->setDocked(true);
-
     m_btClose = ControlUtil::createCloseButton([this] { closeFormWindow(); });
     m_btClose->setObjectName("btClose");
 
     auto layout = ControlUtil::createHLayoutByWidgets({ m_iconLabel, m_titleLabel,
-            ControlUtil::createVSeparator(), m_headerArea, m_btWindowMenu, m_btClose });
+            ControlUtil::createVSeparator(), m_headerArea, m_btClose });
     layout->setContentsMargins(6, 2, 6, 2);
 
     auto w = new QWidget();

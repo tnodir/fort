@@ -88,7 +88,6 @@ private:
     void setupWindowIcon();
 
     void setupActionShortcuts();
-    void setupWindowMenuButton();
 
     void updateDocked();
     void updateDockedMinimumSize(bool docked);

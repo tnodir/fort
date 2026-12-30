@@ -6,7 +6,6 @@
 
 #include <form/controls/controlutil.h>
 #include <form/controls/headerbuttons.h>
-#include <form/controls/windowmenubutton.h>
 #include <form/tray/trayicon.h>
 #include <fortglobal.h>
 #include <manager/windowmanager.h>
@@ -68,7 +67,8 @@ void FormWindow::setupFormWindow()
 
     if (isDockable()) {
         setupActionShortcuts();
-        setupWindowMenuButton();
+
+        m_headerButtons = findChild<HeaderButtons *>();
     }
 
     setupStateWatcher();
@@ -166,17 +166,6 @@ void FormWindow::setupActionShortcuts()
         a->setShortcutContext(Qt::WidgetWithChildrenShortcut);
         addAction(a);
     }
-}
-
-void FormWindow::setupWindowMenuButton()
-{
-    m_headerButtons = findChild<HeaderButtons *>();
-    if (!m_headerButtons)
-        return;
-
-    auto btWindowMenu = m_headerButtons->windowMenuButton();
-    btWindowMenu->setFormWindow(this);
-    btWindowMenu->setVisible(true);
 }
 
 void FormWindow::updateDocked()
