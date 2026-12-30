@@ -235,6 +235,7 @@ SOURCES += \
     form/prog/pages/progbasepage.cpp \
     form/prog/pages/general/networkpathfield.cpp \
     form/prog/pages/proggeneralpage.cpp \
+    form/prog/pages/progheaderbuttons.cpp \
     form/prog/pages/progmainpage.cpp \
     form/prog/pages/progmorepage.cpp \
     form/prog/pages/prognetworkpage.cpp \
@@ -741,6 +742,7 @@ HEADERS += \
     form/prog/pages/progbasepage.h \
     form/prog/pages/general/networkpathfield.h \
     form/prog/pages/proggeneralpage.h \
+    form/prog/pages/progheaderbuttons.h \
     form/prog/pages/progmainpage.h \
     form/prog/pages/progmorepage.h \
     form/prog/pages/prognetworkpage.h \

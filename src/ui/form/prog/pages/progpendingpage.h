@@ -17,6 +17,7 @@ class AllowTimeButton;
 class AppPendingConnSearchModel;
 class AppProductRow;
 class GraphAnimation;
+class ProgHeaderButtons;
 
 // The Program's paused connections shown one by one to decide them or the Program
 class ProgPendingPage : public ProgBasePage
@@ -31,8 +32,7 @@ public:
     // The program's saving doesn't decide them
     bool hasRuleAskedConns() const { return m_cards.hasRuleAskedPending(); }
 
-    void setPendingConnsAction(QAction *action);
-    void setConnsAction(QAction *action);
+    void setConnsActions(QAction *pendingConns, QAction *conns);
 
     // The no longer paused connection is replaced by a paused one
     void moveToPending();
@@ -106,9 +106,8 @@ private:
     QLabel *m_labelIcon = nullptr;
     QLineEdit *m_lineName = nullptr;
     AppProductRow *m_appProductRow = nullptr;
-    QToolButton *m_btPendingConns = nullptr;
-    QToolButton *m_btConnections = nullptr;
     QToolButton *m_btEdit = nullptr;
+    ProgHeaderButtons *m_headerButtons = nullptr;
 
     QLabel *m_labelProcess = nullptr;
     QLineEdit *m_linePath = nullptr;

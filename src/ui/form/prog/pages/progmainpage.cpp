@@ -6,7 +6,6 @@
 #include <QVBoxLayout>
 
 #include <form/controls/controlutil.h>
-#include <form/controls/menubutton.h>
 #include <form/controls/toolbutton.h>
 #include <form/prog/programeditcontroller.h>
 #include <fortglobal.h>
@@ -18,6 +17,7 @@
 #include <util/stringutil.h>
 
 #include "proggeneralpage.h"
+#include "progheaderbuttons.h"
 #include "progmorepage.h"
 #include "prognetworkpage.h"
 #include "progrulespage.h"
@@ -101,7 +101,7 @@ void ProgMainPage::saveRule(const Rule &rule)
 
 void ProgMainPage::addCornerButton(QToolButton *bt)
 {
-    m_cornerLayout->insertWidget(m_cornerLayout->indexOf(m_btConnections) + 1, bt);
+    m_headerButtons->addPageButton(bt);
 }
 
 void ProgMainPage::onValidateFields(bool &ok)
@@ -209,43 +209,28 @@ void ProgMainPage::setupTabBar()
     m_tabWidget->addTab(m_rulesPage, QString());
     m_tabWidget->addTab(morePage, QString());
 
-    // Paused Connections button: with their count
+    // Paused Connections: with their count
     m_actPendingConns = new QAction(IconCache::icon(":/icons/pause.png"), QString(), this);
     m_actPendingConns->setCheckable(true);
-
-    m_btPendingConns = ControlUtil::createFlatToolButton(QString());
-    m_btPendingConns->setObjectName("btPendingConns");
-    m_btPendingConns->setDefaultAction(m_actPendingConns);
-
-    setPendingConnsCount(0);
 
     connect(m_actPendingConns, &QAction::triggered, this, &ProgMainPage::pendingConnsWindowToggled);
     connect(m_actPendingConns, &QAction::toggled, this, &ProgMainPage::updatePendingConnsVisible);
 
-    // Connections button
+    // Connections
     m_actConns =
             new QAction(IconUtil::checkableIcon(":/icons/disconnect.png", ":/icons/connect.png"),
                     QString(), this);
     m_actConns->setCheckable(true);
 
-    m_btConnections = ControlUtil::createIconToolButton(QString());
-    m_btConnections->setObjectName("btConnections");
-    m_btConnections->setDefaultAction(m_actConns);
-
     connect(m_actConns, &QAction::triggered, this, &ProgMainPage::connsWindowToggled);
 
-    // Menu button
-    m_btMenu = new MenuButton();
-    m_btMenu->setObjectName("btMenu");
+    // Header buttons
+    m_headerButtons = new ProgHeaderButtons();
+    m_headerButtons->setConnsActions(m_actPendingConns, m_actConns);
 
-    m_cornerLayout = ControlUtil::createHLayoutByWidgets(
-            { m_btPendingConns, m_btConnections, ControlUtil::createVSeparator(), m_btMenu },
-            /*margin=*/0);
+    setPendingConnsCount(0);
 
-    auto cornerWidget = new QWidget();
-    cornerWidget->setLayout(m_cornerLayout);
-
-    m_tabWidget->setCornerWidget(cornerWidget);
+    m_tabWidget->setCornerWidget(m_headerButtons);
 
     connect(m_tabWidget, &QTabWidget::currentChanged, this,
             [&](int tabIndex) { pageAt(tabIndex)->onPageActivated(); });
@@ -302,7 +287,7 @@ void ProgMainPage::updatePendingConnsVisible()
     // Shown with the pending connections or their open window
     const bool visible = (m_pendingConnsCount > 0 || m_actPendingConns->isChecked());
 
-    m_btPendingConns->setVisible(visible);
+    m_headerButtons->setPendingConnsVisible(visible);
 }
 
 void ProgMainPage::updateServiceVisible()

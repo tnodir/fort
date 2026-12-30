@@ -167,8 +167,7 @@ void ProgramAlertWindow::setupPendingPage()
 {
     m_pendingPage = new ProgPendingPage(ctrl());
     m_pendingPage->setObjectName("pendingPage");
-    m_pendingPage->setPendingConnsAction(mainPage()->pendingConnsAction());
-    m_pendingPage->setConnsAction(mainPage()->connsAction());
+    m_pendingPage->setConnsActions(mainPage()->pendingConnsAction(), mainPage()->connsAction());
     m_pendingPage->hide();
 
     this->layout()->addWidget(m_pendingPage);

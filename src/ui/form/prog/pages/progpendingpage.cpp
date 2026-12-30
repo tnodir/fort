@@ -1,6 +1,5 @@
 #include "progpendingpage.h"
 
-#include <QAction>
 #include <QApplication>
 #include <QGridLayout>
 #include <QGroupBox>
@@ -30,6 +29,8 @@
 #include <util/net/netformatutil.h>
 #include <util/net/netutil.h>
 #include <util/stringutil.h>
+
+#include "progheaderbuttons.h"
 
 using namespace Fort;
 
@@ -144,14 +145,9 @@ ProgPendingPage::ProgPendingPage(ProgramEditController *ctrl, QWidget *parent) :
     connect(appInfoCache(), &AppInfoCache::cacheChanged, this, &ProgPendingPage::updateCard);
 }
 
-void ProgPendingPage::setPendingConnsAction(QAction *action)
+void ProgPendingPage::setConnsActions(QAction *pendingConns, QAction *conns)
 {
-    m_btPendingConns->setDefaultAction(action);
-}
-
-void ProgPendingPage::setConnsAction(QAction *action)
-{
-    m_btConnections->setDefaultAction(action);
+    m_headerButtons->setConnsActions(pendingConns, conns);
 }
 
 void ProgPendingPage::moveToPending()
@@ -276,21 +272,16 @@ QLayout *ProgPendingPage::setupNameLayout()
     m_lineName->setObjectName("lineName");
     m_lineName->setFont(GuiUtil::fontBold());
 
-    // Paused Connections
-    m_btPendingConns = ControlUtil::createFlatToolButton(QString());
-    m_btPendingConns->setObjectName("btPendingConns");
-
-    // Connections
-    m_btConnections = ControlUtil::createIconToolButton(QString());
-    m_btConnections->setObjectName("btConnections");
-
     // Edit Program
     m_btEdit =
             ControlUtil::createIconToolButton(":/icons/pencil.png", [&] { emit editRequested(); });
     m_btEdit->setObjectName("btEdit");
 
-    return ControlUtil::createHLayoutByWidgets(
-            { m_lineName, m_btPendingConns, m_btConnections, m_btEdit }, /*margin=*/0);
+    // Header buttons
+    m_headerButtons = new ProgHeaderButtons();
+    m_headerButtons->addPageButton(m_btEdit);
+
+    return ControlUtil::createHLayoutByWidgets({ m_lineName, m_headerButtons }, /*margin=*/0);
 }
 
 QLayout *ProgPendingPage::setupConnLayout()

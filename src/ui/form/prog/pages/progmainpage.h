@@ -9,6 +9,7 @@ QT_FORWARD_DECLARE_CLASS(QTabWidget)
 
 class Conn;
 class ProgGeneralPage;
+class ProgHeaderButtons;
 class ProgNetworkPage;
 class ProgRulesPage;
 
@@ -42,7 +43,7 @@ public:
     // Add the Rule and allow
     void saveRule(const Rule &rule);
 
-    // Next to the Connections button
+    // Before the header buttons
     void addCornerButton(QToolButton *bt);
 
 signals:
@@ -93,10 +94,7 @@ private:
     QAction *m_actPendingConns = nullptr;
     QAction *m_actConns = nullptr;
 
-    QBoxLayout *m_cornerLayout = nullptr;
-    QToolButton *m_btPendingConns = nullptr;
-    QToolButton *m_btConnections = nullptr;
-    QToolButton *m_btMenu = nullptr;
+    ProgHeaderButtons *m_headerButtons = nullptr;
 
     QToolButton *m_btService = nullptr;
     QPushButton *m_btOk = nullptr;
