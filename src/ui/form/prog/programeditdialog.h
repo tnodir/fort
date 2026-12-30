@@ -19,7 +19,7 @@ class ProgramEditDialog : public FormWindow
     Q_OBJECT
 
 public:
-    explicit ProgramEditDialog(QWidget *parent = nullptr, Qt::WindowFlags f = {});
+    explicit ProgramEditDialog(QWidget *parent = nullptr);
 
     QString helpSection() const override;
 
@@ -32,6 +32,8 @@ public:
     virtual void addConnFilter(const Conn &conn);
 
 protected:
+    ProgramEditDialog(QWidget *parent, Qt::WindowFlags f);
+
     ProgMainPage *mainPage() const { return m_mainPage; }
 
     virtual void closeOnSave() { close(); }

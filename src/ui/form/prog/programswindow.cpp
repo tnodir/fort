@@ -25,7 +25,6 @@
 #include <form/controls/searchfield.h>
 #include <form/controls/selector/groupsselector.h>
 #include <form/controls/tableview.h>
-#include <form/dialog/dialogsizekeeper.h>
 #include <form/rule/ruleswindow.h>
 #include <fortglobal.h>
 #include <fortsettings.h>
@@ -977,8 +976,6 @@ void ProgramsWindow::openAppEditDialog(const OpenAppEditDialogArgs &a)
 {
     if (!a.dialog) {
         a.dialog = new ProgramEditDialog(a.parentForm);
-
-        new DialogSizeKeeper(a.dialog, IniUser::progEditDialogGroup(), Qt::Horizontal);
     }
 
     a.dialog->initialize(a.app, a.appIdList);

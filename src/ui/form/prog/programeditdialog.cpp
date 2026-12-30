@@ -28,6 +28,7 @@
 #include <form/controls/spincombo.h>
 #include <form/controls/tableview.h>
 #include <form/controls/toolbutton.h>
+#include <form/dialog/dialogsizekeeper.h>
 #include <form/dialog/dialogutil.h>
 #include <form/prog/pages/progmainpage.h>
 #include <form/rule/ruleswindow.h>
@@ -38,6 +39,7 @@
 #include <model/appconnsearchmodel.h>
 #include <model/rulelistmodel.h>
 #include <stat/pendingconnmanager.h>
+#include <user/iniuser.h>
 #include <util/dateutil.h>
 #include <util/fileutil.h>
 #include <util/iconcache.h>
@@ -57,6 +59,12 @@ namespace {
 inline constexpr Qt::WindowFlags dialogFlags =
         Qt::Dialog | Qt::WindowMaximizeButtonHint | Qt::WindowCloseButtonHint;
 
+}
+
+ProgramEditDialog::ProgramEditDialog(QWidget *parent) : ProgramEditDialog(parent, {})
+{
+    // The variant keeps its geometry itself
+    new DialogSizeKeeper(this, IniUser::progEditDialogGroup(), Qt::Horizontal);
 }
 
 ProgramEditDialog::ProgramEditDialog(QWidget *parent, Qt::WindowFlags f) :

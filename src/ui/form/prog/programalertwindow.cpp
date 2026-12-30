@@ -56,7 +56,7 @@ App alertApp(const App &savedApp)
 
 }
 
-ProgramAlertWindow::ProgramAlertWindow(QWidget *parent) : ProgramEditDialog(parent)
+ProgramAlertWindow::ProgramAlertWindow(QWidget *parent) : ProgramEditDialog(parent, {})
 {
     setupUi();
 
