@@ -29,20 +29,6 @@ bool Settings::canMigrate(QString &viaVersion) const
     return true;
 }
 
-bool Settings::checkQtVersionIsEqual() const
-{
-    return qtVersion() == QT_VERSION;
-}
-
-bool Settings::checkQtVersionIsValid() const
-{
-    const int verDiff = qtVersion() - QT_VERSION;
-
-    const bool ok = verDiff < QT_VERSION_CHECK(0, 3, 0); // || verDiff <= 0
-
-    return ok;
-}
-
 bool Settings::checkIniVersion(int &oldVersion) const
 {
     if (!iniExists())
@@ -73,11 +59,6 @@ void Settings::setupIni(const QString &filePath)
     m_ini = new QSettings(filePath, QSettings::IniFormat, this);
 
     reload();
-}
-
-void Settings::migrateQtVerOnWrite()
-{
-    setQtVersion(QT_VERSION);
 }
 
 void Settings::migrateIniOnWrite()
@@ -200,7 +181,6 @@ void Settings::reload()
 
     clearCache();
 
-    migrateQtVerOnLoad();
     migrateIniOnLoad();
 }
 
@@ -241,7 +221,6 @@ QStringList Settings::iniChildKeys(const QString &prefix) const
 
 void Settings::iniFlush()
 {
-    migrateQtVerOnWrite();
     migrateIniOnWrite();
 
     iniSync();

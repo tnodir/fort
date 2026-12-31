@@ -16,31 +16,6 @@ void UserSettings::setUp()
     setupIni(settings->userPath() + APP_BASE + ".user.ini");
 }
 
-void UserSettings::migrateQtVerOnLoad()
-{
-    if (checkQtVersionIsValid())
-        return;
-
-    const QVariant emptyArray = QByteArray();
-
-    setCacheValue("progWindow/appsHeader", emptyArray);
-    setCacheValue("ruleWindow/rulesHeader", emptyArray);
-    setCacheValue("serviceWindow/servicesHeader", emptyArray);
-    setCacheValue("zoneWindow/zonesHeader", emptyArray);
-    setCacheValue("connWindow/connListHeader", emptyArray);
-    setCacheValue("connHistoryWindow/connsHeader", emptyArray);
-    setCacheValue("connHistoryWindow/trafHeader", emptyArray);
-    setCacheValue("activityWindow/header", emptyArray);
-}
-
-void UserSettings::migrateQtVerOnWrite()
-{
-    if (checkQtVersionIsEqual())
-        return;
-
-    Settings::migrateQtVerOnWrite();
-}
-
 void UserSettings::migrateIniOnLoad()
 {
     if (!iniExists()) {
