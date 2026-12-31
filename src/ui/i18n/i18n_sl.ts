@@ -7346,6 +7346,25 @@ Pot, dodana kot samostojen program, ostane ločena.</translation>
         <translation>Preverjanje…</translation>
     </message>
     <message>
+        <source>Up to 4 requests are sent per minute:
+the answer may come in a few minutes.</source>
+        <translation>Na minuto se pošljejo do 4 zahteve:
+odgovor lahko pride čez nekaj minut.</translation>
+    </message>
+    <message>
+        <source>Ask VirusTotal about the file by its SHA-256: the file isn&apos;t sent.
+
+The current file at this path is checked, not the running process&apos;s image.
+The engines&apos; result is kept for 7 days: it isn&apos;t requested again earlier.</source>
+        <translation>Vprašaj VirusTotal o datoteki po njenem SHA-256: datoteka se ne pošlje.
+
+Preveri se trenutna datoteka na tej poti, ne slika zagnanega procesa.
+Rezultat pogonov se hrani 7 dni: prej se ne zahteva znova.</translation>
+    </message>
+</context>
+<context>
+    <name>VirusTotalReport</name>
+    <message>
         <source>No API key</source>
         <translation>Ni ključa API</translation>
     </message>
@@ -7366,12 +7385,6 @@ Pot, dodana kot samostojen program, ostane ločena.</translation>
         <translation>Preverjanje brez odgovora</translation>
     </message>
     <message>
-        <source>Up to 4 requests are sent per minute:
-the answer may come in a few minutes.</source>
-        <translation>Na minuto se pošljejo do 4 zahteve:
-odgovor lahko pride čez nekaj minut.</translation>
-    </message>
-    <message>
         <source>Try again after: %1</source>
         <translation>Poskusite znova po: %1</translation>
     </message>
@@ -7390,16 +7403,6 @@ odgovor lahko pride čez nekaj minut.</translation>
     <message>
         <source>Service requires the password</source>
         <translation>Storitev zahteva geslo</translation>
-    </message>
-    <message>
-        <source>Ask VirusTotal about the file by its SHA-256: the file isn&apos;t sent.
-
-The current file at this path is checked, not the running process&apos;s image.
-The engines&apos; result is kept for 7 days: it isn&apos;t requested again earlier.</source>
-        <translation>Vprašaj VirusTotal o datoteki po njenem SHA-256: datoteka se ne pošlje.
-
-Preveri se trenutna datoteka na tej poti, ne slika zagnanega procesa.
-Rezultat pogonov se hrani 7 dni: prej se ne zahteva znova.</translation>
     </message>
     <message>
         <source>Not analyzed yet</source>

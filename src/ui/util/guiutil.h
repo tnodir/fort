@@ -1,6 +1,7 @@
 #ifndef GUIUTIL_H
 #define GUIUTIL_H
 
+#include <QColor>
 #include <QFont>
 #include <QVariant>
 
@@ -19,6 +20,9 @@ public:
     static bool isSameFont(const QFont &f1, const QFont &f2);
 
     static QPoint globalPos(const QMouseEvent *event);
+
+    // Readable on the palette's background
+    static QColor redTextColor(const QPalette &palette);
 
     /* For the Fusion style on a Qt, which can't set the color scheme */
     static QPalette darkPalette();

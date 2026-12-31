@@ -7346,6 +7346,25 @@ A path added as a Program of its own stays apart.</source>
         <translation>Проверка…</translation>
     </message>
     <message>
+        <source>Up to 4 requests are sent per minute:
+the answer may come in a few minutes.</source>
+        <translation>Отправляется до 4 запросов в минуту:
+ответ может прийти через несколько минут.</translation>
+    </message>
+    <message>
+        <source>Ask VirusTotal about the file by its SHA-256: the file isn&apos;t sent.
+
+The current file at this path is checked, not the running process&apos;s image.
+The engines&apos; result is kept for 7 days: it isn&apos;t requested again earlier.</source>
+        <translation>Спросить VirusTotal о файле по его SHA-256: сам файл не отправляется.
+
+Проверяется текущий файл по этому пути, а не образ запущенного процесса.
+Результат движков хранится 7 дней: раньше он повторно не запрашивается.</translation>
+    </message>
+</context>
+<context>
+    <name>VirusTotalReport</name>
+    <message>
         <source>No API key</source>
         <translation>Нет ключа API</translation>
     </message>
@@ -7366,12 +7385,6 @@ A path added as a Program of its own stays apart.</source>
         <translation>Нет ответа на проверку</translation>
     </message>
     <message>
-        <source>Up to 4 requests are sent per minute:
-the answer may come in a few minutes.</source>
-        <translation>Отправляется до 4 запросов в минуту:
-ответ может прийти через несколько минут.</translation>
-    </message>
-    <message>
         <source>Try again after: %1</source>
         <translation>Повторите после: %1</translation>
     </message>
@@ -7390,16 +7403,6 @@ the answer may come in a few minutes.</source>
     <message>
         <source>Service requires the password</source>
         <translation>Служба требует пароль</translation>
-    </message>
-    <message>
-        <source>Ask VirusTotal about the file by its SHA-256: the file isn&apos;t sent.
-
-The current file at this path is checked, not the running process&apos;s image.
-The engines&apos; result is kept for 7 days: it isn&apos;t requested again earlier.</source>
-        <translation>Спросить VirusTotal о файле по его SHA-256: сам файл не отправляется.
-
-Проверяется текущий файл по этому пути, а не образ запущенного процесса.
-Результат движков хранится 7 дней: раньше он повторно не запрашивается.</translation>
     </message>
     <message>
         <source>Not analyzed yet</source>

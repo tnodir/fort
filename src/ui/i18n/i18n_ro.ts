@@ -7346,6 +7346,25 @@ O cale adăugată ca program propriu rămâne separată.</translation>
         <translation>Se verifică…</translation>
     </message>
     <message>
+        <source>Up to 4 requests are sent per minute:
+the answer may come in a few minutes.</source>
+        <translation>Se trimit până la 4 cereri pe minut:
+răspunsul poate veni în câteva minute.</translation>
+    </message>
+    <message>
+        <source>Ask VirusTotal about the file by its SHA-256: the file isn&apos;t sent.
+
+The current file at this path is checked, not the running process&apos;s image.
+The engines&apos; result is kept for 7 days: it isn&apos;t requested again earlier.</source>
+        <translation>Întreabă VirusTotal despre fișier după SHA-256: fișierul nu este trimis.
+
+Se verifică fișierul actual de la această cale, nu imaginea procesului care rulează.
+Rezultatul motoarelor este păstrat 7 zile: nu este cerut din nou mai devreme.</translation>
+    </message>
+</context>
+<context>
+    <name>VirusTotalReport</name>
+    <message>
         <source>No API key</source>
         <translation>Fără cheie API</translation>
     </message>
@@ -7366,12 +7385,6 @@ O cale adăugată ca program propriu rămâne separată.</translation>
         <translation>Verificare fără răspuns</translation>
     </message>
     <message>
-        <source>Up to 4 requests are sent per minute:
-the answer may come in a few minutes.</source>
-        <translation>Se trimit până la 4 cereri pe minut:
-răspunsul poate veni în câteva minute.</translation>
-    </message>
-    <message>
         <source>Try again after: %1</source>
         <translation>Reîncercați după: %1</translation>
     </message>
@@ -7390,16 +7403,6 @@ răspunsul poate veni în câteva minute.</translation>
     <message>
         <source>Service requires the password</source>
         <translation>Serviciul necesită parola</translation>
-    </message>
-    <message>
-        <source>Ask VirusTotal about the file by its SHA-256: the file isn&apos;t sent.
-
-The current file at this path is checked, not the running process&apos;s image.
-The engines&apos; result is kept for 7 days: it isn&apos;t requested again earlier.</source>
-        <translation>Întreabă VirusTotal despre fișier după SHA-256: fișierul nu este trimis.
-
-Se verifică fișierul actual de la această cale, nu imaginea procesului care rulează.
-Rezultatul motoarelor este păstrat 7 zile: nu este cerut din nou mai devreme.</translation>
     </message>
     <message>
         <source>Not analyzed yet</source>

@@ -67,10 +67,6 @@ private:
     QString checkText() const;
     QString checkToolTip() const;
     QString checkDetails() const;
-    QString reportText() const;
-    QString detectionText() const;
-    QStringList reportDetails() const;
-    QString errorDetails() const;
 
     QString fileToolTip(const QString &text) const;
 

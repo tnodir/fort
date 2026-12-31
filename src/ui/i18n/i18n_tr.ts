@@ -7344,6 +7344,25 @@ Ayrı bir program olarak eklenen yol grubun dışında kalır.</translation>
         <translation>Kontrol Ediliyor…</translation>
     </message>
     <message>
+        <source>Up to 4 requests are sent per minute:
+the answer may come in a few minutes.</source>
+        <translation>Dakikada en fazla 4 istek gönderilir:
+yanıt birkaç dakika içinde gelebilir.</translation>
+    </message>
+    <message>
+        <source>Ask VirusTotal about the file by its SHA-256: the file isn&apos;t sent.
+
+The current file at this path is checked, not the running process&apos;s image.
+The engines&apos; result is kept for 7 days: it isn&apos;t requested again earlier.</source>
+        <translation>Dosyayı SHA-256 değeriyle VirusTotal&apos;e sor: dosya gönderilmez.
+
+Çalışan işlemin görüntüsü değil, bu yoldaki geçerli dosya kontrol edilir.
+Motorların sonucu 7 gün saklanır: daha önce yeniden istenmez.</translation>
+    </message>
+</context>
+<context>
+    <name>VirusTotalReport</name>
+    <message>
         <source>No API key</source>
         <translation>API Anahtarı Yok</translation>
     </message>
@@ -7364,12 +7383,6 @@ Ayrı bir program olarak eklenen yol grubun dışında kalır.</translation>
         <translation>Kontrol Yanıtsız Kaldı</translation>
     </message>
     <message>
-        <source>Up to 4 requests are sent per minute:
-the answer may come in a few minutes.</source>
-        <translation>Dakikada en fazla 4 istek gönderilir:
-yanıt birkaç dakika içinde gelebilir.</translation>
-    </message>
-    <message>
         <source>Try again after: %1</source>
         <translation>Şundan Sonra Yeniden Deneyin: %1</translation>
     </message>
@@ -7388,16 +7401,6 @@ yanıt birkaç dakika içinde gelebilir.</translation>
     <message>
         <source>Service requires the password</source>
         <translation>Hizmet Parola Gerektiriyor</translation>
-    </message>
-    <message>
-        <source>Ask VirusTotal about the file by its SHA-256: the file isn&apos;t sent.
-
-The current file at this path is checked, not the running process&apos;s image.
-The engines&apos; result is kept for 7 days: it isn&apos;t requested again earlier.</source>
-        <translation>Dosyayı SHA-256 değeriyle VirusTotal&apos;e sor: dosya gönderilmez.
-
-Çalışan işlemin görüntüsü değil, bu yoldaki geçerli dosya kontrol edilir.
-Motorların sonucu 7 gün saklanır: daha önce yeniden istenmez.</translation>
     </message>
     <message>
         <source>Not analyzed yet</source>

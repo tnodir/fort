@@ -7342,6 +7342,25 @@ A path added as a Program of its own stays apart.</source>
         <translation>正在检查…</translation>
     </message>
     <message>
+        <source>Up to 4 requests are sent per minute:
+the answer may come in a few minutes.</source>
+        <translation>每分钟最多发送 4 次请求：
+可能需要几分钟才能收到响应。</translation>
+    </message>
+    <message>
+        <source>Ask VirusTotal about the file by its SHA-256: the file isn&apos;t sent.
+
+The current file at this path is checked, not the running process&apos;s image.
+The engines&apos; result is kept for 7 days: it isn&apos;t requested again earlier.</source>
+        <translation>通过 SHA-256 向 VirusTotal 查询文件：不会发送文件。
+
+检查的是此路径下的当前文件，而不是正在运行的进程的映像。
+引擎的结果保留 7 天：在此之前不会再次请求。</translation>
+    </message>
+</context>
+<context>
+    <name>VirusTotalReport</name>
+    <message>
         <source>No API key</source>
         <translation>没有 API 密钥</translation>
     </message>
@@ -7362,12 +7381,6 @@ A path added as a Program of its own stays apart.</source>
         <translation>检查失败：无响应</translation>
     </message>
     <message>
-        <source>Up to 4 requests are sent per minute:
-the answer may come in a few minutes.</source>
-        <translation>每分钟最多发送 4 次请求：
-可能需要几分钟才能收到响应。</translation>
-    </message>
-    <message>
         <source>Try again after: %1</source>
         <translation>请在此时间后重试：%1</translation>
     </message>
@@ -7386,16 +7399,6 @@ the answer may come in a few minutes.</source>
     <message>
         <source>Service requires the password</source>
         <translation>服务需要密码</translation>
-    </message>
-    <message>
-        <source>Ask VirusTotal about the file by its SHA-256: the file isn&apos;t sent.
-
-The current file at this path is checked, not the running process&apos;s image.
-The engines&apos; result is kept for 7 days: it isn&apos;t requested again earlier.</source>
-        <translation>通过 SHA-256 向 VirusTotal 查询文件：不会发送文件。
-
-检查的是此路径下的当前文件，而不是正在运行的进程的映像。
-引擎的结果保留 7 天：在此之前不会再次请求。</translation>
     </message>
     <message>
         <source>Not analyzed yet</source>

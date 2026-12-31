@@ -1,11 +1,15 @@
 #ifndef VIRUSTOTALREPORT_H
 #define VIRUSTOTALREPORT_H
 
+#include <QCoreApplication>
 #include <QString>
+#include <QStringList>
 
 // VirusTotal's answer about a file
 class VirusTotalReport
 {
+    Q_DECLARE_TR_FUNCTIONS(VirusTotalReport)
+
 public:
     enum Status : qint8 {
         StatusNone = 0, // not checked
@@ -23,12 +27,24 @@ public:
     bool isAnalyzed() const { return totalCount != 0; }
 
     int flaggedCount() const { return maliciousCount + suspiciousCount; }
+    bool isFlagged() const { return flaggedCount() != 0; }
 
     // Else it's a failure
     bool isFileAnswer() const { return validSecs() != 0; }
 
     // How long the answer may be reused; 0, when it isn't about the file
     qint64 validSecs() const;
+
+    // "3/72", or "?" without a verdict; empty for a failure
+    QString resultText() const;
+    // The status and its details, for the tool tips
+    QString fullText() const;
+
+private:
+    QString statusText() const;
+    QString detectionText() const;
+    QStringList details() const;
+    QString errorDetails() const;
 
 public:
     Status status = StatusNone;

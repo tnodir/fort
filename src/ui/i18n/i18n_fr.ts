@@ -7346,6 +7346,25 @@ Un chemin ajouté comme programme distinct reste à part.</translation>
         <translation>Vérification…</translation>
     </message>
     <message>
+        <source>Up to 4 requests are sent per minute:
+the answer may come in a few minutes.</source>
+        <translation>Jusqu&apos;à 4 requêtes sont envoyées par minute :
+la réponse peut arriver dans quelques minutes.</translation>
+    </message>
+    <message>
+        <source>Ask VirusTotal about the file by its SHA-256: the file isn&apos;t sent.
+
+The current file at this path is checked, not the running process&apos;s image.
+The engines&apos; result is kept for 7 days: it isn&apos;t requested again earlier.</source>
+        <translation>Interroger VirusTotal sur le fichier par son SHA-256 : le fichier n&apos;est pas envoyé.
+
+C&apos;est le fichier actuel de ce chemin qui est vérifié, pas l&apos;image du processus en cours.
+Le résultat des moteurs est conservé 7 jours : il n&apos;est pas redemandé avant.</translation>
+    </message>
+</context>
+<context>
+    <name>VirusTotalReport</name>
+    <message>
         <source>No API key</source>
         <translation>Pas de clé API</translation>
     </message>
@@ -7366,12 +7385,6 @@ Un chemin ajouté comme programme distinct reste à part.</translation>
         <translation>Vérification sans réponse</translation>
     </message>
     <message>
-        <source>Up to 4 requests are sent per minute:
-the answer may come in a few minutes.</source>
-        <translation>Jusqu&apos;à 4 requêtes sont envoyées par minute :
-la réponse peut arriver dans quelques minutes.</translation>
-    </message>
-    <message>
         <source>Try again after: %1</source>
         <translation>Réessayer après : %1</translation>
     </message>
@@ -7390,16 +7403,6 @@ la réponse peut arriver dans quelques minutes.</translation>
     <message>
         <source>Service requires the password</source>
         <translation>Verrouillé par mot de passe</translation>
-    </message>
-    <message>
-        <source>Ask VirusTotal about the file by its SHA-256: the file isn&apos;t sent.
-
-The current file at this path is checked, not the running process&apos;s image.
-The engines&apos; result is kept for 7 days: it isn&apos;t requested again earlier.</source>
-        <translation>Interroger VirusTotal sur le fichier par son SHA-256 : le fichier n&apos;est pas envoyé.
-
-C&apos;est le fichier actuel de ce chemin qui est vérifié, pas l&apos;image du processus en cours.
-Le résultat des moteurs est conservé 7 jours : il n&apos;est pas redemandé avant.</translation>
     </message>
     <message>
         <source>Not analyzed yet</source>

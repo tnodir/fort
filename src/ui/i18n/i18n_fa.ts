@@ -7345,6 +7345,25 @@ A path added as a Program of its own stays apart.</source>
         <translation>در حال بررسی…</translation>
     </message>
     <message>
+        <source>Up to 4 requests are sent per minute:
+the answer may come in a few minutes.</source>
+        <translation>حداکثر 4 درخواست در دقیقه ارسال می‌شود:
+پاسخ ممکن است پس از چند دقیقه برسد.</translation>
+    </message>
+    <message>
+        <source>Ask VirusTotal about the file by its SHA-256: the file isn&apos;t sent.
+
+The current file at this path is checked, not the running process&apos;s image.
+The engines&apos; result is kept for 7 days: it isn&apos;t requested again earlier.</source>
+        <translation>پرسش از VirusTotal درباره فایل با SHA-256 آن: فایل ارسال نمی‌شود.
+
+فایل کنونی این مسیر بررسی می‌شود، نه تصویر فرایند در حال اجرا.
+نتیجه موتورها 7 روز نگه داشته می‌شود: زودتر دوباره درخواست نمی‌شود.</translation>
+    </message>
+</context>
+<context>
+    <name>VirusTotalReport</name>
+    <message>
         <source>No API key</source>
         <translation>بدون کلید API</translation>
     </message>
@@ -7365,12 +7384,6 @@ A path added as a Program of its own stays apart.</source>
         <translation>بررسی ناموفق: بدون پاسخ</translation>
     </message>
     <message>
-        <source>Up to 4 requests are sent per minute:
-the answer may come in a few minutes.</source>
-        <translation>حداکثر 4 درخواست در دقیقه ارسال می‌شود:
-پاسخ ممکن است پس از چند دقیقه برسد.</translation>
-    </message>
-    <message>
         <source>Try again after: %1</source>
         <translation>تلاش دوباره پس از: %1</translation>
     </message>
@@ -7389,16 +7402,6 @@ the answer may come in a few minutes.</source>
     <message>
         <source>Service requires the password</source>
         <translation>سرویس به گذرواژه نیاز دارد</translation>
-    </message>
-    <message>
-        <source>Ask VirusTotal about the file by its SHA-256: the file isn&apos;t sent.
-
-The current file at this path is checked, not the running process&apos;s image.
-The engines&apos; result is kept for 7 days: it isn&apos;t requested again earlier.</source>
-        <translation>پرسش از VirusTotal درباره فایل با SHA-256 آن: فایل ارسال نمی‌شود.
-
-فایل کنونی این مسیر بررسی می‌شود، نه تصویر فرایند در حال اجرا.
-نتیجه موتورها 7 روز نگه داشته می‌شود: زودتر دوباره درخواست نمی‌شود.</translation>
     </message>
     <message>
         <source>Not analyzed yet</source>

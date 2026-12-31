@@ -102,6 +102,13 @@ QPoint GuiUtil::globalPos(const QMouseEvent *event)
     return event->globalPosition().toPoint();
 }
 
+QColor GuiUtil::redTextColor(const QPalette &palette)
+{
+    const bool isDark = palette.color(QPalette::WindowText).lightness() > 127;
+
+    return isDark ? QColor(255, 138, 128) : QColor(211, 47, 47);
+}
+
 QPalette GuiUtil::darkPalette()
 {
     QPalette palette;

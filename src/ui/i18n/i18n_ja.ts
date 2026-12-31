@@ -7346,6 +7346,25 @@ A path added as a Program of its own stays apart.</source>
         <translation>確認中…</translation>
     </message>
     <message>
+        <source>Up to 4 requests are sent per minute:
+the answer may come in a few minutes.</source>
+        <translation>リクエストは 1 分あたり 4 件まで送信されます:
+応答までに数分かかることがあります。</translation>
+    </message>
+    <message>
+        <source>Ask VirusTotal about the file by its SHA-256: the file isn&apos;t sent.
+
+The current file at this path is checked, not the running process&apos;s image.
+The engines&apos; result is kept for 7 days: it isn&apos;t requested again earlier.</source>
+        <translation>SHA-256 でファイルを VirusTotal に問い合わせます: ファイルは送信されません。
+
+実行中のプロセスのイメージではなく、このパスの現在のファイルを確認します。
+エンジンの結果は 7 日間保存されます: それより前に再度問い合わせることはありません。</translation>
+    </message>
+</context>
+<context>
+    <name>VirusTotalReport</name>
+    <message>
         <source>No API key</source>
         <translation>API キーがありません</translation>
     </message>
@@ -7366,12 +7385,6 @@ A path added as a Program of its own stays apart.</source>
         <translation>確認失敗: 応答なし</translation>
     </message>
     <message>
-        <source>Up to 4 requests are sent per minute:
-the answer may come in a few minutes.</source>
-        <translation>リクエストは 1 分あたり 4 件まで送信されます:
-応答までに数分かかることがあります。</translation>
-    </message>
-    <message>
         <source>Try again after: %1</source>
         <translation>再試行できる時刻: %1</translation>
     </message>
@@ -7390,16 +7403,6 @@ the answer may come in a few minutes.</source>
     <message>
         <source>Service requires the password</source>
         <translation>サービスにパスワードが必要</translation>
-    </message>
-    <message>
-        <source>Ask VirusTotal about the file by its SHA-256: the file isn&apos;t sent.
-
-The current file at this path is checked, not the running process&apos;s image.
-The engines&apos; result is kept for 7 days: it isn&apos;t requested again earlier.</source>
-        <translation>SHA-256 でファイルを VirusTotal に問い合わせます: ファイルは送信されません。
-
-実行中のプロセスのイメージではなく、このパスの現在のファイルを確認します。
-エンジンの結果は 7 日間保存されます: それより前に再度問い合わせることはありません。</translation>
     </message>
     <message>
         <source>Not analyzed yet</source>

@@ -7346,6 +7346,25 @@ Un percorso aggiunto come programma a sé resta separato.</translation>
         <translation>Controllo in corso…</translation>
     </message>
     <message>
+        <source>Up to 4 requests are sent per minute:
+the answer may come in a few minutes.</source>
+        <translation>Vengono inviate fino a 4 richieste al minuto:
+la risposta può arrivare dopo alcuni minuti.</translation>
+    </message>
+    <message>
+        <source>Ask VirusTotal about the file by its SHA-256: the file isn&apos;t sent.
+
+The current file at this path is checked, not the running process&apos;s image.
+The engines&apos; result is kept for 7 days: it isn&apos;t requested again earlier.</source>
+        <translation>Chiedi a VirusTotal del file tramite il suo SHA-256: il file non viene inviato.
+
+Viene controllato il file attuale di questo percorso, non l&apos;immagine del processo in esecuzione.
+Il risultato dei motori viene conservato per 7 giorni: non viene richiesto di nuovo prima.</translation>
+    </message>
+</context>
+<context>
+    <name>VirusTotalReport</name>
+    <message>
         <source>No API key</source>
         <translation>Nessuna chiave API</translation>
     </message>
@@ -7366,12 +7385,6 @@ Un percorso aggiunto come programma a sé resta separato.</translation>
         <translation>Controllo senza risposta</translation>
     </message>
     <message>
-        <source>Up to 4 requests are sent per minute:
-the answer may come in a few minutes.</source>
-        <translation>Vengono inviate fino a 4 richieste al minuto:
-la risposta può arrivare dopo alcuni minuti.</translation>
-    </message>
-    <message>
         <source>Try again after: %1</source>
         <translation>Riprova dopo: %1</translation>
     </message>
@@ -7390,16 +7403,6 @@ la risposta può arrivare dopo alcuni minuti.</translation>
     <message>
         <source>Service requires the password</source>
         <translation>Il servizio richiede password</translation>
-    </message>
-    <message>
-        <source>Ask VirusTotal about the file by its SHA-256: the file isn&apos;t sent.
-
-The current file at this path is checked, not the running process&apos;s image.
-The engines&apos; result is kept for 7 days: it isn&apos;t requested again earlier.</source>
-        <translation>Chiedi a VirusTotal del file tramite il suo SHA-256: il file non viene inviato.
-
-Viene controllato il file attuale di questo percorso, non l&apos;immagine del processo in esecuzione.
-Il risultato dei motori viene conservato per 7 giorni: non viene richiesto di nuovo prima.</translation>
     </message>
     <message>
         <source>Not analyzed yet</source>

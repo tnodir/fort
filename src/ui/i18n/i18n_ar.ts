@@ -7345,6 +7345,25 @@ A path added as a Program of its own stays apart.</source>
         <translation>جارٍ الفحص…</translation>
     </message>
     <message>
+        <source>Up to 4 requests are sent per minute:
+the answer may come in a few minutes.</source>
+        <translation>يتم إرسال ما يصل إلى 4 طلبات في الدقيقة:
+قد تصل الاستجابة بعد بضع دقائق.</translation>
+    </message>
+    <message>
+        <source>Ask VirusTotal about the file by its SHA-256: the file isn&apos;t sent.
+
+The current file at this path is checked, not the running process&apos;s image.
+The engines&apos; result is kept for 7 days: it isn&apos;t requested again earlier.</source>
+        <translation>سؤال VirusTotal عن الملف بواسطة SHA-256: لا يتم إرسال الملف.
+
+يتم فحص الملف الحالي في هذا المسار، وليس صورة العملية قيد التشغيل.
+يتم الاحتفاظ بنتيجة المحركات لمدة 7 أيام: لا يتم طلبها مجددًا قبل ذلك.</translation>
+    </message>
+</context>
+<context>
+    <name>VirusTotalReport</name>
+    <message>
         <source>No API key</source>
         <translation>لا يوجد مفتاح API</translation>
     </message>
@@ -7365,12 +7384,6 @@ A path added as a Program of its own stays apart.</source>
         <translation>فشل الفحص: لا توجد استجابة</translation>
     </message>
     <message>
-        <source>Up to 4 requests are sent per minute:
-the answer may come in a few minutes.</source>
-        <translation>يتم إرسال ما يصل إلى 4 طلبات في الدقيقة:
-قد تصل الاستجابة بعد بضع دقائق.</translation>
-    </message>
-    <message>
         <source>Try again after: %1</source>
         <translation>أعد المحاولة بعد: %1</translation>
     </message>
@@ -7389,16 +7402,6 @@ the answer may come in a few minutes.</source>
     <message>
         <source>Service requires the password</source>
         <translation>الخدمة تتطلب كلمة المرور</translation>
-    </message>
-    <message>
-        <source>Ask VirusTotal about the file by its SHA-256: the file isn&apos;t sent.
-
-The current file at this path is checked, not the running process&apos;s image.
-The engines&apos; result is kept for 7 days: it isn&apos;t requested again earlier.</source>
-        <translation>سؤال VirusTotal عن الملف بواسطة SHA-256: لا يتم إرسال الملف.
-
-يتم فحص الملف الحالي في هذا المسار، وليس صورة العملية قيد التشغيل.
-يتم الاحتفاظ بنتيجة المحركات لمدة 7 أيام: لا يتم طلبها مجددًا قبل ذلك.</translation>
     </message>
     <message>
         <source>Not analyzed yet</source>

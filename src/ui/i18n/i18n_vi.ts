@@ -7346,6 +7346,25 @@ A path added as a Program of its own stays apart.</source>
         <translation>Đang kiểm tra…</translation>
     </message>
     <message>
+        <source>Up to 4 requests are sent per minute:
+the answer may come in a few minutes.</source>
+        <translation>Gửi tối đa 4 yêu cầu mỗi phút:
+phản hồi có thể đến sau vài phút.</translation>
+    </message>
+    <message>
+        <source>Ask VirusTotal about the file by its SHA-256: the file isn&apos;t sent.
+
+The current file at this path is checked, not the running process&apos;s image.
+The engines&apos; result is kept for 7 days: it isn&apos;t requested again earlier.</source>
+        <translation>Hỏi VirusTotal về tệp theo SHA-256: không gửi tệp.
+
+Tệp hiện tại ở đường dẫn này được kiểm tra, không phải ảnh của tiến trình đang chạy.
+Kết quả của các công cụ được lưu trong 7 ngày: không yêu cầu lại sớm hơn.</translation>
+    </message>
+</context>
+<context>
+    <name>VirusTotalReport</name>
+    <message>
         <source>No API key</source>
         <translation>Không có khóa API</translation>
     </message>
@@ -7366,12 +7385,6 @@ A path added as a Program of its own stays apart.</source>
         <translation>Kiểm tra không có phản hồi</translation>
     </message>
     <message>
-        <source>Up to 4 requests are sent per minute:
-the answer may come in a few minutes.</source>
-        <translation>Gửi tối đa 4 yêu cầu mỗi phút:
-phản hồi có thể đến sau vài phút.</translation>
-    </message>
-    <message>
         <source>Try again after: %1</source>
         <translation>Thử lại sau: %1</translation>
     </message>
@@ -7390,16 +7403,6 @@ phản hồi có thể đến sau vài phút.</translation>
     <message>
         <source>Service requires the password</source>
         <translation>Dịch vụ yêu cầu mật khẩu</translation>
-    </message>
-    <message>
-        <source>Ask VirusTotal about the file by its SHA-256: the file isn&apos;t sent.
-
-The current file at this path is checked, not the running process&apos;s image.
-The engines&apos; result is kept for 7 days: it isn&apos;t requested again earlier.</source>
-        <translation>Hỏi VirusTotal về tệp theo SHA-256: không gửi tệp.
-
-Tệp hiện tại ở đường dẫn này được kiểm tra, không phải ảnh của tiến trình đang chạy.
-Kết quả của các công cụ được lưu trong 7 ngày: không yêu cầu lại sớm hơn.</translation>
     </message>
     <message>
         <source>Not analyzed yet</source>

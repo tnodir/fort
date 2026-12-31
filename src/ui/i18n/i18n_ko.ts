@@ -7345,6 +7345,25 @@ A path added as a Program of its own stays apart.</source>
         <translation>검사 중…</translation>
     </message>
     <message>
+        <source>Up to 4 requests are sent per minute:
+the answer may come in a few minutes.</source>
+        <translation>요청은 분당 최대 4회 전송됩니다:
+응답이 몇 분 후에 올 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>Ask VirusTotal about the file by its SHA-256: the file isn&apos;t sent.
+
+The current file at this path is checked, not the running process&apos;s image.
+The engines&apos; result is kept for 7 days: it isn&apos;t requested again earlier.</source>
+        <translation>SHA-256으로 VirusTotal에 파일을 조회합니다: 파일은 전송되지 않습니다.
+
+실행 중인 프로세스의 이미지가 아니라 이 경로의 현재 파일을 검사합니다.
+엔진의 결과는 7일 동안 보관됩니다: 그 전에는 다시 요청하지 않습니다.</translation>
+    </message>
+</context>
+<context>
+    <name>VirusTotalReport</name>
+    <message>
         <source>No API key</source>
         <translation>API 키 없음</translation>
     </message>
@@ -7365,12 +7384,6 @@ A path added as a Program of its own stays apart.</source>
         <translation>검사 실패: 응답 없음</translation>
     </message>
     <message>
-        <source>Up to 4 requests are sent per minute:
-the answer may come in a few minutes.</source>
-        <translation>요청은 분당 최대 4회 전송됩니다:
-응답이 몇 분 후에 올 수 있습니다.</translation>
-    </message>
-    <message>
         <source>Try again after: %1</source>
         <translation>다음 시간 이후 다시 시도: %1</translation>
     </message>
@@ -7389,16 +7402,6 @@ the answer may come in a few minutes.</source>
     <message>
         <source>Service requires the password</source>
         <translation>서비스에 암호가 필요함</translation>
-    </message>
-    <message>
-        <source>Ask VirusTotal about the file by its SHA-256: the file isn&apos;t sent.
-
-The current file at this path is checked, not the running process&apos;s image.
-The engines&apos; result is kept for 7 days: it isn&apos;t requested again earlier.</source>
-        <translation>SHA-256으로 VirusTotal에 파일을 조회합니다: 파일은 전송되지 않습니다.
-
-실행 중인 프로세스의 이미지가 아니라 이 경로의 현재 파일을 검사합니다.
-엔진의 결과는 7일 동안 보관됩니다: 그 전에는 다시 요청하지 않습니다.</translation>
     </message>
     <message>
         <source>Not analyzed yet</source>

@@ -12,7 +12,7 @@
 #include <fortglobal.h>
 #include <manager/windowmanager.h>
 #include <rpc/rpcmanager.h>
-#include <util/dateutil.h>
+#include <util/guiutil.h>
 #include <util/iconcache.h>
 #include <util/osutil.h>
 #include <virustotal/virustotalmanager.h>
@@ -21,23 +21,11 @@ using namespace Fort;
 
 namespace {
 
-QColor flaggedColor(const QPalette &palette)
-{
-    const bool isDark = palette.color(QPalette::WindowText).lightness() > 127;
-
-    return isDark ? QColor(255, 138, 128) : QColor(211, 47, 47);
-}
-
 // The answer may be another one by the changed key
 bool isKeyRequired(const VirusTotalReport &report)
 {
     return report.status == VirusTotalReport::StatusNone
             || report.status == VirusTotalReport::StatusKeyRejected;
-}
-
-QString localeUnixTime(qint64 unixTime)
-{
-    return DateUtil::localeDateTime(QDateTime::fromSecsSinceEpoch(unixTime));
 }
 
 }
@@ -144,7 +132,7 @@ void VirusTotalField::updateCheckColor()
 {
     QPalette palette;
     if (isFlagged()) {
-        palette.setColor(QPalette::ButtonText, flaggedColor(this->palette()));
+        palette.setColor(QPalette::ButtonText, GuiUtil::redTextColor(this->palette()));
     }
     m_btCheck->setPalette(palette);
 }
@@ -285,8 +273,9 @@ void VirusTotalField::lookupReport()
     // Else a later lookup by the others opens the report
     setReportWaited(false);
 
-    windowManager()->showErrorBox(
-            errorText.isEmpty() ? tr("Service requires the password") : errorText);
+    windowManager()->showErrorBox(errorText.isEmpty()
+                    ? VirusTotalReport::tr("Service requires the password")
+                    : errorText);
 }
 
 void VirusTotalField::openReport(const QString &filePath, const QByteArray &contentHash)
@@ -322,7 +311,7 @@ bool VirusTotalField::isCheckFailed() const
 
 bool VirusTotalField::isFlagged() const
 {
-    return m_checkState == CheckFinished && m_report.flaggedCount() != 0;
+    return m_checkState == CheckFinished && m_report.isFlagged();
 }
 
 QString VirusTotalField::checkText() const
@@ -331,14 +320,7 @@ QString VirusTotalField::checkText() const
         return "…";
 
     // The failure is shown by the icon
-    if (m_checkState == CheckNone || isCheckFailed())
-        return {};
-
-    if (!m_report.isAnalyzed())
-        return "?";
-
-    return QString("%1/%2").arg(
-            QString::number(m_report.flaggedCount()), QString::number(m_report.totalCount));
+    return (m_checkState == CheckFinished) ? m_report.resultText() : QString();
 }
 
 QString VirusTotalField::checkToolTip() const
@@ -362,84 +344,10 @@ QString VirusTotalField::checkDetails() const
                 + tr("Up to 4 requests are sent per minute:\n"
                      "the answer may come in a few minutes.");
     case CheckFinished:
-        return (QStringList(reportText()) + reportDetails()).join('\n');
+        return m_report.fullText();
     default:
         return {};
     }
-}
-
-QString VirusTotalField::reportText() const
-{
-    // Sync with enum VirusTotalReport::Status
-    const QStringList texts = {
-        tr("No API key"),
-        detectionText(),
-        tr("Unknown to VirusTotal"),
-        tr("API key is rejected"),
-        tr("Request limit is exceeded"),
-        tr("Check failed"),
-        tr("Check failed: no answer"),
-        tr("Cannot read the file"),
-        tr("Service requires the password"),
-    };
-
-    return texts.value(m_report.status);
-}
-
-QString VirusTotalField::detectionText() const
-{
-    if (!m_report.isAnalyzed()) {
-        return tr("Not analyzed yet");
-    }
-
-    return tr("Flagged by %1 of %2 engines")
-            .arg(QString::number(m_report.flaggedCount()), QString::number(m_report.totalCount));
-}
-
-QStringList VirusTotalField::reportDetails() const
-{
-    QStringList lines;
-
-    if (m_report.status == VirusTotalReport::StatusNone) {
-        lines.append(tr("Enter the VirusTotal API key in the Options window"));
-    }
-
-    if (m_report.isAnalyzed()) {
-        lines.append(tr("Malicious: %1, suspicious: %2")
-                        .arg(QString::number(m_report.maliciousCount),
-                                QString::number(m_report.suspiciousCount)));
-    }
-
-    if (m_report.analysisTime != 0) {
-        lines.append(tr("Analyzed: %1").arg(localeUnixTime(m_report.analysisTime)));
-    }
-
-    // It may be kept from an earlier check
-    if (m_report.isFileAnswer()) {
-        lines.append(tr("Checked: %1").arg(localeUnixTime(m_report.checkTime)));
-    }
-
-    if (m_report.retryTime != 0) {
-        lines.append(tr("Try again after: %1").arg(localeUnixTime(m_report.retryTime)));
-    }
-
-    // The server's text isn't shown as a rich one: not on the first line
-    if (!m_report.errorText.isEmpty()) {
-        lines.append(errorDetails());
-    }
-
-    return lines;
-}
-
-QString VirusTotalField::errorDetails() const
-{
-    QString text = tr("Error:") + '\n' + m_report.errorText;
-
-    if (m_report.status == VirusTotalReport::StatusNoAnswer) {
-        text += "\n\n" + tr("The request is sent by FortFirewall.exe: it must be allowed");
-    }
-
-    return text;
 }
 
 // The mask's path field doesn't show the file

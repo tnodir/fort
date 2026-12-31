@@ -7180,6 +7180,21 @@ A path added as a Program of its own stays apart.</source>
         <translation></translation>
     </message>
     <message>
+        <source>Up to 4 requests are sent per minute:
+the answer may come in a few minutes.</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Ask VirusTotal about the file by its SHA-256: the file isn&apos;t sent.
+
+The current file at this path is checked, not the running process&apos;s image.
+The engines&apos; result is kept for 7 days: it isn&apos;t requested again earlier.</source>
+        <translation></translation>
+    </message>
+</context>
+<context>
+    <name>VirusTotalReport</name>
+    <message>
         <source>No API key</source>
         <translation></translation>
     </message>
@@ -7200,11 +7215,6 @@ A path added as a Program of its own stays apart.</source>
         <translation></translation>
     </message>
     <message>
-        <source>Up to 4 requests are sent per minute:
-the answer may come in a few minutes.</source>
-        <translation></translation>
-    </message>
-    <message>
         <source>Try again after: %1</source>
         <translation></translation>
     </message>
@@ -7222,13 +7232,6 @@ the answer may come in a few minutes.</source>
     </message>
     <message>
         <source>Service requires the password</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Ask VirusTotal about the file by its SHA-256: the file isn&apos;t sent.
-
-The current file at this path is checked, not the running process&apos;s image.
-The engines&apos; result is kept for 7 days: it isn&apos;t requested again earlier.</source>
         <translation></translation>
     </message>
     <message>
