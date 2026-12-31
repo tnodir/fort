@@ -10,6 +10,7 @@
 #include <appinfo/appinfomanager.h>
 #include <appinfo/appinfoutil.h>
 #include <util/dateutil.h>
+#include <util/iconcache.h>
 #include <util/ioc/ioccontainer.h>
 
 class AppInfoCacheTest : public Test
@@ -207,6 +208,27 @@ TEST_F(AppInfoCacheTest, lookupMissedSignInfo)
     emit m_appInfoManager.lookupInfoFinished(appPath, appInfo, /*withSign=*/true);
 
     ASSERT_FALSE(m_appInfoCache.lookupAppInfo(appPath, info, /*withSign=*/true));
+}
+
+// The shown icon isn't replaced by the default one, while the info's icon is loaded
+TEST_F(AppInfoCacheTest, keptIcon)
+{
+    m_appInfoCache.appInfo(m_appPath);
+
+    const QIcon shownIcon("shown.png");
+    IconCache::insert(m_appPath, shownIcon);
+
+    AppInfo appInfo;
+    appInfo.iconId = 1;
+    emit m_appInfoManager.lookupInfoFinished(m_appPath, appInfo, /*withSign=*/false);
+
+    QIcon icon;
+    ASSERT_TRUE(IconCache::find(m_appPath, icon));
+    ASSERT_EQ(icon.cacheKey(), shownIcon.cacheKey());
+
+    // The unread file has no icon
+    emit m_appInfoManager.lookupInfoFinished(m_appPath, AppInfo(), /*withSign=*/false);
+    ASSERT_FALSE(IconCache::find(m_appPath, icon));
 }
 
 // The stored info doesn't look up the file, the later usual one does

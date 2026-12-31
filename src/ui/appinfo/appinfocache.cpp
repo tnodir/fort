@@ -209,9 +209,20 @@ void AppInfoCache::handleFinishedInfoLookup(
 
     *appInfo = info;
 
-    IconCache::remove(appPath); // invalidate cached icon
+    updateCachedIcon(appPath, info);
 
     emitCacheChanged();
+}
+
+// The shown icon stays, till the info's one is loaded: the default one doesn't blink instead
+void AppInfoCache::updateCachedIcon(const QString &appPath, const AppInfo &info)
+{
+    QIcon icon;
+    if (info.isValid() && IconCache::find(appPath, icon)) {
+        appInfoManager()->lookupAppIcon(appPath, info.iconId);
+    } else {
+        IconCache::remove(appPath);
+    }
 }
 
 // The windows look up the paths again, by the infos saved meanwhile

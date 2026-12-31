@@ -58,6 +58,8 @@ private:
 
     bool startLookup(const QString &appPath, bool withSign);
 
+    void updateCachedIcon(const QString &appPath, const AppInfo &info);
+
     void emitCacheChanged();
 
 private:
