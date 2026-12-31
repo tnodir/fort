@@ -1778,8 +1778,39 @@ Chỉ với quy tắc NRPT ở trên</translation>
 <context>
     <name>FileChangeField</name>
     <message>
-        <source>Accept the change</source>
-        <translation>Chấp nhận thay đổi</translation>
+        <source>Accept</source>
+        <extracomment>Accept the file&apos;s change</extracomment>
+        <translation>Chấp nhận</translation>
+    </message>
+    <message>
+        <source>Save the changed file as the program&apos;s one:
+without it the program alerts again</source>
+        <translation>Lưu tệp đã thay đổi làm tệp của chương trình:
+nếu không, chương trình sẽ lại gây cảnh báo</translation>
+    </message>
+    <message>
+        <source>another publisher</source>
+        <translation>nhà phát hành khác</translation>
+    </message>
+    <message>
+        <source>not found or not accessible</source>
+        <translation>không tìm thấy hoặc không truy cập được</translation>
+    </message>
+    <message>
+        <source>can&apos;t be verified</source>
+        <translation>không thể xác minh</translation>
+    </message>
+    <message>
+        <source>The program&apos;s other changed files alert one by one.
+To accept them all at once, check &quot;Accept all the files&apos; changes&quot;
+on the &quot;More&quot; tab.</source>
+        <translation>Các tệp đã thay đổi khác của chương trình gây cảnh báo lần lượt từng tệp.
+Để chấp nhận tất cả cùng lúc, hãy chọn &quot;Chấp nhận thay đổi của tất cả tệp&quot;
+trong thẻ &quot;Thêm&quot;.</translation>
+    </message>
+    <message>
+        <source>older version</source>
+        <translation>phiên bản cũ hơn</translation>
     </message>
     <message>
         <source>not signed</source>
@@ -1790,12 +1821,8 @@ Chỉ với quy tắc NRPT ở trên</translation>
         <translation>nhà phát hành đã thay đổi</translation>
     </message>
     <message>
-        <source>File changed</source>
-        <translation>Tệp đã thay đổi</translation>
-    </message>
-    <message>
-        <source>File changed: %1</source>
-        <translation>Tệp đã thay đổi: %1</translation>
+        <source>other content</source>
+        <translation>nội dung khác</translation>
     </message>
     <message>
         <source>Updated: %1 → %2, %3</source>
@@ -4169,6 +4196,10 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
     <message>
         <source>Publisher:</source>
         <translation>Nhà phát hành:</translation>
+    </message>
+    <message>
+        <source>File Change:</source>
+        <translation>Thay đổi tệp:</translation>
     </message>
     <message>
         <source>Name:</source>

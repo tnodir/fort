@@ -1778,8 +1778,39 @@ Fort Firewall のサービスは DNS のフィルター中に DNS クライア�
 <context>
     <name>FileChangeField</name>
     <message>
-        <source>Accept the change</source>
-        <translation>変更を承認</translation>
+        <source>Accept</source>
+        <extracomment>Accept the file&apos;s change</extracomment>
+        <translation>承認</translation>
+    </message>
+    <message>
+        <source>Save the changed file as the program&apos;s one:
+without it the program alerts again</source>
+        <translation>変更されたファイルをプログラムのファイルとして保存:
+保存しないと、プログラムが再び警告されます</translation>
+    </message>
+    <message>
+        <source>another publisher</source>
+        <translation>別の発行元</translation>
+    </message>
+    <message>
+        <source>not found or not accessible</source>
+        <translation>見つからないか、アクセスできません</translation>
+    </message>
+    <message>
+        <source>can&apos;t be verified</source>
+        <translation>確認できません</translation>
+    </message>
+    <message>
+        <source>The program&apos;s other changed files alert one by one.
+To accept them all at once, check &quot;Accept all the files&apos; changes&quot;
+on the &quot;More&quot; tab.</source>
+        <translation>プログラムの他の変更されたファイルは、1つずつ警告されます。
+すべてを一度に承認するには、「その他」タブの
+「すべてのファイルの変更を承認」をオンにします。</translation>
+    </message>
+    <message>
+        <source>older version</source>
+        <translation>古いバージョン</translation>
     </message>
     <message>
         <source>not signed</source>
@@ -1790,12 +1821,8 @@ Fort Firewall のサービスは DNS のフィルター中に DNS クライア�
         <translation>発行元の変更</translation>
     </message>
     <message>
-        <source>File changed</source>
-        <translation>ファイルが変更されました</translation>
-    </message>
-    <message>
-        <source>File changed: %1</source>
-        <translation>ファイルが変更されました: %1</translation>
+        <source>other content</source>
+        <translation>内容が異なる</translation>
     </message>
     <message>
         <source>Updated: %1 → %2, %3</source>
@@ -4169,6 +4196,10 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
     <message>
         <source>Publisher:</source>
         <translation>発行元:</translation>
+    </message>
+    <message>
+        <source>File Change:</source>
+        <translation>ファイルの変更:</translation>
     </message>
     <message>
         <source>Name:</source>

@@ -1707,7 +1707,35 @@ Only with the NRPT rule above</source>
 <context>
     <name>FileChangeField</name>
     <message>
-        <source>Accept the change</source>
+        <source>Accept</source>
+        <extracomment>Accept the file&apos;s change</extracomment>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Save the changed file as the program&apos;s one:
+without it the program alerts again</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>another publisher</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>not found or not accessible</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>can&apos;t be verified</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>The program&apos;s other changed files alert one by one.
+To accept them all at once, check &quot;Accept all the files&apos; changes&quot;
+on the &quot;More&quot; tab.</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>older version</source>
         <translation></translation>
     </message>
     <message>
@@ -1719,11 +1747,7 @@ Only with the NRPT rule above</source>
         <translation></translation>
     </message>
     <message>
-        <source>File changed</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>File changed: %1</source>
+        <source>other content</source>
         <translation></translation>
     </message>
     <message>
@@ -4075,6 +4099,10 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
     </message>
     <message>
         <source>Publisher:</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>File Change:</source>
         <translation></translation>
     </message>
     <message>

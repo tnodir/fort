@@ -1778,8 +1778,39 @@ Uniquement avec la règle NRPT ci-dessus</translation>
 <context>
     <name>FileChangeField</name>
     <message>
-        <source>Accept the change</source>
-        <translation>Accepter la modification</translation>
+        <source>Accept</source>
+        <extracomment>Accept the file&apos;s change</extracomment>
+        <translation>Accepter</translation>
+    </message>
+    <message>
+        <source>Save the changed file as the program&apos;s one:
+without it the program alerts again</source>
+        <translation>Enregistrer le fichier modifié comme celui du programme :
+sinon le programme déclenche une nouvelle alerte</translation>
+    </message>
+    <message>
+        <source>another publisher</source>
+        <translation>autre éditeur</translation>
+    </message>
+    <message>
+        <source>not found or not accessible</source>
+        <translation>introuvable ou inaccessible</translation>
+    </message>
+    <message>
+        <source>can&apos;t be verified</source>
+        <translation>impossible à vérifier</translation>
+    </message>
+    <message>
+        <source>The program&apos;s other changed files alert one by one.
+To accept them all at once, check &quot;Accept all the files&apos; changes&quot;
+on the &quot;More&quot; tab.</source>
+        <translation>Les autres fichiers modifiés du programme déclenchent une alerte un par un.
+Pour les accepter tous à la fois, cochez « Accepter les modifications de tous les fichiers »
+dans l&apos;onglet « Plus ».</translation>
+    </message>
+    <message>
+        <source>older version</source>
+        <translation>version antérieure</translation>
     </message>
     <message>
         <source>not signed</source>
@@ -1790,12 +1821,8 @@ Uniquement avec la règle NRPT ci-dessus</translation>
         <translation>éditeur modifié</translation>
     </message>
     <message>
-        <source>File changed</source>
-        <translation>Fichier modifié</translation>
-    </message>
-    <message>
-        <source>File changed: %1</source>
-        <translation>Fichier modifié : %1</translation>
+        <source>other content</source>
+        <translation>autre contenu</translation>
     </message>
     <message>
         <source>Updated: %1 → %2, %3</source>
@@ -4169,6 +4196,10 @@ pour que le trafic soit bloqué avant le démarrage du pare-feu et pendant son a
     <message>
         <source>Publisher:</source>
         <translation>Éditeur :</translation>
+    </message>
+    <message>
+        <source>File Change:</source>
+        <translation>Fichier modifié :</translation>
     </message>
     <message>
         <source>Name:</source>

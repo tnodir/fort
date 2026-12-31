@@ -1778,8 +1778,39 @@ Doar cu regula NRPT de mai sus</translation>
 <context>
     <name>FileChangeField</name>
     <message>
-        <source>Accept the change</source>
-        <translation>Acceptă modificarea</translation>
+        <source>Accept</source>
+        <extracomment>Accept the file&apos;s change</extracomment>
+        <translation>Acceptă</translation>
+    </message>
+    <message>
+        <source>Save the changed file as the program&apos;s one:
+without it the program alerts again</source>
+        <translation>Salvează fișierul modificat ca fișier al programului:
+altfel programul declanșează din nou o alertă</translation>
+    </message>
+    <message>
+        <source>another publisher</source>
+        <translation>alt editor</translation>
+    </message>
+    <message>
+        <source>not found or not accessible</source>
+        <translation>negăsit sau inaccesibil</translation>
+    </message>
+    <message>
+        <source>can&apos;t be verified</source>
+        <translation>nu poate fi verificat</translation>
+    </message>
+    <message>
+        <source>The program&apos;s other changed files alert one by one.
+To accept them all at once, check &quot;Accept all the files&apos; changes&quot;
+on the &quot;More&quot; tab.</source>
+        <translation>Celelalte fișiere modificate ale programului declanșează alerte unul câte unul.
+Pentru a le accepta pe toate odată, bifează „Acceptă modificările tuturor fișierelor”
+în fila „Mai mult”.</translation>
+    </message>
+    <message>
+        <source>older version</source>
+        <translation>versiune mai veche</translation>
     </message>
     <message>
         <source>not signed</source>
@@ -1790,12 +1821,8 @@ Doar cu regula NRPT de mai sus</translation>
         <translation>editor schimbat</translation>
     </message>
     <message>
-        <source>File changed</source>
-        <translation>Fișier modificat</translation>
-    </message>
-    <message>
-        <source>File changed: %1</source>
-        <translation>Fișier modificat: %1</translation>
+        <source>other content</source>
+        <translation>alt conținut</translation>
     </message>
     <message>
         <source>Updated: %1 → %2, %3</source>
@@ -4169,6 +4196,10 @@ astfel încât traficul să fie blocat înainte de pornirea firewall-ului și c�
     <message>
         <source>Publisher:</source>
         <translation>Editor:</translation>
+    </message>
+    <message>
+        <source>File Change:</source>
+        <translation>Modificare fișier:</translation>
     </message>
     <message>
         <source>Name:</source>

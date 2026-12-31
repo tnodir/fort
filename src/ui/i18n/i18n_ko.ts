@@ -1778,8 +1778,39 @@ Fort Firewall 서비스는 DNS를 필터링하는 동안 DNS 클라이언트의 
 <context>
     <name>FileChangeField</name>
     <message>
-        <source>Accept the change</source>
-        <translation>변경 수락</translation>
+        <source>Accept</source>
+        <extracomment>Accept the file&apos;s change</extracomment>
+        <translation>수락</translation>
+    </message>
+    <message>
+        <source>Save the changed file as the program&apos;s one:
+without it the program alerts again</source>
+        <translation>변경된 파일을 프로그램의 파일로 저장:
+저장하지 않으면 프로그램 알림이 다시 표시됩니다</translation>
+    </message>
+    <message>
+        <source>another publisher</source>
+        <translation>다른 게시자</translation>
+    </message>
+    <message>
+        <source>not found or not accessible</source>
+        <translation>찾을 수 없거나 액세스할 수 없음</translation>
+    </message>
+    <message>
+        <source>can&apos;t be verified</source>
+        <translation>확인할 수 없음</translation>
+    </message>
+    <message>
+        <source>The program&apos;s other changed files alert one by one.
+To accept them all at once, check &quot;Accept all the files&apos; changes&quot;
+on the &quot;More&quot; tab.</source>
+        <translation>프로그램의 변경된 다른 파일은 하나씩 알림이 표시됩니다.
+한 번에 모두 수락하려면 &quot;더 보기&quot; 탭에서
+&quot;모든 파일의 변경 수락&quot;을 선택하세요.</translation>
+    </message>
+    <message>
+        <source>older version</source>
+        <translation>이전 버전</translation>
     </message>
     <message>
         <source>not signed</source>
@@ -1790,12 +1821,8 @@ Fort Firewall 서비스는 DNS를 필터링하는 동안 DNS 클라이언트의 
         <translation>게시자 변경됨</translation>
     </message>
     <message>
-        <source>File changed</source>
-        <translation>파일 변경됨</translation>
-    </message>
-    <message>
-        <source>File changed: %1</source>
-        <translation>파일 변경됨: %1</translation>
+        <source>other content</source>
+        <translation>다른 내용</translation>
     </message>
     <message>
         <source>Updated: %1 → %2, %3</source>
@@ -4169,6 +4196,10 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
     <message>
         <source>Publisher:</source>
         <translation>게시자:</translation>
+    </message>
+    <message>
+        <source>File Change:</source>
+        <translation>파일 변경:</translation>
     </message>
     <message>
         <source>Name:</source>

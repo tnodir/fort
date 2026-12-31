@@ -1778,8 +1778,39 @@ Samo s pravilom NRPT zgoraj</translation>
 <context>
     <name>FileChangeField</name>
     <message>
-        <source>Accept the change</source>
-        <translation>Sprejmi spremembo</translation>
+        <source>Accept</source>
+        <extracomment>Accept the file&apos;s change</extracomment>
+        <translation>Sprejmi</translation>
+    </message>
+    <message>
+        <source>Save the changed file as the program&apos;s one:
+without it the program alerts again</source>
+        <translation>Shrani spremenjeno datoteko kot datoteko programa:
+sicer program znova sproži opozorilo</translation>
+    </message>
+    <message>
+        <source>another publisher</source>
+        <translation>drug izdajatelj</translation>
+    </message>
+    <message>
+        <source>not found or not accessible</source>
+        <translation>ni najdena ali ni dostopna</translation>
+    </message>
+    <message>
+        <source>can&apos;t be verified</source>
+        <translation>ni je mogoče preveriti</translation>
+    </message>
+    <message>
+        <source>The program&apos;s other changed files alert one by one.
+To accept them all at once, check &quot;Accept all the files&apos; changes&quot;
+on the &quot;More&quot; tab.</source>
+        <translation>Druge spremenjene datoteke programa sprožijo opozorila posamično.
+Če želite sprejeti vse hkrati, označite »Sprejmi spremembe vseh datotek«
+na zavihku »Več«.</translation>
+    </message>
+    <message>
+        <source>older version</source>
+        <translation>starejša različica</translation>
     </message>
     <message>
         <source>not signed</source>
@@ -1790,12 +1821,8 @@ Samo s pravilom NRPT zgoraj</translation>
         <translation>izdajatelj je spremenjen</translation>
     </message>
     <message>
-        <source>File changed</source>
-        <translation>Datoteka je spremenjena</translation>
-    </message>
-    <message>
-        <source>File changed: %1</source>
-        <translation>Datoteka je spremenjena: %1</translation>
+        <source>other content</source>
+        <translation>druga vsebina</translation>
     </message>
     <message>
         <source>Updated: %1 → %2, %3</source>
@@ -4169,6 +4196,10 @@ da je promet blokiran pred zagonom požarnega zidu in medtem ko je ustavljen</tr
     <message>
         <source>Publisher:</source>
         <translation>Izdajatelj:</translation>
+    </message>
+    <message>
+        <source>File Change:</source>
+        <translation>Sprememba datoteke:</translation>
     </message>
     <message>
         <source>Name:</source>

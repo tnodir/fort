@@ -1778,8 +1778,39 @@ Only with the NRPT rule above</source>
 <context>
     <name>FileChangeField</name>
     <message>
-        <source>Accept the change</source>
-        <translation>Принять изменение</translation>
+        <source>Accept</source>
+        <extracomment>Accept the file&apos;s change</extracomment>
+        <translation>Принять</translation>
+    </message>
+    <message>
+        <source>Save the changed file as the program&apos;s one:
+without it the program alerts again</source>
+        <translation>Сохранить изменённый файл как файл программы:
+без этого программа снова вызовет оповещение</translation>
+    </message>
+    <message>
+        <source>another publisher</source>
+        <translation>другой издатель</translation>
+    </message>
+    <message>
+        <source>not found or not accessible</source>
+        <translation>не найден или недоступен</translation>
+    </message>
+    <message>
+        <source>can&apos;t be verified</source>
+        <translation>не удаётся проверить</translation>
+    </message>
+    <message>
+        <source>The program&apos;s other changed files alert one by one.
+To accept them all at once, check &quot;Accept all the files&apos; changes&quot;
+on the &quot;More&quot; tab.</source>
+        <translation>Другие изменённые файлы программы вызывают оповещения по одному.
+Чтобы принять их все сразу, отметьте «Принять изменения всех файлов»
+на вкладке «Дополнительно».</translation>
+    </message>
+    <message>
+        <source>older version</source>
+        <translation>более старая версия</translation>
     </message>
     <message>
         <source>not signed</source>
@@ -1790,12 +1821,8 @@ Only with the NRPT rule above</source>
         <translation>издатель изменён</translation>
     </message>
     <message>
-        <source>File changed</source>
-        <translation>Файл изменён</translation>
-    </message>
-    <message>
-        <source>File changed: %1</source>
-        <translation>Файл изменён: %1</translation>
+        <source>other content</source>
+        <translation>другое содержимое</translation>
     </message>
     <message>
         <source>Updated: %1 → %2, %3</source>
@@ -4169,6 +4196,10 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
     <message>
         <source>Publisher:</source>
         <translation>Издатель:</translation>
+    </message>
+    <message>
+        <source>File Change:</source>
+        <translation>Изменение файла:</translation>
     </message>
     <message>
         <source>Name:</source>

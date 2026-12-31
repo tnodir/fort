@@ -1778,8 +1778,39 @@ Fort Firewall 服务在过滤 DNS 时设置 DNS 客户端的“AllowUnqualifiedQ
 <context>
     <name>FileChangeField</name>
     <message>
-        <source>Accept the change</source>
-        <translation>接受更改</translation>
+        <source>Accept</source>
+        <extracomment>Accept the file&apos;s change</extracomment>
+        <translation>接受</translation>
+    </message>
+    <message>
+        <source>Save the changed file as the program&apos;s one:
+without it the program alerts again</source>
+        <translation>将更改后的文件保存为应用程序的文件：
+否则应用程序会再次触发提示</translation>
+    </message>
+    <message>
+        <source>another publisher</source>
+        <translation>其他发布者</translation>
+    </message>
+    <message>
+        <source>not found or not accessible</source>
+        <translation>未找到或无法访问</translation>
+    </message>
+    <message>
+        <source>can&apos;t be verified</source>
+        <translation>无法验证</translation>
+    </message>
+    <message>
+        <source>The program&apos;s other changed files alert one by one.
+To accept them all at once, check &quot;Accept all the files&apos; changes&quot;
+on the &quot;More&quot; tab.</source>
+        <translation>应用程序的其他已更改文件会逐个触发提示。
+要一次全部接受，请在“更多”选项卡中
+勾选“接受所有文件的更改”。</translation>
+    </message>
+    <message>
+        <source>older version</source>
+        <translation>较旧版本</translation>
     </message>
     <message>
         <source>not signed</source>
@@ -1790,12 +1821,8 @@ Fort Firewall 服务在过滤 DNS 时设置 DNS 客户端的“AllowUnqualifiedQ
         <translation>发布者已更改</translation>
     </message>
     <message>
-        <source>File changed</source>
-        <translation>文件已更改</translation>
-    </message>
-    <message>
-        <source>File changed: %1</source>
-        <translation>文件已更改：%1</translation>
+        <source>other content</source>
+        <translation>内容不同</translation>
     </message>
     <message>
         <source>Updated: %1 → %2, %3</source>
@@ -4169,6 +4196,10 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
     <message>
         <source>Publisher:</source>
         <translation>发布者：</translation>
+    </message>
+    <message>
+        <source>File Change:</source>
+        <translation>文件更改：</translation>
     </message>
     <message>
         <source>Name:</source>

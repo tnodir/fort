@@ -1778,8 +1778,39 @@ Solo con la regola NRPT sopra</translation>
 <context>
     <name>FileChangeField</name>
     <message>
-        <source>Accept the change</source>
-        <translation>Accetta la modifica</translation>
+        <source>Accept</source>
+        <extracomment>Accept the file&apos;s change</extracomment>
+        <translation>Accetta</translation>
+    </message>
+    <message>
+        <source>Save the changed file as the program&apos;s one:
+without it the program alerts again</source>
+        <translation>Salva il file modificato come quello del programma:
+altrimenti il programma genera un nuovo avviso</translation>
+    </message>
+    <message>
+        <source>another publisher</source>
+        <translation>altro autore</translation>
+    </message>
+    <message>
+        <source>not found or not accessible</source>
+        <translation>non trovato o non accessibile</translation>
+    </message>
+    <message>
+        <source>can&apos;t be verified</source>
+        <translation>impossibile verificarlo</translation>
+    </message>
+    <message>
+        <source>The program&apos;s other changed files alert one by one.
+To accept them all at once, check &quot;Accept all the files&apos; changes&quot;
+on the &quot;More&quot; tab.</source>
+        <translation>Gli altri file modificati del programma generano un avviso uno alla volta.
+Per accettarli tutti insieme, seleziona &quot;Accetta le modifiche di tutti i file&quot;
+nella scheda &quot;Altro&quot;.</translation>
+    </message>
+    <message>
+        <source>older version</source>
+        <translation>versione precedente</translation>
     </message>
     <message>
         <source>not signed</source>
@@ -1790,12 +1821,8 @@ Solo con la regola NRPT sopra</translation>
         <translation>autore cambiato</translation>
     </message>
     <message>
-        <source>File changed</source>
-        <translation>File modificato</translation>
-    </message>
-    <message>
-        <source>File changed: %1</source>
-        <translation>File modificato: %1</translation>
+        <source>other content</source>
+        <translation>altro contenuto</translation>
     </message>
     <message>
         <source>Updated: %1 → %2, %3</source>
@@ -4169,6 +4196,10 @@ così il traffico è bloccato prima dell&apos;avvio del firewall e mentre è fer
     <message>
         <source>Publisher:</source>
         <translation>Autore:</translation>
+    </message>
+    <message>
+        <source>File Change:</source>
+        <translation>Modifica del file:</translation>
     </message>
     <message>
         <source>Name:</source>

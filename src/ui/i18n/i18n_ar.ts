@@ -1778,8 +1778,39 @@ Only with the NRPT rule above</source>
 <context>
     <name>FileChangeField</name>
     <message>
-        <source>Accept the change</source>
-        <translation>قبول التغيير</translation>
+        <source>Accept</source>
+        <extracomment>Accept the file&apos;s change</extracomment>
+        <translation>قبول</translation>
+    </message>
+    <message>
+        <source>Save the changed file as the program&apos;s one:
+without it the program alerts again</source>
+        <translation>حفظ الملف المتغيّر كملف للبرنامج:
+بدون ذلك ينبّه البرنامج مجددًا</translation>
+    </message>
+    <message>
+        <source>another publisher</source>
+        <translation>ناشر آخر</translation>
+    </message>
+    <message>
+        <source>not found or not accessible</source>
+        <translation>غير موجود أو يتعذّر الوصول إليه</translation>
+    </message>
+    <message>
+        <source>can&apos;t be verified</source>
+        <translation>يتعذّر التحقق منه</translation>
+    </message>
+    <message>
+        <source>The program&apos;s other changed files alert one by one.
+To accept them all at once, check &quot;Accept all the files&apos; changes&quot;
+on the &quot;More&quot; tab.</source>
+        <translation>تنبّه ملفات البرنامج المتغيّرة الأخرى واحدًا تلو الآخر.
+لقبولها جميعًا دفعة واحدة، حدّد «قبول تغييرات جميع الملفات»
+في تبويب «المزيد».</translation>
+    </message>
+    <message>
+        <source>older version</source>
+        <translation>إصدار أقدم</translation>
     </message>
     <message>
         <source>not signed</source>
@@ -1790,12 +1821,8 @@ Only with the NRPT rule above</source>
         <translation>تغيّر الناشر</translation>
     </message>
     <message>
-        <source>File changed</source>
-        <translation>تغيّر الملف</translation>
-    </message>
-    <message>
-        <source>File changed: %1</source>
-        <translation>تغيّر الملف: %1</translation>
+        <source>other content</source>
+        <translation>محتوى آخر</translation>
     </message>
     <message>
         <source>Updated: %1 → %2, %3</source>
@@ -4169,6 +4196,10 @@ so the traffic is blocked before the firewall starts and while it is stopped</so
     <message>
         <source>Publisher:</source>
         <translation>الناشر:</translation>
+    </message>
+    <message>
+        <source>File Change:</source>
+        <translation>تغيّر الملف:</translation>
     </message>
     <message>
         <source>Name:</source>

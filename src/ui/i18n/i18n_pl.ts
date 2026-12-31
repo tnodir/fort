@@ -1778,8 +1778,39 @@ Tylko z regułą NRPT powyżej</translation>
 <context>
     <name>FileChangeField</name>
     <message>
-        <source>Accept the change</source>
-        <translation>Zaakceptuj zmianę</translation>
+        <source>Accept</source>
+        <extracomment>Accept the file&apos;s change</extracomment>
+        <translation>Zaakceptuj</translation>
+    </message>
+    <message>
+        <source>Save the changed file as the program&apos;s one:
+without it the program alerts again</source>
+        <translation>Zapisz zmieniony plik jako plik programu:
+bez tego program ponownie wywoła alert</translation>
+    </message>
+    <message>
+        <source>another publisher</source>
+        <translation>inny wydawca</translation>
+    </message>
+    <message>
+        <source>not found or not accessible</source>
+        <translation>nie znaleziono lub brak dostępu</translation>
+    </message>
+    <message>
+        <source>can&apos;t be verified</source>
+        <translation>nie można zweryfikować</translation>
+    </message>
+    <message>
+        <source>The program&apos;s other changed files alert one by one.
+To accept them all at once, check &quot;Accept all the files&apos; changes&quot;
+on the &quot;More&quot; tab.</source>
+        <translation>Inne zmienione pliki programu wywołują alerty po kolei.
+Aby zaakceptować wszystkie naraz, zaznacz „Zaakceptuj zmiany wszystkich plików”
+na karcie „Więcej”.</translation>
+    </message>
+    <message>
+        <source>older version</source>
+        <translation>starsza wersja</translation>
     </message>
     <message>
         <source>not signed</source>
@@ -1790,12 +1821,8 @@ Tylko z regułą NRPT powyżej</translation>
         <translation>zmieniony wydawca</translation>
     </message>
     <message>
-        <source>File changed</source>
-        <translation>Plik zmieniony</translation>
-    </message>
-    <message>
-        <source>File changed: %1</source>
-        <translation>Plik zmieniony: %1</translation>
+        <source>other content</source>
+        <translation>inna zawartość</translation>
     </message>
     <message>
         <source>Updated: %1 → %2, %3</source>
@@ -4169,6 +4196,10 @@ aby ruch był blokowany przed startem zapory i gdy jest zatrzymana</translation>
     <message>
         <source>Publisher:</source>
         <translation>Wydawca:</translation>
+    </message>
+    <message>
+        <source>File Change:</source>
+        <translation>Zmiana pliku:</translation>
     </message>
     <message>
         <source>Name:</source>
