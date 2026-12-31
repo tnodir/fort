@@ -310,6 +310,55 @@ TEST_F(PendingConnManagerTest, putOffAlertedApp)
     ASSERT_EQ(pendingAppId(), app.appId);
 }
 
+// The mask's alert is put off with its file: another file's one is shown in the pause too
+TEST_F(PendingConnManagerTest, putOffAlertFile)
+{
+    const QString aPath = "C:\\test\\a.exe";
+    const QString bPath = "C:\\test\\b.exe";
+
+    const App app = addApp("C:\\test\\**");
+    ASSERT_TRUE(m_confAppManager.addAlertedApp(app.appId, aPath));
+
+    logConn(app, /*flowId=*/1, /*appAsked=*/true);
+    ASSERT_TRUE(waitConnsCount(1));
+
+    m_putOffAlerts.putOffApp(app.connApp());
+
+    // The put off file stays the alert's one
+    ASSERT_TRUE(m_confAppManager.addAlertedApp(app.appId, bPath));
+    ASSERT_FALSE(m_putOffAlerts.hasAlertApp());
+
+    QSignalSpy spy(&m_confAppManager, &ConfAppManager::appUpdated);
+
+    ASSERT_TRUE(m_confAppManager.resetAlertedAppFile(app.appId, aPath));
+    ASSERT_TRUE(m_confAppManager.addAlertedApp(app.appId, bPath));
+    ASSERT_EQ(m_putOffAlerts.alertAppId(), app.appId);
+    ASSERT_EQ(pendingAppId(), app.appId);
+
+    // The replaced file's alert is a new one, when it's back
+    ASSERT_TRUE(spy.wait());
+    ASSERT_TRUE(m_confAppManager.resetAlertedAppFile(app.appId, bPath));
+    ASSERT_TRUE(m_confAppManager.addAlertedApp(app.appId, aPath));
+    ASSERT_EQ(m_putOffAlerts.alertAppId(), app.appId);
+
+    m_putOffAlerts.putOffApp(app.connApp());
+    ASSERT_FALSE(m_putOffAlerts.hasAlertApp());
+}
+
+// The put off alert is accepted elsewhere and another file is alerted at once, before the update
+TEST_F(PendingConnManagerTest, putOffAcceptedAlertFile)
+{
+    App app = addApp("C:\\test\\**");
+    ASSERT_TRUE(m_confAppManager.addAlertedApp(app.appId, "C:\\test\\a.exe"));
+
+    m_putOffAlerts.putOffApp(app.connApp());
+    ASSERT_EQ(m_putOffAlerts.alertAppId(), 0);
+
+    updateApp(app, App::ActionAllow);
+    ASSERT_TRUE(m_confAppManager.addAlertedApp(app.appId, "C:\\test\\b.exe"));
+    ASSERT_EQ(m_putOffAlerts.alertAppId(), app.appId);
+}
+
 // The program's paused connections are decided: its next one isn't put off
 TEST_F(PendingConnManagerTest, putOffAlert)
 {

@@ -7,6 +7,8 @@
 #include <util/classhelpers.h>
 #include <util/conf/connapp.h>
 
+class App;
+
 // The programs not shown by the Alert Program window on its own: closed by the user without an
 // answer or deleted. They are shown again by a new alert or by a connection paused after the pause.
 class PutOffAlerts : public QObject
@@ -45,8 +47,12 @@ private:
         // The connections paused in the pause are timed out too, no alert to put off
         bool isExpired(qint64 expireTime) const { return !alerted && endTime <= expireTime; }
 
+        // Alerted after it was put off or by another file
+        bool isNewAlert(const App &curApp) const;
+
         bool alerted = false; // when put off: another alert is a new one
         qint64 endTime = 0;
+        QString alertFilePath; // when put off
         ConnApp app;
     };
 

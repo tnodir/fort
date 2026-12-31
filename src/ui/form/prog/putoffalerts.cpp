@@ -14,16 +14,16 @@ using namespace Fort;
 
 namespace {
 
-bool isAppAlerted(const ConnApp &app)
-{
-    return confAppManager()->appByConnApp(app).isAlertAsked();
-}
-
 qint64 pauseEndTime()
 {
     return DateUtil::getUnixTime() + conf().askToConnectSeconds();
 }
 
+}
+
+bool PutOffAlerts::PutOffApp::isNewAlert(const App &curApp) const
+{
+    return curApp.isAlertAsked() && (!alerted || alertFilePath != curApp.alertFilePath);
 }
 
 PutOffAlerts::PutOffAlerts(QObject *parent) : QObject(parent) { }
@@ -92,7 +92,10 @@ void PutOffAlerts::addCurrentApp(const ConnApp &app, qint64 endTime)
     // The program may be added meanwhile
     const App curApp = confAppManager()->appByConnApp(app);
 
-    addApp({ .alerted = curApp.isAlertAsked(), .endTime = endTime, .app = curApp.connApp() });
+    addApp({ .alerted = curApp.isAlertAsked(),
+            .endTime = endTime,
+            .alertFilePath = curApp.alertFilePath,
+            .app = curApp.connApp() });
 }
 
 void PutOffAlerts::addApp(const PutOffApp &putOffApp)
@@ -123,24 +126,25 @@ bool PutOffAlerts::isPutOff(const ConnApp &app, qint64 lastConnTime) const
     if (!putOffApp || lastConnTime > putOffApp->endTime)
         return false;
 
-    return putOffApp->alerted || !isAppAlerted(app);
+    return !putOffApp->isNewAlert(confAppManager()->appByConnApp(app));
 }
 
 bool PutOffAlerts::isAlertPutOff(qint64 appId) const
 {
     const PutOffApp *putOffApp = findApp({ .confAppId = appId });
 
-    return putOffApp && putOffApp->alerted;
+    return putOffApp && !putOffApp->isNewAlert(confAppManager()->appById(appId));
 }
 
 void PutOffAlerts::updateAlerted()
 {
-    if (m_apps.isEmpty())
-        return;
+    // Answered elsewhere, e.g. in the Programs window, or alerted by another file
+    m_apps.removeIf([](const PutOffApp &v) {
+        if (!v.alerted)
+            return false;
 
-    const auto appIdList = confAppManager()->alertedAppIds(/*onlyAsked=*/true);
+        const App curApp = confAppManager()->appById(v.app.confAppId);
 
-    // Answered elsewhere, e.g. in the Programs window
-    m_apps.removeIf(
-            [&](const PutOffApp &v) { return v.alerted && !appIdList.contains(v.app.confAppId); });
+        return !curApp.isAlertAsked() || v.isNewAlert(curApp);
+    });
 }
