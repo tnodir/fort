@@ -6270,6 +6270,14 @@ astfel încât Fort să îl vadă separat de celelalte servicii</translation>
         <translation>Găsește pentru programe adresele numelor de gazde. Când este blocat, site-urile nu se deschid.</translation>
     </message>
     <message>
+        <source>Gets the computer&apos;s network address from the router. When it&apos;s blocked, the network connection may be lost.</source>
+        <translation>Obține de la router adresa de rețea a calculatorului. Când este blocat, conexiunea la rețea se poate pierde.</translation>
+    </message>
+    <message>
+        <source>Checks the Internet access. When it&apos;s blocked, Windows and some programs may take the computer as offline.</source>
+        <translation>Verifică accesul la internet. Când este blocat, Windows și unele programe pot considera calculatorul offline.</translation>
+    </message>
+    <message>
         <source>Synchronizes the computer&apos;s clock. With a wrong time the secure connections fail.</source>
         <translation>Sincronizează ceasul calculatorului. Cu o oră greșită, conexiunile securizate eșuează.</translation>
     </message>

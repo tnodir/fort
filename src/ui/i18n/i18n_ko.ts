@@ -6269,6 +6269,14 @@ Fort가 다른 서비스와 별도로 볼 수 있게 함</translation>
         <translation>프로그램을 위해 호스트 이름의 주소를 찾습니다. 차단하면 사이트가 열리지 않습니다.</translation>
     </message>
     <message>
+        <source>Gets the computer&apos;s network address from the router. When it&apos;s blocked, the network connection may be lost.</source>
+        <translation>라우터에서 컴퓨터의 네트워크 주소를 받습니다. 차단하면 네트워크 연결이 끊길 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>Checks the Internet access. When it&apos;s blocked, Windows and some programs may take the computer as offline.</source>
+        <translation>인터넷 접속을 확인합니다. 차단하면 Windows와 일부 프로그램이 컴퓨터를 오프라인으로 볼 수 있습니다.</translation>
+    </message>
+    <message>
         <source>Synchronizes the computer&apos;s clock. With a wrong time the secure connections fail.</source>
         <translation>컴퓨터의 시계를 동기화합니다. 시간이 틀리면 보안 연결에 실패합니다.</translation>
     </message>

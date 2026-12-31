@@ -6270,6 +6270,14 @@ così Fort lo vede separatamente dagli altri servizi</translation>
         <translation>Trova per i programmi gli indirizzi dei nomi host. Se è bloccato, i siti non si aprono.</translation>
     </message>
     <message>
+        <source>Gets the computer&apos;s network address from the router. When it&apos;s blocked, the network connection may be lost.</source>
+        <translation>Ottiene dal router l&apos;indirizzo di rete del computer. Se è bloccato, la connessione di rete può andare persa.</translation>
+    </message>
+    <message>
+        <source>Checks the Internet access. When it&apos;s blocked, Windows and some programs may take the computer as offline.</source>
+        <translation>Verifica l&apos;accesso a Internet. Se è bloccato, Windows e alcuni programmi possono considerare il computer offline.</translation>
+    </message>
+    <message>
         <source>Synchronizes the computer&apos;s clock. With a wrong time the secure connections fail.</source>
         <translation>Sincronizza l&apos;orologio del computer. Con un&apos;ora errata le connessioni sicure non riescono.</translation>
     </message>

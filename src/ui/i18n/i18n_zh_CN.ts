@@ -6266,6 +6266,14 @@ so Fort can see it separately from the other services</source>
         <translation>为应用程序查找主机名对应的地址。若被阻止，网站将无法打开。</translation>
     </message>
     <message>
+        <source>Gets the computer&apos;s network address from the router. When it&apos;s blocked, the network connection may be lost.</source>
+        <translation>从路由器获取计算机的网络地址。若被阻止，网络连接可能会中断。</translation>
+    </message>
+    <message>
+        <source>Checks the Internet access. When it&apos;s blocked, Windows and some programs may take the computer as offline.</source>
+        <translation>检查互联网访问。若被阻止，Windows 和某些应用程序可能会认为计算机处于离线状态。</translation>
+    </message>
+    <message>
         <source>Synchronizes the computer&apos;s clock. With a wrong time the secure connections fail.</source>
         <translation>同步计算机时钟。时间错误会导致安全连接失败。</translation>
     </message>

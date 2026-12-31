@@ -6268,6 +6268,14 @@ böylece Fort onu diğer hizmetlerden ayrı görebilir</translation>
         <translation>Programlar için host adlarının adreslerini bulur. Engellenirse siteler açılmaz.</translation>
     </message>
     <message>
+        <source>Gets the computer&apos;s network address from the router. When it&apos;s blocked, the network connection may be lost.</source>
+        <translation>Bilgisayarın ağ adresini yönlendiriciden alır. Engellenirse ağ bağlantısı kesilebilir.</translation>
+    </message>
+    <message>
+        <source>Checks the Internet access. When it&apos;s blocked, Windows and some programs may take the computer as offline.</source>
+        <translation>İnternet erişimini denetler. Engellenirse Windows ve bazı programlar bilgisayarı çevrimdışı sayabilir.</translation>
+    </message>
+    <message>
         <source>Synchronizes the computer&apos;s clock. With a wrong time the secure connections fail.</source>
         <translation>Bilgisayarın saatini eşitler. Saat yanlışsa güvenli bağlantılar başarısız olur.</translation>
     </message>

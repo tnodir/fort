@@ -6269,6 +6269,14 @@ so Fort can see it separately from the other services</source>
         <translation>العثور على عناوين أسماء المضيفين للبرامج. عند حظرها لا تُفتح المواقع.</translation>
     </message>
     <message>
+        <source>Gets the computer&apos;s network address from the router. When it&apos;s blocked, the network connection may be lost.</source>
+        <translation>الحصول على عنوان الشبكة للكمبيوتر من الموجّه. عند حظرها قد ينقطع الاتصال بالشبكة.</translation>
+    </message>
+    <message>
+        <source>Checks the Internet access. When it&apos;s blocked, Windows and some programs may take the computer as offline.</source>
+        <translation>التحقق من الوصول إلى الإنترنت. عند حظرها قد يعتبر Windows وبعض البرامج الكمبيوتر غير متصل.</translation>
+    </message>
+    <message>
         <source>Synchronizes the computer&apos;s clock. With a wrong time the secure connections fail.</source>
         <translation>مزامنة ساعة الكمبيوتر. عند خطأ الوقت تفشل الاتصالات الآمنة.</translation>
     </message>

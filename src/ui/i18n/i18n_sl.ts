@@ -6270,6 +6270,14 @@ da jo Fort vidi ločeno od drugih storitev</translation>
         <translation>Za programe poišče naslove imen gostiteljev. Če je blokirana, se spletna mesta ne odprejo.</translation>
     </message>
     <message>
+        <source>Gets the computer&apos;s network address from the router. When it&apos;s blocked, the network connection may be lost.</source>
+        <translation>Od usmerjevalnika pridobi omrežni naslov računalnika. Če je blokirana, se lahko omrežna povezava izgubi.</translation>
+    </message>
+    <message>
+        <source>Checks the Internet access. When it&apos;s blocked, Windows and some programs may take the computer as offline.</source>
+        <translation>Preverja dostop do interneta. Če je blokirana, lahko Windows in nekateri programi menijo, da računalnik nima povezave.</translation>
+    </message>
+    <message>
         <source>Synchronizes the computer&apos;s clock. With a wrong time the secure connections fail.</source>
         <translation>Sinhronizira uro računalnika. Pri napačnem času varne povezave ne uspejo.</translation>
     </message>

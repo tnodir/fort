@@ -6270,6 +6270,14 @@ Fort が他のサービスと区別して認識できるようにする</transla
         <translation>プログラムのためにホスト名のアドレスを調べます。ブロックするとサイトが開けません。</translation>
     </message>
     <message>
+        <source>Gets the computer&apos;s network address from the router. When it&apos;s blocked, the network connection may be lost.</source>
+        <translation>ルーターからコンピューターのネットワークアドレスを取得します。ブロックするとネットワーク接続が失われることがあります。</translation>
+    </message>
+    <message>
+        <source>Checks the Internet access. When it&apos;s blocked, Windows and some programs may take the computer as offline.</source>
+        <translation>インターネットへのアクセスを確認します。ブロックすると、Windowsや一部のプログラムがコンピューターをオフラインと見なすことがあります。</translation>
+    </message>
+    <message>
         <source>Synchronizes the computer&apos;s clock. With a wrong time the secure connections fail.</source>
         <translation>コンピューターの時計を同期します。時刻が正しくないと安全な接続に失敗します。</translation>
     </message>

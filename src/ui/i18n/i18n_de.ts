@@ -6272,6 +6272,14 @@ damit Fort ihn getrennt von den anderen Diensten sehen kann</translation>
         <translation>Ermittelt für die Programme die Adressen zu den Hostnamen. Wird er blockiert, öffnen sich die Seiten nicht.</translation>
     </message>
     <message>
+        <source>Gets the computer&apos;s network address from the router. When it&apos;s blocked, the network connection may be lost.</source>
+        <translation>Bezieht die Netzwerkadresse des Computers vom Router. Wird er blockiert, kann die Netzwerkverbindung verloren gehen.</translation>
+    </message>
+    <message>
+        <source>Checks the Internet access. When it&apos;s blocked, Windows and some programs may take the computer as offline.</source>
+        <translation>Prüft den Internetzugang. Wird er blockiert, können Windows und einige Programme den Computer für offline halten.</translation>
+    </message>
+    <message>
         <source>Synchronizes the computer&apos;s clock. With a wrong time the secure connections fail.</source>
         <translation>Synchronisiert die Uhr des Computers. Bei falscher Uhrzeit schlagen sichere Verbindungen fehl.</translation>
     </message>

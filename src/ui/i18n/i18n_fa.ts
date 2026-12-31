@@ -6269,6 +6269,14 @@ so Fort can see it separately from the other services</source>
         <translation>نشانی نام میزبان‌ها را برای برنامه‌ها پیدا می‌کند. اگر مسدود شود، سایت‌ها باز نمی‌شوند.</translation>
     </message>
     <message>
+        <source>Gets the computer&apos;s network address from the router. When it&apos;s blocked, the network connection may be lost.</source>
+        <translation>نشانی شبکه رایانه را از روتر دریافت می‌کند. اگر مسدود شود، ممکن است اتصال شبکه قطع شود.</translation>
+    </message>
+    <message>
+        <source>Checks the Internet access. When it&apos;s blocked, Windows and some programs may take the computer as offline.</source>
+        <translation>دسترسی به اینترنت را بررسی می‌کند. اگر مسدود شود، ممکن است Windows و برخی برنامه‌ها رایانه را آفلاین بدانند.</translation>
+    </message>
+    <message>
         <source>Synchronizes the computer&apos;s clock. With a wrong time the secure connections fail.</source>
         <translation>ساعت رایانه را همگام می‌کند. با زمان نادرست، اتصال‌های امن ناموفق می‌شوند.</translation>
     </message>

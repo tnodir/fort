@@ -6270,6 +6270,14 @@ so Fort can see it separately from the other services</source>
         <translation>Tìm địa chỉ của tên máy cho các chương trình. Nếu bị chặn, các trang web không mở được.</translation>
     </message>
     <message>
+        <source>Gets the computer&apos;s network address from the router. When it&apos;s blocked, the network connection may be lost.</source>
+        <translation>Lấy địa chỉ mạng của máy tính từ bộ định tuyến. Nếu bị chặn, kết nối mạng có thể bị mất.</translation>
+    </message>
+    <message>
+        <source>Checks the Internet access. When it&apos;s blocked, Windows and some programs may take the computer as offline.</source>
+        <translation>Kiểm tra truy cập Internet. Nếu bị chặn, Windows và một số chương trình có thể coi máy tính là ngoại tuyến.</translation>
+    </message>
+    <message>
         <source>Synchronizes the computer&apos;s clock. With a wrong time the secure connections fail.</source>
         <translation>Đồng bộ đồng hồ máy tính. Khi giờ sai, các kết nối bảo mật sẽ thất bại.</translation>
     </message>

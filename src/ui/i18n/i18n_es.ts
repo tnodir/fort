@@ -6273,6 +6273,14 @@ para que Fort pueda verlo por separado de los demás servicios</translation>
         <translation>Encuentra las direcciones de los nombres de host para los programas. Si está bloqueado, los sitios no se abren.</translation>
     </message>
     <message>
+        <source>Gets the computer&apos;s network address from the router. When it&apos;s blocked, the network connection may be lost.</source>
+        <translation>Obtiene del router la dirección de red del equipo. Si está bloqueado, se puede perder la conexión de red.</translation>
+    </message>
+    <message>
+        <source>Checks the Internet access. When it&apos;s blocked, Windows and some programs may take the computer as offline.</source>
+        <translation>Comprueba el acceso a Internet. Si está bloqueado, Windows y algunos programas pueden considerar que el equipo está sin conexión.</translation>
+    </message>
+    <message>
         <source>Synchronizes the computer&apos;s clock. With a wrong time the secure connections fail.</source>
         <translation>Sincroniza el reloj del equipo. Con una hora incorrecta, las conexiones seguras fallan.</translation>
     </message>
