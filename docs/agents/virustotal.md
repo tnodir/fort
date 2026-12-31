@@ -34,4 +34,14 @@ A program's file may be looked up on VirusTotal: its report opened in the browse
 - A mask's file is its alerted one (`app.alertFilePath`): `m_pathChecker->filePath()` gives it to the field, for the automatic check too; the mask without it hides the field. The path's field shows the mask, so both tooltips end by the file's path (`fileToolTip()`). The publisher isn't of this file: it's the mask's required one.
 - The result's button has no words, so its width doesn't depend on the language: the row's rest is the publisher's name, clipped by it.
 
-The tests: `UtilTest/tst_virustotal*.h` (the manager's by a local HTTP server, `src/tests/Common/httpserver.h`), `StatTest/tst_virustotalfield.h`.
+## Column
+
+The Programs window's VirusTotal column (hidden by default) shows the last result only: nothing is checked by it. An empty cell is a not checked file, a failure isn't kept.
+
+- `AppInfo::virusTotalReport` (`appinfo.db`, `app.vt_*`), written by `VirusTotalManager::finishCheck()` through `AppInfoManager::saveVirusTotalReport()`: only for the asked path (not its copies), while its record has the checked `content_hash`; the cached answer of the same check is neither written nor told again. So a changed file's result is deleted with its record, and a file without USN has none (its hash isn't saved). The clients read it from the DB by `checkLookupInfoFinished`, as any changed info; with `noCache` they have no common DB, so the column is empty there.
+- It has no term, unlike `VirusTotalCache`'s report: it may be older than 7 days, the tooltip tells the check's time. It's lost with the `appinfo.db`'s record (the oldest over 3000, a changed DB version). It's shown in the Off mode too.
+- A mask has an empty cell, its alerted file's result too: the edit dialog shows that one.
+- Not sortable (`AppListModel::isSortable()`): the rows are sorted by the conf DB's SQL. The model ignores the sort, the window puts the header's arrow back.
+- The texts are `VirusTotalReport`'s (`resultText()`, `fullText()`), shared with the field; the red is `GuiUtil::redTextColor()`.
+
+The tests: `UtilTest/tst_virustotal*.h` (the manager's by a local HTTP server, `src/tests/Common/httpserver.h`), `StatTest/tst_virustotalfield.h`, the kept result by `AppInfoManagerTest.virusTotalReport`, the column by `AppListModelTest.virusTotalColumn` (`ConfTest`).
