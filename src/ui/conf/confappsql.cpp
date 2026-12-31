@@ -1,5 +1,10 @@
 #include "confappsql.h"
 
+#include <sqlite/dbvar.h>
+#include <sqlite/sqlitestmt.h>
+
+#include "app.h"
+
 #define SELECT_APP_FIELDS                                                                          \
     "    t.app_id,"                                                                                \
     "    t.origin_path,"                                                                           \
@@ -201,3 +206,34 @@ const char *const ConfAppSql::sqlUpdateAppProxy =
 
 const char *const ConfAppSql::sqlUpdateAppBind =
         "UPDATE app SET bind_id = NULLIF(?2, 0) WHERE app_id = ?1;";
+
+void ConfAppSql::fillAppFileSnapshot(AppFileSnapshot &snapshot, const SqliteStmt &stmt, int column)
+{
+    snapshot.version = stmt.columnText(column);
+    snapshot.signer = stmt.columnText(column + 1);
+    snapshot.signerRoot = stmt.columnText(column + 2);
+    snapshot.subject = stmt.columnText(column + 3);
+    snapshot.signStatus = stmt.columnInt(column + 4);
+    snapshot.hash = stmt.columnBlob(column + 5);
+    snapshot.acceptTime = stmt.columnDateTime(column + 6);
+    snapshot.prevVersion = stmt.columnText(column + 7);
+    snapshot.updateTime = stmt.columnDateTime(column + 8);
+}
+
+QVariantList ConfAppSql::appFileVars(
+        qint64 appId, const QString &normPath, const AppFileSnapshot &snapshot)
+{
+    return {
+        appId,
+        normPath,
+        DbVar::nullable(snapshot.version),
+        DbVar::nullable(snapshot.signer),
+        DbVar::nullable(snapshot.signerRoot),
+        DbVar::nullable(snapshot.subject),
+        snapshot.signStatus,
+        DbVar::nullable(snapshot.hash),
+        snapshot.acceptTime,
+        DbVar::nullable(snapshot.prevVersion),
+        DbVar::nullable(snapshot.updateTime),
+    };
+}

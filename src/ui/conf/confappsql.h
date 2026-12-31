@@ -1,8 +1,14 @@
 #ifndef CONFAPPSQL_H
 #define CONFAPPSQL_H
 
-// The file's snapshot's columns, as ConfAppManager's fillAppFileSnapshot() and saveAppFile() order
-// them: named so in the app_file table only
+#include <QVariantList>
+
+class SqliteStmt;
+
+struct AppFileSnapshot;
+
+// The file's snapshot's columns, as fillAppFileSnapshot() and appFileVars() order them: named so in
+// the app_file table only
 #define APP_FILE_FIELDS                                                                            \
     "file_version, file_signer, signer_root, signer_subject, sign_status, file_hash,"              \
     " accept_time, prev_version, update_time"
@@ -56,6 +62,13 @@ public:
     static const char *const sqlUpdateAppGroups;
     static const char *const sqlUpdateAppProxy;
     static const char *const sqlUpdateAppBind;
+
+    /* By the columns of APP_FILE_FIELDS */
+    static void fillAppFileSnapshot(AppFileSnapshot &snapshot, const SqliteStmt &stmt, int column);
+
+    /* Of sqlUpsertAppFile */
+    static QVariantList appFileVars(
+            qint64 appId, const QString &normPath, const AppFileSnapshot &snapshot);
 };
 
 #endif // CONFAPPSQL_H

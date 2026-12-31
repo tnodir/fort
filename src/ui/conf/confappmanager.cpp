@@ -264,19 +264,7 @@ void ConfAppManager::saveAppFile(
         snapshot.acceptTime = DateUtil::now();
     }
 
-    const QVariantList vars = {
-        appId,
-        normPath,
-        DbVar::nullable(snapshot.version),
-        DbVar::nullable(snapshot.signer),
-        DbVar::nullable(snapshot.signerRoot),
-        DbVar::nullable(snapshot.subject),
-        snapshot.signStatus,
-        DbVar::nullable(snapshot.hash),
-        snapshot.acceptTime,
-        DbVar::nullable(snapshot.prevVersion),
-        DbVar::nullable(snapshot.updateTime),
-    };
+    const QVariantList vars = ConfAppSql::appFileVars(appId, normPath, snapshot);
 
     DbQuery(sqliteDb(), &ok).sql(ConfAppSql::sqlUpsertAppFile).vars(vars).executeOk();
 }
@@ -420,7 +408,7 @@ AppFileSnapshot ConfAppManager::appFileSnapshot(qint64 appId, const QString &nor
                     .sql(ConfAppSql::sqlSelectAppFile)
                     .vars({ appId, normPath })
                     .prepareRow(stmt)) {
-        fillAppFileSnapshot(snapshot, stmt, 0);
+        ConfAppSql::fillAppFileSnapshot(snapshot, stmt, 0);
     }
 
     return snapshot;
@@ -560,7 +548,7 @@ bool ConfAppManager::hasNewerAppFile(
 
     while (stmt.step() == SqliteStmt::StepRow) {
         AppFileSnapshot snapshot;
-        fillAppFileSnapshot(snapshot, stmt, 0);
+        ConfAppSql::fillAppFileSnapshot(snapshot, stmt, 0);
 
         if (file.isDowngrade(snapshot))
             return true;
@@ -579,7 +567,7 @@ QVector<AppFileRow> ConfAppManager::maskAppFiles()
 
     while (stmt.step() == SqliteStmt::StepRow) {
         AppFileRow row;
-        fillAppFileSnapshot(row.snapshot, stmt, 0);
+        ConfAppSql::fillAppFileSnapshot(row.snapshot, stmt, 0);
         row.appId = stmt.columnInt64(APP_FILE_FIELDS_COUNT);
         row.path = stmt.columnText(APP_FILE_FIELDS_COUNT + 1);
 
@@ -1225,27 +1213,13 @@ void ConfAppManager::fillApp(App &app, const SqliteStmt &stmt)
     app.publisherId = stmt.columnUInt(32);
     app.trustPublisher = stmt.columnBool(33);
     app.checkFileChanges = stmt.columnBool(34);
-    fillAppFileSnapshot(app.fileSnapshot, stmt, 35);
+    ConfAppSql::fillAppFileSnapshot(app.fileSnapshot, stmt, 35);
     app.ruleSet = ConfUtil::parseRuleSetIds(stmt.columnText(44));
     app.scheduleAction = stmt.columnInt(45);
     app.scheduleTime = stmt.columnDateTime(46);
     app.creatTime = stmt.columnDateTime(47);
     app.alerted = stmt.columnBool(48);
     app.publisherAllowed = stmt.columnBool(49);
-}
-
-void ConfAppManager::fillAppFileSnapshot(
-        AppFileSnapshot &snapshot, const SqliteStmt &stmt, int column)
-{
-    snapshot.version = stmt.columnText(column);
-    snapshot.signer = stmt.columnText(column + 1);
-    snapshot.signerRoot = stmt.columnText(column + 2);
-    snapshot.subject = stmt.columnText(column + 3);
-    snapshot.signStatus = stmt.columnInt(column + 4);
-    snapshot.hash = stmt.columnBlob(column + 5);
-    snapshot.acceptTime = stmt.columnDateTime(column + 6);
-    snapshot.prevVersion = stmt.columnText(column + 7);
-    snapshot.updateTime = stmt.columnDateTime(column + 8);
 }
 
 bool ConfAppManager::updateDriverDeleteApp(const QString &appPath)

@@ -90,9 +90,6 @@ public:
     /* By the columns of ConfAppSql::sqlSelectApp */
     static void fillApp(App &app, const SqliteStmt &stmt);
 
-    /* By the columns of APP_FILE_FIELDS */
-    static void fillAppFileSnapshot(AppFileSnapshot &snapshot, const SqliteStmt &stmt, int column);
-
 signals:
     void appAlerted(bool alerted = true);
     void appsChanged();
