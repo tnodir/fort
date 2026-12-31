@@ -131,7 +131,6 @@ SOURCES += \
     form/controls/actioncheckbox.cpp \
     form/controls/allowtimebutton.cpp \
     form/controls/appinforow.cpp \
-    form/controls/appproductrow.cpp \
     form/controls/appstyle.cpp \
     form/controls/applinks.cpp \
     form/controls/checkspincombo.cpp \
@@ -671,7 +670,6 @@ HEADERS += \
     form/controls/actioncheckbox.h \
     form/controls/allowtimebutton.h \
     form/controls/appinforow.h \
-    form/controls/appproductrow.h \
     form/controls/appstyle.h \
     form/controls/applinks.h \
     form/controls/checkspincombo.h \

@@ -333,6 +333,14 @@ boyutu ve değiştirilme zamanı aynı kalacak şekilde üzerine yazılan dosya 
         <source>Open Folder</source>
         <translation>Klasörü Aç</translation>
     </message>
+    <message>
+        <source>No Publisher</source>
+        <translation>Yayımcı Yok</translation>
+    </message>
+    <message>
+        <source>Publisher by the file&apos;s version info</source>
+        <translation>Dosyanın sürüm bilgisine göre yayımcı</translation>
+    </message>
 </context>
 <context>
     <name>AppLinks</name>
@@ -488,17 +496,6 @@ boyutu ve değiştirilme zamanı aynı kalacak şekilde üzerine yazılan dosya 
     <message>
         <source>Continue</source>
         <translation>Devam</translation>
-    </message>
-</context>
-<context>
-    <name>AppProductRow</name>
-    <message>
-        <source>No Publisher</source>
-        <translation>Yayımcı Yok</translation>
-    </message>
-    <message>
-        <source>Publisher by the file&apos;s version info</source>
-        <translation>Dosyanın sürüm bilgisine göre yayımcı</translation>
     </message>
 </context>
 <context>

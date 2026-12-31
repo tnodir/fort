@@ -333,6 +333,14 @@ nadpisanie pliku z zachowaniem rozmiaru i czasu modyfikacji nie jest wykrywane.<
         <source>Open Folder</source>
         <translation>Otwórz folder</translation>
     </message>
+    <message>
+        <source>No Publisher</source>
+        <translation>Brak wydawcy</translation>
+    </message>
+    <message>
+        <source>Publisher by the file&apos;s version info</source>
+        <translation>Wydawca według informacji o wersji pliku</translation>
+    </message>
 </context>
 <context>
     <name>AppLinks</name>
@@ -488,17 +496,6 @@ nadpisanie pliku z zachowaniem rozmiaru i czasu modyfikacji nie jest wykrywane.<
     <message>
         <source>Continue</source>
         <translation>Kontynuuj</translation>
-    </message>
-</context>
-<context>
-    <name>AppProductRow</name>
-    <message>
-        <source>No Publisher</source>
-        <translation>Brak wydawcy</translation>
-    </message>
-    <message>
-        <source>Publisher by the file&apos;s version info</source>
-        <translation>Wydawca według informacji o wersji pliku</translation>
     </message>
 </context>
 <context>

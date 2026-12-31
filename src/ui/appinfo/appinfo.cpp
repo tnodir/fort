@@ -17,6 +17,11 @@ QString AppInfo::filePath(const QString &appPath) const
     return !altPath.isEmpty() ? altPath : appPath;
 }
 
+QString AppInfo::productText() const
+{
+    return productName.isEmpty() ? QString() : productName + ' ' + productVersion;
+}
+
 Publisher AppInfo::signPublisher() const
 {
     if (!isSignValid())

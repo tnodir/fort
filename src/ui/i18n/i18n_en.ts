@@ -323,6 +323,14 @@ an overwritten file of the same size and modification time isn&apos;t noticed.</
         <source>Open Folder</source>
         <translation></translation>
     </message>
+    <message>
+        <source>No Publisher</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Publisher by the file&apos;s version info</source>
+        <translation></translation>
+    </message>
 </context>
 <context>
     <name>AppLinks</name>
@@ -477,17 +485,6 @@ an overwritten file of the same size and modification time isn&apos;t noticed.</
     </message>
     <message>
         <source>Continue</source>
-        <translation></translation>
-    </message>
-</context>
-<context>
-    <name>AppProductRow</name>
-    <message>
-        <source>No Publisher</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Publisher by the file&apos;s version info</source>
         <translation></translation>
     </message>
 </context>

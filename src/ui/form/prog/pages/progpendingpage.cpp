@@ -13,7 +13,7 @@
 #include <conf/firewallconf.h>
 #include <form/conn/allowprocessbutton.h>
 #include <form/controls/allowtimebutton.h>
-#include <form/controls/appproductrow.h>
+#include <form/controls/appinforow.h>
 #include <form/controls/controlutil.h>
 #include <form/graph/graphanimation.h>
 #include <form/prog/programeditcontroller.h>
@@ -24,6 +24,7 @@
 #include <model/rulelistmodel.h>
 #include <user/iniuser.h>
 #include <util/conf/filterlinetext.h>
+#include <util/fileutil.h>
 #include <util/guiutil.h>
 #include <util/iconcache.h>
 #include <util/net/actionrange.h>
@@ -31,6 +32,8 @@
 #include <util/net/netutil.h>
 #include <util/stringutil.h>
 
+#include "general/filesignaturefield.h"
+#include "general/virustotalfield.h"
 #include "progheaderbuttons.h"
 
 using namespace Fort;
@@ -62,6 +65,33 @@ QString textWithNote(const QString &text, const QString &note)
 QString appPathText(const App &app, const QString &appPath)
 {
     return (app.appPath == appPath) ? StringUtil::firstLine(app.appOriginPath) : appPath;
+}
+
+// The version info's company may be anyone's: told apart from the signature's publisher
+QString appToolTip(const QString &appPathText, const AppInfo &appInfo)
+{
+    QStringList lines = { appPathText };
+
+    const QString productText = appInfo.productText();
+    if (!productText.isEmpty()) {
+        lines.append(productText);
+    }
+
+    if (!appInfo.companyName.isEmpty()) {
+        lines.append(AppInfoRow::tr("Publisher by the file's version info") + ": "
+                + appInfo.companyName);
+    }
+
+    return lines.join('\n');
+}
+
+// The signature's row is of the parent, which decides the child process's connection
+QString childToolTip(const QString &appPathText, const AppInfo &appInfo)
+{
+    const QString toolTip = appToolTip(appPathText, appInfo);
+    const QString signText = FileSignatureField::signatureToolTip(appInfo);
+
+    return signText.isEmpty() ? toolTip : toolTip + '\n' + signText;
 }
 
 QString hostText(const PendingConnCard &card)
@@ -183,7 +213,8 @@ void ProgPendingPage::onRetranslateUi()
 {
     m_btEdit->setToolTip(tr("Edit Program"));
 
-    m_appProductRow->retranslateUi();
+    m_fileSignatureField->retranslateUi();
+    m_virusTotalField->retranslateUi();
 
     m_labelProcess->setText(tr("Process:"));
     m_labelPid->setToolTip(tr("Process ID"));
@@ -248,20 +279,17 @@ QLayout *ProgPendingPage::setupHeaderLayout()
     m_labelIcon = ControlUtil::createIconLabel(appIconSize);
 
     auto nameLayout = setupNameLayout();
+    auto fileLayout = setupFileLayout();
 
-    // A long name doesn't widen the window
-    m_appProductRow = new AppProductRow();
-    m_appProductRow->setProductNameClipped();
-
-    // The buttons below aren't moved by the info's late reading
-    m_appProductRow->setFixedHeight(m_lineName->sizeHint().height());
-
-    // The icon is centered by the name and product
+    // The icon is centered by the name and signature
     auto layout = new QGridLayout();
     layout->setVerticalSpacing(2);
     layout->addWidget(m_labelIcon, 0, 0, 2, 1, Qt::AlignVCenter);
     layout->addLayout(nameLayout, 0, 1);
-    layout->addWidget(m_appProductRow, 1, 1);
+    layout->addLayout(fileLayout, 1, 1);
+
+    // The buttons below aren't moved by the info's late reading
+    layout->setRowMinimumHeight(1, m_btEdit->sizeHint().height());
 
     return layout;
 }
@@ -282,6 +310,21 @@ QLayout *ProgPendingPage::setupNameLayout()
     m_headerButtons->addPageButton(m_btEdit);
 
     return ControlUtil::createHLayoutByWidgets({ m_lineName, m_headerButtons }, /*margin=*/0);
+}
+
+// As the publisher's row of the General page
+QLayout *ProgPendingPage::setupFileLayout()
+{
+    m_fileSignatureField = new FileSignatureField();
+
+    // Once: the same file's result stays, when the program is initialized again
+    m_virusTotalField = new VirusTotalField();
+    m_virusTotalField->initialize(ctrl()->autoCheckVirusTotal());
+
+    auto layout = ControlUtil::createRowLayout(m_fileSignatureField, m_virusTotalField);
+    layout->setSpacing(2);
+
+    return layout;
 }
 
 QLayout *ProgPendingPage::setupConnLayout()
@@ -576,23 +619,33 @@ void ProgPendingPage::updateCardProgram(const PendingConnCard &card)
     // The child process's connection is decided by the inherited program
     const QString &appPath = conn.inheritAppPath.isEmpty() ? conn.appPath : conn.inheritAppPath;
 
-    const QString appPathText = ::appPathText(app, appPath);
+    const AppInfo appInfo = appInfoCache()->appInfo(appPath, /*withSign=*/true);
+    const QString toolTip = appToolTip(appPathText(app, appPath), appInfo);
 
     m_labelIcon->setPixmap(appInfoCache()->appIcon(appPath).pixmap(appIconSize));
-    m_labelIcon->setToolTip(appPathText);
+    m_labelIcon->setToolTip(toolTip);
 
     const QString appName = app.appName.isEmpty() ? appInfoCache()->appName(appPath) : app.appName;
 
     ControlUtil::updateLineText(m_lineName, appName);
-    m_lineName->setToolTip(appPathText);
+    m_lineName->setToolTip(toolTip);
 
+    updateCardFile(appPath, appInfo);
+
+    updateProgramTitle();
+}
+
+void ProgPendingPage::updateCardFile(const QString &appPath, const AppInfo &appInfo)
+{
     // The line labels' indent depends on the style
     const int textIndent = ControlUtil::lineEditTextIndent(m_lineName);
 
-    m_appProductRow->setContentsMargins(textIndent, 0, textIndent, 0);
-    m_appProductRow->setAppInfo(appInfoCache()->appInfo(appPath));
+    m_fileSignatureField->setContentsMargins(textIndent, 0, 0, 0);
+    m_fileSignatureField->setAppInfo(appInfo);
 
-    updateProgramTitle();
+    const bool hasFile = appInfo.fileExists && FileUtil::isAppFile(appPath);
+
+    m_virusTotalField->setAppInfo(appInfo, hasFile ? appPath : QString());
 }
 
 void ProgPendingPage::updateCardProcess(const PendingConnCard &card)
@@ -602,8 +655,13 @@ void ProgPendingPage::updateCardProcess(const PendingConnCard &card)
     // The paths differ for a wildcard program's connections and a child process
     const QString pathText = appPathText(app(), conn.appPath);
 
+    QString toolTip = pathText;
+    if (!conn.inheritAppPath.isEmpty()) {
+        toolTip = childToolTip(pathText, appInfoCache()->appInfo(conn.appPath, /*withSign=*/true));
+    }
+
     ControlUtil::updateLineText(m_linePath, pathText);
-    m_linePath->setToolTip(pathText);
+    m_linePath->setToolTip(toolTip);
     m_linePath->setMaximumWidth(ControlUtil::lineEditTextWidth(m_linePath));
 
     m_labelPid->setText(QString("(%1)").arg(conn.pid));

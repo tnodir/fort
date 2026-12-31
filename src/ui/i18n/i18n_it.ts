@@ -333,6 +333,14 @@ un file sovrascritto con la stessa dimensione e la stessa ora di modifica non vi
         <source>Open Folder</source>
         <translation>Apri cartella</translation>
     </message>
+    <message>
+        <source>No Publisher</source>
+        <translation>Nessun autore</translation>
+    </message>
+    <message>
+        <source>Publisher by the file&apos;s version info</source>
+        <translation>Autore secondo le informazioni sulla versione del file</translation>
+    </message>
 </context>
 <context>
     <name>AppLinks</name>
@@ -488,17 +496,6 @@ un file sovrascritto con la stessa dimensione e la stessa ora di modifica non vi
     <message>
         <source>Continue</source>
         <translation>Continua</translation>
-    </message>
-</context>
-<context>
-    <name>AppProductRow</name>
-    <message>
-        <source>No Publisher</source>
-        <translation>Nessun autore</translation>
-    </message>
-    <message>
-        <source>Publisher by the file&apos;s version info</source>
-        <translation>Autore secondo le informazioni sulla versione del file</translation>
     </message>
 </context>
 <context>

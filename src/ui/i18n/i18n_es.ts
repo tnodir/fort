@@ -333,6 +333,14 @@ no se detecta un archivo sobrescrito con el mismo tamaño y la misma hora de mod
         <source>Open Folder</source>
         <translation>Abrir Carpeta</translation>
     </message>
+    <message>
+        <source>No Publisher</source>
+        <translation>Sin editor</translation>
+    </message>
+    <message>
+        <source>Publisher by the file&apos;s version info</source>
+        <translation>Editor según la información de versión del archivo</translation>
+    </message>
 </context>
 <context>
     <name>AppLinks</name>
@@ -488,17 +496,6 @@ no se detecta un archivo sobrescrito con el mismo tamaño y la misma hora de mod
     <message>
         <source>Continue</source>
         <translation>Continuar</translation>
-    </message>
-</context>
-<context>
-    <name>AppProductRow</name>
-    <message>
-        <source>No Publisher</source>
-        <translation>Sin editor</translation>
-    </message>
-    <message>
-        <source>Publisher by the file&apos;s version info</source>
-        <translation>Editor según la información de versión del archivo</translation>
     </message>
 </context>
 <context>

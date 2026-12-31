@@ -333,6 +333,14 @@ an overwritten file of the same size and modification time isn&apos;t noticed.</
         <source>Open Folder</source>
         <translation>打开文件夹</translation>
     </message>
+    <message>
+        <source>No Publisher</source>
+        <translation>无发布者</translation>
+    </message>
+    <message>
+        <source>Publisher by the file&apos;s version info</source>
+        <translation>根据文件版本信息的发布者</translation>
+    </message>
 </context>
 <context>
     <name>AppLinks</name>
@@ -488,17 +496,6 @@ an overwritten file of the same size and modification time isn&apos;t noticed.</
     <message>
         <source>Continue</source>
         <translation>继续</translation>
-    </message>
-</context>
-<context>
-    <name>AppProductRow</name>
-    <message>
-        <source>No Publisher</source>
-        <translation>无发布者</translation>
-    </message>
-    <message>
-        <source>Publisher by the file&apos;s version info</source>
-        <translation>根据文件版本信息的发布者</translation>
     </message>
 </context>
 <context>

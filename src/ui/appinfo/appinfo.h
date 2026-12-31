@@ -54,6 +54,9 @@ public:
 
     bool isValid() const { return iconId != 0; }
 
+    // The product's name and version
+    QString productText() const;
+
     // Else only the version info and the file key are read
     bool isSignChecked() const { return signStatus != SignNone; }
     bool isSignValid() const { return signStatus == SignValid; }
@@ -76,6 +79,7 @@ public:
 
 public:
     bool fileExists = true; // transient
+    bool isSignLookedUp = false; // transient: by AppInfoCache::appInfo()
 
     SignStatus signStatus = SignNone;
 

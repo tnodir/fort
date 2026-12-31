@@ -14,10 +14,12 @@ QT_FORWARD_DECLARE_CLASS(QProgressBar)
 
 class AllowProcessButton;
 class AllowTimeButton;
+class AppInfo;
 class AppPendingConnSearchModel;
-class AppProductRow;
+class FileSignatureField;
 class GraphAnimation;
 class ProgHeaderButtons;
+class VirusTotalField;
 
 // The Program's paused connections shown one by one to decide them or the Program
 class ProgPendingPage : public ProgBasePage
@@ -59,6 +61,7 @@ private:
     void setupUi();
     QLayout *setupHeaderLayout();
     QLayout *setupNameLayout();
+    QLayout *setupFileLayout();
     QLayout *setupConnLayout();
     QLayout *setupProcessLayout();
     QLayout *setupAddressLayout();
@@ -84,6 +87,7 @@ private:
     void updateCards();
     void updateCard();
     void updateCardProgram(const PendingConnCard &card);
+    void updateCardFile(const QString &appPath, const AppInfo &appInfo);
     void updateCardProcess(const PendingConnCard &card);
     void updateCardConn(const PendingConnCard &card);
     void updateCardStatus(const PendingConnCard &card);
@@ -109,9 +113,11 @@ private:
 
     QLabel *m_labelIcon = nullptr;
     QLineEdit *m_lineName = nullptr;
-    AppProductRow *m_appProductRow = nullptr;
     QToolButton *m_btEdit = nullptr;
     ProgHeaderButtons *m_headerButtons = nullptr;
+
+    FileSignatureField *m_fileSignatureField = nullptr;
+    VirusTotalField *m_virusTotalField = nullptr;
 
     QLabel *m_labelProcess = nullptr;
     QLineEdit *m_linePath = nullptr;

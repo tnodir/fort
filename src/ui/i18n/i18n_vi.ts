@@ -333,6 +333,14 @@ tệp bị ghi đè với cùng kích thước và thời gian sửa đổi sẽ
         <source>Open Folder</source>
         <translation>Mở thư mục</translation>
     </message>
+    <message>
+        <source>No Publisher</source>
+        <translation>Không có nhà phát hành</translation>
+    </message>
+    <message>
+        <source>Publisher by the file&apos;s version info</source>
+        <translation>Nhà phát hành theo thông tin phiên bản của tệp</translation>
+    </message>
 </context>
 <context>
     <name>AppLinks</name>
@@ -488,17 +496,6 @@ tệp bị ghi đè với cùng kích thước và thời gian sửa đổi sẽ
     <message>
         <source>Continue</source>
         <translation>Tiếp tục</translation>
-    </message>
-</context>
-<context>
-    <name>AppProductRow</name>
-    <message>
-        <source>No Publisher</source>
-        <translation>Không có nhà phát hành</translation>
-    </message>
-    <message>
-        <source>Publisher by the file&apos;s version info</source>
-        <translation>Nhà phát hành theo thông tin phiên bản của tệp</translation>
     </message>
 </context>
 <context>

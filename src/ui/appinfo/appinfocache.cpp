@@ -132,6 +132,8 @@ AppInfo AppInfoCache::appInfo(const QString &appPath, bool withSign)
     AppInfo appInfo;
     lookupAppInfo(appPath, appInfo, withSign);
 
+    appInfo.isSignLookedUp = m_signLookupPaths.contains(appPath) && hasSignature(appPath, appInfo);
+
     return appInfo;
 }
 

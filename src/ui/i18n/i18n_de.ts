@@ -333,6 +333,14 @@ wird eine überschriebene Datei mit gleicher Größe und Änderungszeit nicht er
         <source>Open Folder</source>
         <translation>Ordner öffnen</translation>
     </message>
+    <message>
+        <source>No Publisher</source>
+        <translation>Kein Herausgeber</translation>
+    </message>
+    <message>
+        <source>Publisher by the file&apos;s version info</source>
+        <translation>Herausgeber laut Versionsinformationen der Datei</translation>
+    </message>
 </context>
 <context>
     <name>AppLinks</name>
@@ -488,17 +496,6 @@ wird eine überschriebene Datei mit gleicher Größe und Änderungszeit nicht er
     <message>
         <source>Continue</source>
         <translation>Fortfahren</translation>
-    </message>
-</context>
-<context>
-    <name>AppProductRow</name>
-    <message>
-        <source>No Publisher</source>
-        <translation>Kein Herausgeber</translation>
-    </message>
-    <message>
-        <source>Publisher by the file&apos;s version info</source>
-        <translation>Herausgeber laut Versionsinformationen der Datei</translation>
     </message>
 </context>
 <context>

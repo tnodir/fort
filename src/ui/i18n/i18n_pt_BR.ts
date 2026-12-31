@@ -333,6 +333,14 @@ um arquivo sobrescrito com o mesmo tamanho e a mesma hora de modificação não 
         <source>Open Folder</source>
         <translation>Abrir Pasta</translation>
     </message>
+    <message>
+        <source>No Publisher</source>
+        <translation>Sem Editor</translation>
+    </message>
+    <message>
+        <source>Publisher by the file&apos;s version info</source>
+        <translation>Editor segundo as informações de versão do arquivo</translation>
+    </message>
 </context>
 <context>
     <name>AppLinks</name>
@@ -488,17 +496,6 @@ um arquivo sobrescrito com o mesmo tamanho e a mesma hora de modificação não 
     <message>
         <source>Continue</source>
         <translation>Continuar</translation>
-    </message>
-</context>
-<context>
-    <name>AppProductRow</name>
-    <message>
-        <source>No Publisher</source>
-        <translation>Sem Editor</translation>
-    </message>
-    <message>
-        <source>Publisher by the file&apos;s version info</source>
-        <translation>Editor segundo as informações de versão do arquivo</translation>
     </message>
 </context>
 <context>

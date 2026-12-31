@@ -333,6 +333,14 @@ an overwritten file of the same size and modification time isn&apos;t noticed.</
         <source>Open Folder</source>
         <translation>フォルダーを開く</translation>
     </message>
+    <message>
+        <source>No Publisher</source>
+        <translation>発行元なし</translation>
+    </message>
+    <message>
+        <source>Publisher by the file&apos;s version info</source>
+        <translation>ファイルのバージョン情報による発行元</translation>
+    </message>
 </context>
 <context>
     <name>AppLinks</name>
@@ -488,17 +496,6 @@ an overwritten file of the same size and modification time isn&apos;t noticed.</
     <message>
         <source>Continue</source>
         <translation>続行</translation>
-    </message>
-</context>
-<context>
-    <name>AppProductRow</name>
-    <message>
-        <source>No Publisher</source>
-        <translation>発行元なし</translation>
-    </message>
-    <message>
-        <source>Publisher by the file&apos;s version info</source>
-        <translation>ファイルのバージョン情報による発行元</translation>
     </message>
 </context>
 <context>

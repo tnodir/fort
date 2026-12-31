@@ -4,7 +4,6 @@
 #include <QWidget>
 
 #include <appinfo/appinfo.h>
-#include <conf/publisher.h>
 
 QT_FORWARD_DECLARE_CLASS(QLabel)
 QT_FORWARD_DECLARE_CLASS(QLineEdit)
@@ -18,32 +17,28 @@ class FileSignatureField : public QWidget
 public:
     explicit FileSignatureField(QWidget *parent = nullptr);
 
-    // Empty for a not checked file
+    // Empty for a not checked file, "Checking…" till the started check's end
     void setAppInfo(const AppInfo &appInfo);
+
+    static QString signatureToolTip(const AppInfo &appInfo);
 
 public slots:
     void retranslateUi();
 
 private:
     void setupUi();
+    void setupController();
 
     void addPublisherDialog();
 
     QString signatureText() const;
-    QString signatureToolTip() const;
 
 private:
-    AppInfo::SignStatus m_signStatus = AppInfo::SignNone;
-
     QLabel *m_iconSignature = nullptr;
     QLineEdit *m_lineSignature = nullptr;
     QToolButton *m_btAddPublisher = nullptr;
 
-    QString m_signerName;
-    QString m_signerSubject;
-    QString m_signerRoot;
-
-    Publisher m_publisher; // of the valid signature
+    AppInfo m_appInfo;
 };
 
 #endif // FILESIGNATUREFIELD_H

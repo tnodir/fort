@@ -10,6 +10,7 @@
 #include <appinfo/appinfomanager.h>
 #include <appinfo/appinfoutil.h>
 #include <util/dateutil.h>
+#include <util/fileutil.h>
 #include <util/iconcache.h>
 #include <util/ioc/ioccontainer.h>
 
@@ -104,6 +105,7 @@ TEST_F(AppInfoCacheTest, lookupSignInfoBesideInfoLookup)
 
     EXPECT_CALL(m_appInfoManager, lookupAppInfo(m_appPath, /*withSign=*/false)).Times(1);
     ASSERT_TRUE(m_appInfoCache.lookupAppInfo(m_appPath, info));
+    ASSERT_FALSE(m_appInfoCache.appInfo(m_appPath).isSignLookedUp);
     Mock::VerifyAndClearExpectations(&m_appInfoManager);
 
     EXPECT_CALL(m_appInfoManager, lookupAppInfo(m_appPath, /*withSign=*/true)).Times(1);
@@ -117,12 +119,22 @@ TEST_F(AppInfoCacheTest, lookupSignInfoBesideInfoLookup)
     // Still waited, not looked up again
     ASSERT_TRUE(m_appInfoCache.lookupAppInfo(m_appPath, info, /*withSign=*/true));
     ASSERT_FALSE(info.isSignChecked());
+    ASSERT_TRUE(m_appInfoCache.appInfo(m_appPath).isSignLookedUp);
 
     appInfo.signStatus = AppInfo::SignValid;
     emit m_appInfoManager.lookupInfoFinished(m_appPath, appInfo, /*withSign=*/true);
 
     ASSERT_FALSE(m_appInfoCache.lookupAppInfo(m_appPath, info, /*withSign=*/true));
     ASSERT_TRUE(info.isSignValid());
+    ASSERT_FALSE(m_appInfoCache.appInfo(m_appPath).isSignLookedUp);
+}
+
+// The System's info is looked up too, but it has no signature
+TEST_F(AppInfoCacheTest, systemSignLookup)
+{
+    EXPECT_CALL(m_appInfoManager, lookupAppInfo(_, /*withSign=*/true)).WillOnce(Return(true));
+
+    ASSERT_FALSE(m_appInfoCache.appInfo(FileUtil::systemApp(), /*withSign=*/true).isSignLookedUp);
 }
 
 // The lookup not sent to the Service isn't waited for

@@ -333,6 +333,14 @@ un fichier écrasé de mêmes taille et date de modification n&apos;est pas dét
         <source>Open Folder</source>
         <translation>Ouvrir dossier</translation>
     </message>
+    <message>
+        <source>No Publisher</source>
+        <translation>Aucun éditeur</translation>
+    </message>
+    <message>
+        <source>Publisher by the file&apos;s version info</source>
+        <translation>Éditeur d&apos;après les informations de version du fichier</translation>
+    </message>
 </context>
 <context>
     <name>AppLinks</name>
@@ -488,17 +496,6 @@ un fichier écrasé de mêmes taille et date de modification n&apos;est pas dét
     <message>
         <source>Continue</source>
         <translation>Continuer</translation>
-    </message>
-</context>
-<context>
-    <name>AppProductRow</name>
-    <message>
-        <source>No Publisher</source>
-        <translation>Aucun éditeur</translation>
-    </message>
-    <message>
-        <source>Publisher by the file&apos;s version info</source>
-        <translation>Éditeur d&apos;après les informations de version du fichier</translation>
     </message>
 </context>
 <context>

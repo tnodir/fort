@@ -240,7 +240,11 @@ void VirusTotalField::recheckFile()
 
 void VirusTotalField::onCheckFinished(const QString &filePath, const VirusTotalReport &report)
 {
-    if (m_checkState != CheckStarted || filePath != m_filePath)
+    if (filePath != m_filePath)
+        return;
+
+    // The file's result asked for by another window or page is shown too, but not its failure
+    if (m_checkState != CheckStarted && !report.isFileAnswer())
         return;
 
     m_checkState = CheckFinished;

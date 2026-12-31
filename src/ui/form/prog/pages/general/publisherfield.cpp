@@ -130,7 +130,7 @@ void PublisherField::refreshPublisher()
         resetPublisher();
     }
 
-    retranslateUi();
+    updateTrust();
 }
 
 void PublisherField::resetPublisher()

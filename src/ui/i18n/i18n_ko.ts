@@ -333,6 +333,14 @@ an overwritten file of the same size and modification time isn&apos;t noticed.</
         <source>Open Folder</source>
         <translation>폴더 열기</translation>
     </message>
+    <message>
+        <source>No Publisher</source>
+        <translation>게시자 없음</translation>
+    </message>
+    <message>
+        <source>Publisher by the file&apos;s version info</source>
+        <translation>파일의 버전 정보에 따른 게시자</translation>
+    </message>
 </context>
 <context>
     <name>AppLinks</name>
@@ -488,17 +496,6 @@ an overwritten file of the same size and modification time isn&apos;t noticed.</
     <message>
         <source>Continue</source>
         <translation>계속</translation>
-    </message>
-</context>
-<context>
-    <name>AppProductRow</name>
-    <message>
-        <source>No Publisher</source>
-        <translation>게시자 없음</translation>
-    </message>
-    <message>
-        <source>Publisher by the file&apos;s version info</source>
-        <translation>파일의 버전 정보에 따른 게시자</translation>
     </message>
 </context>
 <context>

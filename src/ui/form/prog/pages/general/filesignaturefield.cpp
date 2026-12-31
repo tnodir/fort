@@ -9,32 +9,31 @@
 #include <form/publisher/publisherswindow.h>
 #include <fortglobal.h>
 
+#include "virustotalfield.h"
+
 using namespace Fort;
 
 FileSignatureField::FileSignatureField(QWidget *parent) : QWidget(parent)
 {
     setupUi();
+    setupController();
 }
 
 void FileSignatureField::setAppInfo(const AppInfo &appInfo)
 {
-    m_signStatus = appInfo.signStatus;
-    m_signerName = appInfo.signerName;
-    m_signerSubject = appInfo.signerSubject;
-    m_signerRoot = Publisher::rootText(appInfo.signerRoot);
-    m_publisher = appInfo.signPublisher();
+    m_appInfo = appInfo;
 
     retranslateUi();
 
-    m_iconSignature->setVisible(m_signStatus != AppInfo::SignNone);
-    m_btAddPublisher->setVisible(!m_publisher.signer.isEmpty());
+    m_iconSignature->setVisible(appInfo.isSignChecked());
+    m_btAddPublisher->setVisible(!appInfo.signPublisher().signer.isEmpty());
 }
 
 void FileSignatureField::retranslateUi()
 {
-    const QString toolTip = signatureToolTip();
+    const QString toolTip = signatureToolTip(m_appInfo);
 
-    m_iconSignature->setEnabled(m_signStatus == AppInfo::SignValid); // else grayed
+    m_iconSignature->setEnabled(m_appInfo.isSignValid()); // else grayed
     m_iconSignature->setToolTip(toolTip);
 
     ControlUtil::updateLineText(m_lineSignature, signatureText());
@@ -66,41 +65,53 @@ void FileSignatureField::setupUi()
     m_btAddPublisher->setVisible(false);
 }
 
+void FileSignatureField::setupController()
+{
+    // Another root is by the publishers
+    connect(confPublisherManager(), &ConfPublisherManager::publishersChanged, this,
+            &FileSignatureField::retranslateUi);
+}
+
 void FileSignatureField::addPublisherDialog()
 {
     auto publishersDialog = PublishersWindow::showPublishersDialog(/*isSelect=*/false, this);
 
-    publishersDialog->addFilePublisher(m_publisher);
+    publishersDialog->addFilePublisher(m_appInfo.signPublisher());
 }
 
 QString FileSignatureField::signatureText() const
 {
-    if (m_signStatus == AppInfo::SignNone)
-        return {};
+    // A big file is hashed for seconds
+    if (!m_appInfo.isSignChecked()) {
+        return m_appInfo.isSignLookedUp ? VirusTotalField::tr("Checking…") : QString();
+    }
+
+    const QString &signerName = m_appInfo.signerName;
 
     // Only a valid signature has the signer
-    if (m_signerName.isEmpty()) {
-        return AppInfo::signStatusText(m_signStatus);
+    if (signerName.isEmpty()) {
+        return AppInfo::signStatusText(m_appInfo.signStatus);
     }
 
-    return confPublisherManager()->isAnotherRoot(m_publisher)
-            ? tr("%1 (another root)").arg(m_signerName)
-            : m_signerName;
+    return confPublisherManager()->isAnotherRoot(m_appInfo.signPublisher())
+            ? tr("%1 (another root)").arg(signerName)
+            : signerName;
 }
 
-QString FileSignatureField::signatureToolTip() const
+QString FileSignatureField::signatureToolTip(const AppInfo &appInfo)
 {
-    if (m_signStatus == AppInfo::SignNone)
+    if (!appInfo.isSignChecked())
         return {};
 
-    QStringList lines = { AppInfo::signStatusText(m_signStatus) };
+    QStringList lines = { AppInfo::signStatusText(appInfo.signStatus) };
 
-    if (!m_signerSubject.isEmpty()) {
-        lines.append(m_signerSubject);
+    if (!appInfo.signerSubject.isEmpty()) {
+        lines.append(appInfo.signerSubject);
     }
 
-    if (!m_signerRoot.isEmpty()) {
-        lines.append(tr("Root Certificate: %1").arg(m_signerRoot));
+    const QString signerRoot = Publisher::rootText(appInfo.signerRoot);
+    if (!signerRoot.isEmpty()) {
+        lines.append(tr("Root Certificate: %1").arg(signerRoot));
     }
 
     return lines.join('\n');

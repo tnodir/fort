@@ -333,6 +333,14 @@ un fișier suprascris cu aceeași dimensiune și aceeași oră a modificării nu
         <source>Open Folder</source>
         <translation>Deschide dosarul</translation>
     </message>
+    <message>
+        <source>No Publisher</source>
+        <translation>Fără editor</translation>
+    </message>
+    <message>
+        <source>Publisher by the file&apos;s version info</source>
+        <translation>Editor conform informațiilor de versiune ale fișierului</translation>
+    </message>
 </context>
 <context>
     <name>AppLinks</name>
@@ -488,17 +496,6 @@ un fișier suprascris cu aceeași dimensiune și aceeași oră a modificării nu
     <message>
         <source>Continue</source>
         <translation>Continuă</translation>
-    </message>
-</context>
-<context>
-    <name>AppProductRow</name>
-    <message>
-        <source>No Publisher</source>
-        <translation>Fără editor</translation>
-    </message>
-    <message>
-        <source>Publisher by the file&apos;s version info</source>
-        <translation>Editor conform informațiilor de versiune ale fișierului</translation>
     </message>
 </context>
 <context>

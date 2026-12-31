@@ -333,6 +333,14 @@ prepisana datoteka z enako velikostjo in časom spremembe ni zaznana.</translati
         <source>Open Folder</source>
         <translation>Odpri mapo</translation>
     </message>
+    <message>
+        <source>No Publisher</source>
+        <translation>Brez izdajatelja</translation>
+    </message>
+    <message>
+        <source>Publisher by the file&apos;s version info</source>
+        <translation>Izdajatelj po podatkih o različici datoteke</translation>
+    </message>
 </context>
 <context>
     <name>AppLinks</name>
@@ -488,17 +496,6 @@ prepisana datoteka z enako velikostjo in časom spremembe ni zaznana.</translati
     <message>
         <source>Continue</source>
         <translation>Nadaljuj</translation>
-    </message>
-</context>
-<context>
-    <name>AppProductRow</name>
-    <message>
-        <source>No Publisher</source>
-        <translation>Brez izdajatelja</translation>
-    </message>
-    <message>
-        <source>Publisher by the file&apos;s version info</source>
-        <translation>Izdajatelj po podatkih o različici datoteke</translation>
     </message>
 </context>
 <context>

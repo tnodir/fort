@@ -333,6 +333,14 @@ an overwritten file of the same size and modification time isn&apos;t noticed.</
         <source>Open Folder</source>
         <translation>Открыть папку</translation>
     </message>
+    <message>
+        <source>No Publisher</source>
+        <translation>Нет издателя</translation>
+    </message>
+    <message>
+        <source>Publisher by the file&apos;s version info</source>
+        <translation>Издатель по сведениям о версии файла</translation>
+    </message>
 </context>
 <context>
     <name>AppLinks</name>
@@ -488,17 +496,6 @@ an overwritten file of the same size and modification time isn&apos;t noticed.</
     <message>
         <source>Continue</source>
         <translation>Продолжить</translation>
-    </message>
-</context>
-<context>
-    <name>AppProductRow</name>
-    <message>
-        <source>No Publisher</source>
-        <translation>Нет издателя</translation>
-    </message>
-    <message>
-        <source>Publisher by the file&apos;s version info</source>
-        <translation>Издатель по сведениям о версии файла</translation>
     </message>
 </context>
 <context>

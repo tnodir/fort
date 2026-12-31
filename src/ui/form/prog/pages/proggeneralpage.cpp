@@ -504,10 +504,8 @@ QLayout *ProgGeneralPage::setupPublisherLayout()
     // VirusTotal
     m_virusTotalField = new VirusTotalField();
 
-    auto layout = ControlUtil::createHLayoutByWidgets(
-            { m_publisherField, m_virusTotalField }, /*margin=*/0);
+    auto layout = ControlUtil::createRowLayout(m_publisherField, m_virusTotalField);
     layout->setSpacing(2); // as the rest of the separator's frame after its line
-    layout->setStretchFactor(m_publisherField, 1);
 
     return layout;
 }

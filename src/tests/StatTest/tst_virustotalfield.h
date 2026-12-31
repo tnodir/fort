@@ -189,10 +189,6 @@ TEST_F(VirusTotalFieldTest, checkByButton)
 
     const QRgb defaultColor = buttonTextColor(field);
 
-    // Asked by another window
-    m_manager.finishCheck("a", VirusTotalReport::StatusNotFound);
-    ASSERT_TRUE(checkButton(field)->text().isEmpty());
-
     checkButton(field)->click();
     ASSERT_EQ(m_manager.checks, QStringList({ "a" }));
     ASSERT_TRUE(m_manager.isRefresh);
@@ -325,6 +321,33 @@ TEST_F(VirusTotalFieldTest, changedContent)
 }
 
 // The mask's file isn't in the path's field
+// Asked for by another window or page
+TEST_F(VirusTotalFieldTest, othersResult)
+{
+    setMode(IniOptions::VirusTotalByButton);
+
+    VirusTotalField field;
+    field.initialize(/*autoCheck=*/false);
+    field.setAppInfo(fieldAppInfo(1), "a");
+
+    const auto btCheck = checkButton(field);
+
+    m_manager.finishCheck("b", VirusTotalReport::StatusNotFound);
+    ASSERT_TRUE(btCheck->text().isEmpty());
+
+    m_manager.finishCheck("a", VirusTotalReport::StatusNoAnswer);
+    ASSERT_TRUE(btCheck->text().isEmpty());
+
+    m_manager.finishCheck("a", VirusTotalReport::StatusNotFound);
+    ASSERT_EQ(btCheck->text(), "?");
+
+    // The failure doesn't replace the shown result
+    m_manager.finishCheck("a", VirusTotalReport::StatusNoAnswer);
+    ASSERT_EQ(btCheck->text(), "?");
+
+    ASSERT_TRUE(m_manager.checks.isEmpty());
+}
+
 TEST_F(VirusTotalFieldTest, maskFile)
 {
     setMode(IniOptions::VirusTotalAutoAlert);

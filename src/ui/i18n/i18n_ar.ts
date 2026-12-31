@@ -333,6 +333,14 @@ an overwritten file of the same size and modification time isn&apos;t noticed.</
         <source>Open Folder</source>
         <translation>فتح المجلد</translation>
     </message>
+    <message>
+        <source>No Publisher</source>
+        <translation>بدون ناشر</translation>
+    </message>
+    <message>
+        <source>Publisher by the file&apos;s version info</source>
+        <translation>الناشر حسب معلومات إصدار الملف</translation>
+    </message>
 </context>
 <context>
     <name>AppLinks</name>
@@ -488,17 +496,6 @@ an overwritten file of the same size and modification time isn&apos;t noticed.</
     <message>
         <source>Continue</source>
         <translation>متابعة</translation>
-    </message>
-</context>
-<context>
-    <name>AppProductRow</name>
-    <message>
-        <source>No Publisher</source>
-        <translation>بدون ناشر</translation>
-    </message>
-    <message>
-        <source>Publisher by the file&apos;s version info</source>
-        <translation>الناشر حسب معلومات إصدار الملف</translation>
     </message>
 </context>
 <context>
