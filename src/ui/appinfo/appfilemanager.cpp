@@ -124,7 +124,7 @@ App AppFileManager::checkedApp(quint32 appId, const QString &path, bool inherite
 FORT_APP_FILE AppFileManager::fileAnswer(
         const AppFileSnapshot &file, const QString &path, const App &app) const
 {
-    const bool changed = isFileChanged(file, path, app);
+    const bool changed = confAppManager()->isAppFileChanged(app, path, file, m_fileChangeAskMode);
 
     if (isFileSignerMissed(file, app, changed))
         return unverifiedFile;
@@ -132,25 +132,8 @@ FORT_APP_FILE AppFileManager::fileAnswer(
     return {
         .changed = changed,
         .untrusted = Publisher::isExcludedFile(path),
-        .publisher_id = filePublisherId(file),
+        .publisher_id = confPublisherManager()->filePublisherId(file),
     };
-}
-
-// A mask's new file isn't taken as the first one, when the Program knows its higher version by
-// another path
-bool AppFileManager::isFileChanged(
-        const AppFileSnapshot &file, const QString &path, const App &app) const
-{
-    if (!app.hasSnapshotCheck(m_fileChangeAskMode))
-        return false;
-
-    if (app.fileSnapshot.isEmpty()) {
-        return app.isWildcard
-                && confAppManager()->hasNewerAppFile(
-                        app.appId, FileUtil::normalizePath(path), file);
-    }
-
-    return file.isChanged(app.fileSnapshot, m_fileChangeAskMode);
 }
 
 // The answer for the path's file which can't be read. A mask without a publisher takes it as the
@@ -161,17 +144,6 @@ FORT_APP_FILE AppFileManager::unreadFileAnswer(const App &app)
         return unverifiedFile;
 
     return app.fileSnapshot.isEmpty() ? FORT_APP_FILE {} : unverifiedFile;
-}
-
-// Another root's certificate of the publisher's signer isn't the publisher's.
-quint16 AppFileManager::filePublisherId(const AppFileSnapshot &file)
-{
-    if (file.signer.isEmpty())
-        return 0;
-
-    const Publisher publisher = confPublisherManager()->publisherBySigner(file.signer);
-
-    return publisher.hasRoot(file.signerRoot) ? publisher.publisherId : 0;
 }
 
 App AppFileManager::foundApp(quint32 appId) const
@@ -485,7 +457,8 @@ void AppFileManager::addPublisherApp(App &app, AppFileProc &proc)
         return;
 
     const bool isExcluded = Publisher::isExcludedFile(proc.path);
-    const quint16 publisherId = !isExcluded ? filePublisherId(proc.file) : 0;
+    const quint16 publisherId =
+            !isExcluded ? confPublisherManager()->filePublisherId(proc.file) : 0;
     if (publisherId == 0)
         return;
 
@@ -542,7 +515,10 @@ bool AppFileManager::isProcFileAccepted(const AppFileProc &proc) const
     if (!app.isWildcard || !app.fileSnapshot.isEmpty())
         return false;
 
-    if (!app.hasSnapshotCheck(m_fileChangeAskMode) || isFileChanged(proc.file, proc.path, app))
+    if (!app.hasSnapshotCheck(m_fileChangeAskMode))
+        return false;
+
+    if (confAppManager()->isAppFileChanged(app, proc.path, proc.file, m_fileChangeAskMode))
         return false;
 
     // Not of the path's former file

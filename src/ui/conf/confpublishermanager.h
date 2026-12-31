@@ -12,6 +12,8 @@
 #include "confmanagerbase.h"
 #include "publisher.h"
 
+struct AppFileSnapshot;
+
 class ConfPublisherManager : public ConfManagerBase, public IocService
 {
     Q_OBJECT
@@ -26,6 +28,8 @@ public:
     Publisher publisherById(quint16 publisherId) const;
     // The signer's publisher: its id and roots; none, if unknown
     Publisher publisherBySigner(const QString &signer);
+    // The file's publisher: another root's certificate of its signer isn't the publisher's
+    quint16 filePublisherId(const AppFileSnapshot &file);
     // Sets the publisher's current id and roots; a deleted one is kept to be added again
     void refreshPublisher(Publisher &publisher);
 

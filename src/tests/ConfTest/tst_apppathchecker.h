@@ -29,7 +29,7 @@ protected:
 
         mutable QMutex mutex;
         QStringList startedPaths;
-        QStringList existingPaths;
+        QStringList existingPaths; // in the actual case
         QString hungPath; // waits for its own answer
 
         QSemaphore started;
@@ -60,10 +60,11 @@ void AppPathCheckerTest::SetUp()
         checks->started.release();
         (path == checks->hungPath ? checks->hungAnswer : checks->answers).acquire();
 
-        const bool fileExists = checks->existingPaths.contains(path);
+        const auto index = checks->existingPaths.indexOf(path, 0, Qt::CaseInsensitive);
+        const QString realPath = checks->existingPaths.value(index);
         checks->finished.release();
 
-        return fileExists;
+        return realPath;
     };
 
     m_checker.reset(new AppPathChecker(checkFunc, /*typingInterval=*/0));
@@ -83,9 +84,11 @@ TEST_F(AppPathCheckerTest, checkPath)
 
     m_checker->checkPath("C:\\a.exe");
     ASSERT_TRUE(m_checker->filePath().isEmpty()); // till the answer
+    ASSERT_FALSE(m_checker->isFileMissing());
 
     waitPathChecked();
     ASSERT_EQ(m_checker->filePath(), "C:\\a.exe");
+    ASSERT_FALSE(m_checker->isFileMissing());
 
     // The unchanged path is checked again by the explicit call only
     m_checker->setPath("C:\\a.exe");
@@ -98,11 +101,37 @@ TEST_F(AppPathCheckerTest, checkPath)
     ASSERT_EQ(m_checker->filePath(), "C:\\a.exe");
 
     m_checker->checkPath("C:\\b.exe");
+    ASSERT_FALSE(m_checker->isFileMissing());
 
     waitPathChecked();
     ASSERT_TRUE(m_checker->filePath().isEmpty());
+    ASSERT_TRUE(m_checker->isFileMissing());
+
+    m_checker->setPath({});
+    ASSERT_FALSE(m_checker->isFileMissing());
 
     ASSERT_EQ(m_checks->paths(), QStringList({ "C:\\a.exe", "C:\\a.exe", "C:\\b.exe" }));
+}
+
+// The path's actual case doesn't replace the checked path
+TEST_F(AppPathCheckerTest, realFilePath)
+{
+    m_checks->existingPaths = { "C:\\Dir\\A.exe" };
+    m_checks->answers.release(2);
+
+    m_checker->checkPath("C:\\dir\\a.exe");
+    ASSERT_TRUE(m_checker->realFilePath().isEmpty()); // till the answer
+
+    waitPathChecked();
+    ASSERT_EQ(m_checker->filePath(), "C:\\dir\\a.exe");
+    ASSERT_EQ(m_checker->realFilePath(), "C:\\Dir\\A.exe");
+
+    m_checker->checkPath("C:\\dir\\b.exe");
+    ASSERT_TRUE(m_checker->realFilePath().isEmpty());
+
+    waitPathChecked();
+    ASSERT_TRUE(m_checker->realFilePath().isEmpty()); // missing
+    ASSERT_TRUE(m_checker->isFileMissing());
 }
 
 // Only the last path is checked after the pause

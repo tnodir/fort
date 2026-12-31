@@ -250,6 +250,13 @@ bool fileExists(const QString &appPath)
     return FileUtil::fileExists(appPath);
 }
 
+QString realFilePath(const QString &appPath)
+{
+    const Wow64FsRedirectionDisabler wow64FsRedirDisabler;
+
+    return FileUtil::fileExists(appPath) ? FileUtil::realPath(appPath) : QString();
+}
+
 QDateTime fileModTime(const QString &appPath, bool &fileExists)
 {
     if (appPath.isEmpty() || FileUtil::isSystemApp(appPath))

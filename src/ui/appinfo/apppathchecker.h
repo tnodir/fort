@@ -19,7 +19,8 @@ class AppPathChecker : public QObject
     Q_OBJECT
 
 public:
-    using CheckFunc = std::function<bool(const QString &path)>;
+    // Returns the path in its file's actual case, empty for a missing file
+    using CheckFunc = std::function<QString(const QString &path)>;
 
     constexpr static int TypingInterval = 300; // to check a path being typed
 
@@ -31,7 +32,13 @@ public:
     CLASS_DELETE_COPY_MOVE(AppPathChecker)
 
     // The current path, if its file exists: empty till the check's end
-    QString filePath() const { return m_fileExists ? m_path : QString(); }
+    QString filePath() const { return m_realPath.isEmpty() ? QString() : m_path; }
+
+    // The same in the file's actual case: to show it only, as the stored paths are normalized
+    QString realFilePath() const { return m_realPath; }
+
+    // The current path's check is ended: its file doesn't exist or isn't accessible
+    bool isFileMissing() const { return m_isChecked && m_realPath.isEmpty(); }
 
     // Checks the changed path after a pause in its typing
     void setPath(const QString &path);
@@ -46,18 +53,19 @@ private:
     void resetPath(const QString &path);
 
     void startCheck();
-    void finishCheck(const QString &path, bool fileExists);
+    void finishCheck(const QString &path, const QString &realPath);
 
     void runCheckThread();
 
 private:
-    bool m_fileExists = false;
+    bool m_isChecked = false;
 
     const QSharedPointer<AppPathCheckReceiver> m_receiver;
 
     QTimer m_typingTimer;
 
     QString m_path;
+    QString m_realPath;
     QSet<QString> m_checkingPaths; // by the running threads
 
     const CheckFunc m_checkFunc;

@@ -4,9 +4,12 @@
 #include <QLabel>
 
 #include <appinfo/appinfo.h>
+#include <conf/confappmanager.h>
+#include <conf/confpublishermanager.h>
 #include <form/controls/controlutil.h>
 #include <fortglobal.h>
 #include <util/dateutil.h>
+#include <util/fileutil.h>
 
 using namespace Fort;
 
@@ -41,18 +44,21 @@ void FileChangeField::initialize(bool accept)
     m_cbAccept->setChecked(accept);
 }
 
-void FileChangeField::setAppInfo(const AppInfo &appInfo, const AppFileSnapshot &snapshot)
+void FileChangeField::setAppInfo(
+        const App &app, const AppInfo &appInfo, const QString &maskFilePath)
 {
-    m_snapshot = snapshot;
+    m_maskFilePath = maskFilePath;
+    m_snapshot = app.fileSnapshot;
     m_file = appInfo.fileSnapshot();
+    m_isFileMissing = !appInfo.fileExists;
 
-    m_isFileChanged = isFileChanged();
+    updateFileChange(app);
 
     retranslateLabelChange();
 
-    m_cbAccept->setVisible(m_isFileChanged);
+    m_cbAccept->setVisible(m_isFileChanged && m_maskFilePath.isEmpty());
 
-    this->setVisible(m_isFileChanged || !m_snapshot.updateTime.isNull());
+    this->setVisible(!m_labelChange->text().isEmpty());
 }
 
 void FileChangeField::retranslateUi()
@@ -80,11 +86,47 @@ void FileChangeField::setupUi()
 
 void FileChangeField::retranslateLabelChange()
 {
-    m_labelChange->setText(m_isFileChanged ? fileChangeText() : snapshotUpdateText());
+    const QString text = labelText();
+    const bool hasFileName = !text.isEmpty() && isMaskFile();
+
+    m_labelChange->setText(
+            hasFileName ? QString("%1: %2").arg(FileUtil::fileName(m_maskFilePath), text) : text);
+    m_labelChange->setToolTip(m_maskFilePath);
+}
+
+QString FileChangeField::labelText() const
+{
+    if (m_isFileChanged)
+        return fileChangeText();
+
+    if (m_isAnotherPublisher) {
+        return m_file.signer.isEmpty() ? tr("not signed") : tr("another publisher");
+    }
+
+    if (isMaskFile() && m_isFileMissing) {
+        return tr("not found or not accessible");
+    }
+
+    if (isMaskFileUnverified()) {
+        return tr("The file can't be verified");
+    }
+
+    return snapshotUpdateText();
 }
 
 QString FileChangeField::fileChangeText() const
 {
+    const QStringList details = fileChangeDetails();
+
+    return details.isEmpty() ? tr("File changed") : tr("File changed: %1").arg(details.join(", "));
+}
+
+QStringList FileChangeField::fileChangeDetails() const
+{
+    // The mask's file without its snapshot
+    if (m_snapshot.isEmpty())
+        return { versionText(m_file.version), tr("older version") };
+
     QStringList details;
 
     if (m_file.version != m_snapshot.version) {
@@ -96,7 +138,7 @@ QString FileChangeField::fileChangeText() const
         details.append(m_file.signer.isEmpty() ? tr("not signed") : tr("publisher changed"));
     }
 
-    return details.isEmpty() ? tr("File changed") : tr("File changed: %1").arg(details.join(", "));
+    return details;
 }
 
 // The same publisher's update taken by the Service
@@ -119,12 +161,21 @@ bool FileChangeField::isChangeAccepted(const AppFileSnapshot &savedSnapshot) con
     return m_file.hash != savedSnapshot.hash;
 }
 
-bool FileChangeField::isFileChanged() const
+// Its check is ended
+bool FileChangeField::isMaskFileUnverified() const
 {
-    if (m_snapshot.isEmpty() || !m_file.isVerified())
-        return false;
+    return isMaskFile() && m_file.signStatus != AppInfo::SignNone && !m_file.isVerified();
+}
 
+void FileChangeField::updateFileChange(const App &app)
+{
     const auto askMode = IniOptions::FileChangeAskMode(ini().fileChangeAskMode());
 
-    return m_file.isChanged(m_snapshot, askMode);
+    const bool isVerified = m_file.isVerified();
+
+    m_isFileChanged =
+            isVerified && confAppManager()->isAppFileChanged(app, m_maskFilePath, m_file, askMode);
+
+    m_isAnotherPublisher = isVerified && isMaskFile() && app.publisherId != 0
+            && confPublisherManager()->filePublisherId(m_file) != app.publisherId;
 }

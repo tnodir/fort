@@ -25,8 +25,9 @@ public:
 
     void initialize(bool accept);
 
-    // Shown when the file differs from its snapshot, else when the snapshot was updated
-    void setAppInfo(const AppInfo &appInfo, const AppFileSnapshot &snapshot);
+    // Shown when the file differs from the Program's snapshot, else when the snapshot was updated.
+    // The mask's file is the alerted one, its path is shown too: in its actual case, if it's known.
+    void setAppInfo(const App &app, const AppInfo &appInfo, const QString &maskFilePath = {});
 
 public slots:
     void retranslateUi();
@@ -36,17 +37,26 @@ private:
 
     void retranslateLabelChange();
 
+    QString labelText() const;
     QString fileChangeText() const;
+    QStringList fileChangeDetails() const;
     QString snapshotUpdateText() const;
 
     bool isChangeAccepted(const AppFileSnapshot &savedSnapshot) const;
-    bool isFileChanged() const;
+    bool isMaskFile() const { return !m_maskFilePath.isEmpty(); }
+    bool isMaskFileUnverified() const;
+
+    void updateFileChange(const App &app);
 
 private:
     bool m_isFileChanged = false;
+    bool m_isAnotherPublisher = false; // than the mask's one
+    bool m_isFileMissing = false;
 
     QLabel *m_labelChange = nullptr;
     QCheckBox *m_cbAccept = nullptr;
+
+    QString m_maskFilePath;
 
     AppFileSnapshot m_snapshot;
     AppFileSnapshot m_file;

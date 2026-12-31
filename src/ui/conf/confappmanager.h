@@ -43,8 +43,9 @@ public:
     AppFileSnapshot appFileSnapshot(qint64 appId, const QString &normPath);
     /* Saves the Program's snapshot of the file; keeps the Program's alert, unlike updateApp() */
     bool updateAppFileSnapshot(const App &app, const QString &normPath);
-    /* The Program knows a higher version of the same publisher's file of the same name */
-    bool hasNewerAppFile(qint64 appId, const QString &normPath, const AppFileSnapshot &file);
+    /* The path's file differs from the Program's snapshot, if the Program checks it by the mode */
+    bool isAppFileChanged(const App &app, const QString &path, const AppFileSnapshot &file,
+            IniOptions::FileChangeAskMode askMode);
     /* Deletes the snapshots of the masks' deleted files, except the highest versions */
     bool purgeAppFiles();
 
@@ -116,6 +117,8 @@ private:
     void saveAppFile(qint64 appId, const QString &normPath, AppFileSnapshot &snapshot, bool &ok);
     void deleteAppFile(qint64 appId, const QString &normPath, bool &ok);
     void deleteUnmatchedAppFiles(const App &app, bool &ok);
+    /* The Program knows a higher version of the same publisher's file of the same name */
+    bool hasNewerAppFile(qint64 appId, const QString &normPath, const AppFileSnapshot &file);
     QStringList appFilePaths(qint64 appId);
     QVector<AppFileRow> maskAppFiles();
 

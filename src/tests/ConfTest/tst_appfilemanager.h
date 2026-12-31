@@ -434,7 +434,10 @@ TEST_F(AppFileManagerTest, maskFileSnapshots)
     checkProcFile(3, appInfo, appId, aPath);
     ASSERT_EQ(appFileHash(appId, aPath), QByteArray("a"));
     ASSERT_TRUE(isAppAlerted(appId));
-    ASSERT_EQ(m_confAppManager.appById(appId).alertFilePath, FileUtil::normalizePath(aPath));
+
+    const App alertedApp = m_confAppManager.appById(appId);
+    ASSERT_EQ(alertedApp.alertFilePath, FileUtil::normalizePath(aPath));
+    ASSERT_EQ(alertedApp.fileSnapshot.hash, QByteArray("a"));
 
     // All the changes accepted: the next checked files are taken
     ASSERT_TRUE(m_confAppManager.acceptAppFileChanges(appId));

@@ -115,10 +115,14 @@ private:
     void fillEditName();
 
     QString appFilePath() const;
+    bool isSavedViewShown() const;
+    QString maskFilePath() const;
+    QString realMaskFilePath() const;
     QString checkableFilePath() const;
     bool isFileChecked(const QString &appPath) const;
     AppInfo appFileInfo() const;
     AppFileSnapshot savedFileSnapshot() const;
+    App savedFileApp() const;
 
     bool isPathEditable() const;
     bool isPathValid() const;

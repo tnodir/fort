@@ -921,8 +921,9 @@ void ProgGeneralPage::updateAppFileInfo()
 {
     const AppInfo appInfo = appFileInfo();
 
-    m_publisherField->setAppInfo(appInfo);
-    m_fileChangeField->setAppInfo(appInfo, savedFileSnapshot());
+    // A mask's publisher isn't of its file
+    m_publisherField->setAppInfo(isWildcard() ? AppInfo() : appInfo);
+    m_fileChangeField->setAppInfo(savedFileApp(), appInfo, realMaskFilePath());
 }
 
 QString ProgGeneralPage::appFilePath() const
@@ -930,10 +931,33 @@ QString ProgGeneralPage::appFilePath() const
     return isWildcard() ? QString() : m_editPath->toPlainText();
 }
 
-// The single Program's one
+// The single Program, not switched to a mask or an exact path
+bool ProgGeneralPage::isSavedViewShown() const
+{
+    return isSingleSelection() && isWildcard() == app().isWildcard;
+}
+
+// The saved mask's alerted file
+QString ProgGeneralPage::maskFilePath() const
+{
+    return (isWildcard() && isSavedViewShown()) ? app().alertFilePath : QString();
+}
+
+// In the file's actual case, if it's known
+QString ProgGeneralPage::realMaskFilePath() const
+{
+    if (!isWildcard())
+        return {};
+
+    const QString realFilePath = m_pathChecker->realFilePath();
+
+    return !realFilePath.isEmpty() ? realFilePath : maskFilePath();
+}
+
+// The path's field of several Programs is empty
 QString ProgGeneralPage::checkableFilePath() const
 {
-    return isSingleSelection() ? FileUtil::normalizePath(appFilePath()) : QString();
+    return isWildcard() ? maskFilePath() : FileUtil::normalizePath(appFilePath());
 }
 
 // Else the file isn't to be accessed by the window's thread. The System and a service aren't files
@@ -949,17 +973,36 @@ bool ProgGeneralPage::isFileChecked(const QString &appPath) const
 // The existing file's one: not looked up while its path is typed
 AppInfo ProgGeneralPage::appFileInfo() const
 {
-    return appInfoCache()->appInfo(m_pathChecker->filePath(), /*withSign=*/true);
+    AppInfo appInfo = appInfoCache()->appInfo(m_pathChecker->filePath(), /*withSign=*/true);
+
+    if (m_pathChecker->isFileMissing()) {
+        appInfo.fileExists = false;
+    }
+
+    return appInfo;
 }
 
-// The saved snapshot is of the Program's saved path
+// The saved snapshot is of the Program's saved path or of the mask's alerted file
 AppFileSnapshot ProgGeneralPage::savedFileSnapshot() const
 {
-    const QString appPath = FileUtil::normalizePath(appFilePath());
-    if (appPath != app().appPath)
+    if (!isSavedViewShown())
+        return {};
+
+    // The exact path may be edited
+    if (!isWildcard() && FileUtil::normalizePath(appFilePath()) != app().appPath)
         return {};
 
     return app().fileSnapshot;
+}
+
+// The saved Program checking the shown path's file
+App ProgGeneralPage::savedFileApp() const
+{
+    App app = this->app();
+    app.isWildcard = isWildcard();
+    app.fileSnapshot = savedFileSnapshot();
+
+    return app;
 }
 
 bool ProgGeneralPage::isPathEditable() const

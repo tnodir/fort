@@ -93,13 +93,9 @@ private slots:
     void sendAnswers();
 
 private:
-    static quint16 filePublisherId(const AppFileSnapshot &file);
-
     App foundApp(quint32 appId) const;
     App pathApp(App app, const QString &path) const;
     App procApp(const AppFileProc &proc) const;
-
-    bool isFileChanged(const AppFileSnapshot &file, const QString &path, const App &app) const;
 
     void recheckProc(quint32 pid, AppFileProc &proc, const App &foundApp, bool appUpdated);
     void removeProc(quint32 pid);

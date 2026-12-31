@@ -529,6 +529,21 @@ bool ConfAppManager::updateAppFileSnapshot(const App &app, const QString &normPa
     return true;
 }
 
+bool ConfAppManager::isAppFileChanged(const App &app, const QString &path,
+        const AppFileSnapshot &file, IniOptions::FileChangeAskMode askMode)
+{
+    if (!app.hasSnapshotCheck(askMode))
+        return false;
+
+    if (!app.fileSnapshot.isEmpty()) {
+        return file.isChanged(app.fileSnapshot, askMode);
+    }
+
+    // A mask's new file isn't taken as the first one, when the Program knows its higher version by
+    // another path
+    return hasNewerAppFile(app.appId, FileUtil::normalizePath(path), file);
+}
+
 bool ConfAppManager::hasNewerAppFile(
         qint64 appId, const QString &normPath, const AppFileSnapshot &file)
 {

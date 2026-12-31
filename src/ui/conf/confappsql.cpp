@@ -51,11 +51,12 @@
     "    alert.file_path,"                                                                         \
     "    " SQL_APP_PUBLISHER_ALLOWED " AS publisher_allowed"
 
-// The snapshot of the exact path's file
+// The snapshot of the exact path's file, of the mask's alerted one
 #define SELECT_APP_TABLES                                                                          \
     "  FROM app t"                                                                                 \
     "    LEFT JOIN app_alert alert ON alert.app_id = t.app_id"                                     \
-    "    LEFT JOIN app_file f ON f.app_id = t.app_id AND f.path = t.path AND t.is_wildcard = 0"
+    "    LEFT JOIN app_file f ON f.app_id = t.app_id"                                              \
+    "      AND f.path = CASE t.is_wildcard WHEN 0 THEN t.path ELSE alert.file_path END"
 
 // The values are bound as ConfAppManager::beginAddOrUpdateApp() orders them
 #define UPDATE_APP_FIELDS                                                                          \

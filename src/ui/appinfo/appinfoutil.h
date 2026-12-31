@@ -17,6 +17,9 @@ void doneThread();
 
 bool fileExists(const QString &appPath);
 
+// The path in its file's actual case, empty for a missing file
+QString realFilePath(const QString &appPath);
+
 QDateTime fileModTime(const QString &appPath, bool &fileExists);
 
 AppFileKey fileKey(const QString &appPath);

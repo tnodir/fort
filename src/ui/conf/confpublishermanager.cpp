@@ -151,6 +151,16 @@ Publisher ConfPublisherManager::publisherBySigner(const QString &signer)
     return publisher;
 }
 
+quint16 ConfPublisherManager::filePublisherId(const AppFileSnapshot &file)
+{
+    if (file.signer.isEmpty())
+        return 0;
+
+    const Publisher publisher = publisherBySigner(file.signer);
+
+    return publisher.hasRoot(file.signerRoot) ? publisher.publisherId : 0;
+}
+
 void ConfPublisherManager::refreshPublisher(Publisher &publisher)
 {
     const Publisher saved = publisherBySigner(publisher.signer);

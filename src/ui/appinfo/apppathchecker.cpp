@@ -16,7 +16,7 @@ struct AppPathCheckReceiver
 };
 
 AppPathChecker::AppPathChecker(QObject *parent) :
-    AppPathChecker(&AppInfoUtil::fileExists, TypingInterval, parent)
+    AppPathChecker(&AppInfoUtil::realFilePath, TypingInterval, parent)
 {
 }
 
@@ -60,7 +60,8 @@ void AppPathChecker::resetPath(const QString &path)
     m_typingTimer.stop();
 
     m_path = path;
-    m_fileExists = false;
+    m_realPath.clear();
+    m_isChecked = false;
 }
 
 void AppPathChecker::startCheck()
@@ -74,7 +75,7 @@ void AppPathChecker::startCheck()
     runCheckThread();
 }
 
-void AppPathChecker::finishCheck(const QString &path, bool fileExists)
+void AppPathChecker::finishCheck(const QString &path, const QString &realPath)
 {
     m_checkingPaths.remove(path);
 
@@ -83,7 +84,8 @@ void AppPathChecker::finishCheck(const QString &path, bool fileExists)
 
     m_typingTimer.stop();
 
-    m_fileExists = fileExists;
+    m_isChecked = true;
+    m_realPath = realPath;
 
     emit pathChecked();
 }
@@ -95,7 +97,7 @@ void AppPathChecker::runCheckThread()
     std::thread([receiver = m_receiver, checkFunc = m_checkFunc, path = m_path] {
         OsUtil::setCurrentThreadName("AppPathChecker");
 
-        const bool fileExists = checkFunc(path);
+        const QString realPath = checkFunc(path);
 
         QMutexLocker locker(&receiver->mutex);
 
@@ -104,6 +106,6 @@ void AppPathChecker::runCheckThread()
             return;
 
         QMetaObject::invokeMethod(
-                checker, [=] { checker->finishCheck(path, fileExists); }, Qt::QueuedConnection);
+                checker, [=] { checker->finishCheck(path, realPath); }, Qt::QueuedConnection);
     }).detach();
 }
