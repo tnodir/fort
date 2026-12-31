@@ -70,6 +70,7 @@ inline static UINT32 fort_log_conn_proc_flags(PCFORT_CONF_META_CONN conn)
             | (conn->proxied ? FORT_LOG_CONN_PROXIED : 0)
             | (conn->proxy_relay ? FORT_LOG_CONN_PROXY_RELAY : 0)
             | (conn->app_asked ? FORT_LOG_CONN_APP_ASKED : 0)
+            | (conn->app.data.flags.alerted ? FORT_LOG_CONN_APP_ALERTED : 0)
             | (conn->proc_logged ? FORT_LOG_CONN_PROC_PATH : 0);
 }
 
@@ -154,6 +155,7 @@ FORT_API void fort_log_conn_header_read(
     conn->act.conn_alert = (v & FORT_LOG_CONN_ALERTED) != 0;
     conn->act.terminated = (v & FORT_LOG_CONN_TERMINATED) != 0;
     conn->app_asked = (v & FORT_LOG_CONN_APP_ASKED) != 0;
+    conn->app.data.flags.alerted = (v & FORT_LOG_CONN_APP_ALERTED) != 0;
     conn->proc_logged = (v & FORT_LOG_CONN_PROC_PATH) != 0;
     conn->flow_logging = (v & FORT_LOG_CONN_FLOW_LOGGING) != 0;
     conn->activity_only = (v & FORT_LOG_CONN_ACTIVITY) != 0;

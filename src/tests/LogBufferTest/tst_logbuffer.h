@@ -69,6 +69,8 @@ inline constexpr ConnFlag connFlags[] = {
             [](LogEntryConn &e, bool v) { e.setProxyRelay(v); } },
     { [](const LogEntryConn &e) { return e.appAsked(); },
             [](LogEntryConn &e, bool v) { e.setAppAsked(v); } },
+    { [](const LogEntryConn &e) { return e.appAlerted(); },
+            [](LogEntryConn &e, bool v) { e.setAppAlerted(v); } },
     { [](const LogEntryConn &e) { return e.procLogged(); },
             [](LogEntryConn &e, bool v) { e.setProcLogged(v); } },
     { [](const LogEntryConn &e) { return e.flowLogging(); },

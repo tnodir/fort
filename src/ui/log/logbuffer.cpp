@@ -224,6 +224,9 @@ void LogBuffer::writeEntryConn(const LogEntryConn *logEntry)
         .remote_ip = logEntry->remoteIp(),
         .app = {
             .data = {
+                .flags = {
+                    .alerted = logEntry->appAlerted(),
+                },
                 .app_id = logEntry->appId(),
             },
         },
@@ -262,6 +265,7 @@ void LogBuffer::readEntryConn(LogEntryConn *logEntry)
     logEntry->setProxied(conn.proxied);
     logEntry->setProxyRelay(conn.proxy_relay);
     logEntry->setAppAsked(conn.app_asked);
+    logEntry->setAppAlerted(conn.app.data.flags.alerted);
     logEntry->setProcLogged(conn.proc_logged);
     logEntry->setFlowLogging(conn.flow_logging);
     logEntry->setActivityOnly(conn.activity_only);

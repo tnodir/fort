@@ -161,7 +161,7 @@ void LogConnJob::bindConn(
     stmt->bindInt(ConnReason, entry.reason());
     stmt->bindBool(ConnBlocked, entry.blocked());
     stmt->bindBool(ConnDropped, entry.dropped());
-    stmt->bindBool(ConnAlerted, entry.alerted());
+    stmt->bindBool(ConnAlerted, entry.alerted() || entry.appAlerted());
     stmt->bindBool(ConnTerminated, entry.terminated());
     stmt->bindBool(ConnInherited, entry.inherited());
     stmt->bindBool(ConnInjected, entry.injected());

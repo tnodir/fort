@@ -46,6 +46,10 @@ public:
     bool appAsked() const { return m_appAsked; }
     void setAppAsked(bool v) { m_appAsked = v; }
 
+    // The program itself is alerted, unlike alerted(): by the Rule's Alert action
+    bool appAlerted() const { return m_appAlerted; }
+    void setAppAlerted(bool v) { m_appAlerted = v; }
+
     // The process is logged: the paths are of its Process New entry
     bool procLogged() const { return m_procLogged; }
     void setProcLogged(bool v) { m_procLogged = v; }
@@ -142,6 +146,7 @@ private:
     bool m_proxied : 1 = false;
     bool m_proxyRelay : 1 = false;
     bool m_appAsked : 1 = false;
+    bool m_appAlerted : 1 = false;
     bool m_procLogged : 1 = false;
     bool m_flowLogging : 1 = false;
     bool m_activityOnly : 1 = false;

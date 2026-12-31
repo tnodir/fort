@@ -387,3 +387,26 @@ TEST_F(PendingConnManagerTest, putOffDeletedApp)
     ASSERT_EQ(m_putOffAlerts.alertAppId(), newApp.appId);
     ASSERT_EQ(m_putOffAlerts.oldestConnApp().appPath, app.appPath);
 }
+
+// Only the Rule's alert is marked: the asked program may be alerted itself
+TEST_F(PendingConnManagerTest, alertedConn)
+{
+    LogEntryConn entry;
+    entry.setKernelPath(appPath);
+    entry.setConnTime(DateUtil::getUnixTime());
+    entry.setAppAlerted(true);
+
+    entry.setAlerted(false);
+    m_pendingConnManager.logConn(entry);
+
+    entry.setAlerted(true);
+    m_pendingConnManager.logConn(entry);
+
+    ASSERT_TRUE(waitConnsCount(2));
+
+    const auto alertedCount = DbQuery(m_pendingConnManager.roSqliteDb())
+                                      .sql("SELECT SUM(alerted) FROM conn;")
+                                      .execute()
+                                      .toInt();
+    ASSERT_EQ(alertedCount, 1);
+}

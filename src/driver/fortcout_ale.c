@@ -532,7 +532,7 @@ inline static void fort_callout_ale_log_app_path(PFORT_CALLOUT_ALE_EXTRA cx,
 }
 
 inline static BOOL fort_callout_ale_log_conn_check_app(
-        PFORT_CONF_META_CONN conn, const FORT_APP_DATA app_data, const FORT_CONF_FLAGS conf_flags)
+        PCFORT_CONF_META_CONN conn, const FORT_APP_DATA app_data, const FORT_CONF_FLAGS conf_flags)
 {
     const BOOL log_conn = app_data.flags.found == 0
             || (conn->act.blocked ? app_data.flags.log_blocked_conn
@@ -541,11 +541,10 @@ inline static BOOL fort_callout_ale_log_conn_check_app(
     if (!log_conn)
         return FALSE;
 
-    conn->act.conn_alert |= app_data.flags.alerted;
+    if (conn->act.conn_nolog)
+        return FALSE;
 
-    const BOOL log_alert = (conn->act.conn_alert || !conf_flags.log_alerted_conn);
-
-    return log_alert && !conn->act.conn_nolog;
+    return !conf_flags.log_alerted_conn || conn->act.conn_alert || app_data.flags.alerted;
 }
 
 FORT_API BOOL fort_callout_ale_log_conn_check(PCFORT_CALLOUT_ARG ca, PFORT_CONF_META_CONN conn,
@@ -584,7 +583,7 @@ inline static void fort_callout_ale_ask_pended(PFORT_CONF_META_CONN conn)
 
 /* The inbound pending connection isn't reauthorized: its CONN is kept to be logged as blocked */
 inline static BOOL fort_callout_ale_log_conn_pending_check(
-        PFORT_CONF_META_CONN conn, const FORT_CONF_FLAGS conf_flags)
+        PCFORT_CONF_META_CONN conn, const FORT_CONF_FLAGS conf_flags)
 {
     if (!conn->inbound || !conf_flags.log_blocked_conn)
         return FALSE;
@@ -699,16 +698,9 @@ static void fort_callout_ale_pend(
 static void fort_callout_ale_add_pending(
         PCFORT_CALLOUT_ARG ca, PFORT_CALLOUT_ALE_EXTRA cx, const FORT_CONF_FLAGS conf_flags)
 {
-    PFORT_CONF_META_CONN conn = &cx->conn;
-
-    /* The check's conn_alert is for the kept CONN only */
-    const UCHAR conn_alert = conn->act.conn_alert;
-
-    const BOOL log_conn = fort_callout_ale_log_conn_pending_check(conn, conf_flags);
+    const BOOL log_conn = fort_callout_ale_log_conn_pending_check(&cx->conn, conf_flags);
 
     fort_callout_ale_pend(ca, cx, log_conn, FORT_CONN_REASON_ASK_PENDING);
-
-    conn->act.conn_alert = conn_alert;
 }
 
 inline static BOOL fort_callout_ale_process_flow(

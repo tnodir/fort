@@ -16,6 +16,9 @@ void LogPendingConnJob::bindConn(
 {
     LogConnJob::bindConn(stmt, entry, appId, inheritAppId);
 
+    // The asked program may be alerted itself: only the Rule's alert is marked
+    stmt->bindBool(ConnAlerted, entry.alerted());
+
     stmt->bindInt64(ConnFlowId, qint64(entry.flowId()));
     stmt->bindBool(ConnAppAsked, entry.appAsked());
 }
