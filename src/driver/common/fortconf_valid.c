@@ -107,6 +107,8 @@ FORT_API BOOL fort_conf_app_entry_valid(PCFORT_APP_ENTRY app_entry, UINT32 len)
         return FALSE;
 
     const UINT16 path_len = app_entry->path_len;
+    if ((path_len % sizeof(WCHAR)) != 0)
+        return FALSE;
 
     const UINT32 rule_off = FORT_CONF_APP_ENTRY_RULE_OFF(path_len);
     if (rule_off > len || app_entry->rule_size > len - rule_off)

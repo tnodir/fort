@@ -2359,6 +2359,16 @@ TEST_F(ConfUtilTest, appFiltersValid)
     ConfBuffer noFiltersBuf;
     ASSERT_TRUE(noFiltersBuf.writeAppEntry(app));
     ASSERT_EQ(PCFORT_APP_ENTRY(noFiltersBuf.data())->rule_size, 0u);
+    ASSERT_TRUE(appEntryValid(noFiltersBuf.buffer()));
+
+    // Odd path's length
+    {
+        QByteArray badBuf = noFiltersBuf.buffer();
+        badBuf.append('\0');
+        appEntry(badBuf)->path_len += 1;
+
+        ASSERT_FALSE(appEntryValid(badBuf));
+    }
 }
 
 TEST_F(ConfUtilTest, zonesValid)
