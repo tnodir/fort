@@ -17,8 +17,6 @@ using namespace Fort;
 
 namespace {
 
-inline constexpr int SPEED_LIMITS_HEADER_VERSION = 2;
-
 inline constexpr int SPEED_LIMIT_STATUS_INTERVAL_MSEC = 500;
 
 }
@@ -49,12 +47,12 @@ SpeedLimitsController *SpeedLimitsWindow::ctrl() const
 
 void SpeedLimitsWindow::saveWindowState(bool /*wasVisible*/)
 {
-    saveListWindowState("speedLimitsHeader", SPEED_LIMITS_HEADER_VERSION);
+    saveListWindowState("speedLimitsHeader");
 }
 
 void SpeedLimitsWindow::restoreWindowState()
 {
-    restoreListWindowState("speedLimitsHeader", SPEED_LIMITS_HEADER_VERSION, QSize(700, 600));
+    restoreListWindowState("speedLimitsHeader", QSize(700, 600));
 }
 
 int SpeedLimitsWindow::listMaxCount() const

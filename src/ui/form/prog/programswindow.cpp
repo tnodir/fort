@@ -51,8 +51,6 @@ using namespace Fort;
 
 namespace {
 
-inline constexpr int APPS_HEADER_VERSION = 21;
-
 const std::array timerMinuteValues = { -1, 1, 5, 10, 30, 60 * 1, 60 * 3, 60 * 6 };
 
 void addProxyOptions(AppOptionMenu &menu)
@@ -121,16 +119,8 @@ AppListModel *ProgramsWindow::appListModel() const
 
 void ProgramsWindow::saveWindowState(bool /*wasVisible*/)
 {
-    auto &iniUser = Fort::iniUser();
-
     saveIniWindowGeometry();
-
-    // Apps header
-    {
-        auto header = m_appListView->horizontalHeader();
-        iniUser.setProgAppsHeader(header->saveState());
-        iniUser.setProgAppsHeaderVersion(APPS_HEADER_VERSION);
-    }
+    saveIniWindowHeader(m_appListView->horizontalHeader(), "appsHeader");
 
     confManager()->saveIniUser();
 }
@@ -140,12 +130,7 @@ void ProgramsWindow::restoreWindowState()
     const auto &iniUser = Fort::iniUser();
 
     restoreIniWindowGeometry(QSize(800, 600));
-
-    // Apps header
-    if (iniUser.progAppsHeaderVersion() == APPS_HEADER_VERSION) {
-        auto header = m_appListView->horizontalHeader();
-        header->restoreState(iniUser.progAppsHeader());
-    }
+    restoreIniWindowHeader(m_appListView->horizontalHeader(), "appsHeader");
 
     // Apps rows
     m_appListView->setRowsHeight(qBound(0, iniUser.progAppsRowsHeight(), 999));

@@ -3,7 +3,6 @@
 #include <QHeaderView>
 
 #include <conf/confgroupmanager.h>
-#include <conf/confmanager.h>
 #include <form/controls/tableview.h>
 #include <form/dialog/dialogutil.h>
 #include <fortglobal.h>
@@ -15,12 +14,6 @@
 #include "groupscontroller.h"
 
 using namespace Fort;
-
-namespace {
-
-inline constexpr int GROUPS_HEADER_VERSION = 1;
-
-}
 
 GroupsWindow::GroupsWindow(QWidget *parent) :
     ListWindow(new GroupsController(), groupListModel(), parent)
@@ -44,27 +37,12 @@ GroupsController *GroupsWindow::ctrl() const
 
 void GroupsWindow::saveWindowState(bool /*wasVisible*/)
 {
-    auto &iniUser = Fort::iniUser();
-
-    saveIniWindowGeometry();
-
-    auto header = listView()->horizontalHeader();
-    iniUser.setGroupsHeader(header->saveState());
-    iniUser.setGroupsHeaderVersion(GROUPS_HEADER_VERSION);
-
-    confManager()->saveIniUser();
+    saveListWindowState("groupsHeader");
 }
 
 void GroupsWindow::restoreWindowState()
 {
-    const auto &iniUser = Fort::iniUser();
-
-    restoreIniWindowGeometry(QSize(500, 600));
-
-    if (iniUser.groupsHeaderVersion() == GROUPS_HEADER_VERSION) {
-        auto header = listView()->horizontalHeader();
-        header->restoreState(iniUser.groupsHeader());
-    }
+    restoreListWindowState("groupsHeader", QSize(500, 600));
 }
 
 GroupEditDialog *GroupsWindow::showGroupEditDialog(int groupId, QWidget *parent)

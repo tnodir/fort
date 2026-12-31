@@ -79,8 +79,8 @@ protected:
     void restoreIniWindowGeometry(const QSize &defaultSize);
 
     // The columns of the window's table
-    void saveIniWindowHeader(const QHeaderView *header, const QString &name, int version);
-    void restoreIniWindowHeader(QHeaderView *header, const QString &name, int version);
+    void saveIniWindowHeader(const QHeaderView *header, const QString &name);
+    void restoreIniWindowHeader(QHeaderView *header, const QString &name);
 
     void changeEvent(QEvent *event) override;
 

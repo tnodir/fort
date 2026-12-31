@@ -67,14 +67,8 @@ QString ConnectionsWindow::iniGroup() const
 
 void ConnectionsWindow::saveWindowState(bool /*wasVisible*/)
 {
-    auto &iniUser = Fort::iniUser();
-    const auto group = iniGroup();
-
     saveIniWindowGeometry();
-
-    auto header = m_connListView->horizontalHeader();
-    iniUser.setWindowConnListHeader(group, header->saveState());
-    iniUser.setWindowConnListHeaderVersion(group, connListHeaderVersion);
+    saveIniWindowHeader(m_connListView->horizontalHeader(), "connListHeader");
 
     confManager()->saveIniUser();
 }
@@ -97,13 +91,7 @@ void ConnectionsWindow::initialize()
 
 void ConnectionsWindow::restoreIniConnListHeader()
 {
-    const auto &iniUser = Fort::iniUser();
-    const auto group = iniGroup();
-
-    if (iniUser.windowConnListHeaderVersion(group) == connListHeaderVersion) {
-        auto header = m_connListView->horizontalHeader();
-        header->restoreState(iniUser.windowConnListHeader(group));
-    }
+    restoreIniWindowHeader(m_connListView->horizontalHeader(), "connListHeader");
 }
 
 void ConnectionsWindow::hideEditing()

@@ -34,8 +34,6 @@ using namespace Fort;
 
 namespace {
 
-inline constexpr int ACTIVITY_HEADER_VERSION = 5;
-
 // The check box of an IniUser's flag: saves the flag on its toggle, then applies it
 QCheckBox *createIniUserCheckBox(bool checked, void (IniUser::*setIniFlag)(bool),
         const std::function<void(bool checked)> &onToggled)
@@ -69,9 +67,7 @@ void ActivityWindow::saveWindowState(bool /*wasVisible*/)
     auto &iniUser = Fort::iniUser();
 
     saveIniWindowGeometry();
-
-    iniUser.setActivityHeader(m_treeView->header()->saveState());
-    iniUser.setActivityHeaderVersion(ACTIVITY_HEADER_VERSION);
+    saveIniWindowHeader(m_treeView->header(), "header");
 
     iniUser.setActivityGraphSplit(m_splitter->saveState());
 
@@ -83,10 +79,7 @@ void ActivityWindow::restoreWindowState()
     const auto &iniUser = Fort::iniUser();
 
     restoreIniWindowGeometry(QSize(1000, 600));
-
-    if (iniUser.activityHeaderVersion() == ACTIVITY_HEADER_VERSION) {
-        m_treeView->header()->restoreState(iniUser.activityHeader());
-    }
+    restoreIniWindowHeader(m_treeView->header(), "header");
 
     m_btGraph->setChecked(iniUser.activityGraph());
 

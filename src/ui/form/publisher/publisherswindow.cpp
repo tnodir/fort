@@ -23,12 +23,6 @@
 
 using namespace Fort;
 
-namespace {
-
-inline constexpr int PUBLISHERS_HEADER_VERSION = 1;
-
-}
-
 PublishersWindow::PublishersWindow(bool isSelect, QWidget *parent, Qt::WindowFlags f) :
     ListWindow(new PublishersController(), new PublisherListModel(), parent, f),
     m_isSelect(isSelect)
@@ -70,12 +64,12 @@ PublisherListModel *PublishersWindow::publisherListModel() const
 
 void PublishersWindow::saveWindowState(bool /*wasVisible*/)
 {
-    saveListWindowState("publishersHeader", PUBLISHERS_HEADER_VERSION);
+    saveListWindowState("publishersHeader");
 }
 
 void PublishersWindow::restoreWindowState()
 {
-    restoreListWindowState("publishersHeader", PUBLISHERS_HEADER_VERSION, QSize(800, 400));
+    restoreListWindowState("publishersHeader", QSize(800, 400));
 }
 
 bool PublishersWindow::selectPublisher(quint16 publisherId)

@@ -24,6 +24,15 @@ Not excluded: the system file dialogs, the menus and tooltips (the graph's popup
 - An icon-only button is flat (`ControlUtil::setToolButtonFlat()`), the header's Options, Statistics and Menu too. Use a `QToolButton`: a flat `QPushButton` has no frame on hover.
 - Select a table's row by `TableView::selectCell(row)`, not by `QTableView::selectRow()`: the latter selects nothing in the right-to-left layout (Arabic, Persian).
 
+## Tables' headers
+
+A window saves its table's header by `FormWindow::saveIniWindowHeader()` / `restoreIniWindowHeader()` (a `ListWindow` by `saveListWindowState()`): a `HeaderState` (`form/controls/`) as JSON in the `.ini`'s `<group>/<name>State`, not `QHeaderView::saveState()`, which is by the columns' numbers.
+
+- A column is known by its permanent name, the model's `headerData()` by `TableItemModel::ColumnIdRole` (the model's `columnIds` table). Don't rename it; a column may be added, moved or removed in the model freely: a new one stays after its left neighbor with its default width and visibility, an unknown one is skipped. Add its name at the same place as its enum's value: the `static_assert` checks their count only.
+- Only an `Interactive` column's width is saved and restored, the order only when the user moved a column (`QHeaderView::sectionsMoved()`): a change of the others' defaults and of the model's order reaches the users.
+- The widths are read by a temporary `QHeaderView`: the view's one gives 0 for a hidden column and the stretched width for the last one.
+- `oldHeaders` (COMPAT, v3.22.9) lists the versions of the states by `QHeaderView::saveState()`, read while there is no new one. They are by the model's current columns: a change of a table's columns before the COMPAT's removal needs the table's old names in `oldHeaderColumnIds()`, as the Programs' ones.
+
 ## Variants
 
 Make a window's or model's variant a derived class rather than a mode flag inside it. Examples: `ProgramAlertWindow` of `ProgramEditDialog`, `AppConnsWindow` of `ConnectionsWindow`. The base's constructor only builds the UI and connects the controller (a protected one, when the base's public constructor finishes its own setup, as `ConnectionsWindow`'s does); the derived constructor does its own `setupUi()`, then `initialize()` and `setupFormWindow()`: virtual functions aren't dispatched to the derived class in the base's constructor. The variant overrides `windowCode()`, `restoreWindowState()`/`saveWindowState()` and the `retranslateWindowTitle()` slot; the base offers generic helpers (e.g. `ConnectionsWindow::hideEditing()`, `headerLayout()`) instead of knowing the variant. A model's variant overrides the base's protected virtual hooks (`AppConnSearchModel` of `ConnSearchModel`: `isSearching()`, `searchApp()`; `AppPendingConnSearchModel`: `sqlSearchConds()`, `fillSearchVars()`, `startSearch()`), and the window creating it passes it to its base window's protected constructor. A window's variant creates the variants of its own windows by a virtual factory (`ProgramEditDialog::createConnsWindow()`: the Alert Program window's one creates `AppAlertConnsWindow`).

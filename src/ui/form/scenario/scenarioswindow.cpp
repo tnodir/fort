@@ -17,12 +17,6 @@
 
 using namespace Fort;
 
-namespace {
-
-inline constexpr int SCENARIOS_HEADER_VERSION = 2;
-
-}
-
 ScenariosWindow::ScenariosWindow(QWidget *parent) :
     ListWindow(new ScenariosController(), scenarioListModel(), parent)
 {
@@ -46,12 +40,12 @@ ScenariosController *ScenariosWindow::ctrl() const
 
 void ScenariosWindow::saveWindowState(bool /*wasVisible*/)
 {
-    saveListWindowState("scenariosHeader", SCENARIOS_HEADER_VERSION);
+    saveListWindowState("scenariosHeader");
 }
 
 void ScenariosWindow::restoreWindowState()
 {
-    restoreListWindowState("scenariosHeader", SCENARIOS_HEADER_VERSION, QSize(900, 500));
+    restoreListWindowState("scenariosHeader", QSize(900, 500));
 }
 
 int ScenariosWindow::listMaxCount() const

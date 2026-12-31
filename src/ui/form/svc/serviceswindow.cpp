@@ -33,8 +33,6 @@ using namespace Fort;
 
 namespace {
 
-inline constexpr int SERVICES_HEADER_VERSION = 3;
-
 inline constexpr int SERVICE_RESTART_REFRESH_DELAY = 3000; // msec
 
 }
@@ -70,27 +68,16 @@ void ServicesWindow::selectService(const QString &serviceName)
 
 void ServicesWindow::saveWindowState(bool /*wasVisible*/)
 {
-    auto &iniUser = Fort::iniUser();
-
     saveIniWindowGeometry();
-
-    auto header = m_serviceListView->horizontalHeader();
-    iniUser.setServicesHeader(header->saveState());
-    iniUser.setServicesHeaderVersion(SERVICES_HEADER_VERSION);
+    saveIniWindowHeader(m_serviceListView->horizontalHeader(), "servicesHeader");
 
     confManager()->saveIniUser();
 }
 
 void ServicesWindow::restoreWindowState()
 {
-    const auto &iniUser = Fort::iniUser();
-
     restoreIniWindowGeometry(QSize(800, 600));
-
-    if (iniUser.servicesHeaderVersion() == SERVICES_HEADER_VERSION) {
-        auto header = m_serviceListView->horizontalHeader();
-        header->restoreState(iniUser.servicesHeader());
-    }
+    restoreIniWindowHeader(m_serviceListView->horizontalHeader(), "servicesHeader");
 }
 
 void ServicesWindow::retranslateUi()

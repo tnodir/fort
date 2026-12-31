@@ -38,9 +38,6 @@ using namespace Fort;
 
 namespace {
 
-inline constexpr int connsHeaderVersion = 2;
-inline constexpr int trafHeaderVersion = 1;
-
 const char *const connsHeaderName = "connsHeader";
 const char *const trafHeaderName = "trafHeader";
 
@@ -71,8 +68,8 @@ void ConnHistoryWindow::saveWindowState(bool /*wasVisible*/)
 {
     saveIniWindowGeometry();
 
-    saveIniWindowHeader(m_connsView->horizontalHeader(), connsHeaderName, connsHeaderVersion);
-    saveIniWindowHeader(m_trafView->horizontalHeader(), trafHeaderName, trafHeaderVersion);
+    saveIniWindowHeader(m_connsView->horizontalHeader(), connsHeaderName);
+    saveIniWindowHeader(m_trafView->horizontalHeader(), trafHeaderName);
 
     iniUser().setConnHistoryGraphSplit(m_trafSplitter->saveState());
 
@@ -83,8 +80,8 @@ void ConnHistoryWindow::restoreWindowState()
 {
     restoreIniWindowGeometry(QSize(1100, 600));
 
-    restoreIniWindowHeader(m_connsView->horizontalHeader(), connsHeaderName, connsHeaderVersion);
-    restoreIniWindowHeader(m_trafView->horizontalHeader(), trafHeaderName, trafHeaderVersion);
+    restoreIniWindowHeader(m_connsView->horizontalHeader(), connsHeaderName);
+    restoreIniWindowHeader(m_trafView->horizontalHeader(), trafHeaderName);
 
     // The saved hidden columns may be of another group
     updateTrafHeader();

@@ -28,9 +28,8 @@ protected:
     // Above the list
     void insertInfoWidget(QWidget *w);
 
-    void saveListWindowState(const QString &headerName, int headerVersion);
-    void restoreListWindowState(
-            const QString &headerName, int headerVersion, const QSize &defaultSize);
+    void saveListWindowState(const QString &headerName);
+    void restoreListWindowState(const QString &headerName, const QSize &defaultSize);
 
     template<typename Dialog, typename Controller, typename Row>
     void openItemEditDialog(Dialog *&dialog, Controller *ctrl, const Row &row)

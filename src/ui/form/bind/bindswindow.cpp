@@ -13,12 +13,6 @@
 
 using namespace Fort;
 
-namespace {
-
-inline constexpr int BINDS_HEADER_VERSION = 1;
-
-}
-
 BindsWindow::BindsWindow(QWidget *parent) :
     ListWindow(new BindsController(), bindListModel(), parent)
 {
@@ -41,12 +35,12 @@ BindsController *BindsWindow::ctrl() const
 
 void BindsWindow::saveWindowState(bool /*wasVisible*/)
 {
-    saveListWindowState("bindsHeader", BINDS_HEADER_VERSION);
+    saveListWindowState("bindsHeader");
 }
 
 void BindsWindow::restoreWindowState()
 {
-    restoreListWindowState("bindsHeader", BINDS_HEADER_VERSION, QSize(800, 500));
+    restoreListWindowState("bindsHeader", QSize(800, 500));
 }
 
 int BindsWindow::listMaxCount() const

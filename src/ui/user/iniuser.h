@@ -185,12 +185,6 @@ public:
     int progAppsSortColumn() const { return valueInt("progWindow/appsSortColumn"); }
     void setProgSortColumn(int v) { setValue("progWindow/appsSortColumn", v); }
 
-    int progAppsHeaderVersion() const { return valueInt("progWindow/appsHeaderVersion"); }
-    void setProgAppsHeaderVersion(int v) { setValue("progWindow/appsHeaderVersion", v); }
-
-    QByteArray progAppsHeader() const { return valueByteArray("progWindow/appsHeader"); }
-    void setProgAppsHeader(const QByteArray &v) { setValue("progWindow/appsHeader", v); }
-
     int progAppsRowsHeight() const { return valueInt("progWindow/appsRowsHeight"); }
     void setProgAppsRowsHeight(int v) { setValue("progWindow/appsRowsHeight", v); }
 
@@ -234,40 +228,24 @@ public:
     }
     void setWindowDocked(const QString &group, bool on) { setValue(group + "/docked", on); }
 
-    int windowConnListHeaderVersion(const QString &group) const
+    QString windowHeaderState(const QString &group, const QString &name) const
     {
-        return valueInt(group + "/connListHeaderVersion");
+        return valueText(group + '/' + name + "State");
     }
-    void setWindowConnListHeaderVersion(const QString &group, int v)
+    void setWindowHeaderState(const QString &group, const QString &name, const QString &v)
     {
-        setValue(group + "/connListHeaderVersion", v);
-    }
-
-    QByteArray windowConnListHeader(const QString &group) const
-    {
-        return valueByteArray(group + "/connListHeader");
-    }
-    void setWindowConnListHeader(const QString &group, const QByteArray &v)
-    {
-        setValue(group + "/connListHeader", v);
+        setValue(group + '/' + name + "State", v);
     }
 
+    // COMPAT: v3.22.9: The header's state by QHeaderView::saveState()
     int windowHeaderVersion(const QString &group, const QString &name) const
     {
         return valueInt(group + '/' + name + "Version");
-    }
-    void setWindowHeaderVersion(const QString &group, const QString &name, int v)
-    {
-        setValue(group + '/' + name + "Version", v);
     }
 
     QByteArray windowHeader(const QString &group, const QString &name) const
     {
         return valueByteArray(group + '/' + name);
-    }
-    void setWindowHeader(const QString &group, const QString &name, const QByteArray &v)
-    {
-        setValue(group + '/' + name, v);
     }
 
     bool windowAutoScroll(const QString &group) const { return valueBool(group + "/autoScroll"); }
@@ -331,23 +309,11 @@ public:
     static QString ruleEditDialogGroup() { return "ruleEditDialog"; }
     static QString filterEditDialogGroup() { return "filterEditDialog"; }
 
-    int rulesHeaderVersion() const { return valueInt("ruleWindow/rulesHeaderVersion"); }
-    void setRulesHeaderVersion(int v) { setValue("ruleWindow/rulesHeaderVersion", v); }
-
-    QByteArray rulesHeader() const { return valueByteArray("ruleWindow/rulesHeader"); }
-    void setRulesHeader(const QByteArray &v) { setValue("ruleWindow/rulesHeader", v); }
-
     int rulesExpanded() const { return valueInt("ruleWindow/rulesExpanded", 0x01); }
     void setRulesExpanded(int v) { setValue("ruleWindow/rulesExpanded", v); }
 
     static QString groupWindowGroup() { return "groupWindow"; }
     static QString groupEditDialogGroup() { return "groupEditDialog"; }
-
-    int groupsHeaderVersion() const { return valueInt("groupWindow/groupsHeaderVersion"); }
-    void setGroupsHeaderVersion(int v) { setValue("groupWindow/groupsHeaderVersion", v); }
-
-    QByteArray groupsHeader() const { return valueByteArray("groupWindow/groupsHeader"); }
-    void setGroupsHeader(const QByteArray &v) { setValue("groupWindow/groupsHeader", v); }
 
     static QString speedLimitWindowGroup() { return "speedLimitWindow"; }
     static QString speedLimitEditDialogGroup() { return "speedLimitEditDialog"; }
@@ -364,43 +330,13 @@ public:
     static QString timePeriodWindowGroup() { return "timePeriodWindow"; }
     static QString timePeriodEditDialogGroup() { return "timePeriodEditDialog"; }
 
-    int timePeriodsHeaderVersion() const
-    {
-        return valueInt("timePeriodWindow/timePeriodsHeaderVersion");
-    }
-    void setTimePeriodsHeaderVersion(int v)
-    {
-        setValue("timePeriodWindow/timePeriodsHeaderVersion", v);
-    }
-
-    QByteArray timePeriodsHeader() const
-    {
-        return valueByteArray("timePeriodWindow/timePeriodsHeader");
-    }
-    void setTimePeriodsHeader(const QByteArray &v)
-    {
-        setValue("timePeriodWindow/timePeriodsHeader", v);
-    }
-
     static QString publisherWindowGroup() { return "publisherWindow"; }
     static QString publisherEditDialogGroup() { return "publisherEditDialog"; }
 
     static QString serviceWindowGroup() { return "serviceWindow"; }
 
-    int servicesHeaderVersion() const { return valueInt("serviceWindow/servicesHeaderVersion"); }
-    void setServicesHeaderVersion(int v) { setValue("serviceWindow/servicesHeaderVersion", v); }
-
-    QByteArray servicesHeader() const { return valueByteArray("serviceWindow/servicesHeader"); }
-    void setServicesHeader(const QByteArray &v) { setValue("serviceWindow/servicesHeader", v); }
-
     static QString zoneWindowGroup() { return "zoneWindow"; }
     static QString zoneEditDialogGroup() { return "zoneEditDialog"; }
-
-    int zonesHeaderVersion() const { return valueInt("zoneWindow/zonesHeaderVersion"); }
-    void setZonesHeaderVersion(int v) { setValue("zoneWindow/zonesHeaderVersion", v); }
-
-    QByteArray zonesHeader() const { return valueByteArray("zoneWindow/zonesHeader"); }
-    void setZonesHeader(const QByteArray &v) { setValue("zoneWindow/zonesHeader", v); }
 
     static QString filterSimWindowGroup() { return "filterSimWindow"; }
 
@@ -416,12 +352,6 @@ public:
     void addGraphWindowId(int graphId);
     // Removes the graph's options too
     void removeGraphWindowId(int graphId);
-
-    int graphsHeaderVersion() const { return valueInt("graphsWindow/graphsHeaderVersion"); }
-    void setGraphsHeaderVersion(int v) { setValue("graphsWindow/graphsHeaderVersion", v); }
-
-    QByteArray graphsHeader() const { return valueByteArray("graphsWindow/graphsHeader"); }
-    void setGraphsHeader(const QByteArray &v) { setValue("graphsWindow/graphsHeader", v); }
 
     static QString updatesWindowGroup() { return "updatesWindow"; }
 
@@ -443,12 +373,6 @@ public:
     QByteArray statWindowTrafSplit() const { return valueByteArray("statWindow/trafSplit"); }
     void setStatWindowTrafSplit(const QByteArray &v) { setValue("statWindow/trafSplit", v); }
 
-    int statAppListHeaderVersion() const { return valueInt("statWindow/appListHeaderVersion"); }
-    void setStatAppListHeaderVersion(int v) { setValue("statWindow/appListHeaderVersion", v); }
-
-    QByteArray statAppListHeader() const { return valueByteArray("statWindow/appListHeader"); }
-    void setStatAppListHeader(const QByteArray &v) { setValue("statWindow/appListHeader", v); }
-
     static QString connWindowGroup() { return "connWindow"; }
 
     static QString connHistoryWindowGroup() { return "connHistoryWindow"; }
@@ -469,12 +393,6 @@ public:
     }
 
     static QString activityWindowGroup() { return "activityWindow"; }
-
-    int activityHeaderVersion() const { return valueInt("activityWindow/headerVersion"); }
-    void setActivityHeaderVersion(int v) { setValue("activityWindow/headerVersion", v); }
-
-    QByteArray activityHeader() const { return valueByteArray("activityWindow/header"); }
-    void setActivityHeader(const QByteArray &v) { setValue("activityWindow/header", v); }
 
     bool activityGroupByApps() const { return valueBool("activityWindow/groupByApps", true); }
     void setActivityGroupByApps(bool v) { setValue("activityWindow/groupByApps", v); }

@@ -6,6 +6,7 @@
 
 #include <form/controls/controlutil.h>
 #include <form/controls/headerbuttons.h>
+#include <form/controls/headerstate.h>
 #include <form/tray/trayicon.h>
 #include <fortglobal.h>
 #include <manager/windowmanager.h>
@@ -102,23 +103,24 @@ void FormWindow::restoreIniWindowGeometry(const QSize &defaultSize)
             this, defaultSize, iniUser.windowGeometry(group), iniUser.windowMaximized(group));
 }
 
-void FormWindow::saveIniWindowHeader(const QHeaderView *header, const QString &name, int version)
+void FormWindow::saveIniWindowHeader(const QHeaderView *header, const QString &name)
 {
-    auto &iniUser = Fort::iniUser();
-    const auto group = iniGroup();
-
-    iniUser.setWindowHeader(group, name, header->saveState());
-    iniUser.setWindowHeaderVersion(group, name, version);
+    iniUser().setWindowHeaderState(iniGroup(), name, HeaderState::fromHeader(header).toJson());
 }
 
-void FormWindow::restoreIniWindowHeader(QHeaderView *header, const QString &name, int version)
+void FormWindow::restoreIniWindowHeader(QHeaderView *header, const QString &name)
 {
     const auto &iniUser = Fort::iniUser();
     const auto group = iniGroup();
 
-    if (iniUser.windowHeaderVersion(group, name) == version) {
-        header->restoreState(iniUser.windowHeader(group, name));
-    }
+    const QString text = iniUser.windowHeaderState(group, name);
+
+    const auto state = !text.isEmpty()
+            ? HeaderState::fromJson(text)
+            : HeaderState::fromOldHeader(header, name, iniUser.windowHeaderVersion(group, name),
+                      iniUser.windowHeader(group, name));
+
+    state.applyTo(header);
 }
 
 void FormWindow::changeEvent(QEvent *event)

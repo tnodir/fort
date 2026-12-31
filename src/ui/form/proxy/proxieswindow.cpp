@@ -23,12 +23,6 @@
 
 using namespace Fort;
 
-namespace {
-
-inline constexpr int PROXIES_HEADER_VERSION = 2;
-
-}
-
 ProxiesWindow::ProxiesWindow(QWidget *parent) :
     ListWindow(new ProxiesController(), proxyListModel(), parent)
 {
@@ -54,12 +48,12 @@ ProxiesController *ProxiesWindow::ctrl() const
 
 void ProxiesWindow::saveWindowState(bool /*wasVisible*/)
 {
-    saveListWindowState("proxiesHeader", PROXIES_HEADER_VERSION);
+    saveListWindowState("proxiesHeader");
 }
 
 void ProxiesWindow::restoreWindowState()
 {
-    restoreListWindowState("proxiesHeader", PROXIES_HEADER_VERSION, QSize(900, 600));
+    restoreListWindowState("proxiesHeader", QSize(900, 600));
 }
 
 ProxyEditDialog *ProxiesWindow::showProxyEditDialog(int proxyId, QWidget *parent)

@@ -27,12 +27,6 @@
 
 using namespace Fort;
 
-namespace {
-
-inline constexpr int RULES_HEADER_VERSION = 5;
-
-}
-
 RulesWindow::RulesWindow(quint8 selectRuleTypes, QWidget *parent, Qt::WindowFlags f) :
     FormWindow(parent, f), m_selectRuleTypes(selectRuleTypes), m_ctrl(new RulesController(this))
 {
@@ -62,10 +56,7 @@ void RulesWindow::saveWindowState(bool /*wasVisible*/)
     auto &iniUser = Fort::iniUser();
 
     saveIniWindowGeometry();
-
-    auto header = m_ruleListView->header();
-    iniUser.setRulesHeader(header->saveState());
-    iniUser.setRulesHeaderVersion(RULES_HEADER_VERSION);
+    saveIniWindowHeader(m_ruleListView->header(), "rulesHeader");
 
     // The Select Rule dialog expands its rule types always
     if (!isOpenSelectRule()) {
@@ -80,11 +71,7 @@ void RulesWindow::restoreWindowState()
     const auto &iniUser = Fort::iniUser();
 
     restoreIniWindowGeometry(QSize(500, 600));
-
-    if (iniUser.rulesHeaderVersion() == RULES_HEADER_VERSION) {
-        auto header = m_ruleListView->header();
-        header->restoreState(iniUser.rulesHeader());
-    }
+    restoreIniWindowHeader(m_ruleListView->header(), "rulesHeader");
 
     m_expandedRuleTypes = iniUser.rulesExpanded();
 

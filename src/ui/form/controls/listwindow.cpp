@@ -51,19 +51,18 @@ void ListWindow::insertInfoWidget(QWidget *w)
     boxLayout->insertWidget(boxLayout->indexOf(m_listView), w);
 }
 
-void ListWindow::saveListWindowState(const QString &headerName, int headerVersion)
+void ListWindow::saveListWindowState(const QString &headerName)
 {
     saveIniWindowGeometry();
-    saveIniWindowHeader(listView()->horizontalHeader(), headerName, headerVersion);
+    saveIniWindowHeader(listView()->horizontalHeader(), headerName);
 
     confManager()->saveIniUser();
 }
 
-void ListWindow::restoreListWindowState(
-        const QString &headerName, int headerVersion, const QSize &defaultSize)
+void ListWindow::restoreListWindowState(const QString &headerName, const QSize &defaultSize)
 {
     restoreIniWindowGeometry(defaultSize);
-    restoreIniWindowHeader(listView()->horizontalHeader(), headerName, headerVersion);
+    restoreIniWindowHeader(listView()->horizontalHeader(), headerName);
 }
 
 void ListWindow::setupController()

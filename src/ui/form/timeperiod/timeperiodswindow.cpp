@@ -2,7 +2,6 @@
 
 #include <QHeaderView>
 
-#include <conf/confmanager.h>
 #include <form/controls/tableview.h>
 #include <fortglobal.h>
 #include <model/timeperiodlistmodel.h>
@@ -13,12 +12,6 @@
 #include "timeperiodscontroller.h"
 
 using namespace Fort;
-
-namespace {
-
-inline constexpr int TIME_PERIODS_HEADER_VERSION = 1;
-
-}
 
 TimePeriodsWindow::TimePeriodsWindow(QWidget *parent) :
     ListWindow(new TimePeriodsController(), timePeriodListModel(), parent)
@@ -42,27 +35,12 @@ TimePeriodsController *TimePeriodsWindow::ctrl() const
 
 void TimePeriodsWindow::saveWindowState(bool /*wasVisible*/)
 {
-    auto &iniUser = Fort::iniUser();
-
-    saveIniWindowGeometry();
-
-    auto header = listView()->horizontalHeader();
-    iniUser.setTimePeriodsHeader(header->saveState());
-    iniUser.setTimePeriodsHeaderVersion(TIME_PERIODS_HEADER_VERSION);
-
-    confManager()->saveIniUser();
+    saveListWindowState("timePeriodsHeader");
 }
 
 void TimePeriodsWindow::restoreWindowState()
 {
-    const auto &iniUser = Fort::iniUser();
-
-    restoreIniWindowGeometry(QSize(700, 500));
-
-    if (iniUser.timePeriodsHeaderVersion() == TIME_PERIODS_HEADER_VERSION) {
-        auto header = listView()->horizontalHeader();
-        header->restoreState(iniUser.timePeriodsHeader());
-    }
+    restoreListWindowState("timePeriodsHeader", QSize(700, 500));
 }
 
 int TimePeriodsWindow::listMaxCount() const

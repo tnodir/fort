@@ -35,12 +35,6 @@
 
 using namespace Fort;
 
-namespace {
-
-inline constexpr int APP_LIST_HEADER_VERSION = 1;
-
-}
-
 TrafficWindow::TrafficWindow(QWidget *parent) :
     FormWindow(parent),
     m_ctrl(new TrafficController(this)),
@@ -77,13 +71,7 @@ void TrafficWindow::saveWindowState(bool /*wasVisible*/)
     auto &iniUser = Fort::iniUser();
 
     saveIniWindowGeometry();
-
-    // App List
-    {
-        auto header = m_appListView->horizontalHeader();
-        iniUser.setStatAppListHeader(header->saveState());
-        iniUser.setStatAppListHeaderVersion(APP_LIST_HEADER_VERSION);
-    }
+    saveIniWindowHeader(m_appListView->horizontalHeader(), "appListHeader");
 
     iniUser.setStatWindowTrafSplit(m_splitter->saveState());
 
@@ -95,12 +83,7 @@ void TrafficWindow::restoreWindowState()
     const auto &iniUser = Fort::iniUser();
 
     restoreIniWindowGeometry(QSize(800, 600));
-
-    // App List
-    if (iniUser.statAppListHeaderVersion() == APP_LIST_HEADER_VERSION) {
-        auto header = m_appListView->horizontalHeader();
-        header->restoreState(iniUser.statAppListHeader());
-    }
+    restoreIniWindowHeader(m_appListView->horizontalHeader(), "appListHeader");
 
     // Traf Table
     m_tabBar->setCurrentIndex(savedTrafTabIndex());

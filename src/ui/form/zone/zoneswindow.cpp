@@ -4,7 +4,6 @@
 #include <QHeaderView>
 #include <QToolButton>
 
-#include <conf/confmanager.h>
 #include <form/controls/controlutil.h>
 #include <form/controls/tableview.h>
 #include <form/dialog/dialogutil.h>
@@ -23,8 +22,6 @@
 using namespace Fort;
 
 namespace {
-
-inline constexpr int ZONES_HEADER_VERSION = 3;
 
 QString zoneTextFilePath(const QString &zoneName)
 {
@@ -63,27 +60,12 @@ ZonesController *ZonesWindow::ctrl() const
 
 void ZonesWindow::saveWindowState(bool /*wasVisible*/)
 {
-    auto &iniUser = Fort::iniUser();
-
-    saveIniWindowGeometry();
-
-    auto header = listView()->horizontalHeader();
-    iniUser.setZonesHeader(header->saveState());
-    iniUser.setZonesHeaderVersion(ZONES_HEADER_VERSION);
-
-    confManager()->saveIniUser();
+    saveListWindowState("zonesHeader");
 }
 
 void ZonesWindow::restoreWindowState()
 {
-    const auto &iniUser = Fort::iniUser();
-
-    restoreIniWindowGeometry(QSize(900, 400));
-
-    if (iniUser.zonesHeaderVersion() == ZONES_HEADER_VERSION) {
-        auto header = listView()->horizontalHeader();
-        header->restoreState(iniUser.zonesHeader());
-    }
+    restoreListWindowState("zonesHeader", QSize(900, 400));
 }
 
 int ZonesWindow::listMaxCount() const

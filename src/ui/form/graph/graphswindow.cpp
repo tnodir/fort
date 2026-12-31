@@ -2,7 +2,6 @@
 
 #include <QHeaderView>
 
-#include <conf/confmanager.h>
 #include <form/controls/controlutil.h>
 #include <form/controls/tableview.h>
 #include <fortglobal.h>
@@ -15,12 +14,6 @@
 #include "graphscontroller.h"
 
 using namespace Fort;
-
-namespace {
-
-inline constexpr int GRAPHS_HEADER_VERSION = 1;
-
-}
 
 GraphsWindow::GraphsWindow(QWidget *parent) :
     ListWindow(new GraphsController(), new GraphListModel(), parent)
@@ -54,27 +47,12 @@ GraphListModel *GraphsWindow::graphListModel() const
 
 void GraphsWindow::saveWindowState(bool /*wasVisible*/)
 {
-    auto &iniUser = Fort::iniUser();
-
-    saveIniWindowGeometry();
-
-    auto header = listView()->horizontalHeader();
-    iniUser.setGraphsHeader(header->saveState());
-    iniUser.setGraphsHeaderVersion(GRAPHS_HEADER_VERSION);
-
-    confManager()->saveIniUser();
+    saveListWindowState("graphsHeader");
 }
 
 void GraphsWindow::restoreWindowState()
 {
-    const auto &iniUser = Fort::iniUser();
-
-    restoreIniWindowGeometry(QSize(500, 400));
-
-    if (iniUser.graphsHeaderVersion() == GRAPHS_HEADER_VERSION) {
-        auto header = listView()->horizontalHeader();
-        header->restoreState(iniUser.graphsHeader());
-    }
+    restoreListWindowState("graphsHeader", QSize(500, 400));
 }
 
 int GraphsWindow::listMaxCount() const
