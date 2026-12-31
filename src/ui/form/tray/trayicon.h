@@ -60,6 +60,14 @@ private:
 
     void setupUi();
 
+    void showNewPendingConn();
+
+    // The programs' paused connections wait, while the Alert Program window is closed
+    void updateConnPaused();
+
+    bool isAlerted() const { return m_alerted || m_connPaused; }
+    void setAlerted(bool alerted, bool connPaused);
+
     void sendAlertMessage();
     void updateAlertTimer();
 
@@ -84,7 +92,8 @@ private:
 private:
     bool m_trayTriggered : 1 = false;
     bool m_driverFiltering : 1 = false;
-    bool m_alerted : 1 = false;
+    bool m_alerted : 1 = false; // the programs, till the Programs window is opened
+    bool m_connPaused : 1 = false;
     bool m_animatedAlert : 1 = false;
 
     tray::MessageType m_lastTrayMessageType = tray::MessageOptions;
