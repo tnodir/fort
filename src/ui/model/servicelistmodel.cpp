@@ -12,6 +12,14 @@ using namespace Fort;
 
 namespace {
 
+// Permanent: the saved headers have them
+inline constexpr const char *columnIds[] = {
+    "ServiceName",
+    "DisplayName",
+    "ProcessId",
+    "CommandLine",
+};
+
 QString serviceSearchText(const ServiceInfo &info)
 {
     QStringList list = { info.realServiceName, info.displayName };
@@ -114,7 +122,7 @@ int ServiceListModel::rowCount(const QModelIndex &parent) const
 
 int ServiceListModel::columnCount(const QModelIndex & /*parent*/) const
 {
-    return 4;
+    return int(std::size(columnIds));
 }
 
 QVariant ServiceListModel::headerData(int section, Qt::Orientation orientation, int role) const
@@ -127,6 +135,10 @@ QVariant ServiceListModel::headerData(int section, Qt::Orientation orientation, 
     case Qt::DisplayRole:
     case Qt::ToolTipRole:
         return headerDataDisplay(section);
+
+    // Permanent name
+    case ColumnIdRole:
+        return columnIds[section];
     }
 
     return {};

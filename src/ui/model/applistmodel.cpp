@@ -28,6 +28,26 @@ using namespace Fort;
 
 namespace {
 
+// Permanent: the saved headers have them
+inline constexpr const char *columnIds[] = {
+    "Name",
+    "Zones",
+    "Filters",
+    "Rule",
+    "Groups",
+    "Group",
+    "SpeedLimits",
+    "Proxy",
+    "Bind",
+    "Scheduled",
+    "Action",
+    "FilePath",
+    "Publisher",
+    "Notes",
+    "CreationTime",
+};
+static_assert(std::size(columnIds) == int(AppListColumn::Count));
+
 QString sqlText(QString text)
 {
     return '\'' + text.replace('\'', "''") + '\'';
@@ -179,6 +199,10 @@ QVariant AppListModel::headerData(int section, Qt::Orientation orientation, int 
 
             return data.headerDataDecoration();
         }
+
+        // Permanent name
+        case ColumnIdRole:
+            return columnIds[section];
         }
     }
     return {};

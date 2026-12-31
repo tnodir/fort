@@ -12,6 +12,19 @@
 
 using namespace Fort;
 
+namespace {
+
+// Permanent: the saved headers have them
+inline constexpr const char *columnIds[] = {
+    "Name",
+    "Adapter",
+    "Address",
+    "ModTime",
+};
+static_assert(std::size(columnIds) == int(BindListColumn::Count));
+
+}
+
 BindListModel::BindListModel(QObject *parent) : TableSqlModel(parent) { }
 
 SqliteDb *BindListModel::sqliteDb() const
@@ -49,6 +62,10 @@ QVariant BindListModel::headerData(int section, Qt::Orientation orientation, int
     case Qt::DisplayRole:
     case Qt::ToolTipRole:
         return columnName(BindListColumn(section));
+
+    // Permanent name
+    case ColumnIdRole:
+        return columnIds[section];
     }
 
     return {};

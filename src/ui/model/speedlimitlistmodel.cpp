@@ -19,6 +19,16 @@ using namespace Fort;
 
 namespace {
 
+// Permanent: the saved headers have them
+inline constexpr const char *columnIds[] = {
+    "Name",
+    "Queue",
+    "Dropped",
+    "Direction",
+    "ModTime",
+};
+static_assert(std::size(columnIds) == int(SpeedLimitListColumn::Count));
+
 const QLoggingCategory LC("model.speedLimitList");
 
 using dataDisplay_func = QVariant (*)(
@@ -146,6 +156,10 @@ QVariant SpeedLimitListModel::headerData(int section, Qt::Orientation orientatio
     // Icon
     case Qt::DecorationRole:
         return headerDataDecoration(section);
+
+    // Permanent name
+    case ColumnIdRole:
+        return columnIds[section];
     }
 
     return {};

@@ -16,6 +16,16 @@ using namespace Fort;
 
 namespace {
 
+// Permanent: the saved headers have them
+inline constexpr const char *columnIds[] = {
+    "Name",
+    "Type",
+    "Address",
+    "State",
+    "ModTime",
+};
+static_assert(std::size(columnIds) == int(ProxyListColumn::Count));
+
 QString proxyNameOr(quint8 proxyId, const QString &noneText)
 {
     return (proxyId != 0) ? confProxyManager()->proxyNameById(proxyId) : noneText;
@@ -66,6 +76,10 @@ QVariant ProxyListModel::headerData(int section, Qt::Orientation orientation, in
     case Qt::DisplayRole:
     case Qt::ToolTipRole:
         return columnName(ProxyListColumn(section));
+
+    // Permanent name
+    case ColumnIdRole:
+        return columnIds[section];
     }
 
     return {};

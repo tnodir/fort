@@ -37,6 +37,27 @@ using namespace Fort;
 
 namespace {
 
+// Permanent: the saved headers have them
+inline constexpr const char *columnIds[] = {
+    "Program",
+    "FileName",
+    "FilePath",
+    "ProcessId",
+    "Protocol",
+    "LocalHostName",
+    "LocalIp",
+    "LocalPort",
+    "RemoteHostName",
+    "RemoteIp",
+    "RemotePort",
+    "Country",
+    "Direction",
+    "Action",
+    "Reason",
+    "Time",
+};
+static_assert(std::size(columnIds) == int(ConnListColumn::Count));
+
 const QLoggingCategory LC("connListModel");
 
 // The host's name, else its address; the tooltip shows both
@@ -361,6 +382,10 @@ QVariant ConnListModel::headerData(int section, Qt::Orientation orientation, int
     // Icon
     case Qt::DecorationRole:
         return headerDataDecoration(section);
+
+    // Permanent name
+    case ColumnIdRole:
+        return columnIds[section];
     }
 
     return {};

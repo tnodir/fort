@@ -20,6 +20,14 @@ using namespace Fort;
 
 namespace {
 
+// Permanent: the saved headers have them
+inline constexpr const char *columnIds[] = {
+    "Name",
+    "Terminate",
+    "TimePeriod",
+    "ModTime",
+};
+
 const QLoggingCategory LC("model.ruleList");
 
 constexpr bool isIndexIdRoot(const quint32 id)
@@ -195,7 +203,7 @@ int RuleListModel::rowCount(const QModelIndex &parent) const
 
 int RuleListModel::columnCount(const QModelIndex & /*parent*/) const
 {
-    return 4;
+    return int(std::size(columnIds));
 }
 
 QVariant RuleListModel::headerData(int section, Qt::Orientation orientation, int role) const
@@ -212,6 +220,10 @@ QVariant RuleListModel::headerData(int section, Qt::Orientation orientation, int
     // Icon
     case Qt::DecorationRole:
         return headerDataDecoration(section);
+
+    // Permanent name
+    case ColumnIdRole:
+        return columnIds[section];
     }
 
     return {};

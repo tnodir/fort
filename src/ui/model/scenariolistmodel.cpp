@@ -15,6 +15,21 @@
 
 using namespace Fort;
 
+namespace {
+
+// Permanent: the saved headers have them
+inline constexpr const char *columnIds[] = {
+    "Name",
+    "BlockTraffic",
+    "FilterMode",
+    "DefaultProxy",
+    "Groups",
+    "ModTime",
+};
+static_assert(std::size(columnIds) == int(ScenarioListColumn::Count));
+
+}
+
 ScenarioListModel::ScenarioListModel(QObject *parent) : TableSqlModel(parent) { }
 
 SqliteDb *ScenarioListModel::sqliteDb() const
@@ -70,6 +85,10 @@ QVariant ScenarioListModel::headerData(int section, Qt::Orientation orientation,
     // Icon
     case Qt::DecorationRole:
         return headerDataDecoration(section);
+
+    // Permanent name
+    case ColumnIdRole:
+        return columnIds[section];
     }
 
     return {};

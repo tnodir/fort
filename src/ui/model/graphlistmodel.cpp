@@ -9,6 +9,17 @@
 
 using namespace Fort;
 
+namespace {
+
+// Permanent: the saved headers have them
+inline constexpr const char *columnIds[] = {
+    "Name",
+    "GraphType",
+};
+static_assert(std::size(columnIds) == int(GraphListColumn::Count));
+
+}
+
 GraphListModel::GraphListModel(QObject *parent) : TableItemModel(parent)
 {
     setupGraphIds();
@@ -35,6 +46,8 @@ QVariant GraphListModel::headerData(int section, Qt::Orientation orientation, in
         case Qt::DisplayRole:
         case Qt::ToolTipRole:
             return headerDataDisplay(section);
+        case ColumnIdRole:
+            return columnIds[section];
         }
     }
     return {};

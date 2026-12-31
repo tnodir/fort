@@ -24,6 +24,7 @@ public:
     enum TableItemRole {
         EnabledRole = Qt::UserRole,
         ProgressRole, // percent to draw by ProgressItemDelegate
+        ColumnIdRole, // of the header: the column's permanent name (HeaderState)
         EndRole,
     };
 

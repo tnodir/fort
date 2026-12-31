@@ -14,6 +14,29 @@
 
 namespace {
 
+// Permanent: the saved headers have them
+inline constexpr const char *columnIds[] = {
+    "Program",
+    "FileName",
+    "FilePath",
+    "ProcessId",
+    "Protocol",
+    "LocalIp",
+    "LocalPort",
+    "RemoteHostName",
+    "RemoteIp",
+    "RemotePort",
+    "Country",
+    "Direction",
+    "Reason",
+    "Download",
+    "Upload",
+    "Sum",
+    "Duration",
+    "Time",
+};
+static_assert(std::size(columnIds) == int(ConnHistoryColumn::Count));
+
 // The same columns of the Connections, ConnListColumn::Count: none
 inline constexpr ConnListColumn connListColumns[] = {
     ConnListColumn::Program,
@@ -93,6 +116,10 @@ QVariant ConnHistoryModel::headerData(int section, Qt::Orientation orientation, 
     // Icon
     case Qt::DecorationRole:
         return IconCache::icon(ConnListModel::columnIconPath(connListColumn(column)));
+
+    // Permanent name
+    case ColumnIdRole:
+        return columnIds[section];
     }
 
     return {};

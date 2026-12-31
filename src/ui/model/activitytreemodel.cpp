@@ -11,12 +11,36 @@
 #include <util/conf/filterlinetext.h>
 #include <util/dateutil.h>
 #include <util/iconcache.h>
+#include <util/model/tableitemmodel.h>
 
 #include "activitytreedata.h"
 
 using namespace Fort;
 
 namespace {
+
+// Permanent: the saved headers have them
+inline constexpr const char *columnIds[] = {
+    "Program",
+    "ProcessId",
+    "Parent",
+    "Protocol",
+    "LocalAddress",
+    "LocalPort",
+    "RemoteAddress",
+    "RemotePort",
+    "HostName",
+    "Country",
+    "Direction",
+    "Reason",
+    "DownloadSpeed",
+    "UploadSpeed",
+    "DownloadTotal",
+    "UploadTotal",
+    "Connections",
+    "Time",
+};
+static_assert(std::size(columnIds) == int(ActivityColumn::Count));
 
 // The reason with its details: changed by the flow's CONN logged again
 bool isFlowReasonChanged(const Conn &a, const Conn &b)
@@ -291,6 +315,8 @@ QVariant ActivityTreeModel::headerData(int section, Qt::Orientation orientation,
         return columnName(ActivityColumn(section));
     case Qt::DecorationRole:
         return headerDataDecoration(section);
+    case TableItemModel::ColumnIdRole:
+        return columnIds[section];
     }
 
     return {};

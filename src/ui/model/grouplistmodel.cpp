@@ -15,7 +15,15 @@
 using namespace Fort;
 
 namespace {
+
+// Permanent: the saved headers have them
+inline constexpr const char *columnIds[] = {
+    "Name",
+    "ModTime",
+};
+
 const QLoggingCategory LC("model.groupList");
+
 }
 
 GroupListModel::GroupListModel(QObject *parent) : TableSqlModel(parent) { }
@@ -50,7 +58,7 @@ void GroupListModel::setUp()
 
 int GroupListModel::columnCount(const QModelIndex & /*parent*/) const
 {
-    return 2;
+    return int(std::size(columnIds));
 }
 
 QVariant GroupListModel::headerData(int section, Qt::Orientation orientation, int role) const
@@ -63,6 +71,10 @@ QVariant GroupListModel::headerData(int section, Qt::Orientation orientation, in
     case Qt::DisplayRole:
     case Qt::ToolTipRole:
         return headerDataDisplay(section);
+
+    // Permanent name
+    case ColumnIdRole:
+        return columnIds[section];
     }
 
     return {};

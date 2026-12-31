@@ -15,6 +15,19 @@
 
 namespace {
 
+// Permanent: the saved headers have them
+inline constexpr const char *columnIds[] = {
+    "Program",
+    "HostName",
+    "Port",
+    "Protocol",
+    "Direction",
+    "Download",
+    "Upload",
+    "Sum",
+};
+static_assert(std::size(columnIds) == int(TrafHistoryColumn::Count));
+
 // The same columns of the Connections, ConnListColumn::Count: none
 inline constexpr ConnListColumn connListColumns[] = {
     ConnListColumn::Program,
@@ -119,6 +132,10 @@ QVariant TrafHistoryModel::headerData(int section, Qt::Orientation orientation, 
     // Icon
     case Qt::DecorationRole:
         return headerDataDecoration(column);
+
+    // Permanent name
+    case ColumnIdRole:
+        return columnIds[section];
     }
 
     return {};

@@ -25,6 +25,14 @@ using namespace Fort;
 
 namespace {
 
+// Permanent: the saved headers have them
+inline constexpr const char *columnIds[] = {
+    "Program",
+    "Download",
+    "Upload",
+};
+static_assert(std::size(columnIds) == int(AppStatColumn::Count));
+
 QString wildcardNameVar(int index)
 {
     return ":name" + QString::number(index);
@@ -153,6 +161,10 @@ QVariant AppStatModel::headerData(int section, Qt::Orientation orientation, int 
     // Icon
     case Qt::DecorationRole:
         return headerDataDecoration(section);
+
+    // Permanent name
+    case ColumnIdRole:
+        return columnIds[section];
     }
 
     return {};

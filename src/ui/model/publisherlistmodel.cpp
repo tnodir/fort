@@ -11,6 +11,18 @@
 
 using namespace Fort;
 
+namespace {
+
+// Permanent: the saved headers have them
+inline constexpr const char *columnIds[] = {
+    "Name",
+    "Subject",
+    "Roots",
+};
+static_assert(std::size(columnIds) == int(PublisherListColumn::Count));
+
+}
+
 PublisherListModel::PublisherListModel(QObject *parent) : TableSqlModel(parent)
 {
     setupConnections();
@@ -44,6 +56,10 @@ QVariant PublisherListModel::headerData(int section, Qt::Orientation orientation
     case Qt::DisplayRole:
     case Qt::ToolTipRole:
         return columnName(PublisherListColumn(section));
+
+    // Permanent name
+    case ColumnIdRole:
+        return columnIds[section];
     }
 
     return {};

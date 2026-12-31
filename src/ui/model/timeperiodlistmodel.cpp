@@ -10,6 +10,18 @@
 
 using namespace Fort;
 
+namespace {
+
+// Permanent: the saved headers have them
+inline constexpr const char *columnIds[] = {
+    "Name",
+    "Intervals",
+    "ModTime",
+};
+static_assert(std::size(columnIds) == int(TimePeriodListColumn::Count));
+
+}
+
 TimePeriodListModel::TimePeriodListModel(QObject *parent) : TableSqlModel(parent) { }
 
 SqliteDb *TimePeriodListModel::sqliteDb() const
@@ -47,6 +59,10 @@ QVariant TimePeriodListModel::headerData(int section, Qt::Orientation orientatio
     case Qt::DisplayRole:
     case Qt::ToolTipRole:
         return columnName(TimePeriodListColumn(section));
+
+    // Permanent name
+    case ColumnIdRole:
+        return columnIds[section];
     }
 
     return {};

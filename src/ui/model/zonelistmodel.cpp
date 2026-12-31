@@ -20,6 +20,15 @@ using namespace Fort;
 
 namespace {
 
+// Permanent: the saved headers have them
+inline constexpr const char *columnIds[] = {
+    "Name",
+    "Source",
+    "Addresses",
+    "LastDownload",
+    "LastSuccess",
+};
+
 const QLoggingCategory LC("model.zoneList");
 
 inline constexpr char sqlSelectZoneSources[] = "SELECT zone_id, source_code FROM zone;";
@@ -71,7 +80,7 @@ void ZoneListModel::setUp()
 
 int ZoneListModel::columnCount(const QModelIndex & /*parent*/) const
 {
-    return 5;
+    return int(std::size(columnIds));
 }
 
 QVariant ZoneListModel::headerData(int section, Qt::Orientation orientation, int role) const
@@ -84,6 +93,10 @@ QVariant ZoneListModel::headerData(int section, Qt::Orientation orientation, int
     case Qt::DisplayRole:
     case Qt::ToolTipRole:
         return headerDataDisplay(section);
+
+    // Permanent name
+    case ColumnIdRole:
+        return columnIds[section];
     }
 
     return {};
