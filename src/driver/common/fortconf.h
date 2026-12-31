@@ -594,6 +594,8 @@ typedef struct fort_conf_conn_actions
 
 #define FORT_SYSTEM_PROCESS_ID 4
 
+struct fort_conf_meta_conn;
+
 /* Is the connection's remote IP added to a name of the host() filter */
 typedef BOOL fort_conf_host_ip_included_func(
         void *ctx, const struct fort_conf_meta_conn *conn, PCFORT_CONF_RULE_FILTER_HOST host);
