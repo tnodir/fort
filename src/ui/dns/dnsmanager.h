@@ -208,6 +208,8 @@ private:
     void logLoop(const QStringList &servers);
 
     bool writeHostIps(const QString &name, const HostMatch &match, const DnsAddresses &addresses);
+    bool writeMatchIps(const QString &name, const HostMatch &match, quint32 ttl,
+            const DnsAddresses &addresses);
     void addConnHostName(const QString &name, const DnsAddresses &addresses);
 
     std::optional<quint8> readProcProxyId(quint32 pid, const ProxyTarget &server);

@@ -47,7 +47,7 @@ The answer's A/AAAA and HTTPS/SVCB `ipv4hint`/`ipv6hint` (RFC 9460; of the query
 
 - to the Hosts Zones the driver's conf references (`HostRefs::zonesMask()`: the driver doesn't know the Zones' types; another Zone's IPs would only fill its table) and the `host()` filters listing the query's name or a target (addresses of the last canonical name, hints of the records' targets);
 - matched at the answer, as they may change since the query: the Zones' names in the DB (synced on `zoneUpdated`/`TaskManager::zonesUpdated`; unmatched at once on `zoneRemoved`), the filters' names by a `HostMatcher` rebuilt on `hostRefsChanged`;
-- for the max TTL plus 60 s (`ttlMargin`: programs connect after the answer, a TTL may be 0); a CNAME's shorter TTL doesn't limit it (rare; caching programs would lose the addresses sooner).
+- for the max TTL plus 60 s (`ttlMargin`: programs connect after the answer, a TTL may be 0), to the `host()` filters for an hour at least (`filterIpsMinTtl`: programs connect to the addresses of their own caches without a new query, and were asked again), so by two `ADDHOSTIPS`; the Hosts Zones' lists are large, their addresses shared by other hosts (CDN) would match too long; a CNAME's shorter TTL doesn't limit it (rare; caching programs would lose the addresses sooner).
 
 The Dnscache's cached answers bypass the forwarder, so it is flushed (`DnsUtil::flushResolverCache()`) on the start, on the Block Zones' and Zones' names' changes and when a filter's new name or an enabled Hosts Zone gets referenced (`DnsManager::updateHostRefs()`; a removed reference's names just stop adding IPs).
 

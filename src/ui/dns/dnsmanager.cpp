@@ -39,6 +39,10 @@ const QLoggingCategory LC("dns.manager");
 // The programs connect after the answer and may keep the addresses a bit longer, e.g. of a TTL of 0
 inline constexpr quint32 ttlMargin = 60; // seconds
 
+// The programs connect to the addresses of their own caches without a new query, which would add
+// them to the host() filters again
+inline constexpr quint32 filterIpsMinTtl = 60 * 60; // seconds
+
 inline constexpr int queriesRecheckInterval = 60 * 1000; // msecs
 
 // The Name Resolution Policy Table's rule sends the Dnscache's queries of all names to the listener
@@ -1061,17 +1065,27 @@ void DnsManager::logLoop(const QStringList &servers)
     }
 }
 
-// The match is empty for the answer without addresses
+// The match is empty for the answer without addresses. The Zones' lists are large: their addresses,
+// shared by other hosts too, aren't kept longer
 bool DnsManager::writeHostIps(
         const QString &name, const HostMatch &match, const DnsAddresses &addresses)
+{
+    const quint32 ttl = hostIpsTtl(addresses.ttl());
+
+    return writeMatchIps(name, { .zonesMask = match.zonesMask }, ttl, addresses)
+            && writeMatchIps(
+                    name, { .nameIds = match.nameIds }, qMax(ttl, filterIpsMinTtl), addresses);
+}
+
+bool DnsManager::writeMatchIps(
+        const QString &name, const HostMatch &match, quint32 ttl, const DnsAddresses &addresses)
 {
     if (match.isEmpty())
         return true;
 
     ConfBuffer confBuf;
 
-    if (!confBuf.writeHostIps(
-                match, hostIpsTtl(addresses.ttl()), addresses.ip4Array(), addresses.ip6Array())) {
+    if (!confBuf.writeHostIps(match, ttl, addresses.ip4Array(), addresses.ip6Array())) {
         qCWarning(LC) << "Host IPs error:" << name << confBuf.errorMessage();
         return false;
     }
