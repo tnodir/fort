@@ -15,6 +15,7 @@ static_assert(
         sizeof(FORT_CONF_RULE_FILTER) == sizeof(UINT32), "FORT_CONF_RULE_FILTER size mismatch");
 static_assert(sizeof(FORT_CONF_RULE_ZONES) == sizeof(UINT64), "FORT_CONF_RULE_ZONES size mismatch");
 static_assert(sizeof(FORT_CONF_RULE) == sizeof(UINT32), "FORT_CONF_RULE size mismatch");
+static_assert((FORT_CONF_RULES_DATA_OFF % sizeof(UINT32)) == 0, "FORT_CONF_RULES data misaligned");
 
 static_assert((FORT_CONF_RULE_GLOBAL_MAX + FORT_CONF_RULE_SET_MAX) < 256,
         "FORT_CONF_RULE_GLOBAL_MAX count mismatch");

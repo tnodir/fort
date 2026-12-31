@@ -324,6 +324,7 @@ typedef struct fort_conf_rules_glob
 typedef struct fort_conf_rules
 {
     UINT16 max_rule_id;
+    UINT16 reserved; /* not used: aligns the data */
 
     FORT_CONF_RULES_GLOB glob;
 
