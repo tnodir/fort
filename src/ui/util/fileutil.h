@@ -19,6 +19,9 @@ QString svcHostServicePath(const QString &serviceName);
 bool isSvcHostService(const QString &path, QString &serviceName);
 bool isSvcHostExe(const QString &path);
 
+// The System and a service aren't files
+bool isAppFile(const QString &appPath);
+
 // The shared Windows folder, not the user's private one of a terminal server
 QString systemWindowsPath();
 

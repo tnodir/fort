@@ -66,6 +66,12 @@ bool isSvcHostExe(const QString &path)
     return QString::compare(path, exePath, Qt::CaseInsensitive) == 0;
 }
 
+bool isAppFile(const QString &appPath)
+{
+    QString serviceName;
+    return !isSystemApp(appPath) && !isSvcHostService(appPath, serviceName);
+}
+
 QString systemWindowsPath()
 {
     wchar_t buf[MAX_PATH];

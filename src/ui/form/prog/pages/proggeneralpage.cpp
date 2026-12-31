@@ -989,14 +989,10 @@ QString ProgGeneralPage::checkableFilePath() const
     return isWildcard() ? maskFilePath() : FileUtil::normalizePath(appFilePath());
 }
 
-// Else the file isn't to be accessed by the window's thread. The System and a service aren't files
+// Else the file isn't to be accessed by the window's thread
 bool ProgGeneralPage::isFileChecked(const QString &appPath) const
 {
-    if (appPath == m_pathChecker->filePath())
-        return true;
-
-    QString serviceName;
-    return FileUtil::isSystemApp(appPath) || FileUtil::isSvcHostService(appPath, serviceName);
+    return appPath == m_pathChecker->filePath() || !FileUtil::isAppFile(appPath);
 }
 
 // The existing file's one: not looked up while its path is typed
