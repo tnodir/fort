@@ -59,7 +59,7 @@ public:
     virtual bool acceptAppFileChanges(qint64 appId);
     virtual bool deleteApps(const QVector<qint64> &appIdList);
     /* Alerts the Program in the driver too; another publisher's file ends the Program's trust */
-    virtual bool addAlertedApp(qint64 appId, bool resetTrustPublisher = false);
+    virtual bool addAlertedApp(qint64 appId, const QString &normFilePath = {});
     virtual bool deleteAlertedApps();
     virtual bool clearAlerts();
     virtual bool purgeApps();
@@ -123,7 +123,7 @@ private:
     QVariantList deleteAppRows(qint64 appId, bool &ok);
     void deleteAppFileRows(const QVariantList &vars, bool &ok);
 
-    bool saveAppAlert(qint64 appId, bool resetTrustPublisher, bool &alerted);
+    bool saveAppAlert(qint64 appId, const QString &normFilePath, bool &alerted);
 
     bool updateAppBlocked(qint64 appId, App::Action action, bool &isWildcard);
     bool checkAppBlockedChanged(App &app, App::Action action);

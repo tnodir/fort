@@ -169,6 +169,33 @@ TEST_F(ConfAppManagerTest, addAlertedApp)
     ASSERT_EQ(alertsCount(), 2);
 }
 
+// The first alerted file is kept till the alert's end
+TEST_F(ConfAppManagerTest, addAlertedAppFile)
+{
+    ConfAppTestEnv env;
+    ON_CALL(env.driverManager, writeApp).WillByDefault(Return(true));
+
+    App app;
+    app.appOriginPath = app.appPath = "C:\\test\\app.exe";
+    ASSERT_TRUE(env.confAppManager.addOrUpdateApp(app));
+
+    const auto alertFilePath = [&] { return env.confAppManager.appById(app.appId).alertFilePath; };
+
+    // By a Rule
+    ASSERT_TRUE(env.confAppManager.addAlertedApp(app.appId));
+    ASSERT_TRUE(alertFilePath().isEmpty());
+
+    ASSERT_TRUE(env.confAppManager.addAlertedApp(app.appId, "C:\\test\\a.exe"));
+    ASSERT_EQ(alertFilePath(), "C:\\test\\a.exe");
+
+    ASSERT_TRUE(env.confAppManager.addAlertedApp(app.appId, "C:\\test\\b.exe"));
+    ASSERT_TRUE(env.confAppManager.addAlertedApp(app.appId));
+    ASSERT_EQ(alertFilePath(), "C:\\test\\a.exe");
+
+    ASSERT_TRUE(env.confAppManager.updateApp(app));
+    ASSERT_TRUE(alertFilePath().isEmpty());
+}
+
 TEST_F(ConfAppManagerTest, updateAppsGroup)
 {
     ConfAppTestEnv env;

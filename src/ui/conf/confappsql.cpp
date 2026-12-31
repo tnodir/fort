@@ -48,6 +48,7 @@
     "    t.end_time,"                                                                              \
     "    t.creat_time,"                                                                            \
     "    (alert.app_id IS NOT NULL) as alerted,"                                                   \
+    "    alert.file_path,"                                                                         \
     "    " SQL_APP_PUBLISHER_ALLOWED " AS publisher_allowed"
 
 // The snapshot of the exact path's file
@@ -174,8 +175,12 @@ const char *const ConfAppSql::sqlInsertAppRule =
 
 const char *const ConfAppSql::sqlDeleteAppRules = "DELETE FROM app_rule WHERE app_id = ?1;";
 
-const char *const ConfAppSql::sqlInsertAppAlert = "INSERT OR IGNORE INTO app_alert(app_id)"
-                                                  "  SELECT app_id FROM app WHERE app_id = ?1;";
+// The alert without a file takes the file alerted later
+const char *const ConfAppSql::sqlInsertAppAlert =
+        "INSERT INTO app_alert(app_id, file_path)"
+        "  SELECT app_id, ?2 FROM app WHERE app_id = ?1"
+        "  ON CONFLICT(app_id) DO UPDATE SET file_path = excluded.file_path"
+        "    WHERE file_path IS NULL AND excluded.file_path IS NOT NULL;";
 
 const char *const ConfAppSql::sqlDeleteAppAlert = "DELETE FROM app_alert WHERE app_id = ?1;";
 

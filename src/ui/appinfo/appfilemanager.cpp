@@ -710,7 +710,7 @@ void AppFileManager::alertProcApp(AppFileProc &proc, const App &app, FORT_APP_FI
     const bool isAlerted = mismatched && !(app.trustPublisher && answer.unverified);
 
     if (isAlerted && !proc.alerted) {
-        confAppManager()->addAlertedApp(app.appId, /*resetTrustPublisher=*/true);
+        confAppManager()->addAlertedApp(app.appId, FileUtil::normalizePath(proc.path));
     }
 
     proc.alerted = isAlerted;

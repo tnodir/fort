@@ -177,6 +177,7 @@ public:
     QString notes;
     QString filtersText;
 
+    QString alertFilePath; // the file which alerted the program: normalized, read only
     AppFileSnapshot fileSnapshot; // the exact path's file's one; a mask's files have their own
 
     RuleSetList ruleSet;

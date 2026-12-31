@@ -121,7 +121,7 @@ TEST_F(ConfMigrationTest, scenariosMigrated)
     SqliteDb db(filePath);
     ASSERT_TRUE(openDb(db));
 
-    ASSERT_EQ(db.userVersion(), 83);
+    ASSERT_EQ(db.userVersion(), 84);
     ASSERT_EQ(scenarios(db), QString("1:"));
     ASSERT_EQ(DbQuery(&db).sql("SELECT name FROM app_group;").execute().toString(), QString("Old"));
 }

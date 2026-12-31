@@ -630,10 +630,10 @@ bool ConfAppManager::deleteApps(const QVector<qint64> &appIdList)
     return ok;
 }
 
-bool ConfAppManager::addAlertedApp(qint64 appId, bool resetTrustPublisher)
+bool ConfAppManager::addAlertedApp(qint64 appId, const QString &normFilePath)
 {
     bool alerted = false;
-    const bool ok = saveAppAlert(appId, resetTrustPublisher, alerted);
+    const bool ok = saveAppAlert(appId, normFilePath, alerted);
 
     // The already alerted or deleted app isn't alerted again
     if (!ok || !alerted)
@@ -650,16 +650,20 @@ bool ConfAppManager::addAlertedApp(qint64 appId, bool resetTrustPublisher)
     return updateDriverUpdateAppConf(app);
 }
 
-bool ConfAppManager::saveAppAlert(qint64 appId, bool resetTrustPublisher, bool &alerted)
+bool ConfAppManager::saveAppAlert(qint64 appId, const QString &normFilePath, bool &alerted)
 {
     bool ok = true;
 
     beginWriteTransaction();
 
-    DbQuery(sqliteDb(), &ok).sql(ConfAppSql::sqlInsertAppAlert).vars({ appId }).executeOk();
+    DbQuery(sqliteDb(), &ok)
+            .sql(ConfAppSql::sqlInsertAppAlert)
+            .vars({ appId, DbVar::nullable(normFilePath) })
+            .executeOk();
     alerted = (sqliteDb()->changes() != 0);
 
-    if (ok && resetTrustPublisher) {
+    // The file isn't confirmed by the trusted publisher
+    if (ok && !normFilePath.isEmpty()) {
         DbQuery(sqliteDb(), &ok)
                 .sql(ConfAppSql::sqlResetAppTrustPublisher)
                 .vars({ appId })
@@ -1219,7 +1223,8 @@ void ConfAppManager::fillApp(App &app, const SqliteStmt &stmt)
     app.scheduleTime = stmt.columnDateTime(46);
     app.creatTime = stmt.columnDateTime(47);
     app.alerted = stmt.columnBool(48);
-    app.publisherAllowed = stmt.columnBool(49);
+    app.alertFilePath = stmt.columnText(49);
+    app.publisherAllowed = stmt.columnBool(50);
 }
 
 bool ConfAppManager::updateDriverDeleteApp(const QString &appPath)

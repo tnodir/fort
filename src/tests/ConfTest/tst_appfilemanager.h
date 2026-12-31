@@ -434,6 +434,7 @@ TEST_F(AppFileManagerTest, maskFileSnapshots)
     checkProcFile(3, appInfo, appId, aPath);
     ASSERT_EQ(appFileHash(appId, aPath), QByteArray("a"));
     ASSERT_TRUE(isAppAlerted(appId));
+    ASSERT_EQ(m_confAppManager.appById(appId).alertFilePath, FileUtil::normalizePath(aPath));
 
     // All the changes accepted: the next checked files are taken
     ASSERT_TRUE(m_confAppManager.acceptAppFileChanges(appId));

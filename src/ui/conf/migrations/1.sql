@@ -180,7 +180,8 @@ CREATE INDEX app_publisher_id_idx ON app(publisher_id);
 CREATE INDEX app_end_time_idx ON app(end_time);
 
 CREATE TABLE app_alert(
-  app_id INTEGER PRIMARY KEY
+  app_id INTEGER PRIMARY KEY,
+  file_path TEXT
 );
 
 CREATE TABLE app_file(
