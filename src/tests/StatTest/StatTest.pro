@@ -10,6 +10,7 @@ HEADERS += \
     tst_pendingconnmanager.h \
     tst_publisherfield.h \
     tst_filechangefield.h \
+    tst_headerstate.h \
     tst_stat.h \
     tst_traflistmodel.h
 

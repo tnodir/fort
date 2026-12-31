@@ -143,6 +143,7 @@ SOURCES += \
     form/controls/focusablemenu.cpp \
     form/controls/formwindow.cpp \
     form/controls/headerbuttons.cpp \
+    form/controls/headerstate.cpp \
     form/controls/labelcolor.cpp \
     form/controls/labeldoublespin.cpp \
     form/controls/labelspin.cpp \
@@ -674,6 +675,7 @@ HEADERS += \
     form/controls/focusablemenu.h \
     form/controls/formwindow.h \
     form/controls/headerbuttons.h \
+    form/controls/headerstate.h \
     form/controls/labelcolor.h \
     form/controls/labeldoublespin.h \
     form/controls/labelspin.h \
