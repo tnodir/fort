@@ -25,8 +25,8 @@ const char *headerIconPath(int column)
         nullptr, // Action
         nullptr, // File Path
         nullptr, // Publisher
-        nullptr, // Creation Time
         nullptr, // Notes
+        nullptr, // Creation Time
     };
 
     static_assert(std::size(iconPaths) == int(AppListColumn::Count));

@@ -377,8 +377,8 @@ QString AppListModel::sqlOrderColumn() const
         "t.blocked%1, asked%1", // Action
         pathColumn + "%1", // File Path
         "p.name IS NULL, lower(p.name)%1, p.signer%1", // Publisher
-        "t.app_id%1", // Creation Time ~ App ID
         "t.notes%1", // Notes
+        "t.app_id%1", // Creation Time ~ App ID
     };
 
     static const QStringList postOrderColumns = {
@@ -395,8 +395,8 @@ QString AppListModel::sqlOrderColumn() const
         nameColumn, // Action
         nameColumn, // File Path
         nameColumn, // Publisher
-        nameColumn, // Creation Time ~ App ID
         nameColumn, // Notes
+        nameColumn, // Creation Time ~ App ID
     };
 
     Q_ASSERT(sortColumn() >= 0 && sortColumn() < orderColumns.size()
@@ -505,8 +505,8 @@ QString AppListModel::columnName(const AppListColumn column)
             tr("Action"),
             tr("File Path"),
             tr("Publisher"),
-            tr("Creation Time"),
             tr("Notes"),
+            tr("Creation Time"),
         };
     }
 

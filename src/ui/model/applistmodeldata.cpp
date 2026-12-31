@@ -248,14 +248,14 @@ QVariant dataDisplayPublisher(const App &app, int /*role*/)
     return confPublisherManager()->publisherTextById(app.publisherId);
 }
 
-QVariant dataDisplayCreationTime(const App &app, int /*role*/)
-{
-    return app.creatTime;
-}
-
 QVariant dataDisplayNotes(const App &app, int /*role*/)
 {
     return app.notes;
+}
+
+QVariant dataDisplayCreationTime(const App &app, int /*role*/)
+{
+    return app.creatTime;
 }
 
 using dataDisplay_func = QVariant (*)(const App &app, int role);
@@ -274,8 +274,8 @@ static const dataDisplay_func dataDisplay_funcList[] = {
     &dataDisplayAction,
     &dataDisplayFilePath,
     &dataDisplayPublisher,
-    &dataDisplayCreationTime,
     &dataDisplayNotes,
+    &dataDisplayCreationTime,
 };
 }
 
@@ -412,8 +412,8 @@ QVariant AppListModelData::dataDecorationIcon() const
         &AppListModelData::appActionIcon, // Action
         nullptr, // File Path
         nullptr, // Publisher
-        nullptr, // Creation Time
         nullptr, // Notes
+        nullptr, // Creation Time
     };
 
     static_assert(std::size(appIcon_funcList) == int(AppListColumn::Count));
