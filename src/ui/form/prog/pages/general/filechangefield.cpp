@@ -1,7 +1,7 @@
 #include "filechangefield.h"
 
 #include <QCheckBox>
-#include <QLabel>
+#include <QLineEdit>
 
 #include <appinfo/appinfo.h>
 #include <conf/confappmanager.h>
@@ -54,29 +54,35 @@ void FileChangeField::setAppInfo(
 
     updateFileChange(app);
 
-    retranslateLabelChange();
+    retranslateLineChange();
 
     m_cbAccept->setVisible(m_isFileChanged);
 
-    this->setVisible(!m_labelChange->text().isEmpty());
+    this->setVisible(!m_lineChange->text().isEmpty());
 }
 
 void FileChangeField::retranslateUi()
 {
-    m_cbAccept->setText(tr("Accept the change"));
+    //: Accept the file's change
+    m_cbAccept->setText(tr("Accept"));
+    m_cbAccept->setToolTip(tr("Save the changed file as the program's one:\n"
+                              "without it the program alerts again"));
 
-    retranslateLabelChange();
+    retranslateLineChange();
 }
 
 void FileChangeField::setupUi()
 {
-    m_labelChange = ControlUtil::createLabel();
-    m_labelChange->setObjectName("labelChange");
-
     m_cbAccept = ControlUtil::createCheckBox();
+    m_cbAccept->setObjectName("cbAccept");
+
+    // A long text is clipped: doesn't widen the window
+    m_lineChange = ControlUtil::createLineLabel();
+    m_lineChange->setObjectName("lineChange");
 
     auto layout = ControlUtil::createHLayoutByWidgets(
-            { m_labelChange, m_cbAccept, /*stretch*/ nullptr }, /*margin=*/0);
+            { m_cbAccept, m_lineChange }, /*margin=*/0);
+    layout->setSpacing(6);
 
     this->setLayout(layout);
 
@@ -84,23 +90,23 @@ void FileChangeField::setupUi()
     this->setVisible(false);
 }
 
-void FileChangeField::retranslateLabelChange()
+void FileChangeField::retranslateLineChange()
 {
-    const QString text = labelText();
+    const QString text = lineText();
     const bool hasFileName = !text.isEmpty() && isMaskFile();
 
-    m_labelChange->setText(
+    ControlUtil::updateLineText(m_lineChange,
             hasFileName ? QString("%1: %2").arg(FileUtil::fileName(m_maskFilePath), text) : text);
-    m_labelChange->setToolTip(labelToolTip());
+    m_lineChange->setToolTip(lineToolTip(text));
 }
 
-QString FileChangeField::labelText() const
+QString FileChangeField::lineText() const
 {
     if (m_isFileChanged)
         return fileChangeText();
 
     if (m_isAnotherPublisher) {
-        return m_file.signer.isEmpty() ? tr("not signed") : tr("another publisher");
+        return otherPublisherText(tr("another publisher"));
     }
 
     if (isMaskFile() && m_isFileMissing) {
@@ -108,18 +114,24 @@ QString FileChangeField::labelText() const
     }
 
     if (isMaskFileUnverified()) {
-        return tr("The file can't be verified");
+        return tr("can't be verified");
     }
 
     return snapshotUpdateText();
 }
 
-QString FileChangeField::labelToolTip() const
+// The line's end may be clipped
+QString FileChangeField::lineToolTip(const QString &text) const
 {
-    if (!(isMaskFile() && m_isFileChanged))
-        return m_maskFilePath;
+    if (!isMaskFile())
+        return text;
 
-    return m_maskFilePath + "\n\n"
+    const QString toolTip = m_maskFilePath + '\n' + text;
+
+    if (!m_isFileChanged)
+        return toolTip;
+
+    return toolTip + "\n\n"
             + tr("The program's other changed files alert one by one.\n"
                  "To accept them all at once, check \"Accept all the files' changes\"\n"
                  "on the \"More\" tab.");
@@ -127,29 +139,39 @@ QString FileChangeField::labelToolTip() const
 
 QString FileChangeField::fileChangeText() const
 {
-    const QStringList details = fileChangeDetails();
+    // The mask's file without its snapshot
+    if (m_snapshot.isEmpty()) {
+        return QString("%1, %2").arg(versionText(m_file.version), tr("older version"));
+    }
 
-    return details.isEmpty() ? tr("File changed") : tr("File changed: %1").arg(details.join(", "));
+    QStringList details = { versionChangeText(), changeReasonText() };
+    details.removeAll(QString());
+
+    return details.join(", ");
 }
 
-QStringList FileChangeField::fileChangeDetails() const
+QString FileChangeField::versionChangeText() const
 {
-    // The mask's file without its snapshot
-    if (m_snapshot.isEmpty())
-        return { versionText(m_file.version), tr("older version") };
-
-    QStringList details;
-
-    if (m_file.version != m_snapshot.version) {
-        details.append(QString("%1 → %2").arg(
-                versionText(m_snapshot.version), versionText(m_file.version)));
+    if (m_file.version == m_snapshot.version) {
+        return m_file.version;
     }
 
+    return QString("%1 → %2").arg(versionText(m_snapshot.version), versionText(m_file.version));
+}
+
+QString FileChangeField::changeReasonText() const
+{
     if (!m_file.isSamePublisher(m_snapshot)) {
-        details.append(m_file.signer.isEmpty() ? tr("not signed") : tr("publisher changed"));
+        return otherPublisherText(tr("publisher changed"));
     }
 
-    return details;
+    // Else the changed version tells it
+    return (m_file.version == m_snapshot.version) ? tr("other content") : QString();
+}
+
+QString FileChangeField::otherPublisherText(const QString &signedText) const
+{
+    return m_file.signer.isEmpty() ? tr("not signed") : signedText;
 }
 
 // The same publisher's update taken by the Service

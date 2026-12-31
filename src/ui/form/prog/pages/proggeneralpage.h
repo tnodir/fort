@@ -155,6 +155,7 @@ private:
     NetworkPathField *m_networkPathField = nullptr;
     QLabel *m_labelPublisher = nullptr;
     PublisherField *m_publisherField = nullptr;
+    QLabel *m_labelFileChange = nullptr;
     FileChangeField *m_fileChangeField = nullptr;
     QLabel *m_labelEditName = nullptr;
     LineEdit *m_editName = nullptr;

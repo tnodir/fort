@@ -6,7 +6,7 @@
 #include <conf/app.h>
 
 QT_FORWARD_DECLARE_CLASS(QCheckBox)
-QT_FORWARD_DECLARE_CLASS(QLabel)
+QT_FORWARD_DECLARE_CLASS(QLineEdit)
 
 class AppInfo;
 
@@ -35,12 +35,14 @@ public slots:
 private:
     void setupUi();
 
-    void retranslateLabelChange();
+    void retranslateLineChange();
 
-    QString labelText() const;
-    QString labelToolTip() const;
+    QString lineText() const;
+    QString lineToolTip(const QString &text) const;
     QString fileChangeText() const;
-    QStringList fileChangeDetails() const;
+    QString versionChangeText() const;
+    QString changeReasonText() const;
+    QString otherPublisherText(const QString &signedText) const;
     QString snapshotUpdateText() const;
 
     bool isChangeAccepted(const AppFileSnapshot &savedSnapshot) const;
@@ -56,8 +58,8 @@ private:
     bool m_hasSnapshotCheck = false;
     bool m_isFileMissing = false;
 
-    QLabel *m_labelChange = nullptr;
     QCheckBox *m_cbAccept = nullptr;
+    QLineEdit *m_lineChange = nullptr;
 
     QString m_maskFilePath;
 

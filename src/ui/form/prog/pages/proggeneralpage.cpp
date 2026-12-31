@@ -28,6 +28,7 @@
 #include <user/iniuser.h>
 #include <util/dateutil.h>
 #include <util/fileutil.h>
+#include <util/guiutil.h>
 #include <util/iconcache.h>
 #include <util/net/actionrange.h>
 #include <util/stringutil.h>
@@ -187,6 +188,8 @@ void ProgGeneralPage::onRetranslateUi()
 
     m_labelPublisher->setText(tr("Publisher:"));
     m_publisherField->retranslateUi();
+
+    m_labelFileChange->setText(tr("File Change:"));
     m_fileChangeField->retranslateUi();
 
     m_labelEditName->setText(tr("Name:"));
@@ -412,7 +415,10 @@ QLayout *ProgGeneralPage::setupFormLayout()
     // File Change
     m_fileChangeField = new FileChangeField();
 
-    layout->addRow(nullptr, m_fileChangeField);
+    layout->addRow("File Change:", m_fileChangeField);
+    m_labelFileChange = ControlUtil::formRowLabel(layout, m_fileChangeField);
+    m_labelFileChange->setFont(GuiUtil::fontBold());
+    m_labelFileChange->setVisible(false);
 
     // Name
     auto nameLayout = setupNameLayout();
@@ -924,6 +930,7 @@ void ProgGeneralPage::updateAppFileInfo()
     // A mask's publisher isn't of its file
     m_publisherField->setAppInfo(isWildcard() ? AppInfo() : appInfo);
     m_fileChangeField->setAppInfo(savedFileApp(), appInfo, realMaskFilePath());
+    m_labelFileChange->setVisible(!m_fileChangeField->isHidden());
 }
 
 QString ProgGeneralPage::appFilePath() const
