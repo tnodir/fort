@@ -73,30 +73,6 @@ static BOOL fort_conf_ip6_find(
             && fort_ip6_cmp(ip, &iparr[count + high]) <= 0;
 }
 
-static int fort_conf_blob_index(const char *arr, const char *p, UINT32 blob_len, UINT32 count)
-{
-    if (count == 0)
-        return -1;
-
-    int low = 0;
-    int high = count - 1;
-
-    do {
-        const int mid = (low + high) / 2;
-        const char *mid_p = &arr[mid * blob_len];
-
-        const int res = fort_mem_cmp(p, mid_p, blob_len);
-        if (res < 0)
-            high = mid - 1;
-        else if (res > 0)
-            low = mid + 1;
-        else
-            return mid;
-    } while (low <= high);
-
-    return -1;
-}
-
 /* Just to stop on the rule sets' loops */
 #define FORT_CONF_RULE_SET_LOOP_DEPTH_MAX (2 * FORT_CONF_RULE_SET_DEPTH_MAX)
 
