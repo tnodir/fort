@@ -62,6 +62,9 @@ QString toNativeSeparators(const QString &path);
 // Normalize the Win32 path
 QString normalizePath(const QString &path);
 
+// Convert Win32 device path (\\?\C:\path, \\?\UNC\server\share\path) to the usual one
+QString devicePathToPath(const QString &devicePath);
+
 // Get the actual case and format of a Win32 path
 QString realPath(const QString &path);
 

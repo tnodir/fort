@@ -320,9 +320,16 @@ QString normalizePath(const QString &path)
     return toNativeSeparators(pathLower);
 }
 
-inline bool isDevicePath(LPCWSTR path)
+QString devicePathToPath(const QString &devicePath)
 {
-    return path[0] == L'\\' && path[1] == L'\\' && path[2] == L'?' && path[3] == L'\\';
+    const QString devicePrefix = R"(\\?\)";
+    const QString networkPrefix = R"(\\?\UNC\)";
+
+    if (devicePath.startsWith(networkPrefix)) {
+        return R"(\\)" + devicePath.mid(networkPrefix.size());
+    }
+
+    return devicePath.startsWith(devicePrefix) ? devicePath.mid(devicePrefix.size()) : devicePath;
 }
 
 inline QString realPathByHandle(HANDLE fileHandle)
@@ -340,13 +347,7 @@ inline QString realPathByHandle(HANDLE fileHandle)
         return {};
 
     // pathLen does not include the null terminator
-    constexpr int prefixLen = 4;
-    if (pathLen > prefixLen && isDevicePath(pathData)) {
-        pathData += prefixLen;
-        pathLen -= prefixLen;
-    }
-
-    return QString::fromWCharArray(pathData, pathLen);
+    return devicePathToPath(QString::fromWCharArray(pathData, pathLen));
 }
 
 QString realPath(const QString &path)

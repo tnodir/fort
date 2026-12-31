@@ -105,6 +105,18 @@ TEST_F(FileUtilTest, validFileName)
     ASSERT_EQ(FileUtil::validFileName("Zone 1. Ads (list)"), "Zone 1. Ads (list)");
 }
 
+TEST_F(FileUtilTest, devicePathToPath)
+{
+    ASSERT_EQ(FileUtil::devicePathToPath(R"(\\?\C:\Dir\A.exe)"), R"(C:\Dir\A.exe)");
+    ASSERT_EQ(
+            FileUtil::devicePathToPath(R"(\\?\UNC\Server\Share\A.exe)"), R"(\\Server\Share\A.exe)");
+
+    // Not the device ones
+    ASSERT_EQ(FileUtil::devicePathToPath(R"(C:\Dir\A.exe)"), R"(C:\Dir\A.exe)");
+    ASSERT_EQ(FileUtil::devicePathToPath(R"(\\Server\Share\A.exe)"), R"(\\Server\Share\A.exe)");
+    ASSERT_EQ(FileUtil::devicePathToPath({}), QString());
+}
+
 TEST_F(FileUtilTest, realPath)
 {
     ASSERT_EQ(FileUtil::realPath(FileUtil::systemApp()), FileUtil::systemApp());
