@@ -1,6 +1,7 @@
 #pragma once
 
 #include <QCheckBox>
+#include <QLabel>
 #include <QLineEdit>
 #include <QTemporaryDir>
 
@@ -202,11 +203,15 @@ TEST_F(FileChangeFieldTest, maskFile)
     const auto cbAccept = field.findChild<QCheckBox *>("cbAccept");
     ASSERT_NE(cbAccept, nullptr);
 
+    const auto iconAlert = field.findChild<QLabel *>("iconAlert");
+    ASSERT_NE(iconAlert, nullptr);
+
     field.setAppInfo(maskApp(snapshot), appInfo, filePath);
     ASSERT_FALSE(field.isHidden());
     ASSERT_EQ(line->text(), "a.exe: 1.0, other content");
     ASSERT_TRUE(line->toolTip().startsWith(filePath + "\n1.0, other content\n\n"));
     ASSERT_FALSE(cbAccept->isHidden());
+    ASSERT_FALSE(iconAlert->isHidden());
 
     // Not read
     appInfo.signStatus = AppInfo::SignError;
@@ -216,6 +221,7 @@ TEST_F(FileChangeFieldTest, maskFile)
     ASSERT_EQ(line->text(), "a.exe: can't be verified");
     ASSERT_EQ(line->toolTip(), filePath + "\ncan't be verified");
     ASSERT_TRUE(cbAccept->isHidden());
+    ASSERT_FALSE(iconAlert->isHidden());
 
     // Not checked yet
     field.setAppInfo(maskApp(snapshot), {}, filePath);
@@ -229,6 +235,7 @@ TEST_F(FileChangeFieldTest, maskFile)
     ASSERT_FALSE(field.isHidden());
     ASSERT_EQ(line->text(), "a.exe: not found or not accessible");
     ASSERT_TRUE(cbAccept->isHidden());
+    ASSERT_FALSE(iconAlert->isHidden());
     ASSERT_EQ(field.fileSnapshot(snapshot).hash, snapshot.hash);
 
     // An exact path's one isn't told
@@ -340,6 +347,7 @@ TEST_F(FileChangeFieldTest, maskAnotherPublisher)
 
     const auto line = field.findChild<QLineEdit *>("lineChange");
     const auto cbAccept = field.findChild<QCheckBox *>("cbAccept");
+    const auto iconAlert = field.findChild<QLabel *>("iconAlert");
 
     field.setAppInfo(app, appInfo, filePath);
     ASSERT_TRUE(field.isHidden());
@@ -349,6 +357,7 @@ TEST_F(FileChangeFieldTest, maskAnotherPublisher)
         ASSERT_FALSE(field.isHidden());
         ASSERT_EQ(line->text(), text);
         ASSERT_TRUE(cbAccept->isHidden());
+        ASSERT_FALSE(iconAlert->isHidden());
         ASSERT_TRUE(field.fileSnapshot({}).isEmpty());
     };
 
@@ -376,11 +385,13 @@ TEST_F(FileChangeFieldTest, maskUpdatedFile)
 
     const auto line = field.findChild<QLineEdit *>("lineChange");
     const auto cbAccept = field.findChild<QCheckBox *>("cbAccept");
+    const auto iconAlert = field.findChild<QLabel *>("iconAlert");
 
     field.setAppInfo(maskApp(snapshot), appInfo, "C:\\mask\\a.exe");
     ASSERT_FALSE(field.isHidden());
     ASSERT_TRUE(line->text().startsWith("a.exe: Updated: 1.0 → 2.0, "));
     ASSERT_TRUE(cbAccept->isHidden());
+    ASSERT_TRUE(iconAlert->isHidden());
 }
 
 // The change is told by the versions and its reason

@@ -1,6 +1,7 @@
 #include "filechangefield.h"
 
 #include <QCheckBox>
+#include <QLabel>
 #include <QLineEdit>
 
 #include <appinfo/appinfo.h>
@@ -57,6 +58,7 @@ void FileChangeField::setAppInfo(
     retranslateLineChange();
 
     m_cbAccept->setVisible(m_isFileChanged);
+    m_iconAlert->setVisible(!alertText().isEmpty());
 
     this->setVisible(!m_lineChange->text().isEmpty());
 }
@@ -76,12 +78,15 @@ void FileChangeField::setupUi()
     m_cbAccept = ControlUtil::createCheckBox();
     m_cbAccept->setObjectName("cbAccept");
 
+    m_iconAlert = ControlUtil::createIconLabel(":/icons/error.png", QSize(16, 16));
+    m_iconAlert->setObjectName("iconAlert");
+
     // A long text is clipped: doesn't widen the window
     m_lineChange = ControlUtil::createLineLabel();
     m_lineChange->setObjectName("lineChange");
 
     auto layout = ControlUtil::createHLayoutByWidgets(
-            { m_cbAccept, m_lineChange }, /*margin=*/0);
+            { m_cbAccept, m_iconAlert, m_lineChange }, /*margin=*/0);
     layout->setSpacing(6);
 
     this->setLayout(layout);
@@ -102,6 +107,13 @@ void FileChangeField::retranslateLineChange()
 
 QString FileChangeField::lineText() const
 {
+    const QString text = alertText();
+
+    return !text.isEmpty() ? text : snapshotUpdateText();
+}
+
+QString FileChangeField::alertText() const
+{
     if (m_isFileChanged)
         return fileChangeText();
 
@@ -117,7 +129,7 @@ QString FileChangeField::lineText() const
         return tr("can't be verified");
     }
 
-    return snapshotUpdateText();
+    return {};
 }
 
 // The line's end may be clipped

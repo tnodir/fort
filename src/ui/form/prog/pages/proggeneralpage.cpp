@@ -28,7 +28,6 @@
 #include <user/iniuser.h>
 #include <util/dateutil.h>
 #include <util/fileutil.h>
-#include <util/guiutil.h>
 #include <util/iconcache.h>
 #include <util/net/actionrange.h>
 #include <util/stringutil.h>
@@ -417,7 +416,6 @@ QLayout *ProgGeneralPage::setupFormLayout()
 
     layout->addRow("File Change:", m_fileChangeField);
     m_labelFileChange = ControlUtil::formRowLabel(layout, m_fileChangeField);
-    m_labelFileChange->setFont(GuiUtil::fontBold());
     m_labelFileChange->setVisible(false);
 
     // Name

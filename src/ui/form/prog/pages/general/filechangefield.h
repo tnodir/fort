@@ -6,6 +6,7 @@
 #include <conf/app.h>
 
 QT_FORWARD_DECLARE_CLASS(QCheckBox)
+QT_FORWARD_DECLARE_CLASS(QLabel)
 QT_FORWARD_DECLARE_CLASS(QLineEdit)
 
 class AppInfo;
@@ -38,6 +39,7 @@ private:
     void retranslateLineChange();
 
     QString lineText() const;
+    QString alertText() const;
     QString lineToolTip(const QString &text) const;
     QString fileChangeText() const;
     QString versionChangeText() const;
@@ -59,6 +61,7 @@ private:
     bool m_isFileMissing = false;
 
     QCheckBox *m_cbAccept = nullptr;
+    QLabel *m_iconAlert = nullptr;
     QLineEdit *m_lineChange = nullptr;
 
     QString m_maskFilePath;
