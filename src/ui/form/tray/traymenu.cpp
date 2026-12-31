@@ -680,6 +680,7 @@ void TrayMenu::saveTrayFlags()
         });
     }
 
+    confManager()->saveIniUser();
     confManager()->saveFlags();
 
     updateMenuFlags();
