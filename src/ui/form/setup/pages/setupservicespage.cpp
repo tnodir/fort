@@ -2,6 +2,7 @@
 
 #include <QCheckBox>
 #include <QLabel>
+#include <QOperatingSystemVersion>
 #include <QVBoxLayout>
 
 #include <conf/app.h>
@@ -19,8 +20,19 @@ using namespace Fort;
 
 namespace {
 
+// The Network Connectivity Status Indicator is of "Network Location Awareness" till Windows 10,
+// of "Network List Service" since Windows 11 and Server 2022
+const char *connectivityServiceName()
+{
+    const bool isListService = QOperatingSystemVersion::current()
+            >= QOperatingSystemVersion(QOperatingSystemVersion::Windows, 10, 0, 20348);
+
+    return isListService ? "netprofm" : "NlaSvc";
+}
+
 // Sync with hintTexts()
-const QStringList setupServiceNames = { "Dnscache", "W32Time", "CryptSvc" };
+const QStringList setupServiceNames = { "Dnscache", "Dhcp", connectivityServiceName(), "W32Time",
+    "CryptSvc" };
 
 QVector<ServiceInfo> loadSetupServices()
 {
@@ -227,6 +239,10 @@ QStringList SetupServicesPage::hintTexts() const
     return {
         tr("Finds the addresses of the host names for the programs. When it's blocked, the sites "
            "don't open."),
+        tr("Gets the computer's network address from the router. When it's blocked, the network "
+           "connection may be lost."),
+        tr("Checks the Internet access. When it's blocked, Windows and some programs may take the "
+           "computer as offline."),
         tr("Synchronizes the computer's clock. With a wrong time the secure connections fail."),
         tr("Checks the certificates of the sites and the signatures of the programs, updating the "
            "lists of the trusted and revoked ones."),
