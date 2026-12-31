@@ -13,7 +13,8 @@ QSize ToolButton::sizeHint() const
     QStyleOptionToolButton opt;
     initStyleOption(&opt);
 
-    if (opt.toolButtonStyle != Qt::ToolButtonTextBesideIcon)
+    if (opt.toolButtonStyle != Qt::ToolButtonTextBesideIcon
+            && opt.toolButtonStyle != Qt::ToolButtonTextOnly)
         return size;
 
     // QToolButton adds 2 spaces to its text
