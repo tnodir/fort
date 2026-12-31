@@ -116,6 +116,7 @@ private:
     void saveAppFiles(App &app, bool &ok);
     void saveAppFile(qint64 appId, const QString &normPath, AppFileSnapshot &snapshot, bool &ok);
     void deleteAppFile(qint64 appId, const QString &normPath, bool &ok);
+    void deleteOtherAppFiles(const App &app, bool &ok);
     void deleteUnmatchedAppFiles(const App &app, bool &ok);
     /* The Program knows a higher version of the same publisher's file of the same name */
     bool hasNewerAppFile(qint64 appId, const QString &normPath, const AppFileSnapshot &file);

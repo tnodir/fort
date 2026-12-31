@@ -26,7 +26,7 @@ public:
     bool isNew() const { return !m_app.isValid(); }
     bool isSingleSelection() const { return m_appIdList.size() <= 1; }
 
-    // The file's change (a mask's files' changes) is accepted by default
+    // The file's change (of a mask's files, the alerted one's only) is accepted by default
     bool acceptFileChange() const { return m_acceptFileChange; }
     void setAcceptFileChange(bool v) { m_acceptFileChange = v; }
 

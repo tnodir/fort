@@ -29,14 +29,14 @@ FileChangeField::FileChangeField(QWidget *parent) : QWidget(parent)
 
 AppFileSnapshot FileChangeField::fileSnapshot(const AppFileSnapshot &savedSnapshot) const
 {
-    // The file isn't read or its signer isn't known
-    if (!m_file.isVerified()) {
+    if (!isFileAcceptable()) {
         return savedSnapshot;
     }
 
-    const bool isTaken = savedSnapshot.isEmpty() || isChangeAccepted(savedSnapshot);
+    // The mask's older file has no snapshot
+    const bool isFirst = savedSnapshot.isEmpty() && !m_isFileChanged;
 
-    return isTaken ? m_file : savedSnapshot;
+    return (isFirst || isChangeAccepted(savedSnapshot)) ? m_file : savedSnapshot;
 }
 
 void FileChangeField::initialize(bool accept)
@@ -56,7 +56,7 @@ void FileChangeField::setAppInfo(
 
     retranslateLabelChange();
 
-    m_cbAccept->setVisible(m_isFileChanged && m_maskFilePath.isEmpty());
+    m_cbAccept->setVisible(m_isFileChanged);
 
     this->setVisible(!m_labelChange->text().isEmpty());
 }
@@ -91,7 +91,7 @@ void FileChangeField::retranslateLabelChange()
 
     m_labelChange->setText(
             hasFileName ? QString("%1: %2").arg(FileUtil::fileName(m_maskFilePath), text) : text);
-    m_labelChange->setToolTip(m_maskFilePath);
+    m_labelChange->setToolTip(labelToolTip());
 }
 
 QString FileChangeField::labelText() const
@@ -112,6 +112,17 @@ QString FileChangeField::labelText() const
     }
 
     return snapshotUpdateText();
+}
+
+QString FileChangeField::labelToolTip() const
+{
+    if (!(isMaskFile() && m_isFileChanged))
+        return m_maskFilePath;
+
+    return m_maskFilePath + "\n\n"
+            + tr("The program's other changed files alert one by one.\n"
+                 "To accept them all at once, check \"Accept all the files' changes\"\n"
+                 "on the \"More\" tab.");
 }
 
 QString FileChangeField::fileChangeText() const
@@ -161,6 +172,16 @@ bool FileChangeField::isChangeAccepted(const AppFileSnapshot &savedSnapshot) con
     return m_file.hash != savedSnapshot.hash;
 }
 
+bool FileChangeField::isFileAcceptable() const
+{
+    // The file isn't read or its signer isn't known
+    if (!m_file.isVerified())
+        return false;
+
+    // As the Service takes the mask's files: not another publisher's one
+    return !isMaskFile() || m_hasSnapshotCheck;
+}
+
 // Its check is ended
 bool FileChangeField::isMaskFileUnverified() const
 {
@@ -178,4 +199,6 @@ void FileChangeField::updateFileChange(const App &app)
 
     m_isAnotherPublisher = isVerified && isMaskFile() && app.publisherId != 0
             && confPublisherManager()->filePublisherId(m_file) != app.publisherId;
+
+    m_hasSnapshotCheck = app.hasSnapshotCheck(askMode);
 }

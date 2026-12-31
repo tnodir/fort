@@ -463,6 +463,7 @@ TEST_F(ConfAppManagerTest, saveAppFileCheck)
     app.trustPublisher = true;
     app.setAction(App::ActionAsk);
     app.publisherId = 7;
+    app.alertFilePath = "C:\\test\\alerted.exe";
     app.fileSnapshot = {
         .signStatus = 1,
         .updateTime = QDateTime::fromMSecsSinceEpoch(1700000000000),

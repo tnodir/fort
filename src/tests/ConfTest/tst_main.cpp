@@ -1,4 +1,5 @@
 #include "tst_appfilemanager.h"
+#include "tst_appfilemanageralert.h"
 #include "tst_appfilemanagerprocstart.h"
 #include "tst_appfilesnapshot.h"
 #include "tst_appinfocache.h"

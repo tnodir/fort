@@ -138,5 +138,5 @@ void ProgMorePage::fillAppFile(App &app, ProgramFileOptions &opt) const
 void ProgMorePage::updateAcceptFileChanges()
 {
     m_cbAcceptFileChanges->setEnabled(isWildcard());
-    m_cbAcceptFileChanges->setChecked(isWildcard() && ctrl()->acceptFileChange());
+    m_cbAcceptFileChanges->setChecked(false);
 }

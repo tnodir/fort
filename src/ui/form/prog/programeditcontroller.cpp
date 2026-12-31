@@ -82,10 +82,10 @@ void ProgramEditController::saveChanges()
 // The Service may update the snapshot while the window is open
 void ProgramEditController::updateFileSnapshot()
 {
-    if (isNew() || m_app.isWildcard)
+    if (isNew())
         return;
 
-    m_app.fileSnapshot = confAppManager()->appFileSnapshot(m_app.appId, m_app.appPath);
+    m_app.fileSnapshot = confAppManager()->appFileSnapshot(m_app.appId, m_app.snapshotFilePath());
 }
 
 bool ProgramEditController::save()

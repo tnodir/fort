@@ -38,11 +38,13 @@ private:
     void retranslateLabelChange();
 
     QString labelText() const;
+    QString labelToolTip() const;
     QString fileChangeText() const;
     QStringList fileChangeDetails() const;
     QString snapshotUpdateText() const;
 
     bool isChangeAccepted(const AppFileSnapshot &savedSnapshot) const;
+    bool isFileAcceptable() const;
     bool isMaskFile() const { return !m_maskFilePath.isEmpty(); }
     bool isMaskFileUnverified() const;
 
@@ -51,6 +53,7 @@ private:
 private:
     bool m_isFileChanged = false;
     bool m_isAnotherPublisher = false; // than the mask's one
+    bool m_hasSnapshotCheck = false;
     bool m_isFileMissing = false;
 
     QLabel *m_labelChange = nullptr;

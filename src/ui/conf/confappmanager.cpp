@@ -236,19 +236,19 @@ void ConfAppManager::endUpdateApps(const QVector<qint64> &changedAppIdList)
 
 void ConfAppManager::saveAppFiles(App &app, bool &ok)
 {
-    if (app.isWildcard) {
-        deleteUnmatchedAppFiles(app, ok);
-        return;
+    const QString &filePath = app.snapshotFilePath();
+
+    if (!filePath.isEmpty()) {
+        saveAppFile(app.appId, filePath, app.fileSnapshot, ok);
     }
 
-    // The former paths' snapshots
-    DbQuery(sqliteDb(), &ok)
-            .sql(ConfAppSql::sqlDeleteOtherAppFiles)
-            .vars({ app.appId, app.appPath })
-            .executeOk();
+    if (!ok)
+        return;
 
-    if (ok) {
-        saveAppFile(app.appId, app.appPath, app.fileSnapshot, ok);
+    if (app.isWildcard) {
+        deleteUnmatchedAppFiles(app, ok);
+    } else {
+        deleteOtherAppFiles(app, ok);
     }
 }
 
@@ -274,6 +274,15 @@ void ConfAppManager::deleteAppFile(qint64 appId, const QString &normPath, bool &
     DbQuery(sqliteDb(), &ok)
             .sql(ConfAppSql::sqlDeleteAppFile)
             .vars({ appId, normPath })
+            .executeOk();
+}
+
+// The snapshots of the exact Program's former paths
+void ConfAppManager::deleteOtherAppFiles(const App &app, bool &ok)
+{
+    DbQuery(sqliteDb(), &ok)
+            .sql(ConfAppSql::sqlDeleteOtherAppFiles)
+            .vars({ app.appId, app.appPath })
             .executeOk();
 }
 

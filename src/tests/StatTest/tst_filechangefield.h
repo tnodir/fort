@@ -169,7 +169,7 @@ TEST_F(FileChangeFieldTest, maskFile)
     field.setAppInfo(maskApp(snapshot), appInfo, filePath);
     ASSERT_FALSE(field.isHidden());
     ASSERT_EQ(label->text(), "a.exe: File changed");
-    ASSERT_EQ(label->toolTip(), filePath);
+    ASSERT_TRUE(label->toolTip().startsWith(filePath + "\n\n"));
 
     // Not read
     appInfo.signStatus = AppInfo::SignError;

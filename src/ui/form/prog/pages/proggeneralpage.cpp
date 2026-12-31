@@ -1158,9 +1158,7 @@ void ProgGeneralPage::fillAppFile(App &app, ProgramFileOptions &opt) const
 
     app.trustPublisher = m_publisherField->isTrustPublisher();
 
-    // A mask has no snapshot
-    if (app.isWildcard)
-        return;
+    app.alertFilePath = maskFilePath();
 
     // Without the checks the file's snapshot isn't taken
     const AppFileSnapshot savedSnapshot = savedFileSnapshot();

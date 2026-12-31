@@ -104,6 +104,9 @@ public:
     /* The path to find the program's connections by: the wildcard's ones are found by its id */
     QString connFilterPath() const { return isWildcard ? QString() : appPath; }
 
+    /* The file of the fileSnapshot: none for a mask without the alerted one */
+    const QString &snapshotFilePath() const { return isWildcard ? alertFilePath : appPath; }
+
     ConnApp connApp() const { return { .confAppId = appId, .appPath = connFilterPath() }; }
 
     /* The program has an id or a path to find its connections by */
@@ -177,7 +180,7 @@ public:
     QString notes;
     QString filtersText;
 
-    QString alertFilePath; // the file which alerted the program: normalized, read only
+    QString alertFilePath; // the file which alerted the program: normalized
     AppFileSnapshot fileSnapshot; // the exact path's file's one, a mask's alerted file's one
 
     RuleSetList ruleSet;
