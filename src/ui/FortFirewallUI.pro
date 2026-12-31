@@ -259,6 +259,7 @@ SOURCES += \
     form/prog/programeditdialog.cpp \
     form/prog/programscontroller.cpp \
     form/prog/programswindow.cpp \
+    form/prog/putoffalerts.cpp \
     form/proxy/proxiescontroller.cpp \
     form/proxy/proxieswindow.cpp \
     form/proxy/proxyeditdialog.cpp \
@@ -790,6 +791,7 @@ HEADERS += \
     form/prog/programeditdialog.h \
     form/prog/programscontroller.h \
     form/prog/programswindow.h \
+    form/prog/putoffalerts.h \
     form/proxy/proxiescontroller.h \
     form/proxy/proxieswindow.h \
     form/proxy/proxyeditdialog.h \

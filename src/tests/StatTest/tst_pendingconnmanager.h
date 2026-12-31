@@ -1,5 +1,6 @@
 #pragma once
 
+#include <QSignalSpy>
 #include <QTemporaryDir>
 #include <QTest>
 
@@ -18,6 +19,7 @@
 #include <conf/confpublishermanager.h>
 #include <conf/conftimeperiodmanager.h>
 #include <driver/drivercommon.h>
+#include <form/prog/putoffalerts.h>
 #include <log/logentryconn.h>
 #include <manager/envmanager.h>
 #include <stat/pendingconnmanager.h>
@@ -29,7 +31,7 @@
 namespace {
 
 inline constexpr char appPath[] = "C:\\test\\app.exe";
-
+inline constexpr char otherAppPath[] = "C:\\test\\other.exe";
 }
 
 class PendingConnManagerTest : public Test
@@ -42,8 +44,17 @@ protected:
     App addApp(const QString &path, quint16 publisherId = 0);
     quint16 addPublisher();
 
-    void logConn(const App &app, quint64 flowId, bool appAsked);
+    void logConn(const App &app, quint64 flowId, bool appAsked,
+            qint64 connTime = DateUtil::getUnixTime());
     bool waitConnsCount(int count);
+
+    qint64 putOffEndTime() const;
+
+    // The paused connection's program to be shown
+    qint64 pendingAppId(bool withPutOff = false) const;
+
+    // The program is alerted anew after the user's answer
+    bool alertAppAgain(App &app);
 
     // The flows reauthorized by the program's update
     QVector<quint64> updateApp(App &app, App::Action action);
@@ -63,6 +74,7 @@ protected:
     NiceMock<MockDriverManager> m_driverManager;
     AppFileManager m_appFileManager;
     PendingConnManager m_pendingConnManager { m_tempDir.filePath("pending.db") };
+    PutOffAlerts m_putOffAlerts;
 
     QVector<quint64> m_reauthFlows;
 };
@@ -95,6 +107,7 @@ void PendingConnManagerTest::SetUp()
 
     m_confManager.setUp();
     m_pendingConnManager.setUp();
+    m_putOffAlerts.setUp();
 }
 
 void PendingConnManagerTest::TearDown()
@@ -127,17 +140,36 @@ quint16 PendingConnManagerTest::addPublisher()
     return publisher.publisherId;
 }
 
-void PendingConnManagerTest::logConn(const App &app, quint64 flowId, bool appAsked)
+void PendingConnManagerTest::logConn(const App &app, quint64 flowId, bool appAsked, qint64 connTime)
 {
     LogEntryConn entry;
     entry.setAppId(app.appId);
-    entry.setKernelPath(appPath);
-    entry.setConnTime(DateUtil::getUnixTime());
+    entry.setKernelPath(app.isWildcard ? QString(appPath) : app.appPath);
+    entry.setConnTime(connTime);
     entry.setFlowId(flowId);
     entry.setBlocked(true);
     entry.setAppAsked(appAsked);
 
     m_pendingConnManager.logConn(entry);
+}
+
+qint64 PendingConnManagerTest::putOffEndTime() const
+{
+    return DateUtil::getUnixTime() + m_confManager.conf().askToConnectSeconds();
+}
+
+qint64 PendingConnManagerTest::pendingAppId(bool withPutOff) const
+{
+    return m_putOffAlerts.oldestConnApp({}, withPutOff).confAppId;
+}
+
+bool PendingConnManagerTest::alertAppAgain(App &app)
+{
+    QSignalSpy spy(&m_confAppManager, &ConfAppManager::appUpdated);
+
+    updateApp(app, App::ActionAsk);
+
+    return spy.wait() && m_confAppManager.addAlertedApp(app.appId);
 }
 
 bool PendingConnManagerTest::waitConnsCount(int count)
@@ -200,4 +232,135 @@ TEST_F(PendingConnManagerTest, fileCheckedApp)
 
     ASSERT_EQ(updateApp(app, App::ActionBlock), QVector<quint64>({ 2 }));
     ASSERT_TRUE(waitConnsCount(1));
+}
+
+TEST_F(PendingConnManagerTest, putOffApp)
+{
+    const App app = addApp(appPath);
+    const App otherApp = addApp(otherAppPath);
+
+    const qint64 now = DateUtil::getUnixTime();
+
+    logConn(app, /*flowId=*/1, /*appAsked=*/true, now);
+    logConn(otherApp, /*flowId=*/2, /*appAsked=*/true, now);
+    ASSERT_TRUE(waitConnsCount(2));
+
+    ASSERT_EQ(pendingAppId(), app.appId);
+    ASSERT_EQ(m_putOffAlerts.oldestConnApp(app.connApp()).confAppId, otherApp.appId);
+
+    m_putOffAlerts.putOffApp(app.connApp());
+    ASSERT_EQ(pendingAppId(), otherApp.appId);
+
+    m_putOffAlerts.putOffApp(otherApp.connApp());
+    ASSERT_TRUE(m_putOffAlerts.oldestConnApp().isNull());
+
+    // By the user
+    ASSERT_EQ(pendingAppId(/*withPutOff=*/true), app.appId);
+
+    // In the pause and after it: the end time's second may have passed since
+    logConn(app, /*flowId=*/3, /*appAsked=*/true, now + m_confManager.conf().askToConnectSeconds());
+    ASSERT_TRUE(waitConnsCount(3));
+    ASSERT_TRUE(m_putOffAlerts.oldestConnApp().isNull());
+
+    logConn(otherApp, /*flowId=*/4, /*appAsked=*/true, putOffEndTime() + 1);
+    ASSERT_TRUE(waitConnsCount(4));
+    ASSERT_EQ(pendingAppId(), otherApp.appId);
+
+    m_putOffAlerts.clear();
+    ASSERT_EQ(pendingAppId(), app.appId);
+}
+
+TEST_F(PendingConnManagerTest, putOffWildcard)
+{
+    const App app = addApp("C:\\test\\**");
+    ASSERT_TRUE(app.isWildcard);
+
+    logConn(app, /*flowId=*/1, /*appAsked=*/true);
+    ASSERT_TRUE(waitConnsCount(1));
+    ASSERT_EQ(pendingAppId(), app.appId);
+
+    m_putOffAlerts.putOffApp(app.connApp());
+    ASSERT_TRUE(m_putOffAlerts.oldestConnApp().isNull());
+}
+
+TEST_F(PendingConnManagerTest, putOffAlertedApp)
+{
+    App app = addApp(appPath);
+    const App otherApp = addApp(otherAppPath);
+
+    ASSERT_TRUE(m_confAppManager.addAlertedApp(app.appId));
+    ASSERT_EQ(m_putOffAlerts.alertAppId(), app.appId);
+
+    logConn(app, /*flowId=*/1, /*appAsked=*/true);
+    ASSERT_TRUE(waitConnsCount(1));
+
+    m_putOffAlerts.putOffApp(app.connApp());
+    ASSERT_EQ(m_putOffAlerts.alertAppId(), 0);
+    ASSERT_EQ(m_putOffAlerts.alertAppId(/*withPutOff=*/true), app.appId);
+    ASSERT_TRUE(m_putOffAlerts.oldestConnApp().isNull());
+
+    ASSERT_TRUE(m_confAppManager.addAlertedApp(otherApp.appId));
+    ASSERT_EQ(m_putOffAlerts.alertAppId(), otherApp.appId);
+    m_putOffAlerts.putOffApp(otherApp.connApp());
+    ASSERT_EQ(m_putOffAlerts.alertAppId(), 0);
+
+    // The new alert is shown in the pause too
+    ASSERT_TRUE(alertAppAgain(app));
+    ASSERT_EQ(m_putOffAlerts.alertAppId(), app.appId);
+    ASSERT_EQ(pendingAppId(), app.appId);
+}
+
+// The program's paused connections are decided: its next one isn't put off
+TEST_F(PendingConnManagerTest, putOffAlert)
+{
+    const App app = addApp(appPath);
+
+    ASSERT_TRUE(m_confAppManager.addAlertedApp(app.appId));
+
+    // Its pause is ended
+    m_putOffAlerts.putOffApp(app.connApp());
+    m_putOffAlerts.putOffAlert(app.connApp());
+    ASSERT_EQ(m_putOffAlerts.alertAppId(), 0);
+
+    // The alerted one is kept without the pause, when another one is added
+    m_putOffAlerts.putOffAlert(addApp(otherAppPath).connApp());
+    ASSERT_EQ(m_putOffAlerts.alertAppId(), 0);
+
+    logConn(app, /*flowId=*/1, /*appAsked=*/true);
+    ASSERT_TRUE(waitConnsCount(1));
+    ASSERT_EQ(pendingAppId(), app.appId);
+}
+
+// The saved program's next paused connection is shown in the pause too
+TEST_F(PendingConnManagerTest, putOffAnsweredApp)
+{
+    App app = addApp(appPath);
+
+    m_putOffAlerts.putOffApp(app.connApp());
+    updateApp(app, App::ActionAsk);
+
+    logConn(app, /*flowId=*/1, /*appAsked=*/true);
+    ASSERT_TRUE(waitConnsCount(1));
+    ASSERT_TRUE(m_putOffAlerts.oldestConnApp().isNull());
+
+    m_putOffAlerts.removeApp(app.connApp());
+    ASSERT_EQ(pendingAppId(), app.appId);
+}
+
+// The alerted program is answered by its saving elsewhere: it's shown in the pause too
+TEST_F(PendingConnManagerTest, putOffAnsweredAlert)
+{
+    App app = addApp(appPath);
+    ASSERT_TRUE(m_confAppManager.addAlertedApp(app.appId));
+
+    logConn(app, /*flowId=*/1, /*appAsked=*/true);
+    ASSERT_TRUE(waitConnsCount(1));
+
+    m_putOffAlerts.putOffApp(app.connApp());
+    ASSERT_FALSE(m_putOffAlerts.hasAlertApp());
+    ASSERT_TRUE(m_putOffAlerts.hasAlertApp(/*withPutOff=*/true));
+
+    updateApp(app, App::ActionAsk);
+    ASSERT_TRUE(QTest::qWaitFor([&] { return pendingAppId() == app.appId; }));
+    ASSERT_EQ(m_putOffAlerts.alertAppId(), 0);
 }

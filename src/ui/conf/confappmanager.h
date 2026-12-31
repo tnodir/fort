@@ -32,6 +32,7 @@ public:
 
     /* By the id, else by the path: the program may be removed */
     App appByIdOrPath(qint64 appId, const QString &appPath);
+    App appByConnApp(const ConnApp &app) { return appByIdOrPath(app.confAppId, app.appPath); }
 
     qint64 appIdByPath(const QString &appOriginPath, QString &normPath);
 
@@ -73,7 +74,11 @@ public:
     bool walkTrustedPublishers(
             const std::function<walkTrustedPublishersCallback> &func) const override;
 
-    qint64 getAlertAppId();
+    /* Is any alerted Program to be asked? */
+    bool hasAskedAlerts();
+
+    /* The last added first */
+    QVector<qint64> alertedAppIds(bool onlyAsked = false);
 
     QVector<qint64> collectObsoleteApps(bool withParked = false);
 
@@ -143,8 +148,6 @@ private:
     bool saveAppTimer(const App &app);
     bool saveAppAction(const App &app, const char *sql, const QVariantList &vars);
     void updateAppEndTimes();
-
-    QVector<qint64> alertedAppIds();
 
 private:
     void emitAppAlerted(bool alerted = true);

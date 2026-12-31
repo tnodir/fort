@@ -8,6 +8,7 @@
 #include <conf/firewallconf.h>
 #include <driver/drivermanager.h>
 #include <form/controls/nativewindow.h>
+#include <form/prog/putoffalerts.h>
 #include <fortglobal.h>
 #include <manager/windowmanager.h>
 #include <stat/pendingconnmanager.h>
@@ -172,8 +173,8 @@ void TrayIcon::onPendingConnChanged()
     m_lastPendingConnId = lastConnId;
 
     // The timed out ones may be not deleted yet
-    if (isNewConn && !pendingConnManager()->oldestConnApp().isNull()) {
-        windowManager()->showProgramAlertWindow(/*activate=*/false);
+    if (isNewConn && !windowManager()->putOffAlerts()->oldestConnApp().isNull()) {
+        windowManager()->showProgramAlertWindow(/*byUser=*/false);
     }
 }
 
@@ -228,6 +229,10 @@ void TrayIcon::sendAlertMessage()
     if (!checkAlertFilterMode(conf(), iniUser))
         return;
 
+    // The alert's program is closed already by the user
+    if (windowManager()->putOffAlerts()->alertAppId() == 0)
+        return;
+
     if (iniUser.progNotifyMessage()) {
         showTrayMessage(tr("New program(s) request network access"), tray::MessageAlert);
     }
@@ -237,7 +242,7 @@ void TrayIcon::sendAlertMessage()
     }
 
     if (iniUser.progAlertWindowAutoShow() && !iniUser.progSnoozeAlerts()) {
-        windowManager()->showProgramAlertWindow(/*activate=*/false);
+        windowManager()->showProgramAlertWindow(/*byUser=*/false);
     }
 }
 

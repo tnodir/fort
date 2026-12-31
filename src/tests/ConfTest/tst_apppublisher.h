@@ -63,7 +63,7 @@ TEST_F(AppPublisherTest, addPublisherApp)
 
     ASSERT_TRUE(app.alerted);
     ASSERT_FALSE(app.isAlertAsked());
-    ASSERT_EQ(m_confAppManager.getAlertAppId(), 0);
+    ASSERT_FALSE(m_confAppManager.hasAskedAlerts());
 
     QTest::qWait(200);
     ASSERT_EQ(alertSpy.count(), 0);
@@ -89,7 +89,8 @@ TEST_F(AppPublisherTest, addPublisherApp)
     ASSERT_EQ(otherApp.publisherId, 0);
     ASSERT_TRUE(otherApp.checkFileChanges);
     ASSERT_EQ(otherApp.action(), App::ActionAsk);
-    ASSERT_EQ(m_confAppManager.getAlertAppId(), app.appId);
+    ASSERT_TRUE(m_confAppManager.hasAskedAlerts());
+    ASSERT_EQ(m_confAppManager.alertedAppIds(/*onlyAsked=*/true), QVector<qint64>({ app.appId }));
     ASSERT_TRUE(QTest::qWaitFor([&] { return alertSpy.count() == 1; }, 1000));
 }
 

@@ -87,10 +87,11 @@ const char *const ConfAppSql::sqlSelectMinEndApp = "SELECT MIN(end_time) FROM ap
                                                    "  WHERE end_time != 0;";
 
 // The trusted publishers' exact Programs are alerted in the Programs list only
-const char *const ConfAppSql::sqlSelectMaxAlertAppId =
-        "SELECT MAX(t.app_id) FROM app_alert alert"
+const char *const ConfAppSql::sqlSelectAskedAppAlertIds =
+        "SELECT t.app_id FROM app_alert alert"
         "    JOIN app t ON t.app_id = alert.app_id"
-        "  WHERE t.trust_publisher = 0 OR t.is_wildcard = 1;";
+        "  WHERE t.trust_publisher = 0 OR t.is_wildcard = 1"
+        "  ORDER BY alert.app_id DESC;";
 
 const char *const ConfAppSql::sqlSelectEndedApps =
         "SELECT" SELECT_APP_FIELDS SELECT_APP_TABLES "  WHERE end_time <= ?1;";

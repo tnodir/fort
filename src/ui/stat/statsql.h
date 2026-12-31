@@ -69,7 +69,7 @@ public:
     static const char *const sqlDeleteConnById;
     static const char *const sqlDeleteFlowConns;
     static const char *const sqlDeleteTimedOutConns;
-    static const char *const sqlSelectOldestConnApp;
+    static const char *const sqlSelectPendingConnApps;
     static const char *const sqlSelectAppPendingConns;
     static const char *const sqlSelectAppPendingConnsCount;
     static const char *const sqlSelectProcPendingConnIds;

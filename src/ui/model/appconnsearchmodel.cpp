@@ -15,8 +15,3 @@ bool AppConnSearchModel::setApp(const App &app)
 
     return true;
 }
-
-bool AppConnSearchModel::canFilterApp(const App &app)
-{
-    return !app.connApp().isNull();
-}

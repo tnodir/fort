@@ -32,6 +32,7 @@
 #include <form/opt/optionswindow.h>
 #include <form/prog/programalertwindow.h>
 #include <form/prog/programswindow.h>
+#include <form/prog/putoffalerts.h>
 #include <form/rule/ruleswindow.h>
 #include <form/speedlimit/speedlimitswindow.h>
 #include <form/svc/serviceswindow.h>
@@ -173,7 +174,7 @@ void updateWindowCapture(QWidget *w)
 }
 
 WindowManager::WindowManager(QObject *parent) :
-    QObject(parent), m_taskbarHost(new TaskbarHost(this))
+    QObject(parent), m_taskbarHost(new TaskbarHost(this)), m_putOffAlerts(new PutOffAlerts(this))
 {
 }
 
@@ -291,6 +292,8 @@ void WindowManager::setUp()
 
     setupNativeWindow();
     setupConfManager();
+
+    m_putOffAlerts->setUp();
 
     qApp->installEventFilter(this);
 
@@ -681,11 +684,11 @@ ProgramEditDialog *WindowManager::openProgramEditForm(
     return ProgramsWindow::openProgramByPath(appPath, appId, parentForm);
 }
 
-bool WindowManager::showProgramAlertWindow(bool activate)
+bool WindowManager::showProgramAlertWindow(bool byUser)
 {
     // No alerts to review: don't flash the empty window
-    if (!progAlertWindow() && !ProgramAlertWindow::hasAlertApp()) {
-        return showProgramsWindow();
+    if (!progAlertWindow() && !m_putOffAlerts->hasAlertApp(/*withPutOff=*/byUser)) {
+        return byUser && showProgramsWindow();
     }
 
     if (!showWindowByCode(WindowProgramAlert, /*activate=*/false))
@@ -693,7 +696,11 @@ bool WindowManager::showProgramAlertWindow(bool activate)
 
     auto w = progAlertWindow();
 
-    if (activate || w->isAutoActive()) {
+    if (byUser) {
+        w->showPutOffApps();
+    }
+
+    if (byUser || w->isAutoActive()) {
         w->activateWindow();
     }
 
@@ -782,6 +789,9 @@ void WindowManager::closeAllWindows(bool isAppQuitting)
     emit aboutToCloseAllWindows();
 
     walkForms([=](FormPointer &form) { form.close(isAppQuitting); });
+
+    // The closed Alert Program window puts its program off
+    m_putOffAlerts->clear();
 }
 
 void WindowManager::walkForms(const std::function<void(FormPointer &form)> &func) const

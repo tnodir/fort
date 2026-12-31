@@ -99,7 +99,7 @@ void ConfAppManager::setupConfManager()
     connect(confManager, &ConfManager::imported, this, [&] {
         updateAppEndTimer();
 
-        emitAppAlerted(getAlertAppId() != 0);
+        emitAppAlerted(hasAskedAlerts());
     });
 }
 
@@ -129,7 +129,7 @@ void ConfAppManager::updateAppEndTimer()
 
 void ConfAppManager::checkAppAlerted()
 {
-    if (getAlertAppId() != 0) {
+    if (hasAskedAlerts()) {
         emitAppAlerted();
     }
 }
@@ -975,10 +975,18 @@ bool ConfAppManager::addAppRule(App &app, quint16 ruleId, bool &changed)
     return changed;
 }
 
-QVector<qint64> ConfAppManager::alertedAppIds()
+bool ConfAppManager::hasAskedAlerts()
 {
+    return !alertedAppIds(/*onlyAsked=*/true).isEmpty();
+}
+
+QVector<qint64> ConfAppManager::alertedAppIds(bool onlyAsked)
+{
+    const char *sql =
+            onlyAsked ? ConfAppSql::sqlSelectAskedAppAlertIds : ConfAppSql::sqlSelectAppAlertIds;
+
     SqliteStmt stmt;
-    if (!DbQuery(sqliteDb()).sql(ConfAppSql::sqlSelectAppAlertIds).prepare(stmt))
+    if (!DbQuery(sqliteDb()).sql(sql).prepare(stmt))
         return {};
 
     return DbUtil::stepIds(&stmt);
@@ -1098,11 +1106,6 @@ void ConfAppManager::updateAppEndTimes()
     }
 
     updateAppEndTimer();
-}
-
-qint64 ConfAppManager::getAlertAppId()
-{
-    return DbQuery(sqliteDb()).sql(ConfAppSql::sqlSelectMaxAlertAppId).execute().toLongLong();
 }
 
 bool ConfAppManager::importAppsBackup(const QString &path)

@@ -10,7 +10,6 @@
 #include <form/prog/programeditcontroller.h>
 #include <fortglobal.h>
 #include <manager/windowmanager.h>
-#include <model/appconnsearchmodel.h>
 #include <util/fileutil.h>
 #include <util/iconcache.h>
 #include <util/iconutil.h>
@@ -129,10 +128,10 @@ void ProgMainPage::onPageInitialize(const App &app)
 {
     setFilterTabsEnabled(!app.blocked);
 
-    const bool canFilterApp = AppConnSearchModel::canFilterApp(app);
+    const bool hasConnApp = app.hasConnApp();
 
-    m_actPendingConns->setEnabled(canFilterApp);
-    m_actConns->setEnabled(canFilterApp);
+    m_actPendingConns->setEnabled(hasConnApp);
+    m_actConns->setEnabled(hasConnApp);
 
     updateServiceVisible();
 

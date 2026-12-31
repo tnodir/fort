@@ -28,7 +28,7 @@ public:
     static const char *const sqlSelectAppsToPurge;
     static const char *const sqlSelectAppsWithParked;
     static const char *const sqlSelectMinEndApp;
-    static const char *const sqlSelectMaxAlertAppId;
+    static const char *const sqlSelectAskedAppAlertIds;
     static const char *const sqlSelectEndedApps;
     static const char *const sqlSelectAppIdByPath;
     static const char *const sqlSelectNoSnapshotAppPaths;

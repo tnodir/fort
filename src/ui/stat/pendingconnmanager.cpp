@@ -157,18 +157,27 @@ bool PendingConnManager::allowProcess(quint32 processId, quint32 seconds)
     return true;
 }
 
-ConnApp PendingConnManager::oldestConnApp(qint64 excludeConfAppId, const QString &excludePath) const
+ConnApp PendingConnManager::oldestConnApp(
+        const std::function<isConnAppSkippedCallback> &isSkipped) const
 {
-    const auto list = DbQuery(roSqliteDb())
-                              .sql(StatSql::sqlSelectOldestConnApp)
-                              .vars({ expireTime(), excludeConfAppId, excludePath })
-                              .execute(2)
-                              .toList();
+    SqliteStmt stmt;
+    if (!DbQuery(roSqliteDb())
+                    .sql(StatSql::sqlSelectPendingConnApps)
+                    .vars({ expireTime() })
+                    .prepare(stmt))
+        return {};
 
-    return {
-        .confAppId = list.value(0).toLongLong(),
-        .appPath = list.value(1).toString(),
-    };
+    while (stmt.step() == SqliteStmt::StepRow) {
+        const ConnApp app = {
+            .confAppId = stmt.columnInt64(0),
+            .appPath = stmt.columnText(1),
+        };
+
+        if (!isSkipped(app, /*lastConnTime=*/stmt.columnInt64(2)))
+            return app;
+    }
+
+    return {};
 }
 
 int PendingConnManager::appConnsCount(const App &app) const

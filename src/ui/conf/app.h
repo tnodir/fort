@@ -106,6 +106,9 @@ public:
 
     ConnApp connApp() const { return { .confAppId = appId, .appPath = connFilterPath() }; }
 
+    /* The program has an id or a path to find its connections by */
+    bool hasConnApp() const { return !connApp().isNull(); }
+
     // By the blocked, ask and killProcess flags: Allow, Block, Ask or Kill Process
     Action action() const;
     void setAction(Action action);

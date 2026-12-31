@@ -36,7 +36,6 @@
 #include <fortmanager.h>
 #include <manager/windowmanager.h>
 #include <model/applistmodel.h>
-#include <model/appconnsearchmodel.h>
 #include <model/rulelistmodel.h>
 #include <stat/pendingconnmanager.h>
 #include <user/iniuser.h>
@@ -248,7 +247,7 @@ void ProgramEditDialog::updateConnsWindow(AppConnsWindow *window)
 
     const App &app = ctrl()->app();
 
-    if (!AppConnSearchModel::canFilterApp(app)) {
+    if (!app.hasConnApp()) {
         window->close();
         return;
     }

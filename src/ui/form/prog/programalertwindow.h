@@ -21,16 +21,17 @@ public:
     QString helpSection() const override { return "alerts"; }
     QString iniGroup() const override;
 
-    static bool hasAlertApp();
-
     bool isAutoActive() const;
 
-    void initialize();
+    // Opened by the user: the put off programs are shown too
+    void showPutOffApps();
 
     void addConnFilter(const Conn &conn) override;
 
     void saveWindowState(bool wasVisible) override;
     void restoreWindowState() override;
+
+    void onWindowClosed() override;
 
 protected:
     void closeOnSave() override;
@@ -50,7 +51,11 @@ private:
     void setupPendingPage();
     void setupPendingViewButton();
 
+    void initialize();
     void initializeApp(const App &app);
+
+    // Closes the window, when there is no next program
+    void switchApp(const App &app);
 
     // Stay on the not blocked program saved by the card, while its connections asked by a Rule
     // are paused
@@ -65,6 +70,8 @@ private:
     void onPendingConnsDecided();
 
 private:
+    bool m_withPutOff = false;
+
     ProgPendingPage *m_pendingPage = nullptr;
     QToolButton *m_btPendingView = nullptr;
 

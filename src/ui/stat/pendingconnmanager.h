@@ -4,6 +4,8 @@
 #include <QTimer>
 #include <QVector>
 
+#include <functional>
+
 #include <util/conf/connapp.h>
 
 #include "statconnmanager.h"
@@ -44,8 +46,11 @@ public:
     /* Allow the pending connections' process for the seconds, 0 - till its exit */
     virtual bool allowProcess(quint32 processId, quint32 seconds);
 
-    /* The oldest pending connection's App, except the excluded one: null, when none */
-    ConnApp oldestConnApp(qint64 excludeConfAppId = 0, const QString &excludePath = {}) const;
+    /* By the time of the App's last pending connection */
+    using isConnAppSkippedCallback = bool(const ConnApp &app, qint64 lastConnTime);
+
+    /* The oldest pending connection's App, except the skipped ones: null, when none */
+    ConnApp oldestConnApp(const std::function<isConnAppSkippedCallback> &isSkipped) const;
 
     /* The program's not timed out pending connections, as AppPendingConnSearchModel lists them */
     int appConnsCount(const App &app) const;

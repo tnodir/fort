@@ -29,6 +29,7 @@ class PasswordDialog;
 class ProgramAlertWindow;
 class ProgramEditDialog;
 class ProgramsWindow;
+class PutOffAlerts;
 class RulesWindow;
 class ServicesWindow;
 class SpeedLimitsWindow;
@@ -58,6 +59,8 @@ public:
 
     NativeWindow *nativeWindow() const { return m_nativeWindow; }
     TrayIcon *trayIcon() const { return m_trayIcon; }
+
+    PutOffAlerts *putOffAlerts() const { return m_putOffAlerts; }
 
     static bool hasForm(WindowCode code);
     FormPointer &formByCode(WindowCode code) const;
@@ -133,7 +136,8 @@ public slots:
     ProgramEditDialog *openProgramEditForm(
             const QString &appPath, qint64 appId = 0, FormWindow *parentForm = nullptr);
 
-    bool showProgramAlertWindow(bool activate = true);
+    // Not by the user: without the put off programs
+    bool showProgramAlertWindow(bool byUser = true);
 
     bool showServicesWindow() { return showWindowByCode(WindowServices); }
 
@@ -286,6 +290,7 @@ private:
     TaskbarHost *m_taskbarHost = nullptr;
     NativeWindow *m_nativeWindow = nullptr;
     TrayIcon *m_trayIcon = nullptr;
+    PutOffAlerts *m_putOffAlerts = nullptr;
     PasswordDialog *m_passwordDialog = nullptr;
     PasswordDialog *m_commandDialog = nullptr;
 
