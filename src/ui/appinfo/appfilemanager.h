@@ -122,6 +122,8 @@ private:
     bool isAlertedAgain(const AppFileProc &proc, const App &app) const;
     bool isPathFileAccepted(const QString &path, const App &app) const;
     void alertProcApp(AppFileProc &proc, const App &app, FORT_APP_FILE answer);
+    void resetAcceptedAlertFile(quint32 appId, const QString &normPath);
+    void recheckAlertedFiles(const AppFileProc &proc, const App &app);
 
     void setProcUnverified(quint32 pid, AppFileProc &proc);
     void setProcAnswer(quint32 pid, AppFileProc &proc, FORT_APP_FILE answer);

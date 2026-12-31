@@ -53,6 +53,7 @@ public:
     static const char *const sqlInsertAppRule;
     static const char *const sqlDeleteAppRules;
     static const char *const sqlInsertAppAlert;
+    static const char *const sqlResetAppAlertFile;
     static const char *const sqlDeleteAppAlert;
     static const char *const sqlSelectAppAlertIds;
     static const char *const sqlDeleteAppAlerts;

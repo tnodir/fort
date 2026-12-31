@@ -61,6 +61,8 @@ public:
     virtual bool deleteApps(const QVector<qint64> &appIdList);
     /* Alerts the Program in the driver too; another publisher's file ends the Program's trust */
     virtual bool addAlertedApp(qint64 appId, const QString &normFilePath = {});
+    /* The alert of the path's file takes the file alerted next */
+    bool resetAlertedAppFile(qint64 appId, const QString &normFilePath);
     virtual bool deleteAlertedApps();
     virtual bool clearAlerts();
     virtual bool purgeApps();

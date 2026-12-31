@@ -700,6 +700,11 @@ bool ConfAppManager::saveAppAlert(qint64 appId, const QString &normFilePath, boo
     return ok;
 }
 
+bool ConfAppManager::resetAlertedAppFile(qint64 appId, const QString &normFilePath)
+{
+    return executeWrite(ConfAppSql::sqlResetAppAlertFile, { appId, normFilePath });
+}
+
 bool ConfAppManager::deleteAlertedApps()
 {
     const auto appIdList = alertedAppIds();

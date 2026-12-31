@@ -169,7 +169,7 @@ TEST_F(ConfAppManagerTest, addAlertedApp)
     ASSERT_EQ(alertsCount(), 2);
 }
 
-// The first alerted file is kept till the alert's end
+// The first alerted file is kept till it's reset or the alert's end
 TEST_F(ConfAppManagerTest, addAlertedAppFile)
 {
     ConfAppTestEnv env;
@@ -191,6 +191,17 @@ TEST_F(ConfAppManagerTest, addAlertedAppFile)
     ASSERT_TRUE(env.confAppManager.addAlertedApp(app.appId, "C:\\test\\b.exe"));
     ASSERT_TRUE(env.confAppManager.addAlertedApp(app.appId));
     ASSERT_EQ(alertFilePath(), "C:\\test\\a.exe");
+
+    // Another file's reset
+    ASSERT_TRUE(env.confAppManager.resetAlertedAppFile(app.appId, "C:\\test\\b.exe"));
+    ASSERT_EQ(alertFilePath(), "C:\\test\\a.exe");
+
+    ASSERT_TRUE(env.confAppManager.resetAlertedAppFile(app.appId, "C:\\test\\a.exe"));
+    ASSERT_TRUE(alertFilePath().isEmpty());
+    ASSERT_TRUE(env.confAppManager.appById(app.appId).alerted);
+
+    ASSERT_TRUE(env.confAppManager.addAlertedApp(app.appId, "C:\\test\\b.exe"));
+    ASSERT_EQ(alertFilePath(), "C:\\test\\b.exe");
 
     ASSERT_TRUE(env.confAppManager.updateApp(app));
     ASSERT_TRUE(alertFilePath().isEmpty());

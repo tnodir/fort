@@ -183,6 +183,9 @@ const char *const ConfAppSql::sqlInsertAppAlert =
         "  ON CONFLICT(app_id) DO UPDATE SET file_path = excluded.file_path"
         "    WHERE file_path IS NULL AND excluded.file_path IS NOT NULL;";
 
+const char *const ConfAppSql::sqlResetAppAlertFile =
+        "UPDATE app_alert SET file_path = NULL WHERE app_id = ?1 AND file_path = ?2;";
+
 const char *const ConfAppSql::sqlDeleteAppAlert = "DELETE FROM app_alert WHERE app_id = ?1;";
 
 const char *const ConfAppSql::sqlSelectAppAlertIds = "SELECT app_id FROM app_alert"

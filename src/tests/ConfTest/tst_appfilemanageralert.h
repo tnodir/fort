@@ -1,45 +1,98 @@
 #pragma once
 
+#include <QSignalSpy>
+
 #include "tst_appfilemanager.h"
 
-// The user accepts the mask's alerted file only: its other changed file is alerted again
-TEST_F(AppFileManagerTest, maskAlertedFileAccepted)
+// A mask with the snapshots of its two files
+class MaskAlertFileTest : public AppFileManagerTest
 {
-    const QString aPath = "C:\\mask\\a.exe";
-    const QString bPath = "C:\\mask\\b.exe";
+    // Test interface
+protected:
+    void SetUp();
 
-    const qint64 appId = addApp("C:\\mask\\**", /*publisherId=*/0);
-    ASSERT_NE(appId, 0);
+    // Replaces the path's file and starts its process
+    void runFile(const QString &path, const QByteArray &fileHash);
 
-    AppInfo appInfo;
-    appInfo.signStatus = AppInfo::SignUnsigned;
-    appInfo.fileHash = "old";
+    QString alertFilePath();
+    bool waitAlertFile(const QString &path);
 
-    checkProcFile(1, appInfo, appId, aPath);
-    checkProcFile(2, appInfo, appId, bPath);
-    ASSERT_FALSE(isAppAlerted(appId));
+protected:
+    quint32 m_pid = 0;
+    qint64 m_appId = 0;
 
-    appInfo.fileHash = "new";
+    QString m_aPath;
+    QString m_bPath;
 
-    checkProcFile(3, appInfo, appId, aPath);
-    checkProcFile(4, appInfo, appId, bPath);
+    QHash<QString, AppInfo> m_freshInfos; // of the paths' current files
+};
 
-    App app = m_confAppManager.appById(appId);
+void MaskAlertFileTest::SetUp()
+{
+    AppFileManagerTest::SetUp();
+
+    ON_CALL(m_appInfoManager, loadFreshInfoFromDb)
+            .WillByDefault([&](const QString &path, AppInfo &appInfo) {
+                appInfo = m_freshInfos.value(FileUtil::normalizePath(path));
+                return appInfo.isSignChecked();
+            });
+
+    const QString dirPath = FileUtil::toNativeSeparators(m_tempDir.path());
+    m_aPath = FileUtil::normalizePath(dirPath + "\\a.exe");
+    m_bPath = FileUtil::normalizePath(dirPath + "\\b.exe");
+
+    m_appId = addApp(dirPath + "\\**", /*publisherId=*/0);
+    ASSERT_NE(m_appId, 0);
+
+    runFile(m_aPath, "old");
+    runFile(m_bPath, "old");
+    ASSERT_FALSE(isAppAlerted(m_appId));
+}
+
+void MaskAlertFileTest::runFile(const QString &path, const QByteArray &fileHash)
+{
+    ASSERT_TRUE(FileUtil::writeFile(path, fileHash));
+
+    AppInfo appInfo = readInfo();
+    appInfo.fileHash = fileHash;
+
+    m_freshInfos.insert(path, appInfo);
+
+    checkProcFile(++m_pid, appInfo, m_appId, path);
+}
+
+QString MaskAlertFileTest::alertFilePath()
+{
+    return m_confAppManager.appById(m_appId).alertFilePath;
+}
+
+bool MaskAlertFileTest::waitAlertFile(const QString &path)
+{
+    return QTest::qWaitFor([&] { return alertFilePath() == path; }, 1000);
+}
+
+// The user accepts the mask's alerted file only: its other changed file is alerted again
+TEST_F(MaskAlertFileTest, alertedFileAccepted)
+{
+    runFile(m_aPath, "new");
+    runFile(m_bPath, "new");
+
+    App app = m_confAppManager.appById(m_appId);
     ASSERT_TRUE(app.alerted);
-    ASSERT_EQ(app.alertFilePath, FileUtil::normalizePath(aPath));
+    ASSERT_EQ(app.alertFilePath, m_aPath);
 
-    app.fileSnapshot = appInfo.fileSnapshot();
+    app.fileSnapshot = m_freshInfos.value(m_aPath).fileSnapshot();
 
     ASSERT_TRUE(m_confAppManager.updateApp(app));
-    ASSERT_FALSE(isAppAlerted(appId));
-    ASSERT_EQ(appFileHash(appId, aPath), QByteArray("new"));
-    ASSERT_EQ(appFileHash(appId, bPath), QByteArray("old"));
+    ASSERT_FALSE(isAppAlerted(m_appId));
+    ASSERT_EQ(appFileHash(m_appId, m_aPath), QByteArray("new"));
+    ASSERT_EQ(appFileHash(m_appId, m_bPath), QByteArray("old"));
 
-    checkProcFile(5, appInfo, appId, aPath);
-    ASSERT_FALSE(isAppAlerted(appId));
+    runFile(m_aPath, "new");
+    ASSERT_FALSE(isAppAlerted(m_appId));
 
-    checkProcFile(6, appInfo, appId, bPath);
-    ASSERT_EQ(m_confAppManager.appById(appId).alertFilePath, FileUtil::normalizePath(bPath));
+    runFile(m_bPath, "new");
+    ASSERT_EQ(alertFilePath(), m_bPath);
 }
 
 // The file's change against the Program's snapshot, only if the Program checks it
@@ -92,4 +145,63 @@ TEST_F(AppFileManagerTest, isAppFileChanged)
 
     mask.checkFileChanges = false;
     ASSERT_FALSE(isChanged(mask));
+}
+
+// The alert keeps its first file, while its change isn't accepted
+TEST_F(MaskAlertFileTest, changedFileKept)
+{
+    runFile(m_aPath, "new");
+    ASSERT_EQ(alertFilePath(), m_aPath);
+
+    runFile(m_bPath, "new");
+    ASSERT_EQ(alertFilePath(), m_aPath);
+
+    // Changed since its last check: it isn't known, whether there is anything to accept
+    m_freshInfos.remove(m_aPath);
+
+    runFile(m_bPath, "new2");
+    ASSERT_EQ(alertFilePath(), m_aPath);
+}
+
+// The alert's first file is restored: the next changed one takes its place and alerts
+TEST_F(MaskAlertFileTest, restoredFileReplaced)
+{
+    QSignalSpy alertedSpy(&m_confAppManager, &ConfAppManager::appAlerted);
+
+    runFile(m_aPath, "new");
+    runFile(m_aPath, "old");
+    ASSERT_EQ(alertFilePath(), m_aPath);
+    ASSERT_TRUE(alertedSpy.wait(1000));
+
+    runFile(m_bPath, "new");
+    ASSERT_EQ(alertFilePath(), m_bPath);
+    ASSERT_TRUE(isAppAlerted(m_appId));
+    ASSERT_TRUE(alertedSpy.wait(1000));
+
+    // The replaced one doesn't come back
+    runFile(m_aPath, "new");
+    ASSERT_EQ(alertFilePath(), m_bPath);
+}
+
+TEST_F(MaskAlertFileTest, deletedFileReplaced)
+{
+    runFile(m_aPath, "new");
+    ASSERT_EQ(alertFilePath(), m_aPath);
+
+    ASSERT_TRUE(FileUtil::removeFile(m_aPath));
+
+    runFile(m_bPath, "new");
+    ASSERT_EQ(alertFilePath(), m_bPath);
+}
+
+// The other file is alerted already, when the alert's one is restored
+TEST_F(MaskAlertFileTest, restoredFileReplacedByAlerted)
+{
+    runFile(m_aPath, "new");
+    runFile(m_bPath, "new");
+    ASSERT_EQ(alertFilePath(), m_aPath);
+
+    runFile(m_aPath, "old");
+    ASSERT_TRUE(waitAlertFile(m_bPath));
+    ASSERT_TRUE(isAppAlerted(m_appId));
 }

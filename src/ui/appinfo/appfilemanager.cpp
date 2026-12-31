@@ -631,11 +631,17 @@ void AppFileManager::checkProc(quint32 pid, AppFileProc &proc, App &app)
         answer.changed = false;
     }
 
+    const bool wasConfirmed = proc.confirmed;
+
     if (!answer.changed && !answer.unverified) {
         proc.confirmed = true;
     }
 
     alertProcApp(proc, app, answer);
+
+    if (proc.confirmed && !wasConfirmed) {
+        recheckAlertedFiles(proc, app);
+    }
 
     proc.state = AppFileProc::StateChecked;
 
@@ -664,7 +670,7 @@ bool AppFileManager::isAlertedAgain(const AppFileProc &proc, const App &app) con
     return !app.blocked && !isPathFileAccepted(proc.path, app);
 }
 
-// Nothing to accept: the mismatched process is of the path's former file
+// Nothing to accept: the path's current file is deleted or confirms the Program
 bool AppFileManager::isPathFileAccepted(const QString &path, const App &app) const
 {
     if (!AppInfoUtil::fileExists(path))
@@ -686,10 +692,41 @@ void AppFileManager::alertProcApp(AppFileProc &proc, const App &app, FORT_APP_FI
     const bool isAlerted = mismatched && !(app.trustPublisher && answer.unverified);
 
     if (isAlerted && !proc.alerted) {
-        confAppManager()->addAlertedApp(app.appId, FileUtil::normalizePath(proc.path));
+        const QString normPath = FileUtil::normalizePath(proc.path);
+
+        resetAcceptedAlertFile(app.appId, normPath);
+
+        confAppManager()->addAlertedApp(app.appId, normPath);
     }
 
     proc.alerted = isAlerted;
+}
+
+// The alert's file with nothing to accept now gives its place to the path's one
+void AppFileManager::resetAcceptedAlertFile(quint32 appId, const QString &normPath)
+{
+    // As it's now, with its checks: the process's one may be loaded before another process's alert
+    // or not check the file of an inherited name
+    const App app = foundApp(appId);
+
+    const QString &alertPath = app.alertFilePath;
+    if (alertPath.isEmpty() || alertPath == normPath)
+        return;
+
+    if (isPathFileAccepted(alertPath, pathApp(app, alertPath))) {
+        confAppManager()->resetAlertedAppFile(appId, alertPath);
+    }
+}
+
+// The process's file is the alert's one and confirms the Program now: the running processes of the
+// Program's other mismatched files are alerted again to take its place
+void AppFileManager::recheckAlertedFiles(const AppFileProc &proc, const App &app)
+{
+    if (proc.alerted || app.alertFilePath != FileUtil::normalizePath(proc.path))
+        return;
+
+    m_updatedAppIds.insert(app.appId);
+    m_recheckTimer.startTrigger();
 }
 
 void AppFileManager::setProcUnverified(quint32 pid, AppFileProc &proc)
