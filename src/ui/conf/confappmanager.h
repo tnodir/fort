@@ -97,7 +97,7 @@ signals:
     void appAlerted(bool alerted = true);
     void appsChanged();
     void appUpdated();
-    void appDeleted(qint64 appId);
+    void appDeleted(qint64 appId, const QString &appPath);
 
     /* The programs' conf is updated in the driver */
     void appsDriverUpdated(const QVector<qint64> &appIdList);

@@ -8,7 +8,7 @@
 #include <util/conf/connapp.h>
 
 // The programs not shown by the Alert Program window on its own: closed by the user without an
-// answer. They are shown again by a new alert or by a connection paused after the pause.
+// answer or deleted. They are shown again by a new alert or by a connection paused after the pause.
 class PutOffAlerts : public QObject
 {
     Q_OBJECT
@@ -49,6 +49,8 @@ private:
         qint64 endTime = 0;
         ConnApp app;
     };
+
+    void putOffDeletedApp(qint64 appId, const QString &appPath);
 
     void addCurrentApp(const ConnApp &app, qint64 endTime = 0);
     void addApp(const PutOffApp &putOffApp);

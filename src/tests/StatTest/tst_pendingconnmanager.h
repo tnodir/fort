@@ -364,3 +364,26 @@ TEST_F(PendingConnManagerTest, putOffAnsweredAlert)
     ASSERT_TRUE(QTest::qWaitFor([&] { return pendingAppId() == app.appId; }));
     ASSERT_EQ(m_putOffAlerts.alertAppId(), 0);
 }
+
+// The deleted program's paused connections aren't shown, till it's alerted as a new one
+TEST_F(PendingConnManagerTest, putOffDeletedApp)
+{
+    const App app = addApp(appPath);
+    ASSERT_TRUE(m_confAppManager.addAlertedApp(app.appId));
+
+    logConn(app, /*flowId=*/1, /*appAsked=*/true);
+    ASSERT_TRUE(waitConnsCount(1));
+    ASSERT_EQ(pendingAppId(), app.appId);
+
+    ASSERT_TRUE(m_confAppManager.deleteApps({ app.appId }));
+    ASSERT_TRUE(m_putOffAlerts.oldestConnApp().isNull());
+    ASSERT_EQ(pendingAppId(/*withPutOff=*/true), app.appId);
+
+    const App newApp = addApp(appPath);
+    ASSERT_NE(newApp.appId, app.appId);
+    ASSERT_TRUE(m_putOffAlerts.oldestConnApp().isNull());
+
+    ASSERT_TRUE(m_confAppManager.addAlertedApp(newApp.appId));
+    ASSERT_EQ(m_putOffAlerts.alertAppId(), newApp.appId);
+    ASSERT_EQ(m_putOffAlerts.oldestConnApp().appPath, app.appPath);
+}

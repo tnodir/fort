@@ -34,6 +34,7 @@ void PutOffAlerts::setUp()
 
     connect(confAppManager, &ConfAppManager::appUpdated, this, &PutOffAlerts::updateAlerted);
     connect(confAppManager, &ConfAppManager::appsChanged, this, &PutOffAlerts::updateAlerted);
+    connect(confAppManager, &ConfAppManager::appDeleted, this, &PutOffAlerts::putOffDeletedApp);
 }
 
 void PutOffAlerts::putOffApp(const ConnApp &app)
@@ -49,6 +50,12 @@ void PutOffAlerts::putOffAlert(const ConnApp &app)
 void PutOffAlerts::removeApp(const ConnApp &app)
 {
     m_apps.removeIf([&](const PutOffApp &v) { return v.app.isSameApp(app); });
+}
+
+// Its paused connections are left till their timeout, its alert is deleted
+void PutOffAlerts::putOffDeletedApp(qint64 appId, const QString &appPath)
+{
+    addApp({ .endTime = pauseEndTime(), .app = { .confAppId = appId, .appPath = appPath } });
 }
 
 void PutOffAlerts::clear()

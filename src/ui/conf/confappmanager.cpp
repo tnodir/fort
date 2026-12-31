@@ -735,7 +735,7 @@ bool ConfAppManager::deleteApp(qint64 appId, bool &isWildcard)
 
         emitAppsChanged();
 
-        emit appDeleted(appId);
+        emit appDeleted(appId, appPath);
     }
 
     return ok;

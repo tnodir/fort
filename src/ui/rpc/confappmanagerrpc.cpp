@@ -376,8 +376,9 @@ bool ConfAppManagerRpc::processServerCommand(const ProcessCommandArgs &p, Proces
     }
     case Control::Rpc_ConfAppManager_appDeleted: {
         const qint64 appId = p.args.value(0).toLongLong();
+        const QString appPath = p.args.value(1).toString();
 
-        emit confAppManager->appDeleted(appId);
+        emit confAppManager->appDeleted(appId, appPath);
         return true;
     }
     default: {
@@ -399,7 +400,9 @@ void ConfAppManagerRpc::setupServerSignals(RpcManager *rpcManager)
             [=] { rpcManager->invokeOnClients(Control::Rpc_ConfAppManager_appsChanged); });
     connect(confAppManager, &ConfAppManager::appUpdated, rpcManager,
             [=] { rpcManager->invokeOnClients(Control::Rpc_ConfAppManager_appUpdated); });
-    connect(confAppManager, &ConfAppManager::appDeleted, rpcManager, [=](qint64 appId) {
-        rpcManager->invokeOnClients(Control::Rpc_ConfAppManager_appDeleted, { appId });
-    });
+    connect(confAppManager, &ConfAppManager::appDeleted, rpcManager,
+            [=](qint64 appId, const QString &appPath) {
+                rpcManager->invokeOnClients(
+                        Control::Rpc_ConfAppManager_appDeleted, { appId, appPath });
+            });
 }

@@ -40,7 +40,7 @@ protected:
     AppPendingConnsWindow *createPendingConnsWindow() override;
 
 protected slots:
-    void onAppDeleted(qint64 appId);
+    void onAppDeleted(qint64 appId, const QString &appPath);
 
     void retranslateWindowTitle() override;
 

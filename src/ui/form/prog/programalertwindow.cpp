@@ -135,10 +135,13 @@ AppPendingConnsWindow *ProgramAlertWindow::createPendingConnsWindow()
     return new AppAlertPendingConnsWindow(ctrl()->app(), this);
 }
 
-void ProgramAlertWindow::onAppDeleted(qint64 appId)
+void ProgramAlertWindow::onAppDeleted(qint64 appId, const QString &appPath)
 {
-    if (appId == ctrl()->app().appId) {
-        close(); // The alerted app was deleted, close the alert window
+    const ConnApp deletedApp = { .confAppId = appId, .appPath = appPath };
+
+    // By the path too: the window may be opened for the deleted program's paused connection
+    if (deletedApp.isSameApp(ctrl()->app().connApp())) {
+        switchApp({}); // The alerted app was deleted, close the alert window
     }
 }
 
