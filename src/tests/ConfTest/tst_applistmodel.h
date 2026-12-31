@@ -8,6 +8,8 @@
 #include <inifilesettings.h>
 #include <mocks/mockdrivermanager.h>
 
+#include <appinfo/appinfocache.h>
+#include <appinfo/appinfomanager.h>
 #include <conf/app.h>
 #include <conf/confappmanager.h>
 #include <conf/confmanager.h>
@@ -356,6 +358,61 @@ TEST_F(AppListModelTest, sortByPublisher)
 
     m_model.sort(int(AppListColumn::Publisher), Qt::DescendingOrder);
     ASSERT_EQ(m_model.idsByRows(rows), QVector<qint64>({ betaId, alphaId, noneId }));
+}
+
+// The file's last result is shown, it isn't checked by the column
+TEST_F(AppListModelTest, virusTotalColumn)
+{
+    Q_INIT_RESOURCE(appinfo_migrations);
+
+    AppInfoManager appInfoManager(":memory:");
+    AppInfoCache appInfoCache;
+    m_ioc.set<AppInfoManager>(appInfoManager);
+    m_ioc.set<AppInfoCache>(appInfoCache);
+    appInfoCache.setUp();
+
+    const QString filePath = FileUtil::normalizePath(m_tempDir.filePath("app.exe"));
+    ASSERT_TRUE(FileUtil::writeFile(filePath, "test"));
+
+    addApps({ filePath, "\n" + FileUtil::normalizePath(m_tempDir.filePath("*.exe")) });
+
+    m_model.sort(int(AppListColumn::CreationTime), Qt::AscendingOrder);
+    ASSERT_EQ(m_model.rowCount(), 2);
+
+    const auto columnData = [&](int row, int role) {
+        return m_model.index(row, int(AppListColumn::VirusTotal)).data(role);
+    };
+
+    const auto saveReport = [&](int maliciousCount, qint64 checkTime) {
+        AppInfo appInfo;
+        appInfoManager.loadContentHash(filePath, appInfo);
+        appInfoManager.saveVirusTotalReport(filePath, appInfo.contentHash,
+                { .status = VirusTotalReport::StatusFound,
+                        .maliciousCount = quint16(maliciousCount),
+                        .totalCount = 72,
+                        .checkTime = checkTime });
+    };
+
+    // Not checked
+    ASSERT_TRUE(columnData(0, Qt::DisplayRole).toString().isEmpty());
+    ASSERT_TRUE(columnData(0, Qt::ToolTipRole).toString().isEmpty());
+
+    saveReport(0, /*checkTime=*/200);
+    ASSERT_EQ(columnData(0, Qt::DisplayRole).toString(), "0/72");
+
+    saveReport(3, /*checkTime=*/300);
+    ASSERT_EQ(columnData(0, Qt::DisplayRole).toString(), "3/72");
+    ASSERT_TRUE(columnData(0, Qt::ToolTipRole).toString().startsWith("Flagged by 3 of 72"));
+
+    // The wildcard has no file
+    ASSERT_TRUE(columnData(1, Qt::DisplayRole).toString().isEmpty());
+
+    // Not sortable
+    m_model.sort(int(AppListColumn::VirusTotal), Qt::DescendingOrder);
+    ASSERT_EQ(m_model.sortedColumn(), AppListColumn::CreationTime);
+    ASSERT_EQ(m_model.sortOrder(), Qt::AscendingOrder);
+
+    appInfoCache.tearDown();
 }
 
 // The publisher's Program isn't an asked one, while the publisher is trusted

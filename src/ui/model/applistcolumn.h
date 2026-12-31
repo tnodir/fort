@@ -15,6 +15,7 @@ enum class AppListColumn : qint8 {
     Action,
     FilePath,
     Publisher,
+    VirusTotal,
     Notes,
     CreationTime,
     Count,

@@ -26,6 +26,7 @@ public:
     QString appScheduleIconPath() const;
 
     QColor appActionColor() const;
+    QVariant appVirusTotalColor() const;
 
     bool appFileExists() const;
     QIcon appIcon() const;

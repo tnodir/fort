@@ -725,6 +725,7 @@ void ProgramsWindow::setupTableAppsHeader()
     header->setSectionResizeMode(int(AppListColumn::Action), QHeaderView::Interactive);
     header->setSectionResizeMode(int(AppListColumn::FilePath), QHeaderView::Interactive);
     header->setSectionResizeMode(int(AppListColumn::Publisher), QHeaderView::Interactive);
+    header->setSectionResizeMode(int(AppListColumn::VirusTotal), QHeaderView::Interactive);
     header->setSectionResizeMode(int(AppListColumn::Notes), QHeaderView::Interactive);
     header->setSectionResizeMode(int(AppListColumn::CreationTime), QHeaderView::Interactive);
     header->setStretchLastSection(true);
@@ -742,6 +743,7 @@ void ProgramsWindow::setupTableAppsHeader()
     header->resizeSection(int(AppListColumn::Action), 100);
     header->resizeSection(int(AppListColumn::FilePath), 270);
     header->resizeSection(int(AppListColumn::Publisher), 150);
+    header->resizeSection(int(AppListColumn::VirusTotal), 90);
     header->resizeSection(int(AppListColumn::Notes), 200);
     header->resizeSection(int(AppListColumn::CreationTime), 130);
 
@@ -749,12 +751,21 @@ void ProgramsWindow::setupTableAppsHeader()
     header->setSectionHidden(int(AppListColumn::Group), /*hide=*/true);
     header->setSectionHidden(int(AppListColumn::Bind), /*hide=*/true);
     header->setSectionHidden(int(AppListColumn::Publisher), /*hide=*/true);
+    header->setSectionHidden(int(AppListColumn::VirusTotal), /*hide=*/true);
     header->setSectionHidden(int(AppListColumn::Notes), /*hide=*/true);
 
     header->setSectionsMovable(true);
     header->setSectionsClickable(true);
     header->setSortIndicatorShown(true);
     header->setSortIndicator(int(AppListColumn::CreationTime), Qt::DescendingOrder);
+
+    // The arrow goes back to the sorted column
+    connect(header, &QHeaderView::sortIndicatorChanged, this, [=](int column) {
+        if (!AppListModel::isSortable(AppListColumn(column))) {
+            header->setSortIndicator(
+                    int(appListModel()->sortedColumn()), appListModel()->sortOrder());
+        }
+    });
 
     ControlUtil::setupHeaderMenu(
             header, [](int column) { return AppListModel::columnName(AppListColumn(column)); });

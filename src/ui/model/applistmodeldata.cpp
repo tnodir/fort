@@ -1,5 +1,8 @@
 #include "applistmodeldata.h"
 
+#include <QGuiApplication>
+#include <QPalette>
+
 #include <appinfo/appinfocache.h>
 #include <conf/app.h>
 #include <conf/confappmanager.h>
@@ -248,6 +251,25 @@ QVariant dataDisplayPublisher(const App &app, int /*role*/)
     return confPublisherManager()->publisherTextById(app.publisherId);
 }
 
+// A wildcard has no file of its own
+VirusTotalReport appVirusTotalReport(const App &app)
+{
+    if (app.isWildcard)
+        return {};
+
+    return appInfoCache()->appInfo(app.appPath).virusTotalReport;
+}
+
+QVariant dataDisplayVirusTotal(const App &app, int role)
+{
+    const VirusTotalReport report = appVirusTotalReport(app);
+
+    if (!report.isFileAnswer())
+        return {};
+
+    return (role == Qt::ToolTipRole) ? report.fullText() : report.resultText();
+}
+
 QVariant dataDisplayNotes(const App &app, int /*role*/)
 {
     return app.notes;
@@ -274,6 +296,7 @@ static const dataDisplay_func dataDisplay_funcList[] = {
     &dataDisplayAction,
     &dataDisplayFilePath,
     &dataDisplayPublisher,
+    &dataDisplayVirusTotal,
     &dataDisplayNotes,
     &dataDisplayCreationTime,
 };
@@ -324,6 +347,14 @@ QColor AppListModelData::appActionColor() const
         return askColor;
 
     return allowColor;
+}
+
+QVariant AppListModelData::appVirusTotalColor() const
+{
+    if (!appVirusTotalReport(app()).isFlagged())
+        return {};
+
+    return GuiUtil::redTextColor(QGuiApplication::palette());
 }
 
 bool AppListModelData::appFileExists() const
@@ -412,6 +443,7 @@ QVariant AppListModelData::dataDecorationIcon() const
         &AppListModelData::appActionIcon, // Action
         nullptr, // File Path
         nullptr, // Publisher
+        nullptr, // VirusTotal
         nullptr, // Notes
         nullptr, // Creation Time
     };
@@ -430,6 +462,8 @@ QVariant AppListModelData::dataForeground() const
     switch (AppListColumn(column())) {
     case AppListColumn::Action:
         return appActionColor();
+    case AppListColumn::VirusTotal:
+        return appVirusTotalColor();
     }
 
     return {};

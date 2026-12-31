@@ -257,11 +257,13 @@ TEST_F(HeaderStateTest, oldPrograms)
 
     Header b(ids);
     b.setSectionHidden(ids.indexOf("Publisher"), true);
+    b.setSectionHidden(ids.indexOf("VirusTotal"), true);
 
     HeaderState::fromOldHeader(&b, "appsHeader", 20, a.saveState()).applyTo(&b);
 
     const QString text = columnsText(b);
-    ASSERT_TRUE(text.endsWith(" FilePath:111 -Publisher:112 -Notes:113 CreationTime:312"))
+    ASSERT_TRUE(text.endsWith(
+            " FilePath:111 -Publisher:112 -VirusTotal:113 -Notes:113 CreationTime:312"))
             << text.toStdString();
     ASSERT_EQ(b.sortIndicatorSection(), ids.indexOf("CreationTime"));
 
@@ -270,7 +272,7 @@ TEST_F(HeaderStateTest, oldPrograms)
     HeaderState::fromOldHeader(&b, "appsHeader", 20, a.saveState()).applyTo(&b);
 
     const QString movedText = columnsText(b);
-    ASSERT_TRUE(movedText.startsWith("FilePath:111 -Publisher:112 Name:100 "))
+    ASSERT_TRUE(movedText.startsWith("FilePath:111 -Publisher:112 -VirusTotal:113 Name:100 "))
             << movedText.toStdString();
     ASSERT_TRUE(movedText.endsWith(" CreationTime:312 -Notes:113")) << movedText.toStdString();
 

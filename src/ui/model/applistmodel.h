@@ -54,6 +54,11 @@ public:
 
     explicit AppListModel(QObject *parent = nullptr);
 
+    // VirusTotal's results aren't in the Programs' DB
+    static bool isSortable(AppListColumn column) { return column != AppListColumn::VirusTotal; }
+
+    AppListColumn sortedColumn() const { return AppListColumn(sortColumn()); }
+
     SortState sortState() const { return m_sortState; }
     void setSortState(SortState v);
 
@@ -73,6 +78,8 @@ public:
     SqliteDb *sqliteDb() const override;
 
     void initialize();
+
+    void sort(int column, Qt::SortOrder order = Qt::AscendingOrder) override;
 
     int columnCount(const QModelIndex &parent = QModelIndex()) const override;
 

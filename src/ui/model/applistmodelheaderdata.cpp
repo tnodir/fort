@@ -25,6 +25,7 @@ const char *headerIconPath(int column)
         nullptr, // Action
         nullptr, // File Path
         nullptr, // Publisher
+        nullptr, // VirusTotal
         nullptr, // Notes
         nullptr, // Creation Time
     };

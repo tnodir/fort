@@ -43,6 +43,7 @@ inline constexpr const char *columnIds[] = {
     "Action",
     "FilePath",
     "Publisher",
+    "VirusTotal",
     "Notes",
     "CreationTime",
 };
@@ -174,6 +175,13 @@ void AppListModel::initialize()
             &TableItemModel::refresh);
 
     connect(appInfoCache(), &AppInfoCache::cacheChanged, this, &AppListModel::refresh);
+}
+
+void AppListModel::sort(int column, Qt::SortOrder order)
+{
+    if (isSortable(AppListColumn(column))) {
+        FtsTableSqlModel::sort(column, order);
+    }
 }
 
 int AppListModel::columnCount(const QModelIndex & /*parent*/) const
@@ -401,6 +409,7 @@ QString AppListModel::sqlOrderColumn() const
         "t.blocked%1, asked%1", // Action
         pathColumn + "%1", // File Path
         "p.name IS NULL, lower(p.name)%1, p.signer%1", // Publisher
+        nameColumn + "%1", // VirusTotal: not sorted
         "t.notes%1", // Notes
         "t.app_id%1", // Creation Time ~ App ID
     };
@@ -419,6 +428,7 @@ QString AppListModel::sqlOrderColumn() const
         nameColumn, // Action
         nameColumn, // File Path
         nameColumn, // Publisher
+        pathColumn, // VirusTotal
         nameColumn, // Notes
         nameColumn, // Creation Time ~ App ID
     };
@@ -529,6 +539,7 @@ QString AppListModel::columnName(const AppListColumn column)
             tr("Action"),
             tr("File Path"),
             tr("Publisher"),
+            "VirusTotal",
             tr("Notes"),
             tr("Creation Time"),
         };
