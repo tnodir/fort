@@ -46,7 +46,6 @@ const QSize appIconSize(32, 32);
 
 inline constexpr int pathMaxLength = 1024;
 inline constexpr int pathMinHeight = 48;
-inline constexpr int wildcardMinHeight = 150;
 inline constexpr int notesHeight = 40;
 
 const std::array appBlockInMinuteValues = { 15, 0, 1, 5, 10, 30, 60 * 1, 60 * 3, 60 * 6, 60 * 12,
@@ -438,9 +437,6 @@ QLayout *ProgGeneralPage::setupPathLayout()
     m_editPath = new PlainTextEdit();
     m_editPath->setObjectName("editPath");
     m_editPath->setWordWrapMode(QTextOption::WrapAtWordBoundaryOrAnywhere);
-
-    // Before it is laid out: a later change isn't seen by a new window's layouts till it is shown,
-    // which then enlarges the window to the field's default minimum height
     m_editPath->setMinimumHeight(pathMinHeight);
 
     connect(m_editPath, &QPlainTextEdit::textChanged, this, &ProgGeneralPage::onPathChanged);
@@ -789,7 +785,6 @@ QToolButton *ProgGeneralPage::createTimedButton(const QString &iniKey)
 void ProgGeneralPage::updateWildcard()
 {
     m_editPath->setReadOnly(!isPathEditable());
-    m_editPath->setMinimumHeight(isWildcard() ? wildcardMinHeight : pathMinHeight);
 
     m_pathChecker->setPath(checkableFilePath());
 
