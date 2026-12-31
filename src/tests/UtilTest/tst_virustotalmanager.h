@@ -14,6 +14,7 @@
 #include <control/controlworker.h>
 #include <rpc/appinfomanagerrpc.h>
 #include <rpc/virustotalmanagerrpc.h>
+#include <util/fileutil.h>
 #include <util/ioc/ioccontainer.h>
 #include <virustotal/virustotalmanager.h>
 
@@ -253,6 +254,41 @@ TEST_F(VirusTotalManagerTest, foundReport)
     ASSERT_EQ(finishedReport(1).maliciousCount, 3);
     ASSERT_EQ(finishedReport(1).checkTime, report.checkTime);
     ASSERT_EQ(m_server.requests.size(), 1);
+}
+
+// The answer is kept in each file's info, the cached one too
+TEST_F(VirusTotalManagerTest, savedReport)
+{
+    const auto checkContentOf = [&](const QString &filePath) {
+        AppInfo appInfo;
+        m_appInfoManager.loadContentHash(filePath, appInfo);
+        m_manager.checkFile(filePath);
+        m_appInfoManager.finishLookup(filePath, appInfo.contentHash);
+    };
+
+    const auto savedReport = [&](const QString &filePath) {
+        AppInfo appInfo;
+        m_appInfoManager.loadInfoFromDb(filePath, appInfo);
+        return appInfo.virusTotalReport;
+    };
+
+    const QString filePath = m_tempDir.filePath("app.exe");
+    const QString copyPath = m_tempDir.filePath("copy.exe");
+    ASSERT_TRUE(FileUtil::writeFile(filePath, "test"));
+    ASSERT_TRUE(FileUtil::writeFile(copyPath, "test"));
+
+    m_server.response = FakeVirusTotal::foundResponse(3);
+
+    checkContentOf(filePath);
+    ASSERT_TRUE(waitFinished(1));
+    ASSERT_EQ(savedReport(filePath).resultText(), "3/63");
+    ASSERT_EQ(savedReport(filePath).checkTime, finishedReport(0).checkTime);
+    ASSERT_EQ(savedReport(copyPath).status, VirusTotalReport::StatusNone);
+
+    checkContentOf(copyPath);
+    ASSERT_EQ(m_finished.size(), 2);
+    ASSERT_EQ(m_server.requests.size(), 1);
+    ASSERT_EQ(savedReport(copyPath).resultText(), "3/63");
 }
 
 TEST_F(VirusTotalManagerTest, fileError)

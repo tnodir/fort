@@ -23,16 +23,6 @@ const char *const sqlUpsertReport =
 const char *const sqlDeleteOutdatedReports =
         "DELETE FROM report WHERE check_time > ?1 OR expire_time <= ?1;";
 
-void fillReport(const SqliteStmt &stmt, VirusTotalReport &report)
-{
-    report.status = VirusTotalReport::Status(stmt.columnInt(0));
-    report.maliciousCount = quint16(stmt.columnInt(1));
-    report.suspiciousCount = quint16(stmt.columnInt(2));
-    report.totalCount = quint16(stmt.columnInt(3));
-    report.analysisTime = stmt.columnInt64(4);
-    report.checkTime = stmt.columnInt64(5);
-}
-
 }
 
 VirusTotalCache::VirusTotalCache(const QString &filePath) : m_sqliteDb(new SqliteDb(filePath)) { }
@@ -69,16 +59,8 @@ bool VirusTotalCache::saveReport(const QByteArray &contentHash, const VirusTotal
     if (validSecs == 0)
         return false;
 
-    const QVariantList vars = {
-        contentHash,
-        int(report.status),
-        report.maliciousCount,
-        report.suspiciousCount,
-        report.totalCount,
-        report.analysisTime,
-        report.checkTime,
-        report.checkTime + validSecs,
-    };
+    const QVariantList vars = QVariantList { contentHash } + reportVars(report)
+            << (report.checkTime + validSecs);
 
     bool ok = false;
 
@@ -93,4 +75,26 @@ bool VirusTotalCache::saveReport(const QByteArray &contentHash, const VirusTotal
     endTransaction(ok);
 
     return ok;
+}
+
+QVariantList VirusTotalCache::reportVars(const VirusTotalReport &report)
+{
+    return {
+        int(report.status),
+        report.maliciousCount,
+        report.suspiciousCount,
+        report.totalCount,
+        report.analysisTime,
+        report.checkTime,
+    };
+}
+
+void VirusTotalCache::fillReport(const SqliteStmt &stmt, VirusTotalReport &report, int column)
+{
+    report.status = VirusTotalReport::Status(stmt.columnInt(column));
+    report.maliciousCount = quint16(stmt.columnInt(column + 1));
+    report.suspiciousCount = quint16(stmt.columnInt(column + 2));
+    report.totalCount = quint16(stmt.columnInt(column + 3));
+    report.analysisTime = stmt.columnInt64(column + 4);
+    report.checkTime = stmt.columnInt64(column + 5);
 }

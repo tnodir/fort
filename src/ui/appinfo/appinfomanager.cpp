@@ -7,6 +7,7 @@
 #include <sqlite/sqlitestmt.h>
 
 #include <util/fileutil.h>
+#include <virustotal/virustotalcache.h>
 
 #include "apphashjob.h"
 #include "appiconjob.h"
@@ -16,7 +17,7 @@
 
 namespace {
 
-inline constexpr int DATABASE_USER_VERSION = 10;
+inline constexpr int DATABASE_USER_VERSION = 11;
 
 inline constexpr int APP_CACHE_MAX_COUNT = 3000;
 inline constexpr int APP_PURGE_INTERVAL = 3000; // 3 seconds
@@ -24,8 +25,10 @@ inline constexpr int APP_PURGE_INTERVAL = 3000; // 3 seconds
 const char *const sqlSelectAppInfo =
         "SELECT alt_path, file_descr, company_name, product_name, product_ver,"
         "    sign_status, sign_check_time, signer, signer_name, signer_subject, signer_root,"
-        "    file_hash, content_hash, file_mod_time, file_size, file_volume, file_id, file_usn,"
-        "    icon_id"
+        "    file_hash, content_hash,"
+        "    vt_status, vt_malicious_count, vt_suspicious_count, vt_total_count,"
+        "    vt_analysis_time, vt_check_time,"
+        "    file_mod_time, file_size, file_volume, file_id, file_usn, icon_id"
         "  FROM app WHERE path = ?1;";
 
 const char *const sqlSelectIconImage = "SELECT image FROM icon WHERE icon_id = ?1;";
@@ -59,6 +62,13 @@ const char *const sqlUpdateContentHash =
         "  SET content_hash = ?2"
         "  WHERE path = ?1 AND file_volume = ?3 AND file_id = ?4 AND file_usn = ?5;";
 
+// The same check's report is kept already
+const char *const sqlUpdateVirusTotalReport =
+        "UPDATE app"
+        "  SET vt_status = ?3, vt_malicious_count = ?4, vt_suspicious_count = ?5,"
+        "    vt_total_count = ?6, vt_analysis_time = ?7, vt_check_time = ?8"
+        "  WHERE path = ?1 AND content_hash = ?2 AND vt_check_time IS NOT ?8;";
+
 void fillAppInfo(const SqliteStmt &stmt, AppInfo &appInfo)
 {
     appInfo.altPath = stmt.columnText(0);
@@ -74,12 +84,13 @@ void fillAppInfo(const SqliteStmt &stmt, AppInfo &appInfo)
     appInfo.signerRoot = stmt.columnBlob(10);
     appInfo.fileHash = stmt.columnBlob(11);
     appInfo.contentHash = stmt.columnBlob(12);
-    appInfo.fileModTime = stmt.columnDateTime(13);
-    appInfo.fileKey.size = stmt.columnInt64(14);
-    appInfo.fileKey.volumeSerial = quint32(stmt.columnInt64(15));
-    appInfo.fileKey.fileId = quint64(stmt.columnInt64(16));
-    appInfo.fileKey.usn = stmt.columnInt64(17);
-    appInfo.iconId = stmt.columnInt64(18);
+    VirusTotalCache::fillReport(stmt, appInfo.virusTotalReport, /*column=*/13);
+    appInfo.fileModTime = stmt.columnDateTime(19);
+    appInfo.fileKey.size = stmt.columnInt64(20);
+    appInfo.fileKey.volumeSerial = quint32(stmt.columnInt64(21));
+    appInfo.fileKey.fileId = quint64(stmt.columnInt64(22));
+    appInfo.fileKey.usn = stmt.columnInt64(23);
+    appInfo.iconId = stmt.columnInt64(24);
 }
 
 const char *const sqlSelectAppCount = "SELECT count(*) FROM app;";
@@ -435,6 +446,31 @@ void AppInfoManager::saveContentHash(const QString &appPath, const AppInfo &appI
     QMutexLocker locker(&m_mutex);
 
     DbQuery(sqliteDb()).sql(sqlUpdateContentHash).vars(vars).executeOk();
+}
+
+void AppInfoManager::saveVirusTotalReport(
+        const QString &appPath, const QByteArray &contentHash, const VirusTotalReport &report)
+{
+    if (!report.isFileAnswer())
+        return;
+
+    if (updateVirusTotalReport(appPath, contentHash, report)) {
+        checkLookupInfoFinished(appPath, /*withSign=*/false);
+    }
+}
+
+bool AppInfoManager::updateVirusTotalReport(
+        const QString &appPath, const QByteArray &contentHash, const VirusTotalReport &report)
+{
+    const QVariantList vars =
+            QVariantList { appPath, contentHash } + VirusTotalCache::reportVars(report);
+
+    QMutexLocker locker(&m_mutex);
+
+    bool ok = false;
+    DbQuery(sqliteDb(), &ok).sql(sqlUpdateVirusTotalReport).vars(vars).executeOk();
+
+    return ok && sqliteDb()->changes() != 0;
 }
 
 void AppInfoManager::emitAppsPurge()

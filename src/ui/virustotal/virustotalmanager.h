@@ -73,6 +73,9 @@ private:
     // The other requests would be answered the same
     static bool isCommonAnswer(const VirusTotalReport &report);
 
+    // Keeps the file's answer in its info too
+    void finishCheck(
+            const QString &appPath, const QByteArray &contentHash, const VirusTotalReport &report);
     void finishChecks(const QList<QByteArray> &contentHashes, const VirusTotalReport &report);
     void finishAllChecks(const VirusTotalReport &report);
 

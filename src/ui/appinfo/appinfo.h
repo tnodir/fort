@@ -6,6 +6,7 @@
 #include <QObject>
 
 #include <conf/publisher.h>
+#include <virustotal/virustotalreport.h>
 
 struct AppFileSnapshot;
 
@@ -87,6 +88,9 @@ public:
 
     QByteArray fileHash; // Authenticode digest
     QByteArray contentHash; // the whole file's SHA-256, by AppInfoManager::loadContentHash() only
+
+    // The last answer about the content, by AppInfoManager::saveVirusTotalReport() only
+    VirusTotalReport virusTotalReport;
 
     QString altPath;
     QString fileDescription;

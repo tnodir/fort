@@ -49,6 +49,10 @@ public:
 
     QImage loadIconFromDb(qint64 iconId);
 
+    // Only an answer about the file, while its path's info has the content's hash
+    void saveVirusTotalReport(
+            const QString &appPath, const QByteArray &contentHash, const VirusTotalReport &report);
+
     void deleteOldApps(int limitCount);
 
     void optimizeDb();
@@ -98,6 +102,8 @@ private:
             const QString &appPath, const AppInfo &appInfo, const QVariant &iconId, bool &ok);
     void saveSignInfo(const QString &appPath, const AppInfo &appInfo);
     void saveContentHash(const QString &appPath, const AppInfo &appInfo);
+    bool updateVirusTotalReport(
+            const QString &appPath, const QByteArray &contentHash, const VirusTotalReport &report);
 
     void emitAppsPurge();
     void purgeApps();

@@ -134,7 +134,7 @@ void VirusTotalManager::onContentHashFinished(const QString &appPath, const QByt
 
     VirusTotalReport report;
     if (loadCachedReport(contentHash, refresh, report)) {
-        emit checkFinished(appPath, report);
+        finishCheck(appPath, contentHash, report);
         return;
     }
 
@@ -296,6 +296,14 @@ bool VirusTotalManager::isCommonAnswer(const VirusTotalReport &report)
             || report.status == VirusTotalReport::StatusNoAnswer;
 }
 
+void VirusTotalManager::finishCheck(
+        const QString &appPath, const QByteArray &contentHash, const VirusTotalReport &report)
+{
+    appInfoManager()->saveVirusTotalReport(appPath, contentHash, report);
+
+    emit checkFinished(appPath, report);
+}
+
 void VirusTotalManager::finishChecks(
         const QList<QByteArray> &contentHashes, const VirusTotalReport &report)
 {
@@ -303,7 +311,7 @@ void VirusTotalManager::finishChecks(
         const QStringList appPaths = m_queuedPaths.take(contentHash);
 
         for (const QString &appPath : appPaths) {
-            emit checkFinished(appPath, report);
+            finishCheck(appPath, contentHash, report);
         }
     }
 }

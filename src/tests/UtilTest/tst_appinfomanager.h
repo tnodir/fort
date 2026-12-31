@@ -592,6 +592,83 @@ TEST_F(AppInfoManagerTest, contentHash)
     ASSERT_TRUE(appInfo.contentHash.isEmpty());
 }
 
+// VirusTotal's answer is of the hashed content: it's kept till the file's change
+TEST_F(AppInfoManagerTest, virusTotalReport)
+{
+    Q_INIT_RESOURCE(appinfo_migrations);
+
+    QTemporaryDir tempDir;
+    ASSERT_TRUE(tempDir.isValid());
+
+    const QString filePath = tempDir.filePath("app.exe");
+    ASSERT_TRUE(FileUtil::writeFile(filePath, "test"));
+
+    AppInfoManager manager(":memory:");
+    manager.setUp();
+
+    AppInfo finishedInfo;
+    int finishedCount = 0;
+    QObject::connect(&manager, &AppInfoManager::lookupInfoFinished, &manager,
+            [&](const QString & /*appPath*/, const AppInfo &info) {
+                finishedInfo = info;
+                ++finishedCount;
+            });
+
+    const VirusTotalReport report = {
+        .status = VirusTotalReport::StatusFound,
+        .maliciousCount = 2,
+        .suspiciousCount = 1,
+        .totalCount = 72,
+        .analysisTime = 100,
+        .checkTime = 200,
+    };
+
+    // The content's hash isn't known yet
+    AppInfo appInfo;
+    manager.loadAppInfo(filePath, appInfo, /*withSign=*/false);
+    manager.saveVirusTotalReport(filePath, sha256("test"), report);
+    ASSERT_EQ(finishedCount, 0);
+
+    manager.loadContentHash(filePath, appInfo);
+
+    // Of another content
+    manager.saveVirusTotalReport(filePath, sha256("1234"), report);
+    ASSERT_EQ(finishedCount, 0);
+
+    manager.saveVirusTotalReport(filePath, sha256("test"), report);
+    ASSERT_EQ(finishedCount, 1);
+    ASSERT_EQ(finishedInfo.virusTotalReport.status, VirusTotalReport::StatusFound);
+    ASSERT_EQ(finishedInfo.virusTotalReport.maliciousCount, 2);
+    ASSERT_EQ(finishedInfo.virusTotalReport.suspiciousCount, 1);
+    ASSERT_EQ(finishedInfo.virusTotalReport.totalCount, 72);
+    ASSERT_EQ(finishedInfo.virusTotalReport.analysisTime, 100);
+    ASSERT_EQ(finishedInfo.virusTotalReport.checkTime, 200);
+    ASSERT_EQ(finishedInfo.contentHash, sha256("test"));
+    ASSERT_TRUE(finishedInfo.fileKey.isSameContent(appInfo.fileKey));
+    ASSERT_EQ(finishedInfo.fileModTime, appInfo.fileModTime);
+    ASSERT_EQ(finishedInfo.iconId, appInfo.iconId);
+
+    // The same check's report isn't told again
+    manager.saveVirusTotalReport(filePath, sha256("test"), report);
+    ASSERT_EQ(finishedCount, 1);
+
+    // A failure doesn't replace it, the signature's check keeps it
+    manager.saveVirusTotalReport(
+            filePath, sha256("test"), { .status = VirusTotalReport::StatusNoAnswer });
+    ASSERT_EQ(finishedCount, 1);
+
+    manager.loadAppInfo(filePath, appInfo, /*withSign=*/true);
+    ASSERT_TRUE(appInfo.isSignChecked());
+    ASSERT_EQ(appInfo.virusTotalReport.totalCount, 72);
+
+    // Changed
+    ASSERT_TRUE(FileUtil::writeFile(filePath, "1234"));
+
+    manager.loadContentHash(filePath, appInfo);
+    ASSERT_EQ(appInfo.contentHash, sha256("1234"));
+    ASSERT_EQ(appInfo.virusTotalReport.status, VirusTotalReport::StatusNone);
+}
+
 // The file is changed before its opening for the hash: the info read before isn't of its content
 TEST_F(AppInfoManagerTest, contentHashOfRewrittenFile)
 {
