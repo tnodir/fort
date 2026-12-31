@@ -9,12 +9,16 @@ FORT_API PFORT_CONF_ZONES fort_conf_zones_new(PCFORT_CONF_ZONES zones, ULONG len
 
 FORT_API void fort_conf_zones_set(PFORT_DEVICE_CONF device_conf, PFORT_CONF_ZONES zones)
 {
+    PFORT_CONF_ZONES old_zones;
+
     KIRQL oldIrql = ExAcquireSpinLockExclusive(&device_conf->lock);
     {
-        fort_conf_mem_free(device_conf->zones);
+        old_zones = device_conf->zones;
         device_conf->zones = zones;
     }
     ExReleaseSpinLockExclusive(&device_conf->lock, oldIrql);
+
+    fort_conf_mem_free(old_zones);
 }
 
 inline static void fort_conf_zone_flag_set_locked(
