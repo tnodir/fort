@@ -2481,11 +2481,17 @@ TEST_F(ConfUtilTest, rulesValid)
 
     // Too many rules
     {
-        QByteArray badBuf = buf;
-        PFORT_CONF_RULES rules = PFORT_CONF_RULES(badBuf.data());
-        rules->max_rule_id = FORT_CONF_RULE_ID_MAX + 1;
+        // Absent rules by zero offsets
+        QByteArray absentBuf(
+                FORT_CONF_RULES_DATA_OFF + FORT_CONF_RULES_OFFSETS_SIZE(FORT_CONF_RULE_ID_MAX + 1),
+                '\0');
+        PFORT_CONF_RULES rules = PFORT_CONF_RULES(absentBuf.data());
 
-        ASSERT_FALSE(rulesValid(badBuf, badBuf.size()));
+        rules->max_rule_id = FORT_CONF_RULE_ID_MAX;
+        ASSERT_TRUE(rulesValid(absentBuf, absentBuf.size()));
+
+        rules->max_rule_id = FORT_CONF_RULE_ID_MAX + 1;
+        ASSERT_FALSE(rulesValid(absentBuf, absentBuf.size()));
     }
 
     // Overlapped rules
