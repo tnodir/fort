@@ -248,10 +248,10 @@ TEST_F(PendingConnManagerTest, putOffApp)
     ASSERT_EQ(pendingAppId(), app.appId);
     ASSERT_EQ(m_putOffAlerts.oldestConnApp(app.connApp()).confAppId, otherApp.appId);
 
-    m_putOffAlerts.putOffApp(app.connApp());
+    m_putOffAlerts.putOffApp(app);
     ASSERT_EQ(pendingAppId(), otherApp.appId);
 
-    m_putOffAlerts.putOffApp(otherApp.connApp());
+    m_putOffAlerts.putOffApp(otherApp);
     ASSERT_TRUE(m_putOffAlerts.oldestConnApp().isNull());
 
     // By the user
@@ -279,7 +279,7 @@ TEST_F(PendingConnManagerTest, putOffWildcard)
     ASSERT_TRUE(waitConnsCount(1));
     ASSERT_EQ(pendingAppId(), app.appId);
 
-    m_putOffAlerts.putOffApp(app.connApp());
+    m_putOffAlerts.putOffApp(app);
     ASSERT_TRUE(m_putOffAlerts.oldestConnApp().isNull());
 }
 
@@ -294,14 +294,14 @@ TEST_F(PendingConnManagerTest, putOffAlertedApp)
     logConn(app, /*flowId=*/1, /*appAsked=*/true);
     ASSERT_TRUE(waitConnsCount(1));
 
-    m_putOffAlerts.putOffApp(app.connApp());
+    m_putOffAlerts.putOffApp(app);
     ASSERT_EQ(m_putOffAlerts.alertAppId(), 0);
     ASSERT_EQ(m_putOffAlerts.alertAppId(/*withPutOff=*/true), app.appId);
     ASSERT_TRUE(m_putOffAlerts.oldestConnApp().isNull());
 
     ASSERT_TRUE(m_confAppManager.addAlertedApp(otherApp.appId));
     ASSERT_EQ(m_putOffAlerts.alertAppId(), otherApp.appId);
-    m_putOffAlerts.putOffApp(otherApp.connApp());
+    m_putOffAlerts.putOffApp(otherApp);
     ASSERT_EQ(m_putOffAlerts.alertAppId(), 0);
 
     // The new alert is shown in the pause too
@@ -322,7 +322,7 @@ TEST_F(PendingConnManagerTest, putOffAlertFile)
     logConn(app, /*flowId=*/1, /*appAsked=*/true);
     ASSERT_TRUE(waitConnsCount(1));
 
-    m_putOffAlerts.putOffApp(app.connApp());
+    m_putOffAlerts.putOffApp(m_confAppManager.appById(app.appId));
 
     // The put off file stays the alert's one
     ASSERT_TRUE(m_confAppManager.addAlertedApp(app.appId, bPath));
@@ -341,8 +341,31 @@ TEST_F(PendingConnManagerTest, putOffAlertFile)
     ASSERT_TRUE(m_confAppManager.addAlertedApp(app.appId, aPath));
     ASSERT_EQ(m_putOffAlerts.alertAppId(), app.appId);
 
-    m_putOffAlerts.putOffApp(app.connApp());
+    m_putOffAlerts.putOffApp(m_confAppManager.appById(app.appId));
     ASSERT_FALSE(m_putOffAlerts.hasAlertApp());
+}
+
+// The alert's file is replaced, while the window shows the previous one
+TEST_F(PendingConnManagerTest, putOffShownAlertFile)
+{
+    const QString aPath = "C:\\test\\a.exe";
+
+    const quint32 appId = addApp("C:\\test\\**").appId;
+    ASSERT_TRUE(m_confAppManager.addAlertedApp(appId, aPath));
+
+    const App shownApp = m_confAppManager.appById(appId);
+
+    ASSERT_TRUE(m_confAppManager.resetAlertedAppFile(appId, aPath));
+    ASSERT_TRUE(m_confAppManager.addAlertedApp(appId, "C:\\test\\b.exe"));
+
+    m_putOffAlerts.putOffApp(shownApp);
+    ASSERT_EQ(m_putOffAlerts.alertAppId(), appId);
+
+    m_putOffAlerts.putOffAlert(shownApp);
+    ASSERT_EQ(m_putOffAlerts.alertAppId(), appId);
+
+    m_putOffAlerts.putOffAlert(m_confAppManager.appById(appId));
+    ASSERT_EQ(m_putOffAlerts.alertAppId(), 0);
 }
 
 // The put off alert is accepted elsewhere and another file is alerted at once, before the update
@@ -351,7 +374,7 @@ TEST_F(PendingConnManagerTest, putOffAcceptedAlertFile)
     App app = addApp("C:\\test\\**");
     ASSERT_TRUE(m_confAppManager.addAlertedApp(app.appId, "C:\\test\\a.exe"));
 
-    m_putOffAlerts.putOffApp(app.connApp());
+    m_putOffAlerts.putOffApp(m_confAppManager.appById(app.appId));
     ASSERT_EQ(m_putOffAlerts.alertAppId(), 0);
 
     updateApp(app, App::ActionAllow);
@@ -367,12 +390,12 @@ TEST_F(PendingConnManagerTest, putOffAlert)
     ASSERT_TRUE(m_confAppManager.addAlertedApp(app.appId));
 
     // Its pause is ended
-    m_putOffAlerts.putOffApp(app.connApp());
-    m_putOffAlerts.putOffAlert(app.connApp());
+    m_putOffAlerts.putOffApp(app);
+    m_putOffAlerts.putOffAlert(app);
     ASSERT_EQ(m_putOffAlerts.alertAppId(), 0);
 
     // The alerted one is kept without the pause, when another one is added
-    m_putOffAlerts.putOffAlert(addApp(otherAppPath).connApp());
+    m_putOffAlerts.putOffAlert(addApp(otherAppPath));
     ASSERT_EQ(m_putOffAlerts.alertAppId(), 0);
 
     logConn(app, /*flowId=*/1, /*appAsked=*/true);
@@ -385,7 +408,7 @@ TEST_F(PendingConnManagerTest, putOffAnsweredApp)
 {
     App app = addApp(appPath);
 
-    m_putOffAlerts.putOffApp(app.connApp());
+    m_putOffAlerts.putOffApp(app);
     updateApp(app, App::ActionAsk);
 
     logConn(app, /*flowId=*/1, /*appAsked=*/true);
@@ -405,7 +428,7 @@ TEST_F(PendingConnManagerTest, putOffAnsweredAlert)
     logConn(app, /*flowId=*/1, /*appAsked=*/true);
     ASSERT_TRUE(waitConnsCount(1));
 
-    m_putOffAlerts.putOffApp(app.connApp());
+    m_putOffAlerts.putOffApp(app);
     ASSERT_FALSE(m_putOffAlerts.hasAlertApp());
     ASSERT_TRUE(m_putOffAlerts.hasAlertApp(/*withPutOff=*/true));
 

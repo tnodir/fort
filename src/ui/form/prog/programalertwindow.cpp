@@ -112,7 +112,7 @@ void ProgramAlertWindow::restoreWindowState()
 void ProgramAlertWindow::onWindowClosed()
 {
     // Without an answer: the answered program is left before
-    windowManager()->putOffAlerts()->putOffApp(ctrl()->app().connApp());
+    windowManager()->putOffAlerts()->putOffApp(ctrl()->app());
 }
 
 void ProgramAlertWindow::closeOnSave()
@@ -297,7 +297,7 @@ void ProgramAlertWindow::onPendingConnsChanged()
 
 void ProgramAlertWindow::onPendingConnsDecided()
 {
-    windowManager()->putOffAlerts()->putOffAlert(ctrl()->app().connApp());
+    windowManager()->putOffAlerts()->putOffAlert(ctrl()->app());
 
     switchApp(pendingConnApp(ctrl()->app(), m_withPutOff));
 }

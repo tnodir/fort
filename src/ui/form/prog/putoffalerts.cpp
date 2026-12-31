@@ -37,12 +37,12 @@ void PutOffAlerts::setUp()
     connect(confAppManager, &ConfAppManager::appDeleted, this, &PutOffAlerts::putOffDeletedApp);
 }
 
-void PutOffAlerts::putOffApp(const ConnApp &app)
+void PutOffAlerts::putOffApp(const App &app)
 {
     addCurrentApp(app, pauseEndTime());
 }
 
-void PutOffAlerts::putOffAlert(const ConnApp &app)
+void PutOffAlerts::putOffAlert(const App &app)
 {
     addCurrentApp(app);
 }
@@ -87,14 +87,14 @@ qint64 PutOffAlerts::alertAppId(bool withPutOff) const
     return 0;
 }
 
-void PutOffAlerts::addCurrentApp(const ConnApp &app, qint64 endTime)
+void PutOffAlerts::addCurrentApp(const App &app, qint64 endTime)
 {
     // The program may be added meanwhile
-    const App curApp = confAppManager()->appByConnApp(app);
+    const App curApp = confAppManager()->appByConnApp(app.connApp());
 
     addApp({ .alerted = curApp.isAlertAsked(),
             .endTime = endTime,
-            .alertFilePath = curApp.alertFilePath,
+            .alertFilePath = app.alertFilePath,
             .app = curApp.connApp() });
 }
 

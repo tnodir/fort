@@ -21,11 +21,13 @@ public:
 
     void setUp();
 
+    // The app is as it was shown: the alert's file may be replaced meanwhile
+
     // For the pause of askToConnectSeconds
-    void putOffApp(const ConnApp &app);
+    void putOffApp(const App &app);
 
     // The current alert only: the program's next paused connection is shown at once
-    void putOffAlert(const ConnApp &app);
+    void putOffAlert(const App &app);
 
     // The answered program: its new alert or paused connection is shown at once
     void removeApp(const ConnApp &app);
@@ -52,13 +54,13 @@ private:
 
         bool alerted = false; // when put off: another alert is a new one
         qint64 endTime = 0;
-        QString alertFilePath; // when put off
+        QString alertFilePath; // the shown one
         ConnApp app;
     };
 
     void putOffDeletedApp(qint64 appId, const QString &appPath);
 
-    void addCurrentApp(const ConnApp &app, qint64 endTime = 0);
+    void addCurrentApp(const App &app, qint64 endTime = 0);
     void addApp(const PutOffApp &putOffApp);
 
     const PutOffApp *findApp(const ConnApp &app) const;
