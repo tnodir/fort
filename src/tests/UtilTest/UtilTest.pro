@@ -2,6 +2,7 @@ include(../Common/Common.pri)
 
 HEADERS += \
     testconfwalkers.h \
+    testrpcclient.h \
     tst_appinfomanager.h \
     tst_appsignutil.h \
     tst_apptranslator.h \
