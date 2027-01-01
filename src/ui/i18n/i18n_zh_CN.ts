@@ -160,10 +160,6 @@
         <translation>复制为过滤器</translation>
     </message>
     <message>
-        <source>Lookup IP</source>
-        <translation>查找IP</translation>
-    </message>
-    <message>
         <source>Filter Simulator</source>
         <translation>过滤器模拟器</translation>
     </message>
@@ -751,10 +747,6 @@ When off, the programs&apos; UDP connections to the Internet are blocked.</sourc
     <message>
         <source>Copy</source>
         <translation>复制</translation>
-    </message>
-    <message>
-        <source>Lookup IP</source>
-        <translation>查找IP</translation>
     </message>
     <message>
         <source>Filter Simulator</source>
@@ -3639,6 +3631,13 @@ ip-api.com 允许每个 IP 地址每分钟 45 次请求。</translation>
     <message>
         <source>Remove</source>
         <translation>删除</translation>
+    </message>
+</context>
+<context>
+    <name>LookupMenu</name>
+    <message>
+        <source>Lookup</source>
+        <translation>查询</translation>
     </message>
 </context>
 <context>

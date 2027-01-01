@@ -160,10 +160,6 @@
         <translation>Kopiraj kot filter</translation>
     </message>
     <message>
-        <source>Lookup IP</source>
-        <translation>Iskanje IP-ja</translation>
-    </message>
-    <message>
         <source>Filter Simulator</source>
         <translation>Simulator filtra</translation>
     </message>
@@ -751,10 +747,6 @@ Ko je izklopljeno, so povezave UDP programov z internetom blokirane.</translatio
     <message>
         <source>Copy</source>
         <translation>Kopiraj</translation>
-    </message>
-    <message>
-        <source>Lookup IP</source>
-        <translation>Iskanje IP-ja</translation>
     </message>
     <message>
         <source>Filter Simulator</source>
@@ -3639,6 +3631,13 @@ ip-api.com dovoljuje 45 zahtev na minuto z enega naslova IP.</translation>
     <message>
         <source>Remove</source>
         <translation>Odstrani</translation>
+    </message>
+</context>
+<context>
+    <name>LookupMenu</name>
+    <message>
+        <source>Lookup</source>
+        <translation>Iskanje</translation>
     </message>
 </context>
 <context>

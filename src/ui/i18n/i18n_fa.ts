@@ -160,10 +160,6 @@
         <translation>کپی به‌عنوان فیلتر</translation>
     </message>
     <message>
-        <source>Lookup IP</source>
-        <translation>جستجوی IP</translation>
-    </message>
-    <message>
         <source>Filter Simulator</source>
         <translation>شبیه‌ساز فیلتر</translation>
     </message>
@@ -751,10 +747,6 @@ When off, the programs&apos; UDP connections to the Internet are blocked.</sourc
     <message>
         <source>Copy</source>
         <translation>کپی</translation>
-    </message>
-    <message>
-        <source>Lookup IP</source>
-        <translation>جستجوی IP</translation>
     </message>
     <message>
         <source>Filter Simulator</source>
@@ -3639,6 +3631,13 @@ ip-api.com از هر آدرس IP تا 45 درخواست در دقیقه را م�
     <message>
         <source>Remove</source>
         <translation>حذف</translation>
+    </message>
+</context>
+<context>
+    <name>LookupMenu</name>
+    <message>
+        <source>Lookup</source>
+        <translation>جستجو</translation>
     </message>
 </context>
 <context>

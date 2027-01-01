@@ -160,10 +160,6 @@
         <translation>Filtre Olarak Kopyala</translation>
     </message>
     <message>
-        <source>Lookup IP</source>
-        <translation>IP Adresini Sorgula </translation>
-    </message>
-    <message>
         <source>Filter Simulator</source>
         <translation>Filtre Simülatörü</translation>
     </message>
@@ -751,10 +747,6 @@ Kapalıyken, programların İnternet&apos;e UDP bağlantıları engellenir.</tra
     <message>
         <source>Copy</source>
         <translation>Kopyala</translation>
-    </message>
-    <message>
-        <source>Lookup IP</source>
-        <translation>IP Adresini Sorgula </translation>
     </message>
     <message>
         <source>Filter Simulator</source>
@@ -3639,6 +3631,13 @@ ip-api.com bir IP adresinden dakikada 45 isteğe izin verir.</translation>
     <message>
         <source>Remove</source>
         <translation>Kaldır</translation>
+    </message>
+</context>
+<context>
+    <name>LookupMenu</name>
+    <message>
+        <source>Lookup</source>
+        <translation>Sorgula</translation>
     </message>
 </context>
 <context>

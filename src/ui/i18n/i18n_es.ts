@@ -160,10 +160,6 @@
         <translation>Copiar como Filtro</translation>
     </message>
     <message>
-        <source>Lookup IP</source>
-        <translation>Consultar IP</translation>
-    </message>
-    <message>
         <source>Filter Simulator</source>
         <translation>Simulador de filtros</translation>
     </message>
@@ -751,10 +747,6 @@ Si está desactivado, se bloquean las conexiones UDP de los programas a Internet
     <message>
         <source>Copy</source>
         <translation>Copiar</translation>
-    </message>
-    <message>
-        <source>Lookup IP</source>
-        <translation>Consultar IP</translation>
     </message>
     <message>
         <source>Filter Simulator</source>
@@ -3639,6 +3631,13 @@ ip-api.com permite 45 solicitudes por minuto desde una dirección IP.</translati
     <message>
         <source>Remove</source>
         <translation>Eliminar</translation>
+    </message>
+</context>
+<context>
+    <name>LookupMenu</name>
+    <message>
+        <source>Lookup</source>
+        <translation>Consultar</translation>
     </message>
 </context>
 <context>

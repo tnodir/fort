@@ -160,10 +160,6 @@
         <translation>نسخ كمرشّح</translation>
     </message>
     <message>
-        <source>Lookup IP</source>
-        <translation>البحث عن عنوان IP</translation>
-    </message>
-    <message>
         <source>Filter Simulator</source>
         <translation>محاكي المرشّح</translation>
     </message>
@@ -751,10 +747,6 @@ When off, the programs&apos; UDP connections to the Internet are blocked.</sourc
     <message>
         <source>Copy</source>
         <translation>نسخ</translation>
-    </message>
-    <message>
-        <source>Lookup IP</source>
-        <translation>البحث عن عنوان IP</translation>
     </message>
     <message>
         <source>Filter Simulator</source>
@@ -3639,6 +3631,13 @@ ip-api.com allows 45 requests per minute from an IP address.</source>
     <message>
         <source>Remove</source>
         <translation>حذف</translation>
+    </message>
+</context>
+<context>
+    <name>LookupMenu</name>
+    <message>
+        <source>Lookup</source>
+        <translation>استعلام</translation>
     </message>
 </context>
 <context>

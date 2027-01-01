@@ -160,10 +160,6 @@
         <translation>Копировать как фильтр</translation>
     </message>
     <message>
-        <source>Lookup IP</source>
-        <translation>Поиск IP</translation>
-    </message>
-    <message>
         <source>Filter Simulator</source>
         <translation>Симулятор фильтра</translation>
     </message>
@@ -751,10 +747,6 @@ IPv6-сокет, из которого отправляют и на IPv4, раб
     <message>
         <source>Copy</source>
         <translation>Копировать</translation>
-    </message>
-    <message>
-        <source>Lookup IP</source>
-        <translation>Поиск IP</translation>
     </message>
     <message>
         <source>Filter Simulator</source>
@@ -3639,6 +3631,13 @@ ip-api.com допускает 45 запросов в минуту с одног�
     <message>
         <source>Remove</source>
         <translation>Удалить</translation>
+    </message>
+</context>
+<context>
+    <name>LookupMenu</name>
+    <message>
+        <source>Lookup</source>
+        <translation>Поиск</translation>
     </message>
 </context>
 <context>

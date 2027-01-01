@@ -160,10 +160,6 @@
         <translation></translation>
     </message>
     <message>
-        <source>Lookup IP</source>
-        <translation></translation>
-    </message>
-    <message>
         <source>Filter Simulator</source>
         <translation></translation>
     </message>
@@ -735,10 +731,6 @@ When off, the programs&apos; UDP connections to the Internet are blocked.</sourc
     </message>
     <message>
         <source>Copy</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Lookup IP</source>
         <translation></translation>
     </message>
     <message>
@@ -3549,6 +3541,13 @@ ip-api.com allows 45 requests per minute from an IP address.</source>
     </message>
     <message>
         <source>Remove</source>
+        <translation></translation>
+    </message>
+</context>
+<context>
+    <name>LookupMenu</name>
+    <message>
+        <source>Lookup</source>
         <translation></translation>
     </message>
 </context>

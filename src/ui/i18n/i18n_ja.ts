@@ -160,10 +160,6 @@
         <translation>フィルターとしてコピー</translation>
     </message>
     <message>
-        <source>Lookup IP</source>
-        <translation>IP 検索</translation>
-    </message>
-    <message>
         <source>Filter Simulator</source>
         <translation>フィルターシミュレーター</translation>
     </message>
@@ -751,10 +747,6 @@ IPv4 にも送信する IPv6 ソケットは IPv6 のみを使用し、インタ
     <message>
         <source>Copy</source>
         <translation>コピー</translation>
-    </message>
-    <message>
-        <source>Lookup IP</source>
-        <translation>IP 検索</translation>
     </message>
     <message>
         <source>Filter Simulator</source>
@@ -3639,6 +3631,13 @@ ip-api.com は 1 つの IP アドレスにつき毎分 45 件の要求を許可�
     <message>
         <source>Remove</source>
         <translation>削除</translation>
+    </message>
+</context>
+<context>
+    <name>LookupMenu</name>
+    <message>
+        <source>Lookup</source>
+        <translation>調べる</translation>
     </message>
 </context>
 <context>

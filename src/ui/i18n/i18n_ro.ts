@@ -160,10 +160,6 @@
         <translation>Copiază ca filtru</translation>
     </message>
     <message>
-        <source>Lookup IP</source>
-        <translation>Caută IP-ul</translation>
-    </message>
-    <message>
         <source>Filter Simulator</source>
         <translation>Simulator de filtrare</translation>
     </message>
@@ -751,10 +747,6 @@ Când este dezactivat, conexiunile UDP ale programelor la Internet sunt blocate.
     <message>
         <source>Copy</source>
         <translation>Copiază</translation>
-    </message>
-    <message>
-        <source>Lookup IP</source>
-        <translation>Caută IP-ul</translation>
     </message>
     <message>
         <source>Filter Simulator</source>
@@ -3639,6 +3631,13 @@ ip-api.com permite 45 de cereri pe minut de la o adresă IP.</translation>
     <message>
         <source>Remove</source>
         <translation>Elimină</translation>
+    </message>
+</context>
+<context>
+    <name>LookupMenu</name>
+    <message>
+        <source>Lookup</source>
+        <translation>Consultare</translation>
     </message>
 </context>
 <context>

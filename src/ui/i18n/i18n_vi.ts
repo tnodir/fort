@@ -160,10 +160,6 @@
         <translation>Sao chép thành bộ lọc</translation>
     </message>
     <message>
-        <source>Lookup IP</source>
-        <translation>Tra cứu IP</translation>
-    </message>
-    <message>
         <source>Filter Simulator</source>
         <translation>Trình mô phỏng bộ lọc</translation>
     </message>
@@ -751,10 +747,6 @@ Khi tắt, các kết nối UDP của các chương trình tới Internet bị c
     <message>
         <source>Copy</source>
         <translation>Sao chép</translation>
-    </message>
-    <message>
-        <source>Lookup IP</source>
-        <translation>Tra cứu IP</translation>
     </message>
     <message>
         <source>Filter Simulator</source>
@@ -3639,6 +3631,13 @@ ip-api.com cho phép 45 yêu cầu mỗi phút từ một địa chỉ IP.</tran
     <message>
         <source>Remove</source>
         <translation>Gỡ bỏ</translation>
+    </message>
+</context>
+<context>
+    <name>LookupMenu</name>
+    <message>
+        <source>Lookup</source>
+        <translation>Tra cứu</translation>
     </message>
 </context>
 <context>

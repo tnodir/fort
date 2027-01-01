@@ -160,10 +160,6 @@
         <translation>필터로 복사</translation>
     </message>
     <message>
-        <source>Lookup IP</source>
-        <translation>IP 조회</translation>
-    </message>
-    <message>
         <source>Filter Simulator</source>
         <translation>필터 시뮬레이터</translation>
     </message>
@@ -751,10 +747,6 @@ IPv4로도 보내는 IPv6 소켓은 IPv6로만 전송되며, 인터페이스에 
     <message>
         <source>Copy</source>
         <translation>복사</translation>
-    </message>
-    <message>
-        <source>Lookup IP</source>
-        <translation>IP 조회</translation>
     </message>
     <message>
         <source>Filter Simulator</source>
@@ -3639,6 +3631,13 @@ ip-api.com은 IP 주소당 분당 45개의 요청을 허용합니다.</translati
     <message>
         <source>Remove</source>
         <translation>제거</translation>
+    </message>
+</context>
+<context>
+    <name>LookupMenu</name>
+    <message>
+        <source>Lookup</source>
+        <translation>조회</translation>
     </message>
 </context>
 <context>
