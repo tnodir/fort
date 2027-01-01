@@ -6,6 +6,7 @@
 #include <conf/confgroupmanager.h>
 #include <conf/confproxymanager.h>
 #include <conf/confscenariomanager.h>
+#include <conf/confspeedlimitmanager.h>
 #include <conf/conftimeperiodmanager.h>
 #include <conf/confzonemanager.h>
 #include <conf/scenario.h>
@@ -43,6 +44,9 @@ inline constexpr ObjectInfo objectInfos[] = {
     { .title = "Zone",
             .maxId = &ConfUtil::zoneMaxCount,
             .nameById = [](int id) { return confZoneManager()->zoneNameById(id); } },
+    { .title = "Speed Limit",
+            .maxId = &ConfUtil::speedLimitMaxCount,
+            .nameById = [](int id) { return confSpeedLimitManager()->speedLimitNameById(id); } },
     { .title = "Proxy",
             .maxId = &ConfUtil::proxyMaxCount,
             .nameById = [](int id) { return confProxyManager()->proxyNameById(id); } },
@@ -67,6 +71,8 @@ inline constexpr ObjectField objectFields[] = {
     { .isList = true, .type = ControlObjectUtil::ObjectGroup, .key = "groups" },
     { .isList = true, .type = ControlObjectUtil::ObjectZone, .key = "acceptZones" },
     { .isList = true, .type = ControlObjectUtil::ObjectZone, .key = "rejectZones" },
+    { .isList = false, .type = ControlObjectUtil::ObjectSpeedLimit, .key = "inLimit" },
+    { .isList = false, .type = ControlObjectUtil::ObjectSpeedLimit, .key = "outLimit" },
     { .isList = false, .type = ControlObjectUtil::ObjectProxy, .key = "proxy" },
     { .isList = false, .type = ControlObjectUtil::ObjectPeriod, .key = "period" },
 };

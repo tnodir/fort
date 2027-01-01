@@ -475,8 +475,8 @@ ControlCommandHelp ControlCommandProg::help() const
         .usages = { "prog list", "prog allow|block|kill|ask|add|del|report|get <app-path>",
                 "prog set <app-path> <key>=<value>...", "prog add-rule <app-path> <rule-name>",
                 "prog set-filters|get-filters|set-rules|get-rules <app-path> <file-path>" },
-        .notes = { "<key>: as printed by prog get, except id and path; the groups, zones and proxy "
-                   "by their ids or unique names",
+        .notes = { "<key>: as printed by prog get, except id and path; the groups, zones, speed "
+                   "limits and proxy by their ids or unique names",
                 "<file-path> of set-filters and set-rules: - is the standard input",
                 "The file of set-rules has a Rule's name per line" },
     };

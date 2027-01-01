@@ -17,6 +17,7 @@ public:
     enum ObjectType : qint8 {
         ObjectGroup = 0,
         ObjectZone,
+        ObjectSpeedLimit,
         ObjectProxy,
         ObjectPeriod,
         ObjectScenario,

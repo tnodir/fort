@@ -1,5 +1,6 @@
 #pragma once
 
+#include <conf/speedlimit.h>
 #include <control/command/controlcommandutil.h>
 #include <util/conf/confutil.h>
 
@@ -239,6 +240,44 @@ TEST_F(ControlCommandObjectTest, noObjectNumbers)
     // An empty value is invalid
     ASSERT_EQ(process(ControlCommandRule(), { "set", "A", "period=" }).errorCode,
             Control::ErrorInvalidArgument);
+}
+
+TEST_F(ControlCommandObjectTest, progSpeedLimits)
+{
+    const ControlCommandProg command;
+
+    const auto setFields = [&](const QVariantList &fields) {
+        return process(command, QVariantList { "set", "C:\\a.exe" } + fields);
+    };
+    const auto speedLimits = [&] { return m_confAppManager.appByPath("C:\\a.exe").speedLimits; };
+
+    for (const char *name : { "Slow", "Fast" }) {
+        SpeedLimit limit;
+        limit.name = name;
+        ASSERT_TRUE(m_confSpeedLimitManager.addOrUpdateSpeedLimit(limit));
+    }
+
+    ASSERT_TRUE(process(command, { "allow", "C:\\a.exe" }).ok);
+    ASSERT_TRUE(setFields({ "inLimit=1", "outLimit=Fast" }).ok);
+    ASSERT_EQ(speedLimits().in_limit_id, 1);
+    ASSERT_EQ(speedLimits().out_limit_id, 2);
+
+    for (const char *key : { "inLimit=", "outLimit=" }) {
+        for (const char *limit : { "3", "33", "254", "257", "Bad" }) {
+            const ProcessCommandResult r = setFields({ "inLimit=2", QString(key) + limit });
+            ASSERT_FALSE(r.ok) << key << limit;
+            ASSERT_EQ(r.errorCode, Control::ErrorNotFound) << key << limit;
+            ASSERT_EQ(r.errorMessage, QString("Speed Limit not found: ") + limit);
+            ASSERT_EQ(r.hint, "Existing: 1 Slow, 2 Fast");
+        }
+    }
+    ASSERT_EQ(speedLimits().in_limit_id, 1);
+    ASSERT_EQ(speedLimits().out_limit_id, 2);
+
+    // No limit
+    ASSERT_TRUE(setFields({ "inLimit=0" }).ok);
+    ASSERT_EQ(speedLimits().in_limit_id, 0);
+    ASSERT_EQ(speedLimits().out_limit_id, 2);
 }
 
 // Only the given fields are checked

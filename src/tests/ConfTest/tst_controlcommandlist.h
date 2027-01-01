@@ -28,6 +28,7 @@
 #include <conf/confpublishermanager.h>
 #include <conf/confrulemanager.h>
 #include <conf/confscenariomanager.h>
+#include <conf/confspeedlimitmanager.h>
 #include <conf/conftimeperiodmanager.h>
 #include <conf/confzonemanager.h>
 #include <conf/firewallconf.h>
@@ -127,6 +128,7 @@ protected:
     ConfPublisherManager m_confPublisherManager;
     ConfRuleManager m_confRuleManager;
     ConfScenarioManager m_confScenarioManager;
+    ConfSpeedLimitManager m_confSpeedLimitManager;
     ConfTimePeriodManager m_confTimePeriodManager;
     ConfZoneManager m_confZoneManager;
     ZoneListModel m_zoneListModel;
@@ -150,6 +152,7 @@ void ControlCommandListTest::SetUp()
     m_ioc.set<ConfPublisherManager>(m_confPublisherManager);
     m_ioc.set<ConfRuleManager>(m_confRuleManager);
     m_ioc.set<ConfScenarioManager>(m_confScenarioManager);
+    m_ioc.set<ConfSpeedLimitManager>(m_confSpeedLimitManager);
     m_ioc.set<ConfTimePeriodManager>(m_confTimePeriodManager);
     m_ioc.set<ConfZoneManager>(m_confZoneManager);
     m_ioc.set<ZoneListModel>(m_zoneListModel);
