@@ -2,8 +2,10 @@
 #define ACTIVITYWINDOW_H
 
 #include <functional>
+#include <optional>
 
 #include <form/controls/formwindow.h>
+#include <util/conf/conn.h>
 
 QT_FORWARD_DECLARE_CLASS(QSplitter)
 
@@ -11,8 +13,8 @@ class ActivityController;
 class ActivityGraph;
 class ActivityTreeModel;
 class AppInfoRow;
-class Conn;
 class HeaderButtons;
+class LookupMenu;
 class SearchField;
 class TreeView;
 
@@ -52,6 +54,7 @@ private:
     void setupGraphButton();
     void setupTreeActivity();
     void setupTreeActivityExpand();
+    std::optional<Conn> currentConn() const;
     void setupTreeActivityMenu();
     void setupTreeActivityMenuConnections();
     void setupFlowAction(QAction *action, const std::function<void(const Conn &conn)> &func);
@@ -77,7 +80,7 @@ private:
     HeaderButtons *m_headerButtons = nullptr;
     QAction *m_actAddProgram = nullptr;
     QAction *m_actCopyAsFilter = nullptr;
-    QAction *m_actLookupIp = nullptr;
+    LookupMenu *m_lookupMenu = nullptr;
     QAction *m_actFilterSim = nullptr;
     QAction *m_actFind = nullptr;
     TreeView *m_treeView = nullptr;

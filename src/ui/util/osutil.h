@@ -26,7 +26,6 @@ public:
     static bool openUrl(const QUrl &url);
     static bool openUrlOrFolder(const QString &path);
 
-    static bool openIpLocationUrl(const QString &ip);
     // The file's report by its content's SHA-256
     static bool openVirusTotalUrl(const QByteArray &contentHash);
 

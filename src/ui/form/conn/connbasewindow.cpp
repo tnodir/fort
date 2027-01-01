@@ -9,6 +9,7 @@
 #include <conf/confappmanager.h>
 #include <form/controls/appinforow.h>
 #include <form/controls/controlutil.h>
+#include <form/controls/lookupmenu.h>
 #include <form/controls/menuutil.h>
 #include <form/controls/searchfield.h>
 #include <form/controls/tableview.h>
@@ -18,8 +19,6 @@
 #include <model/connlistmodel.h>
 #include <util/guiutil.h>
 #include <util/iconcache.h>
-#include <util/net/netformatutil.h>
-#include <util/osutil.h>
 
 using namespace Fort;
 
@@ -75,9 +74,13 @@ void ConnBaseWindow::setupConnActions(QMenu *menu)
     m_actCopy->setObjectName("actCopy");
     m_actCopy->setShortcut(Qt::Key_Copy);
 
-    m_actLookupIp = menu->addAction(IconCache::icon(":/icons/magnifier.png"), QString());
-    m_actLookupIp->setObjectName("actLookupIp");
-    m_actLookupIp->setShortcut(Qt::ControlModifier | Qt::ShiftModifier | Qt::Key_L);
+    m_lookupMenu = new LookupMenu(
+            [&]() -> std::optional<Conn> {
+                const ConnRow &connRow = currentConnRow();
+                return connRow.isNull() ? std::nullopt : std::optional<Conn>(connRow);
+            },
+            menu);
+    menu->addMenu(m_lookupMenu);
 
     m_actFilterSim = menu->addAction(IconCache::icon(":/icons/filter.png"), QString());
     m_actFilterSim->setObjectName("actFilterSim");
@@ -98,9 +101,6 @@ void ConnBaseWindow::setupEditConnections()
     connect(m_actCopyAsFilter, &QAction::triggered, this,
             [&] { GuiUtil::setClipboardData(selectedRowsAsFilter()); });
     connect(m_actCopy, &QAction::triggered, this, [&] { currentConnView()->copySelectedText(); });
-    setupConnRowAction(m_actLookupIp, [&](const ConnRow &connRow) {
-        OsUtil::openIpLocationUrl(NetFormatUtil::ipToText(connRow.remoteIp, connRow.isIPv6));
-    });
     setupConnRowAction(m_actFilterSim,
             [&](const ConnRow &connRow) { windowManager()->showFilterSimWindowConn(connRow); });
     ControlUtil::setupFindAction(m_actFind, m_editSearch);
@@ -155,7 +155,7 @@ void ConnBaseWindow::retranslateEditMenu()
     m_actFilterApp->setText(tr("Filter by Program"));
     m_actCopyAsFilter->setText(tr("Copy as Filter"));
     m_actCopy->setText(tr("Copy"));
-    m_actLookupIp->setText(tr("Lookup IP"));
+    m_lookupMenu->retranslateUi();
     m_actFilterSim->setText(tr("Filter Simulator"));
     m_actClearAll->setText(tr("Clear All"));
     m_actFind->setText(tr("Find"));
@@ -168,7 +168,7 @@ void ConnBaseWindow::setRowActionsEnabled(bool rowSelected, bool appSelected)
     m_actFilterApp->setEnabled(appSelected);
     m_actCopyAsFilter->setEnabled(rowSelected);
     m_actCopy->setEnabled(rowSelected);
-    m_actLookupIp->setEnabled(rowSelected);
+    m_lookupMenu->setConnSelected(rowSelected);
     m_actFilterSim->setEnabled(rowSelected);
     m_appInfoRow->setVisible(appSelected);
 }
@@ -176,7 +176,8 @@ void ConnBaseWindow::setRowActionsEnabled(bool rowSelected, bool appSelected)
 void ConnBaseWindow::setConnActionsVisible(bool visible)
 {
     // A hidden action's shortcut doesn't work
-    for (auto action : { m_actAddFilter, m_actCopyAsFilter, m_actLookupIp, m_actFilterSim }) {
+    for (auto action : { m_actAddFilter, m_actCopyAsFilter, m_lookupMenu->menuAction(),
+                 m_actFilterSim }) {
         action->setVisible(visible);
     }
 }

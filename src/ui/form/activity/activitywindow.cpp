@@ -12,6 +12,7 @@
 #include <form/controls/appinforow.h>
 #include <form/controls/controlutil.h>
 #include <form/controls/headerbuttons.h>
+#include <form/controls/lookupmenu.h>
 #include <form/controls/menuutil.h>
 #include <form/controls/searchfield.h>
 #include <form/controls/treeview.h>
@@ -23,8 +24,6 @@
 #include <util/conf/conn.h>
 #include <util/guiutil.h>
 #include <util/iconcache.h>
-#include <util/net/netformatutil.h>
-#include <util/osutil.h>
 #include <util/window/widgetwindowstatewatcher.h>
 
 #include "activitycontroller.h"
@@ -119,7 +118,7 @@ void ActivityWindow::retranslateUi()
 
     m_actAddProgram->setText(tr("Add Program"));
     m_actCopyAsFilter->setText(tr("Copy as Filter"));
-    m_actLookupIp->setText(tr("Lookup IP"));
+    m_lookupMenu->retranslateUi();
     m_actFilterSim->setText(tr("Filter Simulator"));
     m_actFind->setText(tr("Find"));
 
@@ -280,6 +279,15 @@ void ActivityWindow::setupTreeActivityExpand()
     });
 }
 
+std::optional<Conn> ActivityWindow::currentConn() const
+{
+    const QModelIndex index = m_treeView->currentIndex();
+    if (!ActivityTreeModel::isConnIndex(index))
+        return std::nullopt;
+
+    return ActivityTreeModel::flowConnAt(index);
+}
+
 void ActivityWindow::setupTreeActivityMenu()
 {
     auto menu = MenuUtil::createMenu(this);
@@ -294,9 +302,8 @@ void ActivityWindow::setupTreeActivityMenu()
     m_actCopyAsFilter->setObjectName("actCopyAsFilter");
     m_actCopyAsFilter->setShortcut(Qt::ControlModifier | Qt::ShiftModifier | Qt::Key_C);
 
-    m_actLookupIp = menu->addAction(IconCache::icon(":/icons/magnifier.png"), QString());
-    m_actLookupIp->setObjectName("actLookupIp");
-    m_actLookupIp->setShortcut(Qt::ControlModifier | Qt::ShiftModifier | Qt::Key_L);
+    m_lookupMenu = new LookupMenu([&] { return currentConn(); }, menu);
+    menu->addMenu(m_lookupMenu);
 
     m_actFilterSim = menu->addAction(IconCache::icon(":/icons/filter.png"), QString());
     m_actFilterSim->setObjectName("actFilterSim");
@@ -326,9 +333,6 @@ void ActivityWindow::setupTreeActivityMenuConnections()
 
         GuiUtil::setClipboardData(text);
     });
-    setupFlowAction(m_actLookupIp, [](const Conn &conn) {
-        OsUtil::openIpLocationUrl(NetFormatUtil::ipToText(conn.remoteIp, conn.isIPv6));
-    });
     setupFlowAction(m_actFilterSim,
             [](const Conn &conn) { windowManager()->showFilterSimWindowConn(conn); });
     ControlUtil::setupFindAction(m_actFind, m_editSearch);
@@ -338,10 +342,10 @@ void ActivityWindow::setupFlowAction(
         QAction *action, const std::function<void(const Conn &conn)> &func)
 {
     connect(action, &QAction::triggered, this, [this, func] {
-        const QModelIndex index = m_treeView->currentIndex();
+        const std::optional<Conn> conn = currentConn();
 
-        if (ActivityTreeModel::isConnIndex(index)) {
-            func(ActivityTreeModel::flowConnAt(index));
+        if (conn) {
+            func(*conn);
         }
     });
 }
@@ -422,7 +426,7 @@ void ActivityWindow::setupTreeActivityChanged()
 
         m_actAddProgram->setEnabled(index.isValid());
         m_actCopyAsFilter->setEnabled(connSelected);
-        m_actLookupIp->setEnabled(connSelected);
+        m_lookupMenu->setConnSelected(connSelected);
         m_actFilterSim->setEnabled(connSelected);
         m_appInfoRow->setVisible(index.isValid());
     };

@@ -9,6 +9,7 @@ QT_FORWARD_DECLARE_CLASS(QAbstractItemModel)
 
 class App;
 class AppInfoRow;
+class LookupMenu;
 class SearchField;
 class TableView;
 
@@ -74,7 +75,7 @@ private:
     QAction *m_actFilterApp = nullptr;
     QAction *m_actCopyAsFilter = nullptr;
     QAction *m_actCopy = nullptr;
-    QAction *m_actLookupIp = nullptr;
+    LookupMenu *m_lookupMenu = nullptr;
     QAction *m_actFilterSim = nullptr;
     QAction *m_actClearAll = nullptr;
     QAction *m_actFind = nullptr;

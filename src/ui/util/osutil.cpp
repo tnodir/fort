@@ -90,11 +90,6 @@ bool OsUtil::openUrlOrFolder(const QString &path)
     return openUrl(url);
 }
 
-bool OsUtil::openIpLocationUrl(const QString &ip)
-{
-    return openUrl("https://www.iplocation.net/ip-lookup?query=" + ip);
-}
-
 bool OsUtil::openVirusTotalUrl(const QByteArray &contentHash)
 {
     return openUrl(
