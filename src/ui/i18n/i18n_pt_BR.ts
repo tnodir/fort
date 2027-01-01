@@ -695,6 +695,10 @@ Quando desativado, as conexões UDP dos programas com a Internet são bloqueadas
         <source>Too many values</source>
         <translation>Muitos valores</translation>
     </message>
+    <message>
+        <source>Line %1, column %2: %3</source>
+        <translation>Linha %1, coluna %2: %3</translation>
+    </message>
 </context>
 <context>
     <name>ConfManager</name>

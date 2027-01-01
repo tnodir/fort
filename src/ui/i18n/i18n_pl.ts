@@ -695,6 +695,10 @@ Gdy wyłączone, połączenia UDP programów z Internetem są blokowane.</transl
         <source>Too many values</source>
         <translation>Zbyt wiele wartości</translation>
     </message>
+    <message>
+        <source>Line %1, column %2: %3</source>
+        <translation>Wiersz %1, kolumna %2: %3</translation>
+    </message>
 </context>
 <context>
     <name>ConfManager</name>

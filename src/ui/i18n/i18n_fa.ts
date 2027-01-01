@@ -695,6 +695,10 @@ When off, the programs&apos; UDP connections to the Internet are blocked.</sourc
         <source>Too many values</source>
         <translation>تعداد مقادیر بیش از حد است</translation>
     </message>
+    <message>
+        <source>Line %1, column %2: %3</source>
+        <translation>خط %1، ستون %2: %3</translation>
+    </message>
 </context>
 <context>
     <name>ConfManager</name>

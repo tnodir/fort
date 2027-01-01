@@ -695,6 +695,10 @@ IPv4로도 보내는 IPv6 소켓은 IPv6로만 전송되며, 인터페이스에 
         <source>Too many values</source>
         <translation>너무 많은 값</translation>
     </message>
+    <message>
+        <source>Line %1, column %2: %3</source>
+        <translation>%1행 %2열: %3</translation>
+    </message>
 </context>
 <context>
     <name>ConfManager</name>

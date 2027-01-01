@@ -695,6 +695,10 @@ Khi tắt, các kết nối UDP của các chương trình tới Internet bị c
         <source>Too many values</source>
         <translation>Quá nhiều giá trị</translation>
     </message>
+    <message>
+        <source>Line %1, column %2: %3</source>
+        <translation>Dòng %1, cột %2: %3</translation>
+    </message>
 </context>
 <context>
     <name>ConfManager</name>

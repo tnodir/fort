@@ -695,6 +695,10 @@ IPv4 にも送信する IPv6 ソケットは IPv6 のみを使用し、インタ
         <source>Too many values</source>
         <translation>値が多すぎます</translation>
     </message>
+    <message>
+        <source>Line %1, column %2: %3</source>
+        <translation>行 %1、列 %2: %3</translation>
+    </message>
 </context>
 <context>
     <name>ConfManager</name>

@@ -695,6 +695,10 @@ Kapalıyken, programların İnternet&apos;e UDP bağlantıları engellenir.</tra
         <source>Too many values</source>
         <translation>Çok Fazla Değer </translation>
     </message>
+    <message>
+        <source>Line %1, column %2: %3</source>
+        <translation>Satır %1, Sütun %2: %3</translation>
+    </message>
 </context>
 <context>
     <name>ConfManager</name>

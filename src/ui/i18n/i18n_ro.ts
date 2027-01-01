@@ -695,6 +695,10 @@ Când este dezactivat, conexiunile UDP ale programelor la Internet sunt blocate.
         <source>Too many values</source>
         <translation>Prea multe valori</translation>
     </message>
+    <message>
+        <source>Line %1, column %2: %3</source>
+        <translation>Rândul %1, coloana %2: %3</translation>
+    </message>
 </context>
 <context>
     <name>ConfManager</name>

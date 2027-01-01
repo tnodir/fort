@@ -16,9 +16,8 @@
 class AddressGroup;
 class EnvManager;
 
-class ValueRange;
-
 struct HostMatch;
+struct RuleFilterError;
 
 class ConfBuffer : public QObject
 {
@@ -122,13 +121,14 @@ private:
     bool writeRule(const Rule &rule, const WalkRulesArgs &wra);
     bool writeRuleData(const Rule &rule, const QByteArray &ruleSet = {});
     bool writeRuleText(const QString &ruleText, int &filtersCount);
-    bool writeRuleFilter(const RuleTextParser &parser, const RuleFilter &ruleFilter);
-    bool writeRuleFilterList(const RuleTextParser &parser, const RuleFilter &ruleListFilter);
-    bool writeRuleFilterValues(const RuleTextParser &parser, const RuleFilter &ruleFilter);
+    bool writeRuleFilter(const RuleFilter &ruleFilter, RuleFilterError &error);
+    bool writeRuleFilterList(const RuleFilter &ruleListFilter, RuleFilterError &error);
+    bool writeRuleFilterValues(const RuleFilter &ruleFilter, RuleFilterError &error);
 
-    bool setRuleFilterError(
-            const RuleTextParser &parser, const RuleFilter &ruleFilter, const ValueRange &range);
-    bool setRuleFilterSizeError(const RuleTextParser &parser, const RuleFilter &ruleFilter);
+    bool setRuleTextError(const RuleTextError &error, const QString &ruleText);
+
+    // "Line 2, column 5: Bad Port", without the place for the error of the whole text
+    static QString ruleTextErrorMessage(const RuleTextError &error, const QString &ruleText);
 
 private:
     IniOptions::FileChangeAskMode m_fileChangeAskMode = IniOptions::FileChangeAskPublisher;

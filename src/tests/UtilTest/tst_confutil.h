@@ -2644,6 +2644,54 @@ TEST_F(ConfUtilTest, rulesPathFilterQuoted)
     }
 }
 
+TEST_F(ConfUtilTest, ruleTextErrorPlace)
+{
+    const struct
+    {
+        const char *text;
+        const char *message;
+    } tests[] = {
+        // A value per line
+        { "tcp(80,\n443,\n99999)", "Line 3, column 1: Bad Port (Port='99999' line='99999')" },
+        // Several values per line
+        { "tcp(80, 81,\n443, 444,\n  500, 99999, 501)",
+                "Line 3, column 8: Bad Port (Port='99999' line='99999')" },
+        // The filters' lines
+        { "tcp(80)\nudp(53)\n1.1.1.1:tcp(1, x)", "Line 3, column 16: Bad Port (" },
+        // The empty lines before the filters
+        { "\n\n tcp(99999)", "Line 3, column 6: Bad Port (" },
+        // The parser's error
+        { "tcp(80)\n\nprto(tcp)", "Line 3, column 1: Bad filter name: prto" },
+    };
+
+    for (const auto &test : tests) {
+        ConfBuffer confBuf;
+
+        ASSERT_FALSE(confBuf.validateRuleText(test.text)) << test.text;
+        ASSERT_TRUE(confBuf.errorMessage().startsWith(test.message))
+                << test.text << '\n'
+                << confBuf.errorMessage().toStdString();
+    }
+}
+
+// The place is of the filter's first value
+TEST_F(ConfUtilTest, ruleTextErrorTooManyValues)
+{
+    QStringList ports;
+    for (int i = 0; i < FORT_CONF_PORT_MAX; ++i) {
+        ports.append(QString::number(1 + i * 2)); // not joined into a range
+    }
+
+    ConfBuffer confBuf;
+
+    ASSERT_FALSE(confBuf.validateRuleText("udp(53)\n1.1.1.1:tcp(" + ports.join(',') + ')'));
+    ASSERT_EQ(confBuf.errorMessage(), "Line 2, column 13: Too many values");
+    ASSERT_EQ(confBuf.ruleTextError().filterType, FORT_RULE_FILTER_TYPE_PORT_TCP);
+
+    ports.removeLast();
+    ASSERT_TRUE(confBuf.validateRuleText("tcp(" + ports.join(',') + ')'));
+}
+
 TEST_F(ConfUtilTest, ruleSetsLoop)
 {
     const QList<Rule> rules = {

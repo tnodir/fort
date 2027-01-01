@@ -695,6 +695,10 @@ IPv6-сокет, из которого отправляют и на IPv4, раб
         <source>Too many values</source>
         <translation>Слишком много значений</translation>
     </message>
+    <message>
+        <source>Line %1, column %2: %3</source>
+        <translation>Строка %1, столбец %2: %3</translation>
+    </message>
 </context>
 <context>
     <name>ConfManager</name>

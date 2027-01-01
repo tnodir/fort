@@ -58,25 +58,8 @@ bool ControlRuleTextUtil::validateRuleText(ProcessCommandResult &r, const QStrin
     if (confBuf.validateRuleText(ruleText))
         return true;
 
-    const RuleTextError &error = confBuf.ruleTextError();
-
     return ControlCommandUtil::setErrorResult(r, Control::ErrorInvalidArgument,
-            errorText(error, ruleText), errorHint(error.filterType));
-}
-
-QString ControlRuleTextUtil::errorText(const RuleTextError &error, const QString &ruleText)
-{
-    if (error.pos < 0) {
-        return error.message;
-    }
-
-    const QStringView textBefore = QStringView(ruleText).left(error.pos);
-
-    const qsizetype lineNo = textBefore.count('\n') + 1;
-    const qsizetype column = error.pos - textBefore.lastIndexOf('\n'); // -1 in the first line
-
-    return QString("Line %1, column %2: %3")
-            .arg(QString::number(lineNo), QString::number(column), error.message);
+            confBuf.errorMessage(), errorHint(confBuf.ruleTextError().filterType));
 }
 
 QString ControlRuleTextUtil::errorHint(qint8 filterType)

@@ -695,6 +695,10 @@ Ko je izklopljeno, so povezave UDP programov z internetom blokirane.</translatio
         <source>Too many values</source>
         <translation>Preveč vrednosti</translation>
     </message>
+    <message>
+        <source>Line %1, column %2: %3</source>
+        <translation>Vrstica %1, stolpec %2: %3</translation>
+    </message>
 </context>
 <context>
     <name>ConfManager</name>

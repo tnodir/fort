@@ -824,14 +824,14 @@ void FilterEditDialog::addIcmpFilters(FilterLineText &line) const
 
 void FilterEditDialog::pasteText()
 {
-    const QString text = GuiUtil::getClipboardText().trimmed();
-    if (text.isEmpty())
+    const QString text = GuiUtil::getClipboardText();
+    if (text.trimmed().isEmpty())
         return;
 
     if (!validateText(text))
         return;
 
-    setFilterLine(text);
+    setFilterLine(text.trimmed());
 
     // The text by the fields: with the kept action
     updateTextByFields();
@@ -975,9 +975,9 @@ bool FilterEditDialog::save()
 
 bool FilterEditDialog::validateEditText() const
 {
-    const QString text = m_editText->toPlainText().trimmed();
+    const QString text = m_editText->toPlainText();
 
-    if (text.isEmpty()) {
+    if (text.trimmed().isEmpty()) {
         m_editRemoteIps->setFocus();
         return false;
     }
@@ -987,13 +987,14 @@ bool FilterEditDialog::validateEditText() const
 
 bool FilterEditDialog::validateText(const QString &text) const
 {
+    // The text as shown, not trimmed: for the error's place
     ConfBuffer confBuf;
     if (!confBuf.validateRuleText(text)) {
         showErrorMessage(confBuf.errorMessage());
         return false;
     }
 
-    if (!isLineOfFilters(text)) {
+    if (!isLineOfFilters(text.trimmed())) {
         showErrorMessage(tr("The text must be one line of filters"));
         return false;
     }
