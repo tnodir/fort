@@ -91,6 +91,14 @@ bool setAddressListZones(
     return saveConfCopy(r, [&](FirewallConf &conf) { conf.setAddressListZones(list, zonesMask); });
 }
 
+bool reportAddressListZones(ProcessCommandResult &r, quint32 zonesMask)
+{
+    const QVariant zoneIds = ControlCommandUtil::maskIds(zonesMask);
+
+    return ControlCommandUtil::setTextResult(
+            r, ControlCommandUtil::idsText(zoneIds), { { "zones", zoneIds } });
+}
+
 bool processCommandAddrAction(
         ProcessCommandResult &r, const QVariantList &args, AddrAction addrAction)
 {
@@ -112,9 +120,7 @@ bool processCommandAddrAction(
         return setAddressListZones(r, list, args.value(2).toString());
     }
     default: // Get Zones
-        r.errorMessage = ControlCommandUtil::idsText(
-                ControlCommandUtil::maskIds(conf.addressListZones(list)));
-        return true;
+        return reportAddressListZones(r, conf.addressListZones(list));
     }
 }
 

@@ -158,9 +158,7 @@ bool addProxy(ProcessCommandResult &r, const QVariantList &args)
         return ControlCommandUtil::setErrorResult(r, Control::ErrorFailed, "Cannot add the Proxy");
     }
 
-    r.errorMessage = QString::number(proxy.proxyId);
-
-    return true;
+    return ControlCommandUtil::setIdResult(r, proxy.proxyId);
 }
 
 bool deleteProxy(ProcessCommandResult &r, const QVariantList &args)
@@ -237,17 +235,39 @@ bool listProxies(ProcessCommandResult &r)
             r, [](const auto &func) { return confProxyManager()->walkProxies(func); }, proxyObject);
 }
 
-QString unresolvedProxiesText(const ProxyRelayStatus &status)
+QVariantMap proxyStateFields(const ProxyRelayProxyState &state)
 {
-    QStringList list;
+    return {
+        { "proxy", int(state.proxyId) },
+        { "tcp", int(state.tunnelsCount) },
+        { "udp", int(state.udpAssocsCount) },
+        { "udpRefused", state.udpRefused },
+        { "failed", state.failed },
+        { "errorTime", state.errorTime / 1000 },
+        { "error", state.errorMessage },
+    };
+}
 
-    for (int proxyId = 1; proxyId <= FORT_CONF_PROXY_MAX; ++proxyId) {
-        if (status.isHostUnresolved(proxyId)) {
-            list.append(QString::number(proxyId));
-        }
+// Empty when the relay isn't running at all
+QString notListeningText(const ProxyRelayStatus &status)
+{
+    return (status.state() == ProxyRelayStatus::StateRunningWithErrors) ? status.offListenersText()
+                                                                        : QString();
+}
+
+QVariantMap relayStatusDetails(const ProxyRelayStatus &status)
+{
+    QVariantList proxies;
+    for (const ProxyRelayProxyState &state : status.proxyStates) {
+        proxies.append(proxyStateFields(state));
     }
 
-    return list.join(", ");
+    return {
+        { "notListening", notListeningText(status) },
+        { "unresolved", ControlCommandUtil::maskIds(status.unresolvedMask) },
+        { "proxies", proxies },
+        { "error", status.errorMessage },
+    };
 }
 
 // "proxy 2: tcp 3, udp 0; udp not supported; failed: 2026-12-14 12:30:05 SOCKS5 authentication
@@ -280,6 +300,25 @@ void appendProxyStates(QStringList &lines, const ProxyRelayStatus &status)
     }
 }
 
+void appendRelayStatus(QStringList &lines, const ProxyRelayStatus &status)
+{
+    const QString notListening = notListeningText(status);
+    if (!notListening.isEmpty()) {
+        lines.append("not listening: " + notListening);
+    }
+
+    if (status.unresolvedMask != 0) {
+        const QVariant proxyIds = ControlCommandUtil::maskIds(status.unresolvedMask);
+        lines.append("unresolved proxies: " + proxyIds.toStringList().join(", "));
+    }
+
+    appendProxyStates(lines, status);
+
+    if (!status.errorMessage.isEmpty()) {
+        lines.append(status.errorMessage);
+    }
+}
+
 bool reportStatus(ProcessCommandResult &r)
 {
     auto proxyManager = Fort::proxyManager();
@@ -291,25 +330,15 @@ bool reportStatus(ProcessCommandResult &r)
     const ProxyRelayStatus &status = proxyManager->status();
     const ProxyRelayStatus::State state = status.state();
 
-    r.commandResult = Control::CommandResult(Control::CommandResultBase + state);
+    ControlCommandUtil::setReportResult(
+            r, state, relayStateNames[state], relayStatusDetails(status));
 
-    QStringList lines = { relayStateNames[state] };
+    if (!r.isJson) {
+        QStringList lines = { r.errorMessage };
+        appendRelayStatus(lines, status);
 
-    if (state == ProxyRelayStatus::StateRunningWithErrors) {
-        lines.append("not listening: " + status.offListenersText());
+        r.errorMessage = lines.join('\n');
     }
-
-    if (status.unresolvedMask != 0) {
-        lines.append("unresolved proxies: " + unresolvedProxiesText(status));
-    }
-
-    appendProxyStates(lines, status);
-
-    if (!status.errorMessage.isEmpty()) {
-        lines.append(status.errorMessage);
-    }
-
-    r.errorMessage = lines.join('\n');
 
     return true;
 }
@@ -369,11 +398,4 @@ bool ControlCommandProxy::isReadOnly(const QVariantList &args) const
     default:
         return false;
     }
-}
-
-bool ControlCommandProxy::supportsJson(const QVariantList &args) const
-{
-    const ProxyAction proxyAction = proxyActionByText(args.value(0).toString());
-
-    return proxyAction == ProxyActionGet || proxyAction == ProxyActionList;
 }

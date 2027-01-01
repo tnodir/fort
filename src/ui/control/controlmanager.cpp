@@ -95,6 +95,19 @@ bool setErrorOutput(ProcessCommandResult &r, bool ok)
     return ok;
 }
 
+// The result's text is the command's output
+void setOkOutput(ProcessCommandResult &r)
+{
+    if (settings()->isJson()) {
+        ControlCommandUtil::setJsonOkResult(r);
+        return;
+    }
+
+    for (const QString &warning : std::as_const(r.warnings)) {
+        r.errorMessage += (r.errorMessage.isEmpty() ? "" : "\n") + ("Warning: " + warning);
+    }
+}
+
 struct ClientCommand
 {
     Control::Command command = Control::CommandNone;
@@ -248,6 +261,8 @@ bool ControlManager::processCommandClient(ProcessCommandResult &r)
 
     if (ControlCommandUtil::isErrorResult(r, ok)) {
         ok = setErrorOutput(r, ok);
+    } else {
+        setOkOutput(r);
     }
 
     if (!r.errorMessage.isEmpty()) {

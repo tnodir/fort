@@ -1,5 +1,6 @@
 #pragma once
 
+#include <QCoreApplication>
 #include <QDir>
 #include <QJsonArray>
 #include <QJsonDocument>
@@ -34,19 +35,27 @@
 #include <conf/proxy.h>
 #include <conf/scenario.h>
 #include <conf/zone.h>
+#include <control/command/controlcommandaddr.h>
 #include <control/command/controlcommandbackup.h>
+#include <control/command/controlcommandblock.h>
 #include <control/command/controlcommandconf.h>
+#include <control/command/controlcommandfilter.h>
+#include <control/command/controlcommandfiltermode.h>
 #include <control/command/controlcommandgroup.h>
+#include <control/command/controlcommandperiod.h>
 #include <control/command/controlcommandprog.h>
 #include <control/command/controlcommandproxy.h>
 #include <control/command/controlcommandrule.h>
 #include <control/command/controlcommandscenario.h>
 #include <control/command/controlcommandsimulate.h>
+#include <control/command/controlcommandui.h>
 #include <control/command/controlcommandutil.h>
+#include <control/command/controlcommandwindow.h>
 #include <control/command/controlcommandzone.h>
 #include <fortglobal.h>
 #include <manager/windowmanager.h>
 #include <model/zonelistmodel.h>
+#include <proxy/proxymanager.h>
 #include <stat/statmanager.h>
 #include <task/taskmanager.h>
 #include <task/taskzonedownloader.h>
@@ -176,7 +185,7 @@ QJsonDocument ControlCommandListTest::json(
     ProcessCommandResult r;
     r.isJson = true;
 
-    EXPECT_TRUE(command.supportsJson(args));
+    EXPECT_TRUE(command.supportsJson());
     EXPECT_TRUE(command.processCommand({ .args = args }, r)) << r.errorMessage.toStdString();
 
     return QJsonDocument::fromJson(r.errorMessage.toUtf8());
@@ -184,20 +193,69 @@ QJsonDocument ControlCommandListTest::json(
 
 TEST_F(ControlCommandListTest, supportsJson)
 {
-    ASSERT_TRUE(ControlCommandProg().supportsJson({ "get", "a.exe" }));
-    ASSERT_FALSE(ControlCommandProg().supportsJson({ "report", "a.exe" }));
-    ASSERT_FALSE(ControlCommandProg().supportsJson({ "set", "a.exe", "parked=1" }));
-    ASSERT_FALSE(ControlCommandRule().supportsJson({ "get-text", "Rule", "a.txt" }));
-    ASSERT_FALSE(ControlCommandProxy().supportsJson({ "report" }));
-    ASSERT_FALSE(ControlCommandZone().supportsJson({ "get-text", "1", "a.txt" }));
-    ASSERT_TRUE(ControlCommandGroup().supportsJson({ "list" }));
-    ASSERT_FALSE(ControlCommandGroup().supportsJson({ "report", "1" }));
-    ASSERT_TRUE(ControlCommandScenario().supportsJson({ "list" }));
-    ASSERT_TRUE(ControlCommandScenario().supportsJson({ "report" }));
-    ASSERT_FALSE(ControlCommandScenario().supportsJson({ "switch", "1" }));
+    ASSERT_TRUE(ControlCommandProg().supportsJson());
+    ASSERT_TRUE(ControlCommandBackup().supportsJson());
+    ASSERT_FALSE(ControlCommandUi().supportsJson());
+    ASSERT_FALSE(ControlCommandWindow().supportsJson());
+}
 
-    // The missing <zone-id> is reported by the command's usage
-    ASSERT_TRUE(ControlCommandZone().supportsJson({ "get" }));
+TEST_F(ControlCommandListTest, jsonReport)
+{
+    const auto checkReport = [](const ControlCommandBase &command, const QVariantList &args,
+                                     const QString &value, int exitCode) {
+        // The exit code stays for the text
+        const ProcessCommandResult r = process(command, args);
+        ASSERT_EQ(r.errorMessage, value);
+        ASSERT_EQ(int(r.commandResult), exitCode);
+
+        ASSERT_EQ(json(command, args).object(), QJsonObject({ { "value", value } }));
+    };
+
+    checkReport(ControlCommandFilter(), { "report" }, "on", 70);
+    checkReport(ControlCommandFilterMode(), { "report" }, "block", 72);
+    checkReport(ControlCommandBlock(), { "report" }, "no", 70);
+
+    ASSERT_TRUE(process(ControlCommandProg(), { "block", "C:\\a.exe" }).ok);
+    checkReport(ControlCommandProg(), { "report", "C:\\a.exe" }, "block", 71);
+
+    ASSERT_TRUE(process(ControlCommandRule(), { "add", "Rule", "tcp(80)", "enabled=0" }).ok);
+    checkReport(ControlCommandRule(), { "report", "Rule" }, "off", 71);
+
+    ASSERT_TRUE(process(ControlCommandGroup(), { "add", "Group" }).ok);
+    checkReport(ControlCommandGroup(), { "report", "1" }, "on", 70);
+
+    ASSERT_TRUE(process(ControlCommandAddr(), { "set-zones", "local-net", "1,3" }).ok);
+    ASSERT_EQ(process(ControlCommandAddr(), { "get-zones", "local-net" }).errorMessage, "1,3");
+    ASSERT_EQ(json(ControlCommandAddr(), { "get-zones", "local-net" }).object(),
+            QJsonObject({ { "zones", QJsonArray { 1, 3 } } }));
+}
+
+TEST_F(ControlCommandListTest, jsonAdded)
+{
+    const auto checkAdded = [](const ControlCommandBase &command, const QVariantList &args) {
+        ASSERT_EQ(json(command, args).object(), QJsonObject({ { "ok", true }, { "id", 1 } }));
+    };
+
+    m_zoneListModel.setUp();
+
+    checkAdded(ControlCommandRule(), { "add", "Rule", "tcp(80)" });
+    checkAdded(ControlCommandGroup(), { "add", "Group" });
+    checkAdded(ControlCommandZone(), { "add", "Zone", "1.1.1.1" });
+    checkAdded(ControlCommandPeriod(), { "add", "Period", "1-5/09:00-18:00" });
+    checkAdded(ControlCommandProxy(), { "add", "Proxy", "127.0.0.1", "1080" });
+
+    ASSERT_EQ(json(ControlCommandScenario(), { "add", "Scenario" }).object()["id"].toInt(), 2);
+}
+
+// The {"ok":true} is made by the client
+TEST_F(ControlCommandListTest, jsonChangedNoOutput)
+{
+    ProcessCommandResult r;
+    r.isJson = true;
+
+    ASSERT_TRUE(ControlCommandProg().processCommand(
+            { .args = QVariantList { "allow", "C:\\a.exe" } }, r));
+    ASSERT_TRUE(r.errorMessage.isEmpty());
 }
 
 TEST_F(ControlCommandListTest, json)
@@ -444,6 +502,45 @@ TEST_F(ControlCommandListTest, proxy)
 
     ASSERT_FALSE(process(ControlCommandProxy(), { "default", "1", "unknown=1" }).ok);
     ASSERT_EQ(conf.defaultProxy(), DefaultProxy());
+}
+
+TEST_F(ControlCommandListTest, proxyReport)
+{
+    class TestProxyManager : public ProxyManager
+    {
+    public:
+        using ProxyManager::setStatus;
+    };
+
+    const ControlCommandProxy command;
+
+    TestProxyManager proxyManager;
+    m_ioc.set<ProxyManager>(proxyManager);
+
+    const struct
+    {
+        ProxyRelayStatus status;
+        const char *text;
+        const char *value;
+        const char *notListening;
+    } tests[] = {
+        { {}, "stopped", "stopped", "" },
+        { { .errorMessage = "Error" }, "error\nError", "error", "" },
+        { { .relayPorts = { .tcp_port4 = 1, .tcp_port6 = 2, .udp_port4 = 3, .udp_port6 = 4 } },
+                "running", "running", "" },
+        { { .relayPorts = { .tcp_port4 = 1, .udp_port4 = 3, .udp_port6 = 4 } },
+                "running-with-errors\nnot listening: TCP IPv6", "running-with-errors", "TCP IPv6" },
+    };
+
+    for (const auto &test : tests) {
+        proxyManager.setStatus(test.status);
+
+        ASSERT_EQ(process(command, { "report" }).errorMessage, test.text);
+
+        const QJsonObject object = json(command, { "report" }).object();
+        ASSERT_EQ(object["value"].toString(), test.value);
+        ASSERT_EQ(object["notListening"].toString("-"), test.notListening) << test.value;
+    }
 }
 
 TEST_F(ControlCommandListTest, zone)
@@ -755,6 +852,38 @@ TEST_F(ControlCommandListTest, clientAppPath)
         QVariantList args = simArgs;
         ASSERT_TRUE(SimulateCommand().prepareClientArgs(args, r));
         ASSERT_EQ(args, simArgs);
+    }
+}
+
+TEST_F(ControlCommandListTest, clientAppFileWarning)
+{
+    class ProgCommand : public ControlCommandProg
+    {
+    public:
+        using ControlCommandProg::prepareClientArgs;
+    };
+
+    const auto warnings = [](const char *action, const QString &appPath) {
+        ProcessCommandResult r;
+        QVariantList args { action, appPath };
+        EXPECT_TRUE(ProgCommand().prepareClientArgs(args, r));
+        return r.warnings;
+    };
+
+    const QString missingPath = QDir::toNativeSeparators(m_dir.filePath("missing.exe"));
+
+    for (const char *action : { "allow", "block", "kill", "ask" }) {
+        ASSERT_EQ(warnings(action, missingPath), QStringList { "File not found: " + missingPath });
+    }
+
+    // Of the saved programs
+    ASSERT_TRUE(warnings("del", missingPath).isEmpty());
+
+    // An existing file and not the files' paths
+    for (const QString &appPath : { QCoreApplication::applicationFilePath(), QString("System"),
+                 QString(R"(\SvcHost\Dnscache)"), missingPath + '*',
+                 missingPath + '\n' + missingPath, QString() }) {
+        ASSERT_TRUE(warnings("allow", appPath).isEmpty()) << appPath.toStdString();
     }
 }
 

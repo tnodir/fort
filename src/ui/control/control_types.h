@@ -308,6 +308,7 @@ struct ProcessCommandResult
     QVariantList args;
     QString errorMessage;
     QString hint; // what to do about the error
+    QStringList warnings; // of the successful command without an output
 };
 
 using processCommand_func = bool (*)(const ProcessCommandArgs &p, ProcessCommandResult &r);

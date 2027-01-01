@@ -62,9 +62,7 @@ bool addTimePeriod(ProcessCommandResult &r, const QVariantList &args)
                 r, Control::ErrorFailed, "Cannot save the Time Period");
     }
 
-    r.errorMessage = QString::number(period.periodId);
-
-    return true;
+    return ControlCommandUtil::setIdResult(r, period.periodId);
 }
 
 quint8 argPeriodId(const QVariantList &args)

@@ -199,9 +199,7 @@ bool addScenario(ProcessCommandResult &r, const QVariantList &args)
                 r, Control::ErrorFailed, "Cannot add the Scenario");
     }
 
-    r.errorMessage = QString::number(scenario.scenarioId);
-
-    return true;
+    return ControlCommandUtil::setIdResult(r, scenario.scenarioId);
 }
 
 bool setScenario(ProcessCommandResult &r, const Scenario &original, const QVariantList &args)
@@ -298,9 +296,4 @@ bool ControlCommandScenario::isReadOnly(const QVariantList &args) const
     const ScenarioAction scenarioAction = scenarioActionByText(args.value(0).toString());
 
     return scenarioAction == ScenarioActionList || scenarioAction == ScenarioActionReport;
-}
-
-bool ControlCommandScenario::supportsJson(const QVariantList &args) const
-{
-    return isReadOnly(args);
 }

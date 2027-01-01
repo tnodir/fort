@@ -53,8 +53,3 @@ bool ControlCommandTraffic::isReadOnly(const QVariantList & /*args*/) const
 {
     return true;
 }
-
-bool ControlCommandTraffic::supportsJson(const QVariantList & /*args*/) const
-{
-    return true;
-}

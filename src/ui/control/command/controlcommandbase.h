@@ -33,7 +33,7 @@ public:
     virtual bool isReadOnly(const QVariantList & /*args*/) const { return false; }
 
     // The command's result can be a JSON
-    virtual bool supportsJson(const QVariantList & /*args*/) const { return false; }
+    virtual bool supportsJson() const { return true; }
 
     // Client: The msecs of ControlWorker::waitResult() for the command's result
     virtual int resultWaitMsecs(const QVariantList &args) const;

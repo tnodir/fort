@@ -146,7 +146,7 @@ bool ControlCommandManager::processCommandClient(
 {
     const ControlCommandBase *controlCommand = commandByType(command);
 
-    if (Fort::settings()->isJson() && !controlCommand->supportsJson(args)) {
+    if (Fort::settings()->isJson() && !controlCommand->supportsJson()) {
         return ControlCommandUtil::setErrorResult(
                 r, Control::ErrorInvalidArgument, "The command has no JSON output");
     }

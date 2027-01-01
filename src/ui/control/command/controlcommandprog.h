@@ -11,7 +11,6 @@ public:
 
     bool needsWindows(const QVariantList &args) const override;
     bool isReadOnly(const QVariantList &args) const override;
-    bool supportsJson(const QVariantList &args) const override;
 
 protected:
     bool prepareClientArgs(QVariantList &args, ProcessCommandResult &r) const override;

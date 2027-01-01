@@ -29,13 +29,28 @@ public:
     // the not found one's true and CommandResultError, else false
     static bool setJsonErrorResult(ProcessCommandResult &r);
 
+    // Client: The command's success as a JSON, without the exit code of a reported state
+    static void setJsonOkResult(ProcessCommandResult &r);
+
     // Client: Ask the running instance for a JSON result
     static void appendJsonArg(QVariantList &args);
     // Remove the client's argument of appendJsonArg(), if any
     static bool takeJsonArg(QVariantList &args);
 
+    // The result's text, or its fields as a JSON object
+    static bool setTextResult(
+            ProcessCommandResult &r, const QString &text, const QVariantMap &fields);
+
     // The result of the object's fields: a text of "key=value" pairs or a JSON object
     static bool setObjectResult(ProcessCommandResult &r, const QVariantMap &fields);
+
+    // The report command's result: the state's name and its index as the exit code,
+    // the details are of the JSON only
+    static bool setReportResult(ProcessCommandResult &r, int stateIndex, const QString &stateName,
+            const QVariantMap &details = {});
+
+    // The add command's result: the added object's id
+    static bool setIdResult(ProcessCommandResult &r, qint64 id);
 
     // The list command's result: a line per object or a JSON array,
     // else the error of a failed walk

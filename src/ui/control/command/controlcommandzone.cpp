@@ -134,9 +134,7 @@ bool addZone(ProcessCommandResult &r, const QVariantList &args)
         return ControlCommandUtil::setErrorResult(r, Control::ErrorFailed, "Cannot save the Zone");
     }
 
-    r.errorMessage = QString::number(zone.zoneId);
-
-    return true;
+    return ControlCommandUtil::setIdResult(r, zone.zoneId);
 }
 
 qint64 timeSecs(const QDateTime &time)
@@ -281,13 +279,6 @@ bool ControlCommandZone::isReadOnly(const QVariantList &args) const
     default:
         return false;
     }
-}
-
-bool ControlCommandZone::supportsJson(const QVariantList &args) const
-{
-    const ZoneAction zoneAction = zoneActionByText(args.value(0).toString());
-
-    return zoneAction == ZoneActionGet || zoneAction == ZoneActionList;
 }
 
 ControlCommandBase::ClientFileArg ControlCommandZone::clientFileArg(const QVariantList &args) const

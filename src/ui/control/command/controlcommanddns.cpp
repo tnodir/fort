@@ -41,6 +41,24 @@ inline constexpr const char *statusNames[] = {
 
 static_assert(std::size(statusNames) == DnsForwarderStatus::StatusCount);
 
+// By DnsServerResult::Status
+inline constexpr const char *serverStatusNames[] = {
+    "none",
+    "answered",
+    "failed",
+    "timeout",
+    "loop",
+    "invalid",
+    "skipped",
+    "mixed",
+    "unsupported",
+};
+
+static_assert(std::size(serverStatusNames) == DnsServerResult::StatusCount);
+
+// The server of the empty list
+inline constexpr const char *adaptersName = "adapters";
+
 bool reportStatus(ProcessCommandResult &r)
 {
     auto dnsManager = Fort::dnsManager();
@@ -51,11 +69,10 @@ bool reportStatus(ProcessCommandResult &r)
 
     const DnsForwarderStatus &status = dnsManager->status();
 
-    r.commandResult = Control::CommandResult(Control::CommandResultBase + status.status);
+    ControlCommandUtil::setReportResult(
+            r, status.status, statusNames[status.status], { { "error", status.errorMessage } });
 
-    r.errorMessage = statusNames[status.status];
-
-    if (!status.errorMessage.isEmpty()) {
+    if (!r.isJson && !status.errorMessage.isEmpty()) {
         r.errorMessage += ": " + status.errorMessage;
     }
 
@@ -92,17 +109,53 @@ QString serverResultText(const DnsServerResult &result)
     }
 }
 
-void sendTestResult(ControlWorker *w, quint32 requestId, const DnsServersTest *test)
+QVariantMap serverResultFields(const QString &server, const DnsServerResult &result)
 {
-    ProcessCommandResult r;
-    r.ok = true;
+    const bool isAnswered = (result.status == DnsServerResult::StatusAnswered);
 
-    const QString text = test->resultLines(&serverResultText, "adapters").join('\n');
+    return {
+        { "server", server.isEmpty() ? QString(adaptersName) : server },
+        { "ok", result.isNoError() },
+        { "status", serverStatusNames[result.status] },
+        { "rcode", isAnswered ? DnsUtil::rcodeText(result.rcode) : QString() },
+        { "msecs", result.msecs },
+        { "error", result.error },
+    };
+}
+
+// The JSON's servers have their own results, so the test itself doesn't fail
+void setTestJsonResult(ProcessCommandResult &r, const DnsServersTest *test)
+{
+    QVariantList servers;
+
+    for (int i = 0; i < test->results().size(); ++i) {
+        servers.append(serverResultFields(test->servers().at(i), test->results().at(i)));
+    }
+
+    ControlCommandUtil::setListResult(r, /*ok=*/true, servers);
+}
+
+void setTestTextResult(ProcessCommandResult &r, const DnsServersTest *test)
+{
+    const QString text = test->resultLines(&serverResultText, adaptersName).join('\n');
 
     if (test->isAllNoError()) {
         r.errorMessage = text;
     } else {
         ControlCommandUtil::setErrorResult(r, Control::ErrorFailed, text);
+    }
+}
+
+void sendTestResult(ControlWorker *w, quint32 requestId, const DnsServersTest *test, bool isJson)
+{
+    ProcessCommandResult r;
+    r.ok = true;
+    r.isJson = isJson;
+
+    if (isJson) {
+        setTestJsonResult(r, test);
+    } else {
+        setTestTextResult(r, test);
     }
 
     ControlCommandManager::sendResult(w, requestId, r);
@@ -118,12 +171,13 @@ bool testServers(const ProcessCommandArgs &p, ProcessCommandResult &r)
 
     const QPointer<ControlWorker> w = p.worker;
     const quint32 requestId = p.requestId;
+    const bool isJson = r.isJson;
 
     DnsServersTest *test = dnsManager->createServersTest(ini().dnsServers(), dnsManager);
 
     QObject::connect(test, &DnsServersTest::finished, test, [=] {
         if (w) {
-            sendTestResult(w, requestId, test);
+            sendTestResult(w, requestId, test, isJson);
         }
         test->deleteLater();
     });

@@ -130,10 +130,40 @@ TEST_F(ControlCommandUtilTest, resultVariants)
     ASSERT_EQ(sent.errorCode, Control::ErrorNotFound);
     ASSERT_EQ(sent.errorMessage, "Rule not found");
     ASSERT_EQ(sent.hint, "List them");
+    ASSERT_TRUE(sent.warnings.isEmpty());
 
     ASSERT_TRUE(ControlCommandUtil::setJsonErrorResult(sent));
     ASSERT_EQ(sent.errorMessage,
             R"({"code":"not_found","error":"Rule not found","hint":"List them","ok":false})");
+}
+
+TEST_F(ControlCommandUtilTest, jsonOkResult)
+{
+    ProcessCommandResult r;
+    r.warnings = { "B" };
+
+    // The client's own warnings are kept
+    ProcessCommandResult sent;
+    sent.warnings = { "A" };
+    ControlCommandUtil::resultFromVariants(sent, ControlCommandUtil::resultToVariants(r));
+    ASSERT_EQ(sent.warnings, QStringList({ "A", "B" }));
+
+    ControlCommandUtil::setJsonOkResult(sent);
+    ASSERT_EQ(sent.errorMessage, R"({"ok":true,"warnings":["A","B"]})");
+
+    r = {};
+    ControlCommandUtil::setJsonOkResult(r);
+    ASSERT_EQ(r.errorMessage, R"({"ok":true})");
+
+    // The report's JSON as is, its exit code is of the success
+    r = {};
+    r.isJson = true;
+    ASSERT_TRUE(ControlCommandUtil::setReportResult(r, 1, "off", { { "error", "E" } }));
+    ASSERT_EQ(int(r.commandResult), 71);
+
+    ControlCommandUtil::setJsonOkResult(r);
+    ASSERT_EQ(r.errorMessage, R"({"error":"E","value":"off"})");
+    ASSERT_EQ(r.commandResult, Control::CommandResultNone);
 }
 
 TEST_F(ControlCommandUtilTest, resultVariantsOfOlderInstance)

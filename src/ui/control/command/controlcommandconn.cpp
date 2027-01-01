@@ -110,11 +110,6 @@ bool ControlCommandConn::isReadOnly(const QVariantList & /*args*/) const
     return true;
 }
 
-bool ControlCommandConn::supportsJson(const QVariantList & /*args*/) const
-{
-    return true;
-}
-
 bool ControlCommandConn::setConnsResult(ProcessCommandResult &r, const QVector<ConnRow> &connRows)
 {
     QVariantList objects;

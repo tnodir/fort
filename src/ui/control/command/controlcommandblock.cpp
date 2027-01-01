@@ -22,11 +22,8 @@ bool reportCommandBlock(ProcessCommandResult &r, const FirewallConf &conf)
 {
     const int blockTrafficIndex = conf.blockTrafficIndex();
 
-    r.commandResult = Control::CommandResult(Control::CommandResultBase + blockTrafficIndex);
-
-    r.errorMessage = ControlCommandUtil::blockTrafficNames().value(blockTrafficIndex);
-
-    return true;
+    return ControlCommandUtil::setReportResult(
+            r, blockTrafficIndex, ControlCommandUtil::blockTrafficNames().value(blockTrafficIndex));
 }
 
 bool processCommandBlockAction(

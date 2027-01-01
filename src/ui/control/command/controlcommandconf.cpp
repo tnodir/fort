@@ -106,8 +106,3 @@ bool ControlCommandConf::isReadOnly(const QVariantList &args) const
 {
     return confActionByText(args.value(0).toString()) == ConfActionGet;
 }
-
-bool ControlCommandConf::supportsJson(const QVariantList &args) const
-{
-    return isReadOnly(args);
-}

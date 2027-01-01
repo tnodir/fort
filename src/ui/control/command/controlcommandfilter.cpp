@@ -37,11 +37,7 @@ bool reportCommandFilter(ProcessCommandResult &r, const FirewallConf &conf)
 
     const FilterAction filterAction = filterEnabled ? FilterActionOn : FilterActionOff;
 
-    r.commandResult = Control::CommandResult(Control::CommandResultBase + filterAction);
-
-    r.errorMessage = filterEnabled ? "on" : "off";
-
-    return true;
+    return ControlCommandUtil::setReportResult(r, filterAction, filterEnabled ? "on" : "off");
 }
 
 bool processCommandFilterAction(ProcessCommandResult &r, FilterAction filterAction, bool report)

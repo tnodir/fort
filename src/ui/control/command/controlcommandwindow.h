@@ -10,6 +10,7 @@ public:
     bool processCommand(const ProcessCommandArgs &p, ProcessCommandResult &r) const override;
 
     bool needsWindows(const QVariantList & /*args*/) const override { return true; }
+    bool supportsJson() const override { return false; }
     bool isAlwaysAllowed(const QVariantList &args) const override;
 };
 

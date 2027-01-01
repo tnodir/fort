@@ -70,11 +70,7 @@ bool reportCommandRuleAction(ProcessCommandResult &r, const Rule &rule)
 {
     const auto ruleAction = rule.enabled ? RuleActionOn : RuleActionOff;
 
-    r.commandResult = Control::CommandResult(Control::CommandResultBase + ruleAction);
-
-    r.errorMessage = ruleActionNames().value(ruleAction);
-
-    return true;
+    return ControlCommandUtil::setReportResult(r, ruleAction, ruleActionNames().value(ruleAction));
 }
 
 QString actionTypeName(quint8 actionTypeId)
@@ -280,9 +276,7 @@ bool addRule(ProcessCommandResult &r, const QVariantList &args)
     if (!setRuleFields(r, rule, args, 3))
         return false;
 
-    r.errorMessage = QString::number(rule.ruleId);
-
-    return true;
+    return ControlCommandUtil::setIdResult(r, rule.ruleId);
 }
 
 bool setRuleText(ProcessCommandResult &r, const Rule &rule, const QString &ruleText)
@@ -401,14 +395,6 @@ bool ControlCommandRule::isReadOnly(const QVariantList &args) const
     default:
         return report;
     }
-}
-
-bool ControlCommandRule::supportsJson(const QVariantList &args) const
-{
-    bool report = false;
-    const RuleAction ruleAction = ruleActionByText(args.value(0).toString(), report);
-
-    return ruleAction == RuleActionGet || ruleAction == RuleActionList;
 }
 
 ControlCommandBase::ClientFileArg ControlCommandRule::clientFileArg(const QVariantList &args) const

@@ -2,6 +2,7 @@
 
 #include <algorithm>
 
+#include <appinfo/appinfoutil.h>
 #include <conf/app.h>
 #include <conf/confappmanager.h>
 #include <conf/confrulemanager.h>
@@ -82,6 +83,24 @@ bool isAppPathRequired(ProgAction progAction)
     return progAction != ProgActionAdd && progAction != ProgActionList;
 }
 
+// Of a file, not a mask, several paths, the System or a service
+bool isAppFilePath(const QString &appPath)
+{
+    if (appPath.isEmpty() || appPath.contains('\n'))
+        return false;
+
+    return FileUtil::isAppFile(appPath) && !ConfUtil::hasWildcard(appPath);
+}
+
+// A program may be not installed yet. Checked by the client: an unavailable server's path
+// takes many seconds
+void checkClientAppFile(ProcessCommandResult &r, const QString &appPath)
+{
+    if (isAppFilePath(appPath) && AppInfoUtil::pathInfo(appPath).realPath.isEmpty()) {
+        r.warnings.append("File not found: " + appPath);
+    }
+}
+
 ProgAction clientProgAction(const QVariantList &args)
 {
     bool report = false;
@@ -112,11 +131,7 @@ bool reportCommandProgAction(ProcessCommandResult &r, const App &app)
 {
     const auto progAction = progActionByApp(app);
 
-    r.commandResult = Control::CommandResult(Control::CommandResultBase + progAction);
-
-    r.errorMessage = progActionNames().value(progAction);
-
-    return true;
+    return ControlCommandUtil::setReportResult(r, progAction, progActionNames().value(progAction));
 }
 
 QVariantMap appFields(const App &app)
@@ -476,19 +491,12 @@ bool ControlCommandProg::isReadOnly(const QVariantList &args) const
     }
 }
 
-bool ControlCommandProg::supportsJson(const QVariantList &args) const
-{
-    bool report = false;
-    const ProgAction progAction = progActionByText(args.value(0).toString(), report);
-
-    return progAction == ProgActionGet || progAction == ProgActionList;
-}
-
 bool ControlCommandProg::prepareClientArgs(QVariantList &args, ProcessCommandResult &r) const
 {
     // The other actions find the already saved Program by its path as is
     if (isAppAction(clientProgAction(args))) {
         ControlCommandUtil::convertClientAppPathArg(args, 1);
+        checkClientAppFile(r, argAppPath(args));
     }
 
     return ControlCommandBase::prepareClientArgs(args, r);

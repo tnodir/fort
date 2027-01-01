@@ -348,7 +348,7 @@ bool ControlCommandUtil::isErrorResult(const ProcessCommandResult &r, bool ok)
 
 QVariantList ControlCommandUtil::resultToVariants(const ProcessCommandResult &r)
 {
-    return { r.commandResult, r.errorMessage, r.errorCode, r.hint };
+    return { r.commandResult, r.errorMessage, r.errorCode, r.hint, r.warnings };
 }
 
 void ControlCommandUtil::resultFromVariants(ProcessCommandResult &r, const QVariantList &args)
@@ -361,6 +361,7 @@ void ControlCommandUtil::resultFromVariants(ProcessCommandResult &r, const QVari
     r.errorMessage = args[1].toString();
     r.errorCode = args.value(2).value<Control::ErrorCode>();
     r.hint = args.value(3).toString();
+    r.warnings += args.value(4).toStringList(); // after the client's own ones
 }
 
 bool ControlCommandUtil::setJsonErrorResult(ProcessCommandResult &r)
@@ -375,6 +376,23 @@ bool ControlCommandUtil::setJsonErrorResult(ProcessCommandResult &r)
     r.errorMessage = JsonUtil::variantToJsonText(fields);
 
     return r.errorCode == Control::ErrorNotFound;
+}
+
+void ControlCommandUtil::setJsonOkResult(ProcessCommandResult &r)
+{
+    r.commandResult = Control::CommandResultNone;
+
+    // The running instance has made the JSON
+    if (!r.errorMessage.isEmpty())
+        return;
+
+    QVariantMap fields = { { "ok", true } };
+
+    if (!r.warnings.isEmpty()) {
+        fields.insert("warnings", r.warnings);
+    }
+
+    r.errorMessage = JsonUtil::variantToJsonText(fields);
 }
 
 void ControlCommandUtil::appendJsonArg(QVariantList &args)
@@ -392,11 +410,35 @@ bool ControlCommandUtil::takeJsonArg(QVariantList &args)
     return true;
 }
 
+bool ControlCommandUtil::setTextResult(
+        ProcessCommandResult &r, const QString &text, const QVariantMap &fields)
+{
+    r.errorMessage = r.isJson ? JsonUtil::variantToJsonText(fields) : text;
+
+    return true;
+}
+
 bool ControlCommandUtil::setObjectResult(ProcessCommandResult &r, const QVariantMap &fields)
 {
     r.errorMessage = r.isJson ? JsonUtil::variantToJsonText(fields) : fieldsToText(fields);
 
     return true;
+}
+
+bool ControlCommandUtil::setReportResult(ProcessCommandResult &r, int stateIndex,
+        const QString &stateName, const QVariantMap &details)
+{
+    r.commandResult = Control::CommandResult(Control::CommandResultBase + stateIndex);
+
+    QVariantMap fields = details;
+    fields.insert("value", stateName);
+
+    return setTextResult(r, stateName, fields);
+}
+
+bool ControlCommandUtil::setIdResult(ProcessCommandResult &r, qint64 id)
+{
+    return setTextResult(r, QString::number(id), { { "ok", true }, { "id", id } });
 }
 
 bool ControlCommandUtil::setListResult(

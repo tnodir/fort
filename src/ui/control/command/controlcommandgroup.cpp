@@ -50,11 +50,8 @@ bool reportCommandGroupAction(ProcessCommandResult &r, const Group &group)
 {
     const auto groupAction = group.enabled ? GroupActionOn : GroupActionOff;
 
-    r.commandResult = Control::CommandResult(Control::CommandResultBase + groupAction);
-
-    r.errorMessage = groupActionNames().value(groupAction);
-
-    return true;
+    return ControlCommandUtil::setReportResult(
+            r, groupAction, groupActionNames().value(groupAction));
 }
 
 QVariantMap groupFields(const Group &group)
@@ -118,9 +115,7 @@ bool addGroup(ProcessCommandResult &r, const QVariantList &args)
     if (!setGroupFields(r, group, args, 2))
         return false;
 
-    r.errorMessage = QString::number(group.groupId);
-
-    return true;
+    return ControlCommandUtil::setIdResult(r, group.groupId);
 }
 
 QVariantMap groupObject(const Group &group)
@@ -210,11 +205,4 @@ bool ControlCommandGroup::isReadOnly(const QVariantList &args) const
     const GroupAction groupAction = groupActionByText(args.value(0).toString(), report);
 
     return report || groupAction == GroupActionList;
-}
-
-bool ControlCommandGroup::supportsJson(const QVariantList &args) const
-{
-    bool report = false;
-
-    return groupActionByText(args.value(0).toString(), report) == GroupActionList;
 }

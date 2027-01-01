@@ -21,11 +21,8 @@ bool reportCommandFilterMode(ProcessCommandResult &r, const FirewallConf &conf)
 {
     const auto filterMode = conf.filterMode();
 
-    r.commandResult = Control::CommandResult(Control::CommandResultBase + filterMode);
-
-    r.errorMessage = ControlCommandUtil::filterModeNames().value(filterMode);
-
-    return true;
+    return ControlCommandUtil::setReportResult(
+            r, filterMode, ControlCommandUtil::filterModeNames().value(filterMode));
 }
 
 bool processCommandFilterModeAction(

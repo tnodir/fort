@@ -267,11 +267,6 @@ bool ControlCommandSimulate::processCommand(
     return simulateConn(r, p.args);
 }
 
-bool ControlCommandSimulate::supportsJson(const QVariantList & /*args*/) const
-{
-    return true;
-}
-
 bool ControlCommandSimulate::prepareClientArgs(QVariantList &args, ProcessCommandResult &r) const
 {
     ControlCommandUtil::convertClientAppPathArg(args, 0);
