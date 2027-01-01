@@ -6,8 +6,6 @@
 
 #include <util/osutil.h>
 
-#include "appinfoutil.h"
-
 // Shared with the check's thread, which may outlive the checker
 struct AppPathCheckReceiver
 {
@@ -16,7 +14,7 @@ struct AppPathCheckReceiver
 };
 
 AppPathChecker::AppPathChecker(QObject *parent) :
-    AppPathChecker(&AppInfoUtil::realFilePath, TypingInterval, parent)
+    AppPathChecker(&AppInfoUtil::pathInfo, TypingInterval, parent)
 {
 }
 
@@ -60,7 +58,7 @@ void AppPathChecker::resetPath(const QString &path)
     m_typingTimer.stop();
 
     m_path = path;
-    m_realPath.clear();
+    m_pathInfo = {};
     m_isChecked = false;
 }
 
@@ -75,7 +73,7 @@ void AppPathChecker::startCheck()
     runCheckThread();
 }
 
-void AppPathChecker::finishCheck(const QString &path, const QString &realPath)
+void AppPathChecker::finishCheck(const QString &path, const AppPathInfo &pathInfo)
 {
     m_checkingPaths.remove(path);
 
@@ -85,7 +83,7 @@ void AppPathChecker::finishCheck(const QString &path, const QString &realPath)
     m_typingTimer.stop();
 
     m_isChecked = true;
-    m_realPath = realPath;
+    m_pathInfo = pathInfo;
 
     emit pathChecked();
 }
@@ -97,7 +95,7 @@ void AppPathChecker::runCheckThread()
     std::thread([receiver = m_receiver, checkFunc = m_checkFunc, path = m_path] {
         OsUtil::setCurrentThreadName("AppPathChecker");
 
-        const QString realPath = checkFunc(path);
+        const AppPathInfo pathInfo = checkFunc(path);
 
         QMutexLocker locker(&receiver->mutex);
 
@@ -106,6 +104,6 @@ void AppPathChecker::runCheckThread()
             return;
 
         QMetaObject::invokeMethod(
-                checker, [=] { checker->finishCheck(path, realPath); }, Qt::QueuedConnection);
+                checker, [=] { checker->finishCheck(path, pathInfo); }, Qt::QueuedConnection);
     }).detach();
 }

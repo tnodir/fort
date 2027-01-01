@@ -7,10 +7,15 @@
 #include <QSharedPointer>
 #include <QSignalSpy>
 #include <QStringList>
+#include <QTemporaryDir>
+
+#define WIN32_LEAN_AND_MEAN
+#include <qt_windows.h>
 
 #include <googletest.h>
 
 #include <appinfo/apppathchecker.h>
+#include <util/fileutil.h>
 
 class AppPathCheckerTest : public Test
 {
@@ -30,6 +35,7 @@ protected:
         mutable QMutex mutex;
         QStringList startedPaths;
         QStringList existingPaths; // in the actual case
+        QString hiddenPath;
         QString hungPath; // waits for its own answer
 
         QSemaphore started;
@@ -61,10 +67,13 @@ void AppPathCheckerTest::SetUp()
         (path == checks->hungPath ? checks->hungAnswer : checks->answers).acquire();
 
         const auto index = checks->existingPaths.indexOf(path, 0, Qt::CaseInsensitive);
-        const QString realPath = checks->existingPaths.value(index);
+        const AppPathInfo pathInfo = {
+            .isHidden = (path == checks->hiddenPath),
+            .realPath = checks->existingPaths.value(index),
+        };
         checks->finished.release();
 
-        return realPath;
+        return pathInfo;
     };
 
     m_checker.reset(new AppPathChecker(checkFunc, /*typingInterval=*/0));
@@ -132,6 +141,41 @@ TEST_F(AppPathCheckerTest, realFilePath)
     waitPathChecked();
     ASSERT_TRUE(m_checker->realFilePath().isEmpty()); // missing
     ASSERT_TRUE(m_checker->isFileMissing());
+}
+
+TEST_F(AppPathCheckerTest, hiddenFile)
+{
+    m_checks->existingPaths = { "C:\\a.exe", "C:\\b.exe" };
+    m_checks->hiddenPath = "C:\\a.exe";
+    m_checks->answers.release(2);
+
+    m_checker->checkPath("C:\\a.exe");
+    ASSERT_FALSE(m_checker->isFileHidden()); // till the answer
+
+    waitPathChecked();
+    ASSERT_TRUE(m_checker->isFileHidden());
+
+    m_checker->checkPath("C:\\b.exe");
+    ASSERT_FALSE(m_checker->isFileHidden());
+
+    waitPathChecked();
+    ASSERT_FALSE(m_checker->isFileHidden());
+}
+
+TEST_F(AppPathCheckerTest, pathInfo)
+{
+    QTemporaryDir dir;
+    ASSERT_TRUE(dir.isValid());
+
+    const QString filePath = FileUtil::toNativeSeparators(dir.filePath("A.exe"));
+    ASSERT_TRUE(AppInfoUtil::pathInfo(filePath).realPath.isEmpty());
+
+    ASSERT_TRUE(FileUtil::writeFile(filePath, "a"));
+    ASSERT_TRUE(AppInfoUtil::pathInfo(filePath.toLower()).realPath.endsWith("\\A.exe"));
+    ASSERT_FALSE(AppInfoUtil::pathInfo(filePath).isHidden);
+
+    ASSERT_TRUE(SetFileAttributesW((LPCWSTR) filePath.utf16(), FILE_ATTRIBUTE_HIDDEN));
+    ASSERT_TRUE(AppInfoUtil::pathInfo(filePath).isHidden);
 }
 
 // Only the last path is checked after the pause

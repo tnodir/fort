@@ -401,6 +401,11 @@ bool fileExists(const QString &filePath)
     return QFileInfo::exists(filePath);
 }
 
+bool isFileHidden(const QString &filePath)
+{
+    return QFileInfo(filePath).isHidden();
+}
+
 qint64 fileSize(const QString &filePath)
 {
     return QFileInfo(filePath).size();

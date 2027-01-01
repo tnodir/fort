@@ -250,11 +250,17 @@ bool fileExists(const QString &appPath)
     return FileUtil::fileExists(appPath);
 }
 
-QString realFilePath(const QString &appPath)
+AppPathInfo pathInfo(const QString &appPath)
 {
     const Wow64FsRedirectionDisabler wow64FsRedirDisabler;
 
-    return FileUtil::fileExists(appPath) ? FileUtil::realPath(appPath) : QString();
+    if (!FileUtil::fileExists(appPath))
+        return {};
+
+    return {
+        .isHidden = FileUtil::isFileHidden(appPath),
+        .realPath = FileUtil::realPath(appPath),
+    };
 }
 
 QDateTime fileModTime(const QString &appPath, bool &fileExists)

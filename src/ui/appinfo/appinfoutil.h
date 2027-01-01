@@ -7,6 +7,13 @@
 class AppInfo;
 struct AppFileKey;
 
+struct AppPathInfo
+{
+    bool isHidden = false;
+
+    QString realPath; // in the file's actual case, empty for a missing file
+};
+
 namespace AppInfoUtil {
 
 bool getInfo(const QString &appPath, AppInfo &appInfo, bool withSign);
@@ -17,8 +24,7 @@ void doneThread();
 
 bool fileExists(const QString &appPath);
 
-// The path in its file's actual case, empty for a missing file
-QString realFilePath(const QString &appPath);
+AppPathInfo pathInfo(const QString &appPath);
 
 QDateTime fileModTime(const QString &appPath, bool &fileExists);
 
