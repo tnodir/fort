@@ -21,11 +21,11 @@ Translations: translate a `.ts` by the terms and style of the wiki's glossary (`
 
 ## Architecture
 
-One executable, several roles (`FortSettings`, `src/ui_bin/main.cpp`): the **service** (`isService()`: owns the driver and the databases, no GUI), the **UI client** (the tray/GUI process; not master when a service is present, `hasService()`), the **control client** (`hasControlCommand()`: forwards a CLI command to the running instance and exits). `isMaster() == !hasService() || isService()` decides which implementations get registered.
+One executable, several roles (`FortSettings`, `src/ui_bin/main.cpp`): the **service** (`isService()`: owns the driver and the databases, no GUI), the **UI client** (the tray/GUI process; not master when a service is present, `hasService()`), the **control client** (`hasControlCommand()`: forwards a CLI command to the running instance and exits; `FortCtl.exe` of `src/fortctl/` starts it for a console). `isMaster() == !hasService() || isService()` decides which implementations get registered.
 
 Read the area's `docs/agents/` file before changing it:
 
-- `ioc-rpc.md` — `IocContainer` (`Fort::dependency<T>()`), `setupServices()` in `fortmanager.cpp`, the client's `*Rpc` managers (`src/ui/rpc/`), the IPC, the control commands (`src/ui/control/`). **A manager method a client can invoke needs its `…Rpc` override and a `Control::Command` entry.**
+- `ioc-rpc.md` — `IocContainer` (`Fort::dependency<T>()`), `setupServices()` in `fortmanager.cpp`, the client's `*Rpc` managers (`src/ui/rpc/`), the IPC, the control commands (`src/ui/control/`), their errors, `--json` and help, `FortCtl`. **A manager method a client can invoke needs its `…Rpc` override and a `Control::Command` entry.**
 - `conf-pipeline.md` — the conf model (`src/ui/conf/`, `ConfManager`, the `Conf*Manager`s), its serialization into `fortconf.h` (`confbuffer.cpp`, `confutil.cpp`) by the `FORT_IOCTL_*` codes, the shared `src/driver/common/`, the Groups and Speed Limits, the Global Before/After Apps rules. **Changing `driver/common`'s layout, the IOCTL set or the log records needs both sides and a `DRIVER_VERSION` bump: once per release, in the release's first commit changing them, by the maintainer's request only (say it's needed unless it's bumped since the last release tag; don't bump it yourself).**
 - `conf-model.md` — the IP Addresses' `AddressGroup`s, a Program's Network Filters and Rules (`app.filters_text`, `FilterLine`, `app_rule`, the Rules tab), the Time Periods, the Hosts Zones with the `host()` filter (`HostRange`, `ADDHOSTIPS`).
 - `dns.md` — the DNS forwarder (`DnsManager`, `src/dns/`, the NRPT, the Block Zones, DNS over HTTPS/HTTP/3, the providers, `HostZonesDb`), the Connections' host names (`DnsClientManager`), the queries' processes by ETW (`DnsQueryProcessMatcher`).
@@ -66,5 +66,6 @@ Read the area's `docs/agents/` file before changing it:
 - Comment only what isn't evident from the code. Don't describe the change being made in the source, nor leave notes for the reviewer or issue numbers; a workaround for another product's bug names it. When editing an existing comment, keep its wording close to the original.
 - Implement the requested UI behavior only: ask before adding a convenience nobody asked for (switching tabs, moving the focus or selection, enabling/disabling controls by other state, guessed defaults), even if it seems obvious; mention it as an option instead.
 - Commit subjects are prefixed by area: `UI:`, `Driver:`, `Tests:`, `Deploy:`, `Installer:`, `README:` — e.g. `UI: ConfManager: Refactor save()`.
+- `deploy/data/AGENTS.md` is the installed guide for the users' AI agents, not instructions of this repository. A change of the order of the driver's checks (`common/fortconf_conn.c`, the ALE callout) changes its "How Fort decides" in the same commit; so does a change of the command line that it describes.
 - `ChangeLog` is maintained by hand at release time; don't edit it in feature commits.
 - App version lives in `src/version/fort_version.h` (`APP_VERSION_*` and `DRIVER_VERSION`).

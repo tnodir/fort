@@ -8,13 +8,48 @@
 
 #include <control/command/controlcommandmanager.h>
 #include <control/command/controlhelputil.h>
+#include <control/command/controlruletextutil.h>
 #include <control/control.h>
+#include <util/fileutil.h>
 
 class ControlHelpUtilTest : public Test
 {
 protected:
     static QJsonDocument json(const QStringList &args);
+
+    // The agents' guide, as it's installed
+    static QString agentsText();
+
+    // The lines of the Markdown's code blocks of the language, by blocks
+    static QStringList codeBlocks(const QString &text, const QString &language);
 };
+
+QString ControlHelpUtilTest::agentsText()
+{
+    QString text;
+    EXPECT_TRUE(FileUtil::readFile(":/data/AGENTS.md", text));
+
+    return text.replace("\r\n", "\n");
+}
+
+QStringList ControlHelpUtilTest::codeBlocks(const QString &text, const QString &language)
+{
+    const QStringList parts = ('\n' + text).split("\n```");
+
+    QStringList blocks;
+
+    // The odd parts are inside of the blocks
+    for (int i = 1; i < parts.size(); i += 2) {
+        const QString &part = parts.at(i);
+        const int pos = part.indexOf('\n');
+
+        if (language.isNull() || part.left(pos) == language) {
+            blocks.append(part.mid(pos + 1));
+        }
+    }
+
+    return blocks;
+}
 
 QJsonDocument ControlHelpUtilTest::json(const QStringList &args)
 {
@@ -102,4 +137,50 @@ TEST_F(ControlHelpUtilTest, sectionText)
     ASSERT_EQ(ControlHelpUtil::sectionText(text, "A"), "## A\na\n### Sub\nb");
     ASSERT_EQ(ControlHelpUtil::sectionText(text, "A B"), "## A B\nc");
     ASSERT_TRUE(ControlHelpUtil::sectionText(text, "Sub").isEmpty());
+}
+
+TEST_F(ControlHelpUtilTest, agentsSections)
+{
+    const QString text = agentsText();
+
+    ASSERT_FALSE(ControlHelpUtil::sectionText(text, "Rule texts").isEmpty());
+    ASSERT_FALSE(ControlHelpUtil::sectionText(text, "How Fort decides").isEmpty());
+
+    // A "## " line ends a section, even inside of a code block
+    for (const QString &block : codeBlocks(text, {})) {
+        ASSERT_FALSE(('\n' + block).contains("\n## ")) << block.toStdString();
+    }
+}
+
+TEST_F(ControlHelpUtilTest, agentsRuleTexts)
+{
+    const QStringList blocks = codeBlocks(agentsText(), "text");
+    ASSERT_FALSE(blocks.isEmpty());
+
+    for (const QString &block : blocks) {
+        ProcessCommandResult r;
+        ASSERT_TRUE(ControlRuleTextUtil::validateRuleText(r, block))
+                << block.toStdString() << r.errorMessage.toStdString();
+    }
+}
+
+TEST_F(ControlHelpUtilTest, agentsCommands)
+{
+    static const QString prefix("FortCtl ");
+
+    int count = 0;
+
+    for (const QString &block : codeBlocks(agentsText(), {})) {
+        for (const QString &line : block.split('\n')) {
+            const QString name = line.mid(prefix.size()).section(' ', 0, 0);
+
+            if (!line.startsWith(prefix) || name.startsWith('<'))
+                continue;
+
+            ASSERT_NE(Control::commandByName(name), Control::CommandNone) << line.toStdString();
+            ++count;
+        }
+    }
+
+    ASSERT_GT(count, 0);
 }

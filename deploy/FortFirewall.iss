@@ -73,6 +73,7 @@ Name: "portable"; Description: "{cm:Portable}"; Flags: unchecked
 [Files]
 Source: "build\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "data\*.ini"; DestDir: "{app}"; Flags: ignoreversion
+Source: "data\*.md"; DestDir: "{app}"; Flags: ignoreversion
 Source: "data\inst.tmp"; DestDir: "{app}"; Flags: ignoreversion deleteafterinstall
 
 [Dirs]
