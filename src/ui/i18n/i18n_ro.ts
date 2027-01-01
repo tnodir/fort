@@ -6255,6 +6255,61 @@ astfel încât Fort să îl vadă separat de celelalte servicii</translation>
     </message>
 </context>
 <context>
+    <name>SetupFileChecksPage</name>
+    <message>
+        <source>Cannot change the trust of the publishers: %1</source>
+        <translation>Nu se poate schimba încrederea în editori: %1</translation>
+    </message>
+    <message>
+        <source>File Checks</source>
+        <translation>Verificarea fișierelor</translation>
+    </message>
+    <message>
+        <source>Fort Firewall can check the programs&apos; files: who has signed them, whether they are replaced and how many antivirus engines detect them.</source>
+        <translation>Fort Firewall poate verifica fișierele programelor: cine le-a semnat, dacă au fost înlocuite și câte motoare antivirus le detectează.</translation>
+    </message>
+    <message>
+        <source>The trusted publishers are in the Publishers window, the rest is in the Options.</source>
+        <translation>Editorii de încredere sunt în fereastra Editori, restul este în Opțiuni.</translation>
+    </message>
+    <message>
+        <source>Trust the files of Windows</source>
+        <translation>Încredere în fișierele Windows</translation>
+    </message>
+    <message>
+        <source>Trust the other programs of Microsoft</source>
+        <translation>Încredere în celelalte programe Microsoft</translation>
+    </message>
+    <message>
+        <source>The programs and services signed by &quot;Microsoft Windows&quot; are allowed in any Filter Mode, the updates and telemetry of Windows too. Otherwise the new ones are asked about or blocked as any other program.
+The tools, which can run others&apos; code or download files, e.g. PowerShell and curl, aren&apos;t covered. The programs already in the Programs list keep their action.</source>
+        <translation>Programele și serviciile semnate de „Microsoft Windows” sunt permise în orice Mod de filtrare, inclusiv actualizările și telemetria Windows. Altfel, se întreabă despre cele noi sau sunt blocate ca orice alt program.
+Nu sunt incluse instrumentele care pot rula cod străin sau pot descărca fișiere, de ex. PowerShell și curl. Programele aflate deja în lista Programe își păstrează acțiunea.</translation>
+    </message>
+    <message>
+        <source>The programs signed by &quot;Microsoft Corporation&quot;, e.g. Edge, Office and Visual Studio, are allowed likewise. Some of them can run others&apos; code too, e.g. the macros of Office and the extensions of Visual Studio Code.</source>
+        <translation>Programele semnate de „Microsoft Corporation”, de ex. Edge, Office și Visual Studio, sunt permise la fel. Unele dintre ele pot rula și cod străin, de ex. macrocomenzile Office și extensiile Visual Studio Code.</translation>
+    </message>
+    <message>
+        <source>When an allowed program&apos;s file is replaced, ask about the program again. An update signed by the same publisher isn&apos;t asked about.</source>
+        <translation>Când fișierul unui program permis este înlocuit, se întreabă din nou despre program. Despre o actualizare semnată de același editor nu se întreabă.</translation>
+    </message>
+    <message>
+        <source>Shows how many antivirus engines detect a program&apos;s file. Only the file&apos;s SHA-256 is sent, not the file.
+It doesn&apos;t depend on the publishers: the result is only shown, it neither allows nor blocks the program.</source>
+        <translation>Arată câte motoare antivirus detectează fișierul unui program. Se trimite doar SHA-256 al fișierului, nu fișierul.
+Nu depinde de editori: rezultatul este doar afișat, nu permite și nu blochează programul.</translation>
+    </message>
+    <message>
+        <source>The programs allowed by a trusted publisher don&apos;t show the alert window, so they aren&apos;t checked automatically.</source>
+        <translation>Programele permise printr-un editor de încredere nu afișează fereastra de alertă, deci nu sunt verificate automat.</translation>
+    </message>
+    <message>
+        <source>Nothing is checked without the key: get it in your VirusTotal account.</source>
+        <translation>Fără cheie nu se verifică nimic: o obțineți din contul dvs. VirusTotal.</translation>
+    </message>
+</context>
+<context>
     <name>SetupFilterModePage</name>
     <message>
         <source>Filter Mode</source>

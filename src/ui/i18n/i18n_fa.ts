@@ -6254,6 +6254,61 @@ so Fort can see it separately from the other services</source>
     </message>
 </context>
 <context>
+    <name>SetupFileChecksPage</name>
+    <message>
+        <source>Cannot change the trust of the publishers: %1</source>
+        <translation>امکان تغییر اعتماد به ناشران نیست: %1</translation>
+    </message>
+    <message>
+        <source>File Checks</source>
+        <translation>بررسی فایل‌ها</translation>
+    </message>
+    <message>
+        <source>Fort Firewall can check the programs&apos; files: who has signed them, whether they are replaced and how many antivirus engines detect them.</source>
+        <translation>Fort Firewall می‌تواند فایل‌های برنامه‌ها را بررسی کند: چه کسی آن‌ها را امضا کرده، آیا جایگزین شده‌اند و چند موتور ضدویروس آن‌ها را شناسایی می‌کنند.</translation>
+    </message>
+    <message>
+        <source>The trusted publishers are in the Publishers window, the rest is in the Options.</source>
+        <translation>ناشران مورد اعتماد در پنجره ناشران و بقیه در تنظیمات هستند.</translation>
+    </message>
+    <message>
+        <source>Trust the files of Windows</source>
+        <translation>اعتماد به فایل‌های Windows</translation>
+    </message>
+    <message>
+        <source>Trust the other programs of Microsoft</source>
+        <translation>اعتماد به دیگر برنامه‌های Microsoft</translation>
+    </message>
+    <message>
+        <source>The programs and services signed by &quot;Microsoft Windows&quot; are allowed in any Filter Mode, the updates and telemetry of Windows too. Otherwise the new ones are asked about or blocked as any other program.
+The tools, which can run others&apos; code or download files, e.g. PowerShell and curl, aren&apos;t covered. The programs already in the Programs list keep their action.</source>
+        <translation>برنامه‌ها و سرویس‌های امضاشده توسط «Microsoft Windows» در هر حالت فیلتری مجاز هستند، از جمله به‌روزرسانی‌ها و تله‌متری Windows. در غیر این صورت، مانند هر برنامه دیگری درباره موارد جدید پرسیده می‌شود یا مسدود می‌شوند.
+ابزارهایی که می‌توانند کد دیگران را اجرا یا فایل بارگیری کنند، مانند PowerShell و curl، شامل نمی‌شوند. برنامه‌هایی که از قبل در فهرست برنامه‌ها هستند اقدام خود را حفظ می‌کنند.</translation>
+    </message>
+    <message>
+        <source>The programs signed by &quot;Microsoft Corporation&quot;, e.g. Edge, Office and Visual Studio, are allowed likewise. Some of them can run others&apos; code too, e.g. the macros of Office and the extensions of Visual Studio Code.</source>
+        <translation>برنامه‌های امضاشده توسط «Microsoft Corporation»، مانند Edge، Office و Visual Studio، به همین ترتیب مجاز هستند. برخی از آن‌ها نیز می‌توانند کد دیگران را اجرا کنند، مانند ماکروهای Office و افزونه‌های Visual Studio Code.</translation>
+    </message>
+    <message>
+        <source>When an allowed program&apos;s file is replaced, ask about the program again. An update signed by the same publisher isn&apos;t asked about.</source>
+        <translation>وقتی فایل یک برنامه مجاز جایگزین شود، دوباره درباره برنامه پرسیده می‌شود. درباره به‌روزرسانی امضاشده توسط همان ناشر پرسیده نمی‌شود.</translation>
+    </message>
+    <message>
+        <source>Shows how many antivirus engines detect a program&apos;s file. Only the file&apos;s SHA-256 is sent, not the file.
+It doesn&apos;t depend on the publishers: the result is only shown, it neither allows nor blocks the program.</source>
+        <translation>نشان می‌دهد چند موتور ضدویروس فایل برنامه را شناسایی می‌کنند. فقط SHA-256 فایل ارسال می‌شود، نه خود فایل.
+به ناشران وابسته نیست: نتیجه فقط نمایش داده می‌شود و برنامه را نه مجاز و نه مسدود می‌کند.</translation>
+    </message>
+    <message>
+        <source>The programs allowed by a trusted publisher don&apos;t show the alert window, so they aren&apos;t checked automatically.</source>
+        <translation>برنامه‌هایی که از طریق ناشر مورد اعتماد مجاز می‌شوند پنجره هشدار را نشان نمی‌دهند، بنابراین به‌طور خودکار بررسی نمی‌شوند.</translation>
+    </message>
+    <message>
+        <source>Nothing is checked without the key: get it in your VirusTotal account.</source>
+        <translation>بدون کلید چیزی بررسی نمی‌شود: آن را از حساب VirusTotal خود دریافت کنید.</translation>
+    </message>
+</context>
+<context>
     <name>SetupFilterModePage</name>
     <message>
         <source>Filter Mode</source>

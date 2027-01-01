@@ -6254,6 +6254,61 @@ Fort가 다른 서비스와 별도로 볼 수 있게 함</translation>
     </message>
 </context>
 <context>
+    <name>SetupFileChecksPage</name>
+    <message>
+        <source>Cannot change the trust of the publishers: %1</source>
+        <translation>게시자의 신뢰를 변경할 수 없습니다: %1</translation>
+    </message>
+    <message>
+        <source>File Checks</source>
+        <translation>파일 검사</translation>
+    </message>
+    <message>
+        <source>Fort Firewall can check the programs&apos; files: who has signed them, whether they are replaced and how many antivirus engines detect them.</source>
+        <translation>Fort Firewall은 프로그램의 파일을 검사할 수 있습니다: 누가 서명했는지, 파일이 바뀌었는지, 몇 개의 바이러스 백신 엔진이 탐지하는지 확인합니다.</translation>
+    </message>
+    <message>
+        <source>The trusted publishers are in the Publishers window, the rest is in the Options.</source>
+        <translation>신뢰할 수 있는 게시자는 게시자 창에, 나머지는 옵션에 있습니다.</translation>
+    </message>
+    <message>
+        <source>Trust the files of Windows</source>
+        <translation>Windows 파일 신뢰</translation>
+    </message>
+    <message>
+        <source>Trust the other programs of Microsoft</source>
+        <translation>Microsoft의 다른 프로그램 신뢰</translation>
+    </message>
+    <message>
+        <source>The programs and services signed by &quot;Microsoft Windows&quot; are allowed in any Filter Mode, the updates and telemetry of Windows too. Otherwise the new ones are asked about or blocked as any other program.
+The tools, which can run others&apos; code or download files, e.g. PowerShell and curl, aren&apos;t covered. The programs already in the Programs list keep their action.</source>
+        <translation>&quot;Microsoft Windows&quot;가 서명한 프로그램과 서비스는 Windows 업데이트와 원격 분석을 포함하여 모든 필터 모드에서 허용됩니다. 신뢰하지 않으면 새 항목은 다른 프로그램과 마찬가지로 묻거나 차단됩니다.
+PowerShell, curl 등 다른 사람의 코드를 실행하거나 파일을 다운로드할 수 있는 도구는 포함되지 않습니다. 프로그램 목록에 이미 있는 프로그램은 자체 동작을 유지합니다.</translation>
+    </message>
+    <message>
+        <source>The programs signed by &quot;Microsoft Corporation&quot;, e.g. Edge, Office and Visual Studio, are allowed likewise. Some of them can run others&apos; code too, e.g. the macros of Office and the extensions of Visual Studio Code.</source>
+        <translation>Edge, Office, Visual Studio 등 &quot;Microsoft Corporation&quot;이 서명한 프로그램도 같은 방식으로 허용됩니다. Office 매크로나 Visual Studio Code 확장처럼 다른 사람의 코드를 실행할 수 있는 프로그램도 있습니다.</translation>
+    </message>
+    <message>
+        <source>When an allowed program&apos;s file is replaced, ask about the program again. An update signed by the same publisher isn&apos;t asked about.</source>
+        <translation>허용된 프로그램의 파일이 바뀌면 그 프로그램에 대해 다시 묻습니다. 같은 게시자가 서명한 업데이트는 묻지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Shows how many antivirus engines detect a program&apos;s file. Only the file&apos;s SHA-256 is sent, not the file.
+It doesn&apos;t depend on the publishers: the result is only shown, it neither allows nor blocks the program.</source>
+        <translation>프로그램의 파일을 탐지하는 바이러스 백신 엔진의 수를 표시합니다. 파일은 전송하지 않고 파일의 SHA-256만 전송합니다.
+게시자와는 관계가 없습니다: 결과는 표시만 되며 프로그램을 허용하거나 차단하지 않습니다.</translation>
+    </message>
+    <message>
+        <source>The programs allowed by a trusted publisher don&apos;t show the alert window, so they aren&apos;t checked automatically.</source>
+        <translation>신뢰할 수 있는 게시자로 허용된 프로그램은 알림 창을 표시하지 않으므로 자동으로 검사되지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Nothing is checked without the key: get it in your VirusTotal account.</source>
+        <translation>키가 없으면 아무것도 검사하지 않습니다: VirusTotal 계정에서 키를 받으세요.</translation>
+    </message>
+</context>
+<context>
     <name>SetupFilterModePage</name>
     <message>
         <source>Filter Mode</source>

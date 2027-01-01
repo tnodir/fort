@@ -6255,6 +6255,61 @@ da jo Fort vidi ločeno od drugih storitev</translation>
     </message>
 </context>
 <context>
+    <name>SetupFileChecksPage</name>
+    <message>
+        <source>Cannot change the trust of the publishers: %1</source>
+        <translation>Zaupanja izdajateljem ni mogoče spremeniti: %1</translation>
+    </message>
+    <message>
+        <source>File Checks</source>
+        <translation>Preverjanje datotek</translation>
+    </message>
+    <message>
+        <source>Fort Firewall can check the programs&apos; files: who has signed them, whether they are replaced and how many antivirus engines detect them.</source>
+        <translation>Fort Firewall lahko preverja datoteke programov: kdo jih je podpisal, ali so bile zamenjane in koliko protivirusnih pogonov jih zazna.</translation>
+    </message>
+    <message>
+        <source>The trusted publishers are in the Publishers window, the rest is in the Options.</source>
+        <translation>Zaupanja vredni izdajatelji so v oknu Izdajatelji, ostalo je v Možnostih.</translation>
+    </message>
+    <message>
+        <source>Trust the files of Windows</source>
+        <translation>Zaupaj datotekam sistema Windows</translation>
+    </message>
+    <message>
+        <source>Trust the other programs of Microsoft</source>
+        <translation>Zaupaj drugim programom družbe Microsoft</translation>
+    </message>
+    <message>
+        <source>The programs and services signed by &quot;Microsoft Windows&quot; are allowed in any Filter Mode, the updates and telemetry of Windows too. Otherwise the new ones are asked about or blocked as any other program.
+The tools, which can run others&apos; code or download files, e.g. PowerShell and curl, aren&apos;t covered. The programs already in the Programs list keep their action.</source>
+        <translation>Programi in storitve s podpisom &quot;Microsoft Windows&quot; so dovoljeni v vsakem Načinu filtra, tudi posodobitve in telemetrija sistema Windows. Sicer so za nove vprašanja ali pa so blokirani kot vsak drug program.
+To ne velja za orodja, ki lahko izvajajo tujo kodo ali prenašajo datoteke, npr. PowerShell in curl. Programi, ki so že na seznamu Programi, ohranijo svojo akcijo.</translation>
+    </message>
+    <message>
+        <source>The programs signed by &quot;Microsoft Corporation&quot;, e.g. Edge, Office and Visual Studio, are allowed likewise. Some of them can run others&apos; code too, e.g. the macros of Office and the extensions of Visual Studio Code.</source>
+        <translation>Programi s podpisom &quot;Microsoft Corporation&quot;, npr. Edge, Office in Visual Studio, so dovoljeni enako. Nekateri med njimi lahko prav tako izvajajo tujo kodo, npr. makri v Officeu in razširitve za Visual Studio Code.</translation>
+    </message>
+    <message>
+        <source>When an allowed program&apos;s file is replaced, ask about the program again. An update signed by the same publisher isn&apos;t asked about.</source>
+        <translation>Ko je datoteka dovoljenega programa zamenjana, se za program znova prikaže vprašanje. Za posodobitev s podpisom istega izdajatelja ni vprašanja.</translation>
+    </message>
+    <message>
+        <source>Shows how many antivirus engines detect a program&apos;s file. Only the file&apos;s SHA-256 is sent, not the file.
+It doesn&apos;t depend on the publishers: the result is only shown, it neither allows nor blocks the program.</source>
+        <translation>Prikaže, koliko protivirusnih pogonov zazna datoteko programa. Pošlje se samo SHA-256 datoteke, ne datoteka.
+To ni odvisno od izdajateljev: rezultat se samo prikaže, programa ne dovoli in ne blokira.</translation>
+    </message>
+    <message>
+        <source>The programs allowed by a trusted publisher don&apos;t show the alert window, so they aren&apos;t checked automatically.</source>
+        <translation>Programi, dovoljeni po zaupanja vrednem izdajatelju, ne prikažejo okna z opozorili, zato se ne preverijo samodejno.</translation>
+    </message>
+    <message>
+        <source>Nothing is checked without the key: get it in your VirusTotal account.</source>
+        <translation>Brez ključa se nič ne preveri: dobite ga v svojem računu VirusTotal.</translation>
+    </message>
+</context>
+<context>
     <name>SetupFilterModePage</name>
     <message>
         <source>Filter Mode</source>

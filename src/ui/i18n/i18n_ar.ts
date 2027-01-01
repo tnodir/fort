@@ -6254,6 +6254,61 @@ so Fort can see it separately from the other services</source>
     </message>
 </context>
 <context>
+    <name>SetupFileChecksPage</name>
+    <message>
+        <source>Cannot change the trust of the publishers: %1</source>
+        <translation>تعذر تغيير الوثوق بالناشرين: %1</translation>
+    </message>
+    <message>
+        <source>File Checks</source>
+        <translation>فحص الملفات</translation>
+    </message>
+    <message>
+        <source>Fort Firewall can check the programs&apos; files: who has signed them, whether they are replaced and how many antivirus engines detect them.</source>
+        <translation>يمكن لـ Fort Firewall فحص ملفات البرامج: من وقّعها، وهل استُبدلت، وكم عدد محركات مكافحة الفيروسات التي تكتشفها.</translation>
+    </message>
+    <message>
+        <source>The trusted publishers are in the Publishers window, the rest is in the Options.</source>
+        <translation>الناشرون الموثوقون في نافذة الناشرون، والباقي في الخيارات.</translation>
+    </message>
+    <message>
+        <source>Trust the files of Windows</source>
+        <translation>الوثوق بملفات Windows</translation>
+    </message>
+    <message>
+        <source>Trust the other programs of Microsoft</source>
+        <translation>الوثوق ببرامج Microsoft الأخرى</translation>
+    </message>
+    <message>
+        <source>The programs and services signed by &quot;Microsoft Windows&quot; are allowed in any Filter Mode, the updates and telemetry of Windows too. Otherwise the new ones are asked about or blocked as any other program.
+The tools, which can run others&apos; code or download files, e.g. PowerShell and curl, aren&apos;t covered. The programs already in the Programs list keep their action.</source>
+        <translation>يُسمح بالبرامج والخدمات الموقّعة من &quot;Microsoft Windows&quot; في أي نمط للمرشّح، بما فيها تحديثات Windows وبيانات القياس عن بُعد. وإلا فيُسأل عن الجديدة منها أو تُحظر كأي برنامج آخر.
+لا يشمل ذلك الأدوات التي يمكنها تشغيل تعليمات برمجية خارجية أو تنزيل الملفات، مثل PowerShell و curl. البرامج الموجودة بالفعل في قائمة البرامج تحتفظ بإجرائها.</translation>
+    </message>
+    <message>
+        <source>The programs signed by &quot;Microsoft Corporation&quot;, e.g. Edge, Office and Visual Studio, are allowed likewise. Some of them can run others&apos; code too, e.g. the macros of Office and the extensions of Visual Studio Code.</source>
+        <translation>يُسمح بالطريقة نفسها بالبرامج الموقّعة من &quot;Microsoft Corporation&quot;، مثل Edge و Office و Visual Studio. يمكن لبعضها أيضًا تشغيل تعليمات برمجية خارجية، مثل وحدات ماكرو Office وإضافات Visual Studio Code.</translation>
+    </message>
+    <message>
+        <source>When an allowed program&apos;s file is replaced, ask about the program again. An update signed by the same publisher isn&apos;t asked about.</source>
+        <translation>عند استبدال ملف برنامج مسموح به، يُسأل عن البرنامج مجددًا. لا يُسأل عن التحديث الموقّع من الناشر نفسه.</translation>
+    </message>
+    <message>
+        <source>Shows how many antivirus engines detect a program&apos;s file. Only the file&apos;s SHA-256 is sent, not the file.
+It doesn&apos;t depend on the publishers: the result is only shown, it neither allows nor blocks the program.</source>
+        <translation>يعرض عدد محركات مكافحة الفيروسات التي تكتشف ملف البرنامج. يتم إرسال SHA-256 للملف فقط، وليس الملف.
+لا يعتمد ذلك على الناشرين: تُعرض النتيجة فقط، ولا تسمح بالبرنامج ولا تحظره.</translation>
+    </message>
+    <message>
+        <source>The programs allowed by a trusted publisher don&apos;t show the alert window, so they aren&apos;t checked automatically.</source>
+        <translation>البرامج المسموح بها بواسطة ناشر موثوق لا تعرض نافذة التنبيه، لذا لا يتم فحصها تلقائيًا.</translation>
+    </message>
+    <message>
+        <source>Nothing is checked without the key: get it in your VirusTotal account.</source>
+        <translation>لا يتم فحص أي شيء بدون المفتاح: احصل عليه من حسابك في VirusTotal.</translation>
+    </message>
+</context>
+<context>
     <name>SetupFilterModePage</name>
     <message>
         <source>Filter Mode</source>

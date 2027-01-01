@@ -6255,6 +6255,61 @@ so Fort can see it separately from the other services</source>
     </message>
 </context>
 <context>
+    <name>SetupFileChecksPage</name>
+    <message>
+        <source>Cannot change the trust of the publishers: %1</source>
+        <translation>Không thể thay đổi sự tin cậy đối với các nhà phát hành: %1</translation>
+    </message>
+    <message>
+        <source>File Checks</source>
+        <translation>Kiểm tra tệp</translation>
+    </message>
+    <message>
+        <source>Fort Firewall can check the programs&apos; files: who has signed them, whether they are replaced and how many antivirus engines detect them.</source>
+        <translation>Fort Firewall có thể kiểm tra tệp của các chương trình: ai đã ký, tệp có bị thay thế không và có bao nhiêu công cụ diệt virus phát hiện chúng.</translation>
+    </message>
+    <message>
+        <source>The trusted publishers are in the Publishers window, the rest is in the Options.</source>
+        <translation>Các nhà phát hành tin cậy nằm trong cửa sổ Nhà phát hành, phần còn lại nằm trong Tùy chọn.</translation>
+    </message>
+    <message>
+        <source>Trust the files of Windows</source>
+        <translation>Tin cậy các tệp của Windows</translation>
+    </message>
+    <message>
+        <source>Trust the other programs of Microsoft</source>
+        <translation>Tin cậy các chương trình khác của Microsoft</translation>
+    </message>
+    <message>
+        <source>The programs and services signed by &quot;Microsoft Windows&quot; are allowed in any Filter Mode, the updates and telemetry of Windows too. Otherwise the new ones are asked about or blocked as any other program.
+The tools, which can run others&apos; code or download files, e.g. PowerShell and curl, aren&apos;t covered. The programs already in the Programs list keep their action.</source>
+        <translation>Các chương trình và dịch vụ do &quot;Microsoft Windows&quot; ký được cho phép trong mọi Chế độ lọc, kể cả các bản cập nhật và dữ liệu đo từ xa của Windows. Nếu không, những chương trình mới sẽ bị hỏi hoặc bị chặn như mọi chương trình khác.
+Không bao gồm các công cụ có thể chạy mã của bên khác hoặc tải tệp xuống, ví dụ PowerShell và curl. Các chương trình đã có trong danh sách Chương trình giữ nguyên hành động của chúng.</translation>
+    </message>
+    <message>
+        <source>The programs signed by &quot;Microsoft Corporation&quot;, e.g. Edge, Office and Visual Studio, are allowed likewise. Some of them can run others&apos; code too, e.g. the macros of Office and the extensions of Visual Studio Code.</source>
+        <translation>Các chương trình do &quot;Microsoft Corporation&quot; ký, ví dụ Edge, Office và Visual Studio, cũng được cho phép như vậy. Một số trong đó cũng có thể chạy mã của bên khác, ví dụ macro của Office và tiện ích mở rộng của Visual Studio Code.</translation>
+    </message>
+    <message>
+        <source>When an allowed program&apos;s file is replaced, ask about the program again. An update signed by the same publisher isn&apos;t asked about.</source>
+        <translation>Khi tệp của một chương trình được cho phép bị thay thế, chương trình đó sẽ bị hỏi lại. Bản cập nhật do cùng nhà phát hành ký thì không bị hỏi.</translation>
+    </message>
+    <message>
+        <source>Shows how many antivirus engines detect a program&apos;s file. Only the file&apos;s SHA-256 is sent, not the file.
+It doesn&apos;t depend on the publishers: the result is only shown, it neither allows nor blocks the program.</source>
+        <translation>Hiển thị có bao nhiêu công cụ diệt virus phát hiện tệp của chương trình. Chỉ gửi SHA-256 của tệp, không gửi tệp.
+Việc này không phụ thuộc vào các nhà phát hành: kết quả chỉ được hiển thị, không cho phép cũng không chặn chương trình.</translation>
+    </message>
+    <message>
+        <source>The programs allowed by a trusted publisher don&apos;t show the alert window, so they aren&apos;t checked automatically.</source>
+        <translation>Các chương trình được cho phép theo nhà phát hành tin cậy không hiển thị cửa sổ cảnh báo, nên không được kiểm tra tự động.</translation>
+    </message>
+    <message>
+        <source>Nothing is checked without the key: get it in your VirusTotal account.</source>
+        <translation>Không có khóa thì không có gì được kiểm tra: hãy lấy khóa trong tài khoản VirusTotal của bạn.</translation>
+    </message>
+</context>
+<context>
     <name>SetupFilterModePage</name>
     <message>
         <source>Filter Mode</source>

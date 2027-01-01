@@ -6255,6 +6255,61 @@ so Fort can see it separately from the other services</source>
     </message>
 </context>
 <context>
+    <name>SetupFileChecksPage</name>
+    <message>
+        <source>Cannot change the trust of the publishers: %1</source>
+        <translation>Не удалось изменить доверие к издателям: %1</translation>
+    </message>
+    <message>
+        <source>File Checks</source>
+        <translation>Проверка файлов</translation>
+    </message>
+    <message>
+        <source>Fort Firewall can check the programs&apos; files: who has signed them, whether they are replaced and how many antivirus engines detect them.</source>
+        <translation>Fort Firewall может проверять файлы программ: кто их подписал, не подменены ли они и сколько антивирусных движков обнаруживают в них угрозу.</translation>
+    </message>
+    <message>
+        <source>The trusted publishers are in the Publishers window, the rest is in the Options.</source>
+        <translation>Доверенные издатели находятся в окне &quot;Издатели&quot;, остальное — в Опциях.</translation>
+    </message>
+    <message>
+        <source>Trust the files of Windows</source>
+        <translation>Доверять файлам Windows</translation>
+    </message>
+    <message>
+        <source>Trust the other programs of Microsoft</source>
+        <translation>Доверять другим программам Microsoft</translation>
+    </message>
+    <message>
+        <source>The programs and services signed by &quot;Microsoft Windows&quot; are allowed in any Filter Mode, the updates and telemetry of Windows too. Otherwise the new ones are asked about or blocked as any other program.
+The tools, which can run others&apos; code or download files, e.g. PowerShell and curl, aren&apos;t covered. The programs already in the Programs list keep their action.</source>
+        <translation>Программы и службы с подписью &quot;Microsoft Windows&quot; разрешены в любом режиме фильтра, в том числе обновления и телеметрия Windows. Иначе по новым задаётся вопрос или они блокируются, как любая другая программа.
+Это не касается инструментов, которые могут выполнять чужой код или загружать файлы, например PowerShell и curl. Программы, которые уже есть в списке Программ, сохраняют своё действие.</translation>
+    </message>
+    <message>
+        <source>The programs signed by &quot;Microsoft Corporation&quot;, e.g. Edge, Office and Visual Studio, are allowed likewise. Some of them can run others&apos; code too, e.g. the macros of Office and the extensions of Visual Studio Code.</source>
+        <translation>Программы с подписью &quot;Microsoft Corporation&quot;, например Edge, Office и Visual Studio, разрешаются так же. Некоторые из них тоже могут выполнять чужой код, например макросы Office и расширения Visual Studio Code.</translation>
+    </message>
+    <message>
+        <source>When an allowed program&apos;s file is replaced, ask about the program again. An update signed by the same publisher isn&apos;t asked about.</source>
+        <translation>Если файл разрешённой программы подменён, по ней снова задаётся вопрос. По обновлению с подписью того же издателя вопрос не задаётся.</translation>
+    </message>
+    <message>
+        <source>Shows how many antivirus engines detect a program&apos;s file. Only the file&apos;s SHA-256 is sent, not the file.
+It doesn&apos;t depend on the publishers: the result is only shown, it neither allows nor blocks the program.</source>
+        <translation>Показывает, сколько антивирусных движков обнаруживают угрозу в файле программы. Отправляется только SHA-256 файла, а не сам файл.
+Это не зависит от издателей: результат только показывается, он не разрешает и не блокирует программу.</translation>
+    </message>
+    <message>
+        <source>The programs allowed by a trusted publisher don&apos;t show the alert window, so they aren&apos;t checked automatically.</source>
+        <translation>Программы, разрешённые по доверенному издателю, не вызывают окно оповещения, поэтому автоматически не проверяются.</translation>
+    </message>
+    <message>
+        <source>Nothing is checked without the key: get it in your VirusTotal account.</source>
+        <translation>Без ключа ничего не проверяется: получите его в своей учётной записи VirusTotal.</translation>
+    </message>
+</context>
+<context>
     <name>SetupFilterModePage</name>
     <message>
         <source>Filter Mode</source>
