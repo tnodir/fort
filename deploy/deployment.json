@@ -3,6 +3,7 @@
 		"${TARGET}": {
 			"fort": [
 				"${BUILD}/build-${CONFIG}/ui_bin/FortFirewall.exe",
+				"${BUILD}/build-${CONFIG}/fortctl/FortCtl.exe",
 				"${ROOT}/src/ui/i18n | *.qm |"
 			]
 		},

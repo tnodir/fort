@@ -2,11 +2,14 @@ TEMPLATE = subdirs
 
 SUBDIRS += \
     dns \
+    fortctl \
     proxy \
     ui \
     ui_bin
 
 dns.file = dns/FortFirewallDns.pro
+
+fortctl.file = fortctl/FortCtl.pro
 
 proxy.file = proxy/FortFirewallProxy.pro
 

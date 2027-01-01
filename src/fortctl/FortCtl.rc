@@ -1,0 +1,10 @@
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+
+#include "../version/fort_version.h"
+
+#define VER_FILEDESCRIPTION_STR     APP_NAME " Command Line"
+#define VER_INTERNALNAME_STR        "FortCtl"
+#define VER_ORIGINALFILENAME_STR    "FortCtl.exe"
+
+#include "../version/fort_versioninfo.rc"

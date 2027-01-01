@@ -1,7 +1,7 @@
 @cd %~dp0
 @echo off
 
-@set APP_PATH=..\build\FortFirewall.exe
+@set APP_PATH=..\build\FortFirewall.exe ..\build\FortCtl.exe
 
 @call sign-env-certum.bat
 
