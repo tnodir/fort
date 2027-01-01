@@ -6888,6 +6888,13 @@ Mất gói tin: %2</translation>
     </message>
 </context>
 <context>
+    <name>TextRange</name>
+    <message>
+        <source>Bad value</source>
+        <translation>Giá trị sai</translation>
+    </message>
+</context>
+<context>
     <name>TimePeriodEditDialog</name>
     <message>
         <source>Name:</source>

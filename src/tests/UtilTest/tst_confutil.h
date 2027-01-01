@@ -2692,6 +2692,23 @@ TEST_F(ConfUtilTest, ruleTextErrorTooManyValues)
     ASSERT_TRUE(confBuf.validateRuleText("tcp(" + ports.join(',') + ')'));
 }
 
+TEST_F(ConfUtilTest, ruleTextErrorBadValue)
+{
+    for (const char *name :
+            { "act", "area", "country", "dir", "ip_ver", "opt", "profile", "zones" }) {
+        const QString ruleText = QString("%1(foo)").arg(name);
+
+        ConfBuffer confBuf;
+        ASSERT_FALSE(confBuf.validateRuleText(ruleText)) << name;
+
+        const int column = int(ruleText.indexOf("foo")) + 1;
+
+        ASSERT_EQ(confBuf.errorMessage(),
+                QString("Line 1, column %1: Bad value (line='foo')").arg(column))
+                << name;
+    }
+}
+
 TEST_F(ConfUtilTest, ruleSetsLoop)
 {
     const QList<Rule> rules = {

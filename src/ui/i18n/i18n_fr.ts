@@ -6888,6 +6888,13 @@ Perte de paquets : %2</translation>
     </message>
 </context>
 <context>
+    <name>TextRange</name>
+    <message>
+        <source>Bad value</source>
+        <translation>Mauvaise valeur</translation>
+    </message>
+</context>
+<context>
     <name>TimePeriodEditDialog</name>
     <message>
         <source>Name:</source>

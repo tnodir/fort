@@ -104,14 +104,10 @@ bool isAppRuleEmpty(const Rule &rule)
 
 bool setRangeError(RuleFilterError &error, const RuleFilter &ruleFilter, const ValueRange &range)
 {
-    // Not each range has a message
-    const QString message =
-            range.errorMessage().isEmpty() ? QString("Bad value") : range.errorMessage();
-
     error = {
         .filterType = ruleFilter.type,
         .value = ruleFilter.values.value(range.errorLineNo() - 1), // a range's line is a value
-        .message = QString("%1 (%2)").arg(message, range.errorDetails()),
+        .message = QString("%1 (%2)").arg(range.errorMessage(), range.errorDetails()),
     };
 
     return false;

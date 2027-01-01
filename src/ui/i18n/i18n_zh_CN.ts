@@ -6884,6 +6884,13 @@ Packet loss: %2</source>
     </message>
 </context>
 <context>
+    <name>TextRange</name>
+    <message>
+        <source>Bad value</source>
+        <translation>无效值</translation>
+    </message>
+</context>
+<context>
     <name>TimePeriodEditDialog</name>
     <message>
         <source>Name:</source>

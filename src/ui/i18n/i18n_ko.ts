@@ -6887,6 +6887,13 @@ Packet loss: %2</source>
     </message>
 </context>
 <context>
+    <name>TextRange</name>
+    <message>
+        <source>Bad value</source>
+        <translation>잘못된 값</translation>
+    </message>
+</context>
+<context>
     <name>TimePeriodEditDialog</name>
     <message>
         <source>Name:</source>

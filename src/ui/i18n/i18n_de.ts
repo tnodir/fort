@@ -6890,6 +6890,13 @@ Paketverlust: %2</translation>
     </message>
 </context>
 <context>
+    <name>TextRange</name>
+    <message>
+        <source>Bad value</source>
+        <translation>Ungültiger Wert</translation>
+    </message>
+</context>
+<context>
     <name>TimePeriodEditDialog</name>
     <message>
         <source>Name:</source>

@@ -12,6 +12,10 @@ bool TextRange::fromList(const StringViewList &list, bool /*sort*/)
     clear();
 
     return parseLines(list, [&](const QStringView line) {
-        return parseText(line.toString().toUpper()) == ErrorOk;
+        if (parseText(line.toString().toUpper()) == ErrorOk)
+            return true;
+
+        setErrorMessage(tr("Bad value"));
+        return false;
     });
 }
