@@ -3,6 +3,7 @@
 
 #include <appinfo/appinfo.h>
 #include <conf/app.h>
+#include <form/controls/clickguard.h>
 
 #include "progbasepage.h"
 
@@ -33,6 +34,9 @@ public:
     void selectAction(App::Action action);
     void saveAction(App::Action action);
     void saveTimedAllow(int minutes);
+
+    // Not by a click at a button just moved under the cursor
+    bool canSaveByClick() const { return !m_clickGuard.isActive(); }
 
 public slots:
     bool validateFields() const override;
@@ -150,6 +154,9 @@ private:
 
 private:
     bool m_isStoredName = false; // filled before the file's check
+
+    // Since the buttons' moving by the file's late check
+    ClickGuard m_clickGuard;
 
     AppPathChecker *m_pathChecker = nullptr;
 

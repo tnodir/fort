@@ -678,6 +678,7 @@ HEADERS += \
     form/controls/applinks.h \
     form/controls/checkspincombo.h \
     form/controls/clickablemenu.h \
+    form/controls/clickguard.h \
     form/controls/clipcontainer.h \
     form/controls/combobox.h \
     form/controls/controlutil.h \

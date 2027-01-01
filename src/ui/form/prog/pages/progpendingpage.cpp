@@ -1,6 +1,5 @@
 #include "progpendingpage.h"
 
-#include <QApplication>
 #include <QGridLayout>
 #include <QGroupBox>
 #include <QLabel>
@@ -188,7 +187,7 @@ void ProgPendingPage::moveToPending()
 {
     m_cards.moveToPending();
 
-    m_replaceTimer.start();
+    m_clickGuard.start();
 
     updateCard();
 }
@@ -210,7 +209,7 @@ void ProgPendingPage::onPageInitialize(const App &app)
 
         m_connListModel->loadApp(app);
 
-        m_replaceTimer.start();
+        m_clickGuard.start();
     }
 
     updateCard();
@@ -821,7 +820,7 @@ void ProgPendingPage::onPathChecked(const AppPathChecker &pathChecker, Suspiciou
 
     // The buttons below are moved under the cursor
     if (wasHidden != field->isHidden()) {
-        m_replaceTimer.start();
+        m_clickGuard.start();
     }
 }
 
@@ -834,9 +833,7 @@ void ProgPendingPage::moveCard(int offset)
 
 bool ProgPendingPage::canDecide() const
 {
-    // The double click's second one is of the replaced card
-    return !m_replaceTimer.isValid()
-            || m_replaceTimer.hasExpired(QApplication::doubleClickInterval());
+    return !m_clickGuard.isActive();
 }
 
 void ProgPendingPage::requestAction(App::Action action)
@@ -893,7 +890,7 @@ void ProgPendingPage::setConnsDecided(const QVector<qint64> &connIds)
 {
     m_cards.setDecided(connIds);
 
-    m_replaceTimer.start();
+    m_clickGuard.start();
 
     updateCard();
 }

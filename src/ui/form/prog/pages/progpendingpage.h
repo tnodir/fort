@@ -1,9 +1,8 @@
 #ifndef PROGPENDINGPAGE_H
 #define PROGPENDINGPAGE_H
 
-#include <QElapsedTimer>
-
 #include <conf/app.h>
+#include <form/controls/clickguard.h>
 #include <model/pendingconncards.h>
 #include <stat/pendingconnmanager.h>
 
@@ -163,7 +162,7 @@ private:
 
     // Since the card's replacing by a decision or another program, or the tabs' one by the card,
     // or the buttons' moving by the file's late check
-    QElapsedTimer m_replaceTimer;
+    ClickGuard m_clickGuard;
 
     PendingConnCards m_cards;
 };

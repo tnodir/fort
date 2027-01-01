@@ -243,7 +243,11 @@ QLayout *ProgMainPage::setupButtonsLayout()
     m_btService->setObjectName("btService");
 
     // OK
-    m_btOk = ControlUtil::createButton(QString(), [&] { ctrl()->saveChanges(); });
+    m_btOk = ControlUtil::createButton(QString(), [&] {
+        if (m_generalPage->canSaveByClick()) {
+            ctrl()->saveChanges();
+        }
+    });
     m_btOk->setObjectName("btOk");
     m_btOk->setDefault(true);
 

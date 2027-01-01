@@ -720,7 +720,11 @@ void ProgGeneralPage::setupQuickActions()
 
 QToolButton *ProgGeneralPage::createQuickActionButton(App::Action action)
 {
-    auto bt = ControlUtil::createToolButton({}, [this, action] { saveAction(action); });
+    auto bt = ControlUtil::createToolButton({}, [this, action] {
+        if (canSaveByClick()) {
+            saveAction(action);
+        }
+    });
     bt->setIcon(actionButton(action)->icon());
 
     return bt;
@@ -771,6 +775,9 @@ void ProgGeneralPage::setupTimedAction()
     updateTimedAction();
 
     connect(m_btTimedAction, &QToolButton::clicked, this, [&] {
+        if (!canSaveByClick())
+            return;
+
         const int minutes = timedActionMinutes(m_btTimedAction);
 
         saveTimedAction(timedActionType(), /*nextAction=*/checkedAction(), minutes);
@@ -784,6 +791,9 @@ void ProgGeneralPage::setupTimedRemove()
     m_btTimedRemove->setIcon(IconCache::icon(":/icons/delete.png"));
 
     connect(m_btTimedRemove, &QToolButton::clicked, this, [&] {
+        if (!canSaveByClick())
+            return;
+
         const int minutes = timedActionMinutes(m_btTimedRemove);
 
         saveScheduleAction(App::ActionRemove, minutes);
@@ -1080,7 +1090,14 @@ void ProgGeneralPage::onPathChecked()
 {
     appInfoCache()->lookupSignInfo(m_pathChecker->filePath());
 
+    const bool wasHidden = m_suspiciousFileField->isHidden();
+
     updateAppIconAndFileInfo();
+
+    // The buttons below are moved, when the row doesn't fit in the window's height
+    if (wasHidden != m_suspiciousFileField->isHidden()) {
+        m_clickGuard.start();
+    }
 
     // Not edited by the user meanwhile
     if (m_isStoredName && !m_editName->isModified()) {
