@@ -264,6 +264,9 @@ QLayout *ProgramsWindow::setupHeader()
     // Filter button
     setupFilter();
 
+    // Groups filter button
+    setupFilterGroups();
+
     // Sort States
     auto sortStatesLayout = setupSortStatesLayout();
 
@@ -277,6 +280,7 @@ QLayout *ProgramsWindow::setupHeader()
     layout->addWidget(ControlUtil::createVSeparator());
     layout->addWidget(m_editSearch);
     layout->addWidget(m_btFilter);
+    layout->addWidget(m_btFilterGroups);
     layout->addWidget(ControlUtil::createVSeparator());
     layout->addLayout(sortStatesLayout);
     layout->addStretch();
@@ -538,7 +542,6 @@ void ProgramsWindow::setupEditSearch()
 void ProgramsWindow::setupFilter()
 {
     setupFilterCheckBoxes();
-    setupFilterGroups();
     setupFilterClear();
 
     auto layout = new QVBoxLayout();
@@ -549,8 +552,6 @@ void ProgramsWindow::setupFilter()
     layout->addWidget(m_cbFilterKillProcess);
     layout->addWidget(m_cbFilterObsolete);
     layout->addWidget(m_cbFilterSystem);
-    layout->addWidget(ControlUtil::createHSeparator());
-    layout->addWidget(m_btFilterGroups);
     layout->addWidget(ControlUtil::createHSeparator());
     layout->addWidget(m_btClearFilter, 0, Qt::AlignCenter);
 
@@ -644,7 +645,6 @@ void ProgramsWindow::setupFilterClear()
         m_cbFilterKillProcess->setCheckState(Qt::PartiallyChecked);
         m_cbFilterObsolete->setCheckState(Qt::PartiallyChecked);
         m_cbFilterSystem->setCheckState(Qt::PartiallyChecked);
-        m_btFilterGroups->resetFilter();
     });
     m_btClearFilter->setObjectName("btClearFilter");
 }

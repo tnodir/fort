@@ -69,11 +69,12 @@ public:
     FilterFlags filterValues() const { return m_filterValues; }
     void setFilterValue(FilterFlag v, Qt::CheckState checkState);
 
-    void setGroupFilter(const GroupFilter &v);
-
-    bool hasFilters() const { return m_filters != FilterNone || !m_groupFilter.isEmpty(); }
+    bool hasFilters() const { return m_filters != FilterNone; }
 
     void clearFilters();
+
+    // Apart from the filters above: with its own button
+    void setGroupFilter(const GroupFilter &v);
 
     SqliteDb *sqliteDb() const override;
 

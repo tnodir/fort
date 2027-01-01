@@ -158,7 +158,7 @@ TEST_F(AppListModelTest, systemFilter)
     ASSERT_EQ(modelPaths(Qt::PartiallyChecked).size(), systemPaths.size() + otherPaths.size());
 }
 
-TEST_F(AppListModelTest, clearGroupFilter)
+TEST_F(AppListModelTest, clearFiltersKeepsGroupFilter)
 {
     const qint64 app0 = addGroupsApp("c:\\test\\app0.exe", 0);
     const qint64 app1 = addGroupsApp("c:\\test\\app1.exe", 1);
@@ -168,11 +168,18 @@ TEST_F(AppListModelTest, clearGroupFilter)
     ASSERT_FALSE(m_model.hasFilters());
 
     ASSERT_EQ(filterAppIds({ .includeMask = 1 << 1 }), QVector<qint64> { app1 });
+    ASSERT_FALSE(m_model.hasFilters());
+
+    m_model.setFilterValue(AppListModel::FilterAlerted, Qt::Checked);
     ASSERT_TRUE(m_model.hasFilters());
 
     m_model.clearFilters();
     m_model.reset();
     ASSERT_FALSE(m_model.hasFilters());
+    ASSERT_EQ(m_model.rowCount(), 1);
+
+    m_model.setGroupFilter({});
+    m_model.reset();
     ASSERT_EQ(m_model.rowCount(), 2);
 }
 

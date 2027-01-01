@@ -124,24 +124,22 @@ void AppListModel::setFilterValue(FilterFlag v, Qt::CheckState checkState)
     resetLater();
 }
 
+void AppListModel::clearFilters()
+{
+    m_filterValues = FilterNone;
+    m_obsoleteAppIds.clear();
+
+    setFilters(FilterNone);
+}
+
 void AppListModel::setGroupFilter(const GroupFilter &v)
 {
     if (m_groupFilter == v)
         return;
 
     m_groupFilter = v;
-    emit filtersChanged();
 
     resetLater();
-}
-
-void AppListModel::clearFilters()
-{
-    m_filterValues = FilterNone;
-    m_obsoleteAppIds.clear();
-
-    setGroupFilter({});
-    setFilters(FilterNone);
 }
 
 SqliteDb *AppListModel::sqliteDb() const
