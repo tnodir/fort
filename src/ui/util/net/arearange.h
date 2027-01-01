@@ -22,6 +22,12 @@ public:
 
     void toList(QStringList &list) const override;
 
+    /* The area's name in the rule text, by FORT_RULE_FILTER_AREA_* */
+    static QString areaName(quint8 areaId);
+
+    /* The area's id by its name or the short one, e.g. "INET"; 0 - unknown */
+    static quint8 areaIdByName(const QString &name);
+
     void write(ConfData &confData) const override;
 
 protected:

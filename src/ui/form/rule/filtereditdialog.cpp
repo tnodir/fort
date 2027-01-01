@@ -30,6 +30,7 @@
 #include <util/iconcache.h>
 #include <util/iconutil.h>
 #include <util/net/actionrange.h>
+#include <util/net/arearange.h>
 #include <util/net/dirrange.h>
 #include <util/textareautil.h>
 
@@ -47,7 +48,11 @@ const QStringList directionNames = {
 const QStringList protocolNames = { "TCP", "UDP", "ICMP", "ICMPv6" };
 
 // By the Area check box's index
-const QStringList areaNames = { "Localhost", "LAN", "Internet" };
+const QStringList areaNames = {
+    AreaRange::areaName(FORT_RULE_FILTER_AREA_LOCALHOST),
+    AreaRange::areaName(FORT_RULE_FILTER_AREA_LAN),
+    AreaRange::areaName(FORT_RULE_FILTER_AREA_INET),
+};
 
 // By the Option check box's index
 const QStringList optionNames = { "Log", "NoLog", "Alert" };
@@ -1040,7 +1045,13 @@ void FilterEditDialog::setAreasFilter(const RuleFilter *filter)
 {
     m_btAreasNot->setChecked(filterIsNot(filter));
 
-    setCheckedNames(areasCheckBoxes(), areaNames, FilterLine::values(filter));
+    // By the main names, e.g. "Internet" for "INET"
+    QStringList names;
+    for (const QString &value : FilterLine::values(filter)) {
+        names << AreaRange::areaName(AreaRange::areaIdByName(value));
+    }
+
+    setCheckedNames(areasCheckBoxes(), areaNames, names);
 }
 
 QList<QCheckBox *> FilterEditDialog::optionCheckBoxes() const

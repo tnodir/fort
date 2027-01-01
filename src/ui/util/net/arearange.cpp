@@ -1,6 +1,26 @@
 #include "arearange.h"
 
+#include <common/fortconf.h>
+
 #include <util/conf/confdata.h>
+
+namespace {
+
+struct AreaName
+{
+    quint8 id;
+    const char *name;
+};
+
+// An area's first name is the main one
+inline constexpr AreaName g_areaNames[] = {
+    { FORT_RULE_FILTER_AREA_LOCALHOST, "Localhost" },
+    { FORT_RULE_FILTER_AREA_LAN, "LAN" },
+    { FORT_RULE_FILTER_AREA_INET, "Internet" },
+    { FORT_RULE_FILTER_AREA_INET, "INET" },
+};
+
+}
 
 AreaRange::AreaRange(QObject *parent) : TextRange(parent) { }
 
@@ -31,15 +51,41 @@ void AreaRange::toList(QStringList &list) const
     }
 }
 
+QString AreaRange::areaName(quint8 areaId)
+{
+    for (const auto &area : g_areaNames) {
+        if (area.id == areaId) {
+            return area.name;
+        }
+    }
+
+    return {};
+}
+
+quint8 AreaRange::areaIdByName(const QString &name)
+{
+    for (const auto &area : g_areaNames) {
+        if (name.compare(QLatin1String(area.name), Qt::CaseInsensitive) == 0) {
+            return area.id;
+        }
+    }
+
+    return 0;
+}
+
 TextRange::ParseError AreaRange::parseText(const QString &text)
 {
-    if (text == "LOCALHOST") {
+    switch (areaIdByName(text)) {
+    case FORT_RULE_FILTER_AREA_LOCALHOST: {
         m_isLocalhost = true;
-    } else if (text == "LAN") {
+    } break;
+    case FORT_RULE_FILTER_AREA_LAN: {
         m_isLan = true;
-    } else if (text == "INET" || text == "INTERNET") {
+    } break;
+    case FORT_RULE_FILTER_AREA_INET: {
         m_isInet = true;
-    } else {
+    } break;
+    default:
         return ErrorBadText;
     }
 

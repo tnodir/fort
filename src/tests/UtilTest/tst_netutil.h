@@ -544,6 +544,30 @@ TEST_F(NetUtilTest, areaRanges)
                     "INET\n"));
 }
 
+TEST_F(NetUtilTest, areaNames)
+{
+    for (const quint8 areaId : { FORT_RULE_FILTER_AREA_LOCALHOST, FORT_RULE_FILTER_AREA_LAN,
+                 FORT_RULE_FILTER_AREA_INET }) {
+        const QString name = AreaRange::areaName(areaId);
+        ASSERT_FALSE(name.isEmpty()) << int(areaId);
+        ASSERT_EQ(AreaRange::areaIdByName(name), areaId) << qPrintable(name);
+        ASSERT_EQ(AreaRange::areaIdByName(name.toUpper()), areaId) << qPrintable(name);
+    }
+
+    // The short name
+    ASSERT_EQ(AreaRange::areaIdByName("INET"), FORT_RULE_FILTER_AREA_INET);
+    ASSERT_EQ(AreaRange::areaIdByName("inet"), FORT_RULE_FILTER_AREA_INET);
+
+    AreaRange areaRange;
+    ASSERT_TRUE(areaRange.fromText("Internet"));
+    ASSERT_TRUE(areaRange.isInet());
+
+    // Not an area
+    ASSERT_EQ(AreaRange::areaIdByName("WAN"), 0);
+    ASSERT_EQ(AreaRange::areaIdByName(QString()), 0);
+    ASSERT_TRUE(AreaRange::areaName(0).isEmpty());
+}
+
 TEST_F(NetUtilTest, actionRanges)
 {
     ActionRange actionRange;
