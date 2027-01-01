@@ -78,7 +78,8 @@ private:
     void setupAllowButton();
     void setupTimeoutAnimation();
     void setupModel();
-    void setupPathChecker();
+    void setupPathCheckers();
+    AppPathChecker *createPathChecker(SuspiciousFileField *field);
 
     void copyAsFilter();
 
@@ -92,6 +93,8 @@ private:
     void updateCardProgram(const PendingConnCard &card);
     void updateCardFile(const QString &appPath, const AppInfo &appInfo);
     void updateCardProcess(const PendingConnCard &card);
+    void updateSuspiciousFile(
+            AppPathChecker *pathChecker, SuspiciousFileField *field, const QString &appPath);
     void updateCardConn(const PendingConnCard &card);
     void updateCardStatus(const PendingConnCard &card);
     void updateCardTimeout(const PendingConnCard &card);
@@ -100,7 +103,7 @@ private:
 
     void toggleConnGroupBox();
 
-    void onPathChecked();
+    void onPathChecked(const AppPathChecker &pathChecker, SuspiciousFileField *field);
 
     void moveCard(int offset);
 
@@ -116,6 +119,7 @@ private:
 private:
     AppPendingConnSearchModel *m_connListModel = nullptr;
     AppPathChecker *m_pathChecker = nullptr;
+    AppPathChecker *m_childPathChecker = nullptr;
 
     QLabel *m_labelIcon = nullptr;
     QLineEdit *m_lineName = nullptr;
@@ -129,6 +133,7 @@ private:
     QLabel *m_labelProcess = nullptr;
     QLineEdit *m_linePath = nullptr;
     QLabel *m_labelPid = nullptr;
+    SuspiciousFileField *m_childSuspiciousFileField = nullptr;
 
     QLabel *m_labelAddress = nullptr;
     QLabel *m_labelDirection = nullptr;

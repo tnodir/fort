@@ -22,8 +22,7 @@ void SuspiciousFileField::setFile(const AppPathChecker &pathChecker)
 
 void SuspiciousFileField::retranslateUi()
 {
-    const QString reasonsText = SuspiciousFile(m_filePath, m_isFileHidden).reasonsText();
-    const QString text = reasonsText.isEmpty() ? QString() : tr("Suspicious: %1").arg(reasonsText);
+    const QString text = warningText();
 
     ControlUtil::updateLineText(m_lineReasons, text);
     m_lineReasons->setToolTip(m_filePath + '\n' + text); // the line's end may be clipped
@@ -45,4 +44,16 @@ void SuspiciousFileField::setupUi()
 
     // Shown by the file
     this->setVisible(false);
+}
+
+QString SuspiciousFileField::warningText() const
+{
+    const QString reasonsText = SuspiciousFile(m_filePath, m_isFileHidden).reasonsText();
+    if (reasonsText.isEmpty())
+        return {};
+
+    const QString text =
+            m_isChildProcess ? tr("Suspicious child process: %1") : tr("Suspicious: %1");
+
+    return text.arg(reasonsText);
 }

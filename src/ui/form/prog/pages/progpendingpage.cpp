@@ -174,7 +174,7 @@ ProgPendingPage::ProgPendingPage(ProgramEditController *ctrl, QWidget *parent) :
     setupUi();
     setupTimeoutAnimation();
     setupModel();
-    setupPathChecker();
+    setupPathCheckers();
 
     connect(appInfoCache(), &AppInfoCache::cacheChanged, this, &ProgPendingPage::updateCard);
 }
@@ -203,7 +203,10 @@ void ProgPendingPage::onPageInitialize(const App &app)
     if (m_connListModel->connApp() != app.connApp()) {
         // Another program's card isn't kept
         m_cards.clear();
-        m_pathChecker->setPath({}); // the same path's former answer may be outdated
+
+        // The same path's former answer may be outdated
+        m_pathChecker->setPath({});
+        m_childPathChecker->setPath({});
 
         m_connListModel->loadApp(app);
 
@@ -220,6 +223,7 @@ void ProgPendingPage::onRetranslateUi()
     m_fileSignatureField->retranslateUi();
     m_virusTotalField->retranslateUi();
     m_suspiciousFileField->retranslateUi();
+    m_childSuspiciousFileField->retranslateUi();
 
     m_labelProcess->setText(tr("Process:"));
     m_labelPid->setToolTip(tr("Process ID"));
@@ -340,14 +344,19 @@ QLayout *ProgPendingPage::setupConnLayout()
     m_labelProcess = ControlUtil::createLabel();
     m_labelAddress = ControlUtil::createLabel();
 
+    m_childSuspiciousFileField = new SuspiciousFileField();
+    m_childSuspiciousFileField->setObjectName("childSuspiciousFileField");
+    m_childSuspiciousFileField->setChildProcess(true);
+
     auto layout = new QGridLayout();
-    layout->addWidget(m_labelProcess, 0, 0);
-    layout->addLayout(setupProcessLayout(), 0, 1);
-    layout->addWidget(m_labelAddress, 1, 0);
-    layout->addLayout(setupAddressLayout(), 1, 1);
+    layout->addWidget(m_childSuspiciousFileField, 0, 0, 1, 2);
+    layout->addWidget(m_labelProcess, 1, 0);
+    layout->addLayout(setupProcessLayout(), 1, 1);
+    layout->addWidget(m_labelAddress, 2, 0);
+    layout->addLayout(setupAddressLayout(), 2, 1);
 
     // The buttons below aren't moved by the second card
-    layout->setRowMinimumHeight(1, m_btNext->sizeHint().height());
+    layout->setRowMinimumHeight(2, m_btNext->sizeHint().height());
 
     return layout;
 }
@@ -547,12 +556,21 @@ void ProgPendingPage::setupModel()
     connect(m_connListModel, &QAbstractItemModel::dataChanged, this, &ProgPendingPage::updateCards);
 }
 
-void ProgPendingPage::setupPathChecker()
+void ProgPendingPage::setupPathCheckers()
+{
+    m_pathChecker = createPathChecker(m_suspiciousFileField);
+    m_childPathChecker = createPathChecker(m_childSuspiciousFileField);
+}
+
+AppPathChecker *ProgPendingPage::createPathChecker(SuspiciousFileField *field)
 {
     // The path isn't typed
-    m_pathChecker = new AppPathChecker(&AppInfoUtil::pathInfo, /*typingInterval=*/0, this);
+    auto pathChecker = new AppPathChecker(&AppInfoUtil::pathInfo, /*typingInterval=*/0, this);
 
-    connect(m_pathChecker, &AppPathChecker::pathChecked, this, &ProgPendingPage::onPathChecked);
+    connect(pathChecker, &AppPathChecker::pathChecked, this,
+            [=, this] { onPathChecked(*pathChecker, field); });
+
+    return pathChecker;
 }
 
 void ProgPendingPage::copyAsFilter()
@@ -658,14 +676,13 @@ void ProgPendingPage::updateCardFile(const QString &appPath, const AppInfo &appI
 
     m_fileSignatureField->setContentsMargins(textIndent, 0, 0, 0);
     m_fileSignatureField->setAppInfo(appInfo);
-    m_suspiciousFileField->setContentsMargins(textIndent, 0, 0, 0);
 
     const bool hasFile = appInfo.fileExists && FileUtil::isAppFile(appPath);
 
     m_virusTotalField->setAppInfo(appInfo, hasFile ? appPath : QString());
 
-    m_pathChecker->setPath(FileUtil::isAppFile(appPath) ? appPath : QString());
-    m_suspiciousFileField->setFile(*m_pathChecker);
+    m_suspiciousFileField->setContentsMargins(textIndent, 0, 0, 0);
+    updateSuspiciousFile(m_pathChecker, m_suspiciousFileField, appPath);
 }
 
 void ProgPendingPage::updateCardProcess(const PendingConnCard &card)
@@ -685,6 +702,19 @@ void ProgPendingPage::updateCardProcess(const PendingConnCard &card)
     m_linePath->setMaximumWidth(ControlUtil::lineEditTextWidth(m_linePath));
 
     m_labelPid->setText(QString("(%1)").arg(conn.pid));
+
+    // A child process of the same program inherits its own path
+    const bool isOtherFile = !conn.inheritAppPath.isEmpty() && conn.inheritAppPath != conn.appPath;
+
+    updateSuspiciousFile(
+            m_childPathChecker, m_childSuspiciousFileField, isOtherFile ? conn.appPath : QString());
+}
+
+void ProgPendingPage::updateSuspiciousFile(
+        AppPathChecker *pathChecker, SuspiciousFileField *field, const QString &appPath)
+{
+    pathChecker->setPath(FileUtil::isAppFile(appPath) ? appPath : QString());
+    field->setFile(*pathChecker);
 }
 
 void ProgPendingPage::updateCardConn(const PendingConnCard &card)
@@ -783,14 +813,14 @@ void ProgPendingPage::toggleConnGroupBox()
     updateCard();
 }
 
-void ProgPendingPage::onPathChecked()
+void ProgPendingPage::onPathChecked(const AppPathChecker &pathChecker, SuspiciousFileField *field)
 {
-    const bool wasHidden = m_suspiciousFileField->isHidden();
+    const bool wasHidden = field->isHidden();
 
-    m_suspiciousFileField->setFile(*m_pathChecker);
+    field->setFile(pathChecker);
 
     // The buttons below are moved under the cursor
-    if (wasHidden != m_suspiciousFileField->isHidden()) {
+    if (wasHidden != field->isHidden()) {
         m_replaceTimer.start();
     }
 }

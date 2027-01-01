@@ -15,6 +15,8 @@ class SuspiciousFileField : public QWidget
 public:
     explicit SuspiciousFileField(QWidget *parent = nullptr);
 
+    void setChildProcess(bool v) { m_isChildProcess = v; }
+
     // The path is known before its file's check, the attribute after it
     void setFile(const AppPathChecker &pathChecker);
 
@@ -24,7 +26,10 @@ public slots:
 private:
     void setupUi();
 
+    QString warningText() const;
+
 private:
+    bool m_isChildProcess = false;
     bool m_isFileHidden = false;
 
     QLineEdit *m_lineReasons = nullptr;
