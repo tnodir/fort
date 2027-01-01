@@ -3718,6 +3718,13 @@ Ali premaknite okno sem z elementom &quot;Zasidraj v Mojo trdnjavo&quot; njegove
     </message>
 </context>
 <context>
+    <name>MaskSelector</name>
+    <message>
+        <source>Clear</source>
+        <translation>Počisti</translation>
+    </message>
+</context>
+<context>
     <name>MenuButton</name>
     <message>
         <source>Menu</source>

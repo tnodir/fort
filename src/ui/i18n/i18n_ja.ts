@@ -3718,6 +3718,13 @@ Or move a window here by its menu&apos;s &quot;Dock to My Fort&quot; item.</sour
     </message>
 </context>
 <context>
+    <name>MaskSelector</name>
+    <message>
+        <source>Clear</source>
+        <translation>消去</translation>
+    </message>
+</context>
+<context>
     <name>MenuButton</name>
     <message>
         <source>Menu</source>

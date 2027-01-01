@@ -3718,6 +3718,13 @@ O sposta qui una finestra con la voce &quot;Aggancia a Il mio forte&quot; del su
     </message>
 </context>
 <context>
+    <name>MaskSelector</name>
+    <message>
+        <source>Clear</source>
+        <translation>Cancella</translation>
+    </message>
+</context>
+<context>
     <name>MenuButton</name>
     <message>
         <source>Menu</source>

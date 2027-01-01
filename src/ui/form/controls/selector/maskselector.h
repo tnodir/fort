@@ -25,7 +25,8 @@ class MaskSelector : public QWidget
 public:
     PushButton *menuButton() const { return m_btMenu; }
 
-    void hideListWindowButton();
+    /* The menu's button shows only the icon and the counts, without the List Window's one */
+    void setupIconButton();
 
     bool isTristate() const { return m_isTristate; }
     void setIsTristate(bool isTristate) { m_isTristate = isTristate; }
@@ -49,6 +50,9 @@ protected:
     void setMaxCount(int maxCount) { m_maxCount = maxCount; }
 
     void enableZeroItem();
+
+    /* At the menu's end */
+    void addClearButton();
 
     // The bits are the items' ids, the zero item's one too
     quint64 idMask() const { return m_idMask; }
@@ -80,10 +84,12 @@ private:
     void updateMenuEnabled();
 
     void onCheckBoxClicked();
+    void onClearClicked();
 
 private:
     bool m_isTristate = false;
     bool m_hasZeroItem = false;
+    bool m_isIconButton = false;
 
     int m_maxCount = 0;
 
@@ -92,9 +98,11 @@ private:
 
     QAbstractItemModel *m_listModel = nullptr;
 
+    QBoxLayout *m_menuLayout = nullptr;
     QBoxLayout *m_listLayout = nullptr;
     QMenu *m_menu = nullptr;
     PushButton *m_btMenu = nullptr;
+    QToolButton *m_btClear = nullptr;
     QToolButton *m_btListWindow = nullptr;
 };
 

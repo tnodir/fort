@@ -20,9 +20,10 @@ GroupsSelector::GroupsSelector(QWidget *parent) :
 void GroupsSelector::setupFilter()
 {
     menuButton()->setFlat(true);
-    hideListWindowButton();
+    setupIconButton();
     setIsTristate(true);
     enableZeroItem();
+    addClearButton();
 }
 
 void GroupsSelector::resetFilter()

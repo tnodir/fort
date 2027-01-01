@@ -3718,6 +3718,13 @@ Sau mutați aici o fereastră cu elementul &quot;Andochează în Fortul meu&quot
     </message>
 </context>
 <context>
+    <name>MaskSelector</name>
+    <message>
+        <source>Clear</source>
+        <translation>Golește</translation>
+    </message>
+</context>
+<context>
     <name>MenuButton</name>
     <message>
         <source>Menu</source>

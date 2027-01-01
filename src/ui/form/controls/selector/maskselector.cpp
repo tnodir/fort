@@ -2,6 +2,7 @@
 
 #include <QAbstractItemModel>
 #include <QCheckBox>
+#include <QFrame>
 #include <QMenu>
 #include <QToolButton>
 #include <QVBoxLayout>
@@ -40,8 +41,10 @@ MaskSelector::MaskSelector(QAbstractItemModel *listModel, WindowCode listWindowC
     setupListModel();
 }
 
-void MaskSelector::hideListWindowButton()
+void MaskSelector::setupIconButton()
 {
+    m_isIconButton = true;
+
     m_btMenu->setIcon(m_btListWindow->icon());
     m_btListWindow->hide();
 }
@@ -75,10 +78,23 @@ void MaskSelector::enableZeroItem()
     refreshMenu();
 }
 
+void MaskSelector::addClearButton()
+{
+    m_btClear = ControlUtil::createFlatToolButton(":/icons/broom.png", [&] { onClearClicked(); });
+    m_btClear->setObjectName("btClear");
+
+    m_menuLayout->addWidget(ControlUtil::createHSeparator());
+    m_menuLayout->addWidget(m_btClear, 0, Qt::AlignCenter);
+}
+
 void MaskSelector::retranslateUi()
 {
     retranslateMaskText();
     refreshMenu(); // the items' texts
+
+    if (m_btClear) {
+        m_btClear->setText(tr("Clear"));
+    }
 
     m_btListWindow->setToolTip(titleText());
 }
@@ -97,7 +113,8 @@ void MaskSelector::retranslateMaskText()
         countText += '^' + QString::number(uncheckedCount);
     }
 
-    m_btMenu->setText(StringUtil::textWithDetails(titleText(), countText));
+    m_btMenu->setText(
+            m_isIconButton ? countText : StringUtil::textWithDetails(titleText(), countText));
 }
 
 void MaskSelector::onIdRemoved(int id)
@@ -125,9 +142,12 @@ void MaskSelector::setupUi(WindowCode listWindowCode, const QString &iconPath)
     m_btMenu = new PushButton();
     m_btMenu->setObjectName("btMenu");
 
-    m_listLayout = new QVBoxLayout();
+    m_menuLayout = new QVBoxLayout();
 
-    m_menu = MenuUtil::createMenuByLayout(m_listLayout, m_btMenu);
+    m_listLayout = ControlUtil::createVLayout();
+    m_menuLayout->addLayout(m_listLayout);
+
+    m_menu = MenuUtil::createMenuByLayout(m_menuLayout, m_btMenu);
     m_btMenu->setMenu(m_menu);
 
     connect(m_menu, &QMenu::aboutToShow, this, &MaskSelector::updateMenu);
@@ -180,6 +200,9 @@ void MaskSelector::createMenu()
             addMenuItem(item);
         }
     }
+
+    // The list's layout doesn't reset the cached size of its parent one
+    m_menuLayout->invalidate();
 }
 
 void MaskSelector::addMenuItem(const MaskSelectorItem &item)
@@ -230,6 +253,18 @@ void MaskSelector::onCheckBoxClicked()
 
     setIdMask(m_idMask, id, state == Qt::Checked);
     setIdMask(m_uncheckedIdMask, id, isTristate() && state == Qt::Unchecked);
+
+    emit maskChanged();
+
+    retranslateMaskText();
+}
+
+void MaskSelector::onClearClicked()
+{
+    m_idMask = 0;
+    m_uncheckedIdMask = 0;
+
+    updateMenu();
 
     emit maskChanged();
 

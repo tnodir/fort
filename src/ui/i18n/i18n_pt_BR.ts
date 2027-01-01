@@ -3718,6 +3718,13 @@ Ou mova uma janela para cá pelo item &quot;Acoplar ao Meu Forte&quot; do seu me
     </message>
 </context>
 <context>
+    <name>MaskSelector</name>
+    <message>
+        <source>Clear</source>
+        <translation>Limpar</translation>
+    </message>
+</context>
+<context>
     <name>MenuButton</name>
     <message>
         <source>Menu</source>

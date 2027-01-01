@@ -3718,6 +3718,13 @@ O mueva aquí una ventana con el elemento &quot;Acoplar a My Fort&quot; de su me
     </message>
 </context>
 <context>
+    <name>MaskSelector</name>
+    <message>
+        <source>Clear</source>
+        <translation>Borrar</translation>
+    </message>
+</context>
+<context>
     <name>MenuButton</name>
     <message>
         <source>Menu</source>

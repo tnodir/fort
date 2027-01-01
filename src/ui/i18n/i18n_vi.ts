@@ -3718,6 +3718,13 @@ Hoặc chuyển một cửa sổ vào đây bằng mục &quot;Gắn vào Fort c
     </message>
 </context>
 <context>
+    <name>MaskSelector</name>
+    <message>
+        <source>Clear</source>
+        <translation>Xóa</translation>
+    </message>
+</context>
+<context>
     <name>MenuButton</name>
     <message>
         <source>Menu</source>

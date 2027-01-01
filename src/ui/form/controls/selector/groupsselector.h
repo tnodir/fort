@@ -14,7 +14,7 @@ class GroupsSelector : public MaskSelector
 public:
     explicit GroupsSelector(QWidget *parent = nullptr);
 
-    /* The filter by the Groups: a flat button, the tristate items and No Group */
+    /* The filter by the Groups: a flat icon button, the tristate items, No Group and Clear */
     void setupFilter();
     void resetFilter();
 
