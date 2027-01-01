@@ -220,7 +220,7 @@ A program has up to 32 Rules. An error in a text is reported with its line and c
 
 Each new connection is checked in this order. The first step that decides wins. In the brackets: the setting of `conf get`, then the connection's `reasonText`.
 
-1. Loopback and broadcast are allowed, unless `filterLocals` is 1. Not logged. The queries to Fort's own DNS forwarder on the loopback are allowed with it too ("Query to the DNS Forwarder"). But `blockTraffic` stops all the loopback here, these queries too, and `blockLanTraffic` the broadcast: they go on to the next steps.
+1. Loopback and broadcast are allowed, unless `filterLocals` is 1. Not logged. The queries to Fort's own DNS forwarder on the loopback are allowed with it too ("Query to the DNS Forwarder"). But `blockTraffic` stops all the loopback here, these queries too, and the broadcast, `blockLanTraffic` the broadcast only: they go on to the next steps.
 2. The filter is off (`filterEnabled` is 0): everything is allowed. Not logged.
 3. All traffic is blocked (`blockTraffic`). Not logged.
 4. Outbound DNS, ports 53 and 853, past Fort's DNS forwarder is blocked, the local network's servers too (`blockDnsPorts` with `dnsForwarderEnabled`; "Block DNS port", "Block DNS over TLS port").

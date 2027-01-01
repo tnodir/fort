@@ -326,6 +326,9 @@ TEST_F(ConnFilterTest, localAddresses)
     conn.is_loopback = true;
     ASSERT_FALSE(connAllowed("C:\\App\\unknown.exe", conn));
 
+    conn = connFilterConn("255.255.255.255");
+    ASSERT_FALSE(connAllowed("C:\\App\\unknown.exe", conn));
+
     confFlags()->block_traffic = false;
     confFlags()->block_lan_traffic = true;
 

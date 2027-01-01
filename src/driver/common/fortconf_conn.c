@@ -88,7 +88,7 @@ FORT_API BOOL fort_conf_conn_local_allowed(PFORT_CONF_META_CONN conn,
 
     /* Broadcast */
     if (conn->is_broadcast) {
-        return !conf_flags.block_lan_traffic;
+        return !(conf_flags.block_traffic || conf_flags.block_lan_traffic);
     }
 
     return FALSE;
