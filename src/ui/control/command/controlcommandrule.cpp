@@ -352,6 +352,18 @@ bool processCommandRuleAction(
 
 }
 
+ControlCommandHelp ControlCommandRule::help() const
+{
+    return {
+        .summary = "Manage the Rules: the named texts of filters",
+        .usages = { "rule list", "rule on|off|report|get|del <rule-name>",
+                "rule add <rule-name> <file-path> [<key>=<value>...]",
+                "rule set <rule-name> <key>=<value>...",
+                "rule set-text|get-text <rule-name> <file-path>" },
+        .notes = { "<key>: as printed by rule get, except id" },
+    };
+}
+
 bool ControlCommandRule::checkArgs(const QVariantList &args, ProcessCommandResult &r) const
 {
     bool report = false;
@@ -359,12 +371,7 @@ bool ControlCommandRule::checkArgs(const QVariantList &args, ProcessCommandResul
 
     const bool isValidAction = (ruleAction != RuleActionInvalid || report);
     if (!isValidAction || args.size() < ruleActionArgsCount(ruleAction)) {
-        r.errorMessage = "Usage: rule on|off|report|get|del <rule-name>"
-                         " | rule add <rule-name> <file-path> [<key>=<value>...]"
-                         " | rule set <rule-name> <key>=<value>..."
-                         " | rule set-text|get-text <rule-name> <file-path>"
-                         " | rule list";
-        return false;
+        return setUsageResult(r);
     }
 
     if (ruleAction != RuleActionList && argRuleName(args).isEmpty()) {

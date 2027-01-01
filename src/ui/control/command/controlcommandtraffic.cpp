@@ -33,11 +33,19 @@ bool getAppTraffic(ProcessCommandResult &r, const QVariantList &args)
 
 }
 
+ControlCommandHelp ControlCommandTraffic::help() const
+{
+    return {
+        .summary = "Show a program's traffic",
+        .usages = { "traffic get <app-path>" },
+        .notes = { "The result is in bytes" },
+    };
+}
+
 bool ControlCommandTraffic::checkArgs(const QVariantList &args, ProcessCommandResult &r) const
 {
     if (args.value(0).toString() != "get" || args.size() < 2) {
-        r.errorMessage = "Usage: traffic get <app-path>";
-        return false;
+        return setUsageResult(r);
     }
 
     return true;

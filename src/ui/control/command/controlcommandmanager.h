@@ -3,9 +3,13 @@
 
 #include <control/control_types.h>
 
+#include "controlcommandhelp.h"
+
 class ControlCommandManager
 {
 public:
+    static ControlCommandHelp commandHelp(Control::Command command);
+
     // Client: Prepare the arguments, post the command and process its result
     static bool processCommandClient(
             Control::Command command, QVariantList &args, ProcessCommandResult &r);

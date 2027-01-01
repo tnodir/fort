@@ -136,16 +136,23 @@ bool processPendingAction(
 
 }
 
+ControlCommandHelp ControlCommandPending::help() const
+{
+    return {
+        .summary = "List and decide the paused connections of Ask to Connect",
+        .usages = { "pending list [<app-path>]", "pending allow|block|continue <conn-id>",
+                "pending allow-proc <conn-id> [<seconds>]" },
+        .notes = { "<seconds>: 0 is till the process's exit" },
+    };
+}
+
 bool ControlCommandPending::checkArgs(const QVariantList &args, ProcessCommandResult &r) const
 {
     const PendingAction pendingAction = pendingActionByText(args.value(0).toString());
 
     if (pendingAction == PendingActionInvalid
             || args.size() < pendingActionArgsCount(pendingAction)) {
-        r.errorMessage = "Usage: pending list [<app-path>]"
-                         " | pending allow|block|continue <conn-id>"
-                         " | pending allow-proc <conn-id> [<seconds>]";
-        return false;
+        return setUsageResult(r);
     }
 
     return true;

@@ -6,6 +6,7 @@
 class ControlCommandReport : public ControlCommandBase
 {
 public:
+    ControlCommandHelp help() const override;
     bool processCommandClient(
             Control::Command command, QVariantList &args, ProcessCommandResult &r) const override;
 

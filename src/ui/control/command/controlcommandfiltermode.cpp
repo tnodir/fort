@@ -44,14 +44,21 @@ bool processCommandFilterModeAction(
 
 }
 
+ControlCommandHelp ControlCommandFilterMode::help() const
+{
+    return {
+        .summary = "Switch the filter mode",
+        .usages = { "filter-mode learn|ask|block|allow|ignore|report" },
+    };
+}
+
 bool ControlCommandFilterMode::checkArgs(const QVariantList &args, ProcessCommandResult &r) const
 {
     bool report = false;
     const FirewallConf::FilterMode filterMode = filterModeByText(args.value(0).toString(), report);
 
     if (filterMode == FirewallConf::ModeInvalid && !report) {
-        r.errorMessage = "Usage: filter-mode learn|ask|block|allow|ignore|report";
-        return false;
+        return setUsageResult(r);
     }
 
     return true;

@@ -88,13 +88,21 @@ bool listConns(ProcessCommandResult &r, const QVariantList &args)
 
 }
 
+ControlCommandHelp ControlCommandConn::help() const
+{
+    return {
+        .summary = "List the logged connections",
+        .usages = { "conn list [<app-path>] [after=<conn-id>] [limit=<count>]" },
+        .notes = { "after: list the connections after this id, else the last ones",
+                "The ids start anew after clearing all connections, the later ones are shifted "
+                "down after removing the found ones" },
+    };
+}
+
 bool ControlCommandConn::checkArgs(const QVariantList &args, ProcessCommandResult &r) const
 {
     if (args.value(0).toString() != "list") {
-        r.errorMessage = "Usage: conn list [<app-path>] [after=<conn-id>] [limit=<count>];"
-                         " the ids start anew after clearing all connections,"
-                         " the later ones are shifted down after removing the found ones";
-        return false;
+        return setUsageResult(r);
     }
 
     return true;

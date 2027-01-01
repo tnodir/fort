@@ -89,16 +89,23 @@ bool deleteTimePeriod(ProcessCommandResult &r, const QVariantList &args)
 
 }
 
+ControlCommandHelp ControlCommandPeriod::help() const
+{
+    return {
+        .summary = "Manage the Time Periods",
+        .usages = { "period add <period-name> <intervals> [<key>=<value>...]",
+                "period del <period-id>" },
+        .notes = { "<intervals>: <days>/<hh:mm>-<hh:mm>,... e.g. 1-5/09:00-18:00,6,7/10:00-12:00",
+                "<key>: enabled, notes" },
+    };
+}
+
 bool ControlCommandPeriod::checkArgs(const QVariantList &args, ProcessCommandResult &r) const
 {
     const PeriodAction periodAction = periodActionByText(args.value(0).toString());
 
     if (periodAction == PeriodActionInvalid || args.size() < periodActionArgsCount(periodAction)) {
-        r.errorMessage =
-                "Usage: period add <period-name> <intervals> [<key>=<value>...]"
-                " | period del <period-id>;"
-                " <intervals>: <days>/<hh:mm>-<hh:mm>,... e.g. 1-5/09:00-18:00,6,7/10:00-12:00";
-        return false;
+        return setUsageResult(r);
     }
 
     return true;

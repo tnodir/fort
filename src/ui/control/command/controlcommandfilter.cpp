@@ -58,14 +58,21 @@ bool processCommandFilterAction(ProcessCommandResult &r, FilterAction filterActi
 
 }
 
+ControlCommandHelp ControlCommandFilter::help() const
+{
+    return {
+        .summary = "Turn the filter on or off",
+        .usages = { "filter on|off|report" },
+    };
+}
+
 bool ControlCommandFilter::checkArgs(const QVariantList &args, ProcessCommandResult &r) const
 {
     bool report = false;
     const FilterAction filterAction = filterActionByText(args.value(0).toString(), report);
 
     if (filterAction == FilterActionInvalid && !report) {
-        r.errorMessage = "Usage: filter on|off|report";
-        return false;
+        return setUsageResult(r);
     }
 
     return true;

@@ -191,13 +191,20 @@ bool testServers(const ProcessCommandArgs &p, ProcessCommandResult &r)
 
 }
 
+ControlCommandHelp ControlCommandDns::help() const
+{
+    return {
+        .summary = "Test the DNS servers or report the DNS forwarder's state",
+        .usages = { "dns test|report" },
+    };
+}
+
 bool ControlCommandDns::checkArgs(const QVariantList &args, ProcessCommandResult &r) const
 {
     if (isReportAction(args) || args.value(0).toString() == "test")
         return true;
 
-    r.errorMessage = "Usage: dns test|report";
-    return false;
+    return setUsageResult(r);
 }
 
 bool ControlCommandDns::processCommand(const ProcessCommandArgs &p, ProcessCommandResult &r) const

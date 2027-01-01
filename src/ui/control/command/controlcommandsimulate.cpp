@@ -246,16 +246,22 @@ bool simulateConn(ProcessCommandResult &r, const QVariantList &args)
 
 }
 
+ControlCommandHelp ControlCommandSimulate::help() const
+{
+    return {
+        .summary = "Show how a connection would be decided, without changes",
+        .usages = { "simulate <app-path> <remote-ip> [<key>=<value>...]" },
+        .notes = { "<key>: inherit=<program-path>, publisher=<name>|<signer>|none, "
+                   "fileChanged=0|1, fileUnverified=0|1, port, host, proto=tcp|udp|icmp|<number>, "
+                   "dir=out|in, localIp, localPort, loopback=0|1, dnsForwarder=0|1, "
+                   "profile=public|private|domain" },
+    };
+}
+
 bool ControlCommandSimulate::checkArgs(const QVariantList &args, ProcessCommandResult &r) const
 {
     if (args.size() < 2) {
-        r.errorMessage =
-                "Usage: simulate <app-path> <remote-ip> [<key>=<value>...];"
-                " keys: inherit=<program-path>, publisher=<name>|<signer>|none, fileChanged=0|1,"
-                " fileUnverified=0|1, port, host, proto=tcp|udp|icmp|<number>, dir=out|in,"
-                " localIp, localPort, loopback=0|1, dnsForwarder=0|1,"
-                " profile=public|private|domain";
-        return false;
+        return setUsageResult(r);
     }
 
     return true;

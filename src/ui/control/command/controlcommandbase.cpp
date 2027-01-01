@@ -23,6 +23,11 @@ bool ControlCommandBase::processCommandClient(
             && processClientResult(args, r);
 }
 
+bool ControlCommandBase::setUsageResult(ProcessCommandResult &r) const
+{
+    return ControlCommandUtil::setErrorResult(r, Control::ErrorInvalidArgument, help().usageText());
+}
+
 bool ControlCommandBase::isReportAction(const QVariantList &args)
 {
     return args.value(0).toString() == "report";

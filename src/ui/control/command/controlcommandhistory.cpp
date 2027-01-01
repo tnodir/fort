@@ -26,11 +26,18 @@ bool clearAppHistory(ProcessCommandResult &r, const QString &appPath)
 
 }
 
+ControlCommandHelp ControlCommandHistory::help() const
+{
+    return {
+        .summary = "Clear the Connections History",
+        .usages = { "history clear <app-path>|all" },
+    };
+}
+
 bool ControlCommandHistory::checkArgs(const QVariantList &args, ProcessCommandResult &r) const
 {
     if (args.value(0).toString() != "clear" || args.value(1).toString().trimmed().isEmpty()) {
-        r.errorMessage = "Usage: history clear <app-path>|all";
-        return false;
+        return setUsageResult(r);
     }
 
     return true;

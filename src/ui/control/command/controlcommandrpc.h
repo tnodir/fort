@@ -6,6 +6,7 @@
 class ControlCommandRpc : public ControlCommandBase
 {
 public:
+    ControlCommandHelp help() const override { return {}; }
     bool checkArgs(const QVariantList & /*args*/, ProcessCommandResult & /*r*/) const override
     {
         return true;

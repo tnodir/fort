@@ -255,20 +255,27 @@ bool processSavedScenarioAction(
 
 }
 
+ControlCommandHelp ControlCommandScenario::help() const
+{
+    return {
+        .summary = "Manage the Scenarios: the settings switched at once",
+        .usages = { "scenario list", "scenario report", "scenario switch|del <scenario-id>",
+                "scenario add <scenario-name> [<key>=<value>...]",
+                "scenario set <scenario-id> <key>=<value>..." },
+        .notes = { "<key>: filterMode (learn|ask|block|allow|ignore), block "
+                   "(no|inet|lan|inet-lan|all), filterLocals, filterLocalNet, speedLimiterEnabled, "
+                   "proxyEnabled, proxy (<proxy-id>, 0 is off), allPrograms, groups "
+                   "(<group-id>,...), name, notes" },
+    };
+}
+
 bool ControlCommandScenario::checkArgs(const QVariantList &args, ProcessCommandResult &r) const
 {
     const ScenarioAction scenarioAction = scenarioActionByText(args.value(0).toString());
 
     if (scenarioAction == ScenarioActionInvalid
             || args.size() < scenarioActionArgsCount(scenarioAction)) {
-        r.errorMessage = "Usage: scenario list|report | scenario switch|del <scenario-id>"
-                         " | scenario add <scenario-name> [<key>=<value>...]"
-                         " | scenario set <scenario-id> <key>=<value>...;"
-                         " <key>: filterMode (learn|ask|block|allow|ignore),"
-                         " block (no|inet|lan|inet-lan|all), filterLocals, filterLocalNet,"
-                         " speedLimiterEnabled, proxyEnabled, proxy (<proxy-id>, 0 is off),"
-                         " allPrograms, groups (<group-id>,...), name, notes";
-        return false;
+        return setUsageResult(r);
     }
 
     return true;

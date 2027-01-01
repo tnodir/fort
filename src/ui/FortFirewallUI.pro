@@ -69,6 +69,7 @@ SOURCES += \
     control/command/controlcommandfiltermode.cpp \
     control/command/controlcommandgraph.cpp \
     control/command/controlcommandgroup.cpp \
+    control/command/controlcommandhelp.cpp \
     control/command/controlcommandhistory.cpp \
     control/command/controlcommandmain.cpp \
     control/command/controlcommandmanager.cpp \
@@ -86,6 +87,7 @@ SOURCES += \
     control/command/controlcommandutil.cpp \
     control/command/controlcommandwindow.cpp \
     control/command/controlcommandzone.cpp \
+    control/command/controlhelputil.cpp \
     control/command/uitestutil.cpp \
     control/command/windowshow.cpp \
     control/control.cpp \
@@ -610,6 +612,7 @@ HEADERS += \
     control/command/controlcommandfiltermode.h \
     control/command/controlcommandgraph.h \
     control/command/controlcommandgroup.h \
+    control/command/controlcommandhelp.h \
     control/command/controlcommandhistory.h \
     control/command/controlcommandmain.h \
     control/command/controlcommandmanager.h \
@@ -627,6 +630,7 @@ HEADERS += \
     control/command/controlcommandutil.h \
     control/command/controlcommandwindow.h \
     control/command/controlcommandzone.h \
+    control/command/controlhelputil.h \
     control/command/uitestutil.h \
     control/command/windowshow.h \
     control/control.h \

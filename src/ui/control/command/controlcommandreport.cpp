@@ -117,13 +117,20 @@ bool ControlCommandReport::processClientResult(
     return ControlCommandUtil::checkActionResult(r, ok, "Cannot save the report");
 }
 
+ControlCommandHelp ControlCommandReport::help() const
+{
+    return {
+        .summary = "Create an archive of the logs and settings for a bug report",
+        .usages = { "report <file-path>" },
+    };
+}
+
 bool ControlCommandReport::checkArgs(const QVariantList &args, ProcessCommandResult &r) const
 {
     if (!args.value(0).toString().isEmpty())
         return true;
 
-    r.errorMessage = "Usage: report <file-path>";
-    return false;
+    return setUsageResult(r);
 }
 
 bool ControlCommandReport::processCommand(

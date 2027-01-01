@@ -45,6 +45,14 @@ bool processCommandBlockAction(
 
 }
 
+ControlCommandHelp ControlCommandBlock::help() const
+{
+    return {
+        .summary = "Block the traffic of all programs",
+        .usages = { "block no|inet|lan|inet-lan|all|report" },
+    };
+}
+
 bool ControlCommandBlock::checkArgs(const QVariantList &args, ProcessCommandResult &r) const
 {
     bool report = false;
@@ -52,8 +60,7 @@ bool ControlCommandBlock::checkArgs(const QVariantList &args, ProcessCommandResu
             blockActionByText(args.value(0).toString(), report);
 
     if (blockAction == FirewallConf::BlockTrafficInvalid && !report) {
-        r.errorMessage = "Usage: block no|inet|lan|inet-lan|all|report";
-        return false;
+        return setUsageResult(r);
     }
 
     return true;

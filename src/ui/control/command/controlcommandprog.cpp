@@ -438,6 +438,18 @@ bool processCommandProgAction(
 
 }
 
+ControlCommandHelp ControlCommandProg::help() const
+{
+    return {
+        .summary = "Manage the programs: their action, settings, filters and rules",
+        .usages = { "prog list", "prog allow|block|kill|ask|add|del|report|get <app-path>",
+                "prog set <app-path> <key>=<value>...",
+                "prog set-filters|get-filters|set-rules|get-rules <app-path> <file-path>" },
+        .notes = { "<key>: as printed by prog get, except id and path",
+                "The file of set-rules has a Rule's name per line" },
+    };
+}
+
 bool ControlCommandProg::checkArgs(const QVariantList &args, ProcessCommandResult &r) const
 {
     bool report = false;
@@ -445,12 +457,7 @@ bool ControlCommandProg::checkArgs(const QVariantList &args, ProcessCommandResul
 
     const bool isValidAction = (progAction != ProgActionInvalid || report);
     if (!isValidAction || args.size() < progActionArgsCount(progAction)) {
-        r.errorMessage = "Usage: prog allow|block|kill|ask|add|del|report|get <app-path>"
-                         " | prog set <app-path> <key>=<value>..."
-                         " | prog set-filters|get-filters|set-rules|get-rules <app-path>"
-                         " <file-path>"
-                         " | prog list";
-        return false;
+        return setUsageResult(r);
     }
 
     if (isAppPathRequired(progAction) && argAppPath(args).isEmpty()) {

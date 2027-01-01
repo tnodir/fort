@@ -82,14 +82,22 @@ bool processCommandConfAction(
 
 }
 
+ControlCommandHelp ControlCommandConf::help() const
+{
+    return {
+        .summary = "Read or change the settings, update the driver's ones",
+        .usages = { "conf get", "conf set <key>=<value>...", "conf update-driver" },
+        .notes = { "<key>: as printed by conf get, except scenarioId" },
+    };
+}
+
 bool ControlCommandConf::checkArgs(const QVariantList &args, ProcessCommandResult &r) const
 {
     const ConfAction confAction = confActionByText(args.value(0).toString());
 
     const bool isSetEmpty = (confAction == ConfActionSet && args.size() < 2);
     if (confAction == ConfActionNone || isSetEmpty) {
-        r.errorMessage = "Usage: conf update-driver | conf set <key>=<value>... | conf get";
-        return false;
+        return setUsageResult(r);
     }
 
     return true;

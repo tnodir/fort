@@ -246,17 +246,23 @@ bool processCommandZoneAction(
 
 }
 
+ControlCommandHelp ControlCommandZone::help() const
+{
+    return {
+        .summary = "Manage the Zones: the address lists",
+        .usages = { "zone list", "zone update",
+                "zone add <zone-name> <file-path> [<key>=<value>...]", "zone del|get <zone-id>",
+                "zone get-text <zone-id> <file-path>" },
+        .notes = { "<key>: source, enabled, customUrl, url, formData, jsonFilter" },
+    };
+}
+
 bool ControlCommandZone::checkArgs(const QVariantList &args, ProcessCommandResult &r) const
 {
     const ZoneAction zoneAction = validZoneAction(args);
 
     if (zoneAction == ZoneActionInvalid) {
-        r.errorMessage = "Usage: zone update"
-                         " | zone add <zone-name> <file-path> [<key>=<value>...]"
-                         " | zone del|get <zone-id>"
-                         " | zone get-text <zone-id> <file-path>"
-                         " | zone list";
-        return false;
+        return setUsageResult(r);
     }
 
     return true;

@@ -5,6 +5,14 @@
 
 using namespace Fort;
 
+ControlCommandHelp ControlCommandGraph::help() const
+{
+    return {
+        .summary = "Show or hide the traffic graph",
+        .usages = { "graph show|hide|switch" },
+    };
+}
+
 bool ControlCommandGraph::checkArgs(const QVariantList &args, ProcessCommandResult &r) const
 {
     static const QStringList actions = { "show", "hide", "switch" };
@@ -12,8 +20,7 @@ bool ControlCommandGraph::checkArgs(const QVariantList &args, ProcessCommandResu
     if (actions.contains(args.value(0).toString()))
         return true;
 
-    r.errorMessage = "Usage: graph show|hide|switch";
-    return false;
+    return setUsageResult(r);
 }
 
 bool ControlCommandGraph::processCommand(

@@ -105,20 +105,6 @@ bool checkCommandWindows(
             r, Control::ErrorNotRunning, "The service has no windows: run the tray process");
 }
 
-// The usage is of the invalid arguments
-bool checkCommandArgs(
-        const ControlCommandBase *command, const QVariantList &args, ProcessCommandResult &r)
-{
-    if (command->checkArgs(args, r))
-        return true;
-
-    if (r.errorCode == Control::ErrorNone) {
-        ControlCommandUtil::setErrorResult(r, Control::ErrorInvalidArgument, r.errorMessage);
-    }
-
-    return false;
-}
-
 bool checkCommandAllowed(
         const ControlCommandBase *command, const ProcessCommandArgs &p, ProcessCommandResult &r)
 {
@@ -133,7 +119,7 @@ bool checkCommandAllowed(
 bool runCommand(
         const ControlCommandBase *command, const ProcessCommandArgs &p, ProcessCommandResult &r)
 {
-    if (!checkCommandWindows(command, p.args, r) || !checkCommandArgs(command, p.args, r))
+    if (!checkCommandWindows(command, p.args, r) || !command->checkArgs(p.args, r))
         return false;
 
     return checkCommandAllowed(command, p, r) && command->processCommand(p, r);
@@ -141,10 +127,20 @@ bool runCommand(
 
 }
 
+ControlCommandHelp ControlCommandManager::commandHelp(Control::Command command)
+{
+    return commandByType(command)->help();
+}
+
 bool ControlCommandManager::processCommandClient(
         Control::Command command, QVariantList &args, ProcessCommandResult &r)
 {
     const ControlCommandBase *controlCommand = commandByType(command);
+
+    // Each command has an action or another argument
+    if (args.isEmpty()) {
+        return controlCommand->setUsageResult(r);
+    }
 
     if (Fort::settings()->isJson() && !controlCommand->supportsJson()) {
         return ControlCommandUtil::setErrorResult(

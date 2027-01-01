@@ -21,6 +21,7 @@
 
 #include "command/controlcommandmanager.h"
 #include "command/controlcommandutil.h"
+#include "command/controlhelputil.h"
 #include "controlworker.h"
 #include "servicepipe.h"
 
@@ -37,16 +38,6 @@ inline constexpr int listenRetryMsecs = 1000;
 
 // Over the tray process's wait for the service, which checks the password
 inline constexpr int passwordResultWaitMsecs = 2 * ControlWorker::defaultWaitMsecs;
-
-bool setUnknownCommandResult(ProcessCommandResult &r, const QString &controlCommand)
-{
-    // The option's value is the next argument, whatever it is
-    const char *hint =
-            controlCommand.startsWith('-') ? "Place the options after the command" : nullptr;
-
-    return ControlCommandUtil::setErrorResult(
-            r, Control::ErrorUnknownCommand, "Unknown control command: " + controlCommand, hint);
-}
 
 bool postCommandError(ProcessCommandResult *r, Control::ErrorCode errorCode,
         const char *errorMessage, const char *hint = nullptr)
@@ -324,14 +315,20 @@ bool ControlManager::runCommandLine(ProcessCommandResult &r)
 
     const QString controlCommand = settings->controlCommand();
 
+    if (controlCommand == Control::helpCommandName) {
+        r.isJson = settings->isJson();
+
+        return ControlHelpUtil::processCommand(settings->args(), r);
+    }
+
     const Control::Command command = Control::commandByName(controlCommand);
 
     if (command == Control::CommandNone) {
-        return setUnknownCommandResult(r, controlCommand);
+        return ControlHelpUtil::setUnknownCommandResult(r, controlCommand);
     }
 
     QVariantList args = ControlWorker::buildArgs(settings->args());
-    if (args.isEmpty()) {
+    if (args.isEmpty() && !settings->args().isEmpty()) {
         return ControlCommandUtil::setErrorResult(
                 r, Control::ErrorInvalidArgument, "Empty arguments for command: " + controlCommand);
     }

@@ -363,19 +363,25 @@ bool processProxyAction(ProcessCommandResult &r, ProxyAction proxyAction, const 
 
 }
 
+ControlCommandHelp ControlCommandProxy::help() const
+{
+    return {
+        .summary = "Manage the Proxies, report the relay's state",
+        .usages = { "proxy list", "proxy report",
+                "proxy add <proxy-name> <host> <port> [<key>=<value>...]",
+                "proxy del|get <proxy-id>", "proxy default <proxy-id>|off [allPrograms=0|1]" },
+        .notes = { "<key>: type (socks5|http), userName, password, proxyLocals, filterLocalhost, "
+                   "proxyIPv6, proxyUdp, proxyDns, acceptZones, rejectZones (<zone-id>,...), "
+                   "notes" },
+    };
+}
+
 bool ControlCommandProxy::checkArgs(const QVariantList &args, ProcessCommandResult &r) const
 {
     const ProxyAction proxyAction = proxyActionByText(args.value(0).toString());
 
     if (proxyAction == ProxyActionInvalid || args.size() < proxyActionArgsCount(proxyAction)) {
-        r.errorMessage = "Usage: proxy add <proxy-name> <host> <port> [<key>=<value>...]"
-                         " | proxy del|get <proxy-id> | proxy default <proxy-id>|off"
-                         " [allPrograms=0|1]"
-                         " | proxy report | proxy list;"
-                         " <key>: type (socks5|http), userName, password, proxyLocals,"
-                         " filterLocalhost, proxyIPv6, proxyUdp, proxyDns, acceptZones,"
-                         " rejectZones (<zone-id>,...), notes";
-        return false;
+        return setUsageResult(r);
     }
 
     return true;

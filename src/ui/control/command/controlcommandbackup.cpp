@@ -52,14 +52,21 @@ bool ControlCommandBackup::prepareClientArgs(QVariantList &args, ProcessCommandR
     return true;
 }
 
+ControlCommandHelp ControlCommandBackup::help() const
+{
+    return {
+        .summary = "Export or import the settings and the statistics",
+        .usages = { "backup export|import <dir-path>" },
+    };
+}
+
 bool ControlCommandBackup::checkArgs(const QVariantList &args, ProcessCommandResult &r) const
 {
     if (backupActionByText(args.value(0).toString()) != BackupActionNone
             && !args.value(1).toString().isEmpty())
         return true;
 
-    r.errorMessage = "Usage: backup export|import <dir-path>";
-    return false;
+    return setUsageResult(r);
 }
 
 bool ControlCommandBackup::processCommand(

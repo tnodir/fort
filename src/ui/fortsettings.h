@@ -205,6 +205,8 @@ private:
             const QCommandLineParser &parser, const QCommandLineOption &serviceOption);
     void processControlOption(
             const QCommandLineParser &parser, const QCommandLineOption &controlOption);
+    void processControlHelpOption(
+            const QCommandLineParser &parser, const QCommandLineOption &helpOption);
     void processOtherOptions(const QCommandLineParser &parser);
 
     void setupPaths(EnvManager *envManager);

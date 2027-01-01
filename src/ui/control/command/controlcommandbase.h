@@ -3,6 +3,8 @@
 
 #include <control/control_types.h>
 
+#include "controlcommandhelp.h"
+
 class ControlCommandBase
 {
 public:
@@ -16,6 +18,11 @@ public:
     // Client: Prepare the arguments, post the command and process its result
     virtual bool processCommandClient(
             Control::Command command, QVariantList &args, ProcessCommandResult &r) const;
+
+    virtual ControlCommandHelp help() const = 0;
+
+    // The error result of the invalid arguments; returns false
+    bool setUsageResult(ProcessCommandResult &r) const;
 
     // The arguments are valid, else the usage or the invalid one
     virtual bool checkArgs(const QVariantList &args, ProcessCommandResult &r) const = 0;

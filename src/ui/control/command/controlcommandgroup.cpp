@@ -174,6 +174,17 @@ bool processCommandGroupAction(
 
 }
 
+ControlCommandHelp ControlCommandGroup::help() const
+{
+    return {
+        .summary = "Manage the Groups of programs",
+        .usages = { "group list", "group on|off|report|del <group-id>",
+                "group add <group-name> [<key>=<value>...]",
+                "group set <group-id> <key>=<value>..." },
+        .notes = { "<key>: as printed by group list, except id" },
+    };
+}
+
 bool ControlCommandGroup::checkArgs(const QVariantList &args, ProcessCommandResult &r) const
 {
     bool report = false;
@@ -181,11 +192,7 @@ bool ControlCommandGroup::checkArgs(const QVariantList &args, ProcessCommandResu
 
     const bool isValidAction = (groupAction != GroupActionInvalid || report);
     if (!isValidAction || args.size() < groupActionArgsCount(groupAction)) {
-        r.errorMessage = "Usage: group on|off|report|del <group-id>"
-                         " | group add <group-name> [<key>=<value>...]"
-                         " | group set <group-id> <key>=<value>..."
-                         " | group list";
-        return false;
+        return setUsageResult(r);
     }
 
     return true;

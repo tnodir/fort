@@ -7,6 +7,9 @@
 
 namespace Control {
 
+// The client's own command, not one of the running instance
+inline constexpr char helpCommandName[] = "help";
+
 // The name in the command line, empty for the RPC's commands
 const char *commandName(Command cmd);
 Command commandByName(const QString &name);

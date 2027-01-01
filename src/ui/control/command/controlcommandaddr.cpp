@@ -126,6 +126,16 @@ bool processCommandAddrAction(
 
 }
 
+ControlCommandHelp ControlCommandAddr::help() const
+{
+    return {
+        .summary = "Read or change the global address lists",
+        .usages = { "addr set-text|get-text <list> <file-path>",
+                "addr set-zones <list> [<zone-id>,...]", "addr get-zones <list>" },
+        .notes = { "<list>: local-net|allow-inet|block-inet" },
+    };
+}
+
 bool ControlCommandAddr::checkArgs(const QVariantList &args, ProcessCommandResult &r) const
 {
     const AddrAction addrAction = addrActionByText(args.value(0).toString());
@@ -133,10 +143,7 @@ bool ControlCommandAddr::checkArgs(const QVariantList &args, ProcessCommandResul
     const bool isValidAction = (addrAction != AddrActionInvalid
             && addressListNames().contains(args.value(1).toString()));
     if (!isValidAction || args.size() < addrActionArgsCount(addrAction)) {
-        r.errorMessage = "Usage: addr set-text|get-text <list> <file-path>"
-                         " | addr set-zones <list> [<zone-id>,...] | addr get-zones <list>;"
-                         " <list>: local-net|allow-inet|block-inet";
-        return false;
+        return setUsageResult(r);
     }
 
     return true;

@@ -1060,21 +1060,28 @@ const UiCommand *uiCommandByName(const QString &name)
     return nullptr;
 }
 
-QString usageText()
+QStringList uiUsages()
 {
     QStringList usages;
 
     for (const auto &command : uiCommands) {
-        usages.append(command.usage);
+        usages.append(QString("ui ") + command.usage);
     }
 
-    return "Usage: ui " + usages.join(" | ")
-            + "; <path>: <window>/<name>/..., a <name> is the object's name or Class[n]"
-              " of the n-th unnamed child of the class, the intermediate ones may be skipped;"
-              " <window>: "
-            + WindowShow::namesText() + " or a top-level window's <name>";
+    return usages;
 }
 
+}
+
+ControlCommandHelp ControlCommandUi::help() const
+{
+    return {
+        .summary = "Inspect and drive the windows, for the UI tests",
+        .usages = uiUsages(),
+        .notes = { "<path>: <window>/<name>/..., a <name> is the object's name or Class[n]"
+                   " of the n-th unnamed child of the class, the intermediate ones may be skipped",
+                "<window>: " + WindowShow::namesText() + " or a top-level window's <name>" },
+    };
 }
 
 bool ControlCommandUi::checkArgs(const QVariantList &args, ProcessCommandResult &r) const
@@ -1082,8 +1089,7 @@ bool ControlCommandUi::checkArgs(const QVariantList &args, ProcessCommandResult 
     const UiCommand *command = uiCommandByName(argText(args, 0));
 
     if (!command || args.size() < command->argsCount) {
-        r.errorMessage = usageText();
-        return false;
+        return setUsageResult(r);
     }
 
     return true;

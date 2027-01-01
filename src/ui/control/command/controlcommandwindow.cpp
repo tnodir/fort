@@ -53,12 +53,20 @@ const WindowShow *argWindowShow(const QVariantList &args)
 
 }
 
+ControlCommandHelp ControlCommandWindow::help() const
+{
+    return {
+        .summary = "Show a window",
+        .usages = { "window show <name> [<tab>]" },
+        .notes = { "<name>: " + WindowShow::namesText(),
+                "<tab> of options: " + optionsTabNames().join('|') + " or its index" },
+    };
+}
+
 bool ControlCommandWindow::checkArgs(const QVariantList &args, ProcessCommandResult &r) const
 {
     if (args.value(0).toString() != "show" || args.size() < 2) {
-        r.errorMessage = "Usage: window show <name> [<tab>]; <name>: " + WindowShow::namesText()
-                + "; <tab> of options: " + optionsTabNames().join('|') + " or its index";
-        return false;
+        return setUsageResult(r);
     }
 
     if (!argWindowShow(args)) {
