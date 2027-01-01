@@ -41,6 +41,7 @@ Read the area's `docs/agents/` file before changing it:
 - `driver.md` — traffic accounting and the WFP provider (`log_stat`, the flows' contexts, Fort's sublayer, the reauth transaction, `fort_prov_reregister()`), the flows' log, the System event log's errors (`TRACE()`, `forttrace.c`, `fortevt.mc`).
 - `ui-layer.md` — the forms (window + controller, `form/`), the models, the workers, `WindowManager`'s windows and boxes, the windows' lifetimes, the variants, the Options window's working copy of the conf, the Setup Wizard, a form's code conventions.
 - `main-window.md` — the Main window (`form/main/`, its docked `PanelDock`s and saved layout), a dockable window's header, shortcuts or geometry.
+- `overview.md` — the Overview window (`form/overview/`, `OverviewModel`'s problems, `FirewallStateView` shared with the tray's tool tip).
 - `activity.md` — the Activity window (`form/activity/`, `ActivityTreeModel` on `ActivityManager`'s DB).
 - `conn-history.md` — the Connections History (`ConnTrafManager`, `stat/migrations/conn_traf/`, the limits and the clearing, the connections lost by a restart; `HistoryModel`, `ConnHistoryModel`, `TrafHistoryModel`; `ConnHistoryWindow`).
 - `traffic-graph.md` — the traffic graphs (`form/graph/`, `GraphPlot`; the taskbar's graphs, `TaskbarHost`; the Traffic window's graph, `GraphPeriodPlot`, `TrafficGraph`; the Connections History's one, `TrafHistoryGraph`).
