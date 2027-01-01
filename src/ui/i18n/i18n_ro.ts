@@ -4494,13 +4494,13 @@ iar pe alt computer cheia trebuie introdusă din nou.</translation>
         <source>Ask again, when a Program&apos;s file differs from the saved one
 
 No effect, when the option &quot;Ask again on a file&apos;s change&quot; is &quot;Never&quot;,
-and for a wildcard program with a publisher.
+for a wildcard program with a publisher and for a Windows service.
 
 A wildcard program&apos;s file which can&apos;t be read is allowed, until it&apos;s read once and saved.</source>
         <translation>Întreabă din nou, când fișierul unui Program diferă de cel salvat
 
-Fără efect când opțiunea „Întreabă din nou la modificarea unui fișier” este „Niciodată”
-și pentru un program cu șablon care are un editor.
+Fără efect când opțiunea „Întreabă din nou la modificarea unui fișier” este „Niciodată”,
+pentru un program cu șablon care are un editor și pentru un serviciu Windows.
 
 Fișierul unui program cu șablon care nu poate fi citit este permis,
 până când este citit o dată și salvat.</translation>

@@ -4494,13 +4494,13 @@ e su un altro computer la chiave va inserita di nuovo.</translation>
         <source>Ask again, when a Program&apos;s file differs from the saved one
 
 No effect, when the option &quot;Ask again on a file&apos;s change&quot; is &quot;Never&quot;,
-and for a wildcard program with a publisher.
+for a wildcard program with a publisher and for a Windows service.
 
 A wildcard program&apos;s file which can&apos;t be read is allowed, until it&apos;s read once and saved.</source>
         <translation>Chiedi di nuovo, quando il file di un Programma differisce da quello salvato
 
 Nessun effetto quando l&apos;opzione &quot;Chiedi di nuovo alla modifica di un file&quot; è &quot;Mai&quot;,
-e per un programma wildcard con un autore.
+per un programma wildcard con un autore e per un servizio Windows.
 
 Il file di un programma wildcard che non può essere letto è consentito,
 finché non viene letto una volta e salvato.</translation>

@@ -4494,13 +4494,13 @@ e em outro computador a chave precisa ser inserida novamente.</translation>
         <source>Ask again, when a Program&apos;s file differs from the saved one
 
 No effect, when the option &quot;Ask again on a file&apos;s change&quot; is &quot;Never&quot;,
-and for a wildcard program with a publisher.
+for a wildcard program with a publisher and for a Windows service.
 
 A wildcard program&apos;s file which can&apos;t be read is allowed, until it&apos;s read once and saved.</source>
         <translation>Perguntar novamente quando o arquivo de um Programa for diferente do salvo
 
 Sem efeito quando a opção &quot;Perguntar Novamente ao Alterar um Arquivo&quot; for &quot;Nunca&quot;,
-e para um programa curinga com um editor.
+para um programa curinga com um editor e para um serviço do Windows.
 
 O arquivo de um programa curinga que não pode ser lido é permitido,
 até ser lido uma vez e salvo.</translation>

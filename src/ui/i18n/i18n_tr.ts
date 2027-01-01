@@ -4494,13 +4494,13 @@ başka bir bilgisayarda ise anahtarın yeniden girilmesi gerekir.</translation>
         <source>Ask again, when a Program&apos;s file differs from the saved one
 
 No effect, when the option &quot;Ask again on a file&apos;s change&quot; is &quot;Never&quot;,
-and for a wildcard program with a publisher.
+for a wildcard program with a publisher and for a Windows service.
 
 A wildcard program&apos;s file which can&apos;t be read is allowed, until it&apos;s read once and saved.</source>
         <translation>Bir Programın dosyası kaydedilenden farklı olduğunda yeniden sor
 
-&quot;Dosya Değiştiğinde Yeniden Sor&quot; seçeneği &quot;Asla&quot; olduğunda
-ve yayımcısı olan bir joker program için etkisizdir.
+&quot;Dosya Değiştiğinde Yeniden Sor&quot; seçeneği &quot;Asla&quot; olduğunda,
+yayımcısı olan bir joker program ve bir Windows hizmeti için etkisizdir.
 
 Joker programın okunamayan dosyasına, bir kez okunup kaydedilene kadar izin verilir.</translation>
     </message>

@@ -4494,13 +4494,13 @@ and on another computer the key has to be entered again.</source>
         <source>Ask again, when a Program&apos;s file differs from the saved one
 
 No effect, when the option &quot;Ask again on a file&apos;s change&quot; is &quot;Never&quot;,
-and for a wildcard program with a publisher.
+for a wildcard program with a publisher and for a Windows service.
 
 A wildcard program&apos;s file which can&apos;t be read is allowed, until it&apos;s read once and saved.</source>
         <translation>프로그램의 파일이 저장된 파일과 다를 때 다시 묻기
 
 &quot;파일 변경 시 다시 묻기&quot; 옵션이 &quot;안 함&quot;인 경우와
-게시자가 지정된 와일드카드 프로그램에는 효과가 없습니다.
+게시자가 지정된 와일드카드 프로그램 및 Windows 서비스에는 효과가 없습니다.
 
 읽을 수 없는 와일드카드 프로그램의 파일은 한 번 읽혀 저장될 때까지 허용됩니다.</translation>
     </message>

@@ -4494,13 +4494,13 @@ y en otro equipo hay que introducir la clave de nuevo.</translation>
         <source>Ask again, when a Program&apos;s file differs from the saved one
 
 No effect, when the option &quot;Ask again on a file&apos;s change&quot; is &quot;Never&quot;,
-and for a wildcard program with a publisher.
+for a wildcard program with a publisher and for a Windows service.
 
 A wildcard program&apos;s file which can&apos;t be read is allowed, until it&apos;s read once and saved.</source>
         <translation>Volver a preguntar cuando el archivo de un Programa difiera del guardado
 
 Sin efecto cuando la opción &quot;Volver a preguntar al cambiar un archivo&quot; es &quot;Nunca&quot;,
-y para un programa comodín con un editor.
+para un programa comodín con un editor y para un servicio de Windows.
 
 El archivo de un programa comodín que no se puede leer se permite
 hasta que se lea una vez y se guarde.</translation>

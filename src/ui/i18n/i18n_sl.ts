@@ -4494,13 +4494,13 @@ na drugem računalniku pa je treba ključ vnesti znova.</translation>
         <source>Ask again, when a Program&apos;s file differs from the saved one
 
 No effect, when the option &quot;Ask again on a file&apos;s change&quot; is &quot;Never&quot;,
-and for a wildcard program with a publisher.
+for a wildcard program with a publisher and for a Windows service.
 
 A wildcard program&apos;s file which can&apos;t be read is allowed, until it&apos;s read once and saved.</source>
         <translation>Ponovno vprašaj, ko se datoteka Programa razlikuje od shranjene
 
 Brez učinka, ko je možnost &quot;Ponovno vprašaj ob spremembi datoteke&quot; nastavljena na &quot;Nikoli&quot;,
-in za program z nadomestnimi znaki z izdajateljem.
+za program z nadomestnimi znaki z izdajateljem in za storitev Windows.
 
 Datoteka programa z nadomestnimi znaki, ki je ni mogoče prebrati, je dovoljena,
 dokler ni enkrat prebrana in shranjena.</translation>

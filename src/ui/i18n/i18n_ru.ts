@@ -4494,13 +4494,13 @@ and on another computer the key has to be entered again.</source>
         <source>Ask again, when a Program&apos;s file differs from the saved one
 
 No effect, when the option &quot;Ask again on a file&apos;s change&quot; is &quot;Never&quot;,
-and for a wildcard program with a publisher.
+for a wildcard program with a publisher and for a Windows service.
 
 A wildcard program&apos;s file which can&apos;t be read is allowed, until it&apos;s read once and saved.</source>
         <translation>Спрашивать снова, когда файл Программы отличается от сохранённого
 
 Не действует, если в настройке &quot;Спрашивать снова при изменении файла&quot; выбрано &quot;Никогда&quot;,
-и для программы-маски с издателем.
+для программы-маски с издателем и для службы Windows.
 
 Файл программы-маски, который не удаётся прочитать, пропускается,
 пока не будет один раз прочитан и сохранён.</translation>

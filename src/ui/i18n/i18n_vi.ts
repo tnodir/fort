@@ -4494,13 +4494,13 @@ và trên máy tính khác phải nhập lại khóa.</translation>
         <source>Ask again, when a Program&apos;s file differs from the saved one
 
 No effect, when the option &quot;Ask again on a file&apos;s change&quot; is &quot;Never&quot;,
-and for a wildcard program with a publisher.
+for a wildcard program with a publisher and for a Windows service.
 
 A wildcard program&apos;s file which can&apos;t be read is allowed, until it&apos;s read once and saved.</source>
         <translation>Hỏi lại khi tệp của một Chương trình khác với tệp đã lưu
 
 Không có tác dụng khi tùy chọn &quot;Hỏi lại khi tệp thay đổi&quot; là &quot;Không bao giờ&quot;,
-và đối với chương trình ký tự đại diện có nhà phát hành.
+đối với chương trình ký tự đại diện có nhà phát hành và đối với dịch vụ Windows.
 
 Tệp không đọc được của chương trình ký tự đại diện được cho phép,
 cho đến khi tệp được đọc một lần và lưu lại.</translation>

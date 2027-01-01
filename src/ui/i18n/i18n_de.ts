@@ -4494,13 +4494,13 @@ und auf einem anderen Computer muss der Schlüssel erneut eingegeben werden.</tr
         <source>Ask again, when a Program&apos;s file differs from the saved one
 
 No effect, when the option &quot;Ask again on a file&apos;s change&quot; is &quot;Never&quot;,
-and for a wildcard program with a publisher.
+for a wildcard program with a publisher and for a Windows service.
 
 A wildcard program&apos;s file which can&apos;t be read is allowed, until it&apos;s read once and saved.</source>
         <translation>Erneut fragen, wenn die Datei eines Programms von der gespeicherten abweicht
 
 Ohne Wirkung, wenn die Option &quot;Bei Änderung einer Datei erneut fragen&quot; auf &quot;Nie&quot; steht,
-und bei einem Platzhalter-Programm mit einem Herausgeber.
+bei einem Platzhalter-Programm mit einem Herausgeber und bei einem Windows-Dienst.
 
 Eine nicht lesbare Datei eines Platzhalter-Programms wird zugelassen,
 bis sie einmal gelesen und gespeichert wurde.</translation>

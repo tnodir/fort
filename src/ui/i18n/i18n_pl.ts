@@ -4494,13 +4494,13 @@ a na innym komputerze trzeba wprowadzić klucz ponownie.</translation>
         <source>Ask again, when a Program&apos;s file differs from the saved one
 
 No effect, when the option &quot;Ask again on a file&apos;s change&quot; is &quot;Never&quot;,
-and for a wildcard program with a publisher.
+for a wildcard program with a publisher and for a Windows service.
 
 A wildcard program&apos;s file which can&apos;t be read is allowed, until it&apos;s read once and saved.</source>
         <translation>Zapytaj ponownie, gdy plik Programu różni się od zapisanego
 
 Nie działa, gdy opcja &quot;Zapytaj ponownie przy zmianie pliku&quot; ma wartość &quot;Nigdy&quot;,
-oraz dla programu wieloznacznego z wydawcą.
+dla programu wieloznacznego z wydawcą oraz dla usługi systemu Windows.
 
 Plik programu wieloznacznego, którego nie można odczytać, jest dozwolony,
 dopóki nie zostanie raz odczytany i zapisany.</translation>

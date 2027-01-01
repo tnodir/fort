@@ -4494,13 +4494,13 @@ and on another computer the key has to be entered again.</source>
         <source>Ask again, when a Program&apos;s file differs from the saved one
 
 No effect, when the option &quot;Ask again on a file&apos;s change&quot; is &quot;Never&quot;,
-and for a wildcard program with a publisher.
+for a wildcard program with a publisher and for a Windows service.
 
 A wildcard program&apos;s file which can&apos;t be read is allowed, until it&apos;s read once and saved.</source>
         <translation>当应用程序的文件与保存的文件不同时再次询问
 
 当选项“文件更改时再次询问”为“从不”时，
-以及对于设有发布者的通配符应用程序，此项无效。
+以及对于设有发布者的通配符应用程序和 Windows 服务，此项无效。
 
 通配符应用程序中无法读取的文件会被允许，直到其被读取一次并保存。</translation>
     </message>

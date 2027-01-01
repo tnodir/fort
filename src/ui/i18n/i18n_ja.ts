@@ -4494,13 +4494,13 @@ and on another computer the key has to be entered again.</source>
         <source>Ask again, when a Program&apos;s file differs from the saved one
 
 No effect, when the option &quot;Ask again on a file&apos;s change&quot; is &quot;Never&quot;,
-and for a wildcard program with a publisher.
+for a wildcard program with a publisher and for a Windows service.
 
 A wildcard program&apos;s file which can&apos;t be read is allowed, until it&apos;s read once and saved.</source>
         <translation>プログラムのファイルが保存されたものと異なる場合に再確認します
 
 オプション「ファイルの変更時に再確認」が「しない」の場合、
-および発行元が設定されたワイルドカードのプログラムには効果がありません。
+発行元が設定されたワイルドカードのプログラム、および Windows サービスには効果がありません。
 
 ワイルドカードのプログラムの読み取れないファイルは、
 一度読み取られて保存されるまで許可されます。</translation>
