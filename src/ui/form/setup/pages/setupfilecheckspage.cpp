@@ -48,15 +48,11 @@ bool savePublisherTrusted(const Publisher &known, bool trusted)
     if (trusted == isPublisherTrusted(known))
         return true;
 
-    Publisher publisher = confPublisherManager()->publisherBySigner(known.signer);
+    const Publisher publisher = confPublisherManager()->publisherBySigner(known.signer);
 
-    // Missing after a backup's import till the next start
-    if (!publisher.isValid()) {
-        publisher = known;
-        return confPublisherManager()->addTrustedPublisher(publisher);
-    }
-
-    return confPublisherManager()->updateTrustedPublisherEnabled(publisher.publisherId, trusted);
+    return publisher.isValid()
+            && confPublisherManager()->updateTrustedPublisherEnabled(
+                    publisher.publisherId, trusted);
 }
 
 void savePublishersTrustState(Publisher::KnownGroup group, Qt::CheckState state)

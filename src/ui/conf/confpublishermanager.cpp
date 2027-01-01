@@ -108,7 +108,7 @@ void ConfPublisherManager::setUp()
 {
     auto confManager = Fort::dependency<ConfManager>();
 
-    connect(confManager, &ConfManager::imported, this, &ConfPublisherManager::clearCache);
+    connect(confManager, &ConfManager::imported, this, &ConfPublisherManager::onImported);
 
     setupKnownPublishers();
 }
@@ -389,6 +389,16 @@ void ConfPublisherManager::setupKnownPublishers()
     if (!ok) {
         qCWarning(LC) << "Known publishers error:" << sqliteDb()->errorMessage();
     }
+}
+
+// The imported DB may miss the known publishers or their trust's rows
+void ConfPublisherManager::onImported()
+{
+    clearCache();
+
+    setupKnownPublishers();
+
+    emit publishersChanged();
 }
 
 bool ConfPublisherManager::savePublisher(Publisher &publisher)

@@ -222,6 +222,28 @@ TEST_F(ConfPublisherManagerTest, knownPublisherTrustedBefore)
     ASSERT_TRUE(publisher.hasRoots(roots));
 }
 
+// An imported backup may have a known publisher, which only its Programs require
+TEST_F(ConfPublisherManagerTest, knownPublisherImported)
+{
+    const Publisher known = Publisher::knownPublishers(Publisher::KnownMicrosoft).constFirst();
+    const quint16 publisherId = m_confPublisherManager.publisherBySigner(known.signer).publisherId;
+
+    ASSERT_TRUE(DbQuery(m_confManager.sqliteDb())
+                    .sql("DELETE FROM trusted_publisher WHERE publisher_id = ?1;")
+                    .vars({ publisherId })
+                    .executeOk());
+
+    const QSignalSpy spy(&m_confPublisherManager, &ConfPublisherManager::publishersChanged);
+
+    emit m_confManager.imported();
+
+    ASSERT_EQ(spy.count(), 1);
+    ASSERT_EQ(trustedPublisherIds(), QVector<quint16>());
+
+    ASSERT_TRUE(m_confPublisherManager.updateTrustedPublisherEnabled(publisherId, true));
+    ASSERT_EQ(trustedPublisherIds(), QVector<quint16> { publisherId });
+}
+
 // The existing signers' saves and the known publishers' setup don't take the next ids
 TEST_F(ConfPublisherManagerTest, keepNextPublisherId)
 {

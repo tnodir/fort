@@ -86,6 +86,8 @@ protected:
     virtual void setupKnownPublishers();
 
 private:
+    void onImported();
+
     bool savePublisher(Publisher &publisher);
     Publisher selectPublisherBySigner(const QString &signer) const;
     bool insertPublisher(Publisher &publisher);
