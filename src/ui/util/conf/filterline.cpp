@@ -7,6 +7,9 @@ namespace {
 // The types of the named filters, by FORT_RULE_FILTER_TYPE_*
 inline constexpr int filterTypesCount = FORT_RULE_FILTER_TYPE_PORT_TCP;
 
+// The lines' list and the line's one
+inline constexpr int topListsCount = 2;
+
 QStringList valuesList(const RuleFilter *filter, QString (*valueText)(QStringView))
 {
     if (!filter)
@@ -31,24 +34,39 @@ FilterLine::FilterLine(const FilterLineText &text) :
 
 bool FilterLine::parse()
 {
+    m_extraFilterIndex = -1;
     m_filterIndexes.fill(-1);
 
     m_parser.setText(m_text.text());
     if (!m_parser.parse())
         return false;
 
-    const auto &ruleFilters = m_parser.ruleFilters();
-
-    for (int i = 0, n = ruleFilters.size(); i < n; ++i) {
-        const qint8 type = ruleFilters[i].type;
-
-        // Skip the lists and e.g. "tcp(80)"
-        if (type >= 0 && type < filterTypesCount) {
-            m_filterIndexes[type] = i;
-        }
+    for (int i = 0, n = m_parser.ruleFilters().size(); i < n; ++i) {
+        addFilterIndex(i);
     }
 
     return true;
+}
+
+void FilterLine::addFilterIndex(int index)
+{
+    const RuleFilter &ruleFilter = m_parser.ruleFilters()[index];
+
+    if (ruleFilter.isTypeList() && index < topListsCount)
+        return;
+
+    // Not the lists and e.g. "tcp(80)"
+    const bool isNamedType = (ruleFilter.type >= 0 && ruleFilter.type < filterTypesCount);
+
+    const bool isExtra = !isNamedType || m_filterIndexes[ruleFilter.type] >= 0;
+
+    if (isExtra && m_extraFilterIndex < 0) {
+        m_extraFilterIndex = index;
+    }
+
+    if (isNamedType) {
+        m_filterIndexes[ruleFilter.type] = index;
+    }
 }
 
 bool FilterLine::isSingleLine() const
@@ -66,8 +84,16 @@ bool FilterLine::isSingleLine() const
 
 const RuleFilter *FilterLine::filter(qint8 type) const
 {
-    const int index = m_filterIndexes.value(type, -1);
+    return filterAt(m_filterIndexes.value(type, -1));
+}
 
+const RuleFilter *FilterLine::extraFilter() const
+{
+    return filterAt(m_extraFilterIndex);
+}
+
+const RuleFilter *FilterLine::filterAt(int index) const
+{
     return (index >= 0) ? &m_parser.ruleFilters()[index] : nullptr;
 }
 

@@ -2050,6 +2050,14 @@ a path with spaces or symbols in quotes</source>
         <translation>Văn bản phải là một dòng bộ lọc</translation>
     </message>
     <message>
+        <source>No field for the filter: %1</source>
+        <translation>Không có trường cho bộ lọc: %1</translation>
+    </message>
+    <message>
+        <source>Use instead: %1</source>
+        <translation>Thay vào đó hãy dùng: %1</translation>
+    </message>
+    <message>
         <source>Clear</source>
         <translation>Xóa</translation>
     </message>

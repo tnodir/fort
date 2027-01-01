@@ -2050,6 +2050,14 @@ boşluk veya sembol içeren bir yol tırnak içinde</translation>
         <translation>Metin, tek satırlık filtrelerden oluşmalıdır</translation>
     </message>
     <message>
+        <source>No field for the filter: %1</source>
+        <translation>Filtre için alan yok: %1</translation>
+    </message>
+    <message>
+        <source>Use instead: %1</source>
+        <translation>Bunun yerine kullanın: %1</translation>
+    </message>
+    <message>
         <source>Clear</source>
         <translation>Temizle</translation>
     </message>

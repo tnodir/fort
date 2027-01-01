@@ -2050,6 +2050,14 @@ a path with spaces or symbols in quotes</source>
         <translation>Tekst musi być jedną linią filtrów</translation>
     </message>
     <message>
+        <source>No field for the filter: %1</source>
+        <translation>Brak pola dla filtra: %1</translation>
+    </message>
+    <message>
+        <source>Use instead: %1</source>
+        <translation>Użyj zamiast tego: %1</translation>
+    </message>
+    <message>
         <source>Clear</source>
         <translation>Wyczyść</translation>
     </message>

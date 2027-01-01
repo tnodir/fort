@@ -14,9 +14,9 @@ namespace {
 
 // By FORT_RULE_FILTER_TYPE_*
 const char *const filterNames[] = { "IP", "Port", "Local_IP", "Local_Port", "Proto", "IP_Ver",
-    "Dir", "Zones", "Host", "Area", "Profile", "Act", "Opt", "Country", "Path" };
+    "Dir", "Zones", "Host", "Area", "Profile", "Act", "Opt", "Country", "Path", "TCP", "UDP" };
 
-static_assert(std::size(filterNames) == FORT_RULE_FILTER_TYPE_PORT_TCP, "Filter names mismatch");
+static_assert(std::size(filterNames) == FORT_RULE_FILTER_TYPE_LIST_OR, "Filter names mismatch");
 
 // The ICMP's type and code are the local and remote ports' values
 inline constexpr char icmpTypeFilterName[] = "ICMP_Type";

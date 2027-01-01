@@ -2050,6 +2050,14 @@ um caminho com espaços ou símbolos entre aspas</translation>
         <translation>O texto deve ser uma linha de filtros</translation>
     </message>
     <message>
+        <source>No field for the filter: %1</source>
+        <translation>Não há campo para o filtro: %1</translation>
+    </message>
+    <message>
+        <source>Use instead: %1</source>
+        <translation>Use em vez disso: %1</translation>
+    </message>
+    <message>
         <source>Clear</source>
         <translation>Limpar</translation>
     </message>

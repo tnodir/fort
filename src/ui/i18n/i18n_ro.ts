@@ -2050,6 +2050,14 @@ o cale cu spații sau simboluri între ghilimele</translation>
         <translation>Textul trebuie să fie un singur rând de filtre</translation>
     </message>
     <message>
+        <source>No field for the filter: %1</source>
+        <translation>Nu există câmp pentru filtrul: %1</translation>
+    </message>
+    <message>
+        <source>Use instead: %1</source>
+        <translation>Folosiți în schimb: %1</translation>
+    </message>
+    <message>
         <source>Clear</source>
         <translation>Golește</translation>
     </message>

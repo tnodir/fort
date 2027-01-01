@@ -2050,6 +2050,14 @@ pot s presledki ali simboli v narekovajih</translation>
         <translation>Besedilo mora biti ena vrstica filtrov</translation>
     </message>
     <message>
+        <source>No field for the filter: %1</source>
+        <translation>Ni polja za filter: %1</translation>
+    </message>
+    <message>
+        <source>Use instead: %1</source>
+        <translation>Namesto tega uporabite: %1</translation>
+    </message>
+    <message>
         <source>Clear</source>
         <translation>Počisti</translation>
     </message>

@@ -2050,6 +2050,14 @@ una ruta con espacios o símbolos, entre comillas</translation>
         <translation>El texto debe ser una línea de filtros</translation>
     </message>
     <message>
+        <source>No field for the filter: %1</source>
+        <translation>No hay campo para el filtro: %1</translation>
+    </message>
+    <message>
+        <source>Use instead: %1</source>
+        <translation>Use en su lugar: %1</translation>
+    </message>
+    <message>
         <source>Clear</source>
         <translation>Borrar</translation>
     </message>

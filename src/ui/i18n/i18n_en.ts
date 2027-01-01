@@ -1973,6 +1973,14 @@ a path with spaces or symbols in quotes</source>
         <translation></translation>
     </message>
     <message>
+        <source>No field for the filter: %1</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Use instead: %1</source>
+        <translation></translation>
+    </message>
+    <message>
         <source>Clear</source>
         <translation></translation>
     </message>

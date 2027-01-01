@@ -2050,6 +2050,14 @@ a path with spaces or symbols in quotes</source>
         <translation>متن باید یک خط از فیلترها باشد</translation>
     </message>
     <message>
+        <source>No field for the filter: %1</source>
+        <translation>فیلدی برای این فیلتر وجود ندارد: %1</translation>
+    </message>
+    <message>
+        <source>Use instead: %1</source>
+        <translation>به‌جای آن استفاده کنید: %1</translation>
+    </message>
+    <message>
         <source>Clear</source>
         <translation>پاک کردن</translation>
     </message>

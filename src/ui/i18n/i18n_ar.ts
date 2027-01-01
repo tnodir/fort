@@ -2050,6 +2050,14 @@ a path with spaces or symbols in quotes</source>
         <translation>يجب أن يكون النص سطرًا واحدًا من المرشّحات</translation>
     </message>
     <message>
+        <source>No field for the filter: %1</source>
+        <translation>لا يوجد حقل للمرشّح: %1</translation>
+    </message>
+    <message>
+        <source>Use instead: %1</source>
+        <translation>استخدم بدلاً من ذلك: %1</translation>
+    </message>
+    <message>
         <source>Clear</source>
         <translation>مسح</translation>
     </message>

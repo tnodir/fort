@@ -93,6 +93,7 @@ private:
     bool save();
     bool validateEditText() const;
     bool validateText(const QString &text) const;
+    bool validateFields(const QString &text) const;
 
 private:
     bool m_isRuleFilter = false;

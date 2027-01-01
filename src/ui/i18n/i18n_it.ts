@@ -2050,6 +2050,14 @@ un percorso con spazi o simboli tra virgolette</translation>
         <translation>Il testo deve essere una sola riga di filtri</translation>
     </message>
     <message>
+        <source>No field for the filter: %1</source>
+        <translation>Nessun campo per il filtro: %1</translation>
+    </message>
+    <message>
+        <source>Use instead: %1</source>
+        <translation>Usa invece: %1</translation>
+    </message>
+    <message>
         <source>Clear</source>
         <translation>Cancella</translation>
     </message>

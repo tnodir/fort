@@ -2050,6 +2050,14 @@ ein Pfad mit Leerzeichen oder Symbolen in Anführungszeichen</translation>
         <translation>Der Text muss aus einer Zeile von Filtern bestehen</translation>
     </message>
     <message>
+        <source>No field for the filter: %1</source>
+        <translation>Kein Feld für den Filter: %1</translation>
+    </message>
+    <message>
+        <source>Use instead: %1</source>
+        <translation>Stattdessen verwenden: %1</translation>
+    </message>
+    <message>
         <source>Clear</source>
         <translation>Leeren</translation>
     </message>

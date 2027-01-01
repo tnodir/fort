@@ -2050,6 +2050,14 @@ a path with spaces or symbols in quotes</source>
         <translation>文本必须是单行过滤器</translation>
     </message>
     <message>
+        <source>No field for the filter: %1</source>
+        <translation>没有对应此过滤器的字段：%1</translation>
+    </message>
+    <message>
+        <source>Use instead: %1</source>
+        <translation>请改用：%1</translation>
+    </message>
+    <message>
         <source>Clear</source>
         <translation>清除</translation>
     </message>

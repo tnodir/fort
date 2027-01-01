@@ -2050,6 +2050,14 @@ a path with spaces or symbols in quotes</source>
         <translation>テキストは 1 行のフィルターである必要があります</translation>
     </message>
     <message>
+        <source>No field for the filter: %1</source>
+        <translation>フィルターに対応するフィールドがありません: %1</translation>
+    </message>
+    <message>
+        <source>Use instead: %1</source>
+        <translation>代わりに使用: %1</translation>
+    </message>
+    <message>
         <source>Clear</source>
         <translation>消去</translation>
     </message>

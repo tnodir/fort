@@ -155,6 +155,96 @@ bool isLineOfFilters(const QString &text)
     return line.isSingleLine();
 }
 
+constexpr quint32 typeBit(qint8 type)
+{
+    return 1u << type;
+}
+
+inline constexpr quint32 noFieldTypes = typeBit(FORT_RULE_FILTER_TYPE_IP_VERSION)
+        | typeBit(FORT_RULE_FILTER_TYPE_ZONES) | typeBit(FORT_RULE_FILTER_TYPE_PROFILE);
+
+// With the "equal" button
+inline constexpr quint32 equalFieldTypes =
+        typeBit(FORT_RULE_FILTER_TYPE_LOCAL_ADDRESS) | typeBit(FORT_RULE_FILTER_TYPE_LOCAL_PORT);
+
+// Without the "not" button
+inline constexpr quint32 plainFieldTypes =
+        typeBit(FORT_RULE_FILTER_TYPE_ACTION) | typeBit(FORT_RULE_FILTER_TYPE_OPTION);
+
+bool isFieldFilter(const RuleFilter &filter)
+{
+    const quint32 type = typeBit(filter.type);
+
+    if ((type & noFieldTypes) != 0)
+        return false;
+
+    if (filter.equalValues && (type & equalFieldTypes) == 0)
+        return false;
+
+    if (filter.isNot && (type & plainFieldTypes) != 0)
+        return false;
+
+    // The only action is selected
+    return filter.type != FORT_RULE_FILTER_TYPE_ACTION || filter.values.size() == 1;
+}
+
+// The first filter without a field for it
+const RuleFilter *findNoFieldFilter(const FilterLine &line)
+{
+    if (const RuleFilter *filter = line.extraFilter())
+        return filter;
+
+    for (qint8 type = 0; type < FORT_RULE_FILTER_TYPE_PORT_TCP; ++type) {
+        const RuleFilter *filter = line.filter(type);
+        if (filter && !isFieldFilter(*filter))
+            return filter;
+    }
+
+    return nullptr;
+}
+
+// e.g. "!Zones(1)"
+QString shortFilterText(const RuleFilter &filter)
+{
+    constexpr int maxLength = 100;
+
+    if (filter.isTypeList())
+        return "{ }";
+
+    FilterLineText line;
+    line.addFilter(
+            filter.type, FilterLine::joinValues(&filter, u", "), filter.isNot, filter.equalValues);
+
+    const QString text = line.text();
+
+    return (text.size() > maxLength) ? text.left(maxLength) + QChar(0x2026) /* … */ : text;
+}
+
+// The fields' filters for e.g. "tcp(443)": "Proto(TCP):Port(443)"
+QString portFieldsText(const FilterLine &line, const RuleFilter &filter)
+{
+    const bool isTcp = (filter.type == FORT_RULE_FILTER_TYPE_PORT_TCP);
+    const bool isUdp = (filter.type == FORT_RULE_FILTER_TYPE_PORT_UDP);
+    const bool isPort = (isTcp || isUdp);
+
+    if (!isPort || filter.isNot)
+        return {};
+
+    if (line.filter(FORT_RULE_FILTER_TYPE_PROTOCOL) || line.filter(FORT_RULE_FILTER_TYPE_PORT))
+        return {};
+
+    // No field for the equal ports of "=Port", but for the same "=Local_Port"
+    const qint8 portType =
+            filter.equalValues ? FORT_RULE_FILTER_TYPE_LOCAL_PORT : FORT_RULE_FILTER_TYPE_PORT;
+
+    FilterLineText text;
+    text.addFilter(FORT_RULE_FILTER_TYPE_PROTOCOL, isTcp ? "TCP" : "UDP");
+    text.addFilter(
+            portType, FilterLine::joinValues(&filter, u", "), /*isNot=*/false, filter.equalValues);
+
+    return text.text();
+}
+
 void showErrorMessage(const QString &errorMessage)
 {
     windowManager()->showErrorBox(errorMessage, FilterEditDialog::tr("Filter Configuration Error"));
@@ -828,7 +918,7 @@ void FilterEditDialog::pasteText()
     if (text.trimmed().isEmpty())
         return;
 
-    if (!validateText(text))
+    if (!validateText(text) || !validateFields(text))
         return;
 
     setFilterLine(text.trimmed());
@@ -1000,4 +1090,26 @@ bool FilterEditDialog::validateText(const QString &text) const
     }
 
     return true;
+}
+
+// The pasted text is rebuilt by the fields: a filter without its field would be lost
+bool FilterEditDialog::validateFields(const QString &text) const
+{
+    FilterLine line(text);
+    line.parse();
+
+    const RuleFilter *filter = findNoFieldFilter(line);
+    if (!filter)
+        return true;
+
+    QString errorMessage = tr("No field for the filter: %1").arg(shortFilterText(*filter));
+
+    const QString fieldsText = portFieldsText(line, *filter);
+    if (!fieldsText.isEmpty()) {
+        errorMessage += '\n' + tr("Use instead: %1").arg(fieldsText);
+    }
+
+    showErrorMessage(errorMessage);
+
+    return false;
 }

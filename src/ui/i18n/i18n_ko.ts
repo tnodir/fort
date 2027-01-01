@@ -2050,6 +2050,14 @@ a path with spaces or symbols in quotes</source>
         <translation>텍스트는 필터 한 줄이어야 합니다</translation>
     </message>
     <message>
+        <source>No field for the filter: %1</source>
+        <translation>필터에 해당하는 필드가 없습니다: %1</translation>
+    </message>
+    <message>
+        <source>Use instead: %1</source>
+        <translation>대신 사용: %1</translation>
+    </message>
+    <message>
         <source>Clear</source>
         <translation>지우기</translation>
     </message>

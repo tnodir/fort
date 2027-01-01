@@ -2050,6 +2050,14 @@ un chemin avec des espaces ou des symboles entre guillemets</translation>
         <translation>Le texte doit être une seule ligne de filtres</translation>
     </message>
     <message>
+        <source>No field for the filter: %1</source>
+        <translation>Aucun champ pour le filtre : %1</translation>
+    </message>
+    <message>
+        <source>Use instead: %1</source>
+        <translation>Utilisez à la place : %1</translation>
+    </message>
+    <message>
         <source>Clear</source>
         <translation>Effacer</translation>
     </message>
