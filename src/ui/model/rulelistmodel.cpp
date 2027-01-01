@@ -113,6 +113,8 @@ SqliteDb *RuleListModel::sqliteDb() const
 
 void RuleListModel::initialize()
 {
+    setSortColumn(0);
+
     auto confRuleManager = Fort::confRuleManager();
     auto confTimePeriodManager = Fort::confTimePeriodManager();
 
