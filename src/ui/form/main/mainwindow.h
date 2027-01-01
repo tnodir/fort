@@ -65,6 +65,7 @@ private:
     void setFocusToDock(PanelDock *dock);
 
     void restoreDocks();
+    void raiseFirstDock();
     void restoreDockedWindows(QList<QPointer<QWidget>> &focuses);
     void setFocusToShown(const QList<QPointer<QWidget>> &focuses);
     void updateLocked();

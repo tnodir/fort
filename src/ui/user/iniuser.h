@@ -171,7 +171,9 @@ public:
 
     QStringList mainWindowDocks() const
     {
-        return value("mainWindow/docks", QStringList { activityWindowGroup() }).toStringList();
+        const QStringList defaultDocks = { overviewWindowGroup(), activityWindowGroup() };
+
+        return value("mainWindow/docks", defaultDocks).toStringList();
     }
     void setMainWindowDocks(const QStringList &v) { setValue("mainWindow/docks", v); }
 

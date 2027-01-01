@@ -405,7 +405,13 @@ void MainWindow::restoreDocks()
 
     restoreDockedWindows(focuses);
 
-    m_dockHost->restoreState(iniUser().mainWindowDocksState(), DOCKS_STATE_VERSION);
+    const bool layoutRestored =
+            m_dockHost->restoreState(iniUser().mainWindowDocksState(), DOCKS_STATE_VERSION);
+
+    // Without a saved layout the last added dock is current
+    if (!layoutRestored) {
+        raiseFirstDock();
+    }
 
     for (PanelDock *dock : shownDocks) {
         dock->raise();
@@ -413,6 +419,14 @@ void MainWindow::restoreDocks()
 
     // The restoring hides the docks, moving the focus out of them
     setFocusToShown(focuses);
+}
+
+void MainWindow::raiseFirstDock()
+{
+    const auto docks = this->docks();
+    if (!docks.isEmpty()) {
+        docks.first()->raise();
+    }
 }
 
 void MainWindow::restoreDockedWindows(QList<QPointer<QWidget>> &focuses)

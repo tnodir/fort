@@ -52,6 +52,7 @@ constexpr quint32 WindowDockable = (WindowPrograms | WindowServices | WindowRule
         | WindowPublishers | WindowOverview);
 
 /* The dockable windows, which are docked by default */
-constexpr quint32 WindowDockedByDefault = (WindowPrograms | WindowActivity | WindowConnHistory);
+constexpr quint32 WindowDockedByDefault =
+        (WindowPrograms | WindowActivity | WindowConnHistory | WindowOverview);
 
 #endif // FORM_TYPES_H
