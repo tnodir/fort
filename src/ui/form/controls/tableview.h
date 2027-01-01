@@ -34,6 +34,9 @@ public:
     /* Select the row (or the last one) after the model's next reset */
     void selectRowOnReset(int row) { m_resetRow = row; }
 
+    /* Select the row by its id (the first column of the model's SELECT); false - no such row */
+    bool selectId(qint64 id);
+
     /* Keep the selected rows by their ids (the first column of the model's SELECT):
      * restore them after the model's reset (when all its rows are loaded) or refresh;
      * the model must be set already */

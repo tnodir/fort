@@ -1,6 +1,7 @@
 #ifndef FIREWALLSTATEVIEW_H
 #define FIREWALLSTATEVIEW_H
 
+#include <QFont>
 #include <QWidget>
 
 QT_FORWARD_DECLARE_CLASS(QFrame)
@@ -14,6 +15,9 @@ class FirewallStateView : public QWidget
 
 public:
     explicit FirewallStateView(QWidget *parent = nullptr);
+
+    void setNamesWeight(QFont::Weight weight);
+    void setRowsSpacing(int spacing);
 
     // The owner's rows are added below the state's ones
     int addRow();

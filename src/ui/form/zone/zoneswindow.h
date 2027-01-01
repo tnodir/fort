@@ -21,6 +21,8 @@ public:
 
     ZonesController *ctrl() const;
 
+    void selectZone(int zoneId);
+
     void saveWindowState(bool wasVisible) override;
     void restoreWindowState() override;
 

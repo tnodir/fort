@@ -81,6 +81,8 @@ const WindowActionInfo windowActionInfos[] = {
             QT_TRANSLATE_NOOP("TrayMenu", "Publishers") },
     { WindowServices, ":/icons/windows-48.png", "servicesAction", HotKey::services,
             QT_TRANSLATE_NOOP("TrayMenu", "Services") },
+    { WindowOverview, ":/icons/info_rhombus.png", "overviewAction", /*hotKey=*/nullptr,
+            QT_TRANSLATE_NOOP("TrayMenu", "Overview") },
     { WindowTraffic, ":/icons/chart_bar.png", "trafficAction", HotKey::traffic,
             QT_TRANSLATE_NOOP("TrayMenu", "Traffic") },
     { WindowActivity, ":/icons/pulse.png", "activityAction", HotKey::activity,
@@ -399,7 +401,8 @@ void TrayMenu::setupStatisticsMenu()
     m_statisticsMenu->setIcon(IconCache::icon(":/icons/chart_bar.png"));
 
     addWindowActions(m_statisticsMenu,
-            { WindowTraffic, WindowActivity, WindowConnections, WindowConnHistory });
+            { WindowOverview, WindowTraffic, WindowActivity, WindowConnections,
+                    WindowConnHistory });
 
     m_statisticsMenu->addSeparator();
 

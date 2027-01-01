@@ -74,13 +74,7 @@ void PublishersWindow::restoreWindowState()
 
 bool PublishersWindow::selectPublisher(quint16 publisherId)
 {
-    const auto rows = publisherListModel()->rowsByIds({ publisherId });
-    if (rows.isEmpty())
-        return false;
-
-    listView()->selectCell(rows.first().row);
-
-    return true;
+    return listView()->selectId(publisherId);
 }
 
 void PublishersWindow::addFilePublisher(const Publisher &filePublisher)

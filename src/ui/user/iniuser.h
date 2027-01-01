@@ -399,6 +399,8 @@ public:
         setValue("connHistoryWindow/graphSplit", v);
     }
 
+    static QString overviewWindowGroup() { return "overviewWindow"; }
+
     static QString activityWindowGroup() { return "activityWindow"; }
 
     bool activityGroupByApps() const { return valueBool("activityWindow/groupByApps", true); }

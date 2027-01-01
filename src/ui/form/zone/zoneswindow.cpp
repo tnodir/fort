@@ -58,6 +58,11 @@ ZonesController *ZonesWindow::ctrl() const
     return static_cast<ZonesController *>(ListWindow::ctrl());
 }
 
+void ZonesWindow::selectZone(int zoneId)
+{
+    listView()->selectId(zoneId);
+}
+
 void ZonesWindow::saveWindowState(bool /*wasVisible*/)
 {
     saveListWindowState("zonesHeader");

@@ -13,6 +13,7 @@
 #include <form/main/mainwindow.h>
 #include <form/main/paneldock.h>
 #include <form/opt/optionswindow.h>
+#include <form/overview/overviewwindow.h>
 #include <form/prog/programalertwindow.h>
 #include <form/prog/programswindow.h>
 #include <form/proxy/proxieswindow.h>
@@ -78,6 +79,7 @@ static const createWindow_func createWindow_funcList[] = {
     &createWindow<BindsWindow>,
     &createWindow<ScenariosWindow>,
     &createWindow<PublishersWindow>,
+    &createWindow<OverviewWindow>,
 };
 
 static_assert(sizeof(createWindow_funcList) / sizeof(createWindow_funcList[0]) == WindowCount,

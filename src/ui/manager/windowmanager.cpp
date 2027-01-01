@@ -727,6 +727,16 @@ bool WindowManager::showOptionsWindowTab(int index)
     return true;
 }
 
+bool WindowManager::showZonesWindowZone(int zoneId)
+{
+    if (!showZonesWindow())
+        return false;
+
+    zonesWindow()->selectZone(zoneId);
+
+    return true;
+}
+
 bool WindowManager::showFilterSimWindowConn(const Conn &conn)
 {
     if (!showFilterSimWindow())

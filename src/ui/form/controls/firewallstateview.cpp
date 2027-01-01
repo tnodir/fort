@@ -36,6 +36,20 @@ FirewallStateView::FirewallStateView(QWidget *parent) : QWidget(parent)
     setupUi();
 }
 
+void FirewallStateView::setNamesWeight(QFont::Weight weight)
+{
+    const auto font = GuiUtil::fontBold(weight);
+
+    for (const RowLabels &labels : std::as_const(m_rows)) {
+        labels.name->setFont(font);
+    }
+}
+
+void FirewallStateView::setRowsSpacing(int spacing)
+{
+    m_layout->setVerticalSpacing(spacing);
+}
+
 int FirewallStateView::addRow()
 {
     const auto boldFont = GuiUtil::fontBold(QFont::DemiBold);

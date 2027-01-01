@@ -33,6 +33,7 @@ inline constexpr WindowShow windowShows[] = {
     { .code = WindowTimePeriods, .name = "time-periods" },
     { .code = WindowScenarios, .name = "scenarios" },
     { .code = WindowPublishers, .name = "publishers" },
+    { .code = WindowOverview, .name = "overview" },
     { .code = WindowActivity, .name = "activity" },
     { .code = WindowConnections, .name = "connections" },
     { .code = WindowConnHistory, .name = "conn-history" },

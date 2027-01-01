@@ -179,6 +179,20 @@ void TableView::selectCell(int row, int column)
     this->scrollTo(index);
 }
 
+bool TableView::selectId(qint64 id)
+{
+    const auto sqlModel = qobject_cast<TableSqlModel *>(model());
+    Q_ASSERT(sqlModel);
+
+    const auto rows = sqlModel->rowsByIds({ id });
+    if (rows.isEmpty())
+        return false;
+
+    selectCell(rows.first().row);
+
+    return true;
+}
+
 void TableView::keepSelectionByIds()
 {
     m_keptModel = qobject_cast<TableSqlModel *>(model());

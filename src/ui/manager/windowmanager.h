@@ -156,6 +156,8 @@ public slots:
 
     bool showZonesWindow() { return showWindowByCode(WindowZones); }
 
+    bool showZonesWindowZone(int zoneId);
+
     bool showGroupsWindow() { return showWindowByCode(WindowGroups); }
 
     bool showSpeedLimitsWindow() { return showWindowByCode(WindowSpeedLimits); }
@@ -319,6 +321,7 @@ private:
         FormPointer(WindowBinds),
         FormPointer(WindowScenarios),
         FormPointer(WindowPublishers),
+        FormPointer(WindowOverview),
     };
 
     // The graphs' windows but the main one (of m_forms)

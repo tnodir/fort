@@ -248,7 +248,9 @@ SOURCES += \
     form/opt/pages/optmainpage.cpp \
     form/opt/pages/schedulepage.cpp \
     form/opt/pages/statisticspage.cpp \
+    form/overview/overviewcontroller.cpp \
     form/overview/overviewmodel.cpp \
+    form/overview/overviewwindow.cpp \
     form/prog/appgroupsmenu.cpp \
     form/prog/appoptionmenu.cpp \
     form/prog/pages/progbasepage.cpp \
@@ -801,7 +803,9 @@ HEADERS += \
     form/opt/pages/optmainpage.h \
     form/opt/pages/schedulepage.h \
     form/opt/pages/statisticspage.h \
+    form/overview/overviewcontroller.h \
     form/overview/overviewmodel.h \
+    form/overview/overviewwindow.h \
     form/prog/appgroupsmenu.h \
     form/prog/appoptionmenu.h \
     form/prog/pages/progbasepage.h \
