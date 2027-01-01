@@ -348,6 +348,19 @@ TEST_F(RuleTextParserTest, badStartOfLine)
     ASSERT_EQ(p.errorCode(), RuleTextParser::ErrorUnexpectedStartOfLine);
 }
 
+TEST_F(RuleTextParserTest, badStartOfLineNoValues)
+{
+    // The first filter without its values would be lost
+    for (const char *text : { "local_port:act(block)", "!port:act(block)", "!:act(block)",
+                 "=:act(block)", "dir(in)\nlocal_port:act(block)" }) {
+        RuleTextParser p(text);
+
+        ASSERT_FALSE(p.parse()) << text;
+
+        ASSERT_EQ(p.errorCode(), RuleTextParser::ErrorUnexpectedStartOfLine) << text;
+    }
+}
+
 TEST_F(RuleTextParserTest, badNoFilterName)
 {
     RuleTextParser p("1:2:3");
@@ -595,6 +608,51 @@ TEST_F(RuleTextParserTest, lineIpEqualValues)
         ASSERT_EQ(rf.type, FORT_RULE_FILTER_TYPE_LOCAL_ADDRESS);
         ASSERT_TRUE(rf.values.isEmpty());
     }
+}
+
+TEST_F(RuleTextParserTest, lineStartEqualValues)
+{
+    for (const char *text : { "=local_port:act(block)", "local_port=:act(block)",
+                 "= local_port : act(block)", "{=local_port:act(block)}" }) {
+        RuleTextParser p(text);
+
+        ASSERT_TRUE(p.parse()) << text;
+
+        const auto &ruleFilters = p.ruleFilters();
+        ASSERT_GE(ruleFilters.size(), 4) << text;
+
+        // Check Local Port
+        {
+            const RuleFilter &rf = ruleFilters[ruleFilters.size() - 2];
+            ASSERT_TRUE(rf.equalValues) << text;
+            ASSERT_FALSE(rf.isNot) << text;
+            ASSERT_EQ(rf.type, FORT_RULE_FILTER_TYPE_LOCAL_PORT) << text;
+            ASSERT_TRUE(rf.values.isEmpty()) << text;
+        }
+
+        // Check Action
+        {
+            const RuleFilter &rf = ruleFilters.last();
+            ASSERT_FALSE(rf.equalValues) << text;
+            ASSERT_EQ(rf.type, FORT_RULE_FILTER_TYPE_ACTION) << text;
+            checkStringList(rf.values, { "block" });
+        }
+    }
+}
+
+TEST_F(RuleTextParserTest, lineZonesAtLineStart)
+{
+    RuleTextParser p("!zones:dir(in)");
+
+    ASSERT_TRUE(p.parse());
+
+    ASSERT_EQ(p.ruleFilters().size(), 4);
+
+    const RuleFilter &zones = p.ruleFilters()[2];
+    ASSERT_TRUE(zones.isNot);
+    ASSERT_EQ(zones.type, FORT_RULE_FILTER_TYPE_ZONES);
+
+    ASSERT_EQ(p.ruleFilters()[3].type, FORT_RULE_FILTER_TYPE_DIRECTION);
 }
 
 TEST_F(RuleTextParserTest, lineZonesAtLineEnd)

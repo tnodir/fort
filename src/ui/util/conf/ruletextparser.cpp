@@ -131,6 +131,11 @@ bool RuleFilter::isEmpty() const
     return !(hasValues() || hasDefaultValue());
 }
 
+bool RuleFilter::isDefined() const
+{
+    return !isEmpty() || equalValues;
+}
+
 bool RuleFilter::hasDefaultValue() const
 {
     // The type is kept after the previous filter, so the name is required
@@ -295,6 +300,11 @@ bool RuleTextParser::parseLineSection(RuleCharTypes expectedSeparator)
 
         if (!parseSection())
             break;
+
+        // The line's first filter may have no values too, e.g. "=Local_Port:Act(Block)"
+        if (m_ruleFilter.hasFilterName && m_ruleFilter.isDefined()) {
+            expectedSeparator |= CharColon;
+        }
     }
 
     return !hasError();
@@ -618,7 +628,7 @@ void RuleTextParser::setValueEndError()
 
 bool RuleTextParser::checkAddFilter()
 {
-    if (m_ruleFilter.isEmpty() && !m_ruleFilter.equalValues)
+    if (!m_ruleFilter.isDefined())
         return true;
 
     if (m_ruleFilter.type == FORT_RULE_FILTER_TYPE_INVALID) {

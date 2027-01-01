@@ -42,6 +42,7 @@ public:
     bool isTypeAddress() const;
     bool isTypeList() const;
     bool isEmpty() const;
+    bool isDefined() const; // has its values or needs none
     bool hasDefaultValue() const;
 
     bool hasValues() const { return !values.isEmpty(); }

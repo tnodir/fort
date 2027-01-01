@@ -238,6 +238,25 @@ TEST_F(FilterLineTest, equalText)
     checkFilter(filterLine, FORT_RULE_FILTER_TYPE_ACTION, { "Allow" });
 }
 
+TEST_F(FilterLineTest, equalTextAtLineStart)
+{
+    FilterLineText line;
+    line.addFilter(FORT_RULE_FILTER_TYPE_LOCAL_PORT, QString(), /*isNot=*/true, /*isEqual=*/true);
+    line.addFilter(FORT_RULE_FILTER_TYPE_ACTION, "Block");
+    ASSERT_EQ(line.text(), "!=Local_Port:Act(Block)");
+
+    ASSERT_TRUE(ConfBuffer().validateRuleText(line.text()));
+
+    FilterLine filterLine(line);
+    ASSERT_TRUE(filterLine.parse());
+    ASSERT_TRUE(filterLine.isSingleLine());
+
+    checkFilter(filterLine, FORT_RULE_FILTER_TYPE_LOCAL_PORT, {}, /*isNot=*/true);
+    ASSERT_TRUE(filterLine.filter(FORT_RULE_FILTER_TYPE_LOCAL_PORT)->equalValues);
+
+    checkFilter(filterLine, FORT_RULE_FILTER_TYPE_ACTION, { "Block" });
+}
+
 TEST_F(FilterLineTest, hostText)
 {
     FilterLineText line;
