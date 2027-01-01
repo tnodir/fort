@@ -43,14 +43,15 @@ bool setConfFlags(ProcessCommandResult &r, const QVariantList &args)
     // Changed by ConfScenarioManager only, with the Scenario's values
     const QVariant scenarioId = flags.take("scenarioId");
 
-    if (!ControlCommandUtil::parseFieldArgs(args, 1, flags, r.errorMessage))
+    if (!ControlCommandUtil::parseFieldArgs(args, 1, flags, r))
         return false;
 
     flags.insert("scenarioId", scenarioId);
 
     conf.flagsFromVariant(flags);
 
-    return confManager->saveFlags();
+    return ControlCommandUtil::checkActionResult(
+            r, confManager->saveFlags(), "Cannot save the settings");
 }
 
 bool getConfFlags(ProcessCommandResult &r)
@@ -65,7 +66,8 @@ bool processCommandConfAction(
 {
     switch (confAction) {
     case ConfActionUpdateDriver: {
-        return confAppManager()->updateDriverConf();
+        return ControlCommandUtil::checkActionResult(
+                r, confAppManager()->updateDriverConf(), "Cannot update the driver's settings");
     }
     case ConfActionSet: {
         return setConfFlags(r, args);

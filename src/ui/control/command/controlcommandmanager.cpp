@@ -101,7 +101,21 @@ bool checkCommandWindows(
     if (!command->needsWindows(args) || !Fort::settings()->isService())
         return true;
 
-    r.errorMessage = "The service has no windows: run the tray process";
+    return ControlCommandUtil::setErrorResult(
+            r, Control::ErrorNotRunning, "The service has no windows: run the tray process");
+}
+
+// The usage is of the invalid arguments
+bool checkCommandArgs(
+        const ControlCommandBase *command, const QVariantList &args, ProcessCommandResult &r)
+{
+    if (command->checkArgs(args, r))
+        return true;
+
+    if (r.errorCode == Control::ErrorNone) {
+        ControlCommandUtil::setErrorResult(r, Control::ErrorInvalidArgument, r.errorMessage);
+    }
+
     return false;
 }
 
@@ -119,7 +133,7 @@ bool checkCommandAllowed(
 bool runCommand(
         const ControlCommandBase *command, const ProcessCommandArgs &p, ProcessCommandResult &r)
 {
-    if (!checkCommandWindows(command, p.args, r) || !command->checkArgs(p.args, r))
+    if (!checkCommandWindows(command, p.args, r) || !checkCommandArgs(command, p.args, r))
         return false;
 
     return checkCommandAllowed(command, p, r) && command->processCommand(p, r);
@@ -133,8 +147,8 @@ bool ControlCommandManager::processCommandClient(
     const ControlCommandBase *controlCommand = commandByType(command);
 
     if (Fort::settings()->isJson() && !controlCommand->supportsJson(args)) {
-        r.errorMessage = "The command has no JSON output";
-        return false;
+        return ControlCommandUtil::setErrorResult(
+                r, Control::ErrorInvalidArgument, "The command has no JSON output");
     }
 
     return controlCommand->processCommandClient(command, args, r);
@@ -158,9 +172,7 @@ bool ControlCommandManager::processCommand(const ProcessCommandArgs &p, ProcessC
 
     const bool ok = runCommand(command, commandArgs, r);
 
-    if (!ok && r.errorMessage.isEmpty()) {
-        r.errorMessage = "Invalid command";
-    }
+    ControlCommandUtil::checkActionResult(r, ok, "The command failed");
 
     if (command == &commandRpc) {
         if (r.isSendResult) {
@@ -186,8 +198,11 @@ void ControlCommandManager::sendResult(
     if (!w->isConnected())
         return;
 
-    if (w->sendResult(requestId, r.ok, { r.commandResult, r.errorMessage }))
+    if (w->sendResult(requestId, r.ok, ControlCommandUtil::resultToVariants(r)))
         return;
 
-    w->sendResult(requestId, /*ok=*/false, { Control::CommandResultNone, "Too large result" });
+    ProcessCommandResult errorResult;
+    ControlCommandUtil::setErrorResult(errorResult, Control::ErrorTooLarge, "Too large result");
+
+    w->sendResult(requestId, /*ok=*/false, ControlCommandUtil::resultToVariants(errorResult));
 }

@@ -359,8 +359,8 @@ void FortSettings::processOutputOption(
 void FortSettings::processJsonOption(
         const QCommandLineParser &parser, const QCommandLineOption &jsonOption)
 {
-    // JSON Output
-    if (parser.isSet(jsonOption)) {
+    // JSON Output, of the error too when the option is placed before the command
+    if (parser.isSet(jsonOption) || parser.value("control") == "--json") {
         m_isJson = true;
     }
 }

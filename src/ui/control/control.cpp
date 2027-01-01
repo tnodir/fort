@@ -260,6 +260,33 @@ const char *commandName(Command cmd)
     return hasName ? g_cmdLineNames[cmd - CommandMain] : "";
 }
 
+const char *errorCodeName(ErrorCode errorCode)
+{
+    // Sync with enum ErrorCode
+    static const char *const names[] = {
+        "", // None
+        "failed",
+        "unknown_command",
+        "invalid_argument",
+        "not_found",
+        "ambiguous",
+        "already_exists",
+        "password_required",
+        "not_confirmed",
+        "read_only",
+        "disabled",
+        "not_running",
+        "timeout",
+        "too_large",
+    };
+    static_assert(std::size(names) == ErrorCodeCount);
+
+    // Not sent by an older instance
+    const bool isKnown = (errorCode > ErrorNone && errorCode < ErrorCodeCount);
+
+    return names[isKnown ? errorCode : ErrorFailed];
+}
+
 Command commandByName(const QString &name)
 {
     for (int cmd = CommandMain; cmd <= CommandReport; ++cmd) {

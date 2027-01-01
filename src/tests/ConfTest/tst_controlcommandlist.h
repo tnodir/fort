@@ -42,6 +42,7 @@
 #include <control/command/controlcommandrule.h>
 #include <control/command/controlcommandscenario.h>
 #include <control/command/controlcommandsimulate.h>
+#include <control/command/controlcommandutil.h>
 #include <control/command/controlcommandzone.h>
 #include <fortglobal.h>
 #include <manager/windowmanager.h>
@@ -710,6 +711,18 @@ TEST_F(ControlCommandListTest, backupClientPath)
         ASSERT_FALSE(BackupCommand().prepareClientArgs(args, r));
         ASSERT_FALSE(process(ControlCommandBackup(), badArgs).ok);
     }
+}
+
+TEST_F(ControlCommandListTest, clientFileNotFound)
+{
+    const QString filePath = QDir(m_dir.path()).absoluteFilePath("missing.txt");
+
+    ProcessCommandResult r;
+    QVariantList args = { "set-filters", "C:\\a.exe", filePath };
+
+    ASSERT_FALSE(ControlCommandUtil::readClientFileArg(args, r));
+    ASSERT_EQ(r.errorCode, Control::ErrorNotFound);
+    ASSERT_EQ(r.errorMessage, "File not found: " + filePath);
 }
 
 TEST_F(ControlCommandListTest, clientAppPath)

@@ -4,6 +4,8 @@
 #include <conf/firewallconf.h>
 #include <fortglobal.h>
 
+#include "controlcommandutil.h"
+
 using namespace Fort;
 
 namespace {
@@ -54,7 +56,8 @@ bool processCommandFilterAction(ProcessCommandResult &r, FilterAction filterActi
 
     conf.setFilterEnabled(filterAction == FilterActionOn);
 
-    return confManager->saveFlags();
+    return ControlCommandUtil::checkActionResult(
+            r, confManager->saveFlags(), "Cannot save the settings");
 }
 
 }

@@ -11,6 +11,9 @@ namespace Control {
 const char *commandName(Command cmd);
 Command commandByName(const QString &name);
 
+// The name in the JSON of an error
+const char *errorCodeName(ErrorCode errorCode);
+
 RpcManager managerByCommand(Command cmd);
 
 bool commandRequiresValidation(Command cmd);

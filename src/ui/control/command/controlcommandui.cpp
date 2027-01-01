@@ -594,7 +594,7 @@ bool processTree(const ProcessCommandArgs &p, ProcessCommandResult &r)
     }
 
     QList<UiTestNode> nodes;
-    if (!ControlCommandUtil::parseFieldArgs(p.args, hasPath ? 2 : 1, fields, r.errorMessage)
+    if (!ControlCommandUtil::parseFieldArgs(p.args, hasPath ? 2 : 1, fields, r)
             || !argStartNodes(p, hasPath, nodes, r))
         return false;
 
@@ -618,10 +618,9 @@ bool processGet(const ProcessCommandArgs &p, ProcessCommandResult &r)
     return true;
 }
 
-bool parseMouseClick(const QVariantMap &fields, MouseClick &click, QString &errorMessage)
+bool parseMouseClick(const QVariantMap &fields, MouseClick &click, ProcessCommandResult &r)
 {
-    const int buttonIndex =
-            ControlCommandUtil::nameIndex(fields, "button", mouseButtonNames(), errorMessage);
+    const int buttonIndex = ControlCommandUtil::nameIndex(fields, "button", mouseButtonNames(), r);
     if (buttonIndex < 0)
         return false;
 
@@ -629,7 +628,7 @@ bool parseMouseClick(const QVariantMap &fields, MouseClick &click, QString &erro
     click.count = fields["count"].toInt();
 
     if (click.count < 1 || click.count > 2) {
-        errorMessage = ControlCommandUtil::invalidValueText("count", fields["count"].toString());
+        r.errorMessage = ControlCommandUtil::invalidValueText("count", fields["count"].toString());
         return false;
     }
 
@@ -685,11 +684,11 @@ bool clickObject(const UiTestNode &node, const MouseClick &click, ProcessCommand
 bool processClick(const ProcessCommandArgs &p, ProcessCommandResult &r)
 {
     QVariantMap fields = { { "button", "left" }, { "count", 1 } };
-    if (!ControlCommandUtil::parseFieldArgs(p.args, 2, fields, r.errorMessage))
+    if (!ControlCommandUtil::parseFieldArgs(p.args, 2, fields, r))
         return false;
 
     MouseClick click;
-    if (!parseMouseClick(fields, click, r.errorMessage))
+    if (!parseMouseClick(fields, click, r))
         return false;
 
     UiTestNode node;
@@ -729,7 +728,7 @@ bool processToolTip(const ProcessCommandArgs &p, ProcessCommandResult &r)
 bool processDrag(const ProcessCommandArgs &p, ProcessCommandResult &r)
 {
     QVariantMap fields = { { "dx", 0 }, { "dy", 0 } };
-    if (!ControlCommandUtil::parseFieldArgs(p.args, 2, fields, r.errorMessage))
+    if (!ControlCommandUtil::parseFieldArgs(p.args, 2, fields, r))
         return false;
 
     QWidget *w = findArgInputWidget(p, r);
@@ -815,7 +814,7 @@ QAbstractItemView *findArgView(const ProcessCommandArgs &p, ProcessCommandResult
 bool processCells(const ProcessCommandArgs &p, ProcessCommandResult &r)
 {
     QVariantMap fields = { { "rows", QString() }, { "cols", QString() } };
-    if (!ControlCommandUtil::parseFieldArgs(p.args, 2, fields, r.errorMessage))
+    if (!ControlCommandUtil::parseFieldArgs(p.args, 2, fields, r))
         return false;
 
     UiTestCellRange range;
@@ -834,7 +833,7 @@ bool processCells(const ProcessCommandArgs &p, ProcessCommandResult &r)
 bool processSelect(const ProcessCommandArgs &p, ProcessCommandResult &r)
 {
     QVariantMap fields = { { "column", 0 } };
-    if (!ControlCommandUtil::parseFieldArgs(p.args, 3, fields, r.errorMessage))
+    if (!ControlCommandUtil::parseFieldArgs(p.args, 3, fields, r))
         return false;
 
     QAbstractItemView *view = findArgView(p, r);
@@ -856,11 +855,11 @@ bool processSelect(const ProcessCommandArgs &p, ProcessCommandResult &r)
 }
 
 // The optional "key=N" argument after the command's path and its argument
-bool parseIntField(const QVariantList &args, IntField &field, QString &errorMessage)
+bool parseIntField(const QVariantList &args, IntField &field, ProcessCommandResult &r)
 {
     QVariantMap fields = { { field.key, field.value } };
 
-    if (!ControlCommandUtil::parseFieldArgs(args, 3, fields, errorMessage))
+    if (!ControlCommandUtil::parseFieldArgs(args, 3, fields, r))
         return false;
 
     const QVariant &value = fields[field.key];
@@ -868,14 +867,14 @@ bool parseIntField(const QVariantList &args, IntField &field, QString &errorMess
     field.value = value.toInt();
 
     if (field.value < field.min || field.value > field.max) {
-        errorMessage = ControlCommandUtil::invalidValueText(field.key, value.toString());
+        r.errorMessage = ControlCommandUtil::invalidValueText(field.key, value.toString());
         return false;
     }
 
     return true;
 }
 
-bool parseWaitTimeout(const QVariantList &args, int &timeoutMsecs, QString &errorMessage)
+bool parseWaitTimeout(const QVariantList &args, int &timeoutMsecs, ProcessCommandResult &r)
 {
     IntField field = {
         .value = defaultWaitTimeoutMsecs,
@@ -883,7 +882,7 @@ bool parseWaitTimeout(const QVariantList &args, int &timeoutMsecs, QString &erro
         .key = "timeout",
     };
 
-    if (!parseIntField(args, field, errorMessage))
+    if (!parseIntField(args, field, r))
         return false;
 
     timeoutMsecs = field.value;
@@ -961,8 +960,7 @@ bool processWait(const ProcessCommandArgs &p, ProcessCommandResult &r)
 {
     int timeoutMsecs = 0;
     UiWait wait;
-    if (!parseWaitTimeout(p.args, timeoutMsecs, r.errorMessage)
-            || !parseWait(p.args, wait, r.errorMessage))
+    if (!parseWaitTimeout(p.args, timeoutMsecs, r) || !parseWait(p.args, wait, r.errorMessage))
         return false;
 
     QString text;
@@ -992,7 +990,7 @@ QPixmap scaledPixmap(const QPixmap &pixmap, int scale)
 bool processGrab(const ProcessCommandArgs &p, ProcessCommandResult &r)
 {
     IntField scale = { .value = 100, .min = 1, .max = 100, .key = "scale" };
-    if (!parseIntField(p.args, scale, r.errorMessage))
+    if (!parseIntField(p.args, scale, r))
         return false;
 
     QWidget *w = findArgObject<QWidget>(p, r, "a widget");
@@ -1103,8 +1101,8 @@ int ControlCommandUi::resultWaitMsecs(const QVariantList &args) const
     const int waitMsecs = ControlCommandBase::resultWaitMsecs(args);
 
     int timeoutMsecs = 0;
-    QString errorMessage;
-    if (argText(args, 0) != "wait" || !parseWaitTimeout(args, timeoutMsecs, errorMessage))
+    ProcessCommandResult r;
+    if (argText(args, 0) != "wait" || !parseWaitTimeout(args, timeoutMsecs, r))
         return waitMsecs;
 
     return timeoutMsecs + waitMsecs;

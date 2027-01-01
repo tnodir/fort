@@ -62,8 +62,8 @@ QVariantMap scenarioFields(const Scenario &scenario, const FirewallConf &conf)
 bool fillScenarioName(ProcessCommandResult &r, Scenario &scenario, const QString &name)
 {
     if (name.isEmpty() && scenario.scenarioId != Scenario::DefaultId) {
-        r.errorMessage = ControlCommandUtil::invalidValueText("name", name);
-        return false;
+        return ControlCommandUtil::setErrorResult(r, Control::ErrorInvalidArgument,
+                ControlCommandUtil::invalidValueText("name", name));
     }
 
     scenario.name = name;
@@ -76,8 +76,8 @@ bool fillScenarioProxy(ProcessCommandResult &r, Scenario &scenario, const QVaria
     const uint proxyId = fields["proxy"].toUInt();
 
     if (proxyId != 0 && !ControlCommandUtil::proxyExists(proxyId)) {
-        r.errorMessage = "Proxy not found";
-        return false;
+        return ControlCommandUtil::setErrorResult(
+                r, Control::ErrorNotFound, "Proxy not found", "List them: proxy list");
     }
 
     scenario.defaultProxy = {
@@ -93,8 +93,7 @@ bool fillScenarioGroups(ProcessCommandResult &r, Scenario &scenario, const QVari
     const quint32 groupsMask = ControlCommandUtil::idsMask(fields["groups"]);
 
     if (!ControlCommandUtil::groupsExist(groupsMask)) {
-        r.errorMessage = "Group not found";
-        return false;
+        return ControlCommandUtil::setErrorResult(r, Control::ErrorNotFound, "Group not found");
     }
 
     scenario.groupsOnMask = groupsMask;
@@ -115,12 +114,12 @@ bool fillScenarioOptions(ProcessCommandResult &r, Scenario &scenario, const QVar
 bool fillScenarioFlags(ProcessCommandResult &r, FirewallConf &conf, const QVariantMap &fields)
 {
     const int filterMode = ControlCommandUtil::nameIndex(
-            fields, "filterMode", ControlCommandUtil::filterModeNames(), r.errorMessage);
+            fields, "filterMode", ControlCommandUtil::filterModeNames(), r);
     if (filterMode < 0)
         return false;
 
     const int blockTrafficIndex = ControlCommandUtil::nameIndex(
-            fields, "block", ControlCommandUtil::blockTrafficNames(), r.errorMessage);
+            fields, "block", ControlCommandUtil::blockTrafficNames(), r);
     if (blockTrafficIndex < 0)
         return false;
 
@@ -143,7 +142,7 @@ bool parseScenarioFields(ProcessCommandResult &r, Scenario &scenario, const Scen
 
     scenario = original;
 
-    if (!ControlCommandUtil::parseFieldArgs(args, 2, fields, r.errorMessage))
+    if (!ControlCommandUtil::parseFieldArgs(args, 2, fields, r))
         return false;
 
     if (!fillScenarioOptions(r, scenario, fields) || !fillScenarioFlags(r, conf, fields))
@@ -178,7 +177,8 @@ bool reportActiveScenario(ProcessCommandResult &r)
     Scenario scenario;
 
     if (!confScenarioManager()->loadScenarioById(scenario, Fort::conf().scenarioId())) {
-        ControlCommandUtil::setErrorResult(r, "Scenario not found");
+        ControlCommandUtil::setErrorResult(
+                r, Control::ErrorNotFound, "Scenario not found", "List them: scenario list");
         return true;
     }
 
@@ -195,8 +195,8 @@ bool addScenario(ProcessCommandResult &r, const QVariantList &args)
         return false;
 
     if (!confScenarioManager()->addScenario(scenario)) {
-        r.errorMessage = "Cannot add the Scenario";
-        return false;
+        return ControlCommandUtil::setErrorResult(
+                r, Control::ErrorFailed, "Cannot add the Scenario");
     }
 
     r.errorMessage = QString::number(scenario.scenarioId);
@@ -210,37 +210,28 @@ bool setScenario(ProcessCommandResult &r, const Scenario &original, const QVaria
     if (!parseScenarioFields(r, scenario, original, args))
         return false;
 
-    if (!confScenarioManager()->updateScenario(scenario, original)) {
-        r.errorMessage = "Cannot change the Scenario";
-        return false;
-    }
-
-    return true;
+    return ControlCommandUtil::checkActionResult(r,
+            confScenarioManager()->updateScenario(scenario, original),
+            "Cannot change the Scenario");
 }
 
 bool switchScenario(ProcessCommandResult &r, const Scenario &scenario)
 {
-    if (!confScenarioManager()->switchScenario(scenario.scenarioId)) {
-        r.errorMessage = "Cannot switch the Scenario";
-        return false;
-    }
-
-    return true;
+    return ControlCommandUtil::checkActionResult(r,
+            confScenarioManager()->switchScenario(scenario.scenarioId),
+            "Cannot switch the Scenario");
 }
 
 bool deleteScenario(ProcessCommandResult &r, const Scenario &scenario)
 {
     if (scenario.scenarioId == Scenario::DefaultId) {
-        r.errorMessage = "The default Scenario cannot be deleted";
-        return false;
+        return ControlCommandUtil::setErrorResult(
+                r, Control::ErrorInvalidArgument, "The default Scenario cannot be deleted");
     }
 
-    if (!confScenarioManager()->deleteScenario(scenario.scenarioId)) {
-        r.errorMessage = "Cannot delete the Scenario";
-        return false;
-    }
-
-    return true;
+    return ControlCommandUtil::checkActionResult(r,
+            confScenarioManager()->deleteScenario(scenario.scenarioId),
+            "Cannot delete the Scenario");
 }
 
 bool processSavedScenarioAction(
@@ -249,7 +240,8 @@ bool processSavedScenarioAction(
     Scenario scenario;
 
     if (!confScenarioManager()->loadScenarioById(scenario, args.value(1).toInt())) {
-        ControlCommandUtil::setErrorResult(r, "Scenario not found");
+        ControlCommandUtil::setErrorResult(
+                r, Control::ErrorNotFound, "Scenario not found", "List them: scenario list");
         return true;
     }
 

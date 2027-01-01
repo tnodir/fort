@@ -40,25 +40,27 @@ bool addTimePeriod(ProcessCommandResult &r, const QVariantList &args)
     period.name = args.value(1).toString();
 
     if (period.name.isEmpty()) {
-        r.errorMessage = "<period-name> is empty";
-        return false;
+        return ControlCommandUtil::setErrorResult(
+                r, Control::ErrorInvalidArgument, "<period-name> is empty");
     }
 
     if (!TimePeriod::parseIntervals(args.value(2).toString(), period.intervals)) {
-        r.errorMessage = "Invalid intervals: " + args.value(2).toString();
-        return false;
+        return ControlCommandUtil::setErrorResult(
+                r, Control::ErrorInvalidArgument, "Invalid intervals: " + args.value(2).toString());
     }
 
     QVariantMap fields = { { "enabled", period.enabled }, { "notes", period.notes } };
 
-    if (!ControlCommandUtil::parseFieldArgs(args, 3, fields, r.errorMessage))
+    if (!ControlCommandUtil::parseFieldArgs(args, 3, fields, r))
         return false;
 
     period.enabled = fields["enabled"].toBool();
     period.notes = fields["notes"].toString();
 
-    if (!confTimePeriodManager()->addOrUpdateTimePeriod(period))
-        return false;
+    if (!confTimePeriodManager()->addOrUpdateTimePeriod(period)) {
+        return ControlCommandUtil::setErrorResult(
+                r, Control::ErrorFailed, "Cannot save the Time Period");
+    }
 
     r.errorMessage = QString::number(period.periodId);
 
@@ -79,11 +81,12 @@ bool deleteTimePeriod(ProcessCommandResult &r, const QVariantList &args)
     const quint8 periodId = argPeriodId(args);
 
     if (periodId == 0 || confTimePeriodManager->timePeriodNameById(periodId).isEmpty()) {
-        ControlCommandUtil::setErrorResult(r, "Time Period not found");
+        ControlCommandUtil::setErrorResult(r, Control::ErrorNotFound, "Time Period not found");
         return true;
     }
 
-    return confTimePeriodManager->deleteTimePeriod(periodId);
+    return ControlCommandUtil::checkActionResult(
+            r, confTimePeriodManager->deleteTimePeriod(periodId), "Cannot delete the Time Period");
 }
 
 }

@@ -390,6 +390,43 @@ TEST_F(ControlCommandModeTest, changingCommands)
     checkRejected(Control::CmdLineReadOnly, "Command line is read-only");
 }
 
+TEST_F(ControlCommandModeTest, errorCodes)
+{
+    const Command reading = { Control::CommandFilter, { "report" } };
+    const Command changing = { Control::CommandFilter, { "on" } };
+
+    ASSERT_EQ(process(reading, Control::CmdLineFull).errorCode, Control::ErrorNone);
+    ASSERT_EQ(process(reading, Control::CmdLineDisabled).errorCode, Control::ErrorDisabled);
+    ASSERT_EQ(process(changing, Control::CmdLineReadOnly).errorCode, Control::ErrorReadOnly);
+    ASSERT_EQ(
+            process(changing, Control::CmdLineConfirmed).errorCode, Control::ErrorPasswordRequired);
+
+    m_settings.setPassword("password");
+
+    ASSERT_EQ(process(changing, Control::CmdLineFull).errorCode, Control::ErrorPasswordRequired);
+    ASSERT_EQ(process(changing, Control::CmdLineConfirmed).errorCode, Control::ErrorNotConfirmed);
+
+    m_settings.setPasswordChecked(true);
+
+    const auto errorCode = [](Control::Command command, const QVariantList &args) {
+        return process({ command, args }, Control::CmdLineFull).errorCode;
+    };
+
+    ASSERT_EQ(errorCode(Control::CommandFilter, { "unknown" }), Control::ErrorInvalidArgument);
+    ASSERT_EQ(errorCode(Control::CommandRule, { "get", "" }), Control::ErrorInvalidArgument);
+    ASSERT_EQ(errorCode(Control::CommandProg, { "get", "a.exe" }), Control::ErrorNotFound);
+    ASSERT_EQ(errorCode(Control::CommandGroup, { "on", "30" }), Control::ErrorNotFound);
+    ASSERT_EQ(errorCode(Control::CommandRule, { "on", "Rule" }), Control::ErrorNotFound);
+    ASSERT_EQ(errorCode(Control::CommandRule, { "add", "Rule", "tcp(80)" }), Control::ErrorNone);
+    ASSERT_EQ(errorCode(Control::CommandRule, { "add", "Rule", "tcp(80)" }),
+            Control::ErrorAlreadyExists);
+
+    Rule rule;
+    rule.ruleName = "Rule";
+    ASSERT_TRUE(m_confRuleManager.addOrUpdateRule(rule));
+    ASSERT_EQ(errorCode(Control::CommandRule, { "on", "Rule" }), Control::ErrorAmbiguous);
+}
+
 TEST_F(ControlCommandModeTest, alwaysAllowed)
 {
     ASSERT_TRUE(ControlCommandMain().isAlwaysAllowed({ "show" }));

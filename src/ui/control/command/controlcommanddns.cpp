@@ -45,8 +45,8 @@ bool reportStatus(ProcessCommandResult &r)
 {
     auto dnsManager = Fort::dnsManager();
     if (!dnsManager) {
-        r.errorMessage = "The DNS Forwarder runs only with the service";
-        return false;
+        return ControlCommandUtil::setErrorResult(
+                r, Control::ErrorNotRunning, "The DNS Forwarder runs only with the service");
     }
 
     const DnsForwarderStatus &status = dnsManager->status();
@@ -102,7 +102,7 @@ void sendTestResult(ControlWorker *w, quint32 requestId, const DnsServersTest *t
     if (test->isAllNoError()) {
         r.errorMessage = text;
     } else {
-        ControlCommandUtil::setErrorResult(r, text);
+        ControlCommandUtil::setErrorResult(r, Control::ErrorFailed, text);
     }
 
     ControlCommandManager::sendResult(w, requestId, r);
@@ -112,8 +112,8 @@ bool testServers(const ProcessCommandArgs &p, ProcessCommandResult &r)
 {
     auto dnsManager = Fort::dnsManager();
     if (!dnsManager) {
-        r.errorMessage = "The servers are tested only with the service";
-        return false;
+        return ControlCommandUtil::setErrorResult(
+                r, Control::ErrorNotRunning, "The servers are tested only with the service");
     }
 
     const QPointer<ControlWorker> w = p.worker;

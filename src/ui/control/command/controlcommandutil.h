@@ -11,8 +11,23 @@ class Rule;
 class ControlCommandUtil
 {
 public:
-    // The command's error result, e.g. of its object not found
-    static void setErrorResult(ProcessCommandResult &r, const QString &errorMessage);
+    // The command's error result, e.g. of its object not found; returns false
+    static bool setErrorResult(ProcessCommandResult &r, Control::ErrorCode errorCode,
+            const QString &errorMessage, const QString &hint = {});
+
+    // The error result of the failed action
+    static bool checkActionResult(ProcessCommandResult &r, bool ok, const char *errorMessage);
+
+    // The command has failed or its object is not found
+    static bool isErrorResult(const ProcessCommandResult &r, bool ok);
+
+    // The result's values sent to the client and back
+    static QVariantList resultToVariants(const ProcessCommandResult &r);
+    static void resultFromVariants(ProcessCommandResult &r, const QVariantList &args);
+
+    // Client: The error as a JSON object with its exit code:
+    // the not found one's true and CommandResultError, else false
+    static bool setJsonErrorResult(ProcessCommandResult &r);
 
     // Client: Ask the running instance for a JSON result
     static void appendJsonArg(QVariantList &args);
@@ -50,7 +65,7 @@ public:
     // the keys and the values' types are of the fields;
     // a list is of the ids of a mask, 1-32, separated by commas
     static bool parseFieldArgs(
-            const QVariantList &args, int index, QVariantMap &fields, QString &errorMessage);
+            const QVariantList &args, int index, QVariantMap &fields, ProcessCommandResult &r);
 
     // The argument is "key=value" of the fields' key
     static bool isFieldArg(const QString &arg, const QVariantMap &fields);
@@ -60,7 +75,7 @@ public:
 
     // The field's value index in the names, -1 when invalid
     static int nameIndex(const QVariantMap &fields, const QString &key, const QStringList &names,
-            QString &errorMessage);
+            ProcessCommandResult &r);
 
     // The ids of a mask, 1-32, separated by commas
     static bool parseIds(const QString &text, QVariant &ids);
@@ -98,10 +113,10 @@ public:
             const QVariantList &args, ProcessCommandResult &r, bool isBase64Data);
 
     // The rule of the unique name
-    static bool findRuleByName(const QString &ruleName, Rule &rule, QString &errorMessage);
+    static bool findRuleByName(const QString &ruleName, Rule &rule, ProcessCommandResult &r);
 
     // The empty name is of no rule, 0
-    static bool findRuleIdByName(const QString &ruleName, quint16 &ruleId, QString &errorMessage);
+    static bool findRuleIdByName(const QString &ruleName, quint16 &ruleId, ProcessCommandResult &r);
 
     // The rule's text is valid, else its error message
     static bool validateRuleText(ProcessCommandResult &r, const QString &ruleText);

@@ -82,8 +82,8 @@ void fillGroupOptions(Group &group, const QVariantMap &fields)
 bool fillGroupName(ProcessCommandResult &r, Group &group, const QString &groupName)
 {
     if (groupName.isEmpty()) {
-        r.errorMessage = ControlCommandUtil::invalidValueText("name", groupName);
-        return false;
+        return ControlCommandUtil::setErrorResult(r, Control::ErrorInvalidArgument,
+                ControlCommandUtil::invalidValueText("name", groupName));
     }
 
     group.groupName = groupName;
@@ -95,19 +95,19 @@ bool setGroupFields(ProcessCommandResult &r, Group &group, const QVariantList &a
 {
     QVariantMap fields = groupFields(group);
 
-    if (!ControlCommandUtil::parseFieldArgs(args, index, fields, r.errorMessage))
+    if (!ControlCommandUtil::parseFieldArgs(args, index, fields, r))
         return false;
 
     if (!fillGroupName(r, group, fields["name"].toString()))
         return false;
 
-    if (!ControlCommandUtil::findRuleIdByName(
-                fields["rule"].toString(), group.ruleId, r.errorMessage))
+    if (!ControlCommandUtil::findRuleIdByName(fields["rule"].toString(), group.ruleId, r))
         return false;
 
     fillGroupOptions(group, fields);
 
-    return confGroupManager()->addOrUpdateGroup(group);
+    return ControlCommandUtil::checkActionResult(
+            r, confGroupManager()->addOrUpdateGroup(group), "Cannot save the Group");
 }
 
 bool addGroup(ProcessCommandResult &r, const QVariantList &args)
@@ -153,7 +153,8 @@ bool processCommandGroupAction(
     Group group;
 
     if (!confGroupManager->loadGroupById(group, args.value(1).toInt())) {
-        ControlCommandUtil::setErrorResult(r, "Group not found");
+        ControlCommandUtil::setErrorResult(
+                r, Control::ErrorNotFound, "Group not found", "List them: group list");
         return true;
     }
 
@@ -163,13 +164,16 @@ bool processCommandGroupAction(
 
     switch (groupAction) {
     case GroupActionDel: {
-        return confGroupManager->deleteGroup(group.groupId);
+        return ControlCommandUtil::checkActionResult(
+                r, confGroupManager->deleteGroup(group.groupId), "Cannot delete the Group");
     }
     case GroupActionSet: {
         return setGroupFields(r, group, args, 2);
     }
     default: // On or Off
-        return confGroupManager->updateGroupEnabled(group.groupId, groupAction == GroupActionOn);
+        return ControlCommandUtil::checkActionResult(r,
+                confGroupManager->updateGroupEnabled(group.groupId, groupAction == GroupActionOn),
+                "Cannot switch the Group");
     }
 }
 

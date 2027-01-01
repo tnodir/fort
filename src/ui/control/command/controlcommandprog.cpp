@@ -101,8 +101,8 @@ bool loadAppByPath(ProcessCommandResult &r, App &app, const QString &appPath)
     app = confAppManager()->appByPath(appPath);
 
     if (!app.isValid()) {
-        ControlCommandUtil::setErrorResult(r, "App not found");
-        return false;
+        return ControlCommandUtil::setErrorResult(r, Control::ErrorNotFound, "App not found",
+                "Add the program first: prog allow \"" + appPath + '"');
     }
 
     return true;
@@ -178,8 +178,7 @@ bool fillAppAction(ProcessCommandResult &r, App &app, const QVariantMap &fields)
     // The App's actions only
     const QStringList actionNames = progActionNames().mid(0, int(std::size(appActions)));
 
-    const int progAction =
-            ControlCommandUtil::nameIndex(fields, "action", actionNames, r.errorMessage);
+    const int progAction = ControlCommandUtil::nameIndex(fields, "action", actionNames, r);
     if (progAction < 0)
         return false;
 
@@ -208,8 +207,8 @@ bool fillAppProxy(ProcessCommandResult &r, App &app, const QVariantMap &fields)
     const uint proxyId = proxyValue.toUInt(&ok);
 
     if (!ok || !isAppProxyIdValid(proxyId)) {
-        r.errorMessage = QString("Proxy not found: %1").arg(proxyValue.toString());
-        return false;
+        return ControlCommandUtil::setErrorResult(r, Control::ErrorNotFound,
+                QString("Proxy not found: %1").arg(proxyValue.toString()));
     }
 
     app.proxyId = proxyId;
@@ -217,11 +216,17 @@ bool fillAppProxy(ProcessCommandResult &r, App &app, const QVariantMap &fields)
     return true;
 }
 
+bool updateApp(ProcessCommandResult &r, App &app)
+{
+    return ControlCommandUtil::checkActionResult(
+            r, confAppManager()->updateApp(app), "Cannot save the program");
+}
+
 bool setAppFields(ProcessCommandResult &r, App &app, const QVariantList &args)
 {
     QVariantMap fields = appFields(app);
 
-    if (!ControlCommandUtil::parseFieldArgs(args, 2, fields, r.errorMessage))
+    if (!ControlCommandUtil::parseFieldArgs(args, 2, fields, r))
         return false;
 
     if (!fillAppAction(r, app, fields))
@@ -233,7 +238,7 @@ bool setAppFields(ProcessCommandResult &r, App &app, const QVariantList &args)
     fillAppFlags(app, fields);
     fillAppIds(app, fields);
 
-    return confAppManager()->updateApp(app);
+    return updateApp(r, app);
 }
 
 // The JSON has also the texts of many lines and the lists
@@ -276,7 +281,7 @@ bool setAppFilters(ProcessCommandResult &r, App &app, const QString &filtersText
 
     app.filtersText = ConfUtil::appFiltersText(rule);
 
-    return confAppManager()->updateApp(app);
+    return updateApp(r, app);
 }
 
 bool getAppFilters(ProcessCommandResult &r, const App &app)
@@ -290,22 +295,21 @@ bool getAppFilters(ProcessCommandResult &r, const App &app)
 bool addAppRuleByName(ProcessCommandResult &r, RuleSetList &ruleSet, const QString &ruleName)
 {
     if (ruleSet.size() >= ConfUtil::ruleSetMaxCount()) {
-        r.errorMessage = "Too many Rules";
-        return false;
+        return ControlCommandUtil::setErrorResult(r, Control::ErrorTooLarge, "Too many Rules");
     }
 
     Rule rule;
-    if (!ControlCommandUtil::findRuleByName(ruleName, rule, r.errorMessage))
+    if (!ControlCommandUtil::findRuleByName(ruleName, rule, r))
         return false;
 
     if ((Rule::ruleTypeBit(rule.ruleType) & Rule::assignedRuleTypes()) == 0) {
-        r.errorMessage = "Not an App or Preset Rule: " + ruleName;
-        return false;
+        return ControlCommandUtil::setErrorResult(
+                r, Control::ErrorInvalidArgument, "Not an App or Preset Rule: " + ruleName);
     }
 
     if (ruleSet.contains(rule.ruleId)) {
-        r.errorMessage = "Duplicate Rule: " + ruleName;
-        return false;
+        return ControlCommandUtil::setErrorResult(
+                r, Control::ErrorAlreadyExists, "Duplicate Rule: " + ruleName);
     }
 
     ruleSet.append(rule.ruleId);
@@ -329,7 +333,7 @@ bool setAppRules(ProcessCommandResult &r, App &app, const QString &rulesText)
 
     app.ruleSet = ruleSet;
 
-    return confAppManager()->updateApp(app);
+    return updateApp(r, app);
 }
 
 bool getAppRules(ProcessCommandResult &r, const App &app)
@@ -345,8 +349,9 @@ using AppActionFunc = bool (*)(ProcessCommandResult &r, App &app, const QVariant
 // Sync with enum ProgAction, from ProgActionDel
 inline constexpr AppActionFunc appActionFuncs[] = {
     // Delete
-    [](ProcessCommandResult & /*r*/, App &app, const QVariantList & /*args*/) {
-        return confAppManager()->deleteApps({ app.appId });
+    [](ProcessCommandResult &r, App &app, const QVariantList & /*args*/) {
+        return ControlCommandUtil::checkActionResult(
+                r, confAppManager()->deleteApps({ app.appId }), "Cannot delete the program");
     },
     // Get
     [](ProcessCommandResult &r, App &app, const QVariantList & /*args*/) {
@@ -403,13 +408,16 @@ bool processCommandProgAction(
 
     switch (progAction) {
     case ProgActionAdd: {
-        return windowManager()->showProgramEditForm(appPath);
+        return ControlCommandUtil::checkActionResult(r,
+                windowManager()->showProgramEditForm(appPath), "Cannot show the program's window");
     }
     case ProgActionList: {
         return listApps(r);
     }
     default: // Allow, Block, Kill or Ask
-        return confAppManager()->addOrUpdateAppPath(appPath, appActionByProg(progAction));
+        return ControlCommandUtil::checkActionResult(r,
+                confAppManager()->addOrUpdateAppPath(appPath, appActionByProg(progAction)),
+                "Cannot save the program");
     }
 }
 
@@ -431,8 +439,8 @@ bool ControlCommandProg::checkArgs(const QVariantList &args, ProcessCommandResul
     }
 
     if (isAppPathRequired(progAction) && argAppPath(args).isEmpty()) {
-        r.errorMessage = "<app-path> is empty";
-        return false;
+        return ControlCommandUtil::setErrorResult(
+                r, Control::ErrorInvalidArgument, "<app-path> is empty");
     }
 
     return true;

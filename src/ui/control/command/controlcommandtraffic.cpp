@@ -17,7 +17,7 @@ bool getAppTraffic(ProcessCommandResult &r, const QVariantList &args)
 
     const qint64 appId = statManager->getAppId(FileUtil::normalizePath(args.value(1).toString()));
     if (appId < 0) {
-        ControlCommandUtil::setErrorResult(r, "App not found");
+        ControlCommandUtil::setErrorResult(r, Control::ErrorNotFound, "App not found");
         return true;
     }
 

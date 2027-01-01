@@ -98,11 +98,10 @@ bool fillProxyFields(ProcessCommandResult &r, Proxy &proxy, const QVariantList &
     QVariantMap fields = proxyFields(proxy);
     fields.insert("password", proxy.password);
 
-    if (!ControlCommandUtil::parseFieldArgs(args, 4, fields, r.errorMessage))
+    if (!ControlCommandUtil::parseFieldArgs(args, 4, fields, r))
         return false;
 
-    const int type =
-            ControlCommandUtil::nameIndex(fields, "type", proxyTypeNames(), r.errorMessage);
+    const int type = ControlCommandUtil::nameIndex(fields, "type", proxyTypeNames(), r);
     if (type < 0)
         return false;
 
@@ -143,9 +142,8 @@ bool checkProxyFields(ProcessCommandResult &r, const Proxy &proxy, const QVarian
     if (field == Proxy::FieldNone)
         return true;
 
-    r.errorMessage = proxyFieldError(field, args);
-
-    return false;
+    return ControlCommandUtil::setErrorResult(
+            r, Control::ErrorInvalidArgument, proxyFieldError(field, args));
 }
 
 bool addProxy(ProcessCommandResult &r, const QVariantList &args)
@@ -157,8 +155,7 @@ bool addProxy(ProcessCommandResult &r, const QVariantList &args)
         return false;
 
     if (!confProxyManager()->addOrUpdateProxy(proxy)) {
-        r.errorMessage = "Cannot add the Proxy";
-        return false;
+        return ControlCommandUtil::setErrorResult(r, Control::ErrorFailed, "Cannot add the Proxy");
     }
 
     r.errorMessage = QString::number(proxy.proxyId);
@@ -171,16 +168,13 @@ bool deleteProxy(ProcessCommandResult &r, const QVariantList &args)
     const uint proxyId = args.value(1).toUInt();
 
     if (!ControlCommandUtil::proxyExists(proxyId)) {
-        ControlCommandUtil::setErrorResult(r, "Proxy not found");
+        ControlCommandUtil::setErrorResult(
+                r, Control::ErrorNotFound, "Proxy not found", "List them: proxy list");
         return true;
     }
 
-    if (!Fort::confProxyManager()->deleteProxy(proxyId)) {
-        r.errorMessage = "Cannot delete the Proxy";
-        return false;
-    }
-
-    return true;
+    return ControlCommandUtil::checkActionResult(
+            r, confProxyManager()->deleteProxy(proxyId), "Cannot delete the Proxy");
 }
 
 bool setDefaultProxy(ProcessCommandResult &r, const QVariantList &args)
@@ -191,11 +185,12 @@ bool setDefaultProxy(ProcessCommandResult &r, const QVariantList &args)
 
     QVariantMap fields = { { "allPrograms", Fort::conf().defaultProxy().allPrograms } };
 
-    if (!ControlCommandUtil::parseFieldArgs(args, 2, fields, r.errorMessage))
+    if (!ControlCommandUtil::parseFieldArgs(args, 2, fields, r))
         return false;
 
     if (!isOff && !ControlCommandUtil::proxyExists(proxyId)) {
-        ControlCommandUtil::setErrorResult(r, "Proxy not found");
+        ControlCommandUtil::setErrorResult(
+                r, Control::ErrorNotFound, "Proxy not found", "List them: proxy list");
         return true;
     }
 
@@ -204,12 +199,8 @@ bool setDefaultProxy(ProcessCommandResult &r, const QVariantList &args)
         .proxyId = quint8(proxyId),
     };
 
-    if (!Fort::confProxyManager()->setDefaultProxy(defaultProxy)) {
-        r.errorMessage = "Cannot set the Default Proxy";
-        return false;
-    }
-
-    return true;
+    return ControlCommandUtil::checkActionResult(
+            r, confProxyManager()->setDefaultProxy(defaultProxy), "Cannot set the Default Proxy");
 }
 
 QVariantMap proxyObject(const Proxy &proxy)
@@ -232,7 +223,8 @@ bool getProxyFields(ProcessCommandResult &r, const QVariantList &args)
     Proxy proxy;
 
     if (!confProxyManager()->loadProxyById(proxy, args.value(1).toInt())) {
-        ControlCommandUtil::setErrorResult(r, "Proxy not found");
+        ControlCommandUtil::setErrorResult(
+                r, Control::ErrorNotFound, "Proxy not found", "List them: proxy list");
         return true;
     }
 
@@ -292,8 +284,8 @@ bool reportStatus(ProcessCommandResult &r)
 {
     auto proxyManager = Fort::proxyManager();
     if (!proxyManager) {
-        r.errorMessage = "The Proxy relay isn't supported on Windows 7";
-        return false;
+        return ControlCommandUtil::setErrorResult(
+                r, Control::ErrorFailed, "The Proxy relay isn't supported on Windows 7");
     }
 
     const ProxyRelayStatus &status = proxyManager->status();

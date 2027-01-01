@@ -54,22 +54,22 @@ bool fillConnAddresses(ProcessCommandResult &r, FilterSimConn &simConn, const QS
         const QVariantMap &fields)
 {
     if (!simConn.setRemoteIp(remoteIpText, fields["loopback"].toBool())) {
-        r.errorMessage = "Invalid <remote-ip>: " + remoteIpText;
-        return false;
+        return ControlCommandUtil::setErrorResult(
+                r, Control::ErrorInvalidArgument, "Invalid <remote-ip>: " + remoteIpText);
     }
 
     const QString hostNameText = fields["host"].toString();
 
     if (!simConn.setHostName(hostNameText)) {
-        r.errorMessage = ControlCommandUtil::invalidValueText("host", hostNameText);
-        return false;
+        return ControlCommandUtil::setErrorResult(r, Control::ErrorInvalidArgument,
+                ControlCommandUtil::invalidValueText("host", hostNameText));
     }
 
     const QString localIpText = fields["localIp"].toString();
 
     if (!simConn.setLocalIp(localIpText)) {
-        r.errorMessage = ControlCommandUtil::invalidValueText("localIp", localIpText);
-        return false;
+        return ControlCommandUtil::setErrorResult(r, Control::ErrorInvalidArgument,
+                ControlCommandUtil::invalidValueText("localIp", localIpText));
     }
 
     return true;
@@ -99,10 +99,11 @@ bool fillConnPublisher(ProcessCommandResult &r, FilterSimConn &simConn, const QS
     const auto publishers = confPublisherManager()->publishersByText(text);
 
     if (publishers.size() != 1) {
-        r.errorMessage = publishers.isEmpty()
-                ? ControlCommandUtil::invalidValueText("publisher", text)
-                : ambiguousPublisherText(publishers);
-        return false;
+        return publishers.isEmpty()
+                ? ControlCommandUtil::setErrorResult(r, Control::ErrorInvalidArgument,
+                          ControlCommandUtil::invalidValueText("publisher", text))
+                : ControlCommandUtil::setErrorResult(
+                          r, Control::ErrorAmbiguous, ambiguousPublisherText(publishers));
     }
 
     simConn.publisherId = publishers.constFirst().publisherId;
@@ -120,8 +121,8 @@ bool fillOptionalBool(ProcessCommandResult &r, const QVariantMap &fields, const 
 
     QVariant v;
     if (!VariantUtil::parseBool(text, v)) {
-        r.errorMessage = ControlCommandUtil::invalidValueText(key, text);
-        return false;
+        return ControlCommandUtil::setErrorResult(
+                r, Control::ErrorInvalidArgument, ControlCommandUtil::invalidValueText(key, text));
     }
 
     value = v.toBool();
@@ -145,7 +146,8 @@ quint8 fieldIdByName(ProcessCommandResult &r, const QVariantMap &fields, const Q
     const quint8 id = idByName(text);
 
     if (id == 0) {
-        r.errorMessage = ControlCommandUtil::invalidValueText(key, text);
+        ControlCommandUtil::setErrorResult(
+                r, Control::ErrorInvalidArgument, ControlCommandUtil::invalidValueText(key, text));
     }
 
     return id;
@@ -159,7 +161,8 @@ bool fillConnProto(ProcessCommandResult &r, FORT_CONF_META_CONN &conn, const QVa
     conn.ip_proto = NetUtil::protocolNumber(protoText, ok);
 
     if (!ok) {
-        r.errorMessage = ControlCommandUtil::invalidValueText("proto", protoText);
+        ControlCommandUtil::setErrorResult(r, Control::ErrorInvalidArgument,
+                ControlCommandUtil::invalidValueText("proto", protoText));
     }
 
     return ok;
@@ -187,7 +190,7 @@ bool fillSimConn(ProcessCommandResult &r, FilterSimConn &simConn, const QVariant
 {
     QVariantMap fields = defaultConnFields();
 
-    if (!ControlCommandUtil::parseFieldArgs(args, 2, fields, r.errorMessage))
+    if (!ControlCommandUtil::parseFieldArgs(args, 2, fields, r))
         return false;
 
     simConn.appPath = args.value(0).toString().trimmed();
@@ -234,8 +237,8 @@ bool simulateConn(ProcessCommandResult &r, const QVariantList &args)
         return false;
 
     if (!confManager()->simulateConn(simConn)) {
-        r.errorMessage = "Cannot simulate the connection";
-        return false;
+        return ControlCommandUtil::setErrorResult(
+                r, Control::ErrorFailed, "Cannot simulate the connection");
     }
 
     return ControlCommandUtil::setObjectResult(r, simConnFields(simConn));

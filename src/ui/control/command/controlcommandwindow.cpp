@@ -3,6 +3,7 @@
 #include <fortglobal.h>
 #include <manager/windowmanager.h>
 
+#include "controlcommandutil.h"
 #include "windowshow.h"
 
 using namespace Fort;
@@ -31,17 +32,18 @@ int optionsTabIndex(const QString &text)
 bool showWindowTab(ProcessCommandResult &r, const WindowShow &windowShow, const QString &tabText)
 {
     if (windowShow.code != WindowOptions) {
-        r.errorMessage = "The window has no tabs";
-        return false;
+        return ControlCommandUtil::setErrorResult(
+                r, Control::ErrorInvalidArgument, "The window has no tabs");
     }
 
     const int tabIndex = optionsTabIndex(tabText);
     if (tabIndex < 0) {
-        r.errorMessage = "Invalid <tab>: " + tabText;
-        return false;
+        return ControlCommandUtil::setErrorResult(
+                r, Control::ErrorInvalidArgument, "Invalid <tab>: " + tabText);
     }
 
-    return windowManager()->showOptionsWindowTab(tabIndex);
+    return ControlCommandUtil::checkActionResult(
+            r, windowManager()->showOptionsWindowTab(tabIndex), "Cannot show the window");
 }
 
 const WindowShow *argWindowShow(const QVariantList &args)
@@ -60,8 +62,8 @@ bool ControlCommandWindow::checkArgs(const QVariantList &args, ProcessCommandRes
     }
 
     if (!argWindowShow(args)) {
-        r.errorMessage = "Invalid <name>: " + args[1].toString();
-        return false;
+        return ControlCommandUtil::setErrorResult(
+                r, Control::ErrorInvalidArgument, "Invalid <name>: " + args[1].toString());
     }
 
     return true;
@@ -75,8 +77,10 @@ bool ControlCommandWindow::processCommand(
     if (p.args.size() > 2)
         return showWindowTab(r, *windowShow, p.args[2].toString());
 
-    return windowManager()->showWindowByCode(
-            windowShow->code, windowShow->activate, windowShow->expose);
+    return ControlCommandUtil::checkActionResult(r,
+            windowManager()->showWindowByCode(
+                    windowShow->code, windowShow->activate, windowShow->expose),
+            "Cannot show the window");
 }
 
 bool ControlCommandWindow::isAlwaysAllowed(const QVariantList &args) const

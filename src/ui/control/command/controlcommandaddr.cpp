@@ -64,8 +64,8 @@ bool saveConfCopy(
     conf.setOptEdited();
 
     if (!confManager->save(conf, ini())) {
-        r.errorMessage = confManager->errorMessage();
-        return false;
+        return ControlCommandUtil::setErrorResult(
+                r, Control::ErrorInvalidArgument, confManager->errorMessage());
     }
 
     return true;
@@ -82,8 +82,8 @@ bool setAddressListZones(
 {
     QVariant zoneIds;
     if (!ControlCommandUtil::parseIds(zonesText, zoneIds)) {
-        r.errorMessage = "Invalid zone ids: " + zonesText;
-        return false;
+        return ControlCommandUtil::setErrorResult(
+                r, Control::ErrorInvalidArgument, "Invalid zone ids: " + zonesText);
     }
 
     const quint32 zonesMask = ControlCommandUtil::idsMask(zoneIds);

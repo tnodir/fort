@@ -76,8 +76,8 @@ ConnRow pendingConnRow(const QVariantList &args)
 bool checkPendingConnFound(ProcessCommandResult &r, const ConnRow &connRow)
 {
     if (connRow.connId == 0) {
-        ControlCommandUtil::setErrorResult(r, "Pending connection not found");
-        return false;
+        return ControlCommandUtil::setErrorResult(r, Control::ErrorNotFound,
+                "Pending connection not found", "List them: pending list");
     }
 
     return true;
@@ -94,11 +94,13 @@ bool decidePendingConn(ProcessCommandResult &r, const QVariantList &args)
 
     // The inbound one's flow id is changed by its re-injection
     if (decision == PendingConnManager::ConnAllow && connRow.inbound) {
-        r.errorMessage = "The inbound connection can't be allowed once";
-        return false;
+        return ControlCommandUtil::setErrorResult(
+                r, Control::ErrorInvalidArgument, "The inbound connection can't be allowed once");
     }
 
-    return pendingConnManager()->decideConn(connRow.connId, decision);
+    return ControlCommandUtil::checkActionResult(r,
+            pendingConnManager()->decideConn(connRow.connId, decision),
+            "Cannot decide the connection");
 }
 
 bool allowPendingConnProcess(ProcessCommandResult &r, const QVariantList &args)
@@ -111,11 +113,12 @@ bool allowPendingConnProcess(ProcessCommandResult &r, const QVariantList &args)
     bool ok = true;
     const quint32 seconds = (args.size() > 2) ? args[2].toUInt(&ok) : 0;
     if (!ok) {
-        r.errorMessage = "Invalid <seconds>: " + args[2].toString();
-        return false;
+        return ControlCommandUtil::setErrorResult(
+                r, Control::ErrorInvalidArgument, "Invalid <seconds>: " + args[2].toString());
     }
 
-    return pendingConnManager()->allowProcess(connRow.pid, seconds);
+    return ControlCommandUtil::checkActionResult(r,
+            pendingConnManager()->allowProcess(connRow.pid, seconds), "Cannot allow the process");
 }
 
 bool processPendingAction(

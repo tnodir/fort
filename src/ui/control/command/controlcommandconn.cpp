@@ -62,13 +62,13 @@ bool listConns(ProcessCommandResult &r, const QVariantList &args)
     const bool hasAppPath =
             args.size() > 1 && !ControlCommandUtil::isFieldArg(args[1].toString(), fields);
 
-    if (!ControlCommandUtil::parseFieldArgs(args, hasAppPath ? 2 : 1, fields, r.errorMessage))
+    if (!ControlCommandUtil::parseFieldArgs(args, hasAppPath ? 2 : 1, fields, r))
         return false;
 
     const int limit = fields["limit"].toInt();
     if (limit <= 0) {
-        r.errorMessage = ControlCommandUtil::invalidValueText("limit", QString::number(limit));
-        return false;
+        return ControlCommandUtil::setErrorResult(r, Control::ErrorInvalidArgument,
+                ControlCommandUtil::invalidValueText("limit", QString::number(limit)));
     }
 
     const auto model = ControlCommandConn::createConnModel<ConnSearchModel, AppConnSearchModel>(

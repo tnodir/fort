@@ -41,7 +41,8 @@ bool processCommandFilterModeAction(
 
     conf.setFilterMode(filterMode);
 
-    return confManager->saveFlags();
+    return ControlCommandUtil::checkActionResult(
+            r, confManager->saveFlags(), "Cannot save the settings");
 }
 
 }

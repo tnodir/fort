@@ -3,6 +3,8 @@
 #include <fortglobal.h>
 #include <manager/windowmanager.h>
 
+#include "controlcommandutil.h"
+
 using namespace Fort;
 
 bool ControlCommandMain::checkArgs(const QVariantList &args, ProcessCommandResult &r) const
@@ -15,7 +17,8 @@ bool ControlCommandMain::checkArgs(const QVariantList &args, ProcessCommandResul
 }
 
 bool ControlCommandMain::processCommand(
-        const ProcessCommandArgs & /*p*/, ProcessCommandResult & /*r*/) const
+        const ProcessCommandArgs & /*p*/, ProcessCommandResult &r) const
 {
-    return windowManager()->exposeMainWindow();
+    return ControlCommandUtil::checkActionResult(
+            r, windowManager()->exposeMainWindow(), "Cannot show the window");
 }

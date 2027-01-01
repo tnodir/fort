@@ -235,6 +235,25 @@ enum CommandResult : qint8 {
     CommandResultError = 99,
 };
 
+// The reason of a failed command
+enum ErrorCode : qint8 {
+    ErrorNone = 0,
+    ErrorFailed,
+    ErrorUnknownCommand,
+    ErrorInvalidArgument,
+    ErrorNotFound,
+    ErrorAmbiguous,
+    ErrorAlreadyExists,
+    ErrorPasswordRequired,
+    ErrorNotConfirmed,
+    ErrorReadOnly,
+    ErrorDisabled,
+    ErrorNotRunning,
+    ErrorTimeout,
+    ErrorTooLarge,
+    ErrorCodeCount
+};
+
 enum RpcManager : qint8 {
     Rpc_NoneManager = 0,
     Rpc_ActivityManager,
@@ -285,8 +304,10 @@ struct ProcessCommandResult
 
     Control::CmdLineMode cmdLineMode = Control::CmdLineFull;
     Control::CommandResult commandResult = Control::CommandResultNone;
+    Control::ErrorCode errorCode = Control::ErrorNone;
     QVariantList args;
     QString errorMessage;
+    QString hint; // what to do about the error
 };
 
 using processCommand_func = bool (*)(const ProcessCommandArgs &p, ProcessCommandResult &r);

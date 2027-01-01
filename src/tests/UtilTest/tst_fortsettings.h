@@ -43,4 +43,5 @@ TEST_F(FortSettingsTest, controlCommandOption)
     ASSERT_TRUE(settings.hasControlCommand());
     ASSERT_TRUE(settings.argumentsError().isEmpty());
     ASSERT_EQ(settings.controlCommand(), "--json");
+    ASSERT_TRUE(settings.isJson());
 }

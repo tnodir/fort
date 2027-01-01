@@ -76,8 +76,8 @@ bool fillZoneSource(ProcessCommandResult &r, Zone &zone, const QString &sourceCo
     const ZoneSourceWrapper zoneSource(zoneListModel()->zoneSourceByCode(sourceCode));
 
     if (zoneSource.code() != sourceCode) {
-        r.errorMessage = ControlCommandUtil::invalidValueText("source", sourceCode);
-        return false;
+        return ControlCommandUtil::setErrorResult(r, Control::ErrorInvalidArgument,
+                ControlCommandUtil::invalidValueText("source", sourceCode));
     }
 
     zone.sourceCode = sourceCode;
@@ -88,8 +88,8 @@ bool fillZoneSource(ProcessCommandResult &r, Zone &zone, const QString &sourceCo
 bool fillZoneJsonFilter(ProcessCommandResult &r, Zone &zone, const QString &jsonFilter)
 {
     if (!JsonFilter().parse(jsonFilter)) {
-        r.errorMessage = ControlCommandUtil::invalidValueText("jsonFilter", jsonFilter);
-        return false;
+        return ControlCommandUtil::setErrorResult(r, Control::ErrorInvalidArgument,
+                ControlCommandUtil::invalidValueText("jsonFilter", jsonFilter));
     }
 
     zone.jsonFilter = jsonFilter;
@@ -101,7 +101,7 @@ bool fillZoneFields(ProcessCommandResult &r, Zone &zone, const QVariantList &arg
 {
     QVariantMap fields = zoneFields(zone);
 
-    if (!ControlCommandUtil::parseFieldArgs(args, index, fields, r.errorMessage))
+    if (!ControlCommandUtil::parseFieldArgs(args, index, fields, r))
         return false;
 
     if (!fillZoneSource(r, zone, fields["source"].toString()))
@@ -123,15 +123,16 @@ bool addZone(ProcessCommandResult &r, const QVariantList &args)
     zone.textInline = args.value(2).toString();
 
     if (zone.zoneName.isEmpty()) {
-        r.errorMessage = "<zone-name> is empty";
-        return false;
+        return ControlCommandUtil::setErrorResult(
+                r, Control::ErrorInvalidArgument, "<zone-name> is empty");
     }
 
     if (!fillZoneFields(r, zone, args, 3))
         return false;
 
-    if (!confZoneManager()->addOrUpdateZone(zone))
-        return false;
+    if (!confZoneManager()->addOrUpdateZone(zone)) {
+        return ControlCommandUtil::setErrorResult(r, Control::ErrorFailed, "Cannot save the Zone");
+    }
 
     r.errorMessage = QString::number(zone.zoneId);
 
@@ -167,7 +168,8 @@ QVariantMap zoneObject(const Zone &zone, bool isJson)
 bool loadZoneByArg(ProcessCommandResult &r, Zone &zone, const QVariantList &args)
 {
     if (!confZoneManager()->loadZoneById(zone, args.value(1).toInt())) {
-        ControlCommandUtil::setErrorResult(r, "Zone not found");
+        ControlCommandUtil::setErrorResult(
+                r, Control::ErrorNotFound, "Zone not found", "List them: zone list");
         return false;
     }
 
@@ -194,8 +196,8 @@ bool getZoneText(ProcessCommandResult &r, const QVariantList &args)
 
     // The client writes the text to the file
     if (!taskManager()->taskInfoZoneDownloader()->loadZoneText(zone, r.errorMessage)) {
-        r.errorMessage = "The Zone's addresses aren't loaded";
-        return false;
+        return ControlCommandUtil::setErrorResult(
+                r, Control::ErrorFailed, "The Zone's addresses aren't loaded");
     }
 
     return true;
@@ -215,7 +217,8 @@ bool deleteZone(ProcessCommandResult &r, const QVariantList &args)
     if (!loadZoneByArg(r, zone, args))
         return true;
 
-    return confZoneManager()->deleteZone(zone.zoneId);
+    return ControlCommandUtil::checkActionResult(
+            r, confZoneManager()->deleteZone(zone.zoneId), "Cannot delete the Zone");
 }
 
 bool processCommandZoneAction(

@@ -13,22 +13,15 @@ namespace {
 
 bool clearHistory(ProcessCommandResult &r)
 {
-    if (!connTrafManager()->clearHistory()) {
-        r.errorMessage = "Cannot clear the history";
-        return false;
-    }
-
-    return true;
+    return ControlCommandUtil::checkActionResult(
+            r, connTrafManager()->clearHistory(), "Cannot clear the history");
 }
 
 bool clearAppHistory(ProcessCommandResult &r, const QString &appPath)
 {
-    if (!connTrafManager()->clearAppHistory(FileUtil::normalizePath(appPath))) {
-        r.errorMessage = "Cannot clear the program's history, or it has none";
-        return false;
-    }
-
-    return true;
+    return ControlCommandUtil::checkActionResult(r,
+            connTrafManager()->clearAppHistory(FileUtil::normalizePath(appPath)),
+            "Cannot clear the program's history, or it has none");
 }
 
 }

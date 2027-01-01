@@ -29,7 +29,12 @@ void sendReportResult(ControlWorker *w, quint32 requestId, int reportId, bool ok
 {
     ProcessCommandResult r;
     r.ok = ok;
-    r.errorMessage = ok ? QString::number(reportId) : "Cannot create the report";
+
+    if (ok) {
+        r.errorMessage = QString::number(reportId);
+    } else {
+        ControlCommandUtil::setErrorResult(r, Control::ErrorFailed, "Cannot create the report");
+    }
 
     ControlCommandManager::sendResult(w, requestId, r);
 }
@@ -53,13 +58,13 @@ bool createReport(const ProcessCommandArgs &p, ProcessCommandResult &r)
     const int reportId = Fort::reportManager()->createReport();
 
     if (reportId == ReportManager::ReportBusy) {
-        r.errorMessage = "Cannot start the report: another one is being created";
-        return false;
+        return ControlCommandUtil::setErrorResult(
+                r, Control::ErrorFailed, "Cannot start the report: another one is being created");
     }
 
     if (reportId == ReportManager::ReportFailed) {
-        r.errorMessage = "Cannot create the report";
-        return false;
+        return ControlCommandUtil::setErrorResult(
+                r, Control::ErrorFailed, "Cannot create the report");
     }
 
     startReportResult(p, reportId);
@@ -71,12 +76,8 @@ bool createReport(const ProcessCommandArgs &p, ProcessCommandResult &r)
 
 bool createLocalReport(const QVariantList &args, ProcessCommandResult &r)
 {
-    if (!ReportManager::createLocalReport(reportFilePath(args))) {
-        r.errorMessage = "Cannot create the report";
-        return false;
-    }
-
-    return true;
+    return ControlCommandUtil::checkActionResult(
+            r, ReportManager::createLocalReport(reportFilePath(args)), "Cannot create the report");
 }
 
 }
@@ -105,20 +106,15 @@ bool ControlCommandReport::processClientResult(
     r.errorMessage.clear();
 
     if (!idOk) {
-        r.errorMessage = "Invalid report";
-        return false;
+        return ControlCommandUtil::setErrorResult(
+                r, Control::ErrorInvalidArgument, "Invalid report");
     }
 
     const bool ok = ReportManager::copyReport(reportId, reportFilePath(args));
 
     controlManager()->postCommand(Control::Rpc_ReportManager_removeReport, { reportId });
 
-    if (!ok) {
-        r.errorMessage = "Cannot save the report";
-        return false;
-    }
-
-    return true;
+    return ControlCommandUtil::checkActionResult(r, ok, "Cannot save the report");
 }
 
 bool ControlCommandReport::checkArgs(const QVariantList &args, ProcessCommandResult &r) const

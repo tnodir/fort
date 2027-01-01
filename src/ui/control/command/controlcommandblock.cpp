@@ -42,7 +42,8 @@ bool processCommandBlockAction(
 
     conf.setBlockTrafficIndex(blockAction);
 
-    return confManager->saveFlags();
+    return ControlCommandUtil::checkActionResult(
+            r, confManager->saveFlags(), "Cannot save the settings");
 }
 
 }
