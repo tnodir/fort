@@ -342,7 +342,7 @@ bool processCommandRuleAction(
     Rule rule;
 
     if (!ControlCommandUtil::findRuleByName(argRuleName(args), rule, r))
-        return true;
+        return false;
 
     if (report) {
         return reportCommandRuleAction(r, rule);

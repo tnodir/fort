@@ -75,15 +75,8 @@ bool checkOutputFile(const ConsoleOutput &out, ProcessCommandResult &r)
 // The result's text is the error's output
 bool setErrorOutput(ProcessCommandResult &r, bool ok)
 {
-    if (settings()->isJson()) {
-        return ControlCommandUtil::setJsonErrorResult(r);
-    }
-
-    if (!r.hint.isEmpty()) {
-        r.errorMessage += '\n' + r.hint;
-    }
-
-    return ok;
+    return settings()->isJson() ? ControlCommandUtil::setJsonErrorResult(r)
+                                : ControlCommandUtil::setTextErrorResult(r, ok);
 }
 
 // The result's text is the command's output

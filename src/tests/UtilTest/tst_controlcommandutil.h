@@ -137,6 +137,40 @@ TEST_F(ControlCommandUtilTest, resultVariants)
             R"({"code":"not_found","error":"Rule not found","hint":"List them","ok":false})");
 }
 
+TEST_F(ControlCommandUtilTest, errorResultExitCode)
+{
+    const struct
+    {
+        Control::ErrorCode errorCode;
+        bool isNotFound;
+    } tests[] = {
+        { Control::ErrorNotFound, true },
+        { Control::ErrorAmbiguous, false },
+        { Control::ErrorFailed, false },
+    };
+
+    for (const auto &test : tests) {
+        ProcessCommandResult r;
+        ControlCommandUtil::setErrorResult(r, test.errorCode, "Error", "Hint");
+
+        ProcessCommandResult jsonResult = r;
+
+        // The same with the JSON and without it
+        ASSERT_EQ(ControlCommandUtil::setTextErrorResult(r, /*ok=*/false), test.isNotFound);
+        ASSERT_EQ(ControlCommandUtil::setJsonErrorResult(jsonResult), test.isNotFound);
+
+        ASSERT_EQ(r.commandResult, Control::CommandResultError);
+        ASSERT_EQ(r.errorMessage, "Error\nHint");
+    }
+
+    // The command's own exit code, e.g. of "dns test"
+    ProcessCommandResult r;
+    ControlCommandUtil::setErrorResult(r, Control::ErrorFailed, "Error");
+
+    ASSERT_TRUE(ControlCommandUtil::setTextErrorResult(r, /*ok=*/true));
+    ASSERT_EQ(r.errorMessage, "Error");
+}
+
 TEST_F(ControlCommandUtilTest, jsonOkResult)
 {
     ProcessCommandResult r;

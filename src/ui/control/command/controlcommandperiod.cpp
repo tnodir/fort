@@ -70,9 +70,8 @@ bool deleteTimePeriod(ProcessCommandResult &r, const QVariantList &args)
     const quint8 periodId =
             ControlObjectUtil::findId(ControlObjectUtil::ObjectPeriod, args.value(1).toString(), r);
 
-    if (periodId == 0) {
-        return ControlCommandUtil::isNotFoundResult(r);
-    }
+    if (periodId == 0)
+        return false;
 
     return ControlCommandUtil::checkActionResult(r,
             confTimePeriodManager()->deleteTimePeriod(periodId), "Cannot delete the Time Period");

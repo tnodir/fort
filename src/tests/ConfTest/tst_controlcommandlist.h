@@ -476,6 +476,24 @@ TEST_F(ControlCommandListTest, rule)
 
     // The report's codes stay
     ASSERT_EQ(int(process(ControlCommandRule(), { "report", "Rule 0" }).commandResult), 70);
+
+    for (const char *action : { "get", "report", "on", "del" }) {
+        const ProcessCommandResult r = process(ControlCommandRule(), { action, "Rule" });
+
+        ASSERT_FALSE(r.ok) << action;
+        ASSERT_EQ(r.errorCode, Control::ErrorNotFound) << action;
+    }
+
+    Rule rule;
+    rule.ruleName = "Rule 0";
+    ASSERT_TRUE(m_confRuleManager.addOrUpdateRule(rule));
+
+    for (const char *action : { "get", "report", "on", "del" }) {
+        const ProcessCommandResult r = process(ControlCommandRule(), { action, "Rule 0" });
+
+        ASSERT_FALSE(r.ok) << action;
+        ASSERT_EQ(r.errorCode, Control::ErrorAmbiguous) << action;
+    }
 }
 
 TEST_F(ControlCommandListTest, proxy)
@@ -512,8 +530,8 @@ TEST_F(ControlCommandListTest, proxy)
 
     for (const char *proxyId : { "3", "0", "C" }) {
         const ProcessCommandResult r = process(ControlCommandProxy(), { "get", proxyId });
-        ASSERT_TRUE(r.ok) << proxyId;
-        ASSERT_EQ(r.commandResult, Control::CommandResultError) << proxyId;
+        ASSERT_FALSE(r.ok) << proxyId;
+        ASSERT_EQ(r.errorCode, Control::ErrorNotFound) << proxyId;
         ASSERT_EQ(r.errorMessage, QString("Proxy not found: ") + proxyId) << proxyId;
     }
 
@@ -600,8 +618,8 @@ TEST_F(ControlCommandListTest, zone)
     for (const char *action : { "get", "del" }) {
         for (const char *zoneId : { "2", "0", "257", "A" }) {
             const ProcessCommandResult r = process(ControlCommandZone(), { action, zoneId });
-            ASSERT_TRUE(r.ok) << action << zoneId;
-            ASSERT_EQ(r.commandResult, Control::CommandResultError) << action << zoneId;
+            ASSERT_FALSE(r.ok) << action << zoneId;
+            ASSERT_EQ(r.errorCode, Control::ErrorNotFound) << action << zoneId;
             ASSERT_EQ(r.errorMessage, QString("Zone not found: ") + zoneId) << action << zoneId;
         }
     }
@@ -661,8 +679,8 @@ TEST_F(ControlCommandListTest, zoneText)
             QStringList({ "10.0.0.2", "10.0.0.4" }));
 
     r = getText(3);
-    ASSERT_TRUE(r.ok);
-    ASSERT_EQ(r.commandResult, Control::CommandResultError);
+    ASSERT_FALSE(r.ok);
+    ASSERT_EQ(r.errorCode, Control::ErrorNotFound);
 
     // The file path is required
     ASSERT_FALSE(process(ControlCommandZone(), { "get-text", "1" }).ok);
@@ -787,7 +805,8 @@ TEST_F(ControlCommandListTest, scenarioErrors)
         for (const QVariantList &args : { QVariantList { "switch", scenarioId },
                      { "del", scenarioId }, { "set", scenarioId, "notes=N" } }) {
             const ProcessCommandResult r = process(command, args);
-            ASSERT_EQ(r.commandResult, Control::CommandResultError) << scenarioId;
+            ASSERT_FALSE(r.ok) << scenarioId;
+            ASSERT_EQ(r.errorCode, Control::ErrorNotFound) << scenarioId;
             ASSERT_EQ(r.errorMessage, QString("Scenario not found: ") + scenarioId) << scenarioId;
         }
     }

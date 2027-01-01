@@ -85,6 +85,12 @@ bool writeClientFile(const QString &filePath, const QString &text, bool isBase64
     return FileUtil::writeFile(filePath, text);
 }
 
+// The error has the own exit code: CommandResultError
+bool isNotFoundResult(const ProcessCommandResult &r)
+{
+    return r.errorCode == Control::ErrorNotFound;
+}
+
 bool parseValue(const QString &text, QVariant &value)
 {
     if (value.metaType().id() == QMetaType::QVariantList) {
@@ -382,11 +388,6 @@ bool ControlCommandUtil::isErrorResult(const ProcessCommandResult &r, bool ok)
     return !ok || r.commandResult == Control::CommandResultError;
 }
 
-bool ControlCommandUtil::isNotFoundResult(const ProcessCommandResult &r)
-{
-    return r.errorCode == Control::ErrorNotFound;
-}
-
 QVariantList ControlCommandUtil::resultToVariants(const ProcessCommandResult &r)
 {
     return { r.commandResult, r.errorMessage, r.errorCode, r.hint, r.warnings };
@@ -403,6 +404,15 @@ void ControlCommandUtil::resultFromVariants(ProcessCommandResult &r, const QVari
     r.errorCode = args.value(2).value<Control::ErrorCode>();
     r.hint = args.value(3).toString();
     r.warnings += args.value(4).toStringList(); // after the client's own ones
+}
+
+bool ControlCommandUtil::setTextErrorResult(ProcessCommandResult &r, bool ok)
+{
+    if (!r.hint.isEmpty()) {
+        r.errorMessage += '\n' + r.hint;
+    }
+
+    return ok || isNotFoundResult(r);
 }
 
 bool ControlCommandUtil::setJsonErrorResult(ProcessCommandResult &r)
@@ -676,9 +686,6 @@ bool ControlCommandUtil::readClientFileArg(QVariantList &args, ProcessCommandRes
 bool ControlCommandUtil::writeClientFileArg(
         const QVariantList &args, ProcessCommandResult &r, bool isBase64Data)
 {
-    if (r.commandResult == Control::CommandResultError)
-        return true;
-
     if (!writeClientFile(clientFileArgPath(args), r.errorMessage, isBase64Data)) {
         return ControlCommandUtil::setErrorResult(r, Control::ErrorFailed, "Cannot write the file");
     }

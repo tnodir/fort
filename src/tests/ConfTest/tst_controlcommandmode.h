@@ -428,6 +428,31 @@ TEST_F(ControlCommandModeTest, errorCodes)
     ASSERT_EQ(errorCode(Control::CommandRule, { "on", "Rule" }), Control::ErrorAmbiguous);
 }
 
+TEST_F(ControlCommandModeTest, notFoundFails)
+{
+    const Command commands[] = {
+        { Control::CommandProg, { "get", "a.exe" } },
+        { Control::CommandTraffic, { "get", "a.exe" } },
+        { Control::CommandPending, { "allow", "1" } },
+        { Control::CommandPending, { "allow-proc", "1" } },
+        { Control::CommandPeriod, { "del", "1" } },
+        { Control::CommandProxy, { "del", "1" } },
+        { Control::CommandProxy, { "default", "1" } },
+        { Control::CommandZone, { "get-text", "1", "zone.txt" } },
+    };
+
+    for (const Command &command : commands) {
+        ProcessCommandResult r = process(command, Control::CmdLineFull);
+
+        ASSERT_FALSE(r.ok) << command.toString();
+        ASSERT_EQ(r.errorCode, Control::ErrorNotFound) << command.toString();
+
+        // The client's exit code is 99
+        ASSERT_TRUE(ControlCommandUtil::setTextErrorResult(r, r.ok)) << command.toString();
+        ASSERT_EQ(int(r.commandResult), 99) << command.toString();
+    }
+}
+
 TEST_F(ControlCommandModeTest, alwaysAllowed)
 {
     ASSERT_TRUE(ControlCommandMain().isAlwaysAllowed({ "show" }));

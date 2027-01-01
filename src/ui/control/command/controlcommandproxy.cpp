@@ -171,9 +171,8 @@ bool deleteProxy(ProcessCommandResult &r, const QVariantList &args)
 {
     const quint8 proxyId = argProxyId(r, args);
 
-    if (proxyId == 0) {
-        return ControlCommandUtil::isNotFoundResult(r);
-    }
+    if (proxyId == 0)
+        return false;
 
     return ControlCommandUtil::checkActionResult(
             r, confProxyManager()->deleteProxy(proxyId), "Cannot delete the Proxy");
@@ -189,9 +188,8 @@ bool setDefaultProxy(ProcessCommandResult &r, const QVariantList &args)
     const bool isOff = (args.value(1).toString() == "off");
     const quint8 proxyId = isOff ? 0 : argProxyId(r, args);
 
-    if (!isOff && proxyId == 0) {
-        return ControlCommandUtil::isNotFoundResult(r);
-    }
+    if (!isOff && proxyId == 0)
+        return false;
 
     const DefaultProxy defaultProxy = {
         .allPrograms = fields["allPrograms"].toBool(),
@@ -228,9 +226,8 @@ bool getProxyFields(ProcessCommandResult &r, const QVariantList &args)
 {
     Proxy proxy;
 
-    if (!loadProxyByArg(r, proxy, args)) {
-        return ControlCommandUtil::isNotFoundResult(r);
-    }
+    if (!loadProxyByArg(r, proxy, args))
+        return false;
 
     return ControlCommandUtil::setObjectResult(r, proxyObject(proxy));
 }

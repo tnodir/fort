@@ -87,7 +87,7 @@ bool decidePendingConn(ProcessCommandResult &r, const QVariantList &args)
 {
     const ConnRow connRow = pendingConnRow(args);
     if (!checkPendingConnFound(r, connRow))
-        return true;
+        return false;
 
     const auto decision =
             PendingConnManager::ConnDecision(decisionNames().indexOf(args.value(0).toString()));
@@ -107,7 +107,7 @@ bool allowPendingConnProcess(ProcessCommandResult &r, const QVariantList &args)
 {
     const ConnRow connRow = pendingConnRow(args);
     if (!checkPendingConnFound(r, connRow))
-        return true;
+        return false;
 
     // 0 - till the process's exit
     bool ok = true;

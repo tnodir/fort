@@ -175,9 +175,8 @@ bool reportActiveScenario(ProcessCommandResult &r)
     Scenario scenario;
 
     if (!confScenarioManager()->loadScenarioById(scenario, Fort::conf().scenarioId())) {
-        ControlCommandUtil::setErrorResult(
+        return ControlCommandUtil::setErrorResult(
                 r, Control::ErrorNotFound, "Scenario not found", "List them: scenario list");
-        return true;
     }
 
     return ControlCommandUtil::setObjectResult(r, scenarioObject(scenario));
@@ -242,9 +241,8 @@ bool processSavedScenarioAction(
 {
     Scenario scenario;
 
-    if (!loadScenarioByArg(r, scenario, args)) {
-        return ControlCommandUtil::isNotFoundResult(r);
-    }
+    if (!loadScenarioByArg(r, scenario, args))
+        return false;
 
     switch (scenarioAction) {
     case ScenarioActionSet:

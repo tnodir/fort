@@ -39,6 +39,10 @@ void ControlCommandObjectTest::checkNotFound(
     ASSERT_FALSE(r.hint.isEmpty()) << errorMessage.toStdString();
 
     // The exit code is 99
+    ProcessCommandResult textResult = r;
+    ASSERT_TRUE(ControlCommandUtil::setTextErrorResult(textResult, r.ok));
+    ASSERT_EQ(int(textResult.commandResult), 99);
+
     ProcessCommandResult jsonResult = r;
     ASSERT_TRUE(ControlCommandUtil::setJsonErrorResult(jsonResult));
     ASSERT_EQ(int(jsonResult.commandResult), 99);
@@ -87,8 +91,7 @@ TEST_F(ControlCommandObjectTest, objectNames)
         // The exact name only
         for (const char *name : { "twin", "Twi", "", "0", "-1", "257", "99999999999" }) {
             r = del(name);
-            ASSERT_TRUE(r.ok) << object.title << name;
-            ASSERT_EQ(r.commandResult, Control::CommandResultError);
+            ASSERT_FALSE(r.ok) << object.title << name;
             ASSERT_EQ(r.errorCode, Control::ErrorNotFound);
             ASSERT_EQ(r.errorMessage, title + " not found: " + name);
             ASSERT_TRUE(r.hint.startsWith("Existing: ")) << r.hint.toStdString();

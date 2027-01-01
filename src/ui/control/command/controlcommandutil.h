@@ -18,15 +18,16 @@ public:
     // The error result of the failed action
     static bool checkActionResult(ProcessCommandResult &r, bool ok, const char *errorMessage);
 
-    // The command has failed or its object is not found
+    // The command has failed or reports an error by its own exit code
     static bool isErrorResult(const ProcessCommandResult &r, bool ok);
-
-    // The command's result for its object not loaded: true when it's not found
-    static bool isNotFoundResult(const ProcessCommandResult &r);
 
     // The result's values sent to the client and back
     static QVariantList resultToVariants(const ProcessCommandResult &r);
     static void resultFromVariants(ProcessCommandResult &r, const QVariantList &args);
+
+    // Client: The error as a text with its hint, with its exit code:
+    // the not found one's true and CommandResultError, else the command's ok
+    static bool setTextErrorResult(ProcessCommandResult &r, bool ok);
 
     // Client: The error as a JSON object with its exit code:
     // the not found one's true and CommandResultError, else false

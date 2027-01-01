@@ -155,9 +155,8 @@ bool processCommandGroupAction(
 
     Group group;
 
-    if (!loadGroupByArg(r, group, args)) {
-        return ControlCommandUtil::isNotFoundResult(r);
-    }
+    if (!loadGroupByArg(r, group, args))
+        return false;
 
     if (report) {
         return reportCommandGroupAction(r, group);

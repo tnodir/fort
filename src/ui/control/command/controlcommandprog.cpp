@@ -432,7 +432,7 @@ bool processCommandAppAction(
     App app;
 
     if (!loadAppByPath(r, app, argAppPath(args)))
-        return true;
+        return false;
 
     if (report) {
         return reportCommandProgAction(r, app);

@@ -175,9 +175,8 @@ bool getZoneFields(ProcessCommandResult &r, const QVariantList &args)
 {
     Zone zone;
 
-    if (!loadZoneByArg(r, zone, args)) {
-        return ControlCommandUtil::isNotFoundResult(r);
-    }
+    if (!loadZoneByArg(r, zone, args))
+        return false;
 
     return ControlCommandUtil::setObjectResult(r, zoneObject(zone, r.isJson));
 }
@@ -186,9 +185,8 @@ bool getZoneText(ProcessCommandResult &r, const QVariantList &args)
 {
     Zone zone;
 
-    if (!loadZoneByArg(r, zone, args)) {
-        return ControlCommandUtil::isNotFoundResult(r);
-    }
+    if (!loadZoneByArg(r, zone, args))
+        return false;
 
     // The client writes the text to the file
     if (!taskManager()->taskInfoZoneDownloader()->loadZoneText(zone, r.errorMessage)) {
@@ -210,9 +208,8 @@ bool deleteZone(ProcessCommandResult &r, const QVariantList &args)
 {
     Zone zone;
 
-    if (!loadZoneByArg(r, zone, args)) {
-        return ControlCommandUtil::isNotFoundResult(r);
-    }
+    if (!loadZoneByArg(r, zone, args))
+        return false;
 
     return ControlCommandUtil::checkActionResult(
             r, confZoneManager()->deleteZone(zone.zoneId), "Cannot delete the Zone");
