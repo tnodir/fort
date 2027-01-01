@@ -12,6 +12,7 @@ protected:
     void SetUp() override;
 
     void addMonth(const QDate &date, qint64 inBytes);
+    void clearMonths();
 
 protected:
     static constexpr qint64 appId = 1;
@@ -41,22 +42,33 @@ void TrafListModelTest::addMonth(const QDate &date, qint64 inBytes)
             QString("INSERT INTO traffic_app_month VALUES(%1, ").arg(appId) + values));
 }
 
+void TrafListModelTest::clearMonths()
+{
+    SqliteDb *sqliteDb = m_statManager.sqliteDb();
+
+    ASSERT_TRUE(sqliteDb->executeStr("DELETE FROM traffic_month;"));
+    ASSERT_TRUE(sqliteDb->executeStr("DELETE FROM traffic_app_month;"));
+}
+
 TEST_F(TrafListModelTest, monthPeriods)
 {
     constexpr int monthCount = 13;
     constexpr int emptyMonth = 5;
 
-    const QDate today = QDate::currentDate();
-    const QDate topDate(today.year(), today.month(), 1);
-
-    for (int i = 0; i < monthCount; ++i) {
-        if (i != emptyMonth) {
-            addMonth(topDate.addMonths(-i), /*inBytes=*/i + 1);
-        }
-    }
-
     for (const char *tz : { "UTC0", "EST5EDT", "CET-1CEST" }) {
         const LocalTimeZone timeZone(tz);
+
+        // The current month differs by the time zones at its start and end
+        const QDate today = QDateTime::fromSecsSinceEpoch(DateUtil::getUnixTime()).date();
+        const QDate topDate(today.year(), today.month(), 1);
+
+        clearMonths();
+
+        for (int i = 0; i < monthCount; ++i) {
+            if (i != emptyMonth) {
+                addMonth(topDate.addMonths(-i), /*inBytes=*/i + 1);
+            }
+        }
 
         for (const qint64 modelAppId : { qint64(0), appId }) {
             TrafListModel model;
