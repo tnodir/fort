@@ -2372,6 +2372,45 @@ Hizmet olmadan diğer programlarınkiler gibi filtrelenir.</translation>
     </message>
 </context>
 <context>
+    <name>FirewallStateView</name>
+    <message>
+        <source>Installed</source>
+        <translation>Yüklü</translation>
+    </message>
+    <message>
+        <source>Not Installed</source>
+        <translation>Yüklü Değil</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Filtreleme</translation>
+    </message>
+    <message>
+        <source>Filter Mode</source>
+        <translation>Filtreleme Modu</translation>
+    </message>
+    <message>
+        <source>Block Traffic</source>
+        <translation>Trafiği Engelle</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>Etkin</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>Devre Dışı</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Sürücü</translation>
+    </message>
+    <message>
+        <source>Scenario</source>
+        <translation>Senaryo</translation>
+    </message>
+</context>
+<context>
     <name>FontSelector</name>
     <message>
         <source>Select Font</source>
@@ -4163,6 +4202,44 @@ başka bir bilgisayarda ise anahtarın yeniden girilmesi gerekir.</translation>
     <message>
         <source>Options</source>
         <translation>Ayarlar</translation>
+    </message>
+</context>
+<context>
+    <name>OverviewModel</name>
+    <message>
+        <source>Driver: %1</source>
+        <translation>Sürücü: %1</translation>
+    </message>
+    <message>
+        <source>The driver isn&apos;t installed</source>
+        <translation>Sürücü yüklü değil</translation>
+    </message>
+    <message>
+        <source>The filter is disabled</source>
+        <translation>Filtreleme devre dışı</translation>
+    </message>
+    <message>
+        <source>The Zone &quot;%1&quot; has never been updated</source>
+        <translation>&quot;%1&quot; Bölgesi hiç güncellenmedi</translation>
+    </message>
+    <message>
+        <source>The Zone &quot;%1&quot; hasn&apos;t been updated since %2</source>
+        <translation>&quot;%1&quot; Bölgesi %2 tarihinden beri güncellenmedi</translation>
+    </message>
+    <message>
+        <source>Programs with alerts: %1</source>
+        <translation>Uyarısı Olan Programlar: %1</translation>
+    </message>
+</context>
+<context>
+    <name>OverviewWindow</name>
+    <message>
+        <source>No problems</source>
+        <translation>Sorun Yok</translation>
+    </message>
+    <message>
+        <source>Overview</source>
+        <translation>Genel Bakış</translation>
     </message>
 </context>
 <context>
@@ -7262,6 +7339,10 @@ Ayrı bir program olarak eklenen yol grubun dışında kalır.</translation>
         <translation>Filtreleme Modu </translation>
     </message>
     <message>
+        <source>Overview</source>
+        <translation>Genel Bakış</translation>
+    </message>
+    <message>
         <source>Scenario</source>
         <translation>Senaryo</translation>
     </message>
@@ -7313,44 +7394,8 @@ Ayrı bir program olarak eklenen yol grubun dışında kalır.</translation>
 <context>
     <name>TrayStatusWindow</name>
     <message>
-        <source>Enabled</source>
-        <translation>Etkin</translation>
-    </message>
-    <message>
-        <source>Disabled</source>
-        <translation>Devre Dışı</translation>
-    </message>
-    <message>
-        <source>Filter</source>
-        <translation>Filtreleme</translation>
-    </message>
-    <message>
-        <source>Driver</source>
-        <translation>Sürücü</translation>
-    </message>
-    <message>
-        <source>Installed</source>
-        <translation>Yüklü</translation>
-    </message>
-    <message>
-        <source>Not Installed</source>
-        <translation>Yüklü Değil</translation>
-    </message>
-    <message>
-        <source>Filter Mode</source>
-        <translation>Filtreleme Modu</translation>
-    </message>
-    <message>
-        <source>Block Traffic</source>
-        <translation>Trafiği Engelle</translation>
-    </message>
-    <message>
         <source>Snooze Alerts</source>
         <translation>Uyarıları Ertele</translation>
-    </message>
-    <message>
-        <source>Scenario</source>
-        <translation>Senaryo</translation>
     </message>
     <message>
         <source>My IP</source>

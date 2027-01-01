@@ -2372,6 +2372,45 @@ Without the Service it&apos;s filtered as the other programs&apos; ones.</source
     </message>
 </context>
 <context>
+    <name>FirewallStateView</name>
+    <message>
+        <source>Installed</source>
+        <translation>نصب شده</translation>
+    </message>
+    <message>
+        <source>Not Installed</source>
+        <translation>نصب نشده</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>فیلتر</translation>
+    </message>
+    <message>
+        <source>Filter Mode</source>
+        <translation>حالت فیلتر</translation>
+    </message>
+    <message>
+        <source>Block Traffic</source>
+        <translation>مسدودسازی ترافیک</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>فعال</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>غیرفعال</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>درایور</translation>
+    </message>
+    <message>
+        <source>Scenario</source>
+        <translation>سناریو</translation>
+    </message>
+</context>
+<context>
     <name>FontSelector</name>
     <message>
         <source>Select Font</source>
@@ -4163,6 +4202,44 @@ and on another computer the key has to be entered again.</source>
     <message>
         <source>Options</source>
         <translation>تنظیمات</translation>
+    </message>
+</context>
+<context>
+    <name>OverviewModel</name>
+    <message>
+        <source>Driver: %1</source>
+        <translation>درایور: %1</translation>
+    </message>
+    <message>
+        <source>The driver isn&apos;t installed</source>
+        <translation>درایور نصب نشده است</translation>
+    </message>
+    <message>
+        <source>The filter is disabled</source>
+        <translation>فیلتر غیرفعال است</translation>
+    </message>
+    <message>
+        <source>The Zone &quot;%1&quot; has never been updated</source>
+        <translation>منطقه «%1» هرگز به‌روز نشده است</translation>
+    </message>
+    <message>
+        <source>The Zone &quot;%1&quot; hasn&apos;t been updated since %2</source>
+        <translation>منطقه «%1» از %2 به‌روز نشده است</translation>
+    </message>
+    <message>
+        <source>Programs with alerts: %1</source>
+        <translation>برنامه‌های دارای هشدار: %1</translation>
+    </message>
+</context>
+<context>
+    <name>OverviewWindow</name>
+    <message>
+        <source>No problems</source>
+        <translation>مشکلی وجود ندارد</translation>
+    </message>
+    <message>
+        <source>Overview</source>
+        <translation>نمای کلی</translation>
     </message>
 </context>
 <context>
@@ -7263,6 +7340,10 @@ A path added as a Program of its own stays apart.</source>
         <translation>حالت فیلتر</translation>
     </message>
     <message>
+        <source>Overview</source>
+        <translation>نمای کلی</translation>
+    </message>
+    <message>
         <source>Scenario</source>
         <translation>سناریو</translation>
     </message>
@@ -7314,44 +7395,8 @@ A path added as a Program of its own stays apart.</source>
 <context>
     <name>TrayStatusWindow</name>
     <message>
-        <source>Enabled</source>
-        <translation>فعال</translation>
-    </message>
-    <message>
-        <source>Disabled</source>
-        <translation>غیرفعال</translation>
-    </message>
-    <message>
-        <source>Filter</source>
-        <translation>فیلتر</translation>
-    </message>
-    <message>
-        <source>Driver</source>
-        <translation>درایور</translation>
-    </message>
-    <message>
-        <source>Installed</source>
-        <translation>نصب شده</translation>
-    </message>
-    <message>
-        <source>Not Installed</source>
-        <translation>نصب نشده</translation>
-    </message>
-    <message>
-        <source>Filter Mode</source>
-        <translation>حالت فیلتر</translation>
-    </message>
-    <message>
-        <source>Block Traffic</source>
-        <translation>مسدودسازی ترافیک</translation>
-    </message>
-    <message>
         <source>Snooze Alerts</source>
         <translation>تعویق هشدارها</translation>
-    </message>
-    <message>
-        <source>Scenario</source>
-        <translation>سناریو</translation>
     </message>
     <message>
         <source>My IP</source>

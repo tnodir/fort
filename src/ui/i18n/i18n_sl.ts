@@ -2372,6 +2372,45 @@ Brez Storitve je filtrirana kot povezave drugih programov.</translation>
     </message>
 </context>
 <context>
+    <name>FirewallStateView</name>
+    <message>
+        <source>Installed</source>
+        <translation>Nameščen</translation>
+    </message>
+    <message>
+        <source>Not Installed</source>
+        <translation>Ni nameščen</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Filter</translation>
+    </message>
+    <message>
+        <source>Filter Mode</source>
+        <translation>Način filtra</translation>
+    </message>
+    <message>
+        <source>Block Traffic</source>
+        <translation>Blokiraj promet</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>Omogočeno</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>Onemogočeno</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Gonilnik</translation>
+    </message>
+    <message>
+        <source>Scenario</source>
+        <translation>Scenarij</translation>
+    </message>
+</context>
+<context>
     <name>FontSelector</name>
     <message>
         <source>Select Font</source>
@@ -4163,6 +4202,44 @@ na drugem računalniku pa je treba ključ vnesti znova.</translation>
     <message>
         <source>Options</source>
         <translation>Možnosti</translation>
+    </message>
+</context>
+<context>
+    <name>OverviewModel</name>
+    <message>
+        <source>Driver: %1</source>
+        <translation>Gonilnik: %1</translation>
+    </message>
+    <message>
+        <source>The driver isn&apos;t installed</source>
+        <translation>Gonilnik ni nameščen</translation>
+    </message>
+    <message>
+        <source>The filter is disabled</source>
+        <translation>Filter je onemogočen</translation>
+    </message>
+    <message>
+        <source>The Zone &quot;%1&quot; has never been updated</source>
+        <translation>Področje &quot;%1&quot; še ni bilo posodobljeno</translation>
+    </message>
+    <message>
+        <source>The Zone &quot;%1&quot; hasn&apos;t been updated since %2</source>
+        <translation>Področje &quot;%1&quot; ni bilo posodobljeno od %2</translation>
+    </message>
+    <message>
+        <source>Programs with alerts: %1</source>
+        <translation>Programi z opozorili: %1</translation>
+    </message>
+</context>
+<context>
+    <name>OverviewWindow</name>
+    <message>
+        <source>No problems</source>
+        <translation>Ni težav</translation>
+    </message>
+    <message>
+        <source>Overview</source>
+        <translation>Pregled</translation>
     </message>
 </context>
 <context>
@@ -7264,6 +7341,10 @@ Pot, dodana kot samostojen program, ostane ločena.</translation>
         <translation>Način filtra</translation>
     </message>
     <message>
+        <source>Overview</source>
+        <translation>Pregled</translation>
+    </message>
+    <message>
         <source>Scenario</source>
         <translation>Scenarij</translation>
     </message>
@@ -7315,44 +7396,8 @@ Pot, dodana kot samostojen program, ostane ločena.</translation>
 <context>
     <name>TrayStatusWindow</name>
     <message>
-        <source>Enabled</source>
-        <translation>Omogočeno</translation>
-    </message>
-    <message>
-        <source>Disabled</source>
-        <translation>Onemogočeno</translation>
-    </message>
-    <message>
-        <source>Filter</source>
-        <translation>Filter</translation>
-    </message>
-    <message>
-        <source>Driver</source>
-        <translation>Gonilnik</translation>
-    </message>
-    <message>
-        <source>Installed</source>
-        <translation>Nameščen</translation>
-    </message>
-    <message>
-        <source>Not Installed</source>
-        <translation>Ni nameščen</translation>
-    </message>
-    <message>
-        <source>Filter Mode</source>
-        <translation>Način filtra</translation>
-    </message>
-    <message>
-        <source>Block Traffic</source>
-        <translation>Blokiraj promet</translation>
-    </message>
-    <message>
         <source>Snooze Alerts</source>
         <translation>Dremež opozoril</translation>
-    </message>
-    <message>
-        <source>Scenario</source>
-        <translation>Scenarij</translation>
     </message>
     <message>
         <source>My IP</source>

@@ -2372,6 +2372,45 @@ Fără Serviciu, este filtrată ca ale celorlalte programe.</translation>
     </message>
 </context>
 <context>
+    <name>FirewallStateView</name>
+    <message>
+        <source>Installed</source>
+        <translation>Instalat</translation>
+    </message>
+    <message>
+        <source>Not Installed</source>
+        <translation>Neinstalat</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Filtru</translation>
+    </message>
+    <message>
+        <source>Filter Mode</source>
+        <translation>Mod de filtrare</translation>
+    </message>
+    <message>
+        <source>Block Traffic</source>
+        <translation>Blocare trafic</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>Activat</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>Dezactivat</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Driver</translation>
+    </message>
+    <message>
+        <source>Scenario</source>
+        <translation>Scenariu</translation>
+    </message>
+</context>
+<context>
     <name>FontSelector</name>
     <message>
         <source>Select Font</source>
@@ -4163,6 +4202,44 @@ iar pe alt computer cheia trebuie introdusă din nou.</translation>
     <message>
         <source>Options</source>
         <translation>Opțiuni</translation>
+    </message>
+</context>
+<context>
+    <name>OverviewModel</name>
+    <message>
+        <source>Driver: %1</source>
+        <translation>Driver: %1</translation>
+    </message>
+    <message>
+        <source>The driver isn&apos;t installed</source>
+        <translation>Driverul nu este instalat</translation>
+    </message>
+    <message>
+        <source>The filter is disabled</source>
+        <translation>Filtrul este dezactivat</translation>
+    </message>
+    <message>
+        <source>The Zone &quot;%1&quot; has never been updated</source>
+        <translation>Zona „%1” nu a fost actualizată niciodată</translation>
+    </message>
+    <message>
+        <source>The Zone &quot;%1&quot; hasn&apos;t been updated since %2</source>
+        <translation>Zona „%1” nu a fost actualizată din %2</translation>
+    </message>
+    <message>
+        <source>Programs with alerts: %1</source>
+        <translation>Programe cu alerte: %1</translation>
+    </message>
+</context>
+<context>
+    <name>OverviewWindow</name>
+    <message>
+        <source>No problems</source>
+        <translation>Nicio problemă</translation>
+    </message>
+    <message>
+        <source>Overview</source>
+        <translation>Prezentare generală</translation>
     </message>
 </context>
 <context>
@@ -7264,6 +7341,10 @@ O cale adăugată ca program propriu rămâne separată.</translation>
         <translation>Mod de filtrare</translation>
     </message>
     <message>
+        <source>Overview</source>
+        <translation>Prezentare generală</translation>
+    </message>
+    <message>
         <source>Scenario</source>
         <translation>Scenariu</translation>
     </message>
@@ -7315,44 +7396,8 @@ O cale adăugată ca program propriu rămâne separată.</translation>
 <context>
     <name>TrayStatusWindow</name>
     <message>
-        <source>Enabled</source>
-        <translation>Activat</translation>
-    </message>
-    <message>
-        <source>Disabled</source>
-        <translation>Dezactivat</translation>
-    </message>
-    <message>
-        <source>Filter</source>
-        <translation>Filtru</translation>
-    </message>
-    <message>
-        <source>Driver</source>
-        <translation>Driver</translation>
-    </message>
-    <message>
-        <source>Installed</source>
-        <translation>Instalat</translation>
-    </message>
-    <message>
-        <source>Not Installed</source>
-        <translation>Neinstalat</translation>
-    </message>
-    <message>
-        <source>Filter Mode</source>
-        <translation>Mod de filtrare</translation>
-    </message>
-    <message>
-        <source>Block Traffic</source>
-        <translation>Blocare trafic</translation>
-    </message>
-    <message>
         <source>Snooze Alerts</source>
         <translation>Amână alertele</translation>
-    </message>
-    <message>
-        <source>Scenario</source>
-        <translation>Scenariu</translation>
     </message>
     <message>
         <source>My IP</source>

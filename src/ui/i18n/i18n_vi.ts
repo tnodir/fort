@@ -2372,6 +2372,45 @@ Khi không có Dịch vụ, nó được lọc như kết nối của các chư�
     </message>
 </context>
 <context>
+    <name>FirewallStateView</name>
+    <message>
+        <source>Installed</source>
+        <translation>Đã cài đặt</translation>
+    </message>
+    <message>
+        <source>Not Installed</source>
+        <translation>Chưa cài đặt</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Bộ lọc</translation>
+    </message>
+    <message>
+        <source>Filter Mode</source>
+        <translation>Chế độ lọc</translation>
+    </message>
+    <message>
+        <source>Block Traffic</source>
+        <translation>Chặn lưu lượng</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>Đã bật</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>Đã tắt</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Trình điều khiển</translation>
+    </message>
+    <message>
+        <source>Scenario</source>
+        <translation>Kịch bản</translation>
+    </message>
+</context>
+<context>
     <name>FontSelector</name>
     <message>
         <source>Select Font</source>
@@ -4163,6 +4202,44 @@ và trên máy tính khác phải nhập lại khóa.</translation>
     <message>
         <source>Options</source>
         <translation>Tùy chọn</translation>
+    </message>
+</context>
+<context>
+    <name>OverviewModel</name>
+    <message>
+        <source>Driver: %1</source>
+        <translation>Trình điều khiển: %1</translation>
+    </message>
+    <message>
+        <source>The driver isn&apos;t installed</source>
+        <translation>Trình điều khiển chưa được cài đặt</translation>
+    </message>
+    <message>
+        <source>The filter is disabled</source>
+        <translation>Bộ lọc đã tắt</translation>
+    </message>
+    <message>
+        <source>The Zone &quot;%1&quot; has never been updated</source>
+        <translation>Vùng &quot;%1&quot; chưa từng được cập nhật</translation>
+    </message>
+    <message>
+        <source>The Zone &quot;%1&quot; hasn&apos;t been updated since %2</source>
+        <translation>Vùng &quot;%1&quot; chưa được cập nhật kể từ %2</translation>
+    </message>
+    <message>
+        <source>Programs with alerts: %1</source>
+        <translation>Chương trình có cảnh báo: %1</translation>
+    </message>
+</context>
+<context>
+    <name>OverviewWindow</name>
+    <message>
+        <source>No problems</source>
+        <translation>Không có vấn đề</translation>
+    </message>
+    <message>
+        <source>Overview</source>
+        <translation>Tổng quan</translation>
     </message>
 </context>
 <context>
@@ -7264,6 +7341,10 @@ A path added as a Program of its own stays apart.</source>
         <translation>Chế độ lọc</translation>
     </message>
     <message>
+        <source>Overview</source>
+        <translation>Tổng quan</translation>
+    </message>
+    <message>
         <source>Scenario</source>
         <translation>Kịch bản</translation>
     </message>
@@ -7315,44 +7396,8 @@ A path added as a Program of its own stays apart.</source>
 <context>
     <name>TrayStatusWindow</name>
     <message>
-        <source>Enabled</source>
-        <translation>Đã bật</translation>
-    </message>
-    <message>
-        <source>Disabled</source>
-        <translation>Đã tắt</translation>
-    </message>
-    <message>
-        <source>Filter</source>
-        <translation>Bộ lọc</translation>
-    </message>
-    <message>
-        <source>Driver</source>
-        <translation>Trình điều khiển</translation>
-    </message>
-    <message>
-        <source>Installed</source>
-        <translation>Đã cài đặt</translation>
-    </message>
-    <message>
-        <source>Not Installed</source>
-        <translation>Chưa cài đặt</translation>
-    </message>
-    <message>
-        <source>Filter Mode</source>
-        <translation>Chế độ lọc</translation>
-    </message>
-    <message>
-        <source>Block Traffic</source>
-        <translation>Chặn lưu lượng</translation>
-    </message>
-    <message>
         <source>Snooze Alerts</source>
         <translation>Tạm hoãn cảnh báo</translation>
-    </message>
-    <message>
-        <source>Scenario</source>
-        <translation>Kịch bản</translation>
     </message>
     <message>
         <source>My IP</source>

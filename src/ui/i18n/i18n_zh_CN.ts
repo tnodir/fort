@@ -2372,6 +2372,45 @@ Without the Service it&apos;s filtered as the other programs&apos; ones.</source
     </message>
 </context>
 <context>
+    <name>FirewallStateView</name>
+    <message>
+        <source>Installed</source>
+        <translation>已安装</translation>
+    </message>
+    <message>
+        <source>Not Installed</source>
+        <translation>未安装</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>过滤器</translation>
+    </message>
+    <message>
+        <source>Filter Mode</source>
+        <translation>过滤模式</translation>
+    </message>
+    <message>
+        <source>Block Traffic</source>
+        <translation>阻止流量</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>已启用</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>已禁用</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>驱动</translation>
+    </message>
+    <message>
+        <source>Scenario</source>
+        <translation>场景</translation>
+    </message>
+</context>
+<context>
     <name>FontSelector</name>
     <message>
         <source>Select Font</source>
@@ -4163,6 +4202,44 @@ and on another computer the key has to be entered again.</source>
     <message>
         <source>Options</source>
         <translation>选项</translation>
+    </message>
+</context>
+<context>
+    <name>OverviewModel</name>
+    <message>
+        <source>Driver: %1</source>
+        <translation>驱动：%1</translation>
+    </message>
+    <message>
+        <source>The driver isn&apos;t installed</source>
+        <translation>驱动未安装</translation>
+    </message>
+    <message>
+        <source>The filter is disabled</source>
+        <translation>过滤器已禁用</translation>
+    </message>
+    <message>
+        <source>The Zone &quot;%1&quot; has never been updated</source>
+        <translation>区域“%1”从未更新</translation>
+    </message>
+    <message>
+        <source>The Zone &quot;%1&quot; hasn&apos;t been updated since %2</source>
+        <translation>区域“%1”自 %2 以来未更新</translation>
+    </message>
+    <message>
+        <source>Programs with alerts: %1</source>
+        <translation>有提示的应用程序：%1</translation>
+    </message>
+</context>
+<context>
+    <name>OverviewWindow</name>
+    <message>
+        <source>No problems</source>
+        <translation>没有问题</translation>
+    </message>
+    <message>
+        <source>Overview</source>
+        <translation>概览</translation>
     </message>
 </context>
 <context>
@@ -7260,6 +7337,10 @@ A path added as a Program of its own stays apart.</source>
         <translation>过滤模式</translation>
     </message>
     <message>
+        <source>Overview</source>
+        <translation>概览</translation>
+    </message>
+    <message>
         <source>Scenario</source>
         <translation>场景</translation>
     </message>
@@ -7311,44 +7392,8 @@ A path added as a Program of its own stays apart.</source>
 <context>
     <name>TrayStatusWindow</name>
     <message>
-        <source>Enabled</source>
-        <translation>已启用</translation>
-    </message>
-    <message>
-        <source>Disabled</source>
-        <translation>已禁用</translation>
-    </message>
-    <message>
-        <source>Filter</source>
-        <translation>过滤器</translation>
-    </message>
-    <message>
-        <source>Driver</source>
-        <translation>驱动</translation>
-    </message>
-    <message>
-        <source>Installed</source>
-        <translation>已安装</translation>
-    </message>
-    <message>
-        <source>Not Installed</source>
-        <translation>未安装</translation>
-    </message>
-    <message>
-        <source>Filter Mode</source>
-        <translation>过滤模式</translation>
-    </message>
-    <message>
-        <source>Block Traffic</source>
-        <translation>阻止流量</translation>
-    </message>
-    <message>
         <source>Snooze Alerts</source>
         <translation>稍后提醒</translation>
-    </message>
-    <message>
-        <source>Scenario</source>
-        <translation>场景</translation>
     </message>
     <message>
         <source>My IP</source>

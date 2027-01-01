@@ -2372,6 +2372,45 @@ Without the Service it&apos;s filtered as the other programs&apos; ones.</source
     </message>
 </context>
 <context>
+    <name>FirewallStateView</name>
+    <message>
+        <source>Installed</source>
+        <translation>مثبّت</translation>
+    </message>
+    <message>
+        <source>Not Installed</source>
+        <translation>غير مثبّت</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>المرشّح</translation>
+    </message>
+    <message>
+        <source>Filter Mode</source>
+        <translation>نمط المرشّح</translation>
+    </message>
+    <message>
+        <source>Block Traffic</source>
+        <translation>حظر حركة المرور</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>مفعّل</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>معطّل</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>برنامج التشغيل</translation>
+    </message>
+    <message>
+        <source>Scenario</source>
+        <translation>السيناريو</translation>
+    </message>
+</context>
+<context>
     <name>FontSelector</name>
     <message>
         <source>Select Font</source>
@@ -4163,6 +4202,44 @@ and on another computer the key has to be entered again.</source>
     <message>
         <source>Options</source>
         <translation>الخيارات</translation>
+    </message>
+</context>
+<context>
+    <name>OverviewModel</name>
+    <message>
+        <source>Driver: %1</source>
+        <translation>برنامج التشغيل: %1</translation>
+    </message>
+    <message>
+        <source>The driver isn&apos;t installed</source>
+        <translation>برنامج التشغيل غير مثبت</translation>
+    </message>
+    <message>
+        <source>The filter is disabled</source>
+        <translation>المرشّح معطل</translation>
+    </message>
+    <message>
+        <source>The Zone &quot;%1&quot; has never been updated</source>
+        <translation>لم يتم تحديث المنطقة &quot;%1&quot; أبدًا</translation>
+    </message>
+    <message>
+        <source>The Zone &quot;%1&quot; hasn&apos;t been updated since %2</source>
+        <translation>لم يتم تحديث المنطقة &quot;%1&quot; منذ %2</translation>
+    </message>
+    <message>
+        <source>Programs with alerts: %1</source>
+        <translation>البرامج ذات التنبيهات: %1</translation>
+    </message>
+</context>
+<context>
+    <name>OverviewWindow</name>
+    <message>
+        <source>No problems</source>
+        <translation>لا توجد مشكلات</translation>
+    </message>
+    <message>
+        <source>Overview</source>
+        <translation>نظرة عامة</translation>
     </message>
 </context>
 <context>
@@ -7263,6 +7340,10 @@ A path added as a Program of its own stays apart.</source>
         <translation>نمط المرشّح</translation>
     </message>
     <message>
+        <source>Overview</source>
+        <translation>نظرة عامة</translation>
+    </message>
+    <message>
         <source>Scenario</source>
         <translation>السيناريو</translation>
     </message>
@@ -7314,44 +7395,8 @@ A path added as a Program of its own stays apart.</source>
 <context>
     <name>TrayStatusWindow</name>
     <message>
-        <source>Enabled</source>
-        <translation>مفعّل</translation>
-    </message>
-    <message>
-        <source>Disabled</source>
-        <translation>معطّل</translation>
-    </message>
-    <message>
-        <source>Filter</source>
-        <translation>المرشّح</translation>
-    </message>
-    <message>
-        <source>Driver</source>
-        <translation>برنامج التشغيل</translation>
-    </message>
-    <message>
-        <source>Installed</source>
-        <translation>مثبّت</translation>
-    </message>
-    <message>
-        <source>Not Installed</source>
-        <translation>غير مثبّت</translation>
-    </message>
-    <message>
-        <source>Filter Mode</source>
-        <translation>نمط المرشّح</translation>
-    </message>
-    <message>
-        <source>Block Traffic</source>
-        <translation>حظر حركة المرور</translation>
-    </message>
-    <message>
         <source>Snooze Alerts</source>
         <translation>تأجيل التنبيهات</translation>
-    </message>
-    <message>
-        <source>Scenario</source>
-        <translation>السيناريو</translation>
     </message>
     <message>
         <source>My IP</source>

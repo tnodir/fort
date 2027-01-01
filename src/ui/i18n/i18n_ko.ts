@@ -2372,6 +2372,45 @@ Without the Service it&apos;s filtered as the other programs&apos; ones.</source
     </message>
 </context>
 <context>
+    <name>FirewallStateView</name>
+    <message>
+        <source>Installed</source>
+        <translation>설치됨</translation>
+    </message>
+    <message>
+        <source>Not Installed</source>
+        <translation>설치 안됨</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>필터링</translation>
+    </message>
+    <message>
+        <source>Filter Mode</source>
+        <translation>필터 모드</translation>
+    </message>
+    <message>
+        <source>Block Traffic</source>
+        <translation>트래픽 차단</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>활성화됨</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>비활성화됨</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>드라이버</translation>
+    </message>
+    <message>
+        <source>Scenario</source>
+        <translation>시나리오</translation>
+    </message>
+</context>
+<context>
     <name>FontSelector</name>
     <message>
         <source>Select Font</source>
@@ -4163,6 +4202,44 @@ and on another computer the key has to be entered again.</source>
     <message>
         <source>Options</source>
         <translation>옵션</translation>
+    </message>
+</context>
+<context>
+    <name>OverviewModel</name>
+    <message>
+        <source>Driver: %1</source>
+        <translation>드라이버: %1</translation>
+    </message>
+    <message>
+        <source>The driver isn&apos;t installed</source>
+        <translation>드라이버가 설치되지 않았습니다</translation>
+    </message>
+    <message>
+        <source>The filter is disabled</source>
+        <translation>필터링이 비활성화되었습니다</translation>
+    </message>
+    <message>
+        <source>The Zone &quot;%1&quot; has never been updated</source>
+        <translation>영역 &quot;%1&quot;이(가) 한 번도 업데이트되지 않았습니다</translation>
+    </message>
+    <message>
+        <source>The Zone &quot;%1&quot; hasn&apos;t been updated since %2</source>
+        <translation>영역 &quot;%1&quot;이(가) %2 이후로 업데이트되지 않았습니다</translation>
+    </message>
+    <message>
+        <source>Programs with alerts: %1</source>
+        <translation>알림이 있는 프로그램: %1</translation>
+    </message>
+</context>
+<context>
+    <name>OverviewWindow</name>
+    <message>
+        <source>No problems</source>
+        <translation>문제 없음</translation>
+    </message>
+    <message>
+        <source>Overview</source>
+        <translation>개요</translation>
     </message>
 </context>
 <context>
@@ -7263,6 +7340,10 @@ A path added as a Program of its own stays apart.</source>
         <translation>필터 모드</translation>
     </message>
     <message>
+        <source>Overview</source>
+        <translation>개요</translation>
+    </message>
+    <message>
         <source>Scenario</source>
         <translation>시나리오</translation>
     </message>
@@ -7314,44 +7395,8 @@ A path added as a Program of its own stays apart.</source>
 <context>
     <name>TrayStatusWindow</name>
     <message>
-        <source>Enabled</source>
-        <translation>활성화됨</translation>
-    </message>
-    <message>
-        <source>Disabled</source>
-        <translation>비활성화됨</translation>
-    </message>
-    <message>
-        <source>Filter</source>
-        <translation>필터링</translation>
-    </message>
-    <message>
-        <source>Driver</source>
-        <translation>드라이버</translation>
-    </message>
-    <message>
-        <source>Installed</source>
-        <translation>설치됨</translation>
-    </message>
-    <message>
-        <source>Not Installed</source>
-        <translation>설치 안됨</translation>
-    </message>
-    <message>
-        <source>Filter Mode</source>
-        <translation>필터 모드</translation>
-    </message>
-    <message>
-        <source>Block Traffic</source>
-        <translation>트래픽 차단</translation>
-    </message>
-    <message>
         <source>Snooze Alerts</source>
         <translation>스누즈 알림</translation>
-    </message>
-    <message>
-        <source>Scenario</source>
-        <translation>시나리오</translation>
     </message>
     <message>
         <source>My IP</source>

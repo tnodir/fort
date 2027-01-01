@@ -2372,6 +2372,45 @@ Sem o Serviço, ela é filtrada como as dos outros programas.</translation>
     </message>
 </context>
 <context>
+    <name>FirewallStateView</name>
+    <message>
+        <source>Installed</source>
+        <translation>Instalado</translation>
+    </message>
+    <message>
+        <source>Not Installed</source>
+        <translation>Não instalado</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Filtro</translation>
+    </message>
+    <message>
+        <source>Filter Mode</source>
+        <translation>Modo do Filtro</translation>
+    </message>
+    <message>
+        <source>Block Traffic</source>
+        <translation>Bloquear Tráfego</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>Ativado</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>Desativado</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Driver</translation>
+    </message>
+    <message>
+        <source>Scenario</source>
+        <translation>Cenário</translation>
+    </message>
+</context>
+<context>
     <name>FontSelector</name>
     <message>
         <source>Select Font</source>
@@ -4163,6 +4202,44 @@ e em outro computador a chave precisa ser inserida novamente.</translation>
     <message>
         <source>Options</source>
         <translation>Opções</translation>
+    </message>
+</context>
+<context>
+    <name>OverviewModel</name>
+    <message>
+        <source>Driver: %1</source>
+        <translation>Driver: %1</translation>
+    </message>
+    <message>
+        <source>The driver isn&apos;t installed</source>
+        <translation>O Driver não está instalado</translation>
+    </message>
+    <message>
+        <source>The filter is disabled</source>
+        <translation>O filtro está desativado</translation>
+    </message>
+    <message>
+        <source>The Zone &quot;%1&quot; has never been updated</source>
+        <translation>A Zona &quot;%1&quot; nunca foi atualizada</translation>
+    </message>
+    <message>
+        <source>The Zone &quot;%1&quot; hasn&apos;t been updated since %2</source>
+        <translation>A Zona &quot;%1&quot; não é atualizada desde %2</translation>
+    </message>
+    <message>
+        <source>Programs with alerts: %1</source>
+        <translation>Programas com Alertas: %1</translation>
+    </message>
+</context>
+<context>
+    <name>OverviewWindow</name>
+    <message>
+        <source>No problems</source>
+        <translation>Nenhum Problema</translation>
+    </message>
+    <message>
+        <source>Overview</source>
+        <translation>Visão Geral</translation>
     </message>
 </context>
 <context>
@@ -7264,6 +7341,10 @@ Um caminho adicionado como programa próprio fica separado.</translation>
         <translation>Modo do Filtro</translation>
     </message>
     <message>
+        <source>Overview</source>
+        <translation>Visão Geral</translation>
+    </message>
+    <message>
         <source>Scenario</source>
         <translation>Cenário</translation>
     </message>
@@ -7315,44 +7396,8 @@ Um caminho adicionado como programa próprio fica separado.</translation>
 <context>
     <name>TrayStatusWindow</name>
     <message>
-        <source>Enabled</source>
-        <translation>Ativado</translation>
-    </message>
-    <message>
-        <source>Disabled</source>
-        <translation>Desativado</translation>
-    </message>
-    <message>
-        <source>Filter</source>
-        <translation>Filtro</translation>
-    </message>
-    <message>
-        <source>Driver</source>
-        <translation>Driver</translation>
-    </message>
-    <message>
-        <source>Installed</source>
-        <translation>Instalado</translation>
-    </message>
-    <message>
-        <source>Not Installed</source>
-        <translation>Não instalado</translation>
-    </message>
-    <message>
-        <source>Filter Mode</source>
-        <translation>Modo do Filtro</translation>
-    </message>
-    <message>
-        <source>Block Traffic</source>
-        <translation>Bloquear Tráfego</translation>
-    </message>
-    <message>
         <source>Snooze Alerts</source>
         <translation>Adiar alertas</translation>
-    </message>
-    <message>
-        <source>Scenario</source>
-        <translation>Cenário</translation>
     </message>
     <message>
         <source>My IP</source>

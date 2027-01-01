@@ -2291,6 +2291,45 @@ Without the Service it&apos;s filtered as the other programs&apos; ones.</source
     </message>
 </context>
 <context>
+    <name>FirewallStateView</name>
+    <message>
+        <source>Installed</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Not Installed</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Filter Mode</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Block Traffic</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Scenario</source>
+        <translation></translation>
+    </message>
+</context>
+<context>
     <name>FontSelector</name>
     <message>
         <source>Select Font</source>
@@ -4059,6 +4098,44 @@ and on another computer the key has to be entered again.</source>
     <name>OptionsWindow</name>
     <message>
         <source>Options</source>
+        <translation></translation>
+    </message>
+</context>
+<context>
+    <name>OverviewModel</name>
+    <message>
+        <source>Driver: %1</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>The driver isn&apos;t installed</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>The filter is disabled</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>The Zone &quot;%1&quot; has never been updated</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>The Zone &quot;%1&quot; hasn&apos;t been updated since %2</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Programs with alerts: %1</source>
+        <translation></translation>
+    </message>
+</context>
+<context>
+    <name>OverviewWindow</name>
+    <message>
+        <source>No problems</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Overview</source>
         <translation></translation>
     </message>
 </context>
@@ -7096,6 +7173,10 @@ A path added as a Program of its own stays apart.</source>
         <translation></translation>
     </message>
     <message>
+        <source>Overview</source>
+        <translation></translation>
+    </message>
+    <message>
         <source>Scenario</source>
         <translation></translation>
     </message>
@@ -7147,43 +7228,7 @@ A path added as a Program of its own stays apart.</source>
 <context>
     <name>TrayStatusWindow</name>
     <message>
-        <source>Enabled</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Disabled</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Filter</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Driver</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Installed</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Not Installed</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Filter Mode</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Block Traffic</source>
-        <translation></translation>
-    </message>
-    <message>
         <source>Snooze Alerts</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Scenario</source>
         <translation></translation>
     </message>
     <message>
