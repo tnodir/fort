@@ -32,6 +32,7 @@
 #include "tst_idspackutil.h"
 #include "tst_ioccontainer.h"
 #include "tst_jsonfilter.h"
+#include "tst_lookupservice.h"
 #include "tst_netadapter.h"
 #include "tst_netdownloader.h"
 #include "tst_netutil.h"

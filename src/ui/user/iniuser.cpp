@@ -135,6 +135,15 @@ void IniUser::setHotKeyValue(const char *key, const QString &v)
     setValue("hotKey/" + QLatin1String(key), v);
 }
 
+QStringList IniUser::lookupServicesDefault()
+{
+    return {
+        "IP: iplocation.net|https://www.iplocation.net/ip-lookup?query={ip}",
+        "Host: VirusTotal|https://www.virustotal.com/gui/domain/{host}",
+        "Port: SANS ISC|https://isc.sans.edu/data/port/{port}",
+    };
+}
+
 void IniUser::saveDefaultIni()
 {
     setLanguage(defaultLanguage());

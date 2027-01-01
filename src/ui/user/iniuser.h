@@ -160,6 +160,13 @@ public:
     bool confirmQuit() const { return valueBool("confirm/quit", true); }
     void setConfirmQuit(bool v) { setValue("confirm/quit", v, true); }
 
+    // The texts of LookupService, edited in the .ini only
+    static QStringList lookupServicesDefault();
+    QStringList lookupServices() const
+    {
+        return value("lookup/services", lookupServicesDefault()).toStringList();
+    }
+
     static QString mainWindowGroup() { return "mainWindow"; }
 
     QStringList mainWindowDocks() const

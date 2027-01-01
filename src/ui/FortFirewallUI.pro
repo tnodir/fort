@@ -499,6 +499,7 @@ SOURCES += \
     util/net/hostrange.cpp \
     util/net/iprange.cpp \
     util/net/ipverrange.cpp \
+    util/net/lookupservice.cpp \
     util/net/myipfetcher.cpp \
     util/net/netadapter.cpp \
     util/net/netaddresswatcher.cpp \
@@ -1080,6 +1081,7 @@ HEADERS += \
     util/net/hostrange.h \
     util/net/iprange.h \
     util/net/ipverrange.h \
+    util/net/lookupservice.h \
     util/net/myipfetcher.h \
     util/net/netadapter.h \
     util/net/netaddresswatcher.h \
