@@ -13,6 +13,9 @@ public:
     bool isOptionsEqual(const Zone &o) const;
     bool isSourceEqual(const Zone &o) const;
 
+    // By the last run; a success without changes is a success too
+    bool isUpdateFailed() const { return lastRun.isValid() && lastSuccess != lastRun; }
+
 public:
     bool enabled : 1 = true;
     bool customUrl : 1 = false;

@@ -19,6 +19,7 @@
 #include "tst_controlcommandmode.h"
 #include "tst_controlcommandobject.h"
 #include "tst_dbquery.h"
+#include "tst_overviewmodel.h"
 #include "tst_rulelistmodel.h"
 #include "tst_sqlitedb.h"
 #include "tst_suspiciousfile.h"

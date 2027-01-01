@@ -25,6 +25,11 @@ public:
 
     static QString nrptRuleIgnoredText();
 
+    static DnsForwarderStatus forwarderStatus();
+
+    // Of an error status
+    static QString forwarderWarningText(const DnsForwarderStatus &status);
+
 public slots:
     void onResetToDefault() override;
 
@@ -54,9 +59,7 @@ private:
     void testServers();
     void updateTestResults();
 
-    static DnsForwarderStatus forwarderStatus();
     static QString systemQueriesText(const DnsForwarderStatus &status);
-    static QString forwarderWarningText(const DnsForwarderStatus &status);
     static QString forwarderErrorText(const DnsForwarderStatus &status);
     static QString notStartedErrorText(const DnsForwarderStatus &status);
     static QString receivingErrorText(const DnsForwarderStatus &status);
