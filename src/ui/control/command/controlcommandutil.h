@@ -21,6 +21,9 @@ public:
     // The command has failed or its object is not found
     static bool isErrorResult(const ProcessCommandResult &r, bool ok);
 
+    // The command's result for its object not loaded: true when it's not found
+    static bool isNotFoundResult(const ProcessCommandResult &r);
+
     // The result's values sent to the client and back
     static QVariantList resultToVariants(const ProcessCommandResult &r);
     static void resultFromVariants(ProcessCommandResult &r, const QVariantList &args);
@@ -78,7 +81,7 @@ public:
 
     // Set the fields by the "key=value" arguments from the index:
     // the keys and the values' types are of the fields;
-    // a list is of the ids of a mask, 1-32, separated by commas
+    // a list is of the ids of a mask, 1-32, or the objects' names, separated by commas
     static bool parseFieldArgs(
             const QVariantList &args, int index, QVariantMap &fields, ProcessCommandResult &r);
 
@@ -135,9 +138,6 @@ public:
 
     // The Proxy of the id exists
     static bool proxyExists(uint proxyId);
-
-    // All the Groups of the mask exist
-    static bool groupsExist(quint32 groupsMask);
 
     // Sync with enum FirewallConf::BlockTrafficType
     static QStringList blockTrafficNames();

@@ -9,6 +9,7 @@
 #include <proxy/proxymanager.h>
 
 #include "controlcommandutil.h"
+#include "controlobjectutil.h"
 
 using namespace Fort;
 
@@ -161,14 +162,17 @@ bool addProxy(ProcessCommandResult &r, const QVariantList &args)
     return ControlCommandUtil::setIdResult(r, proxy.proxyId);
 }
 
+quint8 argProxyId(ProcessCommandResult &r, const QVariantList &args)
+{
+    return ControlObjectUtil::findId(ControlObjectUtil::ObjectProxy, args.value(1).toString(), r);
+}
+
 bool deleteProxy(ProcessCommandResult &r, const QVariantList &args)
 {
-    const uint proxyId = args.value(1).toUInt();
+    const quint8 proxyId = argProxyId(r, args);
 
-    if (!ControlCommandUtil::proxyExists(proxyId)) {
-        ControlCommandUtil::setErrorResult(
-                r, Control::ErrorNotFound, "Proxy not found", "List them: proxy list");
-        return true;
+    if (proxyId == 0) {
+        return ControlCommandUtil::isNotFoundResult(r);
     }
 
     return ControlCommandUtil::checkActionResult(
@@ -177,24 +181,21 @@ bool deleteProxy(ProcessCommandResult &r, const QVariantList &args)
 
 bool setDefaultProxy(ProcessCommandResult &r, const QVariantList &args)
 {
-    const QString proxyText = args.value(1).toString();
-    const bool isOff = (proxyText == "off");
-    const uint proxyId = isOff ? 0 : proxyText.toUInt();
-
     QVariantMap fields = { { "allPrograms", Fort::conf().defaultProxy().allPrograms } };
 
     if (!ControlCommandUtil::parseFieldArgs(args, 2, fields, r))
         return false;
 
-    if (!isOff && !ControlCommandUtil::proxyExists(proxyId)) {
-        ControlCommandUtil::setErrorResult(
-                r, Control::ErrorNotFound, "Proxy not found", "List them: proxy list");
-        return true;
+    const bool isOff = (args.value(1).toString() == "off");
+    const quint8 proxyId = isOff ? 0 : argProxyId(r, args);
+
+    if (!isOff && proxyId == 0) {
+        return ControlCommandUtil::isNotFoundResult(r);
     }
 
     const DefaultProxy defaultProxy = {
         .allPrograms = fields["allPrograms"].toBool(),
-        .proxyId = quint8(proxyId),
+        .proxyId = proxyId,
     };
 
     return ControlCommandUtil::checkActionResult(
@@ -216,14 +217,19 @@ QVariantMap proxyObject(const Proxy &proxy)
     return fields;
 }
 
+bool loadProxyByArg(ProcessCommandResult &r, Proxy &proxy, const QVariantList &args)
+{
+    return ControlObjectUtil::loadObject(
+            ControlObjectUtil::ObjectProxy, args.value(1).toString(),
+            [&](int id) { return confProxyManager()->loadProxyById(proxy, id); }, r);
+}
+
 bool getProxyFields(ProcessCommandResult &r, const QVariantList &args)
 {
     Proxy proxy;
 
-    if (!confProxyManager()->loadProxyById(proxy, args.value(1).toInt())) {
-        ControlCommandUtil::setErrorResult(
-                r, Control::ErrorNotFound, "Proxy not found", "List them: proxy list");
-        return true;
+    if (!loadProxyByArg(r, proxy, args)) {
+        return ControlCommandUtil::isNotFoundResult(r);
     }
 
     return ControlCommandUtil::setObjectResult(r, proxyObject(proxy));
@@ -368,11 +374,12 @@ ControlCommandHelp ControlCommandProxy::help() const
     return {
         .summary = "Manage the Proxies, report the relay's state",
         .usages = { "proxy list", "proxy report",
-                "proxy add <proxy-name> <host> <port> [<key>=<value>...]",
-                "proxy del|get <proxy-id>", "proxy default <proxy-id>|off [allPrograms=0|1]" },
-        .notes = { "<key>: type (socks5|http), userName, password, proxyLocals, filterLocalhost, "
-                   "proxyIPv6, proxyUdp, proxyDns, acceptZones, rejectZones (<zone-id>,...), "
-                   "notes" },
+                "proxy add <proxy-name> <host> <port> [<key>=<value>...]", "proxy del|get <proxy>",
+                "proxy default <proxy>|off [allPrograms=0|1]" },
+        .notes = { "<proxy>: its id or unique name",
+                "<key>: type (socks5|http), userName, password, proxyLocals, filterLocalhost, "
+                "proxyIPv6, proxyUdp, proxyDns, acceptZones, rejectZones (<zone>,...), "
+                "notes" },
     };
 }
 

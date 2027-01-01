@@ -3,9 +3,9 @@
 #include <conf/conftimeperiodmanager.h>
 #include <conf/timeperiod.h>
 #include <fortglobal.h>
-#include <util/conf/confutil.h>
 
 #include "controlcommandutil.h"
+#include "controlobjectutil.h"
 
 using namespace Fort;
 
@@ -65,26 +65,17 @@ bool addTimePeriod(ProcessCommandResult &r, const QVariantList &args)
     return ControlCommandUtil::setIdResult(r, period.periodId);
 }
 
-quint8 argPeriodId(const QVariantList &args)
-{
-    const uint periodId = args.value(1).toUInt();
-
-    return (periodId <= uint(ConfUtil::timePeriodMaxCount())) ? periodId : 0;
-}
-
 bool deleteTimePeriod(ProcessCommandResult &r, const QVariantList &args)
 {
-    auto confTimePeriodManager = Fort::confTimePeriodManager();
+    const quint8 periodId =
+            ControlObjectUtil::findId(ControlObjectUtil::ObjectPeriod, args.value(1).toString(), r);
 
-    const quint8 periodId = argPeriodId(args);
-
-    if (periodId == 0 || confTimePeriodManager->timePeriodNameById(periodId).isEmpty()) {
-        ControlCommandUtil::setErrorResult(r, Control::ErrorNotFound, "Time Period not found");
-        return true;
+    if (periodId == 0) {
+        return ControlCommandUtil::isNotFoundResult(r);
     }
 
-    return ControlCommandUtil::checkActionResult(
-            r, confTimePeriodManager->deleteTimePeriod(periodId), "Cannot delete the Time Period");
+    return ControlCommandUtil::checkActionResult(r,
+            confTimePeriodManager()->deleteTimePeriod(periodId), "Cannot delete the Time Period");
 }
 
 }
@@ -94,8 +85,9 @@ ControlCommandHelp ControlCommandPeriod::help() const
     return {
         .summary = "Manage the Time Periods",
         .usages = { "period add <period-name> <intervals> [<key>=<value>...]",
-                "period del <period-id>" },
-        .notes = { "<intervals>: <days>/<hh:mm>-<hh:mm>,... e.g. 1-5/09:00-18:00,6,7/10:00-12:00",
+                "period del <period>" },
+        .notes = { "<period>: its id or unique name",
+                "<intervals>: <days>/<hh:mm>-<hh:mm>,... e.g. 1-5/09:00-18:00,6,7/10:00-12:00",
                 "<key>: enabled, notes" },
     };
 }

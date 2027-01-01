@@ -6,6 +6,7 @@
 #include <fortglobal.h>
 
 #include "controlcommandutil.h"
+#include "controlobjectutil.h"
 
 using namespace Fort;
 
@@ -71,13 +72,22 @@ bool fillScenarioName(ProcessCommandResult &r, Scenario &scenario, const QString
     return true;
 }
 
+bool isScenarioProxyIdValid(const Scenario &scenario, uint proxyId)
+{
+    // The field not given keeps its id, even of a missing Proxy
+    if (proxyId == 0 || proxyId == scenario.defaultProxy.proxyId)
+        return true;
+
+    return ControlCommandUtil::proxyExists(proxyId);
+}
+
 bool fillScenarioProxy(ProcessCommandResult &r, Scenario &scenario, const QVariantMap &fields)
 {
     const uint proxyId = fields["proxy"].toUInt();
 
-    if (proxyId != 0 && !ControlCommandUtil::proxyExists(proxyId)) {
-        return ControlCommandUtil::setErrorResult(
-                r, Control::ErrorNotFound, "Proxy not found", "List them: proxy list");
+    if (!isScenarioProxyIdValid(scenario, proxyId)) {
+        return ControlCommandUtil::setErrorResult(r, Control::ErrorNotFound,
+                QString("Proxy not found: %1").arg(proxyId), "List them: proxy list");
     }
 
     scenario.defaultProxy = {
@@ -88,27 +98,15 @@ bool fillScenarioProxy(ProcessCommandResult &r, Scenario &scenario, const QVaria
     return true;
 }
 
-bool fillScenarioGroups(ProcessCommandResult &r, Scenario &scenario, const QVariantMap &fields)
-{
-    const quint32 groupsMask = ControlCommandUtil::idsMask(fields["groups"]);
-
-    if (!ControlCommandUtil::groupsExist(groupsMask)) {
-        return ControlCommandUtil::setErrorResult(r, Control::ErrorNotFound, "Group not found");
-    }
-
-    scenario.groupsOnMask = groupsMask;
-
-    return true;
-}
-
 bool fillScenarioOptions(ProcessCommandResult &r, Scenario &scenario, const QVariantMap &fields)
 {
     if (!fillScenarioName(r, scenario, fields["name"].toString()))
         return false;
 
     scenario.notes = fields["notes"].toString();
+    scenario.groupsOnMask = ControlCommandUtil::idsMask(fields["groups"]);
 
-    return fillScenarioProxy(r, scenario, fields) && fillScenarioGroups(r, scenario, fields);
+    return fillScenarioProxy(r, scenario, fields);
 }
 
 bool fillScenarioFlags(ProcessCommandResult &r, FirewallConf &conf, const QVariantMap &fields)
@@ -158,7 +156,7 @@ QVariantMap scenarioObject(const Scenario &scenario)
     const FirewallConf conf(scenario.flags);
 
     QVariantMap fields = scenarioFields(scenario, conf);
-    fields.insert("name", scenario.displayName());
+    fields.insert("name", ControlObjectUtil::scenarioName(scenario));
     fields.insert("active", scenario.scenarioId == Fort::conf().scenarioId());
     fields.insert("id", QVariant::fromValue(scenario.scenarioId));
 
@@ -232,15 +230,20 @@ bool deleteScenario(ProcessCommandResult &r, const Scenario &scenario)
             "Cannot delete the Scenario");
 }
 
+bool loadScenarioByArg(ProcessCommandResult &r, Scenario &scenario, const QVariantList &args)
+{
+    return ControlObjectUtil::loadObject(
+            ControlObjectUtil::ObjectScenario, args.value(1).toString(),
+            [&](int id) { return confScenarioManager()->loadScenarioById(scenario, id); }, r);
+}
+
 bool processSavedScenarioAction(
         ProcessCommandResult &r, ScenarioAction scenarioAction, const QVariantList &args)
 {
     Scenario scenario;
 
-    if (!confScenarioManager()->loadScenarioById(scenario, args.value(1).toInt())) {
-        ControlCommandUtil::setErrorResult(
-                r, Control::ErrorNotFound, "Scenario not found", "List them: scenario list");
-        return true;
+    if (!loadScenarioByArg(r, scenario, args)) {
+        return ControlCommandUtil::isNotFoundResult(r);
     }
 
     switch (scenarioAction) {
@@ -259,13 +262,14 @@ ControlCommandHelp ControlCommandScenario::help() const
 {
     return {
         .summary = "Manage the Scenarios: the settings switched at once",
-        .usages = { "scenario list", "scenario report", "scenario switch|del <scenario-id>",
+        .usages = { "scenario list", "scenario report", "scenario switch|del <scenario>",
                 "scenario add <scenario-name> [<key>=<value>...]",
-                "scenario set <scenario-id> <key>=<value>..." },
-        .notes = { "<key>: filterMode (learn|ask|block|allow|ignore), block "
-                   "(no|inet|lan|inet-lan|all), filterLocals, filterLocalNet, speedLimiterEnabled, "
-                   "proxyEnabled, proxy (<proxy-id>, 0 is off), allPrograms, groups "
-                   "(<group-id>,...), name, notes" },
+                "scenario set <scenario> <key>=<value>..." },
+        .notes = { "<scenario>: its id or unique name, as <proxy> and <group>",
+                "<key>: filterMode (learn|ask|block|allow|ignore), block "
+                "(no|inet|lan|inet-lan|all), filterLocals, filterLocalNet, speedLimiterEnabled, "
+                "proxyEnabled, proxy (<proxy>, 0 is off), allPrograms, groups "
+                "(<group>,...), name, notes" },
     };
 }
 

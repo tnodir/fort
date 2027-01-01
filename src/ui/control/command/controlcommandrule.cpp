@@ -362,7 +362,7 @@ ControlCommandHelp ControlCommandRule::help() const
                 "rule set <rule-name> <key>=<value>...",
                 "rule set-text|get-text <rule-name> <file-path>" },
         .notes = { "<file-path> of add and set-text: - is the standard input",
-                "<key>: as printed by rule get, except id" },
+                "<key>: as printed by rule get, except id; the period by its id or unique name" },
     };
 }
 

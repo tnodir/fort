@@ -20,6 +20,7 @@ HEADERS += \
     tst_confzonemanager.h \
     tst_controlcommandlist.h \
     tst_controlcommandmode.h \
+    tst_controlcommandobject.h \
     tst_dbquery.h \
     tst_rulelistmodel.h \
     tst_sqlitedb.h \

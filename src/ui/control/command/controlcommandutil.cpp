@@ -8,7 +8,6 @@
 #include <algorithm>
 #include <functional>
 
-#include <conf/confgroupmanager.h>
 #include <conf/confproxymanager.h>
 #include <conf/confrulemanager.h>
 #include <conf/rule.h>
@@ -23,6 +22,8 @@
 #include <util/fileutil.h>
 #include <util/json/jsonutil.h>
 #include <util/variantutil.h>
+
+#include "controlobjectutil.h"
 
 using namespace Fort;
 
@@ -109,7 +110,11 @@ bool parseFieldArg(const QString &arg, QVariantMap &fields, ProcessCommandResult
 
     const QString text = arg.mid(key.size() + 1);
 
-    if (!parseValue(text, it.value())) {
+    QString idsText = text;
+    if (!ControlObjectUtil::convertFieldToIds(key, idsText, r))
+        return false;
+
+    if (!parseValue(idsText, it.value())) {
         return ControlCommandUtil::setErrorResult(
                 r, Control::ErrorInvalidArgument, ControlCommandUtil::invalidValueText(key, text));
     }
@@ -374,6 +379,11 @@ bool ControlCommandUtil::isErrorResult(const ProcessCommandResult &r, bool ok)
     return !ok || r.commandResult == Control::CommandResultError;
 }
 
+bool ControlCommandUtil::isNotFoundResult(const ProcessCommandResult &r)
+{
+    return r.errorCode == Control::ErrorNotFound;
+}
+
 QVariantList ControlCommandUtil::resultToVariants(const ProcessCommandResult &r)
 {
     return { r.commandResult, r.errorMessage, r.errorCode, r.hint, r.warnings };
@@ -403,7 +413,7 @@ bool ControlCommandUtil::setJsonErrorResult(ProcessCommandResult &r)
 
     r.errorMessage = JsonUtil::variantToJsonText(fields);
 
-    return r.errorCode == Control::ErrorNotFound;
+    return isNotFoundResult(r);
 }
 
 void ControlCommandUtil::setJsonOkResult(ProcessCommandResult &r)
@@ -714,11 +724,6 @@ bool ControlCommandUtil::proxyExists(uint proxyId)
         return false;
 
     return !confProxyManager()->proxyNameById(proxyId).isEmpty();
-}
-
-bool ControlCommandUtil::groupsExist(quint32 groupsMask)
-{
-    return !confGroupManager()->groupNamesByMask(groupsMask).contains(QString());
 }
 
 QStringList ControlCommandUtil::blockTrafficNames()

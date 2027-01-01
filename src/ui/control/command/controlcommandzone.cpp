@@ -10,6 +10,7 @@
 #include <util/json/jsonfilter.h>
 
 #include "controlcommandutil.h"
+#include "controlobjectutil.h"
 
 using namespace Fort;
 
@@ -165,32 +166,29 @@ QVariantMap zoneObject(const Zone &zone, bool isJson)
 
 bool loadZoneByArg(ProcessCommandResult &r, Zone &zone, const QVariantList &args)
 {
-    if (!confZoneManager()->loadZoneById(zone, args.value(1).toInt())) {
-        ControlCommandUtil::setErrorResult(
-                r, Control::ErrorNotFound, "Zone not found", "List them: zone list");
-        return false;
-    }
-
-    return true;
+    return ControlObjectUtil::loadObject(
+            ControlObjectUtil::ObjectZone, args.value(1).toString(),
+            [&](int id) { return confZoneManager()->loadZoneById(zone, id); }, r);
 }
 
 bool getZoneFields(ProcessCommandResult &r, const QVariantList &args)
 {
     Zone zone;
 
-    if (loadZoneByArg(r, zone, args)) {
-        ControlCommandUtil::setObjectResult(r, zoneObject(zone, r.isJson));
+    if (!loadZoneByArg(r, zone, args)) {
+        return ControlCommandUtil::isNotFoundResult(r);
     }
 
-    return true;
+    return ControlCommandUtil::setObjectResult(r, zoneObject(zone, r.isJson));
 }
 
 bool getZoneText(ProcessCommandResult &r, const QVariantList &args)
 {
     Zone zone;
 
-    if (!loadZoneByArg(r, zone, args))
-        return true;
+    if (!loadZoneByArg(r, zone, args)) {
+        return ControlCommandUtil::isNotFoundResult(r);
+    }
 
     // The client writes the text to the file
     if (!taskManager()->taskInfoZoneDownloader()->loadZoneText(zone, r.errorMessage)) {
@@ -212,8 +210,9 @@ bool deleteZone(ProcessCommandResult &r, const QVariantList &args)
 {
     Zone zone;
 
-    if (!loadZoneByArg(r, zone, args))
-        return true;
+    if (!loadZoneByArg(r, zone, args)) {
+        return ControlCommandUtil::isNotFoundResult(r);
+    }
 
     return ControlCommandUtil::checkActionResult(
             r, confZoneManager()->deleteZone(zone.zoneId), "Cannot delete the Zone");
@@ -251,9 +250,9 @@ ControlCommandHelp ControlCommandZone::help() const
     return {
         .summary = "Manage the Zones: the address lists",
         .usages = { "zone list", "zone update",
-                "zone add <zone-name> <file-path> [<key>=<value>...]", "zone del|get <zone-id>",
-                "zone get-text <zone-id> <file-path>" },
-        .notes = { "<file-path> of add: - is the standard input",
+                "zone add <zone-name> <file-path> [<key>=<value>...]", "zone del|get <zone>",
+                "zone get-text <zone> <file-path>" },
+        .notes = { "<zone>: its id or unique name", "<file-path> of add: - is the standard input",
                 "<key>: source, enabled, customUrl, url, formData, jsonFilter" },
     };
 }

@@ -224,6 +224,13 @@ TEST_F(ControlCommandListTest, jsonReport)
     ASSERT_TRUE(process(ControlCommandGroup(), { "add", "Group" }).ok);
     checkReport(ControlCommandGroup(), { "report", "1" }, "on", 70);
 
+    for (const char *name : { "A", "B", "C" }) {
+        Zone zone;
+        zone.zoneName = name;
+        zone.sourceCode = "text";
+        ASSERT_TRUE(m_confZoneManager.addOrUpdateZone(zone));
+    }
+
     ASSERT_TRUE(process(ControlCommandAddr(), { "set-zones", "local-net", "1,3" }).ok);
     ASSERT_EQ(process(ControlCommandAddr(), { "get-zones", "local-net" }).errorMessage, "1,3");
     ASSERT_EQ(json(ControlCommandAddr(), { "get-zones", "local-net" }).object(),
@@ -503,11 +510,11 @@ TEST_F(ControlCommandListTest, proxy)
     ASSERT_EQ(proxyObject["port"].toInt(), 1080);
     ASSERT_FALSE(proxyObject.contains("password"));
 
-    for (const char *proxyId : { "3", "0", "A" }) {
+    for (const char *proxyId : { "3", "0", "C" }) {
         const ProcessCommandResult r = process(ControlCommandProxy(), { "get", proxyId });
         ASSERT_TRUE(r.ok) << proxyId;
         ASSERT_EQ(r.commandResult, Control::CommandResultError) << proxyId;
-        ASSERT_EQ(r.errorMessage, "Proxy not found") << proxyId;
+        ASSERT_EQ(r.errorMessage, QString("Proxy not found: ") + proxyId) << proxyId;
     }
 
     // The proxy id is required
@@ -595,7 +602,7 @@ TEST_F(ControlCommandListTest, zone)
             const ProcessCommandResult r = process(ControlCommandZone(), { action, zoneId });
             ASSERT_TRUE(r.ok) << action << zoneId;
             ASSERT_EQ(r.commandResult, Control::CommandResultError) << action << zoneId;
-            ASSERT_EQ(r.errorMessage, "Zone not found") << action << zoneId;
+            ASSERT_EQ(r.errorMessage, QString("Zone not found: ") + zoneId) << action << zoneId;
         }
     }
 
@@ -781,7 +788,7 @@ TEST_F(ControlCommandListTest, scenarioErrors)
                      { "del", scenarioId }, { "set", scenarioId, "notes=N" } }) {
             const ProcessCommandResult r = process(command, args);
             ASSERT_EQ(r.commandResult, Control::CommandResultError) << scenarioId;
-            ASSERT_EQ(r.errorMessage, "Scenario not found") << scenarioId;
+            ASSERT_EQ(r.errorMessage, QString("Scenario not found: ") + scenarioId) << scenarioId;
         }
     }
 
@@ -804,7 +811,7 @@ TEST_F(ControlCommandListTest, scenarioErrors)
             { QVariantList { "set", "2", "groups=1,2" }, { "add", "Work", "groups=1,2" } }) {
         const ProcessCommandResult r = process(command, args);
         ASSERT_FALSE(r.ok);
-        ASSERT_EQ(r.errorMessage, "Group not found");
+        ASSERT_EQ(r.errorMessage, "Group not found: 2");
     }
 
     ASSERT_EQ(list(command), lines);

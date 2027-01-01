@@ -6,6 +6,7 @@
 #include <fortglobal.h>
 
 #include "controlcommandutil.h"
+#include "controlobjectutil.h"
 
 using namespace Fort;
 
@@ -132,6 +133,13 @@ bool listGroups(ProcessCommandResult &r)
             r, [](const auto &func) { return confGroupManager()->walkGroups(func); }, groupObject);
 }
 
+bool loadGroupByArg(ProcessCommandResult &r, Group &group, const QVariantList &args)
+{
+    return ControlObjectUtil::loadObject(
+            ControlObjectUtil::ObjectGroup, args.value(1).toString(),
+            [&](int id) { return confGroupManager()->loadGroupById(group, id); }, r);
+}
+
 bool processCommandGroupAction(
         ProcessCommandResult &r, const QVariantList &args, GroupAction groupAction, bool report)
 {
@@ -147,10 +155,8 @@ bool processCommandGroupAction(
 
     Group group;
 
-    if (!confGroupManager->loadGroupById(group, args.value(1).toInt())) {
-        ControlCommandUtil::setErrorResult(
-                r, Control::ErrorNotFound, "Group not found", "List them: group list");
-        return true;
+    if (!loadGroupByArg(r, group, args)) {
+        return ControlCommandUtil::isNotFoundResult(r);
     }
 
     if (report) {
@@ -178,10 +184,10 @@ ControlCommandHelp ControlCommandGroup::help() const
 {
     return {
         .summary = "Manage the Groups of programs",
-        .usages = { "group list", "group on|off|report|del <group-id>",
-                "group add <group-name> [<key>=<value>...]",
-                "group set <group-id> <key>=<value>..." },
-        .notes = { "<key>: as printed by group list, except id" },
+        .usages = { "group list", "group on|off|report|del <group>",
+                "group add <group-name> [<key>=<value>...]", "group set <group> <key>=<value>..." },
+        .notes = { "<group>: its id or unique name",
+                "<key>: as printed by group list, except id; the period by its id or unique name" },
     };
 }
 

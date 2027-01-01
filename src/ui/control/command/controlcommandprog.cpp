@@ -217,14 +217,15 @@ bool isAppProxyIdValid(uint proxyId)
 
 bool fillAppProxy(ProcessCommandResult &r, App &app, const QVariantMap &fields)
 {
-    const QVariant proxyValue = fields["proxy"];
+    const uint proxyId = fields["proxy"].toUInt();
 
-    bool ok = false;
-    const uint proxyId = proxyValue.toUInt(&ok);
+    // The field not given keeps its id, even of a missing Proxy
+    if (proxyId == app.proxyId)
+        return true;
 
-    if (!ok || !isAppProxyIdValid(proxyId)) {
-        return ControlCommandUtil::setErrorResult(r, Control::ErrorNotFound,
-                QString("Proxy not found: %1").arg(proxyValue.toString()));
+    if (!isAppProxyIdValid(proxyId)) {
+        return ControlCommandUtil::setErrorResult(
+                r, Control::ErrorNotFound, QString("Proxy not found: %1").arg(proxyId));
     }
 
     app.proxyId = proxyId;
@@ -458,7 +459,8 @@ ControlCommandHelp ControlCommandProg::help() const
         .usages = { "prog list", "prog allow|block|kill|ask|add|del|report|get <app-path>",
                 "prog set <app-path> <key>=<value>...",
                 "prog set-filters|get-filters|set-rules|get-rules <app-path> <file-path>" },
-        .notes = { "<key>: as printed by prog get, except id and path",
+        .notes = { "<key>: as printed by prog get, except id and path; the groups, zones and proxy "
+                   "by their ids or unique names",
                 "<file-path> of set-filters and set-rules: - is the standard input",
                 "The file of set-rules has a Rule's name per line" },
     };

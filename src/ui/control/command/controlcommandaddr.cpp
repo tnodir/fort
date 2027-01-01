@@ -8,6 +8,7 @@
 #include <util/apptranslator.h>
 
 #include "controlcommandutil.h"
+#include "controlobjectutil.h"
 
 using namespace Fort;
 
@@ -94,8 +95,12 @@ bool setAddressListText(
 bool setAddressListZones(
         ProcessCommandResult &r, FirewallConf::AddressList list, const QString &zonesText)
 {
+    QString idsText = zonesText;
+    if (!ControlObjectUtil::convertListToIds(ControlObjectUtil::ObjectZone, idsText, r))
+        return false;
+
     QVariant zoneIds;
-    if (!ControlCommandUtil::parseIds(zonesText, zoneIds)) {
+    if (!ControlCommandUtil::parseIds(idsText, zoneIds)) {
         return ControlCommandUtil::setErrorResult(
                 r, Control::ErrorInvalidArgument, "Invalid zone ids: " + zonesText);
     }
@@ -145,8 +150,8 @@ ControlCommandHelp ControlCommandAddr::help() const
     return {
         .summary = "Read or change the global address lists",
         .usages = { "addr set-text|get-text <list> <file-path>",
-                "addr set-zones <list> [<zone-id>,...]", "addr get-zones <list>" },
-        .notes = { "<list>: local-net|allow-inet|block-inet",
+                "addr set-zones <list> [<zone>,...]", "addr get-zones <list>" },
+        .notes = { "<list>: local-net|allow-inet|block-inet", "<zone>: its id or unique name",
                 "<file-path> of set-text: - is the standard input" },
     };
 }
