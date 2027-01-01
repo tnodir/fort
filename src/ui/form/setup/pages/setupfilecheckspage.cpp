@@ -27,8 +27,10 @@ bool isPublisherTrusted(const Publisher &known)
 }
 
 // Partially checked, when only some of the publishers are trusted
-Qt::CheckState publishersTrustState(const QVector<Publisher> &knownPublishers)
+Qt::CheckState publishersTrustState(Publisher::KnownGroup group)
 {
+    const QVector<Publisher> knownPublishers = Publisher::knownPublishers(group);
+
     int trustedCount = 0;
 
     for (const Publisher &known : knownPublishers) {
@@ -57,14 +59,14 @@ bool savePublisherTrusted(const Publisher &known, bool trusted)
     return confPublisherManager()->updateTrustedPublisherEnabled(publisher.publisherId, trusted);
 }
 
-void savePublishersTrustState(const QVector<Publisher> &knownPublishers, Qt::CheckState state)
+void savePublishersTrustState(Publisher::KnownGroup group, Qt::CheckState state)
 {
     if (state == Qt::PartiallyChecked)
         return;
 
     QStringList failedNames;
 
-    for (const Publisher &known : knownPublishers) {
+    for (const Publisher &known : Publisher::knownPublishers(group)) {
         if (!savePublisherTrusted(known, state == Qt::Checked)) {
             failedNames.append(known.name);
         }
@@ -117,6 +119,7 @@ void SetupFileChecksPage::onRetranslateUi()
     SetupBasePage::onRetranslateUi();
 
     m_cbTrustWindows->setText(tr("Trust the files of Windows"));
+    m_cbTrustMicrosoft->setText(tr("Trust the other programs of Microsoft"));
 
     OptionsPage::retranslateFileChangeAsk(m_labelFileChangeAsk, m_comboFileChangeAsk);
 
@@ -134,7 +137,7 @@ void SetupFileChecksPage::setupController()
 void SetupFileChecksPage::setupUi()
 {
     // Trusted Publishers
-    setupTrustWindows();
+    setupTrustedPublishers();
 
     // File Change Ask Mode
     setupFileChangeAsk();
@@ -149,6 +152,7 @@ void SetupFileChecksPage::setupUi()
     auto layout = new QVBoxLayout();
     layout->setSpacing(10);
     addWidgetWithHint(layout, m_cbTrustWindows);
+    addWidgetWithHint(layout, m_cbTrustMicrosoft);
     addRowWithHint(layout, m_labelFileChangeAsk, m_comboFileChangeAsk);
     layout->addWidget(ControlUtil::createHSeparator());
     addWidgetWithHint(layout, m_labelVirusTotal);
@@ -158,11 +162,15 @@ void SetupFileChecksPage::setupUi()
     setupPageLayout(layout);
 }
 
-void SetupFileChecksPage::setupTrustWindows()
+void SetupFileChecksPage::setupTrustedPublishers()
 {
     m_cbTrustWindows = ControlUtil::createCheckBox();
     m_cbTrustWindows->setObjectName("cbTrustWindows");
-    m_cbTrustWindows->setCheckState(publishersTrustState(Publisher::knownPublishers()));
+    m_cbTrustWindows->setCheckState(publishersTrustState(Publisher::KnownWindows));
+
+    m_cbTrustMicrosoft = ControlUtil::createCheckBox();
+    m_cbTrustMicrosoft->setObjectName("cbTrustMicrosoft");
+    m_cbTrustMicrosoft->setCheckState(publishersTrustState(Publisher::KnownMicrosoft));
 }
 
 void SetupFileChecksPage::setupFileChangeAsk()
@@ -210,7 +218,8 @@ void SetupFileChecksPage::saveVirusTotalApiKey()
 
 void SetupFileChecksPage::onSaved()
 {
-    savePublishersTrustState(Publisher::knownPublishers(), m_cbTrustWindows->checkState());
+    savePublishersTrustState(Publisher::KnownWindows, m_cbTrustWindows->checkState());
+    savePublishersTrustState(Publisher::KnownMicrosoft, m_cbTrustMicrosoft->checkState());
 }
 
 QStringList SetupFileChecksPage::hintTexts() const
@@ -222,6 +231,9 @@ QStringList SetupFileChecksPage::hintTexts() const
            "or blocked as any other program.\n"
            "The tools, which can run others' code or download files, e.g. PowerShell and curl, "
            "aren't covered. The programs already in the Programs list keep their action."),
+        tr("The programs signed by \"Microsoft Corporation\", e.g. Edge, Office and Visual Studio, "
+           "are allowed likewise. Some of them can run others' code too, e.g. the macros of Office "
+           "and the extensions of Visual Studio Code."),
         tr("When an allowed program's file is replaced, ask about the program again. An update "
            "signed by the same publisher isn't asked about."),
         tr("Shows how many antivirus engines detect a program's file. Only the file's SHA-256 is "

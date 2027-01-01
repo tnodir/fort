@@ -27,7 +27,7 @@ private:
     void setupController();
 
     void setupUi();
-    void setupTrustWindows();
+    void setupTrustedPublishers();
     void setupFileChangeAsk();
     void setupVirusTotalMode();
     void setupVirusTotalApiKey();
@@ -39,6 +39,7 @@ private:
 
 private:
     QCheckBox *m_cbTrustWindows = nullptr;
+    QCheckBox *m_cbTrustMicrosoft = nullptr;
 
     QLabel *m_labelFileChangeAsk = nullptr;
     QComboBox *m_comboFileChangeAsk = nullptr;

@@ -17,31 +17,53 @@ inline constexpr const char *excludedFileNames[] = { "bitsadmin.exe", "certreq.e
 
 struct KnownPublisher
 {
+    Publisher::KnownGroup group;
+
     const char *signer;
     const char *name;
 };
 
 inline constexpr KnownPublisher knownPublisherList[] = {
-    { "CN=Microsoft Windows, O=Microsoft Corporation, C=US", "Microsoft Windows" },
-    { "CN=Microsoft Windows Publisher, O=Microsoft Corporation, C=US",
+    { Publisher::KnownWindows, "CN=Microsoft Windows, O=Microsoft Corporation, C=US",
+            "Microsoft Windows" },
+    { Publisher::KnownWindows, "CN=Microsoft Windows Publisher, O=Microsoft Corporation, C=US",
             "Microsoft Windows Publisher" },
+    { Publisher::KnownMicrosoft, "CN=Microsoft Corporation, O=Microsoft Corporation, C=US",
+            "Microsoft Corporation" },
 };
 
-// The roots of the Windows files' certificates: another root's certificate of the same subject
+// The Microsoft Root Certificate Authorities by their years
+inline constexpr char microsoftRoot2001[] = "CDD4EEAE6000AC7F40C3802C171E30148030C072";
+inline constexpr char microsoftRoot2010[] = "3B1EFD3A66EA28B16697394703A72CA340A05BD5";
+inline constexpr char microsoftRoot2011[] = "8F43288AD272F3103B6FB1428485EA3014C0BCFE";
+
+// The roots of the group's certificates: another root's certificate of the same subject
 // isn't Microsoft's
-inline constexpr const char *microsoftRoots[] = {
-    "3B1EFD3A66EA28B16697394703A72CA340A05BD5", // Microsoft Root Certificate Authority 2010
-    "CDD4EEAE6000AC7F40C3802C171E30148030C072", // Microsoft Root Certificate Authority (2001)
-};
-
-QStringList microsoftRootList()
+QStringList knownGroupRoots(Publisher::KnownGroup group)
 {
-    QStringList roots;
-    for (const char *root : microsoftRoots) {
-        roots.append(QLatin1String(root));
+    QStringList roots = { microsoftRoot2010, microsoftRoot2001 };
+
+    if (group == Publisher::KnownMicrosoft) {
+        roots.append(microsoftRoot2011);
     }
 
     return roots;
+}
+
+const KnownPublisher *knownPublisherBySigner(const QString &signer)
+{
+    for (const KnownPublisher &known : knownPublisherList) {
+        if (signer == QLatin1String(known.signer)) {
+            return &known;
+        }
+    }
+
+    return nullptr;
+}
+
+Publisher createKnownPublisher(const KnownPublisher &known)
+{
+    return { .signer = known.signer, .name = known.name, .roots = knownGroupRoots(known.group) };
 }
 
 // The signer's values except the CN, e.g. of CN=Name, O="Org, Inc.", C=US: "Org, Inc., US"
@@ -144,11 +166,21 @@ QString Publisher::rootText(const QByteArray &rootThumbprint)
 
 QVector<Publisher> Publisher::knownPublishers()
 {
-    const QStringList roots = microsoftRootList();
-
     QVector<Publisher> list;
     for (const KnownPublisher &known : knownPublisherList) {
-        list.append({ .signer = known.signer, .name = known.name, .roots = roots });
+        list.append(createKnownPublisher(known));
+    }
+
+    return list;
+}
+
+QVector<Publisher> Publisher::knownPublishers(KnownGroup group)
+{
+    QVector<Publisher> list;
+    for (const KnownPublisher &known : knownPublisherList) {
+        if (known.group == group) {
+            list.append(createKnownPublisher(known));
+        }
     }
 
     return list;
@@ -156,15 +188,12 @@ QVector<Publisher> Publisher::knownPublishers()
 
 bool Publisher::isKnownSigner(const QString &signer)
 {
-    for (const KnownPublisher &known : knownPublisherList) {
-        if (signer == QLatin1String(known.signer))
-            return true;
-    }
-
-    return false;
+    return knownPublisherBySigner(signer) != nullptr;
 }
 
 QStringList Publisher::knownSignerRoots(const QString &signer)
 {
-    return isKnownSigner(signer) ? microsoftRootList() : QStringList();
+    const KnownPublisher *known = knownPublisherBySigner(signer);
+
+    return known ? knownGroupRoots(known->group) : QStringList();
 }

@@ -7,6 +7,11 @@
 class Publisher
 {
 public:
+    enum KnownGroup : qint8 {
+        KnownWindows = 0, // the Windows files
+        KnownMicrosoft, // Microsoft's other programs, e.g. Edge and Office
+    };
+
     bool isValid() const { return publisherId != 0; }
 
     // Not added to the DB yet
@@ -44,8 +49,9 @@ public:
     // The root's SHA-1 thumbprint as listed in the roots: upper hex
     static QString rootText(const QByteArray &rootThumbprint);
 
-    // The publishers of the Windows files, known by the code: pinned to the Microsoft roots
+    // The publishers known by the code: pinned to the Microsoft roots
     static QVector<Publisher> knownPublishers();
+    static QVector<Publisher> knownPublishers(KnownGroup group);
     static bool isKnownSigner(const QString &signer);
     // The built-in roots; empty, if the signer isn't known
     static QStringList knownSignerRoots(const QString &signer);

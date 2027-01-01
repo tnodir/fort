@@ -177,6 +177,51 @@ TEST_F(ConfPublisherManagerTest, knownPublishers)
             roots);
 }
 
+// Microsoft's programs have one more root than the Windows files
+TEST_F(ConfPublisherManagerTest, knownPublisherGroups)
+{
+    const QString root2011 = "8F43288AD272F3103B6FB1428485EA3014C0BCFE";
+
+    const auto windowsPublishers = Publisher::knownPublishers(Publisher::KnownWindows);
+    ASSERT_EQ(windowsPublishers.size(), 2);
+
+    for (const Publisher &known : windowsPublishers) {
+        ASSERT_FALSE(known.hasRoot(root2011));
+        ASSERT_EQ(Publisher::knownSignerRoots(known.signer), known.roots);
+    }
+
+    const auto microsoftPublishers = Publisher::knownPublishers(Publisher::KnownMicrosoft);
+    ASSERT_EQ(microsoftPublishers.size(), 1);
+
+    const Publisher &microsoft = microsoftPublishers.constFirst();
+    ASSERT_EQ(microsoft.name, "Microsoft Corporation");
+    ASSERT_TRUE(microsoft.hasRoot(root2011));
+    ASSERT_TRUE(microsoft.hasRoots(windowsPublishers.constFirst().roots));
+    ASSERT_EQ(Publisher::knownSignerRoots(microsoft.signer), microsoft.roots);
+}
+
+// The publisher trusted by the user before it became a known one stays trusted
+TEST_F(ConfPublisherManagerTest, knownPublisherTrustedBefore)
+{
+    Publisher publisher = Publisher::knownPublishers(Publisher::KnownMicrosoft).constFirst();
+    const QStringList roots = publisher.roots;
+
+    publisher = m_confPublisherManager.publisherBySigner(publisher.signer);
+    ASSERT_TRUE(m_confPublisherManager.updateTrustedPublisherEnabled(publisher.publisherId, true));
+    ASSERT_TRUE(DbQuery(m_confManager.sqliteDb())
+                    .sql("UPDATE publisher SET roots = ?2 WHERE publisher_id = ?1;")
+                    .vars({ publisher.publisherId, roots.constLast() })
+                    .executeOk());
+
+    m_confPublisherManager.clearCache();
+    m_confPublisherManager.setUp();
+
+    ASSERT_EQ(trustedPublisherIds(), QVector<quint16> { publisher.publisherId });
+
+    publisher = m_confPublisherManager.publisherBySigner(publisher.signer);
+    ASSERT_TRUE(publisher.hasRoots(roots));
+}
+
 // The existing signers' saves and the known publishers' setup don't take the next ids
 TEST_F(ConfPublisherManagerTest, keepNextPublisherId)
 {
