@@ -16,7 +16,6 @@ public:
 
     /* The filter by the Groups: a flat icon button, the tristate items, No Group and Clear */
     void setupFilter();
-    void resetFilter();
 
     GroupFilter groupFilter() const { return { idMask(), uncheckedIdMask() }; }
 

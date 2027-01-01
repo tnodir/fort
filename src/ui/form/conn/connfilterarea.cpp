@@ -2,7 +2,6 @@
 
 #include <QCheckBox>
 #include <QCoreApplication>
-#include <QFrame>
 #include <QLabel>
 #include <QPushButton>
 #include <QSpinBox>
@@ -41,7 +40,6 @@ int ConnFilterArea::connsLimit() const
 
 void ConnFilterArea::hideGroupFilter()
 {
-    m_groupsSeparator->hide();
     m_btGroups->hide();
 }
 
@@ -71,16 +69,16 @@ void ConnFilterArea::setupUi()
 {
     setupConnsLimit();
     setupCheckBoxes();
-    setupGroupsMenu();
 
     setupFilterButton({ m_labelConnsLimit, m_scConnsLimit, ControlUtil::createHSeparator(),
-            m_cbAlerted, m_cbTerminated, m_groupsSeparator, m_btGroups });
+            m_cbAlerted, m_cbTerminated });
 
+    setupGroupsMenu();
     setupActionMenu();
     setupDirectionMenu();
 
     auto layout = ControlUtil::createHLayoutByWidgets(
-            { filterButton(), ControlUtil::createMenuToolButton(m_actionMenu),
+            { filterButton(), m_btGroups, ControlUtil::createMenuToolButton(m_actionMenu),
                     ControlUtil::createMenuToolButton(directionMenu()) },
             /*margin=*/0);
 
@@ -119,8 +117,6 @@ void ConnFilterArea::setupCheckBoxes()
 
 void ConnFilterArea::setupGroupsMenu()
 {
-    m_groupsSeparator = ControlUtil::createHSeparator();
-
     m_btGroups = new GroupsSelector();
     m_btGroups->setObjectName("btGroups");
     m_btGroups->setupFilter();
@@ -165,7 +161,7 @@ bool ConnFilterArea::updateFilter()
 
 bool ConnFilterArea::isMenuFiltered() const
 {
-    if (ConnBaseFilterArea::isMenuFiltered() || !m_btGroups->groupFilter().isEmpty())
+    if (ConnBaseFilterArea::isMenuFiltered())
         return true;
 
     return std::ranges::any_of(menuFlagBoxes(),
@@ -179,6 +175,4 @@ void ConnFilterArea::resetMenuFilters()
     for (auto cb : menuFlagBoxes()) {
         cb->setCheckState(Qt::PartiallyChecked);
     }
-
-    m_btGroups->resetFilter();
 }

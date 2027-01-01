@@ -53,7 +53,6 @@ private:
     SpinCombo *m_scConnsLimit = nullptr;
     QCheckBox *m_cbAlerted = nullptr;
     QCheckBox *m_cbTerminated = nullptr;
-    QFrame *m_groupsSeparator = nullptr;
     GroupsSelector *m_btGroups = nullptr;
     FlagMenu *m_actionMenu = nullptr;
 };

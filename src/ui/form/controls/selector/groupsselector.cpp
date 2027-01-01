@@ -26,12 +26,6 @@ void GroupsSelector::setupFilter()
     addClearButton();
 }
 
-void GroupsSelector::resetFilter()
-{
-    setMask(0);
-    setUncheckedMask(0);
-}
-
 void GroupsSelector::retranslateUi()
 {
     MaskSelector::retranslateUi();
