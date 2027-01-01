@@ -19,10 +19,24 @@ BOOL WINAPI consoleCtrlHandler(DWORD /*ctrlType*/)
 
 ConsoleOutput::ConsoleOutput(const QString &filePath) : m_file(filePath)
 {
-    setupStdHandles();
-    setupOutputType();
+    if (openFile())
+        return;
 
-    openOutput();
+    setupStdHandles();
+    openStdOutput();
+}
+
+bool ConsoleOutput::openFile()
+{
+    if (m_file.fileName().isEmpty())
+        return false;
+
+    if (!m_file.open(QIODevice::WriteOnly | QIODevice::Truncate))
+        return false;
+
+    m_outputType = OUT_FILE;
+
+    return true;
 }
 
 void ConsoleOutput::setupStdHandles()
@@ -35,28 +49,14 @@ void ConsoleOutput::setupStdHandles()
     }
 }
 
-void ConsoleOutput::setupOutputType()
+void ConsoleOutput::openStdOutput()
 {
-    const QString fileName = m_file.fileName().toLower();
-
-    if (fileName.isEmpty()) {
-        m_outputType = (m_hStdOut != 0) ? OUT_STDOUT : OUT_CONSOLE;
-    } else {
-        m_outputType = OUT_FILE;
-    }
-}
-
-bool ConsoleOutput::openOutput()
-{
-    if (m_outputType == OUT_FILE) {
-        return m_file.open(QIODevice::WriteOnly | QIODevice::Truncate);
+    if (m_hStdOut != 0) {
+        m_outputType = OUT_STDOUT;
+        return;
     }
 
-    if (m_outputType == OUT_CONSOLE) {
-        return attachConsole();
-    }
-
-    return true;
+    attachConsole();
 }
 
 void ConsoleOutput::write(const QString &line)

@@ -54,6 +54,25 @@ bool postCommandError(ProcessCommandResult *r, const char *errorMessage)
     return false;
 }
 
+QString outputFilePath()
+{
+    const QString outputPath = settings()->outputPath();
+
+    return outputPath.isEmpty() ? QString() : ControlCommandUtil::clientFilePath(outputPath);
+}
+
+// The command isn't run when its output would be lost
+bool checkOutputFile(const ConsoleOutput &out, ProcessCommandResult &r)
+{
+    if (out.isFileFailed()) {
+        ControlCommandUtil::setErrorResult(
+                r, "Cannot open the output file: " + outputFilePath());
+        return false;
+    }
+
+    return true;
+}
+
 struct ClientCommand
 {
     Control::Command command = Control::CommandNone;
@@ -201,9 +220,9 @@ void ControlManager::closeAllClients()
 
 bool ControlManager::processCommandClient(ProcessCommandResult &r)
 {
-    ConsoleOutput out(settings()->outputPath());
+    ConsoleOutput out(outputFilePath());
 
-    const bool ok = runCommandLine(r);
+    const bool ok = checkOutputFile(out, r) && runCommandLine(r);
 
     if (!r.errorMessage.isEmpty()) {
         out.write(QStringList { r.errorMessage });

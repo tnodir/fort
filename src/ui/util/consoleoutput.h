@@ -15,7 +15,10 @@ public:
         OUT_FILE,
     };
 
+    // Without the file, or when it isn't opened, writes to the standard output or the console
     explicit ConsoleOutput(const QString &filePath = {});
+
+    bool isFileFailed() const { return m_outputType != OUT_FILE && !m_file.fileName().isEmpty(); }
 
     void write(const QString &line);
     void write(const QStringList &lines, char sep = ' ');
@@ -29,10 +32,10 @@ public:
     static void writeToConsole(const QString &line);
 
 private:
-    void setupStdHandles();
-    void setupOutputType();
+    bool openFile();
 
-    bool openOutput();
+    void setupStdHandles();
+    void openStdOutput();
 
     void writeToStdOut(const QString &line);
 
