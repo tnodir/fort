@@ -387,7 +387,7 @@ QString AppListModel::sqlOrderColumn() const
     static const QString pathColumn = "t.path";
 
     static const QStringList sortStateColumns = {
-        "t.blocked ASC", // SortAllowed
+        "t.blocked ASC, asked ASC", // SortAllowed
         "t.blocked DESC", // SortBlocked
         "alerted DESC", // SortAlerted
         "asked DESC", // SortAsked

@@ -319,6 +319,38 @@ TEST_F(AppListModelTest, rowsById)
     checkRows({ appIds[4], appIds[0] });
 }
 
+// The asked Programs aren't the allowed ones
+TEST_F(AppListModelTest, sortStates)
+{
+    const auto addActionApp = [&](const QString &name, App::Action action) -> qint64 {
+        App app;
+        app.appOriginPath = app.appPath = QString("c:\\test\\%1.exe").arg(name);
+        app.appName = name;
+        app.setAction(action);
+        return m_confAppManager.addOrUpdateApp(app) ? app.appId : 0;
+    };
+
+    const qint64 askedId = addActionApp("a", App::ActionAsk);
+    const qint64 blockedId = addActionApp("b", App::ActionBlock);
+    const qint64 allowedId = addActionApp("c", App::ActionAllow);
+    ASSERT_NE(askedId, 0);
+    ASSERT_NE(blockedId, 0);
+    ASSERT_NE(allowedId, 0);
+
+    const QVector<int> rows = { 0, 1, 2 };
+
+    m_model.sort(int(AppListColumn::Name), Qt::AscendingOrder);
+
+    m_model.setSortState(AppListModel::SortAllowed);
+    ASSERT_EQ(m_model.idsByRows(rows), QVector<qint64>({ allowedId, askedId, blockedId }));
+
+    m_model.setSortState(AppListModel::SortBlocked);
+    ASSERT_EQ(m_model.idsByRows(rows), QVector<qint64>({ blockedId, askedId, allowedId }));
+
+    m_model.setSortState(AppListModel::SortAsked);
+    ASSERT_EQ(m_model.idsByRows(rows), QVector<qint64>({ askedId, blockedId, allowedId }));
+}
+
 // The Programs without a publisher are the last ones by both orders
 TEST_F(AppListModelTest, sortByPublisher)
 {
