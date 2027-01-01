@@ -6799,6 +6799,30 @@ Packet loss: %2</source>
     </message>
 </context>
 <context>
+    <name>SuspiciousFile</name>
+    <message>
+        <source>file in the %1 folder</source>
+        <extracomment>The program&apos;s file is right in the folder, e.g. Temp</extracomment>
+        <translation>文件位于 %1 文件夹</translation>
+    </message>
+    <message>
+        <source>hidden</source>
+        <extracomment>The program&apos;s file has the &quot;Hidden&quot; attribute</extracomment>
+        <translation>隐藏</translation>
+    </message>
+</context>
+<context>
+    <name>SuspiciousFileField</name>
+    <message>
+        <source>Suspicious child process: %1</source>
+        <translation>可疑子进程：%1</translation>
+    </message>
+    <message>
+        <source>Suspicious: %1</source>
+        <translation>可疑：%1</translation>
+    </message>
+</context>
+<context>
     <name>TaskInfo</name>
     <message>
         <source>Fort Firewall Update Checker</source>

@@ -6803,6 +6803,30 @@ Perda de pacotes: %2</translation>
     </message>
 </context>
 <context>
+    <name>SuspiciousFile</name>
+    <message>
+        <source>file in the %1 folder</source>
+        <extracomment>The program&apos;s file is right in the folder, e.g. Temp</extracomment>
+        <translation>arquivo na pasta %1</translation>
+    </message>
+    <message>
+        <source>hidden</source>
+        <extracomment>The program&apos;s file has the &quot;Hidden&quot; attribute</extracomment>
+        <translation>oculto</translation>
+    </message>
+</context>
+<context>
+    <name>SuspiciousFileField</name>
+    <message>
+        <source>Suspicious child process: %1</source>
+        <translation>Processo filho suspeito: %1</translation>
+    </message>
+    <message>
+        <source>Suspicious: %1</source>
+        <translation>Suspeito: %1</translation>
+    </message>
+</context>
+<context>
     <name>TaskInfo</name>
     <message>
         <source>Fort Firewall Update Checker</source>
