@@ -292,6 +292,25 @@ void FortSettings::initialize(EnvManager *envManager)
     setupIni(profilePath() + APP_BASE + ".ini");
 }
 
+void FortSettings::parseArguments(
+        QCommandLineParser &parser, const QStringList &args, const QCommandLineOption &helpOption)
+{
+    const bool ok = parser.parse(args);
+
+    // The control command's caller reads its output, not a message box
+    if (!ok && parser.isSet("control")) {
+        m_argumentsError = parser.errorText();
+        return;
+    }
+
+    // Errors, the version and "--help-all" are processed by the parser
+    if (ok && parser.isSet(helpOption)) {
+        showHelp(parser);
+    }
+
+    parser.process(args);
+}
+
 void FortSettings::processProfileOption(
         const QCommandLineParser &parser, const QCommandLineOption &profileOption)
 {
@@ -404,6 +423,7 @@ void FortSettings::processControlOption(
         const QCommandLineParser &parser, const QCommandLineOption &controlOption)
 {
     // Control command
+    m_hasControlCommand = parser.isSet(controlOption);
     m_controlCommand = parser.value(controlOption);
 }
 
@@ -478,12 +498,7 @@ void FortSettings::processArguments(const QStringList &args)
     parser.addVersionOption();
     const QCommandLineOption helpOption = parser.addHelpOption();
 
-    // Errors, the version and "--help-all" are processed by the parser
-    if (parser.parse(args) && parser.isSet(helpOption)) {
-        showHelp(parser);
-    }
-
-    parser.process(args);
+    parseArguments(parser, args, helpOption);
 
     processProfileOption(parser, profileOption);
     processStatOption(parser, statOption);

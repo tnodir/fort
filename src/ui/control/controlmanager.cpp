@@ -38,6 +38,14 @@ inline constexpr int listenRetryMsecs = 1000;
 // Over the tray process's wait for the service, which checks the password
 inline constexpr int passwordResultWaitMsecs = 2 * ControlWorker::defaultWaitMsecs;
 
+QString unknownCommandText(const QString &controlCommand)
+{
+    const QString text = "Unknown control command: " + controlCommand;
+
+    // The option's value is the next argument, whatever it is
+    return controlCommand.startsWith('-') ? text + ". Place the options after the command" : text;
+}
+
 bool postCommandError(ProcessCommandResult *r, const char *errorMessage)
 {
     if (r) {
@@ -193,29 +201,9 @@ void ControlManager::closeAllClients()
 
 bool ControlManager::processCommandClient(ProcessCommandResult &r)
 {
-    const auto settings = Fort::settings();
+    ConsoleOutput out(settings()->outputPath());
 
-    ConsoleOutput out(settings->outputPath());
-
-    const QString controlCommand = settings->controlCommand();
-
-    const Control::Command command = Control::commandByName(controlCommand);
-
-    if (command == Control::CommandNone) {
-        out.write({ "Unknown control command:", controlCommand });
-        return false;
-    }
-
-    QVariantList args = ControlWorker::buildArgs(settings->args());
-    if (args.isEmpty()) {
-        out.write({ "Empty arguments for command:", controlCommand });
-        return false;
-    }
-
-    OsUtil::allowOtherForegroundWindows(); // let the running instance to activate a window
-
-    const bool ok =
-            readPassword(r) && ControlCommandManager::processCommandClient(command, args, r);
+    const bool ok = runCommandLine(r);
 
     if (!r.errorMessage.isEmpty()) {
         out.write(QStringList { r.errorMessage });
@@ -266,6 +254,35 @@ bool ControlManager::postCommand(Control::Command command, const QVariantList &a
     w.closeForAsync();
 
     return (commandOk == Control::Rpc_Result_Ok);
+}
+
+bool ControlManager::runCommandLine(ProcessCommandResult &r)
+{
+    const auto settings = Fort::settings();
+
+    if (!settings->argumentsError().isEmpty()) {
+        r.errorMessage = settings->argumentsError();
+        return false;
+    }
+
+    const QString controlCommand = settings->controlCommand();
+
+    const Control::Command command = Control::commandByName(controlCommand);
+
+    if (command == Control::CommandNone) {
+        r.errorMessage = unknownCommandText(controlCommand);
+        return false;
+    }
+
+    QVariantList args = ControlWorker::buildArgs(settings->args());
+    if (args.isEmpty()) {
+        r.errorMessage = "Empty arguments for command: " + controlCommand;
+        return false;
+    }
+
+    OsUtil::allowOtherForegroundWindows(); // let the running instance to activate a window
+
+    return readPassword(r) && ControlCommandManager::processCommandClient(command, args, r);
 }
 
 bool ControlManager::readPassword(ProcessCommandResult &r)

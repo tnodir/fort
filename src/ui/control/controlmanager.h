@@ -54,6 +54,8 @@ private:
     void startListenTimer(const QString &errorString);
     void stopListenTimer();
 
+    bool runCommandLine(ProcessCommandResult &r);
+
     bool readPassword(ProcessCommandResult &r);
     bool postPassword(ControlWorker &w, Control::Command &resultCommand, ProcessCommandResult *r);
 

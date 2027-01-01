@@ -105,7 +105,10 @@ public:
     QString updatePath() const { return m_updatePath; }
 
     QString controlCommand() const { return m_controlCommand; }
-    bool hasControlCommand() const { return !controlCommand().isEmpty(); }
+    bool hasControlCommand() const { return m_hasControlCommand; }
+
+    // Of the control command's line, written to its output
+    QString argumentsError() const { return m_argumentsError; }
 
     const QStringList &args() const { return m_args; }
 
@@ -177,6 +180,9 @@ private:
     void setupPasswordUnlockTimer();
     void startPasswordUnlockTimer();
 
+    void parseArguments(QCommandLineParser &parser, const QStringList &args,
+            const QCommandLineOption &helpOption);
+
     void processProfileOption(
             const QCommandLineParser &parser, const QCommandLineOption &profileOption);
     void processStatOption(const QCommandLineParser &parser, const QCommandLineOption &statOption);
@@ -220,6 +226,7 @@ private:
     uint m_passwordChecked : 1 = false;
     uint m_isJson : 1 = false;
     uint m_isPasswordStdin : 1 = false;
+    uint m_hasControlCommand : 1 = false;
 
     UnlockType m_passwordUnlockType = UnlockDisabled;
 
@@ -235,6 +242,7 @@ private:
     QString m_initialCurrentPath;
     QString m_updatePath;
     QString m_controlCommand;
+    QString m_argumentsError;
     QStringList m_args;
 
     IniOptions m_iniOpt;
