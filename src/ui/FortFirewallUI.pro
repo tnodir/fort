@@ -278,6 +278,7 @@ SOURCES += \
     form/scenario/scenarioswindow.cpp \
     form/setup/pages/setupbasepage.cpp \
     form/setup/pages/setupdnspage.cpp \
+    form/setup/pages/setupfilecheckspage.cpp \
     form/setup/pages/setupfiltermodepage.cpp \
     form/setup/pages/setupschedulepage.cpp \
     form/setup/pages/setupservicespage.cpp \
@@ -818,6 +819,7 @@ HEADERS += \
     form/scenario/scenarioswindow.h \
     form/setup/pages/setupbasepage.h \
     form/setup/pages/setupdnspage.h \
+    form/setup/pages/setupfilecheckspage.h \
     form/setup/pages/setupfiltermodepage.h \
     form/setup/pages/setupschedulepage.h \
     form/setup/pages/setupservicespage.h \

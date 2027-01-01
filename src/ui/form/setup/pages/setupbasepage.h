@@ -34,6 +34,9 @@ protected:
     // the whole widget by default
     void addWidgetWithHint(QBoxLayout *layout, QWidget *widget, QWidget *title = nullptr);
 
+    // The control with its label as the title. Returns the row's widget
+    QWidget *addRowWithHint(QBoxLayout *layout, QLabel *label, QWidget *control);
+
     void changeEvent(QEvent *event) override;
 
 protected slots:

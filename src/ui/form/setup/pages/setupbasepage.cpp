@@ -80,6 +80,15 @@ void SetupBasePage::addWidgetWithHint(QBoxLayout *layout, QWidget *widget, QWidg
     layout->addLayout(pairLayout);
 }
 
+QWidget *SetupBasePage::addRowWithHint(QBoxLayout *layout, QLabel *label, QWidget *control)
+{
+    auto row = ControlUtil::wrapToWidget(ControlUtil::createRowLayout(label, control));
+
+    addWidgetWithHint(layout, row, label);
+
+    return row;
+}
+
 void SetupBasePage::onRetranslateUi()
 {
     m_labelSummary->setText(summaryText());

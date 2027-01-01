@@ -15,6 +15,7 @@
 #include <util/guiutil.h>
 
 #include "pages/setupdnspage.h"
+#include "pages/setupfilecheckspage.h"
 #include "pages/setupfiltermodepage.h"
 #include "pages/setupschedulepage.h"
 #include "pages/setupservicespage.h"
@@ -147,6 +148,7 @@ void SetupWizardWindow::setupPages()
     m_pages = {
         new SetupFilterModePage(ctrl()),
         new SetupServicesPage(ctrl()),
+        new SetupFileChecksPage(ctrl()),
         dnsPage,
         new SetupStatisticsPage(ctrl()),
         schedulePage,

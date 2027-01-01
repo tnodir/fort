@@ -31,7 +31,7 @@ private:
 
     void setupUi();
     void setupDnsFilterEnabled();
-    QWidget *setupServersRow();
+    void setupServersRow(QBoxLayout *layout);
     void setupBlocklists();
     QCheckBox *createBlocklistCheckBox(const QString &sourceCode);
 

@@ -194,9 +194,6 @@ void SetupDnsPage::setupUi()
     // Filter DNS
     setupDnsFilterEnabled();
 
-    // Servers Row
-    auto serversRow = setupServersRow();
-
     // Ignored NRPT Rule's Warning
     m_labelNrptIgnored = ControlUtil::createLabel();
 
@@ -208,7 +205,7 @@ void SetupDnsPage::setupUi()
     auto layout = new QVBoxLayout();
     layout->addWidget(noServiceWarning);
     addWidgetWithHint(layout, m_cbDnsFilterEnabled);
-    addWidgetWithHint(layout, serversRow, m_labelServers);
+    setupServersRow(layout);
     layout->addWidget(nrptIgnoredWarning);
     layout->addWidget(ControlUtil::createHSeparator());
 
@@ -227,18 +224,15 @@ void SetupDnsPage::setupDnsFilterEnabled()
     m_cbDnsFilterEnabled->setEnabled(Fort::settings()->hasService());
 }
 
-QWidget *SetupDnsPage::setupServersRow()
+void SetupDnsPage::setupServersRow(QBoxLayout *layout)
 {
     m_labelServers = ControlUtil::createLabel();
 
     m_comboServers = DnsPage::createServersComboBox(ini().dnsServers());
     m_comboServers->setObjectName("comboServers");
 
-    auto row =
-            ControlUtil::wrapToWidget(ControlUtil::createRowLayout(m_labelServers, m_comboServers));
+    auto row = addRowWithHint(layout, m_labelServers, m_comboServers);
     row->setEnabled(Fort::settings()->hasService());
-
-    return row;
 }
 
 void SetupDnsPage::setupBlocklists()
