@@ -1056,6 +1056,13 @@ void ProgGeneralPage::onPathChanged()
     m_networkPathField->setPathText(m_editPath->toPlainText());
 
     updateAppFileInfo();
+
+    emitExactPathChanged();
+}
+
+void ProgGeneralPage::emitExactPathChanged()
+{
+    emit ctrl()->exactPathChanged(FileUtil::normalizePath(appFilePath()));
 }
 
 void ProgGeneralPage::onPathChecked()
@@ -1080,6 +1087,8 @@ void ProgGeneralPage::onWildcardSwitched()
     m_publisherField->setWildcard(isWildcard());
 
     updateWildcard();
+
+    emitExactPathChanged();
 }
 
 void ProgGeneralPage::onActionToggled(int id, bool checked)

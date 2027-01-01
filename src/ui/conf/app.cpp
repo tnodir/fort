@@ -6,6 +6,7 @@
 
 #include <appinfo/appinfo.h>
 #include <util/dateutil.h>
+#include <util/fileutil.h>
 #include <util/net/actionrange.h>
 
 namespace {
@@ -242,13 +243,17 @@ bool App::hasFileChecks(IniOptions::FileChangeAskMode askMode) const
 }
 
 // A mask's file without a snapshot is checked too: its first one is taken (TOFU).
-// A mask's publisher vouches for its files.
+// A mask's publisher vouches for its files. A service's name has no file of its own.
 bool App::hasSnapshotCheck(IniOptions::FileChangeAskMode askMode) const
 {
     if (askMode == IniOptions::FileChangeAskNever || !checkFileChanges)
         return false;
 
-    return isWildcard ? (publisherId == 0) : !fileSnapshot.isEmpty();
+    if (isWildcard) {
+        return publisherId == 0;
+    }
+
+    return !fileSnapshot.isEmpty() && FileUtil::isAppFile(appPath);
 }
 
 bool App::hasGroup() const

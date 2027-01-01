@@ -225,12 +225,16 @@ void AppFileManager::logProcSign(const LogEntryProcSign &entry)
     proc.inherited = entry.inherited();
     proc.appId = entry.appId();
     proc.createTime = entry.createTime();
-    proc.fileKey = {
-        .volumeSerial = entry.volumeSerial(),
-        .usn = entry.usn(),
-        .fileId = entry.fileId(),
-    };
     proc.path = entry.path();
+
+    // A service's file is its DLL, the process's one is svchost.exe
+    if (FileUtil::isAppFile(proc.path)) {
+        proc.fileKey = {
+            .volumeSerial = entry.volumeSerial(),
+            .usn = entry.usn(),
+            .fileId = entry.fileId(),
+        };
+    }
 
     m_pathPids.insert(proc.path, pid);
 

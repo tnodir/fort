@@ -49,6 +49,7 @@ signals:
     void allowToggled(bool allowed);
 
     void isWildcardSwitched();
+    void exactPathChanged(const QString &normPath); // empty for a wildcard or several programs
 
 public slots:
     void closeWindow();

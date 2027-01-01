@@ -402,7 +402,9 @@ QSet<QString> ConfAppManager::noSnapshotAppPaths()
         return appPaths;
 
     while (stmt.step() == SqliteStmt::StepRow) {
-        appPaths.insert(stmt.columnText(0));
+        if (const QString appPath = stmt.columnText(0); FileUtil::isAppFile(appPath)) {
+            appPaths.insert(appPath);
+        }
     }
 
     return appPaths;

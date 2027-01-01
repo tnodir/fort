@@ -29,6 +29,7 @@ private:
     void setupOptions();
     void setupLogConn();
 
+    void updateCheckFileChanges(const QString &normPath);
     void updateAcceptFileChanges();
 
 private:

@@ -5,6 +5,7 @@
 #include <appinfo/appinfo.h>
 #include <form/controls/controlutil.h>
 #include <form/prog/programeditcontroller.h>
+#include <util/fileutil.h>
 
 ProgMorePage::ProgMorePage(ProgramEditController *ctrl, QWidget *parent) :
     ProgBasePage(ctrl, parent)
@@ -38,7 +39,7 @@ void ProgMorePage::onRetranslateUi()
     m_cbCheckFileChanges->setToolTip(
             tr("Ask again, when a Program's file differs from the saved one\n\n"
                "No effect, when the option \"Ask again on a file's change\" is \"Never\",\n"
-               "and for a wildcard program with a publisher.\n\n"
+               "for a wildcard program with a publisher and for a Windows service.\n\n"
                "A wildcard program's file which can't be read is allowed,"
                " until it's read once and saved.")
             + "\n\n" + AppInfo::overwrittenFileText());
@@ -58,6 +59,8 @@ void ProgMorePage::setupController()
     connect(ctrl(), &ProgramEditController::fillAppFile, this, &ProgMorePage::fillAppFile);
     connect(ctrl(), &ProgramEditController::isWildcardSwitched, this,
             &ProgMorePage::updateAcceptFileChanges);
+    connect(ctrl(), &ProgramEditController::exactPathChanged, this,
+            &ProgMorePage::updateCheckFileChanges);
 }
 
 void ProgMorePage::setupUi()
@@ -132,6 +135,12 @@ void ProgMorePage::fillApp(App &app) const
 void ProgMorePage::fillAppFile(App &app, ProgramFileOptions &opt) const
 {
     opt.acceptFileChanges = app.isWildcard && m_cbAcceptFileChanges->isChecked();
+}
+
+// A service's name has no file of its own
+void ProgMorePage::updateCheckFileChanges(const QString &normPath)
+{
+    m_cbCheckFileChanges->setEnabled(FileUtil::isAppFile(normPath));
 }
 
 // A mask's files have their own snapshots

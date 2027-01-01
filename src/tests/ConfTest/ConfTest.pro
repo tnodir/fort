@@ -4,6 +4,7 @@ HEADERS += \
     tst_appfilemanager.h \
     tst_appfilemanageralert.h \
     tst_appfilemanagerprocstart.h \
+    tst_appfilemanagerservice.h \
     tst_appfilesnapshot.h \
     tst_appinfocache.h \
     tst_applistmodel.h \

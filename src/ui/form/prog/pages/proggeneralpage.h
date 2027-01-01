@@ -131,6 +131,7 @@ private:
     bool isPathValid() const;
 
     void onPathChanged();
+    void emitExactPathChanged();
     void onPathChecked();
     void onWildcardSwitched();
     void onActionToggled(int id, bool checked);
