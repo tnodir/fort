@@ -145,6 +145,7 @@ SOURCES += \
     form/controls/controlutil.cpp \
     form/controls/doublespinbox.cpp \
     form/controls/editcombo.cpp \
+    form/controls/firewallstateview.cpp \
     form/controls/focusablemenu.cpp \
     form/controls/formwindow.cpp \
     form/controls/headerbuttons.cpp \
@@ -695,6 +696,7 @@ HEADERS += \
     form/controls/controlutil.h \
     form/controls/doublespinbox.h \
     form/controls/editcombo.h \
+    form/controls/firewallstateview.h \
     form/controls/focusablemenu.h \
     form/controls/formwindow.h \
     form/controls/headerbuttons.h \
