@@ -88,6 +88,7 @@ SOURCES += \
     control/command/controlcommandwindow.cpp \
     control/command/controlcommandzone.cpp \
     control/command/controlhelputil.cpp \
+    control/command/controlruletextutil.cpp \
     control/command/uitestutil.cpp \
     control/command/windowshow.cpp \
     control/control.cpp \
@@ -448,6 +449,7 @@ SOURCES += \
     user/inigraph.cpp \
     user/iniuser.cpp \
     user/usersettings.cpp \
+    util/apptranslator.cpp \
     util/bitutil.cpp \
     util/conf/addressrange.cpp \
     util/conf/appparseoptions.cpp \
@@ -631,6 +633,7 @@ HEADERS += \
     control/command/controlcommandwindow.h \
     control/command/controlcommandzone.h \
     control/command/controlhelputil.h \
+    control/command/controlruletextutil.h \
     control/command/uitestutil.h \
     control/command/windowshow.h \
     control/control.h \
@@ -1013,6 +1016,7 @@ HEADERS += \
     user/inigraph.h \
     user/iniuser.h \
     user/usersettings.h \
+    util/apptranslator.h \
     util/bitutil.h \
     util/byteskey.h \
     util/classhelpers.h \

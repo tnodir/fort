@@ -253,7 +253,8 @@ ControlCommandHelp ControlCommandZone::help() const
         .usages = { "zone list", "zone update",
                 "zone add <zone-name> <file-path> [<key>=<value>...]", "zone del|get <zone-id>",
                 "zone get-text <zone-id> <file-path>" },
-        .notes = { "<key>: source, enabled, customUrl, url, formData, jsonFilter" },
+        .notes = { "<file-path> of add: - is the standard input",
+                "<key>: source, enabled, customUrl, url, formData, jsonFilter" },
     };
 }
 

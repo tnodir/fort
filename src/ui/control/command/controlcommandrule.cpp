@@ -6,6 +6,7 @@
 #include <util/net/actionrange.h>
 
 #include "controlcommandutil.h"
+#include "controlruletextutil.h"
 
 using namespace Fort;
 
@@ -270,7 +271,7 @@ bool addRule(ProcessCommandResult &r, const QVariantList &args)
     rule.ruleName = ruleName;
     rule.ruleText = args.value(2).toString();
 
-    if (!ControlCommandUtil::validateRuleText(r, rule.ruleText))
+    if (!ControlRuleTextUtil::validateRuleText(r, rule.ruleText))
         return false;
 
     if (!setRuleFields(r, rule, args, 3))
@@ -284,7 +285,7 @@ bool setRuleText(ProcessCommandResult &r, const Rule &rule, const QString &ruleT
     if (ruleText == rule.ruleText)
         return true;
 
-    if (!ControlCommandUtil::validateRuleText(r, ruleText))
+    if (!ControlRuleTextUtil::validateRuleText(r, ruleText))
         return false;
 
     return ControlCommandUtil::checkActionResult(r,
@@ -360,7 +361,8 @@ ControlCommandHelp ControlCommandRule::help() const
                 "rule add <rule-name> <file-path> [<key>=<value>...]",
                 "rule set <rule-name> <key>=<value>...",
                 "rule set-text|get-text <rule-name> <file-path>" },
-        .notes = { "<key>: as printed by rule get, except id" },
+        .notes = { "<file-path> of add and set-text: - is the standard input",
+                "<key>: as printed by rule get, except id" },
     };
 }
 

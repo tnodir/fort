@@ -786,7 +786,8 @@ bool ConfBuffer::writeRuleText(const QString &ruleText, int &filtersCount)
     RuleTextParser parser(ruleText);
 
     if (!parser.parse()) {
-        setErrorMessage(parser.errorMessage());
+        m_ruleTextError = parser.error();
+        setErrorMessage(m_ruleTextError.message);
         return false;
     }
 
@@ -797,10 +798,10 @@ bool ConfBuffer::writeRuleText(const QString &ruleText, int &filtersCount)
     const auto &ruleFilter = parser.ruleFilters().first();
     Q_ASSERT(ruleFilter.isTypeList() || filtersCount == 1);
 
-    return writeRuleFilter(ruleFilter);
+    return writeRuleFilter(parser, ruleFilter);
 }
 
-bool ConfBuffer::writeRuleFilter(const RuleFilter &ruleFilter)
+bool ConfBuffer::writeRuleFilter(const RuleTextParser &parser, const RuleFilter &ruleFilter)
 {
     // Resize the buffer
     const int oldSize = buffer().size();
@@ -808,8 +809,8 @@ bool ConfBuffer::writeRuleFilter(const RuleFilter &ruleFilter)
     buffer().resize(oldSize + sizeof(FORT_CONF_RULE_FILTER));
 
     // Fill the buffer
-    const bool ok = ruleFilter.isTypeList() ? writeRuleFilterList(ruleFilter)
-                                            : writeRuleFilterValues(ruleFilter);
+    const bool ok = ruleFilter.isTypeList() ? writeRuleFilterList(parser, ruleFilter)
+                                            : writeRuleFilterValues(parser, ruleFilter);
 
     if (ok) {
         PFORT_CONF_RULE_FILTER confFilter = PFORT_CONF_RULE_FILTER(data() + oldSize);
@@ -823,8 +824,7 @@ bool ConfBuffer::writeRuleFilter(const RuleFilter &ruleFilter)
         Q_ASSERT(filterSize > 0);
 
         if (filterSize > FORT_CONF_RULE_FILTER_SIZE_MAX) {
-            setErrorMessage(tr("Too many values"));
-            return false;
+            return setRuleFilterSizeError(parser, ruleFilter);
         }
 
         confFilter->size = filterSize;
@@ -833,13 +833,13 @@ bool ConfBuffer::writeRuleFilter(const RuleFilter &ruleFilter)
     return ok;
 }
 
-bool ConfBuffer::writeRuleFilterList(const RuleFilter &ruleListFilter)
+bool ConfBuffer::writeRuleFilterList(const RuleTextParser &parser, const RuleFilter &ruleListFilter)
 {
     const RuleFilter *ruleFilter = &ruleListFilter + 1;
     int count = ruleListFilter.filterListCount;
 
     for (; --count >= 0; ++ruleFilter) {
-        if (!writeRuleFilter(*ruleFilter))
+        if (!writeRuleFilter(parser, *ruleFilter))
             return false;
 
         if (ruleFilter->isTypeList()) {
@@ -853,18 +853,16 @@ bool ConfBuffer::writeRuleFilterList(const RuleFilter &ruleListFilter)
     return true;
 }
 
-bool ConfBuffer::writeRuleFilterValues(const RuleFilter &ruleFilter)
+bool ConfBuffer::writeRuleFilterValues(const RuleTextParser &parser, const RuleFilter &ruleFilter)
 {
     QScopedPointer<ValueRange> range(ValueRangeUtil::createRangeByType(ruleFilter.type));
 
     if (!range->fromList(ruleFilter.values)) {
-        setErrorMessage(range->errorLineAndMessageDetails());
-        return false;
+        return setRuleFilterError(parser, ruleFilter, *range);
     }
 
     if (!range->checkSize()) {
-        setErrorMessage(tr("Too many values"));
-        return false;
+        return setRuleFilterSizeError(parser, ruleFilter);
     }
 
     if (ruleFilter.type == FORT_RULE_FILTER_TYPE_HOST) {
@@ -886,6 +884,40 @@ bool ConfBuffer::writeRuleFilterValues(const RuleFilter &ruleFilter)
     range->write(confData);
 
     return true;
+}
+
+bool ConfBuffer::setRuleFilterError(
+        const RuleTextParser &parser, const RuleFilter &ruleFilter, const ValueRange &range)
+{
+    setErrorMessage(range.errorLineAndMessageDetails());
+
+    // The range's lines are the filter's values
+    const QStringView value = ruleFilter.values.value(range.errorLineNo() - 1);
+
+    // Not each range has a message
+    const QString message =
+            range.errorMessage().isEmpty() ? QString("Bad value") : range.errorMessage();
+
+    m_ruleTextError = {
+        .filterType = ruleFilter.type,
+        .pos = value.isNull() ? -1 : parser.textPos(value),
+        .message = QString("%1 (%2)").arg(message, range.errorDetails()),
+    };
+
+    return false;
+}
+
+bool ConfBuffer::setRuleFilterSizeError(const RuleTextParser &parser, const RuleFilter &ruleFilter)
+{
+    setErrorMessage(tr("Too many values"));
+
+    m_ruleTextError = {
+        .filterType = ruleFilter.type,
+        .pos = ruleFilter.hasValues() ? parser.textPos(ruleFilter.values.first()) : -1,
+        .message = errorMessage(),
+    };
+
+    return false;
 }
 
 void ConfBuffer::writeGroups(const ConfGroupsWalker &confGroupsWalker, quint32 activeMask)

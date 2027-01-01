@@ -11,10 +11,12 @@
 
 #include "confdata.h"
 #include "hostrefs.h"
+#include "ruletextparser.h"
 
 class AddressGroup;
 class EnvManager;
-class RuleFilter;
+
+class ValueRange;
 
 struct HostMatch;
 
@@ -28,6 +30,9 @@ public:
     QString errorMessage() const { return m_errorMessage; }
 
     bool hasError() const { return !errorMessage().isEmpty(); }
+
+    // Of the last rule's text written or validated
+    const RuleTextError &ruleTextError() const { return m_ruleTextError; }
 
     const QByteArray &buffer() const { return m_buffer; }
     QByteArray &buffer() { return m_buffer; }
@@ -117,9 +122,13 @@ private:
     bool writeRule(const Rule &rule, const WalkRulesArgs &wra);
     bool writeRuleData(const Rule &rule, const QByteArray &ruleSet = {});
     bool writeRuleText(const QString &ruleText, int &filtersCount);
-    bool writeRuleFilter(const RuleFilter &ruleFilter);
-    bool writeRuleFilterList(const RuleFilter &ruleListFilter);
-    bool writeRuleFilterValues(const RuleFilter &ruleFilter);
+    bool writeRuleFilter(const RuleTextParser &parser, const RuleFilter &ruleFilter);
+    bool writeRuleFilterList(const RuleTextParser &parser, const RuleFilter &ruleListFilter);
+    bool writeRuleFilterValues(const RuleTextParser &parser, const RuleFilter &ruleFilter);
+
+    bool setRuleFilterError(
+            const RuleTextParser &parser, const RuleFilter &ruleFilter, const ValueRange &range);
+    bool setRuleFilterSizeError(const RuleTextParser &parser, const RuleFilter &ruleFilter);
 
 private:
     IniOptions::FileChangeAskMode m_fileChangeAskMode = IniOptions::FileChangeAskPublisher;
@@ -128,6 +137,8 @@ private:
     HostRefs *m_hostRefs = &m_ownHostRefs;
 
     QString m_errorMessage;
+
+    RuleTextError m_ruleTextError;
 
     QByteArray m_buffer;
 

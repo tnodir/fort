@@ -4,6 +4,7 @@ HEADERS += \
     testconfwalkers.h \
     tst_appinfomanager.h \
     tst_appsignutil.h \
+    tst_apptranslator.h \
     tst_autoupdate.h \
     tst_bitutil.h \
     tst_confutil.h \
@@ -19,6 +20,7 @@ HEADERS += \
     tst_controlcommandutil.h \
     tst_controlhelputil.h \
     tst_controlmanager.h \
+    tst_controlruletextutil.h \
     tst_controlworker.h \
     tst_controlworkerrequest.h \
     tst_countrytable.h \

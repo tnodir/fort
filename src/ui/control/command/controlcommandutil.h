@@ -120,7 +120,7 @@ public:
     // Client: Convert the program's path of the user's network drive, which the Service doesn't see
     static void convertClientAppPathArg(QVariantList &args, int index);
 
-    // Client: Replace the <file-path> argument with its file's text
+    // Client: Replace the <file-path> argument with its file's text, "-" is the standard input
     static bool readClientFileArg(QVariantList &args, ProcessCommandResult &r);
 
     // Client: Write the result's text, or its data in Base64, to the <file-path> argument's file
@@ -132,9 +132,6 @@ public:
 
     // The empty name is of no rule, 0
     static bool findRuleIdByName(const QString &ruleName, quint16 &ruleId, ProcessCommandResult &r);
-
-    // The rule's text is valid, else its error message
-    static bool validateRuleText(ProcessCommandResult &r, const QString &ruleText);
 
     // The Proxy of the id exists
     static bool proxyExists(uint proxyId);

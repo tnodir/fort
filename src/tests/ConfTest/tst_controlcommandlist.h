@@ -378,6 +378,34 @@ TEST_F(ControlCommandListTest, prog)
             int(process(ControlCommandProg(), { "report", app.appOriginPath }).commandResult), 73);
 }
 
+// The place is in the file's text
+TEST_F(ControlCommandListTest, progFiltersError)
+{
+    const ControlCommandProg command;
+
+    ASSERT_TRUE(process(command, { "block", "C:\\a.exe" }).ok);
+
+    ProcessCommandResult r =
+            process(command, { "set-filters", "C:\\a.exe", "\n  # comment\n  prto(tcp)\n" });
+    ASSERT_FALSE(r.ok);
+    ASSERT_EQ(r.errorMessage, "Line 3, column 3: Bad filter name: prto");
+
+    ASSERT_TRUE(process(command, { "set-filters", "C:\\a.exe", "\n  tcp(80)\n" }).ok);
+
+    r = process(command, { "get-filters", "C:\\a.exe", "file" });
+    ASSERT_EQ(r.errorMessage, "tcp(80)");
+}
+
+TEST_F(ControlCommandListTest, addrTextError)
+{
+    const ProcessCommandResult r =
+            process(ControlCommandAddr(), { "set-text", "allow-inet", "1.1.1.1\nbad" });
+    ASSERT_FALSE(r.ok);
+    ASSERT_EQ(r.errorCode, Control::ErrorInvalidArgument);
+    ASSERT_TRUE(r.errorMessage.startsWith("Allow Addresses: Error at line 2: "))
+            << r.errorMessage.toStdString();
+}
+
 TEST_F(ControlCommandListTest, progOfSeveralPaths)
 {
     const QString firstPath = "C:\\Test\\Multi1.exe";

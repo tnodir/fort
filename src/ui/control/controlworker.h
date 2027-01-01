@@ -97,7 +97,8 @@ public:
     bool waitForSent(int msecs = defaultWaitMsecs) const;
     bool waitForRead(int msecs = defaultWaitMsecs) const;
 
-    static QVariantList buildArgs(const QStringList &list);
+    // False for a too long argument
+    static bool buildArgs(const QStringList &list, QVariantList &args);
 
 signals:
     void connected();

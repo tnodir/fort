@@ -514,16 +514,14 @@ bool ControlWorker::readRequestHeader()
     return true;
 }
 
-QVariantList ControlWorker::buildArgs(const QStringList &list)
+bool ControlWorker::buildArgs(const QStringList &list, QVariantList &args)
 {
-    QVariantList args;
-
     for (const auto &s : list) {
         if (s.size() > commandArgMaxSize)
-            return {};
+            return false;
 
         args.append(s);
     }
 
-    return args;
+    return true;
 }

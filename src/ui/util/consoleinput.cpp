@@ -6,6 +6,7 @@
 namespace {
 
 inline constexpr int lineMaxSize = 4 * 1024;
+inline constexpr int textMaxSize = 16 * 1024 * 1024;
 
 bool isRedirected(HANDLE handle)
 {
@@ -52,4 +53,31 @@ bool ConsoleInput::readLine(void *handle, QString &line)
     line = QString::fromUtf8(data); // skips the BOM
 
     return true;
+}
+
+bool ConsoleInput::readAll(QString &text)
+{
+    return readAll(GetStdHandle(STD_INPUT_HANDLE), text);
+}
+
+bool ConsoleInput::readAll(void *handle, QString &text)
+{
+    if (!isRedirected(handle))
+        return false;
+
+    QByteArray data;
+    char buffer[4 * 1024];
+    DWORD nr;
+
+    // A closed pipe is the end too
+    while (ReadFile(handle, buffer, sizeof(buffer), &nr, nullptr) && nr != 0) {
+        data.append(buffer, int(nr));
+
+        if (data.size() > textMaxSize)
+            return false;
+    }
+
+    text = QString::fromUtf8(data); // skips the BOM
+
+    return !text.isEmpty();
 }

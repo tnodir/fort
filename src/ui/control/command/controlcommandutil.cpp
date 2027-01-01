@@ -18,8 +18,8 @@
 #include <fortsettings.h>
 #include <manager/windowmanager.h>
 #include <qtcompat.h>
-#include <util/conf/confbuffer.h>
 #include <util/conf/confutil.h>
+#include <util/consoleinput.h>
 #include <util/fileutil.h>
 #include <util/json/jsonutil.h>
 #include <util/variantutil.h>
@@ -30,6 +30,9 @@ namespace {
 
 // The <file-path> argument's index, after the action and its object
 inline constexpr int clientFileArgIndex = 2;
+
+// The <file-path> argument of a text read from the standard input
+inline constexpr const char *stdinFileArg = "-";
 
 // Of the command's text shown to the user
 inline constexpr int shownLineMaxSize = 1000;
@@ -42,6 +45,31 @@ inline constexpr const char *otherDialogText = "Another password dialog is open"
 QString clientFileArgPath(const QVariantList &args)
 {
     return ControlCommandUtil::clientFilePath(args.value(clientFileArgIndex).toString());
+}
+
+bool readClientFile(const QString &filePath, QString &text, ProcessCommandResult &r)
+{
+    if (!FileUtil::fileExists(filePath)) {
+        return ControlCommandUtil::setErrorResult(
+                r, Control::ErrorNotFound, "File not found: " + filePath);
+    }
+
+    // A directory or an unreadable file
+    if (!FileUtil::readFile(filePath, text)) {
+        return ControlCommandUtil::setErrorResult(r, Control::ErrorFailed, "Cannot read the file");
+    }
+
+    return true;
+}
+
+bool readClientStdin(QString &text, ProcessCommandResult &r)
+{
+    if (!ConsoleInput::readAll(text)) {
+        return ControlCommandUtil::setErrorResult(
+                r, Control::ErrorInvalidArgument, "No text in the redirected standard input");
+    }
+
+    return true;
 }
 
 bool writeClientFile(const QString &filePath, const QString &text, bool isBase64Data)
@@ -620,18 +648,11 @@ void ControlCommandUtil::convertClientAppPathArg(QVariantList &args, int index)
 
 bool ControlCommandUtil::readClientFileArg(QVariantList &args, ProcessCommandResult &r)
 {
-    const QString filePath = clientFileArgPath(args);
+    const bool isStdin = (args.value(clientFileArgIndex).toString() == stdinFileArg);
 
-    if (!FileUtil::fileExists(filePath)) {
-        return ControlCommandUtil::setErrorResult(
-                r, Control::ErrorNotFound, "File not found: " + filePath);
-    }
-
-    // A directory or an unreadable file
     QString text;
-    if (!FileUtil::readFile(filePath, text)) {
-        return ControlCommandUtil::setErrorResult(r, Control::ErrorFailed, "Cannot read the file");
-    }
+    if (!(isStdin ? readClientStdin(text, r) : readClientFile(clientFileArgPath(args), text, r)))
+        return false;
 
     // The texts' lines are split by '\n'
     args[clientFileArgIndex] = text.replace("\r\n", "\n");
@@ -683,20 +704,6 @@ bool ControlCommandUtil::findRuleIdByName(
         return false;
 
     ruleId = rule.ruleId;
-
-    return true;
-}
-
-bool ControlCommandUtil::validateRuleText(ProcessCommandResult &r, const QString &ruleText)
-{
-    if (ruleText.isEmpty())
-        return true;
-
-    ConfBuffer confBuf;
-    if (!confBuf.validateRuleText(ruleText)) {
-        return ControlCommandUtil::setErrorResult(
-                r, Control::ErrorInvalidArgument, confBuf.errorMessage());
-    }
 
     return true;
 }

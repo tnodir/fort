@@ -14,6 +14,7 @@
 #include <util/variantutil.h>
 
 #include "controlcommandutil.h"
+#include "controlruletextutil.h"
 
 using namespace Fort;
 
@@ -286,13 +287,25 @@ bool listApps(ProcessCommandResult &r)
             [&](const App &app) { return appObject(app, r.isJson); });
 }
 
+// The text's start is kept for the place of its error
+QString withoutEndSpaces(QString text)
+{
+    while (!text.isEmpty() && text.back().isSpace()) {
+        text.chop(1);
+    }
+
+    return text;
+}
+
 bool setAppFilters(ProcessCommandResult &r, App &app, const QString &filtersText)
 {
     Rule rule;
-    ConfUtil::parseAppFiltersText(filtersText.trimmed(), rule);
+    ConfUtil::parseAppFiltersText(withoutEndSpaces(filtersText), rule);
 
-    if (!ControlCommandUtil::validateRuleText(r, rule.ruleText))
+    if (!ControlRuleTextUtil::validateRuleText(r, rule.ruleText))
         return false;
+
+    rule.ruleText = rule.ruleText.trimmed();
 
     app.filtersText = ConfUtil::appFiltersText(rule);
 
@@ -446,6 +459,7 @@ ControlCommandHelp ControlCommandProg::help() const
                 "prog set <app-path> <key>=<value>...",
                 "prog set-filters|get-filters|set-rules|get-rules <app-path> <file-path>" },
         .notes = { "<key>: as printed by prog get, except id and path",
+                "<file-path> of set-filters and set-rules: - is the standard input",
                 "The file of set-rules has a Rule's name per line" },
     };
 }

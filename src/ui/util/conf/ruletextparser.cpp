@@ -72,6 +72,38 @@ RuleCharType getCharType(RuleCharType prevCharType, const QChar c, const char *e
     return processChar(c, extraChars);
 }
 
+const QHash<QString, qint8> &filterTypesMap()
+{
+    static const QHash<QString, qint8> map = {
+        { "ip", FORT_RULE_FILTER_TYPE_ADDRESS },
+        { "port", FORT_RULE_FILTER_TYPE_PORT },
+        { "local_ip", FORT_RULE_FILTER_TYPE_LOCAL_ADDRESS },
+        { "local_port", FORT_RULE_FILTER_TYPE_LOCAL_PORT },
+        { "proto", FORT_RULE_FILTER_TYPE_PROTOCOL },
+        { "protocol", FORT_RULE_FILTER_TYPE_PROTOCOL },
+        { "ip_ver", FORT_RULE_FILTER_TYPE_IP_VERSION },
+        { "ip_version", FORT_RULE_FILTER_TYPE_IP_VERSION },
+        { "dir", FORT_RULE_FILTER_TYPE_DIRECTION },
+        { "direction", FORT_RULE_FILTER_TYPE_DIRECTION },
+        { "zones", FORT_RULE_FILTER_TYPE_ZONES },
+        { "host", FORT_RULE_FILTER_TYPE_HOST },
+        { "area", FORT_RULE_FILTER_TYPE_AREA },
+        { "profile", FORT_RULE_FILTER_TYPE_PROFILE },
+        { "act", FORT_RULE_FILTER_TYPE_ACTION },
+        { "action", FORT_RULE_FILTER_TYPE_ACTION },
+        { "opt", FORT_RULE_FILTER_TYPE_OPTION },
+        { "option", FORT_RULE_FILTER_TYPE_OPTION },
+        { "country", FORT_RULE_FILTER_TYPE_COUNTRY },
+        { "path", FORT_RULE_FILTER_TYPE_PATH },
+        { "tcp", FORT_RULE_FILTER_TYPE_PORT_TCP },
+        { "udp", FORT_RULE_FILTER_TYPE_PORT_UDP },
+        { "icmp_type", FORT_RULE_FILTER_TYPE_LOCAL_PORT },
+        { "icmp_code", FORT_RULE_FILTER_TYPE_PORT },
+    };
+
+    return map;
+}
+
 // The value goes on after the closing quote, e.g. "a"b
 bool isValueChar(const QChar c)
 {
@@ -118,7 +150,8 @@ void RuleTextParser::setText(const QString &text)
     m_listDepth = 0;
     m_charType = CharNone;
     resetParsedCharTypes();
-    setError(ErrorNone, QString());
+    setErrorCode(ErrorNone);
+    m_error = {};
 
     m_ruleFilter = {};
     m_ruleFilters.clear();
@@ -133,6 +166,14 @@ void RuleTextParser::setupCharPtr()
 bool RuleTextParser::parse()
 {
     return parseLines();
+}
+
+QStringList RuleTextParser::filterNames()
+{
+    QStringList names = filterTypesMap().keys();
+    names.sort();
+
+    return names;
 }
 
 bool RuleTextParser::isPlainValue(QStringView value)
@@ -156,10 +197,16 @@ bool RuleTextParser::isPlainValue(QStringView value)
     return !(value.isEmpty() || expectValueEnd);
 }
 
-void RuleTextParser::setError(ErrorCode errorCode, const QString &errorMessage)
+void RuleTextParser::setError(
+        ErrorCode errorCode, const QString &errorMessage, const QChar *errorPtr)
 {
     setErrorCode(errorCode);
-    setErrorMessage(errorMessage);
+
+    m_error = {
+        .filterType = m_ruleFilter.type,
+        .pos = textPos({ errorPtr ? errorPtr : currentCharPtr(), 0 }),
+        .message = errorMessage,
+    };
 }
 
 bool RuleTextParser::parseLines()
@@ -332,7 +379,8 @@ void RuleTextParser::checkSectionListEnd()
 bool RuleTextParser::checkListBegin()
 {
     if (++m_listDepth > FORT_CONF_RULE_FILTER_DEPTH_MAX) {
-        setError(ErrorListMaxDepth, tr("Max list depth exceeded: %1").arg(m_listDepth));
+        setError(ErrorListMaxDepth, tr("Max list depth exceeded: %1").arg(m_listDepth),
+                parsedCharPtr());
         return false;
     }
 
@@ -342,7 +390,8 @@ bool RuleTextParser::checkListBegin()
 bool RuleTextParser::checkListEnd()
 {
     if (--m_listDepth < 0) {
-        setError(ErrorUnexpectedSymboOfListEnd, tr("Unexpected symbol of list end"));
+        setError(ErrorUnexpectedSymboOfListEnd, tr("Unexpected symbol of list end"),
+                parsedCharPtr());
         return false;
     }
 
@@ -357,46 +406,19 @@ bool RuleTextParser::parseName()
         return false;
     }
 
-    static const QHash<QString, qint8> filterTypesMap = {
-        { "ip", FORT_RULE_FILTER_TYPE_ADDRESS },
-        { "port", FORT_RULE_FILTER_TYPE_PORT },
-        { "local_ip", FORT_RULE_FILTER_TYPE_LOCAL_ADDRESS },
-        { "local_port", FORT_RULE_FILTER_TYPE_LOCAL_PORT },
-        { "proto", FORT_RULE_FILTER_TYPE_PROTOCOL },
-        { "protocol", FORT_RULE_FILTER_TYPE_PROTOCOL },
-        { "ip_ver", FORT_RULE_FILTER_TYPE_IP_VERSION },
-        { "ip_version", FORT_RULE_FILTER_TYPE_IP_VERSION },
-        { "dir", FORT_RULE_FILTER_TYPE_DIRECTION },
-        { "direction", FORT_RULE_FILTER_TYPE_DIRECTION },
-        { "zones", FORT_RULE_FILTER_TYPE_ZONES },
-        { "host", FORT_RULE_FILTER_TYPE_HOST },
-        { "area", FORT_RULE_FILTER_TYPE_AREA },
-        { "profile", FORT_RULE_FILTER_TYPE_PROFILE },
-        { "act", FORT_RULE_FILTER_TYPE_ACTION },
-        { "action", FORT_RULE_FILTER_TYPE_ACTION },
-        { "opt", FORT_RULE_FILTER_TYPE_OPTION },
-        { "option", FORT_RULE_FILTER_TYPE_OPTION },
-        { "country", FORT_RULE_FILTER_TYPE_COUNTRY },
-        { "path", FORT_RULE_FILTER_TYPE_PATH },
-        { "tcp", FORT_RULE_FILTER_TYPE_PORT_TCP },
-        { "udp", FORT_RULE_FILTER_TYPE_PORT_UDP },
-        { "icmp_type", FORT_RULE_FILTER_TYPE_LOCAL_PORT },
-        { "icmp_code", FORT_RULE_FILTER_TYPE_PORT },
-    };
-
     const QStringView nameView(name, currentCharPtr() - name);
 
     if (m_ruleFilter.hasFilterName) {
-        setError(ErrorExtraFilterName, tr("Extra filter name: %1").arg(nameView));
+        setError(ErrorExtraFilterName, tr("Extra filter name: %1").arg(nameView), name);
         return false;
     }
 
     const auto nameLower = nameView.toString().toLower();
 
-    m_ruleFilter.type = filterTypesMap.value(nameLower, FORT_RULE_FILTER_TYPE_INVALID);
+    m_ruleFilter.type = filterTypesMap().value(nameLower, FORT_RULE_FILTER_TYPE_INVALID);
 
     if (m_ruleFilter.type == -1) {
-        setError(ErrorBadFilterName, tr("Bad filter name: %1").arg(nameView));
+        setError(ErrorBadFilterName, tr("Bad filter name: %1").arg(nameView), name);
         return false;
     }
 
@@ -467,7 +489,8 @@ bool RuleTextParser::parseBracketValue(RuleCharTypes expectedSeparator)
 bool RuleTextParser::checkBracketValuesSeparator(RuleCharTypes expectedSeparator)
 {
     if (!hasParsedCharTypes(expectedSeparator)) {
-        setError(ErrorUnexpectedEndOfValuesList, tr("Unexpected end of values list"));
+        setError(ErrorUnexpectedEndOfValuesList, tr("Unexpected end of values list"),
+                parsedCharPtr());
         return false;
     }
 
@@ -599,7 +622,7 @@ bool RuleTextParser::checkAddFilter()
         return true;
 
     if (m_ruleFilter.type == FORT_RULE_FILTER_TYPE_INVALID) {
-        setError(ErrorNoFilterName, tr("No filter name"));
+        setError(ErrorNoFilterName, tr("No filter name"), m_ruleFilter.values.value(0).data());
         return false;
     }
 

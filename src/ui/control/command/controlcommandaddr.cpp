@@ -5,6 +5,7 @@
 #include <conf/confmanager.h>
 #include <conf/firewallconf.h>
 #include <fortglobal.h>
+#include <util/apptranslator.h>
 
 #include "controlcommandutil.h"
 
@@ -51,6 +52,20 @@ AddrAction clientAddrAction(const QVariantList &args)
     return (args.size() >= addrActionArgsCount(addrAction)) ? addrAction : AddrActionInvalid;
 }
 
+bool validateConf(ProcessCommandResult &r, const FirewallConf &conf)
+{
+    const AppTranslator::SourceTextScope sourceTextScope;
+
+    auto confManager = Fort::confManager();
+
+    if (!confManager->validateConf(conf)) {
+        return ControlCommandUtil::setErrorResult(
+                r, Control::ErrorInvalidArgument, confManager->errorMessage());
+    }
+
+    return true;
+}
+
 // Save the conf's copy changed by the function
 bool saveConfCopy(
         ProcessCommandResult &r, const std::function<void(FirewallConf &conf)> &changeConf)
@@ -63,12 +78,11 @@ bool saveConfCopy(
     changeConf(conf);
     conf.setOptEdited();
 
-    if (!confManager->save(conf, ini())) {
-        return ControlCommandUtil::setErrorResult(
-                r, Control::ErrorInvalidArgument, confManager->errorMessage());
-    }
+    if (!validateConf(r, conf))
+        return false;
 
-    return true;
+    return ControlCommandUtil::checkActionResult(
+            r, confManager->save(conf, ini()), "Cannot save the addresses");
 }
 
 bool setAddressListText(
@@ -132,7 +146,8 @@ ControlCommandHelp ControlCommandAddr::help() const
         .summary = "Read or change the global address lists",
         .usages = { "addr set-text|get-text <list> <file-path>",
                 "addr set-zones <list> [<zone-id>,...]", "addr get-zones <list>" },
-        .notes = { "<list>: local-net|allow-inet|block-inet" },
+        .notes = { "<list>: local-net|allow-inet|block-inet",
+                "<file-path> of set-text: - is the standard input" },
     };
 }
 

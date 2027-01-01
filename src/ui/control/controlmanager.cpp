@@ -327,10 +327,10 @@ bool ControlManager::runCommandLine(ProcessCommandResult &r)
         return ControlHelpUtil::setUnknownCommandResult(r, controlCommand);
     }
 
-    QVariantList args = ControlWorker::buildArgs(settings->args());
-    if (args.isEmpty() && !settings->args().isEmpty()) {
-        return ControlCommandUtil::setErrorResult(
-                r, Control::ErrorInvalidArgument, "Empty arguments for command: " + controlCommand);
+    QVariantList args;
+    if (!ControlWorker::buildArgs(settings->args(), args)) {
+        return ControlCommandUtil::setErrorResult(r, Control::ErrorTooLarge, "Too long argument",
+                "Pass a long text by its file or the standard input");
     }
 
     OsUtil::allowOtherForegroundWindows(); // let the running instance to activate a window

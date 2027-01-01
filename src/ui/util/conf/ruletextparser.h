@@ -64,6 +64,15 @@ public:
     StringViewList values; // a quoted value is without its quotes
 };
 
+struct RuleTextError
+{
+    qint8 filterType = 0; // of the wrong filter, FORT_RULE_FILTER_TYPE_INVALID without its name
+
+    int pos = -1; // in the text
+
+    QString message;
+};
+
 class RuleTextParser : public QObject
 {
     Q_OBJECT
@@ -90,7 +99,8 @@ public:
     void setText(const QString &text);
 
     ErrorCode errorCode() const { return m_errorCode; }
-    const QString &errorMessage() const { return m_errorMessage; }
+    const QString &errorMessage() const { return m_error.message; }
+    const RuleTextError &error() const { return m_error; }
 
     bool hasError() const { return errorCode() != ErrorNone; }
 
@@ -98,14 +108,20 @@ public:
 
     bool parse();
 
+    // The position in the text of the filter's value or the other text's part
+    int textPos(QStringView v) const { return int(v.data() - m_text.constData()); }
+
+    static QStringList filterNames();
+
     // The value is written without quotes: of the values' symbols, e.g. "**\ssh.exe", "[::1]"
     static bool isPlainValue(QStringView value);
 
 private:
     void setErrorCode(ErrorCode v) { m_errorCode = v; }
-    void setErrorMessage(const QString &v) { m_errorMessage = v; }
 
-    void setError(ErrorCode errorCode, const QString &errorMessage);
+    // At the current symbol by default
+    void setError(
+            ErrorCode errorCode, const QString &errorMessage, const QChar *errorPtr = nullptr);
 
     void setupCharPtr();
 
@@ -187,7 +203,7 @@ private:
     const QChar *m_end = nullptr;
 
     QString m_text;
-    QString m_errorMessage;
+    RuleTextError m_error;
 
     QVector<RuleFilter> m_ruleFilters;
 };

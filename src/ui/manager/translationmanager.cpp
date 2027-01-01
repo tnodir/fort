@@ -2,11 +2,11 @@
 
 #include <QCoreApplication>
 #include <QDir>
-#include <QTranslator>
 
 #include <conf/confmanager.h>
 #include <fortglobal.h>
 #include <user/iniuser.h>
+#include <util/apptranslator.h>
 #include <util/fileutil.h>
 #include <util/stringutil.h>
 
@@ -185,7 +185,7 @@ QTranslator *TranslationManager::loadTranslator(int language, const QLocale &loc
         return nullptr; // English
 
     // Load .qm file
-    auto translator = new QTranslator(this);
+    auto translator = new AppTranslator(this);
     if (!translator->load(translationFilePrefix + locale.name(), i18nDir())) {
         delete translator;
         return nullptr;

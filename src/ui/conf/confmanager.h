@@ -52,6 +52,9 @@ public:
     void load();
     void reload();
 
+    // The conf can be saved, else the error message is set
+    bool validateConf(const FirewallConf &conf);
+
     bool save(FirewallConf &newConf, IniOptions &ini);
     virtual bool saveConf(FirewallConf &conf, IniOptions &ini);
     void applySavedConf(FirewallConf &newConf);
@@ -127,8 +130,6 @@ private:
     bool setupDb();
 
     void setupDefault(FirewallConf &conf) const;
-
-    bool validateConf(const FirewallConf &conf);
 
     void updateOwnProcessServices(ServiceInfoManager *serviceInfoManager);
 
