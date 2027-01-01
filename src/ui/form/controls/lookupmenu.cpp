@@ -2,6 +2,7 @@
 
 #include <algorithm>
 
+#include <form/controls/controlutil.h>
 #include <fortglobal.h>
 #include <hostinfo/hostinfocache.h>
 #include <user/iniuser.h>
@@ -80,7 +81,7 @@ void LookupMenu::setupActions()
 
 void LookupMenu::addServiceAction(int index)
 {
-    QAction *a = addAction(QString(m_services[index].name).replace('&', "&&"));
+    QAction *a = addAction(ControlUtil::escapeMnemonic(m_services[index].name));
 
     connect(a, &QAction::triggered, this, [this, index] {
         // Qt 6.1 doesn't check the menu for its action's shortcut

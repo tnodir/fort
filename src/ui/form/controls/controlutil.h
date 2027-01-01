@@ -71,6 +71,9 @@ public:
     static void refillComboBoxes(
             const QList<QComboBox *> &comboBoxes, const std::function<void()> &fill);
 
+    // "&" as "&&": shown as is by a button's or an action's text
+    static QString escapeMnemonic(const QString &text);
+
     static QPushButton *createButton(const QString &iconPath, const QString &text = QString());
     static QPushButton *createButton(
             const QString &iconPath, const std::function<void()> &onClicked);

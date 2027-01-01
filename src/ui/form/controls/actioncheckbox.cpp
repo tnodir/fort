@@ -2,6 +2,8 @@
 
 #include <QAction>
 
+#include "controlutil.h"
+
 ActionCheckBox::ActionCheckBox(QAction *action, QWidget *parent) :
     QCheckBox(parent), m_action(action)
 {
@@ -13,10 +15,7 @@ ActionCheckBox::ActionCheckBox(QAction *action, QWidget *parent) :
 
 void ActionCheckBox::updateState()
 {
-    QString text = m_action->iconText();
-    text.replace('&', "&&");
-
-    setText(text);
+    setText(ControlUtil::escapeMnemonic(m_action->iconText()));
     setToolTip(m_action->toolTip());
     setEnabled(m_action->isEnabled());
     setChecked(m_action->isChecked());

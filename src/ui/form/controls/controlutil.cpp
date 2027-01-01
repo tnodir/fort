@@ -224,6 +224,11 @@ void ControlUtil::refillComboBoxes(
     }
 }
 
+QString ControlUtil::escapeMnemonic(const QString &text)
+{
+    return QString(text).replace('&', "&&");
+}
+
 QPushButton *ControlUtil::createButton(const QString &iconPath, const QString &text)
 {
     auto c = new PushButton(IconCache::icon(iconPath), text);
