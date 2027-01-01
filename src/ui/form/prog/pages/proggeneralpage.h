@@ -18,6 +18,7 @@ class NetworkPathField;
 class PlainTextEdit;
 class PublisherField;
 class SpinCombo;
+class SuspiciousFileField;
 class VirusTotalField;
 
 class ProgGeneralPage : public ProgBasePage
@@ -162,6 +163,7 @@ private:
     VirusTotalField *m_virusTotalField = nullptr;
     QLabel *m_labelFileChange = nullptr;
     FileChangeField *m_fileChangeField = nullptr;
+    SuspiciousFileField *m_suspiciousFileField = nullptr;
     QLabel *m_labelEditName = nullptr;
     LineEdit *m_editName = nullptr;
     QToolButton *m_btGetName = nullptr;

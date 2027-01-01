@@ -10,6 +10,7 @@
 #include <QToolButton>
 
 #include <appinfo/appinfocache.h>
+#include <appinfo/apppathchecker.h>
 #include <conf/firewallconf.h>
 #include <form/conn/allowprocessbutton.h>
 #include <form/controls/allowtimebutton.h>
@@ -33,6 +34,7 @@
 #include <util/stringutil.h>
 
 #include "general/filesignaturefield.h"
+#include "general/suspiciousfilefield.h"
 #include "general/virustotalfield.h"
 #include "progheaderbuttons.h"
 
@@ -172,6 +174,7 @@ ProgPendingPage::ProgPendingPage(ProgramEditController *ctrl, QWidget *parent) :
     setupUi();
     setupTimeoutAnimation();
     setupModel();
+    setupPathChecker();
 
     connect(appInfoCache(), &AppInfoCache::cacheChanged, this, &ProgPendingPage::updateCard);
 }
@@ -200,6 +203,7 @@ void ProgPendingPage::onPageInitialize(const App &app)
     if (m_connListModel->connApp() != app.connApp()) {
         // Another program's card isn't kept
         m_cards.clear();
+        m_pathChecker->setPath({}); // the same path's former answer may be outdated
 
         m_connListModel->loadApp(app);
 
@@ -215,6 +219,7 @@ void ProgPendingPage::onRetranslateUi()
 
     m_fileSignatureField->retranslateUi();
     m_virusTotalField->retranslateUi();
+    m_suspiciousFileField->retranslateUi();
 
     m_labelProcess->setText(tr("Process:"));
     m_labelPid->setToolTip(tr("Process ID"));
@@ -281,12 +286,15 @@ QLayout *ProgPendingPage::setupHeaderLayout()
     auto nameLayout = setupNameLayout();
     auto fileLayout = setupFileLayout();
 
+    m_suspiciousFileField = new SuspiciousFileField();
+
     // The icon is centered by the name and signature
     auto layout = new QGridLayout();
     layout->setVerticalSpacing(2);
     layout->addWidget(m_labelIcon, 0, 0, 2, 1, Qt::AlignVCenter);
     layout->addLayout(nameLayout, 0, 1);
     layout->addLayout(fileLayout, 1, 1);
+    layout->addWidget(m_suspiciousFileField, 2, 1);
 
     // The buttons below aren't moved by the info's late reading
     layout->setRowMinimumHeight(1, m_btEdit->sizeHint().height());
@@ -539,6 +547,14 @@ void ProgPendingPage::setupModel()
     connect(m_connListModel, &QAbstractItemModel::dataChanged, this, &ProgPendingPage::updateCards);
 }
 
+void ProgPendingPage::setupPathChecker()
+{
+    // The path isn't typed
+    m_pathChecker = new AppPathChecker(&AppInfoUtil::pathInfo, /*typingInterval=*/0, this);
+
+    connect(m_pathChecker, &AppPathChecker::pathChecked, this, &ProgPendingPage::onPathChecked);
+}
+
 void ProgPendingPage::copyAsFilter()
 {
     FilterLineText line;
@@ -642,10 +658,14 @@ void ProgPendingPage::updateCardFile(const QString &appPath, const AppInfo &appI
 
     m_fileSignatureField->setContentsMargins(textIndent, 0, 0, 0);
     m_fileSignatureField->setAppInfo(appInfo);
+    m_suspiciousFileField->setContentsMargins(textIndent, 0, 0, 0);
 
     const bool hasFile = appInfo.fileExists && FileUtil::isAppFile(appPath);
 
     m_virusTotalField->setAppInfo(appInfo, hasFile ? appPath : QString());
+
+    m_pathChecker->setPath(FileUtil::isAppFile(appPath) ? appPath : QString());
+    m_suspiciousFileField->setFile(*m_pathChecker);
 }
 
 void ProgPendingPage::updateCardProcess(const PendingConnCard &card)
@@ -761,6 +781,18 @@ void ProgPendingPage::toggleConnGroupBox()
     iniUser().setProgAlertWindowConnExpanded(!iniUser().progAlertWindowConnExpanded());
 
     updateCard();
+}
+
+void ProgPendingPage::onPathChecked()
+{
+    const bool wasHidden = m_suspiciousFileField->isHidden();
+
+    m_suspiciousFileField->setFile(*m_pathChecker);
+
+    // The buttons below are moved under the cursor
+    if (wasHidden != m_suspiciousFileField->isHidden()) {
+        m_replaceTimer.start();
+    }
 }
 
 void ProgPendingPage::moveCard(int offset)

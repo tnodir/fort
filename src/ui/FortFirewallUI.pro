@@ -249,6 +249,7 @@ SOURCES += \
     form/prog/pages/general/filesignaturefield.cpp \
     form/prog/pages/general/networkpathfield.cpp \
     form/prog/pages/general/publisherfield.cpp \
+    form/prog/pages/general/suspiciousfilefield.cpp \
     form/prog/pages/general/virustotalfield.cpp \
     form/prog/pages/proggeneralpage.cpp \
     form/prog/pages/progheaderbuttons.cpp \
@@ -791,6 +792,7 @@ HEADERS += \
     form/prog/pages/general/filesignaturefield.h \
     form/prog/pages/general/networkpathfield.h \
     form/prog/pages/general/publisherfield.h \
+    form/prog/pages/general/suspiciousfilefield.h \
     form/prog/pages/general/virustotalfield.h \
     form/prog/pages/proggeneralpage.h \
     form/prog/pages/progheaderbuttons.h \

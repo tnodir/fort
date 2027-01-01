@@ -61,6 +61,7 @@ ProgramAlertWindow::ProgramAlertWindow(QWidget *parent) : ProgramEditDialog(pare
     // The alerted file is accepted by saving
     ctrl()->setAcceptFileChange(true);
     ctrl()->setAutoCheckVirusTotal(true);
+    ctrl()->setWarnSuspiciousFile(true);
 
     setupUi();
 

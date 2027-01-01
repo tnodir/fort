@@ -37,6 +37,7 @@
 #include "general/filechangefield.h"
 #include "general/networkpathfield.h"
 #include "general/publisherfield.h"
+#include "general/suspiciousfilefield.h"
 #include "general/virustotalfield.h"
 
 using namespace Fort;
@@ -198,6 +199,7 @@ void ProgGeneralPage::onRetranslateUi()
 
     m_labelFileChange->setText(tr("File Change:"));
     m_fileChangeField->retranslateUi();
+    m_suspiciousFileField->retranslateUi();
 
     m_labelEditName->setText(tr("Name:"));
     m_btGetName->setToolTip(tr("Get Program Name"));
@@ -425,6 +427,11 @@ QLayout *ProgGeneralPage::setupFormLayout()
     layout->addRow("File Change:", m_fileChangeField);
     m_labelFileChange = ControlUtil::formRowLabel(layout, m_fileChangeField);
     m_labelFileChange->setVisible(false);
+
+    // Suspicious File
+    m_suspiciousFileField = new SuspiciousFileField();
+
+    layout->addRow(nullptr, m_suspiciousFileField);
 
     // Name
     auto nameLayout = setupNameLayout();
@@ -951,6 +958,10 @@ void ProgGeneralPage::updateAppFileInfo()
     m_virusTotalField->setAppInfo(appInfo, m_pathChecker->filePath(), realMaskFilePath());
     m_fileChangeField->setAppInfo(savedFileApp(), appInfo, realMaskFilePath());
     m_labelFileChange->setVisible(!m_fileChangeField->isHidden());
+
+    if (ctrl()->warnSuspiciousFile()) {
+        m_suspiciousFileField->setFile(*m_pathChecker);
+    }
 }
 
 QString ProgGeneralPage::appFilePath() const

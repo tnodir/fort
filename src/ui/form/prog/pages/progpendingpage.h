@@ -15,10 +15,12 @@ QT_FORWARD_DECLARE_CLASS(QProgressBar)
 class AllowProcessButton;
 class AllowTimeButton;
 class AppInfo;
+class AppPathChecker;
 class AppPendingConnSearchModel;
 class FileSignatureField;
 class GraphAnimation;
 class ProgHeaderButtons;
+class SuspiciousFileField;
 class VirusTotalField;
 
 // The Program's paused connections shown one by one to decide them or the Program
@@ -76,6 +78,7 @@ private:
     void setupAllowButton();
     void setupTimeoutAnimation();
     void setupModel();
+    void setupPathChecker();
 
     void copyAsFilter();
 
@@ -97,6 +100,8 @@ private:
 
     void toggleConnGroupBox();
 
+    void onPathChecked();
+
     void moveCard(int offset);
 
     bool canDecide() const;
@@ -110,6 +115,7 @@ private:
 
 private:
     AppPendingConnSearchModel *m_connListModel = nullptr;
+    AppPathChecker *m_pathChecker = nullptr;
 
     QLabel *m_labelIcon = nullptr;
     QLineEdit *m_lineName = nullptr;
@@ -118,6 +124,7 @@ private:
 
     FileSignatureField *m_fileSignatureField = nullptr;
     VirusTotalField *m_virusTotalField = nullptr;
+    SuspiciousFileField *m_suspiciousFileField = nullptr;
 
     QLabel *m_labelProcess = nullptr;
     QLineEdit *m_linePath = nullptr;
@@ -149,7 +156,8 @@ private:
     QPushButton *m_btRule = nullptr;
     QLabel *m_labelRuleAsked = nullptr;
 
-    // Since the card's replacing by a decision or another program, or the tabs' one by the card
+    // Since the card's replacing by a decision or another program, or the tabs' one by the card,
+    // or the buttons' moving by the file's late check
     QElapsedTimer m_replaceTimer;
 
     PendingConnCards m_cards;
