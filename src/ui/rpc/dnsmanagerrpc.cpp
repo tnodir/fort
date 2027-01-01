@@ -160,3 +160,15 @@ void DnsManagerRpc::setupServerSignals(RpcManager *rpcManager)
                 Control::Rpc_DnsManager_updateState, DnsManagerRpc::updateState_args());
     });
 }
+
+void DnsManagerRpc::setupClientSignals(RpcManager *rpcManager)
+{
+    auto dnsManager = Fort::dnsManager();
+
+    // The connected service sends its status
+    connect(rpcManager->client(), &ControlWorker::disconnected, dnsManager, [=] {
+        if (auto dm = qobject_cast<DnsManagerRpc *>(dnsManager)) {
+            dm->updateState({});
+        }
+    });
+}

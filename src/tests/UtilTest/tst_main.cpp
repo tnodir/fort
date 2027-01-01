@@ -22,6 +22,7 @@
 #include "tst_countrytable.h"
 #include "tst_cryptutil.h"
 #include "tst_dateutil.h"
+#include "tst_dnsmanagerrpc.h"
 #include "tst_expiringhash.h"
 #include "tst_filesecurityutil.h"
 #include "tst_fileutil.h"

@@ -35,6 +35,7 @@ public:
     static bool processServerCommand(const ProcessCommandArgs &p, ProcessCommandResult &r);
 
     static void setupServerSignals(RpcManager *rpcManager);
+    static void setupClientSignals(RpcManager *rpcManager);
 
 private:
     quint32 m_lastTestId = 0;

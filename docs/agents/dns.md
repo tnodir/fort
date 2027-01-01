@@ -16,7 +16,7 @@ The service's DNS forwarder, its Hosts Zones' DB and the Connections' host names
 
 ### Status
 
-`DnsForwarderStatus` goes to the clients on init and on change (`Rpc_DnsManager_updateState`): the DNS tab warns under "Filter DNS"; `dns report` exits with 70 + the status (a new status goes before `StatusCount`). A failed start is retried only on the conf's or the ini's change. The errors:
+`DnsForwarderStatus` goes to the clients on init and on change (`Rpc_DnsManager_updateState`), a client resets it to off on the connection's loss (`DnsManagerRpc::setupClientSignals()`): the DNS tab warns under "Filter DNS"; `dns report` exits with 70 + the status (a new status goes before `StatusCount`). A failed start is retried only on the conf's or the ini's change. The errors:
 
 - not started: mixed, invalid or unsupported servers (`DnsResolver::isSupported()`), or the listener's error, e.g. port 53 busy;
 - the NRPT rule not added, or the system's queries not received (below);

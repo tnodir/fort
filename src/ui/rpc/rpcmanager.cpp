@@ -138,6 +138,8 @@ void RpcManager::setupClient()
 
     AppInfoManagerRpc::setupClientSignals(this);
 
+    DnsManagerRpc::setupClientSignals(this);
+
     client()->setIsTryReconnect(true);
     client()->reconnectToServer();
 }

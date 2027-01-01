@@ -27,6 +27,7 @@ HEADERS += \
     tst_countrytable.h \
     tst_cryptutil.h \
     tst_dateutil.h \
+    tst_dnsmanagerrpc.h \
     tst_expiringhash.h \
     tst_filesecurityutil.h \
     tst_fileutil.h \
