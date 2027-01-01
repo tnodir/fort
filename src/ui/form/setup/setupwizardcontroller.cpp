@@ -10,6 +10,11 @@ SetupWizardController::SetupWizardController(QObject *parent) : OptionsControlle
 {
     // Before the pages' slots, which write their differences from the saved conf
     connect(this, &OptionsController::aboutToSave, this, &SetupWizardController::refreshConfToEdit);
+
+    // Not set yet on the first run: it's set on the window's closing
+    if (!Fort::ini().setupWizardShown()) {
+        connect(this, &OptionsController::saved, windowManager(), &WindowManager::exposeMainWindow);
+    }
 }
 
 void SetupWizardController::saveWizardShown()
