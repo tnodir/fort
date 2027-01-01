@@ -300,14 +300,21 @@ bool FormPointer::showDocked(bool activate, bool expose)
     if (!windowManager->showWindowByCode(WindowMain, activate, expose))
         return false;
 
+    auto mainWindow = windowManager->mainWindow();
+
     if (!m_dock) {
-        m_dock = windowManager->mainWindow()->addDock(window());
+        m_dock = mainWindow->addDock(window());
     }
 
     m_dock->show();
     m_dock->raise();
 
     window()->showWindow(activate);
+
+    // Not every window sets its focus on showing: it would stay in the hidden tab's window
+    if (mainWindow->currentDock() != m_dock) {
+        mainWindow->setFocusToDock(m_dock);
+    }
 
     return true;
 }

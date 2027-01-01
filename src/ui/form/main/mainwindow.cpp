@@ -249,6 +249,20 @@ void MainWindow::removeDock(PanelDock *dock)
     updateHint();
 }
 
+void MainWindow::setFocusToDock(PanelDock *dock)
+{
+    // The last focused one in the dock
+    auto w = dock->focusWidget();
+    const bool focusable = w && w->isEnabled() && w->isVisibleTo(dock);
+
+    // The window itself is enough for its shortcuts and help
+    if (!focusable) {
+        w = dock->formWindow();
+    }
+
+    w->setFocus();
+}
+
 void MainWindow::resetDocksLayout()
 {
     const auto docks = this->docks();
@@ -374,20 +388,6 @@ bool MainWindow::switchDockTab(const QKeyEvent *event)
     setFocusToDock(dock);
 
     return true;
-}
-
-void MainWindow::setFocusToDock(PanelDock *dock)
-{
-    // The last focused one in the dock
-    auto w = dock->focusWidget();
-    const bool focusable = w && w->isEnabled() && w->isVisibleTo(dock);
-
-    // The window itself is enough for its shortcuts and help
-    if (!focusable) {
-        w = dock->formWindow();
-    }
-
-    w->setFocus();
 }
 
 void MainWindow::restoreDocks()
