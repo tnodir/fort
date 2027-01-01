@@ -209,7 +209,7 @@ QVariantMap simConnFields(const FilterSimConn &simConn)
     QVariantList subRuleIdsList;
     VariantUtil::vectorToList(simConn.subRuleIds(), subRuleIdsList);
 
-    return {
+    QVariantMap fields = {
         { "result", resultNames().value(simConn.result) },
         { "proxied", bool(conn.proxied) },
         { "proxy", int(conn.proxy_id) },
@@ -220,13 +220,14 @@ QVariantMap simConnFields(const FilterSimConn &simConn)
         { "publisher", int(simConn.file.publisher_id) },
         { "fileChanged", bool(simConn.file.changed) },
         { "fileUnverified", bool(simConn.file.unverified) },
-        { "reason", int(conn.reason) },
         { "terminated", bool(conn.act.terminated) },
-        { "rule", int(conn.rule_id) },
         { "subRules", subRuleIdsList },
-        { "zone", int(conn.act.zone_id) },
         { "app", appData.flags.found ? qint64(appData.app_id) : 0 },
     };
+
+    fields.insert(ControlCommandUtil::reasonFields(conn.reason, conn.rule_id, conn.act.zone_id));
+
+    return fields;
 }
 
 bool simulateConn(ProcessCommandResult &r, const QVariantList &args)

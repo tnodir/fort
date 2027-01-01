@@ -19,7 +19,7 @@ inline constexpr int connsLimitDefault = 100;
 
 QVariantMap connFields(const ConnRow &connRow)
 {
-    return {
+    QVariantMap fields = {
         { "blocked", connRow.blocked },
         { "dropped", connRow.dropped },
         { "alerted", connRow.alerted },
@@ -32,10 +32,7 @@ QVariantMap connFields(const ConnRow &connRow)
         { "dir", DirRange::directionName(connRow.inbound).toLower() },
         { "loopback", connRow.loopback },
         { "localNet", connRow.localNet },
-        { "reason", int(connRow.reason) },
         { "proto", int(connRow.ipProto) },
-        { "zone", int(connRow.zoneId) },
-        { "rule", int(connRow.ruleId) },
         { "local",
                 NetFormatUtil::ipPortToAddressText(
                         connRow.localIp, connRow.localPort, connRow.isIPv6) },
@@ -49,6 +46,10 @@ QVariantMap connFields(const ConnRow &connRow)
         { "time", connRow.connTime.toSecsSinceEpoch() },
         { "id", connRow.connId },
     };
+
+    fields.insert(ControlCommandUtil::reasonFields(connRow.reason, connRow.ruleId, connRow.zoneId));
+
+    return fields;
 }
 
 bool listConns(ProcessCommandResult &r, const QVariantList &args)

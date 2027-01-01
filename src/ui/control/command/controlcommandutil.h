@@ -130,6 +130,9 @@ public:
     static bool writeClientFileArg(
             const QVariantList &args, ProcessCommandResult &r, bool isBase64Data);
 
+    // The connection's reason, Rule and Zone with their names
+    static QVariantMap reasonFields(int reason, quint16 ruleId, quint8 zoneId);
+
     // The rule of the unique name
     static bool findRuleByName(const QString &ruleName, Rule &rule, ProcessCommandResult &r);
 

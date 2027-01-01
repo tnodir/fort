@@ -1,5 +1,6 @@
 #pragma once
 
+#include <control/command/controlcommandutil.h>
 #include <util/conf/confutil.h>
 
 #include "tst_controlcommandlist.h"
@@ -312,4 +313,22 @@ TEST_F(ControlCommandObjectTest, progAddRule)
 
     ASSERT_TRUE(process(ControlCommandRule(), { "add", "Last", "tcp(80)" }).ok);
     ASSERT_EQ(addRule("Last").errorCode, Control::ErrorTooLarge);
+}
+
+TEST_F(ControlCommandObjectTest, reasonFields)
+{
+    m_zoneListModel.setUp();
+
+    ASSERT_TRUE(process(ControlCommandRule(), { "add", "My Rule", "tcp(80)" }).ok);
+    ASSERT_TRUE(process(ControlCommandZone(), { "add", "My Zone", "1.1.1.1" }).ok);
+
+    ASSERT_EQ(ControlCommandUtil::reasonFields(FORT_CONN_REASON_RULE, 1, 1),
+            QVariantMap({ { "reason", int(FORT_CONN_REASON_RULE) }, { "reasonText", "Rule" },
+                    { "rule", 1 }, { "ruleName", "My Rule" }, { "zone", 1 },
+                    { "zoneName", "My Zone" } }));
+
+    const QVariantMap fields = ControlCommandUtil::reasonFields(FORT_CONN_REASON_FILTER_MODE, 0, 0);
+    ASSERT_EQ(fields["reasonText"].toString(), "Filter Mode");
+    ASSERT_TRUE(fields["ruleName"].toString().isEmpty());
+    ASSERT_TRUE(fields["zoneName"].toString().isEmpty());
 }

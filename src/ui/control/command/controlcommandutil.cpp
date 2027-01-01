@@ -10,13 +10,16 @@
 
 #include <conf/confproxymanager.h>
 #include <conf/confrulemanager.h>
+#include <conf/confzonemanager.h>
 #include <conf/rule.h>
 #include <control/control.h>
 #include <control/controlworker.h>
 #include <fortglobal.h>
 #include <fortsettings.h>
 #include <manager/windowmanager.h>
+#include <model/connlistmodel.h>
 #include <qtcompat.h>
+#include <util/apptranslator.h>
 #include <util/conf/confutil.h>
 #include <util/consoleinput.h>
 #include <util/fileutil.h>
@@ -683,6 +686,20 @@ bool ControlCommandUtil::writeClientFileArg(
     r.errorMessage.clear();
 
     return true;
+}
+
+QVariantMap ControlCommandUtil::reasonFields(int reason, quint16 ruleId, quint8 zoneId)
+{
+    const AppTranslator::SourceTextScope sourceTextScope;
+
+    return {
+        { "reason", reason },
+        { "reasonText", ConnListModel::reasonText(FortConnReason(reason)) },
+        { "rule", int(ruleId) },
+        { "ruleName", confRuleManager()->ruleNameById(ruleId) },
+        { "zone", int(zoneId) },
+        { "zoneName", confZoneManager()->zoneNameById(zoneId) },
+    };
 }
 
 bool ControlCommandUtil::findRuleByName(
