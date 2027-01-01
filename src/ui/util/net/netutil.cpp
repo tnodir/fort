@@ -484,6 +484,11 @@ quint8 NetUtil::protocolNumber(const QStringView name, bool &ok)
     return quint8(v);
 }
 
+bool NetUtil::hasPorts(quint8 ipProto)
+{
+    return ipProto == IPPROTO_TCP || ipProto == IPPROTO_UDP;
+}
+
 QString NetUtil::serviceName(quint16 port)
 {
     const auto name = serviceNumberNamesMap.value(port);

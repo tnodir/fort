@@ -49,6 +49,9 @@ public:
     // The protocol's number by its name or number, e.g. "TCP" or "6"
     static quint8 protocolNumber(const QStringView name, bool &ok);
 
+    // Else the ports may be e.g. an ICMP type and code
+    static bool hasPorts(quint8 ipProto);
+
     static QString serviceName(quint16 port);
     static quint16 serviceToPort(const QStringView name, ProtocolType proto, bool &ok);
 };

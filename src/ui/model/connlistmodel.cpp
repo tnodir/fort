@@ -85,7 +85,7 @@ QString formatPort(const quint16 port, int role)
 // The port's service name, if known; an ICMP type or code isn't a port
 QString portServiceText(quint16 port, quint8 ipProto)
 {
-    if (ipProto != IPPROTO_TCP && ipProto != IPPROTO_UDP) {
+    if (!NetUtil::hasPorts(ipProto)) {
         return QString::number(port);
     }
 
