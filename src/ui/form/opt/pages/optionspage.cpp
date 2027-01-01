@@ -102,7 +102,10 @@ void OptionsPage::onResetToDefault()
 void OptionsPage::onAboutToSave()
 {
     savePassword();
-    saveVirusTotalApiKey();
+
+    if (virusTotalApiKeyEdited()) {
+        saveVirusTotalApiKey(ini(), m_editVirusTotalApiKey->text().trimmed());
+    }
 }
 
 void OptionsPage::savePassword()
@@ -124,15 +127,15 @@ void OptionsPage::savePassword()
     }
 }
 
-void OptionsPage::saveVirusTotalApiKey()
+bool OptionsPage::saveVirusTotalApiKey(IniOptions &ini, const QString &apiKey)
 {
-    if (!virusTotalApiKeyEdited())
-        return;
+    if (ini.setVirusTotalApiKey(apiKey))
+        return true;
 
-    if (!ini().setVirusTotalApiKey(m_editVirusTotalApiKey->text().trimmed())) {
-        Fort::windowManager()->showErrorBox(
-                tr("Cannot encrypt the VirusTotal API key: it isn't changed"));
-    }
+    Fort::windowManager()->showErrorBox(
+            tr("Cannot encrypt the VirusTotal API key: it isn't changed"));
+
+    return false;
 }
 
 void OptionsPage::onEditResetted()
@@ -294,40 +297,56 @@ void OptionsPage::retranslateProgBox()
     m_cbPurgeOnMounted->setToolTip(
             tr("Don't delete the programs of the drives which are not mounted now"));
 
-    m_labelFileChangeAsk->setText(tr("Ask again on a file's change:"));
-    m_labelFileChangeAsk->setToolTip(
-            tr("Ask again, when a Program's file differs from the saved one") + "\n\n"
+    retranslateFileChangeAsk(m_labelFileChangeAsk, m_comboFileChangeAsk, ini().fileChangeAskMode());
+}
+
+void OptionsPage::retranslateFileChangeAsk(QLabel *label, QComboBox *c, int mode)
+{
+    label->setText(tr("Ask again on a file's change:"));
+    label->setToolTip(tr("Ask again, when a Program's file differs from the saved one") + "\n\n"
             + AppInfo::overwrittenFileText());
-    ControlUtil::setComboBoxTexts(m_comboFileChangeAsk,
-            { tr("Never"), tr("On the publisher's change"), tr("On any change") },
-            ini().fileChangeAskMode());
+
+    // Sync with enum IniOptions::FileChangeAskMode
+    ControlUtil::setComboBoxTexts(
+            c, { tr("Never"), tr("On the publisher's change"), tr("On any change") }, mode);
 }
 
 void OptionsPage::retranslateVirusTotalBox()
 {
-    m_labelVirusTotalMode->setText(tr("Check the files:"));
+    retranslateVirusTotalMode(m_labelVirusTotalMode, m_comboVirusTotalMode, ini().virusTotalMode());
+    retranslateVirusTotalApiKey(m_labelVirusTotalApiKey, m_editVirusTotalApiKey);
+
+    m_labelVirusTotalLimits->setText(virusTotalLimitsText());
+}
+
+void OptionsPage::retranslateVirusTotalMode(QLabel *label, QComboBox *c, int mode)
+{
+    label->setText(tr("Check the files:"));
 
     // Sync with enum IniOptions::VirusTotalMode
-    ControlUtil::setComboBoxTexts(m_comboVirusTotalMode,
-            { tr("Off"), tr("By the button"), tr("Automatically in the Alert") },
-            ini().virusTotalMode());
+    ControlUtil::setComboBoxTexts(
+            c, { tr("Off"), tr("By the button"), tr("Automatically in the Alert") }, mode);
 
-    m_comboVirusTotalMode->setToolTip(
-            tr("Ask VirusTotal how many antivirus engines detect a program's file.\n"
-               "Only the file's SHA-256 is sent, not the file. Requires the API key.\n"
-               "\n"
-               "By the button: in the Alert Program window and on editing a program.\n"
-               "Automatically in the Alert: also at once for the program shown there."));
+    c->setToolTip(tr("Ask VirusTotal how many antivirus engines detect a program's file.\n"
+                     "Only the file's SHA-256 is sent, not the file. Requires the API key.\n"
+                     "\n"
+                     "By the button: in the Alert Program window and on editing a program.\n"
+                     "Automatically in the Alert: also at once for the program shown there."));
+}
 
-    m_labelVirusTotalApiKey->setText(tr("API key:"));
-    m_editVirusTotalApiKey->setToolTip(
-            tr("The API key of your VirusTotal account.\n"
-               "\n"
-               "It's saved encrypted for this computer: its other users can decrypt it,\n"
-               "and on another computer the key has to be entered again."));
+void OptionsPage::retranslateVirusTotalApiKey(QLabel *label, QLineEdit *c)
+{
+    label->setText(tr("API key:"));
+    c->setToolTip(tr("The API key of your VirusTotal account.\n"
+                     "\n"
+                     "It's saved encrypted for this computer: its other users can decrypt it,\n"
+                     "and on another computer the key has to be entered again."));
+}
 
-    m_labelVirusTotalLimits->setText(tr("VirusTotal's public API: up to 4 requests per minute"
-                                        " and 500 per day, not for business use"));
+QString OptionsPage::virusTotalLimitsText()
+{
+    return tr("VirusTotal's public API: up to 4 requests per minute"
+              " and 500 per day, not for business use");
 }
 
 void OptionsPage::setupUi()
@@ -706,17 +725,25 @@ QLayout *OptionsPage::setupVirusTotalApiKeyLayout()
 {
     m_labelVirusTotalApiKey = ControlUtil::createLabel();
 
-    m_editVirusTotalApiKey =
-            ControlUtil::createLineEdit(ini().virusTotalApiKey(), [&](const QString & /*text*/) {
-                setVirusTotalApiKeyEdited(true); // encrypted on saving
-                ctrl()->setIniEdited();
-            });
-    m_editVirusTotalApiKey->setObjectName("editVirusTotalApiKey");
-    m_editVirusTotalApiKey->setClearButtonEnabled(true);
-    m_editVirusTotalApiKey->setEchoMode(QLineEdit::Password);
-    m_editVirusTotalApiKey->setFixedWidth(200);
+    m_editVirusTotalApiKey = createVirusTotalApiKeyEdit(ini().virusTotalApiKey());
+
+    connect(m_editVirusTotalApiKey, &QLineEdit::textChanged, this, [&] {
+        setVirusTotalApiKeyEdited(true); // encrypted on saving
+        ctrl()->setIniEdited();
+    });
 
     return ControlUtil::createRowLayout(m_labelVirusTotalApiKey, m_editVirusTotalApiKey);
+}
+
+QLineEdit *OptionsPage::createVirusTotalApiKeyEdit(const QString &apiKey)
+{
+    auto c = new QLineEdit(apiKey);
+    c->setObjectName("editVirusTotalApiKey");
+    c->setClearButtonEnabled(true);
+    c->setEchoMode(QLineEdit::Password);
+    c->setFixedWidth(200);
+
+    return c;
 }
 
 void OptionsPage::setupUpdateBox()

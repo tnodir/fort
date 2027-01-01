@@ -26,6 +26,18 @@ public:
 
     static void retranslateAutoLearnSeconds(LabelSpinCombo *c);
 
+    static void retranslateFileChangeAsk(QLabel *label, QComboBox *c, int mode = -2);
+
+    static void retranslateVirusTotalMode(QLabel *label, QComboBox *c, int mode = -2);
+
+    static QLineEdit *createVirusTotalApiKeyEdit(const QString &apiKey);
+    static void retranslateVirusTotalApiKey(QLabel *label, QLineEdit *c);
+
+    // Returns false, if the key can't be encrypted: the error is shown, the former key stays
+    static bool saveVirusTotalApiKey(IniOptions &ini, const QString &apiKey);
+
+    static QString virusTotalLimitsText();
+
 public slots:
     void onResetToDefault() override;
 
@@ -37,7 +49,6 @@ protected slots:
 
 private:
     void savePassword();
-    void saveVirusTotalApiKey();
 
     void retranslateComboBlockTraffic();
     void retranslateComboFilterMode();
