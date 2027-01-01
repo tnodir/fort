@@ -175,6 +175,7 @@ QVector<ControlCommandModeTest::Command> ControlCommandModeTest::changingCommand
         { Control::CommandProg, { "set", "a.exe", "parked=1" } },
         { Control::CommandProg, { "set-filters", "a.exe", "tcp(80)" } },
         { Control::CommandProg, { "set-rules", "a.exe", "Rule" } },
+        { Control::CommandProg, { "add-rule", "a.exe", "Rule" } },
         { Control::CommandRule, { "on", "Rule" } },
         { Control::CommandRule, { "off", "Rule" } },
         { Control::CommandRule, { "del", "Rule" } },

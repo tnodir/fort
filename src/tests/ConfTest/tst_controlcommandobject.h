@@ -1,5 +1,7 @@
 #pragma once
 
+#include <util/conf/confutil.h>
+
 #include "tst_controlcommandlist.h"
 
 class ControlCommandObjectTest : public ControlCommandListTest
@@ -268,4 +270,46 @@ TEST_F(ControlCommandObjectTest, missingObjectsStay)
     ASSERT_EQ(scenario.notes, "N");
     ASSERT_EQ(scenario.defaultProxy.proxyId, 5);
     ASSERT_EQ(scenario.groupsOnMask, 0x10);
+}
+
+TEST_F(ControlCommandObjectTest, progAddRule)
+{
+    const ControlCommandProg command;
+
+    const auto addRule = [&](const QString &ruleName) {
+        return process(command, { "add-rule", "C:\\a.exe", ruleName });
+    };
+    const auto ruleIds = [&] {
+        return json(command, { "get", "C:\\a.exe" }).object()["rules"].toArray();
+    };
+
+    for (const char *name : { "A", "B" }) {
+        ASSERT_TRUE(process(ControlCommandRule(), { "add", name, "tcp(80)" }).ok);
+    }
+    ASSERT_TRUE(
+            process(ControlCommandRule(), { "add", "Global", "tcp(80)", "type=global-before" }).ok);
+
+    ASSERT_EQ(addRule("A").errorMessage, "App not found");
+
+    // Added to the end, the program's other settings stay
+    ASSERT_TRUE(process(command, { "block", "C:\\a.exe" }).ok);
+    ASSERT_TRUE(addRule("B").ok);
+    ASSERT_TRUE(addRule("A").ok);
+    ASSERT_EQ(ruleIds(), QJsonArray({ 2, 1 }));
+    ASSERT_TRUE(m_confAppManager.appByPath("C:\\a.exe").blocked);
+
+    ASSERT_EQ(addRule("A").errorCode, Control::ErrorAlreadyExists);
+    ASSERT_EQ(addRule("Global").errorCode, Control::ErrorInvalidArgument);
+    ASSERT_EQ(addRule("C").errorCode, Control::ErrorNotFound);
+    ASSERT_FALSE(process(command, { "add-rule", "C:\\a.exe" }).ok);
+    ASSERT_EQ(ruleIds(), QJsonArray({ 2, 1 }));
+
+    for (int i = ruleIds().size(); i < ConfUtil::ruleSetMaxCount(); ++i) {
+        const QString name = QString("Rule %1").arg(i);
+        ASSERT_TRUE(process(ControlCommandRule(), { "add", name, "tcp(80)" }).ok);
+        ASSERT_TRUE(addRule(name).ok) << i;
+    }
+
+    ASSERT_TRUE(process(ControlCommandRule(), { "add", "Last", "tcp(80)" }).ok);
+    ASSERT_EQ(addRule("Last").errorCode, Control::ErrorTooLarge);
 }

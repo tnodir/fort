@@ -35,13 +35,14 @@ enum ProgAction : qint8 {
     ProgActionGetFilters,
     ProgActionSetRules,
     ProgActionGetRules,
+    ProgActionAddRule,
 };
 
 QStringList progActionNames()
 {
     // Sync with enum ProgAction
     return { "allow", "block", "kill", "ask", "add", "list", "del", "get", "set", "set-filters",
-        "get-filters", "set-rules", "get-rules" };
+        "get-filters", "set-rules", "get-rules", "add-rule" };
 }
 
 // Sync with enum ProgAction
@@ -75,7 +76,7 @@ ProgAction progActionByText(const QString &commandText, bool &report)
 
 int progActionArgsCount(ProgAction progAction)
 {
-    // The set actions have the fields or the <file-path> argument
+    // The set actions have the fields, the <file-path> or the <rule-name> argument
     return (progAction >= ProgActionSet) ? 3 : 1;
 }
 
@@ -365,6 +366,17 @@ bool setAppRules(ProcessCommandResult &r, App &app, const QString &rulesText)
     return updateApp(r, app);
 }
 
+bool addAppRule(ProcessCommandResult &r, const App &app, const QString &ruleName)
+{
+    RuleSetList ruleSet = app.ruleSet;
+
+    if (!addAppRuleByName(r, ruleSet, ruleName))
+        return false;
+
+    return ControlCommandUtil::checkActionResult(
+            r, confAppManager()->addAppsRule({ app.appId }, ruleSet.last()), "Cannot add the rule");
+}
+
 bool getAppRules(ProcessCommandResult &r, const App &app)
 {
     // The client writes the text to the file
@@ -406,9 +418,13 @@ inline constexpr AppActionFunc appActionFuncs[] = {
     [](ProcessCommandResult &r, App &app, const QVariantList & /*args*/) {
         return getAppRules(r, app);
     },
+    // Add Rule
+    [](ProcessCommandResult &r, App &app, const QVariantList &args) {
+        return addAppRule(r, app, args.value(2).toString());
+    },
 };
 
-static_assert(std::size(appActionFuncs) == ProgActionGetRules - ProgActionDel + 1);
+static_assert(std::size(appActionFuncs) == ProgActionAddRule - ProgActionDel + 1);
 
 bool processCommandAppAction(
         ProcessCommandResult &r, const QVariantList &args, ProgAction progAction, bool report)
@@ -457,7 +473,7 @@ ControlCommandHelp ControlCommandProg::help() const
     return {
         .summary = "Manage the programs: their action, settings, filters and rules",
         .usages = { "prog list", "prog allow|block|kill|ask|add|del|report|get <app-path>",
-                "prog set <app-path> <key>=<value>...",
+                "prog set <app-path> <key>=<value>...", "prog add-rule <app-path> <rule-name>",
                 "prog set-filters|get-filters|set-rules|get-rules <app-path> <file-path>" },
         .notes = { "<key>: as printed by prog get, except id and path; the groups, zones and proxy "
                    "by their ids or unique names",
