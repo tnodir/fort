@@ -24,6 +24,7 @@ SOURCES += \
     appinfo/appnamecache.cpp \
     appinfo/apppathchecker.cpp \
     appinfo/appsignutil.cpp \
+    appinfo/suspiciousfile.cpp \
     conf/addressgroup.cpp \
     conf/app.cpp \
     conf/bind.cpp \
@@ -561,6 +562,7 @@ HEADERS += \
     appinfo/appnamecache.h \
     appinfo/apppathchecker.h \
     appinfo/appsignutil.h \
+    appinfo/suspiciousfile.h \
     conf/addressgroup.h \
     conf/app.h \
     conf/bind.h \

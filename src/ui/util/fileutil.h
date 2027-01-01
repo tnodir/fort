@@ -25,6 +25,9 @@ bool isAppFile(const QString &appPath);
 // The shared Windows folder, not the user's private one of a terminal server
 QString systemWindowsPath();
 
+// The drive of Windows, e.g. "C:"
+QString systemDrive();
+
 bool isDriveFilePath(const QString &path);
 
 quint32 driveMask();
